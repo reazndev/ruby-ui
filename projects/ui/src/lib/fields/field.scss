@@ -1,0 +1,197 @@
+// Text field surface (`ru-field`) and the native controls inside it. Unencapsulated because the
+// controls are the user's own projected elements.
+@use '../../../styles/shape';
+
+.ru-field {
+  --pad: 12px;
+  --icon-gap: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  box-sizing: border-box;
+  min-width: 0;
+  height: calc(36px * var(--density));
+  padding: 0 var(--pad);
+  border-radius: var(--r);
+  color: var(--fg);
+  cursor: text;
+
+  > ru-icon {
+    font-size: 16px;
+    color: var(--fg-3);
+    transition: color var(--t-hover) var(--ease-out);
+  }
+  &:focus-within > ru-icon:first-of-type { color: var(--fg-2); }
+
+  // A trailing button sits closer to the end so it looks centred in the pill's round cap.
+  &:has(> :is(button, .ru-kbd):last-child) { padding-right: 5px; }
+  &:has(> .ru-kbd:last-child) { padding-right: 8px; }
+
+  &[data-hover]:where(:not(:has(> :is(.ru-input, .ru-textarea):disabled))) { --s-ring: var(--n1-hover-ring); }
+  &:focus-within { --s-focus: 1; }
+  &:has([aria-invalid='true']) {
+    --s-ring: var(--danger-line);
+    --focus: var(--danger);
+  }
+  &:has(> :is(.ru-input, .ru-textarea):disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Multi-line: 20px corners, top-aligned items, height follows the textarea. A
+  // `.ru-field-footer` takes its own row below the text (actions, a counter).
+  &:has(> .ru-textarea) {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    height: auto;
+    padding: 9px 14px;
+    border-radius: var(--r-card);
+    > ru-icon { margin-top: 2px; }
+  }
+  &:has(> .ru-field-footer) { padding: 12px 8px 8px 16px; }
+}
+
+.ru-input,
+.ru-textarea {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 14px/1.45 var(--font);
+  outline: none;
+
+  &:focus-visible { outline: none; }
+  &::placeholder { color: var(--fg-3); opacity: 1; }
+  &:disabled { cursor: not-allowed; }
+  // Browser autofill keeps our surface instead of painting its own.
+  &:autofill { transition: background-color 600000s 0s, color 600000s 0s; }
+  &::-webkit-search-decoration,
+  &::-webkit-search-cancel-button { appearance: none; }
+}
+
+.ru-input { height: 100%; }
+
+.ru-field-footer {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-top: 4px;
+  cursor: default;
+}
+
+.ru-textarea {
+  display: block;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+// ── B · Floating label ──────────────────────────────────────────────────
+
+.ru-field[data-variant='floating'] {
+  --pad: 16px;
+  height: calc(48px * var(--density));
+
+  > .ru-label {
+    position: absolute;
+    left: var(--pad);
+    top: 50%;
+    color: var(--fg-3);
+    font-size: 14px;
+    font-weight: 400;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transform-origin: left center;
+    transition:
+      transform var(--t-move) var(--ease-spring),
+      color var(--t-hover) var(--ease-out);
+  }
+  &:has(> ru-icon ~ .ru-label) > .ru-label { left: calc(var(--pad) + 16px + var(--icon-gap)); }
+
+  > .ru-input {
+    padding-top: 15px;
+    &::placeholder { opacity: 0; transition: opacity var(--t-hover) var(--ease-out); }
+  }
+
+  &:is(:focus-within, [data-filled]) > .ru-label {
+    color: var(--fg-2);
+    transform: translateY(calc(-50% - 10px)) scale(0.78);
+  }
+  &:focus-within > .ru-input::placeholder { opacity: 1; }
+}
+
+// ── C · Inline: flat at rest, raised while editing ──────────────────────
+
+.ru-field[data-variant='inline'] {
+  &[data-hover]:not(:focus-within, :has(> :is(.ru-input, .ru-textarea):disabled)) {
+    --s-top: var(--hover-fill);
+    --s-bot: var(--hover-fill);
+  }
+  &:focus-within { @include shape.paint('p1'); }
+}
+
+// ── Raised: a +1 control at rest that sinks into the −1 well when editing ─
+
+.ru-field[data-variant='raised'] {
+  &:not(:focus-within) {
+    @include shape.paint('p1');
+    cursor: pointer;
+  }
+  &:not(:focus-within)[data-hover]:not(:has(> :is(.ru-input, .ru-textarea):disabled)) {
+    --s-top: var(--p1-hover-top);
+    --s-bot: var(--p1-hover-bot);
+    --s-ring: var(--p1-hover-ring);
+    --s-hl: var(--p1-hover-hl);
+    --s-drop: var(--p1-drop-hover);
+  }
+}
+
+// ── Search: clear button and Kbd hint trade places ──────────────────────
+
+.ru-search {
+  > .ru-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    translate: 0 -50%;
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      scale var(--t-move) var(--ease-spring),
+      transform var(--t-move) var(--ease-spring);
+
+    &[data-empty] {
+      opacity: 0;
+      scale: 0.6;
+      pointer-events: none;
+    }
+  }
+  &:not(:has(> .ru-kbd)) > .ru-input { padding-right: 26px; }
+
+  > .ru-kbd { transition: opacity var(--t-hover) var(--ease-out); }
+  &:not([data-empty]) > .ru-kbd { opacity: 0; }
+
+  // Collapsible: an empty, unfocused field folds into a round button around its icon and
+  // grows to the right, out of the icon, when focused.
+  &[data-collapse] {
+    width: 100%;
+    transition:
+      width var(--t-morph) var(--ease-spring),
+      padding var(--t-morph) var(--ease-spring);
+
+    &[data-empty]:not(:focus-within) {
+      width: calc(36px * var(--density));
+      padding: 0 calc((36px * var(--density) - 16px) / 2);
+      overflow: hidden;
+      > :not(ru-icon:first-of-type, .ru-shape, .ru-shape-ring) { opacity: 0; }
+      > .ru-input { flex: 0 0 0; }
+      > .ru-kbd { display: none; }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+// Number field. The surface is an inner shaped element so the pocket kind can measure the stepper.
+.ru-number-field {
+  display: block;
+  min-width: 0;
+}
+
+.ru-nf {
+  --pad: 12px;
+  --pocket-gap: 3px;
+  --lip: 5px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: calc(38px * var(--density));
+  padding: 0 0 0 var(--pad);
+  border-radius: var(--r);
+  color: var(--fg);
+  cursor: text;
+
+  > ru-icon { font-size: 16px; color: var(--fg-3); }
+
+  @media (hover: hover) {
+    &:hover:where(:not(:has(.ru-nf-input:disabled))) { --s-ring: var(--n1-hover-ring); }
+  }
+  &:focus-within { --s-focus: 1; }
+  &:has([aria-invalid='true']) {
+    --s-ring: var(--danger-line);
+    --focus: var(--danger);
+  }
+  &:has(.ru-nf-input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.ru-nf-lead {
+  display: contents;
+  color: var(--fg-3);
+  ru-icon { font-size: 16px; }
+}
+
+.ru-nf-value {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+
+  > * { grid-area: 1 / 1; }
+}
+
+.ru-nf-input,
+.ru-nf-roll {
+  font: 500 14px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ru-nf-input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  outline: none;
+  caret-color: var(--fg);
+
+  &:focus-visible { outline: none; }
+  &::placeholder { color: var(--fg-3); opacity: 1; }
+  // The rolling digits draw the value; the input keeps the caret and selection.
+  &.ru-nf-ghost { color: transparent; }
+}
+
+.ru-nf-roll {
+  justify-self: start;
+  pointer-events: none;
+}
+
+.ru-nf-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-2);
+  cursor: pointer;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out),
+    transform var(--t-move) var(--ease-spring);
+
+  ru-icon { font-size: 14px; }
+  &[data-hover]:not([data-disabled]) { color: var(--fg); }
+  &[data-press]:not([data-disabled]) { transform: translateY(1px); transition-duration: var(--t-press); }
+  &[data-disabled] { color: var(--fg-3); opacity: 0.45; cursor: default; }
+}
+
+// ── A · Pocket: a raised capsule carved into the field's end ────────────
+
+.ru-number-field[data-variant='pocket'] .ru-nf {
+  height: calc(42px * var(--density));
+}
+
+.ru-nf-stepper {
+  display: flex;
+  align-self: stretch;
+  flex: none;
+  margin: calc(var(--lip) + var(--pocket-gap)) var(--pocket-gap) calc(var(--lip) + var(--pocket-gap)) 0;
+  border-radius: var(--r);
+
+  .ru-nf-btn {
+    width: 30px;
+    &[data-hover]:not([data-disabled]) { background: var(--hover-fill); }
+  }
+  .ru-nf-btn:first-of-type { border-radius: var(--r) 6px 6px var(--r); }
+  .ru-nf-btn:last-of-type { border-radius: 6px var(--r) var(--r) 6px; }
+}
+
+// ── B · Split: raised − and + at both ends, value centred ───────────────
+
+.ru-number-field[data-variant='split'] .ru-nf {
+  padding: 0 4px;
+  height: calc(42px * var(--density));
+
+  .ru-nf-input { text-align: center; }
+  .ru-nf-roll { justify-self: center; }
+}
+
+.ru-nf-round {
+  width: calc(32px * var(--density));
+  height: calc(32px * var(--density));
+  border-radius: 50%;
+}
+
+// ── C · Scrub: drag the leading handle sideways ─────────────────────────
+
+.ru-nf-lead.ru-nf-scrub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: stretch;
+  margin-left: calc(-1 * var(--pad));
+  padding: 0 4px 0 var(--pad);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  transition: color var(--t-hover) var(--ease-out);
+
+  .ru-nf-scrub-icon { font-size: 14px; }
+  @media (hover: hover) {
+    &:hover { color: var(--fg); }
+  }
+}
+
+.ru-number-field[data-variant='scrub'] .ru-nf { padding-right: var(--pad); }
