@@ -1,0 +1,19 @@
+/* Keep the tile preview in flow; base .toast (absolute) otherwise wins over the .toast-static hook. */
+[data-v-toast='c'] .toast-static { position: relative; }
+
+/* c: Notched badge. The engine cuts a corner notch (kind "badge-notch") around the icon badge, with concave shoulders. */
+[data-v-toast='c'] .toast {
+  --s-kind: badge-notch;
+  --s: 40px; --g: 5px; --f: 8px;
+  grid-template-columns: minmax(0, 1fr); gap: 2px;
+  padding: 13px 16px 14px calc(var(--s) + 8px);
+  border-radius: min(var(--r-card), 18px);
+}
+[data-v-toast='c'] .toast .ic {
+  position: absolute; top: 0; left: 0; margin: 0;
+  width: calc(var(--s) - var(--g)); height: calc(var(--s) - var(--g)); padding: 9px; stroke-width: 2;
+  border-radius: 50%; background: var(--pri-bg); color: var(--pri-fg);
+  box-shadow: var(--pri-shadow);
+}
+
+/* The edge is a bar just inside the left side, so it never has to follow the outline's curve. */

@@ -1,0 +1,35 @@
+# Decisions
+
+## Made (2026-11-19)
+
+| Decision | Choice |
+| --- | --- |
+| Name, package, prefix | `ruby-ui`, `@ruby/ui`, `ru-` |
+| Stack | Angular 22, standalone, signals, SCSS; ng-primitives 0.132 + Angular CDK 22 for behavior |
+| Workspace | Angular CLI: library `projects/ui` + app `projects/showcase` (no Nx, no Storybook yet) |
+| Style | The Linear base only: pill controls, 20px cards, Linear colors, ruby primary |
+| Corners | Own SVG shape engine with G2 smoothing 0.6; no CSS `corner-shape`, no CornerKit |
+| Inverted corners | Core shape, drawn by the engine |
+| Depth | Lowkey 3D on every component; five layers; no raised-on-raised beyond one step |
+| Nesting | Raised cards (the flush, recessed-controls and tray-card options were dropped) |
+| Hover | Brighten and sink 0.5px; press 1px down |
+| Motion | One global speed; origin, direction, motion blur and no-dead-zone rules (see motion.md) |
+| Toast | Notched-badge version |
+| Overlay engine | ng-primitives' floating-ui positioning for every floating element; CDK only for a11y, layout, scroll lock, drag-drop, table, tree, stepper |
+| Card paint | The card fill (`--s1-*`) is the official +1 surface paint; there are exactly five layers |
+| Icons | Our own morphable set: Lucide (ISC) redrawn with round caps and joins, normalized to one fixed anchor count so any icon morphs into any other. Pixel-dot icons are a separate set on one fixed grid |
+| Pixel art | Dot-matrix components (Nothing-style): every dot the same size, animated per dot, for loaders, progress and icons |
+| Versions | New components ship 2–3 versions side by side in the showcase; the user picks later |
+| Removed | All other directions (A–I, Carved/Studio iterations, Notch, Socket, Soft) and their component versions |
+
+An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/Projects/ruby-ui-old`.
+
+## Open questions
+
+1. **v1 scope:** keep all 157 rows in `components-v1.md` or drop the 38 P2 rows (→ 119)?
+4. **Status colors:** success, warning and info that don't clash with ruby.
+5. **Shape engine cost:** plain CSS corners for very small or very numerous elements (table cells,
+   virtual list rows), the engine for surfaces?
+6. **SSR:** how shaped elements look before hydration (CSS fallback paint).
+8. **Themes:** ship only light and dark, or also the portfolio's other themes (sakura, mocha,
+   evergreen)?

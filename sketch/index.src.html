@@ -1,0 +1,134 @@
+<title>Library Direction Sketches</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Nunito:wght@300..900&display=swap">
+<style>
+/*@TOKENS*/
+/*@BASE*/
+/*@VARIANTS*/
+</style>
+
+<!--@SPRITE-->
+
+<!--@BAR-->
+
+<main class="wrap">
+  <header class="hero">
+    <h1>A component library that feels <span class="loop" id="loop">tactile</span></h1>
+    <p class="muted">The Linear base: Linear colors, lowkey 3D, pill controls, G2 corners and inverted corners. Try it in both themes and at different speeds.</p>
+  </header>
+
+  <section id="foundations">
+    <div class="sec-head">
+      <h2>Foundations</h2>
+      <p class="muted">Shared by every direction. Mix and match parts in the <a href="builder.html">style builder</a>. Click a swatch to copy its value.</p>
+    </div>
+
+    <h3 class="sub-head">Color scales</h3>
+    <div class="scales"><div class="scale-grid" id="scales"></div></div>
+    <div class="brand-row">
+      <div class="brand-chip"><i style="background: var(--ruby-700)"></i><div><b>Ruby</b><br><span class="faint">#a50f18 · ruu.by primary</span></div></div>
+      <div class="brand-chip"><i style="background: var(--ruby-bright)"></i><div><b>Ruby bright</b><br><span class="faint">#dc1826 · Ruby Labs</span></div></div>
+      <div class="brand-chip"><i style="background: var(--ruby-deep)"></i><div><b>Ruby deep</b><br><span class="faint">#760810 · gradient end</span></div></div>
+      <div class="brand-chip"><i style="background: linear-gradient(108deg, var(--ruby-bright), var(--ruby-700) 56%, var(--ruby-deep))"></i><div><b>Ruby gradient</b><br><span class="faint">108° · Ruby Labs button</span></div></div>
+    </div>
+
+    <h3 class="sub-head">Elevation: two below the ground, two above</h3>
+    <div class="layers-big">
+      <div class="lt ln2"><b>−2</b><span>Well. Trays, toolbars, code blocks, drop zones</span></div>
+      <div class="lt ln1"><b>−1</b><span>Field. Inputs, tracks, selected toggles</span></div>
+      <div class="lt l0"><b>0</b><span>Ground. Page and stages</span></div>
+      <div class="lt lp1"><b>+1</b><span>Raised. Buttons, cards, panels, tabs</span></div>
+      <div class="lt lp2"><b>+2</b><span>Float. Menus, popovers, dialogs, toasts</span></div>
+    </div>
+
+    <h3 class="sub-head">Type: Figtree only</h3>
+    <div class="type">
+      <div class="type-row"><span>Display 40 / 650</span><div style="font-size:40px;font-weight:650;letter-spacing:-.03em;line-height:1.1">Ship it today</div></div>
+      <div class="type-row"><span>Title 22 / 650</span><div style="font-size:22px;font-weight:650;letter-spacing:-.015em">Deployment settings</div></div>
+      <div class="type-row"><span>Body 15 / 400</span><div style="font-size:15px">Preview builds run on every push and expire after seven days.</div></div>
+      <div class="type-row"><span>Label 13 / 500</span><div style="font-size:13px;font-weight:500">Project name</div></div>
+      <div class="type-row"><span>Numbers, tabular</span><div style="font-size:15px;font-variant-numeric:tabular-nums">1,483,200 · 642,800 · 18.42</div></div>
+    </div>
+
+    <h3 class="sub-head">Motion: one speed setting for every component</h3>
+    <div class="table-scroll"><table class="mt" id="motion"></table></div>
+  </section>
+
+  <div id="dirs"></div>
+</main>
+
+<ol class="toaster" id="toaster" aria-live="polite"></ol>
+
+<script>
+/*@SHARED*/
+const HUES = /*@HUES*/;
+const SPEEDS = [['Instant', 0], ['Swift', .55], ['Brisk', .75], ['Default', 1], ['Calm', 1.35], ['Slow', 1.8]];
+const BASE = [['Press', 90], ['Hover', 150], ['Move', 260], ['Enter', 320], ['Morph', 480]];
+const STAGES = [
+  ['buttons', 'Buttons and split button'],
+  ['actionbar', 'Action bar and tooltip'],
+  ['segmented', 'Segmented control and switches', ['switch']],
+  ['tabs', 'Tabs', [], 'span2'],
+  ['card', 'Card with sliding number'],
+  ['field', 'Inputs', [], 'span2 fields'],
+];
+
+/* Build directions */
+const dirsEl = $('#dirs');
+const jump = $('#jump');
+DIRS.forEach((d) => {
+  const { letter } = d;
+  const sec = document.createElement('section');
+  sec.className = 'dir';
+  sec.id = d.id;
+  applyStyle(sec, d);
+  applyVariants(sec, d.variants);
+  sec.innerHTML = `<div class="dir-head"><span class="letter">${letter}</span><h2>${d.name}</h2><span class="from">from ${d.from}</span><p>${d.note}</p></div>
+    <div class="stages">${STAGES.map(([group, cap, extra = [], cls = '']) => `<div class="stage ${cls}"><p class="cap">${cap}</p><div class="center">${[group, ...extra].map((g) => COMPONENTS[g]()).join('')}</div></div>`).join('')}
+      <div class="stage"><p class="cap">The 5 layers in this direction</p><div class="center" style="justify-items:stretch"><div class="strip7"><div class="ln2">−2</div><div class="ln1">−1</div><div class="l0">0</div><div class="lp1">+1</div><div class="lp2">+2</div></div></div></div>
+    </div>`;
+  dirsEl.append(sec);
+  jump.add(new Option(`${letter} · ${d.name}`, d.id));
+  wireUp(sec, (title, body) => toast(title, body, (el) => { el.classList.add('dir'); applyStyle(el, d); applyVariants(toaster, { toast: d.variants?.toast || 'a' }); }));
+});
+jump.addEventListener('change', () => document.getElementById(jump.value).scrollIntoView({ behavior: speed() ? 'smooth' : 'auto', block: 'start' }));
+
+/* Color scales */
+const scales = $('#scales');
+const STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+scales.innerHTML = `<span></span><span class="role" style="grid-column: span 3">Fills</span><span class="role" style="grid-column: span 3">Borders</span><span class="role" style="grid-column: span 2">Solid</span><span class="role" style="grid-column: span 2">Text</span>`
+  + `<span></span>${STEPS.map((s) => `<span class="h">${s}</span>`).join('')}`
+  + HUES.map((h) => `<span class="name">${h}</span>${STEPS.map((s) => `<button class="sw" style="background: var(--${h}-${s})" data-var="--${h}-${s}" aria-label="${h} ${s}"></button>`).join('')}`).join('');
+scales.addEventListener('pointerover', (e) => { const b = e.target.closest('.sw'); if (b) b.title = `${b.dataset.var} ${getComputedStyle(root).getPropertyValue(b.dataset.var).trim()}`; });
+scales.addEventListener('click', async (e) => {
+  const b = e.target.closest('.sw');
+  if (!b) return;
+  const value = getComputedStyle(root).getPropertyValue(b.dataset.var).trim();
+  try { await navigator.clipboard.writeText(value); toast('Copied', `${b.dataset.var}: ${value}`); }
+  catch { toast(b.dataset.var, value); }
+});
+
+/* Motion table */
+function renderMotion() {
+  const cur = root.dataset.speed ?? '3';
+  $('#motion').innerHTML = `<thead><tr><th>Speed</th><th>Multiplier</th>${BASE.map(([n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>`
+    + SPEEDS.map(([n, m], i) => `<tr class="${String(i) === cur ? 'on' : ''}"><td>${n}</td><td>×${m}</td>${BASE.map(([, b]) => `<td>${Math.round(b * m)} ms</td>`).join('')}</tr>`).join('') + '</tbody>';
+}
+
+/* Text loop in the header */
+const loopEl = $('#loop');
+const WORDS = ['tactile', 'quick', 'quiet', 'precise', 'yours'];
+let wi = 0;
+setInterval(async () => {
+  wi = (wi + 1) % WORDS.length;
+  if (!speed()) { loopEl.textContent = WORDS[wi]; return; }
+  const ease = getComputedStyle(root).getPropertyValue('--ease-spring').trim() || 'ease-out';
+  await loopEl.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: 'translateY(-35%)', opacity: 0, filter: 'blur(3px)' }], { duration: ms(220), easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished;
+  loopEl.textContent = WORDS[wi];
+  loopEl.animate([{ transform: 'translateY(35%)', opacity: 0, filter: 'blur(3px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: ms(420), easing: ease, fill: 'forwards' });
+}, 2600);
+
+initGlobalControls(renderMotion);
+</script>

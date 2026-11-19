@@ -1,0 +1,118 @@
+/* Shape engine paint. The SVG behind each shaped element draws its surface; the element itself
+   keeps border-radius (read as the corner radius) but no background or box-shadow.
+   Components pick a layer by setting the --s-* paint variables below. */
+
+:where([data-shaped]) {
+  position: relative;
+  /* Paint does not inherit from a shaped parent: every shaped element starts blank. */
+  --s-top: transparent; --s-bot: transparent; --s-ring: transparent; --s-hl: transparent;
+  --s-shade: transparent; --s-inset: transparent; --s-drop: none;
+  --s-kind: initial;
+}
+[data-shaped] { isolation: isolate; background: transparent !important; box-shadow: none !important; }
+.notch-wrap, .tabs-wrap { filter: none !important; }
+
+.shape {
+  position: absolute; left: 0; top: 0; z-index: -1;
+  overflow: visible; pointer-events: none;
+  filter: var(--s-drop, none);
+  transition: filter var(--t-hover) var(--ease-out);
+}
+.shape .s-top { stop-color: var(--s-top, transparent); }
+.shape .s-bot { stop-color: var(--s-bot, var(--s-top, transparent)); }
+.shape .s-hl { stop-color: var(--s-hl, transparent); }
+.shape .s-mid { stop-color: transparent; }
+.shape .s-shade { stop-color: var(--s-shade, transparent); }
+.shape stop { transition: stop-color var(--t-hover) var(--ease-out); }
+.shape .s-inset { fill: #000; }
+.shape .s-inset-flood { flood-color: var(--s-inset, transparent); }
+.shape .s-ring { fill: none; stroke: var(--s-ring, transparent); stroke-width: 2; transition: stroke var(--t-hover) var(--ease-out); }
+.shape .s-edge { fill: none; stroke-width: 2; }
+
+/* Layers */
+.lp1, .btn-secondary, .seg-thumb, .letter, .chip[aria-pressed='true'] {
+  --s-top: var(--p1-top); --s-bot: var(--p1-bot); --s-ring: var(--p1-ring); --s-hl: var(--p1-hl);
+  --s-shade: var(--p1-shade); --s-inset: var(--p1-inset); --s-drop: var(--p1-drop);
+}
+.notch-card, .tabs-wrap, .brand-chip {
+  --s-top: var(--s1-top); --s-bot: var(--s1-bot); --s-ring: var(--s1-ring); --s-hl: var(--s1-hl);
+  --s-shade: var(--s1-shade); --s-inset: var(--s1-inset); --s-drop: var(--s1-drop);
+}
+.lp2, .menu, .toast {
+  --s-top: var(--p2-top); --s-bot: var(--p2-bot); --s-ring: var(--p2-ring); --s-hl: var(--p2-hl);
+  --s-shade: var(--p2-shade); --s-inset: var(--p2-inset); --s-drop: var(--p2-drop);
+}
+.ln1, .seg, .switch, .field {
+  --s-top: var(--n1-top); --s-bot: var(--n1-bot); --s-ring: var(--n1-ring); --s-hl: var(--n1-hl);
+  --s-shade: var(--n1-shade); --s-inset: var(--n1-inset); --s-drop: var(--n1-drop);
+}
+.ln2, .tray, .b-preview {
+  --s-top: var(--n2-top); --s-bot: var(--n2-bot); --s-ring: var(--n2-ring); --s-hl: var(--n2-hl);
+  --s-shade: var(--n2-shade); --s-inset: var(--n2-inset); --s-drop: var(--n2-drop);
+}
+.l0, .stage, .v-tile, .layers-big {
+  --s-top: var(--g0-top); --s-bot: var(--g0-bot); --s-ring: var(--g0-ring); --s-hl: var(--g0-hl);
+  --s-shade: var(--g0-shade); --s-inset: var(--g0-inset); --s-drop: var(--g0-drop);
+}
+
+/* States */
+.v-tile:hover { --s-drop: var(--p1-drop-hover); }
+
+/* Buttons: hover shines and lifts, press sinks. */
+.btn { transition: color var(--t-hover) var(--ease-out), transform var(--t-move) var(--ease-spring); }
+/* Hover sinks a touch toward the surface and brightens; press goes all the way down. */
+.btn:is(:hover, [data-hot]):not(:disabled) { transform: translateY(.5px); }
+.btn:active:not(:disabled) { transform: translateY(1px) scale(.985); transition-duration: var(--t-press); }
+.btn-secondary:is(:hover, [data-hot]):not(:disabled) {
+  --s-top: var(--p1-hover-top); --s-bot: var(--p1-hover-bot); --s-ring: var(--p1-hover-ring);
+  --s-hl: var(--p1-hover-hl); --s-shade: var(--p1-hover-shade); --s-drop: var(--p1-drop-hover);
+}
+.btn-secondary:active:not(:disabled) { --s-drop: var(--g0-drop); --s-inset: var(--n1-inset); --s-hl: transparent; }
+.btn-ghost, .ibtn, .mi, .chip { --s-top: transparent; --s-bot: transparent; }
+.btn-ghost:is(:hover, [data-hot]), .ibtn:is(:hover, [data-hot]), .mi:is(:hover, [data-hot]), .mi:focus-visible, .chip:not([aria-pressed='true']):hover { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); }
+.switch[aria-checked='true'] { --s-top: var(--accent); --s-bot: var(--accent); --s-ring: rgb(0 0 0 / .18); --s-inset: rgb(0 0 0 / calc(.3 * var(--depth))); }
+.v-tile:hover { --s-top: var(--p1-top); --s-bot: var(--p1-bot); --s-ring: var(--p1-ring); }
+
+/* Primary action paint, shared by every element that takes the primary fill. */
+:root, .dir, [data-primary] {
+  --pri-s-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 18%));
+  --pri-s-bot: var(--ruby-700);
+  --pri-s-ring: color-mix(in oklab, var(--ruby-800), #000 20%);
+  --pri-s-hl: rgb(255 255 255 / calc(.28 * var(--hl)));
+  --pri-s-shade: rgb(0 0 0 / calc(.18 * var(--depth)));
+  --pri-s-drop: drop-shadow(0 1px 1px rgb(var(--pri-ink) / calc(.3 * var(--depth)))) drop-shadow(0 3px 6px rgb(var(--pri-ink) / calc(.28 * var(--depth))));
+}
+[data-primary='neutral'] {
+  --pri-ink: 0 0 0;
+  --pri-s-top: color-mix(in oklab, var(--gray-1000), var(--bg-100) calc(var(--grad) * 12%));
+  --pri-s-bot: var(--gray-1000);
+  --pri-s-ring: transparent;
+}
+[data-primary='gloss'] { --pri-s-top: var(--ruby-bright); --pri-s-bot: var(--ruby-deep); --pri-s-ring: var(--ruby-deep); }
+
+.btn-primary {
+  --s-top: var(--pri-s-top); --s-bot: var(--pri-s-bot); --s-ring: var(--pri-s-ring);
+  --s-hl: var(--pri-s-hl); --s-shade: var(--pri-s-shade); --s-drop: var(--pri-s-drop);
+}
+.btn-primary:is(:hover, [data-hot]):not(:disabled) {
+  --s-top: color-mix(in oklab, var(--pri-s-top), #fff 16%);
+  --s-bot: color-mix(in oklab, var(--pri-s-bot), #fff 4%);
+  --s-hl: rgb(255 255 255 / calc(.5 * var(--hl)));
+  --s-shade: rgb(0 0 0 / calc(.26 * var(--depth)));
+  --s-drop: drop-shadow(0 1px 1px rgb(var(--pri-ink) / calc(.34 * var(--depth)))) drop-shadow(0 2px 5px rgb(var(--pri-ink) / calc(.3 * var(--depth))));
+}
+.btn-primary:active:not(:disabled) { --s-drop: drop-shadow(0 0 0 transparent); --s-inset: rgb(0 0 0 / calc(.35 * var(--depth))); --s-hl: transparent; }
+
+/* Tooltip */
+.tip {
+  --s-top: var(--gray-1000); --s-bot: var(--gray-1000); --s-ring: transparent;
+  --s-hl: rgb(255 255 255 / calc(.12 * var(--hl))); --s-drop: drop-shadow(0 4px 8px rgb(0 0 0 / .3));
+}
+
+/* The engine draws joined tabs and notches itself, so the CSS fillers step aside. */
+.tabs-wrap[data-shaped] { --inv: min(calc(var(--r-card) * .6), 12px); border-radius: var(--r-tabs); }
+.tabs-wrap[data-shaped] .tab[aria-selected='true'], .tabs-wrap[data-shaped] .tabpanel { background: transparent; }
+.tabs-wrap[data-shaped] .tab[aria-selected='true']::before, .tabs-wrap[data-shaped] .tab[aria-selected='true']::after { display: none; }
+
+/* A surface holding an open popup rises above its siblings, so the popup is never covered. */
+[data-shaped]:has(.menu.open, .tip.on) { z-index: 20; }
