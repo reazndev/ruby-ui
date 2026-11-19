@@ -1,0 +1,201 @@
+@use 'float';
+
+@include float.keyframes;
+@include float.surface-rules;
+
+.ru-menu {
+  --rail-join: 6px;
+}
+
+.ru-menu-surface {
+  min-width: 224px;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+.ru-menu-item {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(32px * var(--density));
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--fg);
+  font: var(--weight) 13px var(--font);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  // The sliding highlight is the focus indicator; a second ring would double it.
+  &:focus-visible {
+    outline: none;
+  }
+  > ru-icon {
+    font-size: 16px;
+    color: var(--fg-3);
+    transition: color var(--t-hover) var(--ease-out);
+  }
+  &:is([data-hot], :focus) > ru-icon {
+    color: var(--fg-2);
+  }
+  > .ru-kbd,
+  > ru-icon:last-child:not(:first-child) {
+    margin-left: auto;
+  }
+  &[data-disabled] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  &[danger] {
+    color: var(--danger-fg);
+    > ru-icon { color: inherit; }
+  }
+}
+
+// Checkbox and radio rows: a fixed slot so labels line up with or without the mark.
+.ru-menu-check {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  font-size: 16px;
+  --icon-stroke: 2;
+
+  > ru-icon {
+    transform: scale(0.4);
+    opacity: 0;
+    transition:
+      transform var(--t-move) var(--ease-spring),
+      opacity var(--t-hover) var(--ease-out);
+  }
+}
+.ru-menu-dot::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0.2);
+  opacity: 0;
+  transition:
+    transform var(--t-move) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out);
+}
+.ru-menu-checkable[data-checked] .ru-menu-check > ru-icon,
+.ru-menu-checkable[data-checked] .ru-menu-dot::after {
+  transform: none;
+  opacity: 1;
+}
+
+.ru-menu hr {
+  height: 1px;
+  margin: 4px 8px;
+  border: 0;
+  background: var(--row-line);
+}
+.ru-menu [ruMenuLabel] {
+  padding: 8px 8px 4px;
+  color: var(--fg-3);
+  font: 600 11px var(--font);
+}
+.ru-menu [ruMenuFooter] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px -4px -4px;
+  padding: 7px 12px 7px 12px;
+  border-top: 1px solid var(--row-line);
+  color: var(--fg-3);
+  font: 500 11.5px var(--font);
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+// The one highlight. It springs between items (ruIndicator) and blurs while it travels.
+.ru-menu-highlight {
+  z-index: 0;
+  border-radius: 10px;
+  animation: ru-menu-highlight-in var(--t-hover) var(--ease-out);
+}
+@keyframes ru-menu-highlight-in {
+  from { opacity: 0; }
+}
+
+// A · Pill: a soft fill.
+.ru-menu[data-variant='pill'] .ru-menu-highlight {
+  --s-top: var(--hover-fill);
+  --s-bot: var(--hover-fill);
+}
+
+// B · Rail: a tinted highlight that grows out of a rail on the left edge.
+.ru-menu[data-variant='rail'] {
+  --rail-tint: color-mix(in oklab, var(--accent) 11%, transparent);
+
+  .ru-menu-surface {
+    padding: 10px 6px;
+  }
+  .ru-menu-rail {
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--rail-tint);
+  }
+  .ru-menu-item {
+    margin-left: 3px;
+    width: calc(100% - 3px);
+    border-radius: 0 10px 10px 0;
+  }
+  .ru-menu-highlight {
+    --s-top: var(--rail-tint);
+    --s-bot: var(--rail-tint);
+    border-radius: 0 10px 10px 0;
+  }
+  hr {
+    margin-left: 14px;
+  }
+}
+
+// C · Compact: dense rows, a shortcut column and a sunken highlight.
+.ru-menu[data-variant='compact'] {
+  .ru-menu-surface {
+    min-width: 260px;
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .ru-menu-item {
+    height: calc(30px * var(--density));
+    padding: 0 8px;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .ru-menu-item > ru-icon {
+    font-size: 15px;
+  }
+  .ru-menu-highlight {
+    border-radius: 8px;
+  }
+  [ruMenuLabel] {
+    padding: 8px 8px 3px;
+  }
+}

@@ -1,0 +1,99 @@
+.ru-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: color-mix(in oklab, var(--gray-1000) calc(18% * var(--drawer-shown, 1)), transparent);
+  opacity: 0;
+  transition:
+    opacity var(--t-enter) var(--ease-out),
+    background-color var(--t-morph) var(--ease-out);
+
+  &[data-enter] {
+    opacity: 1;
+  }
+  &[data-exit] {
+    opacity: 0;
+    transition-duration: var(--t-move);
+  }
+  &[data-side='right'] {
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 8px;
+  }
+}
+:root[data-theme='dark'] .ru-drawer-backdrop {
+  background: rgb(0 0 0 / calc(0.45 * var(--drawer-shown, 1)));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ru-drawer-backdrop {
+    background: rgb(0 0 0 / calc(0.45 * var(--drawer-shown, 1)));
+  }
+}
+
+.ru-drawer {
+  --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: 88dvh;
+  padding: 10px 20px max(20px, env(safe-area-inset-bottom));
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  color: var(--fg);
+  font: 400 14px/1.5 var(--font);
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  transform: translateY(100%);
+  transition: transform var(--t-morph) var(--drawer-ease);
+
+  &[data-enter] {
+    transform: translateY(var(--drawer-offset, 0px));
+  }
+  &[data-exit] {
+    transform: translateY(100%);
+    transition-duration: var(--t-enter);
+  }
+}
+.ru-drawer-backdrop[data-dragging] {
+  transition: none;
+  .ru-drawer { transition: none; }
+}
+
+.ru-drawer-handle {
+  flex: none;
+  align-self: center;
+  width: 40px;
+  height: 6px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  cursor: grab;
+}
+.ru-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+
+// Side sheet: floats inside the margin with every corner rounded.
+.ru-drawer-backdrop[data-side='right'] .ru-drawer {
+  width: min(400px, 100%);
+  max-height: none;
+  padding: 20px;
+  border-radius: var(--r-card);
+  transform: translateX(calc(100% + 8px));
+
+  &[data-enter] {
+    transform: translateX(var(--drawer-offset, 0px));
+  }
+  &[data-exit] {
+    transform: translateX(calc(100% + 8px));
+  }
+}

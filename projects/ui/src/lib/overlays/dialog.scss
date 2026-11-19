@@ -1,0 +1,155 @@
+// Scrim: a sibling behind the panel that dims and blurs the page.
+.ru-dialog-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: color-mix(in oklab, var(--gray-1000) 18%, transparent);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
+  opacity: 0;
+  transition: opacity var(--t-enter) var(--ease-out);
+
+  &[data-on] {
+    opacity: 1;
+  }
+  &[data-exit] {
+    opacity: 0;
+    transition-duration: var(--t-hover);
+  }
+}
+:root[data-theme='dark'] .ru-dialog-scrim {
+  background: rgb(0 0 0 / 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ru-dialog-scrim {
+    background: rgb(0 0 0 / 0.45);
+  }
+}
+
+// CDK block scroll strategy: keep the scrollbar so locking the page doesn't shift it.
+.cdk-global-scrollblock {
+  position: fixed;
+  width: 100%;
+  overflow-y: scroll;
+}
+
+.ru-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  color: var(--fg);
+  font: 400 14px/1.5 var(--font);
+  outline: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-enter) var(--ease-spring);
+
+  &[data-enter] {
+    opacity: 1;
+    transform: none;
+  }
+  &[data-exit] {
+    opacity: 0;
+    transform: scale(0.97);
+    transition-timing-function: var(--ease-out);
+    transition-duration: var(--t-hover);
+  }
+}
+
+.ru-dialog-surface {
+  box-sizing: border-box;
+  padding: 22px;
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ru-dialog-title {
+  margin: 0;
+  font: 650 17px/1.3 var(--font);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.ru-dialog-description {
+  margin: 0;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.ru-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+// Alert dialog badge: sits in the notch cut into the top-left corner.
+.ru-dialog-surface:has(.ru-dialog-badge) {
+  --notch-gap: 6px;
+  --notch-shoulder: 12px;
+  padding-top: 26px;
+  // Clears the badge and its notch (badge 44px + gap 6px, minus the panel padding).
+  padding-left: 56px;
+
+  .ru-dialog-title {
+    margin-top: 2px;
+  }
+}
+.ru-dialog-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.ru-dialog[data-tone='danger'] .ru-dialog-badge {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  box-shadow: inset 0 0 0 1px var(--danger-line);
+}
+
+// B · Morph: the panel grows out of the trigger with JS; skip the CSS entrance.
+.ru-dialog[data-motion='morph'][data-enter] {
+  transition: none;
+}
+.ru-dialog[data-motion='morph'][data-exit] {
+  transform: scale(0.6);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-move) var(--ease-io);
+}
+
+// C · Sheet: a bottom sheet on narrow screens.
+@media (max-width: 640px) {
+  .ru-dialog[data-motion='sheet'] {
+    top: auto;
+    width: 100%;
+    margin: 0;
+    opacity: 1;
+    transform: translateY(100%);
+    transition: transform var(--t-enter) var(--ease-out);
+
+    .ru-dialog-surface {
+      padding-bottom: max(22px, env(safe-area-inset-bottom));
+      border-radius: var(--r-card) var(--r-card) 0 0;
+    }
+    &[data-enter] {
+      transform: none;
+    }
+    &[data-exit] {
+      transform: translateY(100%);
+      transition-duration: var(--t-move);
+    }
+  }
+}

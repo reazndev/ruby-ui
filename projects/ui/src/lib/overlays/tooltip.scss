@@ -1,0 +1,82 @@
+@use 'float';
+
+@include float.keyframes;
+@include float.surface-rules;
+
+.ru-float.ru-tooltip {
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+  --arrow-h: 6px;
+  --arrow-w: 14px;
+  --arrow-join: 3px;
+
+  .ru-float-surface {
+    // Inverted paint: the darkest step in light mode, the lightest in dark mode.
+    --s-top: var(--gray-1000);
+    --s-bot: color-mix(in oklab, var(--gray-1000) 92%, var(--gray-700));
+    --s-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
+    --s-drop: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.12 * var(--depth)))) drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: var(--gray-100);
+    font: 500 12px/18px var(--font);
+  }
+  &:has(.ru-kbd) .ru-float-surface {
+    padding-right: 5px;
+  }
+  // Key chips turn translucent on the inverted paint.
+  .ru-kbd-key {
+    --s-top: color-mix(in oklab, var(--gray-100) 16%, transparent);
+    --s-bot: color-mix(in oklab, var(--gray-100) 12%, transparent);
+    --s-ring: transparent;
+    --s-inset: transparent;
+    --s-drop: drop-shadow(0 0 0 transparent);
+    min-width: 18px;
+    height: 18px;
+    color: inherit;
+    opacity: 0.85;
+  }
+}
+
+.ru-tooltip-clip {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.ru-tooltip-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.ru-tooltip-out {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+.ru-tooltip-text {
+  display: grid;
+}
+
+.ru-tooltip-rich {
+  .ru-float-surface {
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+  &:has(.ru-kbd) .ru-float-surface {
+    padding-right: 8px;
+  }
+  .ru-tooltip-body {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ru-tooltip-label {
+    font-weight: 600;
+  }
+  .ru-tooltip-description {
+    max-width: 220px;
+    white-space: normal;
+    color: color-mix(in oklab, var(--gray-100) 70%, transparent);
+    font-weight: 400;
+  }
+}
