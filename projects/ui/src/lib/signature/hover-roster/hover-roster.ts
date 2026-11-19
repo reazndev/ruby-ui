@@ -1,0 +1,186 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  output,
+  signal,
+  untracked,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
+import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
+import { RuContentSwap } from '../../effects/content-swap';
+import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
+import { motionBlur } from '../../foundations/motion/effects';
+import { RuIndicator } from '../../foundations/indicator/indicator';
+import { RuHoverZone } from '../../foundations/interactions/hover-zone';
+import { RuInteractive } from '../../foundations/interactions/interactive';
+import { RuShape } from '../../foundations/shape/shape';
+import { RuShapeClip } from '../shape-clip/shape-clip';
+import { RuLetterRoll } from './letter-roll';
+
+export interface RuRosterPerson {
+  readonly name: string;
+  /** Photo URL. Without one the avatar shows initials on the person's hue. */
+  readonly image?: string;
+  /** A palette hue (`ruby`, `teal`, `amber`…). Defaults cycle through the palette. */
+  readonly hue?: string;
+}
+
+/**
+ * - `tray`: round-square avatars in a well; the hot one grows and the name below rolls letter by letter.
+ * - `stack`: overlapping circles that fan apart on hover, with a tooltip that slides between them.
+ * - `display`: a hero-sized name that rolls, and a ruby dot that springs to the hot avatar.
+ */
+export type RuRosterVariant = 'tray' | 'stack' | 'display';
+
+const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'cyan'];
+
+/**
+ * An avatar group that answers the pointer: the nearest avatar is always the hot one (no dead
+ * zones), and its name rolls in the direction of travel. Arrow keys move between avatars.
+ *
+ *   <ru-roster [people]="team" variant="stack" label="Design" (picked)="open($event)" />
+ */
+@Component({
+  selector: 'ru-roster',
+  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RuShape, RuInteractive, RuHoverZone, RuIndicator, RuShapeClip, RuLetterRoll, RuContentSwap],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div
+      #row
+      class="row"
+      role="group"
+      [attr.aria-label]="label() || null"
+      ruShape
+      [attr.data-layer]="variant() === 'tray' ? -2 : null"
+      ngpRovingFocusGroup
+      ngpRovingFocusGroupOrientation="horizontal"
+      ruHoverZone=".item"
+      (ruHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)"
+      (focusout)="leaveFocus($event)"
+    >
+      @if (variant() === 'display') {
+        <span class="dot" [ruIndicator]="activeItem()"></span>
+      }
+      @for (p of people(); track p.name; let i = $index) {
+        <button
+          #item
+          type="button"
+          class="item"
+          ngpRovingFocusItem
+          ruInteractive
+          [attr.aria-label]="p.name"
+          [attr.data-i]="i"
+          [attr.data-active]="active() === i ? '' : null"
+          [style.--i]="i"
+          (focus)="focused.set(i)"
+          (click)="picked.emit(p)"
+        >
+          <span class="face" ruShape [style.--face]="'var(--' + hue(p, i) + '-700)'" [style.color]="'var(--' + hue(p, i) + '-on)'">
+            @if (p.image) {
+              <img ruShapeClip [src]="p.image" alt="" />
+            } @else {
+              {{ initials(p.name) }}
+            }
+          </span>
+        </button>
+      }
+      @if (variant() === 'stack') {
+        <span #tip class="tip-anchor" aria-hidden="true" [attr.data-on]="active() !== null ? '' : null" [style.--at]="tipAt()">
+          <span class="tip" ruShape data-layer="2">
+            <ru-content-swap [key]="name()" [direction]="direction()">{{ name() }}</ru-content-swap>
+          </span>
+        </span>
+      }
+    </div>
+    @if (variant() !== 'stack') {
+      <ru-letter-roll class="name" [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
+    }
+  `,
+  styleUrl: './hover-roster.scss',
+  host: { class: 'ru-roster', '[attr.data-variant]': 'variant()' },
+})
+export class RuRoster {
+  readonly people = input.required<readonly RuRosterPerson[]>();
+  readonly variant = input<RuRosterVariant>('tray');
+  /** The group's name, shown while no avatar is hot. */
+  readonly label = input('');
+  readonly picked = output<RuRosterPerson>();
+
+  protected readonly hovered = signal<number | null>(null);
+  protected readonly focused = signal<number | null>(null);
+  protected readonly active = computed(() => this.hovered() ?? this.focused());
+  protected readonly name = computed(() => {
+    const i = this.active();
+    return i === null ? this.label() : (this.people()[i]?.name ?? '');
+  });
+  /** 1 when the hot avatar moved right, -1 when it moved left; kept while nothing is hot. */
+  protected readonly direction = linkedSignal<number | null, number>({
+    source: this.active,
+    computation: (next, prev) => {
+      const from = prev?.source;
+      if (next === null || from === null || from === undefined) return prev?.value ?? 1;
+      return Math.sign(next - from) || prev!.value;
+    },
+  });
+  /** The tooltip index; it stays on the last avatar while it fades out. */
+  protected readonly tipAt = linkedSignal<number | null, number>({
+    source: this.active,
+    computation: (next, prev) => next ?? prev?.value ?? 0,
+  });
+
+  private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
+  private readonly tip = viewChild<ElementRef<HTMLElement>>('tip');
+  private readonly motion = inject(RuMotion);
+  protected readonly activeItem = computed(() => {
+    const i = this.active();
+    return i === null ? null : (this.items()[i]?.nativeElement ?? null);
+  });
+
+  constructor() {
+    // The tooltip slides between avatars with a light blur; it appears in place without sliding.
+    let shownAt: number | null = null;
+    afterRenderEffect({
+      write: () => {
+        const at = this.active();
+        const tip = this.tip()?.nativeElement;
+        untracked(() => {
+          if (!tip) return;
+          if (at !== null && shownAt === null) {
+            // The new position is in the DOM but not yet styled: snap to it with transitions off.
+            tip.setAttribute('data-still', '');
+            void tip.offsetWidth;
+            tip.removeAttribute('data-still');
+          } else if (at !== null && shownAt !== null && at !== shownAt) {
+            motionBlur(tip, this.motion.ms(RU_DURATION.move), Math.min(1.6, Math.abs(at - shownAt) * 0.9), 'x');
+          }
+          shownAt = at;
+        });
+      },
+    });
+  }
+
+  protected hue(p: RuRosterPerson, i: number): string {
+    return p.hue ?? HUES[i % HUES.length];
+  }
+
+  protected initials(name: string): string {
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join('');
+  }
+
+  protected leaveFocus(e: FocusEvent): void {
+    const row = e.currentTarget as HTMLElement;
+    if (!row.contains(e.relatedTarget as Node | null)) this.focused.set(null);
+  }
+}

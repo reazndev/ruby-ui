@@ -1,0 +1,139 @@
+// The player is the button plus a bar that grows out of it to the left. The button never moves,
+// so the motion starts where the user pressed (motion rule 1).
+:host {
+  --size: 48px;
+  --bar: 220px;
+  --gap: 10px;
+  display: block;
+  width: min(100%, calc(var(--bar) + var(--gap) + var(--size)));
+  height: var(--size);
+}
+
+.surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+// A measured box: the shape engine draws it, the box only clips the content.
+.track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--size);
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.content {
+  --content-w: var(--bar);
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: var(--content-w);
+  height: 100%;
+  padding: 0 18px;
+  box-sizing: border-box;
+  opacity: 0;
+  filter: blur(1.2px);
+  transform: scale(0.96);
+  transform-origin: 100% 50%;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    filter var(--t-hover) var(--ease-out),
+    transform var(--t-hover) var(--ease-out);
+
+  &[data-on] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition-duration: var(--t-enter);
+  }
+}
+
+.bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--n1-bot);
+  box-shadow: inset 0 1px 1px var(--n1-inset);
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--t-move) var(--ease-out);
+}
+.time {
+  font: 500 13px / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+}
+
+.button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--pri-fg);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+// A · Pinch: one material; the button is the droplet that leaves the bar.
+:host([data-variant='pinch']) {
+  --gap: 16px;
+
+  .button {
+    background: none;
+    color: var(--accent);
+  }
+}
+
+// B · Cradle: the ruby button docks half-in to a notch cut into the bar's top edge.
+:host([data-variant='notch']) {
+  --bar-h: 52px;
+  --bar-o: 0;
+  height: calc(var(--size) / 2 + var(--bar-h));
+
+  .track {
+    top: auto;
+    bottom: 0;
+    height: var(--bar-h);
+  }
+  .surface > ::ng-deep .ru-shape { opacity: var(--bar-o); }
+  .button { right: 14px; }
+  .content {
+    --content-w: calc(var(--bar) + var(--gap) + var(--size));
+    align-items: flex-end;
+    padding: 0 calc(var(--size) + 28px) 14px 18px;
+  }
+}
+
+// C · Grow: one pill; the ruby button rides inside its right end.
+:host([data-variant='grow']) {
+  .content {
+    --content-w: calc(var(--bar) + var(--gap) + var(--size));
+    padding-right: calc(var(--size) + 8px);
+  }
+  .button {
+    top: 4px;
+    right: 4px;
+    width: calc(var(--size) - 8px);
+    height: calc(var(--size) - 8px);
+    font-size: 18px;
+  }
+}

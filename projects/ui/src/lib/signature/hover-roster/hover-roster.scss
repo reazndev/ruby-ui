@@ -1,0 +1,164 @@
+@use '../shared/paint';
+
+// Avatar group. Sizes are custom properties so each variant (and an app) can tune them.
+:host {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.item {
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--face-r);
+  background: none;
+  cursor: pointer;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--face-r);
+  overflow: hidden;
+  font: 600 calc(var(--size) * 0.36) / 1 var(--font);
+  letter-spacing: -0.01em;
+  user-select: none;
+  @include paint.hue-cap(var(--face));
+  transition:
+    width var(--t-move) var(--ease-spring),
+    height var(--t-move) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.name {
+  font: 600 14px / 1.3 var(--font);
+  color: var(--fg);
+  transition: color var(--t-hover) var(--ease-out);
+
+  &.idle { color: var(--fg-3); }
+}
+
+// A · Tray: round squares in a well; the hot one grows and pushes its neighbours aside.
+:host([data-variant='tray']) {
+  --size: 32px;
+  --grow: 56px;
+  --face-r: 11px;
+
+  .row {
+    gap: 6px;
+    padding: 6px;
+    // Concentric with the faces: face radius plus the padding.
+    border-radius: calc(var(--face-r) + 6px);
+  }
+  .item[data-active] .face {
+    width: var(--grow);
+    height: var(--grow);
+  }
+}
+
+// B · Stack: overlapping circles, each cut out of its neighbour, fanning apart on hover.
+:host([data-variant='stack']) {
+  --size: 40px;
+  --cut: 3px;
+  --overlap: 14px;
+  --gap: 6px;
+  --face-r: 50%;
+  padding-top: 40px;
+
+  .item {
+    padding: var(--cut);
+    background: var(--roster-cut, var(--page));
+    transition: margin-left var(--t-move) var(--ease-spring);
+    transition-delay: calc(var(--i) * 12ms * var(--speed));
+
+    & + .item { margin-left: calc(var(--overlap) * -1); }
+    &[data-active] { z-index: 1; }
+  }
+  .row:is(:hover, :focus-within) .item + .item { margin-left: var(--gap); }
+
+  // The anchor sits at the hot avatar's centre in the fanned layout; the tooltip grows from it.
+  .tip-anchor {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    z-index: var(--z-tooltip);
+    width: 0;
+    translate: calc(var(--at) * (var(--size) + 2 * var(--cut) + var(--gap)) + var(--size) / 2 + var(--cut)) 0;
+    transition: translate var(--t-move) var(--ease-io);
+    pointer-events: none;
+
+    &[data-still] { transition: none; }
+  }
+  .tip {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--r);
+    font: 500 13px / 1 var(--font);
+    color: var(--fg);
+    white-space: nowrap;
+    transform: translateX(-50%) scale(0.85);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    transition:
+      transform var(--t-enter) var(--ease-spring),
+      opacity var(--t-hover) var(--ease-out);
+  }
+  .tip-anchor[data-on] .tip {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+}
+
+// C · Display: a hero name and a ruby dot that springs to the hot avatar.
+:host([data-variant='display']) {
+  --size: 30px;
+  --face-r: 50%;
+  gap: 22px;
+
+  .row { gap: 10px; }
+  .row:has([data-active]) .item:not([data-active]) .face { opacity: 0.45; }
+
+  .dot::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -11px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .name {
+    order: -1;
+    font-size: clamp(34px, 10vw, 60px);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+}
