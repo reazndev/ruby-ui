@@ -14,9 +14,9 @@ import {
   NgpAccordionTrigger,
   injectAccordionState,
 } from 'ng-primitives/accordion';
-import { RU_DURATION, RuMotion, springEasing } from '../foundations/motion/motion';
+import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { RuShape } from '../foundations/shape/shape';
-import { RuAnimateHeight } from '../effects/animate-height';
+import { RU_ANIMATE_HEIGHT_DEFAULT, RuAnimateHeight } from '../effects/animate-height';
 import { RuIcon } from '../icons/icon';
 import { ruChevronDown } from '../icons/icons';
 import { RU_DISCLOSURE_STYLES } from './collapsible';
@@ -28,9 +28,6 @@ import { RU_DISCLOSURE_STYLES } from './collapsible';
  * - `card`: one raised card with hairlines between rows.
  */
 export type RuAccordionVariant = 'split' | 'tray' | 'card';
-
-/** The bouncier spring the split stack needs: about 10% overshoot, so the cards squash and settle. */
-const BOUNCY = springEasing(0.42);
 
 /**
  * A stack of collapsibles where one (`type="single"`) or several (`type="multiple"`) are open.
@@ -63,7 +60,6 @@ const BOUNCY = springEasing(0.42);
     class: 'ru-accordion',
     '[attr.data-variant]': 'variant()',
     '[attr.data-layer]': 'variant() === "tray" ? -2 : variant() === "card" ? 1 : null',
-    '[style.--ease-bouncy]': 'bouncy',
   },
   styleUrl: './accordion.scss',
   encapsulation: ViewEncapsulation.None,
@@ -71,7 +67,6 @@ const BOUNCY = springEasing(0.42);
 })
 export class RuAccordion {
   readonly variant = input<RuAccordionVariant>('split');
-  protected readonly bouncy = BOUNCY;
 }
 
 /** One item: a trigger and its content. Inputs: `value`, `disabled`. */
@@ -138,12 +133,16 @@ export class RuAccordionTrigger {
   protected readonly chevron = ruChevronDown;
 }
 
-/** The body. `motion`: `ease` (default), `spring` or `fade` (see `ruAnimateHeight`). */
+/**
+ * The body. `motion`: `bounce` (default, the same spring as the split gap), `ease`, `spring` or
+ * `fade` (see `ruAnimateHeight`).
+ */
 @Component({
   selector: 'ru-accordion-content',
   template: '<div class="ru-disclosure-inner"><div class="ru-accordion-body"><ng-content /></div></div>',
   hostDirectives: [NgpAccordionContent, { directive: RuAnimateHeight, inputs: ['ruAnimateHeight: motion'] }],
   host: { class: 'ru-disclosure-content ru-accordion-content' },
+  providers: [{ provide: RU_ANIMATE_HEIGHT_DEFAULT, useValue: 'bounce' }],
   styles: RU_DISCLOSURE_STYLES,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

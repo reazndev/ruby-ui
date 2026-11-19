@@ -87,13 +87,14 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     opacity: 0;
     transform: translateY(6px) scale(0.8);
     pointer-events: none;
-    ru-icon { animation: ru-btn-spin calc(720ms * var(--speed)) linear infinite paused; }
   }
+  // The spinner's loops rest while the button is idle.
+  &:not([data-pending]) .ru-btn-spinner * { animation-play-state: paused; }
   // Swap moves upward: the label leaves up with a little vertical blur, the spinner rises in.
   &[data-pending] {
     cursor: progress;
     .ru-btn-body { opacity: 0; transform: translateY(-6px) scale(0.92); filter: blur(1.5px); }
-    .ru-btn-spinner { opacity: 1; transform: none; ru-icon { animation-play-state: running; } }
+    .ru-btn-spinner { opacity: 1; transform: none; }
   }
 }
 
@@ -110,8 +111,4 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   &[data-round] { border-radius: 50%; }
   &[data-variant='ghost'] { color: var(--fg-3); }
   &[data-variant='secondary'] { color: var(--fg-2); }
-}
-
-@keyframes ru-btn-spin {
-  to { transform: rotate(1turn); }
 }

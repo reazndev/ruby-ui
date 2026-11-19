@@ -203,7 +203,9 @@
 
 .ru-spotlight {
   --ru-spot-size: 220px;
-  --ru-spot: var(--hover-fill);
+  // Ink at a low share, not --hover-fill: on a white card the hover tint and the white highlight
+  // both vanish, while ink reads as a soft sheen in light and a glow in dark.
+  --ru-spot: color-mix(in oklab, var(--fg) 8%, transparent);
   position: relative;
   isolation: isolate;
 

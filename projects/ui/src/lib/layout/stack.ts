@@ -7,12 +7,8 @@ const toSpace = (v: unknown): RuSpace => Math.max(0, Math.min(8, Math.round(numb
 /** The density knob scales every gap along with control heights. */
 const gapOf = (step: RuSpace) => `calc(var(--space-${step}) * var(--density, 1))`;
 
-// The spacing scale lives here until the tokens partial takes it over.
+// The spacing scale (--space-0 … --space-8) comes from the tokens in projects/ui/styles.
 const STYLES = `
-  :root {
-    --space-0: 0px; --space-1: 2px; --space-2: 4px; --space-3: 8px; --space-4: 12px;
-    --space-5: 16px; --space-6: 24px; --space-7: 32px; --space-8: 48px;
-  }
   .ru-stack { display: flex; flex-direction: column; gap: var(--ru-gap); }
   .ru-cluster { display: flex; flex-wrap: wrap; gap: var(--ru-gap); }
   .ru-grid {

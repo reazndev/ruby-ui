@@ -53,6 +53,7 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
       .dock { display: flex; justify-content: flex-end; min-height: 64px; align-items: flex-start; }
       .dock.open { justify-content: flex-start; }
       .note {
+        box-sizing: border-box;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -61,7 +62,8 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
         font-size: 14px;
       }
       .dock.open .note { max-width: 100%; padding: 14px 16px; }
-      .note ru-icon { color: var(--accent); font-size: 16px; }
+      .note ru-icon { flex: none; color: var(--accent); font-size: 16px; }
+      .note span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     `,
   ],
 })

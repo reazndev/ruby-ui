@@ -18,6 +18,12 @@ interface Box {
   h: number;
 }
 
+/**
+ * Held for the whole size tween. Content laid out for the new size would otherwise wrap and spill
+ * out of the box while it is still small, so it is clipped at the box edge until the tween ends.
+ */
+const SIZE_TWEEN: Keyframe = { boxSizing: 'border-box', overflow: 'clip' };
+
 const sameBox = (a: Box, b: Box) =>
   Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1 && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
 
@@ -99,11 +105,11 @@ export class RuLayout {
     const easing = spring ? this.motion.spring : RU_EASE.io;
     const start: Keyframe =
       variant === 'size'
-        ? { transform: `translate(${dx}px, ${dy}px)`, width: `${from.w}px`, height: `${from.h}px`, boxSizing: 'border-box' }
+        ? { transform: `translate(${dx}px, ${dy}px)`, width: `${from.w}px`, height: `${from.h}px`, ...SIZE_TWEEN }
         : { transform: `translate(${dx}px, ${dy}px) scale(${from.w / to.w}, ${from.h / to.h})`, transformOrigin: '0 0' };
     const end: Keyframe =
       variant === 'size'
-        ? { transform: 'none', width: `${to.w}px`, height: `${to.h}px`, boxSizing: 'border-box' }
+        ? { transform: 'none', width: `${to.w}px`, height: `${to.h}px`, ...SIZE_TWEEN }
         : { transform: 'none', transformOrigin: '0 0' };
     this.anim?.cancel();
     this.anim = this.host.animate([start, end], { duration, easing });

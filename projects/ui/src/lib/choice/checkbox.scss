@@ -59,7 +59,7 @@
   scale: 1;
   opacity: 1;
   transition:
-    scale var(--t-enter) var(--ease-pop),
+    scale var(--t-enter) var(--ease-bounce),
     opacity var(--t-press) var(--ease-out);
 }
 #{choice.$hover} .disc {

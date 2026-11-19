@@ -54,18 +54,20 @@
 .ru-accordion[data-variant='split'] > .ru-accordion-item {
   margin-block: 0;
   transition:
-    margin var(--t-morph) var(--ease-bouncy),
-    border-radius var(--t-morph) var(--ease-bouncy);
+    margin var(--t-morph) var(--ease-bounce),
+    border-radius var(--t-morph) var(--ease-bounce);
 
-  &:first-child { border-top-left-radius: var(--acc-r); border-top-right-radius: var(--acc-r); }
-  &:last-child { border-bottom-left-radius: var(--acc-r); border-bottom-right-radius: var(--acc-r); }
+  // `of .ru-accordion-item`: the shaped host gets the engine's <svg> first, so :first-child never matches.
+  &:nth-child(1 of .ru-accordion-item) { border-top-left-radius: var(--acc-r); border-top-right-radius: var(--acc-r); }
+  &:nth-last-child(1 of .ru-accordion-item) { border-bottom-left-radius: var(--acc-r); border-bottom-right-radius: var(--acc-r); }
   &[data-open] { margin-block: var(--acc-gap); border-radius: var(--acc-r); --s-drop: var(--p1-drop-hover); }
-  &[data-open]:first-child { margin-top: 0; }
-  &[data-open]:last-child { margin-bottom: 0; }
+  &[data-open]:nth-child(1 of .ru-accordion-item) { margin-top: 0; }
+  &[data-open]:nth-last-child(1 of .ru-accordion-item) { margin-bottom: 0; }
   &:has(+ [data-open]) { border-bottom-left-radius: var(--acc-r); border-bottom-right-radius: var(--acc-r); }
-  &[data-open] + & { border-top-left-radius: var(--acc-r); border-top-right-radius: var(--acc-r); }
+  // Not `+ &`: & is the whole parent chain, so `[data-open] + &` would never match.
+  &[data-open] + .ru-accordion-item { border-top-left-radius: var(--acc-r); border-top-right-radius: var(--acc-r); }
   // Fused neighbours: a hairline instead of a second highlight at the seam.
-  &:not(:first-child):not([data-open]):not([data-open] + &) { --s-hl: transparent; }
+  &:not(:nth-child(1 of .ru-accordion-item)):not([data-open]):not([data-open] + .ru-accordion-item) { --s-hl: transparent; }
 }
 
 // B · Tray: a −2 well; the open row rises to a +1 card inside it (down-then-up).
@@ -82,8 +84,8 @@
     transition: background-color var(--t-hover) var(--ease-out);
     &:hover { background-color: var(--hover-fill); }
   }
-  > .ru-accordion-item[data-open]:not(:first-child) { margin-top: 4px; }
-  > .ru-accordion-item[data-open]:not(:last-child) { margin-bottom: 4px; }
+  > .ru-accordion-item[data-open]:not(:nth-child(1 of .ru-accordion-item)) { margin-top: 4px; }
+  > .ru-accordion-item[data-open]:not(:nth-last-child(1 of .ru-accordion-item)) { margin-bottom: 4px; }
 }
 
 // C · Card: one raised card, hairlines between rows.

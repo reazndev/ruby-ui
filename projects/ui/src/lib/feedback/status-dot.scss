@@ -83,7 +83,7 @@
   }
 }
 :host([data-variant='led'][data-pulse]) .dot {
-  animation: glow calc(1.4s * var(--speed)) ease-in-out infinite;
+  animation: glow calc(1.4s * var(--speed)) var(--ease-io) infinite;
 }
 @keyframes glow {
   50% {

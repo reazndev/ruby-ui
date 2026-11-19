@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, Directive, HOST_TAG_NAME, ViewEncapsulation, booleanAttribute, inject, input } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { RuShape } from '../foundations/shape';
-import { RuIcon, RuIconData, ruLoaderCircle } from '../icons';
+import { RuIcon, RuIconData } from '../icons';
+import { RuSpinner } from '../feedback/spinner';
 
 export type RuButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type RuButtonSize = 'sm' | 'md' | 'lg';
@@ -13,6 +14,9 @@ const PAINT: Record<RuButtonVariant, string | null> = {
   ghost: null,
   danger: 'danger',
 };
+
+/** Spinner size per button size: the icon size, so loading never changes the width. */
+const SPINNER_SIZE: Record<RuButtonSize, number> = { sm: 14, md: 16, lg: 18 };
 
 /** Host bindings shared by every button-like component in this folder. */
 export const RU_BUTTON_HOST = {
@@ -36,9 +40,11 @@ export abstract class RuButtonBase {
 
   protected readonly ngp = inject(NgpButton);
   protected readonly isButton = inject(HOST_TAG_NAME) === 'button';
-  protected readonly spinner = ruLoaderCircle;
   protected paint(): string | null {
     return PAINT[this.variant()];
+  }
+  protected spinnerSize(): number {
+    return SPINNER_SIZE[this.size()];
   }
 }
 
@@ -55,7 +61,7 @@ export abstract class RuButtonBase {
 @Component({
   selector: 'button[ruButton], a[ruButton]',
   exportAs: 'ruButton',
-  imports: [RuIcon],
+  imports: [RuIcon, RuSpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RuShape],
@@ -74,7 +80,7 @@ export abstract class RuButtonBase {
         <ru-icon [icon]="i" />
       }
     </span>
-    <span class="ru-btn-spinner"><ru-icon [icon]="spinner" /></span>
+    <span class="ru-btn-spinner" aria-hidden="true"><ru-spinner [size]="spinnerSize()" /></span>
   `,
   styleUrl: './button.scss',
 })
@@ -96,7 +102,7 @@ export class RuButton extends RuButtonBase {
 @Component({
   selector: 'button[ruIconButton], a[ruIconButton]',
   exportAs: 'ruIconButton',
-  imports: [RuIcon],
+  imports: [RuIcon, RuSpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RuShape],
@@ -108,7 +114,7 @@ export class RuButton extends RuButtonBase {
   },
   template: `
     <span class="ru-btn-body"><ru-icon [icon]="icon()" /></span>
-    <span class="ru-btn-spinner"><ru-icon [icon]="spinner" /></span>
+    <span class="ru-btn-spinner" aria-hidden="true"><ru-spinner [size]="spinnerSize()" /></span>
   `,
   styleUrl: './button.scss',
 })

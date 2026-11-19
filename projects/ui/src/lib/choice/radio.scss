@@ -52,7 +52,7 @@
 }
 :host([data-checked]) .dot {
   scale: 1;
-  transition: scale var(--t-enter) var(--ease-pop) calc(var(--t-press) * 0.5);
+  transition: scale var(--t-enter) var(--ease-bounce) calc(var(--t-press) * 0.5);
 }
 
 // B · pearl: the well stays neutral; a raised ruby pearl springs into it.
@@ -73,7 +73,7 @@
   scale: 1;
   opacity: 1;
   transition:
-    scale var(--t-enter) var(--ease-pop),
+    scale var(--t-enter) var(--ease-bounce),
     opacity var(--t-press) var(--ease-out);
 }
 #{choice.$hover} .pearl {

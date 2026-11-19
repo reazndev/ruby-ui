@@ -25,10 +25,10 @@
 
 // Pop on pick: the filled items spring up one after another. Two names, so each pick restarts it.
 :host([data-pop='a']) .item[data-checked] {
-  animation: ru-rating-pop-a var(--t-enter) var(--ease-pop) calc(var(--i) * var(--t-press) * 0.35) backwards;
+  animation: ru-rating-pop-a var(--t-enter) var(--ease-bounce) calc(var(--i) * var(--t-press) * 0.35) backwards;
 }
 :host([data-pop='b']) .item[data-checked] {
-  animation: ru-rating-pop-b var(--t-enter) var(--ease-pop) calc(var(--i) * var(--t-press) * 0.35) backwards;
+  animation: ru-rating-pop-b var(--t-enter) var(--ease-bounce) calc(var(--i) * var(--t-press) * 0.35) backwards;
 }
 @keyframes ru-rating-pop-a {
   from {
@@ -85,7 +85,7 @@ svg {
   transition:
     background-color var(--t-hover) var(--ease-out),
     opacity var(--t-hover) var(--ease-out),
-    scale var(--t-move) var(--ease-pop);
+    scale var(--t-move) var(--ease-bounce);
 }
 .item[data-checked] .pill {
   background: linear-gradient(var(--pri-top), var(--pri-bot));

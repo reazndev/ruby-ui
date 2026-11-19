@@ -101,6 +101,7 @@ export type RuChipVariant = 'raised' | 'sunken' | 'tint';
           background-color var(--t-hover) var(--ease-out);
       }
       .ru-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
+      .ru-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: 0; }
     `,
   ],
   encapsulation: ViewEncapsulation.None,

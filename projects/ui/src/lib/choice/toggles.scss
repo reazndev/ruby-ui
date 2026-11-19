@@ -3,7 +3,6 @@
 @use 'choice';
 
 .ru-toggles {
-  --ease-pop: #{choice.$pop};
   --item-h: calc(28px * var(--density));
   position: relative;
   display: inline-flex;
@@ -93,7 +92,7 @@
 
 // Toggle group A · caps: a picked option rises into a raised cap of its own.
 .ru-toggle-group[data-look='caps'] .ru-toggle[data-selected] {
-  animation: ru-toggle-pop var(--t-enter) var(--ease-pop);
+  animation: ru-toggle-pop var(--t-enter) var(--ease-bounce);
 }
 @keyframes ru-toggle-pop {
   from {

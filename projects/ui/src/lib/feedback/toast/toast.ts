@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
 import { NgpToast, NgpToastManager, injectToastContextSignal } from 'ng-primitives/toast';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
@@ -33,7 +33,7 @@ export interface RuToastContext {
       [icon]="c.data.icon"
       [actionLabel]="c.data.action?.label"
       [closable]="true"
-      [open]="toast.options.expanded()"
+      [open]="expanded()"
       [timer]="c.persistent ? null : c.duration"
       [timerKey]="toast.restarts()"
       (action)="runAction()"
@@ -49,9 +49,13 @@ export class RuToast {
   private readonly manager = inject(NgpToastManager);
   private readonly motion = inject(RuMotion);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  /** Whether the stack is spread out, read from NgpToast's public `data-expanded` attribute. */
+  protected readonly expanded = signal(false);
 
   constructor() {
     afterNextRender(() => motionBlur(this.host, this.motion.ms(RU_DURATION.enter), 1.6, 'y'));
+    const spread = new MutationObserver(() => this.expanded.set(this.host.getAttribute('data-expanded') === 'true'));
+    spread.observe(this.host, { attributes: true, attributeFilter: ['data-expanded'] });
     // Blur along the way out: sideways after a sideways swipe, otherwise toward the edge.
     const exits = new MutationObserver(() => {
       if (!this.host.hasAttribute('data-exit')) return;
@@ -60,7 +64,10 @@ export class RuToast {
       motionBlur(this.host, this.motion.ms(RU_DURATION.move), 1.6, dir === 'left' || dir === 'right' ? 'x' : 'y');
     });
     exits.observe(this.host, { attributes: true, attributeFilter: ['data-exit'] });
-    inject(DestroyRef).onDestroy(() => exits.disconnect());
+    inject(DestroyRef).onDestroy(() => {
+      spread.disconnect();
+      exits.disconnect();
+    });
   }
 
   protected runAction(): void {

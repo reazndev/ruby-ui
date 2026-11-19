@@ -1,4 +1,5 @@
 import { motionBlur } from '../foundations/motion/effects';
+import { RU_EASE } from '../foundations/motion/motion';
 
 /**
  * A liquid stretch on something travelling sideways: it stretches toward where it is going,
@@ -15,7 +16,7 @@ export function liquidStretch(el: HTMLElement, direction: 1 | -1, ms: number, am
       { scale: `${1 + amount} ${1 - amount * 0.3}`, transformOrigin: from, offset: 0.35 },
       { scale: '1 1', transformOrigin: to },
     ],
-    { duration: ms * 1.4, easing: 'ease-out' },
+    { duration: ms * 1.4, easing: RU_EASE.out },
   );
   motionBlur(el, ms, 1.4, 'x');
 }

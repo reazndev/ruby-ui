@@ -68,7 +68,7 @@
 }
 
 .ru-skeleton[data-variant='pulse'] {
-  animation: ru-skeleton-pulse calc(1.8s * var(--speed)) ease-in-out infinite;
+  animation: ru-skeleton-pulse calc(1.8s * var(--speed)) var(--ease-io) infinite;
 }
 @keyframes ru-skeleton-pulse {
   50% { opacity: 0.45; }

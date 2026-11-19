@@ -96,8 +96,8 @@ export class RuMagnetic {
 export type RuSpotlightVariant = 'glow' | 'tint';
 
 /**
- * A soft light that follows the pointer over a surface. Built from `--hover-fill` and the
- * surface's `--s-hl`, so it works on any layer in both themes.
+ * A soft light that follows the pointer over a surface. Built from a low share of `--fg` and
+ * the surface's `--s-hl`, so it works on any layer in both themes.
  *
  *   <div ruShape ruLayer="1" ruSpotlight>…</div>
  */

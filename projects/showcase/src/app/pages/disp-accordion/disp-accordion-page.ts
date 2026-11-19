@@ -15,7 +15,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
               @for (item of items; track item.id) {
                 <ru-accordion-item [value]="item.id">
                   <button ruAccordionTrigger><ru-icon ruLead [icon]="item.icon" />{{ item.title }}</button>
-                  <ru-accordion-content motion="spring">{{ item.body }}</ru-accordion-content>
+                  <ru-accordion-content>{{ item.body }}</ru-accordion-content>
                 </ru-accordion-item>
               }
             </ru-accordion>

@@ -36,7 +36,7 @@
   &:is(a, button) { cursor: pointer; }
   &[data-hot]:not([data-selected]) { background-color: var(--hover-fill); }
   &:is([data-hot], [data-selected]) { color: var(--fg); }
-  &:focus-visible { outline-offset: -2px; }
+  &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
 }
 
 .ru-list-title {

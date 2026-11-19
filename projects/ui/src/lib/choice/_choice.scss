@@ -1,11 +1,8 @@
 // Shared styles of the choice controls. The host element carries the interaction state
 // (data-hover, data-press, data-focus-visible from ng-primitives); the shaped parts inside it
 // read that state through these mixins.
-@use '../../../styles/tokens';
-
-// The pop spring: more overshoot than --ease-spring, for things that spring into place
-// (radio dot, check disc, rating star). Its duration still scales with --speed.
-$pop: tokens.spring(0.4);
+// Things that spring into place (radio dot, check disc, rating star) use the global bouncy spring,
+// --ease-bounce; its duration still scales with --speed.
 
 $hover: ':host([data-hover]:not([data-disabled]))';
 $press: ':host([data-press]:not([data-disabled]))';
@@ -40,7 +37,7 @@ $press: ':host([data-press]:not([data-disabled]))';
 @mixin sink {
   transition:
     translate var(--t-move) var(--ease-spring),
-    scale var(--t-move) var(--ease-pop);
+    scale var(--t-move) var(--ease-bounce);
   #{$hover} & {
     translate: 0 0.5px;
   }
@@ -53,7 +50,6 @@ $press: ':host([data-press]:not([data-disabled]))';
 // Host rules shared by every choice control. Emit at the top level of a component stylesheet.
 @mixin host {
   :host {
-    --ease-pop: #{$pop};
     -webkit-tap-highlight-color: transparent;
     outline: none;
     color: var(--fg);

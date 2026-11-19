@@ -53,7 +53,7 @@
   transition:
     inset-inline-start var(--t-move) var(--ease-spring),
     translate var(--t-move) var(--ease-spring),
-    scale var(--t-move) var(--ease-pop);
+    scale var(--t-move) var(--ease-bounce);
 
   &[data-hover]:not([data-disabled]) {
     @include choice.hover-paint('p1');
@@ -136,7 +136,7 @@
       border-radius: var(--r);
       background: var(--pri-fg);
       translate: 0 -50%;
-      transition: scale var(--t-move) var(--ease-pop);
+      transition: scale var(--t-move) var(--ease-bounce);
     }
   }
   .track:has(.thumb[data-press]) .fill::after {

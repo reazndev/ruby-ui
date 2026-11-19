@@ -9,12 +9,11 @@ import {
   numberAttribute,
   viewChild,
 } from '@angular/core';
-import { springEasing } from '../foundations/motion/motion';
 import { RuAvatar } from './avatar';
 
 /**
  * - `ring`: overlapping circles, each cut around the one before it with an even ring.
- * - `fan`: a stack of raised avatars that fans apart on the spring when hovered.
+ * - `fan`: a stack of raised avatars that fans apart on the bouncy spring when hovered.
  */
 export type RuAvatarGroupVariant = 'ring' | 'fan';
 
@@ -39,7 +38,6 @@ export type RuAvatarGroupVariant = 'ring' | 'fan';
     role: 'group',
     '[attr.data-variant]': 'variant()',
     '[style.--group-size.px]': 'size()',
-    '[style.--ease-fan]': 'fanEase',
   },
   styles: `
     .ru-avatar-group {
@@ -51,7 +49,7 @@ export type RuAvatarGroupVariant = 'ring' | 'fan';
     .ru-avatar-group > .ru-avatar + .ru-avatar { margin-left: var(--overlap); }
 
     .ru-avatar-group[data-variant='fan'] > .ru-avatar {
-      transition: margin var(--t-morph) var(--ease-fan), translate var(--t-hover) var(--ease-out);
+      transition: margin var(--t-morph) var(--ease-bounce), translate var(--t-hover) var(--ease-out);
     }
     .ru-avatar-group[data-variant='fan'] > .ru-avatar > .ru-avatar-body { --s-drop: var(--s1-drop); }
     .ru-avatar-group[data-variant='fan']:hover { --overlap: calc(var(--group-size) * 0.12); }
@@ -69,7 +67,6 @@ export class RuAvatarGroup {
   private readonly avatars = contentChildren(RuAvatar);
   private readonly more = viewChild(RuAvatar);
   protected readonly rest = computed(() => this.total() - this.avatars().length);
-  protected readonly fanEase = springEasing(0.3);
 
   constructor() {
     afterRenderEffect(() => {
