@@ -1,3 +1,17 @@
-// Global entry of @ruby/ui: tokens, theme, layer paint and base element styles.
+// Global entry of @ruby/ui: tokens, theme, layer paint, shape engine and interaction states.
 // Apps include it once: `@use '@ruby/ui/styles/ruby';` (the showcase uses a relative path).
-// Filled by the foundations work: tokens (palette, layers, knobs, motion), theme, shape paint.
+// The partials expose mixins (tokens.spring(), shape.paint()) for component styles to reuse.
+@use 'tokens';
+@use 'theme';
+@use 'shape';
+@use 'interactions';
+
+:root {
+  @include tokens.root;
+}
+@include tokens.speed;
+@include theme.themes;
+@include shape.layers;
+@include shape.engine;
+@include interactions.interactions;
+@include interactions.indicator;

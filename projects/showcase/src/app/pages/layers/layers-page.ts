@@ -1,0 +1,107 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RuLayer, RuLayerLevel, RuPaint, RuShape } from '@ruby/ui';
+import { SC_KIT } from '../../kit/kit';
+
+interface Tile {
+  layer: RuLayerLevel;
+  paint?: RuPaint;
+  name: string;
+  label: string;
+}
+
+const TILES: Tile[] = [
+  { layer: -2, name: '−2', label: 'Well' },
+  { layer: -1, name: '−1', label: 'Field' },
+  { layer: 0, name: '0', label: 'Ground' },
+  { layer: 1, name: '+1', label: 'Surface' },
+  { layer: 1, paint: 'control', name: '+1', label: 'Control' },
+  { layer: 2, name: '+2', label: 'Float' },
+];
+
+@Component({
+  selector: 'sc-layers-page',
+  imports: [SC_KIT, RuShape, RuLayer],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <sc-page title="Layers" lede="Five layers, from a recessed well to a floating popup.">
+      @for (theme of themes; track theme) {
+        <sc-section [title]="theme === 'light' ? 'Light' : 'Dark'">
+          <div class="board" [attr.data-theme]="theme">
+            <div class="tiles">
+              @for (t of tiles; track $index) {
+                <div class="tile" ruShape [ruLayer]="t.layer" [ruPaint]="t.paint ?? 'surface'">
+                  <b>{{ t.name }}</b><span>{{ t.label }}</span>
+                </div>
+              }
+            </div>
+            <div class="nest">
+              <div class="tray" ruShape ruLayer="-2">
+                @for (b of ['Cut', 'Copy', 'Paste']; track b) {
+                  <span class="chip" ruShape ruLayer="1" ruPaint="control">{{ b }}</span>
+                }
+              </div>
+              <div class="card" ruShape ruLayer="1">
+                <div class="field" ruShape ruLayer="-1">Search</div>
+                <span class="chip primary" ruShape ruLayer="1" ruPaint="primary">Go</span>
+              </div>
+            </div>
+          </div>
+        </sc-section>
+      }
+    </sc-page>
+  `,
+  styles: `
+    :host { display: block; }
+    .board {
+      width: 100%;
+      display: grid;
+      gap: 24px;
+      padding: 24px;
+      border-radius: var(--r-card);
+      background: var(--page);
+      color: var(--fg);
+      box-shadow: inset 0 0 0 1px var(--row-line);
+    }
+    .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .tile {
+      display: grid;
+      align-content: space-between;
+      min-height: 112px;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    .tile b { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .tile span { font-size: 12px; color: var(--fg-2); }
+    .nest { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .tray { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: var(--r);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .card { display: flex; gap: 8px; align-items: center; padding: 12px; border-radius: var(--r-card); }
+    .field {
+      display: flex;
+      align-items: center;
+      width: 160px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--r);
+      font-size: 13px;
+      color: var(--fg-3);
+    }
+    @media (max-width: 760px) {
+      .board { padding: 14px; }
+      .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .field { width: 120px; }
+    }
+  `,
+})
+export class LayersPage {
+  protected readonly themes = ['light', 'dark'] as const;
+  protected readonly tiles = TILES;
+}

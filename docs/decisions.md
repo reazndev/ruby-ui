@@ -27,7 +27,8 @@ An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/
 ## Open questions
 
 1. **v1 scope:** keep all 157 rows in `components-v1.md` or drop the 38 P2 rows (→ 119)?
-4. **Status colors:** success, warning and info that don't clash with ruby.
+4. **Status colors:** set A (green, amber, blue, red-orange danger) ships as the default; sets B and C
+   are on the Colors page. Pick one.
 5. **Shape engine cost:** plain CSS corners for very small or very numerous elements (table cells,
    virtual list rows), the engine for surfaces?
 6. **SSR:** how shaped elements look before hydration (CSS fallback paint).

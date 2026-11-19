@@ -1,0 +1,95 @@
+import { DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, inject, input } from '@angular/core';
+import { RU_DURATION, RuMotion } from '../motion/motion';
+import { motionBlur } from '../motion/effects';
+
+/**
+ * A thumb that springs to the active item's box: the shared indicator of segmented controls, tabs,
+ * nav, toggle groups and the action bar tooltip.
+ *
+ *   <div class="track">                       position: relative
+ *     <span [ruIndicator]="activeButton"></span>
+ *     <button #a …>…</button>
+ *   </div>
+ *
+ * The thumb is absolutely positioned in its offset parent and takes the item's position and size.
+ * It snaps without animation on first layout and on resize, springs when the item changes, and
+ * blurs along its path while travelling. Style it like any surface (`ruShape`, `ruLayer`).
+ */
+@Directive({
+  selector: '[ruIndicator]',
+  exportAs: 'ruIndicator',
+  host: { class: 'ru-indicator', 'aria-hidden': 'true' },
+})
+export class RuIndicator {
+  /** The active item, or null to hide the thumb. */
+  readonly item = input<HTMLElement | ElementRef<HTMLElement> | null | undefined>(null, { alias: 'ruIndicator' });
+
+  private readonly thumb: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly motion = inject(RuMotion);
+  private observer: ResizeObserver | null = null;
+  private observed: HTMLElement | null = null;
+  private at: { x: number; y: number; w: number; h: number } | null = null;
+
+  constructor() {
+    afterNextRender(() => {
+      this.observer = new ResizeObserver(() => this.place(false));
+      const track = this.thumb.offsetParent;
+      if (track) this.observer.observe(track);
+      this.place(false);
+    });
+    afterRenderEffect(() => {
+      this.item();
+      this.place(this.at !== null);
+    });
+    inject(DestroyRef).onDestroy(() => this.observer?.disconnect());
+  }
+
+  /** Moves the thumb to the item; `animate` false snaps it there. */
+  place(animate: boolean): void {
+    const raw = this.item();
+    const item = raw instanceof ElementRef ? raw.nativeElement : (raw ?? null);
+    this.observeItem(item);
+    const track = this.thumb.offsetParent as HTMLElement | null;
+    if (!item || !track || !item.isConnected) {
+      this.thumb.toggleAttribute('data-empty', true);
+      return;
+    }
+    const t = track.getBoundingClientRect();
+    const r = item.getBoundingClientRect();
+    const k = t.width / track.offsetWidth || 1;
+    const x = (r.left - t.left) / k - track.clientLeft;
+    const y = (r.top - t.top) / k - track.clientTop;
+    const w = r.width / k;
+    const h = r.height / k;
+    this.thumb.toggleAttribute('data-empty', false);
+    // Resize callbacks also fire when nothing moved (e.g. on observe); don't cut a running spring.
+    const at = this.at;
+    if (at && [x - at.x, y - at.y, w - at.w, h - at.h].every((d) => Math.abs(d) < 0.5)) return;
+    const moving = animate && !!this.at && this.motion.factor() > 0;
+    if (moving && this.at) {
+      const dx = x - this.at.x;
+      const dy = y - this.at.y;
+      const axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      const distance = Math.abs(axis === 'x' ? dx : dy);
+      motionBlur(this.thumb, this.motion.ms(RU_DURATION.move), Math.min(1.6, distance / 25), axis);
+    }
+    this.thumb.toggleAttribute('data-still', !moving);
+    Object.assign(this.thumb.style, {
+      width: `${w}px`,
+      height: `${h}px`,
+      transform: `translate(${x}px, ${y}px)`,
+    });
+    if (!moving) {
+      void this.thumb.offsetWidth;
+      this.thumb.removeAttribute('data-still');
+    }
+    this.at = { x, y, w, h };
+  }
+
+  private observeItem(item: HTMLElement | null): void {
+    if (!this.observer || item === this.observed) return;
+    if (this.observed) this.observer.unobserve(this.observed);
+    if (item) this.observer.observe(item);
+    this.observed = item;
+  }
+}

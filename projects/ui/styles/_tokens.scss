@@ -1,0 +1,106 @@
+// Theme-independent tokens: knobs, type, motion, focus and the z-index scale.
+// Values are the Linear preset (docs/design.md). Colors and paint live in _theme.scss.
+@use 'sass:math';
+@use 'sass:list';
+
+// Knobs. Radius, smoothing and depth stay tokens so the look can change later.
+$knobs: (
+  'depth': 0.6,
+  'hl': 0.7,
+  'grad': 0.35,
+  'ring': 1.15,
+  'r': 999px,
+  'r-card': 20px,
+  'smooth': 0.6,
+  'density': 0.95,
+  'weight': 500,
+  'glass': 0,
+);
+
+// Motion. Every duration is a base value times --speed (see docs/motion.md and RU_DURATION).
+$durations: (
+  'press': 90ms,
+  'hover': 150ms,
+  'move': 260ms,
+  'enter': 320ms,
+  'morph': 480ms,
+);
+// Index = the value of data-speed on <html>, as in RU_SPEEDS.
+$speeds: (0, 0.55, 0.75, 1, 1.35, 1.8);
+
+// Stacking order of everything that floats. Equal values resolve by DOM order (portals append last).
+$z: (
+  'raised': 1,
+  'sticky': 10,
+  'lift': 20,
+  'modal': 30,
+  'popover': 40,
+  'tooltip': 50,
+  'toast': 60,
+);
+
+// A damped spring sampled into CSS linear(): the same curve as springEasing() in motion.ts,
+// so CSS transitions and the Web Animations API share one spring.
+@function spring($bounce: 0.12) {
+  $z: math.max(0.08, 1 - $bounce);
+  $w: 9;
+  @if $z < 1 {
+    $w: math.div(6.6, $z);
+  }
+  $wd: $w * math.sqrt(math.max(0, 1 - $z * $z));
+  $points: ();
+  @for $i from 0 through 48 {
+    $t: math.div($i, 48);
+    $p: 1;
+    @if $i < 48 {
+      @if $z >= 1 {
+        $p: 1 - (1 + $w * $t) * math.pow(math.$e, -$w * $t);
+      } @else {
+        $p: 1 - math.pow(math.$e, -$z * $w * $t) * (math.cos($wd * $t) + math.div($z * $w, $wd) * math.sin($wd * $t));
+      }
+    }
+    $points: list.append($points, math.div(math.round($p * 10000), 10000), $separator: comma);
+  }
+  @return linear(#{$points});
+}
+
+@mixin emit($map, $prefix: '') {
+  @each $name, $value in $map {
+    --#{$prefix}#{$name}: #{$value};
+  }
+}
+
+@mixin root {
+  --off: 0 0 #0000;
+  --font: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  @include emit($knobs);
+
+  --speed: 1;
+  @each $name, $base in $durations {
+    --t-#{$name}: calc(#{$base} * var(--speed));
+  }
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: var(--ease-out);
+  @supports (transition-timing-function: linear(0, 1)) {
+    --ease-spring: #{spring(0.12)};
+  }
+
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  @include emit($z, 'z-');
+}
+
+@mixin speed {
+  @each $factor in $speeds {
+    :root[data-speed='#{list.index($speeds, $factor) - 1}'] {
+      --speed: #{$factor};
+    }
+  }
+  // Before the motion service runs, reduced motion starts at Instant.
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-speed]) {
+      --speed: 0;
+    }
+  }
+}

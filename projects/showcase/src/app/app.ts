@@ -1,9 +1,7 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { RU_SPEEDS, RuMotion } from '@ruby/ui';
+import { RU_SPEEDS, RuMotion, RuTheme } from '@ruby/ui';
 import { PAGES, PAGE_GROUPS } from './pages/registry';
-
-type Theme = 'system' | 'light' | 'dark';
 
 /** Showcase shell: sidebar of pages, and theme and motion speed controls. */
 @Component({
@@ -28,7 +26,7 @@ type Theme = 'system' | 'light' | 'dark';
       <header class="bar">
         <label>
           Theme
-          <select [value]="theme()" (change)="theme.set($any($event.target).value)">
+          <select [value]="theme.mode()" (change)="theme.mode.set($any($event.target).value)">
             <option value="system">System</option>
             <option value="light">Light</option>
             <option value="dark">Dark</option>
@@ -53,27 +51,5 @@ export class App {
   protected readonly groups = PAGE_GROUPS.map((name) => ({ name, pages: PAGES.filter((p) => p.group === name) })).filter(
     (g) => g.pages.length,
   );
-  protected readonly theme = signal<Theme>(this.storedTheme());
-
-  private readonly doc = inject(DOCUMENT);
-
-  constructor() {
-    effect(() => {
-      const theme = this.theme();
-      const root = this.doc.documentElement;
-      if (theme === 'system') delete root.dataset['theme'];
-      else root.dataset['theme'] = theme;
-      try {
-        localStorage.setItem('ru-theme', theme);
-      } catch {}
-    });
-  }
-
-  private storedTheme(): Theme {
-    try {
-      const v = localStorage.getItem('ru-theme');
-      if (v === 'light' || v === 'dark') return v;
-    } catch {}
-    return 'system';
-  }
+  protected readonly theme = inject(RuTheme);
 }

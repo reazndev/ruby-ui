@@ -1,0 +1,102 @@
+// Light and dark: palette scales, layer paint bundles and color roles.
+// Light is the default on :root. `data-theme="light|dark"` on <html> (or any element, to theme a
+// subtree) picks one; without it the system setting decides.
+@use 'palette';
+@use 'layers';
+@use 'tokens';
+
+// Roles read the palette, so they are emitted with each theme and resolve inside themed subtrees.
+$roles: (
+  'fg': 'var(--gray-1000)',
+  'fg-2': 'var(--gray-900)',
+  'fg-3': 'var(--gray-700)',
+  'accent': 'var(--ruby-700)',
+  'focus': 'color-mix(in oklab, var(--ruby-700), var(--ruby-900) 40%)',
+  'page': 'var(--l-0-bg)',
+);
+
+// Status roles. Danger uses the red-orange `red` scale so it never reads as the ruby brand.
+// Each status has: solid fill, text on the page, tint fill, line and text on the solid.
+$status: (
+  'success': 'green',
+  'warning': 'amber',
+  'info': 'blue',
+  'danger': 'red',
+);
+
+@mixin status-roles($map: $status) {
+  @each $role, $hue in $map {
+    --#{$role}: var(--#{$hue}-700);
+    --#{$role}-fg: var(--#{$hue}-900);
+    --#{$role}-bg: var(--#{$hue}-200);
+    --#{$role}-line: var(--#{$hue}-500);
+    --#{$role}-on: var(--#{$hue}-on);
+  }
+}
+
+// Primary action paint: the ruby fill used by primary buttons, checked switches and the like.
+@mixin primary {
+  --pri-ink: 118 8 16;
+  --pri-fg: #ffffff;
+  --pri-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 18%));
+  --pri-bot: var(--ruby-700);
+  --pri-ring: color-mix(in oklab, var(--ruby-800), #000 20%);
+  --pri-hl: rgb(255 255 255 / calc(0.28 * var(--hl)));
+  --pri-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
+  --pri-inset: transparent;
+  --pri-drop: drop-shadow(0 1px 1px rgb(var(--pri-ink) / calc(0.3 * var(--depth))))
+    drop-shadow(0 3px 6px rgb(var(--pri-ink) / calc(0.28 * var(--depth))));
+  --pri-hover-top: color-mix(in oklab, var(--pri-top), #fff 16%);
+  --pri-hover-bot: color-mix(in oklab, var(--pri-bot), #fff 4%);
+  --pri-hover-ring: var(--pri-ring);
+  --pri-hover-hl: rgb(255 255 255 / calc(0.5 * var(--hl)));
+  --pri-hover-shade: rgb(0 0 0 / calc(0.26 * var(--depth)));
+  --pri-drop-hover: drop-shadow(0 1px 1px rgb(var(--pri-ink) / calc(0.34 * var(--depth))))
+    drop-shadow(0 2px 5px rgb(var(--pri-ink) / calc(0.3 * var(--depth))));
+  --pri-press-inset: rgb(0 0 0 / calc(0.35 * var(--depth)));
+}
+
+// Hover paint for the recessed layers: a slightly stronger ring, so fields and wells answer hover.
+$hover-light: (
+  'n2-hover-ring': 'rgb(var(--ink) / calc(0.13 * var(--ring)))',
+  'n1-hover-ring': 'rgb(var(--ink) / calc(0.12 * var(--ring)))',
+);
+$hover-dark: (
+  'n2-hover-ring': 'rgb(255 255 255 / calc(0.05 * var(--ring)))',
+  'n1-hover-ring': 'rgb(255 255 255 / calc(0.06 * var(--ring)))',
+);
+
+@mixin light {
+  color-scheme: light;
+  @include tokens.emit(palette.$palette-light);
+  @include tokens.emit(layers.$layers-light);
+  @include tokens.emit($hover-light);
+  @include tokens.emit($roles);
+  @include status-roles;
+  @include primary;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  @include tokens.emit(palette.$palette-dark);
+  @include tokens.emit(layers.$layers-dark);
+  @include tokens.emit($hover-dark);
+  @include tokens.emit($roles);
+  @include status-roles;
+  @include primary;
+}
+
+@mixin themes {
+  :root,
+  [data-theme='light'] {
+    @include light;
+  }
+  [data-theme='dark'] {
+    @include dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      @include dark;
+    }
+  }
+}

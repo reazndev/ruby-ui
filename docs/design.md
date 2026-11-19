@@ -25,7 +25,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 
 ## Colors
 
-14 scales of 10 steps, generated in OKLCH (`sketch/palette.js`) and stored as hex. Geist's roles:
+15 scales of 10 steps, generated in OKLCH (`sketch/palette.js`) and stored as hex. Geist's roles:
 
 | Steps | Role |
 | --- | --- |
@@ -34,11 +34,36 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 | 700–800 | Solid fills, the same in both themes |
 | 900–1000 | Text and icons: secondary and primary |
 
-- Hues: gray, ruby, pink, orange, amber, yellow, lime, green, teal, cyan, blue, indigo, violet, purple.
+- Hues: gray, ruby, pink, orange, amber, yellow, red, lime, green, teal, cyan, blue, indigo, violet,
+  purple. `red` (red-orange, hue 33°, 700 = `#e03c1b`) exists for danger, so danger never reads as
+  the ruby brand.
 - Ruby 700 = `#a50f18` and 800 = `#8a0c14` (pinned). Extras: ruby bright `#dc1826`, ruby deep
   `#760810`, used in the 108° ruby gradient from rubylabs.design.
 - Neutrals follow Linear: page `#fafafb` / `#0f1011`, gray 1000 `#111827` in light mode.
 - Every 900 text step passes 4.5:1 on the page in both themes.
+- In the library the scales are SCSS maps (`projects/ui/styles/_palette.scss`, `_layers.scss`),
+  generated from the sketch with `node sketch/tools/export-scss.js`. Edit the sketch, then export.
+
+### Roles
+
+`--fg --fg-2 --fg-3` (gray 1000/900/700), `--accent` (ruby 700), `--focus`, `--page`,
+`--hover-fill`, `--row-line`. Roles are emitted with each theme, so `data-theme` on any element
+themes that subtree.
+
+### Status colors
+
+| Role | Default hue | Tokens |
+| --- | --- | --- |
+| Success | green | `--success` (solid 700), `--success-fg` (text 900), `--success-bg` (tint 200), `--success-line` (500), `--success-on` (text on solid) |
+| Warning | amber | `--warning-*`, same parts |
+| Info | blue | `--info-*`, same parts |
+| Danger | red | `--danger-*`, same parts |
+
+Danger is brighter and more orange than ruby (`#e03c1b` against `#a50f18`), so a destructive button
+and a primary button never look alike. The Colors page shows this set (A) next to two candidates:
+B "cool shift" (teal, amber, indigo, pink) and C "bright signal" (lime, yellow, cyan, orange). A is
+the default until the user picks; switching is one call to the `status-roles` mixin in
+`_theme.scss`.
 
 ## Type
 
@@ -81,10 +106,16 @@ corners match everywhere and work in every browser.
   only. Paint does not inherit: every shaped element starts blank.
 - **Redraw:** on resize (ResizeObserver), when a tab is selected, and when a notch's button
   resizes. Never on hover.
-- **In Angular:** becomes a `ruShape` directive with a kind registry, plus `ruLayer` for paint
-  bundles. Components should pass the element to measure (corner button, active tab) instead of
-  the directive searching with `closest()`.
-- **Fallback:** if JS fails, elements keep plain CSS backgrounds with G1 corners.
+- **In Angular:** `[ruShape]` takes a kind function (`rectShape`, `notchShape`, `tabsShape`,
+  `badgeNotchShape`, tree-shakable) or a name registered with `provideShapeKinds()`, and
+  `[ruShapeTarget]` for the element the kind measures (corner button, active tab, badge). One
+  ResizeObserver per shaped element watches it and its target. Kind settings are CSS lengths:
+  `--notch-gap`, `--notch-shoulder`, `--tab-join`.
+- **Layers:** `ruLayer="-2|-1|0|1|2"` sets the `--s-*` paint from the bundle, with hover and pressed
+  paint when the element also has `ruInteractive`. On +1, `ruPaint` picks `surface` (cards, `--s1-*`,
+  the default), `control` (raised controls, `--p1-*`) or `primary` (ruby fill, `--pri-*`).
+- **Fallback:** until the engine draws (SSR, no JS), a `[data-layer]` element paints a plain CSS
+  gradient and 1px ring with its own G1 corners. The engine sets `data-shaped` once drawn.
 
 ## Inverted corners in use
 
@@ -100,4 +131,15 @@ corners match everywhere and work in every browser.
   shadow; press moves 1px down and drops the shadow.
 - **Toolbars, menus, tab bars:** nearest-item hover, so gaps never leave nothing hovered
   (`hoverZone` in `sketch/src/shared.js`).
-- **Focus:** 2px outline in `--focus` (ruby), offset 2px.
+- **States:** `ruInteractive` uses ng-primitives interactions, which set `data-hover`, `data-press`
+  and `data-focus-visible` (touch-safe). Hover zones set `data-hot`; styles treat it like hover.
+- **Focus:** 2px `--focus` (ruby), offset 2px (`--focus-width`, `--focus-offset`). Shaped elements
+  draw the ring as a second SVG path that follows the outline, notches included, instead of
+  `outline`. Components can show it with `--s-focus: 1` (fields on `:focus-within`).
+
+## Stacking
+
+`--z-raised` 1, `--z-sticky` 10, `--z-lift` 20, `--z-modal` 30, `--z-popover` 40, `--z-tooltip` 50,
+`--z-toast` 60. Floating elements are positioned by ng-primitives (floating-ui) and portaled, so equal
+values resolve by DOM order. Popups stay on top: a shaped surface that contains an open trigger
+(`data-open` from ng-primitives, or `data-ru-open`) rises to `--z-lift`.
