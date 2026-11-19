@@ -1,0 +1,222 @@
+@use '../../../../styles/shape';
+
+.ru-sidebar {
+  --side-w: 224px;
+  --side-rail: 58px;
+  --tab-join: 12px;
+  --item-h: calc(34px * var(--density));
+  --item-r: 11px;
+  display: block;
+  min-width: 0;
+
+  &[data-collapsed] { --side-w: var(--side-rail); }
+}
+
+.ru-side-frame {
+  display: flex;
+  height: 100%;
+  border-radius: var(--r-card);
+}
+
+.ru-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: var(--side-w);
+  padding: 10px 8px 10px 8px;
+  transition: width var(--t-morph) var(--ease-io);
+}
+
+.ru-side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  height: var(--item-h);
+  padding-left: 10px;
+
+  > [ruSidebarHeader] {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
+}
+
+.ru-side-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--fg-3);
+  font-size: 16px;
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
+  &:hover { color: var(--fg); background: var(--hover-fill); }
+}
+
+.ru-side-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ru-side-section {
+  display: flex;
+  flex-direction: column;
+  & + & { margin-top: 8px; }
+}
+
+.ru-side-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--item-r);
+  background: none;
+  color: var(--fg-3);
+  font: 600 11.5px var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color var(--t-hover) var(--ease-out);
+
+  &:hover { color: var(--fg-2); }
+  ru-icon { font-size: 12px; transition: transform var(--t-move) var(--ease-spring); }
+  &[data-closed] ru-icon { transform: rotate(-90deg); }
+}
+
+.ru-side-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  &[data-closed] { height: 0; }
+  &[data-enter] { animation: ru-side-open var(--t-move) var(--ease-out); }
+  &[data-exit] { animation: ru-side-close var(--t-move) var(--ease-io); }
+}
+
+@keyframes ru-side-open {
+  from { height: 0; opacity: 0; }
+  to { height: var(--ngp-collapsible-content-height); opacity: 1; }
+}
+@keyframes ru-side-close {
+  from { height: var(--ngp-collapsible-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+.ru-side-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--item-h);
+  padding: 0 10px 0 11px;
+  border: 0;
+  border-radius: var(--item-r);
+  background: none;
+  color: var(--fg-2);
+  font: var(--weight) 13px var(--font);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: clip;
+  cursor: pointer;
+  outline-offset: -2px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
+
+  ru-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
+  &[data-hot] { color: var(--fg); }
+  &[data-hot]:not([data-active]) { background: var(--hover-fill); }
+  &[data-active] { color: var(--fg); ru-icon { color: var(--fg); } }
+}
+
+.ru-side-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+
+.ru-side-badge {
+  flex: none;
+  min-width: 18px;
+  padding: 1px 6px;
+  box-sizing: border-box;
+  border-radius: var(--r);
+  background: var(--hover-fill);
+  color: var(--fg-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+
+.ru-side-thumb { z-index: 0; border-radius: var(--item-r); }
+
+.ru-side-main {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border-radius: var(--r-card);
+}
+
+// Collapsed to an icon rail: labels, counts and headings fade out.
+.ru-sidebar[data-collapsed] {
+  .ru-side-top > [ruSidebarHeader],
+  .ru-side-label,
+  .ru-side-badge,
+  .ru-side-heading > span { opacity: 0; }
+  .ru-side-heading { height: 10px; pointer-events: none; ru-icon { display: none; } }
+}
+
+// Raised: the active item is a +1 pill; the content is a separate card.
+.ru-sidebar:is([data-variant='raised'], [data-variant='marker']) .ru-side-main {
+  @include shape.paint('s1');
+  margin: 8px 8px 8px 4px;
+}
+.ru-sidebar[data-variant='raised'] .ru-side-thumb { @include shape.paint('p1'); }
+
+// Joined: the content panel and the active item are one surface.
+.ru-sidebar[data-variant='joined'] {
+  .ru-side-frame { @include shape.paint('s1'); }
+  .ru-side { padding-right: 0; }
+  .ru-side-item { padding-right: 14px; }
+  .ru-side-item[data-active] .ru-side-badge { background: var(--p1-top); }
+}
+
+// Marker: a ruby marker slides along the left edge.
+.ru-sidebar[data-variant='marker'] {
+  .ru-side-thumb::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    width: 3px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 3px;
+    background: linear-gradient(var(--pri-top), var(--pri-bot));
+    box-shadow: inset 0 1px 0 var(--pri-hl);
+  }
+  .ru-side-item[data-active] { color: var(--ruby-900); ru-icon { color: var(--ruby-900); } }
+}

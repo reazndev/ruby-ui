@@ -1,0 +1,135 @@
+@use '../../../../styles/shape';
+
+.ru-tab-bar {
+  display: block;
+  min-width: 0;
+}
+
+.ru-tb-list {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+}
+
+.ru-tb-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--fg-3);
+  font: var(--weight) 11px var(--font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--t-hover) var(--ease-out);
+
+  &[data-hot] { color: var(--fg-2); }
+  &[data-active] { color: var(--fg); }
+}
+
+.ru-tb-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 28px;
+  border-radius: var(--r);
+  font-size: 20px;
+}
+
+.ru-tb-badge {
+  position: absolute;
+  top: -2px;
+  left: calc(50% + 5px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: var(--r);
+  background: linear-gradient(var(--pri-top), var(--pri-bot));
+  box-shadow: 0 0 0 2px var(--page);
+  color: var(--pri-fg);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+.ru-tb-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ru-tb-thumb { z-index: 0; border-radius: var(--r); }
+
+// Pill: a raised bar; a −1 pill slides behind the active icon.
+.ru-tab-bar[data-variant='pill'] {
+  .ru-tb-list {
+    @include shape.paint('s1');
+    padding: 4px 6px max(6px, env(safe-area-inset-bottom));
+    border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+  .ru-tb-thumb { @include shape.paint('n1'); }
+}
+
+// Dock: a floating capsule; the active item opens into a ruby pill with its label.
+.ru-tab-bar[data-variant='dock'] {
+  .ru-tb-list {
+    @include shape.paint('p2');
+    gap: 2px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 6px;
+    border-radius: var(--r);
+  }
+  .ru-tb-item {
+    flex: none;
+    flex-direction: row;
+    gap: 0;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--r);
+    font-size: 13px;
+    &[data-active] { gap: 6px; color: var(--pri-fg); }
+    transition: color var(--t-hover) var(--ease-out), gap var(--t-move) var(--ease-out);
+  }
+  .ru-tb-icon { width: 24px; height: 24px; }
+  .ru-tb-badge { box-shadow: 0 0 0 2px var(--p2-top); }
+  .ru-tb-label {
+    max-width: 0;
+    opacity: 0;
+    transition: max-width var(--t-move) var(--ease-out), opacity var(--t-hover) var(--ease-out);
+  }
+  [data-active] .ru-tb-label { max-width: 90px; opacity: 1; }
+  .ru-tb-thumb { @include shape.paint('pri'); }
+}
+
+// Dot: icons only, a ruby dot under the active one.
+.ru-tab-bar[data-variant='dot'] {
+  .ru-tb-list {
+    @include shape.paint('s1');
+    padding: 6px 6px 10px;
+    border-radius: var(--r-card);
+  }
+  .ru-tb-item { padding: 10px 4px 12px; }
+  .ru-tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ru-tb-thumb::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: linear-gradient(var(--pri-top), var(--pri-bot));
+  }
+}

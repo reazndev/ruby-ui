@@ -1,0 +1,98 @@
+@use '../../../../styles/shape';
+
+.ru-top-bar {
+  --bar-h: calc(52px * var(--density));
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: block;
+  transition:
+    transform var(--t-enter) var(--ease-out),
+    box-shadow var(--t-hover) var(--ease-out);
+
+  &[data-hidden] {
+    transform: translateY(calc(-100% - 16px));
+    transition-timing-function: var(--ease-io);
+  }
+}
+
+.ru-top-bar-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--bar-h);
+  padding: 0 16px;
+}
+
+// Glass and title: frosted page color; the edge shows once something scrolls under it.
+.ru-top-bar:is([data-variant='glass'], [data-variant='title']) {
+  background: color-mix(in oklab, var(--page) 76%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: 0 1px 0 transparent;
+
+  &[data-scrolled] {
+    box-shadow:
+      0 1px 0 var(--row-line),
+      0 10px 20px -14px rgb(0 0 0 / calc(0.5 * var(--depth)));
+  }
+}
+
+// Float: a +2 pill inset from the edges.
+.ru-top-bar[data-variant='float'] {
+  padding: 10px 10px 0;
+  .ru-top-bar-row {
+    @include shape.paint('p2');
+    --bar-h: calc(48px * var(--density));
+    padding: 0 8px 0 18px;
+    border-radius: var(--r);
+  }
+  &[data-hidden] { transform: translateY(calc(-100% - 4px)) scale(0.96); }
+}
+
+// Title: the large title folds into the bar.
+.ru-top-bar-small {
+  position: absolute;
+  left: 50%;
+  font-weight: 650;
+  font-size: 14px;
+  opacity: 0;
+  translate: -50% 6px;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    translate var(--t-move) var(--ease-out);
+  pointer-events: none;
+
+  [data-scrolled] & {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+.ru-top-bar-large {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--t-move) var(--ease-io);
+
+  h1 {
+    min-height: 0;
+    margin: 0;
+    padding: 0 16px 10px;
+    overflow: hidden;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transform-origin: left center;
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      transform var(--t-move) var(--ease-io);
+  }
+
+  [data-scrolled] > & {
+    grid-template-rows: 0fr;
+    h1 {
+      opacity: 0;
+      transform: scale(0.9) translateY(-6px);
+    }
+  }
+}

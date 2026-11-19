@@ -1,0 +1,284 @@
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  Injector,
+  TemplateRef,
+  ViewEncapsulation,
+  afterNextRender,
+  afterRenderEffect,
+  computed,
+  contentChild,
+  contentChildren,
+  inject,
+  input,
+  signal,
+  untracked,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
+import {
+  NgpNavigationMenu,
+  NgpNavigationMenuContent,
+  NgpNavigationMenuItem,
+  NgpNavigationMenuLink,
+  NgpNavigationMenuList,
+  NgpNavigationMenuTrigger,
+  injectNavigationMenuState,
+  provideNavigationMenuConfig,
+} from 'ng-primitives/navigation-menu';
+import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
+import { originFrom } from '../../foundations/motion/effects';
+import { RuShape } from '../../foundations/shape/shape';
+import { ShapeKind, rectShape, tabsShape } from '../../foundations/shape/kinds';
+import { RuIndicator } from '../../foundations/indicator/indicator';
+import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { RuIcon } from '../../icons/icon';
+import { ruChevronDown } from '../../icons/icons';
+import { loadEffectStyles } from '../../effects/styles';
+import { playSwap, snapshotSwap } from '../../effects/swap';
+import { redrawWhileMoving } from '../shared/follow';
+
+/**
+ * - `slide`: one floating panel below the bar that slides and resizes between triggers.
+ * - `morph`: the same panel grows out of the open trigger, joined to it with concave corners,
+ *   and the join travels with the panel.
+ */
+export type RuNavMenuVariant = 'slide' | 'morph';
+
+/** The panel content of a nav item: `<ng-template ruNavContent>…</ng-template>`. */
+@Directive({ selector: 'ng-template[ruNavContent]' })
+export class RuNavContent {
+  readonly template = inject(TemplateRef);
+}
+
+/** One entry of the bar: a trigger with a panel (`ruNavContent` inside), or a plain link (`href`). */
+@Directive({ selector: 'ru-nav-item' })
+export class RuNavItem {
+  readonly label = input.required<string>();
+  readonly value = input<string>();
+  readonly href = input<string>();
+  /** Marks the link of the current page. */
+  readonly current = input(false);
+  readonly content = contentChild(RuNavContent);
+  readonly key = computed(() => this.value() ?? this.label());
+}
+
+/** A link inside a nav panel; arrow keys move between them. */
+@Directive({
+  selector: '[ruNavLink]',
+  hostDirectives: [{ directive: NgpNavigationMenuLink, inputs: ['ngpNavigationMenuLinkActive: current'] }],
+  host: { class: 'ru-nav-link' },
+})
+export class RuNavLink {}
+
+/** Exposes an element's injector to the template, so panel content resolves the right trigger. */
+@Directive({ selector: '[ruNavScope]', exportAs: 'ruNavScope' })
+export class RuNavScope {
+  readonly injector = inject(Injector);
+  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  readonly item = input.required<RuNavItem | null>({ alias: 'ruNavScope' });
+}
+
+/**
+ * A top navigation bar whose triggers open one shared panel, Stripe and Radix style: moving between
+ * triggers slides and resizes the panel instead of closing one and opening another, and the
+ * content swaps in the direction of travel. State, delays, keyboard and ARIA come from
+ * ng-primitives' navigation menu; the panel is a +2 surface drawn by the shape engine.
+ *
+ *   <ru-nav-menu aria-label="Main">
+ *     <ru-nav-item label="Products"><ng-template ruNavContent>
+ *       <a ruNavLink href="/sites">Sites</a>
+ *     </ng-template></ru-nav-item>
+ *     <ru-nav-item label="Pricing" href="/pricing" />
+ *   </ru-nav-menu>
+ */
+@Component({
+  selector: 'ru-nav-menu',
+  imports: [
+    NgTemplateOutlet,
+    NgpNavigationMenuList,
+    NgpNavigationMenuItem,
+    NgpNavigationMenuTrigger,
+    NgpNavigationMenuLink,
+    NgpNavigationMenuContent,
+    RuNavScope,
+    RuShape,
+    RuIndicator,
+    RuIcon,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './nav-menu.scss',
+  providers: [provideNavigationMenuConfig({ showDelay: 90, hideDelay: 220 })],
+  hostDirectives: [{ directive: NgpNavigationMenu, inputs: ['ngpNavigationMenuValue: value'], outputs: ['ngpNavigationMenuValueChange: valueChange'] }],
+  template: `
+    <div #list class="ru-nav-list" ngpNavigationMenuList>
+      <span class="ru-nav-hover" [ruIndicator]="hot()"></span>
+      <span #join class="ru-nav-join" [ruIndicator]="joinTo()"></span>
+      @for (item of items(); track item.key()) {
+        <div class="ru-nav-entry" ngpNavigationMenuItem [ngpNavigationMenuItemValue]="item.key()">
+          @if (item.content()) {
+            <button class="ru-nav-trigger" [ngpNavigationMenuTrigger]="undefined" [ruNavScope]="item">
+              {{ item.label() }}<ru-icon class="ru-nav-chevron" [icon]="chevron" />
+            </button>
+          } @else {
+            <a class="ru-nav-trigger" ngpNavigationMenuLink [ngpNavigationMenuLinkActive]="item.current()" [attr.href]="item.href()">{{ item.label() }}</a>
+          }
+        </div>
+      }
+    </div>
+    <div #viewport class="ru-nav-viewport" [attr.data-open]="open() ? '' : null" [attr.data-variant]="variant()">
+      <div #surface class="ru-nav-surface" [ruShape]="kind()" [ruShapeTarget]="morph() ? join : null">
+        <div #clip class="ru-nav-clip">
+          <div #body class="ru-nav-body">
+            @if (shownScope(); as scope) {
+              <ng-container *ngTemplateOutlet="panel; context: { $implicit: scope.item() }; injector: scope.injector" />
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #panel let-item>
+      <div class="ru-nav-content" ngpNavigationMenuContent [ruNavScope]="item" #content="ruNavScope">
+        <ng-container *ngTemplateOutlet="item.content().template; injector: content.injector" />
+      </div>
+    </ng-template>
+  `,
+  host: { class: 'ru-nav-menu', '[attr.data-variant]': 'variant()' },
+})
+export class RuNavMenu {
+  readonly variant = input<RuNavMenuVariant>('slide');
+
+  protected readonly chevron = ruChevronDown;
+  protected readonly items = contentChildren(RuNavItem);
+  private readonly scopes = viewChildren(RuNavScope);
+  private readonly state = injectNavigationMenuState();
+  private readonly motion = inject(RuMotion);
+  private readonly injector = inject(Injector);
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
+  private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
+  private readonly surface = viewChild.required<ElementRef<HTMLElement>>('surface');
+  private readonly clip = viewChild.required<ElementRef<HTMLElement>>('clip');
+  private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
+  private readonly shape = viewChild.required(RuShape);
+  private readonly join = viewChild.required<ElementRef<HTMLElement>>('join');
+
+  protected readonly hot = signal<HTMLElement | null>(null);
+  /** The item whose panel is shown; kept while the panel closes so it can animate out. */
+  private readonly shown = signal<string | null>(null);
+  protected readonly open = computed(() => this.state().activeItem() !== null);
+  protected readonly morph = computed(() => this.variant() === 'morph');
+  protected readonly kind = computed<ShapeKind>(() => (this.morph() ? tabsShape : rectShape));
+  private readonly triggers = computed(() => this.scopes().filter((s) => s.el.matches('.ru-nav-trigger')));
+  protected readonly shownScope = computed(() => this.triggers().find((s) => s.item()?.key() === this.shown()) ?? null);
+  protected readonly joinTo = computed(() => (this.open() ? (this.shownScope()?.el ?? null) : null));
+
+  constructor() {
+    loadEffectStyles();
+    const destroyRef = inject(DestroyRef);
+    inject(NgpNavigationMenu).valueChange.subscribe((next) => this.change(next));
+    afterNextRender(() => {
+      const zone = hoverZone(this.list().nativeElement, '.ru-nav-trigger', (item) => this.hot.set(item));
+      const links = hoverZone(this.body().nativeElement, '.ru-nav-link');
+      // The bar resized (window, container): place the panel again, a frame later.
+      const resize = new ResizeObserver(() => requestAnimationFrame(() => this.layout(this.open())));
+      resize.observe(this.host);
+      destroyRef.onDestroy(() => {
+        zone.destroy();
+        links.destroy();
+        resize.disconnect();
+      });
+    });
+    afterRenderEffect(() => {
+      this.joinTo();
+      this.variant();
+      untracked(() => this.follow());
+    });
+  }
+
+  /** Runs when the open item changes, before the DOM updates. */
+  private change(next: string | null): void {
+    const prev = this.shown();
+    const wasOpen = this.viewport().nativeElement.hasAttribute('data-open');
+    if (next === null) return;
+    const keys = this.items().map((i) => i.key());
+    const dir = Math.sign(keys.indexOf(next) - keys.indexOf(prev ?? ''));
+    const swap = wasOpen && prev !== null && prev !== next && !this.motion.instant();
+    const snap = swap ? snapshotSwap(this.clip().nativeElement, this.body().nativeElement) : null;
+    snap?.ghost.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    this.shown.set(next);
+    afterNextRender(
+      {
+        write: () => {
+          this.layout(swap);
+          if (snap) {
+            const duration = this.motion.ms(RU_DURATION.move);
+            playSwap(this.clip().nativeElement, this.body().nativeElement, snap, { dir, axis: 'x', distance: '40px', duration, easing: RU_EASE.io });
+          } else if (!wasOpen) this.enter();
+        },
+      },
+      { injector: this.injector },
+    );
+  }
+
+  /** Places and sizes the panel under the open trigger; `animate` false snaps it. */
+  private layout(animate: boolean): void {
+    const trigger = this.shownScope()?.el;
+    if (!trigger) return;
+    const vp = this.viewport().nativeElement;
+    const body = this.body().nativeElement;
+    const host = this.host.getBoundingClientRect();
+    const t = trigger.getBoundingClientRect();
+    const band = this.morph() ? this.list().nativeElement.offsetHeight : 0;
+    const w = body.offsetWidth;
+    const h = body.offsetHeight + band;
+    const margin = 8;
+    const page = this.host.ownerDocument.documentElement.clientWidth;
+    let x = t.left + t.width / 2 - w / 2;
+    if (this.morph()) {
+      // Keep room for the concave joins on both sides of the trigger.
+      const reach = parseFloat(getComputedStyle(vp).getPropertyValue('--nav-join')) + 6 || 20;
+      x = Math.min(Math.max(x, t.right + reach - w), t.left - reach);
+    }
+    x = Math.min(Math.max(x, margin), page - margin - w) - host.left;
+    vp.toggleAttribute('data-still', !animate || this.motion.instant());
+    Object.entries({ '--x': x, '--w': w, '--h': h, '--band': band }).forEach(([k, v]) => vp.style.setProperty(k, `${v}px`));
+    if (vp.hasAttribute('data-still')) {
+      void vp.offsetWidth;
+      vp.removeAttribute('data-still');
+    }
+    this.follow();
+  }
+
+  /** The panel grows from the trigger that opened it. */
+  private enter(): void {
+    const trigger = this.shownScope()?.el;
+    const surface = this.surface().nativeElement;
+    // The join may still be travelling from where the panel last closed; land it on the trigger.
+    const join = this.join().nativeElement;
+    join.setAttribute('data-still', '');
+    void join.offsetWidth;
+    join.removeAttribute('data-still');
+    if (!trigger || this.motion.instant()) return;
+    originFrom(trigger, surface);
+    surface.animate(
+      [
+        { opacity: 0, transform: 'scale(0.94)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: this.motion.ms(RU_DURATION.enter), easing: this.motion.spring },
+    );
+  }
+
+  private follow(): void {
+    const shape = this.shape();
+    redrawWhileMoving(this, () => shape.redraw(), () => [this.viewport().nativeElement, this.join().nativeElement]);
+  }
+}
+
+export const RU_NAV_MENU = [RuNavMenu, RuNavItem, RuNavContent, RuNavLink] as const;
