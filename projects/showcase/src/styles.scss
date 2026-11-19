@@ -1,6 +1,10 @@
 @use '../../ui/styles/ruby';
 
 html, body { margin: 0; }
+html {
+  /* Anchor jumps land below the sticky top bar instead of under it. */
+  scroll-padding-top: 72px;
+}
 body {
   background: var(--page, #fafafb);
   color: var(--fg, #111827);

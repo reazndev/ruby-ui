@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { RuButton, ruCheck } from '@ruby/ui';
+import { SC_PAGE_PATH, ScPicks } from './picks';
+
+/** The path of the page being rendered: from the picks scan, else from the active route. */
+function injectPagePath(): string {
+  return (
+    inject(SC_PAGE_PATH, { optional: true }) ?? inject(ActivatedRoute, { optional: true })?.snapshot.routeConfig?.path ?? ''
+  );
+}
 
 /**
  * Showcase page layout. Use one per page:
@@ -32,6 +42,18 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 export class ScPage {
   readonly title = input.required<string>();
   readonly lede = input<string>();
+
+  readonly path = injectPagePath();
+  private groups = 0;
+
+  constructor() {
+    inject(ScPicks).beginPage(this.path);
+  }
+
+  /** Index for the next `sc-versions` on this page, in template order. */
+  nextGroupIndex(): number {
+    return this.groups++;
+  }
 }
 
 /** A titled block on a page. */
@@ -54,29 +76,78 @@ export class ScSection {
   readonly title = input<string>();
 }
 
-/** Grid of competing versions of one component, so the user can pick one later. */
+/**
+ * Grid of competing versions of one component, so the user can pick one. Each group holds one
+ * pick. `id` names the group; it defaults to its index on the page, so give an id when a page's
+ * groups can change order.
+ */
 @Component({
   selector: 'sc-versions',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ng-content />`,
   styles: `
-    :host { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    :host { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
   `,
 })
-export class ScVersions {}
+export class ScVersions implements OnInit {
+  readonly id = input<string>();
 
-/** One version: a letter, a two-word label and a stage that holds the live demo. */
+  private readonly picks = inject(ScPicks);
+  private readonly section = inject(ScSection, { optional: true });
+  private readonly page = inject(ScPage, { optional: true });
+  private readonly index = this.page?.nextGroupIndex() ?? 0;
+
+  readonly path = this.page?.path ?? injectPagePath();
+  readonly key = computed(() => `${this.path}#${this.id() ?? this.index}`);
+  readonly picked = computed(() => this.picks.picks()[this.key()]);
+
+  ngOnInit(): void {
+    const label = this.id() ?? this.section?.title() ?? (this.index ? `#${this.index + 1}` : '');
+    this.picks.addGroup(this.path, this.key(), label);
+  }
+
+  register(name: string, label: string): void {
+    this.picks.addVersion(this.path, this.key(), { name, label });
+  }
+
+  toggle(name: string): void {
+    this.picks.toggle(this.key(), name);
+  }
+}
+
+/**
+ * One version: a letter, a two-word label, a pick toggle, and a stage that holds the live demo.
+ * The stage sizes to its content; `--stage-pad` overrides its padding.
+ */
 @Component({
   selector: 'sc-version',
+  imports: [RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.picked]': 'picked()' },
   template: `
-    <div class="label"><b>{{ name() }}</b> {{ label() }}</div>
+    <div class="label">
+      <span><b>{{ name() }}</b> {{ label() }}</span>
+      @if (group) {
+        <button
+          ruButton
+          size="sm"
+          [variant]="picked() ? 'primary' : 'ghost'"
+          [icon]="check"
+          [attr.aria-pressed]="picked()"
+          [attr.aria-label]="(picked() ? 'Unpick ' : 'Pick ') + name()"
+          (click)="group.toggle(name())"
+        >
+          {{ picked() ? 'Picked' : 'Pick' }}
+        </button>
+      }
+    </div>
     <div class="stage"><ng-content /></div>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-    .label { font-size: 12px; color: var(--fg-3); }
+    :host { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .label { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; font-size: 12px; color: var(--fg-3); }
     .label b { color: var(--fg); font-weight: 650; margin-right: 4px; }
+    .label button:not([aria-pressed='true']) { color: var(--fg-3); }
     .stage {
       flex: 1;
       display: flex;
@@ -84,16 +155,27 @@ export class ScVersions {}
       align-items: center;
       justify-content: center;
       gap: 16px;
-      min-height: 200px;
-      padding: 32px 24px;
-      border-radius: 20px;
+      min-height: 140px;
+      padding: var(--stage-pad, 20px 16px);
+      box-sizing: border-box;
+      border-radius: var(--r-card, 20px);
       box-shadow: inset 0 0 0 1px var(--row-line);
+      transition: box-shadow var(--t-hover) var(--ease-out);
     }
+    :host(.picked) .stage { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent), transparent 35%); }
   `,
 })
-export class ScVersion {
+export class ScVersion implements OnInit {
   readonly name = input.required<string>();
   readonly label = input.required<string>();
+
+  protected readonly group = inject(ScVersions, { optional: true });
+  protected readonly picked = computed(() => this.group?.picked() === this.name());
+  protected readonly check = ruCheck;
+
+  ngOnInit(): void {
+    this.group?.register(this.name(), this.label());
+  }
 }
 
 export const SC_KIT = [ScPage, ScSection, ScVersions, ScVersion] as const;
