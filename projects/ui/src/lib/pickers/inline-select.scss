@@ -1,0 +1,84 @@
+// A pill that grows into a card holding the list. Radius stays half the closed height, so the
+// closed state is a pill and the open state a soft card; the outline redraws as it grows.
+.ru-inline-select {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 200px;
+  max-width: 100%;
+  border-radius: calc(18px * var(--density));
+  color: var(--fg);
+  vertical-align: top;
+}
+
+.ru-inline-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(36px * var(--density));
+  padding: 0 12px 0 14px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: var(--weight) 13.5px var(--font);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+// The trigger is the control: hover sinks the closed pill, focus rings the whole outline.
+.ru-inline-select:has(> .ru-inline-trigger:focus-visible, .ru-listbox[data-focus-visible]) {
+  --s-focus: 1;
+}
+.ru-inline-select:not([data-open]):has(> .ru-inline-trigger:hover) {
+  --s-top: var(--p1-hover-top);
+  --s-bot: var(--p1-hover-bot);
+  --s-ring: var(--p1-hover-ring);
+  --s-hl: var(--p1-hover-hl);
+  --s-shade: var(--p1-hover-shade);
+  --s-drop: var(--p1-drop-hover);
+  transform: translateY(0.5px);
+}
+.ru-inline-select {
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+.ru-inline-chevron {
+  font-size: 15px;
+  color: var(--fg-3);
+  transition: transform var(--t-move) var(--ease-spring);
+
+  [data-open] > .ru-inline-trigger > & {
+    transform: rotate(180deg);
+  }
+}
+
+// Grows with grid rows 0fr → 1fr, so the height follows the list at any length.
+.ru-inline-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t-move) var(--ease-out);
+
+  .ru-inline-select[data-open] > & {
+    grid-template-rows: 1fr;
+  }
+}
+.ru-inline-clip {
+  min-height: 0;
+  overflow: hidden;
+
+  > .ru-listbox {
+    margin: 0 4px 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--row-line);
+    opacity: 0;
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
+  [data-open] > .ru-inline-body > & > .ru-listbox {
+    opacity: 1;
+  }
+}

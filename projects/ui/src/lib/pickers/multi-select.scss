@@ -1,0 +1,68 @@
+// Multi-select: the field grows around its chips (`inside`), or chips gather under it (`below`).
+.ru-multi-select {
+  --pick-width: 300px;
+}
+
+.ru-multi-select[data-look='inside'] > .ru-field {
+  flex-wrap: wrap;
+  gap: 4px;
+  height: auto;
+  min-height: calc(36px * var(--density));
+  padding: 4px 5px 4px 4px;
+  border-radius: calc(18px * var(--density));
+
+  > .ru-input {
+    flex: 1 1 56px;
+    min-width: 56px;
+    height: calc(28px * var(--density));
+    padding-left: 6px;
+  }
+  > .ru-combo-button {
+    margin-left: auto;
+  }
+}
+
+.ru-multi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+// A rolling count of the picked values, in a small raised pill.
+.ru-multi-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(22px * var(--density));
+  height: calc(22px * var(--density));
+  padding: 0 7px;
+  box-sizing: border-box;
+  border-radius: var(--r);
+  background: var(--accent);
+  color: var(--ruby-on);
+  font: 600 12px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+// Chips and the count scale in and play out; neighbours glide (ruLayout).
+.ru-chip-in {
+  animation: ru-chip-in var(--t-enter) var(--ease-spring);
+}
+.ru-chip-out {
+  animation: ru-chip-out var(--t-hover) var(--ease-out) forwards;
+  pointer-events: none;
+}
+@keyframes ru-chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+    filter: blur(1.2px);
+  }
+}
+@keyframes ru-chip-out {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(1.2px);
+  }
+}

@@ -1,0 +1,45 @@
+// The select trigger: a +1 control pill.
+.ru-select {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+  max-width: 100%;
+  height: calc(36px * var(--density));
+  padding: 0 10px 0 14px;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: var(--weight) 13.5px var(--font);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &[data-focus-visible] {
+    --s-focus: 1;
+  }
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+.ru-select-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ru-select-placeholder {
+  color: var(--fg-3);
+}
+.ru-select-icon {
+  font-size: 16px;
+  color: var(--fg-2);
+}
+.ru-select-chevron {
+  font-size: 15px;
+  color: var(--fg-3);
+}

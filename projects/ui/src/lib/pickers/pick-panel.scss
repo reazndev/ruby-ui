@@ -1,0 +1,87 @@
+// The floating panel of select, combobox and multi-select: a +2 shaped surface on the shared float
+// rules (hidden until placed, springs in from the trigger, CSS exit).
+@use '../overlays/float';
+
+@include float.keyframes;
+@include float.surface-rules;
+
+.ru-pick-float {
+  min-width: var(--ngp-select-width, var(--ngp-combobox-width, 0px));
+  max-width: calc(100vw - 16px);
+}
+
+.ru-pick-surface {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border-radius: 14px;
+  max-height: min(340px, var(--ngp-select-available-height, 340px), var(--ngp-combobox-available-height, 340px));
+
+  > .ru-option-list {
+    flex: 1;
+  }
+}
+
+// Raycast-like: the filter sits on top, a footer lists the keys.
+.ru-pick-float-search {
+  min-width: max(280px, var(--ngp-select-width, 0px));
+
+  .ru-pick-surface {
+    padding: 0 4px 0;
+    border-radius: 16px;
+  }
+}
+.ru-pick-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin: 0 -4px 4px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--row-line);
+  color: var(--fg-3);
+  cursor: text;
+
+  > ru-icon {
+    font-size: 16px;
+  }
+}
+.ru-pick-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 400 14px var(--font);
+  outline: none;
+
+  &::placeholder {
+    color: var(--fg-3);
+  }
+}
+.ru-pick-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px -4px 0;
+  padding: 7px 12px;
+  border-top: 1px solid var(--row-line);
+  color: var(--fg-3);
+  font: 500 11.5px var(--font);
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.ru-pick-empty {
+  margin: 0;
+  padding: 14px 10px;
+  color: var(--fg-3);
+  font: 400 13px var(--font);
+  text-align: center;
+}

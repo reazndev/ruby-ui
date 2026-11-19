@@ -1,0 +1,54 @@
+// Segmented time and date fields. The surface is the field's own (a −1 pill); segments are text.
+.ru-segments {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font: 500 14px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ru-segment {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  height: calc(26px * var(--density));
+  padding: 0 3px;
+  border-radius: 7px;
+  color: var(--fg);
+  caret-color: transparent;
+  cursor: default;
+  outline: none;
+  user-select: none;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out);
+
+  &[data-empty] {
+    color: var(--fg-3);
+  }
+  ru-sliding-number {
+    font: inherit;
+  }
+}
+.ru-segment-sep {
+  color: var(--fg-3);
+  padding: 0 1px;
+}
+
+// A · Well: the focused segment takes a ruby tint.
+.ru-segments:not([data-look='thumb']) .ru-segment[data-focused] {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  color: var(--ruby-900);
+}
+
+// B · Thumb: a raised thumb springs between segments.
+.ru-segment-thumb {
+  z-index: 0;
+  border-radius: 8px;
+}
+.ru-segments[data-look='thumb'] .ru-segment[data-focused] {
+  color: var(--fg);
+}

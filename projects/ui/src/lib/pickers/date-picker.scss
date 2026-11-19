@@ -1,0 +1,141 @@
+// Date and date range pickers: the triggers and the panel inside the popover or sheet.
+.ru-date-picker {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+
+  ru-icon {
+    font-size: 16px;
+    color: var(--fg-3);
+  }
+}
+
+// A · The −1 field trigger.
+.ru-date-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 220px;
+  max-width: 100%;
+  height: calc(36px * var(--density));
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: 400 14px var(--font);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    --s-ring: var(--n1-hover-ring);
+  }
+  &[data-ru-open],
+  &[data-open] {
+    --s-focus: 1;
+  }
+}
+.ru-date-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ru-date-placeholder {
+  color: var(--fg-3);
+}
+.ru-date-picker[data-look='pill'] .ru-date-text,
+.ru-date-picker[data-look='presets'] .ru-date-text {
+  flex: none;
+}
+
+// C · Typed segments with a calendar button at the end of the field.
+.ru-date-segments {
+  gap: 4px;
+  padding-right: 4px;
+  cursor: default;
+}
+.ru-date-open {
+  display: inline-grid;
+  place-items: center;
+  width: calc(28px * var(--density));
+  height: calc(28px * var(--density));
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+
+  &:hover,
+  &[data-ru-open],
+  &[data-open] {
+    background: var(--hover-fill);
+  }
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 1px;
+  }
+}
+
+// The panel: optional presets beside the calendar (stacked in the sheet).
+.ru-date-pop .ru-float-surface {
+  max-width: calc(100vw - 16px);
+  padding: 10px;
+}
+.ru-date-panel {
+  display: flex;
+  gap: 10px;
+}
+.ru-date-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 112px;
+  padding-right: 10px;
+  border-right: 1px solid var(--row-line);
+}
+.ru-date-preset {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--fg);
+  font: 400 13px var(--font);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+
+  &:hover {
+    background: var(--hover-fill);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: -2px;
+  }
+}
+
+.ru-date-sheet .ru-date-panel {
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 8px;
+
+  .ru-date-presets {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 0 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--row-line);
+  }
+  .ru-cal {
+    --day: calc(40px * var(--density));
+  }
+}
