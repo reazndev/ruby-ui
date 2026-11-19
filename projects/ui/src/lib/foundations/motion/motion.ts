@@ -1,4 +1,7 @@
 import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
+import { RU_BOUNCE, springEasing } from './spring';
+
+export * from './spring';
 
 /** Speed steps: Instant plus five speeds. The index is the value stored in `data-speed`. */
 export const RU_SPEEDS = [
@@ -18,20 +21,6 @@ export const RU_EASE = {
   io: 'cubic-bezier(.65, 0, .35, 1)',
 } as const;
 
-/** A damped spring sampled into CSS `linear()`, so CSS and the Web Animations API share one curve. */
-export function springEasing(bounce = 0.12): string {
-  const z = Math.max(0.08, 1 - bounce);
-  const w = z < 1 ? 6.6 / z : 9;
-  const wd = w * Math.sqrt(Math.max(0, 1 - z * z));
-  const points = Array.from({ length: 49 }, (_, i) => {
-    const t = i / 48;
-    if (i === 48) return 1;
-    if (z >= 1) return 1 - (1 + w * t) * Math.exp(-w * t);
-    return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
-  });
-  return `linear(${points.map((p) => +p.toFixed(4)).join(', ')})`;
-}
-
 const STORE_KEY = 'ru-speed';
 
 /**
@@ -47,8 +36,10 @@ export class RuMotion {
   readonly speed = signal(this.initialSpeed());
   readonly factor = computed(() => RU_SPEEDS[this.speed()].factor);
   readonly instant = computed(() => this.factor() === 0);
-  /** The spring as a CSS `linear()` easing string. */
-  readonly spring = springEasing(0.12);
+  /** The calm spring (`--ease-spring`) as a CSS `linear()` easing string. */
+  readonly spring = springEasing(RU_BOUNCE.calm);
+  /** The bouncy spring (`--ease-bounce`, ~10% overshoot) for toggles, accordions and playful moves. */
+  readonly bouncy = springEasing(RU_BOUNCE.bouncy);
 
   constructor() {
     effect(() => {

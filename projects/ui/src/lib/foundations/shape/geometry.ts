@@ -7,7 +7,9 @@
  *
  * Corner smoothing follows Figma's algorithm as implemented in figma-squircle
  * (https://github.com/phamfoo/figma-squircle, MIT License, Copyright (c) phamfoo and contributors):
- * 0 = G1 circular arc, ~0.6 = Apple-like G2, 1 = full squircle.
+ * 0 = G1 circular arc, ~0.6 = Apple-like G2, 1 = full squircle. Figma defines it for right angles;
+ * other turns (the flared walls of an edge notch) use the same construction in the corner's own
+ * frame: a circular arc over θ·(1 − s) with curvature-easing cubics over θ·s/2 on each side.
  */
 
 export type Point = readonly [x: number, y: number];
@@ -61,6 +63,8 @@ interface Corner {
   lout: number;
   want: number;
   convex: boolean;
+  /** tan(turn / 2): how far a radius-1 fillet reaches along each edge. Exactly 1 for right angles. */
+  tan: number;
   r: number;
   s: number;
 }
@@ -75,13 +79,18 @@ function corners({ points, radii }: ShapeGeometry): Corner[] {
     const u: Point = [(p[0] - prev[0]) / lin, (p[1] - prev[1]) / lin];
     const v: Point = [(next[0] - p[0]) / lout, (next[1] - p[1]) / lout];
     const want = Math.max(0, radii[i] || 0);
-    return { p, u, v, lin, lout, want, convex: u[0] * v[1] - u[1] * v[0] > 0, r: want, s: 0 };
+    const cross = u[0] * v[1] - u[1] * v[0];
+    const turn = Math.atan2(Math.abs(cross), u[0] * v[0] + u[1] * v[1]);
+    const tan = Math.abs(turn - Math.PI / 2) < 1e-3 ? 1 : Math.tan(turn / 2);
+    return { p, u, v, lin, lout, want, convex: cross > 0, tan, r: want, s: 0 };
   });
 }
 
 /** One Figma-style smoothed corner between the incoming direction u and the outgoing direction v. */
-function cornerPath({ p, u, v, r, s, convex }: Corner): { start: Point; d: string } {
+function cornerPath(corner: Corner): { start: Point; d: string } {
+  const { p, u, v, r, s, convex, tan } = corner;
   if (r < 0.05) return { start: p, d: `L${fx(p[0])} ${fx(p[1])}` };
+  if (tan !== 1) return turnPath(corner);
   const P = (1 + s) * r;
   const arcMeasure = 90 * (1 - s);
   const arcLen = Math.sin(rad(arcMeasure / 2)) * r * Math.SQRT2;
@@ -102,6 +111,43 @@ function cornerPath({ p, u, v, r, s, convex }: Corner): { start: Point; d: strin
 }
 
 /**
+ * A smoothed corner for any turn θ, built in the corner's frame (X along the incoming edge, Y toward
+ * the turn, corner at the origin). The arc's centre sits where a plain fillet's would, at
+ * (−r·tan(θ/2), r); smoothing only trades arc for transition cubics, mirrored across the bisector.
+ * For θ = 90° this reproduces Figma's construction.
+ */
+function turnPath({ p, u, convex, tan, r, s }: Corner): { start: Point; d: string } {
+  const n: Point = convex ? [-u[1], u[0]] : [u[1], -u[0]];
+  const theta = 2 * Math.atan(tan);
+  const alpha = (theta * s) / 2;
+  const P = (1 + s) * r * tan;
+  const A: Point = [-r * tan + r * Math.sin(alpha), r - r * Math.cos(alpha)];
+  const p2x = A[0] - r * Math.tan(alpha / 2) * Math.cos(alpha);
+  const b = Math.max(0, (p2x + P) / 3);
+  const S: Point = [-P, 0];
+  const P1: Point = [-P + 2 * b, 0];
+  const P2: Point = [-P + 3 * b, 0];
+  // Reflection across the bisector swaps the incoming and outgoing edges.
+  const wl = Math.hypot(Math.cos(theta) - 1, Math.sin(theta));
+  const w: Point = [(Math.cos(theta) - 1) / wl, Math.sin(theta) / wl];
+  const mirror = ([x, y]: Point): Point => {
+    const k = 2 * (x * w[0] + y * w[1]);
+    return [k * w[0] - x, k * w[1] - y];
+  };
+  const world = ([x, y]: Point): Point => [p[0] + u[0] * x + n[0] * y, p[1] + u[1] * x + n[1] * y];
+  const at = (q: Point) => {
+    const [x, y] = world(q);
+    return `${fx(x)} ${fx(y)}`;
+  };
+  const smooth = b > 0.01;
+  let path = `L${at(S)}`;
+  path += smooth ? `C${at(P1)} ${at(P2)} ${at(A)}` : `L${at(A)}`;
+  path += `A${fx(r)} ${fx(r)} 0 0 ${convex ? 1 : 0} ${at(mirror(A))}`;
+  path += smooth ? `C${at(mirror(P2))} ${at(mirror(P1))} ${at(mirror(S))}` : `L${at(mirror(S))}`;
+  return { start: world(S), d: path };
+}
+
+/**
  * The SVG path for an outline with smoothed corners. When a corner has too little room, smoothing
  * gives way first, then radius, so pills (radius 999px) come out as true pills.
  */
@@ -113,17 +159,17 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
   // Each corner may use its share of both neighbouring edges.
   const share = (len: number, mine: number, theirs: number) =>
     mine + theirs <= len ? mine : (len * mine) / (mine + theirs || 1);
-  const wantP = (c: Corner) => c.want * (1 + smooth);
+  const wantP = (c: Corner) => c.want * (1 + smooth) * c.tan;
   cs.forEach((c, i) => {
     const prev = cs[(i - 1 + n) % n];
     const next = cs[(i + 1) % n];
     const maxP = Math.min(share(c.lin, wantP(c), wantP(prev)), share(c.lout, wantP(c), wantP(next)));
     let r = c.want;
     let s = smooth;
-    if (r * (1 + s) > maxP) {
-      s = r > 0 ? Math.max(0, maxP / r - 1) : 0;
-      if (r > maxP) {
-        r = maxP;
+    if (r * (1 + s) * c.tan > maxP) {
+      s = r > 0 ? Math.max(0, maxP / (r * c.tan) - 1) : 0;
+      if (r * c.tan > maxP) {
+        r = maxP / c.tan;
         s = 0;
       }
     }
@@ -135,8 +181,8 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
 }
 
 /**
- * The outline grown outward by `distance`, for focus rings that follow the shape. Exact for the
- * right-angled outlines every built-in kind draws. Convex radii grow, concave radii shrink.
+ * The outline grown outward by `distance`, for focus rings that follow the shape. Each corner moves
+ * along its bisector so both edges stay `distance` away. Convex radii grow, concave radii shrink.
  */
 export function offsetGeometry(geometry: ShapeGeometry, distance: number): ShapeGeometry {
   const clean = cleanGeometry(geometry);
@@ -147,8 +193,14 @@ export function offsetGeometry(geometry: ShapeGeometry, distance: number): Shape
     points: cs.map(({ p, u, v }) => {
       const a = normal(u);
       const b = normal(v);
-      return [p[0] + distance * (a[0] + b[0]), p[1] + distance * (a[1] + b[1])] as Point;
+      const k = distance / Math.max(0.05, 1 + a[0] * b[0] + a[1] * b[1]);
+      return [p[0] + k * (a[0] + b[0]), p[1] + k * (a[1] + b[1])] as Point;
     }),
     radii: cs.map(({ want, convex }) => (convex ? (want > 0 ? want + distance : 0) : Math.max(0, want - distance))),
   };
+}
+
+/** One path for several outlines, as separate subpaths. */
+export function shapesPath(geometries: readonly ShapeGeometry[], smooth: number): string {
+  return geometries.map((g) => shapePath(g, smooth)).join('');
 }

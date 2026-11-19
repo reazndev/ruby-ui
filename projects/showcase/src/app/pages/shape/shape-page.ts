@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, input, signal, viewChildren } from '@angular/core';
 import { RuInteractive, RuLayer, RuShape, badgeNotchShape, notchShape, tabsShape } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
+import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
 
 /** A card notched around its corner button. */
 @Component({
@@ -83,7 +84,7 @@ export class TabsDemo {
 
 @Component({
   selector: 'sc-shape-page',
-  imports: [SC_KIT, RuShape, RuLayer, NotchDemo, TabsDemo],
+  imports: [SC_KIT, RuShape, RuLayer, NotchDemo, TabsDemo, GroupDemo, BridgeDemo, EdgeNotchDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Shape" lede="One path engine draws every surface: G2 corners and inverted corners.">
@@ -112,6 +113,18 @@ export class TabsDemo {
             <span class="body">96 left this month</span>
           </div>
         }
+      </sc-section>
+
+      <sc-section title="Joined group">
+        <sc-group-demo />
+      </sc-section>
+
+      <sc-section title="Bridge">
+        <sc-bridge-demo />
+      </sc-section>
+
+      <sc-section title="Edge notch">
+        <sc-edge-notch-demo />
       </sc-section>
 
       <sc-section title="Smoothing">

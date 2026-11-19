@@ -21,15 +21,28 @@ export interface ShapeContext {
   readonly radii: readonly [number, number, number, number];
   /** The element passed as `ruShapeTarget` (corner button, active tab, badge), if any. */
   readonly target: ShapeBox | null;
-  /** Resolves a CSS length custom property on the element (min()/calc() allowed). */
+  /** The elements passed as `ruShapeTargets` (the parts of a group or bridge), in the given order. */
+  readonly targets: readonly ShapeBox[];
+  /** Corner smoothing from `--smooth` (0 = G1, 0.6 = G2), for kinds that size cuts to fit corners. */
+  readonly smooth: number;
+  /**
+   * Resolves a length custom property: a value set from JS with `RuShape.setVars()`/`animateTo()`
+   * wins, then the CSS value on the element (min()/calc() allowed).
+   */
   length(name: string, fallback: number): number;
 }
 
-/** Returns the outline, or null to hide the surface. */
-export type ShapeKind = (ctx: ShapeContext) => ShapeGeometry | null;
+/**
+ * Returns the outline, several outlines (drawn as one surface, each with its own gradient and
+ * edge light), or null to hide the surface.
+ */
+export type ShapeKind = (ctx: ShapeContext) => ShapeGeometry | readonly ShapeGeometry[] | null;
+
+/** A kind that always draws one outline, so other kinds can build on its result. */
+export type SingleShapeKind = (ctx: ShapeContext) => ShapeGeometry;
 
 /** A plain rounded rectangle with the element's own radii. */
-export const rectShape: ShapeKind = ({ width: W, height: H, radii }) => ({
+export const rectShape: SingleShapeKind = ({ width: W, height: H, radii }) => ({
   points: [
     [0, 0],
     [W, 0],
@@ -43,7 +56,7 @@ export const rectShape: ShapeKind = ({ width: W, height: H, radii }) => ({
  * A card with its top-right corner cut around a corner button (the target), with an even gap.
  * CSS: `--notch-gap` (6px) between button and cut, `--notch-shoulder` (10px) where the cut meets the edges.
  */
-export const notchShape: ShapeKind = (ctx) => {
+export const notchShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
   if (!target) return rectShape(ctx);
   const gap = ctx.length('--notch-gap', 6);
@@ -68,7 +81,7 @@ export const notchShape: ShapeKind = (ctx) => {
  * A panel joined to its active tab (the target); the joins are concave corners.
  * The tab's bottom edge is the panel's top edge. CSS: `--tab-join` (10px) is the concave radius.
  */
-export const tabsShape: ShapeKind = (ctx) => {
+export const tabsShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
   if (!target) return rectShape(ctx);
   const [tl, tr, br, bl] = radii;
@@ -95,7 +108,7 @@ export const tabsShape: ShapeKind = (ctx) => {
  * badge and curved shoulders where the cut meets the edges. Used by the toast.
  * CSS: `--notch-gap` (5px) and `--notch-shoulder` (8px).
  */
-export const badgeNotchShape: ShapeKind = (ctx) => {
+export const badgeNotchShape: SingleShapeKind = (ctx) => {
   const { width: W, height: H, radii, target } = ctx;
   if (!target) return rectShape(ctx);
   const gap = ctx.length('--notch-gap', 5);

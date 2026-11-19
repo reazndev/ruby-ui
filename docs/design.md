@@ -17,7 +17,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 | `--r` | 999px (pill) | Control radius |
 | `--r-card` | 20px | Card radius |
 | `--smooth` | 0.6 | Corner smoothing: 0 = G1 arc, 0.6 = G2 (iOS-like), 1 = squircle |
-| bounce | 0.12 | Spring overshoot |
+| bounce | 0.12 / 0.42 | Spring overshoot: calm (`--ease-spring`) and bouncy (`--ease-bounce`, about 10%) |
 | `--density` | 0.95 | Control height scale |
 | `--weight` | 500 | Label weight |
 | `--glass` | 0 | Frosted floating layers |
@@ -95,7 +95,10 @@ corners match everywhere and work in every browser.
 - **Geometry:** a shape is an outline of straight edges with a radius per corner. Corners turning
   the other way are concave and get the same smoothed curve mirrored. Smoothing follows Figma's
   algorithm (as in the MIT-licensed figma-squircle). When a corner has too little room, smoothing
-  gives way first, then radius.
+  gives way first, then radius. Corners may turn by any angle, not only 90° (the flared walls of an
+  edge notch): the same construction runs in the corner's own frame, and right angles draw exactly
+  as before. A kind may return several outlines; they share one surface, and each gets its own
+  gradient and edge light.
 - **Inputs:** the element's own `border-*-radius` (so radius stays a CSS rule), `--smooth`, and
   `--s-kind` for the outline kind. Built-in kinds: `rect`, `notch` (card cut around its corner
   button: inner radius = button radius + gap), `tabs` (panel joined to the active tab). The toast's
@@ -105,17 +108,55 @@ corners match everywhere and work in every browser.
   from `--s-top --s-bot --s-ring --s-hl --s-shade --s-inset --s-drop`, so states and themes are CSS
   only. Paint does not inherit: every shaped element starts blank.
 - **Redraw:** on resize (ResizeObserver), when a tab is selected, and when a notch's button
-  resizes. Never on hover.
+  resizes. Never on hover. While something moves without resizing, see Animated redraws below.
 - **In Angular:** `[ruShape]` takes a kind function (`rectShape`, `notchShape`, `tabsShape`,
   `badgeNotchShape`, tree-shakable) or a name registered with `provideShapeKinds()`, and
-  `[ruShapeTarget]` for the element the kind measures (corner button, active tab, badge). One
-  ResizeObserver per shaped element watches it and its target. Kind settings are CSS lengths:
-  `--notch-gap`, `--notch-shoulder`, `--tab-join`.
+  `[ruShapeTarget]` for the element the kind measures (corner button, active tab, badge), plus
+  `[ruShapeTargets]` for kinds that join several boxes. One ResizeObserver per shaped element
+  watches it and its targets. Kind settings are CSS lengths (`--notch-gap`, `--notch-shoulder`,
+  `--tab-join`, `--split-gap`, `--join-radius`, `--neck`, `--neck-radius`); `setVars()` and
+  `animateTo()` override them from JS.
 - **Layers:** `ruLayer="-2|-1|0|1|2"` sets the `--s-*` paint from the bundle, with hover and pressed
   paint when the element also has `ruInteractive`. On +1, `ruPaint` picks `surface` (cards, `--s1-*`,
   the default), `control` (raised controls, `--p1-*`) or `primary` (ruby fill, `--pri-*`).
 - **Fallback:** until the engine draws (SSR, no JS), a `[data-layer]` element paints a plain CSS
   gradient and 1px ring with its own G1 corners. The engine sets `data-shaped` once drawn.
+
+### Kinds that join boxes
+
+In `foundations/shape/joins.ts`. Group and bridge take their boxes from `[ruShapeTargets]`.
+
+| Kind | What it draws | Settings |
+| --- | --- | --- |
+| `groupShape` | Boxes that touch merge into one outline: straight joins where widths match, concave corners where they step. Boxes apart get their own outlines, and the corners facing a gap round off as it opens (box radius × gap ÷ `--split-gap`, up to 1.25×). Stacks vertically or side by side, whichever way the boxes spread. | `--split-gap` (10px), `--join-radius` (8px) |
+| `bridgeShape` | Two boxes joined by a neck with concave corners, a smooth waist. Below 0.5px the neck snaps into two outlines. | `--neck` (half the narrower box), `--neck-radius` (half the gap) |
+| `edgeNotchShape` | The edge nearest the target is cut around it with an even gap, meeting the edge in curved shoulders. The arc is centred on the target; when the target sits half outside the edge, the walls flare instead of the arc shrinking. | `--notch-gap` (6px), `--notch-shoulder` (10px) |
+
+Because the group kind derives corners from gaps, a component animates only the gaps (margins) and
+the corners follow on the same spring. The split accordion works this way.
+
+### Animated redraws
+
+`RuShapeAnimator` (root service) runs one animation-frame loop for every shape that moves. Each
+frame it runs every driver's step (writes: the styles that move things), then measures every shape
+named (reads only), then paints them all (writes only). However many shapes animate, a frame costs
+one layout and never reads after a write. A ResizeObserver firing for a shape the loop already
+painted that frame skips its redraw.
+
+```ts
+const stop = animator.drive((now) => {
+  item.style.marginTop = `${gap * spring.at(now)}px`; // write; the first step runs at once
+  return !spring.settled(now);                          // false ends it after this frame
+}, () => [shape]);                                       // redrawn after every step
+```
+
+- `RuShape.animateTo({ '--neck': 0 }, { duration?, bounce? })` springs the lengths a kind reads,
+  redrawing in the shared loop; it starts from the current value, keeps velocity when retargeted
+  and resolves when settled. `setVars()` sets them without motion.
+- `RuShape.measure()` returns the paint step, for anything batching shapes itself; `redraw()` still
+  measures and paints at once.
+- Durations scale with `--speed` (drivers use `RuMotion.ms()`); at Instant a spring is settled on
+  its first step, so the end state paints at once.
 
 ## Inverted corners in use
 
@@ -124,6 +165,9 @@ corners match everywhere and work in every browser.
 | Tabs | Active tab joins the panel with two concave corners (`tabs` kind). |
 | Card | Notch cut around the corner button with an even 6px gap (`notch` kind). |
 | Toast | Icon badge sits in a corner notch with curved shoulders (`badge-notch` kind). |
+| Split accordion | Closed items fuse into one card; where widths step, the joins are concave (`groupShape`). |
+| Swap field, player | A round button sits in a notch in the middle of an edge (`edgeNotchShape`). |
+| Bridge | Two cards joined by a concave waist that can pinch off (`bridgeShape`). |
 
 ## Interaction states
 

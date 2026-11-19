@@ -22,10 +22,18 @@ Tokens: `--t-press --t-hover --t-move --t-enter --t-morph`. JavaScript uses `ms(
 | --- | --- | --- |
 | `--ease-out` | `cubic-bezier(.23, 1, .32, 1)` | Entering, reacting to input |
 | `--ease-io` | `cubic-bezier(.65, 0, .35, 1)` | Moving from one item to another |
-| `--ease-spring` | A damped spring sampled into CSS `linear()` (bounce 0.12) | Thumbs, menus, sliding numbers, toasts |
+| `--ease-spring` | A damped spring sampled into CSS `linear()` (bounce 0.12, 0.3% overshoot) | Thumbs, menus, sliding numbers, toasts |
+| `--ease-bounce` | The same spring at bounce 0.42: about 10.7% overshoot, peaking at 34% of the duration | Toggles, the split accordion, playful moves |
 
-`springEasing(bounce)` in `sketch/src/shared.js` generates the `linear()` string, so CSS and the
-Web Animations API share one curve. Scaling a spring's duration keeps its shape.
+One formula in `foundations/motion/spring.ts` (mirrored by `tokens.spring()` in SCSS) serves every
+spring, so CSS and JS move together. Scaling a spring's duration keeps its shape.
+
+- `springEasing(bounce)`: the CSS `linear()` string. `RuMotion.spring` and `RuMotion.bouncy` hold
+  the two presets (`RU_BOUNCE.calm`, `RU_BOUNCE.bouncy`).
+- `springCurve(bounce)`: the same curve as a function of progress, for per-frame JS.
+- `RuSpring`: a value that springs to a target over a duration and keeps its velocity when the
+  target changes mid-flight, so an interrupted toggle reverses smoothly. Read it with `at(now)`
+  once per frame; drive the frames with `RuShapeAnimator` (see design.md, Animated redraws).
 
 ## Rules for every component
 
