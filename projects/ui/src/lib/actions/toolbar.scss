@@ -1,0 +1,26 @@
+// Toolbar and action bar share this sheet (unencapsulated, keyed on classes).
+.ru-toolbar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: calc(var(--r) + 4px);
+  max-width: 100%;
+
+  &[data-orientation='vertical'] { flex-direction: column; }
+  &[data-surface='float'] { padding: 5px; gap: 3px; }
+  &[data-surface='none'] { padding: 0; }
+}
+
+.ru-toolbar-separator {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  border-radius: 1px;
+  background: var(--row-line);
+
+  [data-orientation='vertical'] > & { width: 18px; height: 1px; margin: 4px 0; }
+}

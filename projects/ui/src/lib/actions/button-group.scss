@@ -1,0 +1,53 @@
+// Button group: one shaped surface; the buttons inside are paintless segments.
+$hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+
+.ru-btn-group {
+  display: inline-flex;
+  vertical-align: middle;
+  --seg-hover: var(--hover-fill);
+  --seg-line: var(--row-line);
+  --seg-line-hl: transparent;
+
+  &[data-variant='primary'] {
+    --seg-hover: rgb(255 255 255 / 0.12);
+    --seg-line: rgb(0 0 0 / 0.22);
+    --seg-line-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
+    color: var(--pri-fg);
+  }
+  &[data-seam='pinch'] { --seam-pinch: 3px; --seg-r: 12px; --seg-line: transparent; --seg-line-hl: transparent; }
+}
+
+.ru-btn-group-surface {
+  display: inline-flex;
+  border-radius: var(--r);
+
+  > .ru-btn {
+    --s-top: transparent;
+    --s-bot: transparent;
+    --s-ring: transparent;
+    --s-hl: transparent;
+    --s-shade: transparent;
+    --s-inset: transparent;
+    --s-drop: drop-shadow(0 0 0 transparent);
+    color: inherit;
+    border-radius: var(--seg-r, 6px);
+
+    &:first-child { border-top-left-radius: var(--r); border-bottom-left-radius: var(--r); }
+    &:last-child { border-top-right-radius: var(--r); border-bottom-right-radius: var(--r); }
+    &#{$hover} { --s-top: var(--seg-hover); --s-bot: var(--seg-hover); }
+    &[data-press]:not([data-disabled]) { --s-top: var(--seg-hover); --s-bot: var(--seg-hover); --s-inset: var(--n1-inset); }
+
+    // Seam: a hairline with a highlight on its right, inset from the top and bottom.
+    & + .ru-btn::before {
+      content: '';
+      position: absolute;
+      left: -0.5px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--seg-line);
+      box-shadow: 1px 0 0 var(--seg-line-hl);
+      pointer-events: none;
+    }
+  }
+}

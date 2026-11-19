@@ -1,0 +1,39 @@
+// Toggle button. Default (version A): off = ghost, on = raised +1 control.
+// Candidates B and C, put on any ancestor: `.ru-toggle-tint`, `.ru-toggle-sink`.
+@use '../../../styles/shape';
+
+$hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+
+.ru-toggle {
+  ru-icon { transition: color var(--t-hover) var(--ease-out); }
+  &[data-selected] { color: var(--fg); }
+}
+
+// B: on = ruby tint fill with ruby ink, no raise.
+.ru-toggle-tint .ru-toggle[data-selected] {
+  --s-top: color-mix(in oklab, var(--accent) 13%, transparent);
+  --s-bot: color-mix(in oklab, var(--accent) 13%, transparent);
+  --s-ring: color-mix(in oklab, var(--accent) 22%, transparent);
+  --s-hl: transparent;
+  --s-shade: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
+  color: var(--ruby-900);
+  &#{$hover} {
+    --s-top: color-mix(in oklab, var(--accent) 18%, transparent);
+    --s-bot: color-mix(in oklab, var(--accent) 18%, transparent);
+  }
+}
+
+// C: a physical latch. Off sits raised (+1), on stays pushed into a −1 well, 1px down.
+.ru-toggle-sink .ru-toggle {
+  @include shape.paint('p1');
+  color: var(--fg-2);
+  &#{$hover} { --s-ring: var(--p1-hover-ring); --s-drop: var(--p1-drop-hover); }
+  &[data-selected] {
+    @include shape.paint('n1');
+    --s-inset: var(--n1-inset);
+    color: var(--fg);
+    transform: translateY(1px);
+    &#{$hover} { --s-ring: var(--n1-hover-ring); --s-drop: var(--n1-drop); }
+  }
+}

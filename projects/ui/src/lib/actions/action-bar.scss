@@ -1,0 +1,94 @@
+// Action bar: the shared label for the hot item, in three candidate forms (data-mode).
+
+// tip: dark bubble above the bar that slides to the hot item and swaps its label in the direction
+// of travel. It jumps (no slide) when it appears.
+.ru-action-tip {
+  --s-top: var(--gray-1000);
+  --s-bot: color-mix(in oklab, var(--gray-1000), var(--gray-800) 30%);
+  --s-hl: rgb(255 255 255 / calc(0.12 * var(--hl)));
+  --s-drop: drop-shadow(0 4px 8px rgb(0 0 0 / calc(0.22 * var(--depth))));
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: var(--z-tooltip);
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 6px 0 10px;
+  border-radius: 9px;
+  color: var(--gray-100);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(calc(var(--x, 0px) - 50%)) translateY(4px) scale(0.96);
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--t-move) var(--ease-io),
+    opacity var(--t-hover) var(--ease-out);
+
+  &.on { opacity: 1; transform: translateX(calc(var(--x, 0px) - 50%)); }
+  &.jump { transition: opacity var(--t-hover) var(--ease-out), scale var(--t-hover) var(--ease-out); }
+  &:not(:has(kbd)) { padding-right: 10px; }
+
+  .ru-action-tip-body { display: inline-flex; align-items: center; gap: 8px; }
+  kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background: color-mix(in oklab, currentColor 16%, transparent);
+    color: inherit;
+    font: 500 11px/1 var(--font);
+  }
+}
+
+// pill: a raised control pill slides under the hot item; the items' own hover fill steps aside.
+.ru-action-pill {
+  z-index: 0;
+  border-radius: var(--r);
+  transition-property: transform, width, height, opacity;
+  &[data-empty] { visibility: visible; opacity: 0; }
+}
+.ru-action-bar[data-mode='pill'] [ruToolbarItem] {
+  z-index: 1;
+  &.ru-btn[data-variant='ghost']:is([data-hover], [data-hot]) { --s-top: transparent; --s-bot: transparent; }
+}
+
+// label: the hot icon button grows to show its aria-label inline (skiper52's hover expand, on a pill).
+.ru-action-bar[data-mode='label'] .ru-btn-only-icon {
+  display: inline-flex;
+  width: auto;
+  border-radius: var(--r);
+  padding: 0 calc((var(--h) - 18px) / 2);
+  transition:
+    color var(--t-hover) var(--ease-out),
+    transform var(--t-move) var(--ease-spring);
+
+  .ru-btn-spinner { display: none; }
+  &::after {
+    content: attr(aria-label);
+    max-width: 0;
+    margin-left: 0;
+    overflow: hidden;
+    color: var(--fg);
+    font-size: 13px;
+    opacity: 0;
+    filter: blur(1px);
+    transition:
+      max-width var(--t-move) var(--ease-io),
+      margin var(--t-move) var(--ease-io),
+      opacity var(--t-hover) var(--ease-out),
+      filter var(--t-hover) var(--ease-out);
+  }
+  &[data-hot]::after {
+    max-width: 120px;
+    margin-left: 6px;
+    opacity: 1;
+    filter: none;
+  }
+}

@@ -1,0 +1,117 @@
+// Buttons (`ruButton`, `ruIconButton`, and every button-like action built on them).
+// Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
+// Paint comes from the layer bundles (--pri-*, --p1-*); danger mirrors primary on the red scale.
+@use 'looks';
+
+$hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+
+.ru-btn {
+  --h: calc(34px * var(--density));
+  --pad: 14px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: var(--h);
+  min-width: var(--h);
+  padding: 0 var(--pad);
+  border: 0;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: var(--weight) 14px/1 var(--font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-move) var(--ease-spring);
+
+  ru-icon { font-size: 16px; }
+  &:not([data-layer]) { background: none; }
+
+  &[data-size='sm'] { --h: calc(28px * var(--density)); --pad: 10px; font-size: 13px; ru-icon { font-size: 14px; } }
+  &[data-size='lg'] { --h: calc(40px * var(--density)); --pad: 18px; font-size: 15px; ru-icon { font-size: 18px; } }
+  &[data-icon] { padding-left: calc(var(--pad) - 2px); }
+  &[data-icon-end] { padding-right: calc(var(--pad) - 2px); }
+
+  &[data-variant='primary'] { color: var(--pri-fg); }
+  &[data-variant='ghost'] {
+    color: var(--fg-2);
+    &#{$hover} { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); color: var(--fg); }
+    &[data-press]:not([data-disabled]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
+  }
+  &[data-variant='danger'] {
+    --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 16%));
+    --s-bot: var(--danger);
+    --s-ring: color-mix(in oklab, var(--danger), #000 28%);
+    --s-hl: rgb(255 255 255 / calc(0.26 * var(--hl)));
+    --s-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
+    --s-drop: drop-shadow(0 1px 1px color-mix(in oklab, var(--danger) calc(36% * var(--depth)), transparent))
+      drop-shadow(0 3px 6px color-mix(in oklab, var(--danger) calc(30% * var(--depth)), transparent));
+    color: var(--danger-on);
+    &#{$hover} {
+      --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 16% + 12%));
+      --s-bot: color-mix(in oklab, var(--danger), #fff 4%);
+      --s-hl: rgb(255 255 255 / calc(0.45 * var(--hl)));
+    }
+    &[data-press]:not([data-disabled]) {
+      --s-drop: drop-shadow(0 0 0 transparent);
+      --s-hl: transparent;
+      --s-inset: rgb(0 0 0 / calc(0.35 * var(--depth)));
+    }
+  }
+
+  &[data-disabled]:not([data-disabled='soft']),
+  &[data-disabled='soft'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  // Content and spinner share one grid cell, so loading never changes the width.
+  .ru-btn-body,
+  .ru-btn-spinner {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      transform var(--t-enter) var(--ease-spring),
+      filter var(--t-hover) var(--ease-out);
+  }
+  &[data-size='sm'] .ru-btn-body { gap: 6px; }
+  .ru-btn-spinner {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+    pointer-events: none;
+    ru-icon { animation: ru-btn-spin calc(720ms * var(--speed)) linear infinite paused; }
+  }
+  // Swap moves upward: the label leaves up with a little vertical blur, the spinner rises in.
+  &[data-pending] {
+    cursor: progress;
+    .ru-btn-body { opacity: 0; transform: translateY(-6px) scale(0.92); filter: blur(1.5px); }
+    .ru-btn-spinner { opacity: 1; transform: none; ru-icon { animation-play-state: running; } }
+  }
+}
+
+// Icon-only: square with G2 corners, or a circle.
+.ru-btn-only-icon {
+  --r-btn: min(var(--r), 10px);
+  padding: 0;
+  width: var(--h);
+  border-radius: var(--r-btn);
+  color: var(--fg-3);
+  ru-icon { font-size: 18px; }
+  &[data-size='sm'] ru-icon { font-size: 16px; }
+  &[data-size='lg'] ru-icon { font-size: 20px; }
+  &[data-round] { border-radius: 50%; }
+  &[data-variant='ghost'] { color: var(--fg-3); }
+  &[data-variant='secondary'] { color: var(--fg-2); }
+}
+
+@keyframes ru-btn-spin {
+  to { transform: rotate(1turn); }
+}

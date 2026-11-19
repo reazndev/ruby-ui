@@ -1,0 +1,66 @@
+// Hold to confirm. The fill runs linearly for the hold time (--hold-ms, already speed-scaled) and
+// drains quickly on early release. Pill ends stay round, so the fill clips to the pill radius.
+.ru-hold {
+  --hold-ink: color-mix(in oklab, var(--danger), #000 30%);
+  overflow: visible;
+
+  .ru-hold-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, color-mix(in oklab, var(--hold-ink), transparent 40%), var(--hold-ink));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t-move) var(--ease-out);
+    }
+  }
+  .ru-btn-body { position: relative; }
+  &[data-holding] .ru-hold-fill::before {
+    transform: scaleX(1);
+    transition: transform calc(var(--hold-ms) * 1ms) linear;
+  }
+  // Full: a small press-back pop says "let go now".
+  &[data-full] { transform: translateY(1px) scale(1.03); }
+
+  .ru-hold-label { display: inline-grid; }
+  .ru-hold-idle,
+  .ru-hold-confirm { grid-area: 1 / 1; transition: opacity var(--t-hover) var(--ease-out), translate var(--t-enter) var(--ease-spring); }
+  .ru-hold-confirm { opacity: 0; translate: 0 6px; }
+  &[data-arming] {
+    .ru-hold-idle { opacity: 0; translate: 0 -6px; }
+    .ru-hold-confirm { opacity: 1; translate: none; }
+  }
+
+  // Ring: drawn just outside the round button.
+  .ru-hold-ring {
+    position: absolute;
+    inset: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+    rotate: -90deg;
+    pointer-events: none;
+    overflow: visible;
+    circle {
+      fill: none;
+      stroke: var(--danger);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset var(--t-move) var(--ease-out), opacity var(--t-hover) var(--ease-out);
+      opacity: 0;
+    }
+  }
+  &[data-holding] .ru-hold-ring circle {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset calc(var(--hold-ms) * 1ms) linear, opacity var(--t-hover) var(--ease-out);
+  }
+  &[data-arming] .ru-hold-ring circle { opacity: 1; stroke-dashoffset: 0; }
+}
