@@ -1,0 +1,77 @@
+# AGENTS.md
+
+ruby-ui is an Angular 22 + SCSS component library (`@ruby/ui`, selector prefix `ru`). Behavior
+and accessibility come from ng-primitives and the Angular CDK; we write the visuals and the motion.
+The look is decided and lives in the sketch (`sketch/`), which is the reference for every component.
+
+Read `docs/README.md` first. The rules below are non-negotiable unless the user changes them.
+
+## Workspace
+
+| Path | What it is |
+| --- | --- |
+| `projects/ui` | The library (`@ruby/ui`). Export every public piece from `src/public-api.ts`. |
+| `projects/showcase` | App that shows the components. `npm start` serves it. |
+| `sketch/` | The HTML/CSS/JS prototype the library is ported from. See `docs/sketch.md`. |
+| `docs/` | Design rules, motion rules, references, decisions and the v1 component list. |
+
+Commands:
+
+```bash
+npm start                      # ng serve showcase at http://localhost:4200
+npx ng build ui                # build the library
+node sketch/build.js           # rebuild the sketch into projects/showcase/public/sketch
+node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector] [setup js]
+                               # Playwright screenshot; DPR=2 env for zoom
+```
+
+## Design rules
+
+- **Base style:** the Linear base. Linear's cool neutrals (dark ground `#0f1011`, light `#fafafb`,
+  layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
+  Figtree only. Values: `docs/design.md`.
+- **Inverted (concave) corners are a cornerstone.** Tabs melt into their panel, cards have notches
+  around corner buttons, toasts have a notched badge. Always draw them with the shape engine, never
+  with CSS fillers, masks or clip-path hacks.
+- **G2 corners everywhere** (smoothing 0.6) through our own SVG shape engine, so they work in every
+  browser. Do not use CSS `corner-shape` or third-party squircle libraries. Circles and pill ends
+  stay round.
+- **Lowkey 3D on every component:** gradient caps with a top highlight, soft wells with an inner
+  shadow, subtle drop shadows. Flat "hairline" looks were rejected.
+- **Five layers:** −2 well, −1 field, 0 ground, +1 raised, +2 float. No raised-on-raised stacking
+  beyond one step; a recessed tray holding raised controls is fine.
+- **Tokens only.** Every color, radius, shadow and duration comes from a token. Radius (`--r`,
+  `--r-card`), smoothing (`--smooth`) and depth knobs stay tokens so they can change later.
+- **Light and dark** are both required for every state (hover, active, focus, disabled, loading).
+
+## Motion rules
+
+1. **Origin:** motion starts where the user acted. Popups grow from the element that opened them.
+2. **Direction:** swapped content moves in the direction of travel.
+3. **Motion blur:** travelling things get a subtle directional blur (SVG `feGaussianBlur` on one axis).
+4. **Easing:** item-to-item moves ease in and out; entering and reacting use ease-out or the spring.
+5. **No dead zones:** in toolbars, menus and tab bars the nearest item is always hovered.
+6. **Hover sinks, press goes down:** hover brightens and sinks 0.5px with a tighter shadow; press
+   moves 1px down. Nothing lifts on hover.
+7. **Popups stay on top** of sibling surfaces.
+8. **One global speed:** Instant plus five speeds; every duration is a base value times `--speed`.
+   `prefers-reduced-motion` starts at Instant.
+
+Details and values: `docs/motion.md`.
+
+## Quality bar
+
+The existing sketch components (button, split button with menu, action bar with sliding tooltip,
+segmented control, switch, tabs, fields, notched card with sliding number, toast stack) show the
+expected quality. Match it for every new component: check it in both themes, at Instant and at a
+slow speed, with keyboard focus, and with the pointer moving between items. Take Playwright
+screenshots to verify instead of assuming.
+
+## Code
+
+- Angular standalone components, signals, `ChangeDetectionStrategy.OnPush`, inputs via `input()`.
+- Build on ng-primitives directives (host directives or composition); never re-implement keyboard
+  and ARIA logic that ng-primitives or the CDK already provide.
+- One overlay positioning stack for every floating element (see `docs/decisions.md`).
+- Keep components small; shared logic (shape engine, motion helpers, hover zones) lives in the
+  library's foundations, not copied per component.

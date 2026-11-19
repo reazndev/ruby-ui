@@ -1,0 +1,23 @@
+// Screenshot a built page. Usage:
+//   node tools/shoot.js <page.html> <light|dark> <width> <out.png> [css selector] [setup js]
+// Prints console errors and horizontal overflow. "setup js" runs in the page before the capture.
+const path = require('path');
+const { chromium } = require(path.join(__dirname, '../../node_modules/playwright-core'));
+(async () => {
+  const [page, mode = 'light', width = '1280', out = 'shot.png', sel, setup] = process.argv.slice(2);
+  const browser = await chromium.launch({ executablePath: `${process.env.HOME}/.cache/ms-playwright/chromium-1194/chrome-linux/chrome` });
+  const p = await browser.newPage({ viewport: { width: +width, height: 900 }, colorScheme: mode, deviceScaleFactor: +(process.env.DPR || 1) });
+  const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  await p.addInitScript(() => { try { localStorage.clear(); } catch {} });
+  await p.goto(`file://${path.resolve(page)}`);
+  await p.waitForTimeout(1500);
+  if (setup) { await p.evaluate(setup); await p.waitForTimeout(900); }
+  const target = sel ? await p.$(sel) : null;
+  if (sel && !target) errs.push(`selector not found: ${sel}`);
+  await (target || p).screenshot({ path: out, ...(target ? {} : { fullPage: true }) });
+  const overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  console.log(`${out} overflow=${overflow} ${errs.length ? 'ERRORS: ' + errs.join(' | ') : 'no errors'}`);
+  await browser.close();
+})();

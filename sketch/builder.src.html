@@ -1,0 +1,271 @@
+<title>Library Style Builder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Nunito:wght@300..900&display=swap">
+<style>
+/*@TOKENS*/
+/*@BASE*/
+
+/* Builder layout: options on the left, a sticky preview of the chosen style on the right. */
+.b-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; padding-block: 40px 20px; }
+.b-head h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.025em; font-weight: 650; line-height: 1.1; }
+.b-head p { max-width: 60ch; margin-top: 8px; }
+.b-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 80px; }
+.b-preview {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px);
+  max-height: calc(100vh - 82px); overflow: auto;
+  display: grid; gap: 12px; padding: 16px;
+  border-radius: 20px; background: var(--l-n2-bg); box-shadow: var(--l-n2);
+}
+.b-preview .stage { gap: 12px; padding: 14px; }
+.b-preview h2 { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.b-preview h2 span { font-weight: 500; color: var(--fg-3); }
+
+.group { padding-block: 26px 4px; scroll-margin-top: 70px; }
+.group > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 14px; }
+.group h2 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+.group > header p { color: var(--fg-2); flex-basis: 100%; }
+
+/* Variant tiles */
+.v-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.v-grid.one { grid-template-columns: minmax(0, 1fr); }
+.v-tile {
+  position: relative; min-width: 0; display: grid; gap: 14px; align-content: start;
+  padding: 14px; border-radius: 16px; cursor: pointer;
+  background: var(--l-0-bg); box-shadow: var(--l-0);
+  outline: 2px solid transparent; outline-offset: 2px;
+  transition: outline-color var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out);
+}
+.v-tile:hover { box-shadow: var(--l-p1); }
+.v-tile[aria-checked='true'] { outline-color: var(--accent); }
+.v-tile .v-meta { display: flex; align-items: baseline; gap: 8px; }
+.v-tile .v-id {
+  flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px;
+  background: var(--l-n1-bg); box-shadow: var(--l-n1); font-size: 12px; font-weight: 700; text-transform: uppercase;
+}
+.v-tile[aria-checked='true'] .v-id { background: var(--accent); color: #fff; box-shadow: none; }
+.v-tile .v-name { font-weight: 600; font-size: 14px; }
+.v-tile .v-note { font-size: 12.5px; color: var(--fg-2); line-height: 1.4; }
+.v-stage { display: grid; place-items: center; align-content: center; gap: 14px; min-height: 120px; padding: 18px 8px; }
+.v-stage.wide { justify-items: stretch; }
+.v-empty { font-size: 13px; color: var(--fg-3); padding: 16px; border-radius: 12px; background: var(--l-n1-bg); box-shadow: var(--l-n1); }
+
+/* Global controls */
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  height: 30px; padding: 0 10px 0 6px; display: inline-flex; align-items: center; gap: 6px;
+  border: 0; border-radius: 9px; background: transparent; color: var(--fg-2); font: 500 13px var(--font); cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out);
+}
+.chip b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--l-n1-bg); box-shadow: var(--l-n1); font-size: 11px; }
+.chip:hover { background-color: var(--hover-fill); color: var(--fg); }
+.chip[aria-pressed='true'] { background: var(--l-p1-bg); box-shadow: var(--l-p1); color: var(--fg); }
+.knobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin-top: 18px; }
+.knob { display: grid; gap: 6px; }
+.knob label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; color: var(--fg-2); }
+.knob output { color: var(--fg); font-variant-numeric: tabular-nums; }
+.range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--l-n1-bg); box-shadow: var(--l-n1); }
+.range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--l-n1-bg); box-shadow: var(--l-n1); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--l-p1-bg); box-shadow: var(--l-p1); }
+.range::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--l-p1-bg); box-shadow: var(--l-p1); }
+.primary-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; font-size: 13px; color: var(--fg-2); font-weight: 500; }
+.export { margin-top: 10px; }
+.export pre { margin: 10px 0 0; padding: 12px; border-radius: 12px; background: var(--l-n2-bg); box-shadow: var(--l-n2); overflow-x: auto; font-size: 12px; }
+
+@media (max-width: 1000px) {
+  .b-grid { grid-template-columns: minmax(0, 1fr); }
+  .b-preview { position: static; max-height: none; order: -1; }
+}
+@media (max-width: 640px) {
+  .v-grid, .knobs { grid-template-columns: minmax(0, 1fr); }
+}
+
+/*@VARIANTS*/
+</style>
+
+<!--@SPRITE-->
+
+<!--@BAR-->
+
+<main class="wrap">
+  <div class="b-head">
+    <div>
+      <h1>Style builder</h1>
+      <p class="muted">Tune the Linear base with the knobs, then pick one version of each component. The preview shows your combination. <a href="index.html">Back to the sketches</a></p>
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost" id="reset">Reset</button>
+      <button class="btn btn-primary" id="copy">Copy config</button>
+    </div>
+  </div>
+
+  <div class="b-grid dir" id="pick">
+    <div class="b-options">
+      <section class="group" id="g-global">
+        <header><h2>Global</h2><p>Applies to every component. Picking a direction sets all knobs at once.</p></header>
+        <div class="presets" id="presets"></div>
+        <div class="knobs" id="knobs"></div>
+        <div id="options"></div>
+        <div class="primary-row"><span>Primary action</span>
+          <div class="seg" role="radiogroup" aria-label="Primary action" id="primary">
+            <span class="seg-thumb"></span>
+            <button role="radio" aria-checked="true" data-v="ruby">Ruby</button>
+            <button role="radio" aria-checked="false" data-v="gloss">Ruby gloss</button>
+            <button role="radio" aria-checked="false" data-v="neutral">Neutral</button>
+          </div>
+        </div>
+      </section>
+      <div id="groups"></div>
+      <section class="group export">
+        <header><h2>Config</h2><p>Copy this into the plan, or send it back to me.</p></header>
+        <pre id="config"></pre>
+      </section>
+    </div>
+    <aside class="b-preview" id="preview" aria-label="Preview of your style"></aside>
+  </div>
+</main>
+
+<ol class="toaster" id="toaster" aria-live="polite"></ol>
+
+<script>
+/*@SHARED*/
+const VARIANT_META = /*@VARIANT_META*/;
+const GROUPS = [
+  { id: 'buttons', name: 'Buttons', note: 'Primary, secondary, ghost, the split button and its menu.', base: 'The current recipe' },
+  { id: 'actionbar', name: 'Action bar', note: 'A tray of actions with a tooltip that slides between them.', base: 'Recessed tray, raised primary' },
+  { id: 'segmented', name: 'Segmented control', note: 'A short set of options with a sliding thumb.', base: 'Raised thumb in a field' },
+  { id: 'switch', name: 'Switch', note: 'On and off toggles.', base: 'Field track, raised thumb' },
+  { id: 'tabs', name: 'Tabs', note: 'Tabs with their panel. Inverted corners are welcome here.', base: 'Tab melts into the panel', wide: true },
+  { id: 'field', name: 'Inputs', note: 'Text fields with labels, help text and a search field.', base: 'Recessed field' },
+  { id: 'card', name: 'Card', note: 'A card with a sliding number and a corner action.', base: 'Notch cut with inverted corners' },
+  { id: 'toast', name: 'Toast', note: 'Notifications that stack in the corner.', base: 'Floating card' },
+];
+const KNOBS = [
+  { key: 'depth', label: 'Depth', min: 0, max: 2, step: .05 },
+  { key: 'hl', label: 'Highlight', min: 0, max: 2, step: .05 },
+  { key: 'grad', label: 'Gradient', min: 0, max: 1.5, step: .05 },
+  { key: 'ring', label: 'Ring', min: 0, max: 2, step: .05 },
+  { key: 'r', label: 'Control radius', min: 0, max: 24, step: 1, unit: 'px', pill: true },
+  { key: 'rCard', label: 'Card radius', min: 0, max: 32, step: 1, unit: 'px' },
+  { key: 'bounce', label: 'Spring bounce', min: 0, max: .5, step: .01 },
+  { key: 'density', label: 'Density', min: .85, max: 1.2, step: .01 },
+  { key: 'weight', label: 'Label weight', min: 400, max: 750, step: 10 },
+  { key: 'glass', label: 'Glass', min: 0, max: 1, step: .05 },
+  { key: 'smooth', label: 'Corner smoothing (0 = G1)', min: 0, max: 1, step: .05 },
+];
+const variantsOf = (g) => [{ id: 'a', name: 'Base', note: GROUPS.find((x) => x.id === g).base }, ...(VARIANT_META[g] || [])];
+const defaults = () => ({ preset: 'linear', ...structuredClone(DIRS.find((d) => d.id === 'linear')), variants: { ...Object.fromEntries(GROUPS.map((g) => [g.id, 'a'])), ...DIRS.find((d) => d.id === 'linear').variants } });
+
+let state = (() => { try { return { ...defaults(), ...JSON.parse(store.get('sb-state-v6')) }; } catch { return defaults(); } })();
+const pick = $('#pick');
+const preview = $('#preview');
+const showToast = (title, body) => toast(title, body);
+const dataKey = (g) => `v${g[0].toUpperCase()}${g.slice(1)}`;
+
+/* Global knobs */
+$('#presets').innerHTML = DIRS.map((d) => `<button class="chip" data-id="${d.id}" aria-pressed="false" title="${d.note}"><b>${d.letter}</b>${d.name}</button>`).join('');
+$('#knobs').innerHTML = KNOBS.map((k) => `<div class="knob"><label for="k-${k.key}">${k.label}<output id="o-${k.key}"></output></label><input class="range" type="range" id="k-${k.key}" data-key="${k.key}" min="${k.min}" max="${k.max}" step="${k.step}"></div>`).join('');
+/* Quick options: corner presets set the smoothing knob. */
+const OPTIONS = [
+  { key: 'corner', label: 'Corners', values: [['g1', 'G1 arc'], ['g2', 'G2 smooth'], ['squircle', 'Squircle']] },
+];
+const OPTION_KNOBS = {
+  corner: { g1: { smooth: 0 }, g2: { smooth: .6 }, squircle: { smooth: 1 } },
+};
+$('#options').innerHTML = OPTIONS.map((o) => `<div class="primary-row"><span>${o.label}</span>
+  <div class="seg" role="radiogroup" aria-label="${o.label}" data-option="${o.key}"><span class="seg-thumb"></span>
+  ${o.values.map(([v, n]) => `<button role="radio" aria-checked="false" data-v="${v}">${n}</button>`).join('')}</div></div>`).join('');
+$$('#options .seg').forEach((seg) => initSeg(seg, (v) => {
+  const key = seg.dataset.option;
+  state = { ...state, options: { ...state.options, [key]: v }, knobs: { ...state.knobs, ...(OPTION_KNOBS[key]?.[v] || {}) } };
+  render();
+}));
+const fmt = (k, v) => (k.pill && v >= 999 ? 'Pill' : `${v}${k.unit || ''}`);
+
+function render() {
+  applyStyle(pick, state);
+  applyStyle($('#toaster'), state);
+  $('#toaster').classList.add('dir');
+  KNOBS.forEach((k) => {
+    const v = state.knobs[k.key] ?? KNOB_DEFAULTS[k.key];
+    $(`#k-${k.key}`).value = k.pill && v >= 999 ? k.max : v;
+    $(`#o-${k.key}`).textContent = fmt(k, v);
+  });
+  $$('#presets .chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === state.preset)));
+  $$('#primary button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === state.primary)));
+  const options = { corner: 'g2', ...state.options };
+  $$('#options .seg').forEach((seg) => $$('button', seg).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === options[seg.dataset.option]))));
+  GROUPS.forEach((g) => {
+    preview.dataset[dataKey(g.id)] = state.variants[g.id];
+    $('#toaster').dataset[dataKey(g.id)] = state.variants[g.id];
+    $$(`[data-group="${g.id}"] .v-tile`).forEach((t) => t.setAttribute('aria-checked', String(t.dataset.v === state.variants[g.id])));
+    const label = $(`#pv-${g.id}`);
+    if (label) label.textContent = variantsOf(g.id).find((v) => v.id === state.variants[g.id])?.name || '';
+  });
+  $('#config').textContent = JSON.stringify({ preset: state.preset, primary: state.primary, options: { corner: 'g2', ...state.options }, knobs: state.knobs, variants: state.variants }, null, 2);
+  store.set('sb-state-v6', JSON.stringify(state));
+  requestAnimationFrame(() => relayout(pick));
+}
+
+$('#presets').addEventListener('click', (e) => {
+  const c = e.target.closest('.chip');
+  if (!c) return;
+  const d = DIRS.find((x) => x.id === c.dataset.id);
+  state = { ...state, preset: d.id, primary: d.primary, knobs: { ...KNOB_DEFAULTS, ...d.knobs }, variants: { ...state.variants, ...d.variants } };
+  render();
+});
+$('#knobs').addEventListener('input', (e) => {
+  const k = KNOBS.find((x) => x.key === e.target.dataset.key);
+  if (!k) return;
+  let v = parseFloat(e.target.value);
+  if (k.pill && v >= k.max) v = 999;
+  state = { ...state, preset: null, knobs: { ...state.knobs, [k.key]: v } };
+  render();
+});
+initSeg($('#primary'), (v) => { state = { ...state, primary: v }; render(); });
+
+/* Variant tiles per group */
+$('#groups').innerHTML = GROUPS.filter((g) => variantsOf(g.id).length > 1).map((g) => `
+  <section class="group" data-group="${g.id}" id="g-${g.id}">
+    <header><h2>${g.name}</h2><span class="faint">${variantsOf(g.id).length} versions</span><p>${g.note}</p></header>
+    <div class="v-grid ${g.wide ? 'one' : ''}" role="radiogroup" aria-label="${g.name} versions">
+      ${variantsOf(g.id).map((v) => `
+        <div class="v-tile" role="radio" tabindex="0" aria-checked="false" data-v="${v.id}" data-v-${g.id}="${v.id}">
+          <div class="v-meta"><span class="v-id">${v.id}</span><span class="v-name">${v.name}</span></div>
+          <p class="v-note">${v.note}</p>
+          <div class="v-stage ${g.wide ? 'wide' : ''}">${COMPONENTS[g.id]()}</div>
+        </div>`).join('')}
+    </div>
+  </section>`).join('');
+$('#groups').addEventListener('click', (e) => {
+  const tile = e.target.closest('.v-tile');
+  if (!tile) return;
+  const g = tile.closest('[data-group]').dataset.group;
+  if (state.variants[g] === tile.dataset.v) return;
+  state = { ...state, variants: { ...state.variants, [g]: tile.dataset.v } };
+  render();
+});
+$('#groups').addEventListener('keydown', (e) => {
+  const tile = e.target.closest('.v-tile');
+  if (tile && e.target === tile && (e.key === 'Enter' || e.key === ' ')) { tile.click(); e.preventDefault(); }
+});
+wireUp($('#groups'), showToast);
+
+/* Preview of the chosen combination */
+const PREVIEW = [['buttons'], ['actionbar'], ['segmented', 'switch'], ['tabs'], ['card'], ['field'], ['toast']];
+preview.innerHTML = `<h2>Your style</h2>` + PREVIEW.map((ids) => `
+  <div class="stage"><h2>${ids.map((id) => GROUPS.find((g) => g.id === id).name).join(' and ')}<span>${ids.map((id) => `<span id="pv-${id}"></span>`).join(' · ')}</span></h2>
+  <div class="v-stage ${ids[0] === 'tabs' || ids[0] === 'field' ? 'wide' : ''}">${ids.map((id) => COMPONENTS[id]()).join('')}</div></div>`).join('');
+wireUp(preview, showToast);
+
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#config').textContent); showToast('Config copied', 'Paste it into the plan or send it to me'); }
+  catch { $('#config').scrollIntoView({ block: 'center' }); showToast('Copy blocked', 'Select the config at the bottom instead'); }
+});
+$('#reset').addEventListener('click', () => { state = defaults(); render(); });
+
+initGlobalControls();
+render();
+</script>
