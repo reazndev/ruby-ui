@@ -126,7 +126,7 @@ export class RuSelect<T> {
   readonly search = input(false, { transform: booleanAttribute });
   readonly searchPlaceholder = input('Search');
 
-  protected readonly state = injectSelectState<T>();
+  protected readonly state: ReturnType<typeof injectSelectState<T>> = injectSelectState<T>();
   protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly chevrons = ruChevronsUpDown;
   protected readonly searchIcon = ruSearch;
