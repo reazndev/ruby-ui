@@ -1,0 +1,57 @@
+import { ChangeDetectionStrategy, Component, Directive, booleanAttribute, input, numberAttribute } from '@angular/core';
+import { ASCII_ART_DEFAULTS, ASCII_DEFAULTS, AsciiArt, AsciiEffect, AsciiOptions, AsciiPatternName } from './core/ascii';
+import { hostPixelEffect } from './effect';
+
+/**
+ * Renders the image, video or canvas inside the host as characters. The media stays in the DOM,
+ * invisible, so it keeps the size and the alt text.
+ *
+ *   <figure ruAscii color="sampled" pointer><img src="…" alt="…" /></figure>
+ */
+@Directive({ selector: '[ruAscii]' })
+export class RuAscii {
+  /** Characters from empty to dense. */
+  readonly ramp = input(ASCII_DEFAULTS.ramp, { alias: 'ruAscii', transform: (v: string) => v || ASCII_DEFAULTS.ramp });
+  /** Cell height in CSS pixels. */
+  readonly cell = input(ASCII_DEFAULTS.cell, { transform: numberAttribute });
+  /** A token (`--fg`), a CSS color, or `sampled`. */
+  readonly color = input(ASCII_DEFAULTS.color);
+  readonly trigger = input<AsciiOptions['trigger']>(ASCII_DEFAULTS.trigger);
+  /** A ripple that follows the pointer. */
+  readonly pointer = input(ASCII_DEFAULTS.pointer, { transform: booleanAttribute });
+
+  constructor() {
+    hostPixelEffect(
+      (host, speed) => new AsciiEffect(host, speed),
+      () => ({ ramp: this.ramp(), cell: this.cell(), color: this.color(), trigger: this.trigger(), pointer: this.pointer() }),
+    );
+  }
+}
+
+/**
+ * A generative character animation for loaders and hero art. Size it with CSS.
+ *
+ *   <ru-ascii-art pattern="torus" label="Spinning ring" />
+ */
+@Component({
+  selector: 'ru-ascii-art',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+  host: { role: 'img', '[attr.aria-label]': 'label()' },
+  styles: ':host { display: block; position: relative; min-height: 1em; }',
+})
+export class RuAsciiArt {
+  readonly pattern = input<AsciiPatternName>(ASCII_ART_DEFAULTS.pattern);
+  readonly ramp = input(ASCII_ART_DEFAULTS.ramp);
+  readonly cell = input(ASCII_ART_DEFAULTS.cell, { transform: numberAttribute });
+  /** One color for every glyph, or a list mapped from sparse to dense cells. */
+  readonly color = input<string | readonly string[]>(ASCII_ART_DEFAULTS.color);
+  readonly label = input.required<string>();
+
+  constructor() {
+    hostPixelEffect(
+      (host, speed) => new AsciiArt(host, speed),
+      () => ({ pattern: this.pattern(), ramp: this.ramp(), cell: this.cell(), color: this.color() }),
+    );
+  }
+}

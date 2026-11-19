@@ -1,0 +1,81 @@
+/*
+ * Media sources for pixel effects: an <img>, <video> or <canvas>. Framework-free.
+ */
+
+export type PixelSource = HTMLImageElement | HTMLVideoElement | HTMLCanvasElement;
+
+/** The media element an effect reads: the first img/video/canvas child of the host. */
+export const findSource = (host: HTMLElement): PixelSource | null =>
+  host.querySelector<PixelSource>(':scope > img, :scope > video, :scope > canvas:not(.ru-pixel-canvas)');
+
+export function sourceSize(src: PixelSource): readonly [number, number] {
+  if (src instanceof HTMLImageElement) return [src.naturalWidth, src.naturalHeight];
+  if (src instanceof HTMLVideoElement) return [src.videoWidth, src.videoHeight];
+  return [src.width, src.height];
+}
+
+export const sourceReady = (src: PixelSource): boolean =>
+  src instanceof HTMLVideoElement ? src.readyState >= 2 : sourceSize(src)[0] > 0;
+
+/** True when the source changes by itself: a playing video or a canvas. */
+export const sourceLive = (src: PixelSource): boolean =>
+  src instanceof HTMLVideoElement ? !src.paused && !src.ended : src instanceof HTMLCanvasElement;
+
+/** Calls `fn` when the source gets (new) pixels: image load, video data or play. */
+export function onSourceChange(src: PixelSource, fn: () => void): () => void {
+  const events = src instanceof HTMLVideoElement ? ['loadeddata', 'play', 'seeked'] : ['load'];
+  events.forEach((e) => src.addEventListener(e, fn));
+  return () => events.forEach((e) => src.removeEventListener(e, fn));
+}
+
+/** The part of a `sw`×`sh` source that `object-fit: cover` shows in a `dw`×`dh` box. */
+export function coverCrop(sw: number, sh: number, dw: number, dh: number): readonly [number, number, number, number] {
+  const scale = Math.max(dw / sw, dh / sh);
+  const w = dw / scale;
+  const h = dh / scale;
+  return [(sw - w) / 2, (sh - h) / 2, w, h];
+}
+
+/** Reads a source scaled down to a small grid. The browser's downscale averages each cell. */
+export class Sampler {
+  private readonly canvas = document.createElement('canvas');
+  private readonly ctx = this.canvas.getContext('2d', { willReadFrequently: true })!;
+
+  /** RGBA bytes of the source covered into `cols`×`rows`, cropped like a `boxW`×`boxH` cover box. */
+  sample(src: PixelSource, cols: number, rows: number, boxW = cols, boxH = rows): Uint8ClampedArray {
+    if (this.canvas.width !== cols || this.canvas.height !== rows) {
+      this.canvas.width = cols;
+      this.canvas.height = rows;
+    }
+    const [sw, sh] = sourceSize(src);
+    const [sx, sy, cw, ch] = coverCrop(sw, sh, boxW, boxH);
+    this.ctx.imageSmoothingQuality = 'medium';
+    this.ctx.drawImage(src, sx, sy, cw, ch, 0, 0, cols, rows);
+    return this.ctx.getImageData(0, 0, cols, rows).data;
+  }
+}
+
+/** Luminance (0..1) of RGBA bytes, stretched so the darkest and brightest 1% reach the ends. */
+export function luminance(rgba: Uint8ClampedArray, out: Float32Array, range?: { lo: number; hi: number }): void {
+  const hist = new Uint32Array(256);
+  for (let i = 0, p = 0; i < out.length; i++, p += 4) {
+    const l = 0.2126 * rgba[p] + 0.7152 * rgba[p + 1] + 0.0722 * rgba[p + 2];
+    out[i] = l;
+    hist[l | 0]++;
+  }
+  const cut = out.length * 0.01;
+  let lo = 0;
+  let hi = 255;
+  for (let sum = 0; lo < 255 && (sum += hist[lo]) < cut; lo++);
+  for (let sum = 0; hi > 0 && (sum += hist[hi]) < cut; hi--);
+  if (range) {
+    // Live sources ease their range (start it at hi 0), so the picture does not pump frame to frame.
+    const k = range.hi ? 0.1 : 1;
+    range.lo += (lo - range.lo) * k;
+    range.hi += (hi - range.hi) * k;
+    lo = range.lo;
+    hi = range.hi;
+  }
+  const span = Math.max(24, hi - lo);
+  for (let i = 0; i < out.length; i++) out[i] = Math.min(1, Math.max(0, (out[i] - lo) / span));
+}
