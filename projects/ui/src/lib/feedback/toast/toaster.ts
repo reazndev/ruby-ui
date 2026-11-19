@@ -1,0 +1,130 @@
+import { Injectable, InjectionToken, Provider, inject } from '@angular/core';
+import { NgpToastConfig, NgpToastManager, NgpToastRef, provideToastConfig } from 'ng-primitives/toast';
+import { RuIconData } from '../../icons';
+import { RuToast, RuToastContext } from './toast';
+import { RuToastStatus, RuToastVariant } from './toast-card';
+
+/** What a toast says. */
+export interface RuToastData {
+  title: string;
+  body?: string;
+  status?: RuToastStatus;
+  /** Replaces the status icon. */
+  icon?: RuIconData;
+  /** One action; running it also dismisses the toast. */
+  action?: { label: string; run: () => void };
+}
+
+export interface RuToastOptions extends RuToastData {
+  variant?: RuToastVariant;
+  placement?: RuToastPlacement;
+  /** Time on screen in ms. Loading toasts stay until they are updated. */
+  duration?: number;
+}
+
+export interface RuToastRef {
+  dismiss(): void;
+  /** Changes the toast in place; its icon morphs to the new status and its timer restarts. */
+  update(data: Partial<RuToastData>): void;
+}
+
+/** Messages for `promise()`. Success and error can read the result or the error. */
+export interface RuToastPromiseMessages<T> {
+  loading: string | RuToastData;
+  success: string | RuToastData | ((value: T) => string | RuToastData);
+  error: string | RuToastData | ((error: unknown) => string | RuToastData);
+}
+
+export interface RuToasterDefaults {
+  variant: RuToastVariant;
+  /** Unset: each variant's own edge (notch bottom-end, island top-center, ring bottom-center). */
+  placement?: RuToastPlacement;
+  duration: number;
+}
+
+/** Where the stack sits: `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center` or `bottom-end`. */
+export type RuToastPlacement = NgpToastConfig['placement'];
+type SwipeDirection = NgpToastConfig['swipeDirections'][number];
+
+const DEFAULTS: RuToasterDefaults = { variant: 'notch', duration: 4000 };
+
+export const RU_TOASTER_DEFAULTS = new InjectionToken<RuToasterDefaults>('RU_TOASTER_DEFAULTS', {
+  factory: () => DEFAULTS,
+});
+
+const PLACEMENT: Record<RuToastVariant, RuToastPlacement> = {
+  notch: 'bottom-end',
+  island: 'top-center',
+  ring: 'bottom-center',
+};
+
+/**
+ * Toaster defaults for the app: the stack sits at `--z-toast`, 24px from the edges, three deep.
+ *
+ *   providers: [provideRuToaster({ variant: 'island' })]
+ */
+export function provideRuToaster(defaults: Partial<RuToasterDefaults> = {}): Provider[] {
+  return [
+    ...provideToastConfig({ zIndex: 60, gap: 12, maxToasts: 3, offsetTop: 24, offsetBottom: 24, offsetLeft: 24, offsetRight: 24 }),
+    { provide: RU_TOASTER_DEFAULTS, useValue: { ...DEFAULTS, ...defaults } },
+  ];
+}
+
+const asData = (v: string | RuToastData): RuToastData => (typeof v === 'string' ? { title: v } : v);
+
+/** Swipe out toward the edges the stack touches. */
+function swipeDirections(placement: RuToastPlacement): SwipeDirection[] {
+  const [y, x] = placement.split('-');
+  const side: SwipeDirection | null = x === 'end' ? 'right' : x === 'start' ? 'left' : null;
+  return [y as SwipeDirection, ...(side ? [side] : [])];
+}
+
+/**
+ * Shows toasts: a Sonner-like stack on ng-primitives toast. Newest in front, older ones tucked
+ * behind; hover opens the stack and pauses the timers; swipe dismisses; the region is a polite
+ * live region, so screen readers announce each toast.
+ *
+ *   toaster.show({ title: 'Deployed', body: 'main is live', status: 'success' });
+ *   toaster.promise(save(), { loading: 'Saving', success: 'Saved', error: 'Could not save' });
+ */
+@Injectable({ providedIn: 'root' })
+export class RuToaster {
+  private readonly manager = inject(NgpToastManager);
+  private readonly defaults = inject(RU_TOASTER_DEFAULTS);
+
+  show(input: string | RuToastOptions): RuToastRef {
+    const { variant = this.defaults.variant, placement, duration = this.defaults.duration, ...data } = asData(input) as RuToastOptions;
+    const where = placement ?? this.defaults.placement ?? PLACEMENT[variant];
+    const loading = data.status === 'loading';
+    let context: RuToastContext = { data, variant, duration, persistent: loading };
+    const ref: NgpToastRef<RuToastContext> = this.manager.show(RuToast, {
+      context,
+      placement: where,
+      duration,
+      persistent: loading,
+      swipeDirections: swipeDirections(where),
+    });
+    return {
+      dismiss: () => void ref.dismiss(),
+      update: (changes) => {
+        const persistent = (changes.status ?? context.data.status) === 'loading';
+        context = { ...context, data: { ...context.data, ...changes }, persistent };
+        ref.update({ context, persistent });
+      },
+    };
+  }
+
+  /** A loading toast that turns into success or error when the task settles. Returns the task. */
+  promise<T>(task: Promise<T>, messages: RuToastPromiseMessages<T>, options: Omit<RuToastOptions, keyof RuToastData> = {}): Promise<T> {
+    const ref = this.show({ ...options, status: 'loading', ...asData(messages.loading) });
+    const settle = <V>(message: RuToastPromiseMessages<T>['success' | 'error'], value: V, status: RuToastStatus) => {
+      const resolved = typeof message === 'function' ? (message as (v: V) => string | RuToastData)(value) : message;
+      ref.update({ body: undefined, status, ...asData(resolved) });
+    };
+    task.then(
+      (value) => settle(messages.success, value, 'success'),
+      (error) => settle(messages.error, error, 'danger'),
+    );
+    return task;
+  }
+}
