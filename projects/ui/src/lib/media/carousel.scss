@@ -1,0 +1,130 @@
+.ru-carousel {
+  --slide-gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ru-carousel-viewport {
+  position: relative;
+  container-type: inline-size;
+  border-radius: var(--r-card);
+}
+
+.ru-carousel-track {
+  display: flex;
+  gap: var(--slide-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+  cursor: grab;
+  border-radius: inherit;
+  &::-webkit-scrollbar { display: none; }
+  // While the component tweens or a mouse drags, snapping would fight the position.
+  &:is([data-moving], [data-dragging]) { scroll-snap-type: none; }
+  &[data-dragging] { cursor: grabbing; user-select: none; }
+
+  > .ru-slide {
+    flex: none;
+    scroll-snap-stop: always;
+    user-select: none;
+    -webkit-user-drag: none;
+    img { -webkit-user-drag: none; }
+  }
+}
+
+// Keyboard focus rings the active slide (peek) or the frame (bleed).
+.ru-carousel-track:focus-visible .ru-slide[data-active][data-shape],
+.ru-carousel-track:focus-visible .ru-slide[data-active] > [data-shape] {
+  --s-focus: 1;
+}
+.ru-carousel-viewport:has(> .ru-carousel-track:focus-visible) { --s-focus: 1; }
+
+.ru-carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+// Peek: cards centred, neighbours shrink and dim with their distance (--peek, 0 at rest).
+.ru-carousel[data-variant='peek'] {
+  .ru-carousel-track {
+    // The side padding lets the first and last cards centre; the block padding leaves room for the focus ring.
+    --slide-w: min(72cqw, 280px);
+    padding: 6px calc(50cqw - var(--slide-w) / 2);
+    margin: -6px 0;
+  }
+  .ru-slide {
+    width: var(--slide-w);
+    scroll-snap-align: center;
+    transform: scale(calc(1 - var(--peek, 0) * 0.1));
+    opacity: calc(1 - var(--peek, 0) * 0.45);
+  }
+}
+
+.ru-carousel-dots {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--r);
+}
+.ru-carousel-thumb {
+  position: absolute;
+  border-radius: var(--r);
+}
+.ru-carousel-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  cursor: pointer;
+  transition: width var(--t-move) var(--ease-spring);
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--fg-3);
+    opacity: 0.55;
+    transition: opacity var(--t-hover) var(--ease-out), width var(--t-move) var(--ease-spring);
+  }
+  &:is([data-hot], :hover)::before { opacity: 1; }
+  &[data-active] {
+    width: 28px;
+    &::before { opacity: 0; }
+  }
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 1px;
+  }
+}
+
+// Bleed: one slide fills the clipped frame; progress on the left, buttons on the right.
+.ru-carousel[data-variant='bleed'] {
+  --slide-gap: 0px;
+  .ru-slide {
+    width: 100%;
+    scroll-snap-align: start;
+    // Slides are flush; their own corners would show at the seams.
+    --r-card: 0px;
+  }
+  .ru-carousel-bar {
+    justify-content: flex-start;
+  }
+  .ru-carousel-progress {
+    order: -1;
+    margin-right: auto;
+  }
+  .ru-carousel-prev { margin-left: auto; }
+}

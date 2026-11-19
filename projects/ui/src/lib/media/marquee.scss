@@ -1,0 +1,22 @@
+.ru-marquee {
+  --marquee-gap: 32px;
+  --marquee-fade: 48px;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent);
+}
+
+.ru-marquee-track {
+  display: flex;
+  gap: var(--marquee-gap);
+  width: max-content;
+}
+
+.ru-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--marquee-gap);
+}

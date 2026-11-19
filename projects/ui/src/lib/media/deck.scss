@@ -1,0 +1,56 @@
+.ru-deck {
+  --deck-w: min(220px, 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ru-deck-stack {
+  display: grid;
+  width: var(--deck-w);
+  // Room for the cards peeking out above (stacked) and to the right (fanned).
+  padding-top: 36px;
+  outline: none;
+  touch-action: pan-y;
+  cursor: grab;
+
+  > .ru-slide {
+    grid-area: 1 / 1;
+    transform-origin: 50% 110%;
+    user-select: none;
+    transition:
+      transform var(--t-morph) var(--ease-spring),
+      opacity var(--t-enter) var(--ease-out);
+    img { -webkit-user-drag: none; }
+    &[data-dragging] {
+      transition: none;
+      cursor: grabbing;
+    }
+  }
+}
+.ru-deck-stack:focus-visible .ru-slide[data-active] > [data-shape],
+.ru-deck-stack:focus-visible .ru-slide[data-active][data-shape] {
+  --s-focus: 1;
+}
+
+.ru-deck-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 52px;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: var(--weight);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+  > span { color: var(--fg-3); }
+}
+
+.ru-deck-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

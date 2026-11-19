@@ -1,0 +1,383 @@
+import { ScrollStrategyOptions } from '@angular/cdk/overlay';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  ViewContainerRef,
+  ViewEncapsulation,
+  WritableSignal,
+  afterNextRender,
+  computed,
+  contentChildren,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { NgpDialog, NgpDialogManager, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
+import { RuIconButton } from '../actions/button';
+import { RuSlidingNumber } from '../effects/sliding-number';
+import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion, RuSpring } from '../foundations/motion/motion';
+import { motionBlur } from '../foundations/motion/effects';
+import { RuLayer } from '../foundations/shape/layer';
+import { RuShape } from '../foundations/shape/shape';
+import { ruChevronLeft, ruChevronRight, ruX } from '../icons/icons';
+import { roundedClip } from './kinds';
+
+/**
+ * - `bleed`: the photo fills the screen over a near-black page.
+ * - `ambient`: the photo floats with a margin over a blurred, dimmed copy of itself.
+ */
+export type RuLightboxLook = 'bleed' | 'ambient';
+
+interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  r: number;
+}
+
+interface LightboxData {
+  readonly items: readonly RuLightbox[];
+  readonly index: WritableSignal<number>;
+  readonly look: RuLightboxLook;
+}
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/**
+ * Opens the image inside this element full screen. The photo morphs out of its thumbnail (FLIP),
+ * its corners easing from the card radius to square, and morphs back into the thumbnail it belongs
+ * to on close. Escape, a click beside the photo, the close button or a vertical swipe close it;
+ * focus returns to the thumbnail. Inside `ruLightboxGroup` the viewer pages through the group with
+ * arrow keys, buttons or a sideways swipe.
+ *
+ *   <button ruLightbox="full.jpg" aria-label="Open dunes"><ru-image src="thumb.jpg" alt="Dunes" /></button>
+ */
+@Directive({
+  selector: '[ruLightbox]',
+  exportAs: 'ruLightbox',
+  host: {
+    'aria-haspopup': 'dialog',
+    '[attr.data-ru-open]': 'open() ? "" : null',
+    '(click)': 'show()',
+  },
+})
+export class RuLightbox {
+  /** The full-size source; empty uses the thumbnail's. */
+  readonly src = input<string>('', { alias: 'ruLightbox' });
+  readonly look = input<RuLightboxLook>('bleed', { alias: 'ruLightboxLook' });
+
+  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  protected readonly open = signal(false);
+  private readonly group = inject(RuLightboxGroup, { optional: true });
+  private readonly manager = inject(NgpDialogManager);
+  private readonly scroll = inject(ScrollStrategyOptions);
+  private readonly vcr = inject(ViewContainerRef);
+
+  /** The thumbnail image: a `ru-image` photo, any img inside, or the host itself. */
+  image(): HTMLImageElement | null {
+    if (this.el instanceof HTMLImageElement) return this.el;
+    return this.el.querySelector<HTMLImageElement>('.ru-image-photo') ?? this.el.querySelector('img');
+  }
+
+  fullSrc(): string {
+    return this.src() || this.image()?.currentSrc || this.image()?.src || '';
+  }
+
+  show(): void {
+    if (this.open()) return;
+    const items = this.group?.items() ?? [this];
+    const data: LightboxData = { items, index: signal(Math.max(0, items.indexOf(this))), look: this.group?.look() ?? this.look() };
+    const ref = this.manager.open(RuLightboxView, {
+      data,
+      viewContainerRef: this.vcr,
+      triggerElement: this.el,
+      scrollStrategy: this.scroll.block(),
+      closeOnOutsideClick: false,
+    });
+    this.open.set(true);
+    ref.afterClosed.subscribe(() => {
+      this.open.set(false);
+      // After paging, focus goes to the thumbnail the viewer closed on.
+      const current = items[data.index()];
+      if (current !== this) setTimeout(() => current.el.focus());
+    });
+  }
+}
+
+/** Groups `ruLightbox` thumbnails so the viewer pages between them. */
+@Directive({ selector: '[ruLightboxGroup]' })
+export class RuLightboxGroup {
+  readonly look = input<RuLightboxLook, RuLightboxLook | ''>('bleed', { alias: 'ruLightboxGroup', transform: (v) => v || 'bleed' });
+  readonly items = contentChildren(RuLightbox, { descendants: true });
+}
+
+/** The full-screen viewer. Opened by `ruLightbox`; not used directly. */
+@Component({
+  selector: 'ru-lightbox-view',
+  imports: [NgpDialog, RuIconButton, RuSlidingNumber, RuShape, RuLayer],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  hostDirectives: [NgpDialogOverlay],
+  host: { class: 'ru-lightbox', 'data-theme': 'dark', '[attr.data-look]': 'data.look' },
+  template: `
+    <div #backdrop class="ru-lightbox-backdrop">
+      @if (data.look === 'ambient') {
+        <img class="ru-lightbox-ambient" [src]="current().fullSrc()" alt="" />
+      }
+    </div>
+    <div
+      class="ru-lightbox-stage"
+      ngpDialog
+      [attr.aria-label]="alt() || 'Image'"
+      (pointerdown)="onPointerDown($event)"
+      (click)="onStageClick($event)"
+      (keydown)="onKey($event)"
+    >
+      <img #img class="ru-lightbox-img" [src]="current().fullSrc()" [alt]="alt()" draggable="false" />
+      <button ruIconButton round variant="secondary" class="ru-lightbox-close" [icon]="closeIcon" aria-label="Close" (click)="close()"></button>
+      @if (data.items.length > 1) {
+        <div class="ru-lightbox-pager" ruShape ruLayer="2">
+          <button ruIconButton round size="sm" [icon]="prevIcon" aria-label="Previous image" (click)="page(-1)"></button>
+          <span class="ru-lightbox-count"><ru-sliding-number [value]="data.index() + 1" /><span>/ {{ data.items.length }}</span></span>
+          <button ruIconButton round size="sm" [icon]="nextIcon" aria-label="Next image" (click)="page(1)"></button>
+        </div>
+      }
+    </div>
+  `,
+  styleUrl: './lightbox.scss',
+})
+export class RuLightboxView {
+  protected readonly ref = injectDialogRef<LightboxData>();
+  protected readonly data = this.ref.config.data!;
+  protected readonly current = computed(() => this.data.items[this.data.index()]);
+  protected readonly alt = computed(() => this.current().image()?.alt ?? '');
+  protected readonly closeIcon = ruX;
+  protected readonly prevIcon = ruChevronLeft;
+  protected readonly nextIcon = ruChevronRight;
+
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly img = viewChild.required<ElementRef<HTMLImageElement>>('img');
+  private readonly backdrop = viewChild.required<ElementRef<HTMLElement>>('backdrop');
+  private readonly motion = inject(RuMotion);
+  private smooth = 0.6;
+  private stop: (() => void) | null = null;
+  private dragged = false;
+
+  constructor() {
+    afterNextRender(() => {
+      this.smooth = parseFloat(getComputedStyle(this.host).getPropertyValue('--smooth')) || 0.6;
+      this.hideThumb(this.current(), true);
+      this.morph(this.thumbBox(this.current()), this.fitBox(this.current()), [0, 1]);
+    });
+    this.ref.closed.subscribe(() => this.morphBack());
+    const onResize = () => this.place(this.fitBox(this.current()), 1);
+    window.addEventListener('resize', onResize);
+    inject(DestroyRef).onDestroy(() => {
+      window.removeEventListener('resize', onResize);
+      this.stop?.();
+    });
+  }
+
+  close(): void {
+    this.ref.close();
+  }
+
+  /** Shows the next (`1`) or previous (`-1`) photo; the old one leaves the other way. */
+  page(dir: 1 | -1, fromOffset = 0): void {
+    const n = this.data.items.length;
+    if (n < 2) return;
+    const old = this.current();
+    const el = this.img().nativeElement;
+    const duration = this.motion.ms(RU_DURATION.morph);
+    if (duration) {
+      const ghost = el.cloneNode() as HTMLImageElement;
+      ghost.removeAttribute('alt');
+      ghost.setAttribute('aria-hidden', 'true');
+      el.after(ghost);
+      const shift = window.innerWidth * 0.35;
+      ghost
+        .animate(
+          [
+            { transform: `translateX(${fromOffset}px)`, opacity: 1 },
+            { transform: `translateX(${-dir * shift + fromOffset}px)`, opacity: 0 },
+          ],
+          { duration: duration * 0.8, easing: RU_EASE.io, fill: 'forwards' },
+        )
+        .finished.finally(() => ghost.remove());
+      motionBlur(ghost, duration * 0.6, 1.8, 'x');
+      el.animate([{ transform: `translateX(${dir * shift}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], {
+        duration,
+        easing: this.motion.spring,
+      });
+      motionBlur(el, duration * 0.6, 1.8, 'x');
+    }
+    this.hideThumb(old, false);
+    this.data.index.set((this.data.index() + dir + n) % n);
+    this.hideThumb(this.current(), true);
+    el.style.transform = '';
+    // The new photo may have another aspect; place it once its size is known.
+    const fit = () => this.place(this.fitBox(this.current()), 1);
+    if (el.complete) requestAnimationFrame(fit);
+    el.addEventListener('load', fit, { once: true });
+  }
+
+  protected onKey(event: KeyboardEvent): void {
+    const dir = ({ ArrowRight: 1, ArrowLeft: -1 } as const)[event.key as 'ArrowRight' | 'ArrowLeft'];
+    if (!dir || this.data.items.length < 2) return;
+    event.preventDefault();
+    this.page(dir);
+  }
+
+  protected onStageClick(event: MouseEvent): void {
+    if (this.dragged) return;
+    const target = event.target as HTMLElement;
+    if (target.closest('button, .ru-lightbox-pager') || target === this.img().nativeElement) return;
+    this.close();
+  }
+
+  /** A vertical swipe dismisses; a sideways swipe pages through a group. */
+  protected onPointerDown(event: PointerEvent): void {
+    if (event.button !== 0 || (event.target as HTMLElement).closest('button, .ru-lightbox-pager')) return;
+    const stage = event.currentTarget as HTMLElement;
+    const el = this.img().nativeElement;
+    const backdrop = this.backdrop().nativeElement;
+    const [x0, y0] = [event.clientX, event.clientY];
+    let samples: [number, number, number][] = [[event.timeStamp, x0, y0]];
+    let axis: 'x' | 'y' | null = null;
+    let [dx, dy] = [0, 0];
+    this.dragged = false;
+    const move = (e: PointerEvent) => {
+      [dx, dy] = [e.clientX - x0, e.clientY - y0];
+      if (!axis) {
+        if (Math.hypot(dx, dy) < 6) return;
+        axis = Math.abs(dx) > Math.abs(dy) && this.data.items.length > 1 ? 'x' : 'y';
+        this.dragged = true;
+        stage.setPointerCapture(e.pointerId);
+      }
+      samples = [...samples, [e.timeStamp, e.clientX, e.clientY] as [number, number, number]].filter(([t]) => e.timeStamp - t < 90);
+      if (axis === 'x') {
+        el.style.transform = `translateX(${dx}px)`;
+        return;
+      }
+      const s = 1 - Math.min(0.3, Math.abs(dy) / window.innerHeight);
+      el.style.transform = `translate(${dx * 0.6}px, ${dy}px) scale(${s})`;
+      backdrop.style.opacity = `${1 - Math.min(1, Math.abs(dy) / (window.innerHeight * 0.45))}`;
+    };
+    const up = () => {
+      stage.removeEventListener('pointermove', move);
+      stage.removeEventListener('pointerup', up);
+      stage.removeEventListener('pointercancel', up);
+      // The click that ends a drag is not a click beside the photo.
+      setTimeout(() => (this.dragged = false));
+      if (!axis) return;
+      const [t0, ax, ay] = samples[0];
+      const [t1, bx, by] = samples[samples.length - 1];
+      const dt = Math.max(1, t1 - t0);
+      const [vx, vy] = [(bx - ax) / dt, (by - ay) / dt];
+      if (axis === 'y' && (Math.abs(dy) > 90 || Math.abs(vy) > 0.6)) {
+        this.close();
+        return;
+      }
+      if (axis === 'x' && (Math.abs(dx) > 70 || Math.abs(vx) > 0.45)) {
+        this.page(dx < 0 ? 1 : -1, dx);
+        return;
+      }
+      // Not far enough: spring back.
+      const duration = this.motion.ms(RU_DURATION.enter);
+      const from = el.style.transform;
+      el.style.transform = '';
+      backdrop.style.opacity = '1';
+      if (duration) el.animate([{ transform: from }, { transform: 'none' }], { duration, easing: this.motion.spring });
+    };
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+  }
+
+  /** Back into the thumbnail the viewer shows now. Holds the dialog open until it lands. */
+  private morphBack(): void {
+    const el = this.img().nativeElement;
+    const r = el.getBoundingClientRect();
+    el.style.transform = '';
+    const from: Box = { x: r.left, y: r.top, w: r.width, h: r.height, r: 0 };
+    const backdrop = this.backdrop().nativeElement;
+    const fade = parseFloat(backdrop.style.opacity || '1');
+    const item = this.current();
+    const duration = this.morph(from, this.thumbBox(item), [fade, 0], () => this.hideThumb(item, false));
+    // ng-primitives waits for the overlay's animations before it removes the viewer.
+    if (duration) this.host.animate([{ opacity: 1 }, { opacity: 1 }], { duration });
+  }
+
+  /**
+   * Springs the photo from one box to another (position, size and corner radius together) and
+   * fades the backdrop between the two `fade` values. Returns the duration; 0 at Instant.
+   */
+  private morph(from: Box, to: Box, [fadeFrom, fadeTo]: [number, number], done?: () => void): number {
+    this.stop?.();
+    const duration = this.motion.ms(RU_DURATION.morph * 1.1);
+    if (!duration) {
+      this.place(to, fadeTo);
+      done?.();
+      return 0;
+    }
+    const spring = new RuSpring(0, RU_BOUNCE.calm);
+    spring.to(1, duration, performance.now());
+    let raf = 0;
+    const frame = (now: number) => {
+      const p = spring.at(now);
+      this.place(
+        { x: lerp(from.x, to.x, p), y: lerp(from.y, to.y, p), w: lerp(from.w, to.w, p), h: lerp(from.h, to.h, p), r: lerp(from.r, to.r, p) },
+        lerp(fadeFrom, fadeTo, Math.min(1, p)),
+      );
+      if (!spring.settled(now)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      this.stop = null;
+      done?.();
+    };
+    this.place(from, fadeFrom);
+    raf = requestAnimationFrame(frame);
+    this.stop = () => cancelAnimationFrame(raf);
+    // Fast travel: blur along the longer axis of the move.
+    const [mx, my] = [Math.abs(to.x - from.x), Math.abs(to.y - from.y)];
+    motionBlur(this.img().nativeElement, duration * 0.5, Math.min(1.8, Math.hypot(mx, my) / 160), mx >= my ? 'x' : 'y');
+    return duration;
+  }
+
+  private place(box: Box, fade: number): void {
+    const el = this.img().nativeElement;
+    Object.assign(el.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
+    el.style.clipPath = box.r > 0.5 ? roundedClip(box.w, box.h, box.r, this.smooth) : '';
+    this.backdrop().nativeElement.style.opacity = `${Math.max(0, Math.min(1, fade))}`;
+  }
+
+  private thumbBox(item: RuLightbox): Box {
+    const img = item.image();
+    const r = (img ?? item.el).getBoundingClientRect();
+    const shaped = (img ?? item.el).closest<HTMLElement>('[data-shape]') ?? item.el;
+    const radius = parseFloat(getComputedStyle(shaped).borderTopLeftRadius) || 0;
+    return { x: r.left, y: r.top, w: r.width, h: r.height, r: Math.min(radius, r.width / 2, r.height / 2) };
+  }
+
+  /** The photo fitted into the screen: edge to edge for `bleed`, with a margin for `ambient`. */
+  private fitBox(item: RuLightbox): Box {
+    const thumb = item.image();
+    const full = this.img().nativeElement;
+    const [nw, nh] = full.naturalWidth ? [full.naturalWidth, full.naturalHeight] : [thumb?.naturalWidth || 4, thumb?.naturalHeight || 3];
+    const [vw, vh] = [window.innerWidth, window.innerHeight];
+    const pad = this.data.look === 'ambient' ? Math.min(56, Math.min(vw, vh) * 0.06) : 0;
+    const s = Math.min((vw - pad * 2) / nw, (vh - pad * 2) / nh);
+    return { x: (vw - nw * s) / 2, y: (vh - nh * s) / 2, w: nw * s, h: nh * s, r: 0 };
+  }
+
+  private hideThumb(item: RuLightbox, hidden: boolean): void {
+    const img = item.image();
+    if (img) img.style.visibility = hidden ? 'hidden' : '';
+  }
+}

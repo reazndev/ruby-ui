@@ -1,0 +1,103 @@
+// Compare: two layers over the same frame; --pos (0–100) is where the before image ends.
+.ru-compare {
+  --gap: 8px;
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: var(--r-card);
+  container-type: inline-size;
+}
+
+.ru-compare-track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ru-compare-layer,
+.ru-compare-media {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.ru-compare-media { overflow: hidden; }
+
+.ru-compare-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.ru-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--pos) * 1%);
+  width: 2px;
+  translate: -50% 0;
+  background: var(--p1-top);
+  box-shadow: 0 0 0 0.5px var(--p1-ring), 0 0 8px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+}
+
+.ru-compare-handle {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--pos) * 1%);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 46px;
+  border-radius: var(--r);
+  color: var(--fg-2);
+  font-size: 16px;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  &[data-dragging], &[data-press] { cursor: grabbing; }
+}
+
+// Line: the before image is cut off at the divider.
+.ru-compare[data-variant='line'] .ru-compare-before {
+  clip-path: inset(0 calc(100% - var(--pos) * 1%) 0 0);
+}
+
+// Stack: top over bottom, a sideways handle.
+.ru-compare[data-variant='stack'] {
+  .ru-compare-track { cursor: ns-resize; touch-action: pan-x; }
+  .ru-compare-before { clip-path: inset(0 0 calc(100% - var(--pos) * 1%) 0); }
+  .ru-compare-line {
+    top: calc(var(--pos) * 1%);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 2px;
+    translate: 0 -50%;
+  }
+  .ru-compare-handle {
+    top: calc(var(--pos) * 1%);
+    left: 50%;
+    width: 46px;
+    height: 26px;
+  }
+}
+
+// Split: two tiles with a gap; each is notched around the handle sitting in the gap.
+.ru-compare[data-variant='split'] {
+  --notch-gap: 5px;
+  --notch-shoulder: 8px;
+  .ru-compare-before { right: calc(100% - var(--pos) * 1% + var(--gap) / 2); }
+  .ru-compare-after { left: calc(var(--pos) * 1% + var(--gap) / 2); }
+  .ru-compare-after .ru-compare-img { left: calc(-1 * (var(--pos) * 1cqw + var(--gap) / 2)); }
+  .ru-compare-handle { width: 24px; height: 52px; }
+}
