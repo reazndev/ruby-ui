@@ -1,15 +1,22 @@
+import { RU_EASE } from '../foundations/motion/motion';
+import { Easing, cubicBezierEasing } from './easing';
 import { RU_ICON_POINTS, RU_ICON_STROKES, RuIconData, decodeStrokes } from './format';
 
-/** One drawn stroke: RU_ICON_POINTS points as a flat [x, y, …] list, and its opacity. */
+/** The drawn part of a stroke, as fractions of its length: [start, end]. */
+export type Trim = readonly [number, number];
+const WHOLE: Trim = [0, 1];
+
+/** One drawn stroke: RU_ICON_POINTS points as a flat [x, y, …] list, its opacity and drawn part. */
 export interface Stroke {
   readonly pts: Float64Array;
   readonly alpha: number;
+  readonly trim: Trim;
 }
 
 /** An icon or a morph frame: always RU_ICON_STROKES strokes. Empty strokes have alpha 0. */
 export type Shape = readonly Stroke[];
 
-const EMPTY: Stroke = { pts: new Float64Array(RU_ICON_POINTS * 2), alpha: 0 };
+const EMPTY: Stroke = { pts: new Float64Array(RU_ICON_POINTS * 2), alpha: 0, trim: WHOLE };
 const shapes = new WeakMap<RuIconData, Shape>();
 
 export function iconShape(icon: RuIconData): Shape {
@@ -17,7 +24,7 @@ export function iconShape(icon: RuIconData): Shape {
   if (!shape) {
     const used = decodeStrokes(icon.data);
     shape = Array.from({ length: RU_ICON_STROKES }, (_, i) =>
-      used[i] ? { pts: used[i], alpha: 1 } : EMPTY,
+      used[i] ? { pts: used[i], alpha: 1, trim: WHOLE } : EMPTY,
     );
     shapes.set(icon, shape);
   }
@@ -201,64 +208,305 @@ function assign(cost: number[][]): number[] {
   return Array.from({ length: n }, (_, j) => p[j + 1] - 1);
 }
 
-interface Track {
-  from: Float64Array;
-  to: Float64Array;
-  alphaFrom: number;
-  alphaTo: number;
+// ---- Lengths, for trims (an SVG dash range is measured along the stroke) ----
+
+const SAMPLES = 8;
+
+/** Points along a stroke, SAMPLES per segment, with the running length as a fraction of the total. */
+function lengthTable(pts: Float64Array) {
+  const n = segments(pts);
+  const xs = [pts[0]];
+  const ys = [pts[1]];
+  for (let s = 0; s < n; s++) {
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = pts.subarray(s * 6, s * 6 + 8);
+    for (let k = 1; k <= SAMPLES; k++) {
+      const u = k / SAMPLES;
+      const [a, b, c, d] = [(1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3];
+      xs.push(a * x0 + b * x1 + c * x2 + d * x3);
+      ys.push(a * y0 + b * y1 + c * y2 + d * y3);
+    }
+  }
+  const run = xs.map((_, i) => (i ? Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]) : 0));
+  for (let i = 1; i < run.length; i++) run[i] += run[i - 1];
+  const total = run.at(-1)!;
+  return { xs, ys, total, at: run.map((l) => l / total) };
 }
 
-/** A planned morph: one track per target stroke slot. */
-export type Morph = readonly Track[];
+/** Where on a stroke (as a length fraction) the point nearest (x, y) is. */
+function fractionAt(table: ReturnType<typeof lengthTable>, x: number, y: number): number {
+  let best = 0;
+  table.xs.forEach((px, i) => {
+    const d = Math.hypot(px - x, table.ys[i] - y);
+    if (d < Math.hypot(table.xs[best] - x, table.ys[best] - y)) best = i;
+  });
+  return table.at[best];
+}
 
 /**
- * Plans a morph: matches strokes by least anchor travel (a stroke left over shrinks into its own
- * middle, a new one grows from its own middle), then aligns each pair's start and direction.
+ * A short stroke that lies on a longer one, as a range of the longer one. A closed container is
+ * restarted at the anchor that keeps the range farthest from its seam, so the range never wraps.
  */
-export function planMorph(from: Shape, to: Shape): Morph {
-  const cost = from.map((a) =>
-    to.map((b) => {
+function onCurve(container: Float64Array, piece: Float64Array): { pts: Float64Array; range: Trim } {
+  const n = segments(piece);
+  const marks = [0, n / 2, n].map((k) => [ax(piece, k), ay(piece, k)]);
+  const starts = isClosed(container)
+    ? Array.from({ length: segments(container) }, (_, k) => shifted(container, k))
+    : [container];
+  return starts
+    .map((pts) => {
+      const table = lengthTable(pts);
+      const [s, m, e] = marks.map(([x, y]) => fractionAt(table, x, y));
+      const range: Trim = [Math.min(s, e), Math.max(s, e)];
+      const inside = m > range[0] && m < range[1];
+      return { pts, range, score: inside ? Math.min(range[0], 1 - range[1]) : -1 };
+    })
+    .reduce((a, b) => (b.score > a.score ? b : a));
+}
+
+// ---- Tracks: how one stroke on screen gets to where it goes ----
+
+/** How a stroke gets from one icon to the other. See docs/icons.md, "Morph hints". */
+export type StrokeMove = 'move' | 'turn' | 'trim' | 'draw' | 'grow';
+
+/** The morph styles of `ru-icon`. */
+export type MorphStyle = 'ease' | 'spring' | 'stagger' | 'draw';
+
+/** A rigid move: rotate and scale about the stroke's centre while the centre travels. */
+interface Turn {
+  readonly cx: number;
+  readonly cy: number;
+  readonly dx: number;
+  readonly dy: number;
+  readonly angle: number;
+  readonly scale: number;
+  /** What the rigid move misses at the end, blended in along the way so the last frame is exact. */
+  readonly rest: Float64Array;
+}
+
+interface Track {
+  readonly from: Float64Array;
+  readonly to: Float64Array;
+  readonly alphaFrom: number;
+  readonly alphaTo: number;
+  readonly trimFrom: Trim;
+  readonly trimTo: Trim;
+  readonly turn?: Turn;
+  /** Fades by drawn length (draw on, draw off) instead of by size (grow, shrink). */
+  readonly drawn: boolean;
+  readonly role: 'stay' | 'appear' | 'vanish';
+  /** The part of the morph's timeline this track runs in. */
+  readonly start: number;
+  readonly end: number;
+}
+
+type Draft = Omit<Track, 'start' | 'end'>;
+
+/** A planned morph: one track per stroke on screen during the morph. */
+export type Morph = readonly Track[];
+
+const centre = (pts: Float64Array): [number, number] => {
+  const n = segments(pts);
+  return isClosed(pts)
+    ? collapsePoint(pts)
+    : [(ax(pts, 0) + ax(pts, n)) / 2, (ay(pts, 0) + ay(pts, n)) / 2];
+};
+const heading = (pts: Float64Array) => {
+  const k = isClosed(pts) ? segments(pts) / 2 : segments(pts);
+  return Math.atan2(ay(pts, k) - ay(pts, 0), ax(pts, k) - ax(pts, 0));
+};
+const reach = (pts: Float64Array) => {
+  const k = isClosed(pts) ? segments(pts) / 2 : segments(pts);
+  return Math.hypot(ax(pts, k) - ax(pts, 0), ay(pts, k) - ay(pts, 0));
+};
+
+/** Applies a turn at progress e to a stroke. */
+function turned(from: Float64Array, t: Turn, e: number, out: Float64Array): void {
+  const [cx, cy] = [t.cx + t.dx * e, t.cy + t.dy * e];
+  const k = 1 + (t.scale - 1) * e;
+  const cos = Math.cos(t.angle * e) * k;
+  const sin = Math.sin(t.angle * e) * k;
+  for (let i = 0; i < from.length; i += 2) {
+    const x = from[i] - t.cx;
+    const y = from[i + 1] - t.cy;
+    out[i] = cx + x * cos - y * sin + t.rest[i] * e;
+    out[i + 1] = cy + x * sin + y * cos + t.rest[i + 1] * e;
+  }
+}
+
+function moveTrack(a: Stroke, b: Stroke, how: 'move' | 'turn'): Draft {
+  const { from, to } = align(a.pts, b.pts);
+  const base = { from, to, alphaFrom: a.alpha, alphaTo: 1, trimFrom: a.trim, trimTo: WHOLE };
+  if (how === 'move') return { ...base, drawn: false, role: 'stay' };
+  const [cx, cy] = centre(from);
+  const [tx, ty] = centre(to);
+  let angle = heading(to) - heading(from);
+  angle = Math.atan2(Math.sin(angle), Math.cos(angle));
+  const partial = { cx, cy, dx: tx - cx, dy: ty - cy, angle, scale: reach(to) / (reach(from) || 1) };
+  const end = new Float64Array(from.length);
+  turned(from, { ...partial, rest: new Float64Array(from.length) }, 1, end);
+  const rest = to.map((v, i) => v - end[i]);
+  return { ...base, turn: { ...partial, rest }, drawn: false, role: 'stay' };
+}
+
+/** One of the two strokes lies on the other: keep the longer one's shape and trim it. */
+function trimTrack(a: Stroke, b: Stroke): Draft {
+  const opens = lengthTable(a.pts).total >= lengthTable(b.pts).total;
+  const { pts, range } = opens ? onCurve(a.pts, b.pts) : onCurve(b.pts, a.pts);
+  return {
+    from: pts,
+    to: pts,
+    alphaFrom: a.alpha,
+    alphaTo: 1,
+    trimFrom: opens ? a.trim : range,
+    trimTo: opens ? range : WHOLE,
+    drawn: false,
+    role: 'stay',
+  };
+}
+
+/** A stroke appearing: drawn on from its start, or grown from its middle. */
+function appearTrack(b: Stroke, how: 'draw' | 'grow'): Draft {
+  return how === 'draw'
+    ? { from: b.pts, to: b.pts, alphaFrom: 0, alphaTo: 1, trimFrom: [0, 0], trimTo: WHOLE, drawn: true, role: 'appear' }
+    : {
+        from: collapsed(collapsePoint(b.pts), b.pts.length),
+        to: b.pts,
+        alphaFrom: 0,
+        alphaTo: 1,
+        trimFrom: WHOLE,
+        trimTo: WHOLE,
+        drawn: false,
+        role: 'appear',
+      };
+}
+
+/** A stroke vanishing: drawn off back into its start, or shrunk into its middle. */
+function vanishTrack(a: Stroke, how: 'draw' | 'grow'): Draft {
+  const base = { from: a.pts, alphaFrom: a.alpha, alphaTo: 0, trimFrom: a.trim, role: 'vanish' as const };
+  return how === 'draw'
+    ? { ...base, to: a.pts, trimTo: [a.trim[0], a.trim[0]], drawn: true }
+    : { ...base, to: collapsed(collapsePoint(a.pts), a.pts.length), trimTo: a.trim, drawn: false };
+}
+
+function track(a: Stroke | undefined, b: Stroke | undefined, how: StrokeMove): Draft | undefined {
+  const hasA = !!a?.alpha;
+  const hasB = !!b?.alpha;
+  const grows = how === 'grow' ? 'grow' : 'draw';
+  if (hasA && hasB) return how === 'trim' ? trimTrack(a, b) : moveTrack(a, b, how === 'turn' ? 'turn' : 'move');
+  if (hasA) return vanishTrack(a, grows);
+  if (hasB) return appearTrack(b, grows);
+  return undefined;
+}
+
+/** Least-travel matching of the strokes no hint mentions. */
+function matched(from: Stroke[], to: Stroke[], grows: 'draw' | 'grow'): Draft[] {
+  const n = Math.max(from.length, to.length);
+  const at = (list: Stroke[], i: number) => list[i] ?? EMPTY;
+  const cost = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      const a = at(from, i);
+      const b = at(to, j);
       if (a.alpha && b.alpha) return align(a.pts, b.pts).cost;
       if (a.alpha) return collapseCost(a.pts);
       if (b.alpha) return collapseCost(b.pts);
       return 0;
     }),
   );
-  return assign(cost).map((i, j) => {
-    const a = from[i];
-    const b = to[j];
-    if (a.alpha && b.alpha) return { ...align(a.pts, b.pts), alphaFrom: a.alpha, alphaTo: 1 };
-    if (a.alpha)
-      return {
-        from: a.pts,
-        to: collapsed(collapsePoint(a.pts), a.pts.length),
-        alphaFrom: a.alpha,
-        alphaTo: 0,
-      };
-    if (b.alpha)
-      return {
-        from: collapsed(collapsePoint(b.pts), b.pts.length),
-        to: b.pts,
-        alphaFrom: 0,
-        alphaTo: 1,
-      };
-    return { from: EMPTY.pts, to: EMPTY.pts, alphaFrom: 0, alphaTo: 0 };
+  return assign(cost).flatMap((i, j) => {
+    const a = at(from, i);
+    const b = at(to, j);
+    if (a.alpha && b.alpha) return [moveTrack(a, b, 'move')];
+    if (a.alpha) return [vanishTrack(a, grows)];
+    if (b.alpha) return [appearTrack(b, grows)];
+    return [];
+  });
+}
+
+/** A hint resolved for one direction: [from stroke, to stroke, how], −1 for none. */
+export interface StrokePlan {
+  readonly strokes: readonly (readonly [number, number, StrokeMove])[];
+  /** Strokes the plan doesn't name: matched by least travel, or all drawn off and on. */
+  readonly rest: 'match' | 'draw';
+}
+
+// Timing, as parts of the morph. A stroke that draws on waits until the old ones are mostly gone,
+// as in Skiper's animated icons (the second stroke starts about 35% in).
+const APPEAR_AT = 0.35;
+const VANISH_BY = 0.65;
+const STAGGER = 0.12;
+const MAX_DELAY = 0.24;
+
+function timed(drafts: Draft[], style: MorphStyle): Morph {
+  const sequenced = style === 'stagger' || style === 'draw';
+  // In the stagger style each stroke that stays or appears starts a beat after the one before.
+  const ranks = { stay: 0, appear: 0 };
+  const delay = (role: 'stay' | 'appear') =>
+    style === 'stagger' ? Math.min(MAX_DELAY, STAGGER * ranks[role]++) : 0;
+  return drafts.map((d) => {
+    if (d.role === 'appear' && (d.drawn || sequenced))
+      return { ...d, start: APPEAR_AT + delay('appear'), end: 1 };
+    if (d.role === 'vanish' && (d.drawn || sequenced)) return { ...d, start: 0, end: VANISH_BY };
+    if (d.role === 'stay') return { ...d, start: delay('stay'), end: 1 };
+    return { ...d, start: 0, end: 1 };
   });
 }
 
 /**
- * One frame of a morph at eased progress `e` (it may overshoot, for the spring). Opacity follows
- * the size of a growing or shrinking stroke, so it never lingers as a dot.
+ * Plans a morph. Strokes a hint names move the way it says; the rest are matched by least anchor
+ * travel (a stroke left over shrinks into its middle or draws off, a new one grows from its
+ * middle or draws on, depending on the style), and each pair's start and direction are aligned.
  */
-export function morphFrame(morph: Morph, e: number): Shape {
-  // Full opacity until a stroke is half its size, then a quick fade.
-  const grow = Math.min(1, Math.max(0, 2 * e)) ** 2;
-  const shrink = 1 - Math.min(1, Math.max(0, 2 - 2 * e)) ** 2;
-  return morph.map(({ from, to, alphaFrom, alphaTo }) => {
-    const alpha = alphaFrom + (alphaTo - alphaFrom) * (alphaTo > alphaFrom ? grow : shrink);
-    if (!alpha) return EMPTY;
+export function planMorph(from: Shape, to: Shape, style: MorphStyle = 'ease', plan?: StrokePlan): Morph {
+  const named = plan?.strokes ?? [];
+  const usedFrom = new Set(named.map(([i]) => i));
+  const usedTo = new Set(named.map(([, j]) => j));
+  const hinted = named.flatMap(([i, j, how]) => track(from[i], to[j], how) ?? []);
+  const restFrom = from.filter((s, i) => s.alpha && !usedFrom.has(i));
+  const restTo = to.filter((s, j) => s.alpha && !usedTo.has(j));
+  const grows = style === 'stagger' || style === 'draw' ? 'draw' : 'grow';
+  const rest =
+    plan?.rest === 'draw'
+      ? [...restFrom.map((a) => vanishTrack(a, 'draw')), ...restTo.map((b) => appearTrack(b, 'draw'))]
+      : matched(restFrom, restTo, grows);
+  return timed([...hinted, ...rest], style);
+}
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+/** A stroke drawing on or off is see-through while shorter than this part of its length. */
+const DRAWN_FADE = 0.25;
+const mix = (a: number, b: number, e: number) => a + (b - a) * e;
+
+// Only strokes that stay may overshoot. One that shrinks past nothing would turn inside out and
+// flicker back, and a pen doesn't bounce; so appearing and vanishing keep these curves in every
+// style, and the old strokes are still leaving while the new ones arrive.
+const drawOn = cubicBezierEasing(RU_EASE.out);
+const steady = cubicBezierEasing(RU_EASE.io);
+
+/**
+ * One frame of a morph at linear progress `t`, each track eased by `ease` over its own part of
+ * the timeline (the ease may overshoot, for the spring). A stroke that grows or shrinks fades by
+ * its size, one that draws on or off by its drawn length, so neither lingers as a dot.
+ */
+export function morphFrame(morph: Morph, t: number, ease: Easing): Shape {
+  return morph.map((track): Stroke => {
+    const { from, to, alphaFrom, alphaTo, trimFrom, trimTo, turn } = track;
+    const curve =
+      track.role === 'stay' ? ease : track.drawn && track.role === 'appear' ? drawOn : steady;
+    const e = curve(clamp01((t - track.start) / (track.end - track.start)));
+    const trim: Trim = [
+      clamp01(mix(trimFrom[0], trimTo[0], e)),
+      clamp01(mix(trimFrom[1], trimTo[1], e)),
+    ];
+    let alpha: number;
+    if (track.drawn) alpha = Math.max(alphaFrom, alphaTo) * clamp01((trim[1] - trim[0]) / DRAWN_FADE);
+    else if (alphaTo > alphaFrom) alpha = mix(alphaFrom, alphaTo, clamp01(2 * e) ** 2);
+    else if (alphaTo < alphaFrom) alpha = mix(alphaFrom, alphaTo, 1 - clamp01(2 - 2 * e) ** 2);
+    else alpha = alphaTo;
+    if (alpha <= 0) return EMPTY;
+    if (from === to) return { pts: from, alpha, trim };
     const pts = new Float64Array(from.length);
-    for (let i = 0; i < pts.length; i++) pts[i] = from[i] + (to[i] - from[i]) * e;
-    return { pts, alpha };
+    if (turn) turned(from, turn, e, pts);
+    else for (let i = 0; i < pts.length; i++) pts[i] = from[i] + (to[i] - from[i]) * e;
+    return { pts, alpha, trim };
   });
 }

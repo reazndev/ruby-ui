@@ -13,26 +13,32 @@ import {
   RuHoverZone,
   RuIcon,
   RuIconData,
+  RuIconState,
+  RuIconStatus,
   RuIndicator,
   RuInteractive,
   RuLayer,
   RuShape,
+  ruBell,
+  ruBellOff,
   ruCheck,
-  ruChevronDown,
-  ruChevronUp,
   ruCopy,
   ruEye,
   ruEyeOff,
-  ruLock,
-  ruLockOpen,
+  ruHeart,
   ruMenu,
-  ruMinus,
-  ruMoon,
+  ruMic,
+  ruMicOff,
   ruPause,
   ruPlay,
   ruPlus,
+  ruRefreshCw,
+  ruSave,
   ruSearch,
-  ruSun,
+  ruSend,
+  ruUpload,
+  ruVolume2,
+  ruVolumeX,
   ruX,
 } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
@@ -40,19 +46,29 @@ import { SC_KIT } from '../../kit/kit';
 const PAIRS: readonly (readonly [RuIconData, RuIconData])[] = [
   [ruMenu, ruX],
   [ruPlay, ruPause],
+  [ruPlus, ruX],
   [ruCopy, ruCheck],
-  [ruSun, ruMoon],
-  [ruPlus, ruMinus],
-  [ruChevronDown, ruChevronUp],
   [ruEye, ruEyeOff],
-  [ruLock, ruLockOpen],
+  [ruBell, ruBellOff],
+  [ruMic, ruMicOff],
+  [ruVolume2, ruVolumeX],
 ];
 
+/** State demos: the idle icon and how a run ends. */
+const RUNS: readonly { icon: RuIconData; ends: RuIconStatus; wait: number }[] = [
+  { icon: ruCopy, ends: 'done', wait: 0 },
+  { icon: ruUpload, ends: 'done', wait: 1400 },
+  { icon: ruSave, ends: 'error', wait: 1400 },
+];
+const REACTS = [ruSend, ruRefreshCw, ruBell, ruHeart] as const;
+
 const AUTO_MS = 1800;
+/** How long a finished state shows before the icon returns to idle. */
+const SETTLE_MS = 1600;
 
 @Component({
   selector: 'sc-icons-page',
-  imports: [SC_KIT, RuIcon, RuInteractive, RuHoverZone, RuIndicator, RuShape, RuLayer],
+  imports: [SC_KIT, RuIcon, RuIconState, RuInteractive, RuHoverZone, RuIndicator, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -77,6 +93,26 @@ const AUTO_MS = 1800;
           </sc-version>
         }
       </sc-versions>
+
+      <sc-section title="States">
+        <div class="pairs" ruHoverZone=".pair">
+          @for (run of runs; track $index; let i = $index) {
+            <button
+              class="pair"
+              ruInteractive
+              [attr.aria-label]="run.icon.name + ', ' + states()[i]"
+              (click)="start(i)"
+            >
+              <ru-icon-state [icon]="run.icon" [state]="states()[i]" />
+            </button>
+          }
+          @for (icon of reacts; track icon.name) {
+            <button class="pair" ruInteractive [attr.aria-label]="icon.name" (click)="glyph.play()">
+              <ru-icon-state #glyph [icon]="icon" />
+            </button>
+          }
+        </div>
+      </sc-section>
 
       <sc-section title="Morph">
         <div class="play">
@@ -317,7 +353,11 @@ export class IconsPage {
     { name: 'A', label: 'Fine ease', morph: 'ease', badge: false },
     { name: 'B', label: 'Bold spring', morph: 'spring', badge: false },
     { name: 'C', label: 'Round badge', morph: 'ease', badge: true },
+    { name: 'D', label: 'Stagger draw', morph: 'stagger', badge: false },
   ] as const;
+  protected readonly runs = RUNS;
+  protected readonly reacts = REACTS;
+  protected readonly states = signal<RuIconStatus[]>(RUNS.map(() => 'idle'));
   protected readonly play = ruPlay;
   protected readonly pause = ruPause;
   protected readonly search = ruSearch;
@@ -344,7 +384,32 @@ export class IconsPage {
       const pool = this.shown().filter((i) => i !== this.current());
       if (pool.length) this.current.set(pool[Math.floor(Math.random() * pool.length)]);
     }, AUTO_MS);
-    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+    inject(DestroyRef).onDestroy(() => {
+      clearInterval(timer);
+      this.timers.forEach(clearTimeout);
+    });
+  }
+
+  /** Runs a state demo: busy for a while (unless it finishes at once), then its end, then idle. */
+  protected start(i: number): void {
+    if (this.states()[i] !== 'idle') return;
+    const { ends, wait } = RUNS[i];
+    const set = (state: RuIconStatus) =>
+      this.states.update((s) => s.map((v, j) => (j === i ? state : v)));
+    if (wait) set('busy');
+    this.later(() => {
+      set(ends);
+      this.later(() => set('idle'), SETTLE_MS);
+    }, wait);
+  }
+
+  private readonly timers = new Set<ReturnType<typeof setTimeout>>();
+  private later(run: () => void, ms: number): void {
+    const id = setTimeout(() => {
+      this.timers.delete(id);
+      run();
+    }, ms);
+    this.timers.add(id);
   }
 
   protected flip(i: number): void {
