@@ -27,16 +27,16 @@ import { PAGES, PAGE_GROUPS } from './pages/registry';
         <label>
           Theme
           <select [value]="theme.mode()" (change)="theme.mode.set($any($event.target).value)">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
+            <option value="system" [selected]="theme.mode() === 'system'">System</option>
+            <option value="light" [selected]="theme.mode() === 'light'">Light</option>
+            <option value="dark" [selected]="theme.mode() === 'dark'">Dark</option>
           </select>
         </label>
         <label>
           Motion
           <select [value]="motion.speed()" (change)="motion.speed.set(+$any($event.target).value)">
             @for (s of speeds; track s.name; let i = $index) {
-              <option [value]="i">{{ s.name }}</option>
+              <option [value]="i" [selected]="motion.speed() === i">{{ s.name }}</option>
             }
           </select>
         </label>
