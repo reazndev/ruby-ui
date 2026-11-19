@@ -1,0 +1,66 @@
+.ru-avatar {
+  --dot: max(8px, round(calc(var(--size) * 0.28), 1px));
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  vertical-align: middle;
+}
+
+.ru-avatar-body {
+  // The ring cut around a status dot or a neighbour.
+  --notch-gap: max(2px, calc(var(--size) * 0.06));
+  --s-top: var(--av-hue-bg);
+  --s-bot: color-mix(in oklab, var(--av-hue-bg), var(--av-hue-fg) 9%);
+  --s-ring: var(--s1-ring);
+  --s-hl: var(--s1-hl);
+  --s-shade: var(--s1-shade);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--av-hue-fg);
+
+  > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.ru-avatar[data-shape-kind='square'] > .ru-avatar-body {
+  --notch-shoulder: calc(var(--size) * 0.12);
+  border-radius: calc(var(--size) * 0.3);
+}
+
+.ru-avatar-initials {
+  font: 600 calc(var(--size) * 0.38) / 1 var(--font);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+.ru-avatar-status {
+  position: absolute;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: linear-gradient(color-mix(in oklab, var(--_c), #fff 22%), var(--_c));
+  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / calc(0.4 * var(--hl)));
+
+  &[data-status='online'] { --_c: var(--success); }
+  &[data-status='away'] { --_c: var(--warning); }
+  &[data-status='busy'] { --_c: var(--danger); }
+  &[data-status='offline'] { --_c: var(--gray-600); }
+}
+// On a circle the dot sits on the edge at 45°; on a square it sits in the corner.
+.ru-avatar[data-shape-kind='circle'] > .ru-avatar-status {
+  left: calc(var(--size) * 0.854 - var(--dot) / 2);
+  top: calc(var(--size) * 0.854 - var(--dot) / 2);
+}
+.ru-avatar[data-shape-kind='square'] > .ru-avatar-status {
+  right: calc(var(--dot) * -0.12);
+  bottom: calc(var(--dot) * -0.12);
+}

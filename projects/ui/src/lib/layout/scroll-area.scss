@@ -1,0 +1,112 @@
+.ru-scroll-area {
+  --thumb-w: 5px;
+  position: relative;
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.ru-scroll-viewport {
+  min-height: 0;
+  min-width: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: inherit;
+  outline-offset: calc(var(--focus-width) * -1);
+
+  &::-webkit-scrollbar { display: none; }
+  &[data-axis='vertical'] { overflow: hidden auto; }
+  &[data-axis='horizontal'] { overflow: auto hidden; }
+}
+
+// The thumb: hidden at rest, shown while scrolling, dragging or hovering its track.
+.ru-scroll-track {
+  position: absolute;
+  z-index: 2;
+  display: none;
+}
+.ru-scroll-area[data-overflow] > .ru-scroll-track { display: block; }
+.ru-scroll-area[data-orientation='vertical'] > .ru-scroll-track { top: 4px; right: 2px; bottom: 4px; width: 10px; }
+.ru-scroll-area[data-orientation='horizontal'] > .ru-scroll-track { left: 4px; right: 4px; bottom: 2px; height: 10px; }
+
+.ru-scroll-thumb {
+  position: absolute;
+  border-radius: var(--r);
+  background: var(--fg-3);
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    opacity var(--t-enter) var(--ease-out),
+    width var(--t-hover) var(--ease-out),
+    height var(--t-hover) var(--ease-out);
+}
+.ru-scroll-area[data-orientation='vertical'] .ru-scroll-thumb {
+  right: 0;
+  top: 0;
+  width: var(--thumb-w);
+  height: var(--thumb-size);
+  transform: translateY(var(--thumb-pos));
+}
+.ru-scroll-area[data-orientation='horizontal'] .ru-scroll-thumb {
+  left: 0;
+  bottom: 0;
+  height: var(--thumb-w);
+  width: var(--thumb-size);
+  transform: translateX(var(--thumb-pos));
+}
+.ru-scroll-area:is([data-scrolling], [data-dragging]) .ru-scroll-thumb,
+.ru-scroll-track:hover .ru-scroll-thumb {
+  opacity: 0.55;
+}
+.ru-scroll-track:hover,
+.ru-scroll-area[data-dragging] {
+  --thumb-w: 8px;
+}
+.ru-scroll-area[data-dragging] .ru-scroll-thumb { cursor: grabbing; opacity: 0.7; }
+
+// Edge fade: each edge fades only while there is more content past it.
+.ru-scroll-area:is([data-edge='fade'], [data-edge='blur']) > .ru-scroll-viewport {
+  --_mask: linear-gradient(
+    var(--_dir),
+    transparent,
+    #000 var(--fade-start, 0px),
+    #000 calc(100% - var(--fade-end, 0px)),
+    transparent
+  );
+  mask-image: var(--_mask);
+}
+.ru-scroll-area[data-orientation='vertical'] > .ru-scroll-viewport { --_dir: to bottom; }
+.ru-scroll-area[data-orientation='horizontal'] > .ru-scroll-viewport { --_dir: to right; }
+
+// Progressive blur: three bands, stronger toward the edge, each faded in by the scroll position.
+.ru-scroll-blur {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(var(--_to), #000 var(--_a), transparent var(--_b));
+  }
+  i:nth-child(1) { backdrop-filter: blur(1px); --_a: 40%; --_b: 100%; }
+  i:nth-child(2) { backdrop-filter: blur(2px); --_a: 20%; --_b: 70%; }
+  i:nth-child(3) { backdrop-filter: blur(4px); --_a: 0%; --_b: 40%; }
+}
+.ru-scroll-area[data-orientation='vertical'] > .ru-scroll-blur {
+  left: 0;
+  right: 0;
+  height: 28px;
+  &[data-side='start'] { top: 0; --_to: to bottom; opacity: calc(var(--_fs, 0) / 28); }
+  &[data-side='end'] { bottom: 0; --_to: to top; opacity: calc(var(--_fe, 0) / 28); }
+}
+.ru-scroll-area[data-orientation='horizontal'] > .ru-scroll-blur {
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  &[data-side='start'] { left: 0; --_to: to right; opacity: calc(var(--_fs, 0) / 28); }
+  &[data-side='end'] { right: 0; --_to: to left; opacity: calc(var(--_fe, 0) / 28); }
+}

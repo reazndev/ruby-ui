@@ -1,0 +1,110 @@
+@use 'track';
+
+.ru-progress {
+  --track-h: 8px;
+  --fill: var(--ruby-700);
+  position: relative;
+  display: block;
+  min-width: 48px;
+  height: var(--track-h);
+  border-radius: var(--r);
+}
+
+// Bar
+.ru-progress[data-variant='bar'] {
+  @include track.well;
+  overflow: hidden;
+}
+.ru-progress-fill {
+  @include track.fill;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(var(--track-h), calc(var(--p) * 100%));
+  border-radius: inherit;
+  transition: width var(--t-morph) var(--ease-spring);
+}
+.ru-progress[data-variant='bar']:not([data-indeterminate]):not([data-progressing]):not([data-complete]) .ru-progress-fill {
+  opacity: 0;
+}
+// Indeterminate: a short fill travels the track. With no speed it rests in the middle.
+.ru-progress[data-indeterminate] .ru-progress-fill {
+  width: 34%;
+  transform: translateX(97%);
+  animation: ru-progress-travel calc(var(--t-morph) * 3.4) var(--ease-io) infinite;
+}
+@keyframes ru-progress-travel {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+// Segments
+.ru-progress[data-variant='segments'] {
+  display: flex;
+  gap: 3px;
+  height: calc(var(--track-h) + 2px);
+}
+.ru-progress-cell {
+  @include track.well;
+  flex: 1;
+  border-radius: var(--r);
+  transition: background var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out);
+  // Cells light up in order, in the direction the value travels.
+  transition-delay: calc(var(--i) * 16ms * var(--speed));
+
+  &[data-lit] {
+    @include track.fill;
+  }
+}
+.ru-progress[data-variant='segments'][data-indeterminate] .ru-progress-cell {
+  animation: ru-progress-wave calc(var(--t-morph) * 3) var(--ease-io) infinite;
+  animation-delay: calc(var(--i) * 70ms * var(--speed));
+}
+@keyframes ru-progress-wave {
+  0%, 60%, 100% { background: var(--l-n2-bg); }
+  25% { background: var(--fill); }
+}
+
+// Ring
+.ru-progress[data-variant='ring'] {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  min-width: 0;
+  border-radius: 50%;
+}
+.ru-progress-ring {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+  overflow: visible;
+
+  circle { fill: none; stroke-width: 5; }
+}
+.ru-ring-track { stroke: var(--n2-bot); filter: drop-shadow(0 1px 0 var(--n2-ring)); }
+.ru-ring-fill {
+  stroke: var(--fill);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p) * 100);
+  filter: drop-shadow(0 1px 1px rgb(var(--ink) / calc(0.25 * var(--depth))));
+  transition: stroke-dashoffset var(--t-morph) var(--ease-spring);
+}
+.ru-progress[data-variant='ring']:not([data-indeterminate]):not([data-progressing]):not([data-complete]) .ru-ring-fill {
+  opacity: 0;
+}
+.ru-progress[data-variant='ring'][data-indeterminate] .ru-progress-ring {
+  animation: ru-progress-spin calc(var(--t-morph) * 2.4) linear infinite;
+}
+.ru-progress[data-variant='ring'][data-indeterminate] .ru-ring-fill { stroke-dashoffset: 72; }
+@keyframes ru-progress-spin {
+  to { rotate: 270deg; }
+}
+.ru-progress-value {
+  grid-area: 1 / 1;
+  font-size: calc(var(--size) * 0.24);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}

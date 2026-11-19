@@ -1,0 +1,152 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  ViewEncapsulation,
+  afterNextRender,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
+
+/**
+ * - `none`: content runs to the edge.
+ * - `fade`: content fades out toward an edge that has more to scroll.
+ * - `blur`: the fade plus a progressive blur over that edge.
+ */
+export type RuScrollEdge = 'none' | 'fade' | 'blur';
+
+/** How long the thumb stays after the last scroll, in ms. Not motion, so it ignores the speed. */
+const IDLE = 900;
+const EDGE = 28;
+
+/**
+ * A scroll container with a thin overlay thumb that shows while scrolling or when the pointer is
+ * over the track, and fades away when idle. The thumb can be dragged. Native scrolling, so wheel,
+ * touch and keyboard (the viewport is focusable) all work.
+ *
+ *   <ru-scroll-area style="height: 240px" edge="fade">…long content…</ru-scroll-area>
+ */
+@Component({
+  selector: 'ru-scroll-area',
+  template: `
+    <div #viewport class="ru-scroll-viewport" tabindex="0" [attr.data-axis]="orientation()">
+      <ng-content />
+    </div>
+    @if (edge() === 'blur') {
+      <div class="ru-scroll-blur" data-side="start" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="ru-scroll-blur" data-side="end" aria-hidden="true"><i></i><i></i><i></i></div>
+    }
+    <div #track class="ru-scroll-track" aria-hidden="true"><span #thumb class="ru-scroll-thumb"></span></div>
+  `,
+  host: {
+    class: 'ru-scroll-area',
+    '[attr.data-orientation]': 'orientation()',
+    '[attr.data-edge]': 'edge()',
+  },
+  styleUrl: './scroll-area.scss',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RuScrollArea {
+  readonly orientation = input<'vertical' | 'horizontal'>('vertical');
+  readonly edge = input<RuScrollEdge>('none');
+
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
+  private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
+  private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
+  private idle?: ReturnType<typeof setTimeout>;
+  private frame = 0;
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const vp = this.viewport().nativeElement;
+      const schedule = () => {
+        cancelAnimationFrame(this.frame);
+        this.frame = requestAnimationFrame(() => this.measure());
+      };
+      const onScroll = () => {
+        schedule();
+        this.wake();
+      };
+      vp.addEventListener('scroll', onScroll, { passive: true });
+      const resize = new ResizeObserver(schedule);
+      resize.observe(vp);
+      [...vp.children].forEach((c) => resize.observe(c));
+      const mutations = new MutationObserver(schedule);
+      mutations.observe(vp, { childList: true, subtree: true });
+      const thumb = this.thumb().nativeElement;
+      thumb.addEventListener('pointerdown', (e) => this.drag(e));
+      this.measure();
+      destroyRef.onDestroy(() => {
+        vp.removeEventListener('scroll', onScroll);
+        resize.disconnect();
+        mutations.disconnect();
+        cancelAnimationFrame(this.frame);
+        clearTimeout(this.idle);
+      });
+    });
+  }
+
+  private get vertical(): boolean {
+    return this.orientation() === 'vertical';
+  }
+
+  /** Places the thumb and sizes the edge fades from the scroll position. */
+  private measure(): void {
+    const vp = this.viewport().nativeElement;
+    const size = this.vertical ? vp.clientHeight : vp.clientWidth;
+    const full = this.vertical ? vp.scrollHeight : vp.scrollWidth;
+    const pos = this.vertical ? vp.scrollTop : vp.scrollLeft;
+    const max = Math.max(0, full - size);
+    const trackSize = this.vertical ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
+    const thumbSize = max ? Math.max(28, (size / full) * trackSize) : 0;
+    const offset = max ? (pos / max) * (trackSize - thumbSize) : 0;
+    const s = this.host.style;
+    s.setProperty('--thumb-size', `${thumbSize}px`);
+    s.setProperty('--thumb-pos', `${offset}px`);
+    const fadeStart = Math.min(pos, EDGE);
+    const fadeEnd = Math.min(max - pos, EDGE);
+    s.setProperty('--fade-start', `${fadeStart}px`);
+    s.setProperty('--fade-end', `${fadeEnd}px`);
+    s.setProperty('--_fs', `${fadeStart}`);
+    s.setProperty('--_fe', `${fadeEnd}`);
+    this.host.toggleAttribute('data-overflow', max > 0);
+  }
+
+  private wake(): void {
+    this.host.setAttribute('data-scrolling', '');
+    clearTimeout(this.idle);
+    this.idle = setTimeout(() => this.host.removeAttribute('data-scrolling'), IDLE);
+  }
+
+  private drag(e: PointerEvent): void {
+    const vp = this.viewport().nativeElement;
+    const thumb = e.currentTarget as HTMLElement;
+    thumb.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    const start = this.vertical ? e.clientY : e.clientX;
+    const from = this.vertical ? vp.scrollTop : vp.scrollLeft;
+    const size = this.vertical ? vp.clientHeight : vp.clientWidth;
+    const full = this.vertical ? vp.scrollHeight : vp.scrollWidth;
+    const trackSize = this.vertical ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
+    const ratio = (full - size) / Math.max(1, trackSize - thumb.getBoundingClientRect()[this.vertical ? 'height' : 'width']);
+    this.host.setAttribute('data-dragging', '');
+    const move = (ev: PointerEvent) => {
+      const delta = ((this.vertical ? ev.clientY : ev.clientX) - start) * ratio;
+      vp[this.vertical ? 'scrollTop' : 'scrollLeft'] = from + delta;
+    };
+    const up = () => {
+      thumb.removeEventListener('pointermove', move);
+      thumb.removeEventListener('pointerup', up);
+      thumb.removeEventListener('pointercancel', up);
+      this.host.removeAttribute('data-dragging');
+    };
+    thumb.addEventListener('pointermove', move);
+    thumb.addEventListener('pointerup', up);
+    thumb.addEventListener('pointercancel', up);
+  }
+}

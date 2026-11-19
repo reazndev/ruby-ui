@@ -1,0 +1,92 @@
+.ru-accordion {
+  --acc-r: var(--r-card);
+  --acc-gap: 10px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--acc-r);
+}
+
+.ru-accordion-item {
+  display: block;
+  border-radius: 0;
+}
+
+.ru-accordion-trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: calc(48px * var(--density));
+  padding: 0 16px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--fg);
+  font: var(--weight) 14px/1.3 var(--font);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+
+  [ruLead] { color: var(--fg-3); font-size: 18px; transition: color var(--t-hover) var(--ease-out); }
+  .ru-chevron { color: var(--fg-3); font-size: 16px; transition-property: rotate, color; }
+  &:is(:hover, [data-open]) :is([ruLead], .ru-chevron) { color: var(--fg); }
+  &[data-disabled] { cursor: default; color: var(--fg-3); }
+}
+.ru-accordion-title { flex: 1; min-width: 0; }
+
+.ru-accordion-body {
+  padding: 0 16px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+.ru-accordion-trigger:has([ruLead]) + .ru-accordion-content .ru-accordion-body { padding-left: 44px; }
+
+// Focus: shaped items show the ring that follows their outline; plain rows fall back to outline.
+.ru-accordion-item[data-layer]:has(> .ru-accordion-trigger:focus-visible) { --s-focus: 1; }
+.ru-accordion-item:not([data-layer]) > .ru-accordion-trigger:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+// A · Split stack: the open item splits away; closed runs between open items fuse into one card.
+.ru-accordion[data-variant='split'] > .ru-accordion-item {
+  margin-block: 0;
+  transition:
+    margin var(--t-morph) var(--ease-bouncy),
+    border-radius var(--t-morph) var(--ease-bouncy);
+
+  &:first-child { border-top-left-radius: var(--acc-r); border-top-right-radius: var(--acc-r); }
+  &:last-child { border-bottom-left-radius: var(--acc-r); border-bottom-right-radius: var(--acc-r); }
+  &[data-open] { margin-block: var(--acc-gap); border-radius: var(--acc-r); --s-drop: var(--p1-drop-hover); }
+  &[data-open]:first-child { margin-top: 0; }
+  &[data-open]:last-child { margin-bottom: 0; }
+  &:has(+ [data-open]) { border-bottom-left-radius: var(--acc-r); border-bottom-right-radius: var(--acc-r); }
+  &[data-open] + & { border-top-left-radius: var(--acc-r); border-top-right-radius: var(--acc-r); }
+  // Fused neighbours: a hairline instead of a second highlight at the seam.
+  &:not(:first-child):not([data-open]):not([data-open] + &) { --s-hl: transparent; }
+}
+
+// B · Tray: a −2 well; the open row rises to a +1 card inside it (down-then-up).
+.ru-accordion[data-variant='tray'] {
+  --acc-pad: 5px;
+  gap: 2px;
+  padding: var(--acc-pad);
+
+  > .ru-accordion-item {
+    border-radius: calc(var(--acc-r) - var(--acc-pad));
+    transition: margin var(--t-morph) var(--ease-spring);
+  }
+  > .ru-accordion-item:not([data-open]) > .ru-accordion-trigger {
+    transition: background-color var(--t-hover) var(--ease-out);
+    &:hover { background-color: var(--hover-fill); }
+  }
+  > .ru-accordion-item[data-open]:not(:first-child) { margin-top: 4px; }
+  > .ru-accordion-item[data-open]:not(:last-child) { margin-bottom: 4px; }
+}
+
+// C · Card: one raised card, hairlines between rows.
+.ru-accordion[data-variant='card'] > .ru-accordion-item + .ru-accordion-item {
+  border-top: 1px solid var(--row-line);
+}

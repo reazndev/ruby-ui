@@ -1,0 +1,66 @@
+// Card: the host lays out and takes interaction states; the inner surface carries the shape and paint.
+.ru-card {
+  --card-pad: 16px 18px 18px;
+  --card-gap: 12px;
+  position: relative;
+  display: block;
+  border-radius: var(--r-card);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.ru-card-surface {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  height: 100%;
+  padding: var(--card-pad);
+  border-radius: inherit;
+}
+
+[ruCardHeader] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  font-size: 13px;
+  font-weight: var(--weight);
+  color: var(--fg-2);
+}
+
+[ruCardFooter] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+// The header keeps clear of a top corner action.
+.ru-card[data-notch='top-right'] [ruCardHeader] { padding-right: calc(var(--card-action, 38px) - 4px); }
+.ru-card[data-notch='top-left'] [ruCardHeader] { padding-left: calc(var(--card-action, 38px) - 4px); }
+
+.ru-card > .ru-card-action {
+  position: absolute;
+  z-index: var(--z-raised);
+}
+.ru-card[data-notch='top-right'] > .ru-card-action { top: 0; right: 0; }
+.ru-card[data-notch='top-left'] > .ru-card-action { top: 0; left: 0; }
+.ru-card[data-notch='bottom-right'] > .ru-card-action { bottom: 0; right: 0; }
+.ru-card[data-notch='bottom-left'] > .ru-card-action { bottom: 0; left: 0; }
+
+// Clickable: the shared sink comes from .ru-interactive; the paint changes on the inner surface.
+$on: ':is([data-hover], [data-hot]):not([data-disabled])';
+.ru-card.ru-interactive {
+  cursor: pointer;
+
+  &#{$on} > [data-layer='1'] { --s-drop: var(--p1-drop-hover); --s-ring: var(--p1-hover-ring); }
+  &#{$on} > [data-layer='0'] { --s-ring: var(--n2-hover-ring); }
+  &[data-press] > .ru-card-surface {
+    --s-drop: drop-shadow(0 0 0 transparent);
+    --s-hl: transparent;
+    --s-inset: var(--n1-inset);
+  }
+  &[data-focus-visible] > .ru-card-surface { --s-focus: 1; }
+}
