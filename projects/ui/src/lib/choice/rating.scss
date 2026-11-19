@@ -1,0 +1,130 @@
+@use 'choice';
+
+@include choice.host;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r);
+  vertical-align: middle;
+}
+:host(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+:host([data-readonly]) {
+  cursor: default;
+}
+
+// Items touch each other (padding, no gap), so the pointer is always over one: no dead zones.
+.item {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+
+// Pop on pick: the filled items spring up one after another. Two names, so each pick restarts it.
+:host([data-pop='a']) .item[data-checked] {
+  animation: ru-rating-pop-a var(--t-enter) var(--ease-pop) calc(var(--i) * var(--t-press) * 0.35) backwards;
+}
+:host([data-pop='b']) .item[data-checked] {
+  animation: ru-rating-pop-b var(--t-enter) var(--ease-pop) calc(var(--i) * var(--t-press) * 0.35) backwards;
+}
+@keyframes ru-rating-pop-a {
+  from {
+    scale: 0.7;
+  }
+}
+@keyframes ru-rating-pop-b {
+  from {
+    scale: 0.7;
+  }
+}
+
+// A · stars
+svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  @include choice.sink;
+}
+.item[data-highlighted] svg {
+  translate: 0 0.5px;
+}
+.empty {
+  fill: var(--gray-300);
+  stroke: var(--gray-300);
+}
+.g-top {
+  stop-color: var(--pri-top);
+}
+.g-bot {
+  stop-color: var(--pri-bot);
+}
+.full {
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+// Preview: the filled part lightens while the pointer is over the rating.
+:host([data-hovered]) .full {
+  opacity: 0.6;
+}
+
+// B · pills
+:host([data-look='pills']) .item {
+  padding: 6px 2px;
+}
+.pill {
+  width: 22px;
+  height: 8px;
+  border-radius: var(--r);
+  background: var(--gray-300);
+  box-shadow: inset 0 1px 1px var(--n1-inset);
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    opacity var(--t-hover) var(--ease-out),
+    scale var(--t-move) var(--ease-pop);
+}
+.item[data-checked] .pill {
+  background: linear-gradient(var(--pri-top), var(--pri-bot));
+  box-shadow: inset 0 1px 0 var(--pri-hl);
+}
+:host([data-hovered]) .item[data-checked] .pill {
+  opacity: 0.6;
+}
+.item[data-highlighted]:hover .pill {
+  scale: 1 1.25;
+}
+
+// C · numbers
+:host([data-look='numbers']) .item {
+  padding: 3px;
+}
+.chip {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r);
+  color: var(--fg-2);
+  font: 600 13px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    translate var(--t-move) var(--ease-spring);
+}
+.item[data-checked] .chip {
+  color: var(--ruby-900);
+}
+.item .chip[data-paint='primary'] {
+  color: var(--pri-fg);
+}
+.item[data-highlighted]:hover .chip {
+  translate: 0 0.5px;
+  @include choice.hover-paint('p1');
+}
+.item[data-highlighted]:hover .chip[data-paint='primary'] {
+  @include choice.hover-paint('pri');
+}

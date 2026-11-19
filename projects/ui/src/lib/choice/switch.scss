@@ -1,0 +1,103 @@
+@use 'choice';
+
+@include choice.host;
+@include choice.label;
+
+// Geometry: track width/height, inner padding, knob size. --x is the knob's travel when on;
+// --stretch widens the knob on press, toward the side it is not on.
+:host {
+  --tw: 38px;
+  --th: 22px;
+  --pad: 3px;
+  --kh: calc(var(--th) - 2 * var(--pad));
+  --kw: var(--kh);
+  --stretch: 0px;
+  --x: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  vertical-align: middle;
+}
+:host([data-look='icon']) {
+  --tw: 46px;
+  --th: 26px;
+}
+:host([data-look='liquid']) {
+  --tw: 52px;
+  --th: 28px;
+}
+:host([data-checked]) {
+  --x: calc(var(--tw) - 2 * var(--pad) - var(--kw) - var(--stretch));
+}
+#{choice.$press} {
+  --stretch: calc(var(--kw) * 0.3);
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: var(--tw);
+  height: var(--th);
+  border-radius: min(var(--r), calc(var(--th) / 2));
+}
+#{choice.$hover} .track {
+  --s-ring: var(--n1-hover-ring);
+}
+:host([data-focus-visible]) .track {
+  --s-focus: 1;
+}
+:host([data-checked]:not([data-look='liquid'])) .track {
+  @include choice.ruby-paint;
+  --s-inset: var(--pri-press-inset);
+}
+
+.knob,
+.flow {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  height: var(--kh);
+  border-radius: min(var(--r), calc(var(--kh) / 2));
+}
+.knob {
+  display: grid;
+  place-items: center;
+  width: calc(var(--kw) + var(--stretch));
+  transform: translateX(var(--x));
+  transition:
+    transform var(--t-move) var(--ease-spring),
+    width var(--t-move) var(--ease-spring),
+    translate var(--t-move) var(--ease-spring);
+}
+#{choice.$hover} .knob {
+  @include choice.hover-paint('p1');
+  translate: 0 0.5px;
+}
+
+// B · icon: the knob's glyph morphs from a cross to a check and turns ruby.
+.glyph {
+  --icon-stroke: 2.25;
+  font-size: 12px;
+  color: var(--fg-3);
+  transition: color var(--t-hover) var(--ease-out);
+}
+:host([data-checked]) .glyph {
+  color: var(--ruby-bright);
+}
+
+// C · liquid: ruby fills the track up to the knob's far edge and drains back when off.
+.flow {
+  width: calc(var(--x) + var(--kw) + var(--stretch));
+  opacity: 0;
+  transition:
+    width var(--t-move) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out) calc(var(--t-move) * 0.6);
+}
+:host([data-checked]) .flow {
+  opacity: 1;
+  transition:
+    width var(--t-move) var(--ease-spring),
+    opacity var(--t-press) var(--ease-out);
+}

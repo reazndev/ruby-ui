@@ -1,0 +1,5 @@
+// Shared demo layout for the choice pages.
+.col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.rows { display: flex; flex-direction: column; gap: 14px; width: min(260px, 100%); }
+.rows > * { width: 100%; }

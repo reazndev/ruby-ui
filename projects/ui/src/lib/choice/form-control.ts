@@ -1,0 +1,53 @@
+import { Directive, Provider, Type, WritableSignal, booleanAttribute, computed, forwardRef, input, signal } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+/** Registers a choice control as the value accessor of its host, for reactive and template forms. */
+export function provideValueAccessor(type: () => Type<unknown>): Provider {
+  return { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(type), multi: true };
+}
+
+/**
+ * The form side of every choice control. The subclass owns a `model()` (`checked` or `value`),
+ * which signal forms bind directly; this base adds the ControlValueAccessor for reactive and
+ * template forms and merges `disabled` from the input and the form.
+ *
+ * User changes go through `commit()`, so the form hears them; writes from the form or a binding
+ * set the model only.
+ */
+@Directive({ host: { '(focusout)': 'markTouched()' } })
+export abstract class RuFormControl<T> implements ControlValueAccessor {
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  private readonly formDisabled = signal(false);
+  /** Disabled by the input or by the form. */
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+
+  /** The model the form reads and writes. */
+  protected abstract readonly control: WritableSignal<T>;
+  /** What a null from the form means. */
+  protected abstract readonly empty: T;
+
+  private changed: (value: T) => void = () => {};
+  private touched: () => void = () => {};
+
+  writeValue(value: T | null | undefined): void {
+    this.control.set(value ?? this.empty);
+  }
+  registerOnChange(fn: (value: T) => void): void {
+    this.changed = fn;
+  }
+  registerOnTouched(fn: () => void): void {
+    this.touched = fn;
+  }
+  setDisabledState(disabled: boolean): void {
+    this.formDisabled.set(disabled);
+  }
+
+  protected commit(value: T): void {
+    this.control.set(value);
+    this.changed(value);
+  }
+  protected markTouched(): void {
+    this.touched();
+  }
+}

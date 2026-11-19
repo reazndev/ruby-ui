@@ -1,0 +1,124 @@
+@use 'choice';
+
+@include choice.host;
+@include choice.label;
+
+:host {
+  --mark: 18px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+}
+
+.mark {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--mark);
+  height: var(--mark);
+  border-radius: var(--r);
+  color: var(--pri-fg);
+  @include choice.sink;
+}
+#{choice.$hover} .mark {
+  --s-ring: var(--n1-hover-ring);
+}
+:host(:not([data-look='cards'])[data-press]:not([data-disabled])) .mark {
+  scale: 0.88;
+}
+:host(:not([data-look='cards'])[data-focus-visible]) .mark {
+  --s-focus: 1;
+}
+
+// A · dot (and the cards' mark): the well turns ruby and a white dot springs in.
+:host(:not([data-look='pearl'])[data-checked]) .mark {
+  @include choice.ruby-paint;
+  --s-inset: transparent;
+  --s-drop: var(--pri-drop);
+}
+:host(:not([data-look='pearl'])[data-checked][data-hover]:not([data-disabled])) .mark {
+  @include choice.hover-paint('pri');
+}
+.dot {
+  width: calc(var(--mark) / 3);
+  height: calc(var(--mark) / 3);
+  border-radius: 50%;
+  background: currentColor;
+  scale: 0;
+  transition: scale var(--t-move) var(--ease-out);
+}
+:host([data-checked]) .dot {
+  scale: 1;
+  transition: scale var(--t-enter) var(--ease-pop) calc(var(--t-press) * 0.5);
+}
+
+// B · pearl: the well stays neutral; a raised ruby pearl springs into it.
+:host([data-look='pearl']) {
+  --mark: 20px;
+}
+.pearl {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r);
+  scale: 0;
+  opacity: 0;
+  transition:
+    scale var(--t-move) var(--ease-out),
+    opacity var(--t-press) var(--ease-out);
+}
+:host([data-checked]) .pearl {
+  scale: 1;
+  opacity: 1;
+  transition:
+    scale var(--t-enter) var(--ease-pop),
+    opacity var(--t-press) var(--ease-out);
+}
+#{choice.$hover} .pearl {
+  @include choice.hover-paint('pri');
+}
+
+// C · cards: a raised card notched around its radio. The whole card sinks on hover.
+:host([data-look='cards']) {
+  --mark: 22px;
+  --notch-gap: 5px;
+  display: block;
+  transition: translate var(--t-move) var(--ease-spring);
+}
+:host([data-look='cards'][data-hover]:not([data-disabled])) {
+  translate: 0 0.5px;
+}
+:host([data-look='cards'][data-press]:not([data-disabled])) {
+  translate: 0 1px;
+  transition-duration: var(--t-press);
+}
+.card {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14px 40px 16px 16px;
+  border-radius: var(--r-card);
+}
+:host([data-look='cards']) .mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transition: none;
+  translate: none;
+}
+#{choice.$hover} .card {
+  --s-drop: var(--p1-drop-hover);
+}
+#{choice.$press} .card {
+  @include choice.press-paint;
+}
+:host([data-look='cards'][data-checked]) .card {
+  --s-ring: var(--accent);
+}
+:host([data-look='cards'][data-focus-visible]) .card {
+  --s-focus: 1;
+}
