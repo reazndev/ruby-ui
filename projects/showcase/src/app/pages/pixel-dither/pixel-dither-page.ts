@@ -13,9 +13,9 @@ import { DEMO, PIXEL_IMPORTS, REPLAY_ICON } from '../pixel-shared/pixel-shared';
           <div class="px-stage">
             @for (k of [replay()]; track k) {
               <div class="px-frame" ruShape ruLayer="-2">
-                <figure class="px-media" ruDither="bayer4" trigger="view">
+                <div class="px-well" ruShape ruLayer="-1"><figure ruShapeClip class="px-media" ruDither="bayer4" trigger="view">
                   <img [src]="demo.orbs" alt="Three spheres on a floor" width="960" height="640" />
-                </figure>
+                </figure></div>
               </div>
             }
             <button class="fx-btn round px-replay" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Replay" (click)="replay.set(replay() + 1)">
@@ -25,16 +25,16 @@ import { DEMO, PIXEL_IMPORTS, REPLAY_ICON } from '../pixel-shared/pixel-shared';
         </sc-version>
         <sc-version name="B" label="Atkinson hover">
           <div class="px-frame" ruShape ruLayer="-2">
-            <figure class="px-media square" ruDither="atkinson" trigger="hover" pixel="2" [palette]="fourTone">
+            <div class="px-well" ruShape ruLayer="-1"><figure ruShapeClip class="px-media square" ruDither="atkinson" trigger="hover" pixel="2" [palette]="fourTone">
               <img [src]="demo.ring" alt="A ring around a red sphere" width="800" height="800" />
-            </figure>
+            </figure></div>
           </div>
         </sc-version>
         <sc-version name="C" label="Blue-noise video">
           <div class="px-frame" ruShape ruLayer="-2">
-            <figure class="px-media" ruDither="blue-noise" pixel="2" [palette]="twoTone">
+            <div class="px-well" ruShape ruLayer="-1"><figure ruShapeClip class="px-media" ruDither="blue-noise" pixel="2" [palette]="twoTone">
               <video [src]="demo.loop" autoplay [muted]="true" loop playsinline aria-label="Drifting light blobs"></video>
-            </figure>
+            </figure></div>
           </div>
         </sc-version>
       </sc-versions>
@@ -44,9 +44,9 @@ import { DEMO, PIXEL_IMPORTS, REPLAY_ICON } from '../pixel-shared/pixel-shared';
           @for (a of algorithms; track a) {
             <div>
               <div class="px-frame" ruShape ruLayer="-2">
-                <figure class="px-media" [ruDither]="a" pixel="2" [palette]="fourTone">
+                <div class="px-well" ruShape ruLayer="-1"><figure ruShapeClip class="px-media" [ruDither]="a" pixel="2" [palette]="fourTone">
                   <img [src]="demo.dunes" alt="" width="960" height="640" />
-                </figure>
+                </figure></div>
               </div>
               <div class="px-cap">{{ a }}</div>
             </div>
@@ -56,9 +56,9 @@ import { DEMO, PIXEL_IMPORTS, REPLAY_ICON } from '../pixel-shared/pixel-shared';
 
       <sc-section title="On scroll">
         <div class="px-frame" ruShape ruLayer="-2">
-          <figure class="px-media wide" ruDither="bayer8" trigger="scroll" pixel="3">
+          <div class="px-well" ruShape ruLayer="-1"><figure ruShapeClip class="px-media wide" ruDither="bayer8" trigger="scroll" pixel="3">
             <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
-          </figure>
+          </figure></div>
         </div>
       </sc-section>
     </sc-page>

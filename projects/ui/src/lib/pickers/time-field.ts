@@ -8,6 +8,7 @@ import {
   linkedSignal,
   model,
 } from '@angular/core';
+import { RuFormControl, provideValueAccessor } from '../choice/form-control';
 import { RuField } from '../fields/field';
 import { RuIcon } from '../icons/icon';
 import { ruClock } from '../icons/icons';
@@ -39,17 +40,19 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
  *
  *   <ru-time-field [(value)]="start" aria-label="Start time" />
  *   <ru-time-field look="thumb" hour12 [(value)]="start" />
+ *   <ru-time-field formControlName="start" />              reactive and template forms
  */
 @Component({
   selector: 'ru-time-field',
   imports: [RuField, RuIcon, RuSegments],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [provideValueAccessor(() => RuTimeField)],
   host: { class: 'ru-time-field', role: 'group', '[attr.data-look]': 'look()' },
   template: `
     <ru-field (click)="segments.focusFirst()">
       <ru-icon [icon]="clock" />
-      <ru-segments #segments [specs]="specs()" [values]="parts()" (valuesChange)="change($event)" [look]="look()" />
+      <ru-segments #segments [specs]="specs()" [values]="parts()" (valuesChange)="change($event)" [look]="look()" [disabled]="isDisabled()" />
     </ru-field>
   `,
   styles: `
@@ -58,7 +61,7 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
     .ru-time-field[data-look='thumb'] > .ru-field { padding-right: 5px; }
   `,
 })
-export class RuTimeField {
+export class RuTimeField extends RuFormControl<string | null> {
   readonly value = model<string | null>(null);
   readonly hour12 = input(false, { transform: booleanAttribute });
   readonly look = input<RuSegmentsLook>('well');
@@ -73,9 +76,14 @@ export class RuTimeField {
   });
   private emitted: string | null | undefined;
 
+  protected readonly control = this.value;
+  protected readonly empty = null;
+
   protected change(parts: (number | null)[]): void {
     this.parts.set(parts);
-    this.emitted = toValue(parts, this.hour12());
-    this.value.set(this.emitted);
+    const value = toValue(parts, this.hour12());
+    this.emitted = value;
+    // Partial input keeps a null value; only tell the form when the value itself changed.
+    if (value !== this.value()) this.commit(value);
   }
 }

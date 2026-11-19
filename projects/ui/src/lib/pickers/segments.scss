@@ -33,6 +33,10 @@
     font: inherit;
   }
 }
+.ru-segments[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .ru-segment-sep {
   color: var(--fg-3);
   padding: 0 1px;
@@ -40,8 +44,8 @@
 
 // A · Well: the focused segment takes a ruby tint.
 .ru-segments:not([data-look='thumb']) .ru-segment[data-focused] {
-  background: color-mix(in oklab, var(--accent) 14%, transparent);
-  color: var(--ruby-900);
+  background: color-mix(in oklab, var(--accent-fg) 16%, transparent);
+  color: var(--accent-fg);
 }
 
 // B · Thumb: a raised thumb springs between segments.

@@ -22,18 +22,17 @@ import { ruChevronDown } from '../icons/icons';
 import { RU_DISCLOSURE_STYLES } from './collapsible';
 
 /**
- * - `split`: raised items; the open one splits away with a bouncy gap while closed neighbours fuse
- *   into one card (skiper103's split stack).
  * - `tray`: rows lie flat in a −2 well and the open one rises to a +1 card inside it.
  * - `card`: one raised card with hairlines between rows.
  */
-export type RuAccordionVariant = 'split' | 'tray' | 'card';
+export type RuAccordionVariant = 'tray' | 'card';
 
 /**
  * A stack of collapsibles where one (`type="single"`) or several (`type="multiple"`) are open.
- * Keyboard and ARIA come from the ng-primitives accordion.
+ * Keyboard and ARIA come from the ng-primitives accordion. Rows take any trigger content.
+ * For the split stack (the open item breaks away, closed runs fuse) use `ru-split-accordion`.
  *
- *   <ru-accordion variant="split" [(value)]="open" collapsible>
+ *   <ru-accordion variant="card" [(value)]="open" collapsible>
  *     <ru-accordion-item value="a">
  *       <button ruAccordionTrigger>Shipping</button>
  *       <ru-accordion-content>Ships in two days.</ru-accordion-content>
@@ -66,7 +65,7 @@ export type RuAccordionVariant = 'split' | 'tray' | 'card';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RuAccordion {
-  readonly variant = input<RuAccordionVariant>('split');
+  readonly variant = input<RuAccordionVariant>('card');
 }
 
 /** One item: a trigger and its content. Inputs: `value`, `disabled`. */
@@ -89,15 +88,13 @@ export class RuAccordionItem {
   private frame = 0;
 
   protected layer(): number | null {
-    const variant = this.accordion.variant();
-    if (variant === 'split') return 1;
-    return variant === 'tray' && this.item.open() ? 1 : null;
+    return this.accordion.variant() === 'tray' && this.item.open() ? 1 : null;
   }
 
   constructor() {
     const state = injectAccordionState();
-    // Corners and gaps of every item change when any item opens, often without a resize, so
-    // redraw each frame while they move.
+    // In the tray the open row's card changes size and margins without a resize, so redraw each
+    // frame while it moves.
     afterRenderEffect(() => {
       state().value();
       untracked(() => this.follow());
@@ -134,7 +131,7 @@ export class RuAccordionTrigger {
 }
 
 /**
- * The body. `motion`: `bounce` (default, the same spring as the split gap), `ease`, `spring` or
+ * The body. `motion`: `bounce` (default), `ease`, `spring` or
  * `fade` (see `ruAnimateHeight`).
  */
 @Component({

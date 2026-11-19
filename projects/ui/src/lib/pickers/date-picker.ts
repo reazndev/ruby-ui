@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import { RuButton } from '../actions/button';
+import { RuFormControl, provideValueAccessor } from '../choice/form-control';
 import { RuField } from '../fields/field';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
@@ -66,12 +67,14 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
  *   <ru-date-picker [(date)]="due" aria-label="Due date" />
  *   <ru-date-picker look="pill" [(date)]="due" />          presets: today, tomorrow, next week
  *   <ru-date-picker look="segments" [(date)]="due" />      type the date or pick it
+ *   <ru-date-picker formControlName="due" />                 reactive and template forms
  */
 @Component({
   selector: 'ru-date-picker',
   imports: [OVERLAY_IMPORTS, RuButton, RuField, RuShape, RuLayer, RuCalendar, RuSegments],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [provideValueAccessor(() => RuDatePicker)],
   host: { class: 'ru-date-picker', '[attr.data-look]': 'look()' },
   template: `
     <ng-template #face>
@@ -85,24 +88,24 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
 
     @if (look() === 'segments') {
       <ru-field class="ru-date-segments">
-        <ru-segments [specs]="specs()" [values]="parts()" (valuesChange)="typed($event)" />
+        <ru-segments [specs]="specs()" [values]="parts()" (valuesChange)="typed($event)" [disabled]="isDisabled()" />
         @if (narrow()) {
-          <button type="button" class="ru-date-open" aria-label="Open calendar" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ru-date-open" aria-label="Open calendar" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
         } @else {
-          <button type="button" class="ru-date-open" aria-label="Open calendar" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ru-date-open" aria-label="Open calendar" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
         }
       </ru-field>
     } @else if (look() === 'pill') {
       @if (narrow()) {
-        <button ruButton [attr.aria-label]="label()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button ruButton [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button ruButton [attr.aria-label]="label()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button ruButton [attr.aria-label]="label()" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     } @else {
       @if (narrow()) {
-        <button type="button" class="ru-date-field" ruShape ruLayer="-1" [attr.aria-label]="label()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruLayer="-1" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button type="button" class="ru-date-field" ruShape ruLayer="-1" [attr.aria-label]="label()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruLayer="-1" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 
@@ -127,7 +130,7 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
   `,
   styleUrl: './date-picker.scss',
 })
-export class RuDatePicker {
+export class RuDatePicker extends RuFormControl<Date | undefined> {
   readonly date = model<Date | undefined>(undefined);
   readonly look = input<RuDatePickerLook>('field');
   readonly placeholder = input('Pick a date');
@@ -154,9 +157,11 @@ export class RuDatePicker {
   private emitted: Date | undefined | null = null;
 
   protected readonly hide = () => void this.trigger()?.hide();
+  protected readonly control = this.date;
+  protected readonly empty = undefined;
 
   protected pick(date: Date | undefined): void {
-    this.date.set(date);
+    this.commit(date);
   }
 
   /** Typing in the segments sets the date once day, month and year are all there and valid. */
@@ -167,7 +172,7 @@ export class RuDatePicker {
     const date = d && m && y && y >= 1000 ? new Date(y, m - 1, d) : undefined;
     const valid = !!date && date.getDate() === d;
     this.emitted = valid ? date : undefined;
-    if (valid || this.date()) this.date.set(this.emitted);
+    if (valid || this.date()) this.commit(this.emitted);
   }
 }
 

@@ -63,26 +63,12 @@
   }
 }
 
-// A model picker in the tools reads as a quiet label until hovered: the frame is already raised,
-// and a raised pill on it would stack two steps.
-.ru-composer-tools .ru-select.ru-select {
-  --s-top: transparent;
-  --s-bot: transparent;
-  --s-ring: transparent;
-  --s-hl: transparent;
-  --s-shade: transparent;
-  --s-drop: drop-shadow(0 0 0 transparent);
+// The model picker (look="quiet") is sized down to the tool buttons.
+.ru-composer-tools .ru-select {
   min-width: 0;
   height: calc(32px * var(--density));
   padding: 0 8px 0 10px;
-  color: var(--fg-2);
   font-size: 13px;
-
-  &:is([data-hover], [data-ru-open]) {
-    --s-top: var(--hover-fill);
-    --s-bot: var(--hover-fill);
-    color: var(--fg);
-  }
 }
 
 .ru-composer-send ru-icon {

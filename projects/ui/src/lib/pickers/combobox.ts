@@ -56,6 +56,7 @@ import { RuPickOption, rankOptions } from './option';
           [placeholder]="placeholder()"
           [attr.aria-label]="label()"
           (input)="typed($event)"
+          (focus)="selectLabel($event)"
           (click)="cb.openDropdown()"
           (keydown)="key($event, cb)"
         />
@@ -125,6 +126,17 @@ export class RuCombobox<T> {
         const cb = this.combobox();
         if (cb.open()) cb.activeDescendantManager.first({ origin: 'keyboard' });
       });
+    });
+  }
+
+  /**
+   * Focus selects the picked label, so typing replaces it. A frame later: the click that focused
+   * the input places its caret after the focus event.
+   */
+  protected selectLabel(event: FocusEvent): void {
+    const input = event.target as HTMLInputElement;
+    requestAnimationFrame(() => {
+      if (document.activeElement === input && !this.typing()) input.select();
     });
   }
 

@@ -6,6 +6,7 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  Injector,
   TemplateRef,
   ViewEncapsulation,
   afterNextRender,
@@ -18,6 +19,7 @@ import {
 } from '@angular/core';
 import { RuCheckbox } from '../choice/checkbox';
 import { hoverZone } from '../foundations/interactions/hover-zone';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { RuIcon, ruArrowDown, ruArrowUp, ruChevronsUpDown } from '../icons';
@@ -176,11 +178,14 @@ export class RuTable<T> {
   protected readonly allSelected = computed(() => this.data().length > 0 && this.data().every((r) => this.selected().has(r)));
   protected readonly someSelected = computed(() => !this.allSelected() && this.selection().length > 0);
 
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly motion = inject(RuMotion);
+  private readonly injector = inject(Injector);
+
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const zone = hoverZone(host, 'tr.ru-table-row');
+      const zone = hoverZone(this.host, 'tr.ru-table-row');
       destroyRef.onDestroy(() => zone.destroy());
     });
   }
@@ -200,7 +205,33 @@ export class RuTable<T> {
   protected sortBy(col: RuColumn<T>): void {
     const current = this.sort();
     const dir = NEXT_SORT[current?.key === col.key ? current.dir : 'none'];
+    const before = this.rowBoxes();
     this.sort.set(dir ? { key: col.key, dir } : null);
+    if (!this.motion.instant()) afterNextRender(() => this.glide(before), { injector: this.injector });
+  }
+
+  private rowBoxes(): Map<HTMLElement, DOMRect> {
+    const rows = [...this.host.querySelectorAll<HTMLElement>('tr.ru-table-row')];
+    return new Map(rows.map((tr) => [tr, tr.getBoundingClientRect()]));
+  }
+
+  /**
+   * FLIP after a sort: the CDK moves the row elements, so each one starts where it was drawn
+   * (mid-glide included) and glides to its new place.
+   */
+  private glide(before: Map<HTMLElement, DOMRect>): void {
+    const rows = [...before.keys()].filter((tr) => tr.isConnected);
+    rows.forEach((tr) => tr.getAnimations().forEach((a) => a.cancel()));
+    const duration = this.motion.ms(RU_DURATION.move);
+    rows
+      .map((tr) => ({ tr, old: before.get(tr)!, now: tr.getBoundingClientRect() }))
+      .filter(({ old, now }) => Math.abs(old.top - now.top) >= 1 || Math.abs(old.left - now.left) >= 1)
+      .forEach(({ tr, old, now }) =>
+        tr.animate([{ transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }, { transform: 'none' }], {
+          duration,
+          easing: RU_EASE.io,
+        }),
+      );
   }
 
   protected sortIcon(col: RuColumn<T>) {

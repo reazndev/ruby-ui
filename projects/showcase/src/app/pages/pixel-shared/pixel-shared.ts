@@ -1,8 +1,8 @@
-import { RuAscii, RuAsciiArt, RuDither, RuPixelFx, ruRotateCcw } from '@ruby/ui';
+import { RuAscii, RuAsciiArt, RuDither, RuPixelFx, RuShapeClip, ruRotateCcw } from '@ruby/ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 /** Imports shared by the Pixel effects pages. */
-export const PIXEL_IMPORTS = [FX_IMPORTS, RuDither, RuAscii, RuAsciiArt, RuPixelFx] as const;
+export const PIXEL_IMPORTS = [FX_IMPORTS, RuDither, RuAscii, RuAsciiArt, RuPixelFx, RuShapeClip] as const;
 
 /** Demo media, generated for the showcase (see docs/research/pixel-effects.md). */
 export const DEMO = {

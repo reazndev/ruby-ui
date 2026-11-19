@@ -1,13 +1,16 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuDatePicker } from '@ruby/ui';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { RuButton, RuDatePicker } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
+import { ScReadout } from '../choice-shared/readout';
 
 const today = new Date();
 
 @Component({
   selector: 'sc-pick-date-picker-page',
-  imports: [SC_KIT, RuDatePicker, DatePipe],
+  imports: [SC_KIT, RuDatePicker, DatePipe, RuButton, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Date picker" lede="A field that opens a calendar. A sheet on phones.">
@@ -31,6 +34,14 @@ const today = new Date();
           </div>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Form control">
+        <div class="col">
+          <ru-date-picker look="segments" [formControl]="due" aria-label="Due date" />
+          <sc-readout [value]="value()" />
+          <button ruButton (click)="toggle()">{{ due.disabled ? 'Enable' : 'Disable' }}</button>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
@@ -39,4 +50,12 @@ export class PickDatePickerPage {
   protected readonly a = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3));
   protected readonly b = signal<Date | undefined>(undefined);
   protected readonly c = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate()));
+
+  protected readonly due = new FormControl<Date | undefined>(undefined);
+  protected readonly value = toSignal(this.due.valueChanges, { initialValue: this.due.value });
+
+  protected toggle(): void {
+    if (this.due.disabled) this.due.enable();
+    else this.due.disable();
+  }
 }

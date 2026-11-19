@@ -1,5 +1,7 @@
 // Shared demo styles for the Pixel effects pages: a recessed frame and the media box the effect covers.
 .px-frame { display: block; width: 100%; margin: 0; padding: 6px; border-radius: var(--r-card); box-sizing: border-box; }
+// The well around the media is shaped, so the media clips to its G2 outline (ruShapeClip).
+.px-well { display: block; border-radius: calc(var(--r-card) - 6px); }
 .px-media {
   position: relative;
   display: block;

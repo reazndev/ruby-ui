@@ -1,17 +1,33 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RU_ACCORDION, RuAccordionVariant, ruCreditCard, ruPackage, ruRotateCcw, ruShieldCheck } from '@ruby/ui';
+import {
+  RU_ACCORDION,
+  RuAccordionVariant,
+  RuSplitAccordion,
+  RuSplitAccordionItem,
+  ruCreditCard,
+  ruPackage,
+  ruRotateCcw,
+  ruShieldCheck,
+} from '@ruby/ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-disp-accordion-page',
-  imports: [LAY_IMPORTS, RU_ACCORDION],
+  imports: [LAY_IMPORTS, RU_ACCORDION, RuSplitAccordion, RuSplitAccordionItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Accordion" lede="One or several collapsibles; the chevron turns on the spring.">
       <sc-versions>
+        <sc-version name="A" label="Split stack">
+          <ru-split-accordion class="demo" look="stack" value="ship">
+            @for (item of items; track item.id) {
+              <ru-split-accordion-item [value]="item.id" [title]="item.title" [icon]="item.icon">{{ item.body }}</ru-split-accordion-item>
+            }
+          </ru-split-accordion>
+        </sc-version>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
-            <ru-accordion class="demo" [variant]="v.variant" [value]="v.open" collapsible>
+            <ru-accordion class="demo" [variant]="v.variant" value="ship" collapsible>
               @for (item of items; track item.id) {
                 <ru-accordion-item [value]="item.id">
                   <button ruAccordionTrigger><ru-icon ruLead [icon]="item.icon" />{{ item.title }}</button>
@@ -27,10 +43,9 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   styles: [LAY_STYLES],
 })
 export class DispAccordionPage {
-  protected readonly versions: { name: string; label: string; variant: RuAccordionVariant; open: string }[] = [
-    { name: 'A', label: 'Split stack', variant: 'split', open: 'ship' },
-    { name: 'B', label: 'Tray rise', variant: 'tray', open: 'ship' },
-    { name: 'C', label: 'One card', variant: 'card', open: 'ship' },
+  protected readonly versions: { name: string; label: string; variant: RuAccordionVariant }[] = [
+    { name: 'B', label: 'Tray rise', variant: 'tray' },
+    { name: 'C', label: 'One card', variant: 'card' },
   ];
   protected readonly items = [
     { id: 'pay', title: 'Payment', icon: ruCreditCard, body: 'Cards, SEPA and invoices. Charged on the first.' },

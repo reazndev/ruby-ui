@@ -102,7 +102,7 @@ export const MODELS: RuPickOption[] = [
           }
           <button ruIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
           @if (look() !== 'pill') {
-            <ru-select [options]="models" [(value)]="model" aria-label="Model" />
+            <ru-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
           }
         </ru-prompt-composer>
       </div>

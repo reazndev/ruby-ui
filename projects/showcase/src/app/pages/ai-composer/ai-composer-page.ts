@@ -22,7 +22,7 @@ import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
               <ru-attachment [name]="f" (removed)="drop(f)" />
             }
             <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file" (click)="add()"></button>
-            <ru-select [options]="models" [(value)]="model" aria-label="Model" />
+            <ru-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
           </ru-prompt-composer>
           <ru-prompt-composer look="pill" streaming>
             <ru-attachment name="screenshot.png" />

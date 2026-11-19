@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuTimeField } from '@ruby/ui';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { RuButton, RuTimeField } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
+import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-pick-time-field-page',
-  imports: [SC_KIT, RuTimeField],
+  imports: [SC_KIT, RuTimeField, RuButton, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Time field" lede="Hours and minutes you type or step with the arrows.">
@@ -28,6 +31,14 @@ import { SC_KIT } from '../../kit/kit';
           </div>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Form control">
+        <div class="col">
+          <ru-time-field [formControl]="start" aria-label="Start" />
+          <sc-readout [value]="value()" />
+          <button ruButton (click)="toggle()">{{ start.disabled ? 'Enable' : 'Disable' }}</button>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
@@ -36,4 +47,12 @@ export class PickTimeFieldPage {
   protected readonly a = signal<string | null>('09:30');
   protected readonly b = signal<string | null>('14:05');
   protected readonly c = signal<string | null>(null);
+
+  protected readonly start = new FormControl<string | null>('18:00');
+  protected readonly value = toSignal(this.start.valueChanges, { initialValue: this.start.value });
+
+  protected toggle(): void {
+    if (this.start.disabled) this.start.enable();
+    else this.start.disable();
+  }
 }

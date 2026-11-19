@@ -30,6 +30,13 @@ import { RuOptionContent, RuOptionList } from './option-list';
 import { RuPickFloat } from './pick-float';
 
 /**
+ * - `raised`: a +1 control pill.
+ * - `quiet`: no paint until hovered or open, for a toolbar that already sits on a raised surface
+ *   (a raised pill there would stack two steps).
+ */
+export type RuSelectLook = 'raised' | 'quiet';
+
+/**
  * A +1 pill that opens a +2 list to pick one value, on ng-primitives select (arrows, Home/End,
  * Enter, Escape, focus return). The panel springs out of the trigger; one highlight slides
  * between rows; the check draws itself on the picked row. Type letters on the closed or open
@@ -37,6 +44,7 @@ import { RuPickFloat } from './pick-float';
  *
  *   <ru-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
  *   <ru-select search [options]="people" [(value)]="owner" placeholder="Owner" />
+ *   <ru-select look="quiet" …/>   a flat label until hovered, for toolbars on a raised surface
  *
  * `search` puts a filter field on top of the list (Raycast-style); results are ranked with cmdk's
  * command score, and typing on the closed trigger opens it with those letters.
@@ -77,6 +85,7 @@ import { RuPickFloat } from './pick-float';
     class: 'ru-select ru-interactive',
     'data-layer': '1',
     'data-paint': 'control',
+    '[attr.data-look]': 'look()',
     '[attr.data-ru-open]': 'state().open() ? "" : null',
     '(keydown)': 'type($event)',
   },
@@ -121,6 +130,7 @@ import { RuPickFloat } from './pick-float';
 })
 export class RuSelect<T> {
   readonly options = input.required<readonly RuPickOption<T>[]>();
+  readonly look = input<RuSelectLook>('raised');
   readonly placeholder = input('Select');
   /** A filter field on top of the list. */
   readonly search = input(false, { transform: booleanAttribute });

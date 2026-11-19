@@ -43,3 +43,21 @@
   font-size: 15px;
   color: var(--fg-3);
 }
+
+// Quiet: the paint stays on the layer (so the shaped focus ring still works) but shows only on
+// hover and while open.
+.ru-select[data-look='quiet'] {
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-ring: transparent;
+  --s-hl: transparent;
+  --s-shade: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
+  color: var(--fg-2);
+
+  &:is([data-hover], [data-ru-open]) {
+    --s-top: var(--hover-fill);
+    --s-bot: var(--hover-fill);
+    color: var(--fg);
+  }
+}

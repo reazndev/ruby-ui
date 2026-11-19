@@ -12,9 +12,9 @@ import { DEMO, PIXEL_IMPORTS, REPLAY_ICON } from '../pixel-shared/pixel-shared';
           <div class="px-stage">
             @for (k of [replay()]; track k) {
               <div class="px-frame" ruShape ruLayer="-2">
-                <figure class="px-media" ruAscii trigger="view" cell="10">
+                <div class="px-well" ruShape ruLayer="-1"><figure ruShapeClip class="px-media" ruAscii trigger="view" cell="10">
                   <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
-                </figure>
+                </figure></div>
               </div>
             }
             <button class="fx-btn round px-replay" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Replay" (click)="replay.set(replay() + 1)">
@@ -24,16 +24,16 @@ import { DEMO, PIXEL_IMPORTS, REPLAY_ICON } from '../pixel-shared/pixel-shared';
         </sc-version>
         <sc-version name="B" label="Color ripple">
           <div class="px-frame" ruShape ruLayer="-2">
-            <figure class="px-media square" ruAscii color="sampled" cell="9" pointer>
+            <div class="px-well" ruShape ruLayer="-1"><figure ruShapeClip class="px-media square" ruAscii color="sampled" cell="9" pointer>
               <img [src]="demo.ring" alt="A ring around a red sphere" width="800" height="800" />
-            </figure>
+            </figure></div>
           </div>
         </sc-version>
         <sc-version name="C" label="Ruby video">
           <div class="px-frame" ruShape ruLayer="-2">
-            <figure class="px-media" [ruAscii]="blocks" color="--ruby-900" cell="8" trigger="hover">
+            <div class="px-well" ruShape ruLayer="-1"><figure ruShapeClip class="px-media" [ruAscii]="blocks" color="--ruby-900" cell="8" trigger="hover">
               <video [src]="demo.loop" autoplay [muted]="true" loop playsinline aria-label="Drifting light blobs"></video>
-            </figure>
+            </figure></div>
           </div>
         </sc-version>
       </sc-versions>

@@ -41,7 +41,7 @@ const NOTCH = cornerNotchShape('bottom-right');
  *   <ru-prompt-composer look="tray" [streaming]="busy()" (send)="ask($event)" (stop)="cancel()">
  *     @for (f of files(); track f.id) { <ru-attachment [name]="f.name" (removed)="drop(f)" /> }
  *     <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach"></button>
- *     <ru-select [options]="models" [(value)]="model" aria-label="Model" />
+ *     <ru-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
  *   </ru-prompt-composer>
  */
 @Component({

@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  booleanAttribute,
   computed,
   input,
   model,
@@ -101,6 +102,8 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
     class: 'ru-segments',
     '[attr.data-look]': 'look()',
     role: 'group',
+    '[attr.aria-disabled]': 'disabled() || null',
+    '[attr.data-disabled]': 'disabled() ? "" : null',
     '(focusout)': 'blur($event)',
   },
   template: `
@@ -112,7 +115,7 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
         #segment
         class="ru-segment"
         role="spinbutton"
-        tabindex="0"
+        [attr.tabindex]="disabled() ? -1 : 0"
         inputmode="numeric"
         [attr.aria-label]="spec.label"
         [attr.aria-valuemin]="spec.min"
@@ -139,6 +142,7 @@ export class RuSegments {
   readonly specs = input.required<readonly RuSegmentSpec[]>();
   readonly values = model.required<(number | null)[]>();
   readonly look = input<RuSegmentsLook>('well');
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   protected readonly focused = signal<number | null>(null);
   private readonly segments = viewChildren<ElementRef<HTMLElement>>('segment');
@@ -165,6 +169,7 @@ export class RuSegments {
   }
 
   protected key(event: KeyboardEvent, i: number): void {
+    if (this.disabled()) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       this.move(i + (event.key === 'ArrowRight' ? 1 : -1));
@@ -182,6 +187,7 @@ export class RuSegments {
 
   /** Focuses the first segment. */
   focusFirst(): void {
+    if (this.disabled()) return;
     this.segments()[0]?.nativeElement.focus();
   }
 

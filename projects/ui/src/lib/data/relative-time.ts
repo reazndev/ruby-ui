@@ -1,4 +1,5 @@
-import { LOCALE_ID, Pipe, PipeTransform, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { DestroyRef, Injectable, LOCALE_ID, PLATFORM_ID, Pipe, PipeTransform, inject, signal } from '@angular/core';
 
 export type RuTimeInput = Date | string | number;
 export type RuRelativeStyle = 'long' | 'short' | 'narrow';
@@ -21,17 +22,48 @@ export function relativeTime(value: RuTimeInput, now = Date.now(), style: RuRela
   return new Intl.RelativeTimeFormat(locale, { style, numeric: 'auto' }).format(amount, unit);
 }
 
+/** Values closer to now than this keep ticking; older ones change too slowly to need it. */
+const RECENT_MS = 86_400_000;
+const TICK_MS = 30_000;
+
 /**
- * Formats a date relative to now. Pure: it updates when the value changes, not as time passes.
+ * One clock for every relative time on the page. The timer starts when the first recent value
+ * reads it, and each tick re-renders only the views that read it.
+ */
+@Injectable({ providedIn: 'root' })
+export class RuRelativeClock {
+  private readonly tick = signal(0);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private timer?: ReturnType<typeof setInterval>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
+  }
+
+  /** Subscribes the reading view to the next ticks. */
+  track(): void {
+    if (!this.timer && this.browser) this.timer = setInterval(() => this.tick.update((n) => n + 1), TICK_MS);
+    this.tick();
+  }
+}
+
+/**
+ * Formats a date relative to now. Values within a day of now refresh every 30 seconds on a shared
+ * timer, so "now" turns into "1m ago" without a new value.
  *
  *   {{ pushedAt | ruRelativeTime }}            2h ago
  *   {{ pushedAt | ruRelativeTime: 'long' }}    2 hours ago
  */
-@Pipe({ name: 'ruRelativeTime' })
+@Pipe({ name: 'ruRelativeTime', pure: false })
 export class RuRelativeTimePipe implements PipeTransform {
   private readonly locale = inject(LOCALE_ID);
+  private readonly clock = inject(RuRelativeClock);
 
   transform(value: RuTimeInput | null | undefined, style: RuRelativeStyle = 'narrow'): string {
-    return value == null ? '' : relativeTime(value, Date.now(), style, this.locale);
+    if (value == null) return '';
+    const now = Date.now();
+    // Impure, so the template reads the clock on every run and keeps the dependency.
+    if (Math.abs(new Date(value).getTime() - now) < RECENT_MS) this.clock.track();
+    return relativeTime(value, now, style, this.locale);
   }
 }

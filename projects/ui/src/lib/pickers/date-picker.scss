@@ -28,12 +28,20 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 
-  &:hover {
+  &:hover:not(:disabled) {
     --s-ring: var(--n1-hover-ring);
   }
+  &:focus-visible,
   &[data-ru-open],
   &[data-open] {
     --s-focus: 1;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
 .ru-date-text {
@@ -70,10 +78,13 @@
   cursor: pointer;
   transition: background-color var(--t-hover) var(--ease-out);
 
-  &:hover,
+  &:hover:not(:disabled),
   &[data-ru-open],
   &[data-open] {
     background: var(--hover-fill);
+  }
+  &:disabled {
+    cursor: not-allowed;
   }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);

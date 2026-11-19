@@ -271,9 +271,10 @@
 .ru-cal-band {
   position: absolute;
   inset: 0;
-  --s-top: color-mix(in oklab, var(--accent) 14%, transparent);
-  --s-bot: color-mix(in oklab, var(--accent) 10%, transparent);
-  --s-ring: color-mix(in oklab, var(--accent) 10%, transparent);
+  // --accent-fg brightens in dark, where the deep ruby accent at this strength would vanish.
+  --s-top: color-mix(in oklab, var(--accent-fg) 18%, transparent);
+  --s-bot: color-mix(in oklab, var(--accent-fg) 13%, transparent);
+  --s-ring: color-mix(in oklab, var(--accent-fg) 16%, transparent);
   --band-join: 12px;
 }
 // Range days between the ends: plain text over the band, or wells in the `cells` look.
@@ -284,6 +285,6 @@
   background: linear-gradient(var(--n1-top), var(--n1-bot));
   box-shadow:
     inset 0 1px 2px var(--n1-inset),
-    0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent);
-  color: var(--ruby-900);
+    0 0 0 1px color-mix(in oklab, var(--accent-fg) 26%, transparent);
+  color: var(--accent-fg);
 }
