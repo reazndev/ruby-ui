@@ -14,7 +14,7 @@ const Ls={light:[.975,.962,.94,.91,.85,.74,null,null,.5,.27],dark:[.215,.245,.28
 // Chroma as a fraction of the hue's solid chroma.
 const Cs={light:[.07,.1,.16,.25,.4,.62,1,1,.85,.45],dark:[.13,.17,.24,.29,.36,.75,1,1,.62,.12]};
 const HUES={gray:[.62,.012,264],ruby:[.46,.179,26.3],pink:[.525,.199,4],orange:[.68,.19,45],amber:[.82,.17,76],yellow:[.88,.17,98],
- lime:[.8,.19,128],green:[.62,.17,148],teal:[.64,.12,182],cyan:[.7,.13,215],blue:[.576,.25,258],indigo:[.52,.22,276],violet:[.55,.24,293],purple:[.56,.23,318]};
+ red:[.6,.205,33],lime:[.8,.19,128],green:[.62,.17,148],teal:[.64,.12,182],cyan:[.7,.13,215],blue:[.576,.25,258],indigo:[.52,.22,276],violet:[.55,.24,293],purple:[.56,.23,318]};
 const PINS={ruby:{700:'#a50f18',800:'#8a0c14'}};
 const out={light:{},dark:{}},meta={};
 for(const [name,[sL,sC,H]] of Object.entries(HUES)){
