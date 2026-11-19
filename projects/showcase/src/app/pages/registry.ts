@@ -29,6 +29,7 @@ export const PAGE_GROUPS = [
   'AI',
   'Effects',
   'Patterns',
+  'Showpieces',
 ] as const;
 
 /**
@@ -191,4 +192,8 @@ export const PAGES: ShowcasePage[] = [
   { path: 'ext-services', title: 'Services', group: 'Foundations', load: () => import('./ext-services/ext-services-page').then((m) => m.ExtServicesPage) },
   { path: 'ext-tag-input', title: 'Tag input', group: 'Form controls', load: () => import('./ext-tag-input/ext-tag-input-page').then((m) => m.ExtTagInputPage) },
   { path: 'ext-split-pane', title: 'Split pane', group: 'Layout', load: () => import('./ext-split-pane/ext-split-pane-page').then((m) => m.ExtSplitPanePage) },
+  { path: 'show2-cursor', title: 'Cursor', group: 'Showpieces', load: () => import('./show2-cursor/show2-cursor-page').then((m) => m.Show2CursorPage) },
+  { path: 'show2-preloaders', title: 'Preloaders', group: 'Showpieces', load: () => import('./show2-preloaders/show2-preloaders-page').then((m) => m.Show2PreloadersPage) },
+  { path: 'show2-number-flow', title: 'Number flow', group: 'Showpieces', load: () => import('./show2-number-flow/show2-number-flow-page').then((m) => m.Show2NumberFlowPage) },
+  { path: 'show2-motion-grid', title: 'Motion grid', group: 'Showpieces', load: () => import('./show2-motion-grid/show2-motion-grid-page').then((m) => m.Show2MotionGridPage) },
 ];

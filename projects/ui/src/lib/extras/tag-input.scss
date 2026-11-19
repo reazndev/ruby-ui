@@ -1,0 +1,102 @@
+// Tag input: a field (ru-field, a −1 pill) whose entries become chips.
+.ru-tag-input {
+  display: inline-block;
+  width: var(--tag-width, 320px);
+  max-width: 100%;
+  vertical-align: top;
+
+  > .ru-field {
+    width: 100%;
+  }
+}
+
+.ru-tag-track {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  align-self: stretch;
+
+  > .ru-input {
+    flex: 1 1 64px;
+    min-width: 64px;
+  }
+  > .ru-chip {
+    flex: none;
+    max-width: 100%;
+  }
+}
+
+// Inside: the field grows a row at a time around its chips.
+.ru-tag-input[data-look='inside'] > .ru-field {
+  height: auto;
+  min-height: calc(36px * var(--density));
+  padding: 4px;
+  border-radius: calc(18px * var(--density));
+
+  > .ru-tag-track {
+    flex-wrap: wrap;
+    > .ru-input {
+      height: calc(28px * var(--density));
+      padding: 0 8px;
+    }
+  }
+}
+
+// Line: the field keeps its height; the track scrolls sideways, hidden edges fade.
+.ru-tag-input[data-look='line'] > .ru-field {
+  padding: 0 4px;
+
+  > .ru-tag-track {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    &[data-fade='start'] {
+      mask-image: linear-gradient(to right, transparent, #000 24px);
+    }
+    &[data-fade='end'] {
+      mask-image: linear-gradient(to left, transparent, #000 24px);
+    }
+    &[data-fade='both'] {
+      mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    }
+    > .ru-input {
+      padding: 0 8px;
+    }
+  }
+}
+
+// Tray: chips gather in a −2 well under the pill, each with a colour dot like a label.
+.ru-tag-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: calc(20px * var(--density));
+}
+
+.ru-tag-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tag-dot);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--tag-dot) 22%, transparent);
+}
+
+.ru-tag-tray-in {
+  animation: ru-tag-tray-in var(--t-enter) var(--ease-out);
+  transform-origin: top left;
+}
+@keyframes ru-tag-tray-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}

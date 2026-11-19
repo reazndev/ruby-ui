@@ -76,3 +76,6 @@ export * from './lib/media';
 
 // Extras
 export * from './lib/extras';
+
+// Showpieces
+export * from './lib/showpiece';
