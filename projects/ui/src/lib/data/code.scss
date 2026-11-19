@@ -1,0 +1,223 @@
+// Code block, diff view and their shared −2 well (ru-code-frame). Unencapsulated, ru-code-* names.
+// Rows are numerous, so they use plain CSS corners; only the well goes through the shape engine.
+
+.ru-code-frame {
+  --code-font: var(--font-mono, ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace);
+  --code-pad: 16px;
+  --tab-h: calc(30px * var(--density));
+  --tab-join: 10px;
+  --notch-gap: 5px;
+  --notch-shoulder: 10px;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ru-code-well {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  border-radius: calc(var(--r-card) - 4px);
+}
+
+.ru-code-body {
+  min-width: 0;
+  overflow-x: auto;
+  padding-block: 14px;
+  scrollbar-width: thin;
+}
+
+// The file name: a tab on the well's top-left edge (look tab) or a quiet label (look notch).
+.ru-code-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  max-width: 70%;
+  height: var(--tab-h);
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--fg-2);
+  font: var(--weight) 12px/1 var(--font);
+  white-space: nowrap;
+
+  ru-icon {
+    font-size: 14px;
+    color: var(--fg-3);
+  }
+}
+
+.ru-code-well > .ru-code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+
+[data-look='tab'] > .ru-code-well:has(> .ru-code-name) > .ru-code-copy {
+  top: calc(var(--tab-h) + 8px);
+}
+
+[data-look='notch'] {
+  > .ru-code-well > .ru-code-name { height: calc(var(--tab-h) + 6px); padding-top: 6px; }
+  > .ru-code-well > .ru-code-name + .ru-code-copy + .ru-code-body,
+  > .ru-code-well > .ru-code-name + .ru-code-body { padding-top: 4px; }
+  > .ru-code-well > .ru-code-copy { top: 0; right: 0; }
+}
+
+// Look pill: a raised file pill sits in a notch cut from the well's top-left corner.
+.ru-code-frame[data-look='pill'] { position: relative; }
+.ru-code-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: calc(28px * var(--density));
+  padding: 0 12px 0 10px;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: var(--weight) 12px/1 var(--font);
+  white-space: nowrap;
+
+  ru-icon {
+    font-size: 14px;
+    color: var(--fg-3);
+  }
+}
+[data-look='pill']:has(> .ru-code-pill) > .ru-code-well > .ru-code-body {
+  padding-top: calc(28px * var(--density) + 12px);
+}
+
+// Code lines.
+.ru-code {
+  margin: 0;
+  color: var(--fg);
+  font: 450 13px/1.7 var(--code-font);
+  font-variant-ligatures: none;
+  tab-size: 2;
+
+  > code {
+    display: grid;
+    min-width: max-content;
+    font: inherit;
+  }
+}
+
+.ru-code-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-inline: var(--code-pad) calc(var(--code-pad) + 8px);
+}
+
+.ru-code-no {
+  min-width: 2ch;
+  padding-right: 16px;
+  color: var(--fg-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.ru-code:not([data-numbers], .ru-diff-unified) .ru-code-no { display: none; }
+.ru-code:not([data-numbers], .ru-diff-unified) .ru-code-line { grid-template-columns: minmax(0, 1fr); }
+
+.ru-code-text {
+  white-space: pre;
+  &:empty::before { content: '\200b'; }
+}
+
+// Tokens. The 900 steps pass 4.5:1 on the well in both themes.
+.ru-code-text {
+  .t-comment { color: var(--fg-3); font-style: italic; }
+  .t-keyword { color: var(--ruby-900); }
+  .t-string { color: var(--green-900); }
+  .t-number { color: var(--orange-900); }
+  .t-fn { color: var(--blue-900); }
+  .t-type { color: var(--teal-900); }
+  .t-tag { color: var(--pink-900); }
+  .t-attr { color: var(--amber-900); }
+  .t-prop { color: var(--indigo-900); }
+  .t-var { color: var(--violet-900); }
+  .t-punct { color: var(--fg-2); }
+}
+
+// Diff rows. `tint` fills changed rows; `bar` keeps them clear and marks the gutter.
+.ru-diff {
+  --add: var(--success);
+  --del: var(--danger);
+  display: block;
+  min-width: 0;
+}
+
+.ru-diff-unified .ru-code-line {
+  grid-template-columns: auto auto 2ch minmax(0, 1fr);
+  margin-inline: 6px;
+  padding-inline: calc(var(--code-pad) - 6px) calc(var(--code-pad) + 2px);
+  border-radius: 6px;
+}
+
+.ru-diff-mark {
+  position: relative;
+  color: var(--fg-3);
+  user-select: none;
+}
+.ru-code-line[data-kind='add'] .ru-diff-mark { color: var(--success-fg); }
+.ru-code-line[data-kind='del'] .ru-diff-mark { color: var(--danger-fg); }
+
+.ru-diff[data-look='tint'] {
+  .ru-code-line[data-kind='add'] { background: color-mix(in oklab, var(--add) 14%, transparent); }
+  .ru-code-line[data-kind='del'] { background: color-mix(in oklab, var(--del) 14%, transparent); }
+}
+
+.ru-diff[data-look='bar'] {
+  .ru-code-line:is([data-kind='add'], [data-kind='del']) .ru-diff-mark::before {
+    content: '';
+    position: absolute;
+    inset: 3px auto 3px -6px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--add);
+  }
+  .ru-code-line[data-kind='del'] .ru-diff-mark::before { background: var(--del); }
+  .ru-code-line[data-kind='del'] .ru-code-text { color: var(--fg-3); }
+}
+
+.ru-diff-hunk {
+  display: block;
+  margin: 6px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--hover-fill);
+  color: var(--fg-3);
+
+  .ru-code-text { font: 450 12px/1.7 var(--code-font); }
+}
+
+// Split view: two columns that wrap long lines instead of scrolling.
+.ru-diff-split {
+  display: grid;
+  color: var(--fg);
+  font: 450 13px/1.7 var(--code-font);
+  font-variant-ligatures: none;
+
+  .ru-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ru-diff-hunk .ru-code-text { white-space: pre; }
+}
+
+.ru-diff-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 4px;
+  padding-inline: 6px;
+
+  > .ru-code-line {
+    grid-template-columns: auto 2ch minmax(0, 1fr);
+    padding-inline: 10px;
+    border-radius: 6px;
+  }
+  > [data-kind='empty'] {
+    background: repeating-linear-gradient(-45deg, transparent 0 5px, var(--row-line) 5px 6px);
+  }
+}

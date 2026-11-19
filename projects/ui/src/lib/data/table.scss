@@ -1,0 +1,206 @@
+// Table. Unencapsulated (CDK renders the cells), every rule under .ru-table.
+// Cells and rows use plain CSS corners; the panel and the header well go through the shape engine.
+
+.ru-table {
+  --row-h: calc(44px * var(--density));
+  --head-h: calc(36px * var(--density));
+  --cell-x: 12px;
+  --row-r: 10px;
+  --table-bg: var(--page);
+  display: block;
+  min-width: 0;
+  container: ru-table / inline-size;
+  color: var(--fg-2);
+  font: var(--weight) 13px/1.35 var(--font);
+  font-variant-numeric: tabular-nums;
+
+  &[data-density='compact'] {
+    --row-h: calc(32px * var(--density));
+    --head-h: calc(30px * var(--density));
+    --cell-x: 10px;
+    font-size: 12.5px;
+  }
+}
+
+.ru-table-scroll {
+  max-height: var(--table-max-h, none);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.ru-table-inner {
+  position: relative;
+  min-width: 100%;
+  width: max-content;
+}
+
+.ru-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ru-table th {
+  height: var(--head-h);
+  padding: 0 var(--cell-x);
+  background: var(--table-bg);
+  color: var(--fg-3);
+  font-size: 12px;
+  font-weight: var(--weight);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ru-table td {
+  height: var(--row-h);
+  padding: 0 var(--cell-x);
+  color: var(--fg);
+  white-space: nowrap;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.ru-table :is(th, td)[data-numeric] {
+  text-align: right;
+}
+
+.ru-table :is(th, td).ru-table-select {
+  width: 1%;
+  padding-right: 0;
+}
+
+// Sort button: the label plus an icon that morphs between unsorted, ascending and descending.
+.ru-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out);
+
+  [data-numeric] > & { flex-direction: row-reverse; }
+
+  ru-icon {
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
+  &:is(:hover, :focus-visible, [data-active]) { color: var(--fg); }
+  &:hover { background: var(--hover-fill); }
+  &:is(:hover, :focus-visible) ru-icon { opacity: 0.6; }
+  &[data-active] ru-icon { opacity: 1; }
+}
+
+// Rows: hover follows the nearest row (no dead zones), selection tints with the accent.
+.ru-table-row {
+  &[data-hot] > td { background: var(--hover-fill); }
+  &[data-selected] > td { background: color-mix(in oklab, var(--accent) 7%, transparent); }
+  &[data-selected][data-hot] > td { background: color-mix(in oklab, var(--accent) 11%, transparent); }
+}
+
+// A: lines on the ground.
+.ru-table[data-look='lines'] {
+  th { box-shadow: inset 0 -1px 0 var(--row-line); }
+  .ru-table-row + .ru-table-row > td { box-shadow: inset 0 1px 0 var(--row-line); }
+}
+
+// B: a raised panel; the header sits in a recessed well that stays put while rows scroll under it.
+.ru-table[data-look='panel'] {
+  --table-bg: transparent;
+
+  .ru-table-panel {
+    padding: 6px;
+    border-radius: var(--r-card);
+  }
+  .ru-table-scroll {
+    max-height: var(--table-max-h, none);
+    border-radius: calc(var(--r-card) - 6px);
+  }
+  .ru-table-well {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-raised);
+    height: var(--head-h);
+    margin-bottom: calc(-1 * var(--head-h));
+    border-radius: calc(var(--r-card) - 6px);
+  }
+  .ru-table-row > td { box-shadow: inset 0 -1px 0 var(--row-line); }
+  .ru-table-row:last-child > td { box-shadow: none; }
+  .ru-table-row > td:first-child { border-radius: var(--row-r) 0 0 var(--row-r); }
+  .ru-table-row > td:last-child { border-radius: 0 var(--row-r) var(--row-r) 0; }
+  tr:first-child > td { border-top: 4px solid transparent; background-clip: padding-box; }
+}
+
+// C: no lines; rows are rounded fills on hover and selection.
+.ru-table[data-look='pills'] {
+  th { color: var(--fg-3); }
+  table { border-spacing: 0 1px; }
+  .ru-table-row > td:first-child { border-radius: var(--row-r) 0 0 var(--row-r); }
+  .ru-table-row > td:last-child { border-radius: 0 var(--row-r) var(--row-r) 0; }
+  td { color: var(--fg-2); }
+  .ru-table-row:is([data-hot], [data-selected]) > td { color: var(--fg); }
+}
+
+// Narrow, stack: each row becomes a block of label and value pairs; the first column is its title.
+@container ru-table (max-width: 520px) {
+  .ru-table[data-narrow='stack'] {
+    .ru-table-scroll { mask-image: none !important; }
+    .ru-table-inner { width: auto; }
+    .ru-table-well { display: none; }
+    table, tbody, tr, td { display: block; }
+    thead { display: none; }
+    .ru-table-row {
+      position: relative;
+      padding: 10px 12px;
+      border-radius: var(--row-r);
+      transition: background-color var(--t-hover) var(--ease-out);
+
+      &[data-hot] { background: var(--hover-fill); }
+      &[data-selected] { background: color-mix(in oklab, var(--accent) 7%, transparent); }
+      > td {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        height: auto;
+        padding: 3px 0;
+        border-radius: 0 !important;
+        background: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        white-space: normal;
+        text-align: right;
+      }
+      > td[data-label]::before {
+        content: attr(data-label);
+        color: var(--fg-3);
+        text-align: left;
+      }
+      > td.ru-table-select {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        width: auto;
+        padding: 0;
+      }
+      > td:nth-child(1 of [data-label]) {
+        padding-right: 32px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
+        &::before { content: none; }
+      }
+    }
+    .ru-table-row + .ru-table-row { box-shadow: inset 0 1px 0 var(--row-line); }
+    .ru-table-row[data-hot] + .ru-table-row,
+    .ru-table-row + .ru-table-row[data-hot] { box-shadow: none; }
+  }
+}

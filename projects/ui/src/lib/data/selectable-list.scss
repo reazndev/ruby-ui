@@ -1,0 +1,127 @@
+// Selectable list. Rows are numerous, so they use plain CSS corners; the raised look's cards are shaped.
+
+.ru-selectable {
+  --row-h: calc(38px * var(--density));
+  --row-r: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  outline: none;
+
+  &[data-look='merge'] { gap: 0; }
+}
+
+.ru-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  min-height: var(--row-h);
+  padding: 0 12px;
+  border-radius: var(--row-r);
+  color: var(--fg-2);
+  font: var(--weight) 14px/1.3 var(--font);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out),
+    border-radius var(--t-move) var(--ease-io);
+
+  &:has(> .ru-option-check) { grid-template-columns: auto minmax(0, 1fr) auto; padding-left: 10px; }
+  &:is([data-hot], [data-active], [data-selected]) { color: var(--fg); }
+  // data-active is only set while the list has focus, so arrows always show where they are.
+  &:is([data-hot], [data-active]):not([data-selected]) { background-color: var(--hover-fill); }
+  &[data-disabled] { opacity: 0.45; cursor: default; }
+
+  > [ruMeta] {
+    color: var(--fg-3);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.ru-option-label {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// The active row carries the keyboard focus ring; the list itself shows none.
+.ru-selectable[data-focus-visible] .ru-option[data-active] {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+// A: a check box per row; the check draws in when selected.
+.ru-option-check {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: linear-gradient(var(--n1-top), var(--n1-bot));
+  box-shadow:
+    inset 0 0 0 1px var(--n1-ring),
+    inset 0 1px 2px var(--n1-inset);
+  color: var(--pri-fg);
+  transition:
+    background var(--t-hover) var(--ease-out),
+    box-shadow var(--t-hover) var(--ease-out);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--t-move) var(--ease-out);
+  }
+}
+.ru-option[data-selected] > .ru-option-check {
+  background: linear-gradient(var(--pri-top), var(--pri-bot));
+  box-shadow:
+    inset 0 0 0 1px var(--pri-ring),
+    inset 0 1px 0 var(--pri-hl);
+
+  path { stroke-dashoffset: 0; }
+}
+.ru-selectable[data-look='check'] .ru-option[data-selected] {
+  background-color: color-mix(in oklab, var(--accent) 6%, transparent);
+}
+
+// B: selected rows tint, and adjacent selected rows merge into one block.
+.ru-selectable[data-look='merge'] .ru-option[data-selected] {
+  background-color: color-mix(in oklab, var(--accent) 11%, transparent);
+
+  &:has(+ .ru-option[data-selected]) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  & + .ru-option[data-selected] { border-top-left-radius: 0; border-top-right-radius: 0; }
+}
+
+// C: a selected row rises onto a raised card that springs in.
+.ru-option-card {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  scale: 0.97;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    scale var(--t-morph) var(--ease-spring);
+}
+.ru-option[data-selected] > .ru-option-card {
+  opacity: 1;
+  scale: 1;
+}
+.ru-selectable[data-look='raised'] .ru-option > [ruMeta] { position: relative; }
