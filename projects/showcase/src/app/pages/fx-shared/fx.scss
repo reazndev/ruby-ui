@@ -1,0 +1,28 @@
+// Shared demo styles for the Effects pages: a row of controls, pill and round buttons, a raised card.
+.fx-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r);
+  font: inherit;
+  font-size: 14px;
+  font-weight: var(--weight, 500);
+  color: var(--fg);
+  cursor: pointer;
+}
+.fx-btn.round { width: 34px; padding: 0; }
+.fx-btn ru-icon { font-size: 16px; color: var(--fg-2); }
+.fx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--r-card);
+  font-size: 14px;
+}
+.fx-muted { color: var(--fg-3); }
