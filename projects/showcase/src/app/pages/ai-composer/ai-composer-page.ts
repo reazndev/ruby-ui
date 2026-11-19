@@ -1,0 +1,53 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RuAttachment, RuPromptComposer, RuSelect, ruPaperclip } from '@ruby/ui';
+import { AI_IMPORTS } from '../ai-shared/ai';
+import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
+
+@Component({
+  selector: 'sc-ai-composer-page',
+  imports: [AI_IMPORTS, ScDemoChat, RuPromptComposer, RuAttachment, RuSelect],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <sc-page title="Prompt composer" lede="Enter sends, Shift+Enter adds a line. Send morphs into stop while it streams.">
+      <sc-versions>
+        <sc-version name="A" label="Notched tray"><sc-demo-chat class="demo" look="tray" /></sc-version>
+        <sc-version name="B" label="Growing pill"><sc-demo-chat class="demo" look="pill" /></sc-version>
+        <sc-version name="C" label="Floating dock"><sc-demo-chat class="demo" look="dock" /></sc-version>
+      </sc-versions>
+
+      <sc-section title="Attached and streaming">
+        <div class="states">
+          <ru-prompt-composer look="tray" streaming>
+            @for (f of files(); track f) {
+              <ru-attachment [name]="f" (removed)="drop(f)" />
+            }
+            <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file" (click)="add()"></button>
+            <ru-select [options]="models" [(value)]="model" aria-label="Model" />
+          </ru-prompt-composer>
+          <ru-prompt-composer look="pill" streaming>
+            <ru-attachment name="screenshot.png" />
+            <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file"></button>
+          </ru-prompt-composer>
+        </div>
+      </sc-section>
+    </sc-page>
+  `,
+  styles: `
+    .demo { height: 320px; }
+    .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; width: 100%; align-items: end; }
+  `,
+})
+export class AiComposerPage {
+  protected readonly models = MODELS;
+  protected readonly model = signal('deep');
+  protected readonly files = signal(['brief.pdf', 'composer.ts']);
+  protected readonly ruPaperclip = ruPaperclip;
+  private n = 0;
+
+  protected add(): void {
+    this.files.update((f) => [...f, `notes-${++this.n}.md`]);
+  }
+  protected drop(name: string): void {
+    this.files.update((f) => f.filter((x) => x !== name));
+  }
+}

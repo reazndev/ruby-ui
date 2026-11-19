@@ -1,0 +1,193 @@
+// Prompt composer: the host is the tray (tray look) or a plain wrapper; the frame carries the
+// raised surface, the text, the tools and the send button.
+.ru-composer {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ru-composer-frame {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  min-width: 0;
+  border-radius: var(--r-card);
+  color: var(--fg);
+  cursor: text;
+}
+.ru-composer:focus-within .ru-composer-frame {
+  --s-ring: var(--p1-hover-ring);
+}
+
+.ru-composer-text {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font: 400 14.5px/22px var(--font);
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  &::placeholder {
+    color: var(--fg-3);
+  }
+}
+
+.ru-composer-files {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.ru-composer[data-attached] .ru-composer-files {
+  display: flex;
+}
+
+.ru-composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// A model picker in the tools reads as a quiet label until hovered: the frame is already raised,
+// and a raised pill on it would stack two steps.
+.ru-composer-tools .ru-select.ru-select {
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-ring: transparent;
+  --s-hl: transparent;
+  --s-shade: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
+  min-width: 0;
+  height: calc(32px * var(--density));
+  padding: 0 8px 0 10px;
+  color: var(--fg-2);
+  font-size: 13px;
+
+  &:is([data-hover], [data-ru-open]) {
+    --s-top: var(--hover-fill);
+    --s-bot: var(--hover-fill);
+    color: var(--fg);
+  }
+}
+
+.ru-composer-send ru-icon {
+  --icon-stroke: 2;
+  transition: scale var(--t-morph) var(--ease-spring);
+
+  svg {
+    fill: currentColor;
+    fill-opacity: 0;
+  }
+}
+// Stop is a small filled square; the fill comes in once the arrow has morphed into it.
+.ru-composer[data-streaming] .ru-composer-send ru-icon {
+  scale: 0.72;
+
+  svg {
+    fill-opacity: 1;
+    transition: fill-opacity var(--t-hover) var(--ease-out) calc(var(--t-morph) * 0.6);
+  }
+}
+
+// Tray: a raised card in a −2 tray; the send button sits in the card's bottom-right notch.
+.ru-composer[data-look='tray'] {
+  padding: 6px;
+  border-radius: calc(var(--r-card) + 6px);
+
+  .ru-composer-frame {
+    grid-template-areas: 'files' 'text' 'tools';
+    gap: 8px;
+    padding: 14px 16px 8px;
+  }
+  .ru-composer-files {
+    grid-area: files;
+    margin: -4px -6px 0;
+  }
+  .ru-composer-text {
+    grid-area: text;
+    min-height: 44px;
+  }
+  .ru-composer-tools {
+    grid-area: tools;
+    min-height: 34px;
+    margin-left: -8px;
+    // Keep clear of the notch.
+    padding-right: calc(var(--h, 40px) + var(--notch-gap, 6px) + 4px);
+  }
+  .ru-composer-send {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+// Pill and dock: one row, bottom-aligned, so tools and send stay put as the text grows. The
+// radius is half the one-line height, so one line reads as a pill and more lines as a card.
+.ru-composer:is([data-look='pill'], [data-look='dock']) {
+  .ru-composer-frame {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'files files files' 'tools text send';
+    align-items: end;
+    column-gap: 6px;
+    padding: 6px;
+    border-radius: calc(var(--r-card) + 4px);
+  }
+  .ru-composer-files {
+    grid-area: files;
+    padding: 2px 2px 8px;
+  }
+  .ru-composer-tools {
+    grid-area: tools;
+    height: calc(36px * var(--density));
+  }
+  .ru-composer-text {
+    grid-area: text;
+    padding: 7px 4px;
+  }
+  .ru-composer-frame:has(.ru-composer-tools:empty) .ru-composer-text {
+    padding-left: 12px;
+  }
+  .ru-composer-send {
+    grid-area: send;
+  }
+}
+
+// Dock: floats and stays compact until it is used, then widens on the spring.
+.ru-composer[data-look='dock'] {
+  display: flex;
+  justify-content: center;
+
+  .ru-composer-frame {
+    width: min(100%, 280px);
+    transition: width var(--t-morph) var(--ease-spring);
+  }
+  .ru-composer-tools {
+    max-width: 260px;
+    overflow: clip;
+    transition:
+      max-width var(--t-morph) var(--ease-spring),
+      opacity var(--t-enter) var(--ease-out);
+  }
+  &:is(:focus-within, [data-prompt], [data-attached], [data-streaming]) .ru-composer-frame {
+    width: 100%;
+  }
+  &:not(:focus-within, [data-prompt], [data-attached], [data-streaming]) .ru-composer-tools {
+    max-width: 0;
+    opacity: 0;
+  }
+}
