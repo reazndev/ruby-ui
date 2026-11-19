@@ -1,0 +1,187 @@
+// Theme and motion settings.
+.ru-appearance {
+  display: block;
+  container-type: inline-size;
+  width: 100%;
+  color: var(--fg);
+  font: 400 14px/1.45 var(--font);
+}
+
+// B · Compact: a small raised panel.
+.ru-app-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  width: min(300px, 100%);
+  padding: 16px 16px 20px;
+  border-radius: var(--r-card);
+}
+.ru-app-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+.ru-app-label {
+  color: var(--fg-2);
+  font-size: 13px;
+  font-weight: 550;
+}
+.ru-app-speed {
+  color: var(--fg);
+  font: 600 13px var(--font);
+}
+
+// C · Tiles: previews drawn in their own theme, a ring that slides to the picked one.
+.ru-app-tiles-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.ru-app-tiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ru-app-ring {
+  border-radius: 18px;
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-focus: 1;
+  --focus-offset: 0px;
+}
+.ru-app-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 6px 8px;
+  border-radius: 18px;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  &:has(input:focus-visible) {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+.ru-app-preview {
+  display: flex;
+  overflow: hidden;
+  height: 74px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--row-line);
+  transition: transform var(--t-press) var(--ease-out);
+
+  .ru-app-tile:hover & { transform: translateY(0.5px); }
+  .ru-app-tile:active & { transform: translateY(1px); }
+}
+// A tiny window, themed by its own data-theme.
+.ru-app-win {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--page);
+  overflow: hidden;
+}
+.ru-app-bar {
+  width: 40%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--fg-3);
+  opacity: 0.6;
+}
+.ru-app-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 6px;
+
+  i {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--row-line);
+  }
+  i + i { width: 60%; }
+}
+.ru-app-btn {
+  align-self: flex-end;
+  width: 22px;
+  height: 7px;
+  margin-top: auto;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.ru-app-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 4px;
+  color: var(--fg-2);
+  font-size: 13px;
+  font-weight: 550;
+
+  ru-icon { font-size: 15px; }
+  .ru-app-tile:has(input:checked) & { color: var(--fg); }
+}
+
+// Live speed preview: a ruby dot crossing a well at the current speed.
+.ru-app-motion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+
+  .ru-segmented { align-self: flex-start; max-width: 100%; overflow-x: auto; }
+}
+.ru-app-track {
+  position: relative;
+  display: block;
+  height: 14px;
+  border-radius: var(--r);
+}
+.ru-app-dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 30px;
+  height: 10px;
+  border-radius: var(--r);
+  transition: left var(--t-morph) var(--ease-spring);
+
+  &[data-at='end'] { left: calc(100% - 32px); }
+}
+
+.ru-app-speed-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ru-app-narrow {
+  display: none;
+  width: 220px;
+  max-width: 100%;
+  gap: 4px;
+
+  .ru-app-line { justify-content: flex-end; min-height: 0; }
+}
+// Six speeds don't fit a phone: the switch gives way to the slider.
+@container (max-width: 440px) {
+  .ru-app-wide { display: none; }
+  .ru-app-narrow { display: flex; }
+}
+.ru-app-motion .ru-app-narrow { width: 100%; }

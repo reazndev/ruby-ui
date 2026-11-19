@@ -1,0 +1,112 @@
+<div class="ru-ob" ruShape [attr.data-layer]="look() === 'timeline' ? null : 1">
+  <header class="ru-ob-head">
+    <h3 class="ru-ob-heading">{{ heading() }}</h3>
+    <span class="ru-ob-count" [attr.aria-label]="doneCount() + ' of ' + total() + ' done'">
+      <ru-sliding-number [value]="doneCount()" /><span>/{{ total() }}</span>
+    </span>
+  </header>
+
+  @switch (look()) {
+    @case ('ring') {
+      <div class="ru-ob-ring">
+        <ru-progress variant="ring" [value]="doneCount()" [max]="total()" [size]="64" showValue aria-label="Setup progress" />
+        <ru-content-swap class="ru-ob-next" [key]="next()?.id ?? 'done'" [direction]="1" distance="24px">
+          @if (next(); as step) {
+            <span class="ru-ob-title">{{ step.title }}</span>
+            @if (step.description) {
+              <span class="ru-ob-desc">{{ step.description }}</span>
+            }
+            @if (step.action) {
+              <button ruButton variant="primary" size="sm" (click)="start.emit(step)">{{ step.action }}</button>
+            }
+          } @else {
+            <span class="ru-ob-title">You're all set</span>
+          }
+        </ru-content-swap>
+      </div>
+      <ol class="ru-ob-dots" aria-label="Steps">
+        @for (step of steps(); track step.id) {
+          <li
+            class="ru-ob-dot"
+            ruShape
+            [attr.data-layer]="step.done ? 1 : -1"
+            [attr.data-paint]="step.done ? 'primary' : null"
+            [attr.data-next]="next()?.id === step.id ? '' : null"
+            [attr.data-fresh]="fresh().has(step.id) ? '' : null"
+            [attr.aria-label]="step.title + (step.done ? ', done' : '')"
+          ></li>
+        }
+      </ol>
+    }
+
+    @case ('timeline') {
+      <div class="ru-ob-line">
+        <ol class="ru-ob-steps" ruAnimateHeight>
+        @for (step of steps(); track step.id) {
+          <li class="ru-ob-step" [attr.data-done]="step.done ? '' : null" [attr.data-open]="open() === step.id ? '' : null">
+            <span
+              class="ru-ob-node"
+              ruShape
+              [attr.data-layer]="step.done ? 1 : -1"
+              [attr.data-paint]="step.done ? 'primary' : null"
+              [attr.data-fresh]="fresh().has(step.id) ? '' : null"
+            >
+              @if (step.done) {
+                <ru-icon [icon]="icons.check" />
+              }
+            </span>
+            <button type="button" class="ru-ob-row" [disabled]="step.done" (click)="toggle(step)">
+              <span class="ru-ob-title">{{ step.title }}</span>
+            </button>
+            @if (open() === step.id) {
+              <div class="ru-ob-detail">
+                @if (step.description) {
+                  <p class="ru-ob-desc">{{ step.description }}</p>
+                }
+                @if (step.action) {
+                  <button ruButton variant="primary" size="sm" (click)="start.emit(step)">{{ step.action }}</button>
+                }
+              </div>
+            }
+          </li>
+        }
+        </ol>
+      </div>
+    }
+
+    @default {
+      <ru-progress [value]="doneCount()" [max]="total()" aria-label="Setup progress" />
+      <ol class="ru-ob-steps" ruAnimateHeight>
+        @for (step of steps(); track step.id) {
+          <li
+            class="ru-ob-step"
+            [attr.data-done]="step.done ? '' : null"
+            [attr.data-fresh]="fresh().has(step.id) ? '' : null"
+            [attr.data-open]="open() === step.id ? '' : null"
+          >
+            <button
+              type="button"
+              class="ru-ob-row"
+              [disabled]="step.done"
+              [attr.aria-expanded]="step.done ? null : open() === step.id"
+              (click)="toggle(step)"
+            >
+              <ru-icon class="ru-ob-check" [icon]="step.done ? icons.done : icons.todo" morph="stagger" />
+              <span class="ru-ob-title">{{ step.title }}</span>
+            </button>
+            @if (open() === step.id) {
+              <div class="ru-ob-detail">
+                @if (step.description) {
+                  <p class="ru-ob-desc">{{ step.description }}</p>
+                }
+                @if (step.action) {
+                  <button ruButton variant="primary" size="sm" (click)="start.emit(step)">{{ step.action }}</button>
+                }
+              </div>
+            }
+          </li>
+        }
+      </ol>
+    }
+  }
+</div>

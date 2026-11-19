@@ -1,0 +1,96 @@
+// State view: empty, error and not found share one layout.
+.ru-state {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 240px;
+  padding: 32px 16px;
+  color: var(--fg);
+  font: 400 14px/1.45 var(--font);
+}
+
+.ru-state-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 360px;
+  text-align: center;
+
+  // The parts rise in one after another; at Instant the durations are 0.
+  > * {
+    animation: ru-state-in var(--t-enter) var(--ease-out) backwards;
+  }
+  > :nth-child(2) { animation-delay: calc(var(--t-hover) * 0.4); }
+  > :nth-child(3) { animation-delay: calc(var(--t-hover) * 0.8); }
+}
+@keyframes ru-state-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.ru-state-art {
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  color: var(--fg-3);
+}
+
+.ru-state-line {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 15px;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.ru-state-action {
+  display: flex;
+  gap: 8px;
+
+  &:empty { display: none; }
+}
+
+// B · ASCII: a terminal well; art and line read top to bottom from the left.
+.ru-state[data-look='ascii'] .ru-state-stack {
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 100%;
+  padding: 20px 24px 22px;
+  border-radius: var(--r-card);
+  text-align: left;
+
+  .ru-state-art {
+    margin: 0;
+    place-items: start;
+  }
+  .ru-state-line {
+    font-size: 14px;
+    &::before {
+      content: '› ';
+      color: var(--accent);
+    }
+  }
+}
+
+// C · Quiet: one left-aligned line and the action on the same row when it fits.
+.ru-state[data-look='quiet'] {
+  place-items: center start;
+  min-height: 0;
+  padding: 20px 4px;
+
+  .ru-state-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    max-width: none;
+    text-align: left;
+  }
+  .ru-state-line {
+    font-size: 14px;
+  }
+}

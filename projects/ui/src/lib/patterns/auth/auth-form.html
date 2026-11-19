@@ -1,0 +1,77 @@
+<div class="ru-auth-shell" ruShape [attr.data-layer]="look() === 'card' ? 1 : null">
+  <div
+    class="ru-auth-panel"
+    ruShape
+    [attr.data-layer]="look() === 'split' ? 1 : null"
+    [attr.data-paint]="look() === 'split' ? 'primary' : null"
+  >
+    <ng-content select="[ruAuthBrand]" />
+  </div>
+
+  <div class="ru-auth-main" ruAnimateHeight>
+    @if (look() === 'bare' && step() === 'details') {
+      <ru-segmented class="ru-auth-mode" [(value)]="mode" aria-label="Account">
+        <button ruToggle="sign-in">Sign in</button>
+        <button ruToggle="sign-up">Sign up</button>
+      </ru-segmented>
+    }
+
+    <ru-content-swap class="ru-auth-steps" [key]="step()" [direction]="direction()" distance="40px">
+      <h2 class="ru-auth-title">{{ title() }}</h2>
+      @if (step() === 'details') {
+        <form class="ru-auth-form" (submit)="submitDetails($event)">
+          @if (mode() === 'sign-up') {
+            <ru-form-field>
+              <label ruLabel>Name</label>
+              <ru-field>
+                <ru-icon [icon]="icons.user" />
+                <input ruInput autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
+              </ru-field>
+            </ru-form-field>
+          }
+          <ru-form-field>
+            <label ruLabel>Email</label>
+            <ru-field>
+              <ru-icon [icon]="icons.mail" />
+              <input
+                ruInput
+                type="email"
+                autocomplete="email"
+                placeholder="you@company.com"
+                [value]="email()"
+                (input)="email.set($any($event.target).value)"
+              />
+            </ru-field>
+          </ru-form-field>
+          <button ruButton variant="primary" type="submit" [loading]="pending()" [disabled]="!canContinue()">Continue</button>
+        </form>
+      } @else {
+        <form class="ru-auth-form" (submit)="submitCode($event)">
+          <p class="ru-auth-sub">Enter the code we sent to <b>{{ email() }}</b></p>
+          <ru-otp
+            [(value)]="code"
+            [length]="codeLength()"
+            [variant]="look() === 'bare' ? 'strip' : 'cells'"
+            [invalid]="!!error()"
+            (complete)="submitCode()"
+            aria-label="Code"
+          />
+          <div class="ru-auth-error" ruAnimateHeight aria-live="polite">
+            @if (error()) {
+              <p>{{ error() }}</p>
+            }
+          </div>
+          <button ruButton variant="primary" type="submit" [loading]="pending()" [disabled]="code().length < codeLength()">Verify</button>
+          <button ruButton variant="ghost" type="button" [icon]="icons.back" (click)="step.set('details')">Use another email</button>
+        </form>
+      }
+    </ru-content-swap>
+
+    @if (look() !== 'bare' && step() === 'details') {
+      <p class="ru-auth-switch">
+        {{ mode() === 'sign-in' ? 'New here?' : 'Have an account?' }}
+        <button type="button" (click)="switchMode()">{{ mode() === 'sign-in' ? 'Create an account' : 'Sign in' }}</button>
+      </p>
+    }
+  </div>
+</div>
