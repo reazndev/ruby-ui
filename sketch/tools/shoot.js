@@ -1,5 +1,6 @@
 // Screenshot a built page. Usage:
-//   node tools/shoot.js <page.html> <light|dark> <width> <out.png> [css selector] [setup js]
+//   node tools/shoot.js <page.html|http url> <light|dark> <width> <out.png> [css selector] [setup js]
+// SPEED=0..5 sets the motion speed (showcase reads localStorage ru-speed).
 // Prints console errors and horizontal overflow. "setup js" runs in the page before the capture.
 const path = require('path');
 const { chromium } = require(path.join(__dirname, '../../node_modules/playwright-core'));
@@ -10,8 +11,8 @@ const { chromium } = require(path.join(__dirname, '../../node_modules/playwright
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-  await p.addInitScript(() => { try { localStorage.clear(); } catch {} });
-  await p.goto(`file://${path.resolve(page)}`);
+  await p.addInitScript((speed) => { try { localStorage.clear(); if (speed) localStorage.setItem('ru-speed', speed); } catch {} }, process.env.SPEED || '');
+  await p.goto(/^https?:/.test(page) ? page : `file://${path.resolve(page)}`);
   await p.waitForTimeout(1500);
   if (setup) { await p.evaluate(setup); await p.waitForTimeout(900); }
   const target = sel ? await p.$(sel) : null;

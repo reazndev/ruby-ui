@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+@use '../../ui/styles/ruby';
+
+html, body { margin: 0; }
+body {
+  background: var(--page, #fafafb);
+  color: var(--fg, #111827);
+  font-family: var(--font, 'Figtree', ui-sans-serif, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
