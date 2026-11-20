@@ -2,8 +2,11 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  Injector,
   ViewEncapsulation,
+  afterNextRender,
   computed,
+  inject,
   input,
   linkedSignal,
   model,
@@ -93,7 +96,7 @@ const parse = (hex: string) => {
             </div>
             <ru-field class="ru-color-hex">
               <span class="ru-color-dot" aria-hidden="true"></span>
-              <input ngpColorField class="ru-input" aria-label="Hex color" spellcheck="false" />
+              <input ngpColorField class="ru-input" aria-label="Hex color" spellcheck="false" (keydown.enter)="redrawField($event)" />
             </ru-field>
           </div>
         </div>
@@ -136,6 +139,7 @@ export class RuColorPicker {
   readonly swatches = input<readonly string[]>(SWATCHES);
 
   protected readonly plus = ruPlus;
+  private readonly injector = inject(Injector);
   protected readonly custom = signal(false);
   /**
    * The Color the parts edit. It keeps its own space (HSB while dragging), so hue survives a trip
@@ -149,6 +153,16 @@ export class RuColorPicker {
   /** The hex code, one character per cell, so it keeps one width while the color changes. */
   protected readonly code = computed(() => [...this.value().toUpperCase()]);
   protected readonly swatchColors = computed(() => this.swatches().map((hex) => ({ hex, color: parse(hex) })));
+
+  /**
+   * Enter commits the typed hex, but the field redraws before the picker's binding holds the new
+   * color and, still focused, never redraws again; its blur would then commit the old hex. Draw
+   * the committed color once the binding has caught up.
+   */
+  protected redrawField(event: Event): void {
+    const field = event.target as HTMLInputElement;
+    afterNextRender(() => (field.value = this.color().toHex()), { injector: this.injector });
+  }
 
   protected set(color: Color): void {
     this.color.set(color);
