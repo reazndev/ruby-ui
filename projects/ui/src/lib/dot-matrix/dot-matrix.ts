@@ -134,7 +134,8 @@ export class RuDotMatrix {
       if (!engine) return;
       engine.setLayout({ cols: this.cols(), rows: this.rows(), dot: this.dot(), gap: this.gapPx(), shape: this.shape(), mask: this.mask() });
       this.theme.version();
-      engine.setPaint(this.readPaint());
+      // A detached host has no computed colors to read.
+      if (this.host.isConnected) engine.setPaint(this.readPaint());
     });
 
     effect(() => {

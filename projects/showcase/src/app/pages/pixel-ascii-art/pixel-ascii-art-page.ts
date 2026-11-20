@@ -28,9 +28,9 @@ const COLORS: Record<string, string | readonly string[]> = { ink: '--fg-2', ruby
       </sc-versions>
 
       <sc-section title="Tweak">
-        <div class="px-tweak">
+        <div class="tweak">
           <ru-ascii-art class="art" [pattern]="pattern()" [cell]="cell()" [color]="color()" label="Tweakable pattern" />
-          <div class="px-controls">
+          <div class="tweak-controls">
             <ru-segmented [value]="pattern()" (valueChange)="pattern.set($event ?? 'noise')" aria-label="Pattern">
               <button ruToggle="noise">Noise</button>
               <button ruToggle="torus">Torus</button>
@@ -41,7 +41,7 @@ const COLORS: Record<string, string | readonly string[]> = { ink: '--fg-2', ruby
               <button ruToggle="ink">Ink</button>
               <button ruToggle="ruby">Ruby</button>
             </ru-segmented>
-            <ru-slider class="px-slider" label="Cell" [min]="6" [max]="18" [(value)]="cell" />
+            <sc-tweak-slider label="Cell" [min]="6" [max]="18" [(value)]="cell" />
           </div>
         </div>
       </sc-section>

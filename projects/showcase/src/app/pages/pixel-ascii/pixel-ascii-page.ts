@@ -38,7 +38,7 @@ const BLOCKS = ' .·:░▒▓█';
       </sc-versions>
 
       <sc-section title="Tweak">
-        <div class="px-tweak">
+        <div class="tweak">
           <ru-aspect-frame ratio="3/2">
             <figure class="px-media" [ruAscii]="ramp()" [cell]="cell()" [color]="color()" [trigger]="trigger()" [pointer]="pointer()">
               @if (source() === 'video') {
@@ -48,7 +48,7 @@ const BLOCKS = ' .·:░▒▓█';
               }
             </figure>
           </ru-aspect-frame>
-          <div class="px-controls">
+          <div class="tweak-controls">
             <ru-segmented [value]="rampName()" (valueChange)="rampName.set($event ?? 'classic')" aria-label="Characters">
               <button ruToggle="classic">Classic</button>
               <button ruToggle="blocks">Blocks</button>
@@ -67,7 +67,7 @@ const BLOCKS = ' .·:░▒▓█';
               <button ruToggle="image">Image</button>
               <button ruToggle="video">Video</button>
             </ru-segmented>
-            <ru-slider class="px-slider" label="Cell" [min]="6" [max]="18" [(value)]="cell" />
+            <sc-tweak-slider label="Cell" [min]="6" [max]="18" [(value)]="cell" />
             <ru-switch [(checked)]="pointer">Pointer ripple</ru-switch>
           </div>
         </div>

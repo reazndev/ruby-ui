@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DotFrame, DotLoop, DotTransitionName, RuDotMatrix, dotIcon, dotText } from '@ruby/ui';
+import { DotFrame, DotLoop, DotShape, DotTransitionName, RU_DURATION, RuDotMatrix, dotIcon, dotText } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
-import { every } from '../dot-kit/dot-kit';
+import { TWEAK_IMPORTS, every } from '../dot-kit/dot-kit';
 
 const COLS = 29;
 const ROWS = 9;
@@ -31,7 +31,7 @@ const PLASMA: DotLoop = {
 
 @Component({
   selector: 'sc-dot-matrix-page',
-  imports: [SC_KIT, RuDotMatrix],
+  imports: [SC_KIT, RuDotMatrix, TWEAK_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
@@ -46,6 +46,34 @@ const PLASMA: DotLoop = {
         }
       </sc-versions>
 
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <ru-dot-matrix
+            [cols]="cols"
+            [rows]="rows"
+            [dot]="dot()"
+            [gap]="gap()"
+            [shape]="shape()"
+            [frame]="frames[index()]"
+            [transition]="transition() ?? 'auto'"
+            [duration]="duration()"
+            [stagger]="stagger()"
+            (click)="advance()"
+          />
+          <div class="tweak-controls">
+            <ru-select [options]="transitionOptions" [(value)]="transition" aria-label="Transition" />
+            <ru-segmented [value]="shape()" (valueChange)="shape.set($event ?? 'round')" aria-label="Shape">
+              <button ruToggle="round">Round</button>
+              <button ruToggle="square">Square</button>
+            </ru-segmented>
+            <sc-tweak-slider label="Dot" [min]="2" [max]="8" [(value)]="dot" />
+            <sc-tweak-slider label="Gap" [min]="0" [max]="4" [(value)]="gap" />
+            <sc-tweak-slider label="Duration" [min]="0" [max]="1200" [step]="20" [(value)]="duration" />
+            <sc-tweak-slider label="Stagger" [min]="0" [max]="1200" [step]="20" [(value)]="stagger" />
+          </div>
+        </div>
+      </sc-section>
+
       <sc-section title="64 × 32">
         <ru-dot-matrix class="wide" [cols]="64" [rows]="32" [dot]="narrow ? 3 : 7" [gap]="narrow ? 2 : 3" [loop]="plasma" />
       </sc-section>
@@ -55,6 +83,7 @@ const PLASMA: DotLoop = {
       </sc-section>
     </sc-page>
   `,
+  styleUrl: '../dot-kit/_tweak.scss',
   styles: `
     ru-dot-matrix { cursor: pointer; }
     .wide { cursor: default; }
@@ -74,6 +103,13 @@ export class DotMatrixPage {
     { name: 'Scanline', label: 'transition="scanline"', transition: 'scanline' },
     { name: 'Travel', label: 'transition="travel"', transition: 'travel' },
   ];
+  protected readonly transitionOptions = this.transitions.map((t) => ({ value: t.transition, label: t.name }));
+  protected readonly transition = signal<DotTransitionName | undefined>('auto');
+  protected readonly shape = signal<DotShape>('round');
+  protected readonly dot = signal(6);
+  protected readonly gap = signal(2);
+  protected readonly duration = signal(RU_DURATION.morph);
+  protected readonly stagger = signal(RU_DURATION.morph);
   protected readonly index = signal(0);
 
   constructor() {

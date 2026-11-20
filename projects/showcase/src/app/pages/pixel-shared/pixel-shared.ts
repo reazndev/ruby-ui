@@ -1,5 +1,6 @@
-import { RuPickOption, RuAscii, RuAsciiArt, RuAspectFrame, RuDither, RuIconButton, RuPixelFx, RuSegmented, RuSelect, RuSlider, RuSwitch, RuToggle, notchShape, ruRotateCcw } from '@ruby/ui';
+import { RuPickOption, RuAscii, RuAsciiArt, RuAspectFrame, RuDither, RuIconButton, RuPixelFx, notchShape, ruRotateCcw } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
+import { TWEAK_IMPORTS } from '../dot-kit/dot-kit';
 
 /** Imports shared by the Pixel effects pages, including the controls of their Tweak sections. */
 export const PIXEL_IMPORTS = [
@@ -10,11 +11,7 @@ export const PIXEL_IMPORTS = [
   RuAscii,
   RuAsciiArt,
   RuPixelFx,
-  RuSegmented,
-  RuToggle,
-  RuSlider,
-  RuSwitch,
-  RuSelect,
+  TWEAK_IMPORTS,
 ] as const;
 
 /** Demo media, generated for the showcase (see docs/research/pixel-effects.md). */

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuGradient, RuSegmented, RuSlider, RuToggle } from '@ruby/ui';
+import { RuGradient } from '@ruby/ui';
 import { PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
 
 /** Ground first, then shadow to light. */
@@ -14,12 +14,12 @@ type Effect = 'none' | 'dither' | 'ascii' | 'halftone';
 
 @Component({
   selector: 'sc-pixel-gradient-page',
-  imports: [PIXEL_IMPORTS, RuGradient, RuSegmented, RuToggle, RuSlider],
+  imports: [PIXEL_IMPORTS, RuGradient],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Gradient" lede="Soft folds of color that rise from the ground and melt back into it. Any pixel effect can use it as its source.">
       <sc-section title="Tweak">
-        <div class="px-tweak">
+        <div class="tweak">
           <ru-aspect-frame ratio="16/9">
             @switch (effect()) {
               @case ('dither') {
@@ -38,7 +38,7 @@ type Effect = 'none' | 'dither' | 'ascii' | 'halftone';
               }
             }
           </ru-aspect-frame>
-          <div class="px-controls">
+          <div class="tweak-controls">
             <ru-segmented [value]="stops()" (valueChange)="stops.set($event ?? '5')" aria-label="Color stops">
               @for (n of stopCounts; track n) {
                 <button [ruToggle]="n">{{ n }} stops</button>
@@ -56,7 +56,7 @@ type Effect = 'none' | 'dither' | 'ascii' | 'halftone';
                 <button ruToggle="half">Half</button>
                 <button ruToggle="quarter">Quarter</button>
               </ru-segmented>
-              <ru-slider class="px-slider" label="Grain" [min]="0" [max]="1" [step]="0.02" [(value)]="grain" />
+              <sc-tweak-slider label="Grain" [min]="0" [max]="1" [step]="0.02" [(value)]="grain" />
             }
           </div>
         </div>

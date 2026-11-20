@@ -33,7 +33,7 @@ import { DEMO, DemoSource, PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
       </sc-versions>
 
       <sc-section title="Tweak">
-        <div class="px-tweak">
+        <div class="tweak">
           <ru-aspect-frame ratio="3/2">
             <figure class="px-media" [ruPixelFx]="mode()" [cell]="cell()" [color]="color()" [trigger]="trigger()" [pointer]="pointer()">
               @if (source() === 'video') {
@@ -43,7 +43,7 @@ import { DEMO, DemoSource, PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
               }
             </figure>
           </ru-aspect-frame>
-          <div class="px-controls">
+          <div class="tweak-controls">
             <ru-segmented [value]="mode()" (valueChange)="mode.set($event ?? 'halftone')" aria-label="Shader">
               <button ruToggle="halftone">Halftone</button>
               <button ruToggle="pixelate">Pixelate</button>
@@ -63,7 +63,7 @@ import { DEMO, DemoSource, PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
               <button ruToggle="image">Image</button>
               <button ruToggle="video">Video</button>
             </ru-segmented>
-            <ru-slider class="px-slider" label="Cell" [min]="3" [max]="20" [(value)]="cell" />
+            <sc-tweak-slider label="Cell" [min]="3" [max]="20" [(value)]="cell" />
             <ru-switch [(checked)]="pointer">Pointer lens</ru-switch>
           </div>
         </div>

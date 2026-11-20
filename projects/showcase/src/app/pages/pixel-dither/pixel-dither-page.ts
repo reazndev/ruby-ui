@@ -58,7 +58,7 @@ const TONES: Record<string, readonly string[]> = {
       </sc-section>
 
       <sc-section title="Tweak">
-        <div class="px-tweak">
+        <div class="tweak">
           <ru-aspect-frame ratio="3/2">
             <figure class="px-media" [ruDither]="algorithm() ?? 'atkinson'" [trigger]="trigger()" [pixel]="pixel()" [palette]="palette()">
               @if (source() === 'video') {
@@ -68,7 +68,7 @@ const TONES: Record<string, readonly string[]> = {
               }
             </figure>
           </ru-aspect-frame>
-          <div class="px-controls">
+          <div class="tweak-controls">
             <ru-select [options]="algorithmOptions" [(value)]="algorithm" aria-label="Algorithm" />
             <ru-segmented [value]="trigger()" (valueChange)="trigger.set($event ?? 'hover')" aria-label="Trigger">
               <button ruToggle="hover">Hover</button>
@@ -85,7 +85,7 @@ const TONES: Record<string, readonly string[]> = {
               <button ruToggle="image">Image</button>
               <button ruToggle="video">Video</button>
             </ru-segmented>
-            <ru-slider class="px-slider" label="Pixel" [min]="1" [max]="6" [(value)]="pixel" />
+            <sc-tweak-slider label="Pixel" [min]="1" [max]="6" [(value)]="pixel" />
           </div>
         </div>
       </sc-section>
