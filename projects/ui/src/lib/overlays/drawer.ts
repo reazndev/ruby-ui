@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
 import { RuLayer, RuShape } from '../foundations/shape';
+import { RuScrollFade } from '../data/scroll-fade';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
 export type RuDrawerSide = 'bottom' | 'right';
@@ -34,7 +35,7 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
  */
 @Component({
   selector: 'ru-drawer',
-  imports: [NgpDialog, RuShape, RuLayer],
+  imports: [NgpDialog, RuShape, RuLayer, RuScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpDialogOverlay],
@@ -58,7 +59,7 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
       @if (side() === 'bottom') {
         <span class="ru-drawer-handle" ruShape ruLayer="-1" aria-hidden="true"></span>
       }
-      <div class="ru-drawer-content"><ng-content /></div>
+      <div class="ru-drawer-content" ruScrollFade="y"><ng-content /></div>
     </div>
   `,
   styleUrl: './drawer.scss',

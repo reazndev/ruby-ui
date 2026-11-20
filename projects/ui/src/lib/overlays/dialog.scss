@@ -59,11 +59,22 @@
 
 .ru-dialog-surface {
   box-sizing: border-box;
+  max-height: inherit;
   padding: 22px;
   border-radius: var(--r-card);
   display: flex;
   flex-direction: column;
+}
+.ru-dialog-body {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  // Room for focus rings, which the scroller would otherwise clip.
+  margin: -4px;
+  padding: 4px;
 }
 .ru-dialog-title {
   margin: 0;
