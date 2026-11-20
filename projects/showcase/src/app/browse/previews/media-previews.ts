@@ -62,6 +62,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   imports: [RuPinchPlayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-pinch-player [playing]="playing()" [progress]="seconds() / length" [time]="time()" />`,
+  styles: ':host { display: flex; justify-content: center; width: 100%; } ru-pinch-player { --bar: 140px; }',
 })
 export class PlayerPreview {
   protected readonly length = LENGTH;
@@ -70,23 +71,19 @@ export class PlayerPreview {
   protected readonly time = computed(() => clock(this.seconds()));
 
   constructor() {
+    // The clock runs fast, so the progress line visibly moves within one card loop.
     const tick = () => {
-      this.seconds.update((s) => s + 1);
-      return 1000;
+      this.seconds.update((s) => s + 5);
+      return 700;
     };
     previewLoop([
+      () => this.playing.set(false),
       () => {
-        this.playing.set(false);
         this.seconds.set(84);
-      },
-      () => {
         this.playing.set(true);
-        return 1000;
+        return 900;
       },
-      tick,
-      tick,
-      tick,
-      tick,
+      ...Array.from({ length: 6 }, () => tick),
     ]);
   }
 }
@@ -180,13 +177,13 @@ export class CarouselPreview {
       display: grid;
       place-items: center;
       background: var(--page);
+      container-type: size;
       opacity: 0;
       scale: 0.24;
       transition: opacity var(--t-enter) var(--ease-out), scale var(--t-morph) var(--ease-spring);
     }
     .viewer.open { opacity: 1; scale: 1; }
-    .photo { display: grid; height: 74%; }
-    .photo img { height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; display: block; }
+    .photo img { display: block; height: 62cqh; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
     .close { position: absolute; top: 8px; right: 8px; }
     .pager { position: absolute; bottom: 8px; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: var(--r); }
     .count { display: inline-flex; gap: 4px; padding: 0 6px; font-size: 12px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
@@ -315,7 +312,10 @@ export class VideoPreview {
   }
 }
 
-const SOURCE = `<ru-switch [(checked)]="sync">Sync</ru-switch>`;
+const SOURCE = `<ru-switch
+  [(checked)]="sync">
+  Sync
+</ru-switch>`;
 
 /** A live component on the frame's stage, its source one tab away. */
 @Component({
@@ -327,13 +327,29 @@ const SOURCE = `<ru-switch [(checked)]="sync">Sync</ru-switch>`;
       <ru-switch [checked]="on()">Sync</ru-switch>
     </ru-showcase-frame>
   `,
-  styles: ':host { width: min(100%, 260px); } :host ::ng-deep .ru-showcase-frame .ru-tab-panel.ru-sf-stage { min-height: 112px; }',
+  styles: `
+    :host { width: min(100%, 260px); }
+    :host ::ng-deep .ru-showcase-frame .ru-tab-panel:is(.ru-sf-stage, .ru-sf-code) { min-height: 0; height: 104px; overflow: hidden; }
+  `,
 })
 export class ShowcaseFramePreview {
   protected readonly source = SOURCE;
   protected readonly on = signal(true);
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   constructor() {
-    previewLoop([() => this.on.set(true), () => this.on.set(false)]);
+    // The frame keeps its tab to itself, so the preview presses the tab buttons. The click must not
+    // bubble: the whole card is a link.
+    const show = (tab: 'preview' | 'code') => {
+      this.host.querySelector(`[ruTab][value="${tab}"]`)?.dispatchEvent(new MouseEvent('click'));
+    };
+    previewLoop([
+      () => {
+        show('preview');
+        this.on.set(true);
+      },
+      () => this.on.set(false),
+      () => show('code'),
+    ]);
   }
 }
