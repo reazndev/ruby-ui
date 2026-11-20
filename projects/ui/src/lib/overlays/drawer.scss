@@ -76,6 +76,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   user-select: text;
+  // Room for focus rings and the drop shadow of a button at the end, which the scroller would clip.
+  margin: -4px -4px -8px;
+  padding: 4px 4px 8px;
 }
 
 // Bottom sheet: below the top snap point the finger moves the sheet and the content holds still.
