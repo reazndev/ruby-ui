@@ -87,7 +87,7 @@ export class RuMotion {
     if (this.reduce?.matches && !this.chosen()) return 0;
     try {
       const stored = this.win?.localStorage.getItem(STORE_KEY);
-      if (stored != null && RU_SPEEDS[+stored]) return +stored;
+      if (stored != null && stored !== '' && Number.isInteger(+stored) && RU_SPEEDS[+stored]) return +stored;
     } catch {}
     return this.reduce?.matches ? 0 : 3;
   }

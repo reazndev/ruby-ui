@@ -47,7 +47,7 @@ const ROWS = ['Design review', 'Ship tokens', 'Port the toast', 'Shape engine do
       .row { padding: 8px 18px; }
       .row + .row { box-shadow: inset 0 1px 0 var(--row-line); }
       .field { height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: var(--r); font-size: 14px; color: var(--fg-2); }
-      .error { display: flex; align-items: center; gap: 6px; margin: 0; padding: 8px 6px 0; font-size: 13px; color: var(--ruby-900); }
+      .error { display: flex; align-items: center; gap: 6px; margin: 0; padding: 8px 6px 0; font-size: 13px; color: var(--danger-fg); }
     `,
   ],
 })

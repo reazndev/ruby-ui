@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuInView, RuStagger, ruRotateCcw } from '@ruby/ui';
+import { RuInView, RuSegmented, RuStagger, RuToggle, ruRotateCcw } from '@ruby/ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-in-view-page',
-  imports: [FX_IMPORTS, RuInView, RuStagger],
+  imports: [FX_IMPORTS, RuInView, RuStagger, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="In view and stagger" lede="Entrances run once, when scrolled into view.">
@@ -12,6 +12,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
         <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="run.set(run() + 1)">
           <ru-icon [icon]="ruRotateCcw" /> Replay
         </button>
+        <ru-segmented aria-label="Stagger step" [value]="'' + step()" (valueChange)="$event && setStep(+$event)">
+          <button ruToggle="25">25 ms</button>
+          <button ruToggle="50">50 ms</button>
+          <button ruToggle="100">100 ms</button>
+        </ru-segmented>
       </div>
 
       <sc-section>
@@ -22,7 +27,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
               <b>Release 0.4</b>
               <span class="fx-muted">Shape engine, tokens and motion.</span>
             </div>
-            <ul class="list" ruStagger>
+            <ul class="list" ruStagger [ruStaggerStep]="step()">
               @for (item of items; track item) {
                 <li class="fx-card" ruShape ruLayer="1">{{ item }}</li>
               }
@@ -53,6 +58,12 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 })
 export class FxInViewPage {
   protected readonly run = signal(0);
+  protected readonly step = signal(50);
   protected readonly items = ['Tokens', 'Shape engine', 'Motion', 'Icons', 'Effects'];
   protected readonly ruRotateCcw = ruRotateCcw;
+
+  protected setStep(ms: number): void {
+    this.step.set(ms);
+    this.run.update((r) => r + 1);
+  }
 }

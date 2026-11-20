@@ -1,5 +1,6 @@
 import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, inject } from '@angular/core';
 import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RU_BOUNCE, springCurve } from '../foundations/motion/spring';
 import { motionBlur } from '../foundations/motion/effects';
 
 interface Box {
@@ -12,11 +13,14 @@ interface Box {
 const sameBox = (a: Box, b: Box) =>
   Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1 && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
 
+const springProgress = springCurve(RU_BOUNCE.calm);
+
 /**
  * Animates the host from its old layout box to its new one after every render that moves or
- * resizes it (FLIP): it springs there with transforms (translate and scale) and a motion blur
- * along the path. Reordered list items, a pill that grows, a panel that changes side. A window
- * resize applies at once. At Instant nothing animates.
+ * resizes it (FLIP): position glides with transforms, size changes animate width and height so
+ * content and G2 corners never stretch, and a directional motion blur smears along the path.
+ * Reordered list items, a pill that grows, a panel that changes side. A window resize applies at
+ * once. At Instant nothing animates.
  *
  *   @for (chip of chips(); track chip.id) { <span ruLayout>{{ chip.label }}</span> }
  */
@@ -28,15 +32,24 @@ export class RuLayout {
   private box?: Box;
   private parent: Element | null = null;
   private anim?: Animation;
+  private flight?: { from: Box; to: Box; duration: number };
 
   constructor() {
     afterEveryRender({ mixedReadWrite: () => this.measure() });
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const win = this.host.ownerDocument.defaultView!;
-      const resync = () => (this.box = undefined);
+      const resync = () => {
+        this.anim?.cancel();
+        this.anim = undefined;
+        this.flight = undefined;
+        this.box = undefined;
+      };
       win.addEventListener('resize', resync);
-      destroyRef.onDestroy(() => win.removeEventListener('resize', resync));
+      destroyRef.onDestroy(() => {
+        this.anim?.cancel();
+        win.removeEventListener('resize', resync);
+      });
     });
   }
 
@@ -44,36 +57,98 @@ export class RuLayout {
     const el = this.host;
     const prev = this.box;
     const anim = this.anim?.playState === 'running' ? this.anim : undefined;
+    const flight = anim ? this.flight : undefined;
 
     // Where the element is drawn right now, mid-animation included.
     let visual = prev;
+    let time: CSSNumberish | null = null;
     if (anim && prev) {
-      const t = getComputedStyle(el).transform;
-      const m = t === 'none' ? new DOMMatrixReadOnly() : new DOMMatrixReadOnly(t);
-      visual = { x: prev.x + m.e, y: prev.y + m.f, w: prev.w * m.a, h: prev.h * m.d };
+      time = anim.currentTime;
+      if (flight) {
+        const t = flight.duration > 0 ? Math.min(1, Math.max(0, Number(time ?? 0) / flight.duration)) : 1;
+        const e = springProgress(t);
+        visual = {
+          x: flight.from.x + (flight.to.x - flight.from.x) * e,
+          y: flight.from.y + (flight.to.y - flight.from.y) * e,
+          w: flight.from.w + (flight.to.w - flight.from.w) * e,
+          h: flight.from.h + (flight.to.h - flight.from.h) * e,
+        };
+      }
+      // Cancel briefly to read the true resting box without animated width/height interfering.
+      anim.cancel();
     }
 
     const next: Box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
     const sameParent = el.offsetParent === this.parent;
+    if (anim && prev && sameParent && sameBox(next, prev)) {
+      anim.play();
+      if (time !== null) anim.currentTime = time;
+      return;
+    }
+
     this.box = next;
     this.parent = el.offsetParent;
+    this.anim = undefined;
+    this.flight = undefined;
     if (!prev || !visual || !sameParent || sameBox(next, prev) || this.motion.instant()) return;
     this.play(visual, next);
   }
 
   private play(from: Box, to: Box): void {
-    const dx = from.x - to.x;
-    const dy = from.y - to.y;
+    const el = this.host;
+    const resizing = Math.abs(from.w - to.w) >= 1 || Math.abs(from.h - to.h) >= 1;
+    let dx = from.x - to.x;
+    let dy = from.y - to.y;
+    if (resizing) {
+      // Alignment (flex-end, center, margin: auto) shifts offsetLeft/offsetTop as width and
+      // height change. Measure where layout places the box at `from` size so frame 0 lands on
+      // `from.x, from.y` exactly.
+      const saved = {
+        boxSizing: el.style.boxSizing,
+        width: el.style.width,
+        height: el.style.height,
+        minWidth: el.style.minWidth,
+        minHeight: el.style.minHeight,
+        maxWidth: el.style.maxWidth,
+        maxHeight: el.style.maxHeight,
+      };
+      Object.assign(el.style, {
+        boxSizing: 'border-box',
+        width: `${from.w}px`,
+        height: `${from.h}px`,
+        minWidth: '0px',
+        minHeight: '0px',
+        maxWidth: 'none',
+        maxHeight: 'none',
+      });
+      dx = from.x - el.offsetLeft;
+      dy = from.y - el.offsetTop;
+      Object.assign(el.style, saved);
+    }
+
     const duration = this.motion.ms(RU_DURATION.morph);
-    this.anim?.cancel();
-    this.anim = this.host.animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px) scale(${from.w / to.w}, ${from.h / to.h})`, transformOrigin: '0 0' },
-        { transform: 'none', transformOrigin: '0 0' },
-      ],
-      { duration, easing: this.motion.spring },
-    );
-    const horizontal = Math.abs(dx) >= Math.abs(dy);
-    motionBlur(this.host, duration * 0.6, Math.min(1.8, Math.hypot(dx, dy) / 40), horizontal ? 'x' : 'y');
+    const hold: Keyframe = resizing
+      ? {
+          boxSizing: 'border-box',
+          minWidth: '0px',
+          minHeight: '0px',
+          maxWidth: 'none',
+          maxHeight: 'none',
+          overflow: 'clip',
+        }
+      : {};
+    const start: Keyframe = resizing
+      ? { transform: `translate(${dx}px, ${dy}px)`, width: `${from.w}px`, height: `${from.h}px`, ...hold }
+      : { transform: `translate(${dx}px, ${dy}px)` };
+    const end: Keyframe = resizing
+      ? { transform: 'none', width: `${to.w}px`, height: `${to.h}px`, ...hold }
+      : { transform: 'none' };
+
+    this.flight = { from, to, duration };
+    this.anim = el.animate([start, end], { duration, easing: this.motion.spring });
+
+    const spanX = Math.max(Math.abs(from.x - to.x), Math.abs(from.w - to.w) / 2);
+    const spanY = Math.max(Math.abs(from.y - to.y), Math.abs(from.h - to.h) / 2);
+    motionBlur(el, duration * 0.6, Math.min(1.8, Math.hypot(spanX, spanY) / 40), spanX >= spanY ? 'x' : 'y');
   }
 }

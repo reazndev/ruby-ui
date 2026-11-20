@@ -7,7 +7,7 @@ export interface HoverZone {
 }
 
 const usable = (el: HTMLElement) =>
-  !!el.offsetParent && !el.matches(':disabled, [data-disabled], [aria-disabled="true"]');
+  el.getClientRects().length > 0 && !el.matches(':disabled, [data-disabled], [aria-disabled="true"]');
 
 /**
  * Motion rule 5, no dead zones: inside a group, the item nearest the pointer is always the hot one
