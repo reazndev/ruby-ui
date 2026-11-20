@@ -151,8 +151,10 @@
   stroke-width: 4;
   paint-order: stroke;
 }
+// A mini line is short enough that the full ring would eat its last few pixels.
 [data-mini] .ru-chart-dot {
   r: 2.5;
+  stroke-width: 2;
 }
 .ru-chart-cursor {
   animation: ru-chart-pop var(--t-enter) var(--ease-spring) backwards;
@@ -336,11 +338,12 @@
   margin: 0;
 
   .ru-chart-legend-item {
-    justify-content: flex-start;
     width: 100%;
   }
+  // The button centres its body in a grid cell; here the body spans it, so shares line up on the right.
   .ru-btn-body {
-    flex: 1;
+    justify-self: stretch;
+    justify-content: flex-start;
   }
 }
 

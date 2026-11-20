@@ -322,11 +322,16 @@ export abstract class RuCartesianChart extends RuChartBase {
     return { x: left, y: top, w: Math.max(0, w - left - 8 - right), h: Math.max(0, h - top - bottom) };
   });
 
-  /** Width of the clip that draws lines in from the left; a little past the plot for the end dot. */
-  readonly revealWidth = computed(() => {
+  /**
+   * The clip that draws lines in from the left. It starts just before the plot (points sliding in
+   * on a range morph stay off the axis labels) and runs a little past the drawn part for the end dot.
+   */
+  readonly drawIn = computed<ChartRect>(() => {
     const r = this.frame().reveal;
     const p = this.plot();
-    return r >= 1 ? this.size().w : p.x + p.w * r + 6;
+    const x = p.x - 6;
+    const end = r >= 1 ? this.size().w : p.x + p.w * r + 6;
+    return { x, y: 0, w: Math.max(0, end - x), h: this.size().h };
   });
 
   /** Pixel position of a value along the value axis, with the animated domain. */

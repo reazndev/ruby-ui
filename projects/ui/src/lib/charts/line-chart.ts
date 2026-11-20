@@ -25,7 +25,7 @@ let uid = 0;
       <svg:g ruChartMarks class="ru-chart-marks" [attr.clip-path]="'url(#' + id + '-clip)'">
         <svg:defs>
           <svg:clipPath [attr.id]="id + '-clip'">
-            <svg:rect [attr.x]="plot().x - 6" y="0" [attr.width]="revealWidth() - plot().x + 6" [attr.height]="size().h" />
+            <svg:rect [attr.x]="drawIn().x" y="0" [attr.width]="drawIn().w" [attr.height]="drawIn().h" />
           </svg:clipPath>
           @for (s of marks(); track s.name) {
             <svg:linearGradient [attr.id]="id + '-wash-' + s.slot" x1="0" y1="0" x2="0" y2="1">
