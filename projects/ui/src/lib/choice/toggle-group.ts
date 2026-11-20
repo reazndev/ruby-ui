@@ -10,9 +10,9 @@ import {
 } from '@angular/core';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { ngpToggleGroup, provideToggleGroupState } from 'ng-primitives/toggle-group';
+import { RuFuse } from '../foundations/fuse';
 import { RuShape } from '../foundations/shape/shape';
 import { RuFormControl, provideValueAccessor } from './form-control';
-import { RuFuse } from './fuse';
 import { nearestHover } from './group';
 import { RU_TOGGLE_HOST, RuToggle, RuToggleHost } from './toggle';
 

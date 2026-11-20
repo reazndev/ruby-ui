@@ -1,15 +1,11 @@
-@use '../../../styles/shape';
-
 // Selectable list. Rows are numerous, so they use plain CSS corners. The selection is one shaped
-// fill behind every row: the group shape fuses the pads of neighbouring selected rows.
+// fill behind every row: `ru-fuse` merges neighbouring selected rows.
 
 .ru-selectable {
   --row-h: calc(38px * var(--density));
   --row-r: 10px;
   --row-gap: 2px;
-  // A selected row's pad reaches half the gap past its row, so neighbouring pads touch and fuse.
-  --pad-out: calc(var(--row-gap) / 2);
-  // How far in from the sides a pad starts growing.
+  // How far in from the sides a row starts growing out of its neighbour, giving concave shoulders.
   --fuse-inset: 8px;
   position: relative;
   isolation: isolate;
@@ -18,38 +14,6 @@
   gap: var(--row-gap);
   min-width: 0;
   outline: none;
-}
-
-.ru-selectable-fill {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.ru-selectable[data-look='check'] > .ru-selectable-fill {
-  --s-top: var(--selected-fill);
-  --s-bot: var(--selected-fill);
-}
-.ru-selectable[data-look='raised'] > .ru-selectable-fill {
-  @include shape.paint('s1');
-}
-
-// The box the fill draws around. At rest it is the row grown by --pad-out when selected, and
-// nothing when not; a spring writes the frames in between.
-.ru-option-pad {
-  position: absolute;
-  top: 50%;
-  left: var(--fuse-inset);
-  right: var(--fuse-inset);
-  height: 0;
-  border-radius: var(--row-r);
-  visibility: hidden;
-  pointer-events: none;
-}
-.ru-option[data-selected] > .ru-option-pad {
-  top: calc(-1 * var(--pad-out));
-  left: 0;
-  right: 0;
-  height: calc(100% + 2 * var(--pad-out));
 }
 
 // Scoped under the list: the pickers' option rows share the `.ru-option` class.

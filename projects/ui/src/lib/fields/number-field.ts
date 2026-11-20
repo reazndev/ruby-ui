@@ -21,7 +21,8 @@ import {
   provideNumberFieldState,
 } from 'ng-primitives/number-field';
 import { uniqueId } from 'ng-primitives/utils';
-import { RuLayer, RuShape, groupShape } from '../foundations/shape';
+import { RuFuse } from '../foundations/fuse';
+import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon, ruMinus, ruPlus } from '../icons';
 import { RuSlidingNumber } from '../effects/sliding-number';
 
@@ -44,7 +45,7 @@ export type RuNumberFieldButtons = 'split' | 'start' | 'end';
  */
 @Component({
   selector: 'ru-number-field',
-  imports: [RuShape, RuLayer, RuIcon, RuSlidingNumber, NgpNumberFieldInput, NgpNumberFieldIncrement, NgpNumberFieldDecrement],
+  imports: [RuShape, RuLayer, RuFuse, RuIcon, RuSlidingNumber, NgpNumberFieldInput, NgpNumberFieldIncrement, NgpNumberFieldDecrement],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideNumberFieldState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RuNumberField), multi: true }],
@@ -82,7 +83,8 @@ export type RuNumberFieldButtons = 'split' | 'start' | 'end';
           <ru-icon [icon]="plus" />
         </button>
       } @else {
-        <span class="ru-nf-pair" [ruShape]="fused" [ruShapeTargets]="[dec, inc]" ruLayer="1" ruPaint="control">
+        <span class="ru-nf-pair">
+          <ru-fuse [items]="[dec, inc]" seam />
           <button #dec ngpNumberFieldDecrement class="ru-nf-btn ru-nf-seg" [attr.aria-label]="decreaseLabel()">
             <ru-icon [icon]="minus" />
           </button>
@@ -111,7 +113,6 @@ export class RuNumberField implements ControlValueAccessor {
   readonly decreaseLabel = input('Decrease');
   readonly increaseLabel = input('Increase');
 
-  protected readonly fused = groupShape;
   protected readonly minus = ruMinus;
   protected readonly plus = ruPlus;
   private readonly inputRef = viewChild.required<ElementRef<HTMLInputElement>>('input');

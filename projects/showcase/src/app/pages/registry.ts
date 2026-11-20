@@ -48,6 +48,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'shape', title: 'Shape', group: 'Foundations', load: () => import('./shape/shape-page').then((m) => m.ShapePage) },
   { path: 'interactions', title: 'Interactions', group: 'Foundations', load: () => import('./interactions/interactions-page').then((m) => m.InteractionsPage) },
   { path: 'sliding-indicator', title: 'Sliding indicator', group: 'Foundations', load: () => import('./sliding-indicator/sliding-indicator-page').then((m) => m.SlidingIndicatorPage) },
+  { path: 'fuse', title: 'Fuse', group: 'Foundations', load: () => import('./fuse/fuse-page').then((m) => m.FusePage) },
   { path: 'motion', title: 'Motion', group: 'Foundations', load: () => import('./motion/motion-page').then((m) => m.MotionPage) },
   { path: 'icons', title: 'Icons', group: 'Icons', load: () => import('./icons/icons-page').then((m) => m.IconsPage) },
   { path: 'fx-sliding-number', title: 'Sliding number', group: 'Effects', load: () => import('./fx-sliding-number/fx-sliding-number-page').then((m) => m.FxSlidingNumberPage) },

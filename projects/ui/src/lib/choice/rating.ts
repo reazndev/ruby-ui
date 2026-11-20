@@ -10,8 +10,8 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpRatingItem, ngpRating, provideRatingState } from 'ng-primitives/rating';
+import { RuFuse } from '../foundations/fuse';
 import { RuFormControl, provideValueAccessor } from './form-control';
-import { RuFuse } from './fuse';
 
 /**
  * A rating input drawn as a meter: a row of sunken pills, and the filled ones fuse into one ruby
