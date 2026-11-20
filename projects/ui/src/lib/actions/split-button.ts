@@ -1,20 +1,20 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input, output } from '@angular/core';
-import { NgpMenuTrigger } from 'ng-primitives/menu';
 import { NgpOverlayContent } from 'ng-primitives/portal';
 import { RuIcon, ruChevronDown } from '../icons';
+import { RuMenuTrigger } from '../overlays/menu';
 import { RuButton, RuButtonSize } from './button';
 import { RuButtonGroup, RuButtonGroupVariant } from './button-group';
 
 /**
- * A primary action joined to a menu toggle. The menu is an ng-primitives menu template
- * (`ngpMenu`), opened from the toggle and positioned by the shared floating stack.
+ * A primary action joined to a menu toggle. The menu is a `<ru-menu>` template opened from the
+ * toggle through `RuMenuTrigger` (the shared floating stack with 6px offset).
  *
  *   <ru-split-button variant="primary" [menu]="more" (action)="deploy()">Deploy</ru-split-button>
- *   <ng-template #more><div ngpMenu>…</div></ng-template>
+ *   <ng-template #more><ru-menu>…</ru-menu></ng-template>
  */
 @Component({
   selector: 'ru-split-button',
-  imports: [RuButtonGroup, RuButton, RuIcon, NgpMenuTrigger],
+  imports: [RuButtonGroup, RuButton, RuIcon, RuMenuTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-split' },
@@ -26,8 +26,9 @@ import { RuButtonGroup, RuButtonGroupVariant } from './button-group';
         class="ru-split-toggle"
         [size]="size()"
         [disabled]="disabled()"
-        [ngpMenuTrigger]="menu()"
-        ngpMenuTriggerPlacement="bottom-end"
+        [ruMenuTrigger]="menu()"
+        ruMenuTriggerPlacement="bottom-end"
+        [ruMenuTriggerDisabled]="disabled()"
         [attr.aria-label]="menuLabel()"
       >
         <ru-icon [icon]="chevron" />

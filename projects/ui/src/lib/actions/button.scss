@@ -134,7 +134,12 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   --s-shade: transparent;
   --s-drop: drop-shadow(0 0 0 transparent);
   &#{$hover} { --s-top: var(--btn-quiet-hover); --s-bot: var(--btn-quiet-hover); }
-  &[data-press]:not([data-disabled]) { --s-top: var(--btn-quiet-hover); --s-bot: var(--btn-quiet-hover); }
+  &[data-press]:not([data-disabled]) {
+    --s-top: var(--btn-quiet-hover);
+    --s-bot: var(--btn-quiet-hover);
+    --s-hl: transparent;
+    --s-inset: var(--n1-inset);
+  }
 }
 
 // Icon-only: square with G2 corners, or a circle.
