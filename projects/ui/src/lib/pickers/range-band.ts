@@ -68,10 +68,13 @@ export class RuRangeBand {
   private readonly range = injectDateRangePickerState<Date>();
   private readonly hover = inject(RU_CALENDAR_HOVER);
 
-  /** The picked range, or the preview to the hovered day while only the start is picked. */
+  /**
+   * The picked range, or while only the start is picked, the preview to the day under the pointer
+   * (or, with the keyboard, to the focused day).
+   */
   private readonly bounds = computed(() => {
     const start = this.range().startDate();
-    const end = this.range().endDate() ?? this.hover();
+    const end = this.range().endDate() ?? this.hover() ?? this.range().focusedDate();
     if (!start || !end) return null;
     const [a, b] = [dayKey(start), dayKey(end)].sort((x, y) => x - y);
     return a === b ? null : { a, b };

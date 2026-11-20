@@ -173,7 +173,10 @@ export class RuCalendarMonth {
         this.single()?.date();
         this.range()?.startDate();
         this.range()?.endDate();
-        if (this.isRange) this.hover();
+        if (this.isRange) {
+          this.hover();
+          this.focused();
+        }
         untracked(() => {
           const viewport = this.viewport().nativeElement;
           const grid = this.grid().nativeElement;
