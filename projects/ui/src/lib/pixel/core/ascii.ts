@@ -9,7 +9,7 @@ import { RU_DURATION } from '../../foundations/motion/motion';
 import { blueNoise, hash3, thresholdAt, valueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
 import { PixelTrigger, easeOut } from './reveal';
-import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceLive, sourceReady } from './source';
+import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceFailed, sourcePolled, sourceReady } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 /** Character ramp from empty to dense. The first character should be a space. */
@@ -18,12 +18,20 @@ export const ASCII_RAMP = ' .:-=+*#%@';
 /** Cell width as a share of the cell height (characters are taller than wide). */
 const CELL_ASPECT = 0.6;
 
+/** Marks a cell of the glyph layer as not painted yet. */
+const NONE = 255;
+
 /** Draws ramp glyphs into a cell grid and tints them. */
 export class GlyphPainter {
   private atlas = document.createElement('canvas');
   private tint = document.createElement('canvas');
   private tintCtx = this.tint.getContext('2d')!;
   private tintImage: ImageData | null = null;
+  /** White glyphs as last painted, so a frame only redraws the cells whose glyph changed. */
+  private layer = document.createElement('canvas');
+  private layerCtx = this.layer.getContext('2d')!;
+  /** Glyph painted per cell on the layer; NONE when the cell must be redrawn. */
+  private painted = new Uint8Array(0);
   private key = '';
   cellW = 0;
   cellH = 0;
@@ -34,6 +42,7 @@ export class GlyphPainter {
     const key = `${cellH}|${ramp}|${font}|${document.fonts.status}`;
     if (key === this.key) return;
     this.key = key;
+    this.painted.fill(NONE);
     this.cellW = cellW;
     this.cellH = cellH;
     const glyphs = [...ramp];
@@ -66,17 +75,28 @@ export class GlyphPainter {
     alpha: Float32Array | null,
     ink: Rgb | Uint8ClampedArray,
   ): void {
-    const { cellW, cellH, atlas } = this;
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    const { cellW, cellH, atlas, layer, layerCtx } = this;
+    const { width, height } = ctx.canvas;
+    if (layer.width !== width || layer.height !== height || this.painted.length !== glyphs.length) {
+      Object.assign(layer, { width, height });
+      this.painted = new Uint8Array(glyphs.length).fill(NONE);
+    }
     for (let y = 0, i = 0; y < rows; y++)
       for (let x = 0; x < cols; x++, i++) {
         const g = glyphs[i];
-        if (!g) continue;
-        if (alpha) ctx.globalAlpha = alpha[i];
-        ctx.drawImage(atlas, g * cellW, 0, cellW, cellH, x * cellW, y * cellH, cellW, cellH);
+        const a = alpha ? alpha[i] : 1;
+        if (this.painted[i] === g && a === 1) continue;
+        layerCtx.clearRect(x * cellW, y * cellH, cellW, cellH);
+        if (g) {
+          layerCtx.globalAlpha = a;
+          layerCtx.drawImage(atlas, g * cellW, 0, cellW, cellH, x * cellW, y * cellH, cellW, cellH);
+        }
+        this.painted[i] = a === 1 ? g : NONE;
       }
-    ctx.globalAlpha = 1;
+    layerCtx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, width, height);
+    ctx.drawImage(layer, 0, 0);
     ctx.globalCompositeOperation = 'source-in';
     if (ink.length === 3) {
       ctx.fillStyle = `rgb(${ink[0]} ${ink[1]} ${ink[2]})`;
@@ -207,6 +227,12 @@ export class AsciiEffect extends AsciiBase {
     this.surface.invalidate();
   }
 
+  /** Plays the `view` scramble-in again. */
+  replay(): void {
+    this.introStart = -1;
+    this.surface.invalidate();
+  }
+
   override destroy(): void {
     this.unlisten();
     if (this.src) this.src.style.opacity = '';
@@ -220,15 +246,19 @@ export class AsciiEffect extends AsciiBase {
 
   protected override render(f: PixelFrame, themeChanged: boolean): boolean {
     const src = this.source();
-    if (!src || !sourceReady(src)) return false;
+    const failed = !!src && sourceFailed(src);
+    this.surface.hide(failed);
+    // The media stays in the DOM for its size and alt text; it shows only when it failed.
+    if (src) src.style.opacity = failed ? '' : '0';
+    if (!src || failed || !sourceReady(src)) return false;
     const { ramp, cell, color, trigger, pointer } = this.options;
     if (this.grid(f, cell, ramp)) {
       this.dirty = true;
     }
     if (themeChanged || this.dirty) this.ink = color === 'sampled' ? [0, 0, 0] : resolveColor(this.surface.host, color);
     const { cols, rows, density, painter } = this;
-    const live = sourceLive(src);
-    if (this.dirty || live) {
+    const polled = sourcePolled(src);
+    if (this.dirty || polled) {
       this.rgba = this.sampler.sample(src, cols, rows, cols * painter.cellW, rows * painter.cellH);
       luminance(this.rgba, density);
       subjectCoverage(density, cols, rows);
@@ -236,7 +266,7 @@ export class AsciiEffect extends AsciiBase {
       this.dirty = false;
     }
 
-    let busy = live;
+    let busy = polled;
     const glyphs = this.glyphs;
     const top = [...ramp].length - 1;
     const rippling = pointer && (this.stepRipple(f) || this.aim.on);
@@ -328,7 +358,6 @@ export class AsciiEffect extends AsciiBase {
       if (this.src) this.src.style.opacity = '';
       this.src = src;
       this.dirty = true;
-      if (src) src.style.opacity = '0';
       this.unlisten = src
         ? onSourceChange(src, () => {
             this.dirty = true;

@@ -1,5 +1,7 @@
 // Shared demo styles for the Pixel effects pages. Each effect runs on a figure that fills an
 // aspect frame, which clips it to the frame's G2 outline.
+@use '../dot-kit/tweak';
+
 ru-aspect-frame { width: 100%; }
 .px-media {
   position: absolute;

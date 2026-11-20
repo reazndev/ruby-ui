@@ -17,6 +17,10 @@ export function sourceSize(src: PixelSource): readonly [number, number] {
 export const sourceReady = (src: PixelSource): boolean =>
   src instanceof HTMLVideoElement ? src.readyState >= 2 : sourceSize(src)[0] > 0;
 
+/** True when the source will not give pixels: an image or video that failed to load. */
+export const sourceFailed = (src: PixelSource): boolean =>
+  src instanceof HTMLImageElement ? src.complete && !src.naturalWidth : src instanceof HTMLVideoElement && src.error !== null;
+
 /**
  * A canvas that draws a still frame sets this attribute, so effects reading it stop polling, and
  * dispatches `PIXEL_SOURCE_CHANGE` when it draws a new one.
@@ -24,13 +28,22 @@ export const sourceReady = (src: PixelSource): boolean =>
 export const PIXEL_STILL_ATTR = 'data-ru-still';
 export const PIXEL_SOURCE_CHANGE = 'ru-pixels';
 
+/**
+ * A canvas that dispatches `PIXEL_SOURCE_CHANGE` for every frame it draws sets this attribute, so
+ * effects reading it copy its pixels on that event instead of on every frame.
+ */
+export const PIXEL_PUSH_ATTR = 'data-ru-push';
+
 /** True when the source changes by itself: a playing video or a canvas that is not still. */
 export const sourceLive = (src: PixelSource): boolean =>
   src instanceof HTMLVideoElement ? !src.paused && !src.ended : src instanceof HTMLCanvasElement && !src.hasAttribute(PIXEL_STILL_ATTR);
 
-/** Calls `fn` when the source gets (new) pixels: image load, video data or play, a new still canvas frame. */
+/** True when an effect has to copy the source on every frame to keep up: it is live and does not push its frames. */
+export const sourcePolled = (src: PixelSource): boolean => sourceLive(src) && !src.hasAttribute(PIXEL_PUSH_ATTR);
+
+/** Calls `fn` when the source gets (new) pixels or fails: image load, video data or play, a new canvas frame. */
 export function onSourceChange(src: PixelSource, fn: () => void): () => void {
-  const events = src instanceof HTMLVideoElement ? ['loadeddata', 'play', 'seeked'] : src instanceof HTMLCanvasElement ? [PIXEL_SOURCE_CHANGE] : ['load'];
+  const events = src instanceof HTMLVideoElement ? ['loadeddata', 'play', 'seeked', 'error'] : src instanceof HTMLCanvasElement ? [PIXEL_SOURCE_CHANGE] : ['load', 'error'];
   events.forEach((e) => src.addEventListener(e, fn));
   return () => events.forEach((e) => src.removeEventListener(e, fn));
 }

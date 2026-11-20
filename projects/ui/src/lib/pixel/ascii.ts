@@ -8,7 +8,7 @@ import { hostPixelEffect } from './effect';
  *
  *   <figure ruAscii color="sampled" pointer><img src="…" alt="…" /></figure>
  */
-@Directive({ selector: '[ruAscii]' })
+@Directive({ selector: '[ruAscii]', exportAs: 'ruAscii' })
 export class RuAscii {
   /** Characters from empty to dense. */
   readonly ramp = input(ASCII_DEFAULTS.ramp, { alias: 'ruAscii', transform: (v: string) => v || ASCII_DEFAULTS.ramp });
@@ -20,11 +20,14 @@ export class RuAscii {
   /** A ripple that follows the pointer. */
   readonly pointer = input(ASCII_DEFAULTS.pointer, { transform: booleanAttribute });
 
-  constructor() {
-    hostPixelEffect(
-      (host, speed) => new AsciiEffect(host, speed),
-      () => ({ ramp: this.ramp(), cell: this.cell(), color: this.color(), trigger: this.trigger(), pointer: this.pointer() }),
-    );
+  private readonly fx = hostPixelEffect(
+    (host, speed) => new AsciiEffect(host, speed),
+    () => ({ ramp: this.ramp(), cell: this.cell(), color: this.color(), trigger: this.trigger(), pointer: this.pointer() }),
+  );
+
+  /** Plays the `view` scramble-in again. */
+  replay(): void {
+    this.fx()?.replay();
   }
 }
 

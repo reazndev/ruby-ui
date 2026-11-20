@@ -1,14 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DOT_ICON_NAMES, DotIconName, RuDotIcon, RuHoverZone, RuInteractive } from '@ruby/ui';
+import { DOT_ICON_NAMES, DotIconName, DotShape, DotTransitionName, RuDotIcon, RuHoverZone, RuInteractive } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
-import { every } from '../dot-kit/dot-kit';
+import { DOT_COLORS, TWEAK_IMPORTS, every } from '../dot-kit/dot-kit';
+
+const TRANSITIONS: DotTransitionName[] = ['auto', 'touch', 'dissolve', 'wave', 'scanline', 'travel'];
 
 @Component({
   selector: 'sc-dot-icons-page',
-  imports: [SC_KIT, RuDotIcon, RuInteractive, RuHoverZone],
+  imports: [SC_KIT, RuDotIcon, RuInteractive, RuHoverZone, TWEAK_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Pixel icons" [lede]="names.length + ' icons on one 9×9 grid, so any icon morphs into any other. Pick one from the set: the change starts where you clicked.'">
+    <sc-page title="Pixel icons" [lede]="names.length + ' icons on one 9×9 grid, so any icon morphs into any other.'">
       <sc-versions>
         <sc-version name="Dissolve" label="default">
           <ru-dot-icon [name]="current()" [dot]="9" />
@@ -20,6 +22,25 @@ import { every } from '../dot-kit/dot-kit';
           <ru-dot-icon [name]="current()" [dot]="9" transition="scanline" [color]="3" />
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <ru-dot-icon [name]="current()" [dot]="dot()" [shape]="shape()" [color]="color()" [transition]="transition() ?? 'auto'" />
+          <div class="tweak-controls">
+            <ru-select [options]="transitionOptions" [(value)]="transition" aria-label="Transition" />
+            <ru-segmented [value]="color()" (valueChange)="color.set($event ?? 0)" aria-label="Color">
+              @for (c of colors; track c) {
+                <button [ruToggle]="$index">{{ c }}</button>
+              }
+            </ru-segmented>
+            <ru-segmented [value]="shape()" (valueChange)="shape.set($event ?? 'round')" aria-label="Shape">
+              <button ruToggle="round">Round</button>
+              <button ruToggle="square">Square</button>
+            </ru-segmented>
+            <sc-tweak-slider label="Dot" [min]="2" [max]="12" [(value)]="dot" />
+          </div>
+        </div>
+      </sc-section>
 
       <sc-section title="Set">
         <div class="grid" ruHoverZone=".tile">
@@ -39,6 +60,7 @@ import { every } from '../dot-kit/dot-kit';
       </sc-section>
     </sc-page>
   `,
+  styleUrl: '../dot-kit/_tweak.scss',
   styles: `
     .grid { display: grid; grid-template-columns: repeat(auto-fill, 52px); gap: 4px; width: 100%; }
     .tile {
@@ -58,6 +80,12 @@ import { every } from '../dot-kit/dot-kit';
 export class DotIconsPage {
   protected readonly names = DOT_ICON_NAMES;
   protected readonly current = signal<DotIconName>('heart');
+  protected readonly colors = DOT_COLORS;
+  protected readonly transitionOptions = TRANSITIONS.map((value) => ({ value, label: value }));
+  protected readonly transition = signal<DotTransitionName | undefined>('auto');
+  protected readonly color = signal(0);
+  protected readonly shape = signal<DotShape>('round');
+  protected readonly dot = signal(9);
   private auto = true;
 
   constructor() {

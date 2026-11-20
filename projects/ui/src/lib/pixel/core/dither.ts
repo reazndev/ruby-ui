@@ -7,7 +7,7 @@ import { RU_DURATION } from '../../foundations/motion/motion';
 import { ThresholdMap, bayer, blueNoise, thresholdAt } from './noise';
 import { Rgb, resolveRamp } from './palette';
 import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
-import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceLive, sourceReady } from './source';
+import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceFailed, sourceLive, sourcePolled, sourceReady } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 export type DitherAlgorithm = 'bayer2' | 'bayer4' | 'bayer8' | 'blue-noise' | 'floyd-steinberg' | 'atkinson';
@@ -132,6 +132,13 @@ export class DitherEffect {
     this.surface.invalidate();
   }
 
+  /** Plays the `view` entrance again. */
+  replay(): void {
+    this.mask = null;
+    this.entered = false;
+    this.surface.invalidate();
+  }
+
   destroy(): void {
     this.unlisten();
     this.surface.destroy();
@@ -139,7 +146,9 @@ export class DitherEffect {
 
   private draw(f: PixelFrame): boolean {
     const src = this.source();
-    if (!src || !sourceReady(src) || !f.width) return false;
+    const failed = !!src && sourceFailed(src);
+    this.surface.hide(failed);
+    if (!src || failed || !sourceReady(src) || !f.width) return false;
     const { algorithm, pixel, trigger } = this.options;
     const cell = Math.max(1, Math.round(pixel * f.dpr));
     const cols = Math.ceil(f.width / cell);
@@ -147,10 +156,10 @@ export class DitherEffect {
     if (cols !== this.cols || rows !== this.rows || cell !== this.cell) this.allocate(cols, rows, cell);
     if (f.theme !== this.theme) this.loadPalette(f.theme);
 
-    const live = sourceLive(src);
-    if (this.dirty || live) {
+    const polled = sourcePolled(src);
+    if (this.dirty || polled) {
       const rgba = this.sampler.sample(src, cols, rows, cols * cell, rows * cell);
-      luminance(rgba, this.lum, live ? this.range : undefined);
+      luminance(rgba, this.lum, sourceLive(src) ? this.range : undefined);
       const levels = this.colors.length;
       if (algorithm === 'floyd-steinberg' || algorithm === 'atkinson') ditherDiffuse(this.lum, cols, levels, algorithm, this.index);
       else ditherOrdered(this.lum, cols, levels, thresholdMapFor(algorithm), this.index);
@@ -172,7 +181,7 @@ export class DitherEffect {
     this.ctx.clearRect(0, 0, f.width, f.height);
     this.ctx.imageSmoothingEnabled = false;
     this.ctx.drawImage(this.small, 0, 0, cols * cell, rows * cell);
-    return live || mask.busy;
+    return polled || mask.busy;
   }
 
   private onPointer(e: PointerEventInfo): void {

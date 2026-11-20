@@ -72,6 +72,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'pixel-ascii', title: 'ASCII', group: 'Pixel effects', load: () => import('./pixel-ascii/pixel-ascii-page').then((m) => m.PixelAsciiPage) },
   { path: 'pixel-ascii-art', title: 'ASCII art', group: 'Pixel effects', load: () => import('./pixel-ascii-art/pixel-ascii-art-page').then((m) => m.PixelAsciiArtPage) },
   { path: 'pixel-shader', title: 'Shaders', group: 'Pixel effects', load: () => import('./pixel-shader/pixel-shader-page').then((m) => m.PixelShaderPage) },
+  { path: 'pixel-gradient', title: 'Gradient', group: 'Pixel effects', load: () => import('./pixel-gradient/pixel-gradient-page').then((m) => m.PixelGradientPage) },
   { path: 'sig-caret', title: 'Smooth caret', group: 'Form controls', load: () => import('./sig-caret/sig-caret-page').then((m) => m.SigCaretPage) },
   { path: 'choice-checkbox', title: 'Checkbox', group: 'Form controls', load: () => import('./choice-checkbox/choice-checkbox-page').then((m) => m.ChoiceCheckboxPage) },
   { path: 'choice-switch', title: 'Switch', group: 'Form controls', load: () => import('./choice-switch/choice-switch-page').then((m) => m.ChoiceSwitchPage) },

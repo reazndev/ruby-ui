@@ -8,7 +8,7 @@ import { hostPixelEffect } from './effect';
  *
  *   <figure ruDither="atkinson" trigger="hover"><img src="…" alt="…" /></figure>
  */
-@Directive({ selector: '[ruDither]' })
+@Directive({ selector: '[ruDither]', exportAs: 'ruDither' })
 export class RuDither {
   readonly algorithm = input(DITHER_DEFAULTS.algorithm, {
     alias: 'ruDither',
@@ -20,10 +20,13 @@ export class RuDither {
   readonly pixel = input(DITHER_DEFAULTS.pixel, { transform: numberAttribute });
   readonly trigger = input<PixelTrigger>(DITHER_DEFAULTS.trigger);
 
-  constructor() {
-    hostPixelEffect(
-      (host, speed) => new DitherEffect(host, speed),
-      () => ({ algorithm: this.algorithm(), palette: this.palette(), pixel: this.pixel(), trigger: this.trigger() }),
-    );
+  private readonly fx = hostPixelEffect(
+    (host, speed) => new DitherEffect(host, speed),
+    () => ({ algorithm: this.algorithm(), palette: this.palette(), pixel: this.pixel(), trigger: this.trigger() }),
+  );
+
+  /** Plays the `view` entrance again. */
+  replay(): void {
+    this.fx()?.replay();
   }
 }

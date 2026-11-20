@@ -7,7 +7,7 @@ import { GlProgram, glDraw, glProgram } from './gl';
 import { blueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
 import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
-import { PixelSource, Sampler, coverCrop, findSource, onSourceChange, sourceLive, sourceReady, sourceSize } from './source';
+import { PixelSource, Sampler, coverCrop, findSource, onSourceChange, sourceFailed, sourcePolled, sourceReady, sourceSize } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 export type PixelFxMode = 'pixelate' | 'halftone' | 'crt';
@@ -210,7 +210,9 @@ export class PixelFx {
 
   private draw(f: PixelFrame): boolean {
     const src = this.source();
-    if (!src || !sourceReady(src) || !f.width) return false;
+    const failed = !!src && sourceFailed(src);
+    this.surface.hide(failed);
+    if (!src || failed || !sourceReady(src) || !f.width) return false;
     const { mode, cell: cellCss, color, trigger, pointer } = this.options;
     const cell = Math.max(2, Math.round(cellCss * f.dpr));
     const cols = Math.ceil(f.width / cell);
@@ -234,22 +236,22 @@ export class PixelFx {
     const target = pointer && this.aim.on ? 1 : 0;
     this.lensStrength = span > 0 ? this.lensStrength + (target - this.lensStrength) * Math.min(1, f.dt / span) : target;
 
-    const live = sourceLive(src);
-    if (this.gl) this.drawGl(this.gl, f, src, live, cell, mask);
+    const polled = sourcePolled(src);
+    if (this.gl) this.drawGl(this.gl, f, src, polled, cell, mask);
     else this.draw2d(this.ctx2d!, f, src, cell, mask);
     this.dirty = false;
     const easing = Math.abs(target - this.lensStrength) > 0.002;
-    return live || mask.busy || easing || (mode === 'crt' && f.speed > 0);
+    return polled || mask.busy || easing || (mode === 'crt' && f.speed > 0);
   }
 
-  private drawGl(state: GlState, f: PixelFrame, src: PixelSource, live: boolean, cell: number, mask: RevealMask): void {
+  private drawGl(state: GlState, f: PixelFrame, src: PixelSource, polled: boolean, cell: number, mask: RevealMask): void {
     const { gl, program, tex, mask: maskTex, loc } = state;
     const { mode, color, trigger } = this.options;
     gl.viewport(0, 0, f.width, f.height);
     gl.useProgram(program);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    if (this.dirty || live) {
+    if (this.dirty || polled) {
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, src);
       gl.generateMipmap(gl.TEXTURE_2D);
