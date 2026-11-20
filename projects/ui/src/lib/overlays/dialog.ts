@@ -26,7 +26,7 @@ import {
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { originFrom } from '../foundations/motion/effects';
 import { RuLayer, RuShape } from '../foundations/shape';
-import { RuScrollFade } from '../data/scroll-fade';
+import { RuScrollFade } from '../layout/scroll-fade';
 
 /**
  * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and

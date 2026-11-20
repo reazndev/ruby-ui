@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
 import { RuLayer, RuShape } from '../foundations/shape';
-import { RuScrollFade } from '../data/scroll-fade';
+import { RuScrollFade } from '../layout/scroll-fade';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
 export type RuDrawerSide = 'bottom' | 'right';
