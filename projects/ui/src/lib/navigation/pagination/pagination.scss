@@ -1,8 +1,11 @@
 @use '../../../../styles/shape';
+@use '../../../../styles/interactions';
 
 .ru-pagination {
   // The tray (3px padding) is one control height, like the segmented control.
   --page-h: calc(var(--h-md) - 6px);
+  // Numbers and gaps share one slot width, so the tray never resizes when the window of pages moves.
+  --page-w: max(var(--page-h), calc(var(--page-digits, 1) * 1ch + 12px));
   display: inline-flex;
   max-width: 100%;
 
@@ -29,9 +32,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  min-width: var(--page-h);
+  width: var(--page-w);
   height: var(--page-h);
-  padding: 0 8px;
+  padding: 0;
   box-sizing: border-box;
   border: 0;
   border-radius: var(--r);
@@ -42,6 +45,10 @@
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out);
 
+  @media (max-width: 639.98px) {
+    @include interactions.hit-area(40px);
+  }
+
   &[data-hot] { color: var(--fg); }
   &[aria-current='page'] { color: var(--fg); }
   &[data-disabled] {
@@ -51,15 +58,16 @@
 }
 
 .ru-page-step {
-  padding: 0;
+  width: var(--page-h);
   color: var(--fg-2);
   font-size: 15px;
 }
 
 .ru-page-gap {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 18px;
+  width: var(--page-w);
   color: var(--fg-3);
   font-size: 13px;
 }
