@@ -4,6 +4,8 @@ import {
   Component,
   Directive,
   ElementRef,
+  OnChanges,
+  SimpleChanges,
   TemplateRef,
   ViewEncapsulation,
   afterRenderEffect,
@@ -14,10 +16,9 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
+import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion, RuSpring } from '../../foundations/motion/motion';
 import { RuShapeAnimator } from '../../foundations/shape/animator';
 import { RuShape } from '../../foundations/shape/shape';
-import { RuContentSwap } from '../../effects/content-swap';
 import { islandShape } from './island-kinds';
 
 /** The content of the island in one state: `<ng-template ruIslandState="live">…</ng-template>`. */
@@ -44,24 +45,24 @@ export class RuIslandState {
  */
 @Component({
   selector: 'ru-island',
-  imports: [RuShape, RuContentSwap, NgTemplateOutlet],
+  imports: [RuShape, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-island', '[attr.data-state]': 'state()' },
   template: `
     <div class="ru-island-shell" [ruShape]="kind" [ruShapeTargets]="targets()">
       <div #main class="ru-island-main">
-        <ru-content-swap class="ru-island-content" [key]="state()" [direction]="0">
+        <div #body class="ru-island-body">
           @if (content(); as t) {
             <ng-container [ngTemplateOutlet]="t" />
           }
-        </ru-content-swap>
+        </div>
       </div>
     </div>
   `,
   styleUrl: './island.scss',
 })
-export class RuIsland {
+export class RuIsland implements OnChanges {
   readonly state = input('idle');
 
   private readonly states = contentChildren(RuIslandState);
@@ -69,6 +70,7 @@ export class RuIsland {
   protected readonly kind = islandShape;
 
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+  private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly shape = viewChild.required(RuShape);
   protected readonly targets = computed(() => [this.main()]);
 
@@ -90,17 +92,56 @@ export class RuIsland {
     });
   }
 
+  /** Clones the outgoing content before Angular replaces it, keeping it centred as the shell morphs. */
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['state'] || changes['state'].firstChange || this.motion.instant()) return;
+    const main = this.main().nativeElement;
+    const body = this.body().nativeElement;
+    main.querySelectorAll('.ru-island-ghost').forEach((g) => g.remove());
+    if (!body.childElementCount && !body.textContent?.trim()) return;
+    const ghost = body.cloneNode(true) as HTMLElement;
+    ghost.classList.add('ru-island-ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.inert = true;
+    main.append(ghost);
+    ghost
+      .animate(
+        [
+          { opacity: 1, filter: 'blur(0)' },
+          { opacity: 0, filter: 'blur(4px)' },
+        ],
+        { duration: this.motion.ms(RU_DURATION.enter) * 0.6, easing: RU_EASE.out, fill: 'forwards' },
+      )
+      .finished.then(
+        () => ghost.remove(),
+        () => ghost.remove(),
+      );
+  }
+
   private retarget(): void {
     const cs = getComputedStyle(this.host);
     const len = (name: string, fallback: number) => parseFloat(cs.getPropertyValue(name)) || fallback;
     const pad = len('--island-pad', 8);
-    const body = this.main().nativeElement.querySelector<HTMLElement>('.ru-swap-body');
-    const w = body?.offsetWidth ?? 0;
-    const h = body?.offsetHeight ?? 0;
+    const body = this.body().nativeElement;
+    const w = body.offsetWidth;
+    const h = body.offsetHeight;
     const now = performance.now();
     // The first layout lands at once; later changes spring.
+    const animate = this.placed && !this.motion.instant();
     const duration = this.placed ? this.motion.ms(RU_DURATION.morph) : 0;
     this.placed = true;
+    if (animate) {
+      body.getAnimations().forEach((a) => a.cancel());
+      if (w || h) {
+        body.animate(
+          [
+            { opacity: 0, filter: 'blur(4px)', scale: '0.94' },
+            { opacity: 1, filter: 'blur(0)', scale: '1' },
+          ],
+          { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out },
+        );
+      }
+    }
     this.width.to(Math.max(len('--island-w', 120), w ? w + pad * 2 : 0), duration, now);
     this.height.to(Math.max(len('--island-h', 36), h ? h + pad * 2 : 0), duration, now);
     if (this.running) return;

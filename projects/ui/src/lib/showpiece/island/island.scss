@@ -46,11 +46,24 @@
   overflow: clip;
 }
 
-// Centred in the island as it grows, so new content emerges from the top edge it grows out of.
-.ru-island-content {
+// Both incoming and outgoing bodies stay centred in the shell as it morphs.
+.ru-island-body {
   position: absolute;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.ru-island-ghost {
+  pointer-events: none;
+
+  &,
+  * {
+    animation: none !important;
+  }
 }
 
