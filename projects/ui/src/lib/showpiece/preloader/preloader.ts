@@ -46,8 +46,11 @@ export abstract class RuPreloader {
   /** Base ms at speed ×1. */
   protected abstract readonly introBase: number;
   protected abstract readonly exitBase: number;
+  /** Base ms to hold the finished state before the exit starts. */
+  protected readonly holdBase: number = 0;
 
   private timers: ReturnType<typeof setTimeout>[] = [];
+  private leaving = false;
 
   constructor() {
     afterNextRender(() => this.play());
@@ -95,10 +98,14 @@ export abstract class RuPreloader {
   }
 
   private exit(): void {
-    this.phase.set('exit');
-    const duration = this.motion.ms(this.exitBase);
-    this.onExit(duration);
-    this.after(duration, () => this.finish());
+    if (this.leaving) return;
+    this.leaving = true;
+    this.after(this.motion.ms(this.holdBase), () => {
+      this.phase.set('exit');
+      const duration = this.motion.ms(this.exitBase);
+      this.onExit(duration);
+      this.after(duration, () => this.finish());
+    });
   }
 
   private finish(): void {
@@ -109,5 +116,6 @@ export abstract class RuPreloader {
   private clear(): void {
     this.timers.forEach(clearTimeout);
     this.timers = [];
+    this.leaving = false;
   }
 }

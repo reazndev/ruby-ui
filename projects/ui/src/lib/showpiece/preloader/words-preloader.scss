@@ -50,9 +50,10 @@
   }
 }
 
+// Not from 0: the old word is already gone, so a fully clear first frame would flash an empty panel.
 @keyframes ru-word-in {
   from {
-    opacity: 0;
+    opacity: 0.4;
     filter: blur(4px);
   }
 }
