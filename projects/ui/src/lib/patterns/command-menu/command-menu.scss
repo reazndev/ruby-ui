@@ -69,6 +69,8 @@
   > ru-icon { flex: none; font-size: 18px; color: var(--fg-3); }
 }
 
+.ru-cmd-close.ru-btn { display: none; }
+
 .ru-cmd-input {
   flex: 1;
   min-width: 0;
@@ -128,63 +130,32 @@
   font: 600 11px var(--font);
 }
 
-.ru-cmd-item {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-sizing: border-box;
-  height: var(--cmd-row);
+// Rows are option-list rows (`ru-option-list`: the sliding highlight and no dead zones), a little
+// taller than in a select.
+.ru-cmd-options.ru-option-list {
+  overflow: visible;
+  --opt-h: var(--cmd-row);
+}
+.ru-option.ru-cmd-item {
   padding: 0 10px;
-  border-radius: var(--row-r);
-  color: var(--fg);
-  font: var(--row-font);
-  cursor: pointer;
-  user-select: none;
-  transition: color var(--t-hover) var(--ease-out);
 
   > .ru-kbd { flex: none; }
 }
 
-.ru-cmd-icon {
+// Pages above a command found by a search: "Theme › Dark".
+.ru-cmd-path {
+  display: inline-flex;
   flex: none;
-  font-size: 17px;
-  color: var(--fg-3);
-  transition: color var(--t-hover) var(--ease-out);
-
-  .ru-cmd-item[data-active] > & { color: var(--fg-2); }
-}
-
-.ru-cmd-label {
-  display: flex;
-  flex: 1;
   align-items: center;
   gap: 4px;
-  min-width: 0;
-  white-space: nowrap;
+  margin-right: -6px;
+  color: var(--fg-3);
+
+  > ru-icon { font-size: 12px; }
 }
-.ru-cmd-text { overflow: hidden; text-overflow: ellipsis; }
-.ru-cmd-path { flex: none; color: var(--fg-3); }
-.ru-cmd-sep { flex: none; font-size: 12px; color: var(--fg-3); }
-.ru-cmd-hint { flex: none; color: var(--fg-3); font-size: 12px; }
 .ru-cmd-chevron { flex: none; font-size: 15px; color: var(--fg-3); }
 
-.ru-cmd-empty {
-  margin: 0;
-  padding: 28px 0 30px;
-  color: var(--fg-3);
-  font-size: 13px;
-  text-align: center;
-}
-
-// The one highlight. It springs between rows and snaps when a page changes.
-.ru-cmd-highlight {
-  z-index: 0;
-  border-radius: var(--row-r);
-  --s-top: var(--hover-fill);
-  --s-bot: var(--hover-fill);
-}
+.ru-cmd-options .ru-option-empty { padding: 28px 0 30px; }
 
 // Footer: key hints and the action panel button.
 .ru-cmd-foot {
@@ -236,6 +207,13 @@
     }
   }
   .ru-cmd-list { flex: 1; }
+  // Touch has no Escape: the hint becomes a close button.
+  .ru-cmd-esc { display: none; }
+  .ru-cmd-close.ru-btn { display: inline-flex; margin-right: -8px; }
+  // A thumb-sized Actions button, without the shortcut hint.
+  .ru-cmd-foot { height: 56px; }
+  .ru-cmd-actions.ru-btn { --h: var(--h-lg); }
+  .ru-cmd-actions .ru-kbd { display: none; }
   .ru-cmd-foot { padding-bottom: env(safe-area-inset-bottom); }
   .ru-cmd-keys { display: none; }
 }

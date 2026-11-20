@@ -25,46 +25,47 @@
           (input)="onInput($any($event.target).value)"
           (keydown)="keydown($event)"
         />
-        <ru-kbd keys="esc" />
+        <ru-kbd class="ru-cmd-esc" keys="esc" />
+        <button ruIconButton class="ru-cmd-close" size="lg" [icon]="icons.close" aria-label="Close" (click)="close()"></button>
       </div>
 
       <!-- The field drives the list (active descendant), so the scrolling list is not a tab stop. -->
-      <div #list class="ru-cmd-list" ruAnimateHeight role="listbox" tabindex="-1" [id]="listId" aria-label="Commands">
+      <div class="ru-cmd-list" ruAnimateHeight role="listbox" tabindex="-1" [id]="listId" aria-label="Commands">
         <ru-content-swap class="ru-cmd-pages" [key]="stack().length" [direction]="direction()" distance="32px">
-          @for (depth of [stack().length]; track depth) {
-            <span class="ru-cmd-highlight" [ruIndicator]="activeOption()?.el" ruShape></span>
-          }
-          @for (section of sections(); track section.name; let s = $index) {
-            <div class="ru-cmd-section" role="group" [attr.aria-labelledby]="section.name ? listId + '-g' + s : null">
-              @if (section.name) {
-                <div class="ru-cmd-heading" [id]="listId + '-g' + s">{{ section.name }}</div>
-              }
-              @for (hit of section.hits; track hit.key) {
-                <div [ruCommandOption]="hit" (click)="choose(hit)">
-                  @if (hit.command.icon; as icon) {
-                    <ru-icon class="ru-cmd-icon" [icon]="icon" />
+          <!-- One list per page, so its highlight snaps onto the new page instead of sliding over. -->
+          @for (page of [{ depth: stack().length }]; track page.depth) {
+            <ru-option-list class="ru-cmd-options" [active]="activeOption()?.id" (activate)="activate($event)">
+              @for (section of sections(); track section.name; let s = $index) {
+                <div class="ru-cmd-section" role="group" [attr.aria-labelledby]="section.name ? listId + '-g' + s : null">
+                  @if (section.name) {
+                    <div class="ru-cmd-heading" [id]="listId + '-g' + s">{{ section.name }}</div>
                   }
-                  <span class="ru-cmd-label">
-                    @for (p of hit.path; track p.id) {
-                      <span class="ru-cmd-path">{{ p.label }}</span>
-                      <ru-icon class="ru-cmd-sep" [icon]="icons.open" />
-                    }
-                    <span class="ru-cmd-text">{{ hit.command.label }}</span>
-                  </span>
-                  @if (hit.command.hint) {
-                    <span class="ru-cmd-hint">{{ hit.command.hint }}</span>
-                  }
-                  @if (hit.command.shortcut) {
-                    <ru-kbd [keys]="hit.command.shortcut" />
-                  }
-                  @if (hit.command.children) {
-                    <ru-icon class="ru-cmd-chevron" [icon]="icons.open" />
+                  @for (hit of section.hits; track hit.key) {
+                    <div [ruCommandOption]="hit" (click)="choose(hit)">
+                      @if (hit.command.icon; as icon) {
+                        <ru-icon class="ru-option-icon" [icon]="icon" />
+                      }
+                      @if (hit.path.length) {
+                        <span class="ru-cmd-path">
+                          @for (p of hit.path; track p.id) {
+                            {{ p.label }}<ru-icon [icon]="icons.open" />
+                          }
+                        </span>
+                      }
+                      <ru-option-content [option]="{ value: hit.key, label: hit.command.label, hint: hit.command.hint }" mark="none" [query]="query()" />
+                      @if (hit.command.shortcut) {
+                        <ru-kbd [keys]="hit.command.shortcut" />
+                      }
+                      @if (hit.command.children) {
+                        <ru-icon class="ru-cmd-chevron" [icon]="icons.open" />
+                      }
+                    </div>
                   }
                 </div>
+              } @empty {
+                <ru-option-empty />
               }
-            </div>
-          } @empty {
-            <p class="ru-cmd-empty">No results</p>
+            </ru-option-list>
           }
         </ru-content-swap>
       </div>
