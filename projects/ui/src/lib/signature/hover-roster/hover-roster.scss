@@ -1,5 +1,5 @@
 @use '../shared/paint';
-@use './fan';
+@use '../../../../styles/fan';
 
 // Avatar group. Sizes are custom properties so each variant (and an app) can tune them.
 :host {
