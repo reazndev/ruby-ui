@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_TABS, RuSwitch, RuTabsVariant } from '@ruby/ui';
+import { RU_TABS, RuSegmented, RuSwitch, RuTabsVariant, RuToggle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { NAV_DEMO } from '../nav-shared/nav-demo';
 
 @Component({
   selector: 'sc-nav-tabs-page',
-  imports: [SC_KIT, RU_TABS, RuSwitch, NAV_DEMO],
+  imports: [SC_KIT, RU_TABS, RuSegmented, RuSwitch, RuToggle, NAV_DEMO],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Tabs" lede="Lighter tabs with a sliding thumb.">
@@ -30,15 +30,36 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
           </sc-version>
         }
       </sc-versions>
+
+      <sc-section title="Many tabs">
+        <ru-segmented [value]="manyVariant()" (valueChange)="pickVariant($event)" aria-label="Option">
+          <button ruToggle="pill">Pill</button>
+          <button ruToggle="ghost">Ghost</button>
+        </ru-segmented>
+        <ru-tabs class="narrow" [variant]="manyVariant()" value="Readme" [activateOnFocus]="activateOnFocus()">
+          <ru-tab-list aria-label="Workspace files">
+            @for (t of manyTabs; track t) {
+              <button ruTab [value]="t">{{ t }}</button>
+            }
+          </ru-tab-list>
+        </ru-tabs>
+      </sc-section>
     </sc-page>
   `,
   styles: `
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     ru-tabs { width: 100%; align-self: flex-start; }
+    ru-tabs.narrow { max-width: 420px; }
   `,
 })
 export class NavTabsPage {
   protected readonly activateOnFocus = signal(true);
+  protected readonly manyVariant = signal<'pill' | 'ghost'>('pill');
+  protected readonly manyTabs = ['Overview', 'Readme', 'Architecture', 'Usage', 'Configuration', 'Changelog', 'License'];
+
+  protected pickVariant(v: string | null): void {
+    if (v === 'pill' || v === 'ghost') this.manyVariant.set(v);
+  }
   protected readonly versions: { name: string; label: string; variant: RuTabsVariant }[] = [
     { name: 'pill', label: 'Pill tray (default for light tabs)', variant: 'pill' },
     { name: 'ghost', label: 'Ghost pill', variant: 'ghost' },
