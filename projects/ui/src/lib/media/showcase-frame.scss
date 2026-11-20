@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 .ru-showcase-frame {
   container-type: inline-size;
   display: flex;
@@ -47,4 +48,9 @@
 }
 @container (min-width: 640px) {
   .ru-sf-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+// Touch: the Code button reaches 40px.
+@media (pointer: coarse) {
+  .ru-sf-toggle > .ru-btn { @include interactions.hit-area(40px, after); }
 }

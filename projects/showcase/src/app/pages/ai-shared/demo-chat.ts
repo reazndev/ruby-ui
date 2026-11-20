@@ -71,7 +71,7 @@ export const MODELS: RuPickOption[] = [
                 }
               </div>
             }
-            <ru-streaming-text [text]="m.text" [streaming]="!!m.streaming" />
+            <ru-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
           }
           <ru-message-actions
             [look]="actions()"
@@ -90,7 +90,7 @@ export const MODELS: RuPickOption[] = [
             <button ruSuggestion="Show the composer API in Angular."><ru-icon [icon]="icons.code" />API</button>
           </ru-suggestions>
         }
-        <ru-prompt-composer #composer [look]="look()" [streaming]="chat.busy()" (send)="send($event)" (stop)="chat.stop()">
+        <ru-prompt-composer #composer [look]="look()" [streaming]="chat.busy()" (send)="send($event)" (stop)="chat.stop()" (attach)="chat.attach(names($event))">
           @for (f of chat.files(); track f.id) {
             <ru-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
           }
@@ -133,6 +133,10 @@ export class ScDemoChat {
       if (prompt) timer = setTimeout(() => this.send(prompt), 700);
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(timer));
+  }
+
+  protected names(files: File[]): string[] {
+    return files.map((f) => f.name || 'pasted.png');
   }
 
   protected send(prompt: string): void {

@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 // Compare: two tiles over the same frame with a gap between them; --pos (0–100) is where the
 // before tile ends. Each tile is notched around the handle that sits in the gap.
 .ru-compare {
@@ -62,3 +63,12 @@
   touch-action: none;
   &[data-dragging], &[data-press] { cursor: grabbing; }
 }
+
+// Touch: the slim handle gets a 40px-wide grip.
+@media (pointer: coarse) {
+  .ru-compare-handle { @include interactions.hit-area(40px, after); }
+}
+
+// The slider focuses the handle from code on pointerdown, which the browser counts as
+// :focus-visible; only real keyboard focus (data-focus-visible) shows the ring.
+.ru-compare-handle:focus-visible:not([data-focus-visible]) { --s-focus: 0; }

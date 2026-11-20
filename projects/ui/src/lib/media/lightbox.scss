@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 // The viewer is themed dark in both themes: photos read best on a near-black page.
 .ru-lightbox {
   position: fixed;
@@ -66,4 +67,9 @@
 .ru-lightbox[data-exit] :is(.ru-lightbox-close, .ru-lightbox-pager) { opacity: 0; }
 @keyframes ru-lightbox-in {
   from { opacity: 0; }
+}
+
+// Touch: the pager's buttons reach 40px.
+@media (pointer: coarse) {
+  .ru-lightbox-pager > .ru-btn { @include interactions.hit-area(40px, after); }
 }

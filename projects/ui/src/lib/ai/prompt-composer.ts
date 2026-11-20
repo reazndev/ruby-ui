@@ -5,9 +5,9 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  afterRenderEffect,
   booleanAttribute,
   computed,
-  contentChildren,
   inject,
   input,
   output,
@@ -16,11 +16,11 @@ import {
 } from '@angular/core';
 import { NgpPromptComposer, NgpPromptComposerInput, injectPromptComposerState } from 'ng-primitives/ai';
 import { RuShape } from '../foundations/shape';
+import { RuAnimateHeight } from '../effects/animate-height';
 import { RuIconButton } from '../actions/button';
 import { RuTextarea } from '../fields/field';
 import { cornerNotchShape } from '../layout/kinds';
 import { ruArrowUp, ruSquare } from '../icons';
-import { RuAttachment } from './attachment';
 
 /**
  * - `tray`: a raised card in a −2 tray; the send button sits in a notch cut from the card's
@@ -45,7 +45,7 @@ const NOTCH = cornerNotchShape('bottom-right');
  * It picks its layout from its own width: the notched tray when there is room, the growing pill
  * below 440px. `look` forces either one; `layout()` says which one shows.
  *
- *   <ru-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()">
+ *   <ru-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" (attach)="add($event)">
  *     @for (f of files(); track f.id) { <ru-attachment [name]="f.name" (removed)="drop(f)" /> }
  *     <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach"></button>
  *     @if (composer.layout() === 'tray') {
@@ -56,7 +56,7 @@ const NOTCH = cornerNotchShape('bottom-right');
 @Component({
   selector: 'ru-prompt-composer',
   exportAs: 'ruPromptComposer',
-  imports: [NgpPromptComposerInput, RuTextarea, RuShape, RuIconButton],
+  imports: [NgpPromptComposerInput, RuTextarea, RuShape, RuIconButton, RuAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] }, RuShape],
@@ -65,7 +65,6 @@ const NOTCH = cornerNotchShape('bottom-right');
     '[attr.data-look]': 'layout()',
     '[attr.data-layer]': 'layout() === "tray" ? -2 : null',
     '[attr.data-streaming]': 'streaming() ? "" : null',
-    '[attr.data-attached]': 'attachments().length ? "" : null',
   },
   template: `
     <div
@@ -76,7 +75,7 @@ const NOTCH = cornerNotchShape('bottom-right');
       data-paint="surface"
       (click)="focusText($event)"
     >
-      <div class="ru-composer-files"><ng-content select="ru-attachment" /></div>
+      <div class="ru-composer-files" ruAnimateHeight><ng-content select="ru-attachment" /></div>
       <textarea
         #text
         class="ru-composer-text"
@@ -84,6 +83,7 @@ const NOTCH = cornerNotchShape('bottom-right');
         ruTextarea
         [attr.placeholder]="placeholder()"
         [attr.aria-label]="label()"
+        (paste)="onPaste($event)"
       ></textarea>
       <div class="ru-composer-tools"><ng-content /></div>
       <button
@@ -111,6 +111,8 @@ export class RuPromptComposer {
   /** Accessible name of the text box. */
   readonly label = input('Prompt');
   readonly stop = output<void>();
+  /** Files pasted into the text box (a screenshot, say), for the app to attach. */
+  readonly attach = output<File[]>();
 
   private readonly width = signal<number | null>(null);
   /** The layout on screen. */
@@ -122,7 +124,6 @@ export class RuPromptComposer {
   });
 
   protected readonly composer = injectPromptComposerState();
-  protected readonly attachments = contentChildren(RuAttachment);
   protected readonly sendButton = computed(() => this.sendRef().nativeElement);
   protected readonly notch = NOTCH;
   protected readonly sendIcon = ruArrowUp;
@@ -147,6 +148,18 @@ export class RuPromptComposer {
     host.addEventListener('keydown', guard, { capture: true });
     destroyRef.onDestroy(() => host.removeEventListener('keydown', guard, { capture: true }));
 
+    // The text box fits its height when its text changes. A new width or layout wraps the same
+    // text anew (and the pill pads it differently), so fit it again then.
+    afterRenderEffect({
+      write: () => {
+        this.width();
+        this.layout();
+        const text = this.textRef().nativeElement;
+        text.style.height = 'auto';
+        text.style.height = `${text.scrollHeight}px`;
+      },
+    });
+
     // The first width is read in the render that creates the composer, so a phone never paints
     // the tray first.
     afterNextRender({
@@ -168,6 +181,15 @@ export class RuPromptComposer {
   protected onSendClick(): void {
     if (this.streaming()) this.stop.emit();
     else this.composer().submitPrompt();
+  }
+
+  /** Pasted files go to `attach`; text that came with them still pastes. */
+  protected onPaste(event: ClipboardEvent): void {
+    const data = event.clipboardData;
+    const files = Array.from(data?.files ?? []);
+    if (!files.length) return;
+    if (!data?.types.includes('text/plain')) event.preventDefault();
+    this.attach.emit(files);
   }
 
   /** A click on the frame's empty space lands in the text box, as in a field. */

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, inject, input, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, model, output } from '@angular/core';
 import { NgpThreadMessage } from 'ng-primitives/ai';
+import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { RuShape } from '../foundations/shape';
 import { RuActionBar } from '../actions/action-bar';
 import { RuIconButton } from '../actions/button';
@@ -7,6 +8,7 @@ import { RuCopyButton } from '../actions/copy-button';
 import { RuToggleButton } from '../actions/toggle-button';
 import { RuToolbar, RuToolbarItem } from '../actions/toolbar';
 import { ruPencil, ruRefreshCw, ruThumbsDown, ruThumbsUp } from '../icons';
+import { RuBreakpoints } from '../services/breakpoints';
 
 export type RuMessageFrom = 'user' | 'assistant';
 
@@ -114,20 +116,20 @@ export type RuMessageActionsLook = 'tray' | 'quiet';
   template: `
     @let a = owner.actions();
     @if (a.includes('copy')) {
-      <button ruCopyButton ruToolbarItem size="sm" [value]="owner.text()" aria-label="Copy"></button>
+      <button ruCopyButton ruToolbarItem [size]="size()" [value]="owner.text()" aria-label="Copy"></button>
     }
     @if (a.includes('edit')) {
-      <button ruIconButton ruToolbarItem size="sm" [icon]="icons.edit" aria-label="Edit" (click)="owner.edit.emit()"></button>
+      <button ruIconButton ruToolbarItem [size]="size()" [icon]="icons.edit" aria-label="Edit" (click)="owner.edit.emit()"></button>
     }
     @if (a.includes('retry')) {
-      <button ruIconButton ruToolbarItem size="sm" [icon]="icons.retry" aria-label="Retry" (click)="owner.retry.emit()"></button>
+      <button ruIconButton ruToolbarItem [size]="size()" [icon]="icons.retry" aria-label="Retry" (click)="owner.retry.emit()"></button>
     }
     @if (a.includes('rate')) {
       <button
         ruToggleButton
         ruToolbarItem
         iconOnly
-        size="sm"
+        [size]="size()"
         [icon]="icons.up"
         aria-label="Good answer"
         [selected]="owner.rating() === 'up'"
@@ -137,7 +139,7 @@ export type RuMessageActionsLook = 'tray' | 'quiet';
         ruToggleButton
         ruToolbarItem
         iconOnly
-        size="sm"
+        [size]="size()"
         [icon]="icons.down"
         aria-label="Bad answer"
         [selected]="owner.rating() === 'down'"
@@ -148,6 +150,9 @@ export type RuMessageActionsLook = 'tray' | 'quiet';
 })
 export class RuMessageButtons {
   protected readonly owner = inject(RuMessageActions);
+  /** Small under a mouse; a finger gets the next size, with a taller hit area (see styles). */
+  protected readonly size = computed(() => (this.breakpoints.pointer() === 'coarse' ? 'md' : 'sm'));
+  private readonly breakpoints = inject(RuBreakpoints);
   protected readonly icons = { edit: ruPencil, retry: ruRefreshCw, up: ruThumbsUp, down: ruThumbsDown };
 }
 
@@ -164,6 +169,9 @@ export class RuMessageButtons {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-message-actions', '[attr.data-look]': 'look()' },
+  // ng-primitives' toolbar joins the nearest enclosing focus ring (a tabset's, or another
+  // message's), which takes the bar's tab stop away. Each message's bar gets a ring of its own.
+  providers: [provideRovingFocusGroupState({ inherit: false })],
   template: `
     @switch (look()) {
       @case ('tray') {
@@ -176,6 +184,10 @@ export class RuMessageButtons {
   `,
   styles: `
     .ru-message-actions { display: flex; }
+    /* Buttons sit side by side, so only the height grows to a 40px touch target. */
+    @media (pointer: coarse) {
+      .ru-message-actions .ru-btn::after { content: ''; position: absolute; inset: -4px 0; }
+    }
     .ru-message-actions[data-look='quiet'] > .ru-toolbar { gap: 0; padding: 0; margin-left: -6px; }
     .ru-message[data-from='user'] > .ru-message-actions[data-look='quiet'] > .ru-toolbar { margin: 0 -6px 0 0; }
     @media (hover: hover) {

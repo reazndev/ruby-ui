@@ -38,9 +38,9 @@ export class ChatDemo implements OnDestroy {
     return this;
   }
 
-  attach(): void {
-    const name = FILES[this.id % FILES.length];
-    this.files.update((f) => [...f, { id: this.id++, name }]);
+  /** Attaches the named files, or a sample file when none are given. */
+  attach(names: readonly string[] = [FILES[this.id % FILES.length]]): void {
+    this.files.update((f) => [...f, ...names.map((name) => ({ id: this.id++, name }))]);
   }
 
   detach(id: number): void {

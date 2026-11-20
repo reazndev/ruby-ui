@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 .ru-video {
   position: relative;
   display: block;
@@ -82,9 +83,16 @@
   transition: scale var(--t-hover) var(--ease-out);
 }
 .ru-video-scrub:hover .ru-video-thumb,
-.ru-video-thumb:is(:focus-visible, [data-dragging]) {
+.ru-video-thumb:is([data-focus-visible], [data-dragging]) {
   scale: 1;
 }
-.ru-video-thumb:focus-visible {
+// The slider focuses the thumb from code on a click, which the browser counts as :focus-visible.
+.ru-video-thumb[data-focus-visible] {
   box-shadow: 0 0 0 1px var(--p1-ring), 0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--focus);
+}
+
+// Touch: the pill's buttons and the scrubber reach 40px.
+@media (pointer: coarse) {
+  .ru-video-pill > .ru-btn { @include interactions.hit-area(40px, after); }
+  .ru-video-scrub { height: 40px; }
 }

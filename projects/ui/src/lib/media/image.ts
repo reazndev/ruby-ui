@@ -8,18 +8,19 @@ import {
   linkedSignal,
   viewChild,
 } from '@angular/core';
+import { RuSkeleton } from '../feedback/skeleton';
 import { RuAspectFrame } from '../layout/aspect-frame';
 
 /**
- * An image at a fixed ratio with G2 corners (it sits in `ru-aspect-frame`). While it loads, the
- * empty −1 field sweeps with light; the photo then fades in and settles from 104%. Extra content
+ * An image at a fixed ratio with G2 corners (it sits in `ru-aspect-frame`). While it loads, a
+ * skeleton fills the frame; the photo then fades in and settles from 104%. Extra content
  * (a caption, a badge) is laid over the photo.
  *
  *   <ru-image src="cover.jpg" alt="Dunes" ratio="7/5" />
  */
 @Component({
   selector: 'ru-image',
-  imports: [RuAspectFrame],
+  imports: [RuAspectFrame, RuSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -28,6 +29,9 @@ import { RuAspectFrame } from '../layout/aspect-frame';
   },
   template: `
     <ru-aspect-frame [ratio]="ratio()">
+      @if (!loaded()) {
+        <ru-skeleton class="ru-image-skeleton" shape="card" />
+      }
       @if (src()) {
         <img
           #photo
