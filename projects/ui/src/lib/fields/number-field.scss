@@ -122,15 +122,16 @@
   > .ru-nf-pair { order: -1; }
 }
 
-// The pill paints as one surface; its buttons are paintless segments with a hover fill, as in
-// the button group. Each segment keeps a round radius so the group kind draws round pill ends.
+// The pill paints as one surface (`ru-fuse` with `seam`); its buttons are paintless segments with
+// a hover fill, as in the button group. Each segment keeps a round radius for the pill ends.
 .ru-nf-pair {
+  position: relative;
   display: flex;
   flex: none;
   border-radius: calc(var(--btn-h) / 2);
 
   @media (hover: hover) {
-    &:has(.ru-nf-seg[data-hover]:not([data-disabled])) {
+    &:has(.ru-nf-seg[data-hover]:not([data-disabled])) .ru-fuse-surface {
       --s-top: var(--p1-hover-top);
       --s-bot: var(--p1-hover-bot);
       --s-ring: var(--p1-hover-ring);
@@ -156,16 +157,4 @@
   & + &::before { border-radius: 6px calc(var(--btn-h) / 2) calc(var(--btn-h) / 2) 6px; }
   &[data-hover]:not([data-disabled])::before { opacity: 1; }
   > ru-icon { position: relative; }
-
-  // Seam: a hairline inset from the top and bottom, as in the button group.
-  & + &::after {
-    content: '';
-    position: absolute;
-    left: -0.5px;
-    top: 8px;
-    bottom: 8px;
-    width: 1px;
-    background: var(--row-line);
-    pointer-events: none;
-  }
 }

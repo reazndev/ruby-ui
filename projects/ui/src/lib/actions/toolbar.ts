@@ -8,16 +8,16 @@ import {
   afterNextRender,
   inject,
   input,
-  viewChild,
 } from '@angular/core';
 import { NgpRovingFocusItem } from 'ng-primitives/roving-focus';
 import { NgpToolbar } from 'ng-primitives/toolbar';
+import { RuFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions';
 import { RuShape } from '../foundations/shape';
-import { injectToolbarFuse } from './toolbar-fuse';
 
 /** Items of a toolbar or action bar. */
 export const RU_TOOLBAR_ITEM = '[ruToolbarItem]';
+const RU_FUSED_ITEM = "[data-layer='1'][data-paint='control']:not([data-disabled])";
 
 /**
  * No dead zones in a bar: the item nearest the pointer is hot, and keyboard focus moves the hot
@@ -88,8 +88,8 @@ const LAYER: Record<RuBarSurface, number | null> = { well: -2, none: null };
  */
 @Component({
   selector: 'ru-toolbar',
-  imports: [RuShape],
-  template: '<span #fuse class="ru-toolbar-fuse" [ruShape]="fuseKind" data-layer="1" data-paint="control" aria-hidden="true"></span><ng-content />',
+  imports: [RuFuse],
+  template: '<ru-fuse [items]="itemSelector" [on]="raisedSelector" [maxGap]="1" /><ng-content />',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpToolbar, inputs: ['ngpToolbarOrientation: orientation'] }, RuShape],
@@ -103,8 +103,8 @@ const LAYER: Record<RuBarSurface, number | null> = { well: -2, none: null };
 export class RuToolbar {
   readonly surface = input<RuBarSurface>('well');
 
-  private readonly fuse = viewChild.required('fuse', { read: RuShape });
-  protected readonly fuseKind = injectToolbarFuse(RU_TOOLBAR_ITEM, () => this.fuse());
+  protected readonly itemSelector = RU_TOOLBAR_ITEM;
+  protected readonly raisedSelector = RU_FUSED_ITEM;
 
   constructor() {
     injectBarHotItem();

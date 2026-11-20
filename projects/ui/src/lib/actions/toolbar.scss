@@ -26,19 +26,8 @@
   [data-orientation='vertical'] > & { width: 18px; height: 1px; margin: 4px 0; }
 }
 
-// The fused surface under a toolbar's raised items (see toolbar-fuse.ts). Before the engine draws,
-// it must not show the layer's fallback fill across the whole bar.
-.ru-toolbar-fuse {
-  position: absolute;
-  inset: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  pointer-events: none;
-}
-
-// Raised items hand their paint to the fused surface. Their own shape keeps the focus ring and
-// tints the segment on hover and press.
+// Raised items hand their paint to the fused surface (`ru-fuse`). Their own shape keeps the focus
+// ring and tints the segment on hover and press.
 ru-toolbar [ruToolbarItem]:is([data-layer='1'][data-paint='control']):not([data-disabled]) {
   --s-top: transparent;
   --s-bot: transparent;

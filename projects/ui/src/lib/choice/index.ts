@@ -1,5 +1,4 @@
 export * from './form-control';
-export * from './fuse';
 export * from './checkbox';
 export * from './switch';
 export * from './toggle';

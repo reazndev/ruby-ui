@@ -10,6 +10,7 @@ export * from './lib/foundations/theme/theme';
 export * from './lib/foundations/shape';
 export * from './lib/foundations/interactions';
 export * from './lib/foundations/indicator';
+export * from './lib/foundations/fuse';
 
 // Services
 export * from './lib/services';
