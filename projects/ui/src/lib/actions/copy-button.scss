@@ -1,2 +1,4 @@
-// Copy button: the copy icon morphs into a check in the success ink while copied.
+// Copy button: the copy icon morphs into a check in the success ink while copied; with text, the
+// label swaps too. An icon-only button has no label slot, so the icon stays centred.
 .ru-copy[data-copied] { color: var(--success-fg); }
+.ru-copy.ru-btn-only-icon .ru-copy-label { display: none; }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   RuButton,
   RuIconButton,
@@ -26,13 +26,13 @@ import { SC_KIT } from '../../kit/kit';
     <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Raised neighbours fuse into one shape.">
       <sc-section title="Format: toggle neighbours to fuse and split them">
         <ru-toolbar aria-label="Format">
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="bold" aria-label="Bold" [selected]="true"></button>
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="italic" aria-label="Italic" [selected]="true"></button>
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="underline" aria-label="Underline"></button>
+          @for (t of marks; track t.label) {
+            <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
+          }
           <ru-toolbar-separator />
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="alignLeft" aria-label="Align left" [selected]="true"></button>
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="alignCenter" aria-label="Align center"></button>
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="alignRight" aria-label="Align right"></button>
+          @for (t of aligns; track t.label) {
+            <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
+          }
           <ru-toolbar-separator />
           <button ruIconButton ruToolbarItem [icon]="link" aria-label="Link"></button>
           <button ruIconButton ruToolbarItem [icon]="code" aria-label="Code"></button>
@@ -51,9 +51,9 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Vertical, and a bare row with a text action">
         <ru-toolbar orientation="vertical" aria-label="Tools">
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="list" aria-label="List" [selected]="true"></button>
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="link" aria-label="Link" [selected]="true"></button>
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="code" aria-label="Code"></button>
+          @for (t of tools; track t.label) {
+            <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
+          }
         </ru-toolbar>
         <ru-toolbar surface="none" aria-label="Selection">
           <button ruButton ruToolbarItem variant="ghost" size="sm">Comment</button>
@@ -65,7 +65,7 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Disabled item">
         <ru-toolbar aria-label="Format">
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="bold" aria-label="Bold" [selected]="true"></button>
+          <button ruToggleButton ruToolbarItem iconOnly [icon]="bold" aria-label="Bold" [(selected)]="locked"></button>
           <button ruToggleButton ruToolbarItem iconOnly [icon]="italic" aria-label="Italic" [selected]="true" disabled ruToolbarItemDisabled></button>
           <button ruToggleButton ruToolbarItem iconOnly [icon]="underline" aria-label="Underline"></button>
         </ru-toolbar>
@@ -74,12 +74,25 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class ActToolbarPage {
+  protected readonly marks = [
+    { icon: ruBold, label: 'Bold', on: signal(true) },
+    { icon: ruItalic, label: 'Italic', on: signal(true) },
+    { icon: ruUnderline, label: 'Underline', on: signal(false) },
+  ];
+  protected readonly aligns = [
+    { icon: ruAlignLeft, label: 'Align left', on: signal(true) },
+    { icon: ruAlignCenter, label: 'Align center', on: signal(false) },
+    { icon: ruAlignRight, label: 'Align right', on: signal(false) },
+  ];
+  protected readonly tools = [
+    { icon: ruList, label: 'List', on: signal(true) },
+    { icon: ruLink, label: 'Link', on: signal(true) },
+    { icon: ruCode, label: 'Code', on: signal(false) },
+  ];
+  protected readonly locked = signal(true);
   protected readonly bold = ruBold;
   protected readonly italic = ruItalic;
   protected readonly underline = ruUnderline;
-  protected readonly alignLeft = ruAlignLeft;
-  protected readonly alignCenter = ruAlignCenter;
-  protected readonly alignRight = ruAlignRight;
   protected readonly link = ruLink;
   protected readonly code = ruCode;
   protected readonly list = ruList;

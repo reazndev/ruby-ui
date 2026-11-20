@@ -8,11 +8,13 @@ import {
   afterNextRender,
   inject,
   input,
+  viewChild,
 } from '@angular/core';
 import { NgpRovingFocusItem } from 'ng-primitives/roving-focus';
 import { NgpToolbar } from 'ng-primitives/toolbar';
 import { hoverZone } from '../foundations/interactions';
 import { RuShape } from '../foundations/shape';
+import { injectToolbarFuse } from './toolbar-fuse';
 
 /** Items of a toolbar or action bar. */
 export const RU_TOOLBAR_ITEM = '[ruToolbarItem]';
@@ -74,7 +76,9 @@ export type RuBarSurface = 'well' | 'none';
 const LAYER: Record<RuBarSurface, number | null> = { well: -2, none: null };
 
 /**
- * A row of controls with arrow-key focus (ng-primitives toolbar) and nearest-item hover.
+ * A row of controls with arrow-key focus (ng-primitives toolbar) and nearest-item hover. Raised
+ * items that sit side by side (selected toggles, secondary icon buttons) fuse into one surface; a
+ * separator or a gap between them ends the run.
  *
  *   <ru-toolbar aria-label="Format">
  *     <button ruIconButton ruToolbarItem [icon]="ruBold" aria-label="Bold"></button>
@@ -84,7 +88,8 @@ const LAYER: Record<RuBarSurface, number | null> = { well: -2, none: null };
  */
 @Component({
   selector: 'ru-toolbar',
-  template: '<ng-content />',
+  imports: [RuShape],
+  template: '<span #fuse class="ru-toolbar-fuse" [ruShape]="fuseKind" data-layer="1" data-paint="control" aria-hidden="true"></span><ng-content />',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpToolbar, inputs: ['ngpToolbarOrientation: orientation'] }, RuShape],
@@ -97,6 +102,9 @@ const LAYER: Record<RuBarSurface, number | null> = { well: -2, none: null };
 })
 export class RuToolbar {
   readonly surface = input<RuBarSurface>('well');
+
+  private readonly fuse = viewChild.required('fuse', { read: RuShape });
+  protected readonly fuseKind = injectToolbarFuse(RU_TOOLBAR_ITEM, () => this.fuse());
 
   constructor() {
     injectBarHotItem();

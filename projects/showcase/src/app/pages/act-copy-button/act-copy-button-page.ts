@@ -1,28 +1,32 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuContentSwap, RuCopyButton } from '@ruby/ui';
+import { RuCopyButton } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-copy-button-page',
-  imports: [SC_KIT, RuCopyButton, RuContentSwap],
+  imports: [SC_KIT, RuCopyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Copy button" lede="Copies, then morphs to a check.">
+    <sc-page title="Copy button" lede="Copies, then morphs to a check. The look follows the content: an icon alone stays a ghost, with text the label swaps too.">
       <sc-versions>
-        <sc-version name="A" label="Icon morph">
+        <sc-version name="A" label="Icon only: icon morph">
           <div class="snippet"><code>npm i &#64;ruby/ui</code><button ruCopyButton value="npm i @ruby/ui" aria-label="Copy command"></button></div>
         </sc-version>
-        <sc-version name="B" label="Label swap">
-          <button ruCopyButton variant="secondary" value="https://ruby.dev/r/8f2a" #c="ruCopyButton">
-            <ru-content-swap [key]="c.copied()" axis="y" [direction]="c.copied() ? 1 : -1">{{ c.copied() ? 'Copied' : 'Copy link' }}</ru-content-swap>
-          </button>
+        <sc-version name="B" label="With text: label swap">
+          <button ruCopyButton value="https://ruby.dev/r/8f2a">Copy link</button>
         </sc-version>
       </sc-versions>
       <sc-section title="Sizes">
         <button ruCopyButton size="sm" value="sm" aria-label="Copy"></button>
         <button ruCopyButton value="md" aria-label="Copy"></button>
         <button ruCopyButton size="lg" value="lg" aria-label="Copy"></button>
-        <button ruCopyButton variant="secondary" size="sm" value="sm" #s="ruCopyButton">{{ s.copied() ? 'Copied' : 'Copy' }}</button>
+        <button ruCopyButton size="sm" value="sm">Copy</button>
+        <button ruCopyButton size="lg" value="lg">Copy</button>
+      </sc-section>
+      <sc-section title="Raised icon and disabled">
+        <button ruCopyButton variant="secondary" value="raised" aria-label="Copy"></button>
+        <button ruCopyButton value="off" aria-label="Copy" disabled></button>
+        <button ruCopyButton value="off" disabled>Copy link</button>
       </sc-section>
     </sc-page>
   `,

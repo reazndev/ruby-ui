@@ -9,6 +9,8 @@
   max-width: 100%;
 
   &[data-orientation='vertical'] { flex-direction: column; }
+  // Items touch, so raised neighbours fuse. A gap set here ends every run.
+  &:is(ru-toolbar) { gap: 0; }
   &[data-surface='none'] { padding: 0; }
 }
 
@@ -22,4 +24,29 @@
   background: var(--row-line);
 
   [data-orientation='vertical'] > & { width: 18px; height: 1px; margin: 4px 0; }
+}
+
+// The fused surface under a toolbar's raised items (see toolbar-fuse.ts). Before the engine draws,
+// it must not show the layer's fallback fill across the whole bar.
+.ru-toolbar-fuse {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+// Raised items hand their paint to the fused surface. Their own shape keeps the focus ring and
+// tints the segment on hover and press.
+ru-toolbar [ruToolbarItem]:is([data-layer='1'][data-paint='control']):not([data-disabled]) {
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-ring: transparent;
+  --s-hl: transparent;
+  --s-shade: transparent;
+  --s-inset: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
+  &:is([data-hover], [data-hot]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); }
+  &[data-press] { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
 }
