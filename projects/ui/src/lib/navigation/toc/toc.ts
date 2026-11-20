@@ -1,17 +1,21 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   ViewEncapsulation,
+  afterNextRender,
   computed,
   effect,
   inject,
   input,
   signal,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 import { RuMotion } from '../../foundations/motion/motion';
 import { RuIndicator } from '../../foundations/indicator/indicator';
+import { hoverZone } from '../../foundations/interactions/hover-zone';
 
 export interface RuTocItem {
   /** The id of the heading in the page. */
@@ -35,7 +39,7 @@ export interface RuTocItem {
   encapsulation: ViewEncapsulation.None,
   styleUrl: './toc.scss',
   template: `
-    <nav class="ru-toc-list" [attr.aria-label]="label()">
+    <nav #list class="ru-toc-list" [attr.aria-label]="label()">
       <span class="ru-toc-thumb" [ruIndicator]="currentEl()"></span>
       @for (item of items(); track item.id) {
         <a
@@ -59,6 +63,7 @@ export class RuToc {
   readonly label = input('On this page');
 
   protected readonly current = signal<string | null>(null);
+  private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly links = viewChildren<ElementRef<HTMLElement>>('link');
   protected readonly currentEl = computed(() => {
     const i = this.items().findIndex((item) => item.id === this.current());
@@ -68,6 +73,11 @@ export class RuToc {
   private readonly doc = inject(ElementRef).nativeElement.ownerDocument as Document;
 
   constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const zone = hoverZone(this.list().nativeElement, '.ru-toc-link');
+      destroyRef.onDestroy(() => zone.destroy());
+    });
     effect((onCleanup) => {
       const root = this.scrollRoot();
       const items = this.items();
@@ -77,7 +87,14 @@ export class RuToc {
       const update = () => {
         const top = root ? root.getBoundingClientRect().top : 0;
         const height = root ? root.clientHeight : win.innerHeight;
-        const atEnd = root ? root.scrollTop + root.clientHeight >= root.scrollHeight - 2 : win.scrollY + win.innerHeight >= this.doc.documentElement.scrollHeight - 2;
+        const scrollable = root
+          ? root.scrollHeight > root.clientHeight + 2
+          : this.doc.documentElement.scrollHeight > win.innerHeight + 2;
+        const atEnd =
+          scrollable &&
+          (root
+            ? root.scrollTop + root.clientHeight >= root.scrollHeight - 2
+            : win.scrollY + win.innerHeight >= this.doc.documentElement.scrollHeight - 2);
         const line = top + height / 3;
         const passed = items.filter((item) => (this.doc.getElementById(item.id)?.getBoundingClientRect().top ?? Infinity) <= line);
         this.current.set((atEnd ? items.at(-1) : (passed.at(-1) ?? items[0]))?.id ?? null);

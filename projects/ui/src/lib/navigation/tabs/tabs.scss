@@ -7,6 +7,10 @@
   --tab-h: var(--h-md);
   display: block;
   min-width: 0;
+
+  @media (max-width: 639.98px) {
+    --tab-h: var(--h-lg);
+  }
 }
 
 .ru-tabs-frame {
@@ -16,8 +20,27 @@
 .ru-tab-list {
   position: relative;
   display: flex;
-  gap: 2px;
   min-width: 0;
+  max-width: 100%;
+}
+
+.ru-tab-scroll {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.ru-tab-track {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
 }
 
 .ru-tab {
@@ -36,6 +59,7 @@
   font: var(--weight) 13px var(--font);
   white-space: nowrap;
   cursor: pointer;
+  outline-offset: -2px;
   -webkit-tap-highlight-color: transparent;
   transition: color var(--t-hover) var(--ease-out);
 
@@ -78,8 +102,9 @@
 }
 
 // Joined: the frame is one surface with the active tab.
+// Both ends get room for the panel corner plus the concave join, so the first and last tabs melt smoothly.
 .ru-tabs:is([data-variant='raised'], [data-variant='well']) {
-  .ru-tab-list { padding-left: var(--r-tabs); }
+  .ru-tab-track { padding-inline: clamp(var(--r-tabs), 5%, calc(var(--r-tabs) + var(--inv))); }
   .ru-tabs-panels { padding: 6px 10px 10px; }
 }
 .ru-tabs[data-variant='raised'] .ru-tabs-frame { @include shape.paint('s1'); }
@@ -94,7 +119,10 @@
 .ru-tabs[data-variant='pill'] {
   // The tray (3px padding) is one control height, like the segmented control.
   --tab-h: calc(var(--h-md) - 6px);
+  @media (max-width: 639.98px) { --tab-h: calc(var(--h-lg) - 6px); }
   .ru-tab-list { @include shape.paint('n2'); display: inline-flex; max-width: 100%; padding: 3px; border-radius: var(--r); }
+  .ru-tab-scroll { border-radius: inherit; }
+  .ru-tab-track { min-width: 0; }
   .ru-tabs-thumb { @include shape.paint('p1'); }
 }
 .ru-tabs[data-variant='ghost'] {

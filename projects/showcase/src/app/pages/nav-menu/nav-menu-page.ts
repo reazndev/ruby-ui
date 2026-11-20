@@ -1,13 +1,16 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RU_NAV_MENU, RuIcon, RuNavMenuVariant, ruBox, ruCode, ruFileText, ruGlobe, ruLayers, ruMessageCircle, ruSparkles, ruUsers, ruZap } from '@ruby/ui';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RU_NAV_MENU, RuIcon, RuNavMenuVariant, RuSwitch, ruBox, ruCode, ruFileText, ruGlobe, ruLayers, ruMessageCircle, ruSparkles, ruUsers, ruZap } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-menu-page',
-  imports: [SC_KIT, RU_NAV_MENU, RuIcon],
+  imports: [SC_KIT, RU_NAV_MENU, RuIcon, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Navigation menu" lede="One panel slides and resizes between triggers.">
+      <div class="controls">
+        <ru-switch [(checked)]="disableCompany">Disable Company</ru-switch>
+      </div>
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
@@ -34,7 +37,7 @@ import { SC_KIT } from '../../kit/kit';
                     </div>
                   </ng-template>
                 </ru-nav-item>
-                <ru-nav-item label="Company">
+                <ru-nav-item label="Company" [disabled]="disableCompany()">
                   <ng-template ruNavContent>
                     <div class="col">
                       <a ruNavLink href="#" (click)="$event.preventDefault()"><ru-icon [icon]="ruUsers" />About</a>
@@ -51,6 +54,7 @@ import { SC_KIT } from '../../kit/kit';
     </sc-page>
   `,
   styles: `
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .bar { align-self: flex-start; display: flex; justify-content: center; width: 100%; padding-bottom: 220px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 2px; }
     .col { display: grid; gap: 2px; min-width: 180px; }
@@ -65,6 +69,7 @@ import { SC_KIT } from '../../kit/kit';
 export class NavMenuPage {
   protected readonly ruUsers = ruUsers;
   protected readonly ruGlobe = ruGlobe;
+  protected readonly disableCompany = signal(false);
   protected readonly versions: { name: string; label: string; variant: RuNavMenuVariant }[] = [
     { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
     { name: 'morph', label: 'Morphing join', variant: 'morph' },

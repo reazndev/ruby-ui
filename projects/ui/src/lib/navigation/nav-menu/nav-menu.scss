@@ -8,6 +8,8 @@
   display: inline-block;
   max-width: 100%;
 
+  @media (max-width: 639.98px) { --trig-h: var(--h-lg); }
+
   // Popups stay on top of sibling surfaces.
   &:has(.ru-nav-viewport[data-open]) { z-index: var(--z-popover); }
 }
@@ -42,6 +44,7 @@
   transition: color var(--t-hover) var(--ease-out);
 
   &:is([data-hot], [data-open], [data-active]) { color: var(--fg); }
+  &:is(:disabled, [data-disabled]) { opacity: var(--disabled-opacity); cursor: not-allowed; }
 }
 
 .ru-nav-chevron {

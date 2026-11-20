@@ -21,7 +21,8 @@ import {
 import { NgpTabButton, NgpTabList, NgpTabPanel, NgpTabset } from 'ng-primitives/tabs';
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
 import { RuShape } from '../../foundations/shape/shape';
-import { ShapeKind, tabsShape } from '../../foundations/shape/kinds';
+import { RuShapeAnimator } from '../../foundations/shape/animator';
+import { ShapeKind, rectShape, tabsShape } from '../../foundations/shape/kinds';
 import { RuIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { loadEffectStyles } from '../../effects/styles';
@@ -41,6 +42,70 @@ export type RuTabsVariant = 'raised' | 'well' | 'pill' | 'ghost';
 
 const JOINED: readonly RuTabsVariant[] = ['raised', 'well'];
 const noSurface: ShapeKind = () => null;
+
+/**
+ * Wraps `tabsShape` for scrollable tab rows: clamps the active tab to the frame so scrolling a tab
+ * to or past either edge stays a clean outline instead of folding back on itself.
+ */
+const joinedTabsShape: ShapeKind = (ctx) => {
+  const { width: W, height: H, radii, target } = ctx;
+  if (!target) return rectShape(ctx);
+  const [tl, tr, br, bl] = radii;
+  const top = target.y + target.height;
+  if (target.x + target.width <= 0.5 || target.x >= W - 0.5) {
+    return {
+      points: [
+        [0, top],
+        [W, top],
+        [W, H],
+        [0, H],
+      ],
+      radii: [tl, tr, br, bl],
+    };
+  }
+  const x0 = Math.max(0, target.x);
+  const x1 = Math.min(W, target.x + target.width);
+  const join = ctx.length('--tab-join', 10);
+  const rTab = Math.min(target.radius || join, (x1 - x0) / 2);
+  const leftFlush = x0 < 0.5;
+  const rightFlush = W - x1 < 0.5;
+  if (!leftFlush && !rightFlush) return tabsShape(ctx);
+  if (leftFlush && rightFlush) {
+    return {
+      points: [
+        [0, 0],
+        [W, 0],
+        [W, H],
+        [0, H],
+      ],
+      radii: [rTab, rTab, br, bl],
+    };
+  }
+  if (leftFlush) {
+    return {
+      points: [
+        [0, 0],
+        [x1, 0],
+        [x1, top],
+        [W, top],
+        [W, H],
+        [0, H],
+      ],
+      radii: [rTab, rTab, join, tr, br, bl],
+    };
+  }
+  return {
+    points: [
+      [0, top],
+      [x0, top],
+      [x0, 0],
+      [W, 0],
+      [W, H],
+      [0, H],
+    ],
+    radii: [tl, join, rTab, rTab, br, bl],
+  };
+};
 
 /** A tab button. Put it inside `ru-tab-list`. */
 @Directive({
@@ -76,24 +141,58 @@ export class RuTabPanel {
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NgpTabList, RuShape],
   template: `
-    <span class="ru-tabs-hover" [ruIndicator]="hot()"></span>
-    <span #thumb class="ru-tabs-thumb" ruShape [ruIndicator]="tabs.activeTab()"></span>
-    <ng-content />
+    <div #scroll class="ru-tab-scroll">
+      <div #track class="ru-tab-track">
+        <span class="ru-tabs-hover" [ruIndicator]="hot()"></span>
+        <span #thumb class="ru-tabs-thumb" ruShape [ruIndicator]="tabs.activeTab()"></span>
+        <ng-content />
+      </div>
+    </div>
   `,
   host: { class: 'ru-tab-list' },
 })
 export class RuTabList {
   protected readonly tabs = inject(RuTabs);
+  private readonly motion = inject(RuMotion);
   protected readonly hot = signal<HTMLElement | null>(null);
+  private readonly scroll = viewChild.required<ElementRef<HTMLElement>>('scroll');
+  private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
+  private ready = false;
 
   constructor() {
-    const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const zone = hoverZone(host, '.ru-tab', (item) => this.hot.set(item));
-      destroyRef.onDestroy(() => zone.destroy());
+      const scroller = this.scroll().nativeElement;
+      const zone = hoverZone(this.track().nativeElement, '.ru-tab', (item) => this.hot.set(item));
+      const onScroll = () => this.tabs.redrawJoin();
+      scroller.addEventListener('scroll', onScroll, { passive: true });
+      this.reveal(this.tabs.activeTab(), false);
+      this.ready = true;
+      destroyRef.onDestroy(() => {
+        zone.destroy();
+        scroller.removeEventListener('scroll', onScroll);
+      });
     });
+    afterRenderEffect(() => {
+      const tab = this.tabs.activeTab();
+      if (this.ready) untracked(() => this.reveal(tab, !this.motion.instant()));
+    });
+  }
+
+  /** Scrolls only the tab row horizontally when the active tab sits near or past either edge. */
+  private reveal(tab: HTMLElement | null, smooth: boolean): void {
+    if (!tab) return;
+    const scroller = this.scroll().nativeElement;
+    if (scroller.scrollWidth <= scroller.clientWidth + 1) return;
+    const pad = 24;
+    const left = tab.offsetLeft;
+    const right = left + tab.offsetWidth;
+    if (left - pad < scroller.scrollLeft) {
+      scroller.scrollTo({ left: Math.max(0, left - pad), behavior: smooth ? 'smooth' : 'auto' });
+    } else if (right + pad > scroller.scrollLeft + scroller.clientWidth) {
+      scroller.scrollTo({ left: right + pad - scroller.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    }
   }
 }
 
@@ -139,6 +238,7 @@ export class RuTabs {
   readonly fill = input(false, { transform: booleanAttribute });
 
   private readonly motion = inject(RuMotion);
+  private readonly animator = inject(RuShapeAnimator);
   private readonly injector = inject(Injector);
   private readonly tabset = inject(NgpTabset);
   private readonly list = contentChild(RuTabList);
@@ -150,8 +250,13 @@ export class RuTabs {
 
   readonly activeTab = computed(() => this.tabs().find((t) => t.active())?.el ?? null);
   protected readonly joined = computed(() => JOINED.includes(this.variant()));
-  protected readonly frameKind = computed<ShapeKind>(() => (this.joined() ? tabsShape : noSurface));
+  protected readonly frameKind = computed<ShapeKind>(() => (this.joined() ? joinedTabsShape : noSurface));
   protected readonly join = computed(() => (this.joined() ? (this.list()?.thumb().nativeElement ?? null) : null));
+
+  /** Queues a frame redraw when a scrollable tab row moves under the joined surface. */
+  redrawJoin(): void {
+    if (this.joined()) this.animator.queue(this.frame());
+  }
 
   constructor() {
     loadEffectStyles();

@@ -4,6 +4,10 @@
   --crumb-h: var(--h-sm);
   display: block;
   min-width: 0;
+
+  @media (max-width: 639.98px) {
+    --crumb-h: calc(var(--h-lg) - 6px);
+  }
 }
 
 // A −2 tray; the current page is raised.
@@ -91,3 +95,5 @@
 @keyframes ru-crumb-in {
   from { opacity: 0; transform: translateX(10px); filter: blur(1.2px); }
 }
+
+.ru-crumb-menu-item { text-decoration: none; }

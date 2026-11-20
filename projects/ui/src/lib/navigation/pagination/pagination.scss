@@ -5,6 +5,10 @@
   --page-h: calc(var(--h-md) - 6px);
   display: inline-flex;
   max-width: 100%;
+
+  @media (max-width: 639.98px) {
+    --page-h: calc(var(--h-lg) - 6px);
+  }
 }
 
 // One −2 tray holds the arrows and the numbers; only the current page is raised.
@@ -72,4 +76,6 @@
   @include shape.paint('p1');
   z-index: 0;
   border-radius: var(--r);
+
+  .ru-pagination[data-disabled] & { opacity: var(--disabled-opacity); }
 }
