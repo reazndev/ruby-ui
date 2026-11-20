@@ -193,6 +193,9 @@ function ownOffset(cs: CSSStyleDeclaration, w: number, h: number): [number, numb
 const crossOverlaps = (a: Pick<Slot, 'cross' | 'crossSize'>, b: Pick<Slot, 'cross' | 'crossSize'>) =>
   Math.min(a.cross + a.crossSize, b.cross + b.crossSize) > Math.max(a.cross, b.cross);
 
+/** Whether two slots sit in the same place (more than a pixel of overlap on both axes). */
+const covers = (a: Slot, b: Slot) => b.start < a.end - 1 && b.end > a.start + 1 && crossOverlaps(a, b);
+
 const sameCross = (a: Span, b: Span) =>
   Math.abs(a.cross - b.cross) < MIN_SIZE && Math.abs(a.crossSize - b.crossSize) < MIN_SIZE;
 
@@ -595,8 +598,21 @@ export class RuFuse {
       return;
     }
 
+    // A re-rendered list (new elements in the old places) takes over the footprints drawn there, so
+    // it carries on from what is on screen instead of blooming again from nothing.
+    const present = new Set(els);
+    const orphans = [...this.prints].filter(([el, p]) => !present.has(el) && !p.leaving);
+    for (const s of slots) {
+      if (this.prints.has(s.el)) continue;
+      const at = orphans.findIndex(([, p]) => covers(p.slot, s));
+      if (at < 0) continue;
+      const [[old, print]] = orphans.splice(at, 1);
+      this.prints.delete(old);
+      this.prints.set(s.el, print);
+    }
+
     const ms = this.motion.ms(this.duration());
-    const wasOn = slots.map((s) => this.prints.get(s.el)?.wasOn ?? false);
+    const wasOn =slots.map((s) => this.prints.get(s.el)?.wasOn ?? false);
 
     // 1. Runs turning on grow out of the neighbours already on (from where they are drawn now).
     for (const [i, j] of changedRuns(slots, joinable, (k) => slots[k].on && !wasOn[k])) {
@@ -655,11 +671,10 @@ export class RuFuse {
     }
 
     // 4. Items removed from DOM.
-    const present = new Set(els);
     for (const [el, print] of this.prints) {
       if (present.has(el)) continue;
       const old = print.slot;
-      const overlapped = slots.some((s) => s.start < old.end - 1 && s.end > old.start + 1 && crossOverlaps(s, old));
+      const overlapped = slots.some((s) => covers(old, s));
       if (overlapped || ms <= 0 || (!print.wasOn && !print.leaving)) {
         this.prints.delete(el);
         continue;

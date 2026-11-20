@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
+  RuBarSurface,
   RuButton,
   RuIconButton,
+  RuSegmented,
+  RuToggle,
   RuToggleButton,
   RuToolbar,
   RuToolbarItem,
@@ -20,12 +23,22 @@ import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-toolbar-page',
-  imports: [SC_KIT, RuToolbar, RuToolbarItem, RuToolbarSeparator, RuIconButton, RuToggleButton, RuButton],
+  imports: [SC_KIT, RuToolbar, RuToolbarItem, RuToolbarSeparator, RuIconButton, RuToggleButton, RuButton, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Raised neighbours fuse into one shape.">
       <sc-section title="Format: toggle neighbours to fuse and split them">
-        <ru-toolbar aria-label="Format">
+        <div class="controls">
+          <ru-segmented [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface">
+            <button ruToggle="well">Well</button>
+            <button ruToggle="none">None</button>
+          </ru-segmented>
+          <ru-segmented [value]="orientation()" (valueChange)="orientation.set($event ?? 'horizontal')" aria-label="Orientation">
+            <button ruToggle="horizontal">Row</button>
+            <button ruToggle="vertical">Column</button>
+          </ru-segmented>
+        </div>
+        <ru-toolbar aria-label="Format" [surface]="surface()" [orientation]="orientation()">
           @for (t of marks; track t.label) {
             <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
           }
@@ -72,6 +85,7 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
     </sc-page>
   `,
+  styles: `.controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }`,
 })
 export class ActToolbarPage {
   protected readonly marks = [
@@ -90,6 +104,8 @@ export class ActToolbarPage {
     { icon: ruCode, label: 'Code', on: signal(false) },
   ];
   protected readonly locked = signal(true);
+  protected readonly surface = signal<RuBarSurface>('well');
+  protected readonly orientation = signal<'horizontal' | 'vertical'>('horizontal');
   protected readonly bold = ruBold;
   protected readonly italic = ruItalic;
   protected readonly underline = ruUnderline;
