@@ -98,6 +98,8 @@
 :host([data-variant='stack']) {
   --size: 40px;
   --cut: 3px;
+  // The ring between avatars, cut by the shape engine (ringBiteShape) instead of a painted ring.
+  --notch-gap: var(--cut);
   --overlap: 14px;
   --gap: 6px;
   --face-r: 50%;
@@ -106,7 +108,6 @@
   .row { @include fan.fan('.item'); }
   .item {
     padding: var(--cut);
-    background: var(--roster-cut, var(--page));
 
     &[data-active] { z-index: 1; }
   }

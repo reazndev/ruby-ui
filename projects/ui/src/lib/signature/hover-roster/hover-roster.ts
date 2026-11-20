@@ -14,13 +14,16 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
+import { FAN_STAGGER } from '../../display/avatar-group';
 import { RuContentSwap } from '../../effects/content-swap';
 import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RuIndicator } from '../../foundations/indicator/indicator';
 import { RuHoverZone } from '../../foundations/interactions/hover-zone';
 import { RuInteractive } from '../../foundations/interactions/interactive';
+import { RuShapeAnimator } from '../../foundations/shape/animator';
 import { RuShape } from '../../foundations/shape/shape';
+import { ringBiteShape } from '../../layout/kinds';
 import { RuShapeClip } from '../shape-clip/shape-clip';
 import { RuAutoFit } from '../shared/auto-fit';
 import { RuLetterRoll } from './letter-roll';
@@ -84,7 +87,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           (focus)="focused.set(i)"
           (click)="picked.emit(p)"
         >
-          <span class="face" ruShape [style.--face]="'var(--' + hue(p, i) + '-700)'" [style.color]="'var(--' + hue(p, i) + '-on)'">
+          <span #face class="face" [ruShape]="biteKind()" [ruShapeTarget]="biteOf(i)" [style.--face]="'var(--' + hue(p, i) + '-700)'" [style.color]="'var(--' + hue(p, i) + '-on)'">
             @if (p.image) {
               <img ruShapeClip [src]="p.image" alt="" />
             } @else {
@@ -95,7 +98,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       }
       @if (more()) {
         <span #item class="item more" role="img" [attr.aria-label]="moreName()" [attr.data-i]="shown().length" [attr.data-active]="active() === shown().length ? '' : null" [style.--i]="shown().length">
-          <span class="face" ruShape>+{{ more() }}</span>
+          <span #face class="face" [ruShape]="biteKind()">+{{ more() }}</span>
         </span>
       }
       @if (variant() === 'stack') {
@@ -163,7 +166,30 @@ export class RuRoster {
     return i === null ? null : (this.items()[i]?.nativeElement ?? null);
   });
 
+  /** In the stack each face is cut around the next one with the shape engine, as the avatar group is. */
+  /** Hovered or focused: the stack fans out. */
+  private readonly open = computed(() => this.active() !== null);
+  protected readonly biteKind = computed(() => (this.variant() === 'stack' ? ringBiteShape : ''));
+  private readonly faces = viewChildren('face', { read: ElementRef });
+  private readonly faceShapes = viewChildren('face', { read: RuShape });
+  private readonly animator = inject(RuShapeAnimator);
+
+  protected biteOf(i: number): HTMLElement | null {
+    return this.variant() === 'stack' ? (this.faces()[i + 1]?.nativeElement ?? null) : null;
+  }
+
   constructor() {
+    // The faces move without resizing while the stack fans, so redraw their cuts every frame.
+    let stop: (() => void) | null = null;
+    afterRenderEffect(() => {
+      if (this.variant() !== 'stack') return;
+      this.open();
+      untracked(() => {
+        stop?.();
+        const end = performance.now() + this.motion.ms(RU_DURATION.move + FAN_STAGGER * this.faceShapes().length) + 60;
+        stop = this.animator.drive((now) => now < end, () => this.faceShapes());
+      });
+    });
     // The tooltip slides between avatars with a light blur; it appears in place without sliding.
     let shownAt: number | null = null;
     afterRenderEffect({

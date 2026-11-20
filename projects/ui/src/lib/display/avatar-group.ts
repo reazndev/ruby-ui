@@ -25,8 +25,8 @@ export interface RuAvatarPerson {
   readonly status?: RuAvatarStatus | null;
 }
 
-/** Stagger between avatars as the stack fans (the 12ms in the shared fan mixin, styles/_fan.scss). */
-const STAGGER = 12;
+/** Stagger between avatars as a stack fans (the 12ms in the shared fan mixin, styles/_fan.scss). */
+export const FAN_STAGGER = 12;
 
 /**
  * Overlapping avatars, each cut around the one before it with an even ring, and a "+n" count when
@@ -112,7 +112,7 @@ export class RuAvatarGroup {
       untracked(() => {
         const count = this.avatars().length;
         stop?.();
-        const end = performance.now() + this.motion.ms(RU_DURATION.move + STAGGER * count) + 60;
+        const end = performance.now() + this.motion.ms(RU_DURATION.move + FAN_STAGGER * count) + 60;
         stop = this.animator.drive(
           (now) => now < end,
           () => this.avatars().map((a) => a.outline()),
