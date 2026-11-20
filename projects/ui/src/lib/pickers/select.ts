@@ -28,7 +28,8 @@ import { RuField, RuInput } from '../fields/field';
 import { RuSearch, RuSearchClear } from '../fields/search';
 import { RuIcon } from '../icons/icon';
 import { ruChevronsUpDown, ruSearch } from '../icons/icons';
-import { RuPickOption, isTypingKey, rankOptions, typeahead } from './option';
+import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RuPickOption, isTypingKey, loadingOptions, rankOptions, typeahead } from './option';
 import { RuOptionContent, RuOptionEmpty, RuOptionList } from './option-list';
 import { RuPickFloat } from './pick-float';
 
@@ -72,6 +73,7 @@ export type RuSelectLook = 'raised' | 'quiet';
     RuOptionContent,
     RuOptionEmpty,
     RuPickFloat,
+    RuAutoSkeleton,
     NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -120,16 +122,16 @@ export type RuSelectLook = 'raised' | 'quiet';
             <!-- Keep focus in the input, so typing goes on filtering after a clear. -->
             <button ruSearchClear (mousedown)="$event.preventDefault()"></button>
           </ru-field>
-          <ru-option-list ngpSelectList [attr.aria-label]="host.getAttribute('aria-label')" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+          <ru-option-list ngpSelectList [ruSkeleton]="loading()" [attr.aria-label]="host.getAttribute('aria-label')" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ru-option-list>
         } @else {
-          <ru-option-list [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+          <ru-option-list [ruSkeleton]="loading()" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ru-option-list>
         }
         <ng-template #optionRows>
-          @for (o of shown(); track o.value) {
+          @for (o of rows(); track o) {
             <div class="ru-option" ngpSelectOption [ngpSelectOptionValue]="o.value" [ngpSelectOptionDisabled]="!!o.disabled">
               <ru-option-content [option]="o" [selected]="isSelected(o.value)" [query]="query()" />
             </div>
@@ -149,6 +151,8 @@ export class RuSelect<T> {
   /** A filter field on top of the list. */
   readonly search = input(false, { transform: booleanAttribute });
   readonly searchPlaceholder = input('Search');
+  /** The options are on their way: the open list shows skeleton rows. */
+  readonly loading = input(false, { transform: booleanAttribute });
 
   protected readonly state: ReturnType<typeof injectSelectState<T>> = injectSelectState<T>();
   protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -164,6 +168,7 @@ export class RuSelect<T> {
     return value === undefined || value === null ? null : (this.options().find((o) => same(o.value, value)) ?? null);
   });
   protected readonly shown = computed(() => (this.search() ? rankOptions(this.options(), this.query()) : this.options()));
+  protected readonly rows = computed(() => (this.loading() ? loadingOptions<T>() : this.shown()));
 
   constructor() {
     // A closed search list starts empty next time.
@@ -175,7 +180,7 @@ export class RuSelect<T> {
     });
   }
 
-  private readonly jump = typeahead(this.shown, () => this.activeValue() ?? this.selected()?.value);
+  private readonly jump = typeahead(this.rows, () => this.activeValue() ?? this.selected()?.value);
 
   protected activate(id: string): void {
     this.state().activeDescendantManager.activateById(id, { origin: 'pointer', scroll: false });
@@ -204,7 +209,7 @@ export class RuSelect<T> {
     const match = this.jump(event.key);
     if (!match) return;
     if (this.state().open()) {
-      this.state().activeDescendantManager.activateByIndex(this.shown().indexOf(match), { origin: 'keyboard' });
+      this.state().activeDescendantManager.activateByIndex(this.rows().indexOf(match), { origin: 'keyboard' });
     } else {
       this.state().setValue(match.value);
     }
@@ -213,6 +218,6 @@ export class RuSelect<T> {
   /** The value of the highlighted option while open. */
   private activeValue(): T | undefined {
     if (!this.state().open()) return undefined;
-    return this.shown()[this.state().activeDescendantManager.index()]?.value;
+    return this.rows()[this.state().activeDescendantManager.index()]?.value;
   }
 }

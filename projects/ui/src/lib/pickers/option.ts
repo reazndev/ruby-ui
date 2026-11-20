@@ -1,4 +1,5 @@
 import { RuIconData } from '../icons/format';
+import { skeletonSamples } from '../feedback/auto-skeleton/auto-skeleton';
 import { commandScore } from './command-score';
 
 /** One choice in a listbox, select, combobox or multi-select. */
@@ -11,6 +12,16 @@ export interface RuPickOption<T = string> {
   /** Extra words the search matches that are not in the label. */
   readonly keywords?: readonly string[];
   readonly disabled?: boolean;
+}
+
+const SAMPLE_LABELS = ['Sample option', 'A longer sample option', 'Sample', 'Another sample', 'Sample row'];
+
+/**
+ * Rows a loading list lays out under its skeleton (`[ruSkeleton]`). Disabled, so arrows, Enter
+ * and clicks skip them while they show.
+ */
+export function loadingOptions<T>(): RuPickOption<T>[] {
+  return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: undefined as T, label: SAMPLE_LABELS[i], disabled: true }));
 }
 
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */

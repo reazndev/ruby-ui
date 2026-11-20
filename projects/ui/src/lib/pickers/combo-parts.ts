@@ -6,6 +6,7 @@ import {
   NgpComboboxOption,
   NgpComboboxPortal,
 } from 'ng-primitives/combobox';
+import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuField } from '../fields/field';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
@@ -28,4 +29,5 @@ export const RU_COMBO_IMPORTS = [
   RuOptionContent,
   RuOptionEmpty,
   RuPickFloat,
+  RuAutoSkeleton,
 ] as const;

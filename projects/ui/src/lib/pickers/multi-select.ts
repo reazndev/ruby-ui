@@ -16,7 +16,7 @@ import { RuLayout } from '../effects/layout';
 import { RuSlidingNumber } from '../effects/sliding-number';
 import { RU_COMBO_IMPORTS } from './combo-parts';
 import { ruChevronsUpDown, ruSearch } from '../icons/icons';
-import { RuPickOption, rankOptions } from './option';
+import { RuPickOption, loadingOptions, rankOptions } from './option';
 
 /**
  * - `chips`: chips sit in the field before the text, and the field grows to fit them.
@@ -78,11 +78,12 @@ export type RuMultiSelectLook = 'chips' | 'count';
       <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
         <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="2">
           <ru-option-list
+            [ruSkeleton]="loading()"
             [look]="look() === 'count' ? 'tint' : 'pill'"
             [active]="cb.activeDescendantManager.id()"
             (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
           >
-            @for (o of shown(); track o.value) {
+            @for (o of rows(); track o) {
               <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
                 <ru-option-content [option]="o" [selected]="value().includes(o.value)" mark="box" />
               </div>
@@ -103,6 +104,8 @@ export class RuMultiSelect<T> {
   readonly placeholder = input('Add');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** The options are on their way: the open list shows skeleton rows. */
+  readonly loading = input(false, { transform: booleanAttribute });
 
   protected readonly searchIcon = ruSearch;
   protected readonly chevrons = ruChevronsUpDown;
@@ -115,7 +118,8 @@ export class RuMultiSelect<T> {
       .map((v) => this.options().find((o) => o.value === v))
       .filter((o): o is RuPickOption<T> => !!o),
   );
-  protected readonly shown = computed(() => rankOptions(this.options(), this.query()));
+  private readonly shown = computed(() => rankOptions(this.options(), this.query()));
+  protected readonly rows = computed(() => (this.loading() ? loadingOptions<T>() : this.shown()));
 
   private readonly chips = viewChildren(RuChip);
 
