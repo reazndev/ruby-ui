@@ -103,6 +103,8 @@ export type RuChipVariant = 'sunken' | 'raised' | 'tint';
       }
       /* A 24px pointer target around the 20px mark (WCAG 2.5.8), same as the hit-area mixin. */
       .ru-chip-x::before { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; translate: -50% -50%; }
+      /* Fingers need 40px; the target grows past the chip, the mark stays 20px. */
+      @media (pointer: coarse) { .ru-chip-x::before { width: 40px; height: 40px; } }
       .ru-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
       .ru-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     `,
