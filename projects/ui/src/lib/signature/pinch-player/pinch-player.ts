@@ -121,15 +121,21 @@ export class RuPinchPlayer {
       return;
     }
     this.open.to(target, this.motion.ms(RU_DURATION.morph), now);
-    this.stop ??= this.animator.drive(
+    // A drive already running follows the retargeted spring.
+    if (this.stop) return;
+    let running = true;
+    const stop = this.animator.drive(
       (t) => {
         this.layout(this.open.at(t));
         if (!this.open.settled(t)) return true;
+        running = false;
         this.stop = null;
         return false;
       },
       () => [this.surface()],
     );
+    // At Instant the first step settles inside drive(), before there is a drive to remember.
+    if (running) this.stop = stop;
   }
 
   /** Writes the bar's size for an openness `p`; the shape redraws from it in the same frame. */
