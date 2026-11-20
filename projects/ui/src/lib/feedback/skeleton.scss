@@ -1,5 +1,14 @@
-// Skeleton placeholders. Global, because the in-place directive styles elements it does not own.
+// Skeletons. Global, because the auto skeleton styles content it does not own.
 
+// The light sweep: a soft band that crosses left to right, then rests a moment. Holds still at
+// Instant (and so under reduced motion).
+@mixin sweep {
+  background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%) no-repeat;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+// A block placed by hand.
 .ru-skeleton {
   display: block;
   position: relative;
@@ -21,61 +30,69 @@
     height: 40px;
     border-radius: 50%;
   }
-}
-
-// In place: the content keeps its box, but its text and children go invisible.
-[data-skeleton] {
-  position: relative;
-  color: transparent !important;
-  pointer-events: none;
-  user-select: none;
-  > :not(.ru-shape, .ru-shape-ring) { visibility: hidden; }
-}
-[data-skeleton]:not([data-shaped]) {
-  background: linear-gradient(var(--n1-top), var(--n1-bot)) !important;
-  box-shadow: inset 0 0 0 1px var(--n1-ring), inset 0 1px 2px var(--n1-inset) !important;
-  border-color: transparent !important;
-}
-// Text gets soft ends; zero specificity, so an element's own radius always wins.
-:where(p, span, b, strong, small, em, label, a, h1, h2, h3, h4, h5, h6):where([data-skeleton]:not([data-shaped])) {
-  border-radius: 6px;
-}
-[data-skeleton][data-shaped] {
-  --s-top: var(--n1-top) !important;
-  --s-bot: var(--n1-bot) !important;
-  --s-ring: var(--n1-ring) !important;
-  --s-hl: transparent !important;
-  --s-shade: transparent !important;
-  --s-inset: var(--n1-inset) !important;
-  --s-drop: var(--n1-drop) !important;
-}
-
-// The sweep: a soft band of light that crosses left to right, then rests a moment.
-:is(.ru-skeleton[data-variant='sweep'], [data-skeleton])::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%) no-repeat;
-  background-size: 260% 100%;
-  opacity: 0.8;
-  animation: ru-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) infinite;
+  &::after {
+    @include sweep;
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-size: 260% 100%;
+    animation: ru-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) infinite;
+  }
+  &[data-still]::after { content: none; }
 }
 @keyframes ru-skeleton-sweep {
   0% { background-position: 100% 0; }
   75%, 100% { background-position: 0% 0; }
 }
 
-.ru-skeleton[data-variant='pulse'] {
-  animation: ru-skeleton-pulse calc(1.8s * var(--speed)) var(--ease-io) infinite;
-}
-@keyframes ru-skeleton-pulse {
-  50% { opacity: 0.45; }
+// Auto skeleton, loading: the content keeps its layout but goes invisible; blocks hide their own
+// paint and text goes clear, while painted containers (cards, tiles) stay. `ruSkeletonSkip` keeps
+// an element as it is.
+[data-ru-skeleton='loading'] {
+  pointer-events: none;
+  user-select: none;
+  &,
+  & :not(ru-bones, ru-bones *, [ruskeletonskip], [ruskeletonskip] *) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    caret-color: transparent !important;
+  }
+  &[data-ru-bone],
+  & [data-ru-bone] {
+    visibility: hidden !important;
+  }
 }
 
-// At Instant the placeholder holds still.
-:is(.ru-skeleton, [data-skeleton])[data-still] {
-  animation: none;
-  &::after { content: none; }
+// The bones of one region, over the content.
+ru-bones {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  display: block;
+  visibility: visible;
+  pointer-events: none;
+}
+// A position for the bones to sit in, only while the region needs it.
+:where([data-ru-skeleton]) {
+  position: relative;
+}
+
+// One sweep for every bone of the region, clipped to their outlines.
+.ru-bones-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  &::before {
+    @include sweep;
+    content: '';
+    position: absolute;
+    inset: 0;
+    animation: ru-bones-sweep calc(1.8s * var(--speed)) var(--ease-io) var(--phase, 0ms) infinite;
+  }
+}
+@keyframes ru-bones-sweep {
+  0% { translate: -100% 0; }
+  75%, 100% { translate: 100% 0; }
 }

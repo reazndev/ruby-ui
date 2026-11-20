@@ -6,5 +6,6 @@ export * from './toast/toaster';
 export * from './banner';
 export * from './alert';
 export * from './skeleton';
+export * from './auto-skeleton/auto-skeleton';
 export * from './status-dot';
 export * from './empty-state';
