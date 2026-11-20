@@ -171,7 +171,7 @@ export class FieldInputPage {
     { cap: 'Filled', label: 'Name', value: 'Ada Lovelace' },
     { cap: 'Leading and trailing', label: 'Share link', value: 'ruby.design/s/k3f9', icon: ruLink, button: ruCopy, readonly: true },
     { cap: 'Trailing only', label: 'Tag', placeholder: 'design-system', button: ruX },
-    { cap: 'Long label', label: 'Billing contact email for invoices and receipts', icon: ruMail, button: ruX },
+    { cap: 'Long label', label: 'Billing contact email for invoices and receipts', placeholder: 'billing@company.com', icon: ruMail, button: ruX },
     { cap: 'Long value', label: 'Address', value: '1600 Amphitheatre Parkway, Mountain View, CA 94043, United States', button: ruX },
     { cap: 'Read only', label: 'Workspace ID', value: 'ws_9f3k2', readonly: true },
     { cap: 'Disabled', label: 'Workspace', value: 'ruby-labs', disabled: true },
