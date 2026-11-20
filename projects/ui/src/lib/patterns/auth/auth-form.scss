@@ -2,31 +2,30 @@
 .ru-auth {
   display: block;
   width: 100%;
-  max-width: 400px;
+  max-width: 340px;
   color: var(--fg);
   font: 400 14px/1.45 var(--font);
 }
 
+// Brand mark small and at the start, the mode switch above the steps.
 .ru-auth-shell {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
   border-radius: var(--r-card);
-}
-
-.ru-auth-panel {
-  position: relative;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-card);
-
-  &:empty { display: none; }
 }
 
 .ru-auth-main {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  align-self: stretch;
+}
+
+.ru-auth-mode {
+  align-self: flex-start;
 }
 
 // Steps slide sideways; the swap's body is a column here.
@@ -71,80 +70,9 @@
   font-size: 13px;
 }
 
-.ru-auth-switch {
-  margin: 0;
-  color: var(--fg-2);
-  font-size: 13px;
-  text-align: center;
+// On a surface: the form keeps its width and the surface pads around it.
+.ru-auth:not([data-surface='bare']) {
+  max-width: 388px;
 
-  button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--accent-fg);
-    font: 600 13px var(--font);
-    cursor: pointer;
-    text-underline-offset: 3px;
-
-    &:hover { text-decoration: underline; }
-    &:focus-visible {
-      outline: var(--focus-width) solid var(--focus);
-      outline-offset: var(--focus-offset);
-      border-radius: 4px;
-    }
-  }
-}
-
-// A · Card: a raised card, brand mark on top.
-.ru-auth[data-look='card'] {
-  .ru-auth-shell {
-    gap: 18px;
-    padding: 28px 26px 24px;
-  }
-  .ru-auth-panel {
-    justify-items: start;
-  }
-}
-
-// B · Split: a ruby panel beside the form; a band above it when narrow.
-.ru-auth[data-look='split'] {
-  max-width: 720px;
-  container-type: inline-size;
-
-  .ru-auth-shell {
-    gap: 28px;
-  }
-  .ru-auth-panel {
-    min-height: 120px;
-    padding: 20px;
-    color: var(--pri-fg);
-    overflow: hidden;
-  }
-}
-@container (min-width: 560px) {
-  .ru-auth[data-look='split'] .ru-auth-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 36px;
-  }
-  .ru-auth[data-look='split'] .ru-auth-panel {
-    align-self: stretch;
-    min-height: 380px;
-  }
-}
-
-// C · Bare: on the ground, mode switch on top, brand mark small.
-.ru-auth[data-look='bare'] {
-  max-width: 340px;
-
-  .ru-auth-shell {
-    gap: 22px;
-  }
-  .ru-auth-panel {
-    justify-items: start;
-  }
-  .ru-auth-mode {
-    align-self: flex-start;
-  }
+  .ru-auth-shell { padding: 24px; }
 }
