@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RuFieldset, RuFieldsetVariant, RuNumberField } from '@ruby/ui';
-import { FIELD_IMPORTS } from '../field-shared/field';
+import { RuFieldset, RuNumberField } from '@ruby/ui';
+import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
-/** The same three fields in one fieldset layout. */
+/** Three billing fields under one legend. */
 @Component({
   selector: 'sc-fieldset-demo',
   imports: [FIELD_IMPORTS, RuFieldset, RuNumberField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-fieldset legend="Billing" hint="Shown on every invoice." [variant]="variant()">
+    <ru-fieldset legend="Billing" hint="Shown on every invoice." [disabled]="disabled()">
       <ru-form-field>
         <label ruLabel>Company</label>
         <ru-field><input ruInput value="Ruby Labs" /></ru-field>
@@ -26,28 +26,21 @@ import { FIELD_IMPORTS } from '../field-shared/field';
   styles: `:host { display: block; width: 100%; }`,
 })
 export class FieldsetDemo {
-  readonly variant = input<RuFieldsetVariant>('stack');
+  readonly disabled = input(false);
 }
 
 @Component({
   selector: 'sc-field-fieldset-page',
   imports: [FIELD_IMPORTS, FieldsetDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [FIELD_STYLES],
   template: `
     <sc-page title="Fieldset" lede="Groups fields with spacing and type. No border.">
-      <sc-versions>
-        <sc-version name="A" label="Stacked">
-          <sc-fieldset-demo variant="stack" />
-        </sc-version>
-        <sc-version name="B" label="Side column">
-          <sc-fieldset-demo variant="columns" />
-        </sc-version>
-        <sc-version name="C" label="Field grid">
-          <sc-fieldset-demo variant="grid" />
-        </sc-version>
-      </sc-versions>
-      <sc-section title="Settings page (B, full width)">
-        <sc-fieldset-demo variant="columns" />
+      <sc-section>
+        <div class="col"><sc-fieldset-demo /></div>
+      </sc-section>
+      <sc-section title="Disabled">
+        <div class="col"><sc-fieldset-demo [disabled]="true" /></div>
       </sc-section>
     </sc-page>
   `,

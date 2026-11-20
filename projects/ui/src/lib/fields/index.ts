@@ -4,7 +4,6 @@ export * from './form-field';
 export * from './field';
 export * from './search';
 export * from './password';
-export * from './pocket-shape';
 export * from './number-field';
 export * from './otp';
 export * from './file-upload';

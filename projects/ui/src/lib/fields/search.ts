@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, ViewEncapsulation, booleanAttribute, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, ElementRef, ViewEncapsulation, inject, input } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { NgpSearch, NgpSearchClear } from 'ng-primitives/search';
 import { RuShape } from '../foundations/shape';
@@ -8,8 +8,7 @@ import { matchesShortcut } from './shortcut';
 /**
  * Turns a `ru-field` into a search field (ng-primitives search): Escape clears it, and the clear
  * button fades in once there is text while the Kbd hint fades out. The attribute value is an
- * optional global shortcut that focuses the field. With `ruSearchCollapse`, the empty field
- * folds into a round button and grows from its icon when focused.
+ * optional global shortcut that focuses the field.
  *
  *   <ru-field ruSearch="mod+k">
  *     <ru-icon [icon]="ruSearch" />
@@ -23,15 +22,12 @@ import { matchesShortcut } from './shortcut';
   hostDirectives: [NgpSearch],
   host: {
     class: 'ru-search',
-    '[attr.data-collapse]': 'collapse() ? "" : null',
     '(document:keydown)': 'focusOnShortcut($event)',
   },
 })
 export class RuSearch {
   /** A shortcut such as `mod+k` that focuses the field from anywhere; empty for none. */
   readonly shortcut = input('', { alias: 'ruSearch' });
-  /** Folds the empty, unfocused field into a round button. */
-  readonly collapse = input(false, { alias: 'ruSearchCollapse', transform: booleanAttribute });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 

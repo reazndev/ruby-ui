@@ -21,20 +21,16 @@ import {
   provideNumberFieldState,
 } from 'ng-primitives/number-field';
 import { uniqueId } from 'ng-primitives/utils';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon, ruArrowLeftRight, ruMinus, ruPlus } from '../icons';
+import { RuLayer, RuShape, groupShape } from '../foundations/shape';
+import { RuIcon, ruMinus, ruPlus } from '../icons';
 import { RuSlidingNumber } from '../effects/sliding-number';
-import { pocketShape } from './pocket-shape';
 
 /**
- * - `pocket`: the step buttons sit in a raised capsule carved into the field's end.
- * - `split`: − and + at both ends, the value centred (quantities).
- * - `scrub`: no buttons; drag the leading handle sideways to change the value (Figma-style).
+ * Where the step buttons sit.
+ * - `split`: − at the start and + at the end, each its own raised button, the value centred.
+ * - `start` / `end`: − and + side by side at one end, fused into one raised pill.
  */
-export type RuNumberFieldVariant = 'pocket' | 'split' | 'scrub';
-
-/** Pixels of horizontal drag per step while scrubbing. */
-const SCRUB_PX = 6;
+export type RuNumberFieldButtons = 'split' | 'start' | 'end';
 
 /**
  * A numeric field on ng-primitives number-field: arrow keys step, Shift and Page keys take large
@@ -42,10 +38,9 @@ const SCRUB_PX = 6;
  * to each new value (sliding number). Works with `[(value)]`, reactive forms and signal forms.
  *
  *   <ru-number-field [(value)]="seats" [min]="1" [max]="50" aria-label="Seats" />
- *   <ru-number-field formControlName="price" [step]="0.5" [format]="{ style: 'currency', currency: 'EUR' }" />
+ *   <ru-number-field formControlName="price" [step]="0.5" buttons="end" [format]="{ style: 'currency', currency: 'EUR' }" />
  *
- * Project a `ru-icon` to lead the field (the scrub handle in `scrub`), and any other content
- * (a unit) to follow the value.
+ * Project a `ru-icon` to lead the value, and any other content (a unit) to follow it.
  */
 @Component({
   selector: 'ru-number-field',
@@ -55,34 +50,16 @@ const SCRUB_PX = 6;
   providers: [provideNumberFieldState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RuNumberField), multi: true }],
   host: {
     class: 'ru-number-field',
-    '[attr.data-variant]': 'variant()',
+    '[attr.data-buttons]': 'buttons()',
   },
   template: `
-    <div
-      class="ru-nf"
-      [ruShape]="variant() === 'pocket' ? pocket : ''"
-      [ruShapeTarget]="stepper()?.nativeElement"
-      ruLayer="-1"
-      (pointerdown)="focusInput($event)"
-    >
-      <span
-        class="ru-nf-lead"
-        [class.ru-nf-scrub]="variant() === 'scrub'"
-        (pointerdown)="variant() === 'scrub' && scrubStart($event)"
-        (pointermove)="scrubMove($event)"
-        (pointerup)="scrubEnd()"
-        (pointercancel)="scrubEnd()"
-      >
-        <ng-content select="ru-icon" />
-        @if (variant() === 'scrub') {
-          <ru-icon class="ru-nf-scrub-icon" [icon]="scrubIcon" />
-        }
-      </span>
-      @if (variant() === 'split') {
+    <div class="ru-nf" ruShape ruLayer="-1" (pointerdown)="focusInput($event)">
+      @if (buttons() === 'split') {
         <button ngpNumberFieldDecrement class="ru-nf-btn ru-nf-round ru-interactive" ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="decreaseLabel()">
           <ru-icon [icon]="minus" />
         </button>
       }
+      <ng-content select="ru-icon" />
       <span class="ru-nf-value">
         <input
           #input
@@ -100,17 +77,16 @@ const SCRUB_PX = 6;
         }
       </span>
       <ng-content />
-      @if (variant() === 'split') {
+      @if (buttons() === 'split') {
         <button ngpNumberFieldIncrement class="ru-nf-btn ru-nf-round ru-interactive" ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="increaseLabel()">
           <ru-icon [icon]="plus" />
         </button>
-      }
-      @if (variant() === 'pocket') {
-        <span #stepper class="ru-nf-stepper" ruShape ruLayer="1" ruPaint="control">
-          <button ngpNumberFieldDecrement class="ru-nf-btn" [attr.aria-label]="decreaseLabel()">
+      } @else {
+        <span class="ru-nf-pair" [ruShape]="fused" [ruShapeTargets]="[dec, inc]" ruLayer="1" ruPaint="control">
+          <button #dec ngpNumberFieldDecrement class="ru-nf-btn ru-nf-seg" [attr.aria-label]="decreaseLabel()">
             <ru-icon [icon]="minus" />
           </button>
-          <button ngpNumberFieldIncrement class="ru-nf-btn" [attr.aria-label]="increaseLabel()">
+          <button #inc ngpNumberFieldIncrement class="ru-nf-btn ru-nf-seg" [attr.aria-label]="increaseLabel()">
             <ru-icon [icon]="plus" />
           </button>
         </span>
@@ -129,17 +105,15 @@ export class RuNumberField implements ControlValueAccessor {
   readonly readonly = input(false, { transform: booleanAttribute });
   /** How the value shows while not being edited. Defaults to the plain number. */
   readonly format = input<Intl.NumberFormatOptions>();
-  readonly variant = input<RuNumberFieldVariant>('pocket');
+  readonly buttons = input<RuNumberFieldButtons>('split');
   readonly placeholder = input('');
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
   readonly decreaseLabel = input('Decrease');
   readonly increaseLabel = input('Increase');
 
-  protected readonly pocket = pocketShape;
+  protected readonly fused = groupShape;
   protected readonly minus = ruMinus;
   protected readonly plus = ruPlus;
-  protected readonly scrubIcon = ruArrowLeftRight;
-  protected readonly stepper = viewChild<ElementRef<HTMLElement>>('stepper');
   private readonly inputRef = viewChild.required<ElementRef<HTMLInputElement>>('input');
 
   /** True between the first keystroke and the commit (blur, Enter, a step). */
@@ -148,48 +122,32 @@ export class RuNumberField implements ControlValueAccessor {
   protected readonly displayFormat = computed(() => this.format() ?? { useGrouping: false, maximumFractionDigits: 20 });
 
   private readonly formDisabled = signal(false);
-  private readonly state = ngpNumberField({
-    id: signal(uniqueId('ru-number-field')),
-    value: this.value,
-    min: this.min,
-    max: this.max,
-    step: this.step,
-    largeStep: this.largeStep,
-    disabled: computed(() => this.disabled() || this.formDisabled()),
-    readonly: this.readonly,
-    onValueChange: (value) => {
-      this.typing.set(false);
-      this.value.set(value);
-      this.onChange(value);
-    },
-  });
-
-  private scrub: { x: number; from: number } | null = null;
   private onChange: (value: number | null) => void = () => {};
   protected onTouched: () => void = () => {};
+
+  constructor() {
+    ngpNumberField({
+      id: signal(uniqueId('ru-number-field')),
+      value: this.value,
+      min: this.min,
+      max: this.max,
+      step: this.step,
+      largeStep: this.largeStep,
+      disabled: computed(() => this.disabled() || this.formDisabled()),
+      readonly: this.readonly,
+      onValueChange: (value) => {
+        this.typing.set(false);
+        this.value.set(value);
+        this.onChange(value);
+      },
+    });
+  }
 
   protected focusInput(event: PointerEvent): void {
     const input = this.inputRef().nativeElement;
     if ((event.target as Element).closest('input, button') || input.disabled) return;
     event.preventDefault();
     input.focus();
-  }
-
-  protected scrubStart(event: PointerEvent): void {
-    if (this.state.disabled() || this.state.readonly()) return;
-    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    this.scrub = { x: event.clientX, from: this.value() ?? Math.max(0, this.min()) };
-  }
-
-  protected scrubMove(event: PointerEvent): void {
-    if (!this.scrub) return;
-    const steps = Math.trunc((event.clientX - this.scrub.x) / SCRUB_PX);
-    this.state.setValue(this.scrub.from + steps * this.step());
-  }
-
-  protected scrubEnd(): void {
-    if (this.scrub) this.onTouched();
-    this.scrub = null;
   }
 
   writeValue(value: number | null): void {

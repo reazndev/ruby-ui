@@ -1,5 +1,7 @@
-// Number field. The surface is an inner shaped element so the pocket kind can measure the stepper.
+// Number field: a −1 well with raised step buttons. `split` puts one round button at each end;
+// `start` and `end` fuse both into one raised pill (shape engine group kind) with a hairline seam.
 @use '../../../styles/interactions';
+
 .ru-number-field {
   display: block;
   min-width: 0;
@@ -7,20 +9,21 @@
 
 .ru-nf {
   --pad: 12px;
-  --pocket-gap: 2px;
-  --lip: 3px;
+  // Room between the well's edge and a raised button.
+  --inset: 3px;
+  --btn-h: calc(var(--h-md) - 2 * var(--inset));
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
   box-sizing: border-box;
   height: var(--h-md);
-  padding: 0 0 0 var(--pad);
+  padding: 0 var(--inset);
   border-radius: var(--r);
   color: var(--fg);
   cursor: text;
 
-  > ru-icon { font-size: 16px; color: var(--fg-3); }
+  > ru-icon { flex: none; font-size: 16px; color: var(--fg-3); }
 
   @media (hover: hover) {
     &:hover:where(:not(:has(.ru-nf-input:disabled))) { --s-ring: var(--n1-hover-ring); }
@@ -34,12 +37,6 @@
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
-}
-
-.ru-nf-lead {
-  display: contents;
-  color: var(--fg-3);
-  ru-icon { font-size: 16px; }
 }
 
 .ru-nf-value {
@@ -82,24 +79,21 @@
 }
 
 .ru-nf-btn {
-  @include interactions.hit-area;
   position: relative;
   display: inline-grid;
   place-items: center;
   flex: none;
   box-sizing: border-box;
-  width: 28px;
-  height: 100%;
+  height: var(--btn-h);
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--r);
+  border-radius: calc(var(--btn-h) / 2);
   background: none;
   color: var(--fg-2);
   cursor: pointer;
   transition:
     color var(--t-hover) var(--ease-out),
-    background-color var(--t-hover) var(--ease-out),
     transform var(--t-move) var(--ease-spring);
 
   ru-icon { font-size: 14px; }
@@ -108,56 +102,70 @@
   &[data-disabled] { color: var(--fg-3); opacity: var(--disabled-opacity); cursor: not-allowed; }
 }
 
-// ── A · Pocket: a raised capsule carved into the field's end ────────────
+// ── Split: a round raised button at each end, the value centred ────────
 
-.ru-nf-stepper {
-  display: flex;
-  align-self: stretch;
-  flex: none;
-  margin: calc(var(--lip) + var(--pocket-gap)) 0;
-  border-radius: var(--r);
-
-  .ru-nf-btn {
-    width: 30px;
-    &[data-hover]:not([data-disabled]) { background: var(--hover-fill); }
-  }
-  .ru-nf-btn:first-of-type { border-radius: var(--r) 6px 6px var(--r); }
-  .ru-nf-btn:last-of-type { border-radius: 6px var(--r) var(--r) 6px; }
+.ru-nf-round {
+  @include interactions.hit-area;
+  width: var(--btn-h);
 }
 
-// ── B · Split: raised − and + at both ends, value centred ───────────────
-
-.ru-number-field[data-variant='split'] .ru-nf {
-  padding: 0 3px;
-
+.ru-number-field[data-buttons='split'] {
   .ru-nf-input { text-align: center; }
   .ru-nf-roll { justify-self: center; }
 }
 
-.ru-nf-round {
-  width: calc(var(--h-md) - 6px);
-  height: calc(var(--h-md) - 6px);
-  border-radius: 50%;
+// ── Start / end: both buttons fused into one raised pill ────────────────
+
+.ru-number-field:is([data-buttons='start'], [data-buttons='end']) .ru-nf { padding-left: var(--pad); }
+.ru-number-field[data-buttons='start'] .ru-nf {
+  padding: 0 var(--pad) 0 var(--inset);
+  > .ru-nf-pair { order: -1; }
 }
 
-// ── C · Scrub: drag the leading handle sideways ─────────────────────────
+// The pill paints as one surface; its buttons are paintless segments with a hover fill, as in
+// the button group. Each segment keeps a round radius so the group kind draws round pill ends.
+.ru-nf-pair {
+  display: flex;
+  flex: none;
+  border-radius: calc(var(--btn-h) / 2);
 
-.ru-nf-lead.ru-nf-scrub {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  align-self: stretch;
-  margin-left: calc(-1 * var(--pad));
-  padding: 0 4px 0 var(--pad);
-  cursor: ew-resize;
-  touch-action: none;
-  user-select: none;
-  transition: color var(--t-hover) var(--ease-out);
-
-  .ru-nf-scrub-icon { font-size: 14px; }
   @media (hover: hover) {
-    &:hover { color: var(--fg); }
+    &:has(.ru-nf-seg[data-hover]:not([data-disabled])) {
+      --s-top: var(--p1-hover-top);
+      --s-bot: var(--p1-hover-bot);
+      --s-ring: var(--p1-hover-ring);
+      --s-hl: var(--p1-hover-hl);
+      --s-drop: var(--p1-drop-hover);
+    }
   }
 }
 
-.ru-number-field[data-variant='scrub'] .ru-nf { padding-right: var(--pad); }
+.ru-nf-seg {
+  width: calc(var(--btn-h) + 4px);
+
+  // The hover fill hugs the seam with a small radius and the pill's end with a round one.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--btn-h) / 2) 6px 6px calc(var(--btn-h) / 2);
+    background: var(--hover-fill);
+    opacity: 0;
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
+  & + &::before { border-radius: 6px calc(var(--btn-h) / 2) calc(var(--btn-h) / 2) 6px; }
+  &[data-hover]:not([data-disabled])::before { opacity: 1; }
+  > ru-icon { position: relative; }
+
+  // Seam: a hairline inset from the top and bottom, as in the button group.
+  & + &::after {
+    content: '';
+    position: absolute;
+    left: -0.5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--row-line);
+    pointer-events: none;
+  }
+}

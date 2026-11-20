@@ -51,7 +51,6 @@
           <ru-otp
             [(value)]="code"
             [length]="codeLength()"
-            [variant]="look() === 'bare' ? 'strip' : 'cells'"
             [invalid]="!!error()"
             (complete)="submitCode()"
             aria-label="Code"

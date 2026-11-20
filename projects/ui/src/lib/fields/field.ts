@@ -19,10 +19,8 @@ import { RuShape } from '../foundations/shape';
 /**
  * - `well`: a recessed −1 pill (the sketch).
  * - `floating`: a taller −1 pill whose label sits inside and floats up on focus or when filled.
- * - `inline`: no surface at rest, a hover fill, and a raised +1 surface while editing.
- * - `raised`: a +1 control at rest that sinks into a −1 well while editing (launchers).
  */
-export type RuFieldVariant = 'well' | 'floating' | 'inline' | 'raised';
+export type RuFieldVariant = 'well' | 'floating';
 
 /**
  * The surface of a text field: a shaped pill holding a native control plus optional leading icon
@@ -45,7 +43,7 @@ export type RuFieldVariant = 'well' | 'floating' | 'inline' | 'raised';
   host: {
     class: 'ru-field',
     '[attr.data-variant]': 'variant()',
-    '[attr.data-layer]': 'variant() === "inline" ? null : -1',
+    'data-layer': '-1',
     '[attr.data-filled]': 'filled() ? "" : null',
     '(pointerdown)': 'focusControl($event)',
     '(input)': 'sync()',

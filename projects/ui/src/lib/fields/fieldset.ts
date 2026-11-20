@@ -3,13 +3,6 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute
 let uid = 0;
 
 /**
- * - `stack`: legend and hint above the fields.
- * - `columns`: legend and hint in a left column, fields on the right (settings pages).
- * - `grid`: like `stack`, with the fields flowing into two columns when there is room.
- */
-export type RuFieldsetVariant = 'stack' | 'columns' | 'grid';
-
-/**
  * Groups related fields under a legend. No border or surface: spacing and type only. `disabled`
  * disables every control inside (native fieldset behaviour).
  *
@@ -22,7 +15,7 @@ export type RuFieldsetVariant = 'stack' | 'columns' | 'grid';
   selector: 'ru-fieldset',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-fieldset-host', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-fieldset-host' },
   template: `
     <fieldset class="ru-fieldset" [disabled]="disabled()" [attr.aria-describedby]="hint() ? hintId : null">
       <legend class="ru-fieldset-legend">{{ legend() }}</legend>
@@ -43,7 +36,6 @@ export type RuFieldsetVariant = 'stack' | 'columns' | 'grid';
 export class RuFieldset {
   readonly legend = input.required<string>();
   readonly hint = input<string>();
-  readonly variant = input<RuFieldsetVariant>('stack');
   readonly disabled = input(false, { transform: booleanAttribute });
 
   protected readonly hintId = `ru-fieldset-hint-${++uid}`;

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
-import { RuNumberField, ruUsers } from '@ruby/ui';
+import { RuNumberField, RuNumberFieldButtons, ruUsers } from '@ruby/ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 @Component({
@@ -10,54 +10,60 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   template: `
     <sc-page title="Number field" lede="Arrow keys step, Shift steps by ten. Digits roll.">
       <sc-versions>
-        <sc-version name="A" label="Stepper pocket">
+        <sc-version name="split" label="Split ends, default">
+          <ru-form-field class="col narrow">
+            <label ruLabel>Quantity</label>
+            <ru-number-field [(value)]="qty" [min]="0" [max]="99" />
+          </ru-form-field>
+        </sc-version>
+        <sc-version name="start" label="Fused at the start">
           <ru-form-field class="col">
             <label ruLabel>Seats</label>
-            <ru-number-field [(value)]="seats" [min]="1" [max]="250">
+            <ru-number-field buttons="start" [(value)]="seats" [min]="1" [max]="250">
               <ru-icon [icon]="ruUsers" />
             </ru-number-field>
           </ru-form-field>
         </sc-version>
-        <sc-version name="B" label="Split ends">
-          <ru-form-field class="col narrow">
-            <label ruLabel>Quantity</label>
-            <ru-number-field variant="split" [(value)]="qty" [min]="0" [max]="99" />
-          </ru-form-field>
-        </sc-version>
-        <sc-version name="C" label="Scrub handle">
+        <sc-version name="end" label="Fused at the end">
           <ru-form-field class="col">
             <label ruLabel>Opacity</label>
-            <ru-number-field variant="scrub" [(value)]="opacity" [min]="0" [max]="100" [step]="1">
+            <ru-number-field buttons="end" [(value)]="opacity" [min]="0" [max]="100">
               <span class="unit">%</span>
             </ru-number-field>
           </ru-form-field>
         </sc-version>
       </sc-versions>
 
-      <sc-section title="States">
-        <div class="states">
-          <div class="state">
-            <span class="cap">Currency, step 0.5</span>
-            <ru-number-field [value]="12.5" [step]="0.5" [min]="0" [format]="eur" aria-label="Price" />
+      @for (b of placements; track b) {
+        <sc-section [title]="'States, buttons=' + b">
+          <div class="states">
+            <div class="state">
+              <span class="cap">Currency, step 0.5</span>
+              <ru-number-field [buttons]="b" [value]="12.5" [step]="0.5" [min]="0" [format]="eur" aria-label="Price" />
+            </div>
+            <div class="state">
+              <span class="cap">Empty</span>
+              <ru-number-field [buttons]="b" placeholder="Any amount" aria-label="Amount" />
+            </div>
+            <div class="state">
+              <span class="cap">At the minimum</span>
+              <ru-number-field [buttons]="b" [value]="0" [min]="0" aria-label="Guests" />
+            </div>
+            <div class="state">
+              <span class="cap">Error (form)</span>
+              <ru-form-field>
+                <label ruLabel class="sr">Days</label>
+                <ru-number-field [buttons]="b" [formControl]="days" />
+                <p ruError="max">Up to 30 days.</p>
+              </ru-form-field>
+            </div>
+            <div class="state">
+              <span class="cap">Disabled</span>
+              <ru-number-field [buttons]="b" [value]="4" disabled aria-label="Disabled" />
+            </div>
           </div>
-          <div class="state">
-            <span class="cap">Empty</span>
-            <ru-number-field placeholder="Any amount" aria-label="Amount" />
-          </div>
-          <div class="state">
-            <span class="cap">Error (form)</span>
-            <ru-form-field>
-              <label ruLabel class="sr">Days</label>
-              <ru-number-field [formControl]="days" />
-              <p ruError="max">Up to 30 days.</p>
-            </ru-form-field>
-          </div>
-          <div class="state">
-            <span class="cap">Disabled</span>
-            <ru-number-field [value]="4" disabled aria-label="Disabled" />
-          </div>
-        </div>
-      </sc-section>
+        </sc-section>
+      }
     </sc-page>
   `,
   styles: [
@@ -69,6 +75,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   ],
 })
 export class FieldNumberPage {
+  protected readonly placements: RuNumberFieldButtons[] = ['split', 'start', 'end'];
   protected readonly seats = signal<number | null>(12);
   protected readonly qty = signal<number | null>(2);
   protected readonly opacity = signal<number | null>(64);

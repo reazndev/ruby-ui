@@ -19,16 +19,10 @@ import { RuIndicator } from '../foundations/indicator';
 import { RuLayer, RuShape } from '../foundations/shape';
 
 /**
- * - `cells`: one −1 cell per character.
- * - `strip`: one −1 strip; a raised thumb slides to the cell being typed.
- * - `dots`: small dots that open into cells as they fill.
- */
-export type RuOtpVariant = 'cells' | 'strip' | 'dots';
-
-/**
  * A one-time code input on ng-primitives input-otp: one hidden native input (autocomplete
- * `one-time-code`, paste anywhere, SMS autofill) drawn as separate cells. A filled cell pops in
- * with a spring. Works with `[(value)]`, reactive forms and signal forms.
+ * `one-time-code`, paste anywhere, SMS autofill) drawn as separate −1 cells. While focused, a raised
+ * thumb slides to the cell the next character goes into. A filled cell pops in with a spring.
+ * Works with `[(value)]`, reactive forms and signal forms.
  *
  *   <ru-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
  */
@@ -40,30 +34,22 @@ export type RuOtpVariant = 'cells' | 'strip' | 'dots';
   providers: [provideInputOtpState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RuOtp), multi: true }],
   host: {
     class: 'ru-otp',
-    '[attr.data-variant]': 'variant()',
     '[attr.data-complete]': 'value().length === length() ? "" : null',
     '[attr.data-invalid]': 'invalid() ? "" : null',
     '(focusout)': 'onTouched()',
   },
   template: `
     <input ngpInputOtpInput [attr.aria-label]="ariaLabel()" [attr.aria-invalid]="invalid() || null" />
-    @if (variant() === 'strip') {
-      <div class="ru-otp-strip" ruShape ruLayer="-1">
-        <span class="ru-otp-thumb" [ruIndicator]="activeCell()" ruShape ruLayer="1" ruPaint="control"></span>
-        @for (i of cells(); track i) {
-          @if (separatorBefore(i)) {
-            <span class="ru-otp-sep" aria-hidden="true"></span>
-          }
-          <div #cell class="ru-otp-cell"><span ngpInputOtpSlot class="ru-otp-char"></span></div>
-        }
-      </div>
-    } @else {
-      @for (i of cells(); track i) {
-        @if (separatorBefore(i)) {
-          <span class="ru-otp-sep" aria-hidden="true"></span>
-        }
-        <div #cell class="ru-otp-cell" ruShape ruLayer="-1"><span ngpInputOtpSlot class="ru-otp-char"></span></div>
+    <span class="ru-otp-thumb" [ruIndicator]="activeCell()" ruShape ruLayer="1" ruPaint="control"></span>
+    @for (i of cells(); track i) {
+      @if (separatorBefore(i)) {
+        <span class="ru-otp-sep" aria-hidden="true"></span>
       }
+      <div class="ru-otp-cell">
+        <span class="ru-otp-well" ruShape ruLayer="-1"></span>
+        <span #slot class="ru-otp-slot"></span>
+        <span ngpInputOtpSlot class="ru-otp-char"></span>
+      </div>
     }
   `,
   styleUrl: './otp.scss',
@@ -81,13 +67,12 @@ export class RuOtp implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Shows the cells in the danger colour, for a rejected code. */
   readonly invalid = input(false, { transform: booleanAttribute });
-  readonly variant = input<RuOtpVariant>('cells');
   readonly ariaLabel = input('One-time code', { alias: 'aria-label' });
   /** Emits the code once every cell is filled. */
   readonly complete = output<string>();
 
   protected readonly cells = computed(() => Array.from({ length: this.length() }, (_, i) => i));
-  private readonly cellEls = viewChildren<ElementRef<HTMLElement>>('cell');
+  private readonly slots = viewChildren<ElementRef<HTMLElement>>('slot');
   private readonly formDisabled = signal(false);
 
   private readonly state = ngpInputOtp({
@@ -103,11 +88,11 @@ export class RuOtp implements ControlValueAccessor {
     onComplete: (value) => this.complete.emit(value),
   });
 
-  /** The cell the next character goes into, while focused. */
+  /** Where the thumb sits: inside the cell the next character goes into, while focused. */
   protected readonly activeCell = computed(() => {
     if (!this.state.isFocused()) return null;
     const index = Math.min(this.state.selectionStart(), this.length() - 1);
-    return this.cellEls()[index]?.nativeElement ?? null;
+    return this.slots()[index]?.nativeElement ?? null;
   });
 
   private onChange: (value: string) => void = () => {};

@@ -69,13 +69,6 @@
   .ru-dropzone-icon { font-size: 18px; }
 }
 
-.ru-dropzone[data-variant='tile'] {
-  min-height: 0;
-  aspect-ratio: 1;
-  padding: 0;
-  border-radius: 16px;
-}
-
 @keyframes ru-dropzone-march {
   to { stroke-dashoffset: -11; }
 }

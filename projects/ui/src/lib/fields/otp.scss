@@ -1,11 +1,15 @@
 // One-time code cells. The real input is visually hidden by ng-primitives; the cells draw it.
+// Paint order inside the host: the −1 wells, then the raised thumb, then the characters.
 @use '../../../styles/tokens';
 
 .ru-otp {
   --cell-w: calc(42px * var(--density));
   --cell-h: calc(48px * var(--density));
   --cell-r: 12px;
+  // The thumb sits this far inside the cell's well.
+  --thumb-inset: 4px;
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -13,8 +17,9 @@
 
   &[data-invalid] {
     animation: ru-otp-shake var(--t-morph) var(--ease-out);
-    .ru-otp-cell,
-    .ru-otp-strip { --s-ring: var(--danger-line); --focus: var(--danger); color: var(--danger-fg); }
+    --focus: var(--danger);
+    color: var(--danger-fg);
+    .ru-otp-well { --s-ring: var(--danger-line); }
   }
   &:has(input:disabled) { opacity: var(--disabled-opacity); }
 }
@@ -28,14 +33,49 @@
   width: var(--cell-w);
   min-width: 0;
   height: var(--cell-h);
-  border-radius: var(--cell-r);
-  color: var(--fg);
   cursor: text;
 
-  &:has(> [data-active]) { --s-focus: 1; }
+  > .ru-otp-well {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--cell-r);
+  }
 }
 
+// What the thumb measures: the cell minus the inset.
+.ru-otp-slot {
+  position: absolute;
+  inset: var(--thumb-inset);
+  pointer-events: none;
+}
+
+// The thumb carries the focus ring, so the ring travels with it.
+.ru-otp-thumb {
+  z-index: 1;
+  border-radius: calc(var(--cell-r) - var(--thumb-inset));
+  --s-focus: 1;
+  transition:
+    transform var(--t-move) var(--ease-spring),
+    width var(--t-move) var(--ease-spring),
+    height var(--t-move) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out),
+    scale var(--t-move) var(--ease-spring);
+
+  // Hidden while unfocused; it shrinks into the cell instead of blinking out.
+  .ru-otp &[data-empty] {
+    visibility: visible;
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+// Fills the cell: it is the click target that focuses the code input.
 .ru-otp-char {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
   font: 600 20px/1 var(--font);
   font-variant-numeric: tabular-nums;
 
@@ -48,7 +88,7 @@
     width: 1.5px;
     height: 20px;
     border-radius: 1px;
-    background: var(--fg);
+    background: currentColor;
     // A caret blink is a system cadence, not motion: fixed 1s, and steady at Instant.
     animation: ru-otp-blink 1s steps(1) infinite;
     :root[data-speed='0'] & { animation: none; }
@@ -63,49 +103,6 @@
   border-radius: 50%;
   background: var(--fg-3);
   opacity: 0.6;
-}
-
-// ── B · Strip: one well, a raised thumb on the active cell ──────────────
-
-.ru-otp-strip {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 4px;
-  border-radius: calc(var(--cell-r) + 4px);
-
-  &:focus-within { --s-focus: 1; }
-  .ru-otp-cell { height: calc(var(--cell-h) - 8px); }
-  .ru-otp-sep { margin: 0 4px; }
-}
-
-.ru-otp-thumb { border-radius: var(--cell-r); }
-
-// ── C · Dots: each slot is a dot that opens into a cell as it fills ─────
-
-.ru-otp[data-variant='dots'] {
-  gap: 10px;
-  min-height: var(--cell-h);
-
-  // Groups are split by space alone, so the separator never reads as one more dot.
-  .ru-otp-sep { width: 2px; background: none; }
-
-  .ru-otp-cell {
-    width: 12px;
-    height: 12px;
-    border-radius: 6px;
-    transition:
-      width var(--t-morph) var(--ease-spring),
-      height var(--t-morph) var(--ease-spring),
-      border-radius var(--t-morph) var(--ease-spring);
-
-    &:has(> :is([data-filled], [data-active])) {
-      width: var(--cell-w);
-      height: var(--cell-h);
-      border-radius: var(--cell-r);
-    }
-  }
 }
 
 @keyframes ru-otp-pop {

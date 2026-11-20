@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   LOCALE_ID,
   ViewEncapsulation,
   booleanAttribute,
@@ -11,20 +10,18 @@ import {
   numberAttribute,
   output,
   signal,
-  viewChild,
 } from '@angular/core';
 import { NgpFileRejection, ngpFileUpload, provideFileUploadState } from 'ng-primitives/file-upload';
 import { RuIconButton } from '../actions/button';
 import { RuAnimateHeight } from '../effects/animate-height';
-import { RuLayer, RuShape, notchShape } from '../foundations/shape';
-import { RuIcon, ruCircleAlert, ruCircleCheck, ruFile, ruPlus, ruUpload, ruX } from '../icons';
+import { RuLayer, RuShape } from '../foundations/shape';
+import { RuIcon, ruCircleAlert, ruCircleCheck, ruFile, ruUpload, ruX } from '../icons';
 
 /**
  * - `well`: a large −2 well with an icon and a line of text.
  * - `row`: a field-height −2 row, for tight forms.
- * - `tile`: a square −2 tile that sits in a grid of file tiles.
  */
-export type RuDropzoneVariant = 'well' | 'row' | 'tile';
+export type RuDropzoneVariant = 'well' | 'row';
 
 /**
  * Where files are dropped, pasted or picked (ng-primitives file-upload). A −2 well that rises to
@@ -48,17 +45,14 @@ export type RuDropzoneVariant = 'well' | 'row' | 'tile';
     role: 'button',
     '[attr.tabindex]': 'disabled() ? -1 : 0',
     '[attr.aria-disabled]': 'disabled() || null',
-    '[attr.aria-label]': 'variant() === "tile" ? label() : null',
     '[attr.data-variant]': 'variant()',
     '(keydown.enter)': 'open($event)',
     '(keydown.space)': 'open($event)',
   },
   template: `
     <ng-content>
-      <ru-icon class="ru-dropzone-icon" [icon]="variant() === 'tile' ? plus : uploadIcon" />
-      @if (variant() !== 'tile') {
-        <span class="ru-dropzone-label">{{ label() }}</span>
-      }
+      <ru-icon class="ru-dropzone-icon" [icon]="uploadIcon" />
+      <span class="ru-dropzone-label">{{ label() }}</span>
     </ng-content>
   `,
   styleUrl: './dropzone.scss',
@@ -78,7 +72,6 @@ export class RuDropzone {
   readonly rejected = output<NgpFileRejection[]>();
 
   protected readonly uploadIcon = ruUpload;
-  protected readonly plus = ruPlus;
 
   private readonly upload = ngpFileUpload({
     fileTypes: this.accept,
@@ -110,8 +103,7 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
 
 /**
  * One file in an upload list: name, size and progress, and a remove button. `progress` runs from
- * 0 to 1; at 1 (or when left out) the file is done and its icon morphs into a check. The `tile`
- * variant is a card with a progress ring and the remove button in a notched corner.
+ * 0 to 1; at 1 (or when left out) the file is done and its icon morphs into a check.
  *
  *   <ru-file-item name="brief.pdf" [size]="file.size" [progress]="0.4" (remove)="drop(file)" />
  */
@@ -123,45 +115,32 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
   host: {
     class: 'ru-file-item',
     role: 'listitem',
-    '[attr.data-variant]': 'variant()',
     '[attr.data-state]': 'state()',
   },
   template: `
-    <div class="ru-file" [ruShape]="variant() === 'tile' ? notch : ''" [ruShapeTarget]="removeButton()" ruLayer="1">
-      @if (variant() === 'tile') {
-        <span class="ru-file-ring" [style.--p]="progress() ?? 1">
-          <svg viewBox="0 0 36 36" aria-hidden="true">
-            <circle class="ru-file-ring-track" cx="18" cy="18" r="16" pathLength="1" />
-            <circle class="ru-file-ring-fill" cx="18" cy="18" r="16" pathLength="1" />
-          </svg>
-          <ru-icon [icon]="icon()" morph="spring" />
-        </span>
-        <span class="ru-file-name" [title]="name()">{{ name() }}</span>
-      } @else {
-        <ru-icon class="ru-file-icon" [icon]="icon()" morph="spring" />
-        <span class="ru-file-main">
-          <span class="ru-file-line">
-            <span class="ru-file-name" [title]="name()">{{ name() }}</span>
-            <span class="ru-file-meta">
-              @if (error(); as e) {
-                {{ e }}
-              } @else if (state() === 'uploading') {
-                {{ percentText() }}
-              } @else if (size() !== undefined) {
-                {{ sizeText() }}
-              }
-            </span>
+    <div class="ru-file" ruShape ruLayer="1">
+      <ru-icon class="ru-file-icon" [icon]="icon()" morph="spring" />
+      <span class="ru-file-main">
+        <span class="ru-file-line">
+          <span class="ru-file-name" [title]="name()">{{ name() }}</span>
+          <span class="ru-file-meta">
+            @if (error(); as e) {
+              {{ e }}
+            } @else if (state() === 'uploading') {
+              {{ percentText() }}
+            } @else if (size() !== undefined) {
+              {{ sizeText() }}
+            }
           </span>
-          <span class="ru-file-bar" [style.--p]="progress() ?? 1" aria-hidden="true"></span>
         </span>
-      }
+        <span class="ru-file-bar" [style.--p]="progress() ?? 1" aria-hidden="true"></span>
+      </span>
       <button
-        #removeBtn
         ruIconButton
         class="ru-file-remove"
         size="sm"
         round
-        [variant]="variant() === 'tile' ? 'secondary' : 'ghost'"
+        variant="ghost"
         [icon]="x"
         [aria-label]="'Remove ' + name()"
         (click)="remove.emit()"
@@ -178,12 +157,9 @@ export class RuFileItem {
   readonly progress = input<number | null>(null);
   /** An error message; shows instead of the size and turns the item red. */
   readonly error = input<string | null>(null);
-  readonly variant = input<'row' | 'tile'>('row');
   readonly remove = output<void>();
 
   private readonly locale = inject(LOCALE_ID);
-  protected readonly removeButton = viewChild.required('removeBtn', { read: ElementRef });
-  protected readonly notch = notchShape;
   protected readonly x = ruX;
 
   protected readonly state = computed(() => {
@@ -201,13 +177,8 @@ export class RuFileItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [RuAnimateHeight],
-  host: { class: 'ru-file-list', role: 'list', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-file-list', role: 'list' },
   template: `<ng-content />`,
-  styles: `
-    .ru-file-list { display: grid; gap: 8px; min-width: 0; }
-    .ru-file-list[data-variant='tile'] { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
-  `,
+  styles: `.ru-file-list { display: grid; gap: 8px; min-width: 0; }`,
 })
-export class RuFileList {
-  readonly variant = input<'row' | 'tile'>('row');
-}
+export class RuFileList {}
