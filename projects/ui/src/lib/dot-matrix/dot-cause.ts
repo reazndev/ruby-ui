@@ -8,8 +8,12 @@ export interface DotCause {
   readonly y: number;
 }
 
-/** Pointer events that can cause a change: press, release, hover and leave. */
-const POINTER_EVENTS = ['pointerdown', 'pointerup', 'click', 'pointermove', 'pointerover', 'pointerout'] as const;
+/**
+ * Pointer events that can cause a change: press, release, hover and leave. `pointermove` is left
+ * out on purpose: it fires on every frame while the mouse travels, so a timer change that renders
+ * during any mouse movement would be taken for a touch.
+ */
+const POINTER_EVENTS = ['pointerdown', 'pointerup', 'click', 'pointerover', 'pointerout'] as const;
 
 type Noted = { pointer: true; x: number; y: number } | { pointer: false };
 
