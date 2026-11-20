@@ -16,6 +16,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { watchVisible } from '../pixel/core/visible';
 import { RuDotCause } from './dot-cause';
 import { DOT_ORDER, DotEngine, DotLoop, DotMask, DotOrder, DotPaint, DotShape } from './dot-engine';
 import { DotFrame } from './dot-frame';
@@ -115,15 +116,9 @@ export class RuDotMatrix {
   constructor() {
     afterNextRender(() => {
       const engine = new DotEngine(this.canvas().nativeElement);
-      const doc = this.host.ownerDocument;
-      let onScreen = false;
-      const sync = () => engine.setVisible(onScreen && !doc.hidden);
-      const io = new IntersectionObserver(([entry]) => ((onScreen = entry.isIntersecting), sync()));
-      io.observe(this.host);
-      doc.addEventListener('visibilitychange', sync);
+      const unwatch = watchVisible(this.host, (visible) => engine.setVisible(visible));
       this.destroy.onDestroy(() => {
-        io.disconnect();
-        doc.removeEventListener('visibilitychange', sync);
+        unwatch();
         engine.destroy();
       });
       this.engine.set(engine);
