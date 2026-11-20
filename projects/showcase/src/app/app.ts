@@ -1,5 +1,5 @@
 import { A11yModule } from '@angular/cdk/a11y';
-import { NgTemplateOutlet } from '@angular/common';
+import { Location, NgTemplateOutlet } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import {
   ChangeDetectionStrategy,
@@ -18,6 +18,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import {
   RU_SPEEDS,
   RuAnimateHeight,
+  RuButton,
   RuField,
   RuIcon,
   RuIconButton,
@@ -38,6 +39,7 @@ import {
   ruSun,
 } from '@ruby/ui';
 import { filter, map } from 'rxjs';
+import { BROWSE_SEARCH_ID } from './browse/search-id';
 import { PAGES, PAGE_GROUPS, ShowcasePage } from './pages/registry';
 
 const COLLAPSED_KEY = 'sc-collapsed';
@@ -74,16 +76,19 @@ function isEditable(target: EventTarget | null): boolean {
     RuSearchClear,
     RuKbd,
     RuAnimateHeight,
+    RuButton,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.scss',
   host: {
     '[class.narrow]': 'narrow()',
     '[class.drawer-open]': 'drawerOpen()',
+    '[class.home]': 'home()',
     '(document:keydown)': 'onKey($event)',
   },
   template: `
     <a class="skip" href="#sc-main" (click)="skipToContent($event)">Skip to content</a>
+    @if (!home()) {
     <aside
       #side
       id="sc-side"
@@ -148,13 +153,26 @@ function isEditable(target: EventTarget | null): boolean {
       }
       <a class="sketch" href="sketch/index.html">Sketch</a>
     </aside>
+    }
     @if (drawerOpen()) {
       <button class="scrim" type="button" aria-label="Close navigation" tabindex="-1" (click)="drawerOpen.set(false)"></button>
     }
 
     <div class="main">
       <header class="bar">
-        @if (narrow()) {
+        @if (home()) {
+          <a class="bar-brand" routerLink="/">ruby-ui</a>
+          <button class="search-hint" type="button" (click)="focusSearch()">
+            <ru-icon [icon]="searchIcon" />
+            <span>Search</span>
+            <ru-kbd keys="/" />
+          </button>
+          @if (!narrow()) {
+            <ng-container [ngTemplateOutlet]="speedControl" />
+            <ng-container [ngTemplateOutlet]="themeControl" />
+          }
+          <a ruButton size="sm" variant="primary" [routerLink]="'/' + firstComponent">Components</a>
+        } @else if (narrow()) {
           <button
             ruIconButton
             round
@@ -221,6 +239,15 @@ export class App {
   protected readonly query = signal('');
   private readonly collapsed = signal<string[]>(loadCollapsed());
   protected readonly drawerOpen = signal(false);
+  /** The browse page runs full width with a slim bar; every other page sits in the sidebar shell. */
+  protected readonly home = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => this.path() === ''),
+    ),
+    { initialValue: inject(Location).path().split(/[?#]/)[0] === '' },
+  );
+  protected readonly firstComponent = PAGES.find((p) => p.group === 'Actions')?.path ?? '';
   protected readonly narrow = toSignal(inject(BreakpointObserver).observe(NARROW).pipe(map((s) => s.matches)), {
     initialValue: false,
   });
@@ -234,8 +261,8 @@ export class App {
       .filter((g) => g.pages.length);
   });
 
-  private readonly side = viewChild.required<ElementRef<HTMLElement>>('side');
-  private readonly filterInput = viewChild.required<ElementRef<HTMLInputElement>>('filter');
+  private readonly side = viewChild<ElementRef<HTMLElement>>('side');
+  private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filter');
 
   constructor() {
     effect(() => !this.narrow() && this.drawerOpen.set(false));
@@ -273,7 +300,7 @@ export class App {
 
   protected openDrawer(): void {
     this.drawerOpen.set(true);
-    afterNextRender(() => this.filterInput().nativeElement.focus(), { injector: this.injector });
+    afterNextRender(() => this.filterInput()?.nativeElement.focus(), { injector: this.injector });
   }
 
   protected onKey(event: KeyboardEvent): void {
@@ -281,8 +308,9 @@ export class App {
       this.drawerOpen.set(false);
     } else if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditable(event.target)) {
       event.preventDefault();
+      if (this.home()) return this.focusSearch();
       if (this.narrow()) this.drawerOpen.set(true);
-      this.filterInput().nativeElement.focus();
+      this.filterInput()?.nativeElement.focus();
     }
   }
 
@@ -290,6 +318,17 @@ export class App {
   protected skipToContent(event: Event): void {
     event.preventDefault();
     document.getElementById('sc-main')?.focus();
+  }
+
+  /** Focuses the browse page's search field (it owns the id). */
+  protected focusSearch(): void {
+    const search = document.getElementById(BROWSE_SEARCH_ID);
+    search?.scrollIntoView({ block: 'center', behavior: this.motion.instant() ? 'auto' : 'smooth' });
+    search?.focus({ preventScroll: true });
+  }
+
+  private path(): string {
+    return this.router.url.split(/[?#]/)[0].slice(1);
   }
 
   protected setSpeed(value: unknown): void {
@@ -306,10 +345,10 @@ export class App {
 
   /** Expands the active page's group and scrolls its link into view in the sidebar. */
   private revealActive(): void {
-    const path = this.router.url.split(/[?#]/)[0].slice(1);
+    const path = this.path();
     const group = PAGES.find((p: ShowcasePage) => p.path === path)?.group;
     if (group && this.collapsed().includes(group)) this.setCollapsed(this.collapsed().filter((n) => n !== group));
-    afterNextRender(() => this.side().nativeElement.querySelector('a.active')?.scrollIntoView({ block: 'nearest' }), {
+    afterNextRender(() => this.side()?.nativeElement.querySelector('a.active')?.scrollIntoView({ block: 'nearest' }), {
       injector: this.injector,
     });
   }

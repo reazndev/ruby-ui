@@ -17,7 +17,7 @@ export interface GradientOptions {
 
 export const GRADIENT_DEFAULTS: GradientOptions = {
   colors: ['--ruby-1000', '--ruby-900', '--ruby-bright', '--ruby-700', '--purple-300', '--page'],
-  grain: 0.5,
+  grain: 0.4,
 };
 
 const MAX_STOPS = 8;

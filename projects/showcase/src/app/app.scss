@@ -181,3 +181,46 @@ $bar-height: 56px;
   }
 }
 .content:focus { outline: none; }
+
+// Browse page: full width under a slim bar that floats over the hero.
+:host(.home) {
+  grid-template-columns: minmax(0, 1fr);
+
+  .bar {
+    position: fixed;
+    inset: 0 0 auto;
+    justify-content: flex-start;
+    height: 52px;
+    padding: 0 20px;
+    background: color-mix(in oklab, var(--page) 72%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 1px 0 var(--row-line);
+  }
+  .bar-brand { margin-right: 4px; }
+  .content { padding: 0; }
+}
+
+.search-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h-sm);
+  margin-right: auto;
+  padding: 0 4px 0 10px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-3);
+  font: 500 13px/1 var(--font);
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
+
+  &:hover { color: var(--fg-2); background: var(--hover-fill); }
+  &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+}
+
+:host(.home.narrow) {
+  .bar { padding: 0 12px; gap: 6px; }
+  .search-hint span, .search-hint ru-kbd { display: none; }
+  .search-hint { width: var(--h-sm); padding: 0; justify-content: center; }
+}
