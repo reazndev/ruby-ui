@@ -131,7 +131,7 @@
 </ng-template>
 
 <ng-template #actionsTpl>
-  <ru-menu class="ru-cmd-action-menu" variant="compact" [ruHotkeyScope]="scope + '-actions'">
+  <ru-menu class="ru-cmd-action-menu" [ruHotkeyScope]="scope + '-actions'">
     @if (activeHit(); as hit) {
       <div ruMenuLabel>{{ hit.command.label }}</div>
       <button ruMenuItem (click)="choose(hit)">

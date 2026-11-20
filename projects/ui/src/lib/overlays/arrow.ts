@@ -1,4 +1,6 @@
-import { Point, ShapeKind, rectShape } from '../foundations/shape';
+import { afterRenderEffect } from '@angular/core';
+import { injectOverlay } from 'ng-primitives/portal';
+import { Point, RuShape, ShapeKind, rectShape } from '../foundations/shape';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
@@ -72,3 +74,18 @@ export const arrowShape: ShapeKind = (ctx) => {
   };
   return bump[side]();
 };
+
+/**
+ * The shape only redraws on resize, so follow floating-ui's arrow and placement by hand. The
+ * marker's inset is written after this effect runs, so draw on the next frame. Call it in the
+ * constructor of a float that draws `arrowShape`.
+ */
+export function redrawOnArrowMove(shape: () => RuShape): void {
+  const overlay = injectOverlay();
+  afterRenderEffect((onCleanup) => {
+    overlay.arrowPosition();
+    overlay.finalPlacement();
+    const frame = requestAnimationFrame(() => shape().redraw());
+    onCleanup(() => cancelAnimationFrame(frame));
+  });
+}

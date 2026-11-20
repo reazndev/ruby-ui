@@ -47,11 +47,13 @@
     opacity: 1;
     transform: none;
   }
+  // Shrinks back into the trigger's box (set by the morph), or settles in place without one.
   &[data-exit] {
     opacity: 0;
-    transform: scale(0.97);
-    transition-timing-function: var(--ease-out);
-    transition-duration: var(--t-hover);
+    transform: var(--dialog-exit, scale(0.97));
+    transition:
+      opacity var(--t-move) var(--ease-out),
+      transform var(--t-move) var(--ease-io);
   }
 }
 
@@ -80,68 +82,4 @@
   justify-content: flex-end;
   gap: 8px;
   margin-top: 14px;
-}
-
-// Alert dialog badge: sits in the notch cut into the top-left corner.
-.ru-dialog-surface:has(.ru-dialog-badge) {
-  --notch-gap: 6px;
-  --notch-shoulder: 12px;
-  padding-top: 26px;
-  // Clears the badge and its notch (badge 44px + gap 6px, minus the panel padding).
-  padding-left: 56px;
-
-  .ru-dialog-title {
-    margin-top: 2px;
-  }
-}
-.ru-dialog-badge {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-size: 20px;
-}
-.ru-dialog[data-tone='danger'] .ru-dialog-badge {
-  background: var(--danger-bg);
-  color: var(--danger-fg);
-  box-shadow: inset 0 0 0 1px var(--danger-line);
-}
-
-// B · Morph: the panel grows out of the trigger with JS; skip the CSS entrance.
-.ru-dialog[data-motion='morph'][data-enter] {
-  transition: none;
-}
-.ru-dialog[data-motion='morph'][data-exit] {
-  transform: scale(0.6);
-  transition:
-    opacity var(--t-hover) var(--ease-out),
-    transform var(--t-move) var(--ease-io);
-}
-
-// C · Sheet: a bottom sheet on narrow screens.
-@media (max-width: 640px) {
-  .ru-dialog[data-motion='sheet'] {
-    top: auto;
-    width: 100%;
-    margin: 0;
-    opacity: 1;
-    transform: translateY(100%);
-    transition: transform var(--t-enter) var(--ease-out);
-
-    .ru-dialog-surface {
-      padding-bottom: max(22px, env(safe-area-inset-bottom));
-      border-radius: var(--r-card) var(--r-card) 0 0;
-    }
-    &[data-enter] {
-      transform: none;
-    }
-    &[data-exit] {
-      transform: translateY(100%);
-      transition-duration: var(--t-move);
-    }
-  }
 }

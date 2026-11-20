@@ -6,7 +6,6 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterRenderEffect,
-  booleanAttribute,
   effect,
   inject,
   input,
@@ -15,7 +14,6 @@ import {
 import { injectOverlay } from 'ng-primitives/portal';
 import {
   NgpTooltip,
-  NgpTooltipArrow,
   NgpTooltipTrigger,
   injectTooltipContext,
   injectTooltipTriggerState,
@@ -24,22 +22,21 @@ import {
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import { RuShape } from '../foundations/shape';
-import { arrowShape } from './arrow';
 import { floatMotion } from './float';
 import { RuKbd } from '../fields/kbd';
-import { redrawOnArrowMove } from './popover';
 
 export interface RuTooltipContent {
   readonly label: string;
   readonly kbd: string;
   readonly description: string;
-  readonly arrow: boolean;
 }
 
 /**
- * A short label on hover or keyboard focus, with an optional key hint.
+ * A short label on hover or keyboard focus, with an optional key hint. Add a description for the
+ * rich form: a bold title over a quieter line that wraps at `--tooltip-max` (220px).
  *
  *   <button ruTooltip="Archive" ruTooltipKbd="e">…</button>
+ *   <button ruTooltip="Snooze" ruTooltipDescription="Hides the thread until the time you pick.">…</button>
  *
  * Triggers form one delay group: after the first tooltip shows, moving to another trigger within
  * the cooldown shows its tooltip at once, and the tooltip glides over from the previous trigger.
@@ -62,16 +59,14 @@ export class RuTooltipTrigger {
   readonly label = input.required<string>({ alias: 'ruTooltip' });
   /** Shortcut shown after the label, in `ru-kbd` syntax (`mod+k`, `e`). */
   readonly kbd = input('', { alias: 'ruTooltipKbd' });
-  /** A second, quieter line under the label. */
+  /** A second, quieter line under the label; switches to the rich form. */
   readonly description = input('', { alias: 'ruTooltipDescription' });
-  /** Draws a bump that points at the trigger. */
-  readonly arrow = input(false, { alias: 'ruTooltipArrow', transform: booleanAttribute });
 
   constructor() {
     const state = injectTooltipTriggerState<RuTooltipContent>();
     state().setTooltip(RuTooltip);
     effect(() =>
-      state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description(), arrow: this.arrow() }),
+      state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description() }),
     );
   }
 }
@@ -81,20 +76,16 @@ let last: { left: number; top: number; width: number; height: number; body: Node
 
 @Component({
   selector: 'ru-tooltip',
-  imports: [RuShape, RuKbd, NgpTooltipArrow],
+  imports: [RuShape, RuKbd],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpTooltip],
   host: {
     class: 'ru-tooltip ru-float',
-    '[class.ru-float-arrowed]': 'content().arrow',
     '[class.ru-tooltip-rich]': '!!content().description',
   },
   template: `
-    <div class="ru-float-surface" [ruShape]="content().arrow ? arrowShape : ''" [ruShapeTarget]="marker()?.nativeElement">
-      @if (content().arrow) {
-        <span #marker class="ru-float-arrow" ngpTooltipArrow></span>
-      }
+    <div class="ru-float-surface" ruShape>
       <span #clip class="ru-tooltip-clip">
         <span #body class="ru-tooltip-body">
           <span class="ru-tooltip-text">
@@ -114,9 +105,6 @@ let last: { left: number; top: number; width: number; height: number; body: Node
 })
 export class RuTooltip {
   protected readonly content = injectTooltipContext<RuTooltipContent>();
-  protected readonly arrowShape = arrowShape;
-  protected readonly marker = viewChild<ElementRef<HTMLElement>>('marker');
-  private readonly surface = viewChild.required(RuShape);
   private readonly clip = viewChild.required<ElementRef<HTMLElement>>('clip');
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly motion = inject(RuMotion);
@@ -125,7 +113,6 @@ export class RuTooltip {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     floatMotion({ from: 0.94, enter: (h) => this.glide(h) });
-    redrawOnArrowMove(() => this.surface());
     // Remember where this tooltip sits while it is placed; once detached it has no position.
     let placed: { left: number; top: number; width: number; height: number } | null = null;
     afterRenderEffect(() => {
@@ -138,10 +125,10 @@ export class RuTooltip {
     });
   }
 
-  /** Glides from the previous tooltip of the delay group: position, width and a directional label swap. */
+  /** Glides from the previous tooltip of the delay group: position, size and a directional label swap. */
   private glide(host: HTMLElement): boolean {
     const from = last;
-    if (!from || !this.overlay.instantTransition()) return false;
+    if (!from || this.motion.instant() || !this.overlay.instantTransition()) return false;
     const { x = 0, y = 0 } = this.overlay.position();
     const dx = from.left - x;
     const dy = from.top - y;
@@ -150,8 +137,8 @@ export class RuTooltip {
     const easing = RU_EASE.io;
     host.animate(
       [
-        { transform: `translate(${dx}px, ${dy}px)`, width: `${from.width}px` },
-        { transform: 'none', width: `${host.offsetWidth}px` },
+        { transform: `translate(${dx}px, ${dy}px)`, width: `${from.width}px`, height: `${from.height}px` },
+        { transform: 'none', width: `${host.offsetWidth}px`, height: `${host.offsetHeight}px` },
       ],
       { duration, easing },
     );

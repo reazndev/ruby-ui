@@ -1,6 +1,5 @@
 export * from './float';
 export * from './arrow';
-export * from './rail-join';
 export * from './popover';
 export * from './tooltip';
 export * from './menu';

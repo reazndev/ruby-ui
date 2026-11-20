@@ -3,16 +3,33 @@
 @include float.keyframes;
 @include float.surface-rules;
 
-.ru-menu {
-  --rail-join: 6px;
-}
-
 .ru-menu-surface {
   min-width: 224px;
   max-width: calc(100vw - 16px);
   padding: 4px;
   border-radius: var(--r-float);
   font-size: 13px;
+  // Where a fused submenu steps away from the menu's edge.
+  --join-radius: var(--row-r);
+}
+
+// A fused submenu: the root menu's surface draws this panel, so its own paint and shadow are off.
+.ru-menu[data-fused] {
+  > .ru-menu-surface {
+    --s-top: transparent;
+    --s-bot: transparent;
+    --s-ring: transparent;
+    --s-hl: transparent;
+    --s-shade: transparent;
+    --s-drop: drop-shadow(0 0 0 transparent);
+  }
+  // The surface folds back into its row; only the content fades.
+  &[data-exit] {
+    animation-name: ru-menu-fused-out;
+  }
+}
+@keyframes ru-menu-fused-out {
+  to { opacity: 0; }
 }
 
 .ru-menu-item {
@@ -110,92 +127,14 @@
   color: var(--fg-3);
   font: 600 11px var(--font);
 }
-.ru-menu [ruMenuFooter] {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 4px -4px -4px;
-  padding: 7px 12px 7px 12px;
-  border-top: 1px solid var(--row-line);
-  color: var(--fg-3);
-  font: 600 11px var(--font);
-
-  > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-}
-
-// The one highlight. It springs between items (ruIndicator) and blurs while it travels.
+// The one highlight: a soft pill that springs between items (ruIndicator) and blurs while it travels.
 .ru-menu-highlight {
+  --s-top: var(--hover-fill);
+  --s-bot: var(--hover-fill);
   z-index: 0;
   border-radius: var(--row-r);
   animation: ru-menu-highlight-in var(--t-hover) var(--ease-out);
 }
 @keyframes ru-menu-highlight-in {
   from { opacity: 0; }
-}
-
-// A · Pill: a soft fill.
-.ru-menu[data-variant='pill'] .ru-menu-highlight {
-  --s-top: var(--hover-fill);
-  --s-bot: var(--hover-fill);
-}
-
-// B · Rail: a tinted highlight that grows out of a rail on the left edge.
-.ru-menu[data-variant='rail'] {
-  --rail-tint: var(--selected-fill);
-
-  .ru-menu-surface {
-    padding: 10px 6px;
-  }
-  .ru-menu-rail {
-    position: absolute;
-    left: 6px;
-    top: 4px;
-    bottom: 4px;
-    width: 3px;
-    border-radius: 2px;
-    background: var(--rail-tint);
-  }
-  .ru-menu-item {
-    margin-left: 3px;
-    width: calc(100% - 3px);
-    border-radius: 0 var(--row-r) var(--row-r) 0;
-  }
-  .ru-menu-highlight {
-    --s-top: var(--rail-tint);
-    --s-bot: var(--rail-tint);
-    border-radius: 0 var(--row-r) var(--row-r) 0;
-  }
-  hr {
-    margin-left: 14px;
-  }
-}
-
-// C · Compact: dense rows, a shortcut column and a sunken highlight.
-.ru-menu[data-variant='compact'] {
-  .ru-menu-surface {
-    min-width: 260px;
-    padding: 4px;
-    border-radius: calc(var(--r-float) - 2px);
-  }
-  .ru-menu-item {
-    height: calc(var(--h-row) - 2px);
-    padding: 0 8px;
-    gap: 8px;
-    border-radius: calc(var(--row-r) - 2px);
-    font-size: 12px;
-  }
-  .ru-menu-item > ru-icon {
-    font-size: 15px;
-  }
-  .ru-menu-highlight {
-    border-radius: calc(var(--row-r) - 2px);
-  }
-  [ruMenuLabel] {
-    padding: 8px 8px 3px;
-  }
 }

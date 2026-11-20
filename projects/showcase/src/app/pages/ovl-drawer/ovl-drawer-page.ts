@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RU_DIALOG, RuButton, RuDrawer, RuIcon, ruCalendar, ruClock, ruFilter, ruMapPin, ruSlidersHorizontal } from '@ruby/ui';
+import { RU_DIALOG, RuButton, RuDrawer, RuIcon, ruCalendar, ruClock, ruFilter, ruMapPin } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
@@ -10,14 +10,11 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
   template: `
     <sc-page title="Drawer" lede="A sheet that follows the finger and snaps. Drag it down to close.">
       <sc-versions>
-        <sc-version name="A" label="Snap points">
+        <sc-version name="Snap points" label='side="bottom" [snapPoints], default'>
           <button ruButton [icon]="mapPin" [ruDialogTrigger]="snapping">Details</button>
         </sc-version>
-        <sc-version name="B" label="Side sheet">
+        <sc-version name="Side sheet" label='side="right"'>
           <button ruButton [icon]="filter" [ruDialogTrigger]="side">Filters</button>
-        </sc-version>
-        <sc-version name="C" label="Fit content">
-          <button ruButton [icon]="sliders" [ruDialogTrigger]="fit">Options</button>
         </sc-version>
       </sc-versions>
     </sc-page>
@@ -45,16 +42,6 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       </ru-drawer>
     </ng-template>
 
-    <ng-template #fit>
-      <ru-drawer label="Options">
-        <p class="title">Options</p>
-        <p class="muted">Sized to its content.</p>
-        <div class="row end">
-          <button ruButton variant="ghost" ruDialogClose>Cancel</button>
-          <button ruButton variant="primary" ruDialogClose>Done</button>
-        </div>
-      </ru-drawer>
-    </ng-template>
   `,
   styles: `
     ${OVL_STYLES}
@@ -67,7 +54,6 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 export class OvlDrawerPage {
   protected readonly mapPin = ruMapPin;
   protected readonly filter = ruFilter;
-  protected readonly sliders = ruSlidersHorizontal;
   protected readonly rows = [
     { icon: ruMapPin, label: 'Langstrasse 12, Zürich' },
     { icon: ruClock, label: 'Open until 22:00' },

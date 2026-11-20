@@ -10,20 +10,25 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
   template: `
     <sc-page title="Hover card" lede="A preview that grows from a link or avatar while the pointer rests on it.">
       <sc-versions>
-        <sc-version name="A" label="Profile, arrow">
+        <sc-version name="Arrow" label="arrow, default">
           <p class="line">Reviewed by <a href="#" class="mention" (click)="$event.preventDefault()" [ruHoverCardTrigger]="profile">&#64;mira</a> today.</p>
         </sc-version>
-        <sc-version name="B" label="Avatar, side">
-          <button class="avatar" aria-label="Mira Holt" [ruHoverCardTrigger]="profile" ruHoverCardTriggerPlacement="right">MH</button>
-        </sc-version>
-        <sc-version name="C" label="Link preview">
+        <sc-version name="Plain" label='[arrow]="false"'>
           <p class="line">Read the <a href="#" class="mention" (click)="$event.preventDefault()" [ruHoverCardTrigger]="preview">motion notes</a>.</p>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Placements">
+        <div class="row">
+          @for (side of sides; track side) {
+            <button class="avatar" [attr.aria-label]="'Mira Holt, ' + side" [ruHoverCardTrigger]="profile" [ruHoverCardTriggerPlacement]="side">MH</button>
+          }
+        </div>
+      </sc-section>
     </sc-page>
 
     <ng-template #profile>
-      <ru-hover-card arrow>
+      <ru-hover-card>
         <div class="who">
           <span class="avatar big">MH</span>
           <div>
@@ -36,7 +41,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     </ng-template>
 
     <ng-template #preview>
-      <ru-hover-card>
+      <ru-hover-card [arrow]="false">
         <div class="thumb"></div>
         <p class="title">Motion rules</p>
         <p class="muted">Origin, direction, blur and one global speed.</p>
@@ -60,6 +65,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
   `,
 })
 export class OvlHoverCardPage {
+  protected readonly sides = ['top', 'right', 'bottom', 'left'] as const;
   protected readonly calendar = ruCalendar;
   protected readonly external = ruExternalLink;
 }
