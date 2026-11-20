@@ -58,8 +58,8 @@ const CONFIRM_WINDOW_MS = 3000;
         <ru-icon [icon]="i" />
       }
       <span class="ru-hold-label">
-        <span class="ru-hold-idle" [attr.aria-hidden]="arming() ? 'true' : null"><ng-content /></span>
-        <span class="ru-hold-confirm" [attr.aria-hidden]="arming() ? null : 'true'">{{ confirmLabel() }}</span>
+        <span class="ru-hold-idle"><ng-content /></span>
+        <span class="ru-hold-confirm">{{ confirmLabel() }}</span>
       </span>
     </span>
   `,
