@@ -10,11 +10,13 @@ import {
   inject,
   input,
   numberAttribute,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
+import { onScreen } from '../effects/on-screen';
 
 /**
  * - `strip`: items spaced wide on the ground, faded at both ends (a logo strip).
@@ -27,7 +29,7 @@ export type RuMarqueeLook = 'strip' | 'rail' | 'tray';
  * A row of items that loops sideways. The items are copied as often as needed to fill the row;
  * the copies are hidden from screen readers and the keyboard. Pointing at it (or focusing inside)
  * eases it to a stop, and leaving eases it back up. On touch, a tap stops it and the next tap
- * starts it again (WCAG 2.2.2). At Instant it holds still.
+ * starts it again (WCAG 2.2.2). At Instant it holds still, and off screen it pauses.
  *
  *   <ru-marquee speed="40"><span>Linear</span><span>Figma</span>…</ru-marquee>
  *   <ru-marquee look="rail" reverse>…</ru-marquee>      cards, travels right
@@ -71,6 +73,8 @@ export class RuMarquee {
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly group = viewChild.required<ElementRef<HTMLElement>>('group');
   private readonly motion = inject(RuMotion);
+  /** Off screen or in a hidden tab the loop pauses, so it never runs where nobody sees it. */
+  private readonly visible = onScreen(this.host);
   private anim: Animation | null = null;
   private rate = 1;
   private raf = 0;
@@ -101,6 +105,10 @@ export class RuMarquee {
         cancelAnimationFrame(this.raf);
         this.anim?.cancel();
       });
+    });
+    effect(() => {
+      const visible = this.visible();
+      untracked(() => (visible ? this.anim?.play() : this.anim?.pause()));
     });
     effect(() => {
       this.motion.factor();
@@ -163,5 +171,6 @@ export class RuMarquee {
     });
     this.anim.currentTime = (progress ?? 0) * duration;
     this.anim.updatePlaybackRate(Math.max(0.0001, this.rate));
+    if (!untracked(this.visible)) this.anim.pause();
   }
 }
