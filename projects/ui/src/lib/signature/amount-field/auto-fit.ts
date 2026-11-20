@@ -1,9 +1,12 @@
-import { DOCUMENT, DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, inject, input, numberAttribute, signal } from '@angular/core';
+import { DOCUMENT, DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, inject, input, numberAttribute } from '@angular/core';
 
 /**
  * Shrinks the font so a line of text always fits: big while short, smaller as it grows, never
- * wrapping or scrolling. The size glides to its new value (give the element a `font-size`
- * transition). Inputs fit their own box; other elements fit their parent's content box.
+ * wrapping or scrolling. A growing size glides to its new value (give the element a `font-size`
+ * transition); a shrinking one lands at once, since the text already overflows and gliding would
+ * clip or scroll it. `data-fit` says which, `glide` or `snap` (shrinking, or the first fit), so
+ * the transition can be turned off on `snap`. Inputs fit their own box; other elements fit their
+ * parent's content box.
  *
  *   <input [ruAutoFit]="text()" [ruAutoFitMax]="44" [ruAutoFitMin]="20" />
  *
@@ -12,29 +15,33 @@ import { DOCUMENT, DestroyRef, Directive, ElementRef, afterNextRender, afterRend
  */
 @Directive({
   selector: '[ruAutoFit]',
-  host: { '[style.font-size.px]': 'size()' },
 })
 export class RuAutoFit {
   readonly text = input.required<string>({ alias: 'ruAutoFit' });
   readonly max = input(44, { alias: 'ruAutoFitMax', transform: numberAttribute });
   readonly min = input(18, { alias: 'ruAutoFitMin', transform: numberAttribute });
 
-  protected readonly size = signal(44);
   private readonly el: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
   private readonly doc = inject(DOCUMENT);
   private mirror: HTMLElement | null = null;
+  /** The current size; 0 until the first fit. */
+  private size = 0;
 
   constructor() {
     let observer: ResizeObserver | null = null;
+    const onInput = () => this.fit((this.el as HTMLInputElement).value);
     afterNextRender(() => {
       const box = this.box();
       if (!box) return;
       observer = new ResizeObserver(() => this.fit(this.text()));
       observer.observe(box);
+      // An input shows a typed character before the next render: fit it in the same frame.
+      if (this.el instanceof HTMLInputElement) this.el.addEventListener('input', onInput);
     });
     afterRenderEffect(() => this.fit(this.text()));
     inject(DestroyRef).onDestroy(() => {
       observer?.disconnect();
+      this.el.removeEventListener('input', onInput);
       this.mirror?.remove();
     });
   }
@@ -53,8 +60,12 @@ export class RuAutoFit {
     const width = this.measure(text || '0', max);
     if (!room || !width) return;
     // A hair of slack, so the caret after the last digit still fits.
-    const next = Math.max(this.min(), Math.min(max, (max * room * 0.97) / width));
-    this.size.set(Math.round(next * 4) / 4);
+    const next = Math.round(Math.max(this.min(), Math.min(max, (max * room * 0.97) / width)) * 4) / 4;
+    if (next === this.size) return;
+    // Written straight to the element, so the size changes in the frame the text does.
+    this.el.dataset['fit'] = this.size && next > this.size ? 'glide' : 'snap';
+    this.el.style.fontSize = `${next}px`;
+    this.size = next;
   }
 
   /** The text's width at the largest size, in this element's font. */

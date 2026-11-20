@@ -56,6 +56,9 @@
   color: var(--fg);
   // The auto-fit size glides instead of jumping (motion rule 4: reacting uses ease-out).
   transition: font-size var(--t-move) var(--ease-out);
+
+  // A shrinking size (and the first fit) lands at once: the text already overflows, a glide would clip it.
+  &[data-fit='snap'] { transition: none; }
 }
 
 input.amount {
