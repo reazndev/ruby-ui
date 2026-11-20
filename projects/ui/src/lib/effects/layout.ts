@@ -13,6 +13,8 @@ interface Box {
 const sameBox = (a: Box, b: Box) =>
   Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1 && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
 
+const resizes = (a: Box, b: Box) => Math.abs(a.w - b.w) >= 1 || Math.abs(a.h - b.h) >= 1;
+
 const springProgress = springCurve(RU_BOUNCE.calm);
 
 /**
@@ -21,7 +23,7 @@ const springProgress = springCurve(RU_BOUNCE.calm);
  * content and G2 corners never stretch, and a directional motion blur smears along the path.
  * Reordered list items, a pill that grows, a panel that changes side. A window resize applies at
  * once. At Instant nothing animates. Layout that moves without a render (a neighbour folding
- * itself away) is followed quietly, so the next glide starts from where the element stands.
+ * itself away) is followed too: steps along the line track it, a wrap to another line glides.
  *
  *   @for (chip of chips(); track chip.id) { <span ruLayout>{{ chip.label }}</span> }
  */
@@ -39,6 +41,8 @@ export class RuLayout {
   /** The parent and siblings: when one resizes between renders, this element may have moved. */
   private watch?: ResizeObserver;
   private watched = new Set<Element>();
+  /** Width plus height of each watched element at the last observation. */
+  private sizes = new WeakMap<Element, number>();
 
   constructor() {
     afterEveryRender({ mixedReadWrite: () => this.measure() });
@@ -60,17 +64,58 @@ export class RuLayout {
     });
   }
 
-  /** Takes the current box as the resting one, unless a glide is under way. */
-  private settle(): void {
+  /**
+   * A neighbour resized between renders, so this element may have moved. A step no larger than
+   * the neighbours' change (`shift`) follows a neighbour that animates itself (a chip folding
+   * away) and is taken as it comes. A jump (wrapping to another line) glides, by transform only:
+   * animating size here would resize what the observer watches. A glide under way keeps its start
+   * and retargets its end.
+   * An element running its own animation (folding, entering) is left to it.
+   */
+  private follow(shift: number): void {
     const el = this.host;
-    if (!this.box || this.anim?.playState === 'running' || el.offsetParent !== this.parent) return;
-    this.box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+    const prev = this.box;
+    if (!prev || el.offsetParent !== this.parent) return;
+    const anim = this.anim?.playState === 'running' ? this.anim : undefined;
+    const flight = anim && this.flight;
+    if (anim && (!flight || resizes(flight.from, flight.to))) return;
+    const next: Box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+    this.box = next;
+    if (flight) {
+      flight.to = next;
+      (anim.effect as KeyframeEffect).setKeyframes(this.travel(flight.from, next));
+      return;
+    }
+    const jumped = Math.abs(next.x - prev.x) + Math.abs(next.y - prev.y) > shift + 1;
+    if (!jumped || this.motion.instant() || el.getAnimations().length) return;
+    this.play({ ...prev, w: next.w, h: next.h }, next, []);
+  }
+
+  /** Keyframes that carry the element from one box to another of the same size. */
+  private travel(from: Box, to: Box): Keyframe[] {
+    return [{ transform: `translate(${from.x - to.x}px, ${from.y - to.y}px)` }, { transform: 'none' }];
+  }
+
+  /**
+   * How far the animating neighbours changed size since the last observation. A neighbour
+   * shrinking by this much moves this element by at most this much; anything further is a jump.
+   * Neighbours that only resize as a result (a flexible input taking the rest of a line) do not
+   * count.
+   */
+  private shift(entries: ResizeObserverEntry[]): number {
+    return entries.reduce((sum, e) => {
+      const size = e.contentRect.width + e.contentRect.height;
+      const before = this.sizes.get(e.target);
+      this.sizes.set(e.target, size);
+      const animating = before !== undefined && e.target.getAnimations().length > 0;
+      return sum + (animating ? Math.abs(size - before) : 0);
+    }, 0);
   }
 
   /** Watches the parent and its current children; drops the ones a render took out. */
   private watchNeighbours(): void {
     const parent = this.host.parentElement;
-    const watch = (this.watch ??= new ResizeObserver(() => this.settle()));
+    const watch = (this.watch ??= new ResizeObserver((entries) => this.follow(this.shift(entries))));
     const now = new Set<Element>(parent ? [parent, ...parent.children] : []);
     this.watched.forEach((e) => now.has(e) || watch.unobserve(e));
     now.forEach((e) => this.watched.has(e) || watch.observe(e));
@@ -124,7 +169,7 @@ export class RuLayout {
 
   private play(from: Box, to: Box, fresh: Element[]): void {
     const el = this.host;
-    const resizing = Math.abs(from.w - to.w) >= 1 || Math.abs(from.h - to.h) >= 1;
+    const resizing = resizes(from, to);
     let dx = from.x - to.x;
     let dy = from.y - to.y;
     if (resizing) {
@@ -165,15 +210,15 @@ export class RuLayout {
           overflow: 'clip',
         }
       : {};
-    const start: Keyframe = resizing
-      ? { transform: `translate(${dx}px, ${dy}px)`, width: `${from.w}px`, height: `${from.h}px`, ...hold }
-      : { transform: `translate(${dx}px, ${dy}px)` };
-    const end: Keyframe = resizing
-      ? { transform: 'none', width: `${to.w}px`, height: `${to.h}px`, ...hold }
-      : { transform: 'none' };
+    const frames: Keyframe[] = resizing
+      ? [
+          { transform: `translate(${dx}px, ${dy}px)`, width: `${from.w}px`, height: `${from.h}px`, ...hold },
+          { transform: 'none', width: `${to.w}px`, height: `${to.h}px`, ...hold },
+        ]
+      : this.travel(from, to);
 
     this.flight = { from, to, duration };
-    this.anim = el.animate([start, end], { duration, easing: this.motion.spring });
+    this.anim = el.animate(frames, { duration, easing: this.motion.spring });
 
     if (resizing) this.fadeIn(fresh, duration);
 
