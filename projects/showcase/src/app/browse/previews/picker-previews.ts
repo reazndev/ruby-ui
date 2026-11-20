@@ -137,21 +137,29 @@ export class MultiSelectPreview {
   imports: [RuDatePicker, RuCalendar, RuList, RuListItem, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-date-picker [date]="date()" aria-label="Due date" />
-    <div class="panel" ruShape ruLayer="2">
-      <div class="ru-date-panel">
-        <ru-list class="ru-date-presets">
-          @for (p of presets; track p.label; let i = $index) {
-            <button type="button" ruListItem tabindex="-1" [selected]="preset() === i">{{ p.label }}</button>
-          }
-        </ru-list>
-        <ru-calendar bare [date]="date()" [focusedDate]="date() ?? today" />
+    <div class="row">
+      <ru-date-picker class="trigger" [date]="date()" aria-label="Due date" />
+      <div class="panel" ruShape ruLayer="2">
+        <div class="ru-date-panel">
+          <ru-list class="ru-date-presets">
+            @for (p of presets; track p.label; let i = $index) {
+              <button type="button" ruListItem tabindex="-1" [selected]="preset() === i">{{ p.label }}</button>
+            }
+          </ru-list>
+          <ru-calendar bare [date]="date()" [focusedDate]="date() ?? today" />
+        </div>
       </div>
     </div>
   `,
   styles: `
-    :host { display: grid; grid-template-columns: 150px auto; align-items: start; justify-items: start; gap: 18px; }
+    :host { align-self: stretch; justify-self: stretch; display: grid; place-items: center; container-type: size; }
+    .row { display: grid; grid-template-columns: 150px auto; align-items: start; justify-items: start; gap: 18px; }
     .panel { padding: 10px; border-radius: var(--r-float); zoom: 0.52; }
+    @container (max-width: 440px) {
+      .row { grid-template-columns: auto; }
+      .trigger { display: none; }
+      .panel { zoom: 0.4; }
+    }
   `,
 })
 export class DatePickerPreview {
@@ -180,21 +188,29 @@ export class DatePickerPreview {
   imports: [RuDateRangePicker, RuRangeCalendar, RuList, RuListItem, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-date-range-picker [start]="range()[0]" [end]="range()[1]" aria-label="Dates" />
-    <div class="panel" ruShape ruLayer="2">
-      <div class="ru-date-panel">
-        <ru-list class="ru-date-presets">
-          @for (p of presets; track p.label; let i = $index) {
-            <button type="button" ruListItem tabindex="-1" [selected]="preset() === i">{{ p.label }}</button>
-          }
-        </ru-list>
-        <ru-range-calendar bare [startDate]="range()[0]" [endDate]="range()[1]" [focusedDate]="range()[0]" />
+    <div class="row">
+      <ru-date-range-picker class="trigger" [start]="range()[0]" [end]="range()[1]" aria-label="Dates" />
+      <div class="panel" ruShape ruLayer="2">
+        <div class="ru-date-panel">
+          <ru-list class="ru-date-presets">
+            @for (p of presets; track p.label; let i = $index) {
+              <button type="button" ruListItem tabindex="-1" [selected]="preset() === i">{{ p.label }}</button>
+            }
+          </ru-list>
+          <ru-range-calendar bare [startDate]="range()[0]" [endDate]="range()[1]" [focusedDate]="range()[0]" />
+        </div>
       </div>
     </div>
   `,
   styles: `
-    :host { display: grid; grid-template-columns: 150px auto; align-items: start; justify-items: start; gap: 18px; }
+    :host { align-self: stretch; justify-self: stretch; display: grid; place-items: center; container-type: size; }
+    .row { display: grid; grid-template-columns: 150px auto; align-items: start; justify-items: start; gap: 18px; }
     .panel { padding: 10px; border-radius: var(--r-float); zoom: 0.52; }
+    @container (max-width: 440px) {
+      .row { grid-template-columns: auto; }
+      .trigger { display: none; }
+      .panel { zoom: 0.4; }
+    }
   `,
 })
 export class DateRangePreview {
@@ -239,12 +255,18 @@ export class TimeFieldPreview {
   imports: [RuColorPicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-color-picker [value]="color()" />
-    <ru-color-picker class="inline" look="inline" [value]="color()" />
+    <div class="row">
+      <ru-color-picker [value]="color()" />
+      <ru-color-picker class="inline" look="inline" [value]="color()" />
+    </div>
   `,
   styles: `
-    :host { display: flex; align-items: flex-start; gap: 18px; }
+    :host { align-self: stretch; justify-self: stretch; display: grid; place-items: center; container-type: size; }
+    .row { display: flex; align-items: flex-start; gap: 18px; }
     .inline { zoom: 0.6; }
+    @container (max-width: 440px) {
+      .inline { zoom: 0.38; }
+    }
   `,
 })
 export class ColorPreview {
