@@ -12,7 +12,7 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/med
         <div class="grid" ruLightboxGroup>
           @for (c of covers; track c.src) {
             <button class="thumb" ruLightbox [attr.aria-label]="'Open ' + c.alt">
-              <ru-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
+              <ru-image [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
             </button>
           }
         </div>
@@ -20,7 +20,7 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/med
 
       <sc-section title="One photo">
         <button class="thumb demo" [ruLightbox]="scenes[0].src" [attr.aria-label]="'Open ' + scenes[0].alt">
-          <ru-image [src]="scenes[0].src" [alt]="scenes[0].alt" ratio="3/2" />
+          <ru-image [src]="scenes[0].src" [alt]="scenes[0].alt" ratio="3/2" [lazy]="false" />
         </button>
       </sc-section>
     </sc-page>

@@ -11,32 +11,32 @@ const SOURCE = `<button ruButton variant="primary" [icon]="ruPlus">New issue</bu
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Showcase frame" lede="A live component on a stage, with its source a tab or a button away.">
-      <div class="list">
-        <sc-version name="A" label="Joined tabs">
+      <sc-versions>
+        <sc-version name="tabs" label="Joined tabs (default)">
           <ru-showcase-frame look="tabs" [code]="source" filename="toolbar.html">
             <button ruButton variant="primary" [icon]="plus">New issue</button>
             <button ruButton>Cancel</button>
           </ru-showcase-frame>
         </sc-version>
-        <sc-version name="B" label="Code drawer">
+        <sc-version name="drawer" label="Code drawer">
           <ru-showcase-frame look="drawer" [code]="source" filename="toolbar.html">
             <button ruButton variant="primary" [icon]="plus">New issue</button>
             <button ruButton>Cancel</button>
           </ru-showcase-frame>
         </sc-version>
-        <sc-version name="C" label="Side by side">
+        <sc-version name="split" label="Side by side">
           <ru-showcase-frame look="split" [code]="switchSource" filename="settings.html">
             <ru-switch [(checked)]="on">Sync</ru-switch>
           </ru-showcase-frame>
         </sc-version>
-      </div>
+      </sc-versions>
     </sc-page>
   `,
   styles: [
     MEDIA_STYLES,
     `
-      .list { display: flex; flex-direction: column; gap: 32px; }
-      .list ::ng-deep .stage { padding: 20px; display: block; }
+      sc-versions { grid-template-columns: minmax(0, 1fr); }
+      sc-version ::ng-deep .stage { padding: 20px; display: block; }
     `,
   ],
 })
