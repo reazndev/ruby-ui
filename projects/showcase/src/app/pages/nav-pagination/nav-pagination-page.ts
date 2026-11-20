@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuPagination, RuPaginationVariant } from '@ruby/ui';
+import { RuPagination } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
@@ -7,21 +7,25 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RuPagination],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Pagination" lede="The current page slides between numbers.">
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ru-pagination [variant]="v.variant" [pageCount]="12" [(page)]="v.page" />
-          </sc-version>
-        }
-      </sc-versions>
+    <sc-page title="Pagination" lede="The current page slides between numbers, all in one tray.">
+      <sc-section title="Many pages">
+        <ru-pagination [pageCount]="12" [(page)]="page" />
+      </sc-section>
+      <sc-section title="First page">
+        <ru-pagination [pageCount]="12" [page]="1" />
+      </sc-section>
+      <sc-section title="Few pages">
+        <ru-pagination [pageCount]="4" [page]="2" />
+      </sc-section>
+      <sc-section title="Five slots">
+        <ru-pagination [pageCount]="20" [page]="10" [size]="5" />
+      </sc-section>
+      <sc-section title="Disabled">
+        <ru-pagination [pageCount]="12" [page]="3" disabled />
+      </sc-section>
     </sc-page>
   `,
 })
 export class NavPaginationPage {
-  protected readonly versions: { name: string; label: string; variant: RuPaginationVariant; page: number }[] = [
-    { name: 'A', label: 'Tray thumb', variant: 'tray', page: 3 },
-    { name: 'B', label: 'Rolling numbers', variant: 'ghost', page: 6 },
-    { name: 'C', label: 'Compact count', variant: 'compact', page: 3 },
-  ];
+  protected page = 3;
 }

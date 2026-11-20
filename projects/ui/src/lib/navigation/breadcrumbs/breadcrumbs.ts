@@ -27,7 +27,7 @@ import { RuIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { RuIcon } from '../../icons/icon';
 import { RuIconData } from '../../icons/format';
-import { ruChevronLeft, ruChevronRight, ruEllipsis } from '../../icons/icons';
+import { ruChevronRight, ruEllipsis } from '../../icons/icons';
 import { RuMenu, RuMenuItem, RuMenuTrigger } from '../../overlays/menu';
 
 export interface RuCrumb {
@@ -37,15 +37,8 @@ export interface RuCrumb {
 }
 
 /**
- * - `text`: quiet text links with chevrons; a hover pill follows the nearest crumb.
- * - `tray`: the trail sits in a −2 tray and the current page is a raised pill.
- * - `back`: for small screens: a back pill to the parent and the current title; the whole trail
- *   is in the menu.
- */
-export type RuBreadcrumbsVariant = 'text' | 'tray' | 'back';
-
-/**
- * The path to the current page (the last item). When the trail is longer than `max`, the middle
+ * The path to the current page (the last item), in a −2 tray with the current page as a raised
+ * pill and a hover pill on the nearest crumb. When the trail is longer than `max`, the middle
  * folds into a menu. New crumbs slide in from the right as you go deeper.
  *
  *   <ru-breadcrumbs [items]="[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/p' }, { label: 'Ruby' }]" />
@@ -74,47 +67,30 @@ export type RuBreadcrumbsVariant = 'text' | 'tray' | 'back';
       <ol #list class="ru-crumbs" ngpBreadcrumbList ruShape (animationend)="thumb.place(true)">
         <span class="ru-crumbs-hover" [ruIndicator]="hot()"></span>
         <span #thumb="ruIndicator" class="ru-crumbs-thumb" [ruIndicator]="currentEl()"></span>
-        @if (variant() === 'back') {
-          @if (parent(); as p) {
-            <li ngpBreadcrumbItem class="ru-crumb">
-              <a class="ru-crumb-link ru-crumb-back" ruShape ngpBreadcrumbLink [attr.href]="p.href" (click)="navigate.emit(p)">
-                <ru-icon [icon]="chevronLeft" /><span>{{ p.label }}</span>
-              </a>
-            </li>
-          }
-          @if (items().length > 2) {
-            <li ngpBreadcrumbItem class="ru-crumb">
-              <button class="ru-crumb-link ru-crumb-more" [ruMenuTrigger]="menu" [attr.aria-label]="'Show full path'">
-                <ru-icon [icon]="ellipsis" />
-              </button>
-            </li>
-          }
-        } @else {
-          @for (c of head(); track c.label + $index) {
-            <li ngpBreadcrumbItem class="ru-crumb" animate.enter="ru-crumb-in">
-              <a class="ru-crumb-link" ngpBreadcrumbLink [attr.href]="c.href" (click)="navigate.emit(c)">
-                @if (c.icon) {
-                  <ru-icon [icon]="c.icon" />
-                }
-                <span>{{ c.label }}</span>
-              </a>
-            </li>
-            <li class="ru-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true"><ru-icon [icon]="chevronRight" /></li>
-          }
-          @if (hidden().length) {
-            <li ngpBreadcrumbItem class="ru-crumb">
-              <button class="ru-crumb-link ru-crumb-more" [ruMenuTrigger]="menu" [attr.aria-label]="'Show ' + hidden().length + ' more'">
-                <ru-icon [icon]="ellipsis" />
-              </button>
-            </li>
-            <li class="ru-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true"><ru-icon [icon]="chevronRight" /></li>
-          }
-          @for (c of tail(); track c.label + $index) {
-            <li ngpBreadcrumbItem class="ru-crumb" animate.enter="ru-crumb-in">
-              <a class="ru-crumb-link" ngpBreadcrumbLink [attr.href]="c.href" (click)="navigate.emit(c)"><span>{{ c.label }}</span></a>
-            </li>
-            <li class="ru-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true"><ru-icon [icon]="chevronRight" /></li>
-          }
+        @for (c of head(); track c.label + $index) {
+          <li ngpBreadcrumbItem class="ru-crumb" animate.enter="ru-crumb-in">
+            <a class="ru-crumb-link" ngpBreadcrumbLink [attr.href]="c.href" (click)="navigate.emit(c)">
+              @if (c.icon) {
+                <ru-icon [icon]="c.icon" />
+              }
+              <span>{{ c.label }}</span>
+            </a>
+          </li>
+          <li class="ru-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true"><ru-icon [icon]="chevronRight" /></li>
+        }
+        @if (hidden().length) {
+          <li ngpBreadcrumbItem class="ru-crumb">
+            <button class="ru-crumb-link ru-crumb-more" [ruMenuTrigger]="menu" [attr.aria-label]="'Show ' + hidden().length + ' more'">
+              <ru-icon [icon]="ellipsis" />
+            </button>
+          </li>
+          <li class="ru-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true"><ru-icon [icon]="chevronRight" /></li>
+        }
+        @for (c of tail(); track c.label + $index) {
+          <li ngpBreadcrumbItem class="ru-crumb" animate.enter="ru-crumb-in">
+            <a class="ru-crumb-link" ngpBreadcrumbLink [attr.href]="c.href" (click)="navigate.emit(c)"><span>{{ c.label }}</span></a>
+          </li>
+          <li class="ru-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true"><ru-icon [icon]="chevronRight" /></li>
         }
         @if (current(); as c) {
           <li ngpBreadcrumbItem class="ru-crumb" animate.enter="ru-crumb-in">
@@ -125,25 +101,23 @@ export type RuBreadcrumbsVariant = 'text' | 'tray' | 'back';
     </nav>
     <ng-template #menu>
       <ru-menu>
-        @for (c of menuItems(); track c.label + $index) {
+        @for (c of hidden(); track c.label + $index) {
           <a ruMenuItem [attr.href]="c.href" (click)="navigate.emit(c)">{{ c.label }}</a>
         }
       </ru-menu>
     </ng-template>
   `,
-  host: { class: 'ru-breadcrumbs', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-breadcrumbs' },
 })
 export class RuBreadcrumbs {
   readonly items = input.required<readonly RuCrumb[]>();
   /** Most crumbs shown, the current page included; the middle folds into a menu. */
   readonly max = input(4);
-  readonly variant = input<RuBreadcrumbsVariant>('text');
   readonly label = input('Breadcrumb');
   /** Emits the crumb that was clicked, for router navigation. */
   readonly navigate = output<RuCrumb>();
 
   protected readonly chevronRight = ruChevronRight;
-  protected readonly chevronLeft = ruChevronLeft;
   protected readonly ellipsis = ruEllipsis;
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly page = viewChild<ElementRef<HTMLElement>>('page');
@@ -153,7 +127,6 @@ export class RuBreadcrumbs {
 
   protected readonly current = computed(() => this.items().at(-1));
   private readonly trail = computed(() => this.items().slice(0, -1));
-  protected readonly parent = computed(() => this.trail().at(-1));
   /** `max`, lowered while labels would be cut off in the space there is. */
   private readonly fit = signal(Infinity);
   private readonly shown = computed(() => Math.max(2, Math.min(this.max(), this.fit())));
@@ -161,8 +134,7 @@ export class RuBreadcrumbs {
   protected readonly head = computed(() => (this.folds() ? this.trail().slice(0, 1) : this.trail()));
   protected readonly tail = computed(() => (this.folds() && this.shown() > 2 ? this.trail().slice(-(this.shown() - 2)) : []));
   protected readonly hidden = computed(() => (this.folds() ? this.trail().slice(1, this.trail().length - this.tail().length) : []));
-  protected readonly menuItems = computed(() => (this.variant() === 'back' ? this.trail() : this.hidden()));
-  protected readonly currentEl = computed(() => (this.variant() === 'tray' ? (this.page()?.nativeElement ?? null) : null));
+  protected readonly currentEl = computed(() => this.page()?.nativeElement ?? null);
 
   constructor() {
     const destroyRef = inject(DestroyRef);

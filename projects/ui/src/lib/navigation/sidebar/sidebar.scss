@@ -3,7 +3,6 @@
 .ru-sidebar {
   --side-w: 224px;
   --side-rail: 58px;
-  --tab-join: 12px;
   --item-h: calc(34px * var(--density));
   --item-r: 11px;
   // The main panel's padding; an inset top bar reads it to reach the panel's edges.
@@ -178,12 +177,15 @@
   transition: opacity var(--t-hover) var(--ease-out);
 }
 
-.ru-side-thumb { z-index: 0; border-radius: var(--item-r); }
+// The active item is a +1 pill on the chrome; the content is a ground panel.
+.ru-side-thumb { @include shape.paint('p1'); z-index: 0; border-radius: var(--item-r); }
 
 .ru-side-main {
+  @include shape.paint('g0');
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
+  margin: 8px 8px 8px 4px;
   padding: var(--ru-panel-pad-y) var(--ru-panel-pad-x);
   border-radius: var(--r-card);
 }
@@ -195,21 +197,6 @@
   .ru-side-badge,
   .ru-side-heading > span { opacity: 0; }
   .ru-side-heading { height: 10px; pointer-events: none; ru-icon { display: none; } }
-}
-
-// Raised: the active item is a +1 pill on the chrome; the content is a ground panel.
-.ru-sidebar:is([data-variant='raised'], [data-variant='marker']) .ru-side-main {
-  @include shape.paint('g0');
-  margin: 8px 8px 8px 4px;
-}
-.ru-sidebar[data-variant='raised'] .ru-side-thumb { @include shape.paint('p1'); }
-
-// Joined: the content panel and the active item are one ground surface.
-.ru-sidebar[data-variant='joined']:not([data-mobile='drawer']) {
-  .ru-side-frame { @include shape.paint('g0'); }
-  .ru-side { padding-right: 0; }
-  .ru-side-item { padding-right: 14px; }
-  .ru-side-item[data-active] .ru-side-badge { background: var(--n1-top); }
 }
 
 // The drawer trigger only shows while there is a drawer to open.
@@ -260,9 +247,8 @@
       visibility 0s;
   }
 
-  // On the +2 sheet a raised pill would vanish; the active item sinks into a field instead
-  // (joined has no panel to melt into here either).
-  &:is([data-variant='raised'], [data-variant='joined']) .ru-side-thumb { @include shape.paint('n1'); }
+  // On the +2 sheet a raised pill would vanish; the active item sinks into a field instead.
+  .ru-side-thumb { @include shape.paint('n1'); }
 }
 
 .ru-side-scrim {
@@ -289,20 +275,3 @@
 
 // While the drawer is open the sidebar rises above the rest of the page.
 .ru-sidebar[data-open] { position: relative; z-index: var(--z-modal); }
-
-// Marker: a ruby marker slides along the left edge.
-.ru-sidebar[data-variant='marker'] {
-  .ru-side-thumb::before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 50%;
-    width: 3px;
-    height: 16px;
-    margin-top: -8px;
-    border-radius: 3px;
-    background: linear-gradient(var(--pri-top), var(--pri-bot));
-    box-shadow: inset 0 1px 0 var(--pri-hl);
-  }
-  .ru-side-item[data-active] { color: var(--accent-fg); ru-icon { color: var(--accent-fg); } }
-}

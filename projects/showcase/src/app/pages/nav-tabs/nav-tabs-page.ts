@@ -35,8 +35,7 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
 })
 export class NavTabsPage {
   protected readonly versions: { name: string; label: string; variant: RuTabsVariant }[] = [
-    { name: 'A', label: 'Pill tray', variant: 'pill' },
-    { name: 'B', label: 'Ghost pill', variant: 'ghost' },
-    { name: 'C', label: 'Ruby underline', variant: 'underline' },
+    { name: 'pill', label: 'Pill tray (default for light tabs)', variant: 'pill' },
+    { name: 'ghost', label: 'Ghost pill', variant: 'ghost' },
   ];
 }

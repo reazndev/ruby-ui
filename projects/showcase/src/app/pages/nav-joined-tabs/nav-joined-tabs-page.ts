@@ -17,6 +17,7 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
                 <button ruTab value="diff"><ru-icon [icon]="ruGitBranch" />Diff</button>
                 <button ruTab value="readme"><ru-icon [icon]="ruFileText" />README.md</button>
                 <button ruTab value="csv"><ru-icon [icon]="ruTable" />usage.csv</button>
+                <button ruTab value="log" disabled>build.log</button>
               </ru-tab-list>
               <div ruTabPanel value="diff"><sc-nav-diff /></div>
               <div ruTabPanel value="readme"><sc-nav-readme /></div>
@@ -36,8 +37,7 @@ export class NavJoinedTabsPage {
   protected readonly ruFileText = ruFileText;
   protected readonly ruTable = ruTable;
   protected readonly versions: { name: string; label: string; variant: RuTabsVariant; tab: string }[] = [
-    { name: 'A', label: 'Raised panel', variant: 'joined', tab: 'csv' },
-    { name: 'B', label: 'Well panel', variant: 'well', tab: 'csv' },
-    { name: 'C', label: 'Folder tabs', variant: 'folder', tab: 'csv' },
+    { name: 'raised', label: 'Raised panel (default)', variant: 'raised', tab: 'csv' },
+    { name: 'well', label: 'Well panel', variant: 'well', tab: 'csv' },
   ];
 }
