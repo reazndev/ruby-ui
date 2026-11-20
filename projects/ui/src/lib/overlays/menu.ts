@@ -156,6 +156,8 @@ abstract class RuMenuPanel {
   private readonly parent = inject(RuMenuPanel, { optional: true, skipSelf: true });
   /** Phones: the gap this submenu fills under its row in the parent (see `openInline`). */
   private room: InlineRoom | null = null;
+  /** Replays the rows' arrival when a submenu grows back after a cancelled close. */
+  private arrival: (() => void) | null = null;
   /** The menu whose surface draws the whole chain of open submenus. */
   private readonly root: RuMenuPanel = this.parent?.root ?? this;
   /** Submenus fused into this (root) panel, open or folding away. */
@@ -185,14 +187,19 @@ abstract class RuMenuPanel {
       closing = !closing;
       focusWasInside = closing && !!host.ownerDocument.activeElement?.closest('.ru-menu');
       if (part) this.root.fold(part, closing);
-      if (closing) this.closeInline();
-      else if (this.room) this.slideRoom(1, RU_DURATION.enter);
+      if (closing) return this.closeInline();
+      if (this.room) this.slideRoom(1, RU_DURATION.enter);
     });
+    // The exit's fade ends the moment ng-primitives drops data-exit, so the rows arrive again as
+    // the surface grows back; observed rather than an effect, which would show them for a frame.
+    const exit = new MutationObserver(() => !host.hasAttribute('data-exit') && this.arrival?.());
+    exit.observe(host, { attributes: true, attributeFilter: ['data-exit'] });
     // At Instant the exit takes no time, so the submenu can be gone before the effect above sees it close.
     this.destroyRef.onDestroy(() => {
       if (part) this.root.fold(part, true);
       this.closeInline();
       if (!this.parent && focusWasInside) this.returnFocus();
+      exit.disconnect();
     });
 
     // Keep the highlight on a submenu's trigger while the pointer is inside that submenu.
@@ -250,7 +257,9 @@ abstract class RuMenuPanel {
     this.host.setAttribute('data-fused', '');
     const part = this.root.grow(row, panel);
     const from = row.getBoundingClientRect();
-    this.arrive(row, `translateX(${-6 * (Math.sign(own.left - from.left) || 1)}px)`);
+    const offset = `translateX(${-6 * (Math.sign(own.left - from.left) || 1)}px)`;
+    this.arrival = () => this.arrive(row, offset);
+    this.arrival();
     return part;
   }
 
@@ -267,7 +276,8 @@ abstract class RuMenuPanel {
     host.style.setProperty('--menu-inline-width', `${row.offsetWidth}px`);
     this.room = { row, height: host.offsetHeight, nested: 0, spring: new RuSpring(0, RU_BOUNCE.calm), stop: () => {} };
     this.slideRoom(1, RU_DURATION.enter);
-    this.arrive(row, 'translateY(-6px)');
+    this.arrival = () => this.arrive(row, 'translateY(-6px)');
+    this.arrival();
     return true;
   }
 
@@ -356,12 +366,19 @@ abstract class RuMenuPanel {
       shape.animateTo({ [part.progress]: 1 }, { duration: RU_DURATION.enter, bounce: RU_BOUNCE.calm });
       return;
     }
-    shape.animateTo({ [part.progress]: 0 }, { duration: RU_DURATION.move, bounce: 0 }).then(() => {
+    const forget = () => {
       const at = this.parts.indexOf(part);
       if (!part.folding || at < 0) return;
       this.parts.splice(at, 1);
       shape.setVars({ [part.progress]: null });
-    });
+    };
+    // At Instant the submenu is already gone; a fold settling next frame would show its empty outline once.
+    if (this.motion.instant()) {
+      forget();
+      shape.redraw();
+      return;
+    }
+    shape.animateTo({ [part.progress]: 0 }, { duration: RU_DURATION.move, bounce: 0 }).then(forget);
   }
 }
 
