@@ -1,4 +1,5 @@
 import {
+  AnimationCallbackEvent,
   ChangeDetectionStrategy,
   Component,
   LOCALE_ID,
@@ -14,6 +15,7 @@ import {
 import { NgpFileRejection, ngpFileUpload, provideFileUploadState } from 'ng-primitives/file-upload';
 import { RuIconButton } from '../actions/button';
 import { RuAnimateHeight } from '../effects/animate-height';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon, ruCircleAlert, ruCircleCheck, ruFile, ruUpload, ruX } from '../icons';
 
@@ -116,6 +118,7 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
     class: 'ru-file-item',
     role: 'listitem',
     '[attr.data-state]': 'state()',
+    '(animate.leave)': 'leave($event)',
   },
   template: `
     <div class="ru-file" ruShape ruLayer="1">
@@ -160,7 +163,27 @@ export class RuFileItem {
   readonly remove = output<void>();
 
   private readonly locale = inject(LOCALE_ID);
+  private readonly motion = inject(RuMotion);
   protected readonly x = ruX;
+
+  /**
+   * A removed file fades out while its row and the list gap below it fold to nothing, so the rows
+   * underneath glide up instead of jumping.
+   */
+  protected leave(event: AnimationCallbackEvent): void {
+    const el = event.target as HTMLElement;
+    const duration = this.motion.ms(RU_DURATION.move);
+    if (!duration || el.offsetHeight < 1) return event.animationComplete();
+    const gap = parseFloat(getComputedStyle(el.parentElement ?? el).rowGap) || 0;
+    el.style.overflow = 'clip';
+    el.animate(
+      [
+        { height: `${el.offsetHeight}px`, marginBottom: '0px', opacity: 1 },
+        { height: '0px', marginBottom: `${-gap}px`, opacity: 0, filter: 'blur(1.2px)' },
+      ],
+      { duration, easing: RU_EASE.io },
+    ).finished.then(event.animationComplete, event.animationComplete);
+  }
 
   protected readonly state = computed(() => {
     const p = this.progress();
@@ -172,8 +195,9 @@ export class RuFileItem {
 }
 
 /**
- * A list of `ru-file-item`s that animates its height as files come and go. Rows pack to the top:
- * while the height tweens down, stretched grid rows would grow the items and feed the observer.
+ * A list of `ru-file-item`s that animates its height as files come and go. A flex column, not a
+ * grid: a leaving row folds its gap away with a negative margin, which a grid track would clamp.
+ * Rows never shrink, so the height tween can't squeeze them and feed the observer.
  */
 @Component({
   selector: 'ru-file-list',
@@ -182,6 +206,6 @@ export class RuFileItem {
   hostDirectives: [RuAnimateHeight],
   host: { class: 'ru-file-list', role: 'list' },
   template: `<ng-content />`,
-  styles: `.ru-file-list { display: grid; align-content: start; gap: 8px; min-width: 0; }`,
+  styles: `.ru-file-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; } .ru-file-list > * { flex: none; }`,
 })
 export class RuFileList {}
