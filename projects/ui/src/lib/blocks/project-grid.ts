@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, linkedSignal, model } from '@angular/core';
 import { RuButton } from '../actions/button';
 import { RuToggle } from '../choice/toggle';
 import { RuToggleGroup } from '../choice/toggle-group';
@@ -147,7 +147,6 @@ export class RuProjectGrid {
 
   protected readonly options = inject(RuBlockOptions);
   protected readonly arrow = ruArrowUpRight;
-  protected readonly active = signal(0);
   protected readonly width = computed(() => {
     const look = this.look();
     return this.cardWidth() ?? (look === 'gallery' ? '' : CARD_WIDTH[look]);
@@ -157,8 +156,10 @@ export class RuProjectGrid {
     const picked = this.picked();
     return picked.length ? this.projects().filter((p) => p.tags.some((t) => picked.includes(t))) : this.projects();
   });
+  /** The wide strip in the gallery; a new filter starts again at the first project. */
+  protected readonly active = linkedSignal({ source: this.shown, computation: () => 0 });
   protected readonly galleryItems = computed<RuGalleryItem[]>(() =>
     this.shown().map((p) => ({ src: p.cover, alt: p.title, label: p.title })),
   );
-  protected readonly current = computed(() => this.shown()[Math.min(this.active(), this.shown().length - 1)]);
+  protected readonly current = computed(() => this.shown()[this.active()]);
 }

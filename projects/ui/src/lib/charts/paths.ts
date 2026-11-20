@@ -19,7 +19,9 @@ function monotoneTangents(p: readonly ChartPoint[]): number[] {
     if (a * b <= 0) return 0;
     const h0 = p[i][0] - p[i - 1][0];
     const h1 = p[i + 1][0] - p[i][0];
-    return (3 * (h0 + h1)) / ((2 * h1 + h0) / a + (h1 + 2 * h0) / b);
+    // Points that share an x (a plot with no width yet) have no slope.
+    const t = (3 * (h0 + h1)) / ((2 * h1 + h0) / a + (h1 + 2 * h0) / b);
+    return Number.isFinite(t) ? t : 0;
   });
 }
 
