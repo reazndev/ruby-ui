@@ -18,6 +18,7 @@ import {
   model,
 } from '@angular/core';
 import { RuCheckbox } from '../choice/checkbox';
+import { RuFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions/hover-zone';
 import { motionBlur } from '../foundations/motion/effects';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
@@ -44,7 +45,8 @@ export interface RuSort {
 /**
  * - `lines`: rows on the ground (0), separated by row lines; the header is plain text.
  * - `panel`: the table sits in a raised (+1) panel with its header in a recessed (−2) well.
- * - `pills`: no lines; hover and selection are rounded fills, so dense data stays calm.
+ * - `pills`: no lines; hover and selection are rounded fills, so dense data stays calm. Neighbouring
+ *   selected rows fuse into one fill (`ru-fuse`).
  */
 export type RuTableLook = 'lines' | 'panel' | 'pills';
 
@@ -84,7 +86,7 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
  */
 @Component({
   selector: 'ru-table',
-  imports: [CdkTableModule, NgTemplateOutlet, RuCheckbox, RuIcon, RuShape, RuLayer, RuScrollFade],
+  imports: [CdkTableModule, NgTemplateOutlet, RuCheckbox, RuFuse, RuIcon, RuShape, RuLayer, RuScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -105,6 +107,8 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
         <div class="ru-table-inner">
           @if (look() === 'panel') {
             <div class="ru-table-well" ruShape ruLayer="-2" aria-hidden="true"></div>
+          } @else if (look() === 'pills') {
+            <ru-fuse items="tr.ru-table-row" on="[data-selected]" paint="tint" />
           }
           <table cdk-table [dataSource]="rows()" [trackBy]="trackBy()">
             <ng-container cdkColumnDef="ru-select">

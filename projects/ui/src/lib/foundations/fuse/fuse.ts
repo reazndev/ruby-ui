@@ -502,6 +502,7 @@ export class RuFuse {
       return;
     }
 
+    const lastIndex = new Map(this.lastSlots.map((s, i) => [s.el, i]));
     this.vertical = vertical;
     this.lastSlots = slots;
     this.lastVertical = vertical;
@@ -672,8 +673,9 @@ export class RuFuse {
         const neighbourChanged =
           (i > 0 && joinable[i - 1] && slots[i - 1].on !== wasOn[i - 1]) ||
           (i < n - 1 && joinable[i] && slots[i + 1].on !== wasOn[i + 1]);
-        // Only state changes spring; pure layout resizes follow immediately.
-        const dur = neighbourChanged || !print.settled(now) ? ms : 0;
+        // State changes and reorders (a sorted table) spring; pure layout resizes follow immediately.
+        const moved = lastIndex.has(s.el) && lastIndex.get(s.el) !== i;
+        const dur = neighbourChanged || moved || !print.settled(now) ? ms : 0;
         print.slot = s;
         print.leaving = false;
         print.to(tStart[i], tMid, tMid, tEnd[i], 0, dur, now);
