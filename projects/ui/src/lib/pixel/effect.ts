@@ -1,5 +1,6 @@
 import { ComponentRef, DestroyRef, ElementRef, ViewContainerRef, afterNextRender, effect, inject } from '@angular/core';
 import { RuMotion } from '../foundations/motion/motion';
+import { findSource } from './core/source';
 import { RuPixelPlayback } from './playback';
 
 interface Effect<O> {
@@ -37,7 +38,12 @@ export function hostPixelEffect<O, E extends Effect<O>>(create: (host: HTMLEleme
     fx = create(host, () => motion.factor());
     fx.set(options());
     syncPlayback();
+    let source = findSource(host);
+    // Only a swapped media child counts: color probes come and go in the host on every token read,
+    // and redrawing for them would read the tokens again, which loops forever.
     const children = new MutationObserver(() => {
+      if (findSource(host) === source) return;
+      source = findSource(host);
       syncPlayback();
       fx?.set({});
     });
