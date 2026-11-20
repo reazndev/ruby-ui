@@ -56,6 +56,11 @@
   top: calc(var(--tab-h) + 8px);
 }
 
+// The copy button sits beside the first line: that line ends before it, scrolling if it must.
+.ru-code-well:has(> .ru-code-copy) .ru-code > code > .ru-code-line:first-child {
+  padding-inline-end: calc(var(--h-sm) + 16px);
+}
+
 // Code lines.
 .ru-code {
   margin: 0;
