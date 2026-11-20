@@ -1,10 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   RuAccordion,
-  RuAccordionContent,
   RuAccordionItem,
-  RuAccordionTrigger,
-  RuAvatar,
   RuAvatarGroup,
   RuCard,
   RuCardAction,
@@ -19,7 +16,7 @@ import {
 } from '@ruby/ui';
 import { previewLoop } from '../preview';
 
-const PEOPLE = ['Mia Chen', 'Ada Lovelace', 'Sam Ortiz', 'Noor Haddad', 'Lea Brandt'];
+const PEOPLE = ['Mia Chen', 'Ada Lovelace', 'Sam Ortiz', 'Noor Haddad', 'Lea Brandt'].map((name) => ({ name }));
 
 /** The thumb slides between tabs and the panel swaps. */
 @Component({
@@ -88,15 +85,12 @@ export class JoinedTabsPreview {
 /** Items open one after another. */
 @Component({
   selector: 'sc-accordion-preview',
-  imports: [RuAccordion, RuAccordionItem, RuAccordionTrigger, RuAccordionContent],
+  imports: [RuAccordion, RuAccordionItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-accordion [value]="open()" collapsible>
+    <ru-accordion [value]="open()">
       @for (item of items; track item.id) {
-        <ru-accordion-item [value]="item.id">
-          <button ruAccordionTrigger>{{ item.title }}</button>
-          <ru-accordion-content>{{ item.body }}</ru-accordion-content>
-        </ru-accordion-item>
+        <ru-accordion-item [value]="item.id" [title]="item.title">{{ item.body }}</ru-accordion-item>
       }
     </ru-accordion>
   `,
@@ -118,14 +112,10 @@ export class AccordionPreview {
 /** People join the stack one by one. */
 @Component({
   selector: 'sc-avatar-preview',
-  imports: [RuAvatarGroup, RuAvatar],
+  imports: [RuAvatarGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-avatar-group [total]="count() + 4" [size]="44">
-      @for (name of people.slice(0, count()); track name) {
-        <ru-avatar [name]="name" [size]="44" />
-      }
-    </ru-avatar-group>
+    <ru-avatar-group [people]="people.slice(0, count())" [total]="count() + 4" [size]="44" />
   `,
 })
 export class AvatarPreview {

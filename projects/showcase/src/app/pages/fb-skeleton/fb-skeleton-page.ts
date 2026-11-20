@@ -222,11 +222,11 @@ const FAST_MS = 80;
             </div>
           </ru-card>
 
-          <dl ruDescriptionList class="details" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+          <ru-description-list class="details" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
             <div><dt>Plan</dt><dd>Pro</dd></div>
             <div><dt>Seats</dt><dd>12 / 20</dd></div>
             <div><dt>Region</dt><dd>eu-central-1</dd></div>
-          </dl>
+          </ru-description-list>
 
           <ru-card class="media-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
             <ru-image [src]="cover" alt="Abstract ruby landscape" ratio="16/9" [lazy]="false" />

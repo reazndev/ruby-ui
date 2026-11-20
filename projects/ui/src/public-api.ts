@@ -41,7 +41,6 @@ export * from './lib/signature/hover-roster';
 export * from './lib/signature/expand-gallery';
 export * from './lib/signature/amount-field';
 export * from './lib/signature/pinch-player';
-export * from './lib/signature/split-accordion';
 
 // Form controls: text entry
 export * from './lib/fields';
