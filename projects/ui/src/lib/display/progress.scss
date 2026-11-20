@@ -76,7 +76,8 @@
 }
 .ru-progress-value {
   grid-area: 1 / 1;
-  font-size: calc(var(--size) * 0.24);
+  // "100%" must fit inside the stroke: the hole is about 0.73 of the diameter.
+  font-size: calc(var(--size) * 0.2);
   font-weight: 650;
   letter-spacing: -0.02em;
   color: var(--fg);

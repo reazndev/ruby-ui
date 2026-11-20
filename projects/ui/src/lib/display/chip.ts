@@ -128,8 +128,13 @@ export class RuChip {
   remove(): void {
     if (this.leaving) return;
     this.leaving = true;
-    if (this.motion.instant()) {
+    const hadFocus = this.host.contains(document.activeElement);
+    const done = () => {
+      if (hadFocus) this.focusNeighbour();
       this.removed.emit();
+    };
+    if (this.motion.instant()) {
+      done();
       return;
     }
     const width = this.host.getBoundingClientRect().width;
@@ -143,9 +148,18 @@ export class RuChip {
         ],
         { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out, fill: 'forwards' },
       )
-      .finished.then(
-        () => this.removed.emit(),
-        () => this.removed.emit(),
-      );
+      .finished.then(done, done);
+  }
+
+  /** Keyboard removal keeps focus in the list: on the next chip's remove button, else the previous one. */
+  private focusNeighbour(): void {
+    const sibling = (el: Element | null, step: (e: Element) => Element | null): HTMLElement | null => {
+      for (let e = el && step(el); e; e = step(e)) {
+        const x = e.matches('.ru-chip') ? e.querySelector<HTMLElement>('.ru-chip-x') : null;
+        if (x) return x;
+      }
+      return null;
+    };
+    (sibling(this.host, (e) => e.nextElementSibling) ?? sibling(this.host, (e) => e.previousElementSibling))?.focus();
   }
 }

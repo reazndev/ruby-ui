@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RuAvatar, RuChip, RuChipVariant, RuTone, ruRotateCcw } from '@ruby/ui';
-import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 const TAGS: { label: string; tone: RuTone }[] = [
   { label: 'Design', tone: 'accent' },
@@ -12,21 +12,24 @@ const TAGS: { label: string; tone: RuTone }[] = [
 
 @Component({
   selector: 'sc-disp-chip-page',
-  imports: [LAY_IMPORTS, RuChip, RuAvatar],
+  imports: [DISP_IMPORTS, RuChip, RuAvatar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Chip" lede="A pill label. Removable chips play out before they go.">
       <div class="controls">
         <button ruButton [icon]="ruReset" (click)="reset()">Reset</button>
+        <ru-switch [checked]="removable()" (checkedChange)="removable.set($event)">Removable</ru-switch>
       </div>
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
             <div class="chips">
               @for (t of tags()[v.name]; track t.label) {
-                <ru-chip [variant]="v.variant" [tone]="t.tone" removable [removeLabel]="'Remove ' + t.label" (removed)="drop(v.name, t.label)">
+                <ru-chip [variant]="v.variant" [tone]="t.tone" [removable]="removable()" [removeLabel]="'Remove ' + t.label" (removed)="drop(v.name, t.label)">
                   {{ t.label }}
                 </ru-chip>
+              } @empty {
+                <span class="s">All removed</span>
               }
             </div>
           </sc-version>
@@ -40,7 +43,7 @@ const TAGS: { label: string; tone: RuTone }[] = [
     </sc-page>
   `,
   styles: [
-    LAY_STYLES,
+    DISP_STYLES,
     `
       .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 280px; }
     `,
@@ -54,6 +57,7 @@ export class DispChipPage {
   ];
   protected readonly tags = signal<Record<string, typeof TAGS>>(this.fresh());
   protected readonly ruReset = ruRotateCcw;
+  protected readonly removable = signal(true);
 
   protected drop(version: string, label: string): void {
     this.tags.update((all) => ({ ...all, [version]: all[version].filter((t) => t.label !== label) }));
