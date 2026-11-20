@@ -61,6 +61,8 @@ export class RuLetterRoll {
     }
 
     old.dataset['leaving'] = '';
+    // The leaving line keeps its size if the new text changes the host's (a name fitted to width).
+    old.style.fontSize = getComputedStyle(old).fontSize;
     const stagger = this.motion.ms(24);
     const order = (i: number, n: number) => (dir > 0 ? i : n - 1 - i);
     // Leaving letters fade as they go, so the two lines read apart where they cross.

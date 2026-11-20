@@ -22,7 +22,7 @@ import { RuShape } from '../../foundations/shape/shape';
 import { RuIcon } from '../../icons/icon';
 import { ruArrowUpDown } from '../../icons/icons';
 import { RuSmoothCaret } from '../smooth-caret/smooth-caret';
-import { RuAutoFit } from './auto-fit';
+import { RuAutoFit } from '../shared/auto-fit';
 import { crossSwap } from './cross';
 
 export interface RuAmountCurrency {
