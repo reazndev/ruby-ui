@@ -12,7 +12,6 @@ export type { DotMorph, DotShowOptions } from './dot-matrix';
 export { RuDotText } from './dot-text';
 export { DOT_LOOPS, RuDotLoader } from './dot-loader';
 export type { DotLoaderVariant } from './dot-loader';
-export { RuDotBar, RuDotPercent, RuDotRing, ringFrame, ringMask, ringOrder } from './dot-progress';
+export { RuDotBar, RuDotRing } from './dot-progress';
 export { RuDotChart } from './dot-chart';
 export { RuDotIcon } from './dot-icon';
-export { RuDotBattery, RuDotCountdown } from './dot-glyph';

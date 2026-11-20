@@ -1,39 +1,40 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { RuDotBar, RuDotPercent, RuDotRing, ruPlay, ruRotateCcw } from '@ruby/ui';
+import { RuDotBar, RuDotRing, RuIconButton, ruPlay, ruRotateCcw } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
-import { ScDotAction } from '../dot-kit/dot-kit';
 
 @Component({
   selector: 'sc-dot-progress-page',
-  imports: [SC_KIT, RuDotBar, RuDotRing, RuDotPercent, ScDotAction],
+  imports: [SC_KIT, RuDotBar, RuDotRing, RuIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Dot progress">
+    <sc-page title="Dot progress" lede="A bar or a ring of dots. Changes grow from the old edge.">
       <div class="controls">
         <input type="range" min="0" max="100" aria-label="Value" [value]="value()" (input)="set(+$any($event.target).value)" />
-        <button scDotAction [icon]="play" label="Run" (click)="run()"></button>
-        <button scDotAction [icon]="reset" label="Reset" (click)="set(0)"></button>
+        <button ruIconButton round [icon]="play" aria-label="Run" (click)="run()"></button>
+        <button ruIconButton round [icon]="reset" aria-label="Reset" (click)="set(0)"></button>
       </div>
       <sc-versions>
-        <sc-version name="A" label="Dot bar">
+        <sc-version name="Dot bar" label="ru-dot-bar, default">
           <ru-dot-bar label="Upload" [value]="value()" [cols]="28" [dot]="6" />
         </sc-version>
-        <sc-version name="B" label="Dot ring">
+        <sc-version name="Dot ring" label="ru-dot-ring">
           <ru-dot-ring label="Upload" [value]="value()" [dot]="6" />
         </sc-version>
-        <sc-version name="C" label="Readout">
-          <div class="readout">
-            <ru-dot-percent label="Upload" [value]="value()" [dot]="5" [color]="3" />
-            <ru-dot-bar label="Upload" [value]="value()" [cols]="23" [rows]="1" [dot]="5" />
-          </div>
-        </sc-version>
       </sc-versions>
+
+      <sc-section title="Sizes">
+        <div class="sizes">
+          <ru-dot-bar label="Upload" [value]="value()" [cols]="40" [rows]="1" [dot]="3" />
+          <ru-dot-bar label="Upload" [value]="value()" [cols]="20" [rows]="3" [dot]="8" />
+          <ru-dot-ring label="Upload" [value]="value()" [size]="9" [dot]="3" text="" />
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: `
     .controls { display: flex; align-items: center; gap: 8px; }
     input[type='range'] { width: min(260px, 60vw); accent-color: var(--accent); }
-    .readout { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .sizes { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
   `,
 })
 export class DotProgressPage {

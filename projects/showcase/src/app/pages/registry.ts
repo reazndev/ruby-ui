@@ -63,7 +63,6 @@ export const PAGES: ShowcasePage[] = [
   { path: 'dot-progress', title: 'Progress', group: 'Dot matrix', load: () => import('./dot-progress/dot-progress-page').then((m) => m.DotProgressPage) },
   { path: 'dot-chart', title: 'Dot chart', group: 'Dot matrix', load: () => import('./dot-chart/dot-chart-page').then((m) => m.DotChartPage) },
   { path: 'dot-icons', title: 'Pixel icons', group: 'Dot matrix', load: () => import('./dot-icons/dot-icons-page').then((m) => m.DotIconsPage) },
-  { path: 'dot-glyphs', title: 'Glyph widgets', group: 'Dot matrix', load: () => import('./dot-glyphs/dot-glyphs-page').then((m) => m.DotGlyphsPage) },
   { path: 'act-button', title: 'Button', group: 'Actions', load: () => import('./act-button/act-button-page').then((m) => m.ActButtonPage) },
   { path: 'fx-text-scramble', title: 'Text scramble and reveal', group: 'Effects', load: () => import('./fx-text-scramble/fx-text-scramble-page').then((m) => m.FxTextScramblePage) },
   { path: 'fx-pointer', title: 'Tilt, spotlight, magnetic', group: 'Effects', load: () => import('./fx-pointer/fx-pointer-page').then((m) => m.FxPointerPage) },
