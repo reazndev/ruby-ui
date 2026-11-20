@@ -111,7 +111,7 @@ export class RuCalendarRow {
             <ru-range-band />
           }
           <div class="ru-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
-            <button type="button" class="ru-cal-day" ngpDatePickerDateButton [attr.data-date]="date.getTime()">{{ date.getDate() }}</button>
+            <button type="button" class="ru-cal-day" ngpDatePickerDateButton [attr.data-date]="date.getTime()" [attr.autofocus]="autofocus() && isFocused(date) ? '' : null">{{ date.getDate() }}</button>
           </div>
         </div>
       </div>
@@ -121,6 +121,8 @@ export class RuCalendarRow {
 })
 export class RuCalendarMonth {
   readonly view = input<RuCalendarView>('month');
+  /** Marks the focused day `autofocus`, so a popover or sheet that opens the calendar focuses it. */
+  readonly autofocus = input(false, { transform: booleanAttribute });
 
   private readonly single = injectDatePickerState<Date>({ optional: true });
   private readonly range = injectDateRangePickerState<Date>({ optional: true });
@@ -195,6 +197,10 @@ export class RuCalendarMonth {
     this.state().setFocusedDate(addDays(this.focused(), 7 * step), 'mouse', step > 0 ? 'forward' : 'backward');
   }
 
+  protected isFocused(date: Date): boolean {
+    return sameDay(date, this.focused());
+  }
+
   protected hoverDay(event: PointerEvent): void {
     const day = (event.target as HTMLElement).closest<HTMLElement>('.ru-cal-day');
     if (day?.dataset['date']) this.hover.set(new Date(+day.dataset['date']));
@@ -207,8 +213,8 @@ export class RuCalendarMonth {
  *   <ru-calendar [(date)]="due" />
  *   <ru-calendar view="week" [(date)]="due" />
  *
- * Today is marked with a dot; the picked day is ruby. `bare` drops the card, for use inside a
- * popover or sheet.
+ * Today is marked with a dot; the picked day is ruby. `bare` drops the card and `autofocus`
+ * focuses the day, for use inside a popover or sheet.
  */
 @Component({
   selector: 'ru-calendar',
@@ -232,12 +238,14 @@ export class RuCalendarMonth {
     RuShape,
   ],
   host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : 1' },
-  template: `<ru-calendar-month [view]="view()" />`,
+  template: `<ru-calendar-month [view]="view()" [autofocus]="autofocus()" />`,
   styleUrl: './calendar.scss',
 })
 export class RuCalendar {
   readonly view = input<RuCalendarView>('month');
   readonly bare = input(false, { transform: booleanAttribute });
+  /** Focuses the picked (or focused) day when the calendar opens in a popover or sheet. */
+  readonly autofocus = input(false, { transform: booleanAttribute });
 }
 
 /**
@@ -274,9 +282,11 @@ export class RuCalendar {
     RuShape,
   ],
   host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : 1' },
-  template: `<ru-calendar-month />`,
+  template: `<ru-calendar-month [autofocus]="autofocus()" />`,
   styleUrl: './calendar.scss',
 })
 export class RuRangeCalendar {
   readonly bare = input(false, { transform: booleanAttribute });
+  /** Focuses the start (or focused) day when the calendar opens in a popover or sheet. */
+  readonly autofocus = input(false, { transform: booleanAttribute });
 }

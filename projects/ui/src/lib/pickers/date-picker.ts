@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import { RuButton } from '../actions/button';
+import { RuList, RuListItem } from '../display/list';
 import { RuFormControl, provideValueAccessor } from '../choice/form-control';
 import { RuField } from '../fields/field';
 import { RuInteractive } from '../foundations/interactions/interactive';
@@ -25,7 +26,7 @@ import { RuDialogTrigger } from '../overlays/dialog';
 import { RuDrawer } from '../overlays/drawer';
 import { RuPopover, RuPopoverTrigger } from '../overlays/popover';
 import { RuCalendar, RuRangeCalendar } from './calendar';
-import { addDays, dayKey, startOfDay } from './dates';
+import { addDays, dayKey, sameDay, startOfDay } from './dates';
 import { RuSegmentSpec, RuSegments } from './segments';
 
 /** True below `px` wide, where pickers open a bottom sheet instead of a popover. */
@@ -51,7 +52,7 @@ const PRESETS: readonly Preset[] = [
   { label: 'No date', date: () => undefined },
 ];
 
-const OVERLAY_IMPORTS = [NgTemplateOutlet, RuPopover, RuPopoverTrigger, RuDialogTrigger, RuDrawer, RuIcon] as const;
+const OVERLAY_IMPORTS = [NgTemplateOutlet, RuPopover, RuPopoverTrigger, RuDialogTrigger, RuDrawer, RuIcon, RuList, RuListItem] as const;
 
 /**
  * - `presets`: a +1 button that opens quick presets next to the calendar.
@@ -112,13 +113,13 @@ export type RuDatePickerLook = 'presets' | 'field' | 'segments';
     <ng-template #body let-done="done">
       <div class="ru-date-panel">
         @if (look() === 'presets') {
-          <div class="ru-date-presets" role="group" aria-label="Quick picks">
+          <ru-list class="ru-date-presets" role="group" aria-label="Quick picks">
             @for (p of presets; track p.label) {
-              <button type="button" class="ru-date-preset" (click)="pick(p.date()); done()">{{ p.label }}</button>
+              <button type="button" ruListItem [selected]="isPicked(p)" (click)="pick(p.date()); done()">{{ p.label }}</button>
             }
-          </div>
+          </ru-list>
         }
-        <ru-calendar bare [date]="date()" [focusedDate]="date() ?? today" (dateChange)="pick($event); done()" />
+        <ru-calendar bare autofocus [date]="date()" [focusedDate]="date() ?? today" (dateChange)="pick($event); done()" />
       </div>
     </ng-template>
     <ng-template #pop>
@@ -159,6 +160,12 @@ export class RuDatePicker extends RuFormControl<Date | undefined> {
   protected readonly hide = () => void this.trigger()?.hide();
   protected readonly control = this.date;
   protected readonly empty = undefined;
+
+  /** The preset that gives the current date is the selected row. */
+  protected isPicked(p: Preset): boolean {
+    const [a, b] = [p.date(), this.date()];
+    return a && b ? sameDay(a, b) : a === b;
+  }
 
   protected pick(date: Date | undefined): void {
     this.commit(date);
@@ -252,14 +259,15 @@ export type RuDateRangePickerLook = 'presets' | 'field';
     <ng-template #body let-done="done">
       <div class="ru-date-panel">
         @if (look() === 'presets') {
-          <div class="ru-date-presets" role="group" aria-label="Quick ranges">
+          <ru-list class="ru-date-presets" role="group" aria-label="Quick ranges">
             @for (p of rangePresets; track p.label) {
-              <button type="button" class="ru-date-preset" (click)="preset(p); done()">{{ p.label }}</button>
+              <button type="button" ruListItem [selected]="isPicked(p)" (click)="preset(p); done()">{{ p.label }}</button>
             }
-          </div>
+          </ru-list>
         }
         <ru-range-calendar
           bare
+          autofocus
           [startDate]="start()"
           [endDate]="end()"
           [focusedDate]="start() ?? today"
@@ -305,6 +313,11 @@ export class RuDateRangePicker {
   protected ended(end: Date | undefined, done: () => void): void {
     this.end.set(end);
     if (end) done();
+  }
+
+  protected isPicked(p: RangePreset): boolean {
+    const [a, b] = p.range();
+    return sameDay(a, this.start()) && sameDay(b, this.end());
   }
 
   protected preset(p: RangePreset): void {

@@ -88,61 +88,54 @@
   }
 }
 
-// The panel: optional presets beside the calendar (stacked in the sheet).
-.ru-date-pop .ru-float-surface {
+// The panel: optional presets beside the calendar (above it in the sheet). The popover's own
+// width cap is narrower than presets plus a month, so this one sizes to its content.
+.ru-popover.ru-date-pop .ru-float-surface {
+  width: max-content;
   max-width: calc(100vw - 16px);
   padding: 10px;
 }
 .ru-date-panel {
   display: flex;
   gap: 10px;
+
+  > .ru-calendar {
+    flex: none;
+  }
 }
+
+// Presets are list rows: the nearest row takes the hover fill, the matching one sits on the
+// raised thumb, and keyboard focus draws the rows' inset ring.
 .ru-date-presets {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 112px;
+  --row-r: 10px;
+  flex: none;
+  min-width: 120px;
   padding-right: 10px;
   border-right: 1px solid var(--row-line);
-}
-.ru-date-preset {
-  padding: 7px 10px;
-  border: 0;
-  border-radius: var(--row-r);
-  background: none;
-  color: var(--fg);
-  font: 400 13px var(--font);
-  text-align: left;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--t-hover) var(--ease-out);
 
-  &:hover {
-    background: var(--hover-fill);
-  }
-  &:active {
-    transform: translateY(1px);
-  }
-  &:focus-visible {
-    outline: var(--focus-width) solid var(--focus);
-    outline-offset: calc(-1 * var(--focus-width));
+  > .ru-list-item {
+    min-height: calc(36px * var(--density));
+    font-size: 13px;
   }
 }
 
 .ru-date-sheet .ru-date-panel {
+  --sheet-day: calc(40px * var(--density));
   flex-direction: column;
   align-items: center;
   padding-bottom: 8px;
 
   .ru-date-presets {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-sizing: border-box;
+    width: calc(var(--sheet-day) * 7 + 12px);
+    max-width: 100%;
     padding: 0 0 8px;
     border-right: 0;
     border-bottom: 1px solid var(--row-line);
   }
   .ru-cal {
-    --day: calc(40px * var(--density));
+    --day: var(--sheet-day);
   }
 }
