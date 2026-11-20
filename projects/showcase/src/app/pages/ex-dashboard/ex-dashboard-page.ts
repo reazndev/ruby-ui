@@ -10,6 +10,7 @@ import {
   RuCard,
   RuCell,
   RuColumn,
+  RuDonutChart,
   RuDotChart,
   RuEmptyState,
   RuField,
@@ -59,6 +60,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     RuButton,
     RuCard,
     RuCell,
+    RuDonutChart,
     RuDotChart,
     RuEmptyState,
     RuField,
@@ -108,6 +110,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
           <ru-card><ru-stat label="Sessions" [value]="totals().sessions" [trend]="-totals().trend / 3" [ruSkeleton]="loading()" /></ru-card>
         </div>
 
+        <div class="charts">
         <ru-card class="chart">
           <div class="chart-head">
             <span class="label">Requests per day</span>
@@ -123,6 +126,13 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
             <ru-dot-chart fit [values]="days()" [rows]="6" [dot]="20" [accent]="days().length - 1" [(active)]="day" aria-label="Requests per day" />
           }
         </ru-card>
+        <ru-card class="chart">
+          <span class="label">Tokens by model</span>
+          <ru-donut-chart [slices]="byModel()" [state]="failed() ? 'error' : loading() ? 'loading' : 'ready'" [format]="compact" label="Tokens" aria-label="Tokens by model">
+            <button ruButton size="sm" [icon]="icons.retry" (click)="retry()">Retry</button>
+          </ru-donut-chart>
+        </ru-card>
+        </div>
 
         <section class="keys">
           <div class="keys-head">
@@ -167,7 +177,8 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     .screen { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
     .range { align-self: flex-start; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .chart { display: flex; flex-direction: column; gap: 14px; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+    .chart { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     .label { color: var(--fg-2); font-size: 13px; }
     .value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -228,6 +239,12 @@ export class ExDashboardPage {
     const q = this.query().trim().toLowerCase();
     return this.scaled().filter((k) => !q || `${k.name} ${k.model}`.toLowerCase().includes(q));
   });
+/** Tokens per model across the keys, largest first. */
+  protected readonly byModel = computed(() =>
+    [...new Set(this.scaled().map((k) => k.model))]
+      .map((name) => ({ name, value: this.scaled().filter((k) => k.model === name).reduce((n, k) => n + k.tokens, 0) }))
+      .sort((a, b) => b.value - a.value),
+  );
   protected readonly totals = computed(() => {
     const all = this.scaled();
     return {
