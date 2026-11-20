@@ -20,7 +20,8 @@ const springProgress = springCurve(RU_BOUNCE.calm);
  * resizes it (FLIP): position glides with transforms, size changes animate width and height so
  * content and G2 corners never stretch, and a directional motion blur smears along the path.
  * Reordered list items, a pill that grows, a panel that changes side. A window resize applies at
- * once. At Instant nothing animates.
+ * once. At Instant nothing animates. Layout that moves without a render (a neighbour folding
+ * itself away) is followed quietly, so the next glide starts from where the element stands.
  *
  *   @for (chip of chips(); track chip.id) { <span ruLayout>{{ chip.label }}</span> }
  */
@@ -35,6 +36,9 @@ export class RuLayout {
   private flight?: { from: Box; to: Box; duration: number };
   /** Content children at the last layout, to tell which ones a change brought in. */
   private seen = new Set<Element>();
+  /** The parent and siblings: when one resizes between renders, this element may have moved. */
+  private watch?: ResizeObserver;
+  private watched = new Set<Element>();
 
   constructor() {
     afterEveryRender({ mixedReadWrite: () => this.measure() });
@@ -50,12 +54,31 @@ export class RuLayout {
       win.addEventListener('resize', resync);
       destroyRef.onDestroy(() => {
         this.anim?.cancel();
+        this.watch?.disconnect();
         win.removeEventListener('resize', resync);
       });
     });
   }
 
+  /** Takes the current box as the resting one, unless a glide is under way. */
+  private settle(): void {
+    const el = this.host;
+    if (!this.box || this.anim?.playState === 'running' || el.offsetParent !== this.parent) return;
+    this.box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+  }
+
+  /** Watches the parent and its current children; drops the ones a render took out. */
+  private watchNeighbours(): void {
+    const parent = this.host.parentElement;
+    const watch = (this.watch ??= new ResizeObserver(() => this.settle()));
+    const now = new Set<Element>(parent ? [parent, ...parent.children] : []);
+    this.watched.forEach((e) => now.has(e) || watch.unobserve(e));
+    now.forEach((e) => this.watched.has(e) || watch.observe(e));
+    this.watched = now;
+  }
+
   private measure(): void {
+    this.watchNeighbours();
     const el = this.host;
     const prev = this.box;
     const anim = this.anim?.playState === 'running' ? this.anim : undefined;

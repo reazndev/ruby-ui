@@ -15,6 +15,23 @@ import { ruX } from '../icons/icons';
 import { RU_TONE_STYLES, RuTone } from './badge';
 
 /**
+ * Folds a chip away to zero width with its gap pulled in, so the chips after it slide along in
+ * the layout. Used by the remove button and by inputs that drop a chip from elsewhere.
+ */
+export function foldChip(chip: HTMLElement, duration: number): Animation {
+  const width = chip.getBoundingClientRect().width;
+  const gap = parseFloat(getComputedStyle(chip.parentElement ?? chip).columnGap) || 0;
+  Object.assign(chip.style, { pointerEvents: 'none', overflow: 'clip' });
+  return chip.animate(
+    [
+      { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
+      { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)' },
+    ],
+    { duration, easing: RU_EASE.out, fill: 'forwards' },
+  );
+}
+
+/**
  * - `sunken`: a −1 field pill, quiet; the default.
  * - `raised`: a +1 control pill.
  * - `tint`: a tinted pill in a tone, with an optional leading dot or avatar.
@@ -135,18 +152,7 @@ export class RuChip {
       done();
       return;
     }
-    const width = this.host.getBoundingClientRect().width;
-    const gap = parseFloat(getComputedStyle(this.host.parentElement ?? this.host).columnGap) || 0;
-    Object.assign(this.host.style, { pointerEvents: 'none', overflow: 'clip' });
-    this.host
-      .animate(
-        [
-          { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
-          { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)' },
-        ],
-        { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out, fill: 'forwards' },
-      )
-      .finished.then(done, done);
+    foldChip(this.host, this.motion.ms(RU_DURATION.enter)).finished.then(done, done);
   }
 
   /** Keyboard removal keeps focus in the list: on the next chip's remove button, else the previous one. */
