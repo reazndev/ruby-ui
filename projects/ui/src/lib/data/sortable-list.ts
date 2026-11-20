@@ -28,7 +28,8 @@ import { motionBlur } from '../foundations/motion/effects';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
-import { RuIcon, ruGripVertical } from '../icons';
+import { RuEmptyState } from '../feedback/empty-state';
+import { RuIcon, ruGripVertical, ruInbox } from '../icons';
 
 let uid = 0;
 
@@ -47,8 +48,9 @@ export class RuSortableItem<T = unknown> {
 
 /**
  * Reorder items by dragging their grip, on the CDK drag-drop. Escape during a drag sends the item
- * back to its place. With the grip focused, ArrowUp and ArrowDown move the item one place and
- * announce its new position.
+ * back to its place. With the grip focused, ArrowUp and ArrowDown move the item one place, Home and
+ * End move it to the top or bottom, and each move announces its new position. With no items it
+ * shows an empty state; project your own `ru-empty-state` to change it.
  *
  *   <ru-sortable-list [(items)]="tasks" [label]="taskLabel">
  *     <ng-template ruSortableItem let-task>{{ task.title }}</ng-template>
@@ -56,56 +58,60 @@ export class RuSortableItem<T = unknown> {
  */
 @Component({
   selector: 'ru-sortable-list',
-  imports: [CdkDropList, CdkDrag, CdkDragHandle, CdkDragPreview, CdkDragPlaceholder, NgTemplateOutlet, RuShape, RuLayer, RuIcon],
+  imports: [CdkDropList, CdkDrag, CdkDragHandle, CdkDragPreview, CdkDragPlaceholder, NgTemplateOutlet, RuShape, RuLayer, RuIcon, RuEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-sortable', '[attr.data-look]': 'look()', '(document:keydown.escape)': 'cancelDrag()' },
   template: `
-    <div class="ru-sortable-list" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
-      @if (look() === 'rows') {
-        <span class="ru-sortable-tray" ruShape ruLayer="-2" aria-hidden="true"></span>
-      }
-      @for (item of items(); track item; let i = $index) {
-        <div
-          class="ru-sortable-item"
-          cdkDrag
-          cdkDragLockAxis="y"
-          cdkDragBoundary=".ru-sortable-list"
-          cdkDragPreviewContainer="parent"
-          (cdkDragStarted)="onDragStart($event)"
-          (cdkDragEnded)="pickup = null"
-        >
-          @if (look() === 'cards') {
-            <span class="ru-sortable-card" ruShape ruLayer="1" aria-hidden="true"></span>
-          }
-          <button
-            type="button"
-            class="ru-sortable-grip"
-            cdkDragHandle
-            [attr.aria-label]="'Move ' + label()(item)"
-            [attr.aria-describedby]="hintId"
-            (keydown)="onKey($event, i)"
+    @if (!items().length) {
+      <ng-content select="ru-empty-state"><ru-empty-state [icon]="emptyIcon" text="Nothing to sort yet" /></ng-content>
+    } @else {
+      <div class="ru-sortable-list" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
+        @if (look() === 'rows') {
+          <span class="ru-sortable-tray" ruShape ruLayer="-2" aria-hidden="true"></span>
+        }
+        @for (item of items(); track item; let i = $index) {
+          <div
+            class="ru-sortable-item"
+            cdkDrag
+            cdkDragLockAxis="y"
+            cdkDragBoundary=".ru-sortable-list"
+            cdkDragPreviewContainer="parent"
+            (cdkDragStarted)="onDragStart($event)"
+            (cdkDragEnded)="pickup = null"
           >
-            <ru-icon [icon]="grip" />
-          </button>
-          <div class="ru-sortable-body">
-            <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
-          </div>
-          <div *cdkDragPlaceholder class="ru-sortable-slot" ruShape ruLayer="-1"></div>
-          <ng-template cdkDragPreview [matchSize]="true">
-            <div class="ru-sortable-preview">
-              <div class="ru-sortable-item ru-sortable-lifted" ruShape ruLayer="2">
-                <span class="ru-sortable-grip"><ru-icon [icon]="grip" /></span>
-                <div class="ru-sortable-body">
-                  <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
+            @if (look() === 'cards') {
+              <span class="ru-sortable-card" ruShape ruLayer="1" aria-hidden="true"></span>
+            }
+            <button
+              type="button"
+              class="ru-sortable-grip"
+              cdkDragHandle
+              [attr.aria-label]="'Move ' + label()(item)"
+              [attr.aria-describedby]="hintId"
+              (keydown)="onKey($event, i)"
+            >
+              <ru-icon [icon]="grip" />
+            </button>
+            <div class="ru-sortable-body">
+              <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
+            </div>
+            <div *cdkDragPlaceholder class="ru-sortable-slot" ruShape ruLayer="-1"></div>
+            <ng-template cdkDragPreview [matchSize]="true">
+              <div class="ru-sortable-preview">
+                <div class="ru-sortable-item ru-sortable-lifted" ruShape ruLayer="2">
+                  <span class="ru-sortable-grip"><ru-icon [icon]="grip" /></span>
+                  <div class="ru-sortable-body">
+                    <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
+                  </div>
                 </div>
               </div>
-            </div>
-          </ng-template>
-        </div>
-      }
-    </div>
-    <span [id]="hintId" hidden>Drag, or press the up and down arrow keys to move.</span>
+            </ng-template>
+          </div>
+        }
+      </div>
+    }
+    <span [id]="hintId" hidden>Drag, or press the arrow keys, Home or End to move.</span>
   `,
   styleUrl: './sortable-list.scss',
 })
@@ -116,6 +122,7 @@ export class RuSortableList<T> {
   readonly label = input<(item: T) => string>((item) => String(item));
 
   protected readonly grip = ruGripVertical;
+  protected readonly emptyIcon = ruInbox;
   protected readonly hintId = `ru-sortable-hint-${++uid}`;
   protected readonly content = contentChild(RuSortableItem);
 
@@ -149,8 +156,10 @@ export class RuSortableList<T> {
   }
 
   protected onKey(event: KeyboardEvent, index: number): void {
-    const to = index + (event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0);
-    if (to === index || to < 0 || to >= this.items().length) return;
+    const last = this.items().length - 1;
+    const target: Record<string, number> = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: last };
+    const to = target[event.key] ?? index;
+    if (to === index || to < 0 || to > last) return;
     event.preventDefault();
     const before = this.rects();
     this.move(index, to);

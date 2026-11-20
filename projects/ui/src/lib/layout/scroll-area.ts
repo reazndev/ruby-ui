@@ -5,10 +5,12 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  computed,
   inject,
   input,
   viewChild,
 } from '@angular/core';
+import { RuProgressiveBlur } from '../effects/progressive-blur';
 
 /**
  * - `none`: content runs to the edge.
@@ -31,13 +33,14 @@ const EDGE = 28;
  */
 @Component({
   selector: 'ru-scroll-area',
+  imports: [RuProgressiveBlur],
   template: `
     <div #viewport class="ru-scroll-viewport" tabindex="0" [attr.data-axis]="orientation()">
       <ng-content />
     </div>
     @if (edge() === 'blur') {
-      <div class="ru-scroll-blur" data-side="start" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="ru-scroll-blur" data-side="end" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ru-progressive-blur [side]="vertical() ? 'top' : 'left'" [blur]="6" />
+      <ru-progressive-blur [side]="vertical() ? 'bottom' : 'right'" [blur]="6" />
     }
     <div #track class="ru-scroll-track" aria-hidden="true"><span #thumb class="ru-scroll-thumb"></span></div>
   `,
@@ -74,6 +77,8 @@ export class RuScrollArea {
         this.wake();
       };
       vp.addEventListener('scroll', onScroll, { passive: true });
+      const onWheel = (e: WheelEvent) => this.wheel(e);
+      vp.addEventListener('wheel', onWheel, { passive: false });
       const resize = new ResizeObserver(schedule);
       resize.observe(vp);
       [...vp.children].forEach((c) => resize.observe(c));
@@ -84,6 +89,7 @@ export class RuScrollArea {
       this.measure();
       destroyRef.onDestroy(() => {
         vp.removeEventListener('scroll', onScroll);
+        vp.removeEventListener('wheel', onWheel);
         resize.disconnect();
         mutations.disconnect();
         cancelAnimationFrame(this.frame);
@@ -92,18 +98,16 @@ export class RuScrollArea {
     });
   }
 
-  private get vertical(): boolean {
-    return this.orientation() === 'vertical';
-  }
+  protected readonly vertical = computed(() => this.orientation() === 'vertical');
 
   /** Places the thumb and sizes the edge fades from the scroll position. */
   private measure(): void {
     const vp = this.viewport().nativeElement;
-    const size = this.vertical ? vp.clientHeight : vp.clientWidth;
-    const full = this.vertical ? vp.scrollHeight : vp.scrollWidth;
-    const pos = this.vertical ? vp.scrollTop : vp.scrollLeft;
+    const size = this.vertical() ? vp.clientHeight : vp.clientWidth;
+    const full = this.vertical() ? vp.scrollHeight : vp.scrollWidth;
+    const pos = this.vertical() ? vp.scrollTop : vp.scrollLeft;
     const max = Math.max(0, full - size);
-    const trackSize = this.vertical ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
+    const trackSize = this.vertical() ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
     const thumbSize = max ? Math.max(28, (size / full) * trackSize) : 0;
     const offset = max ? (pos / max) * (trackSize - thumbSize) : 0;
     const s = this.host.style;
@@ -118,6 +122,19 @@ export class RuScrollArea {
     this.host.toggleAttribute('data-overflow', max > 0);
   }
 
+  /**
+   * A mouse wheel only scrolls vertically, so a horizontal area turns it sideways while it can still
+   * move that way; at either end the page scrolls on.
+   */
+  private wheel(e: WheelEvent): void {
+    if (this.vertical() || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    const vp = this.viewport().nativeElement;
+    const max = vp.scrollWidth - vp.clientWidth;
+    if ((e.deltaY < 0 && vp.scrollLeft <= 0) || (e.deltaY > 0 && vp.scrollLeft >= max - 1)) return;
+    e.preventDefault();
+    vp.scrollLeft += e.deltaMode === WheelEvent.DOM_DELTA_LINE ? e.deltaY * 16 : e.deltaY;
+  }
+
   private wake(): void {
     this.host.setAttribute('data-scrolling', '');
     clearTimeout(this.idle);
@@ -129,16 +146,16 @@ export class RuScrollArea {
     const thumb = e.currentTarget as HTMLElement;
     thumb.setPointerCapture(e.pointerId);
     e.preventDefault();
-    const start = this.vertical ? e.clientY : e.clientX;
-    const from = this.vertical ? vp.scrollTop : vp.scrollLeft;
-    const size = this.vertical ? vp.clientHeight : vp.clientWidth;
-    const full = this.vertical ? vp.scrollHeight : vp.scrollWidth;
-    const trackSize = this.vertical ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
-    const ratio = (full - size) / Math.max(1, trackSize - thumb.getBoundingClientRect()[this.vertical ? 'height' : 'width']);
+    const start = this.vertical() ? e.clientY : e.clientX;
+    const from = this.vertical() ? vp.scrollTop : vp.scrollLeft;
+    const size = this.vertical() ? vp.clientHeight : vp.clientWidth;
+    const full = this.vertical() ? vp.scrollHeight : vp.scrollWidth;
+    const trackSize = this.vertical() ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
+    const ratio = (full - size) / Math.max(1, trackSize - thumb.getBoundingClientRect()[this.vertical() ? 'height' : 'width']);
     this.host.setAttribute('data-dragging', '');
     const move = (ev: PointerEvent) => {
-      const delta = ((this.vertical ? ev.clientY : ev.clientX) - start) * ratio;
-      vp[this.vertical ? 'scrollTop' : 'scrollLeft'] = from + delta;
+      const delta = ((this.vertical() ? ev.clientY : ev.clientX) - start) * ratio;
+      vp[this.vertical() ? 'scrollTop' : 'scrollLeft'] = from + delta;
     };
     const up = () => {
       thumb.removeEventListener('pointermove', move);

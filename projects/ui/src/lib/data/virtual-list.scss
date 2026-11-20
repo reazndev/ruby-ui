@@ -34,6 +34,15 @@
   &:hover { background: var(--hover-fill); color: var(--fg); }
 }
 
+// Sample rows while loading and the empty state sit in the same box as the viewport.
+div.ru-vlist-viewport { overflow: hidden; }
+
+.ru-vlist-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
 .ru-vlist[data-look='lines'] .ru-vlist-row {
   box-shadow: inset 0 -1px 0 var(--row-line);
 }

@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   RuIcon,
+  RuSwitch,
   RuToggle,
   RuToggleGroup,
   ruAlignCenter,
@@ -18,7 +19,7 @@ import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-toggle-group-page',
-  imports: [SC_KIT, RuToggleGroup, RuToggle, RuIcon, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RuToggleGroup, RuToggle, RuIcon, RuSwitch, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Toggle group" lede="Pick several; picked neighbours fuse into one pill that stretches and splits.">
@@ -31,11 +32,15 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Text">
-        <ru-toggle-group [value]="['mon', 'wed', 'thu']" aria-label="Days">
-          @for (d of days; track d) {
-            <button [ruToggle]="d.toLowerCase()">{{ d }}</button>
-          }
-        </ru-toggle-group>
+        <div class="col">
+          <ru-switch [(checked)]="daysDisabled">Disabled</ru-switch>
+          <ru-toggle-group [(value)]="picked" [disabled]="daysDisabled()" aria-label="Days">
+            @for (d of days; track d) {
+              <button [ruToggle]="d.toLowerCase()">{{ d }}</button>
+            }
+          </ru-toggle-group>
+          <sc-readout [value]="picked()" />
+        </div>
       </sc-section>
 
       <sc-section title="Disabled">
@@ -75,6 +80,8 @@ export class ChoiceToggleGroupPage {
     { value: 'code', label: 'Code', icon: ruCode },
   ];
   protected readonly days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  protected readonly picked = signal(['mon', 'wed', 'thu']);
+  protected readonly daysDisabled = signal(false);
   protected readonly aligns = [
     { value: 'left', icon: ruAlignLeft },
     { value: 'center', icon: ruAlignCenter },

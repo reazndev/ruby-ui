@@ -52,6 +52,13 @@
   z-index: 1;
 }
 
+// A 40px touch target around the small button.
+.ru-code-well > .ru-code-copy::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+
 .ru-code-well:has(> .ru-code-name) > .ru-code-copy {
   top: calc(var(--tab-h) + 8px);
 }

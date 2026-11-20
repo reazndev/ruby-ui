@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuAspectFrame, notchShape, ruExpand } from '@ruby/ui';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RuAspectFrame, RuSegmented, RuToggle, notchShape, ruExpand } from '@ruby/ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-aspect-frame-page',
-  imports: [LAY_IMPORTS, RuAspectFrame],
+  imports: [LAY_IMPORTS, RuAspectFrame, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Aspect frame" lede="Media at a fixed ratio, clipped to the G2 outline.">
@@ -24,13 +24,15 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Ratios">
-        @for (r of ratios; track r) {
-          <figure>
-            <ru-aspect-frame class="small" [ratio]="r"><img src="demo/pixel-ring.jpg" alt="" /></ru-aspect-frame>
-            <figcaption class="s">{{ r }}</figcaption>
-          </figure>
-        }
+      <sc-section title="Ratio">
+        <div class="tweak">
+          <ru-segmented [value]="ratio()" (valueChange)="ratio.set($event ?? '7/5')" aria-label="ratio">
+            @for (r of ratios; track r) {
+              <button [ruToggle]="r">{{ r }}</button>
+            }
+          </ru-segmented>
+          <ru-aspect-frame class="demo" [ratio]="ratio()"><img src="demo/pixel-ring.jpg" alt="" /></ru-aspect-frame>
+        </div>
       </sc-section>
     </sc-page>
   `,
@@ -39,13 +41,13 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
     `
       .demo { max-width: 320px; }
       .act { display: grid; border-radius: 50%; }
-      figure { margin: 0; display: grid; gap: 6px; justify-items: center; }
-      .small { width: 120px; --r-card: 16px; }
+      .tweak { display: flex; flex-direction: column; gap: 14px; width: 100%; }
     `,
   ],
 })
 export class LayAspectFramePage {
   protected readonly notch = notchShape;
   protected readonly ratios = ['1', '7/5', '16/9', '3/4'];
+  protected readonly ratio = signal('7/5');
   protected readonly ruExpand = ruExpand;
 }

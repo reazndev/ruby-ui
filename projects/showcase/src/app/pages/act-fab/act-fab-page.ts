@@ -38,7 +38,8 @@ import { SC_KIT } from '../../kit/kit';
     .phone .ru-fab.ru-btn { position: absolute; right: 16px; bottom: 16px; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .inline-stage { display: flex; align-items: center; min-height: 60px; }
-    .static-fab.ru-fab.ru-btn { position: static; }
+    /* In flow, but still the containing block of its shape layer. */
+    .static-fab.ru-fab.ru-btn { position: relative; right: auto; bottom: auto; }
   `,
 })
 export class ActFabPage {

@@ -85,6 +85,16 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     }
   }
 
+  // Touch: grow the hit area to at least 40px each way without changing the look. Inset
+  // percentages resolve against the button itself, so a wide button only grows vertically.
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: min(0px, calc(50% - 20px));
+    }
+  }
+
   &[data-disabled]:not([data-disabled='soft']),
   &[data-disabled='soft'] {
     opacity: var(--disabled-opacity);
@@ -153,5 +163,6 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   &[data-size='sm'] ru-icon { font-size: 16px; }
   &[data-size='lg'] ru-icon { font-size: 20px; }
   &[data-round] { border-radius: 50%; }
+  &[data-variant='ghost'] { color: var(--fg-3); }
   &:is([data-variant='secondary'], [data-variant='raised']) { color: var(--fg-2); }
 }

@@ -20,6 +20,14 @@
     --cell-x: 10px;
     font-size: 12px;
   }
+
+  // Touch: rows and the header are at least 40px, the sort buttons' target fills the header.
+  &, &[data-density] {
+    @media (pointer: coarse) {
+      --row-h: max(40px, calc(44px * var(--density)));
+      --head-h: 40px;
+    }
+  }
 }
 
 .ru-table-scroll {
@@ -71,6 +79,7 @@
 
 // Sort button: the label plus an icon that morphs between unsorted, ascending and descending.
 .ru-table-sort {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -89,6 +98,12 @@
 
   [data-numeric] > & { flex-direction: row-reverse; }
 
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc((24px - var(--head-h)) / 2) 0;
+  }
+
   ru-icon {
     font-size: 13px;
     opacity: 0;
@@ -105,6 +120,15 @@
   &[data-hot] > td { background: var(--hover-fill); }
   &[data-selected] > td { background: var(--selected-fill); }
   &[data-selected][data-hot] > td { background: var(--selected-fill-hot); }
+  // While rows glide after a sort, each carries the surface under it so crossing rows never mix.
+  &[data-gliding] { background: var(--table-row-bg, var(--table-bg)); }
+}
+
+// No rows: the empty state spans the table.
+.ru-table-empty > td {
+  height: auto;
+  padding: 4px 0;
+  white-space: normal;
 }
 
 // Lines: rows on the ground.
@@ -116,6 +140,7 @@
 // Panel: a raised panel; the header sits in a recessed well that stays put while rows scroll under it.
 .ru-table[data-look='panel'] {
   --table-bg: transparent;
+  --table-row-bg: color-mix(in oklab, var(--s1-top), var(--s1-bot));
 
   .ru-table-panel {
     padding: 6px;
@@ -140,21 +165,20 @@
   tr:first-child > td { border-top: 4px solid transparent; background-clip: padding-box; }
 }
 
-// Pills: no lines; rows are rounded fills on hover and selection. Neighbouring selected rows fuse
-// into one fill: the corners between them go square and the 1px gap takes the same tint.
+// Pills: no lines; rows are rounded fills on hover and selection. The selection is one shaped tint
+// behind the rows (`ru-fuse`), so neighbouring selected rows fuse and split on the spring. Hover
+// stays a rounded cell fill on top of it.
 .ru-table[data-look='pills'] {
+  --fuse-radius: var(--row-r);
+  --fuse-inset: 8px;
   th { color: var(--fg-3); }
-  table { border-spacing: 0 1px; }
+  table { position: relative; border-spacing: 0 1px; }
   .ru-table-row > td:first-child { border-radius: var(--row-r) 0 0 var(--row-r); }
   .ru-table-row > td:last-child { border-radius: 0 var(--row-r) var(--row-r) 0; }
   td { color: var(--fg-2); }
   .ru-table-row:is([data-hot], [data-selected]) > td { color: var(--fg); }
-  .ru-table-row[data-selected]:has(+ [data-selected]) > td { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-  .ru-table-row[data-selected] + [data-selected] > td {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-    box-shadow: 0 -1px 0 var(--selected-fill);
-  }
+  .ru-table-row[data-selected] > td { background: none; }
+  .ru-table-row[data-selected][data-hot] > td { background: var(--hover-fill); }
 }
 
 // Narrow, stack: each row becomes a block of label and value pairs; the first column is its title.
@@ -162,7 +186,8 @@
   .ru-table[data-narrow='stack'] {
     .ru-table-scroll { mask-image: none !important; }
     .ru-table-inner { width: auto; }
-    .ru-table-well { display: none; }
+    // Stacked rows are separate blocks that tint themselves, so the fused selection steps aside.
+    .ru-table-well, ru-fuse { display: none; }
     table, tbody, tr, td { display: block; }
     thead { display: none; }
     .ru-table-row {
