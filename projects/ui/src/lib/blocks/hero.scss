@@ -49,6 +49,17 @@
   text-align: center;
 }
 
+// Start: the copy lines up on the start edge and the art clears behind it instead of the middle.
+.ru-hero[data-align='start'] {
+  .ru-hero-inner { justify-items: start; padding-inline: clamp(24px, 6cqi, 64px); }
+  .ru-hero-art {
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, transparent 40%, #000 100%);
+    mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, transparent 40%, #000 100%);
+  }
+  .ru-hero-copy { align-items: flex-start; text-align: start; }
+  [ruHeroActions] { justify-content: flex-start; }
+}
+
 [ruHeroEyebrow] { @include type.eyebrow; }
 [ruHeroTitle] { @include type.display(40px, 76px); }
 [ruHeroLede] { @include type.lede; }

@@ -20,13 +20,12 @@ import { RuButton } from '../actions/button';
 import { RuIcon, ruCircleAlert, ruInbox } from '../icons';
 import { RuEmptyState } from '../feedback/empty-state';
 import { ChartRect, RuChartBase, chartColor } from './chart';
-import { linePath } from './paths';
 import { textWidth } from './scale';
 
 let uid = 0;
 
-/** Skeleton heights (share of the plot) for loading placeholders. */
-const WAVE = [0.42, 0.58, 0.47, 0.7, 0.55, 0.78, 0.64];
+/** Air between the anchor and the tooltip, in px (the `translate` in charts.scss). */
+const TIP_GAP = 14;
 
 /**
  * The parts every chart shares, around the marks the chart projects (`<svg:g ruChartMarks>`):
@@ -46,7 +45,7 @@ const WAVE = [0.42, 0.58, 0.47, 0.7, 0.55, 0.78, 0.64];
     '[attr.data-ru-open]': 'tip() ? "" : null',
   },
   template: `
-    @if (chart.legend().length && !cover()) {
+    @if (chart.legend().length && !message()) {
       <div class="ru-chart-legend" role="group" aria-label="Series">
         @for (item of chart.legend(); track item.name) {
           <button
@@ -117,7 +116,14 @@ const WAVE = [0.42, 0.58, 0.47, 0.7, 0.55, 0.78, 0.64];
       <ng-content select="[ruChartOverlay]" />
 
       @if (tip(); as t) {
-        <div #tipEl class="ru-chart-tip" [class.flip]="t.flip" [style.transform]="'translate(' + t.x + 'px, ' + t.y + 'px)'" aria-hidden="true">
+        <div
+          #tipEl
+          class="ru-chart-tip"
+          [class.flip]="t.flip"
+          [style.transform]="'translate(' + t.x + 'px, ' + t.y + 'px)'"
+          [style.--tip-nudge.px]="t.nudge"
+          aria-hidden="true"
+        >
           <div class="ru-chart-tip-surface" ruShape>
             <div class="ru-chart-tip-title">{{ t.title }}</div>
             @for (r of t.rows; track r.name) {
@@ -131,38 +137,21 @@ const WAVE = [0.42, 0.58, 0.47, 0.7, 0.55, 0.78, 0.64];
         </div>
       }
 
-      @if (cover()) {
+      @if (message()) {
         <div class="ru-chart-state">
-          <svg class="ru-chart-skeleton" [attr.width]="size().w" [attr.height]="size().h" aria-hidden="true" focusable="false">
+          <svg class="ru-chart-rows" [attr.width]="size().w" [attr.height]="size().h" aria-hidden="true" focusable="false">
             @for (y of rows(); track $index) {
-              <line [attr.x1]="ghost().x" [attr.x2]="ghost().x + ghost().w" [attr.y1]="y" [attr.y2]="y" />
-            }
-            @if (status() === 'loading') {
-              @switch (chart.skeleton) {
-                @case ('line') {
-                  <path class="ru-chart-ghost-line" [attr.d]="ghostWave()" />
-                }
-                @case ('bars') {
-                  @for (b of ghostBars(); track $index) {
-                    <rect class="ru-chart-ghost-fill" [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="4" />
-                  }
-                }
-                @case ('ring') {
-                  <circle class="ru-chart-ghost-ring" [attr.cx]="size().w / 2" [attr.cy]="size().h / 2" [attr.r]="ghostRing()" />
-                }
-              }
+              <line [attr.x1]="empty().x" [attr.x2]="empty().x + empty().w" [attr.y1]="y" [attr.y2]="y" />
             }
           </svg>
-          @if (status() === 'empty' || status() === 'error') {
-            @if (chart.mini()) {
-              @if (status() === 'error') {
-                <ru-icon class="ru-chart-mini-alert" [icon]="icons.alert" />
-              }
-            } @else if (status() === 'empty') {
-              <ru-empty-state class="ru-chart-message" variant="row" [icon]="icons.empty" text="No data" />
-            } @else {
-              <ru-empty-state class="ru-chart-message" data-error variant="row" [icon]="icons.alert" text="Couldn't load data"><ng-content /></ru-empty-state>
+          @if (chart.mini()) {
+            @if (status() === 'error') {
+              <ru-icon class="ru-chart-mini-alert" [icon]="icons.alert" />
             }
+          } @else if (status() === 'empty') {
+            <ru-empty-state class="ru-chart-message" variant="row" [icon]="icons.empty" text="No data" />
+          } @else {
+            <ru-empty-state class="ru-chart-message" data-error variant="row" [icon]="icons.alert" text="Couldn't load data"><ng-content /></ru-empty-state>
           }
         </div>
       }
@@ -206,13 +195,16 @@ export class RuChartFrame {
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly tipEl = viewChild<ElementRef<HTMLElement>>('tipEl');
   private readonly focused = signal(false);
-  /** The tooltip's measured width, so it flips before it would leave the chart. */
-  private readonly tipWidth = signal(0);
+  /** The tooltip's measured size, so it flips or slides before it would leave the chart. */
+  private readonly tipSize = signal<{ w: number; h: number } | null>(null);
 
   protected readonly size = this.chart.size;
   protected readonly plot = this.chart.plot;
 
-  /** What the body shows: the data, a skeleton, the last render dimmed, or a message. */
+  /**
+   * What the body shows: the data, the auto skeleton (the chart that hosts the frame binds
+   * `ruSkeleton` to `chart.bones()`), the last render dimmed, or a message.
+   */
   protected readonly status = computed(() => {
     const state = this.chart.state();
     const empty = this.chart.empty();
@@ -220,7 +212,8 @@ export class RuChartFrame {
     if (state === 'ready' && empty) return 'empty';
     return state;
   });
-  protected readonly cover = computed(() => ['loading', 'empty', 'error'].includes(this.status()));
+  protected readonly message = computed(() => this.status() === 'empty' || this.status() === 'error');
+  protected readonly cover = computed(() => this.message() || this.status() === 'loading');
   protected readonly interactive = computed(() => !this.cover());
 
   /** Ticks inside the plot (during a morph some slide out of it). */
@@ -241,11 +234,15 @@ export class RuChartFrame {
     if (!a || i === null || this.chart.hover === 'none') return null;
     const { title, rows } = this.chart.tip(i);
     const { w, h } = this.size();
-    const width = Math.max(this.tipWidth(), 28 + Math.max(textWidth(title, 12), ...rows.map((r) => textWidth(`${r.value} ${r.name}`, 12) + 18)));
-    const height = 26 + rows.length * 18;
-    const flip = a[0] + 14 + width > w && a[0] - 14 - width >= 0;
+    const measured = this.tipSize();
+    const width = measured?.w ?? 28 + Math.max(textWidth(title, 12), ...rows.map((r) => textWidth(`${r.value} ${r.name}`, 12) + 18));
+    const height = measured?.h ?? 35 + rows.length * 20;
+    const right = a[0] + TIP_GAP + width;
+    const flip = right > w && a[0] - TIP_GAP - width >= 0;
+    // Too wide for either side (a narrow chart): it slides back in from the right edge.
+    const nudge = flip ? 0 : Math.min(0, w - 2 - right);
     const y = Math.min(Math.max(a[1], height / 2 + 2), h - height / 2 - 2);
-    return { title, rows, flip, x: a[0], y };
+    return { title, rows, flip, nudge, x: a[0], y };
   });
 
   protected readonly announcement = computed(() => {
@@ -255,28 +252,16 @@ export class RuChartFrame {
     return `${title}: ${rows.map((r) => `${r.name} ${r.value}`).join(', ')}`;
   });
 
-  // Loading and empty placeholders: the frame of a chart without its data.
-  protected readonly ghost = computed<ChartRect>(() => {
+  // Behind an empty or error message: the hairline rows of a plot without its data.
+  protected readonly empty = computed<ChartRect>(() => {
     const { w, h } = this.size();
-    const [x, y, dw, dh] = this.chart.mini() ? [2, 4, 4, 8] : [8, 12, 16, 36];
-    return { x, y, w: Math.max(0, w - dw), h: Math.max(0, h - dh) };
+    return { x: 8, y: 12, w: Math.max(0, w - 16), h: Math.max(0, h - 36) };
   });
   protected readonly rows = computed(() => {
-    if (this.chart.mini() || this.chart.skeleton === 'ring') return [];
-    const g = this.ghost();
+    if (this.chart.mini() || !this.chart.grid) return [];
+    const g = this.empty();
     return [0, 1, 2, 3].map((k) => g.y + (g.h * k) / 3);
   });
-  protected readonly ghostWave = computed(() => {
-    const g = this.ghost();
-    return linePath(WAVE.map((v, i) => [g.x + (i / (WAVE.length - 1)) * g.w, g.y + g.h * (1 - v)] as const));
-  });
-  protected readonly ghostBars = computed(() => {
-    const g = this.ghost();
-    const slot = g.w / WAVE.length;
-    const bw = Math.min(24, slot * 0.6);
-    return WAVE.map((v, i) => ({ x: g.x + i * slot + (slot - bw) / 2, y: g.y + g.h * (1 - v), w: bw, h: g.h * v }));
-  });
-  protected readonly ghostRing = computed(() => Math.max(0, Math.min(this.size().w, this.size().h) / 2 - 16));
 
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
@@ -313,7 +298,10 @@ export class RuChartFrame {
     afterRenderEffect(() => {
       this.tip();
       const surface = this.tipEl()?.nativeElement.firstElementChild as HTMLElement | null | undefined;
-      if (surface && surface.offsetWidth !== this.tipWidth()) this.tipWidth.set(surface.offsetWidth);
+      const size = untracked(this.tipSize);
+      if (surface && (surface.offsetWidth !== size?.w || surface.offsetHeight !== size?.h)) {
+        this.tipSize.set({ w: surface.offsetWidth, h: surface.offsetHeight });
+      }
     });
 
     // Motion blur on the tooltip when it jumps between points.

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuBarChart, RuButton, RuCard, RuChartSeries, ruShuffle } from '@ruby/ui';
+import { RuBarChart, RuButton, RuCard, RuChartSeries, RuSegmented, RuToggle, ruShuffle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { WEEKDAYS, jitter } from '../chart-data/chart-data';
 
@@ -9,11 +9,17 @@ const SPEND = [412, 268, 97, 74, 21];
 
 @Component({
   selector: 'sc-chart-bar-page',
-  imports: [SC_KIT, RuBarChart, RuButton, RuCard],
+  imports: [SC_KIT, RuBarChart, RuButton, RuCard, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Bar chart" lede="Compare amounts. Columns, ranked bars, groups and stacks.">
-      <button ruButton class="shuffle" variant="secondary" [icon]="shuffleIcon" (click)="seed.set(seed() + 1)">Shuffle data</button>
+      <div class="controls">
+        <button ruButton variant="secondary" [icon]="shuffleIcon" (click)="seed.set(seed() + 1)">Shuffle data</button>
+        <ru-segmented [value]="focus()" (valueChange)="focus.set($event ?? 'auto')" aria-label="Focused bar">
+          <button ruToggle="auto">Largest</button>
+          <button ruToggle="last">Smallest</button>
+        </ru-segmented>
+      </div>
       <sc-section title="Columns and ranked bars">
         <div class="pair">
           <ru-card class="card">
@@ -22,7 +28,7 @@ const SPEND = [412, 268, 97, 74, 21];
           </ru-card>
           <ru-card class="card">
             <span class="title">Spend by model</span>
-            <ru-bar-chart orientation="horizontal" [labels]="models" [series]="spend()" [format]="eur" style="--chart-h: 200px" aria-label="Spend by model" />
+            <ru-bar-chart orientation="horizontal" [labels]="ranked().labels" [series]="ranked().series" [focus]="focus() === 'last' ? ranked().labels.length - 1 : undefined" [format]="eur" style="--chart-h: 200px" aria-label="Spend by model" />
           </ru-card>
         </div>
       </sc-section>
@@ -45,7 +51,7 @@ const SPEND = [412, 268, 97, 74, 21];
     </sc-page>
   `,
   styles: `
-    .shuffle { align-self: flex-start; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
     .card { display: flex; flex-direction: column; gap: 10px; width: 100%; box-sizing: border-box; min-width: 0; }
     .title { color: var(--fg-2); font-size: 13px; }
     .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; width: 100%; }
@@ -57,12 +63,16 @@ export class ChartBarPage {
   protected readonly models = MODELS;
   protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 };
   protected readonly seed = signal(0);
-  private readonly mix = (values: readonly number[], k: number) => (this.seed() ? jitter(values, this.seed() * 31 + k) : [...values]);
+  protected readonly focus = signal<'auto' | 'last'>('auto');
+  private readonly mix = (values: readonly number[], k: number) => (this.seed() ? jitter(values, this.seed() * 31 + k) : values.map(Math.round));
 
   protected readonly sessions = computed<RuChartSeries[]>(() => [{ name: 'Sessions', values: this.mix(SESSIONS, 1) }]);
-  protected readonly spend = computed<RuChartSeries[]>(() => {
-    const values = this.mix(SPEND, 2);
-    return [{ name: 'Spend', values }];
+  /** Ranked bars stay sorted, largest first, whatever the shuffle does. */
+  protected readonly ranked = computed(() => {
+    const rows = this.mix(SPEND, 2)
+      .map((value, i) => ({ value, label: MODELS[i] }))
+      .sort((a, b) => b.value - a.value);
+    return { labels: rows.map((r) => r.label), series: [{ name: 'Spend', values: rows.map((r) => r.value) }] as RuChartSeries[] };
   });
   protected readonly byClient = computed<RuChartSeries[]>(() => [
     { name: 'Web', values: this.mix(SESSIONS, 3) },

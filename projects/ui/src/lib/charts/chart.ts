@@ -20,7 +20,7 @@ import { Matrix, MatrixTween, easeOut } from './tween';
 
 /**
  * - `ready`: the data.
- * - `loading`: a skeleton, or the last render dimmed while new data loads.
+ * - `loading`: the auto skeleton while there is no data yet, or the last render dimmed while new data loads.
  * - `empty`: a quiet "No data" over the empty frame (also shown when there are no values).
  * - `error`: an alert line over the empty frame, with the chart's projected content (a retry button).
  */
@@ -99,6 +99,11 @@ export abstract class RuChartBase {
   private running = false;
 
   readonly fmt = computed(() => valueFormat(this.format()));
+  /**
+   * The first load (no data yet) shows the auto skeleton: the plot as one bone and the legend's
+   * keys and names as bars. A reload with data on screen dims the last render instead.
+   */
+  readonly bones = computed(() => this.state() === 'loading' && this.empty());
 
   /** Spoken chart type, e.g. "Line chart". */
   abstract readonly kind: string;
@@ -106,7 +111,8 @@ export abstract class RuChartBase {
   abstract readonly key: 'line' | 'box';
   /** Hover feedback: a crosshair with dots, a band behind the category, or nothing (the chart shows it). */
   abstract readonly hover: 'x' | 'band' | 'none';
-  abstract readonly skeleton: 'line' | 'bars' | 'ring';
+  /** An x/y plot with hairline rows, which stay behind an empty or error message. */
+  readonly grid: boolean = false;
   /** Categories run down the side (horizontal bars), so arrows go up and down. */
   abstract readonly horizontal: Signal<boolean>;
   abstract readonly empty: Signal<boolean>;
@@ -169,6 +175,7 @@ export abstract class RuCartesianChart extends RuChartBase {
   /** Values stack on each other (stacked bars and areas). */
   abstract readonly stacked: Signal<boolean>;
 
+  override readonly grid = true;
   readonly horizontal: Signal<boolean> = signal(false);
   readonly band: Signal<ChartRect | null> = computed(() => null);
 
@@ -227,9 +234,13 @@ export abstract class RuCartesianChart extends RuChartBase {
 
   private readonly values = new MatrixTween(spring);
   private readonly bounds = new MatrixTween(spring);
+  /** First and last moment on a time axis: a new range morphs the axis, not the points' order. */
+  private readonly span = new MatrixTween(spring);
   private readonly alphas = new MatrixTween(easeOut);
   private readonly reveal = new MatrixTween(easeOut);
   private started = false;
+  /** The moments of the last data, to carry each drawn value over to the same moment in new data. */
+  private times: readonly number[] = [];
 
   /** The data as it is drawn right now (mid-animation included). */
   readonly frame = computed(() => {
@@ -239,6 +250,8 @@ export abstract class RuCartesianChart extends RuChartBase {
       values: this.values.at(now),
       lo,
       hi,
+      /** First and last moment of the time axis as drawn now; unset until the data first shows. */
+      span: this.span.at(now)[0] as readonly [number, number] | undefined,
       alpha: this.alphas.at(now)[0] ?? [],
       reveal: this.reveal.at(now)[0]?.[0] ?? 0,
     };
@@ -250,18 +263,35 @@ export abstract class RuCartesianChart extends RuChartBase {
       const to = this.target();
       const { min, max } = this.domain();
       const vis = this.visible();
+      const times = this.time() ? this.labels().map((l) => (l as Date).getTime()) : [];
       if (!this.seen()) return;
-      untracked(() => this.retarget(to, min, max, vis));
+      untracked(() => this.retarget(to, min, max, vis, times));
     });
   }
 
-  private retarget(to: Matrix, min: number, max: number, vis: readonly boolean[]): void {
+  /**
+   * Where a time-axis morph starts: each series at its drawn value where the old data has the
+   * same moment, and at its new value where it does not, so new points slide in with the axis.
+   */
+  private carryOver(to: Matrix, times: readonly number[], now: number): Matrix | undefined {
+    if (!times.length || !this.times.length) return undefined;
+    const drawn = this.values.at(now);
+    const at = new Map(this.times.map((t, i) => [t, i]));
+    return to.map((row, k) => row.map((v, i) => drawn[k]?.[at.get(times[i]) ?? -1] ?? v));
+  }
+
+  private retarget(to: Matrix, min: number, max: number, vis: readonly boolean[], times: readonly number[]): void {
     const now = performance.now();
     const ms = (base: number) => this.motion.ms(base);
     const alpha = [vis.map((v) => (v ? 1 : 0))];
+    const span = times.length ? [[times[0], times.at(-1)!]] : [];
+    const morphSpan = this.times.length > 0 && span.length > 0;
+    const from = this.carryOver(to, times, now);
+    this.times = times;
     if (!this.started) {
       this.started = true;
       this.bounds.set([[min, max]], now, 0);
+      this.span.set(span, now, 0);
       this.alphas.set(alpha, now, 0);
       if (this.grow) {
         const n = Math.max(1, to[0]?.length ?? 1);
@@ -272,11 +302,12 @@ export abstract class RuCartesianChart extends RuChartBase {
         this.reveal.set([[1]], now, ms(RU_DURATION.morph * 2), { from: [[0]] });
       }
     } else {
-      this.values.set(to, now, ms(RU_DURATION.morph));
+      this.values.set(to, now, ms(RU_DURATION.morph), { from });
       this.bounds.set([[min, max]], now, ms(RU_DURATION.morph));
+      this.span.set(span, now, morphSpan ? ms(RU_DURATION.morph) : 0);
       this.alphas.set(alpha, now, ms(RU_DURATION.enter));
     }
-    this.play(Math.max(this.values.end, this.bounds.end, this.alphas.end, this.reveal.end));
+    this.play(Math.max(this.values.end, this.bounds.end, this.span.end, this.alphas.end, this.reveal.end));
   }
 
   readonly plot = computed<ChartRect>(() => {
@@ -291,11 +322,16 @@ export abstract class RuCartesianChart extends RuChartBase {
     return { x: left, y: top, w: Math.max(0, w - left - 8 - right), h: Math.max(0, h - top - bottom) };
   });
 
-  /** Width of the clip that draws lines in from the left; a little past the plot for the end dot. */
-  readonly revealWidth = computed(() => {
+  /**
+   * The clip that draws lines in from the left. It starts just before the plot (points sliding in
+   * on a range morph stay off the axis labels) and runs a little past the drawn part for the end dot.
+   */
+  readonly drawIn = computed<ChartRect>(() => {
     const r = this.frame().reveal;
     const p = this.plot();
-    return r >= 1 ? this.size().w : p.x + p.w * r + 6;
+    const x = p.x - 6;
+    const end = r >= 1 ? this.size().w : p.x + p.w * r + 6;
+    return { x, y: 0, w: Math.max(0, end - x), h: this.size().h };
   });
 
   /** Pixel position of a value along the value axis, with the animated domain. */
@@ -303,6 +339,12 @@ export abstract class RuCartesianChart extends RuChartBase {
     const { lo, hi } = this.frame();
     const p = this.plot();
     return this.horizontal() ? linearMap(lo, hi, p.x, p.x + p.w) : linearMap(lo, hi, p.y + p.h, p.y);
+  });
+
+  /** The time axis as drawn now: the animated span, or the labels' own span before the first draw. */
+  private readonly timeSpan = computed<readonly [number, number]>(() => {
+    const labels = this.labels();
+    return this.frame().span ?? [(labels[0] as Date).getTime(), (labels.at(-1) as Date).getTime()];
   });
 
   /** Pixel position of each category along the category axis (band centres or points). */
@@ -313,9 +355,9 @@ export abstract class RuCartesianChart extends RuChartBase {
     const [start, len] = this.horizontal() ? [p.y, p.h] : [p.x, p.w];
     if (this.banded) return labels.map((_, i) => start + ((i + 0.5) * len) / n);
     if (this.time()) {
-      const ts = labels.map((l) => (l as Date).getTime());
-      const toX = linearMap(ts[0], ts[n - 1], start, start + len);
-      return ts.map(toX);
+      const [t0, t1] = this.timeSpan();
+      const toX = linearMap(t0, t1, start, start + len);
+      return labels.map((l) => toX((l as Date).getTime()));
     }
     return labels.map((_, i) => (n > 1 ? start + (i / (n - 1)) * len : start + len / 2));
   });
@@ -340,8 +382,7 @@ export abstract class RuCartesianChart extends RuChartBase {
       return pos - half < 0 ? 'start' : pos + half > w ? 'end' : 'middle';
     };
     if (this.time()) {
-      const t0 = (labels[0] as Date).getTime();
-      const t1 = (labels.at(-1) as Date).getTime();
+      const [t0, t1] = this.timeSpan();
       const toX = linearMap(t0, t1, p.x, p.x + p.w);
       return timeTicks(t0, t1, Math.floor(p.w / (textWidth('Mar 30') + 22))).map(({ t, label }) => ({ pos: toX(t), label, anchor: edge(toX(t), label) }));
     }

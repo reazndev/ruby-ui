@@ -1,8 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import {
   RuAsciiArt,
   RuBento,
+  RuBlockAlign,
   RuBentoItem,
   RuButton,
   RuDotLoader,
@@ -26,7 +27,7 @@ import { HERO_WORDS } from './blk-data';
   imports: [RuHero, RuAsciiArt, RuTextLoop, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-hero>
+    <ru-hero [align]="align()">
       <ru-ascii-art ruHeroArt pattern="noise" cell="12" [color]="mist" label="Drifting noise" />
       <p ruHeroEyebrow>Ruby UI</p>
       <h1 ruHeroTitle>Interfaces that feel <ru-text-loop class="word" [words]="words" /></h1>
@@ -43,6 +44,7 @@ import { HERO_WORDS } from './blk-data';
   `,
 })
 export class ScHeroDemo {
+  readonly align = input<RuBlockAlign>('center');
   protected readonly words = HERO_WORDS;
   protected readonly mist = ['--fg-3', '--ruby-900'];
   protected readonly arrow = ruArrowRight;

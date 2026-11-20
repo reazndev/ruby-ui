@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwardRef, input } from '@angular/core';
 import { ChartRect, RuCartesianChart, RuChartBase, chartColor } from './chart';
+import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuChartFrame } from './frame';
 import { ChartPoint, barPath } from './paths';
 import { textWidth } from './scale';
@@ -11,15 +12,15 @@ const GAP = 2;
 
 /**
  * A bar chart: columns or horizontal bars, several series grouped side by side or stacked.
- * Every bar is a quiet gray except the hovered (or last) category, which takes its colors and its
- * value; horizontal bars show every value. Bars grow from the baseline in sequence on first view
+ * Every bar is a quiet gray except the hovered (or `focus`) category, which takes its colors and
+ * its value; horizontal bars show every value. Bars grow from the baseline in sequence on first view
  * and morph when the data changes. Hover or arrow keys move the focus to the nearest category.
  *
  *   <ru-bar-chart [labels]="weekdays" [series]="[{ name: 'Sessions', values: sessions }]" aria-label="Sessions per weekday" />
  */
 @Component({
   selector: 'ru-bar-chart',
-  imports: [RuChartFrame],
+  imports: [RuChartFrame, RuAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: RuChartBase, useExisting: forwardRef(() => RuBarChart) }],
@@ -29,7 +30,7 @@ const GAP = 2;
     '[attr.data-mini]': 'mini() || null',
   },
   template: `
-    <ru-chart-frame>
+    <ru-chart-frame [ruSkeleton]="bones()">
       <svg:g ruChartMarks class="ru-chart-marks">
         @for (b of geometry().bars; track b.key) {
           <svg:path
@@ -54,15 +55,29 @@ export class RuBarChart extends RuCartesianChart {
   readonly kind = 'Bar chart';
   readonly key = 'box';
   readonly hover = 'band';
-  readonly skeleton = 'bars';
   protected readonly grow = true;
   protected readonly banded = true;
   readonly stacked = computed(() => this.layout() === 'stacked' && this.series().length > 1);
   override readonly horizontal = computed(() => this.orientation() === 'horizontal');
   protected readonly color = chartColor;
 
-  /** The category whose bars carry color and a value: the hovered one, else the last. */
-  private readonly focusIndex = computed(() => this.active() ?? this.labels().length - 1);
+  /**
+   * The category that carries color and its value while nothing is hovered. By default the last
+   * column (the latest on a time axis) or, on horizontal ranked bars, the largest.
+   */
+  readonly focus = input<number>();
+
+  private readonly restIndex = computed(() => {
+    const focus = this.focus();
+    if (focus !== undefined) return focus;
+    if (!this.horizontal()) return this.labels().length - 1;
+    const vis = this.visible();
+    const totals = this.labels().map((_, i) => this.series().reduce((n, s, k) => n + (vis[k] ? (s.values[i] ?? 0) : 0), 0));
+    return totals.indexOf(Math.max(...totals));
+  });
+
+  /** The category whose bars carry color and a value: the hovered one, else the resting focus. */
+  private readonly focusIndex = computed(() => this.active() ?? this.restIndex());
 
   /** Values at the bar ends: on horizontal single or stacked bars, and on the focused column. */
   private readonly labelled = computed(() => !this.mini() && (this.series().length === 1 || this.stacked()));
