@@ -1,0 +1,50 @@
+const ts = require(require('path').join(__dirname, '../../../node_modules/typescript'));
+const fs = require('fs'), path = require('path');
+const root = require('path').join(__dirname, '../../../projects/ui/src/lib');
+const files = [];
+(function walk(d){ for (const f of fs.readdirSync(d)) { const p = path.join(d,f); if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.ts') && !p.endsWith('.spec.ts')) files.push(p); } })(root);
+const aliases = {};
+const out = [];
+for (const file of files.sort()) {
+  const src = ts.createSourceFile(file, fs.readFileSync(file,'utf8'), ts.ScriptTarget.Latest, true);
+  const t = (n) => n ? n.getText(src).replace(/\s+/g,' ') : '';
+  ts.forEachChild(src, function visit(node) {
+    if (ts.isTypeAliasDeclaration(node)) aliases[node.name.text] = t(node.type);
+    if (ts.isClassDeclaration(node) && node.name) {
+      const decs = ts.getDecorators ? (ts.getDecorators(node) || []) : (node.decorators || []);
+      let kind = null, meta = {};
+      for (const d of decs) {
+        if (!ts.isCallExpression(d.expression)) continue;
+        kind = t(d.expression.expression);
+        const arg = d.expression.arguments[0];
+        if (arg && ts.isObjectLiteralExpression(arg)) for (const p of arg.properties) if (ts.isPropertyAssignment(p)) {
+          const k = t(p.name); if (['selector','exportAs','name','providedIn'].includes(k)) meta[k] = t(p.initializer);
+          if (k === 'hostDirectives') meta.hostDirectives = t(p.initializer).slice(0,300);
+        }
+      }
+      const members = [];
+      for (const m of node.members) {
+        if (!ts.isPropertyDeclaration(m) || !m.initializer) continue;
+        let init = m.initializer;
+        if (!ts.isCallExpression(init)) continue;
+        const callee = t(init.expression);
+        const fn = callee.replace(/^(input|model|output|outputFromObservable)\.required$/, '$1!');
+        if (!/^(input|model|output|outputFromObservable)!?$/.test(fn) && !/^(input|model)\.required$/.test(callee)) continue;
+        const typeArgs = (init.typeArguments||[]).map(t).join(', ');
+        const args = init.arguments.map(t);
+        members.push({ name: t(m.name), fn, type: typeArgs, args, doc: (ts.getJSDocCommentsAndTags(m)||[]).map(j=>t(j)).join(' ').replace(/\/\*\*|\*\//g,'').replace(/\s*\*\s*/g,' ').trim().slice(0,160) });
+      }
+      // Injectable services: list public methods briefly
+      if (kind || members.length) out.push({ file: path.relative(root,file), cls: node.name.text, kind, meta, members, exported: !!(node.modifiers||[]).find(x=>x.kind===ts.SyntaxKind.ExportKeyword), ext: node.heritageClauses ? t(node.heritageClauses[0]) : '' });
+    }
+  });
+}
+fs.writeFileSync(require('path').join(__dirname, 'api.json'), JSON.stringify({out, aliases}, null, 1));
+// readable dump
+let s = '';
+for (const c of out) {
+  s += `\n## ${c.file} :: ${c.cls} ${c.kind||''} ${c.meta.selector||c.meta.name||''} ${c.meta.exportAs?'as '+c.meta.exportAs:''} ${c.ext}${c.meta.hostDirectives?' HD:'+c.meta.hostDirectives:''}\n`;
+  for (const m of c.members) s += `  ${m.fn} ${m.name}<${m.type}>(${m.args.join(', ')})${m.doc?'  // '+m.doc:''}\n`;
+}
+fs.writeFileSync(require('path').join(__dirname, 'api.txt'), s);
+console.log(out.length, 'classes', Object.keys(aliases).length, 'aliases', s.length, 'chars');

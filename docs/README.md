@@ -22,9 +22,8 @@ The picks in `picks.md` are applied: every component has its chosen version, and
 were kept they are named options with a default. Run `npm start` and open
 http://localhost:4200/review to check each pick request against a live preview.
 
-`api.md` was generated from the `input()`, `model()` and `output()` declarations by scripts in a
-git-ignored `.scratch/docs/` folder, not in the repo. After changing inputs, edit the affected rows
-by hand.
+`api.md` is generated from the `input()`, `model()` and `output()` declarations. After changing
+inputs, run `node sketch/tools/api-docs/extract.cjs && node sketch/tools/api-docs/gen.cjs`.
 
 History: the direction was chosen in a long design session on 2026-11-19 that tried about 15
 directions and narrowed them to the Linear base with pill controls. The earlier plan doc lives at
