@@ -4,7 +4,7 @@ import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import { RuShape } from '../foundations/shape';
 import { RuContentSwap } from '../effects';
-import { injectBarHotItem } from './toolbar';
+import { RU_BAR_FOCUS_RING, injectBarHotItem } from './toolbar';
 
 interface TipText {
   label: string;
@@ -29,6 +29,7 @@ const center = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpToolbar, RuShape],
+  providers: [RU_BAR_FOCUS_RING],
   host: {
     class: 'ru-toolbar ru-action-bar',
     'data-surface': 'well',

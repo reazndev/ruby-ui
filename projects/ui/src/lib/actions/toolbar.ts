@@ -9,7 +9,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { NgpRovingFocusItem } from 'ng-primitives/roving-focus';
+import { NgpRovingFocusItem, provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { NgpToolbar } from 'ng-primitives/toolbar';
 import { RuFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions';
@@ -18,6 +18,13 @@ import { RuShape } from '../foundations/shape';
 /** Items of a toolbar or action bar. */
 export const RU_TOOLBAR_ITEM = '[ruToolbarItem]';
 const RU_FUSED_ITEM = "[data-layer='1'][data-paint='control']:not([data-disabled])";
+
+/**
+ * A bar keeps its focus ring on its own element. ng-primitives' toolbar would otherwise store it in
+ * the nearest ancestor's state, so bars side by side (one per message) would share one tab stop.
+ * The bar still joins a ring that already exists above it; a tab panel starts a fresh one.
+ */
+export const RU_BAR_FOCUS_RING = provideRovingFocusGroupState({ inherit: false });
 
 /**
  * No dead zones in a bar: the item nearest the pointer is hot, and keyboard focus moves the hot
@@ -93,6 +100,7 @@ const LAYER: Record<RuBarSurface, number | null> = { well: -2, none: null };
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpToolbar, inputs: ['ngpToolbarOrientation: orientation'] }, RuShape],
+  providers: [RU_BAR_FOCUS_RING],
   host: {
     class: 'ru-toolbar',
     '[attr.data-surface]': 'surface()',

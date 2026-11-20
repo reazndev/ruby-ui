@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Directive,
   ElementRef,
   ViewEncapsulation,
@@ -90,7 +91,8 @@ export class RuInput {}
 /**
  * A native textarea inside `ru-field` that grows with its content. `rows` sets the minimum height;
  * a CSS `max-height` caps it, after which it scrolls. The height change animates at the global
- * speed (the field's outline follows it frame by frame).
+ * speed (the field's outline follows it frame by frame). It fits again when its text width
+ * changes, since the same text then wraps to a different number of lines.
  */
 @Directive({
   selector: 'textarea[ruTextarea]',
@@ -103,7 +105,25 @@ export class RuTextarea {
   private measured: string | null = null;
 
   constructor() {
-    afterNextRender(() => this.fit(false));
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      this.fit(false);
+      let width = this.el.clientWidth;
+      let frame = 0;
+      // Fits a frame later: fitting inside the callback resizes the observed element again,
+      // which the browser reports as a ResizeObserver loop.
+      const observer = new ResizeObserver(() => {
+        if (this.el.clientWidth === width) return;
+        width = this.el.clientWidth;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => this.fit(false));
+      });
+      observer.observe(this.el);
+      destroyRef.onDestroy(() => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+      });
+    });
     afterEveryRender({ read: () => this.key() !== this.measured && this.fit(false) });
   }
 

@@ -66,10 +66,8 @@
 }
 
 // Options get a 40px target on touch screens; the tray stays one control height.
-@media (pointer: coarse) {
-  .ru-toggle-item {
-    @include interactions.hit-area(40px);
-  }
+.ru-toggle-item {
+  @include interactions.touch-target(before);
 }
 
 // In a segmented control that outgrows its container, options give up their padding first (text

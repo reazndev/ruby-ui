@@ -42,7 +42,7 @@ import { RuIcon, ruArrowDown } from '../icons';
       </div>
       <button
         type="button"
-        class="ru-thread-jump"
+        class="ru-thread-jump ru-touch"
         ruShape
         ruInteractive
         [ruLayer]="2"
@@ -121,9 +121,6 @@ import { RuIcon, ruArrowDown } from '../icons';
       transition-delay: 0s, 0s, 0s, var(--t-hover);
     }
     .ru-thread-jump[data-focus-visible] { --s-focus: 1; }
-    @media (pointer: coarse) {
-      .ru-thread-jump::after { content: ''; position: absolute; inset: -3px; }
-    }
   `,
 })
 export class RuThread {

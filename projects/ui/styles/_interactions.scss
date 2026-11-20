@@ -20,6 +20,25 @@
       transition-duration: var(--t-press);
     }
   }
+
+  // For component styles written in plain CSS (inline `styles` in a .ts file), which cannot
+  // include the touch-target mixin. The element must be positioned and leave ::after free.
+  .ru-touch {
+    @include touch-target;
+  }
+}
+
+// The smallest pointer target on touch screens (WCAG 2.5.5).
+$touch-size: 40px;
+
+// Every interactive control includes this once: on touch screens its pointer target grows to
+// $touch-size each way without changing its look. Controls in a row or a stack overlap their
+// neighbours' targets a little, which is fine: the nearer half of each overlap goes to the
+// control painted later. The element must be positioned.
+@mixin touch-target($pseudo: after) {
+  @media (pointer: coarse) {
+    @include hit-area($touch-size, $pseudo);
+  }
 }
 
 // Grows a small control's pointer target to at least $size (WCAG 2.5.8) without changing its

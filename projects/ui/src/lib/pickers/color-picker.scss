@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 // Color picker: area, hue slider, hex field and swatches. The area and track are CSS gradients
 // from ng-primitives (--ngp-color-*), set in a −1 well with an inner shadow.
 .ru-color-picker {
@@ -111,6 +112,7 @@
   gap: 6px;
 }
 .ru-color-swatch {
+  @include interactions.touch-target(before);
   position: relative;
   display: grid;
   place-items: center;
@@ -207,6 +209,8 @@
 
 // The popover trigger: a raised pill with the color and its code.
 .ru-color-trigger {
+  position: relative;
+  @include interactions.touch-target;
   display: inline-flex;
   align-items: center;
   gap: 8px;

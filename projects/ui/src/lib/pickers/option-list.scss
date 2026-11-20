@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 @use '../../../styles/shape';
 
 // Option lists shared by listbox, select, combobox and multi-select. Unencapsulated: the option
@@ -24,6 +25,7 @@
 }
 
 .ru-option {
+  @include interactions.touch-target;
   position: relative;
   z-index: 1;
   box-sizing: border-box;

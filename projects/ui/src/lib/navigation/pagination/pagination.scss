@@ -45,9 +45,7 @@
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out);
 
-  @media (max-width: 639.98px) {
-    @include interactions.hit-area(40px);
-  }
+  @include interactions.touch-target(before);
 
   &[data-hot] { color: var(--fg); }
   &[aria-current='page'] { color: var(--fg); }

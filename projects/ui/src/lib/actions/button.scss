@@ -1,3 +1,5 @@
+@use '../../../styles/interactions';
+
 // Buttons (`ruButton`, `ruIconButton`, and every button-like action built on them).
 // Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
 // The call to action (primary, danger) wears the pillow cap: a deep gradient, a wide top highlight
@@ -85,15 +87,7 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     }
   }
 
-  // Touch: grow the hit area to at least 40px each way without changing the look. Inset
-  // percentages resolve against the button itself, so a wide button only grows vertically.
-  @media (pointer: coarse) {
-    &::after {
-      content: '';
-      position: absolute;
-      inset: min(0px, calc(50% - 20px));
-    }
-  }
+  @include interactions.touch-target;
 
   &[data-disabled]:not([data-disabled='soft']),
   &[data-disabled='soft'] {

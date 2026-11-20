@@ -13,18 +13,13 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { RuChip } from '../display/chip';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RuChip, foldChip } from '../display/chip';
+import { RuLayout } from '../effects/layout';
+import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { RuSlidingNumber } from '../effects/sliding-number';
 import { RU_COMBO_IMPORTS } from './combo-parts';
 import { ruChevronsUpDown, ruSearch } from '../icons/icons';
 import { RuPickOption, loadingOptions, rankOptions } from './option';
-
-/** A chip at zero width with its gap pulled in: the layout around it is as if it were gone. */
-function folded(chip: HTMLElement): Keyframe {
-  const gap = parseFloat(getComputedStyle(chip.parentElement ?? chip).columnGap) || 0;
-  return { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)', overflow: 'clip' };
-}
 
 /**
  * - `chips`: chips sit in the field before the text, and the field grows to fit them.
@@ -34,8 +29,7 @@ export type RuMultiSelectLook = 'chips' | 'count';
 
 /**
  * A combobox that picks several values, on ng-primitives combobox (multiple). Picked values show
- * as chips that unfold from zero width and fold away again, so the chips after them and the text
- * slide along in the layout.
+ * as chips that scale in while their neighbours glide over (ruLayout), and fold away again.
  * Backspace in an empty field removes the last one.
  *
  *   <ru-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
@@ -43,7 +37,7 @@ export type RuMultiSelectLook = 'chips' | 'count';
  */
 @Component({
   selector: 'ru-multi-select',
-  imports: [RU_COMBO_IMPORTS, RuChip, RuSlidingNumber],
+  imports: [RU_COMBO_IMPORTS, RuChip, RuLayout, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-multi-select', '[attr.data-look]': 'look()' },
@@ -61,12 +55,13 @@ export type RuMultiSelectLook = 'chips' | 'count';
     >
       @if (look() === 'chips') {
         @for (o of chosen(); track o.value) {
-          <ru-chip variant="sunken" removable [removeLabel]="'Remove ' + o.label" (removed)="drop(o.value)" (animate.enter)="unfold($event)" (animate.leave)="fold($event)">{{ o.label }}</ru-chip>
+          <ru-chip ruLayout variant="sunken" removable [removeLabel]="'Remove ' + o.label" (removed)="drop(o.value)" animate.enter="ru-chip-in" (animate.leave)="fold($event)">{{ o.label }}</ru-chip>
         }
       } @else {
         <ru-icon [icon]="searchIcon" />
       }
       <input
+        ruLayout
         ngpComboboxInput
         class="ru-input"
         [value]="query()"
@@ -142,28 +137,11 @@ export class RuMultiSelect<T> {
     this.query.set('');
   }
 
-  /**
-   * A new chip grows from zero width. Width, not a transform, so the chips after it and the input
-   * move in the layout itself. (A FLIP on them would start from where they stood at the last
-   * render, which a chip folding itself away between renders makes stale.)
-   */
-  protected unfold(event: AnimationCallbackEvent): void {
-    const chip = event.target as HTMLElement;
-    if (this.motion.instant()) return event.animationComplete();
-    const shown: Keyframe = { width: `${chip.offsetWidth}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)', overflow: 'clip' };
-    chip
-      .animate([folded(chip), shown], { duration: this.motion.ms(RU_DURATION.enter), easing: this.motion.spring })
-      .finished.then(event.animationComplete, event.animationComplete);
-  }
-
   /** A chip unticked in the list folds away like one removed with its X (which folds itself first). */
   protected fold(event: AnimationCallbackEvent): void {
     const chip = event.target as HTMLElement;
     if (this.motion.instant() || chip.offsetWidth < 1) return event.animationComplete();
-    chip.style.pointerEvents = 'none';
-    chip
-      .animate([{ width: `${chip.offsetWidth}px`, overflow: 'clip' }, folded(chip)], { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out, fill: 'forwards' })
-      .finished.then(event.animationComplete, event.animationComplete);
+    foldChip(chip, this.motion.ms(RU_DURATION.enter)).finished.then(event.animationComplete, event.animationComplete);
   }
 
   protected drop(value: T): void {

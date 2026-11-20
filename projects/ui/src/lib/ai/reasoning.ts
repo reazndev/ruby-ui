@@ -38,7 +38,7 @@ import { RuAnnouncer } from '../services/announcer';
   host: { class: 'ru-reasoning', '[attr.data-running]': 'running() ? "" : null' },
   template: `
     <div ruCollapsible [(open)]="open">
-      <button type="button" class="ru-reasoning-trigger" ruCollapsibleTrigger>
+      <button type="button" class="ru-reasoning-trigger ru-touch" ruCollapsibleTrigger>
         <span class="ru-reasoning-lead" [attr.aria-hidden]="running() ? null : true">
           <ru-dot-loader class="ru-reasoning-dots" variant="sweep" [dot]="2" [gap]="1.5" label="Thinking" />
         </span>
@@ -59,6 +59,7 @@ import { RuAnnouncer } from '../services/announcer';
   styles: `
     .ru-reasoning { display: block; min-width: 0; }
     .ru-reasoning-trigger {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -76,10 +77,6 @@ import { RuAnnouncer } from '../services/announcer';
     .ru-reasoning-trigger:hover { background: var(--hover-fill); color: var(--fg); }
     .ru-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     .ru-reasoning-trigger > .ru-chevron { font-size: 14px; color: var(--fg-3); }
-    @media (pointer: coarse) {
-      .ru-reasoning-trigger { position: relative; }
-      .ru-reasoning-trigger::after { content: ''; position: absolute; inset: -6px 0; }
-    }
     .ru-reasoning-dots { color: var(--fg-2); }
     /* Beside the scanner the label's light is softer and slower, one sweep to two scanner passes,
        so the pair keeps one calm rhythm. */
