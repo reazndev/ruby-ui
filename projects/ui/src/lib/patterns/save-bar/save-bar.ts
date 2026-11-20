@@ -23,21 +23,15 @@ import { RuShape } from '../../foundations/shape/shape';
 import { RuAnnouncer } from '../../services/announcer';
 import { RuHotkeys } from '../hotkeys';
 
-/**
- * - `pill`: a +2 pill that floats at the bottom centre: the note, Discard and Save.
- * - `bar`: a +2 bar across the bottom of the container, the note on the left and the actions on
- *   the right (a contextual save bar).
- */
-export type RuSaveBarLook = 'pill' | 'bar';
-
 /** How long a first Escape waits for the second one. */
 const ARM_MS = 4000;
 
 /**
- * Save or discard pending changes. Put it after the form: it rises from the bottom while `dirty` is
- * true and sticks to the bottom of the scroll container, floating over long content. While it
- * shows, ⌘S / Ctrl+S saves and Escape discards. With `confirmDiscard` (the default) the first
- * Escape only asks, and a second one within a few seconds discards.
+ * Save or discard pending changes: a floating +2 pill with a note, Discard and Save. Put it after
+ * the form: it rises from the bottom while `dirty` is true and sticks to the bottom of the scroll
+ * container, floating over long content. While it shows, ⌘S / Ctrl+S saves and Escape discards.
+ * With `confirmDiscard` (the default) the first Escape only asks, and a second one within a few
+ * seconds discards.
  *
  *   <ru-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />
  */
@@ -47,7 +41,7 @@ const ARM_MS = 4000;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './save-bar.scss',
-  host: { class: 'ru-save-bar', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-save-bar' },
   template: `
     @if (dirty()) {
       <div #body class="ru-save-bar-body" ruShape ruLayer="2" role="region" aria-label="Unsaved changes" animate.enter="ru-save-bar-in" animate.leave="ru-save-bar-out">
@@ -61,7 +55,6 @@ const ARM_MS = 4000;
 export class RuSaveBar {
   readonly dirty = input(false, { transform: booleanAttribute });
   readonly saving = input(false, { transform: booleanAttribute });
-  readonly look = input<RuSaveBarLook>('pill');
   readonly note = input('Unsaved changes');
   /** The first Escape asks before discarding. */
   readonly confirmDiscard = input(true, { transform: booleanAttribute });

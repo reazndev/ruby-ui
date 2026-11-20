@@ -1,17 +1,17 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
 import { NgpDescription, NgpFormField, NgpLabel } from 'ng-primitives/form-field';
-import { RuLayer, RuShape, tabsShape } from '../../foundations/shape';
+import { RuSection } from '../../layout/section';
+import { RuSurface } from '../../layout/surface';
 
 /**
  * - `stacked`: heading and description above the card.
  * - `aside`: heading in a left column on wide containers, the card on the right (stacks when narrow).
- * - `tab`: the heading sits in a tab joined to the card through two concave corners.
  */
-export type RuSettingsLook = 'stacked' | 'aside' | 'tab';
+export type RuSettingsLayout = 'stacked' | 'aside';
 
 /**
- * A titled group of settings rows. The section sits on the ground (0); its rows share one raised
- * (+1) card with hairlines between them.
+ * A titled group of settings rows: a page section (`ru-section`) whose rows share one raised (+1)
+ * card with hairlines between them.
  *
  *   <ru-settings-section heading="Notifications" description="Where we reach you.">
  *     <ru-settings-row label="Email" description="A daily digest."><ru-switch [(checked)]="mail" /></ru-settings-row>
@@ -19,40 +19,21 @@ export type RuSettingsLook = 'stacked' | 'aside' | 'tab';
  */
 @Component({
   selector: 'ru-settings-section',
-  imports: [RuShape, RuLayer],
+  imports: [RuSection, RuSurface],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-settings', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-settings' },
   template: `
-    <div class="ru-settings-inner">
-      @if (look() !== 'tab') {
-        <header class="ru-settings-head">
-          <h2>{{ heading() }}</h2>
-          @if (description()) {
-            <p>{{ description() }}</p>
-          }
-        </header>
-      }
-      <div class="ru-settings-card" [ruShape]="look() === 'tab' ? tabs : ''" [ruShapeTarget]="tab()?.nativeElement" ruLayer="1">
-        @if (look() === 'tab') {
-          <h2 #tab class="ru-settings-tab">{{ heading() }}</h2>
-          @if (description()) {
-            <p class="ru-settings-lede">{{ description() }}</p>
-          }
-        }
-        <ng-content />
-      </div>
-    </div>
+    <ru-section [heading]="heading()" [description]="description()" [layout]="layout()">
+      <div class="ru-settings-card" ruSurface="1"><ng-content /></div>
+    </ru-section>
   `,
   styleUrl: './settings.scss',
 })
 export class RuSettingsSection {
   readonly heading = input.required<string>();
   readonly description = input<string>();
-  readonly look = input<RuSettingsLook>('stacked');
-
-  protected readonly tabs = tabsShape;
-  protected readonly tab = viewChild<ElementRef<HTMLElement>>('tab');
+  readonly layout = input<RuSettingsLayout>('stacked');
 }
 
 /**

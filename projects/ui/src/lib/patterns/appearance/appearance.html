@@ -1,74 +1,47 @@
-@switch (look()) {
-  @case ('compact') {
-    <div class="ru-app-panel" ruShape data-layer="1">
-      <div class="ru-app-line">
-        <span class="ru-app-label">Theme</span>
-        <ru-segmented [(value)]="theme.mode" aria-label="Theme">
-          @for (t of themes; track t.mode) {
-            <button [ruToggle]="t.mode" [attr.aria-label]="t.label"><ru-icon [icon]="t.icon" /><span class="ru-toggle-label">{{ t.label }}</span></button>
-          }
-        </ru-segmented>
-      </div>
-      <ng-container [ngTemplateOutlet]="speedSlider" [ngTemplateOutletContext]="{ label: true }" />
-    </div>
-  }
-
-  @case ('tiles') {
-    <div class="ru-app-tiles-wrap">
-      <div class="ru-app-tiles" role="radiogroup" aria-label="Theme">
-        <span class="ru-app-ring" [ruIndicator]="pickedTile()" ruShape></span>
+@if (look() === 'compact') {
+  <div class="ru-app-panel" ruSurface="1">
+    <div class="ru-app-line">
+      <span class="ru-app-label">Theme</span>
+      <ru-segmented [(value)]="theme.mode" aria-label="Theme">
         @for (t of themes; track t.mode) {
-          <label #tile class="ru-app-tile" [attr.data-mode]="t.mode">
-            <input type="radio" [name]="name" [value]="t.mode" [checked]="theme.mode() === t.mode" (change)="theme.mode.set(t.mode)" />
-            <span class="ru-app-preview" aria-hidden="true">
-              @for (half of t.mode === 'system' ? ['light', 'dark'] : [t.mode]; track half) {
-                <span class="ru-app-win" [attr.data-theme]="half">
-                  <span class="ru-app-bar"></span>
-                  <span class="ru-app-card" ruShape data-layer="1"><i></i><i></i></span>
-                  <span class="ru-app-btn"></span>
-                </span>
-              }
-            </span>
-            <span class="ru-app-name"><ru-icon [icon]="t.icon" />{{ t.label }}</span>
-          </label>
+          <button [ruToggle]="t.mode" [attr.aria-label]="t.label"><ru-icon [icon]="t.icon" /></button>
         }
-      </div>
-      <div class="ru-app-motion">
-        <span class="ru-app-track" ruShape data-layer="-2" aria-hidden="true">
-          <span class="ru-app-dot" ruShape data-layer="1" data-paint="primary" [attr.data-at]="beat() ? 'end' : null"></span>
-        </span>
-        <ru-segmented class="ru-app-wide" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
-          @for (s of speeds; track s.name; let i = $index) {
-            <button [ruToggle]="i">{{ s.name }}</button>
-          }
-        </ru-segmented>
-        <ng-container [ngTemplateOutlet]="speedSlider" [ngTemplateOutletContext]="{ label: false }" />
-      </div>
+      </ru-segmented>
     </div>
-  }
-
-  @default {
-    <ru-settings-section heading="Appearance" description="Applies to this device.">
-      <ru-settings-row label="Theme">
-        <ru-segmented [(value)]="theme.mode" aria-label="Theme">
-          @for (t of themes; track t.mode) {
-            <button [ruToggle]="t.mode">{{ t.label }}</button>
-          }
-        </ru-segmented>
-      </ru-settings-row>
-      <ru-settings-row label="Motion" description="Instant turns animation off.">
-        <ru-segmented class="ru-app-wide" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
-          @for (s of speeds; track s.name; let i = $index) {
-            <button [ruToggle]="i">{{ s.name }}</button>
-          }
-        </ru-segmented>
-        <ng-container [ngTemplateOutlet]="speedSlider" [ngTemplateOutletContext]="{ label: false }" />
-      </ru-settings-row>
-    </ru-settings-section>
-  }
+    <ng-container [ngTemplateOutlet]="speedSlider" [ngTemplateOutletContext]="{ label: true }" />
+  </div>
+} @else {
+  <div class="ru-app-tiles-wrap">
+    <div class="ru-app-tiles" role="radiogroup" aria-label="Theme">
+      <span class="ru-app-ring" [ruIndicator]="pickedTile()" ruShape></span>
+      @for (t of themes; track t.mode) {
+        <label #tile class="ru-app-tile" [attr.data-mode]="t.mode">
+          <input type="radio" [name]="name" [value]="t.mode" [checked]="theme.mode() === t.mode" (change)="theme.mode.set(t.mode)" />
+          <span class="ru-app-preview" aria-hidden="true">
+            @for (half of t.mode === 'system' ? ['light', 'dark'] : [t.mode]; track half) {
+              <span class="ru-app-win" [attr.data-theme]="half">
+                <span class="ru-app-bar"></span>
+                <span class="ru-app-card" ruShape data-layer="1"><i></i><i></i></span>
+                <span class="ru-app-btn"></span>
+              </span>
+            }
+          </span>
+          <span class="ru-app-name"><ru-icon [icon]="t.icon" />{{ t.label }}</span>
+        </label>
+      }
+    </div>
+    <div class="ru-app-motion">
+      <ru-segmented class="ru-app-wide" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
+        @for (s of speeds; track s.name; let i = $index) {
+          <button [ruToggle]="i">{{ s.name }}</button>
+        }
+      </ru-segmented>
+      <ng-container [ngTemplateOutlet]="speedSlider" [ngTemplateOutletContext]="{ label: false }" />
+    </div>
+  </div>
 }
 
-<!-- The speed as a stepped slider with its name: the compact look, and every look when narrow. -->
+<!-- The speed as a slider with its name: the compact look, and the tiles look when narrow. -->
 <ng-template #speedSlider let-label="label">
   <div class="ru-app-speed-slider" [class.ru-app-narrow]="!label">
     <div class="ru-app-line">

@@ -4,8 +4,7 @@
   display: contents;
 }
 
-// Backdrop: palette and launcher sit near the top so the field never moves while the list
-// grows and shrinks under it.
+// The palette sits near the top so the field never moves while the list grows and shrinks under it.
 .ru-cmd-backdrop {
   position: fixed;
   inset: 0;
@@ -24,14 +23,6 @@
   &[data-exit] {
     opacity: 0;
     transition-duration: var(--t-hover);
-  }
-  // Spotlight opens in place over the page; the page only dims a little.
-  &[data-variant='spotlight'] {
-    display: block;
-    padding: 0;
-    background: var(--scrim-soft);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 
@@ -66,7 +57,7 @@
   }
 }
 
-// Head: search icon (or the page crumb), the field and one trailing item.
+// Head: search icon (or the page crumb), the field and the Escape hint.
 .ru-cmd-head {
   display: flex;
   align-items: center;
@@ -93,38 +84,17 @@
   &::placeholder { color: var(--fg-3); opacity: 1; }
 }
 
-// The page crumb: a sunken chip with the page name; a click goes back.
+// The page crumb: the page's name; a click goes back. It arrives from where the row was.
 .ru-cmd-crumb {
-  position: relative;
-  display: inline-flex;
   flex: none;
-  align-items: center;
-  gap: 4px;
   max-width: 45%;
-  height: 26px;
-  padding: 0 10px 0 6px;
-  border: 0;
-  border-radius: var(--r);
-  background: none;
-  color: var(--fg-2);
-  font: 550 12px var(--font);
-  cursor: pointer;
+  margin-left: -8px;
   animation: ru-cmd-crumb-in var(--t-enter) var(--ease-spring);
 
-  > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  > ru-icon { font-size: 14px; }
-  &:hover { color: var(--fg); }
-  &:focus-visible { outline: none; --s-focus: 1; }
+  .ru-btn-body { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @keyframes ru-cmd-crumb-in {
   from { opacity: 0; transform: translateX(8px) scale(0.92); }
-}
-
-.ru-cmd-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
 }
 
 .ru-cmd-list {
@@ -178,15 +148,12 @@
 }
 
 .ru-cmd-icon {
-  position: relative;
-  display: inline-grid;
   flex: none;
-  place-items: center;
   font-size: 17px;
   color: var(--fg-3);
   transition: color var(--t-hover) var(--ease-out);
 
-  .ru-cmd-item[data-active] & { color: var(--fg-2); }
+  .ru-cmd-item[data-active] > & { color: var(--fg-2); }
 }
 
 .ru-cmd-label {
@@ -219,13 +186,13 @@
   --s-bot: var(--hover-fill);
 }
 
-// Footer: key hints or the primary action, and the action panel button.
+// Footer: key hints and the action panel button.
 .ru-cmd-foot {
   display: flex;
   align-items: center;
   gap: 12px;
   height: 42px;
-  padding: 0 8px 0 14px;
+  padding: 0 7px 0 14px;
   border-top: 1px solid var(--row-line);
   color: var(--fg-3);
   font: 500 12px var(--font);
@@ -237,155 +204,24 @@
   > span { display: inline-flex; align-items: center; gap: 6px; }
   .ru-kbd + .ru-kbd { margin-left: -3px; }
 }
-.ru-cmd-where {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  color: var(--fg-2);
-  white-space: nowrap;
-
-  > ru-icon { font-size: 14px; }
-}
-.ru-cmd-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.ru-cmd-actions {
   margin-left: auto;
-  color: var(--fg);
+  padding-right: 4px;
 }
 
-.ru-cmd-actions,
-.ru-cmd-more {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  height: 28px;
-  padding: 0 4px 0 10px;
-  border: 0;
-  border-radius: var(--r);
-  background: none;
-  color: var(--fg-2);
-  font: 500 12px var(--font);
-  cursor: pointer;
-  transition:
-    background-color var(--t-hover) var(--ease-out),
-    color var(--t-hover) var(--ease-out),
-    transform var(--t-press) var(--ease-out);
-
-  &:hover,
-  &[aria-expanded='true'] {
-    background: var(--hover-fill);
-    color: var(--fg);
-  }
-  &:active { transform: translateY(1px); }
-  &:focus-visible {
-    outline: var(--focus-width) solid var(--focus);
-    outline-offset: var(--focus-offset);
-  }
-  &:disabled,
-  &[data-disabled] { opacity: var(--disabled-opacity); cursor: not-allowed; }
-}
-.ru-cmd-actions { margin-left: auto; }
-.ru-cmd-primary + .ru-cmd-actions {
-  margin-left: 0;
-
-  &::before {
-    content: '';
-    width: 1px;
-    height: 14px;
-    margin: 0 4px 0 -12px;
-    background: var(--row-line);
-  }
-}
-.ru-cmd-more {
-  justify-content: center;
-  width: 30px;
-  padding: 0;
-  font-size: 18px;
-}
-
-// The action panel: a compact menu that floats above the command menu.
+// The action panel: a menu that floats above the command menu.
 .ru-cmd-action-menu {
   z-index: calc(var(--z-modal) + 5);
 }
 
-// ─── B · Raycast: wider, raised icon tiles, a sunken highlight, primary action in the footer ───
-.ru-cmd[data-variant='raycast'] {
-  --cmd-w: 680px;
-  --cmd-list-h: 380px;
-  --cmd-row: calc(44px * var(--density));
-
-  .ru-cmd-head { height: 58px; padding-left: 18px; }
-  .ru-cmd-input { font-size: 16px; }
-  .ru-cmd-icon {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    font-size: 15px;
-    color: var(--fg-2);
-  }
-  .ru-cmd-item[data-active] .ru-cmd-icon { color: var(--fg); }
-  .ru-cmd-highlight {
-    --s-top: var(--n1-top);
-    --s-bot: var(--n1-bot);
-    --s-ring: var(--n1-ring);
-    --s-inset: var(--n1-inset);
-    --s-hl: transparent;
-  }
-  .ru-cmd-foot { height: 46px; }
-}
-
-// ─── C · Spotlight: opens in place over its trigger and grows out of it ───
-.ru-cmd[data-variant='spotlight'] {
-  --cmd-w: 460px;
-  --cmd-list-h: 320px;
-  --cmd-row: calc(36px * var(--density));
-  position: fixed;
-  top: var(--cmd-top, 14vh);
-  left: var(--cmd-left, calc(50% - var(--cmd-w) / 2));
-  overflow: clip;
-  transform: none;
-  transform-origin: 0 0;
-
-  // The field keeps the trigger's −1 pill, so the trigger reads as having grown.
-  .ru-cmd-head {
-    height: auto;
-    margin: 6px;
-    padding: 0 3px 0 12px;
-    border: 0;
-    border-radius: var(--r);
-    min-height: calc(36px * var(--density));
-
-    > ru-icon { font-size: 16px; }
-  }
-  .ru-cmd-input { font-size: 14px; }
-  .ru-cmd-crumb { height: 24px; margin-left: -8px; }
-  .ru-cmd-pages { padding-top: 0; }
-  .ru-cmd-icon { font-size: 16px; }
-  .ru-cmd-highlight {
-    --s-top: var(--selected-fill);
-    --s-bot: var(--selected-fill);
-  }
-  // Spotlight springs out of the trigger in JS; the CSS entrance is only the fade.
-  &[data-enter] { transition-property: opacity; }
-}
-
-// ─── Phones: every look is a full-height sheet that rises from the bottom ───
+// ─── Phones: a full-height sheet that rises from the bottom ───
 @media (max-width: 640px) {
-  .ru-cmd-backdrop,
-  .ru-cmd-backdrop[data-variant='spotlight'] {
-    display: grid;
+  .ru-cmd-backdrop {
     align-items: end;
     padding: 0;
   }
-  .ru-cmd,
-  .ru-cmd[data-variant] {
+  .ru-cmd {
     --cmd-list-h: none;
-    position: relative;
-    top: auto;
-    left: auto;
     width: 100%;
     height: calc(100dvh - 12px);
     border-radius: var(--r-card) var(--r-card) 0 0;

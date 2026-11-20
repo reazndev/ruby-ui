@@ -1,15 +1,8 @@
-<div class="ru-auth-shell" ruShape [attr.data-layer]="look() === 'card' ? 1 : null">
-  <div
-    class="ru-auth-panel"
-    ruShape
-    [attr.data-layer]="look() === 'split' ? 1 : null"
-    [attr.data-paint]="look() === 'split' ? 'primary' : null"
-  >
-    <ng-content select="[ruAuthBrand]" />
-  </div>
+<div class="ru-auth-shell" ruShape [attr.data-layer]="layer()">
+  <ng-content select="[ruAuthBrand]" />
 
   <div class="ru-auth-main" ruAnimateHeight>
-    @if (look() === 'bare' && step() === 'details') {
+    @if (step() === 'details') {
       <ru-segmented class="ru-auth-mode" [(value)]="mode" aria-label="Account">
         <button ruToggle="sign-in">Sign in</button>
         <button ruToggle="sign-up">Sign up</button>
@@ -48,13 +41,7 @@
       } @else {
         <form class="ru-auth-form" (submit)="submitCode($event)">
           <p class="ru-auth-sub">Enter the code we sent to <b>{{ email() }}</b></p>
-          <ru-otp
-            [(value)]="code"
-            [length]="codeLength()"
-            [invalid]="!!error()"
-            (complete)="submitCode()"
-            aria-label="Code"
-          />
+          <ru-otp [(value)]="code" [length]="codeLength()" [invalid]="!!error()" (complete)="submitCode()" aria-label="Code" />
           <div class="ru-auth-error" ruAnimateHeight aria-live="polite">
             @if (error()) {
               <p>{{ error() }}</p>
@@ -65,12 +52,5 @@
         </form>
       }
     </ru-content-swap>
-
-    @if (look() !== 'bare' && step() === 'details') {
-      <p class="ru-auth-switch">
-        {{ mode() === 'sign-in' ? 'New here?' : 'Have an account?' }}
-        <button type="button" (click)="switchMode()">{{ mode() === 'sign-in' ? 'Create an account' : 'Sign in' }}</button>
-      </p>
-    }
   </div>
 </div>

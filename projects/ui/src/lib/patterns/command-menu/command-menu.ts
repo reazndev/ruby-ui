@@ -25,29 +25,20 @@ import {
 } from '@angular/core';
 import { NgpDialog, NgpDialogContext, NgpDialogManager, NgpDialogOverlay, NgpDialogRef } from 'ng-primitives/dialog';
 import { NgpMenuTrigger } from 'ng-primitives/menu';
+import { RuButton } from '../../actions/button';
 import { RuAnimateHeight } from '../../effects/animate-height';
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuKbd } from '../../fields/kbd';
 import { RuIndicator } from '../../foundations/indicator';
 import { hoverZone } from '../../foundations/interactions';
-import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
 import { originFrom } from '../../foundations/motion/effects';
 import { RuLayer, RuShape } from '../../foundations/shape';
-import { RuIcon, ruChevronLeft, ruChevronRight, ruCornerDownLeft, ruEllipsis, ruSearch } from '../../icons';
+import { RuIcon, ruChevronLeft, ruChevronRight, ruCornerDownLeft, ruSearch } from '../../icons';
 import { RuMenu, RuMenuItem, RuMenuTrigger } from '../../overlays/menu';
 import { RuHotkeyScope, RuHotkeys, injectHotkey } from '../hotkeys';
 import { RuCommand, RuCommandHit, RuCommandSection, findCommand, rankCommands } from './commands';
 
-/**
- * - `palette`: a centred palette near the top with a soft sliding highlight and key hints below.
- * - `raycast`: a wide launcher; icons sit on raised tiles, the highlight is sunken and the footer
- *   names the primary action next to the action panel button.
- * - `spotlight`: grows out of the trigger (a search pill) into a compact panel in place.
- *
- * Below 640px every look is a full-height sheet.
- */
-export type RuCommandMenuVariant = 'palette' | 'raycast' | 'spotlight';
-
+/** Below this width the palette is a full-height sheet that rises from the bottom. */
 const SHEET = '(max-width: 640px)';
 let nextId = 0;
 
@@ -81,10 +72,11 @@ export class RuCommandOption implements Highlightable {
 }
 
 /**
- * A ⌘K command menu: searches actions and pages (nested ones too), groups them, opens nested
- * pages (Backspace on an empty search goes back) and lists recent picks. Ranking is cmdk's
- * command-score. ⌘K on a highlighted item opens its action panel with the secondary actions and
- * their shortcuts, Raycast style.
+ * A ⌘K command menu: a palette centred near the top that grows from its trigger, with a sliding
+ * highlight and key hints below. It searches actions and pages (nested ones too), groups them,
+ * opens nested pages (Backspace on an empty search goes back) and lists recent picks. Ranking is
+ * cmdk's command-score. ⌘K on a highlighted item opens its action panel with the secondary actions
+ * and their shortcuts, Raycast style.
  *
  *   <ru-command-menu #cmd [commands]="commands" shortcut="mod+k" />
  *   <button ruButton [ruCommandTrigger]="cmd">Search</button>
@@ -99,6 +91,7 @@ export class RuCommandOption implements Highlightable {
   imports: [
     NgpDialog,
     NgpDialogOverlay,
+    RuButton,
     RuShape,
     RuLayer,
     RuIcon,
@@ -120,7 +113,6 @@ export class RuCommandOption implements Highlightable {
 })
 export class RuCommandMenu {
   readonly commands = input.required<readonly RuCommand[]>();
-  readonly variant = input<RuCommandMenuVariant>('palette');
   readonly placeholder = input('Search');
   /** A shortcut that opens and closes the menu from anywhere, e.g. `mod+k`. Empty for none. */
   readonly shortcut = input('');
@@ -131,7 +123,7 @@ export class RuCommandMenu {
   /** Emits each command that ran, primary or secondary. */
   readonly ran = output<RuCommand>();
 
-  protected readonly icons = { search: ruSearch, back: ruChevronLeft, open: ruChevronRight, enter: ruCornerDownLeft, more: ruEllipsis };
+  protected readonly icons = { search: ruSearch, back: ruChevronLeft, open: ruChevronRight, enter: ruCornerDownLeft };
   protected readonly uid = nextId++;
   protected readonly listId = `ru-cmd-list-${this.uid}`;
   protected readonly scope = `ru-command-${this.uid}`;
@@ -174,7 +166,6 @@ export class RuCommandMenu {
   private readonly vcr = inject(ViewContainerRef);
   private readonly injector = inject(Injector);
   private readonly hotkeys = inject(RuHotkeys);
-  private readonly motion = inject(RuMotion);
   private readonly win = inject(DOCUMENT).defaultView;
   private readonly keys = new ActiveDescendantKeyManager(this.options, this.injector).withWrap().withVerticalOrientation();
   private readonly triggers: HTMLElement[] = [];
@@ -356,36 +347,7 @@ export class RuCommandMenu {
     const zone = hoverZone(list, '.ru-cmd-item', (item) => this.hover(this.options().find((o) => o.el === item) ?? null));
     this.ref?.afterClosed.subscribe(() => zone.destroy());
 
-    const sheet = this.win?.matchMedia(SHEET).matches;
-    if (sheet) return;
-    if (this.variant() === 'spotlight' && from) this.grow(panel, from);
-    else if (from) originFrom(from, panel);
-  }
-
-  /**
-   * Spotlight entrance (motion rule 1): the panel opens over the trigger and grows out of its
-   * box. Width and height animate for real, so the shape engine redraws G2 corners every frame
-   * and nothing inside stretches; the list fades in once there is room.
-   */
-  private grow(panel: HTMLElement, from: HTMLElement): void {
-    const t = from.getBoundingClientRect();
-    const vw = this.win?.innerWidth ?? 0;
-    const width = panel.offsetWidth;
-    panel.style.setProperty('--cmd-top', `${Math.max(8, t.top - 6)}px`);
-    panel.style.setProperty('--cmd-left', `${Math.min(Math.max(8, t.left - 6), vw - width - 8)}px`);
-    if (this.motion.instant()) return;
-    const p = panel.getBoundingClientRect();
-    const duration = this.motion.ms(RU_DURATION.morph);
-    panel.animate(
-      [
-        { width: `${t.width + 12}px`, height: `${t.height + 12}px`, transform: `translate(${t.left - 6 - p.left}px, ${t.top - 6 - p.top}px)` },
-        { width: `${p.width}px`, height: `${p.height}px`, transform: 'none' },
-      ],
-      { duration, easing: this.motion.spring },
-    );
-    panel
-      .querySelector('.ru-cmd-body')
-      ?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration, easing: RU_EASE.out });
+    if (from && !this.win?.matchMedia(SHEET).matches) originFrom(from, panel);
   }
 
   private remember(command: RuCommand): void {

@@ -30,11 +30,13 @@ export type RuAuthMode = 'sign-in' | 'sign-up';
 export type RuAuthStep = 'details' | 'code';
 
 /**
- * - `card`: a centred raised card; the brand mark sits on top.
- * - `split`: a ruby brand panel beside the form; it becomes a band above the form when narrow.
- * - `bare`: no card; a segmented switch between sign in and sign up, and a single-strip code.
+ * - `bare`: on the ground, no surface of its own.
+ * - `raised`: on a raised (+1) card.
+ * - `lowered`: in a sunken (−2) well.
  */
-export type RuAuthLook = 'card' | 'split' | 'bare';
+export type RuAuthSurface = 'bare' | 'raised' | 'lowered';
+
+const LAYER: Record<RuAuthSurface, number | null> = { bare: null, raised: 1, lowered: -2 };
 
 export interface RuAuthDetails {
   readonly mode: RuAuthMode;
@@ -47,11 +49,12 @@ export interface RuAuthDetails {
 export class RuAuthBrand {}
 
 /**
- * Sign in and sign up with an emailed one-time code. Step one asks for the email (and a name to
- * sign up); step two takes the code. Steps slide in the direction of travel and the form's
- * height follows. The parent sends the code and checks it, then moves `step` on:
+ * Sign in and sign up with an emailed one-time code. A segmented control picks sign in or sign up;
+ * step one asks for the email (and a name to sign up); step two takes the code. Steps slide in the
+ * direction of travel and the form's height follows. The parent sends the code and checks it, then
+ * moves `step` on. `surface` puts the form on a raised card or in a sunken well.
  *
- *   <ru-auth-form [(step)]="step" [pending]="busy()" [error]="error()"
+ *   <ru-auth-form surface="raised" [(step)]="step" [pending]="busy()" [error]="error()"
  *                 (requestCode)="send($event)" (verify)="check($event)">
  *     <ru-dot-icon ruAuthBrand name="heart" />
  *   </ru-auth-form>
@@ -61,14 +64,14 @@ export class RuAuthBrand {}
   imports: [RuShape, RuIcon, RuButton, RuField, RuInput, RuFormField, RuLabel, RuOtp, RuSegmented, RuToggle, RuAnimateHeight, RuContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-auth', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-auth', '[attr.data-surface]': 'surface()' },
   templateUrl: './auth-form.html',
   styleUrl: './auth-form.scss',
 })
 export class RuAuthForm {
   readonly mode = model<RuAuthMode>('sign-in');
   readonly step = model<RuAuthStep>('details');
-  readonly look = input<RuAuthLook>('card');
+  readonly surface = input<RuAuthSurface>('bare');
   /** Shows the primary button's spinner while the parent sends or checks. */
   readonly pending = input(false);
   /** A message under the code, e.g. a wrong code. */
@@ -82,6 +85,7 @@ export class RuAuthForm {
   protected readonly email = signal('');
   protected readonly name = signal('');
   protected readonly code = signal('');
+  protected readonly layer = computed(() => LAYER[this.surface()]);
   protected readonly direction = computed(() => (this.step() === 'code' ? 1 : -1));
   protected readonly title = computed(() =>
     this.step() === 'code' ? 'Check your email' : this.mode() === 'sign-in' ? 'Sign in' : 'Create your account',
@@ -118,9 +122,6 @@ export class RuAuthForm {
     this.verify.emit({ email: this.email().trim(), code: this.code() });
   }
 
-  protected switchMode(): void {
-    this.mode.update((m) => (m === 'sign-in' ? 'sign-up' : 'sign-in'));
-  }
 }
 
 export const RU_AUTH_FORM = [RuAuthForm, RuAuthBrand] as const;

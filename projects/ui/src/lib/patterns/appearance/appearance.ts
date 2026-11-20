@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, computed, effect, inject, input, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, computed, inject, input, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RuSegmented } from '../../choice/segmented';
 import { RuSlider } from '../../choice/slider';
@@ -9,15 +9,13 @@ import { RU_SPEEDS, RuMotion } from '../../foundations/motion/motion';
 import { RuShape } from '../../foundations/shape';
 import { RuTheme, RuThemeMode } from '../../foundations/theme/theme';
 import { RuIcon, RuIconData, ruMonitor, ruMoon, ruSun } from '../../icons';
-import { RuSettingsRow, RuSettingsSection } from '../settings/settings';
+import { RuSurface } from '../../layout/surface';
 
 /**
- * - `rows`: a settings section with one row per setting: segmented theme and speed.
- * - `compact`: a small raised panel for a menu or popover: icon theme switch that opens to show
- *   the picked label, and a stepped speed slider.
- * - `tiles`: theme previews drawn in their own theme, and a speed switch with a live preview.
+ * - `tiles`: theme previews drawn in their own theme, and a speed switch.
+ * - `compact`: a small raised panel for a menu or popover: an icon theme switch and a speed slider.
  */
-export type RuAppearanceLook = 'rows' | 'compact' | 'tiles';
+export type RuAppearanceLook = 'tiles' | 'compact';
 
 interface ThemeOption {
   readonly mode: RuThemeMode;
@@ -41,7 +39,7 @@ const THEMES: readonly ThemeOption[] = [
  */
 @Component({
   selector: 'ru-appearance-settings',
-  imports: [NgTemplateOutlet, RuSettingsSection, RuSettingsRow, RuSegmented, RuToggle, RuSlider, RuIcon, RuShape, RuIndicator, RuContentSwap],
+  imports: [NgTemplateOutlet, RuSurface, RuSegmented, RuToggle, RuSlider, RuIcon, RuShape, RuIndicator, RuContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-appearance', '[attr.data-look]': 'look()' },
@@ -49,7 +47,7 @@ const THEMES: readonly ThemeOption[] = [
   styleUrl: './appearance.scss',
 })
 export class RuAppearanceSettings {
-  readonly look = input<RuAppearanceLook>('rows');
+  readonly look = input<RuAppearanceLook>('tiles');
 
   protected readonly theme = inject(RuTheme);
   protected readonly motion = inject(RuMotion);
@@ -60,16 +58,6 @@ export class RuAppearanceSettings {
   /** The picked theme tile, for the sliding ring. */
   protected readonly pickedTile = computed(() => this.tiles()[THEMES.findIndex((t) => t.mode === this.theme.mode())]?.nativeElement ?? null);
   protected readonly name = `ru-appearance-${nextId++}`;
-  /** Flips every beat so the preview dot shows the speed. */
-  protected readonly beat = signal(false);
-
-  constructor() {
-    effect((onCleanup) => {
-      if (this.look() !== 'tiles') return;
-      const timer = setInterval(() => this.beat.update((b) => !b), 1400);
-      onCleanup(() => clearInterval(timer));
-    });
-  }
 
   protected setSpeed(value: unknown): void {
     if (typeof value === 'number') this.motion.setSpeed(value);
