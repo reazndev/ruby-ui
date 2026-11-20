@@ -1,16 +1,31 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RuButton, RuTimeField } from '@ruby/ui';
+import { RuButton, RuSwitch, RuTimeField } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-pick-time-field-page',
-  imports: [SC_KIT, RuTimeField, RuButton, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RuTimeField, RuButton, ReactiveFormsModule, ScReadout, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Time field" lede="Hours and minutes you type or step with the arrows. Stepped digits roll.">
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <div class="stage">
+            <div class="col">
+              <ru-time-field [hour12]="hour12()" [disabled]="disabled()" [(value)]="tweaked" aria-label="Start" />
+              <p class="note">{{ tweaked() ?? '—' }}</p>
+            </div>
+          </div>
+          <div class="controls">
+            <ru-switch [(checked)]="hour12">12 hours</ru-switch>
+            <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+          </div>
+        </div>
+      </sc-section>
+
       <sc-section title="24 hours">
         <div class="col">
           <ru-time-field [(value)]="a" aria-label="Start" />
@@ -47,6 +62,10 @@ export class PickTimeFieldPage {
   protected readonly a = signal<string | null>('09:59');
   protected readonly b = signal<string | null>('14:05');
   protected readonly c = signal<string | null>(null);
+
+  protected readonly tweaked = signal<string | null>('23:59');
+  protected readonly hour12 = signal(false);
+  protected readonly disabled = signal(false);
 
   protected readonly start = new FormControl<string | null>('18:00');
   protected readonly value = toSignal(this.start.valueChanges, { initialValue: this.start.value });
