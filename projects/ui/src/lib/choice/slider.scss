@@ -175,7 +175,9 @@
     left var(--t-move) var(--ease-spring);
 }
 :host(:not([data-merged])) .thumb:is([data-hover], [data-press], [data-focus-visible]) .tip,
-:host([data-merged]) .track:has(.thumb:is([data-hover], [data-press], [data-focus-visible])) .both {
+:host(:not([data-merged])[data-dragging]) .thumb:focus .tip,
+:host([data-merged]) .track:has(.thumb:is([data-hover], [data-press], [data-focus-visible])) .both,
+:host([data-merged][data-dragging]) .both {
   opacity: 1;
   translate: -50% 0;
   scale: 1;
