@@ -29,7 +29,6 @@ import { nearestHover } from './group';
   styles: `
     :host { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
     :host([data-orientation='horizontal']) { flex-direction: row; flex-wrap: wrap; gap: 12px 20px; }
-    :host([data-disabled]) { opacity: var(--disabled-opacity); }
   `,
 })
 export class RuRadioGroup<T = unknown> extends RuFormControl<T | null> {
