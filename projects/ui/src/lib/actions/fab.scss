@@ -1,4 +1,4 @@
-// Floating action button: primary paint lifted to the float shadow, round, fixed bottom right.
+// Floating action button: the primary pillow lifted to the float shadow, fixed bottom right.
 .ru-fab.ru-btn {
   --h: 52px;
   --pad: 18px;
@@ -23,14 +23,8 @@
   }
   &:has(.ru-fab-label:empty) { padding: 0; width: var(--h); }
 
-  // hide: slides down out of the way (the direction the page is going).
-  &[data-on-scroll='hide'][data-tucked] {
-    transform: translateY(calc(100% + 32px));
-    opacity: 0;
-    pointer-events: none;
-  }
-  // shrink: the label folds away and the pill becomes a circle.
-  &[data-on-scroll='shrink'][data-tucked] {
+  // Tucked: the label folds away and the pill becomes a circle.
+  &[data-tucked] {
     padding: 0 calc((var(--h) - 22px) / 2);
     .ru-fab-label { max-width: 0; opacity: 0; }
     .ru-btn-body { gap: 0; }

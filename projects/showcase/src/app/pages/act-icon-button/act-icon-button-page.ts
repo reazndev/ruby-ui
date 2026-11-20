@@ -7,7 +7,7 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RuIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Icon button" lede="Square or round, always with an accessible name.">
+    <sc-page title="Icon button" lede="A ghost square by default; set variant=&quot;secondary&quot; round for a raised circle. Always with an accessible name.">
       <sc-versions>
         <sc-version name="A" label="Ghost square">
           @for (i of icons; track i.label) {
@@ -19,14 +19,6 @@ import { SC_KIT } from '../../kit/kit';
             <button ruIconButton variant="secondary" round [icon]="i.icon" [aria-label]="i.label"></button>
           }
           <button ruIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
-        </sc-version>
-        <sc-version name="C" label="Flat tint">
-          <div class="row ru-look-tint">
-            @for (i of icons; track i.label) {
-              <button ruIconButton variant="secondary" [icon]="i.icon" [aria-label]="i.label"></button>
-            }
-            <button ruIconButton variant="primary" [icon]="plus" aria-label="New"></button>
-          </div>
         </sc-version>
       </sc-versions>
 
@@ -47,7 +39,6 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
     </sc-page>
   `,
-  styles: `.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }`,
 })
 export class ActIconButtonPage {
   protected readonly icons = [

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute
 import { RuIcon, ruArrowUpRight } from '../icons';
 
 /**
- * A text link with an underline that draws in on hover. `external` adds a trailing arrow and opens
+ * A text link with a faint underline that darkens on hover. `external` adds a trailing arrow and opens
  * a new tab safely.
  *
  *   <a ruLink href="/changelog">Changelog</a>

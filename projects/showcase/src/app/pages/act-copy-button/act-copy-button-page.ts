@@ -17,9 +17,6 @@ import { SC_KIT } from '../../kit/kit';
             <ru-content-swap [key]="c.copied()" axis="y" [direction]="c.copied() ? 1 : -1">{{ c.copied() ? 'Copied' : 'Copy link' }}</ru-content-swap>
           </button>
         </sc-version>
-        <sc-version name="C" label="Success flash">
-          <div class="snippet ru-copy-flash"><code>npm i &#64;ruby/ui</code><button ruCopyButton variant="secondary" value="npm i @ruby/ui" aria-label="Copy command"></button></div>
-        </sc-version>
       </sc-versions>
       <sc-section title="Sizes">
         <button ruCopyButton size="sm" value="sm" aria-label="Copy"></button>

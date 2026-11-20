@@ -7,10 +7,13 @@ import { RuSpinner } from '../feedback/spinner';
 export type RuButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type RuButtonSize = 'sm' | 'md' | 'lg';
 
-/** Layer and paint per variant: ghost has no layer, it only fills on hover. */
+/**
+ * Layer and paint per variant: ghost has no layer, it only fills on hover. The regular text button
+ * is quiet; an icon button raises its secondary variant instead (RuIconButton).
+ */
 const PAINT: Record<RuButtonVariant, string | null> = {
   primary: 'primary',
-  secondary: 'control',
+  secondary: 'quiet',
   ghost: null,
   danger: 'danger',
 };
@@ -32,7 +35,7 @@ export const RU_BUTTON_HOST = {
 /** Inputs shared by RuButton and RuIconButton. */
 @Directive()
 export abstract class RuButtonBase {
-  /** primary = ruby paint, secondary = raised control, ghost = hover fill only, danger = red paint. */
+  /** primary = ruby pillow cap, secondary = quiet fill, ghost = hover fill only, danger = red pillow cap. */
   readonly variant = input<RuButtonVariant>('secondary');
   readonly size = input<RuButtonSize>('md');
   /** `type` on a <button>; ignored on links. */
@@ -97,7 +100,8 @@ export class RuButton extends RuButtonBase {
  *   <button ruIconButton [icon]="ruCopy" aria-label="Copy link"></button>
  *   <button ruIconButton [icon]="ruPlus" aria-label="New" variant="primary" round></button>
  *
- * Ghost by default (the sketch's `.ibtn`). `round` draws a circle; otherwise a G2 square.
+ * Two looks: a ghost G2 square (the default) and a raised circle (`variant="secondary" round`).
+ * Unlike the text button, `secondary` raises an icon button into a control cap.
  */
 @Component({
   selector: 'button[ruIconButton], a[ruIconButton]',
@@ -124,4 +128,8 @@ export class RuIconButton extends RuButtonBase {
   readonly label = input.required<string>({ alias: 'aria-label' });
   /** A circle instead of a G2 square. */
   readonly round = input(false, { transform: booleanAttribute });
+
+  protected override paint(): string | null {
+    return this.variant() === 'secondary' ? 'control' : super.paint();
+  }
 }

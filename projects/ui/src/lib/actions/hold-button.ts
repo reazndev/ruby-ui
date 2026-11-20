@@ -18,12 +18,11 @@ import { RuButtonSize } from './button';
 const CONFIRM_WINDOW_MS = 3000;
 
 /**
- * A destructive button that fills while held and fires `confirm` on release once full. Releasing
+ * A destructive button whose fill sweeps left to right while held and fires `confirm` on release once full. Releasing
  * early drains the fill. Space and Enter hold it from the keyboard. At Instant speed there is no
  * fill to watch, so the first press arms a confirm step and the second press fires.
  *
  *   <button ruHoldButton [icon]="ruTrash2" (confirm)="delete()">Delete</button>
- *   <button ruHoldButton progress="ring" [icon]="ruTrash2" aria-label="Delete"></button>
  */
 @Component({
   selector: 'button[ruHoldButton]',
@@ -38,9 +37,6 @@ const CONFIRM_WINDOW_MS = 3000;
     'data-layer': '1',
     'data-paint': 'danger',
     'data-variant': 'danger',
-    '[class.ru-btn-only-icon]': 'progress() === "ring"',
-    '[attr.data-round]': 'progress() === "ring" ? "" : null',
-    '[attr.data-progress]': 'progress()',
     '[attr.data-size]': 'size()',
     '[attr.data-holding]': 'holding() ? "" : null',
     '[attr.data-full]': 'full() ? "" : null',
@@ -56,21 +52,15 @@ const CONFIRM_WINDOW_MS = 3000;
     '(blur)': 'cancel(); arming.set(false)',
   },
   template: `
-    @if (progress() === 'fill') {
-      <span class="ru-hold-fill" aria-hidden="true"></span>
-    } @else {
-      <svg class="ru-hold-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" pathLength="1" /></svg>
-    }
+    <span class="ru-hold-fill" aria-hidden="true"></span>
     <span class="ru-btn-body">
       @if (icon(); as i) {
         <ru-icon [icon]="i" />
       }
-      @if (progress() === 'fill') {
-        <span class="ru-hold-label">
-          <span class="ru-hold-idle"><ng-content /></span>
-          <span class="ru-hold-confirm">{{ confirmLabel() }}</span>
-        </span>
-      }
+      <span class="ru-hold-label">
+        <span class="ru-hold-idle"><ng-content /></span>
+        <span class="ru-hold-confirm">{{ confirmLabel() }}</span>
+      </span>
     </span>
   `,
   styleUrls: ['./button.scss', './hold-button.scss'],
@@ -78,8 +68,6 @@ const CONFIRM_WINDOW_MS = 3000;
 export class RuHoldButton {
   /** Hold time at speed ×1, in ms; scales with the motion speed. */
   readonly duration = input(1200);
-  /** `fill` sweeps the pill left to right; `ring` draws a ring around a round icon button. */
-  readonly progress = input<'fill' | 'ring'>('fill');
   readonly icon = input<RuIconData | null>(null);
   readonly size = input<RuButtonSize>('md');
   /** Label of the confirm step at Instant speed. */

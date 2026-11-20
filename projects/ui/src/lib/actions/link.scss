@@ -1,8 +1,7 @@
-// Link. Default (A): an underline draws in from the left on hover and out to the right.
-// Candidates on an ancestor: `.ru-link-fade` (B), `.ru-link-nudge` (C).
+// Link: a faint underline is always there and darkens to the full ink on hover.
 .ru-link {
   --link-ink: var(--fg);
-  --link-line: currentColor;
+  --link-line: color-mix(in oklab, currentColor 25%, transparent);
   display: inline;
   color: var(--link-ink);
   font-weight: 500;
@@ -12,35 +11,16 @@
   transition: color var(--t-hover) var(--ease-out);
 
   .ru-link-text {
-    background: linear-gradient(var(--link-line), var(--link-line)) no-repeat right 0 bottom -1px / 0 1.5px;
-    padding-bottom: 2px;
-    transition: background-size var(--t-move) var(--ease-io);
-  }
-  &:hover .ru-link-text { background-position: left 0 bottom -1px; background-size: 100% 1.5px; }
-  .ru-link-arrow {
-    font-size: 0.85em;
-    margin-left: 0.15em;
-    color: var(--fg-3);
-    transition: translate var(--t-move) var(--ease-spring), color var(--t-hover) var(--ease-out);
-  }
-  &:hover .ru-link-arrow { color: currentColor; }
-}
-
-// B: the underline is always there, faint, and darkens on hover.
-.ru-link-fade .ru-link {
-  .ru-link-text {
-    background: none;
-    text-decoration: underline 1.5px color-mix(in oklab, currentColor 25%, transparent);
+    text-decoration: underline 1.5px var(--link-line);
     text-underline-offset: 3px;
     transition: text-decoration-color var(--t-hover) var(--ease-out);
   }
   &:hover .ru-link-text { text-decoration-color: currentColor; }
-}
-
-// C: ruby ink, no underline; the arrow nudges toward where the link goes.
-.ru-link-nudge .ru-link {
-  --link-ink: var(--accent-fg);
-  .ru-link-text { background: none; }
-  &:hover { color: color-mix(in oklab, var(--accent-fg), var(--fg) 25%); }
-  &:hover .ru-link-arrow { translate: 2px -2px; }
+  .ru-link-arrow {
+    font-size: 0.85em;
+    margin-left: 0.15em;
+    color: var(--fg-3);
+    transition: color var(--t-hover) var(--ease-out);
+  }
+  &:hover .ru-link-arrow { color: currentColor; }
 }

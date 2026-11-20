@@ -1,25 +1,26 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButton, ruArrowRight, ruPlus, ruTrash2, ruUpload } from '@ruby/ui';
+import { RuButton, RuLayer, RuShape, ruArrowRight, ruPlus, ruTrash2, ruUpload } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-button-page',
-  imports: [SC_KIT, RuButton],
+  imports: [SC_KIT, RuButton, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Button" lede="Pill buttons on four paints, drawn by the shape engine.">
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="grid" [class]="v.look">
-              <button ruButton variant="primary" [icon]="plus">New</button>
-              <button ruButton>Cancel</button>
-              <button ruButton variant="ghost">Skip</button>
-              <button ruButton variant="danger" [icon]="trash">Delete</button>
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+    <sc-page title="Button" lede="The call to action wears the pillow cap; the regular button is a quiet fill that stays out of its way.">
+      <sc-section title="Variants">
+        <button ruButton variant="primary" [icon]="plus">New</button>
+        <button ruButton>Cancel</button>
+        <button ruButton variant="ghost">Skip</button>
+        <button ruButton variant="danger" [icon]="trash">Delete</button>
+      </sc-section>
+
+      <sc-section title="On a raised card">
+        <div class="card" ruShape ruLayer="1">
+          <button ruButton>Cancel</button>
+          <button ruButton variant="primary">Save changes</button>
+        </div>
+      </sc-section>
 
       <sc-section title="Sizes">
         <button ruButton variant="primary" size="sm">Small</button>
@@ -51,15 +52,10 @@ import { SC_KIT } from '../../kit/kit';
     </sc-page>
   `,
   styles: `
-    .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .card { display: flex; gap: 10px; padding: 20px; border-radius: var(--r-card); }
   `,
 })
 export class ActButtonPage {
-  protected readonly versions = [
-    { name: 'A', label: 'Gradient cap', look: '' },
-    { name: 'B', label: 'Pillow cap', look: 'ru-look-pillow' },
-    { name: 'C', label: 'Flat tint', look: 'ru-look-tint' },
-  ];
   protected readonly plus = ruPlus;
   protected readonly trash = ruTrash2;
   protected readonly upload = ruUpload;

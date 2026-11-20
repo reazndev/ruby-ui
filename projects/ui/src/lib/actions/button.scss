@@ -1,10 +1,31 @@
 // Buttons (`ruButton`, `ruIconButton`, and every button-like action built on them).
 // Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
-// Paint comes from the layer bundles (--pri-*, --p1-*); danger mirrors primary on the red scale.
-@use 'looks';
-@use '../../../styles/shape';
+// The call to action (primary, danger) wears the pillow cap: a deep gradient, a wide top highlight
+// and a soft low shadow. The regular button (secondary) is a quiet neutral fill that does not
+// compete with it.
 
 $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+
+// Pillow cap: redefines the primary bundle, so a primary button group's surface wears it too.
+.ru-btn[data-variant='primary'],
+.ru-btn-group[data-variant='primary'] {
+  --pri-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 36%));
+  --pri-bot: color-mix(in oklab, var(--ruby-700), #000 22%);
+  --pri-hl: rgb(255 255 255 / calc(0.6 * var(--hl)));
+  --pri-shade: rgb(0 0 0 / calc(0.3 * var(--depth)));
+  --pri-hover-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 36% + 10%));
+  --pri-hover-bot: color-mix(in oklab, var(--ruby-700), #000 16%);
+  --pri-hover-hl: rgb(255 255 255 / calc(0.75 * var(--hl)));
+  --pri-drop: drop-shadow(0 2px 2px rgb(var(--pri-ink) / calc(0.22 * var(--depth))))
+    drop-shadow(0 8px 14px rgb(var(--pri-ink) / calc(0.26 * var(--depth))));
+  --pri-drop-hover: drop-shadow(0 1px 2px rgb(var(--pri-ink) / calc(0.26 * var(--depth))))
+    drop-shadow(0 5px 10px rgb(var(--pri-ink) / calc(0.26 * var(--depth))));
+}
+// The wide highlight of the pillow: a thicker edge stroke under the top light.
+.ru-btn:is([data-variant='primary'], [data-variant='danger']) > .ru-shape .s-edge,
+.ru-btn-group[data-variant='primary'] > .ru-btn-group-surface > .ru-shape .s-edge {
+  stroke-width: 5;
+}
 
 .ru-btn {
   --h: var(--h-md);
@@ -43,15 +64,34 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     &#{$hover} { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); color: var(--fg); }
     &[data-press]:not([data-disabled]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
   }
+  // Quiet: a neutral fill, a shade darker than the ground in light and lighter in dark. Tweak it
+  // per instance with --btn-quiet and --btn-quiet-hover. Kept at low specificity so a container
+  // that repaints its buttons (button group segments) wins.
+  &:where([data-paint='quiet']) {
+    --btn-quiet: color-mix(in oklab, var(--fg) 7%, transparent);
+    --btn-quiet-hover: color-mix(in oklab, var(--fg) 11%, transparent);
+    --s-top: var(--btn-quiet);
+    --s-bot: var(--btn-quiet);
+    --s-ring: transparent;
+    --s-hl: color-mix(in oklab, var(--p1-hl) 50%, transparent);
+    --s-shade: transparent;
+    --s-drop: drop-shadow(0 0 0 transparent);
+    &#{$hover} { --s-top: var(--btn-quiet-hover); --s-bot: var(--btn-quiet-hover); }
+    &[data-press]:not([data-disabled]) { --s-top: var(--btn-quiet-hover); --s-bot: var(--btn-quiet-hover); }
+  }
   &[data-variant='danger'] {
-    @include shape.solid-cap(var(--danger));
+    --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 34%));
+    --s-bot: color-mix(in oklab, var(--danger), #000 20%);
+    --s-ring: color-mix(in oklab, var(--danger), #000 24%);
+    --s-hl: rgb(255 255 255 / calc(0.6 * var(--hl)));
+    --s-shade: rgb(0 0 0 / calc(0.28 * var(--depth)));
     --s-drop: drop-shadow(0 1px 1px color-mix(in oklab, var(--danger) calc(36% * var(--depth)), transparent))
       drop-shadow(0 3px 6px color-mix(in oklab, var(--danger) calc(30% * var(--depth)), transparent));
     color: var(--danger-on);
     &#{$hover} {
-      --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 18% + 12%));
-      --s-bot: color-mix(in oklab, var(--danger), #fff 4%);
-      --s-hl: rgb(255 255 255 / calc(0.45 * var(--hl)));
+      --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 34% + 10%));
+      --s-bot: color-mix(in oklab, var(--danger), #000 14%);
+      --s-hl: rgb(255 255 255 / calc(0.75 * var(--hl)));
     }
     &[data-press]:not([data-disabled]) {
       --s-drop: drop-shadow(0 0 0 transparent);

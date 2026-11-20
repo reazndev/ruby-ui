@@ -171,7 +171,7 @@ export class RuMessageButtons {
         <ru-action-bar aria-label="Message actions"><ru-message-buttons /></ru-action-bar>
       }
       @default {
-        <ru-toolbar aria-label="Message actions" [surface]="look() === 'float' ? 'float' : 'none'"><ru-message-buttons /></ru-toolbar>
+        <ru-toolbar aria-label="Message actions" surface="none"><ru-message-buttons /></ru-toolbar>
       }
     }
   `,

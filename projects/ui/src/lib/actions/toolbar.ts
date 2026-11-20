@@ -68,10 +68,10 @@ export class RuToolbarItem {}
 })
 export class RuToolbarSeparator {}
 
-/** The surface under a bar: a −2 well, a floating +2 panel, or nothing. */
-export type RuBarSurface = 'well' | 'float' | 'none';
+/** The surface under a bar: a −2 well, or nothing for a bare row. */
+export type RuBarSurface = 'well' | 'none';
 
-const LAYER: Record<RuBarSurface, number | null> = { well: -2, float: 2, none: null };
+const LAYER: Record<RuBarSurface, number | null> = { well: -2, none: null };
 
 /**
  * A row of controls with arrow-key focus (ng-primitives toolbar) and nearest-item hover.
