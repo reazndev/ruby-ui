@@ -53,7 +53,8 @@ export class RuAppearanceSettings {
   protected readonly motion = inject(RuMotion);
   protected readonly themes = THEMES;
   protected readonly speeds = RU_SPEEDS;
-  protected readonly speedName = computed(() => RU_SPEEDS[this.motion.speed()].name);
+  protected readonly speedText = (i: number) => RU_SPEEDS[i]?.name ?? String(i);
+  protected readonly speedName = computed(() => this.speedText(this.motion.speed()));
   private readonly tiles = viewChildren<ElementRef<HTMLElement>>('tile');
   /** The picked theme tile, for the sliding ring. */
   protected readonly pickedTile = computed(() => this.tiles()[THEMES.findIndex((t) => t.mode === this.theme.mode())]?.nativeElement ?? null);

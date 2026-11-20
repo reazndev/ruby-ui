@@ -28,8 +28,8 @@ import { ScReadout } from '../choice-shared/readout';
       <sc-section title="Tweak">
         <div class="tweak">
           <div class="stack">
-            <ru-slider [(value)]="one" [max]="max()" [step]="step()" [disabled]="off()" label="Amount" />
-            <ru-range-slider [(value)]="span" [max]="max()" [step]="step()" [disabled]="off()" label="Span" />
+            <ru-slider [(value)]="one" [max]="max()" [step]="step()" [disabled]="off()" [valueText]="spoken() ? percentText : undefined" label="Amount" />
+            <ru-range-slider [(value)]="span" [max]="max()" [step]="step()" [disabled]="off()" [valueText]="spoken() ? percentText : undefined" label="Span" />
           </div>
           <div class="controls">
             <ru-segmented [value]="max()" (valueChange)="setMax($event ?? 100)" aria-label="Maximum">
@@ -42,6 +42,7 @@ import { ScReadout } from '../choice-shared/readout';
                 <button [ruToggle]="s">Step {{ s }}</button>
               }
             </ru-segmented>
+            <ru-switch [(checked)]="spoken">Spoken as percent</ru-switch>
             <ru-switch [(checked)]="off">Disabled</ru-switch>
           </div>
         </div>
@@ -72,6 +73,8 @@ export class ChoiceSliderPage {
   protected readonly max = signal(100);
   protected readonly step = signal(1);
   protected readonly off = signal(false);
+  protected readonly spoken = signal(false);
+  protected readonly percentText = (v: number) => `${Math.round((v / this.max()) * 100)} percent`;
   protected readonly one = signal(40);
   protected readonly span = signal<[number, number]>([20, 70]);
 
