@@ -96,7 +96,7 @@ input.amount {
   }
 }
 
-// A · Cards: two cards notched around the swap button that sits on the edges they share.
+// Cards: two cards notched around the swap button that sits on the edges they share.
 :host([data-variant='cards']) {
   .layer {
     display: grid;
@@ -124,7 +124,7 @@ input.amount {
   }
 }
 
-// B · Well: one recessed field; the converted line sits under the amount.
+// Well: one recessed field; the converted line sits under the amount.
 :host([data-variant='well']) {
   .well {
     display: grid;
