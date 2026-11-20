@@ -7,6 +7,7 @@
  * at Instant (factor 0) it stands still, so drivers draw one static frame.
  */
 import { onThemeChange } from './palette';
+import { watchVisible } from './visible';
 
 export interface PixelPointer {
   /** Device pixels from the canvas's top-left corner. */
@@ -66,7 +67,7 @@ export class PixelSurface {
   private raf = 0;
   private last = 0;
   private time = 0;
-  private onScreen = false;
+  private visible = false;
   private themeVersion = 0;
   private pointer: PixelPointer = { x: 0, y: 0, inside: false };
   private readonly cleanups: (() => void)[] = [];
@@ -81,21 +82,14 @@ export class PixelSurface {
 
     const resize = new ResizeObserver(() => this.resize());
     resize.observe(host);
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        this.onScreen = entry.isIntersecting;
-        this.onScreen ? this.invalidate() : this.pause();
-      },
-      { rootMargin: '64px' },
-    );
-    io.observe(host);
     const doc = host.ownerDocument;
-    const onVisibility = () => (doc.hidden ? this.pause() : this.invalidate());
-    doc.addEventListener('visibilitychange', onVisibility);
     this.cleanups.push(
       () => resize.disconnect(),
-      () => io.disconnect(),
-      () => doc.removeEventListener('visibilitychange', onVisibility),
+      // No margin to start early: the canvas keeps its last frame, so it scrolls in already drawn.
+      watchVisible(host, (visible) => {
+        this.visible = visible;
+        visible ? this.invalidate() : this.pause();
+      }),
       onThemeChange(() => {
         this.themeVersion++;
         this.invalidate();
@@ -113,7 +107,7 @@ export class PixelSurface {
 
   /** Asks for one more frame (it runs when the host is on screen). */
   invalidate(): void {
-    if (this.raf || !this.onScreen || this.host.ownerDocument.hidden || !this.canvas.width) return;
+    if (this.raf || !this.visible || !this.canvas.width) return;
     this.raf = requestAnimationFrame(this.frame);
   }
 
