@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import {
   RuBreadcrumbs,
   RuCrumb,
@@ -35,13 +35,16 @@ import {
 } from '@ruby/ui';
 import { previewLoop } from '../preview';
 
-/** The one panel slides and resizes from Products to Docs, swapping its content in the direction of travel. */
+/**
+ * The one panel slides and resizes from Products to Docs, swapping its content in the direction of
+ * travel. It is driven by trigger clicks: setting `[value]` flips the chevron but shows no panel.
+ */
 @Component({
   selector: 'sc-nav-menu-preview',
   imports: [RuNavMenu, RuNavItem, RuNavContent, RuNavLink, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-nav-menu aria-label="Main" [value]="open()">
+    <ru-nav-menu aria-label="Main">
       <ru-nav-item label="Products">
         <ng-template ruNavContent>
           <div class="grid">
@@ -85,10 +88,20 @@ export class NavMenuPreview {
     { title: 'Guides', icon: ruBookmark },
     { title: 'Reference', icon: ruFileText },
   ];
-  protected readonly open = signal<string | null>(null);
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private open: string | null = null;
 
   constructor() {
-    previewLoop([null, 'Products', 'Docs', 'Products'].map((v) => () => this.open.set(v)));
+    previewLoop([null, 'Products', 'Docs', 'Products'].map((label) => () => this.show(label)));
+  }
+
+  private show(label: string | null): void {
+    const target = label ?? this.open;
+    if (target === null || (label !== null && label === this.open)) return;
+    const triggers = [...this.host.querySelectorAll<HTMLElement>(".ru-nav-trigger")];
+    // Not bubbling: the card around the preview is a link.
+    triggers.find((t) => t.textContent?.trim() === target)?.dispatchEvent(new MouseEvent('click', { cancelable: true }));
+    this.open = label;
   }
 }
 
@@ -164,6 +177,7 @@ export class SidebarPreview {
     :host { position: absolute; inset: 0; }
     .page { display: grid; align-content: start; gap: 14px; height: 100%; padding: 0 14px 14px; box-sizing: border-box; overflow: hidden; font-size: 13px; }
     ru-top-bar { margin-bottom: 4px; }
+    ru-top-bar button { margin-left: auto; }
     .line { height: 8px; border-radius: 4px; background: var(--fg-3); opacity: 0.3; }
   `,
 })
@@ -249,14 +263,13 @@ export class StepperPreview {
 export class TabBarPreview {
   protected readonly items: RuTabBarItem[] = [
     { value: 'home', label: 'Home', icon: ruHouse },
-    { value: 'search', label: 'Search', icon: ruSearch },
     { value: 'alerts', label: 'Alerts', icon: ruBell, badge: 3 },
     { value: 'me', label: 'Profile', icon: ruUser },
   ];
   protected readonly tab = signal('home');
 
   constructor() {
-    previewLoop(['home', 'search', 'alerts', 'me', 'search'].map((v) => () => this.tab.set(v)));
+    previewLoop(['home', 'alerts', 'me', 'alerts'].map((v) => () => this.tab.set(v)));
   }
 }
 

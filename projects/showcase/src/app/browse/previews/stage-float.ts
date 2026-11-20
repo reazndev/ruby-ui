@@ -71,7 +71,7 @@ export class StageFloat {
   private rightClick(): void {
     const box = this.host.getBoundingClientRect();
     const [x, y] = this.at;
-    const init = { bubbles: true, cancelable: true, clientX: box.left + box.width * x, clientY: box.top + box.height * y };
+    const init = { cancelable: true, clientX: box.left + box.width * x, clientY: box.top + box.height * y };
     this.host.dispatchEvent(new MouseEvent('contextmenu', init));
   }
 }

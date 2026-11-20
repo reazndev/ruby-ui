@@ -14,7 +14,7 @@ export const STRUCTURE_PREVIEWS: Record<string, PreviewEntry> = {
   'nav-menu': { load: () => nav().then((m) => m.NavMenuPreview), size: 'wide' },
   'nav-sidebar': { load: () => nav().then((m) => m.SidebarPreview), size: 'wide' },
   'nav-top-bar': { load: () => nav().then((m) => m.TopBarPreview) },
-  'nav-breadcrumbs': { load: () => nav().then((m) => m.BreadcrumbsPreview) },
+  'nav-breadcrumbs': { load: () => nav().then((m) => m.BreadcrumbsPreview), size: 'wide' },
   'nav-pagination': { load: () => nav().then((m) => m.PaginationPreview) },
   'nav-stepper': { load: () => nav().then((m) => m.StepperPreview) },
   'nav-tab-bar': { load: () => nav().then((m) => m.TabBarPreview) },
