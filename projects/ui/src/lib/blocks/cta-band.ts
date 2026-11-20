@@ -39,18 +39,18 @@ export type RuCtaLook = 'grid' | 'notch' | 'ruby';
 
     @switch (look()) {
       @case ('notch') {
-        <ru-card class="ru-cta-surface" [notchTarget]="action()?.el ?? null" ruInView="rise">
+        <ru-card class="ru-cta-surface" [notchTarget]="action()?.el ?? null" ruInView>
           <ng-container [ngTemplateOutlet]="copy" />
           <ng-container ngProjectAs="[ruCardAction]"><ng-content select="[ruCardAction]" /></ng-container>
         </ru-card>
       }
       @case ('ruby') {
-        <div class="ru-cta-surface" ruShape ruLayer="1" ruPaint="primary" ruInView="rise">
+        <div class="ru-cta-surface" ruShape ruLayer="1" ruPaint="primary" ruInView>
           <ng-container [ngTemplateOutlet]="copy" />
         </div>
       }
       @default {
-        <div class="ru-cta-surface" ruShape ruLayer="-2" ruInView="rise">
+        <div class="ru-cta-surface" ruShape ruLayer="-2" ruInView>
           <ru-motion-grid class="ru-cta-grid" pattern="ripple" cell="dot" [size]="6" [gap]="10" aria-hidden="true" />
           <ng-container [ngTemplateOutlet]="copy" />
         </div>

@@ -65,8 +65,8 @@ $status: (
   'danger': ('red', 800),
 );
 
-@mixin status-roles($map: $status) {
-  @each $role, $solid in $map {
+@mixin status-roles {
+  @each $role, $solid in $status {
     // A bare hue uses the -700 solid.
     $hue: list.nth($solid, 1);
     $step: 700;

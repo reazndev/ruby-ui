@@ -86,7 +86,7 @@ export class RuIcon {
   /**
    * How a change of `icon` moves: `ease` on the ease-in-out curve; `spring` overshoots a little
    * and settles; `stagger` springs with a bounce, starts each stroke a beat after the one before
-   * and draws new strokes on; `draw` draws old strokes off and new ones on.
+   * and draws new strokes on.
    */
   readonly morph = input<MorphStyle>('ease');
   /** Draws the icon inside a raised circle, 2em across. */

@@ -13,18 +13,12 @@ import {
 import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { loadEffectStyles } from './styles';
 
-/**
- * - `sweep`: characters settle from left to right.
- * - `random`: characters settle in a random order.
- */
-export type RuTextScrambleVariant = 'sweep' | 'random';
-
 /** Mid-width glyphs only, so a scrambled character stays close to the width it reserves. */
 const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
 
 /**
- * Scrambles each character before it settles on `text`, on first render and whenever `text`
- * changes. Every character keeps its final width, so the line never jitters. Screen readers read
+ * Scrambles each character before it settles on `text`, left to right, on first render and
+ * whenever `text` changes. Every character keeps its final width, so the line never jitters. Screen readers read
  * the final text. At Instant the text shows at once.
  */
 @Component({
@@ -42,7 +36,6 @@ const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
 })
 export class RuTextScramble {
   readonly text = input.required<string>();
-  readonly variant = input<RuTextScrambleVariant>('sweep');
 
   protected readonly chars = computed(() => [...this.text()]);
   private readonly cells = viewChildren<ElementRef<HTMLElement>>('char');
@@ -69,9 +62,8 @@ export class RuTextScramble {
       cells.forEach((c) => c.removeAttribute('data-glyph'));
       return;
     }
-    const order = this.variant() === 'random' ? [...active].sort(() => Math.random() - 0.5) : active;
     // Each character settles at its own moment; the first 30% of the time everything scrambles.
-    const settle = new Map(order.map((c, i) => [c, 0.3 + (0.7 * (i + 1)) / order.length]));
+    const settle = new Map(active.map((c, i) => [c, 0.3 + (0.7 * (i + 1)) / active.length]));
     const start = performance.now();
     let last = 0;
     const tick = (now: number) => {

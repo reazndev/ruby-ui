@@ -120,7 +120,7 @@ export class RuPriceTierCard {
         }
       </button>
     </ru-segmented>
-    <div class="ru-pricing-tiers" ruStagger="rise" [ruStaggerStep]="70">
+    <div class="ru-pricing-tiers" ruStagger [ruStaggerStep]="70">
       @for (t of tiers(); track t.name) {
         <ru-price-tier [tier]="t" [period]="period()" [currency]="currency()" [look]="look()" (choose)="choose.emit(t)" />
       }

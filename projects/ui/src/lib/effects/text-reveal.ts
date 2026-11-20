@@ -1,20 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { RuEntrance, RuStagger } from './in-view';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input } from '@angular/core';
+import { BLUR_IN, enterOnView } from './enter';
 import { loadEffectStyles } from './styles';
 
 /**
- * Reveals `text` word by word when it scrolls into view (once), using the stagger entrances.
- * Screen readers read the whole string at once.
+ * Reveals `text` word by word when it scrolls into view (once): each word fades in from a soft
+ * blur. Screen readers read the whole string at once.
  *
- *   <ru-text-reveal text="Components that feel tactile." entrance="blur" />
+ *   <ru-text-reveal text="Components that feel tactile." />
  */
 @Component({
   selector: 'ru-text-reveal',
-  imports: [RuStagger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="ru-sr-only">{{ text() }}</span>
-    <span aria-hidden="true" [ruStagger]="entrance()" [ruStaggerStep]="step()">
+    <span aria-hidden="true">
       @for (word of words(); track $index) {
         <span class="ru-reveal-word">{{ word }}</span>{{ ' ' }}
       }
@@ -24,7 +23,6 @@ import { loadEffectStyles } from './styles';
 })
 export class RuTextReveal {
   readonly text = input.required<string>();
-  readonly entrance = input<RuEntrance>('blur');
   /** Delay between words in ms at the default speed. */
   readonly step = input(60);
 
@@ -32,5 +30,7 @@ export class RuTextReveal {
 
   constructor() {
     loadEffectStyles();
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    enterOnView(host, () => [...host.querySelectorAll<HTMLElement>('.ru-reveal-word')], BLUR_IN, this.step);
   }
 }

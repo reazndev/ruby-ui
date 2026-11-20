@@ -17,24 +17,15 @@ const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and
         </button>
       </div>
 
-      <sc-versions>
-        <sc-version name="A" label="Scramble sweep">
-          <ru-text-scramble class="line" [text]="line()" />
-        </sc-version>
-        <sc-version name="B" label="Scramble random">
-          <ru-text-scramble class="line" [text]="line()" variant="random" />
-        </sc-version>
-      </sc-versions>
+      <sc-section title="Scramble">
+        <ru-text-scramble class="line" [text]="line()" />
+      </sc-section>
 
-      <sc-versions>
-        @for (v of reveals; track v.entrance) {
-          <sc-version [name]="v.name" [label]="v.label">
-            @for (r of [run()]; track r) {
-              <ru-text-reveal class="quote" [text]="quote" [entrance]="v.entrance" />
-            }
-          </sc-version>
+      <sc-section title="Reveal">
+        @for (r of [run()]; track r) {
+          <ru-text-reveal class="quote" [text]="quote" />
         }
-      </sc-versions>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../fx-shared/fx.scss'],
@@ -51,10 +42,6 @@ export class FxTextScramblePage {
   protected readonly run = signal(0);
   protected readonly line = () => LINES[this.index()];
   protected readonly ruRotateCcw = ruRotateCcw;
-  protected readonly reveals = [
-    { name: 'C', label: 'Reveal blur', entrance: 'blur' },
-    { name: 'D', label: 'Reveal spring', entrance: 'spring' },
-  ] as const;
 
   protected next(): void {
     this.index.update((i) => (i + 1) % LINES.length);

@@ -8,24 +8,20 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Progressive blur" lede="A blur that deepens toward the edge.">
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="frame">
-              <div class="scroll" tabindex="0" aria-label="Changelog">
-                @for (item of items; track $index) {
-                  <div class="fx-card row" ruShape ruLayer="1">
-                    <b>{{ item[0] }}</b>
-                    <span class="fx-muted">{{ item[1] }}</span>
-                  </div>
-                }
+      <sc-section>
+        <div class="frame">
+          <div class="scroll" tabindex="0" aria-label="Changelog">
+            @for (item of items; track $index) {
+              <div class="fx-card row" ruShape ruLayer="1">
+                <b>{{ item[0] }}</b>
+                <span class="fx-muted">{{ item[1] }}</span>
               </div>
-              <ru-progressive-blur side="top" [blur]="v.blur" [tint]="v.tint" />
-              <ru-progressive-blur side="bottom" [blur]="v.blur" [tint]="v.tint" />
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+            }
+          </div>
+          <ru-progressive-blur side="top" />
+          <ru-progressive-blur side="bottom" />
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../fx-shared/fx.scss'],
@@ -46,9 +42,5 @@ export class FxProgressiveBlurPage {
     ['Icons', 'Morph any icon into any other'],
     ['Effects', 'Sliding numbers and more'],
     ['Toasts', 'Notched badge'],
-  ];
-  protected readonly versions = [
-    { name: 'A', label: 'Pure blur', blur: 12, tint: false },
-    { name: 'B', label: 'Blur and fade', blur: 8, tint: true },
   ];
 }

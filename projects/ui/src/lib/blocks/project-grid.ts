@@ -77,9 +77,9 @@ export type RuProjectGridLook = 'covers' | 'index' | 'gallery';
         </ru-content-swap>
       }
     } @else {
-      <ul class="ru-pg-list" ruStagger="rise" [ruStaggerStep]="60">
+      <ul class="ru-pg-list" ruStagger [ruStaggerStep]="60">
         @for (p of shown(); track p.title) {
-          <li ruLayout="glide">
+          <li ruLayout>
             <ru-morph-dialog
               [variant]="look() === 'index' ? 'split' : 'stack'"
               [ruTilt]="look() === 'covers' ? 3 : 0"

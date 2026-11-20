@@ -27,7 +27,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
                 <span class="t">Build logs</span>
                 <ru-icon class="ru-chevron" [icon]="ruChevronDown" />
               </button>
-              <ru-collapsible-content motion="spring">
+              <ru-collapsible-content>
                 <pre class="log">✓ install  12s
 ✓ build    31s
 ✓ upload    5s</pre>
@@ -39,7 +39,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         <sc-version name="C" label="Well reveal">
           <div ruCollapsible class="demo stack">
             <button ruButton ruCollapsibleTrigger [icon]="ruSliders">Filters</button>
-            <ru-collapsible-content motion="spring">
+            <ru-collapsible-content>
               <div ruWell class="filters">
                 @for (f of filters; track f) {
                   <span class="pill">{{ f }}</span>

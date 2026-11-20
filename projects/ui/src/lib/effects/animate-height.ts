@@ -1,18 +1,5 @@
-import { DestroyRef, Directive, ElementRef, InjectionToken, afterNextRender, computed, inject, input } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-
-/**
- * - `ease`: height eases out to the new size.
- * - `spring`: height springs to the new size on the calm spring.
- * - `bounce`: height springs on the bouncy spring, overshooting about 10% before it settles.
- * - `fade`: height eases out and new children fade and rise in.
- */
-export type RuAnimateHeightVariant = 'ease' | 'spring' | 'bounce' | 'fade';
-
-/** The variant used when `ruAnimateHeight` is empty. A component that wraps the directive can provide its own. */
-export const RU_ANIMATE_HEIGHT_DEFAULT = new InjectionToken<RuAnimateHeightVariant>('RU_ANIMATE_HEIGHT_DEFAULT', {
-  factory: () => 'ease',
-});
 
 /**
  * Held for the whole tween. Only the height moves, so only y clips, and the clip edge sits a focus
@@ -27,16 +14,13 @@ function heightTween(el: HTMLElement): Keyframe {
 
 /**
  * Animates the host's height whenever its content changes size: children added, removed or
- * resized. Width changes (a window resize) apply at once. At Instant nothing animates.
+ * resized. The height eases out to the new size, and new children fade and rise in. Width changes
+ * (a window resize) apply at once. At Instant nothing animates.
  *
  *   <div ruAnimateHeight>@if (error()) { <p>{{ error() }}</p> }</div>
  */
 @Directive({ selector: '[ruAnimateHeight]' })
 export class RuAnimateHeight {
-  readonly variant = input<RuAnimateHeightVariant | ''>('', { alias: 'ruAnimateHeight' });
-  private readonly fallback = inject(RU_ANIMATE_HEIGHT_DEFAULT);
-  private readonly look = computed(() => this.variant() || this.fallback);
-
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RuMotion);
   private height = 0;
@@ -57,7 +41,7 @@ export class RuAnimateHeight {
       const mutations = new MutationObserver((records) => {
         const added = records.flatMap((r) => [...r.addedNodes]);
         watch(added);
-        if (this.look() === 'fade') this.fadeIn(added);
+        this.fadeIn(added);
         this.update();
       });
       mutations.observe(this.host, { childList: true, characterData: true, attributeFilter: ['class'], subtree: true });
@@ -87,18 +71,13 @@ export class RuAnimateHeight {
     this.anim = undefined;
     if (Math.abs(from - height) < 1 || widthChanged || this.motion.instant()) return;
 
-    const variant = this.look();
     const hold = heightTween(this.host);
-    const spring = variant === 'spring' || variant === 'bounce';
     this.anim = this.host.animate(
       [
         { height: `${from}px`, ...hold },
         { height: `${height}px`, ...hold },
       ],
-      {
-        duration: this.motion.ms(spring ? RU_DURATION.morph : RU_DURATION.move),
-        easing: variant === 'bounce' ? this.motion.bouncy : spring ? this.motion.spring : RU_EASE.out,
-      },
+      { duration: this.motion.ms(RU_DURATION.move), easing: RU_EASE.out },
     );
   }
 

@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { loadEffectStyles } from './styles';
 
 const LAYERS = 6;
 
 /**
  * A blur that grows toward one edge of its positioned parent: stacked backdrop blurs, each
- * doubling and masked to its own band. `tint` also fades the content into the page color.
+ * doubling and masked to its own band.
  *
  *   <div class="scroll-area"> … <ru-progressive-blur side="bottom" /></div>
  */
@@ -21,14 +21,12 @@ const LAYERS = 6;
     class: 'ru-progressive-blur',
     'aria-hidden': 'true',
     '[attr.data-side]': 'side()',
-    '[attr.data-tint]': 'tint() ? "" : null',
   },
 })
 export class RuProgressiveBlur {
   readonly side = input<'top' | 'bottom'>('bottom');
   /** Blur at the edge, in px. */
   readonly blur = input(12);
-  readonly tint = input(false, { transform: booleanAttribute });
 
   protected readonly layers = computed(() => {
     const toward = this.side() === 'bottom' ? 'to bottom' : 'to top';
