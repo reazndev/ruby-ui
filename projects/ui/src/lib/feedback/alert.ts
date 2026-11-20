@@ -4,14 +4,13 @@ import { RuIcon, RuIconData } from '../icons';
 import { RU_STATUS_ICON, RuStatus } from './status';
 
 /**
- * - `field`: a −1 field with the colored icon beside the heading and text.
- * - `well`: the colored icon in a raised disc on the left, heading and text beside it.
- * - `compact`: one line in a −1 pill, with an optional action at the end.
+ * - `block`: the icon in a raised status disc on the left, heading and text beside it.
+ * - `compact`: one line in a −1 pill with the colored icon, and an optional action at the end.
  */
-export type RuAlertVariant = 'field' | 'well' | 'compact';
+export type RuAlertVariant = 'block' | 'compact';
 
 /**
- * A message inside content. A recessed field with a colored icon; the border stays neutral.
+ * A message inside content, in a recessed field; the border stays neutral.
  *
  *   <ru-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ru-alert>
  *   <ru-alert variant="compact" status="info">Synced 2 min ago <a ruAlertAction href="…">Sync</a></ru-alert>
@@ -22,9 +21,9 @@ export type RuAlertVariant = 'field' | 'well' | 'compact';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="box" ruShape ruLayer="-1">
-      <ru-icon class="icon" [icon]="shownIcon()" [badge]="variant() === 'well'" />
+      <ru-icon class="icon" [icon]="shownIcon()" [badge]="variant() === 'block'" />
       <div class="text">
-        @if (heading() && variant() !== 'compact') {
+        @if (heading() && variant() === 'block') {
           <b class="heading">{{ heading() }}</b>
         }
         <div class="body"><ng-content /></div>
@@ -41,7 +40,7 @@ export type RuAlertVariant = 'field' | 'well' | 'compact';
 })
 export class RuAlert {
   readonly status = input<RuStatus>('info');
-  readonly variant = input<RuAlertVariant>('field');
+  readonly variant = input<RuAlertVariant>('block');
   readonly heading = input<string>();
   /** Replaces the status icon. */
   readonly icon = input<RuIconData>();

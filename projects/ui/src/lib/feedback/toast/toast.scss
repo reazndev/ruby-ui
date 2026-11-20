@@ -39,12 +39,6 @@
   --x: -50%;
 }
 
-// Pills only take the space they draw, so the empty sides of the row stay clickable.
-:host([data-variant='island']),
-:host([data-variant='ring']) {
-  pointer-events: none;
-}
-
 // Enter from the edge with the spring. A keyframe animation rather than a transition: the toast
 // gets its attributes and data-enter before its first frame, so a transition has no start state.
 :host([data-enter]) {

@@ -3,7 +3,7 @@ import { NgpToastConfig, NgpToastManager, NgpToastRef, provideToastConfig } from
 import { RuIconData } from '../../icons';
 import { RuAnnouncer } from '../../services/announcer';
 import { RuToast, RuToastContext } from './toast';
-import { RuToastStatus, RuToastVariant } from './toast-card';
+import { RuToastStatus } from './toast-card';
 
 /** What a toast says. */
 export interface RuToastData {
@@ -17,7 +17,6 @@ export interface RuToastData {
 }
 
 export interface RuToastOptions extends RuToastData {
-  variant?: RuToastVariant;
   placement?: RuToastPlacement;
   /** Time on screen in ms. Loading toasts stay until they are updated. */
   duration?: number;
@@ -37,9 +36,7 @@ export interface RuToastPromiseMessages<T> {
 }
 
 export interface RuToasterDefaults {
-  variant: RuToastVariant;
-  /** Unset: each variant's own edge (notch bottom-end, island top-center, ring bottom-center). */
-  placement?: RuToastPlacement;
+  placement: RuToastPlacement;
   duration: number;
 }
 
@@ -47,7 +44,7 @@ export interface RuToasterDefaults {
 export type RuToastPlacement = NgpToastConfig['placement'];
 type SwipeDirection = NgpToastConfig['swipeDirections'][number];
 
-const DEFAULTS: RuToasterDefaults = { variant: 'notch', duration: 4000 };
+const DEFAULTS: RuToasterDefaults = { placement: 'bottom-end', duration: 4000 };
 /** A toast with an action stays at least this long, so keyboard and screen-reader users can reach it. */
 const ACTION_MIN_DURATION = 10_000;
 
@@ -55,16 +52,10 @@ export const RU_TOASTER_DEFAULTS = new InjectionToken<RuToasterDefaults>('RU_TOA
   factory: () => DEFAULTS,
 });
 
-const PLACEMENT: Record<RuToastVariant, RuToastPlacement> = {
-  notch: 'bottom-end',
-  island: 'top-center',
-  ring: 'bottom-center',
-};
-
 /**
  * Toaster defaults for the app: the stack sits at `--z-toast`, 24px from the edges, three deep.
  *
- *   providers: [provideRuToaster({ variant: 'island' })]
+ *   providers: [provideRuToaster({ placement: 'top-center' })]
  */
 export function provideRuToaster(defaults: Partial<RuToasterDefaults> = {}): Provider[] {
   return [
@@ -98,17 +89,16 @@ export class RuToaster {
   private readonly doc = inject(DOCUMENT);
 
   show(input: string | RuToastOptions): RuToastRef {
-    const { variant = this.defaults.variant, placement, duration: asked, ...data } = asData(input) as RuToastOptions;
+    const { placement = this.defaults.placement, duration: asked, ...data } = asData(input) as RuToastOptions;
     const duration = asked ?? (data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
-    const where = placement ?? this.defaults.placement ?? PLACEMENT[variant];
     const loading = data.status === 'loading';
-    let context: RuToastContext = { data, variant, duration, persistent: loading };
+    let context: RuToastContext = { data };
     const ref: NgpToastRef<RuToastContext> = this.manager.show(RuToast, {
       context,
-      placement: where,
+      placement,
       duration,
       persistent: loading,
-      swipeDirections: swipeDirections(where),
+      swipeDirections: swipeDirections(placement),
     });
     this.nameRegions();
     this.announceDanger(data);
@@ -116,7 +106,7 @@ export class RuToaster {
       dismiss: () => void ref.dismiss(),
       update: (changes) => {
         const persistent = (changes.status ?? context.data.status) === 'loading';
-        context = { ...context, data: { ...context.data, ...changes }, persistent };
+        context = { data: { ...context.data, ...changes } };
         ref.update({ context, persistent });
         if (changes.status) this.announceDanger(context.data);
       },

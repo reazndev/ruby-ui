@@ -12,20 +12,13 @@ import {
 } from '@angular/core';
 import { RuIconButton } from '../actions';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuShape } from '../foundations/shape';
+import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon, RuIconData, ruX } from '../icons';
 import { RU_STATUS_ICON, RuStatus } from './status';
 
 /**
- * - `tint`: a full-width strip in the status tint, for the top of a page or panel.
- * - `raised`: a +1 card inset from the edges, the status in a small disc.
- * - `solid`: a compact pill in the solid status color, centered.
- */
-export type RuBannerVariant = 'tint' | 'raised' | 'solid';
-
-/**
- * A message across the top of a page or panel. Dismissing collapses its height, so the content
- * below moves up instead of jumping. `open` is two-way; setting it back to true opens it again.
+ * A message across the top of a page or panel: a +1 card with the status in a small disc.
+ * Dismissing collapses its height, so the content below moves up instead of jumping. `open` is two-way; setting it back to true opens it again.
  *
  *   <ru-banner status="warning" dismissible>
  *     Billing fails in 3 days.
@@ -34,10 +27,10 @@ export type RuBannerVariant = 'tint' | 'raised' | 'solid';
  */
 @Component({
   selector: 'ru-banner',
-  imports: [RuIcon, RuIconButton, RuShape],
+  imports: [RuIcon, RuIconButton, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="bar" ruShape>
+    <div class="bar" ruShape ruLayer="1">
       <span class="icon"><ru-icon [icon]="shownIcon()" /></span>
       <div class="text"><ng-content /></div>
       <span class="action"><ng-content select="[ruBannerAction]" /></span>
@@ -50,12 +43,10 @@ export type RuBannerVariant = 'tint' | 'raised' | 'solid';
   host: {
     '[attr.role]': 'status() === "danger" ? "alert" : "status"',
     '[attr.data-status]': 'status()',
-    '[attr.data-variant]': 'variant()',
   },
 })
 export class RuBanner {
   readonly status = input<RuStatus>('info');
-  readonly variant = input<RuBannerVariant>('tint');
   /** Replaces the status icon. */
   readonly icon = input<RuIconData>();
   readonly dismissible = input(false, { transform: booleanAttribute });

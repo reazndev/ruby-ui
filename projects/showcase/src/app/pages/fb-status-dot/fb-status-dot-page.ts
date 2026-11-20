@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuStatus, RuStatusDot, RuStatusDotVariant } from '@ruby/ui';
+import { RuStatus, RuStatusDot } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
@@ -7,18 +7,18 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RuStatusDot],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Status dot" lede="Online, building, failed. Work in progress moves.">
-      <sc-versions>
-        @for (v of versions; track v.variant) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ul>
-              @for (s of states; track s.text) {
-                <li><ru-status-dot [variant]="v.variant" [status]="s.status" [pulse]="!!s.pulse" />{{ s.text }}</li>
-              }
-            </ul>
-          </sc-version>
-        }
-      </sc-versions>
+    <sc-page title="Status dot" lede="A dot in a tinted ring. Work in progress runs an arc around it.">
+      <sc-section title="States">
+        <ul>
+          @for (s of states; track s.text) {
+            <li><ru-status-dot [status]="s.status" [pulse]="!!s.pulse" />{{ s.text }}</li>
+          }
+        </ul>
+      </sc-section>
+      <sc-section title="Standalone, with a label">
+        <ru-status-dot status="success" label="Online" />
+        <ru-status-dot status="warning" pulse label="Building" />
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -27,11 +27,6 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class FbStatusDotPage {
-  protected readonly versions: { name: string; label: string; variant: RuStatusDotVariant }[] = [
-    { name: 'A', label: 'Halo bead', variant: 'halo' },
-    { name: 'B', label: 'Running ring', variant: 'ring' },
-    { name: 'C', label: 'Socket LED', variant: 'led' },
-  ];
   protected readonly states: { status: RuStatus; text: string; pulse?: boolean }[] = [
     { status: 'success', text: 'Ready' },
     { status: 'warning', text: 'Building', pulse: true },

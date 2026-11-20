@@ -8,17 +8,17 @@
   @include status.vars;
 }
 
+// Block: the icon in a raised disc, so the status reads before the words.
 .box {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 16px 13px 14px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
   border-radius: min(var(--r-card), 14px);
 }
 .icon {
   flex: none;
-  font-size: 18px;
-  margin-top: 1px;
+  font-size: 16px;
   color: var(--st-fg);
   --icon-stroke: var(--icon-stroke-status);
 }
@@ -40,36 +40,17 @@
   &:empty { display: none; }
 }
 
-// B: the icon in a raised disc, so the status reads before the words.
-:host([data-variant='well']) {
-  .box {
-    align-items: center;
-    gap: 14px;
-    padding: 12px 18px 12px 12px;
-  }
-  .icon {
-    font-size: 16px;
-    margin: 0;
-    --icon-stroke: var(--icon-stroke-status);
-  }
-}
-
-// C: one line in a pill.
+// Compact: one line in a pill.
 :host([data-variant='compact']) {
   display: inline-block;
   max-width: 100%;
   .box {
-    align-items: center;
     gap: 8px;
     min-height: 36px;
     box-sizing: border-box;
     padding: 4px 16px 4px 12px;
     border-radius: var(--r);
     &:has(.action:not(:empty)) { padding-right: 4px; }
-  }
-  .icon {
-    font-size: 16px;
-    margin: 0;
   }
   .body {
     overflow: hidden;

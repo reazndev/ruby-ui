@@ -3,13 +3,10 @@ import { NgpToast, NgpToastManager, injectToastContextSignal } from 'ng-primitiv
 import { motionBlur } from '../../foundations/motion/effects';
 import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import type { RuToastData } from './toaster';
-import { RuToastCard, RuToastVariant } from './toast-card';
+import { RuToastCard } from './toast-card';
 
 export interface RuToastContext {
   data: RuToastData;
-  variant: RuToastVariant;
-  duration: number;
-  persistent: boolean;
 }
 
 /**
@@ -26,22 +23,17 @@ export interface RuToastContext {
   template: `
     @let c = context();
     <ru-toast-card
-      [variant]="c.variant"
       [status]="c.data.status ?? 'neutral'"
       [heading]="c.data.title"
       [body]="c.data.body"
       [icon]="c.data.icon"
       [actionLabel]="c.data.action?.label"
       [closable]="true"
-      [open]="expanded()"
-      [timer]="c.persistent ? null : c.duration"
-      [timerKey]="toast.restarts()"
       (action)="runAction()"
       (dismiss)="dismiss()"
     />
   `,
   styleUrl: './toast.scss',
-  host: { '[attr.data-variant]': 'context().variant' },
 })
 export class RuToast {
   protected readonly toast = inject(NgpToast);

@@ -3,8 +3,9 @@ import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon, RuIconData } from '../icons';
 
 /**
- * - `badge`: the icon in a raised disc, the line and the action stacked and centered on the page.
- * - `well`: the same stack inside a −2 well, for an empty panel or drop area.
+ * - `well`: the icon, the line and the action stacked and centered inside a −2 well, for an empty
+ *   panel or drop area.
+ * - `badge`: the same stack on the ground, the icon in a raised disc.
  * - `row`: icon, line and action on one line, for an empty list inside a card.
  */
 export type RuEmptyStateVariant = 'badge' | 'well' | 'row';
@@ -33,5 +34,5 @@ export type RuEmptyStateVariant = 'badge' | 'well' | 'row';
 export class RuEmptyState {
   readonly icon = input.required<RuIconData>();
   readonly text = input.required<string>();
-  readonly variant = input<RuEmptyStateVariant>('badge');
+  readonly variant = input<RuEmptyStateVariant>('well');
 }
