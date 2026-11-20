@@ -52,6 +52,7 @@ import { RuPickOption, rankOptions } from './option';
         (input)="typed($event)"
         (focus)="selectLabel($event)"
         (click)="cb.openDropdown()"
+        (keydown.enter)="enter(cb)"
       />
       <button ngpComboboxButton type="button" class="ru-combo-button" tabindex="-1" aria-label="Show suggestions">
         <ru-icon [icon]="chevrons" />
@@ -130,6 +131,17 @@ export class RuCombobox<T> {
     this.value.set(value);
     this.typing.set(false);
     this.query.set('');
+  }
+
+  /**
+   * Enter right after a keystroke can beat the render that makes the best match active; pick the
+   * best match then, as the list shows it.
+   */
+  protected enter(cb: NgpCombobox): void {
+    const best = this.shown()[0];
+    if (!this.typing() || !best || best.disabled || cb.activeDescendantManager.id()) return;
+    this.pick(best.value);
+    cb.closeDropdown();
   }
 
   protected opened(open: boolean): void {
