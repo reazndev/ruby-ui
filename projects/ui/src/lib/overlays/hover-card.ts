@@ -11,7 +11,7 @@ import {
 import { NgpPreviewCard, NgpPreviewCardArrow, NgpPreviewCardTrigger, providePreviewCardConfig } from 'ng-primitives/preview-card';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { arrowShape, redrawOnArrowMove } from './arrow';
-import { floatMotion } from './float';
+import { floatConfig, floatMotion } from './float';
 
 /**
  * Shows a preview card while the pointer rests on (or keyboard focus is on) a link or avatar.
@@ -21,7 +21,7 @@ import { floatMotion } from './float';
  */
 @Directive({
   selector: '[ruHoverCardTrigger]',
-  providers: [providePreviewCardConfig({ offset: 8, showDelay: 500, hideDelay: 200 })],
+  providers: [floatConfig(providePreviewCardConfig, { offset: 8, showDelay: 500, hideDelay: 200 })],
   hostDirectives: [
     {
       directive: NgpPreviewCardTrigger,

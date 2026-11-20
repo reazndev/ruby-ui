@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuButton, RuSegmented, RuToggle } from '@ruby/ui';
+import { RuButton, RuSegmented, RuToggle, provideRuOverlays } from '@ruby/ui';
 import { BrowseCard } from '../../browse/browse-card';
 import { BrowseHero } from '../../browse/browse-hero';
 import { PREVIEWS } from '../../browse/previews';
@@ -16,6 +16,8 @@ const CARDS = PAGES.filter((p) => p.group !== 'Start')
 @Component({
   selector: 'sc-home-page',
   imports: [BrowseHero, BrowseCard, RuButton, RuSegmented, RuToggle],
+  // Preview menus follow their card as the page scrolls instead of locking it.
+  providers: [provideRuOverlays({ scrollBehavior: 'reposition' })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-browse-hero [(query)]="query" />

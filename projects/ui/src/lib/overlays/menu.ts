@@ -33,7 +33,7 @@ import { RuLayer, RuShape, RuShapeAnimator, ShapeKind } from '../foundations/sha
 import { RuBreakpoints } from '../services/breakpoints';
 import { RuIcon } from '../icons/icon';
 import { ruCheck } from '../icons/icons';
-import { floatMotion } from './float';
+import { floatConfig, floatMotion } from './float';
 import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 
 /**
@@ -45,7 +45,7 @@ import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 @Directive({
   selector: '[ruMenuTrigger]',
   exportAs: 'ruMenuTrigger',
-  providers: [provideMenuConfig({ offset: 6 })],
+  providers: [floatConfig(provideMenuConfig, { offset: 6 })],
   hostDirectives: [
     {
       directive: NgpMenuTrigger,
@@ -103,7 +103,7 @@ export class RuSubmenuTrigger {
 /** Opens a context menu on right-click or long press, at the pointer. */
 @Directive({
   selector: '[ruContextMenuTrigger]',
-  providers: [provideContextMenuConfig({ offset: 2 })],
+  providers: [floatConfig(provideContextMenuConfig, { offset: 2 })],
   hostDirectives: [
     {
       directive: NgpContextMenuTrigger,

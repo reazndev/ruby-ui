@@ -22,7 +22,7 @@ import {
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import { RuShape } from '../foundations/shape';
-import { floatMotion } from './float';
+import { floatConfig, floatMotion } from './float';
 import { RuKbd } from '../fields/kbd';
 
 export interface RuTooltipContent {
@@ -30,6 +30,9 @@ export interface RuTooltipContent {
   readonly kbd: string;
   readonly description: string;
 }
+
+/** How long a long-pressed tooltip stays after the finger lifts. */
+const TOUCH_LINGER = 1500;
 
 /**
  * A short label on hover or keyboard focus, with an optional key hint. Add a description for the
@@ -43,7 +46,7 @@ export interface RuTooltipContent {
  */
 @Directive({
   selector: '[ruTooltip]',
-  providers: [provideTooltipConfig({ showDelay: 450, hideDelay: 60, cooldown: 450, offset: 8 })],
+  providers: [floatConfig(provideTooltipConfig, { showDelay: 450, hideDelay: 60, cooldown: 450, offset: 8 })],
   hostDirectives: [
     {
       directive: NgpTooltipTrigger,
@@ -54,6 +57,12 @@ export interface RuTooltipContent {
       ],
     },
   ],
+  host: {
+    '(pointerdown)': 'press($event)',
+    '(pointerup)': 'release($event)',
+    '(pointercancel)': 'release($event)',
+    '(mouseenter)': 'enter($event)',
+  },
 })
 export class RuTooltipTrigger {
   readonly label = input.required<string>({ alias: 'ruTooltip' });
@@ -62,17 +71,67 @@ export class RuTooltipTrigger {
   /** A second, quieter line under the label; switches to the rich form. */
   readonly description = input('', { alias: 'ruTooltipDescription' });
 
+  private readonly state = injectTooltipTriggerState<RuTooltipContent>();
+  /** When the last touch lifted, to tell the mouse events a phone sends after a tap from a real pointer. */
+  private touchEnd = -Infinity;
+  private lift: ReturnType<typeof setTimeout> | undefined;
+
   constructor() {
-    const state = injectTooltipTriggerState<RuTooltipContent>();
+    const state = this.state;
     state().setTooltip(RuTooltip);
     effect(() =>
       state().setContext({ label: this.label(), kbd: this.kbd(), description: this.description() }),
     );
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.lift));
+  }
+
+  // Touch has no hover: a long press shows the tooltip (after the usual delay) and it stays a moment
+  // after the finger lifts; a tap or a scroll shows nothing.
+  protected press(e: PointerEvent): void {
+    if (e.pointerType !== 'touch') return;
+    clearTimeout(this.lift);
+    this.state().show();
+  }
+
+  protected release(e: PointerEvent): void {
+    if (e.pointerType !== 'touch') return;
+    this.touchEnd = e.timeStamp;
+    if (e.type === 'pointerup' && this.state().open()) this.lift = setTimeout(() => this.state().hide(), TOUCH_LINGER);
+    else this.state().hide(true);
+  }
+
+  /** The mouseenter a phone sends after a tap would open the tooltip on hover's delay; cancel it. */
+  protected enter(e: MouseEvent): void {
+    if (e.timeStamp - this.touchEnd < 1000 && !this.state().open()) this.state().hide(true);
   }
 }
 
 /** The tooltip shown last, so the next one in the delay group can glide over from it. */
-let last: { left: number; top: number; width: number; height: number; body: Node; trigger: Element | null } | null = null;
+let last: {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  body: Node;
+  trigger: Element | null;
+  /** A still copy left in its place until the next tooltip is placed (see `leaveGhost`). */
+  ghost: HTMLElement | null;
+} | null = null;
+
+/**
+ * In a delay-group swap ng-primitives removes the old tooltip at once, but the new one shows only
+ * after floating-ui has placed it, a frame or two later. A still copy of the old one bridges that
+ * gap, so the glide never starts from an empty frame.
+ */
+function leaveGhost(host: HTMLElement): HTMLElement {
+  const ghost = host.cloneNode(true) as HTMLElement;
+  ghost.removeAttribute('id');
+  ghost.setAttribute('aria-hidden', 'true');
+  host.ownerDocument.body.append(ghost);
+  // Nothing may follow (the pointer left the group), so it never outlives a short swap.
+  setTimeout(() => ghost.remove(), 300);
+  return ghost;
+}
 
 @Component({
   selector: 'ru-tooltip',
@@ -122,7 +181,10 @@ export class RuTooltip {
       placed = { left: x, top: y, width: host.offsetWidth, height: host.offsetHeight };
     });
     inject(DestroyRef).onDestroy(() => {
-      if (placed) last = { ...placed, body: this.body().nativeElement.cloneNode(true), trigger: this.trigger() };
+      if (!placed) return;
+      last?.ghost?.remove();
+      const ghost = this.overlay.instantTransition() && !this.motion.instant() ? leaveGhost(host) : null;
+      last = { ...placed, body: this.body().nativeElement.cloneNode(true), trigger: this.trigger(), ghost };
     });
   }
 
@@ -137,6 +199,7 @@ export class RuTooltip {
    */
   private glide(host: HTMLElement): boolean {
     const from = last;
+    from?.ghost?.remove();
     if (!from || this.motion.instant() || !this.overlay.instantTransition()) return false;
     const { x = 0, y = 0 } = this.overlay.position();
     const dx = from.left - x;

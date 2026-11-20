@@ -1,7 +1,47 @@
-import { DestroyRef, ElementRef, afterRenderEffect, inject } from '@angular/core';
+import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterRenderEffect, inject } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { originFrom } from '../foundations/motion/effects';
+
+/** App-wide settings for every floating element (menus, popovers, tooltips, hover cards). */
+export interface RuOverlayConfig {
+  /**
+   * What an open float does when the page scrolls: `block` locks the page, `reposition` follows its
+   * trigger, `close` closes it. Unset, each float keeps its own default (menus block, context
+   * menus close).
+   */
+  readonly scrollBehavior?: 'block' | 'reposition' | 'close';
+}
+
+const RU_OVERLAY_CONFIG = new InjectionToken<RuOverlayConfig>('RuOverlayConfig', { factory: () => ({}) });
+
+/**
+ * Sets the overlay settings for a part of the app; floats opened inside it read them.
+ *
+ *   providers: [provideRuOverlays({ scrollBehavior: 'reposition' })]
+ */
+export function provideRuOverlays(config: RuOverlayConfig): Provider {
+  return { provide: RU_OVERLAY_CONFIG, useValue: config };
+}
+
+/** Space floating-ui keeps between a shifted float and the screen edge. */
+const EDGE_PADDING = 8;
+
+/**
+ * The ng-primitives config provider for one kind of float (`provideMenuConfig`, …) with our own
+ * settings, built where the trigger is so it picks up the nearest `provideRuOverlays`. A plain
+ * `provideMenuConfig` on a trigger would replace whatever the app provided above it.
+ */
+export function floatConfig<C extends object>(provide: (config: Partial<C>) => Provider[], own: Partial<C>): Provider {
+  const [{ provide: token }] = provide({}) as ValueProvider[];
+  return {
+    provide: token,
+    useFactory: () => {
+      const config = { shift: { padding: EDGE_PADDING }, ...own, ...inject(RU_OVERLAY_CONFIG) } as Partial<C>;
+      return (provide(config) as ValueProvider[])[0].useValue;
+    },
+  };
+}
 
 export interface FloatMotionOptions {
   /**
