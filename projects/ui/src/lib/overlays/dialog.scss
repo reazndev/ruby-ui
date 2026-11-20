@@ -71,6 +71,10 @@
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
+// Plain danger: no badge, the title carries the tone and the confirm wears danger paint.
+.ru-dialog[data-tone='danger'] .ru-dialog-title {
+  color: var(--danger-fg);
+}
 .ru-dialog-description {
   margin: 0;
   color: var(--fg-2);
