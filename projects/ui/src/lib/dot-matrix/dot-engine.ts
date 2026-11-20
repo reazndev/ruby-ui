@@ -1,5 +1,7 @@
 import { DOT_EASE, DotFrame, dotHash } from './dot-frame';
 
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
 export type DotShape = 'round' | 'square';
 
 export interface DotLayout {
@@ -40,14 +42,21 @@ export const DOT_ORDER = {
   scan: ((_x, y, _cols, rows) => y / Math.max(1, rows - 1)) as DotOrder,
   /** A stable random dissolve. */
   random: ((x, y) => dotHash(x, y)) as DotOrder,
-  /** Outward from a cell, usually where the user acted. */
+  /**
+   * Outward from a point in cell units, usually where the user acted. The point may lie outside
+   * the grid; the nearest dot still starts at once, so a far origin reads as a wave from its side.
+   */
   radial:
     (ox: number, oy: number): DotOrder =>
-    (x, y, cols, rows) =>
-      Math.hypot(x - ox, y - oy) / (Math.hypot(Math.max(ox, cols - 1 - ox), Math.max(oy, rows - 1 - oy)) || 1),
+    (x, y, cols, rows) => {
+      const near = Math.hypot(ox - clamp(ox, 0, cols - 1), oy - clamp(oy, 0, rows - 1));
+      const far = Math.hypot(Math.max(ox, cols - 1 - ox), Math.max(oy, rows - 1 - oy));
+      return (Math.hypot(x - ox, y - oy) - near) / (far - near || 1);
+    },
 } as const;
 
-export interface DotTransition {
+/** How one frame change is timed. */
+export interface DotTiming {
   /** Time one dot takes, in ms. 0 swaps at once. */
   duration: number;
   /** Spread of start times across the grid, in ms. */
@@ -153,13 +162,13 @@ export class DotEngine {
   }
 
   /** Shows a frame. Each dot that changes eases from where it is now, starting at its order. */
-  show(frame: DotFrame, transition?: DotTransition): void {
+  show(frame: DotFrame, timing?: DotTiming): void {
     this.fit(frame);
     this.landMovers();
     const now = performance.now();
     const { cols, rows } = this.layout;
-    const timed = !!transition && transition.duration > 0;
-    if (timed) this.ease = transition.easing ?? DOT_EASE.out;
+    const timed = !!timing && timing.duration > 0;
+    if (timed) this.ease = timing.easing ?? DOT_EASE.out;
     for (let i = 0; i < cols * rows; i++) {
       const level = frame.level[i];
       const color = frame.color[i];
@@ -170,9 +179,9 @@ export class DotEngine {
       this.to[i] = level;
       this.toC[i] = color;
       if (timed) {
-        const order = transition.order ?? DOT_ORDER.none;
-        this.start[i] = now + order(i % cols, (i / cols) | 0, cols, rows) * transition.stagger;
-        this.dur[i] = transition.duration;
+        const order = timing.order ?? DOT_ORDER.none;
+        this.start[i] = now + order(i % cols, (i / cols) | 0, cols, rows) * timing.stagger;
+        this.dur[i] = timing.duration;
       } else {
         this.from[i] = level;
         this.fromC[i] = color;
@@ -187,9 +196,9 @@ export class DotEngine {
    * target; extra targets split off the nearest source and extra sources merge into the nearest
    * target, so no dot pops in from nothing unless the grid was empty.
    */
-  travel(frame: DotFrame, transition: DotTransition): void {
+  travel(frame: DotFrame, timing: DotTiming): void {
     this.fit(frame);
-    if (transition.duration <= 0) return this.show(frame);
+    if (timing.duration <= 0) return this.show(frame);
     const now = performance.now();
     const sources = this.points(now);
     const { cols, rows } = this.layout;
@@ -201,7 +210,7 @@ export class DotEngine {
     this.from.fill(0);
     this.to.fill(0);
     this.dur.fill(0);
-    this.moveEase = transition.easing ?? DOT_EASE.io;
+    this.moveEase = timing.easing ?? DOT_EASE.io;
     const add = (s: Point, t: Point, l0 = s.l, l1 = t.l) =>
       this.movers.push({
         x0: s.x,
@@ -212,8 +221,8 @@ export class DotEngine {
         l1,
         c0: s.c,
         c1: t.c,
-        start: now + dotHash(t.x, t.y, 3) * transition.stagger,
-        dur: transition.duration,
+        start: now + dotHash(t.x, t.y, 3) * timing.stagger,
+        dur: timing.duration,
       });
     // The grid ends exactly on the frame, whichever movers land there.
     for (let i = 0; i < cols * rows; i++) {

@@ -48,7 +48,7 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
       [gap]="size().gap"
       [shape]="shape()"
       [frame]="scene().frame"
-      [order]="scene().order"
+      [transition]="scene().order"
       [duration]="scene().duration"
       [stagger]="scene().stagger"
     />

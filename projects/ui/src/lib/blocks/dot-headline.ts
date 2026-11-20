@@ -29,7 +29,7 @@ const GAP_SHARE = 4 / 3;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'ru-dot-headline', role: 'img', '[attr.aria-label]': 'label()' },
   template: `
-    <ru-dot-text aria-hidden="true" [text]="word()" [cells]="cells()" align="center" morph="travel" [dot]="dot()" [color]="color()" />
+    <ru-dot-text aria-hidden="true" [text]="word()" [cells]="cells()" align="center" transition="travel" [dot]="dot()" [color]="color()" />
   `,
   styles: `
     :host { display: flex; justify-content: center; width: 100%; min-width: 0; }

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, numberAttribute } from '@angular/core';
-import { DOT_ORDER, DotOrder, DotShape } from './dot-engine';
+import { DotShape } from './dot-engine';
 import { DOT_FONT_3X5, DOT_FONT_5X7, dotText } from './dot-font';
-import { DotMorph, RuDotMatrix } from './dot-matrix';
+import { DotTransition, RuDotMatrix } from './dot-matrix';
 
 /**
- * Text in the dot font. Changes animate per dot: `fade` dissolves old dots out while new ones fade
- * in with a stagger, `travel` moves the lit dots to their new places.
+ * Text in the dot font. Changes animate per dot with the matrix's `transition`: by default they
+ * dissolve, or ripple out from the pointer when a pointer caused the change.
  */
 @Component({
   selector: 'ru-dot-text',
@@ -19,8 +19,7 @@ import { DotMorph, RuDotMatrix } from './dot-matrix';
       [gap]="gap()"
       [shape]="shape()"
       [frame]="frame()"
-      [morph]="morph()"
-      [order]="order()"
+      [transition]="transition()"
     />
   `,
   host: { role: 'img', '[attr.aria-label]': 'text()', style: 'display: inline-flex' },
@@ -32,9 +31,7 @@ export class RuDotText {
   readonly cells = input<number | undefined>(undefined);
   readonly align = input<'start' | 'center' | 'end'>('start');
   readonly color = input(0, { transform: numberAttribute });
-  readonly morph = input<DotMorph>('fade');
-  /** Stagger pattern for `fade`. */
-  readonly order = input<DotOrder>(DOT_ORDER.random);
+  readonly transition = input<DotTransition>('auto');
   readonly dot = input(6, { transform: numberAttribute });
   readonly gap = input<number | undefined>(undefined);
   readonly shape = input<DotShape>('round');

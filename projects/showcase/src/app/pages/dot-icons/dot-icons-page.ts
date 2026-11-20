@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DOT_ICON_NAMES, DOT_ORDER, DotIconName, RuDotIcon, RuHoverZone, RuInteractive } from '@ruby/ui';
+import { DOT_ICON_NAMES, DotIconName, RuDotIcon, RuHoverZone, RuInteractive } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { every } from '../dot-kit/dot-kit';
 
@@ -10,14 +10,14 @@ import { every } from '../dot-kit/dot-kit';
   template: `
     <sc-page title="Pixel icons" [lede]="names.length + ' icons on one 9×9 grid, so any icon morphs into any other.'">
       <sc-versions>
-        <sc-version name="A" label="Travel">
+        <sc-version name="Dissolve" label="default; from touch when a pointer changed it">
           <ru-dot-icon [name]="current()" [dot]="9" />
         </sc-version>
-        <sc-version name="B" label="Dissolve">
-          <ru-dot-icon [name]="current()" [dot]="9" morph="fade" />
+        <sc-version name="Travel" label='transition="travel"'>
+          <ru-dot-icon [name]="current()" [dot]="9" transition="travel" />
         </sc-version>
-        <sc-version name="C" label="Scanline">
-          <ru-dot-icon [name]="current()" [dot]="9" morph="fade" [order]="scan" [color]="3" />
+        <sc-version name="Scanline" label='transition="scanline"'>
+          <ru-dot-icon [name]="current()" [dot]="9" transition="scanline" [color]="3" />
         </sc-version>
       </sc-versions>
 
@@ -57,7 +57,6 @@ import { every } from '../dot-kit/dot-kit';
 })
 export class DotIconsPage {
   protected readonly names = DOT_ICON_NAMES;
-  protected readonly scan = DOT_ORDER.scan;
   protected readonly current = signal<DotIconName>('heart');
   private auto = true;
 

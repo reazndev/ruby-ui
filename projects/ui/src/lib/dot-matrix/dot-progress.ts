@@ -38,7 +38,7 @@ const fill = (fraction: number, count: number, index: number) => Math.min(1, Mat
   hostDirectives: [PROGRESS, DOT_LABEL],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-dot-matrix [cols]="cols()" [rows]="rows()" [dot]="dot()" [shape]="shape()" [frame]="frame()" [order]="order()" [stagger]="260" />
+    <ru-dot-matrix [cols]="cols()" [rows]="rows()" [dot]="dot()" [shape]="shape()" [frame]="frame()" [transition]="order()" [stagger]="260" />
   `,
   host: { style: 'display: inline-flex' },
 })
@@ -69,7 +69,7 @@ export class RuDotBar {
       [shape]="shape()"
       [mask]="mask()"
       [frame]="frame()"
-      [order]="order()"
+      [transition]="order()"
       [stagger]="320"
     />
   `,

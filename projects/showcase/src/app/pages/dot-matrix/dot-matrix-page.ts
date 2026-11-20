@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DOT_ORDER, DotFrame, DotLoop, DotOrder, RuDotMatrix, dotIcon, dotText } from '@ruby/ui';
+import { DotFrame, DotLoop, DotTransitionName, RuDotMatrix, dotIcon, dotText } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { every } from '../dot-kit/dot-kit';
 
@@ -34,19 +34,14 @@ const PLASMA: DotLoop = {
   imports: [SC_KIT, RuDotMatrix],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Dot matrix" lede="Equal dots, each one animated on its own.">
+    <sc-page
+      title="Dot matrix"
+      lede="Equal dots, each one animated on its own. Click a grid: by default the change ripples out from the pointer; the timer's changes dissolve."
+    >
       <sc-versions>
-        @for (v of versions; track v.name) {
+        @for (v of transitions; track v.transition) {
           <sc-version [name]="v.name" [label]="v.label">
-            <ru-dot-matrix
-              #m
-              [cols]="cols"
-              [rows]="rows"
-              [dot]="6"
-              [frame]="frames[index()]"
-              [order]="v.name === 'B' ? radial() : v.order"
-              (click)="advance(v.name === 'B' ? m.cellAt($event) : null)"
-            />
+            <ru-dot-matrix [cols]="cols" [rows]="rows" [dot]="6" [frame]="frames[index()]" [transition]="v.transition" (click)="advance()" />
           </sc-version>
         }
       </sc-versions>
@@ -56,7 +51,7 @@ const PLASMA: DotLoop = {
       </sc-section>
 
       <sc-section title="Square">
-        <ru-dot-matrix [cols]="cols" [rows]="rows" [dot]="6" [gap]="2" shape="square" [frame]="frames[index()]" [order]="wave" />
+        <ru-dot-matrix [cols]="cols" [rows]="rows" [dot]="6" [gap]="2" shape="square" [frame]="frames[index()]" transition="wave" />
       </sc-section>
     </sc-page>
   `,
@@ -70,23 +65,22 @@ export class DotMatrixPage {
   protected readonly rows = ROWS;
   protected readonly frames = FRAMES;
   protected readonly plasma = PLASMA;
-  protected readonly wave = DOT_ORDER.wave;
   protected readonly narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 720px)').matches;
-  protected readonly versions: { name: string; label: string; order: DotOrder }[] = [
-    { name: 'A', label: 'Wave', order: DOT_ORDER.wave },
-    { name: 'B', label: 'From touch', order: DOT_ORDER.none },
-    { name: 'C', label: 'Dissolve', order: DOT_ORDER.random },
-    { name: 'D', label: 'Scanline', order: DOT_ORDER.scan },
+  protected readonly transitions: { name: string; label: string; transition: DotTransitionName }[] = [
+    { name: 'Auto', label: 'default: from touch on a pointer, else dissolve', transition: 'auto' },
+    { name: 'From touch', label: 'transition="touch"', transition: 'touch' },
+    { name: 'Dissolve', label: 'transition="dissolve"', transition: 'dissolve' },
+    { name: 'Wave', label: 'transition="wave"', transition: 'wave' },
+    { name: 'Scanline', label: 'transition="scanline"', transition: 'scanline' },
+    { name: 'Travel', label: 'transition="travel"', transition: 'travel' },
   ];
   protected readonly index = signal(0);
-  protected readonly radial = signal<DotOrder>(DOT_ORDER.radial((COLS - 1) / 2, (ROWS - 1) / 2));
 
   constructor() {
-    every(2600, () => this.advance(null));
+    every(2600, () => this.advance());
   }
 
-  protected advance(cell: { x: number; y: number } | null): void {
-    if (cell) this.radial.set(DOT_ORDER.radial(cell.x, cell.y));
+  protected advance(): void {
     this.index.update((i) => (i + 1) % FRAMES.length);
   }
 }
