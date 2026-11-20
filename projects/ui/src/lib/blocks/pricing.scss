@@ -30,7 +30,8 @@
   padding-top: 12px;
 }
 
-@container (min-width: 720px) {
+// Side by side once each tier has about 180px, so they fit beside an aside heading too.
+@container (min-width: 560px) {
   .ru-pricing-tiers { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
 }
 

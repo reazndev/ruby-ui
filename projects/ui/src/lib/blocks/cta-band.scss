@@ -27,10 +27,14 @@
   gap: 10px;
 }
 
-// Aside: the actions sit on the right, level with the heading.
+// Aside: the actions sit on the right, level with the heading. The query names the block's own
+// parts: the body is a size container, so anything inside it would query the body instead.
 @container (min-width: 760px) {
   .ru-cta-band .ru-cta-block[data-layout='aside'] > .ru-block-inner { align-items: center; }
-  .ru-cta-block[data-layout='aside'] .ru-cta-actions { justify-content: flex-end; }
+  .ru-cta-block[data-layout='aside'] > .ru-block-inner > .ru-block-body {
+    display: flex;
+    justify-content: flex-end;
+  }
 }
 
 // ── Ripple: a dot grid that clears under the copy ───────────────────────────
