@@ -1,5 +1,18 @@
-import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { ChangeDetectionStrategy, Component, Directive, Provider, computed, input, model, numberAttribute, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  model,
+  numberAttribute,
+  signal,
+  viewChild,
+} from '@angular/core';
 import {
   NgpRangeSliderRange,
   NgpRangeSliderThumb,
@@ -17,14 +30,27 @@ import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { RuFormControl, provideValueAccessor } from './form-control';
 
-/**
- * The thumbs already expose the value (`aria-valuenow`), so the rolling numbers on show stay quiet
- * instead of announcing every step of a drag.
- */
-const QUIET_NUMBERS: Provider = { provide: LiveAnnouncer, useValue: { announce: () => Promise.resolve() } };
+/** Space kept between the value and a grip or the end of the fill. */
+const GAP = 6;
+
+/** Sizes the layout math needs, in px; `parts` are the widths of the `[data-measure]` elements. */
+interface Metrics {
+  track: number;
+  rail: number;
+  gripInset: number;
+  gripWidth: number;
+  readoutInset: number;
+  parts: number[];
+}
 
 /** Inputs and state shared by the single and the range slider. */
-@Directive({ host: { '[attr.data-dragging]': 'dragging() ? "" : null' } })
+@Directive({
+  host: {
+    '[attr.data-dragging]': 'scrubbing() ? "" : null',
+    '(keydown)': 'repeating.set($event.repeat)',
+    '(keyup)': 'repeating.set(false)',
+  },
+})
 export abstract class RuSliderBase<T> extends RuFormControl<T> {
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
@@ -32,12 +58,85 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
   /** Accessible name of the thumb (each range thumb adds "minimum" or "maximum"). */
   readonly label = input<string>();
 
-  protected readonly dragging = signal(false);
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly trackRef = viewChild.required<ElementRef<HTMLElement>>('track');
+  protected readonly metrics = signal<Metrics>({ track: 0, rail: 0, gripInset: 0, gripWidth: 0, readoutInset: 0, parts: [] });
+
+  private readonly dragFrom = signal<string | null>(null);
+  protected readonly repeating = signal(false);
+  /**
+   * The value follows the pointer or a held key: transitions stop and numbers jump instead of
+   * rolling, so nothing trails behind. A press or a single key still springs and rolls.
+   */
+  protected readonly scrubbing = computed(() => {
+    const from = this.dragFrom();
+    return this.repeating() || (from !== null && from !== String(this.control()));
+  });
+
+  constructor() {
+    super();
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const watch = new ResizeObserver(() => this.measure());
+      [this.trackRef().nativeElement, ...this.host.querySelectorAll('[data-measure]')].forEach((el) => watch.observe(el));
+      destroyRef.onDestroy(() => watch.disconnect());
+    });
+  }
+
+  protected dragStart(): void {
+    this.dragFrom.set(String(this.control()));
+  }
+  protected dragEnd(): void {
+    this.dragFrom.set(null);
+  }
+
+  /**
+   * ng-primitives' track only sets the value on press; passing the press on to the thumb it
+   * focused lets the pointer keep dragging from anywhere on the bar, as on a value bar it should.
+   */
+  protected pressTrack(event: PointerEvent): void {
+    if (this.isDisabled() || (event.target as Element).closest('.thumb')) return;
+    queueMicrotask(() =>
+      this.host.querySelector('.thumb:focus')?.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          pointerId: event.pointerId,
+          pointerType: event.pointerType,
+          isPrimary: event.isPrimary,
+          button: event.button,
+          buttons: event.buttons,
+          clientX: event.clientX,
+          clientY: event.clientY,
+          cancelable: true,
+        }),
+      ),
+    );
+  }
+
+  /** Where a value sits on the track, in px from its start. */
+  protected position(value: number): number {
+    const span = this.max() - this.min();
+    return span > 0 ? ((value - this.min()) / span) * this.metrics().track : 0;
+  }
+
+  private measure(): void {
+    const track = this.trackRef().nativeElement;
+    const css = getComputedStyle(track);
+    const px = (name: string) => parseFloat(css.getPropertyValue(name)) || 0;
+    this.metrics.set({
+      track: track.offsetWidth,
+      rail: track.offsetHeight,
+      gripInset: px('--grip-inset'),
+      gripWidth: px('--grip-w'),
+      readoutInset: px('--readout-inset'),
+      parts: [...this.host.querySelectorAll<HTMLElement>('[data-measure]')].map((el) => el.offsetWidth),
+    });
+  }
 }
 
 /**
  * A value bar: a tall well whose ruby fill ends in a white grip. The value sits inside the bar and
- * rolls as it changes, white over the fill and grey over the well:
+ * rolls as it changes, white over the fill and grey over the well; when the fill is too short to
+ * hold it, the value moves out beside the fill. Press anywhere on the bar and drag:
  *
  *   <ru-slider [(value)]="volume" label="Volume" />
  *   <ru-slider min="0" max="10" formControlName="level" label="Level" />
@@ -50,21 +149,24 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
   imports: [NgpSliderTrack, NgpSliderRange, NgpSliderThumb, RuShape, RuLayer, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideSliderState(), provideValueAccessor(() => RuSlider)],
-  viewProviders: [QUIET_NUMBERS],
-  host: { class: 'ru-slider' },
+  host: { class: 'ru-slider', '[style.--readout-x]': 'readoutX()' },
   template: `
     <div class="well" ruShape ruLayer="-2">
-      <div class="track" ngpSliderTrack>
-        <span class="readout" aria-hidden="true"><ru-sliding-number [value]="value()" /></span>
+      <div #track class="track" ngpSliderTrack (pointerdown)="pressTrack($event)">
+        <span class="readout" data-measure aria-hidden="true">
+          <ru-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+        </span>
         <div class="fill" ngpSliderRange ruShape ruLayer="1" ruPaint="primary">
-          <span class="readout" aria-hidden="true"><ru-sliding-number [value]="value()" /></span>
+          <span class="readout" aria-hidden="true">
+            <ru-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+          </span>
         </div>
         <span
           class="thumb"
           ngpSliderThumb
           [attr.aria-label]="label()"
-          (ngpSliderThumbDragStart)="dragging.set(true)"
-          (ngpSliderThumbDragEnd)="dragging.set(false)"
+          (ngpSliderThumbDragStart)="dragStart()"
+          (ngpSliderThumbDragEnd)="dragEnd()"
         ></span>
       </div>
     </div>
@@ -76,6 +178,14 @@ export class RuSlider extends RuSliderBase<number> {
 
   protected readonly control = this.value;
   protected readonly empty = 0;
+
+  /** Past the fill's end when the value would run into the grip, unset while it fits inside. */
+  protected readonly readoutX = computed(() => {
+    const { rail, gripInset, gripWidth, readoutInset, parts } = this.metrics();
+    const fill = Math.max(rail, this.position(this.value()));
+    const fits = readoutInset + (parts[0] ?? 0) + GAP + gripWidth + gripInset <= fill;
+    return fits ? null : `${fill + GAP}px`;
+  });
 
   constructor() {
     super();
@@ -92,7 +202,8 @@ export class RuSlider extends RuSliderBase<number> {
 
 /**
  * A value bar with a grip at each end that picks a range; its value is `[low, high]`. Each end
- * shows its value in a tip while it is hovered, focused or dragged:
+ * shows its value in a tip over its grip while it is hovered, focused or dragged; when the ends
+ * are too close for two tips, one tip shows both values:
  *
  *   <ru-range-slider [(value)]="price" min="0" max="500" step="10" label="Price" />
  */
@@ -101,11 +212,14 @@ export class RuSlider extends RuSliderBase<number> {
   imports: [NgpRangeSliderTrack, NgpRangeSliderRange, NgpRangeSliderThumb, RuShape, RuLayer, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideRangeSliderState(), provideValueAccessor(() => RuRangeSlider)],
-  viewProviders: [QUIET_NUMBERS],
-  host: { class: 'ru-slider ru-range-slider' },
+  host: {
+    class: 'ru-slider ru-range-slider',
+    '[attr.data-merged]': 'merged() ? "" : null',
+    '[style.--both-x]': 'bothX()',
+  },
   template: `
     <div class="well" ruShape ruLayer="-2">
-      <div class="track" ngpRangeSliderTrack>
+      <div #track class="track" ngpRangeSliderTrack (pointerdown)="pressTrack($event)">
         <div class="fill" ngpRangeSliderRange ruShape ruLayer="1" ruPaint="primary"></div>
         @for (end of ends; track end.index) {
           <span
@@ -113,12 +227,19 @@ export class RuSlider extends RuSliderBase<number> {
             ngpRangeSliderThumb
             [attr.data-end]="end.name"
             [attr.aria-label]="label() ? label() + ' ' + end.name : end.name"
-            (ngpRangeSliderThumbDragStart)="dragging.set(true)"
-            (ngpRangeSliderThumbDragEnd)="dragging.set(false)"
+            (ngpRangeSliderThumbDragStart)="dragStart()"
+            (ngpRangeSliderThumbDragEnd)="dragEnd()"
           >
-            <span class="tip" aria-hidden="true"><ru-sliding-number [value]="value()[end.index]" /></span>
+            <span class="tip" data-measure aria-hidden="true">
+              <ru-sliding-number [value]="value()[end.index]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+            </span>
           </span>
         }
+        <span class="tip both" data-measure aria-hidden="true">
+          <ru-sliding-number [value]="value()[0]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+          –
+          <ru-sliding-number [value]="value()[1]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+        </span>
       </div>
     </div>
   `,
@@ -135,6 +256,28 @@ export class RuRangeSlider extends RuSliderBase<[number, number]> {
     { index: 0, name: 'minimum' },
     { index: 1, name: 'maximum' },
   ];
+
+  /** Centres of the two grips; the fill never gets shorter than the rail is tall. */
+  private readonly grips = computed(() => {
+    const { rail, gripInset, gripWidth } = this.metrics();
+    const shift = gripInset + gripWidth / 2;
+    const low = this.position(this.value()[0]);
+    const high = Math.max(low + rail, this.position(this.value()[1]));
+    return [low + shift, high - shift];
+  });
+  /** The two tips would touch, so one tip shows both values. */
+  protected readonly merged = computed(() => {
+    const [low, high] = this.grips();
+    const [lowTip = 0, highTip = 0] = this.metrics().parts;
+    return high - low < (lowTip + highTip) / 2 + GAP;
+  });
+  /** The shared tip sits between the grips and stays over the bar at either end. */
+  protected readonly bothX = computed(() => {
+    const [low, high] = this.grips();
+    const { track, parts } = this.metrics();
+    const half = (parts[2] ?? 0) / 2;
+    return `${Math.min(Math.max((low + high) / 2, half), Math.max(half, track - half))}px`;
+  });
 
   constructor() {
     super();

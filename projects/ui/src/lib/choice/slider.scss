@@ -4,12 +4,15 @@
 @include choice.host;
 
 // --bar-h is the well's height, --inset the gap between well and fill. Each end of the fill has a
-// white grip --grip-inset in from its edge.
+// white grip, --grip-w wide and --grip-inset in from its edge. The value starts --readout-inset in.
+// The component reads the px values of these three for its layout math.
 :host {
   --bar-h: 30px;
   --inset: 3px;
   --rail-h: calc(var(--bar-h) - 2 * var(--inset));
   --grip-inset: 8px;
+  --grip-w: 3px;
+  --readout-inset: 9px;
   display: block;
   min-width: 120px;
   touch-action: none;
@@ -58,7 +61,7 @@
   position: absolute;
   top: 50%;
   right: var(--grip-inset);
-  width: 3px;
+  width: var(--grip-w);
   height: 12px;
   border-radius: var(--r);
   background: var(--pri-fg);
@@ -93,16 +96,18 @@
     z-index: 2;
   }
 }
-:host([data-dragging]) :is(.fill, .thumb) {
+:host([data-dragging]) :is(.fill, .thumb, .both) {
   transition-property: none;
 }
 
 // The value inside the bar: white over the fill, grey over the well. The white copy rides inside
-// the fill, which clips it at its end, so the two meet exactly where the fill does.
+// the fill, which clips it at its end, so the two meet exactly where the fill does. A fill too
+// short to hold it sets --readout-x past its end, where only the grey copy shows. It jumps there
+// rather than sliding, so the moving fill sweeps over it instead of dragging it through the grip.
 .readout {
   position: absolute;
   top: 0;
-  left: 9px;
+  left: var(--readout-x, var(--readout-inset));
   display: grid;
   align-items: center;
   height: var(--rail-h);
@@ -115,10 +120,9 @@
   color: var(--pri-fg);
 }
 
-// Range value tips: each grows from its grip (motion rule 1) while that end is hovered, focused
-// or dragged.
+// Range value tips grow from their grip (motion rule 1) while that end is hovered, pressed or
+// focused. When the ends are close, one shared tip between the grips shows both values.
 .tip {
-  --tip-shift: calc(var(--grip-inset) + 1.5px);
   position: absolute;
   bottom: calc(100% + var(--inset) + 8px);
   left: 50%;
@@ -140,15 +144,27 @@
     translate var(--t-move) var(--ease-spring),
     scale var(--t-move) var(--ease-spring);
 }
+.thumb .tip {
+  --tip-shift: calc(var(--grip-inset) + var(--grip-w) / 2);
+}
 .thumb[data-end='minimum'] .tip {
   left: calc(50% + var(--tip-shift));
 }
 .thumb[data-end='maximum'] .tip {
   left: calc(50% - var(--tip-shift));
 }
-.thumb:is([data-hover], [data-press], [data-focus-visible]) .tip,
-:host([data-dragging]) .thumb:focus .tip {
+.both {
+  left: var(--both-x);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    translate var(--t-move) var(--ease-spring),
+    scale var(--t-move) var(--ease-spring),
+    left var(--t-move) var(--ease-spring);
+}
+:host(:not([data-merged])) .thumb:is([data-hover], [data-press], [data-focus-visible]) .tip,
+:host([data-merged]) .track:has(.thumb:is([data-hover], [data-press], [data-focus-visible])) .both {
   opacity: 1;
   translate: -50% 0;
   scale: 1;
 }
+
