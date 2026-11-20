@@ -132,9 +132,13 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
           <!-- The donut keeps its own ring-shaped loading look; a bone would be a square. -->
           <ru-card class="chart">
             <span class="label">Tokens by model</span>
-            <ru-donut-chart [slices]="byModel()" [state]="failed() ? 'error' : loading() ? 'loading' : 'ready'" [format]="compact" label="Tokens" aria-label="Tokens by model">
-              <button ruButton size="sm" [icon]="icons.retry" (click)="retry()">Retry</button>
-            </ru-donut-chart>
+            @if (failed()) {
+              <ru-alert status="danger" heading="Couldn't load tokens">
+                <button ruButton size="sm" ruAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
+              </ru-alert>
+            } @else {
+              <ru-donut-chart [slices]="byModel()" [state]="loading() ? 'loading' : 'ready'" [format]="compact" label="Tokens" aria-label="Tokens by model" />
+            }
           </ru-card>
         </div>
 
@@ -193,6 +197,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     .status { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-2); }
     @media (max-width: 759.98px) {
       .find { padding-inline: 10px; }
+      .find ru-kbd { display: none; }
       .filter { width: 100%; }
     }
   `,
