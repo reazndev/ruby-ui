@@ -39,9 +39,9 @@ import { RuAnnouncer } from '../services/announcer';
   template: `
     <div ruCollapsible [(open)]="open">
       <button type="button" class="ru-reasoning-trigger" ruCollapsibleTrigger>
-        @if (running()) {
+        <span class="ru-reasoning-lead" [attr.aria-hidden]="running() ? null : true">
           <ru-dot-loader class="ru-reasoning-dots" variant="scan" [dot]="2" [gap]="1.5" label="Thinking" />
-        }
+        </span>
         <ru-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
             <span ruTextShimmer="breathe">Thinking</span>
@@ -77,6 +77,20 @@ import { RuAnnouncer } from '../services/announcer';
     .ru-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     .ru-reasoning-trigger > .ru-chevron { font-size: 14px; color: var(--fg-3); }
     .ru-reasoning-dots { color: var(--fg-2); }
+    /* The scanner folds away when thinking ends, so the label slides over instead of jumping. */
+    .ru-reasoning-lead {
+      display: grid;
+      grid-template-columns: 0fr;
+      margin-right: -8px;
+      opacity: 0;
+      transition:
+        grid-template-columns var(--t-move) var(--ease-out),
+        margin-right var(--t-move) var(--ease-out),
+        opacity var(--t-hover) var(--ease-out);
+    }
+    .ru-reasoning-lead > * { min-width: 0; overflow: hidden; }
+    .ru-reasoning[data-running] .ru-reasoning-lead { grid-template-columns: 1fr; margin-right: 0; opacity: 1; }
+    .ru-reasoning:not([data-running]) .ru-reasoning-lead * { animation-play-state: paused; }
     .ru-reasoning-body {
       margin: 6px 0 4px 3px;
       padding: 2px 0 2px 14px;

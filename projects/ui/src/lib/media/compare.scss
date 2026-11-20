@@ -2,6 +2,7 @@
 // before tile ends. Each tile is notched around the handle that sits in the gap.
 .ru-compare {
   --gap: 8px;
+  --handle-w: 24px;
   --notch-gap: 5px;
   --notch-shoulder: 8px;
   position: relative;
@@ -45,11 +46,13 @@
 .ru-compare-handle {
   position: absolute;
   top: 50%;
-  left: calc(var(--pos) * 1%);
-  translate: -50% -50%;
+  // ng-primitives places the thumb at --pos with an inline inset; near the ends it is nudged
+  // back in, so it stays inside the frame instead of hanging over its edge.
+  --edge: calc(var(--handle-w) / 2);
+  translate: calc(-50% + max(0px, var(--edge) - var(--pos) * 1cqw) - max(0px, var(--pos) * 1cqw - 100cqw + var(--edge))) -50%;
   display: grid;
   place-items: center;
-  width: 24px;
+  width: var(--handle-w);
   height: 52px;
   border-radius: var(--r);
   color: var(--fg-2);

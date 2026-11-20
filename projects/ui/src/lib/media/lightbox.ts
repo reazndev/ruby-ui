@@ -167,6 +167,8 @@ export class RuLightboxView {
     inject(DestroyRef).onDestroy(() => {
       window.removeEventListener('resize', onResize);
       this.stop?.();
+      // The spring's tail can outlast the dialog's exit, so the landing callback may never run.
+      this.data.items.forEach((item) => this.hideThumb(item, false));
     });
   }
 

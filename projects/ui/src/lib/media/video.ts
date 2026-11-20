@@ -129,10 +129,13 @@ export class RuVideo {
     this.host.requestFullscreen?.().catch(() => undefined);
   }
 
-  /** Shows the controls; while playing they fade again after a rest. */
+  /**
+   * Shows the controls; while playing they fade again after a rest. Keyboard focus inside keeps
+   * them, a clicked button does not.
+   */
   protected wake(): void {
     this.idle.set(false);
     clearTimeout(this.timer);
-    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':focus-within') || this.idle.set(true), IDLE);
+    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':has(:focus-visible)') || this.idle.set(true), IDLE);
   }
 }

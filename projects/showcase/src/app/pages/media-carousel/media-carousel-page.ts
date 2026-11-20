@@ -9,7 +9,7 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
   template: `
     <sc-page title="Carousel" lede="Swipe, drag or use the arrow keys. Slides blur while they travel.">
       <sc-versions>
-        <sc-version name="peek" label="Peek cards (default)">
+        <sc-version class="row" name="peek" label="Peek cards (default)">
           <ru-carousel class="wide" label="Covers" [(index)]="peek">
             @for (c of covers; track c.src) {
               <ru-image ruSlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
@@ -30,7 +30,8 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
     MEDIA_STYLES,
     `
       .wide { width: 100%; }
-      sc-version ::ng-deep .stage { padding-inline: 0; overflow: hidden; }
+      /* The row runs edge to edge in its tile; the deck throws its cards past the tile. */
+      .row ::ng-deep .stage { padding-inline: 0; overflow: hidden; }
     `,
   ],
 })
