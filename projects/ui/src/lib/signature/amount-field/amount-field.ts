@@ -1,4 +1,5 @@
 import {
+  ApplicationRef,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -106,6 +107,7 @@ export class RuAmountField {
   /** Missing while the well shows the over-balance message instead of the converted line. */
   private readonly result = viewChild<ElementRef<HTMLElement>>('result');
   private readonly motion = inject(RuMotion);
+  private readonly app = inject(ApplicationRef);
 
   protected typed(event: Event): void {
     const el = event.target as HTMLInputElement;
@@ -137,17 +139,15 @@ export class RuAmountField {
   /** Swaps the currencies; the converted value becomes the typed one and the two cross over. */
   protected swap(): void {
     const next = this.amount() === null ? null : this.converted();
+    this.turns.update((t) => t + 1);
     const apply = () => {
       this.pair.update(([a, b]) => [b, a]);
       this.amount.set(next);
+      // The flights end on the new values' boxes, so they must be on the page before measuring.
+      this.app.tick();
     };
-    this.turns.update((t) => t + 1);
-    const result = this.result()?.nativeElement;
-    if (!result) {
-      apply();
-      return;
-    }
-    crossSwap(this.layer().nativeElement, this.entry().nativeElement, result, apply, {
+    const sides = () => [this.entry().nativeElement, this.result()?.nativeElement ?? null] as const;
+    crossSwap(this.layer().nativeElement, sides, apply, {
       duration: this.motion.ms(RU_DURATION.morph),
       easing: RU_EASE.io,
     });

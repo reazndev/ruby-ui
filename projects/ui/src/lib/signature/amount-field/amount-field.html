@@ -3,14 +3,15 @@
     <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapButton" ruLayer="1">
       <div #entry class="slot">
         <div class="meta">
-          <span class="coin" ruShape [style.--coin]="hueVar(from())" [style.--coin-on]="hueOn(from())">{{ from().symbol }}</span>
-          <span class="code">{{ from().code }}</span>
+          <span class="coin" data-cross="coin" ruShape [style.--coin]="hueVar(from())" [style.--coin-on]="hueOn(from())">{{ from().symbol }}</span>
+          <span class="code" data-cross="code">{{ from().code }}</span>
           @if (from().balance !== undefined) {
             <button type="button" class="max" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="max()">Max</button>
           }
         </div>
         <input
           class="amount"
+          data-cross="value"
           ruSmoothCaret
           [ruAutoFit]="text()"
           inputmode="decimal"
@@ -48,13 +49,13 @@
     <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapButton" ruLayer="1">
       <div #result class="slot">
         <div class="meta">
-          <span class="coin" ruShape [style.--coin]="hueVar(to())" [style.--coin-on]="hueOn(to())">{{ to().symbol }}</span>
-          <span class="code">{{ to().code }}</span>
+          <span class="coin" data-cross="coin" ruShape [style.--coin]="hueVar(to())" [style.--coin-on]="hueOn(to())">{{ to().symbol }}</span>
+          <span class="code" data-cross="code">{{ to().code }}</span>
         </div>
         <div class="amount-box">
           <!-- A new number per currency, so a swap crosses over instead of rolling. -->
           @for (side of [to()]; track side.code) {
-            <ru-sliding-number class="amount" [ruAutoFit]="convertedText()" [value]="converted()" [format]="numberFormat()" [locale]="locale()" />
+            <ru-sliding-number class="amount" data-cross="value" [ruAutoFit]="convertedText()" [value]="converted()" [format]="numberFormat()" [locale]="locale()" />
           }
         </div>
         <span class="note">{{ rateText() }}</span>
@@ -65,6 +66,7 @@
       <div #entry class="slot big">
         <input
           class="amount"
+          data-cross="value"
           ruSmoothCaret
           [ruAutoFit]="text()"
           [ruAutoFitMax]="48"
@@ -75,7 +77,7 @@
           [attr.aria-label]="'Amount in ' + from().code"
           (input)="typed($event)"
         />
-        <span class="code">{{ from().code }}</span>
+        <span class="code" data-cross="code">{{ from().code }}</span>
       </div>
       <div class="foot">
         <ru-content-swap class="line" [key]="over()" [direction]="0">
@@ -84,9 +86,9 @@
           } @else {
             <span #result class="slot small">
               @for (side of [to()]; track side.code) {
-                <ru-sliding-number [value]="converted()" [format]="numberFormat()" [locale]="locale()" />
+                <ru-sliding-number data-cross="value" [value]="converted()" [format]="numberFormat()" [locale]="locale()" />
               }
-              <span class="code">{{ to().code }}</span>
+              <span class="code" data-cross="code">{{ to().code }}</span>
             </span>
           }
         </ru-content-swap>
