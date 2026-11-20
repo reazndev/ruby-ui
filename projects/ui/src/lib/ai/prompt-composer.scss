@@ -48,14 +48,12 @@
   }
 }
 
+// The files row folds to nothing when empty (its height animates), so its spacing is padding.
 .ru-composer-files {
-  display: none;
+  display: flex;
   flex-wrap: wrap;
   gap: 6px;
   min-width: 0;
-}
-.ru-composer[data-attached] .ru-composer-files {
-  display: flex;
 }
 
 .ru-composer-tools {
@@ -102,12 +100,12 @@
 
   .ru-composer-frame {
     grid-template-areas: 'files' 'text' 'tools';
-    gap: 8px;
     padding: 14px 16px 8px;
   }
   .ru-composer-files {
     grid-area: files;
-    margin: -4px -6px 0;
+    margin: 0 -6px;
+    &:not(:empty) { padding-bottom: 8px; }
   }
   .ru-composer-text {
     grid-area: text;
@@ -116,7 +114,7 @@
   .ru-composer-tools {
     grid-area: tools;
     min-height: 34px;
-    margin-left: -8px;
+    margin: 8px 0 0 -8px;
     // Keep clear of the notch.
     padding-right: calc(var(--h, 40px) + var(--notch-gap, 6px) + 4px);
   }
@@ -140,7 +138,7 @@
   }
   .ru-composer-files {
     grid-area: files;
-    padding: 2px 2px 8px;
+    &:not(:empty) { padding: 2px 2px 8px; }
   }
   .ru-composer-tools {
     grid-area: tools;

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, inject, viewChild } from '@angular/core';
 import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
 import { RuMotion } from '../foundations/motion/motion';
 import { RuInteractive } from '../foundations/interactions';
@@ -28,7 +28,16 @@ import { RuIcon, ruArrowDown } from '../icons';
   host: { class: 'ru-thread' },
   template: `
     <div class="ru-thread-stage">
-      <div class="ru-thread-viewport" ngpThreadViewport #viewport="ngpThreadViewport" ruScrollFade="y" role="log" aria-live="off">
+      <div
+        #log
+        class="ru-thread-viewport"
+        ngpThreadViewport
+        #viewport="ngpThreadViewport"
+        ruScrollFade="y"
+        role="log"
+        aria-live="off"
+        tabindex="-1"
+      >
         <ng-content />
       </div>
       <button
@@ -99,6 +108,8 @@ import { RuIcon, ruArrowDown } from '../icons';
         translate var(--t-enter) var(--ease-spring),
         visibility 0s linear 0s;
     }
+    /* Focus lands here after the jump button hides itself; the log needs no ring. */
+    .ru-thread-viewport:focus { outline: none; }
     .ru-thread-jump > ru-icon { font-size: 16px; }
     .ru-thread-jump:not(.on) {
       opacity: 0;
@@ -119,9 +130,14 @@ export class RuThread {
   protected readonly arrowDown = ruArrowDown;
   private readonly thread = inject(NgpThread);
   private readonly motion = inject(RuMotion);
+  private readonly log = viewChild.required<ElementRef<HTMLElement>>('log');
 
   /** Scrolls to the newest message; the thread then follows the stream again. */
   toLatest(): void {
+    const log = this.log().nativeElement;
+    // The button hides once at the bottom; focus on it moves to the log instead of the page.
+    const hadFocus = log.parentElement?.querySelector('.ru-thread-jump') === document.activeElement;
     this.thread.scrollToBottom(this.motion.instant() ? 'instant' : 'smooth');
+    if (hadFocus) log.focus({ preventScroll: true });
   }
 }
