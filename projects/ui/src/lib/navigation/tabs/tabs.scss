@@ -34,9 +34,11 @@
   &::-webkit-scrollbar { display: none; }
 }
 
+// Never shrinks to the scroller, so its end padding is part of the scroll range.
 .ru-tab-track {
   position: relative;
   display: flex;
+  flex: none;
   gap: 2px;
   width: max-content;
   min-width: 100%;
@@ -53,7 +55,8 @@
   height: var(--tab-h);
   padding: 0 14px;
   border: 0;
-  border-radius: var(--inv) var(--inv) 0 0;
+  // The tab paints nothing itself; its radius only rounds the focus ring, which stays inside the tab.
+  border-radius: var(--inv);
   background: none;
   color: var(--fg-3);
   font: var(--weight) 13px var(--font);
