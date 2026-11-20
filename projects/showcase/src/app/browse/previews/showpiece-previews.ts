@@ -86,7 +86,9 @@ export class IslandPreview {
       </div>
     </ru-morph-popover>
   `,
-  styles: '.share { display: grid; gap: 12px; padding: 4px; } .targets { display: flex; gap: 8px; }',
+  // The card opens from the trigger's left edge and grows right: start the trigger at the left of a
+  // box as wide as the open card, so the open card stays inside the preview stage.
+  styles: ':host { width: 300px; display: flex; } .share { display: grid; gap: 12px; padding: 4px; } .targets { display: flex; gap: 8px; }',
 })
 export class MorphPopoverPreview {
   protected readonly share = ruShare;
@@ -147,7 +149,7 @@ const WEEKS = [
   imports: [RuLineChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-line-chart [labels]="days" [series]="series()" aria-label="Requests per day" />`,
-  styles: ':host { width: 100%; height: 100%; display: block; } ru-line-chart { height: 100%; }',
+  styles: ':host { position: absolute; inset: 12px 12px 8px; display: block; container-type: size; } ru-line-chart { height: 100%; --chart-h: 100cqh; }',
 })
 export class LineChartPreview {
   protected readonly days = DAYS;

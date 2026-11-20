@@ -45,7 +45,7 @@ export const PREVIEWS: Record<string, PreviewEntry> = {
   'pat-command-menu': { load: () => pixel().then((m) => m.CommandMenuPreview) },
   'chart-line': { load: () => showpiece().then((m) => m.LineChartPreview), size: 'wide' },
   'show-island': { load: () => showpiece().then((m) => m.IslandPreview), size: 'wide' },
-  'show-morph-popover': { load: () => showpiece().then((m) => m.MorphPopoverPreview) },
+  'show-morph-popover': { load: () => showpiece().then((m) => m.MorphPopoverPreview), size: 'wide' },
   'ai-composer': { load: () => showpiece().then((m) => m.ComposerPreview), size: 'wide' },
   ...CONTROLS_PREVIEWS,
   ...STRUCTURE_PREVIEWS,

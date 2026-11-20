@@ -1,4 +1,4 @@
-import { Injectable, Signal, Type, effect, inject, signal } from '@angular/core';
+import { Injectable, Signal, Type, effect, inject, signal, untracked } from '@angular/core';
 import { RuMotion } from '@ruby/ui';
 
 /**
@@ -38,7 +38,14 @@ export function previewLoop(steps: readonly PreviewStep[], hold = PREVIEW_HOLD):
   const motion = inject(RuMotion);
   let index = 0;
   effect((onCleanup) => {
-    if (!state.playing()) return;
+    if (!state.playing()) {
+      // Back to rest when the card leaves view, so nothing (such as a portaled popover) stays open.
+      if (index !== 0) {
+        index = 0;
+        untracked(() => steps[0]());
+      }
+      return;
+    }
     const stretch = Math.max(1, motion.factor());
     let timer = setTimeout(function tick() {
       index = (index + 1) % steps.length;
