@@ -17,7 +17,6 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
                 <button ruTab value="diff"><ru-icon [icon]="ruGitBranch" />Diff</button>
                 <button ruTab value="readme"><ru-icon [icon]="ruFileText" />README.md</button>
                 <button ruTab value="csv"><ru-icon [icon]="ruTable" />usage.csv</button>
-                <button ruTab value="log" disabled>build.log</button>
               </ru-tab-list>
               <div ruTabPanel value="diff"><sc-nav-diff /></div>
               <div ruTabPanel value="readme"><sc-nav-readme /></div>

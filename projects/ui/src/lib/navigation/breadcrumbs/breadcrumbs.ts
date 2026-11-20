@@ -64,9 +64,9 @@ export interface RuCrumb {
   styleUrl: './breadcrumbs.scss',
   template: `
     <nav ngpBreadcrumbs [attr.aria-label]="label()">
-      <ol #list class="ru-crumbs" ngpBreadcrumbList ruShape (animationend)="thumb.place(true)">
+      <ol #list class="ru-crumbs" ngpBreadcrumbList ruShape>
         <span class="ru-crumbs-hover" [ruIndicator]="hot()"></span>
-        <span #thumb="ruIndicator" class="ru-crumbs-thumb" [ruIndicator]="currentEl()"></span>
+        <span #thumb class="ru-crumbs-thumb" [ruIndicator]="currentEl()"></span>
         @for (c of head(); track c.label + $index) {
           <li ngpBreadcrumbItem class="ru-crumb" animate.enter="ru-crumb-in">
             <a class="ru-crumb-link" ngpBreadcrumbLink [attr.href]="c.href" (click)="navigate.emit(c)">
@@ -122,6 +122,7 @@ export class RuBreadcrumbs {
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly page = viewChild<ElementRef<HTMLElement>>('page');
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
+  private readonly thumb = viewChild.required('thumb', { read: RuIndicator });
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private fitting = 0;
 
@@ -139,11 +140,17 @@ export class RuBreadcrumbs {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const zone = hoverZone(this.list().nativeElement, 'a.ru-crumb-link, button.ru-crumb-link', (item) => this.hot.set(item));
+      const list = this.list().nativeElement;
+      // Crumbs slide in, so the current page may be measured mid-slide; place the thumb again once
+      // a crumb has landed. Capture phase: animate.enter stops the event at the crumb.
+      const landed = () => this.thumb().place(true);
+      list.addEventListener('animationend', landed, true);
+      const zone = hoverZone(list, 'a.ru-crumb-link, button.ru-crumb-link', (item) => this.hot.set(item));
       // The container, not the host: the host may shrink to fit the crumbs it shows.
       const resize = new ResizeObserver(() => requestAnimationFrame(() => this.refit()));
       resize.observe(this.host.parentElement ?? this.host);
       destroyRef.onDestroy(() => {
+        list.removeEventListener('animationend', landed, true);
         zone.destroy();
         resize.disconnect();
       });
