@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, conten
 import { RuStagger } from '../effects/in-view';
 import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuIcon, RuIconData, ruCircle } from '../icons';
-import { SAMPLE_ROWS, sampleText } from './placeholder';
+import { sampleRows, sampleText } from './placeholder';
 import { RuRelativeTimePipe, RuTimeInput } from './relative-time';
 
 /**
@@ -77,7 +77,7 @@ export class RuTimeline {
   private readonly skeleton = inject(RuAutoSkeleton);
   /** Loading with no events yet: sample events lay the list out for the bones. */
   protected readonly sampling = computed(() => this.skeleton.loading() && this.items().length === 0);
-  protected readonly samples = SAMPLE_ROWS;
+  protected readonly samples = sampleRows();
   protected readonly sample = sampleText;
   protected readonly sampleIcon = ruCircle;
   protected readonly now = Date.now();

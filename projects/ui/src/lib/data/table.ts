@@ -26,7 +26,7 @@ import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { RuIcon, ruArrowDown, ruArrowUp, ruChevronsUpDown, ruInbox } from '../icons';
-import { SAMPLE_ROWS, sampleText } from './placeholder';
+import { sampleRows, sampleText } from './placeholder';
 import { RuScrollFade } from './scroll-fade';
 
 export interface RuColumn<T> {
@@ -72,6 +72,8 @@ const compare = (a: Value, b: Value): number => {
   if (typeof a === 'string' || typeof b === 'string') return String(a).localeCompare(String(b), undefined, { numeric: true });
   return +a - +b;
 };
+
+const SAMPLES = sampleRows();
 
 const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 'asc', asc: 'desc', desc: null };
 
@@ -190,7 +192,7 @@ export class RuTable<T> {
   protected readonly sampling = computed(() => this.skeleton.loading() && this.data().length === 0);
 
   protected readonly rows = computed(() => {
-    if (this.sampling()) return SAMPLE_ROWS as unknown as readonly T[];
+    if (this.sampling()) return SAMPLES as unknown as readonly T[];
     const sort = this.sort();
     const col = sort && this.columns().find((c) => c.key === sort.key);
     if (!sort || !col) return [...this.data()];

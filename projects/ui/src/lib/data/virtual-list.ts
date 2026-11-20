@@ -6,7 +6,7 @@ import { RuEmptyState } from '../feedback/empty-state';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { ruInbox } from '../icons';
-import { SAMPLE_ROWS, sampleText } from './placeholder';
+import { sampleRows, sampleText } from './placeholder';
 import { RuScrollFade } from './scroll-fade';
 
 /**
@@ -73,7 +73,8 @@ export class RuVirtualList<T> {
 
   protected readonly row = contentChild(RuVirtualItem);
   protected readonly emptyIcon = ruInbox;
-  protected readonly samples = SAMPLE_ROWS;
+  // Enough rows to fill a tall list; the viewport clips the rest.
+  protected readonly samples = sampleRows(24);
   protected readonly sample = sampleText;
 
   private readonly skeleton = inject(RuAutoSkeleton);
