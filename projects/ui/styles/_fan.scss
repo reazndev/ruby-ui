@@ -8,9 +8,12 @@
 //   .stack { @include fan.fan('.avatar', 14px, 6px); }
 //   .group { @include fan.fan('.avatar', 10px, 4px, '[data-open]', translate var(--t-hover) var(--ease-out)); }
 @mixin fan($item, $overlap: var(--overlap), $gap: var(--gap), $open: ':is(:hover, :focus-within)', $with: null) {
-  $spread: margin-left var(--t-move) var(--ease-spring) calc(var(--i, 0) * 12ms * var(--speed));
+  $transition: margin-left var(--t-move) var(--ease-spring) calc(var(--i, 0) * 12ms * var(--speed));
+  @if $with {
+    $transition: ($transition, $with);
+  }
   #{$item} {
-    transition: if($with, ($spread, $with), $spread);
+    transition: $transition;
 
     & + #{$item} { margin-left: calc(#{$overlap} * -1); }
   }
