@@ -1,35 +1,23 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuImage, RuImageReveal, ruRotateCcw } from '@ruby/ui';
+import { RuImage, ruRotateCcw } from '@ruby/ui';
 import { MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/media';
-
-interface Demo {
-  readonly name: string;
-  readonly label: string;
-  readonly reveal: RuImageReveal;
-  readonly photo: (typeof SCENES)[number];
-}
 
 @Component({
   selector: 'sc-media-image-page',
   imports: [MEDIA_IMPORTS, RuImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Image" lede="G2-clipped photos with a placeholder while they load.">
-      <sc-versions>
-        @for (d of demos; track d.name) {
-          <sc-version [name]="d.name" [label]="d.label">
-            <div class="col">
-              <ru-image class="demo" [src]="shown()[d.name]" [placeholder]="d.photo.lqip" [alt]="d.photo.alt" [reveal]="d.reveal" ratio="3/2" />
-              <button ruButton variant="ghost" size="sm" [icon]="replay" (click)="reload(d)">Reload</button>
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+    <sc-page title="Image" lede="G2-clipped photos. A light sweeps the field while they load, then the photo settles in.">
+      <sc-section title="Loading to loaded">
+        <div class="col">
+          <ru-image class="demo" [src]="shown()" [alt]="photo.alt" ratio="3/2" />
+          <button ruButton variant="ghost" size="sm" [icon]="replay" (click)="reload()">Reload</button>
+        </div>
+      </sc-section>
 
       <sc-section title="While loading">
-        @for (d of demos; track d.name) {
-          <ru-image class="small" src="" [placeholder]="d.photo.lqip" [alt]="d.photo.alt" [reveal]="d.reveal" ratio="1" />
-        }
+        <ru-image class="small" src="" alt="Loading photo" ratio="1" />
+        <ru-image class="small" src="" alt="Loading photo" ratio="4/5" />
       </sc-section>
     </sc-page>
   `,
@@ -42,16 +30,12 @@ interface Demo {
 })
 export class MediaImagePage {
   protected readonly replay = ruRotateCcw;
-  protected readonly demos: readonly Demo[] = [
-    { name: 'A', label: 'Blur up', reveal: 'blur', photo: SCENES[0] },
-    { name: 'B', label: 'LED dots', reveal: 'dots', photo: SCENES[1] },
-    { name: 'C', label: 'Sweep rise', reveal: 'rise', photo: SCENES[2] },
-  ];
-  protected readonly shown = signal<Record<string, string>>(Object.fromEntries(this.demos.map((d) => [d.name, d.photo.src])));
+  protected readonly photo = SCENES[2];
+  protected readonly shown = signal(this.photo.src);
 
   /** Drops the photo and brings it back after a pause, as a slow network would. */
-  protected reload(d: Demo): void {
-    this.shown.update((s) => ({ ...s, [d.name]: '' }));
-    setTimeout(() => this.shown.update((s) => ({ ...s, [d.name]: `${d.photo.src}?r=${Date.now()}` })), 1100);
+  protected reload(): void {
+    this.shown.set('');
+    setTimeout(() => this.shown.set(`${this.photo.src}?r=${Date.now()}`), 1100);
   }
 }

@@ -8,7 +8,7 @@ import { ScDemoChat } from '../ai-shared/demo-chat';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Chat" lede="Thread, message, reasoning, tool calls and composer on a fake model stream.">
-      <sc-demo-chat class="chat" steps suggestions="chips" jump="pill" reveal="blur" autoplay="And for the composer?" />
+      <sc-demo-chat class="chat" steps suggestions autoplay="And for the composer?" />
     </sc-page>
   `,
   styles: `

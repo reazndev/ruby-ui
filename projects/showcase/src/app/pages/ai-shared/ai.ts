@@ -5,13 +5,6 @@ import { SC_KIT } from '../../kit/kit';
 /** Imports shared by the AI pages. */
 export const AI_IMPORTS = [SC_KIT, RuIcon, RuButton, RuIconButton] as const;
 
-/** Shared demo styles: a stage that fills its version box. */
-export const AI_STYLES = `
-  .ai-fill { width: 100%; min-width: 0; }
-  .ai-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .ai-muted { color: var(--fg-3); font-size: 13px; }
-`;
-
 export const DEMO_ANSWER = `Ground the composer on a **−2 tray** and raise the card one step, so the send button can sit in the notch.
 
 - The text box grows with each line, up to about ten lines.

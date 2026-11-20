@@ -7,31 +7,27 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
   imports: [MEDIA_IMPORTS, RuCompare, RuBefore, RuAfter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Compare slider" lede="Drag the handle, or anywhere on the photo, to compare.">
-      <sc-versions>
-        <sc-version name="A" label="Pill handle">
-          <ru-compare class="demo" variant="line" label="Colour grade" [(value)]="line">
+    <sc-page title="Compare slider" lede="Drag the handle, or anywhere on the photo, to compare. Arrow keys, Home and End move it too.">
+      <sc-section title="Colour grade">
+        <div class="col">
+          <ru-compare class="demo" label="Colour grade" [(value)]="split">
             <img ruBefore src="media/dunes-before.jpg" alt="Before: flat grey" />
             <img ruAfter src="demo/pixel-dunes.jpg" alt="After: graded" />
           </ru-compare>
-        </sc-version>
-        <sc-version name="B" label="Top over bottom">
-          <ru-compare class="demo" variant="stack" label="Focus" ratio="1">
-            <img ruBefore src="media/orbs-before.jpg" alt="Before: soft" />
-            <img ruAfter src="demo/pixel-orbs.jpg" alt="After: sharp" />
-          </ru-compare>
-        </sc-version>
-        <sc-version name="C" label="Notched split">
-          <ru-compare class="demo" variant="split" label="Colour grade" [value]="40">
-            <img ruBefore src="media/dunes-before.jpg" alt="Before: flat grey" />
-            <img ruAfter src="demo/pixel-dunes.jpg" alt="After: graded" />
-          </ru-compare>
-        </sc-version>
-      </sc-versions>
+          <span class="s">{{ split() }}% before</span>
+        </div>
+      </sc-section>
+
+      <sc-section title="Square">
+        <ru-compare class="demo" label="Focus" ratio="1" [value]="30">
+          <img ruBefore src="media/orbs-before.jpg" alt="Before: soft" />
+          <img ruAfter src="demo/pixel-orbs.jpg" alt="After: sharp" />
+        </ru-compare>
+      </sc-section>
     </sc-page>
   `,
   styles: [MEDIA_STYLES],
 })
 export class MediaComparePage {
-  protected readonly line = signal(50);
+  protected readonly split = signal(40);
 }

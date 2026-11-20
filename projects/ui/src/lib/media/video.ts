@@ -5,31 +5,17 @@ import {
   ElementRef,
   ViewEncapsulation,
   booleanAttribute,
-  computed,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 import { NgpSlider, NgpSliderRange, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
 import { RuIconButton } from '../actions/button';
-import { ShapeKind, rectShape } from '../foundations/shape/kinds';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { ruMaximize2, ruPause, ruPlay, ruVolume2, ruVolumeX } from '../icons/icons';
 import { RuAspectFrame } from '../layout/aspect-frame';
-import { cornerNotchShape } from '../layout/kinds';
-
-/**
- * - `pill`: play, a scrubber, time, sound and full screen on a +2 pill that floats over the
- *   bottom and fades away while the video plays and the pointer rests.
- * - `corner`: one ruby play button in a notch cut from the bottom-left corner, and a thin
- *   scrubber along the bottom edge.
- */
-export type RuVideoVariant = 'pill' | 'corner';
-
-const bottomLeftNotch = cornerNotchShape('bottom-left');
 
 /** Idle time (ms) before the controls of a playing video fade. */
 const IDLE = 1800;
@@ -40,19 +26,20 @@ const clock = (s: number) => {
 };
 
 /**
- * A video with a poster and minimal controls. The play button morphs between play and pause.
- * Clicking the picture plays and pauses; the scrubber is an ng-primitives slider (arrow keys seek).
+ * A video with a poster and minimal controls: play, a scrubber, time, sound and full screen on a +2
+ * pill that floats over the bottom and fades away while the video plays and the pointer rests. The
+ * play button morphs between play and pause. Clicking the picture plays and pauses; the scrubber is
+ * an ng-primitives slider (arrow keys seek).
  *
  *   <ru-video src="clip.webm" poster="clip.jpg" label="Product tour" ratio="16/10" />
  */
 @Component({
   selector: 'ru-video',
-  imports: [NgTemplateOutlet, RuAspectFrame, RuIconButton, RuShape, RuLayer, NgpSlider, NgpSliderTrack, NgpSliderRange, NgpSliderThumb],
+  imports: [RuAspectFrame, RuIconButton, RuShape, RuLayer, NgpSlider, NgpSliderTrack, NgpSliderRange, NgpSliderThumb],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ru-video',
-    '[attr.data-variant]': 'variant()',
     '[attr.data-playing]': 'playing() ? "" : null',
     '[attr.data-idle]': 'idle() ? "" : null',
     '(pointermove)': 'wake()',
@@ -60,7 +47,7 @@ const clock = (s: number) => {
     '(focusin)': 'wake()',
   },
   template: `
-    <ru-aspect-frame [ratio]="ratio()" [shape]="frameKind()" [shapeTarget]="corner()?.nativeElement">
+    <ru-aspect-frame [ratio]="ratio()">
       <video
         #video
         [src]="src()"
@@ -77,39 +64,26 @@ const clock = (s: number) => {
         (loadedmetadata)="duration.set(video.duration)"
         (volumechange)="muted.set(video.muted)"
       ></video>
-      @if (variant() === 'pill') {
-        <div class="ru-video-pill" ruShape ruLayer="2">
-          <button ruIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"></button>
-          <ng-container *ngTemplateOutlet="scrub" />
-          <span class="ru-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
-          <button ruIconButton round size="sm" [icon]="muted() ? mutedIcon : soundIcon" [aria-label]="muted() ? 'Unmute' : 'Mute'" (click)="video.muted = !video.muted"></button>
-          <button ruIconButton round size="sm" [icon]="fullIcon" aria-label="Full screen" (click)="fullscreen()"></button>
+      <div class="ru-video-pill" ruShape ruLayer="2">
+        <button ruIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"></button>
+        <div
+          class="ru-video-scrub"
+          ngpSlider
+          [ngpSliderValue]="time()"
+          [ngpSliderMax]="duration() || 1"
+          ngpSliderStep="0.1"
+          (ngpSliderValueChange)="seek($event)"
+        >
+          <div class="ru-video-track" ngpSliderTrack>
+            <div class="ru-video-fill" ngpSliderRange></div>
+            <span class="ru-video-thumb" ngpSliderThumb aria-label="Seek" [attr.aria-valuetext]="clock(time())"></span>
+          </div>
         </div>
-      } @else {
-        <div class="ru-video-edge"><ng-container *ngTemplateOutlet="scrub" /></div>
-      }
-      @if (variant() === 'corner') {
-        <span #corner ruFrameAction class="ru-video-corner">
-          <button ruIconButton round variant="primary" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"></button>
-        </span>
-      }
-    </ru-aspect-frame>
-
-    <ng-template #scrub>
-      <div
-        class="ru-video-scrub"
-        ngpSlider
-        [ngpSliderValue]="time()"
-        [ngpSliderMax]="duration() || 1"
-        ngpSliderStep="0.1"
-        (ngpSliderValueChange)="seek($event)"
-      >
-        <div class="ru-video-track" ngpSliderTrack>
-          <div class="ru-video-fill" ngpSliderRange></div>
-          <span class="ru-video-thumb" ngpSliderThumb aria-label="Seek" [attr.aria-valuetext]="clock(time())"></span>
-        </div>
+        <span class="ru-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
+        <button ruIconButton round size="sm" [icon]="muted() ? mutedIcon : soundIcon" [aria-label]="muted() ? 'Unmute' : 'Mute'" (click)="video.muted = !video.muted"></button>
+        <button ruIconButton round size="sm" [icon]="fullIcon" aria-label="Full screen" (click)="fullscreen()"></button>
       </div>
-    </ng-template>
+    </ru-aspect-frame>
   `,
   styleUrl: './video.scss',
 })
@@ -119,7 +93,6 @@ export class RuVideo {
   /** Accessible name of the video. */
   readonly label = input.required<string>();
   readonly ratio = input<string | number>('16/9');
-  readonly variant = input<RuVideoVariant>('pill');
   readonly loop = input(true, { transform: booleanAttribute });
 
   readonly playing = signal(false);
@@ -133,8 +106,6 @@ export class RuVideo {
   protected readonly soundIcon = ruVolume2;
   protected readonly mutedIcon = ruVolumeX;
   protected readonly fullIcon = ruMaximize2;
-  protected readonly corner = viewChild<ElementRef<HTMLElement>>('corner');
-  protected readonly frameKind = computed<ShapeKind>(() => (this.variant() === 'corner' ? bottomLeftNotch : rectShape));
   private readonly videoRef = viewChild.required<ElementRef<HTMLVideoElement>>('video');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -158,10 +129,13 @@ export class RuVideo {
     this.host.requestFullscreen?.().catch(() => undefined);
   }
 
-  /** Shows the controls; while playing they fade again after a rest. */
+  /**
+   * Shows the controls; while playing they fade again after a rest. Keyboard focus inside keeps
+   * them, a clicked button does not.
+   */
   protected wake(): void {
     this.idle.set(false);
     clearTimeout(this.timer);
-    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':focus-within') || this.idle.set(true), IDLE);
+    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':has(:focus-visible)') || this.idle.set(true), IDLE);
   }
 }

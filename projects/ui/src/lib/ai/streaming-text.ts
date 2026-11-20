@@ -5,27 +5,19 @@ import { RuAnnouncer } from '../services/announcer';
 import { RuCodeBlock } from '../data/code-block';
 import { parseAnswer } from './markdown';
 
-/**
- * How a new word arrives:
- * - `fade`: it fades in.
- * - `blur`: it fades in from a soft blur.
- * - `ink`: it fades in in the accent color and dries to the text color.
- */
-export type RuRevealVariant = 'fade' | 'blur' | 'ink';
-
 /** Gap between two words of one burst, so a burst flows in instead of popping (ms at speed ×1). */
 const WORD_STEP = 24;
 /** The flow never trails the stream by more than this (ms at speed ×1). */
 const MAX_LAG = 220;
 
 /**
- * Text that grows as tokens arrive and reveals each new word with a fade, word by word. Words
+ * Text that grows as tokens arrive and reveals each new word from a soft blur, word by word. Words
  * already on screen keep their DOM nodes, so nothing re-renders, jumps or restarts. Understands
  * paragraphs, headings, lists, inline code, bold and fenced code blocks (shown in `ru-code-block`).
  * Text that is already there when the component appears, or arrives while `streaming` is off,
  * shows at once.
  *
- *   <ru-streaming-text [text]="answer()" [streaming]="busy()" reveal="blur" />
+ *   <ru-streaming-text [text]="answer()" [streaming]="busy()" />
  */
 @Component({
   selector: 'ru-streaming-text',
@@ -34,7 +26,6 @@ const MAX_LAG = 220;
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ru-stream',
-    '[attr.data-reveal]': 'reveal()',
     '[attr.data-streaming]': 'streaming() ? "" : null',
     '[attr.aria-busy]': 'streaming() || null',
   },
@@ -99,19 +90,12 @@ const MAX_LAG = 220;
     }
     .ru-stream-block { margin: 2px 0; }
 
-    .ru-w-in { animation: ru-word-fade var(--stream-reveal) var(--ease-out) backwards; }
-    .ru-stream[data-reveal='blur'] .ru-w-in { animation-name: ru-word-blur; }
-    .ru-stream[data-reveal='ink'] .ru-w-in {
-      animation:
-        ru-word-fade var(--t-enter) var(--ease-out) backwards,
-        ru-word-ink calc(var(--t-morph) * 2.4) var(--ease-out) backwards;
-    }
+    .ru-w-in { animation: ru-word-blur var(--stream-reveal) var(--ease-out) backwards; }
     /* New code lines fade in while the answer streams. */
     .ru-stream[data-streaming] .ru-code-line { animation: ru-word-fade var(--stream-reveal) var(--ease-out) backwards; }
 
     @keyframes ru-word-fade { from { opacity: 0; } }
     @keyframes ru-word-blur { from { opacity: 0; filter: blur(5px); } }
-    @keyframes ru-word-ink { from { color: var(--accent-fg); } }
   `,
 })
 export class RuStreamingText {
@@ -119,7 +103,6 @@ export class RuStreamingText {
   readonly text = input.required<string>();
   /** While on, new words reveal; turn it off when the stream ends. */
   readonly streaming = input(false, { transform: booleanAttribute });
-  readonly reveal = input<RuRevealVariant>('fade');
 
   private readonly motion = inject(RuMotion);
   /** Animation delay per word index; −1 means the word shows at once. */

@@ -18,44 +18,33 @@ import { RuCollapsible, RuCollapsibleContent, RuCollapsibleTrigger } from '../di
 import { RuContentSwap } from '../effects/content-swap';
 import { RuTextShimmer } from '../effects/text-shimmer';
 import { RuDotLoader } from '../dot-matrix/dot-loader';
-import { RuAsciiArt } from '../pixel/ascii';
-import { RuIcon, ruCheck, ruChevronDown, ruCircle, ruLoaderCircle, ruX } from '../icons';
+import { RuIcon, ruCheck, ruChevronDown, ruLoaderCircle, ruX } from '../icons';
 import { RuAnnouncer } from '../services/announcer';
 
 /**
- * What shows while the model thinks:
- * - `shimmer`: a light sweeps across "Thinking".
- * - `dots`: a small dot-matrix scanner before the label.
- * - `ascii`: a wave of characters before the label.
- */
-export type RuThinkingIndicator = 'shimmer' | 'dots' | 'ascii';
-
-/**
- * A collapsible "Thinking" section above an answer. While `running` the label animates; when it
- * stops the label swaps to how long it took ("Thought for 4s", measured unless `seconds` is
- * given). The reasoning text goes inside and opens on demand.
+ * A collapsible "Thinking" section above an answer. While `running` a small dot-matrix scanner
+ * runs before the breathing label; when it stops the label swaps to how long it took ("Thought
+ * for 4s", measured unless `seconds` is given). The reasoning text goes inside and opens on demand.
  *
- *   <ru-reasoning [running]="thinking()" indicator="dots">
+ *   <ru-reasoning [running]="thinking()">
  *     <ru-streaming-text [text]="thoughts()" [streaming]="thinking()" />
  *   </ru-reasoning>
  */
 @Component({
   selector: 'ru-reasoning',
-  imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuContentSwap, RuTextShimmer, RuDotLoader, RuAsciiArt, RuIcon],
+  imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuContentSwap, RuTextShimmer, RuDotLoader, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-reasoning', '[attr.data-running]': 'running() ? "" : null' },
   template: `
     <div ruCollapsible [(open)]="open">
       <button type="button" class="ru-reasoning-trigger" ruCollapsibleTrigger>
-        @if (running() && indicator() === 'dots') {
+        <span class="ru-reasoning-lead" [attr.aria-hidden]="running() ? null : true">
           <ru-dot-loader class="ru-reasoning-dots" variant="sweep" [dot]="2" [gap]="1.5" label="Thinking" />
-        } @else if (running() && indicator() === 'ascii') {
-          <ru-ascii-art class="ru-reasoning-ascii" pattern="wave" [cell]="9" color="var(--fg-3)" label="Thinking" />
-        }
+        </span>
         <ru-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
-            <span ruTextShimmer>Thinking</span>
+            <span ruTextShimmer="breathe">Thinking</span>
           } @else {
             <span>Thought for {{ shownSeconds() }}s</span>
           }
@@ -88,7 +77,20 @@ export type RuThinkingIndicator = 'shimmer' | 'dots' | 'ascii';
     .ru-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     .ru-reasoning-trigger > .ru-chevron { font-size: 14px; color: var(--fg-3); }
     .ru-reasoning-dots { color: var(--fg-2); }
-    .ru-reasoning-ascii { width: 54px; height: 14px; min-height: 0; overflow: hidden; }
+    /* The scanner folds away when thinking ends, so the label slides over instead of jumping. */
+    .ru-reasoning-lead {
+      display: grid;
+      grid-template-columns: 0fr;
+      margin-right: -8px;
+      opacity: 0;
+      transition:
+        grid-template-columns var(--t-move) var(--ease-out),
+        margin-right var(--t-move) var(--ease-out),
+        opacity var(--t-hover) var(--ease-out);
+    }
+    .ru-reasoning-lead > * { min-width: 0; overflow: hidden; }
+    .ru-reasoning[data-running] .ru-reasoning-lead { grid-template-columns: 1fr; margin-right: 0; opacity: 1; }
+    .ru-reasoning:not([data-running]) .ru-reasoning-lead * { animation-play-state: paused; }
     .ru-reasoning-body {
       margin: 6px 0 4px 3px;
       padding: 2px 0 2px 14px;
@@ -101,7 +103,6 @@ export type RuThinkingIndicator = 'shimmer' | 'dots' | 'ascii';
 })
 export class RuReasoning {
   readonly running = input(false, { transform: booleanAttribute });
-  readonly indicator = input<RuThinkingIndicator>('shimmer');
   /** How long it thought; measured from `running` when not given. */
   readonly seconds = input<number>();
   readonly open = model(false);
@@ -124,19 +125,12 @@ export class RuReasoning {
 
 export type RuToolStatus = 'running' | 'done' | 'error';
 
-/**
- * How the status shows:
- * - `spinner`: a spinning arc that settles and morphs into a check.
- * - `ring`: a breathing ring that morphs into a check.
- * - `rail`: a raised badge on a rail that joins consecutive calls into a timeline.
- */
-export type RuToolCallLook = 'spinner' | 'ring' | 'rail';
-
-const STATUS_ICONS = { done: ruCheck, error: ruX };
+const STATUS_ICONS = { running: ruLoaderCircle, done: ruCheck, error: ruX };
 
 /**
  * One tool call in an answer: a status icon, a label and quiet trailing details (`ruToolMeta`).
- * The label shimmers while running; the status icon morphs into a check (or an x) when it ends.
+ * The label shimmers while running; the spinning arc finishes its turn and morphs into a check
+ * (or an x) when it ends.
  *
  *   <ru-tool-call [status]="s">Searched the docs <span ruToolMeta>3 results</span></ru-tool-call>
  */
@@ -149,10 +143,9 @@ const STATUS_ICONS = { done: ruCheck, error: ruX };
     class: 'ru-tool-call',
     role: 'status',
     '[attr.data-status]': 'status()',
-    '[attr.data-look]': 'look()',
   },
   template: `
-    <span class="ru-tool-icon" #spin><ru-icon [icon]="icon()" [morph]="look() === 'ring' ? 'stagger' : 'spring'" [badge]="look() === 'rail'" /></span>
+    <span class="ru-tool-icon" #spin><ru-icon [icon]="icon()" morph="spring" /></span>
     <span class="ru-tool-label" ruTextShimmer [class.ru-tool-still]="status() !== 'running'"><ng-content /></span>
     <span class="ru-tool-meta"><ng-content select="[ruToolMeta]" /></span>
   `,
@@ -179,48 +172,24 @@ const STATUS_ICONS = { done: ruCheck, error: ruX };
     }
     .ru-tool-call[data-status='done'] .ru-tool-icon { color: var(--success-fg); }
     .ru-tool-call[data-status='error'] .ru-tool-icon { color: var(--danger-fg); }
-    .ru-tool-call[data-status='running'][data-look='spinner'] .ru-tool-icon { animation: ru-tool-spin calc(900ms * var(--speed)) linear infinite; }
-    .ru-tool-call[data-status='running'][data-look='ring'] .ru-tool-icon { animation: ru-tool-breathe calc(1400ms * var(--speed)) var(--ease-io) infinite alternate; }
-    .ru-tool-call[data-look='ring'] .ru-tool-icon { font-size: 14px; }
-    .ru-tool-call[data-look='ring'][data-status='running'] .ru-tool-icon { --icon-stroke: var(--icon-stroke-mark); }
+    .ru-tool-call[data-status='running'] .ru-tool-icon { animation: ru-tool-spin calc(900ms * var(--speed)) linear infinite; }
     .ru-tool-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ru-tool-label.ru-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
     .ru-tool-meta { margin-left: auto; flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
     .ru-tool-meta:empty { display: none; }
 
-    /* Rail: a badge on a line that runs through consecutive calls. */
-    .ru-tool-call[data-look='rail'] { min-height: 36px; gap: 12px; }
-    .ru-tool-call[data-look='rail'] .ru-tool-icon { width: 24px; height: 24px; font-size: 12px; z-index: 1; }
-    .ru-tool-call[data-look='rail'] .ru-tool-icon > ru-icon { padding: 0.5em; }
-    .ru-tool-call[data-look='rail'] + .ru-tool-call[data-look='rail']::before {
-      content: '';
-      position: absolute;
-      left: 11px;
-      bottom: calc(50% + 12px);
-      width: 2px;
-      height: calc(100% - 24px);
-      border-radius: 1px;
-      background: var(--row-line);
-    }
-
     @keyframes ru-tool-spin { to { rotate: 1turn; } }
-    @keyframes ru-tool-breathe { from { opacity: 0.45; scale: 0.82; } }
   `,
 })
 export class RuToolCall {
   readonly status = input<RuToolStatus>('running');
-  readonly look = input<RuToolCallLook>('spinner');
 
   private readonly motion = inject(RuMotion);
   private readonly announcer = inject(RuAnnouncer);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly spin = viewChild.required('spin', { read: ElementRef<HTMLElement> });
 
-  protected readonly icon = computed(() => {
-    const status = this.status();
-    if (status !== 'running') return STATUS_ICONS[status];
-    return this.look() === 'ring' ? ruCircle : ruLoaderCircle;
-  });
+  protected readonly icon = computed(() => STATUS_ICONS[this.status()]);
 
   constructor() {
     // When the spinner stops, it finishes its turn instead of snapping back to upright.
@@ -229,7 +198,7 @@ export class RuToolCall {
       const status = this.status();
       untracked(() => {
         if (was === 'running' && status !== 'running') {
-          if (this.look() === 'spinner') this.settle();
+          this.settle();
           // Only the icon changes, which the status role does not read out.
           const label = this.host.querySelector('.ru-tool-label')?.textContent?.trim() ?? '';
           void this.announcer.polite(`${status === 'error' ? 'Failed' : 'Done'}: ${label}`);

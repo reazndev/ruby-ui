@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject } from '@angular/core';
 import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
 import { RuMotion } from '../foundations/motion/motion';
 import { RuInteractive } from '../foundations/interactions';
@@ -7,16 +7,9 @@ import { RuScrollFade } from '../data/scroll-fade';
 import { RuIcon, ruArrowDown } from '../icons';
 
 /**
- * The "jump to latest" control shown while the reader is scrolled up:
- * - `round`: a floating round arrow button.
- * - `pill`: a floating pill with an arrow and "Latest".
- */
-export type RuThreadJump = 'round' | 'pill';
-
-/**
  * A chat: a scrolling list of messages that sticks to the bottom while an answer streams, and a
  * footer slot for the composer. Built on ng-primitives thread: scrolling up lets go of the bottom,
- * and a floating control brings the reader back. Messages (`ru-message`) go straight inside;
+ * and a floating round arrow brings the reader back. Messages (`ru-message`) go straight inside;
  * anything marked `ruThreadFooter` (usually `ru-prompt-composer`) sits below the list. Give the
  * thread a height.
  *
@@ -44,7 +37,6 @@ export type RuThreadJump = 'round' | 'pill';
         ruShape
         ruInteractive
         [ruLayer]="2"
-        [attr.data-look]="jump()"
         [class.on]="!viewport.isAtBottom()"
         [attr.aria-hidden]="viewport.isAtBottom() || null"
         [attr.tabindex]="viewport.isAtBottom() ? -1 : null"
@@ -52,9 +44,6 @@ export type RuThreadJump = 'round' | 'pill';
         (click)="toLatest()"
       >
         <ru-icon [icon]="arrowDown" />
-        @if (jump() === 'pill') {
-          <span>Latest</span>
-        }
       </button>
     </div>
     <ng-content select="[ruThreadFooter]" />
@@ -95,15 +84,13 @@ export type RuThreadJump = 'round' | 'pill';
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      width: 34px;
       height: 34px;
-      min-width: 34px;
       padding: 0;
       border: 0;
       border-radius: var(--r);
       background: none;
       color: var(--fg);
-      font: var(--weight) 13px/1 var(--font);
       cursor: pointer;
       translate: -50% 0;
       transition:
@@ -112,7 +99,6 @@ export type RuThreadJump = 'round' | 'pill';
         translate var(--t-enter) var(--ease-spring),
         visibility 0s linear 0s;
     }
-    .ru-thread-jump[data-look='pill'] { padding: 0 14px 0 11px; }
     .ru-thread-jump > ru-icon { font-size: 16px; }
     .ru-thread-jump:not(.on) {
       opacity: 0;
@@ -127,8 +113,6 @@ export type RuThreadJump = 'round' | 'pill';
   `,
 })
 export class RuThread {
-  readonly jump = input<RuThreadJump>('round');
-
   protected readonly arrowDown = ruArrowDown;
   private readonly thread = inject(NgpThread);
   private readonly motion = inject(RuMotion);

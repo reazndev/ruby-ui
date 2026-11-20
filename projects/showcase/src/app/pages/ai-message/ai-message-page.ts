@@ -16,16 +16,12 @@ const LONG = [
   template: `
     <sc-page title="Message and thread" lede="User bubbles are raised, answers sit on the ground. Actions show on hover or focus.">
       <sc-versions>
-        <sc-version name="A" label="Tip tray"><sc-demo-chat class="demo" actions="tray" /></sc-version>
-        <sc-version name="B" label="Quiet row"><sc-demo-chat class="demo" actions="quiet" /></sc-version>
-        <sc-version name="C" label="Floating bar"><sc-demo-chat class="demo" actions="float" /></sc-version>
+        <sc-version name="tray" label="Tip tray (default)"><sc-demo-chat class="demo" actions="tray" /></sc-version>
+        <sc-version name="quiet" label="Quiet row"><sc-demo-chat class="demo" actions="quiet" /></sc-version>
       </sc-versions>
 
       <sc-section title="Jump to latest">
-        <sc-versions class="fill">
-          <sc-version name="A" label="Round arrow"><sc-demo-chat class="demo" jump="round" [history]="long" /></sc-version>
-          <sc-version name="B" label="Latest pill"><sc-demo-chat class="demo" jump="pill" [history]="long" /></sc-version>
-        </sc-versions>
+        <sc-demo-chat class="demo fill" [history]="long" />
       </sc-section>
     </sc-page>
   `,

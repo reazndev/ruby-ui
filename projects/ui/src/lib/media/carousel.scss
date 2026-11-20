@@ -10,39 +10,24 @@
 .ru-carousel-viewport {
   position: relative;
   container-type: inline-size;
-  border-radius: var(--r-card);
 }
 
 .ru-carousel-track {
-  display: flex;
-  gap: var(--slide-gap);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
   outline: none;
   cursor: grab;
-  border-radius: inherit;
-  &::-webkit-scrollbar { display: none; }
-  // While the component tweens or a mouse drags, snapping would fight the position.
-  &:is([data-moving], [data-dragging]) { scroll-snap-type: none; }
-  &[data-dragging] { cursor: grabbing; user-select: none; }
 
   > .ru-slide {
-    flex: none;
-    scroll-snap-stop: always;
     user-select: none;
     -webkit-user-drag: none;
     img { -webkit-user-drag: none; }
   }
 }
 
-// Keyboard focus rings the active slide (peek) or the frame (bleed).
+// Keyboard focus rings the active slide.
 .ru-carousel-track:focus-visible .ru-slide[data-active][data-shape],
 .ru-carousel-track:focus-visible .ru-slide[data-active] > [data-shape] {
   --s-focus: 1;
 }
-.ru-carousel-viewport:has(> .ru-carousel-track:focus-visible) { --s-focus: 1; }
 
 .ru-carousel-bar {
   display: flex;
@@ -51,17 +36,28 @@
   gap: 12px;
 }
 
-// Peek: cards centred, neighbours shrink and dim with their distance (--peek, 0 at rest).
-.ru-carousel[data-variant='peek'] {
-  .ru-carousel-track {
-    // The side padding lets the first and last cards centre; the block padding leaves room for the focus ring.
-    --slide-w: min(72cqw, 280px);
-    padding: 6px calc(50cqw - var(--slide-w) / 2);
-    margin: -6px 0;
-  }
-  .ru-slide {
+// Peek: a scrolling row; cards centred, neighbours shrink and dim with their distance (--peek, 0 at rest).
+.ru-carousel[data-look='peek'] .ru-carousel-track {
+  // The side padding lets the first and last cards centre; the block padding leaves room for the focus ring.
+  --slide-w: min(72cqw, 280px);
+  display: flex;
+  gap: var(--slide-gap);
+  padding: 6px calc(50cqw - var(--slide-w) / 2);
+  margin: -6px 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  // While the component tweens or a mouse drags, snapping would fight the position.
+  &:is([data-moving], [data-dragging]) { scroll-snap-type: none; }
+  &[data-dragging] { cursor: grabbing; user-select: none; }
+
+  > .ru-slide {
+    flex: none;
     width: var(--slide-w);
     scroll-snap-align: center;
+    scroll-snap-stop: always;
     transform: scale(calc(1 - var(--peek, 0) * 0.1));
     opacity: calc(1 - var(--peek, 0) * 0.45);
   }
@@ -112,21 +108,42 @@
   }
 }
 
-// Bleed: one slide fills the clipped frame; progress on the left, buttons on the right.
-.ru-carousel[data-variant='bleed'] {
-  --slide-gap: 0px;
-  .ru-slide {
-    width: 100%;
-    scroll-snap-align: start;
-    // Slides are flush; their own corners would show at the seams.
-    --r-card: 0px;
+// Deck: the slides stack in one grid cell; the engine places each card with a transform.
+.ru-carousel[data-look='deck'] {
+  --deck-w: min(220px, 70%);
+  gap: 18px;
+
+  .ru-carousel-track {
+    display: grid;
+    width: var(--deck-w);
+    margin-inline: auto;
+    // Room for the cards peeking out above (stacked) and to the right (fanned).
+    padding-top: 36px;
+    touch-action: pan-y;
+
+    > .ru-slide {
+      grid-area: 1 / 1;
+      transform-origin: 50% 110%;
+      transition:
+        transform var(--t-morph) var(--ease-spring),
+        opacity var(--t-enter) var(--ease-out);
+      &[data-dragging] {
+        transition: none;
+        cursor: grabbing;
+      }
+    }
   }
-  .ru-carousel-bar {
-    justify-content: flex-start;
-  }
-  .ru-carousel-progress {
-    order: -1;
-    margin-right: auto;
-  }
-  .ru-carousel-prev { margin-left: auto; }
+}
+
+.ru-carousel-count {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-width: 52px;
+  font-size: 13px;
+  font-weight: var(--weight);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+  > span { color: var(--fg-3); }
 }

@@ -6,7 +6,7 @@ import {
   RuBentoItem,
   RuButton,
   RuCardAction,
-  RuDevice,
+  RuImage,
   RuDotHeadline,
   RuDotLoader,
   RuFeatureCard,
@@ -34,7 +34,7 @@ export type HeroDemoLook = 'ascii' | 'matrix' | 'device';
 /** The three hero versions with demo copy, shared by the hero page and the landing page. */
 @Component({
   selector: 'sc-hero-demo',
-  imports: [RuHero, RuAsciiArt, RuTextLoop, RuDotHeadline, RuDevice, RuMorphDialog, RuButton],
+  imports: [RuHero, RuAsciiArt, RuTextLoop, RuDotHeadline, RuImage, RuMorphDialog, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @switch (look()) {
@@ -69,7 +69,7 @@ export type HeroDemoLook = 'ascii' | 'matrix' | 'device';
             <a ruButton variant="primary" size="lg" href="#" [iconEnd]="arrow">See projects</a>
           </div>
           <div ruHeroArt class="device-art">
-            <ru-device kind="browser" url="ruby.design" tab="Work"><img src="demo/pixel-orbs.jpg" alt="Orbs product site" /></ru-device>
+            <ru-image src="demo/pixel-orbs.jpg" alt="Orbs product site" ratio="16/10" />
             <ru-morph-dialog class="peek" src="demo/pixel-dunes.jpg" title="Dunes" meta="Pixel study · 2026">
               <p class="peek-body">A dithered dusk that reacts to scroll. Tap outside or press Escape to fly it home.</p>
             </ru-morph-dialog>
@@ -83,7 +83,6 @@ export type HeroDemoLook = 'ascii' | 'matrix' | 'device';
     .word { color: var(--accent-fg); }
     .dot-title { width: 100%; }
     .device-art { position: relative; padding: 0 0 56px 0; }
-    .device-art ru-device { --device-w: 100%; }
     .peek { position: absolute; left: 16px; bottom: 0; width: min(220px, 52%); }
     .peek-body { margin: 0; color: var(--fg-2); font-size: 14px; line-height: 1.5; }
   `,

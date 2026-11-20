@@ -1,4 +1,4 @@
-// Prompt composer: the host is the tray (tray look) or a plain wrapper; the frame carries the
+// Prompt composer: the host is the tray (tray layout) or a plain wrapper; the frame carries the
 // raised surface, the text, the tools and the send button.
 .ru-composer {
   position: relative;
@@ -125,9 +125,9 @@
   }
 }
 
-// Pill and dock: one row, bottom-aligned, so tools and send stay put as the text grows. The
+// Pill: one row, bottom-aligned, so tools and send stay put as the text grows. The
 // radius is half the one-line height, so one line reads as a pill and more lines as a card.
-.ru-composer:is([data-look='pill'], [data-look='dock']) {
+.ru-composer[data-look='pill'] {
   .ru-composer-frame {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: 'files files files' 'tools text send';
@@ -153,30 +153,5 @@
   }
   .ru-composer-send {
     grid-area: send;
-  }
-}
-
-// Dock: floats and stays compact until it is used, then widens on the spring.
-.ru-composer[data-look='dock'] {
-  display: flex;
-  justify-content: center;
-
-  .ru-composer-frame {
-    width: min(100%, 280px);
-    transition: width var(--t-morph) var(--ease-spring);
-  }
-  .ru-composer-tools {
-    max-width: 260px;
-    overflow: clip;
-    transition:
-      max-width var(--t-morph) var(--ease-spring),
-      opacity var(--t-enter) var(--ease-out);
-  }
-  &:is(:focus-within, [data-prompt], [data-attached], [data-streaming]) .ru-composer-frame {
-    width: 100%;
-  }
-  &:not(:focus-within, [data-prompt], [data-attached], [data-streaming]) .ru-composer-tools {
-    max-width: 0;
-    opacity: 0;
   }
 }
