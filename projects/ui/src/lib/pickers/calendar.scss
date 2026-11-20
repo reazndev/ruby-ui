@@ -1,0 +1,245 @@
+@use '../../../styles/interactions';
+@use '../../../styles/shape';
+
+// Calendar: a month grid. Day cells use plain CSS circles and rounded squares (there are 42 of
+// them and circles stay round anyway); the card and the range band are drawn by the shape engine.
+
+.ru-calendar {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 12px 12px 10px;
+  border-radius: var(--r-card);
+  vertical-align: top;
+  outline: none;
+
+  &:not([data-layer]) {
+    padding: 4px 2px 0;
+  }
+}
+
+// A disabled calendar fades as one; its days and arrows do not fade a second time.
+.ru-calendar[data-disabled] {
+  .ru-cal {
+    opacity: var(--disabled-opacity);
+  }
+  .ru-cal-day[data-disabled],
+  .ru-cal-nav[data-disabled] {
+    opacity: 1;
+  }
+}
+
+.ru-cal {
+  --day: calc(34px * var(--density));
+  display: block;
+  width: calc(var(--day) * 7 + 12px);
+  max-width: 100%;
+  color: var(--fg);
+  font: 400 13px var(--font);
+}
+
+.ru-cal-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 6px;
+  padding-left: 6px;
+}
+.ru-cal-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: 600 14px/1.2 var(--font);
+  letter-spacing: -0.005em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ru-cal-nav {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--fg-2);
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    transform var(--t-press) var(--ease-out);
+
+  &:hover {
+    background: var(--hover-fill);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
+    pointer-events: none;
+  }
+}
+
+.ru-cal-weekdays,
+.ru-cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.ru-cal-weekdays {
+  margin-bottom: 2px;
+  color: var(--fg-3);
+  font: 600 11px/24px var(--font);
+  text-align: center;
+}
+
+// Clips the leaving month; the padding keeps focus rings and disc shadows at the edges visible.
+.ru-cal-viewport {
+  position: relative;
+  margin: -6px;
+  padding: 6px;
+  overflow: hidden;
+}
+.ru-cal-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  outline: none;
+}
+// Months span five or six weeks; room for six keeps the card (and a popover around it) still.
+.ru-cal[data-view='month'] .ru-cal-grid {
+  min-height: calc(var(--day) * 6 + 2px * 5);
+}
+.ru-cal-row {
+  position: relative;
+}
+.ru-cal-cell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+.ru-cal-day {
+  @include interactions.touch-target(before);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--day);
+  height: var(--day);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out),
+    transform var(--t-press) var(--ease-out);
+
+  &:hover:not([data-selected], [data-disabled]) {
+    background: var(--hover-fill);
+    transform: translateY(0.5px);
+  }
+  &:active:not([data-disabled]) {
+    transform: translateY(1px);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--focus-width) var(--page), 0 0 0 calc(var(--focus-width) * 2) var(--focus);
+  }
+  &[data-outside-month] {
+    color: var(--fg-3);
+  }
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  // Today: a small dot under the number.
+  &[data-today]::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--accent-fg);
+  }
+  &[data-today] {
+    font-weight: 650;
+  }
+}
+
+// The picked day (and both ends of a range): a raised ruby disc that springs in.
+@mixin ruby-disc {
+  background: linear-gradient(var(--pri-top), var(--pri-bot));
+  box-shadow:
+    inset 0 1px 0 var(--pri-hl),
+    inset 0 -1px 0 var(--pri-shade),
+    0 0 0 1px var(--pri-ring);
+  filter: var(--pri-drop);
+  color: var(--pri-fg);
+  font-weight: 600;
+  animation: ru-cal-pick var(--t-enter) var(--ease-spring);
+
+  &::after {
+    background: currentColor;
+  }
+  &:focus-visible {
+    box-shadow:
+      inset 0 1px 0 var(--pri-hl),
+      0 0 0 var(--focus-width) var(--page),
+      0 0 0 calc(var(--focus-width) * 2) var(--focus);
+  }
+}
+@keyframes ru-cal-pick {
+  from {
+    transform: scale(0.8);
+  }
+}
+
+.ru-cal-day:is([data-selected], [data-range-start], [data-range-end]) {
+  @include ruby-disc;
+}
+
+// Week strip: only the row that holds the focused day.
+.ru-cal[data-view='week'] {
+  .ru-cal-row:not([data-current]) {
+    display: none;
+  }
+  .ru-cal-head {
+    margin-bottom: 2px;
+  }
+}
+
+// Range band: one per week row, behind the days.
+.ru-cal-band-host {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.ru-cal-band {
+  position: absolute;
+  inset: 0;
+  // --accent-fg brightens in dark, where the deep ruby accent at this strength would vanish.
+  --s-top: color-mix(in oklab, var(--accent-fg) 18%, transparent);
+  --s-bot: color-mix(in oklab, var(--accent-fg) 13%, transparent);
+  --s-ring: color-mix(in oklab, var(--accent-fg) 16%, transparent);
+}
+// Range days between the ends: plain text over the band.
+.ru-cal-day[data-range-between] {
+  background: none;
+}

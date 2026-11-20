@@ -20,7 +20,9 @@ allows (MIT, Apache-2.0).
 | [Cult UI](https://www.cult-ui.com) | Device mockups, dynamic island, dock | MIT |
 | [Sonner](https://sonner.emilkowal.ski) | Toast stack: expand on hover, swipe to dismiss | MIT |
 | [Vaul](https://vaul.emilkowal.ski) | Drawer gestures | MIT |
-| [cmdk](https://github.com/dip/cmdk) | Command menu; port `command-score` | MIT |
+| [cmdk](https://github.com/dip/cmdk) | Command menu; `command-score` ported with its MIT header to `projects/ui/src/lib/pickers/command-score.ts` (ranks combobox, multi-select and select search) | MIT |
 | [NumberFlow](https://number-flow.barvian.me) | Animated numbers | MIT |
 | [figma-squircle](https://github.com/phamfoo/figma-squircle) | Corner smoothing algorithm used by the shape engine | MIT |
 | [Embla](https://www.embla-carousel.com) | Carousel engine (vanilla) | MIT |
+| Skiper UI 14, 31–33, 41, 44, 60, 85, 88, 95, 100 | Pixel effects research: ASCII model, scroll-scrubbed reveals, progressive blur. Notes in `research/pixel-effects.md` | Inspiration only |
+| Ulichney, void-and-cluster (1993); Andy Sloane, donut.c math | Blue-noise threshold map and the spinning-torus ASCII pattern, both reimplemented from the published algorithms | Algorithms, no code copied |

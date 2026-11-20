@@ -1,0 +1,98 @@
+@use '../status';
+
+:host {
+  --b: 35px;
+  display: block;
+  position: relative;
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.35;
+  @include status.vars;
+  &[data-status='loading'] {
+    --st: var(--gray-300);
+    --st-on: var(--fg);
+  }
+}
+
+// The status badge sits in the top-left corner notch with curved shoulders.
+.surface {
+  --notch-gap: 5px;
+  --notch-shoulder: 8px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title action' 'body action';
+  align-content: center;
+  align-items: center;
+  row-gap: 2px;
+  min-height: 58px;
+  height: var(--ru-toast-h, auto);
+  box-sizing: border-box;
+  padding: 12px 14px 12px calc(var(--b) + 13px);
+  border-radius: min(var(--r-card), 18px);
+}
+
+.badge {
+  @include status.disc;
+  // No color transition until the first frame is on screen, so a new toast starts in its color.
+  :host(:not([data-ready])) & { transition: none; }
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--b);
+  height: var(--b);
+  font-size: calc(var(--b) * 0.5);
+  --icon-stroke: var(--icon-stroke-status);
+}
+
+.title {
+  grid-area: title;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.body {
+  grid-area: body;
+  min-width: 0;
+  color: var(--fg-2);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.action {
+  grid-area: action;
+  margin-left: 12px;
+}
+// Toasts tucked behind the front one hide their text; only the badge and the outline show. The
+// action keeps the button's own transitions, so it only takes the opacity.
+.title,
+.body {
+  opacity: var(--ru-toast-content, 1);
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+.action { opacity: var(--ru-toast-content, 1); }
+
+// The dismiss button rides the top-right corner and shows on hover or keyboard focus.
+button.close.ru-btn {
+  --h: 22px;
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-hover) var(--ease-out), transform var(--t-move) var(--ease-spring);
+  ru-icon { font-size: 12px; }
+  // Expanded hit target (40px) while keeping the 22px visual badge.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+  }
+}
+:host(:hover) button.close.ru-btn,
+button.close.ru-btn:focus-visible {
+  opacity: var(--ru-toast-content, 1);
+  pointer-events: auto;
+}

@@ -1,0 +1,74 @@
+@use 'track';
+
+.ru-meter {
+  --track-h: 8px;
+  --fill: var(--ruby-700);
+  position: relative;
+  display: block;
+  min-width: 48px;
+  height: var(--track-h);
+  border-radius: var(--r);
+
+  &[data-level='warning'] { --fill: var(--warning); }
+  &[data-level='danger'] { --fill: var(--danger); }
+}
+
+.ru-meter[data-variant='bar'] {
+  @include track.well;
+}
+.ru-meter-fill {
+  @include track.fill;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(var(--track-h), calc(var(--p) * 100%));
+  border-radius: inherit;
+  transition:
+    width var(--t-morph) var(--ease-spring),
+    background var(--t-hover) var(--ease-out);
+}
+// Threshold ticks sit just above the track.
+.ru-meter-tick {
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 3px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--fg-3);
+  opacity: 0.7;
+}
+
+.ru-meter[data-variant='gauge'] {
+  display: inline-grid;
+  place-items: end center;
+  width: var(--gauge-w, 120px);
+  height: auto;
+  min-width: 0;
+  aspect-ratio: 100 / 56;
+}
+.ru-gauge {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  path { fill: none; stroke-width: 9; stroke-linecap: round; }
+}
+.ru-gauge-track { stroke: var(--n2-bot); filter: drop-shadow(0 1px 0 var(--n2-ring)); }
+.ru-gauge-fill {
+  stroke: var(--fill);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p) * 100);
+  filter: drop-shadow(0 1px 1px rgb(var(--ink) / calc(0.25 * var(--depth))));
+  transition:
+    stroke-dashoffset var(--t-morph) var(--ease-spring),
+    stroke var(--t-hover) var(--ease-out);
+}
+.ru-meter-value {
+  grid-area: 1 / 1;
+  margin-bottom: -2px;
+  font-size: calc(var(--gauge-w, 120px) * 0.2);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}

@@ -1,0 +1,22 @@
+// Global entry of @ruby/ui: tokens, theme, layer paint, shape engine and interaction states.
+// Apps include it once: `@use '@ruby/ui/styles/ruby';` (the showcase uses a relative path).
+// The partials expose mixins (tokens.spring(), shape.paint()) for component styles to reuse.
+@use 'tokens';
+@use 'theme';
+@use 'shape';
+@use 'interactions';
+@use '@angular/cdk' as cdk;
+
+:root {
+  @include tokens.root;
+}
+@include tokens.speed;
+@include theme.themes;
+@include shape.layers;
+@include shape.engine;
+@include interactions.interactions;
+@include interactions.indicator;
+
+// The CDK live announcer (used by the sliding number and the announcer service) needs this rule,
+// or every announcement shows as text at the end of <body>.
+@include cdk.a11y-visually-hidden();

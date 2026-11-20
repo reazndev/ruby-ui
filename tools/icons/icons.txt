@@ -1,0 +1,57 @@
+# The curated ruby-ui icon set: Lucide names, one group per line. Edit, then run tools/icons/build.mjs.
+# Every icon must fit the format (at most RU_ICON_STROKES strokes); the build fails otherwise.
+
+# Navigation and layout
+house menu search settings settings-2 sliders-horizontal more-horizontal more-vertical ellipsis grip-vertical grip
+panel-left panel-right sidebar layout-grid layout-list columns-2 rows-2 table maximize-2 minimize-2 expand zoom-in zoom-out
+globe map-pin map compass navigation
+
+# Basics
+plus minus x check circle square circle-plus circle-minus circle-check circle-x
+
+# Chevrons and arrows
+chevron-down chevron-up chevron-left chevron-right chevrons-up-down chevrons-left chevrons-right
+arrow-up arrow-down arrow-left arrow-right arrow-up-right arrow-down-left arrow-left-right arrow-up-down
+undo-2 redo-2 rotate-cw rotate-ccw refresh-cw corner-down-left move
+
+# Actions
+copy clipboard clipboard-check scissors trash-2 pencil pen-line square-pen eraser save download upload
+share share-2 external-link link link-2 unlink paperclip filter printer
+
+# Visibility and security
+eye eye-off lock lock-open key shield shield-check log-in log-out
+
+# Theme and devices
+sun moon monitor laptop smartphone tablet
+
+# Media
+play pause skip-back skip-forward rewind fast-forward repeat shuffle volume volume-1 volume-2 volume-x
+mic mic-off camera video video-off image music headphones
+
+# Status
+info circle-alert triangle-alert circle-help bell bell-off flag star heart thumbs-up thumbs-down bookmark
+loader-circle loader
+
+# Files
+file file-text file-plus files folder folder-open folder-plus archive inbox package
+
+# People
+user users user-plus user-minus user-check circle-user contact
+
+# Communication
+mail send message-circle message-square at-sign phone
+
+# Time
+calendar clock timer alarm-clock hourglass history
+
+# Lists and text
+list list-checks list-ordered bold italic underline type text align-left align-center align-right
+
+# Developer and system
+code terminal git-branch command hash database server cloud wifi bluetooth battery plug zap power
+
+# Commerce
+shopping-cart shopping-bag credit-card wallet tag gift receipt
+
+# Creative
+sparkles wand-sparkles lightbulb palette brush layers box

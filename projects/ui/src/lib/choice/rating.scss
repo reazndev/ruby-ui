@@ -1,0 +1,62 @@
+@use 'choice';
+
+@include choice.host;
+
+// --pill-w and --pill-h size each pill; the fused fill takes their corners.
+:host {
+  --pill-w: 22px;
+  --pill-h: 8px;
+  --fuse-radius: var(--r);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r);
+  vertical-align: middle;
+}
+// The meter is larger than the minimum target, and the shared hit area would sit over the items
+// and take the pointer.
+:host::before {
+  content: none;
+}
+:host(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+:host([data-readonly]) {
+  cursor: default;
+}
+
+// Items touch each other (padding, no gap), so the pointer is always over one: no dead zones.
+.item {
+  display: grid;
+  place-items: center;
+  padding: 8px 2px;
+}
+.pill {
+  width: var(--pill-w);
+  height: var(--pill-h);
+  border-radius: var(--r);
+  background: var(--gray-300);
+  box-shadow: inset 0 1px 1px var(--n1-inset);
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+// Wells under the fill fade out, so a lighter preview doesn't show their ends through it.
+.item[data-checked] .pill {
+  opacity: 0;
+}
+
+// The fused fill sinks with the pointer over the meter; a preview shows lighter until picked.
+// The lighter paint is mixed, not faded: wells fading back in under a shrinking translucent fill
+// would show through it.
+ru-fuse {
+  transition: translate var(--t-move) var(--ease-spring);
+}
+:host([data-hovered]) ru-fuse {
+  translate: 0 0.5px;
+
+  ::ng-deep .ru-fuse-surface {
+    --s-top: color-mix(in oklab, var(--pri-top) 60%, var(--page));
+    --s-bot: color-mix(in oklab, var(--pri-bot) 60%, var(--page));
+    --s-ring: color-mix(in oklab, var(--pri-ring) 60%, var(--page));
+    --s-drop: var(--pri-drop-hover);
+  }
+}

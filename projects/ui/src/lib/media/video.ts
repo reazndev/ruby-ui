@@ -1,0 +1,152 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  ViewEncapsulation,
+  booleanAttribute,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { NgpSlider, NgpSliderRange, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
+import { RuIconButton } from '../actions/button';
+import { RuLayer } from '../foundations/shape/layer';
+import { RuShape } from '../foundations/shape/shape';
+import { ruMaximize2, ruPause, ruPlay, ruVolume2, ruVolumeX } from '../icons/icons';
+import { RuAspectFrame } from '../layout/aspect-frame';
+
+/** Idle time (ms) before the controls of a playing video fade. */
+const IDLE = 1800;
+
+const clock = (s: number) => {
+  const t = Math.max(0, Math.floor(s || 0));
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+};
+
+/**
+ * A video with a poster and minimal controls: play, a scrubber, time, sound and full screen on a +2
+ * pill that floats over the bottom and fades away while the video plays and the pointer rests. The
+ * play button morphs between play and pause. Clicking the picture plays and pauses; the scrubber is
+ * an ng-primitives slider (arrow keys seek).
+ *
+ *   <ru-video src="clip.webm" poster="clip.jpg" label="Product tour" ratio="16/10" />
+ */
+@Component({
+  selector: 'ru-video',
+  imports: [RuAspectFrame, RuIconButton, RuShape, RuLayer, NgpSlider, NgpSliderTrack, NgpSliderRange, NgpSliderThumb],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'ru-video',
+    '[attr.data-playing]': 'playing() ? "" : null',
+    '[attr.data-idle]': 'idle() ? "" : null',
+    '(pointermove)': 'wake()',
+    '(pointerleave)': 'playing() && idle.set(true)',
+    '(focusin)': 'wake()',
+  },
+  template: `
+    <ru-aspect-frame [ratio]="ratio()">
+      <video
+        #video
+        [src]="src()"
+        [poster]="poster()"
+        [muted]="muted()"
+        [loop]="loop()"
+        playsinline
+        preload="metadata"
+        [attr.aria-label]="label()"
+        (click)="toggle()"
+        (play)="playing.set(true); wake()"
+        (pause)="playing.set(false); idle.set(false)"
+        (timeupdate)="time.set(video.currentTime)"
+        (loadedmetadata)="duration.set(video.duration)"
+        (volumechange)="muted.set(video.muted)"
+      ></video>
+      <div class="ru-video-pill" ruShape ruLayer="2">
+        <button ruIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"></button>
+        <div
+          class="ru-video-scrub"
+          ngpSlider
+          [ngpSliderValue]="time()"
+          [ngpSliderMax]="duration() || 1"
+          ngpSliderStep="0.1"
+          (ngpSliderValueChange)="seek($event)"
+          (pointerdown)="keyed.set(false)"
+        >
+          <div class="ru-video-track" ngpSliderTrack>
+            <div class="ru-video-fill" ngpSliderRange></div>
+            <span
+              class="ru-video-thumb"
+              ngpSliderThumb
+              aria-label="Seek"
+              [attr.aria-valuetext]="clock(time())"
+              [attr.data-keyed]="keyed() ? '' : null"
+              (keydown)="keyed.set(true)"
+              (blur)="keyed.set(false)"
+            ></span>
+          </div>
+        </div>
+        <span class="ru-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
+        <button ruIconButton round size="sm" [icon]="muted() ? mutedIcon : soundIcon" [aria-label]="muted() ? 'Unmute' : 'Mute'" (click)="video.muted = !video.muted"></button>
+        <button ruIconButton round size="sm" [icon]="fullIcon" aria-label="Full screen" (click)="fullscreen()"></button>
+      </div>
+    </ru-aspect-frame>
+  `,
+  styleUrl: './video.scss',
+})
+export class RuVideo {
+  readonly src = input.required<string>();
+  readonly poster = input<string>('');
+  /** Accessible name of the video. */
+  readonly label = input.required<string>();
+  readonly ratio = input<string | number>('16/9');
+  readonly loop = input(true, { transform: booleanAttribute });
+
+  readonly playing = signal(false);
+  readonly muted = signal(true);
+  protected readonly time = signal(0);
+  protected readonly duration = signal(0);
+  protected readonly idle = signal(false);
+  /** Arrow keys seek after a click focused the thumb: the slider still counts it as pointer focus. */
+  protected readonly keyed = signal(false);
+  protected readonly clock = clock;
+  protected readonly playIcon = ruPlay;
+  protected readonly pauseIcon = ruPause;
+  protected readonly soundIcon = ruVolume2;
+  protected readonly mutedIcon = ruVolumeX;
+  protected readonly fullIcon = ruMaximize2;
+  private readonly videoRef = viewChild.required<ElementRef<HTMLVideoElement>>('video');
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private timer: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
+  toggle(): void {
+    const v = this.videoRef().nativeElement;
+    if (v.paused) v.play().catch(() => this.playing.set(false));
+    else v.pause();
+  }
+
+  protected seek(t: number): void {
+    this.videoRef().nativeElement.currentTime = t;
+    this.time.set(t);
+  }
+
+  protected fullscreen(): void {
+    this.host.requestFullscreen?.().catch(() => undefined);
+  }
+
+  /**
+   * Shows the controls; while playing they fade again after a rest. Keyboard focus inside keeps
+   * them, a clicked button does not.
+   */
+  protected wake(): void {
+    this.idle.set(false);
+    clearTimeout(this.timer);
+    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true), IDLE);
+  }
+}

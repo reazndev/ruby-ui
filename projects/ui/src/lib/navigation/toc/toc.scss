@@ -1,0 +1,69 @@
+@use '../../../../styles/shape';
+
+.ru-toc {
+  display: block;
+  min-width: 0;
+}
+
+.ru-toc-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 4px;
+
+  // A −2 groove on the left; the ruby thumb rides in it.
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--n2-top), var(--n2-bot));
+    box-shadow: inset 1px 0 1.5px var(--n2-inset), 0 0 0 1px var(--n2-ring);
+  }
+}
+
+.ru-toc-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 5px 12px;
+  border-radius: 10px;
+  color: var(--fg-3);
+  font: var(--weight) 13px var(--font);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  outline-offset: calc(-1 * var(--focus-width));
+  transition: color var(--t-hover) var(--ease-out);
+
+  &[data-level='2'] { padding-left: 24px; font-size: 12px; }
+  &:is(:hover, [data-hot]) { color: var(--fg-2); }
+  &[aria-current] { color: var(--fg); }
+
+  @media (max-width: 639.98px) {
+    padding-block: 10px;
+  }
+}
+
+.ru-toc-thumb {
+  z-index: 0;
+  overflow: visible;
+  border-radius: 10px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(var(--pri-top), var(--pri-bot));
+    box-shadow: 0 0 6px rgb(var(--pri-ink) / calc(0.4 * var(--depth)));
+  }
+}

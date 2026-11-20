@@ -1,0 +1,31 @@
+// Image: the photo sits in the aspect frame's clipped −1 field. Until it loads, a skeleton fills
+// the frame; then the photo fades in over it and settles from 104%.
+.ru-image {
+  display: block;
+  border-radius: var(--r-card);
+
+  > .ru-aspect-frame {
+    border-radius: inherit;
+  }
+  // Beats the skeleton's own card height, so it fills the frame.
+  .ru-skeleton.ru-image-skeleton {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: inherit;
+  }
+  .ru-image-photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+      opacity var(--t-enter) var(--ease-out),
+      transform var(--t-enter) var(--ease-out);
+  }
+  &[data-loaded] .ru-image-photo {
+    opacity: 1;
+    transform: none;
+  }
+}

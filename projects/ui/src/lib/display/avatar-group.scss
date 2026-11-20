@@ -1,0 +1,31 @@
+@use '../../../styles/fan';
+
+.ru-avatar-group {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+  @include fan.fan(
+    '.ru-avatar',
+    calc(var(--group-size) * 0.3),
+    var(--fan-gap),
+    '[data-open]',
+    translate var(--t-hover) var(--ease-out)
+  );
+}
+.ru-avatar-group-row {
+  display: flex;
+  align-items: center;
+}
+.ru-avatar-group-row > .ru-avatar { outline: none; }
+// Each avatar's hit area reaches halfway into the gaps around it, so the pointer is always over the
+// nearest one and its tooltip stays up between avatars.
+.ru-avatar-group-row > .ru-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ru-avatar-group[data-open] .ru-avatar-group-row > .ru-avatar::after {
+  inset: 0 calc(max(0px, var(--fan-gap)) / -2);
+}
+.ru-avatar-group-row > .ru-avatar:hover { translate: 0 0.5px; }
+.ru-avatar-group-row > .ru-avatar:focus-visible > .ru-avatar-body { --s-focus: 1; }

@@ -58,6 +58,16 @@
   --yellow-800: #e8ca17;
   --yellow-900: #736302;
   --yellow-1000: #2e2601;
+  --red-100: #fff4f1;
+  --red-200: #ffeeeb;
+  --red-300: #fee5df;
+  --red-400: #fed7ce;
+  --red-500: #ffbbac;
+  --red-600: #f08b76;
+  --red-700: #e03c1b;
+  --red-800: #c82800;
+  --red-900: #b12b0f;
+  --red-1000: #4a0d03;
   --lime-100: #f4f9ef;
   --lime-200: #eff5e8;
   --lime-300: #e5efda;
@@ -148,6 +158,7 @@
   --orange-on: #111111;
   --amber-on: #111111;
   --yellow-on: #111111;
+  --red-on: #ffffff;
   --lime-on: #111111;
   --green-on: #111111;
   --teal-on: #111111;

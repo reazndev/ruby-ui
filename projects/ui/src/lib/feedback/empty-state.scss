@@ -1,0 +1,71 @@
+:host {
+  display: block;
+  color: var(--fg-2);
+  font-size: 14px;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 16px;
+  text-align: center;
+}
+// Ground-level box: no paint of its own, it only lays the parts out, so it blends onto cards too.
+// Wrapped in :where() so overrides like `.ru-chart-message [data-layer]` still win.
+:host(:not([data-variant='well'])) :where(.box) {
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-ring: transparent;
+  --s-hl: transparent;
+  --s-shade: transparent;
+  --s-inset: transparent;
+}
+.icon {
+  font-size: 20px;
+  color: var(--fg-2);
+}
+.text {
+  margin: 0;
+  max-width: 32ch;
+  text-wrap: balance;
+}
+.action {
+  display: flex;
+  justify-content: center;
+  &:empty { display: none; }
+}
+
+// B: the stack sits in a recessed well, like an empty tray.
+:host([data-variant='well']) {
+  .box {
+    gap: 12px;
+    padding: 32px 20px;
+    border-radius: var(--r-card);
+  }
+  .icon {
+    font-size: 28px;
+    color: var(--fg-3);
+    --icon-stroke: 1.4;
+  }
+}
+
+// C: one line, action at the end.
+:host([data-variant='row']) {
+  .box {
+    flex-direction: row;
+    gap: 12px;
+    padding: 12px 8px 12px 12px;
+    text-align: left;
+  }
+  .icon { font-size: 16px; }
+  .text {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+  }
+}
+@media (max-width: 480px) {
+  :host([data-variant='row']) .box { flex-wrap: wrap; }
+}

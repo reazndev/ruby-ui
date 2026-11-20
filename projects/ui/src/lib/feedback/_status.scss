@@ -1,0 +1,38 @@
+// Maps `data-status` to local variables, so every feedback component colors itself the same way:
+// --st (solid fill), --st-fg (text on the page), --st-bg (tint), --st-line, --st-on (text on solid).
+// Neutral uses the ruby primary for fills and the secondary text color for glyphs.
+// Include it inside the rule that carries `data-status`, e.g. `:host { @include status.vars; }`.
+@mixin vars {
+  --st: var(--ruby-700);
+  --st-fg: var(--fg-2);
+  --st-bg: var(--gray-200);
+  --st-line: var(--gray-500);
+  --st-on: var(--pri-fg);
+  @each $role in ('success', 'warning', 'info', 'danger') {
+    &[data-status='#{$role}'] {
+      --st: var(--#{$role});
+      --st-fg: var(--#{$role}-fg);
+      --st-bg: var(--#{$role}-bg);
+      --st-line: var(--#{$role}-line);
+      --st-on: var(--#{$role}-on);
+    }
+  }
+}
+
+// A small lowkey-3D disc in the status color: a white cap over the fill, top highlight, soft drop.
+// Fill and cap are separate layers so the fill color can transition when the status changes.
+@mixin disc {
+  border-radius: 50%;
+  color: var(--st-on);
+  background: linear-gradient(rgb(255 255 255 / calc(var(--grad) * 0.5)), transparent 70%) var(--st);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / calc(0.3 * var(--hl))),
+    inset 0 -1px 0 rgb(0 0 0 / calc(0.16 * var(--depth))),
+    0 0 0 1px color-mix(in oklab, var(--st), #000 18%),
+    0 1px 2px color-mix(in oklab, var(--st), transparent calc(100% - 40% * var(--depth))),
+    0 3px 8px -2px color-mix(in oklab, var(--st), transparent calc(100% - 45% * var(--depth)));
+  transition:
+    background-color var(--t-morph) var(--ease-out),
+    box-shadow var(--t-morph) var(--ease-out),
+    color var(--t-morph) var(--ease-out);
+}

@@ -1,0 +1,69 @@
+import { isPlatformBrowser } from '@angular/common';
+import { DestroyRef, Injectable, LOCALE_ID, PLATFORM_ID, Pipe, PipeTransform, inject, signal } from '@angular/core';
+
+export type RuTimeInput = Date | string | number;
+export type RuRelativeStyle = 'long' | 'short' | 'narrow';
+
+const UNITS: readonly (readonly [Intl.RelativeTimeFormatUnit, number])[] = [
+  ['year', 365 * 86400],
+  ['month', 30 * 86400],
+  ['week', 7 * 86400],
+  ['day', 86400],
+  ['hour', 3600],
+  ['minute', 60],
+  ['second', 1],
+];
+
+/** "2h ago", "yesterday", "in 3 days": the largest unit that fits, rounded. */
+export function relativeTime(value: RuTimeInput, now = Date.now(), style: RuRelativeStyle = 'narrow', locale = 'en'): string {
+  const seconds = (new Date(value).getTime() - now) / 1000;
+  const [unit, size] = UNITS.find(([, s]) => Math.abs(seconds) >= s) ?? UNITS[UNITS.length - 1];
+  const amount = Math.abs(seconds) < 45 ? 0 : Math.round(seconds / size);
+  return new Intl.RelativeTimeFormat(locale, { style, numeric: 'auto' }).format(amount, unit);
+}
+
+/** Values closer to now than this keep ticking; older ones change too slowly to need it. */
+const RECENT_MS = 86_400_000;
+const TICK_MS = 30_000;
+
+/**
+ * One clock for every relative time on the page. The timer starts when the first recent value
+ * reads it, and each tick re-renders only the views that read it.
+ */
+@Injectable({ providedIn: 'root' })
+export class RuRelativeClock {
+  private readonly tick = signal(0);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private timer?: ReturnType<typeof setInterval>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
+  }
+
+  /** Subscribes the reading view to the next ticks. */
+  track(): void {
+    if (!this.timer && this.browser) this.timer = setInterval(() => this.tick.update((n) => n + 1), TICK_MS);
+    this.tick();
+  }
+}
+
+/**
+ * Formats a date relative to now. Values within a day of now refresh every 30 seconds on a shared
+ * timer, so "now" turns into "1m ago" without a new value.
+ *
+ *   {{ pushedAt | ruRelativeTime }}            2h ago
+ *   {{ pushedAt | ruRelativeTime: 'long' }}    2 hours ago
+ */
+@Pipe({ name: 'ruRelativeTime', pure: false })
+export class RuRelativeTimePipe implements PipeTransform {
+  private readonly locale = inject(LOCALE_ID);
+  private readonly clock = inject(RuRelativeClock);
+
+  transform(value: RuTimeInput | null | undefined, style: RuRelativeStyle = 'narrow'): string {
+    if (value == null) return '';
+    const now = Date.now();
+    // Impure, so the template reads the clock on every run and keeps the dependency.
+    if (Math.abs(new Date(value).getTime() - now) < RECENT_MS) this.clock.track();
+    return relativeTime(value, now, style, this.locale);
+  }
+}

@@ -1,0 +1,237 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  output,
+  signal,
+  untracked,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
+import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
+import { FAN_STAGGER } from '../../display/avatar-group';
+import { RuContentSwap } from '../../effects/content-swap';
+import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
+import { motionBlur } from '../../foundations/motion/effects';
+import { RuIndicator } from '../../foundations/indicator/indicator';
+import { RuHoverZone } from '../../foundations/interactions/hover-zone';
+import { RuInteractive } from '../../foundations/interactions/interactive';
+import { RuShapeAnimator } from '../../foundations/shape/animator';
+import { RuShape } from '../../foundations/shape/shape';
+import { ringBiteShape } from '../../layout/kinds';
+import { RuShapeClip } from '../shape-clip/shape-clip';
+import { RuAutoFit } from '../shared/auto-fit';
+import { RuLetterRoll } from './letter-roll';
+
+export interface RuRosterPerson {
+  readonly name: string;
+  /** Photo URL. Without one the avatar shows initials on the person's hue. */
+  readonly image?: string;
+  /** A palette hue (`ruby`, `teal`, `amber`…). Defaults cycle through the palette. */
+  readonly hue?: string;
+}
+
+/**
+ * - `display`: a hero-sized name that rolls, and a ruby dot that springs to the hot avatar.
+ * - `tray`: round-square avatars in a well; the hot one grows and the name below rolls letter by letter.
+ * - `stack`: overlapping circles that fan apart on hover, with a tooltip that slides between them.
+ */
+export type RuRosterVariant = 'display' | 'tray' | 'stack';
+
+const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'cyan'];
+
+/**
+ * An avatar group that answers the pointer: the nearest avatar is always the hot one (no dead
+ * zones), and its name rolls in the direction of travel. Arrow keys move between avatars.
+ * While loading under `ruSkeleton` the avatars become bones and the group label stays.
+ *
+ *   <ru-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
+ */
+@Component({
+  selector: 'ru-roster',
+  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RuShape, RuInteractive, RuHoverZone, RuIndicator, RuShapeClip, RuLetterRoll, RuContentSwap, RuAutoFit],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div
+      #row
+      class="row"
+      role="group"
+      [attr.aria-label]="label() || null"
+      ruShape
+      [attr.data-layer]="variant() === 'tray' ? -2 : null"
+      ngpRovingFocusGroup
+      ngpRovingFocusGroupOrientation="horizontal"
+      ruHoverZone=".item"
+      (ruHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)"
+      (focusout)="leaveFocus($event)"
+    >
+      @if (variant() === 'display') {
+        <span class="dot" [ruIndicator]="activeItem()"></span>
+      }
+      @for (p of shown(); track p.name; let i = $index) {
+        <button
+          #item
+          type="button"
+          class="item"
+          ngpRovingFocusItem
+          ruInteractive
+          [attr.aria-label]="p.name"
+          [attr.data-i]="i"
+          [attr.data-active]="active() === i ? '' : null"
+          [style.--i]="i"
+          (focus)="focused.set(i)"
+          (click)="picked.emit(p)"
+        >
+          <span #face class="face" [ruShape]="biteKind()" [ruShapeTarget]="biteOf(i)" [style.--face]="'var(--' + hue(p, i) + '-700)'" [style.color]="'var(--' + hue(p, i) + '-on)'">
+            @if (p.image) {
+              <img ruShapeClip [src]="p.image" alt="" />
+            } @else {
+              {{ initials(p.name) }}
+            }
+          </span>
+        </button>
+      }
+      @if (more()) {
+        <span #item class="item more" role="img" [attr.aria-label]="moreName()" [attr.data-i]="shown().length" [attr.data-active]="active() === shown().length ? '' : null" [style.--i]="shown().length">
+          <span #face class="face" [ruShape]="biteKind()">+{{ more() }}</span>
+        </span>
+      }
+      @if (variant() === 'stack') {
+        <span #tip class="tip-anchor" aria-hidden="true" [attr.data-on]="active() !== null ? '' : null" [style.--at]="tipAt()">
+          <span class="tip" ruShape data-layer="2">
+            <ru-content-swap [key]="tipKey()" [direction]="direction()">{{ nameAt(tipAt()) }}</ru-content-swap>
+          </span>
+        </span>
+      }
+    </div>
+    @if (variant() === 'display') {
+      <ru-letter-roll class="name" ruSkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" [ruAutoFit]="name()" [ruAutoFitMax]="60" />
+    } @else if (variant() === 'tray') {
+      <ru-letter-roll class="name" ruSkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
+    }
+  `,
+  styleUrl: './hover-roster.scss',
+  host: { class: 'ru-roster', '[attr.data-variant]': 'variant()' },
+})
+export class RuRoster {
+  readonly people = input.required<readonly RuRosterPerson[]>();
+  readonly variant = input<RuRosterVariant>('display');
+  /** The group's name, shown while no avatar is hot. */
+  readonly label = input('');
+  /** How many avatars to show; the rest gather in a `+N` chip. All by default. */
+  readonly max = input(Infinity);
+  readonly picked = output<RuRosterPerson>();
+
+  protected readonly hovered = signal<number | null>(null);
+  protected readonly focused = signal<number | null>(null);
+  protected readonly active = computed(() => this.hovered() ?? this.focused());
+  protected readonly shown = computed(() => this.people().slice(0, this.max()));
+  protected readonly more = computed(() => this.people().length - this.shown().length);
+  protected readonly moreName = computed(() => `${this.more()} more`);
+  protected readonly name = computed(() => {
+    const i = this.active();
+    return i === null ? this.label() : this.nameAt(i);
+  });
+  /** 1 when the hot avatar moved right, -1 when it moved left; kept while nothing is hot. */
+  protected readonly direction = linkedSignal<number | null, number>({
+    source: this.active,
+    computation: (next, prev) => {
+      const from = prev?.source;
+      if (next === null || from === null || from === undefined) return prev?.value ?? 1;
+      return Math.sign(next - from) || prev!.value;
+    },
+  });
+  /** The tooltip index; it stays on the last avatar while it fades out. */
+  protected readonly tipAt = linkedSignal<number | null, number>({
+    source: this.active,
+    computation: (next, prev) => next ?? prev?.value ?? 0,
+  });
+
+  /** Changes only between avatars, so the tooltip appears with its name instead of swapping it in. */
+  protected readonly tipKey = linkedSignal<number | null, number>({
+    source: this.active,
+    computation: (next, prev) => (next === null || prev?.source === null || prev?.source === undefined ? (prev?.value ?? 0) : next),
+  });
+
+  private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
+  private readonly tip = viewChild<ElementRef<HTMLElement>>('tip');
+  private readonly motion = inject(RuMotion);
+  protected readonly activeItem = computed(() => {
+    const i = this.active();
+    return i === null ? null : (this.items()[i]?.nativeElement ?? null);
+  });
+
+  /** In the stack each face is cut around the next one with the shape engine, as the avatar group is. */
+  /** Hovered or focused: the stack fans out. */
+  private readonly open = computed(() => this.active() !== null);
+  protected readonly biteKind = computed(() => (this.variant() === 'stack' ? ringBiteShape : ''));
+  private readonly faces = viewChildren('face', { read: ElementRef });
+  private readonly faceShapes = viewChildren('face', { read: RuShape });
+  private readonly animator = inject(RuShapeAnimator);
+
+  protected biteOf(i: number): HTMLElement | null {
+    return this.variant() === 'stack' ? (this.faces()[i + 1]?.nativeElement ?? null) : null;
+  }
+
+  constructor() {
+    // The faces move without resizing while the stack fans, so redraw their cuts every frame.
+    let stop: (() => void) | null = null;
+    afterRenderEffect(() => {
+      if (this.variant() !== 'stack') return;
+      this.open();
+      untracked(() => {
+        stop?.();
+        const end = performance.now() + this.motion.ms(RU_DURATION.move + FAN_STAGGER * this.faceShapes().length) + 60;
+        stop = this.animator.drive((now) => now < end, () => this.faceShapes());
+      });
+    });
+    // The tooltip slides between avatars with a light blur; it appears in place without sliding.
+    let shownAt: number | null = null;
+    afterRenderEffect({
+      write: () => {
+        const at = this.active();
+        const tip = this.tip()?.nativeElement;
+        untracked(() => {
+          if (!tip) return;
+          if (at !== null && shownAt === null) {
+            // The new position is in the DOM but not yet styled: snap to it with transitions off.
+            tip.setAttribute('data-still', '');
+            void tip.offsetWidth;
+            tip.removeAttribute('data-still');
+          } else if (at !== null && shownAt !== null && at !== shownAt) {
+            motionBlur(tip, this.motion.ms(RU_DURATION.move), Math.min(1.6, Math.abs(at - shownAt) * 0.9), 'x');
+          }
+          shownAt = at;
+        });
+      },
+    });
+  }
+
+  /** The name for an item: a person's, or the `+N` chip's. */
+  protected nameAt(i: number): string {
+    return i === this.shown().length && this.more() ? this.moreName() : (this.shown()[i]?.name ?? '');
+  }
+
+  protected hue(p: RuRosterPerson, i: number): string {
+    return p.hue ?? HUES[i % HUES.length];
+  }
+
+  protected initials(name: string): string {
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join('');
+  }
+
+  protected leaveFocus(e: FocusEvent): void {
+    const row = e.currentTarget as HTMLElement;
+    if (!row.contains(e.relatedTarget as Node | null)) this.focused.set(null);
+  }
+}

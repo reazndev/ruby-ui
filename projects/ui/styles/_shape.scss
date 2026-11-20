@@ -1,0 +1,160 @@
+// Shape engine paint and the layer → paint mapping.
+// The SVG behind each shaped element draws its surface; the element keeps border-radius (read as
+// the corner radius) but drops its background and box-shadow once drawn.
+
+$paint-parts: ('top', 'bot', 'ring', 'hl', 'shade', 'inset', 'drop');
+
+// Sets the --s-* paint from one bundle, e.g. `@include paint('p1')`.
+@mixin paint($bundle) {
+  @each $part in $paint-parts {
+    --s-#{$part}: var(--#{$bundle}-#{$part});
+  }
+}
+
+// A solid color turned into a lowkey-3D cap: lighter top (scaled by --grad), darker ring, white
+// highlight and shade. The primary paint uses the same recipe. Small fills (badges, bars, dots)
+// pass a larger $lift so the gradient still shows at a few pixels tall.
+@function cap-top($color, $lift: 18%) {
+  @return color-mix(in oklab, #{$color}, #fff calc(var(--grad) * #{$lift}));
+}
+@function cap-ring($color) {
+  @return color-mix(in oklab, #{$color}, #000 24%);
+}
+$cap-hl: rgb(255 255 255 / calc(0.28 * var(--hl)));
+$cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
+
+// The --s-* paint of a shaped element in one solid color, e.g. `@include solid-cap(var(--danger))`.
+@mixin solid-cap($color, $lift: 18%) {
+  --s-top: #{cap-top($color, $lift)};
+  --s-bot: #{$color};
+  --s-ring: #{cap-ring($color)};
+  --s-hl: #{$cap-hl};
+  --s-shade: #{$cap-shade};
+}
+
+// The same cap as CSS paint, for small unshaped fills.
+@mixin solid-cap-css($color, $lift: 32%) {
+  background: linear-gradient(cap-top($color, $lift), $color);
+  box-shadow:
+    inset 0 1px 0 $cap-hl,
+    0 0 0 0.5px cap-ring($color),
+    0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
+}
+
+@mixin layers {
+  // Paint does not inherit: every shaped or layered element starts blank.
+  :where([data-shape], [data-layer]) {
+    --s-top: transparent;
+    --s-bot: transparent;
+    --s-ring: transparent;
+    --s-hl: transparent;
+    --s-shade: transparent;
+    --s-inset: transparent;
+    --s-drop: drop-shadow(0 0 0 transparent);
+    --s-focus: 0;
+  }
+
+  :where([data-layer='-2']) { @include paint('n2'); }
+  :where([data-layer='-1']) { @include paint('n1'); }
+  :where([data-layer='0']) { @include paint('g0'); }
+  :where([data-layer='1']) { @include paint('s1'); }
+  :where([data-layer='1'][data-paint='control']) { @include paint('p1'); }
+  :where([data-layer='1'][data-paint='primary']) {
+    @include paint('pri');
+    color: var(--pri-fg);
+  }
+  :where([data-layer='2']) { @include paint('p2'); }
+
+  // Hover: brighter paint and a tighter shadow (the sink itself is in _interactions.scss).
+  $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+  :where(.ru-interactive[data-layer='-2']#{$hover}) { --s-ring: var(--n2-hover-ring); }
+  :where(.ru-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
+  :where(.ru-interactive[data-layer='1'][data-paint='surface']#{$hover}) { --s-drop: var(--p1-drop-hover); }
+  @each $paint, $bundle in ('control': 'p1', 'primary': 'pri') {
+    :where(.ru-interactive[data-layer='1'][data-paint='#{$paint}']#{$hover}) {
+      --s-top: var(--#{$bundle}-hover-top);
+      --s-bot: var(--#{$bundle}-hover-bot);
+      --s-ring: var(--#{$bundle}-hover-ring);
+      --s-hl: var(--#{$bundle}-hover-hl);
+      --s-shade: var(--#{$bundle}-hover-shade);
+      --s-drop: var(--#{$bundle}-drop-hover);
+    }
+  }
+
+  // Press: the surface goes down, so its drop shadow goes and an inner shadow appears.
+  :where(.ru-interactive[data-layer][data-press]:not([data-disabled])) {
+    --s-drop: drop-shadow(0 0 0 transparent);
+    --s-hl: transparent;
+    --s-inset: var(--n1-inset);
+  }
+  :where(.ru-interactive[data-layer='1'][data-paint='primary'][data-press]:not([data-disabled])) {
+    --s-inset: var(--pri-press-inset);
+  }
+
+  // Fallback before the engine draws (SSR, no JS): plain CSS paint with the element's own corners.
+  :where([data-layer]:not([data-shaped])) {
+    background: linear-gradient(var(--s-top), var(--s-bot));
+    box-shadow: inset 0 0 0 1px var(--s-ring);
+  }
+}
+
+@mixin engine {
+  :where([data-shaped]) {
+    position: relative;
+  }
+  [data-shaped] {
+    isolation: isolate;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .ru-shape,
+  .ru-shape-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .ru-shape {
+    filter: var(--s-drop);
+    transition: filter var(--t-hover) var(--ease-out);
+
+    .s-top { stop-color: var(--s-top); }
+    .s-bot { stop-color: var(--s-bot); }
+    .s-hl { stop-color: var(--s-hl); }
+    .s-mid { stop-color: transparent; }
+    .s-shade { stop-color: var(--s-shade); }
+    stop { transition: stop-color var(--t-hover) var(--ease-out); }
+    .s-inset { fill: #000; }
+    .s-inset-flood { flood-color: var(--s-inset); }
+    .s-ring {
+      fill: none;
+      stroke: var(--s-ring);
+      stroke-width: 2;
+      transition: stroke var(--t-hover) var(--ease-out);
+    }
+    .s-edge { fill: none; stroke-width: 2; }
+  }
+
+  // Focus ring that follows the outline. Shown on keyboard focus, or when a component sets
+  // `--s-focus: 1` (fields on :focus-within, for example).
+  .ru-shape-ring {
+    fill: none;
+    stroke: var(--focus);
+    stroke-width: var(--focus-width);
+    opacity: var(--s-focus);
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
+  [data-shaped]:is(:focus-visible, [data-focus-visible]) {
+    --s-focus: 1;
+    outline: none;
+  }
+
+  // Popups stay on top: a surface holding an open popup rises above its siblings. ng-primitives
+  // marks open triggers with data-open; use data-ru-open for anything else that opens in place.
+  [data-shaped]:has([data-open], [data-ru-open]) {
+    z-index: var(--z-lift);
+  }
+}

@@ -1,0 +1,139 @@
+// Skeletons. Global, because the auto skeleton styles content it does not own.
+
+// The light sweep: a soft band that crosses left to right, then rests a moment. Holds still at
+// Instant (and so under reduced motion).
+@mixin sweep {
+  background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%) no-repeat;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+// A block placed by hand.
+.ru-skeleton {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+
+  &[data-form='pill'] {
+    width: 96px;
+    height: var(--h-md);
+    border-radius: var(--r);
+  }
+  &[data-form='card'] {
+    height: 120px;
+    border-radius: var(--r-card);
+  }
+  &[data-form='circle'] {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+  &::after {
+    @include sweep;
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-size: 260% 100%;
+    animation: ru-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) infinite;
+  }
+  &[data-still]::after { content: none; }
+}
+@keyframes ru-skeleton-sweep {
+  0% { background-position: 100% 0; }
+  75%, 100% { background-position: 0% 0; }
+}
+
+// Initial mount delay: hides placeholder sample data before bones appear, so fake text never flashes
+// while keeping painted containers (cards, panels) steady.
+// Text hides by its fill. `color` goes clear too (for currentColor marks) except on the ancestors of
+// a skipped element, which must hand their real color down to it.
+@mixin clear-text {
+  &,
+  & :not([ruskeletonskip], [ruskeletonskip] *) {
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    caret-color: transparent !important;
+  }
+  &:not(:has([ruskeletonskip])),
+  & :not([ruskeletonskip], [ruskeletonskip] *, :has([ruskeletonskip])) {
+    color: transparent !important;
+  }
+}
+
+[data-ru-skeleton='pending'] {
+  pointer-events: none;
+  user-select: none;
+  @include clear-text;
+  & :is(img, video, canvas, iframe, ru-icon, ru-avatar, ru-status-dot, button, input, textarea, select, progress, meter, svg:not(.ru-shape, .ru-shape-ring), [rubone]):not([ruskeletonskip], [ruskeletonskip] *) {
+    visibility: hidden !important;
+  }
+  & [ruskeletonskip],
+  & [ruskeletonskip] * {
+    visibility: visible !important;
+    -webkit-text-fill-color: currentColor !important;
+    pointer-events: auto;
+  }
+}
+
+// Auto skeleton, loading: the content keeps its layout but goes invisible; blocks hide their own
+// paint and text goes clear, while painted containers (cards, tiles) stay. `ruSkeletonSkip` keeps
+// an element as it is.
+[data-ru-skeleton='loading'] {
+  pointer-events: none;
+  user-select: none;
+  @include clear-text;
+  &,
+  & :not([ruskeletonskip], [ruskeletonskip] *) {
+    transition: none !important;
+  }
+  & [ruskeletonskip],
+  & [ruskeletonskip] * {
+    -webkit-text-fill-color: currentColor !important;
+    pointer-events: auto;
+  }
+  &[data-ru-bone],
+  & [data-ru-bone] {
+    visibility: hidden !important;
+  }
+}
+
+// Synchronous color-read frame at the start of reveal: suppress CSS transitions so `getComputedStyle`
+// reads final colors instead of mid-transition transparent.
+[data-ru-skeleton='reveal-measure'],
+[data-ru-skeleton='reveal-measure'] * {
+  transition: none !important;
+}
+
+// The bones of one region, portaled on document.body so the host's child list and stacking stay intact.
+ru-bones {
+  position: fixed;
+  left: 0;
+  top: 0;
+  margin: 0;
+  z-index: var(--z-raised);
+  display: block;
+  visibility: visible;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+// One sweep for every bone of the region, clipped to their outlines.
+.ru-bones-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  &::before {
+    @include sweep;
+    content: '';
+    position: absolute;
+    inset: 0;
+    animation: ru-bones-sweep calc(1.8s * var(--speed)) var(--ease-io) var(--phase, 0ms) infinite;
+  }
+}
+@keyframes ru-bones-sweep {
+  0% { translate: -100% 0; }
+  75%, 100% { translate: 100% 0; }
+}

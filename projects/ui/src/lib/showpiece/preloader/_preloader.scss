@@ -1,0 +1,29 @@
+// Host rules every preloader shares: cover the positioned parent, vanish once done.
+// Include at the root of a component stylesheet.
+@mixin host {
+  :host {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-lift, 20);
+    display: block;
+    overflow: hidden;
+    container-type: size;
+    border-radius: inherit;
+  }
+
+  :host([data-phase='exit']) {
+    pointer-events: none;
+  }
+
+  :host([data-phase='done']) {
+    display: none;
+  }
+}
+
+// A canvas or SVG that fills the host.
+@mixin fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

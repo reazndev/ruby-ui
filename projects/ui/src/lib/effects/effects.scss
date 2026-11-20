@@ -1,0 +1,247 @@
+// Global CSS for the effects. Loaded once by loadEffectStyles(); every selector is prefixed `ru-`.
+// Durations read `--speed`, so `--speed: 0` (Instant) stops every looping effect.
+
+.ru-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ── Content swap ─────────────────────────────────────────────────────────
+
+.ru-content-swap {
+  position: relative;
+  display: inline-grid;
+  justify-items: start;
+  gap: inherit;
+  vertical-align: bottom;
+}
+
+// Vertical swaps stay inside the line and fade at its edges.
+.ru-content-swap[data-axis='y'] {
+  overflow-y: clip;
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+.ru-swap-body {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  white-space: nowrap;
+}
+
+// A frozen copy of the old content while it leaves.
+.ru-swap-ghost {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+
+  &,
+  * {
+    animation: none !important;
+  }
+}
+
+// ── Sliding number ───────────────────────────────────────────────────────
+
+.ru-sliding-number {
+  --ru-num-h: 1.15em;
+  position: relative;
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ru-num-h);
+}
+
+.ru-num-cells {
+  position: relative;
+  display: inline-flex;
+  height: var(--ru-num-h);
+}
+
+.ru-num-dg,
+.ru-num-ch {
+  display: inline-block;
+  height: var(--ru-num-h);
+  overflow: hidden;
+}
+
+// Soft top and bottom edges, so digits fade as they roll out of the window.
+.ru-num-dg {
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+
+.ru-num-strip {
+  display: block;
+  white-space: pre;
+  text-align: center;
+  line-height: var(--ru-num-h);
+}
+
+.ru-num-ch {
+  white-space: pre;
+}
+
+.ru-num-fx {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// ── Text loop ────────────────────────────────────────────────────────────
+
+.ru-text-loop {
+  display: inline-block;
+}
+
+.ru-loop-letter {
+  display: inline-block;
+  white-space: pre;
+  animation: ru-letter-in calc(var(--t-enter, 320ms) * 1.2) var(--ease-out, ease-out) backwards;
+  animation-delay: calc(var(--i) * 28ms * var(--speed, 1));
+}
+
+@keyframes ru-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    filter: blur(2px);
+  }
+}
+
+// ── Text shimmer ─────────────────────────────────────────────────────────
+
+.ru-shimmer {
+  --ru-shimmer-base: var(--fg-3);
+  --ru-shimmer-peak: var(--fg);
+  color: var(--ru-shimmer-base);
+  background: linear-gradient(
+      100deg,
+      var(--ru-shimmer-base) 38%,
+      var(--ru-shimmer-peak) 50%,
+      var(--ru-shimmer-base) 62%
+    )
+    100% 0 / 300% 100% no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ru-shimmer-sweep calc(2200ms * var(--speed, 1)) linear infinite;
+}
+
+@keyframes ru-shimmer-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+// Instant: no loop, the label rests in its base color.
+:root[data-speed='0'] .ru-shimmer {
+  animation: none;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+// ── Text scramble ────────────────────────────────────────────────────────
+
+// The final character keeps its width; a scrambled glyph is drawn over it.
+.ru-scr-ch {
+  position: relative;
+  white-space: pre;
+
+  &[data-glyph] {
+    color: transparent;
+
+    &::after {
+      content: attr(data-glyph);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--fg-3);
+    }
+  }
+}
+
+// ── Text reveal ──────────────────────────────────────────────────────────
+
+.ru-reveal-word {
+  display: inline-block;
+}
+
+// ── Spotlight ────────────────────────────────────────────────────────────
+
+.ru-spotlight {
+  --ru-spot-size: 220px;
+  // Ink at a low share, not --hover-fill: on a white card the hover tint and the white highlight
+  // both vanish, while ink reads as a soft sheen in light and a glow in dark.
+  --ru-spot: color-mix(in oklab, var(--fg) 8%, transparent);
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    // Above the surface paint (the shape SVG is also at -1, earlier in the DOM), under the content.
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(circle calc(var(--ru-spot-size) * 0.35) at var(--ru-spot-x, 50%) var(--ru-spot-y, 50%), var(--s-hl, transparent), transparent),
+      radial-gradient(circle var(--ru-spot-size) at var(--ru-spot-x, 50%) var(--ru-spot-y, 50%), var(--ru-spot), transparent);
+    transition: opacity var(--t-hover, 150ms) var(--ease-out, ease-out);
+  }
+
+  &[data-spot]::after {
+    opacity: 1;
+  }
+}
+
+// ── Progressive blur ─────────────────────────────────────────────────────
+
+.ru-progressive-blur {
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+
+  &[data-side='top'],
+  &[data-side='bottom'] {
+    inset-inline: 0;
+    height: var(--ru-blur-size, 30%);
+  }
+
+  &[data-side='top'] {
+    top: 0;
+  }
+
+  &[data-side='bottom'] {
+    bottom: 0;
+  }
+
+  &[data-side='left'],
+  &[data-side='right'] {
+    inset-block: 0;
+    width: var(--ru-blur-size, 30%);
+  }
+
+  &[data-side='left'] {
+    left: 0;
+  }
+
+  &[data-side='right'] {
+    right: 0;
+  }
+}
+
+.ru-pblur-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}

@@ -1,0 +1,97 @@
+@use 'scroll-lock';
+
+// Scrim: a sibling behind the panel that dims and blurs the page.
+.ru-dialog-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
+  opacity: 0;
+  transition: opacity var(--t-enter) var(--ease-out);
+
+  &[data-on] {
+    opacity: 1;
+  }
+  &[data-exit] {
+    opacity: 0;
+    transition-duration: var(--t-hover);
+  }
+}
+
+@include scroll-lock.rules;
+
+.ru-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  color: var(--fg);
+  font: 400 14px/1.5 var(--font);
+  outline: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-enter) var(--ease-spring);
+
+  &[data-enter] {
+    opacity: 1;
+    transform: none;
+  }
+  // Shrinks back into the trigger's box (set by the morph), or settles in place without one.
+  &[data-exit] {
+    opacity: 0;
+    transform: var(--dialog-exit, scale(0.97));
+    transition:
+      opacity var(--t-move) var(--ease-io),
+      transform var(--t-move) var(--ease-io);
+  }
+}
+
+.ru-dialog-surface {
+  box-sizing: border-box;
+  max-height: inherit;
+  padding: 22px;
+  border-radius: var(--r-card);
+  display: flex;
+  flex-direction: column;
+}
+.ru-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  // Room for focus rings, which the scroller would otherwise clip.
+  margin: -4px;
+  padding: 4px;
+}
+.ru-dialog-title {
+  margin: 0;
+  font: 650 17px/1.3 var(--font);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+// Plain danger: no badge, the title carries the tone and the confirm wears danger paint.
+.ru-dialog[data-tone='danger'] .ru-dialog-title {
+  color: var(--danger-fg);
+}
+.ru-dialog-description {
+  margin: 0;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.ru-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}

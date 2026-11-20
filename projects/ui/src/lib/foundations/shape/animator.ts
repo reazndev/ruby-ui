@@ -1,0 +1,89 @@
+import { DOCUMENT, Injectable, inject } from '@angular/core';
+
+/** Something drawn in two passes, so many of them share one layout per frame. */
+export interface RuDrawable {
+  /** Reads layout only, and returns the writes that draw the result (null when hidden). */
+  measure(): (() => void) | null;
+}
+
+interface Driver {
+  step(now: number): boolean;
+  shapes(): Iterable<RuDrawable>;
+}
+
+/**
+ * One animation-frame loop for every shape that redraws while something moves. Each frame runs all
+ * drivers' steps first (they write the styles that move things), then measures every shape they
+ * name (reads only), then paints them all (writes only). However many shapes and components animate
+ * at once, a frame costs one layout and never reads after a write.
+ *
+ *   const stop = animator.drive((now) => {
+ *     item.style.height = `${spring.at(now)}px`;   // write (the first step runs at once)
+ *     return !spring.settled(now);                 // keep going?
+ *   }, () => [shape]);                             // redrawn after every step
+ *
+ * Durations belong to the driver; use RuMotion so they scale with the global speed. At Instant a
+ * driver's spring is already settled, so its first frame paints the end state and stops.
+ */
+@Injectable({ providedIn: 'root' })
+export class RuShapeAnimator {
+  private readonly win = inject(DOCUMENT).defaultView;
+  private readonly drivers = new Set<Driver>();
+  private readonly queued = new Set<RuDrawable>();
+  /** Shapes painted by the latest frame, so their ResizeObservers can skip the same redraw. */
+  private readonly painted = new Set<RuDrawable>();
+  private frame = 0;
+
+  /**
+   * Calls `step(now)` every frame until it returns false, redrawing `shapes()` after each step in
+   * the shared batch (the last frame included). Returns a function that stops it early.
+   *
+   * The first step runs at once, so the styles of the starting frame are written before the
+   * browser paints whatever state change started the motion (CSS would otherwise show the end
+   * state for a frame).
+   */
+  drive(step: (now: number) => boolean, shapes: () => Iterable<RuDrawable>): () => void {
+    const driver: Driver = { step, shapes };
+    const now = this.win?.performance.now() ?? 0;
+    if (step(now)) this.drivers.add(driver);
+    for (const shape of shapes()) this.queued.add(shape);
+    this.schedule();
+    return () => this.drivers.delete(driver);
+  }
+
+  /** Redraws the shapes in the next frame's batch. */
+  queue(...shapes: RuDrawable[]): void {
+    shapes.forEach((s) => this.queued.add(s));
+    this.schedule();
+  }
+
+  /** Whether the latest frame already painted this shape (a ResizeObserver firing for it can skip). */
+  paintedThisFrame(shape: RuDrawable): boolean {
+    return this.painted.has(shape);
+  }
+
+  private schedule(): void {
+    if (this.frame || !this.win) return;
+    // Steps get performance.now(), the same clock springs are started with.
+    this.frame = this.win.requestAnimationFrame(() => this.tick(this.win!.performance.now()));
+  }
+
+  private tick(now: number): void {
+    this.frame = 0;
+    const shapes = new Set(this.queued);
+    this.queued.clear();
+    // Writes: every driver moves its elements.
+    [...this.drivers].forEach((driver) => {
+      if (!driver.step(now)) this.drivers.delete(driver);
+      for (const shape of driver.shapes()) shapes.add(shape);
+    });
+    // Reads, then writes.
+    const paints = [...shapes].map((shape) => shape.measure());
+    paints.forEach((paint) => paint?.());
+    // ResizeObservers fire after this frame's layout; timers run after it.
+    this.painted.clear();
+    shapes.forEach((s) => this.painted.add(s));
+    this.win?.setTimeout(() => this.painted.clear());
+    if (this.drivers.size || this.queued.size) this.schedule();
+  }
+}

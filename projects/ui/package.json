@@ -9,6 +9,10 @@
   },
   "sideEffects": false,
   "exports": {
-    ".": "./src/public-api.ts"
+    ".": "./src/public-api.ts",
+    "./styles/*": {
+      "sass": "./styles/*",
+      "default": "./styles/*"
+    }
   }
 }

@@ -1,0 +1,87 @@
+@use '../../../../styles/shape';
+@use '../../../../styles/interactions';
+
+.ru-pagination {
+  // The tray (3px padding) is one control height, like the segmented control.
+  --page-h: calc(var(--h-md) - 6px);
+  // Numbers and gaps share one slot width, so the tray never resizes when the window of pages moves.
+  --page-w: max(var(--page-h), calc(var(--page-digits, 1) * 1ch + 12px));
+  display: inline-flex;
+  max-width: 100%;
+
+  @media (max-width: 639.98px) {
+    --page-h: calc(var(--h-lg) - 6px);
+  }
+}
+
+// One −2 tray holds the arrows and the numbers; only the current page is raised.
+.ru-pages {
+  @include shape.paint('n2');
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 3px;
+  border-radius: var(--r);
+}
+
+.ru-page {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-3);
+  font: var(--weight) 13px var(--font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out);
+
+  @include interactions.touch-target(before);
+
+  &[data-hot] { color: var(--fg); }
+  &[aria-current='page'] { color: var(--fg); }
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+
+.ru-page-step {
+  width: var(--page-h);
+  color: var(--fg-2);
+  font-size: 15px;
+}
+
+.ru-page-gap {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--page-w);
+  color: var(--fg-3);
+  font-size: 13px;
+}
+
+.ru-pages-hover {
+  z-index: 0;
+  border-radius: var(--r);
+  background: var(--hover-fill);
+  transition-property: transform, width, height, opacity;
+  &[data-empty] { visibility: visible; opacity: 0; }
+}
+
+.ru-pages-thumb {
+  @include shape.paint('p1');
+  z-index: 0;
+  border-radius: var(--r);
+
+  .ru-pagination[data-disabled] & { opacity: var(--disabled-opacity); }
+}

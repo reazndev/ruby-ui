@@ -1,0 +1,95 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RU_NAV_MENU, RuIcon, RuNavMenuVariant, RuSegmented, RuSwitch, RuToggle, ruBox, ruCode, ruFileText, ruGlobe, ruLayers, ruMessageCircle, ruSparkles, ruUsers, ruZap } from '@ruby/ui';
+import { SC_KIT } from '../../kit/kit';
+
+@Component({
+  selector: 'sc-nav-menu-page',
+  imports: [SC_KIT, RU_NAV_MENU, RuIcon, RuSegmented, RuSwitch, RuToggle],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <sc-page title="Navigation menu" lede="One panel slides and resizes between triggers.">
+      <div class="controls">
+        <ru-switch [(checked)]="disableCompany">Disable Company</ru-switch>
+        <ru-segmented [value]="open() ?? 'none'" (valueChange)="open.set($event === 'none' ? null : ($event ?? null))" aria-label="Open from code">
+          <button ruToggle="none">Closed</button>
+          <button ruToggle="Products">Products</button>
+          <button ruToggle="Docs">Docs</button>
+        </ru-segmented>
+      </div>
+      <sc-versions>
+        @for (v of versions; track v.name) {
+          <sc-version [name]="v.name" [label]="v.label">
+            <div class="bar">
+              <ru-nav-menu [variant]="v.variant" [value]="v.variant === 'slide' ? open() : null" (valueChange)="v.variant === 'slide' && open.set($event)" aria-label="Main">
+                <ru-nav-item label="Products">
+                  <ng-template ruNavContent>
+                    <div class="grid">
+                      @for (p of products; track p.title) {
+                        <a ruNavLink href="#" (click)="$event.preventDefault()">
+                          <span class="badge"><ru-icon [icon]="p.icon" /></span>
+                          <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
+                        </a>
+                      }
+                    </div>
+                  </ng-template>
+                </ru-nav-item>
+                <ru-nav-item label="Docs">
+                  <ng-template ruNavContent>
+                    <div class="col">
+                      @for (d of docs; track d.title) {
+                        <a ruNavLink href="#" (click)="$event.preventDefault()"><ru-icon [icon]="d.icon" />{{ d.title }}</a>
+                      }
+                    </div>
+                  </ng-template>
+                </ru-nav-item>
+                <ru-nav-item label="Company" [disabled]="disableCompany()">
+                  <ng-template ruNavContent>
+                    <div class="col">
+                      <a ruNavLink href="#" (click)="$event.preventDefault()"><ru-icon [icon]="ruUsers" />About</a>
+                      <a ruNavLink href="#" (click)="$event.preventDefault()"><ru-icon [icon]="ruGlobe" />Careers</a>
+                    </div>
+                  </ng-template>
+                </ru-nav-item>
+                <ru-nav-item label="Pricing" href="#" />
+              </ru-nav-menu>
+            </div>
+          </sc-version>
+        }
+      </sc-versions>
+    </sc-page>
+  `,
+  styles: `
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .bar { align-self: flex-start; display: flex; justify-content: center; width: 100%; padding-bottom: 220px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 2px; }
+    .col { display: grid; gap: 2px; min-width: 180px; }
+    .col ru-icon { font-size: 15px; color: var(--fg-3); }
+    .badge { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--hover-fill); color: var(--accent-fg); font-size: 16px; }
+    .text { display: grid; gap: 1px; min-width: 0; }
+    b { font-weight: 550; }
+    small { color: var(--fg-3); font-size: 12px; }
+    @media (max-width: 520px) { .grid { grid-template-columns: minmax(0, 220px); } }
+  `,
+})
+export class NavMenuPage {
+  protected readonly ruUsers = ruUsers;
+  protected readonly ruGlobe = ruGlobe;
+  protected readonly disableCompany = signal(false);
+  /** The sliding menu's open item, also set from the control above it. */
+  protected readonly open = signal<string | null>(null);
+  protected readonly versions: { name: string; label: string; variant: RuNavMenuVariant }[] = [
+    { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
+    { name: 'morph', label: 'Morphing join', variant: 'morph' },
+  ];
+  protected readonly products = [
+    { icon: ruBox, title: 'Sites', text: 'Deploy on push' },
+    { icon: ruZap, title: 'Functions', text: 'Run at the edge' },
+    { icon: ruSparkles, title: 'Agents', text: 'Ship with AI' },
+    { icon: ruLayers, title: 'Storage', text: 'Blobs and KV' },
+  ];
+  protected readonly docs = [
+    { icon: ruFileText, title: 'Guides' },
+    { icon: ruCode, title: 'API reference' },
+    { icon: ruMessageCircle, title: 'Community' },
+  ];
+}

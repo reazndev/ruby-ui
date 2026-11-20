@@ -1,0 +1,32 @@
+import { Directive, input, numberAttribute } from '@angular/core';
+import { DITHER_DEFAULTS, DitherAlgorithm, DitherEffect } from './core/dither';
+import { PixelTrigger } from './core/reveal';
+import { hostPixelEffect } from './effect';
+
+/**
+ * Dithers the image, video or canvas inside the host down to a 2–4 color token palette.
+ *
+ *   <figure ruDither="atkinson" trigger="hover"><img src="…" alt="…" /></figure>
+ */
+@Directive({ selector: '[ruDither]', exportAs: 'ruDither' })
+export class RuDither {
+  readonly algorithm = input(DITHER_DEFAULTS.algorithm, {
+    alias: 'ruDither',
+    transform: (v: DitherAlgorithm | '') => v || DITHER_DEFAULTS.algorithm,
+  });
+  /** Token names or CSS colors, sorted dark to light when drawn. */
+  readonly palette = input<readonly string[]>(DITHER_DEFAULTS.palette);
+  /** Dither pixel size in CSS pixels. */
+  readonly pixel = input(DITHER_DEFAULTS.pixel, { transform: numberAttribute });
+  readonly trigger = input<PixelTrigger>(DITHER_DEFAULTS.trigger);
+
+  private readonly fx = hostPixelEffect(
+    (host, speed) => new DitherEffect(host, speed),
+    () => ({ algorithm: this.algorithm(), palette: this.palette(), pixel: this.pixel(), trigger: this.trigger() }),
+  );
+
+  /** Plays the `view` entrance again. */
+  replay(): void {
+    this.fx()?.replay();
+  }
+}

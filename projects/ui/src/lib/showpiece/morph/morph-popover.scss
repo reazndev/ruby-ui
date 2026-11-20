@@ -1,0 +1,109 @@
+// Morphing popover. The shell is portaled to <body> and placed with fixed boxes every frame
+// (morph.ts); the shape engine redraws it from the inline border-radius, so corners stay G2.
+
+.ru-morph-popover {
+  display: inline-flex;
+}
+
+// The trigger stays in the layout (no jump) but hides behind the shell while it is out.
+.ru-mp-trigger.ru-mp-away {
+  visibility: hidden;
+}
+
+.ru-mp-shell {
+  --mp-width: min(300px, calc(100vw - 24px));
+  position: fixed;
+  z-index: var(--z-popover);
+  box-sizing: border-box;
+  color: var(--fg);
+  font: 400 14px/1.5 var(--font);
+  outline: none;
+}
+
+// Content is laid out at the card's final size from the first frame and only clipped, so it never
+// reflows while the shell grows. It hangs from the corner the card grows out of.
+.ru-mp-clip {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+}
+
+.ru-mp-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--mp-width);
+  box-sizing: border-box;
+}
+.ru-mp-shell[data-x='right'] .ru-mp-inner {
+  left: auto;
+  right: 0;
+}
+.ru-mp-shell[data-y='up'] .ru-mp-inner {
+  top: auto;
+  bottom: 0;
+}
+
+.ru-mp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h-md);
+  padding: 0 14px 0 12px;
+  font: var(--weight) 14px/1 var(--font);
+  white-space: nowrap;
+
+  ru-icon {
+    font-size: 16px;
+  }
+}
+
+// The pill's face is the card's heading; on a card that grew leftward it stays on the right,
+// where the trigger was.
+.ru-mp-shell[data-variant='pill'][data-x='right'] .ru-mp-head {
+  justify-content: flex-end;
+}
+
+.ru-mp-body {
+  padding: 6px 16px 16px;
+}
+
+// Enters after the shell has room; leaves first.
+.ru-mp-body,
+.ru-mp-shell[data-variant='corner'] .ru-mp-head {
+  opacity: 0;
+  filter: blur(2px);
+  transform: scale(0.98);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    filter var(--t-hover) var(--ease-out),
+    transform var(--t-hover) var(--ease-out);
+}
+.ru-mp-shell[data-y='down'] .ru-mp-body {
+  transform-origin: 50% 0;
+}
+.ru-mp-shell[data-y='up'] .ru-mp-body {
+  transform-origin: 50% 100%;
+}
+.ru-mp-shell[data-on] .ru-mp-body,
+.ru-mp-shell[data-on][data-variant='corner'] .ru-mp-head {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition-duration: var(--t-enter);
+}
+
+// Corner: the button that opened the card stays where it was, docked in the notch, and closes it.
+.ru-mp-shell[data-variant='corner'] {
+  .ru-mp-head {
+    padding: 0 calc(34px * var(--density) + 16px) 0 16px;
+    font-weight: 600;
+  }
+  .ru-mp-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+  }
+}

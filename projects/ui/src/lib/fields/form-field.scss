@@ -1,0 +1,49 @@
+// Form field: label, control, help text and error. Spacing and type only, no boxes.
+.ru-form-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ru-label {
+  justify-self: start;
+  color: var(--fg-2);
+  font: 500 13px/1.3 var(--font);
+  cursor: default;
+
+  &[data-disabled] { opacity: var(--disabled-opacity); }
+}
+
+.ru-form-field-messages {
+  display: grid;
+  &:empty { display: none; }
+}
+
+.ru-description,
+.ru-error {
+  margin: 0;
+  font: 400 12px/1.4 var(--font);
+}
+
+.ru-description { color: var(--fg-3); }
+
+// An error replaces the help text. The message area animates its height (ruAnimateHeight); the
+// text itself drops in from the field above it with a short blur.
+.ru-error {
+  display: none;
+  color: var(--danger-fg);
+
+  &[data-shown] {
+    display: block;
+    animation: ru-error-in var(--t-enter) var(--ease-out);
+  }
+}
+.ru-form-field:has(.ru-error[data-shown]) .ru-description { display: none; }
+
+@keyframes ru-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+    filter: blur(1.2px);
+  }
+}

@@ -1,0 +1,208 @@
+// Morphing dialog. The card lives in the page; the layer (scrim + shell) is portaled to <body>.
+// The shell is placed with fixed boxes every frame (morph.ts) and the shared parts (cover, title,
+// meta) are moved inside it, so they travel from the card to the dialog on the same spring.
+
+.ru-morph-dialog {
+  display: block;
+  width: min(100%, 260px);
+}
+.ru-morph-dialog[data-variant='split'] {
+  width: min(100%, 320px);
+}
+
+// ── The card ────────────────────────────────────────────────────────────────
+
+.ru-md-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: var(--r-card);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  .ru-md-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: calc(var(--r-card) - 6px);
+  }
+  .ru-md-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 8px 6px;
+  }
+  .ru-md-title {
+    font: 600 15px/1.3 var(--font);
+  }
+  .ru-md-meta {
+    color: var(--fg-3);
+    font: 400 13px/1.35 var(--font);
+  }
+}
+
+.ru-morph-dialog[data-variant='split'] .ru-md-card {
+  flex-direction: row;
+  align-items: center;
+
+  .ru-md-cover {
+    width: 56px;
+    height: 56px;
+    aspect-ratio: auto;
+    flex: none;
+  }
+  .ru-md-text {
+    padding: 0 12px;
+  }
+}
+
+// The card stays in the layout while its parts are away in the dialog.
+.ru-md-card.ru-md-away {
+  visibility: hidden;
+}
+
+// ── The layer ───────────────────────────────────────────────────────────────
+
+.ru-md-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
+  // Follows the morph frame by frame, so a reversed close fades back on the same spring.
+  opacity: var(--md-scrim, 0);
+}
+
+.ru-md-shell {
+  position: fixed;
+  z-index: var(--z-modal);
+  box-sizing: border-box;
+  color: var(--fg);
+  font: 400 14px/1.5 var(--font);
+  outline: none;
+}
+
+.ru-md-clip {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+}
+
+// Laid out at the dialog's final size from the first frame and only clipped, so nothing reflows.
+.ru-md-inner {
+  --md-gap: 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(520px, calc(100vw - 32px));
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.ru-md-layer[data-settled] .ru-md-inner {
+  overflow-y: auto;
+}
+
+.ru-md-cover-slot {
+  height: 280px;
+  margin: var(--md-gap) var(--md-gap) 0;
+  border-radius: calc(var(--r-card) - var(--md-gap));
+}
+
+.ru-md-cover.ru-md-fly {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  object-fit: cover;
+}
+
+.ru-md-shell .ru-md-text {
+  padding: 18px 22px 24px;
+}
+
+.ru-md-title.ru-md-fly {
+  width: fit-content;
+  margin: 0;
+  font: 650 22px/1.25 var(--font);
+  letter-spacing: -0.01em;
+  transform-origin: 0 0;
+}
+.ru-md-meta.ru-md-fly {
+  width: fit-content;
+  margin: 4px 0 0;
+  color: var(--fg-3);
+  font: 400 15px/1.35 var(--font);
+  transform-origin: 0 0;
+}
+
+.ru-md-body {
+  margin-top: 14px;
+  color: var(--fg-2);
+  font-size: 15px;
+
+  p { margin: 0 0 10px; }
+}
+
+.ru-md-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+}
+
+// Enter once the shell has room; leave first.
+.ru-md-body,
+.ru-md-close {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translateY(4px);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    filter var(--t-hover) var(--ease-out),
+    transform var(--t-hover) var(--ease-out);
+}
+.ru-md-layer[data-on] {
+  .ru-md-body,
+  .ru-md-close {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition-duration: var(--t-enter);
+  }
+}
+.ru-md-layer:not([data-on]) .ru-md-close {
+  pointer-events: none;
+}
+
+// Split: the cover fills the left half and the text sits beside it.
+.ru-md-layer[data-variant='split']:not([data-sheet]) {
+  .ru-md-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(780px, calc(100vw - 32px));
+  }
+  .ru-md-cover-slot {
+    height: auto;
+    min-height: 400px;
+    margin: var(--md-gap) 0 var(--md-gap) var(--md-gap);
+  }
+  .ru-md-text {
+    padding: 28px 26px;
+  }
+  .ru-md-title.ru-md-fly {
+    margin-right: 40px;
+  }
+}
+
+// Sheet: full width (set by morph-dialog.ts, without the scrollbar), from just below the top edge
+// to the bottom.
+.ru-md-layer[data-sheet] .ru-md-cover-slot {
+  height: 240px;
+}

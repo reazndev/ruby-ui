@@ -1,0 +1,37 @@
+// The floating panel of select, combobox and multi-select: a +2 shaped surface on the shared float
+// rules (hidden until placed, springs in from the trigger, CSS exit).
+@use '../overlays/float';
+
+@include float.keyframes;
+@include float.surface-rules;
+
+.ru-pick-float {
+  min-width: var(--ngp-select-width, var(--ngp-combobox-width, 0px));
+  max-width: calc(100vw - 16px);
+}
+
+.ru-pick-surface {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border-radius: var(--r-float);
+  max-height: min(340px, var(--ngp-select-available-height, 340px), var(--ngp-combobox-available-height, 340px));
+
+  > .ru-option-list {
+    flex: 1;
+  }
+}
+
+// `search`: the library search field sits on top of the list.
+.ru-pick-float-search {
+  min-width: max(260px, var(--ngp-select-width, 0px));
+}
+// Focus never leaves this field while the list is open, so its ring would only crowd the panel edge.
+.ru-pick-search {
+  flex: none;
+  margin-bottom: 4px;
+
+  &:focus-within {
+    --s-focus: 0;
+  }
+}

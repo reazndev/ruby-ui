@@ -1,0 +1,103 @@
+// Auth form.
+.ru-auth {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  color: var(--fg);
+  font: 400 14px/1.45 var(--font);
+}
+
+// Brand mark small and at the start, the mode switch above the steps.
+.ru-auth-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  border-radius: var(--r-card);
+}
+
+.ru-auth-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: stretch;
+}
+
+.ru-auth-mode {
+  align-self: flex-start;
+}
+
+// Steps slide sideways; the swap's body is a column here.
+.ru-auth-steps.ru-content-swap {
+  display: grid;
+  justify-items: stretch;
+
+  > .ru-swap-body,
+  > .ru-swap-ghost {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    white-space: normal;
+  }
+}
+
+.ru-auth-title {
+  margin: 0;
+  font: 650 20px/1.25 var(--font);
+  letter-spacing: -0.015em;
+}
+.ru-auth-sub {
+  margin: -6px 0 0;
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+
+  b { color: var(--fg); font-weight: 600; }
+}
+
+.ru-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+
+  > .ru-btn { width: 100%; }
+}
+
+// The error line keeps its place, so the buttons below never move when it shows. Its negative
+// margins let it borrow half of each form gap.
+.ru-auth-error {
+  min-height: 18px;
+  margin-block: -4px;
+
+  p {
+    margin: 0;
+    color: var(--danger-fg);
+    font-size: 13px;
+    line-height: 18px;
+    opacity: 0;
+    transform: translateY(-3px);
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      transform var(--t-enter) var(--ease-out);
+  }
+  &[data-shown] p {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ru-auth-alt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  margin-inline: -10px;
+}
+
+// On a surface: the form keeps its width and the surface pads around it.
+.ru-auth:not([data-surface='bare']) {
+  max-width: 388px;
+
+  .ru-auth-shell { padding: 24px; }
+}

@@ -1,0 +1,62 @@
+@use 'choice';
+
+@include choice.host;
+@include choice.label;
+@include choice.mark-row('.box', var(--box));
+
+:host {
+  --box: 18px;
+  vertical-align: middle;
+}
+
+.box {
+  position: relative;
+  flex: none;
+  width: var(--box);
+  height: var(--box);
+  border-radius: min(var(--r), calc(var(--box) / 3));
+  color: var(--pri-fg);
+  @include choice.sink;
+  @include choice.edge;
+}
+#{choice.$press} .box {
+  scale: 0.88;
+}
+:host([data-focus-visible]) .box {
+  --s-focus: 1;
+}
+
+// Checked or mixed: the well itself turns ruby.
+:host(:is([data-checked], [data-indeterminate])) .box {
+  @include choice.ruby-paint;
+  --s-inset: transparent;
+  --s-drop: var(--pri-drop);
+}
+:host(:is([data-checked], [data-indeterminate])[data-hover]:not([data-disabled])) .box {
+  @include choice.hover-paint('pri');
+}
+
+// The check and the dash draw on (dash offset over a unit path length), after the fill starts.
+.mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tick,
+.dash {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--t-press) var(--ease-out);
+}
+:host([data-checked]:not([data-indeterminate])) .tick,
+:host([data-indeterminate]) .dash {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-enter) var(--ease-out) calc(var(--t-press) * 0.6);
+}

@@ -15,7 +15,7 @@
     "module": "preserve",
     "paths": {
       "@ruby/ui": [
-        "./dist/ui"
+        "./projects/ui/src/public-api.ts"
       ]
     }
   },

@@ -1,0 +1,157 @@
+// Prompt composer: the host is the tray (tray layout) or a plain wrapper; the frame carries the
+// raised surface, the text, the tools and the send button.
+.ru-composer {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ru-composer-frame {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  min-width: 0;
+  border-radius: var(--r-card);
+  color: var(--fg);
+  cursor: text;
+}
+.ru-composer:focus-within .ru-composer-frame {
+  --s-ring: var(--p1-hover-ring);
+}
+// The text box draws no outline of its own, so the frame shows the focus ring, as ru-field does.
+.ru-composer:has(.ru-composer-text:focus-visible) .ru-composer-frame {
+  --s-focus: 1;
+}
+
+.ru-composer-text {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  // A short screen (a phone with its keyboard up) keeps most of its height for the thread.
+  max-height: min(220px, 40dvh);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font: 400 15px/22px var(--font);
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  &::placeholder {
+    color: var(--fg-3);
+  }
+}
+
+// The files row folds to nothing when empty (its height animates), so its spacing is padding.
+.ru-composer-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ru-composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// The model picker (look="quiet") is slimmed to sit among the tool buttons.
+.ru-composer-tools .ru-select {
+  min-width: 0;
+  padding: 0 8px 0 10px;
+  font-size: 13px;
+}
+
+.ru-composer-send ru-icon {
+  --icon-stroke: 2;
+  transition: scale var(--t-morph) var(--ease-spring);
+
+  svg {
+    fill: currentColor;
+    fill-opacity: 0;
+  }
+}
+// Stop is a small filled square; the fill comes in once the arrow has morphed into it.
+.ru-composer[data-streaming] .ru-composer-send ru-icon {
+  scale: 0.72;
+
+  svg {
+    fill-opacity: 1;
+    transition: fill-opacity var(--t-hover) var(--ease-out) calc(var(--t-morph) * 0.6);
+  }
+}
+
+// Tray: a raised card in a −2 tray; the send button sits in the card's bottom-right notch.
+.ru-composer[data-look='tray'] {
+  padding: 6px;
+  border-radius: calc(var(--r-card) + 6px);
+
+  .ru-composer-frame {
+    grid-template-areas: 'files' 'text' 'tools';
+    padding: 14px 16px 8px;
+  }
+  .ru-composer-files {
+    grid-area: files;
+    margin: 0 -6px;
+    &:not(:empty) { padding-bottom: 8px; }
+  }
+  .ru-composer-text {
+    grid-area: text;
+    min-height: 44px;
+  }
+  .ru-composer-tools {
+    grid-area: tools;
+    min-height: 34px;
+    margin: 8px 0 0 -8px;
+    // Keep clear of the notch.
+    padding-right: calc(var(--h, 40px) + var(--notch-gap, 6px) + 4px);
+  }
+  .ru-composer-send {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+// Pill: one row, bottom-aligned, so tools and send stay put as the text grows. The
+// radius is half the one-line height, so one line reads as a pill and more lines as a card.
+.ru-composer[data-look='pill'] {
+  .ru-composer-frame {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'files files files' 'tools text send';
+    align-items: end;
+    column-gap: 6px;
+    padding: 6px;
+    border-radius: calc(var(--r-card) + 4px);
+  }
+  .ru-composer-files {
+    grid-area: files;
+    &:not(:empty) { padding: 2px 2px 8px; }
+  }
+  .ru-composer-tools {
+    grid-area: tools;
+    height: var(--h-md);
+  }
+  .ru-composer-text {
+    grid-area: text;
+    padding: 7px 4px;
+  }
+  .ru-composer-frame:has(.ru-composer-tools:empty) .ru-composer-text {
+    padding-left: 12px;
+  }
+  .ru-composer-send {
+    grid-area: send;
+  }
+}
+

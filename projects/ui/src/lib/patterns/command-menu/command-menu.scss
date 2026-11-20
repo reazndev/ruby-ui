@@ -1,0 +1,219 @@
+// Command menu. The panel is portaled into the body, so the styles are global and prefixed.
+
+.ru-command-menu {
+  display: contents;
+}
+
+// The palette sits near the top so the field never moves while the list grows and shrinks under it.
+.ru-cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: 14vh 16px 16px;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(4px) saturate(1.1);
+  backdrop-filter: blur(4px) saturate(1.1);
+  opacity: 0;
+  transition: opacity var(--t-enter) var(--ease-out);
+
+  &[data-enter] { opacity: 1; }
+  &[data-exit] {
+    opacity: 0;
+    transition-duration: var(--t-hover);
+  }
+}
+
+.ru-cmd {
+  --cmd-w: 560px;
+  --cmd-list-h: 340px;
+  --cmd-row: calc(40px * var(--density));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--cmd-w), 100%);
+  border-radius: var(--r-card);
+  color: var(--fg);
+  font: 400 14px/1.4 var(--font);
+  outline: none;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-enter) var(--ease-spring);
+
+  &[data-enter] {
+    opacity: 1;
+    transform: none;
+  }
+  &[data-exit] {
+    opacity: 0;
+    transform: scale(0.98);
+    transition-timing-function: var(--ease-out);
+    transition-duration: var(--t-hover);
+  }
+}
+
+// Head: search icon (or the page crumb), the field and the Escape hint.
+.ru-cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px 0 16px;
+  border-bottom: 1px solid var(--row-line);
+
+  > ru-icon { flex: none; font-size: 18px; color: var(--fg-3); }
+}
+
+.ru-cmd-close.ru-btn { display: none; }
+
+.ru-cmd-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 400 15px var(--font);
+  outline: none;
+
+  &::placeholder { color: var(--fg-3); opacity: 1; }
+}
+
+// The page crumb: the page's name; a click goes back. It arrives from where the row was.
+.ru-cmd-crumb {
+  flex: none;
+  max-width: 45%;
+  margin-left: -8px;
+  animation: ru-cmd-crumb-in var(--t-enter) var(--ease-spring);
+
+  .ru-btn-body { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@keyframes ru-cmd-crumb-in {
+  from { opacity: 0; transform: translateX(8px) scale(0.92); }
+}
+
+.ru-cmd-list {
+  max-height: var(--cmd-list-h);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 8px;
+  scrollbar-width: thin;
+}
+
+// Pages slide in the direction of travel (ru-content-swap); the list is a column.
+.ru-cmd-pages.ru-content-swap {
+  display: grid;
+  justify-items: stretch;
+  padding: 6px;
+
+  > .ru-swap-body,
+  > .ru-swap-ghost {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    white-space: normal;
+  }
+}
+
+.ru-cmd-section + .ru-cmd-section { margin-top: 4px; }
+
+.ru-cmd-heading {
+  padding: 8px 10px 4px;
+  color: var(--fg-3);
+  font: 600 11px var(--font);
+}
+
+// Rows are option-list rows (`ru-option-list`: the sliding highlight and no dead zones), a little
+// taller than in a select.
+.ru-cmd-options.ru-option-list {
+  overflow: visible;
+  --opt-h: var(--cmd-row);
+}
+.ru-option.ru-cmd-item {
+  padding: 0 10px;
+
+  > .ru-kbd { flex: none; }
+}
+
+// Pages above a command found by a search: "Theme › Dark".
+.ru-cmd-path {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin-right: -6px;
+  color: var(--fg-3);
+
+  > ru-icon { font-size: 12px; }
+}
+.ru-cmd-chevron { flex: none; font-size: 15px; color: var(--fg-3); }
+
+.ru-cmd-options .ru-option-empty { padding: 28px 0 30px; }
+
+// Footer: key hints and the action panel button.
+.ru-cmd-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 7px 0 14px;
+  border-top: 1px solid var(--row-line);
+  color: var(--fg-3);
+  font: 500 12px var(--font);
+}
+.ru-cmd-keys {
+  display: flex;
+  gap: 14px;
+
+  > span { display: inline-flex; align-items: center; gap: 6px; }
+  .ru-kbd + .ru-kbd { margin-left: -3px; }
+}
+.ru-cmd-actions {
+  margin-left: auto;
+  padding-right: 4px;
+}
+
+// The action panel: a menu that floats above the command menu.
+.ru-cmd-action-menu {
+  z-index: calc(var(--z-modal) + 5);
+}
+
+// ─── Phones: a full-height sheet that rises from the bottom ───
+@media (max-width: 640px) {
+  .ru-cmd-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+  .ru-cmd {
+    --cmd-list-h: none;
+    width: 100%;
+    height: calc(100dvh - 12px);
+    border-radius: var(--r-card) var(--r-card) 0 0;
+    opacity: 1;
+    transform: translateY(100%);
+    transition: transform var(--t-enter) var(--ease-out);
+
+    &[data-enter] { transform: none; }
+    &[data-exit] {
+      transform: translateY(100%);
+      transition-duration: var(--t-move);
+    }
+  }
+  .ru-cmd-list { flex: 1; }
+  // Touch has no Escape: the hint becomes a close button.
+  .ru-cmd-esc { display: none; }
+  .ru-cmd-close.ru-btn { display: inline-flex; margin-right: -8px; }
+  // A thumb-sized Actions button, without the shortcut hint.
+  .ru-cmd-foot { height: 56px; }
+  .ru-cmd-actions.ru-btn { --h: var(--h-lg); }
+  .ru-cmd-actions .ru-kbd { display: none; }
+  .ru-cmd-foot { padding-bottom: env(safe-area-inset-bottom); }
+  .ru-cmd-keys { display: none; }
+}

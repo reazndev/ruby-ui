@@ -1,0 +1,73 @@
+// Button group: one shaped surface; the buttons inside are paintless segments.
+$hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+
+.ru-btn-group {
+  display: inline-flex;
+  vertical-align: middle;
+  --seg-hover: var(--hover-fill);
+  --seg-line: var(--row-line);
+  --seg-line-hl: transparent;
+
+  &[data-variant='primary'] {
+    --seg-hover: color-mix(in oklab, var(--pri-fg) 12%, transparent);
+    --seg-line: rgb(0 0 0 / calc(0.36 * var(--depth)));
+    --seg-line-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
+    color: var(--pri-fg);
+  }
+}
+
+.ru-btn-group-surface {
+  display: inline-flex;
+  border-radius: var(--r);
+
+  > .ru-btn {
+    --s-top: transparent;
+    --s-bot: transparent;
+    --s-ring: transparent;
+    --s-hl: transparent;
+    --s-shade: transparent;
+    --s-inset: transparent;
+    --s-drop: drop-shadow(0 0 0 transparent);
+    color: inherit;
+    border-radius: 6px;
+
+    // `of .ru-btn`: the shape engine prepends its <svg>, so plain :first-child never matches.
+    // The end radius stops at half the height: a 999px pill radius next to the seam radius would
+    // scale every corner down (CSS radius scaling), squaring off the seam side.
+    --end-r: min(var(--r), var(--h) / 2);
+    &:nth-child(1 of .ru-btn) { border-top-left-radius: var(--end-r); border-bottom-left-radius: var(--end-r); }
+    &:nth-last-child(1 of .ru-btn) { border-top-right-radius: var(--end-r); border-bottom-right-radius: var(--end-r); }
+    &#{$hover} { --s-top: var(--seg-hover); --s-bot: var(--seg-hover); }
+    &[data-press]:not([data-disabled]) {
+      --s-top: var(--seg-hover);
+      --s-bot: var(--seg-hover);
+      --s-inset: var(--n1-inset);
+      .ru-btn-body { transform: translateY(0.5px); }
+    }
+    // Segments share one pill surface, so they must not translate vertically out of it.
+    &:is([data-hover], [data-hot], [data-press]):not([data-disabled]) { transform: none; }
+    &:is(:focus-visible, [data-focus-visible]) { z-index: 1; }
+
+    // Seam: a hairline with a highlight on its right, inset from the top and bottom.
+    & + .ru-btn::before {
+      content: '';
+      position: absolute;
+      left: -0.5px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--seg-line);
+      box-shadow: 1px 0 0 var(--seg-line-hl);
+      pointer-events: none;
+    }
+  }
+}
+
+// When every segment in a group is disabled (including a disabled split button), dim the whole
+// shared surface once instead of leaving the outer pill at full opacity over dim labels.
+.ru-btn-group:has(> .ru-btn-group-surface > .ru-btn):not(:has(> .ru-btn-group-surface > .ru-btn:not([data-disabled]))) {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+
+  > .ru-btn-group-surface > .ru-btn[data-disabled] { opacity: 1; }
+}

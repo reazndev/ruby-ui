@@ -1,0 +1,11 @@
+// Track and fill paint shared by progress and meter: a −2 well and a raised fill in --fill.
+@use '../../../styles/shape';
+
+@mixin well {
+  background: var(--l-n2-bg);
+  box-shadow: var(--l-n2);
+}
+
+@mixin fill {
+  @include shape.solid-cap-css(var(--fill));
+}

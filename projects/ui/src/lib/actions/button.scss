@@ -1,0 +1,162 @@
+@use '../../../styles/interactions';
+
+// Buttons (`ruButton`, `ruIconButton`, and every button-like action built on them).
+// Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
+// The call to action (primary, danger) wears the pillow cap: a deep gradient, a wide top highlight
+// and a soft low shadow. The regular button (secondary) is a quiet neutral fill that does not
+// compete with it.
+
+$hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+
+// Pillow cap: redefines the primary bundle, so a primary button group's surface wears it too.
+.ru-btn[data-variant='primary'],
+.ru-btn-group[data-variant='primary'] {
+  --pri-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 36%));
+  --pri-bot: color-mix(in oklab, var(--ruby-700), #000 22%);
+  --pri-hl: rgb(255 255 255 / calc(0.6 * var(--hl)));
+  --pri-shade: rgb(0 0 0 / calc(0.3 * var(--depth)));
+  --pri-hover-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 36% + 10%));
+  --pri-hover-bot: color-mix(in oklab, var(--ruby-700), #000 16%);
+  --pri-hover-hl: rgb(255 255 255 / calc(0.75 * var(--hl)));
+  --pri-drop: drop-shadow(0 2px 2px rgb(var(--pri-ink) / calc(0.22 * var(--depth))))
+    drop-shadow(0 8px 14px rgb(var(--pri-ink) / calc(0.26 * var(--depth))));
+  --pri-drop-hover: drop-shadow(0 1px 2px rgb(var(--pri-ink) / calc(0.26 * var(--depth))))
+    drop-shadow(0 5px 10px rgb(var(--pri-ink) / calc(0.26 * var(--depth))));
+}
+// The wide highlight of the pillow: a thicker edge stroke under the top light.
+.ru-btn:is([data-variant='primary'], [data-variant='danger']) > .ru-shape .s-edge,
+.ru-btn-group[data-variant='primary'] > .ru-btn-group-surface > .ru-shape .s-edge {
+  stroke-width: 5;
+}
+
+.ru-btn {
+  --h: var(--h-md);
+  --pad: 14px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: var(--h);
+  min-width: var(--h);
+  padding: 0 var(--pad);
+  border: 0;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: var(--weight) 14px/1 var(--font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-move) var(--ease-spring);
+
+  ru-icon { font-size: 16px; }
+  &:not([data-layer]) { background: none; }
+
+  &[data-size='sm'] { --h: var(--h-sm); --pad: 10px; font-size: 13px; ru-icon { font-size: 14px; } }
+  &[data-size='lg'] { --h: var(--h-lg); --pad: 18px; font-size: 15px; ru-icon { font-size: 18px; } }
+  &[data-icon] { padding-left: calc(var(--pad) - 2px); }
+  &[data-icon-end] { padding-right: calc(var(--pad) - 2px); }
+
+  &[data-variant='primary'] { color: var(--pri-fg); }
+  &[data-variant='ghost'] {
+    color: var(--fg-2);
+    &#{$hover} { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); color: var(--fg); }
+    &[data-press]:not([data-disabled]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
+  }
+  &[data-variant='danger'] {
+    --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 34%));
+    --s-bot: color-mix(in oklab, var(--danger), #000 20%);
+    --s-ring: color-mix(in oklab, var(--danger), #000 24%);
+    --s-hl: rgb(255 255 255 / calc(0.6 * var(--hl)));
+    --s-shade: rgb(0 0 0 / calc(0.28 * var(--depth)));
+    --s-drop: drop-shadow(0 1px 1px color-mix(in oklab, var(--danger) calc(36% * var(--depth)), transparent))
+      drop-shadow(0 3px 6px color-mix(in oklab, var(--danger) calc(30% * var(--depth)), transparent));
+    color: var(--danger-on);
+    &#{$hover} {
+      --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 34% + 10%));
+      --s-bot: color-mix(in oklab, var(--danger), #000 14%);
+      --s-hl: rgb(255 255 255 / calc(0.75 * var(--hl)));
+    }
+    &[data-press]:not([data-disabled]) {
+      --s-drop: drop-shadow(0 0 0 transparent);
+      --s-hl: transparent;
+      --s-inset: rgb(0 0 0 / calc(0.35 * var(--depth)));
+    }
+  }
+
+  @include interactions.touch-target;
+
+  &[data-disabled]:not([data-disabled='soft']),
+  &[data-disabled='soft'] {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  // Content and spinner share one grid cell, so loading never changes the width.
+  .ru-btn-body,
+  .ru-btn-spinner {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      transform var(--t-enter) var(--ease-spring),
+      filter var(--t-hover) var(--ease-out);
+  }
+  &[data-size='sm'] .ru-btn-body { gap: 6px; }
+  .ru-btn-spinner {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+    pointer-events: none;
+  }
+  // The spinner's loops rest while the button is idle.
+  &:not([data-pending]) .ru-btn-spinner * { animation-play-state: paused; }
+  // Swap moves upward: the label leaves up with a little vertical blur, the spinner rises in.
+  &[data-pending] {
+    cursor: progress;
+    .ru-btn-body { opacity: 0; transform: translateY(-6px) scale(0.92); filter: blur(1.5px); }
+    .ru-btn-spinner { opacity: 1; transform: none; }
+  }
+}
+
+// Quiet (secondary): a neutral fill, a shade darker than the ground in light and lighter in dark.
+// Tweak it per instance with --btn-quiet and --btn-quiet-hover. Kept at low specificity so a
+// container that repaints its buttons (button group segments) wins.
+.ru-btn:where([data-paint='quiet']),
+.ru-btn-group-surface:where([data-paint='quiet']) {
+  --btn-quiet: color-mix(in oklab, var(--fg) 7%, transparent);
+  --btn-quiet-hover: color-mix(in oklab, var(--fg) 11%, transparent);
+  --s-top: var(--btn-quiet);
+  --s-bot: var(--btn-quiet);
+  --s-ring: transparent;
+  --s-hl: color-mix(in oklab, var(--p1-hl) 50%, transparent);
+  --s-shade: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
+  &#{$hover} { --s-top: var(--btn-quiet-hover); --s-bot: var(--btn-quiet-hover); }
+  &[data-press]:not([data-disabled]) {
+    --s-top: var(--btn-quiet-hover);
+    --s-bot: var(--btn-quiet-hover);
+    --s-hl: transparent;
+    --s-inset: var(--n1-inset);
+  }
+}
+
+// Icon-only: square with G2 corners, or a circle.
+.ru-btn-only-icon {
+  --r-btn: min(var(--r), 10px);
+  padding: 0;
+  width: var(--h);
+  border-radius: var(--r-btn);
+  color: var(--fg-3);
+  ru-icon { font-size: 18px; }
+  &[data-size='sm'] ru-icon { font-size: 16px; }
+  &[data-size='lg'] ru-icon { font-size: 20px; }
+  &[data-round] { border-radius: 50%; }
+  &[data-variant='ghost'] { color: var(--fg-3); }
+  &:is([data-variant='secondary'], [data-variant='raised']) { color: var(--fg-2); }
+}

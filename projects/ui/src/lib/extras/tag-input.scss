@@ -1,0 +1,46 @@
+// Tag input: a field (ru-field, a −1 pill) whose entries become chips. The field grows a row at a
+// time around its chips.
+.ru-tag-input {
+  display: inline-block;
+  width: var(--tag-width, 320px);
+  max-width: 100%;
+  vertical-align: top;
+
+  > .ru-field {
+    width: 100%;
+    height: auto;
+    min-height: var(--h-md);
+    padding: 3px;
+    border-radius: calc(var(--h-md) / 2);
+  }
+  // The field's own disabled rule only sees a direct child input; ours sits in the track.
+  > .ru-field[data-disabled] {
+    --s-ring: var(--n1-ring);
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+
+.ru-tag-track {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  align-self: stretch;
+
+  > :is(.ru-input, .ru-chip) {
+    height: calc(var(--h-md) - 6px);
+  }
+  > .ru-input {
+    flex: 1 1 64px;
+    min-width: 64px;
+    padding: 0 8px;
+  }
+  > .ru-chip {
+    flex: none;
+    max-width: 100%;
+  }
+}

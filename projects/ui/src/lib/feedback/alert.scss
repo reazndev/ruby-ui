@@ -1,0 +1,60 @@
+@use 'status';
+
+:host {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg-2);
+  @include status.vars;
+}
+
+// Block: the icon in a raised disc, so the status reads before the words.
+.box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
+  border-radius: min(var(--r-card), 14px);
+}
+.icon {
+  flex: none;
+  font-size: 16px;
+  color: var(--st-fg);
+  --icon-stroke: var(--icon-stroke-status);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.heading {
+  color: var(--fg);
+  font-weight: 600;
+}
+.action {
+  display: flex;
+  flex: none;
+  align-self: center;
+  &:empty { display: none; }
+}
+
+// Compact: one line in a pill.
+:host([data-variant='compact']) {
+  display: inline-block;
+  max-width: 100%;
+  .box {
+    gap: 8px;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 4px 16px 4px 12px;
+    border-radius: var(--r);
+    &:has(.action:not(:empty)) { padding-right: 4px; }
+  }
+  .body {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
