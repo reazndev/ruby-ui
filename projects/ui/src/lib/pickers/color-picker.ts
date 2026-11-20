@@ -80,7 +80,8 @@ const parse = (hex: string) => {
   host: { class: 'ru-color-picker', '[attr.data-look]': 'look()', '[style.--ru-color]': 'value()' },
   template: `
     <ng-template #panel>
-      <div class="ru-color-panel" ngpColorPicker [ngpColorPickerValue]="color()" (ngpColorPickerValueChange)="set($event)">
+      <!-- The popover portals the panel out of the host, so it sets the color variable itself. -->
+      <div class="ru-color-panel" [style.--ru-color]="value()" ngpColorPicker [ngpColorPickerValue]="color()" (ngpColorPickerValueChange)="set($event)">
         <div class="ru-color-mixer" [attr.data-open]="look() !== 'swatches' || custom() ? '' : null" [inert]="look() === 'swatches' && !custom()">
           <div class="ru-color-mixer-clip">
             <div class="ru-color-area" ngpColorArea aria-label="Saturation and brightness">
@@ -116,9 +117,9 @@ const parse = (hex: string) => {
     </ng-template>
 
     @if (look() === 'popover') {
-      <button type="button" class="ru-color-trigger" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Color" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start">
+      <button type="button" class="ru-color-trigger" ruShape ruInteractive ruLayer="1" ruPaint="control" [attr.aria-label]="'Color ' + code().join('')" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start">
         <span class="ru-color-dot" aria-hidden="true"></span>
-        <span class="ru-color-code">{{ value() }}</span>
+        <span class="ru-color-code" aria-hidden="true">@for (ch of code(); track $index) {<span>{{ ch }}</span>}</span>
       </button>
       <ng-template #pop>
         <ru-popover class="ru-color-pop"><ng-container [ngTemplateOutlet]="panel" /></ru-popover>
@@ -145,6 +146,8 @@ export class RuColorPicker {
     computation: (hex, prev) => (prev && hex === this.emitted ? prev.value : parse(hex)),
   });
   private emitted: string | null = null;
+  /** The hex code, one character per cell, so it keeps one width while the color changes. */
+  protected readonly code = computed(() => [...this.value().toUpperCase()]);
   protected readonly swatchColors = computed(() => this.swatches().map((hex) => ({ hex, color: parse(hex) })));
 
   protected set(color: Color): void {
