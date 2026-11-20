@@ -86,3 +86,19 @@ $press: ':host([data-press]:not([data-disabled]))';
     display: none;
   }
 }
+
+// A box or dot followed by its label. The mark sits centred on the label's first line, so a
+// wrapping label hangs from it; a single line still fills the 24px row.
+@mixin mark-row($mark, $size) {
+  :host {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 24px;
+    padding-block: calc((24px - 1lh) / 2);
+  }
+  #{$mark} {
+    margin-top: calc((1lh - #{$size}) / 2);
+  }
+}

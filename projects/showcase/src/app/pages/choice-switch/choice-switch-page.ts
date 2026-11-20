@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RuSwitch } from '@ruby/ui';
@@ -20,6 +20,18 @@ import { ScReadout } from '../choice-shared/readout';
         </div>
       </sc-section>
 
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <div class="stage rows">
+            <ru-switch [(checked)]="on" [disabled]="off()">{{ long() ? longLabel : 'Auto-deploy' }}</ru-switch>
+          </div>
+          <div class="controls">
+            <ru-switch [(checked)]="off">Disabled</ru-switch>
+            <ru-switch [(checked)]="long">Long label</ru-switch>
+          </div>
+        </div>
+      </sc-section>
+
       <sc-section title="Without a label">
         <ru-switch [checked]="true" aria-label="Sync" />
       </sc-section>
@@ -35,6 +47,11 @@ import { ScReadout } from '../choice-shared/readout';
   styleUrls: ['../choice-shared/choice.scss'],
 })
 export class ChoiceSwitchPage {
+  protected readonly on = signal(true);
+  protected readonly off = signal(false);
+  protected readonly long = signal(false);
+  protected readonly longLabel = 'Deploy every push to the main branch after checks pass';
+
   protected readonly sync = new FormControl(true);
   protected readonly value = toSignal(this.sync.valueChanges, { initialValue: this.sync.value });
 }
