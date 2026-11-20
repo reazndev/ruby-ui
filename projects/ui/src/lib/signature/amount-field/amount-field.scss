@@ -96,7 +96,7 @@ input.amount {
   }
 }
 
-// A · Cards: two cards notched around the swap button that sits on the edges they share.
+// Cards: two cards notched around the swap button that sits on the edges they share.
 :host([data-variant='cards']) {
   .layer {
     display: grid;
@@ -124,7 +124,7 @@ input.amount {
   }
 }
 
-// B · Well: one recessed field; the converted line sits under the amount.
+// Well: one recessed field; the converted line sits under the amount.
 :host([data-variant='well']) {
   .well {
     display: grid;
@@ -168,93 +168,4 @@ input.amount {
     height: 34px;
     font-size: 16px;
   }
-}
-
-// C · Keypad: the amount alone, centred, above a round keypad; digits fly in from their keys.
-:host([data-variant='keypad']) {
-  .layer {
-    display: grid;
-    gap: 14px;
-  }
-  .readout-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 4px;
-  }
-  .coin {
-    flex: none;
-  }
-  .amount-box {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    height: 64px;
-  }
-  .readout {
-    white-space: nowrap;
-    line-height: 1.15;
-
-    &.empty { color: var(--fg-3); }
-  }
-  .foot {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 4px;
-  }
-  .line {
-    flex: 1;
-    min-width: 0;
-    font: 500 15px / 1.3 var(--font);
-    color: var(--fg-2);
-  }
-  .small {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-
-    .code {
-      font-size: 13px;
-      color: var(--fg-3);
-    }
-  }
-  .swap {
-    width: 34px;
-    height: 34px;
-    font-size: 16px;
-  }
-  .keys {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    padding: 12px;
-    border-radius: calc(var(--r-card) + 4px);
-  }
-  .key {
-    display: grid;
-    place-items: center;
-    height: 52px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--r);
-    color: var(--fg);
-    font: 550 22px / 1 var(--font);
-    font-variant-numeric: tabular-nums;
-    cursor: pointer;
-
-    ru-icon { font-size: 20px; color: var(--fg-2); }
-  }
-}
-
-// The flying digit of the keypad, drawn in the layer above everything.
-.ghost {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  font: 550 22px / 1.15 var(--font);
-  color: var(--fg);
-  pointer-events: none;
 }

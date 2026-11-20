@@ -1,4 +1,5 @@
 import {
+  ApplicationRef,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -14,13 +15,12 @@ import {
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuSlidingNumber } from '../../effects/sliding-number';
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
-import { motionBlur } from '../../foundations/motion/effects';
 import { RuInteractive } from '../../foundations/interactions/interactive';
 import { edgeNotchShape } from '../../foundations/shape/joins';
 import { RuLayer } from '../../foundations/shape/layer';
 import { RuShape } from '../../foundations/shape/shape';
 import { RuIcon } from '../../icons/icon';
-import { ruArrowLeft, ruArrowUpDown } from '../../icons/icons';
+import { ruArrowUpDown } from '../../icons/icons';
 import { RuSmoothCaret } from '../smooth-caret/smooth-caret';
 import { RuAutoFit } from './auto-fit';
 import { crossSwap } from './cross';
@@ -38,11 +38,10 @@ export interface RuAmountCurrency {
 }
 
 /**
- * - `cards`: two stacked cards with a swap button in a notch cut into the edges they share.
  * - `well`: one well; the big amount and the small converted line trade places on swap.
- * - `keypad`: the amount on its own above a round keypad; each digit flies from its key.
+ * - `cards`: two stacked cards with a swap button in a notch cut into the edges they share.
  */
-export type RuAmountFieldVariant = 'cards' | 'well' | 'keypad';
+export type RuAmountFieldVariant = 'well' | 'cards';
 
 /**
  * A large amount entry that converts as you type. The amount shrinks to stay on one line, the
@@ -64,7 +63,7 @@ export class RuAmountField {
   readonly pair = model.required<readonly [RuAmountCurrency, RuAmountCurrency]>();
   /** The typed amount, or null while empty. */
   readonly amount = model<number | null>(null);
-  readonly variant = input<RuAmountFieldVariant>('cards');
+  readonly variant = input<RuAmountFieldVariant>('well');
   readonly decimals = input(2);
   readonly locale = input<string>(inject(LOCALE_ID));
 
@@ -94,9 +93,6 @@ export class RuAmountField {
   protected readonly turns = signal(0);
   protected readonly edgeNotch = edgeNotchShape;
   protected readonly ruArrowUpDown = ruArrowUpDown;
-  protected readonly ruArrowLeft = ruArrowLeft;
-  /** Keypad keys in reading order; `del` deletes the last character. */
-  protected readonly keys = computed(() => ['1', '2', '3', '4', '5', '6', '7', '8', '9', this.symbols().decimal, '0', 'del']);
 
   private readonly formatter = computed(() => new Intl.NumberFormat(this.locale(), { maximumFractionDigits: this.decimals() }));
   private readonly symbols = computed(() => {
@@ -110,8 +106,8 @@ export class RuAmountField {
   private readonly entry = viewChild.required<ElementRef<HTMLElement>>('entry');
   /** Missing while the well shows the over-balance message instead of the converted line. */
   private readonly result = viewChild<ElementRef<HTMLElement>>('result');
-  private readonly readout = viewChild<ElementRef<HTMLElement>>('readout');
   private readonly motion = inject(RuMotion);
+  private readonly app = inject(ApplicationRef);
 
   protected typed(event: Event): void {
     const el = event.target as HTMLInputElement;
@@ -134,26 +130,6 @@ export class RuAmountField {
     this.text.set(text);
   }
 
-  /** A keypad key: the text grows or shrinks by one character, and a new digit flies from its key. */
-  protected press(key: string, from: HTMLElement): void {
-    const current = this.text();
-    const { text, amount } = this.parse(key === 'del' ? current.slice(0, -1) : current + key);
-    if (text === current) return;
-    this.amount.set(amount);
-    this.text.set(text);
-    if (key !== 'del') this.fly(key, from);
-  }
-
-  /** Physical keys work while focus is on the keypad. */
-  protected keydown(event: KeyboardEvent): void {
-    const { decimal } = this.symbols();
-    const key = event.key === 'Backspace' ? 'del' : event.key === '.' || event.key === ',' ? decimal : event.key;
-    const button = (event.currentTarget as HTMLElement).querySelector<HTMLElement>(`[data-key="${CSS.escape(key)}"]`);
-    if (!button) return;
-    event.preventDefault();
-    this.press(key, button);
-  }
-
   protected max(): void {
     const balance = this.from().balance;
     if (balance === undefined) return;
@@ -163,56 +139,18 @@ export class RuAmountField {
   /** Swaps the currencies; the converted value becomes the typed one and the two cross over. */
   protected swap(): void {
     const next = this.amount() === null ? null : this.converted();
+    this.turns.update((t) => t + 1);
     const apply = () => {
       this.pair.update(([a, b]) => [b, a]);
       this.amount.set(next);
+      // The flights end on the new values' boxes, so they must be on the page before measuring.
+      this.app.tick();
     };
-    this.turns.update((t) => t + 1);
-    const result = this.result()?.nativeElement;
-    if (!result) {
-      apply();
-      return;
-    }
-    crossSwap(this.layer().nativeElement, this.entry().nativeElement, result, apply, {
+    const sides = () => [this.entry().nativeElement, this.result()?.nativeElement ?? null] as const;
+    crossSwap(this.layer().nativeElement, sides, apply, {
       duration: this.motion.ms(RU_DURATION.morph),
       easing: RU_EASE.io,
     });
-  }
-
-  /** A copy of the key's digit travels from the key to the end of the amount (motion rule 1). */
-  private fly(key: string, from: HTMLElement): void {
-    const target = this.readout()?.nativeElement;
-    const duration = this.motion.ms(RU_DURATION.move);
-    if (!target || !duration) return;
-    const layer = this.layer().nativeElement;
-    const base = layer.getBoundingClientRect();
-    const a = from.getBoundingClientRect();
-    const b = target.getBoundingClientRect();
-    const ghost = layer.ownerDocument.createElement('span');
-    ghost.className = 'ghost';
-    ghost.textContent = key;
-    ghost.setAttribute('aria-hidden', 'true');
-    layer.append(ghost);
-    const g = ghost.getBoundingClientRect();
-    const x0 = a.left + a.width / 2 - g.width / 2 - base.left;
-    const y0 = a.top + a.height / 2 - g.height / 2 - base.top;
-    const scale = parseFloat(getComputedStyle(target).fontSize) / parseFloat(getComputedStyle(ghost).fontSize);
-    const x1 = b.right - g.width * scale - base.left;
-    const y1 = b.top + b.height / 2 - (g.height * scale) / 2 - base.top;
-    ghost.style.transformOrigin = '0 0';
-    const flight = ghost.animate(
-      [
-        { transform: `translate(${x0}px, ${y0}px)`, opacity: 1 },
-        { transform: `translate(${x1}px, ${y1}px) scale(${scale})`, opacity: 0.9, offset: 0.8 },
-        { transform: `translate(${x1}px, ${y1}px) scale(${scale})`, opacity: 0 },
-      ],
-      { duration, easing: RU_EASE.out, fill: 'forwards' },
-    );
-    motionBlur(ghost, duration * 0.8, 1.2, Math.abs(y1 - y0) > Math.abs(x1 - x0) ? 'y' : 'x');
-    flight.finished.then(
-      () => ghost.remove(),
-      () => ghost.remove(),
-    );
   }
 
   protected hueVar(c: RuAmountCurrency): string {

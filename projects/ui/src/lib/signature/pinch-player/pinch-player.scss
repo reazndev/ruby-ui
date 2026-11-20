@@ -3,7 +3,7 @@
 :host {
   --size: 48px;
   --bar: 220px;
-  --gap: 10px;
+  --gap: 16px;
   display: block;
   width: min(100%, calc(var(--bar) + var(--gap) + var(--size)));
   height: var(--size);
@@ -93,47 +93,8 @@
   cursor: pointer;
 }
 
-// A · Pinch: one material; the button is the droplet that leaves the bar.
-:host([data-variant='pinch']) {
-  --gap: 16px;
-
-  .button {
-    background: none;
-    color: var(--accent-fg);
-  }
-}
-
-// B · Cradle: the ruby button docks half-in to a notch cut into the bar's top edge.
-:host([data-variant='notch']) {
-  --bar-h: 52px;
-  --bar-o: 0;
-  height: calc(var(--size) / 2 + var(--bar-h));
-
-  .track {
-    top: auto;
-    bottom: 0;
-    height: var(--bar-h);
-  }
-  .surface > ::ng-deep .ru-shape { opacity: var(--bar-o); }
-  .button { right: 14px; }
-  .content {
-    --content-w: calc(var(--bar) + var(--gap) + var(--size));
-    align-items: flex-end;
-    padding: 0 calc(var(--size) + 28px) 14px 18px;
-  }
-}
-
-// C · Grow: one pill; the ruby button rides inside its right end.
-:host([data-variant='grow']) {
-  .content {
-    --content-w: calc(var(--bar) + var(--gap) + var(--size));
-    padding-right: calc(var(--size) + 8px);
-  }
-  .button {
-    top: 4px;
-    right: 4px;
-    width: calc(var(--size) - 8px);
-    height: calc(var(--size) - 8px);
-    font-size: 18px;
-  }
+// Neutral: one material; the button is the droplet that leaves the bar.
+:host([data-button-paint='control']) .button {
+  background: none;
+  color: var(--accent-fg);
 }

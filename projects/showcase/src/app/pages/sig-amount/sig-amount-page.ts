@@ -13,14 +13,11 @@ const JPY: RuAmountCurrency = { code: 'JPY', symbol: '¥', rate: 0.0066, hue: 'r
   template: `
     <sc-page title="Amount field" lede="Converts as you type; swap sends the values across.">
       <sc-versions>
-        <sc-version name="A" label="Notched cards">
+        <sc-version name="Single well" label="variant=well, default">
+          <ru-amount-field id="amount-b" [(pair)]="well" [(amount)]="wellAmount" />
+        </sc-version>
+        <sc-version name="Notched cards" label="variant=cards">
           <ru-amount-field id="amount-a" variant="cards" [(pair)]="cards" [(amount)]="cardsAmount" />
-        </sc-version>
-        <sc-version name="B" label="Single well">
-          <ru-amount-field id="amount-b" variant="well" [(pair)]="well" [(amount)]="wellAmount" />
-        </sc-version>
-        <sc-version name="C" label="Keypad">
-          <ru-amount-field id="amount-c" variant="keypad" [(pair)]="keypad" [(amount)]="keypadAmount" />
         </sc-version>
       </sc-versions>
     </sc-page>
@@ -31,6 +28,4 @@ export class SigAmountPage {
   protected readonly cardsAmount = signal<number | null>(1280);
   protected readonly well = signal<readonly [RuAmountCurrency, RuAmountCurrency]>([USD, JPY]);
   protected readonly wellAmount = signal<number | null>(42.5);
-  protected readonly keypad = signal<readonly [RuAmountCurrency, RuAmountCurrency]>([EUR, JPY]);
-  protected readonly keypadAmount = signal<number | null>(null);
 }

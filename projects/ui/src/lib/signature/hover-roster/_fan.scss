@@ -1,0 +1,14 @@
+// The fan: overlapping items that spread apart while their row is hovered or holds focus, each a
+// beat after the one before it. Include it in the row; items set `--i` (their index) to stagger.
+//
+//   @use '../signature/hover-roster/fan';
+//   .stack { @include fan.fan('.avatar', 14px, 6px); }
+@mixin fan($item, $overlap: var(--overlap), $gap: var(--gap)) {
+  #{$item} {
+    transition: margin-left var(--t-move) var(--ease-spring);
+    transition-delay: calc(var(--i, 0) * 12ms * var(--speed));
+
+    & + #{$item} { margin-left: calc(#{$overlap} * -1); }
+  }
+  &:is(:hover, :focus-within) #{$item} + #{$item} { margin-left: $gap; }
+}

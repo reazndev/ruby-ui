@@ -1,4 +1,5 @@
 @use '../shared/paint';
+@use './fan';
 
 // Avatar group. Sizes are custom properties so each variant (and an app) can tune them.
 :host {
@@ -57,7 +58,7 @@
   &.idle { color: var(--fg-3); }
 }
 
-// A · Tray: round squares in a well; the hot one grows and pushes its neighbours aside.
+// Tray: round squares in a well; the hot one grows and pushes its neighbours aside.
 :host([data-variant='tray']) {
   --size: 32px;
   --grow: 56px;
@@ -75,7 +76,7 @@
   }
 }
 
-// B · Stack: overlapping circles, each cut out of its neighbour, fanning apart on hover.
+// Stack: overlapping circles, each cut out of its neighbour, fanning apart on hover.
 :host([data-variant='stack']) {
   --size: 40px;
   --cut: 3px;
@@ -84,16 +85,13 @@
   --face-r: 50%;
   padding-top: 40px;
 
+  .row { @include fan.fan('.item'); }
   .item {
     padding: var(--cut);
     background: var(--roster-cut, var(--page));
-    transition: margin-left var(--t-move) var(--ease-spring);
-    transition-delay: calc(var(--i) * 12ms * var(--speed));
 
-    & + .item { margin-left: calc(var(--overlap) * -1); }
     &[data-active] { z-index: 1; }
   }
-  .row:is(:hover, :focus-within) .item + .item { margin-left: var(--gap); }
 
   // The anchor sits at the hot avatar's centre in the fanned layout; the tooltip grows from it.
   .tip-anchor {
@@ -133,7 +131,7 @@
   }
 }
 
-// C · Display: a hero name and a ruby dot that springs to the hot avatar.
+// Display: a hero name and a ruby dot that springs to the hot avatar.
 :host([data-variant='display']) {
   --size: 30px;
   --face-r: 50%;

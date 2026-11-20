@@ -33,11 +33,11 @@ export interface RuRosterPerson {
 }
 
 /**
+ * - `display`: a hero-sized name that rolls, and a ruby dot that springs to the hot avatar.
  * - `tray`: round-square avatars in a well; the hot one grows and the name below rolls letter by letter.
  * - `stack`: overlapping circles that fan apart on hover, with a tooltip that slides between them.
- * - `display`: a hero-sized name that rolls, and a ruby dot that springs to the hot avatar.
  */
-export type RuRosterVariant = 'tray' | 'stack' | 'display';
+export type RuRosterVariant = 'display' | 'tray' | 'stack';
 
 const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'cyan'];
 
@@ -94,7 +94,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       @if (variant() === 'stack') {
         <span #tip class="tip-anchor" aria-hidden="true" [attr.data-on]="active() !== null ? '' : null" [style.--at]="tipAt()">
           <span class="tip" ruShape data-layer="2">
-            <ru-content-swap [key]="name()" [direction]="direction()">{{ name() }}</ru-content-swap>
+            <ru-content-swap [key]="tipKey()" [direction]="direction()">{{ people()[tipAt()]?.name }}</ru-content-swap>
           </span>
         </span>
       }
@@ -108,7 +108,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
 })
 export class RuRoster {
   readonly people = input.required<readonly RuRosterPerson[]>();
-  readonly variant = input<RuRosterVariant>('tray');
+  readonly variant = input<RuRosterVariant>('display');
   /** The group's name, shown while no avatar is hot. */
   readonly label = input('');
   readonly picked = output<RuRosterPerson>();
@@ -133,6 +133,12 @@ export class RuRoster {
   protected readonly tipAt = linkedSignal<number | null, number>({
     source: this.active,
     computation: (next, prev) => next ?? prev?.value ?? 0,
+  });
+
+  /** Changes only between avatars, so the tooltip appears with its name instead of swapping it in. */
+  protected readonly tipKey = linkedSignal<number | null, number>({
+    source: this.active,
+    computation: (next, prev) => (next === null || prev?.source === null || prev?.source === undefined ? (prev?.value ?? 0) : next),
   });
 
   private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
