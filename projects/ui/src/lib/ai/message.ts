@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, model, output } from '@angular/core';
 import { NgpThreadMessage } from 'ng-primitives/ai';
-import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { RuShape } from '../foundations/shape';
 import { RuActionBar } from '../actions/action-bar';
 import { RuIconButton } from '../actions/button';
@@ -169,9 +168,6 @@ export class RuMessageButtons {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-message-actions', '[attr.data-look]': 'look()' },
-  // ng-primitives' toolbar joins the nearest enclosing focus ring (a tabset's, or another
-  // message's), which takes the bar's tab stop away. Each message's bar gets a ring of its own.
-  providers: [provideRovingFocusGroupState({ inherit: false })],
   template: `
     @switch (look()) {
       @case ('tray') {

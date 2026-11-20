@@ -18,6 +18,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { NgpTabButton, NgpTabList, NgpTabPanel, NgpTabset } from 'ng-primitives/tabs';
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
 import { RuShape } from '../../foundations/shape/shape';
@@ -121,10 +122,17 @@ export class RuTab {
   readonly active = this.button.active;
 }
 
-/** The content of one tab. Inactive panels are not rendered visible. */
+/**
+ * The content of one tab. Inactive panels are not rendered visible.
+ *
+ * The tabset holds the tab list's roving focus state, and a roving group below it (a toolbar, an
+ * action bar) would join that group and lose its own tab stop. The panel starts a fresh state so
+ * groups inside it stand alone; the group's own host cannot do this, because it looks one element up.
+ */
 @Directive({
   selector: '[ruTabPanel]',
   hostDirectives: [{ directive: NgpTabPanel, inputs: ['ngpTabPanelValue: value'] }],
+  providers: [provideRovingFocusGroupState({ inherit: false })],
   host: { class: 'ru-tab-panel' },
 })
 export class RuTabPanel {
