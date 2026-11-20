@@ -1,3 +1,5 @@
+@use 'scroll-lock';
+
 // Scrim: a sibling behind the panel that dims and blurs the page.
 .ru-dialog-scrim {
   position: fixed;
@@ -18,12 +20,7 @@
   }
 }
 
-// CDK block scroll strategy: keep the scrollbar so locking the page doesn't shift it.
-.cdk-global-scrollblock {
-  position: fixed;
-  width: 100%;
-  overflow-y: scroll;
-}
+@include scroll-lock.rules;
 
 .ru-dialog {
   position: fixed;

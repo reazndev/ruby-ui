@@ -1,3 +1,7 @@
+@use 'scroll-lock';
+
+@include scroll-lock.rules;
+
 .ru-drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -72,6 +76,18 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   user-select: text;
+}
+
+// Bottom sheet: below the top snap point the finger moves the sheet and the content holds still.
+// Fully open with the content at its top, pulling down moves the sheet and pushing up scrolls.
+.ru-drawer-backdrop[data-side='bottom'] {
+  .ru-drawer:not([data-expanded]) .ru-drawer-content {
+    overflow-y: hidden;
+    touch-action: none;
+  }
+  .ru-drawer[data-expanded] .ru-drawer-content:not([data-fade-start]) {
+    touch-action: pan-down;
+  }
 }
 
 // Side sheet: floats inside the margin with every corner rounded.
