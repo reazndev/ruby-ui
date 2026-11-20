@@ -4,7 +4,6 @@ import {
   ElementRef,
   afterNextRender,
   afterRenderEffect,
-  computed,
   inject,
   input,
   model,
@@ -14,30 +13,27 @@ import {
 import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
 import { RuInteractive } from '../../foundations/interactions/interactive';
 import { RuShapeAnimator } from '../../foundations/shape/animator';
-import { bridgeShape, edgeNotchShape } from '../../foundations/shape/joins';
-import { ShapeKind, rectShape } from '../../foundations/shape/kinds';
+import { bridgeShape } from '../../foundations/shape/joins';
 import { RuLayer } from '../../foundations/shape/layer';
 import { RuShape } from '../../foundations/shape/shape';
 import { RuIcon } from '../../icons/icon';
 import { ruPause, ruPlay } from '../../icons/icons';
-import { onFirstTarget, pinchShape } from './player-kinds';
+import { pinchShape } from './player-kinds';
 
 /**
- * - `pinch`: the bar stretches out of the button and pinches off through a concave neck that thins
- *   and snaps, like a droplet leaving.
- * - `notch`: the bar grows out from under the button, which stays docked in a notch cut into the
- *   bar's top edge (a cradle).
- * - `grow`: one pill grows from the button and the button rides along at its end.
+ * How the play button is painted: `primary` is the call-to-action ruby on its own raised cap,
+ * `control` leaves it the same neutral material as the bar, the droplet the bar pinches off from.
  */
-export type RuPinchPlayerVariant = 'pinch' | 'notch' | 'grow';
+export type RuPinchPlayerPaint = 'primary' | 'control';
 
 /** The pinch neck holds until the gap reaches this share of the resting gap, then snaps. */
 const SNAP_AT = 0.8;
 
 /**
  * A compact play button that opens into a mini player. Pressing play grows the bar out of the
- * button (motion starts where the user acted) and morphs play into pause; pausing hides the
- * content first, then folds the bar back in.
+ * button (motion starts where the user acted) and pinches off through a concave neck that thins
+ * and snaps, like a droplet leaving; play morphs into pause. Pausing hides the content first, then
+ * folds the bar back in.
  *
  *   <ru-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />
  */
@@ -46,7 +42,7 @@ const SNAP_AT = 0.8;
   imports: [RuShape, RuLayer, RuInteractive, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="surface" #surface="ruShape" [ruShape]="kind()" [ruShapeTargets]="[track, button]" ruLayer="1" ruPaint="control">
+    <div class="surface" #surface="ruShape" [ruShape]="kind" [ruShapeTargets]="[track, button]" ruLayer="1" ruPaint="control">
       <div #track class="track" aria-hidden="true">
         <div class="content">
           <span class="bar"><span class="fill" [style.width.%]="progress() * 100"></span></span>
@@ -61,7 +57,7 @@ const SNAP_AT = 0.8;
         class="button"
         ruShape
         ruInteractive
-        [attr.data-layer]="variant() === 'pinch' ? null : 1"
+        [attr.data-layer]="buttonPaint() === 'primary' ? 1 : null"
         data-paint="primary"
         [attr.aria-label]="playing() ? 'Pause' : 'Play'"
         [attr.aria-pressed]="playing()"
@@ -72,11 +68,11 @@ const SNAP_AT = 0.8;
     </div>
   `,
   styleUrl: './pinch-player.scss',
-  host: { class: 'ru-pinch-player', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-pinch-player', '[attr.data-button-paint]': 'buttonPaint()' },
 })
 export class RuPinchPlayer {
   readonly playing = model(false);
-  readonly variant = input<RuPinchPlayerVariant>('pinch');
+  readonly buttonPaint = input<RuPinchPlayerPaint>('primary');
   /** Playback position, 0 to 1. */
   readonly progress = input(0);
   /** Elapsed time label, e.g. `1:24`. */
@@ -84,7 +80,8 @@ export class RuPinchPlayer {
 
   protected readonly ruPlay = ruPlay;
   protected readonly ruPause = ruPause;
-  protected readonly kind = computed<ShapeKind>(() => KINDS[this.variant()]);
+  /** One pill around bar and button while they touch, then a bridge whose neck thins and snaps. */
+  protected readonly kind = pinchShape(bridgeShape);
   private contentOn = false;
 
   private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
@@ -102,7 +99,6 @@ export class RuPinchPlayer {
     afterRenderEffect({
       write: () => {
         const playing = this.playing();
-        this.variant();
         untracked(() => this.toggle(playing));
       },
     });
@@ -143,26 +139,14 @@ export class RuPinchPlayer {
     const size = parseFloat(style.getPropertyValue('--size')) || 48;
     const full = parseFloat(style.getPropertyValue('--bar')) || 220;
     const gapEnd = parseFloat(style.getPropertyValue('--gap')) || 10;
+    // The bar starts as the button's own circle and travels left until a gap opens between them.
     const track = this.track().nativeElement.style;
-    const variant = this.variant();
-    if (variant === 'pinch') {
-      // The bar starts as the button's own circle and travels left until a gap opens between them.
-      const right = Math.max(0, (size + gapEnd) * p);
-      track.right = `${right}px`;
-      track.width = `${Math.max(size, size + (full - size) * p)}px`;
-      const gap = right - size;
-      const hold = 1 - Math.min(1, Math.max(0, gap / (gapEnd * SNAP_AT)));
-      this.surface().setVars({ '--neck': size * hold, '--neck-radius': Math.max(1, gap / 2) });
-    } else if (variant === 'notch') {
-      // The bar grows left and fades in from under the button; the cradle opens with it.
-      const reach = this.host.offsetWidth;
-      track.width = `${Math.max(0, reach * Math.min(1.2, p))}px`;
-      this.host.style.setProperty('--bar-o', `${Math.min(1, Math.max(0, p * 3))}`);
-      this.surface().setVars({ '--notch-gap': 6 * Math.min(1, Math.max(0, p)) });
-    } else {
-      track.right = '0px';
-      track.width = `${Math.max(size, size + (full + gapEnd) * p)}px`;
-    }
+    const right = Math.max(0, (size + gapEnd) * p);
+    track.right = `${right}px`;
+    track.width = `${Math.max(size, size + (full - size) * p)}px`;
+    const gap = right - size;
+    const hold = 1 - Math.min(1, Math.max(0, gap / (gapEnd * SNAP_AT)));
+    this.surface().setVars({ '--neck': size * hold, '--neck-radius': Math.max(1, gap / 2) });
     this.showContent(p > 0.8 && this.playing());
   }
 
@@ -172,9 +156,3 @@ export class RuPinchPlayer {
     this.host.querySelector('.content')?.toggleAttribute('data-on', on);
   }
 }
-
-const KINDS: Record<RuPinchPlayerVariant, ShapeKind> = {
-  pinch: pinchShape(bridgeShape),
-  notch: onFirstTarget(edgeNotchShape, 96),
-  grow: onFirstTarget(rectShape),
-};

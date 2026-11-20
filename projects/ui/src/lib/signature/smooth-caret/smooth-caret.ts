@@ -12,34 +12,21 @@ import {
   createComponent,
   effect,
   inject,
-  input,
   untracked,
 } from '@angular/core';
 import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
-import { motionBlur } from '../../foundations/motion/effects';
 
 /**
- * - `glide`: the caret springs to its new place and stretches a little while it travels.
- * - `smear`: the caret smears into a pill behind itself while it travels and snaps back to 2px.
- * - `select`: like glide, and a selection is the caret itself, widened to the selected text.
+ * How far the caret smears behind itself while it travels: `per` pixels for each pixel of speed
+ * (speed measured per spring duration, so the smear looks the same at every motion speed), up to
+ * `max`.
  */
-export type RuSmoothCaretVariant = 'glide' | 'smear' | 'select';
-
-/**
- * How far the caret stretches behind itself while it travels: `per` pixels for each pixel of
- * speed (speed measured per spring duration, so the stretch looks the same at every motion speed),
- * up to `max`.
- */
-const STRETCH: Record<RuSmoothCaretVariant, { per: number; max: number }> = {
-  glide: { per: 0.02, max: 5 },
-  smear: { per: 0.12, max: 22 },
-  select: { per: 0.02, max: 5 },
-};
+const STRETCH = { per: 0.12, max: 22 };
 const CARET_W = 2;
 const BLINK_AFTER = 500;
 const PASSWORD_DOT = '•';
 
-/** Global rules a directive cannot carry: the hidden native selection in the `select` variant. */
+/** Global rules a directive cannot carry: the hidden native caret and the drawn one. */
 @Component({
   selector: 'ru-smooth-caret-styles',
   template: '',
@@ -47,7 +34,6 @@ const PASSWORD_DOT = '•';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     input[data-ru-caret] { caret-color: transparent; }
-    input[data-ru-caret='select']::selection { background: transparent; }
     .ru-caret {
       position: absolute;
       left: 0;
@@ -62,7 +48,6 @@ const PASSWORD_DOT = '•';
       transition: background-color var(--t-hover) var(--ease-out), opacity var(--t-hover) var(--ease-out);
     }
     .ru-caret[data-on] { opacity: 1; }
-    .ru-caret[data-range] { background: var(--caret-range, color-mix(in srgb, var(--focus) 26%, transparent)); }
   `,
 })
 class RuSmoothCaretStyles {}
@@ -80,25 +65,21 @@ class RuSmoothCaretStyleLoader {
 }
 
 /**
- * A caret that glides to its new place instead of jumping. Works with typing, selection, arrow
+ * A caret that smears into a pill behind itself while it travels to its new place, then snaps
+ * back to 2px. Works with typing, selection, arrow
  * keys, Home/End, mouse placement and IME composition. The native input stays the accessible
  * element; the drawn caret is `aria-hidden`. At Instant the native caret comes back.
  *
- *   <label class="field"><input ruSmoothCaret="smear" /></label>
+ *   <label class="field"><input ruSmoothCaret /></label>
  *
  * The caret is drawn in the input's parent, which becomes `position: relative` if it is static.
- * CSS: `--caret` (default `--focus`) and `--caret-range` (the selection tint in `select`).
+ * CSS: `--caret` (default `--focus`). A selection shows the native highlight and hides the caret.
  */
 @Directive({
   selector: 'input[ruSmoothCaret]',
-  host: { '[attr.data-ru-caret]': 'on() ? variant() : null' },
+  host: { '[attr.data-ru-caret]': 'on() ? "" : null' },
 })
 export class RuSmoothCaret {
-  readonly variant = input<RuSmoothCaretVariant, RuSmoothCaretVariant | ''>('glide', {
-    alias: 'ruSmoothCaret',
-    transform: (v) => v || 'glide',
-  });
-
   private readonly input: HTMLInputElement = inject(ElementRef<HTMLInputElement>).nativeElement;
   private readonly doc = inject(DOCUMENT);
   private readonly motion = inject(RuMotion);
@@ -201,13 +182,11 @@ export class RuSmoothCaret {
       this.hide();
       return;
     }
-    const range = metrics.left !== metrics.right;
-    if (range && this.variant() !== 'select') {
+    if (metrics.left !== metrics.right) {
       this.hide();
       return;
     }
     this.target = metrics;
-    caret.toggleAttribute('data-range', range);
     this.stopBlink();
 
     const now = performance.now();
@@ -233,9 +212,6 @@ export class RuSmoothCaret {
     const duration = this.motion.ms(RU_DURATION.move);
     this.left.to(metrics.left, duration, now);
     this.right.to(metrics.right, duration, now);
-    const jump = Math.abs((metrics.left + metrics.right) / 2 - (this.drawn.left + this.drawn.right) / 2);
-    // The smear is its own motion blur; the others get a light one on long jumps.
-    if (jump > 40 && this.variant() !== 'smear') motionBlur(caret, this.motion.ms(RU_DURATION.move) * 0.7, Math.min(0.9, jump / 120));
     this.run();
   }
 
@@ -308,7 +284,7 @@ export class RuSmoothCaret {
   /** Draws the caret between two edges; `velocity` (px/s) stretches it behind its travel. */
   private paint(edgeLeft: number, edgeRight: number, velocity: number): void {
     const caret = this.caret!;
-    const { per, max } = STRETCH[this.variant()];
+    const { per, max } = STRETCH;
     const duration = Math.max(1, this.motion.ms(RU_DURATION.move)) / 1000;
     const stretch = Math.min(max, Math.abs(velocity) * duration * per);
     const left = Math.min(edgeLeft, edgeRight) - (velocity > 0 ? stretch : 0);

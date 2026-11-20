@@ -9,22 +9,17 @@ const ALTS = ['Ruby orb', 'Teal stripes', 'Amber sun', 'Indigo dots', 'Pink and 
   imports: [SIG_IMPORTS, RuExpandGallery],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Expand gallery" lede="Strips widen under the pointer; vertical on phones.">
-      <sc-versions>
-        <sc-version name="A" label="Notched action">
-          <ru-expand-gallery id="gallery-a" [items]="covers" variant="notch" />
-        </sc-version>
-        <sc-version name="B" label="Fisheye">
-          <ru-expand-gallery id="gallery-b" [items]="covers" variant="fisheye" [active]="3" />
-        </sc-version>
-        <sc-version name="C" label="Focus and blur">
-          <ru-expand-gallery id="gallery-c" [items]="covers" variant="focus" [active]="5" />
-        </sc-version>
-      </sc-versions>
+    <sc-page title="Expand gallery" lede="Strips widen under the pointer; the wide one carries an open button in a corner notch.">
+      <sc-section title="Gallery">
+        <ru-expand-gallery id="gallery-a" [items]="covers" />
+      </sc-section>
+      <sc-section title="Vertical">
+        <ru-expand-gallery class="vertical" [items]="covers.slice(0, 5)" orientation="vertical" [active]="2" />
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    sc-versions { grid-template-columns: 1fr; }
+    .vertical { max-width: 360px; --gallery-vh: 420px; }
   `,
 })
 export class SigGalleryPage {

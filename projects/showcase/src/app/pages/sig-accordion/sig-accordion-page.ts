@@ -64,8 +64,8 @@ export class SigAccordionPage {
   protected readonly rows = ROWS;
   protected readonly lock = ruLock;
   protected readonly versions: { name: string; label: string; look: RuSplitLook; open: string }[] = [
-    { name: 'A', label: 'Split stack', look: 'stack', open: 'payments' },
-    { name: 'B', label: 'Raised tray', look: 'tray', open: 'alerts' },
-    { name: 'C', label: 'Compact morph', look: 'compact', open: 'schedule' },
+    { name: 'Split stack', label: 'look=stack, default', look: 'stack', open: 'payments' },
+    { name: 'Raised tray', label: 'look=tray', look: 'tray', open: 'alerts' },
+    { name: 'Compact morph', label: 'look=compact', look: 'compact', open: 'schedule' },
   ];
 }

@@ -60,62 +60,6 @@
         <span class="note">{{ rateText() }}</span>
       </div>
     </section>
-  } @else if (variant() === 'keypad') {
-    <div #entry class="readout-row">
-      <span class="coin" ruShape [style.--coin]="hueVar(from())" [style.--coin-on]="hueOn(from())">{{ from().symbol }}</span>
-      <div class="amount-box">
-        <span #readout class="amount readout" [class.empty]="!text()" [ruAutoFit]="text() || '0'" [ruAutoFitMax]="56" role="status" [attr.aria-label]="(text() || '0') + ' ' + from().code">{{ text() || '0' }}</span>
-      </div>
-    </div>
-    <div class="foot">
-      <ru-content-swap class="line" [key]="over()" [direction]="0">
-        @if (over()) {
-          <span class="danger">Over balance</span>
-        } @else {
-          <span #result class="slot small">
-            @for (side of [to()]; track side.code) {
-              <ru-sliding-number [value]="converted()" [format]="numberFormat()" [locale]="locale()" />
-            }
-            <span class="code">{{ to().code }}</span>
-          </span>
-        }
-      </ru-content-swap>
-      <button
-        type="button"
-        class="swap"
-        ruShape
-        ruInteractive
-        ruLayer="1"
-        ruPaint="control"
-        aria-label="Swap currencies"
-        [style.--turns]="turns()"
-        (click)="swap()"
-      >
-        <ru-icon [icon]="ruArrowUpDown" />
-      </button>
-    </div>
-    <div class="keys" ruShape ruLayer="-2" role="group" aria-label="Keypad" (keydown)="keydown($event)">
-      @for (key of keys(); track key) {
-        <button
-          #k
-          type="button"
-          class="key"
-          ruShape
-          ruInteractive
-          ruLayer="1"
-          ruPaint="control"
-          [attr.data-key]="key"
-          [attr.aria-label]="key === 'del' ? 'Delete' : key"
-          (click)="press(key, k)"
-        >
-          @if (key === 'del') {
-            <ru-icon [icon]="ruArrowLeft" />
-          } @else {
-            {{ key }}
-          }
-        </button>
-      }
-    </div>
   } @else {
     <div class="well" ruShape ruLayer="-2">
       <div #entry class="slot big">

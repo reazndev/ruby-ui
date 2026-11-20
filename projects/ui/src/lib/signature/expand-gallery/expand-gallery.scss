@@ -66,7 +66,6 @@ img,
 img {
   object-fit: cover;
   user-select: none;
-  transition: filter var(--t-move) var(--ease-io);
 }
 // Lowkey 3D on media: a faint top highlight.
 .sheen {
@@ -92,7 +91,13 @@ img {
     opacity var(--t-hover) var(--ease-out),
     transform var(--t-enter) var(--ease-out);
 }
+
+// The wide strip carries the open button in a corner notch that grows with it.
 .strip[data-active] {
+  --grow: 6;
+  --ru-gallery-gap: 6px;
+  --ru-gallery-shoulder: 12px;
+
   .scrim,
   .label {
     opacity: 1;
@@ -107,7 +112,7 @@ img {
   position: absolute;
   top: 0;
   right: 0;
-  display: none;
+  display: grid;
   place-items: center;
   width: 0;
   height: 0;
@@ -125,32 +130,9 @@ img {
     transition: opacity var(--t-hover) var(--ease-out);
   }
 }
+.strip[data-active] .badge {
+  width: 36px;
+  height: 36px;
 
-// A · Notch: the wide strip carries an open button in a corner notch.
-:host([data-variant='notch']) {
-  .badge { display: grid; }
-  .strip[data-active] {
-    --grow: 6;
-    --ru-gallery-gap: 6px;
-    --ru-gallery-shoulder: 12px;
-
-    .badge {
-      width: 36px;
-      height: 36px;
-    }
-    ru-icon { opacity: 1; }
-  }
-}
-
-// B · Fisheye: width falls off with distance, like a dock.
-:host([data-variant='fisheye']) .strip {
-  --grow: max(1, 6.5 - 2.25 * var(--d));
-}
-
-// C · Focus: only the wide strip is sharp; neighbours blur and dim with distance.
-:host([data-variant='focus']) .strip {
-  &[data-active] { --grow: 5; }
-  &:not([data-active]) img {
-    filter: blur(calc(min(var(--d), 3) * 1.4px)) saturate(0.7) brightness(0.72);
-  }
+  ru-icon { opacity: 1; }
 }

@@ -33,11 +33,11 @@ export interface RuRosterPerson {
 }
 
 /**
+ * - `display`: a hero-sized name that rolls, and a ruby dot that springs to the hot avatar.
  * - `tray`: round-square avatars in a well; the hot one grows and the name below rolls letter by letter.
  * - `stack`: overlapping circles that fan apart on hover, with a tooltip that slides between them.
- * - `display`: a hero-sized name that rolls, and a ruby dot that springs to the hot avatar.
  */
-export type RuRosterVariant = 'tray' | 'stack' | 'display';
+export type RuRosterVariant = 'display' | 'tray' | 'stack';
 
 const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'cyan'];
 
@@ -108,7 +108,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
 })
 export class RuRoster {
   readonly people = input.required<readonly RuRosterPerson[]>();
-  readonly variant = input<RuRosterVariant>('tray');
+  readonly variant = input<RuRosterVariant>('display');
   /** The group's name, shown while no avatar is hot. */
   readonly label = input('');
   readonly picked = output<RuRosterPerson>();

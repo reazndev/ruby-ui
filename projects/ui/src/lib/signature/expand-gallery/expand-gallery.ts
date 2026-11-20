@@ -20,22 +20,16 @@ export interface RuGalleryItem {
   readonly label?: string;
 }
 
-/**
- * - `notch`: the wide strip carries a round open button in a corner notch.
- * - `fisheye`: width falls off with distance from the wide strip, like a dock.
- * - `focus`: neighbours stay narrow and blur and dim with distance; only the wide strip is sharp.
- */
-export type RuGalleryVariant = 'notch' | 'fisheye' | 'focus';
-
 /** `auto` is horizontal on wide screens and vertical below 640px. */
 export type RuGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
 
 /**
  * A row of image strips; the one under the pointer (or keyboard focus) widens while the others
- * make room. Arrow keys move the wide strip, Enter or a click opens it. On touch the first tap
- * widens a strip and the second opens it. Media is clipped to the strip's G2 outline.
+ * make room, and the wide strip carries a round open button in a corner notch. Arrow keys move
+ * the wide strip, Enter or a click opens it. On touch the first tap widens a strip and the second
+ * opens it. Media is clipped to the strip's G2 outline.
  *
- *   <ru-expand-gallery [items]="covers" variant="notch" (opened)="open($event)" />
+ *   <ru-expand-gallery [items]="covers" (opened)="open($event)" />
  */
 @Component({
   selector: 'ru-expand-gallery',
@@ -55,14 +49,13 @@ export type RuGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
           class="strip"
           ngpRovingFocusItem
           ruInteractive
-          [ruShape]="variant() === 'notch' ? notch : ''"
+          [ruShape]="notch"
           [ruShapeTarget]="badge"
           ruLayer="1"
           [attr.data-i]="i"
           [attr.data-active]="active() === i ? '' : null"
           [attr.aria-label]="item.alt"
           [attr.aria-current]="active() === i ? 'true' : null"
-          [style.--d]="distance(i)"
           (focus)="active.set(i)"
           (click)="activate(i, item)"
         >
@@ -80,13 +73,11 @@ export type RuGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
   styleUrl: './expand-gallery.scss',
   host: {
     class: 'ru-expand-gallery',
-    '[attr.data-variant]': 'variant()',
     '[attr.data-orientation]': 'vertical() ? "vertical" : "horizontal"',
   },
 })
 export class RuExpandGallery {
   readonly items = input.required<readonly RuGalleryItem[]>();
-  readonly variant = input<RuGalleryVariant>('notch');
   readonly orientation = input<RuGalleryOrientation>('auto');
   /** Index of the wide strip. */
   readonly active = model(0);
@@ -105,10 +96,6 @@ export class RuExpandGallery {
 
   protected readonly notch = notchShape;
   protected readonly ruArrowUpRight = ruArrowUpRight;
-
-  protected distance(i: number): number {
-    return Math.abs(i - this.active());
-  }
 
   protected number(i: number): string {
     return String(i + 1).padStart(2, '0');

@@ -9,14 +9,14 @@ import { SIG_IMPORTS } from '../sig-shared/sig';
   template: `
     <sc-page title="Hover roster" lede="Avatars that answer the pointer.">
       <sc-versions>
-        <sc-version name="A" label="Tray">
+        <sc-version name="Display name" label="variant=display, default">
+          <ru-roster id="roster-c" [people]="team.slice(0, 5)" label="Team" />
+        </sc-version>
+        <sc-version name="Tray" label="variant=tray">
           <ru-roster id="roster-a" [people]="team" variant="tray" label="Design" />
         </sc-version>
-        <sc-version name="B" label="Fan stack">
+        <sc-version name="Fan stack" label="variant=stack">
           <ru-roster id="roster-b" [people]="team" variant="stack" label="Design" />
-        </sc-version>
-        <sc-version name="C" label="Display name">
-          <ru-roster id="roster-c" [people]="team.slice(0, 5)" variant="display" label="Team" />
         </sc-version>
       </sc-versions>
     </sc-page>
