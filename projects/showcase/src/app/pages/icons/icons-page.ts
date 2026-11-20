@@ -75,24 +75,20 @@ const SETTLE_MS = 1600;
       title="Icons"
       [lede]="count + ' Lucide icons, redrawn so any icon morphs into any other.'"
     >
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="pairs" [class]="v.name" ruHoverZone=".pair">
-              @for (pair of pairs; track $index; let i = $index) {
-                <button
-                  class="pair"
-                  ruInteractive
-                  [attr.aria-label]="pair[flips()[i] % 2].name"
-                  (click)="flip(i)"
-                >
-                  <ru-icon [icon]="pair[flips()[i] % 2]" [morph]="v.morph" [badge]="v.badge" />
-                </button>
-              }
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+      <sc-section title="Pairs">
+        <div class="pairs" ruHoverZone=".pair">
+          @for (pair of pairs; track $index; let i = $index) {
+            <button
+              class="pair"
+              ruInteractive
+              [attr.aria-label]="pair[flips()[i] % 2].name"
+              (click)="flip(i)"
+            >
+              <ru-icon [icon]="pair[flips()[i] % 2]" />
+            </button>
+          }
+        </div>
+      </sc-section>
 
       <sc-section title="States">
         <div class="pairs" ruHoverZone=".pair">
@@ -166,10 +162,6 @@ const SETTLE_MS = 1600;
     </sc-page>
   `,
   styles: `
-    sc-versions {
-      width: 100%;
-    }
-
     .pairs {
       display: grid;
       grid-template-columns: repeat(4, auto);
@@ -195,16 +187,6 @@ const SETTLE_MS = 1600;
     .pair:is([data-hover], [data-hot]) {
       background: var(--hover-fill);
       color: var(--fg);
-    }
-    .B .pair {
-      --icon-stroke: 2;
-    }
-    .C .pair {
-      font-size: 18px;
-      color: var(--fg);
-    }
-    .C .pair:is([data-hover], [data-hot]) {
-      background: transparent;
     }
 
     .play {
@@ -351,12 +333,6 @@ const SETTLE_MS = 1600;
 export class IconsPage {
   protected readonly count = RU_ICONS.length;
   protected readonly pairs = PAIRS;
-  protected readonly versions = [
-    { name: 'A', label: 'Fine ease', morph: 'ease', badge: false },
-    { name: 'B', label: 'Bold spring', morph: 'spring', badge: false },
-    { name: 'C', label: 'Round badge', morph: 'ease', badge: true },
-    { name: 'D', label: 'Stagger draw', morph: 'stagger', badge: false },
-  ] as const;
   protected readonly runs = RUNS;
   protected readonly reacts = REACTS;
   protected readonly states = signal<RuIconStatus[]>(RUNS.map(() => 'idle'));

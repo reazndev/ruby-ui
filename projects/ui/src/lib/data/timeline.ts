@@ -50,7 +50,7 @@ export class RuTimelineItem {
   selector: 'ru-timeline',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: RuStagger, inputs: ['ruStagger: entrance', 'ruStaggerStep: step'] }],
+  hostDirectives: [{ directive: RuStagger, inputs: ['ruStaggerStep: step'] }],
   host: { class: 'ru-timeline', role: 'list', '[attr.data-look]': 'look()' },
   template: `<ng-content />`,
   styleUrl: './timeline.scss',

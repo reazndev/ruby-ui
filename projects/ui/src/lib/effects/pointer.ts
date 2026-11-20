@@ -52,65 +52,17 @@ export class RuTilt {
 }
 
 /**
- * Pulls the host toward the pointer when it comes within `ruMagneticRadius` px of its edge.
- *
- *   <button ruMagnetic>…</button>
- */
-@Directive({ selector: '[ruMagnetic]' })
-export class RuMagnetic {
-  /** Share of the pointer's offset the host follows, 0–1. */
-  readonly strength = input(0.25, { alias: 'ruMagnetic', transform: (v: unknown) => numberAttribute(v, 0.25) });
-  readonly radius = input(48, { alias: 'ruMagneticRadius' });
-
-  constructor() {
-    const el: HTMLElement = inject(ElementRef).nativeElement;
-    const motion = inject(RuMotion);
-    let pulled = false;
-    listen(el.ownerDocument, {
-      pointermove: (e) => {
-        if (e.pointerType === 'touch' || motion.instant()) return;
-        // The layout box ignores our own transform, so the pull never feeds back into itself.
-        const r = el.getBoundingClientRect();
-        const t = new DOMMatrixReadOnly(getComputedStyle(el).transform === 'none' ? undefined : getComputedStyle(el).transform);
-        const cx = r.left - t.e + r.width / 2;
-        const cy = r.top - t.f + r.height / 2;
-        const dx = e.clientX - cx;
-        const dy = e.clientY - cy;
-        const near = Math.abs(dx) < r.width / 2 + this.radius() && Math.abs(dy) < r.height / 2 + this.radius();
-        if (near) {
-          pulled = true;
-          follow(el, motion, `translate(${dx * this.strength()}px, ${dy * this.strength()}px)`);
-        } else if (pulled) {
-          pulled = false;
-          release(el, motion);
-        }
-      },
-    });
-  }
-}
-
-/**
- * - `glow`: a neutral light with the surface's own highlight at its centre.
- * - `tint`: a faint ruby light.
- */
-export type RuSpotlightVariant = 'glow' | 'tint';
-
-/**
- * A soft light that follows the pointer over a surface. Built from a low share of `--fg` and
- * the surface's `--s-hl`, so it works on any layer in both themes.
+ * A soft light that follows the pointer over a surface: a neutral glow with the surface's own
+ * highlight at its centre. Built from a low share of `--fg` and the surface's `--s-hl`, so it
+ * works on any layer in both themes.
  *
  *   <div ruShape ruLayer="1" ruSpotlight>…</div>
  */
 @Directive({
   selector: '[ruSpotlight]',
-  host: { class: 'ru-spotlight', '[attr.data-spotlight]': 'variant()' },
+  host: { class: 'ru-spotlight' },
 })
 export class RuSpotlight {
-  readonly variant = input<RuSpotlightVariant, RuSpotlightVariant | ''>('glow', {
-    alias: 'ruSpotlight',
-    transform: (v) => v || 'glow',
-  });
-
   constructor() {
     loadEffectStyles();
     const el: HTMLElement = inject(ElementRef).nativeElement;

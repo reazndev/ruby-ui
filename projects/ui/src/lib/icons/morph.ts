@@ -269,7 +269,7 @@ function onCurve(container: Float64Array, piece: Float64Array): { pts: Float64Ar
 export type StrokeMove = 'move' | 'turn' | 'trim' | 'draw' | 'grow';
 
 /** The morph styles of `ru-icon`. */
-export type MorphStyle = 'ease' | 'spring' | 'stagger' | 'draw';
+export type MorphStyle = 'ease' | 'spring' | 'stagger';
 
 /** A rigid move: rotate and scale about the stroke's centre while the centre travels. */
 interface Turn {
@@ -437,7 +437,7 @@ const STAGGER = 0.12;
 const MAX_DELAY = 0.24;
 
 function timed(drafts: Draft[], style: MorphStyle): Morph {
-  const sequenced = style === 'stagger' || style === 'draw';
+  const sequenced = style === 'stagger';
   // In the stagger style each stroke that stays or appears starts a beat after the one before.
   const ranks = { stay: 0, appear: 0 };
   const delay = (role: 'stay' | 'appear') =>
@@ -463,7 +463,7 @@ export function planMorph(from: Shape, to: Shape, style: MorphStyle = 'ease', pl
   const hinted = named.flatMap(([i, j, how]) => track(from[i], to[j], how) ?? []);
   const restFrom = from.filter((s, i) => s.alpha && !usedFrom.has(i));
   const restTo = to.filter((s, j) => s.alpha && !usedTo.has(j));
-  const grows = style === 'stagger' || style === 'draw' ? 'draw' : 'grow';
+  const grows = style === 'stagger' ? 'draw' : 'grow';
   const rest =
     plan?.rest === 'draw'
       ? [...restFrom.map((a) => vanishTrack(a, 'draw')), ...restTo.map((b) => appearTrack(b, 'draw'))]

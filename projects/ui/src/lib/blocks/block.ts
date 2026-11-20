@@ -28,7 +28,7 @@ export type RuBlockLayout = 'center' | 'start' | 'aside';
   template: `
     <div class="ru-block-inner">
       @if (heading()) {
-        <header class="ru-block-head" ruStagger="blur" [ruStaggerStep]="70">
+        <header class="ru-block-head" ruStagger [ruStaggerStep]="70">
           @if (eyebrow()) {
             <p class="ru-block-eyebrow">{{ eyebrow() }}</p>
           }
@@ -39,7 +39,7 @@ export type RuBlockLayout = 'center' | 'start' | 'aside';
           <ng-content select="[ruBlockAside]" />
         </header>
       }
-      <div class="ru-block-body" ruInView="rise"><ng-content /></div>
+      <div class="ru-block-body" ruInView><ng-content /></div>
     </div>
   `,
   styleUrl: './block.scss',

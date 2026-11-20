@@ -18,25 +18,19 @@ const STATUS = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Colors" lede="15 scales in light and dark, the roles built on them, and status colors.">
-      <sc-section title="Status: pick a set">
-        <sc-versions>
-          @for (set of sets; track set.name) {
-            <sc-version [name]="set.name" [label]="set.label">
-              <div class="status" [class]="set.cls">
-                @for (s of status; track s.role) {
-                  <div class="pair">
-                    <span ruShape class="pill solid" [style.--c]="'var(--' + s.role + ')'" [style.--on]="'var(--' + s.role + '-on)'">{{ s.label }}</span>
-                    <span ruShape class="pill tint" [style.--c]="'var(--' + s.role + '-bg)'" [style.--on]="'var(--' + s.role + '-fg)'" [style.--line]="'var(--' + s.role + '-line)'">{{ s.label }}</span>
-                  </div>
-                }
-                <div class="pair brand">
-                  <span ruShape class="pill solid" style="--c: var(--accent); --on: var(--pri-fg)">Brand</span>
-                  <span ruShape class="pill solid" style="--c: var(--danger); --on: var(--danger-on)">Danger</span>
-                </div>
-              </div>
-            </sc-version>
+      <sc-section title="Status">
+        <div class="status">
+          @for (s of status; track s.role) {
+            <div class="pair">
+              <span ruShape class="pill solid" [style.--c]="'var(--' + s.role + ')'" [style.--on]="'var(--' + s.role + '-on)'">{{ s.label }}</span>
+              <span ruShape class="pill tint" [style.--c]="'var(--' + s.role + '-bg)'" [style.--on]="'var(--' + s.role + '-fg)'" [style.--line]="'var(--' + s.role + '-line)'">{{ s.label }}</span>
+            </div>
           }
-        </sc-versions>
+          <div class="pair brand">
+            <span ruShape class="pill solid" style="--c: var(--accent); --on: var(--pri-fg)">Brand</span>
+            <span ruShape class="pill solid" style="--c: var(--danger); --on: var(--danger-on)">Danger</span>
+          </div>
+        </div>
       </sc-section>
 
       <sc-section title="Scales">
@@ -64,10 +58,6 @@ const STATUS = [
     </sc-page>
   `,
   styles: `
-    @use '../../../../../ui/styles/theme';
-
-    sc-versions { flex: 1 1 100%; }
-
     .scales {
       display: grid;
       grid-template-columns: 56px repeat(10, minmax(0, 1fr));
@@ -109,13 +99,6 @@ const STATUS = [
       --s-hl: transparent;
       --s-drop: drop-shadow(0 0 0 transparent);
     }
-
-    .set-b {
-      @include theme.status-roles(('success': 'teal', 'warning': 'amber', 'info': 'indigo', 'danger': 'pink'));
-    }
-    .set-c {
-      @include theme.status-roles(('success': 'lime', 'warning': 'yellow', 'info': 'cyan', 'danger': 'orange'));
-    }
   `,
 })
 export class ColorsPage {
@@ -123,9 +106,4 @@ export class ColorsPage {
   protected readonly steps = STEPS;
   protected readonly roles = ROLES;
   protected readonly status = STATUS;
-  protected readonly sets = [
-    { name: 'A', label: 'Tomato danger', cls: 'set-a' },
-    { name: 'B', label: 'Cool shift', cls: 'set-b' },
-    { name: 'C', label: 'Bright signal', cls: 'set-c' },
-  ];
 }

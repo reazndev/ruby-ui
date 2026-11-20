@@ -64,10 +64,6 @@
   height: var(--ru-num-h);
 }
 
-.ru-sliding-number[data-variant='slide'] .ru-num-cells {
-  overflow: clip;
-}
-
 .ru-num-dg,
 .ru-num-ch {
   display: inline-block;
@@ -76,8 +72,7 @@
 }
 
 // Soft top and bottom edges, so digits fade as they roll out of the window.
-.ru-num-dg,
-.ru-sliding-number[data-variant='slide'] .ru-num-cells {
+.ru-num-dg {
   mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
 }
 
@@ -88,8 +83,7 @@
   line-height: var(--ru-num-h);
 }
 
-.ru-num-ch,
-.ru-num-whole {
+.ru-num-ch {
   white-space: pre;
 }
 
@@ -133,36 +127,9 @@
   animation: ru-shimmer-sweep calc(2200ms * var(--speed, 1)) linear infinite;
 }
 
-.ru-shimmer[data-shimmer='glint'] {
-  --ru-shimmer-peak: var(--accent-fg);
-  background-image: linear-gradient(
-    100deg,
-    var(--ru-shimmer-base) 44%,
-    var(--ru-shimmer-peak) 50%,
-    var(--ru-shimmer-base) 56%
-  );
-  animation: ru-shimmer-glint calc(2600ms * var(--speed, 1)) var(--ease-io, ease-in-out) infinite;
-}
-
-.ru-shimmer[data-shimmer='breathe'] {
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  animation: ru-shimmer-breathe calc(1600ms * var(--speed, 1)) var(--ease-io, ease-in-out) infinite alternate;
-}
-
 @keyframes ru-shimmer-sweep {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
-}
-
-@keyframes ru-shimmer-glint {
-  0% { background-position: 100% 0; }
-  55%, 100% { background-position: 0 0; }
-}
-
-@keyframes ru-shimmer-breathe {
-  from { color: var(--ru-shimmer-base); }
-  to { color: var(--ru-shimmer-peak); }
 }
 
 // Instant: no loop, the label rests in its base color.
@@ -229,10 +196,6 @@
   }
 }
 
-.ru-spotlight[data-spotlight='tint'] {
-  --ru-spot: color-mix(in oklab, var(--ruby-700) 14%, transparent);
-}
-
 // ── Progressive blur ─────────────────────────────────────────────────────
 
 .ru-progressive-blur {
@@ -248,14 +211,6 @@
 
   &[data-side='top'] {
     top: 0;
-  }
-
-  &[data-tint][data-side='bottom'] {
-    background: linear-gradient(to bottom, transparent, var(--page));
-  }
-
-  &[data-tint][data-side='top'] {
-    background: linear-gradient(to top, transparent, var(--page));
   }
 }
 

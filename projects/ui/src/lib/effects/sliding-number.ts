@@ -11,23 +11,14 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_DURATION, RuMotion, springEasing } from '../foundations/motion/motion';
+import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import { loadEffectStyles } from './styles';
-import { playSwap, snapshotSwap } from './swap';
-
-/**
- * - `roll`: each digit column rolls to its new digit, always in the direction of the change.
- * - `slide`: the whole number slides out and the new one slides in, with a vertical blur.
- * - `odometer`: lower columns spin through every digit they pass, staggered, with an overshoot.
- */
-export type RuSlidingNumberVariant = 'roll' | 'slide' | 'odometer';
 
 /** A column holds 0–9 several times, so it can roll either way without running out of digits. */
 const COPIES = 5;
 const MID = 10 * Math.floor(COPIES / 2);
 const STRIP = Array.from({ length: COPIES * 10 }, (_, i) => i % 10).join('\n');
-const ODOMETER_EASE = springEasing(0.3);
 
 const isDigit = (c: string) => c >= '0' && c <= '9';
 const digitsOf = (text: string) => Number(text.replace(/\D/g, '')) || 0;
@@ -42,12 +33,6 @@ interface Cell {
   index: number;
 }
 
-interface Shown {
-  value: number;
-  text: string;
-  variant: RuSlidingNumberVariant;
-}
-
 /**
  * A number whose digits roll to each new value. Tabular figures; screen readers get the formatted
  * value, and changes are announced politely. At Instant the new value shows immediately.
@@ -58,13 +43,12 @@ interface Shown {
   selector: 'ru-sliding-number',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<span class="ru-sr-only">{{ text() }}</span><span #cells class="ru-num-cells" aria-hidden="true"></span>`,
-  host: { class: 'ru-sliding-number', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-sliding-number' },
 })
 export class RuSlidingNumber {
   readonly value = input.required<number>();
   readonly format = input<Intl.NumberFormatOptions>();
   readonly locale = input<string>(inject(LOCALE_ID));
-  readonly variant = input<RuSlidingNumberVariant>('roll');
   /**
    * The direction of the next change when the value alone cannot tell, as in a clock that wraps
    * from 59 to 00: 1 rolls up, -1 down, 0 jumps without rolling. Unset follows the value.
@@ -77,71 +61,35 @@ export class RuSlidingNumber {
   private readonly motion = inject(RuMotion);
   private readonly announcer = inject(LiveAnnouncer);
   private cells: Cell[] = [];
-  private whole?: HTMLElement;
-  private shown?: Shown;
+  private shown?: string;
 
   constructor() {
     loadEffectStyles();
     afterRenderEffect({
       write: () => {
-        const next = { value: this.value(), text: this.text(), variant: this.variant() };
+        const next = this.text();
         untracked(() => this.render(next));
       },
     });
   }
 
-  private render(next: Shown): void {
+  private render(next: string): void {
     const prev = this.shown;
+    if (prev === next) return;
     this.shown = next;
-    if (prev?.text === next.text && prev.variant === next.variant) return;
-    if (prev && prev.text !== next.text) this.announcer.announce(next.text, 'polite');
-
-    const host = this.cellsRef().nativeElement;
-    const sameVariant = prev?.variant === next.variant;
-    if (!sameVariant) {
-      host.replaceChildren();
-      this.cells = [];
-      this.whole = undefined;
-    }
-    const animate = !!prev && sameVariant && !this.motion.instant() && this.direction() !== 0;
-    if (next.variant === 'slide') this.slide(host, next, prev, animate);
-    else this.columns(host, next, prev, animate);
-  }
-
-  private slide(host: HTMLElement, next: Shown, prev: Shown | undefined, animate: boolean): void {
-    if (!this.whole) {
-      this.whole = host.ownerDocument.createElement('span');
-      this.whole.className = 'ru-num-whole';
-      host.append(this.whole);
-    }
-    if (!animate || !prev) {
-      this.whole.textContent = next.text;
-      return;
-    }
-    const snap = snapshotSwap(host, this.whole);
-    this.whole.textContent = next.text;
-    playSwap(host, this.whole, snap, {
-      dir: this.direction() || Math.sign(next.value - prev.value),
-      axis: 'y',
-      distance: '70%',
-      duration: this.motion.ms(RU_DURATION.morph),
-      easing: this.motion.spring,
-    });
+    if (prev !== undefined) this.announcer.announce(next, 'polite');
+    this.columns(this.cellsRef().nativeElement, next, prev, prev !== undefined && !this.motion.instant() && this.direction() !== 0);
   }
 
   /** Lines cells up from the right, so ones stay ones when the number gains or loses digits. */
-  private columns(host: HTMLElement, next: Shown, prev: Shown | undefined, animate: boolean): void {
-    const odometer = next.variant === 'odometer';
-    const chars = [...next.text];
+  private columns(host: HTMLElement, next: string, prev: string | undefined, animate: boolean): void {
+    const chars = [...next];
     const old = this.cells;
-    const from = prev ? digitsOf(prev.text) : 0;
-    const to = digitsOf(next.text);
-    const dir = this.direction() || Math.sign(to - from);
-    const duration = this.motion.ms(RU_DURATION.morph) * (odometer ? 1.4 : 1);
-    const easing = odometer ? ODOMETER_EASE : this.motion.spring;
+    const dir = this.direction() || Math.sign(digitsOf(next) - (prev ? digitsOf(prev) : 0));
+    const duration = this.motion.ms(RU_DURATION.morph);
+    const easing = this.motion.spring;
 
     const slots: { cell?: Cell; leaving?: Cell }[] = [];
-    let column = 0;
     for (let p = 0; p < Math.max(chars.length, old.length); p++) {
       const char = chars[chars.length - 1 - p];
       const before = old[old.length - 1 - p];
@@ -150,15 +98,12 @@ export class RuSlidingNumber {
         const digit = isDigit(char);
         if (digit && before?.strip) {
           cell = before;
-          const steps = odometer ? this.odometerSteps(from, to, column) : this.rollSteps(before.index % 10, +char, dir);
-          const delay = odometer && animate ? this.motion.ms(28) * column : 0;
-          this.roll(cell, steps, animate, duration, easing, delay);
+          this.roll(cell, this.rollSteps(before.index % 10, +char, dir), animate, duration, easing);
         } else if (!digit && before && !before.strip && before.char === char) {
           cell = before;
         } else {
           cell = this.createCell(host.ownerDocument, char);
         }
-        if (digit) column++;
       }
       slots.unshift({ cell, leaving: before && before !== cell ? before : undefined });
     }
@@ -206,14 +151,7 @@ export class RuSlidingNumber {
     return dir < 0 ? -((from - to + 10) % 10) : (to - from + 10) % 10;
   }
 
-  /** How many digits a column passes, like a real odometer, capped to one extra turn. */
-  private odometerSteps(from: number, to: number, column: number): number {
-    const unit = 10 ** column;
-    const steps = Math.floor(to / unit) - Math.floor(from / unit);
-    return Math.abs(steps) > 19 ? Math.sign(steps) * (10 + (Math.abs(steps) % 10)) : steps;
-  }
-
-  private roll(cell: Cell, steps: number, animate: boolean, duration: number, easing: string, delay: number): void {
+  private roll(cell: Cell, steps: number, animate: boolean, duration: number, easing: string): void {
     const strip = cell.strip!;
     if (!steps) return;
     const running = strip.getAnimations();
@@ -231,14 +169,8 @@ export class RuSlidingNumber {
     cell.index = target;
     strip.style.transform = stripY(target);
     if (!animate) return;
-    strip.animate([{ transform: stripY(from) }, { transform: stripY(target) }], {
-      duration,
-      easing,
-      delay,
-      fill: 'backwards',
-    });
-    const blur = Math.min(1.8, 0.6 + Math.abs(target - from) * 0.12);
-    setTimeout(() => motionBlur(strip, duration * 0.6, blur, 'y'), delay);
+    strip.animate([{ transform: stripY(from) }, { transform: stripY(target) }], { duration, easing });
+    motionBlur(strip, duration * 0.6, Math.min(1.8, 0.6 + Math.abs(target - from) * 0.12), 'y');
   }
 
   private createCell(doc: Document, char: string): Cell {

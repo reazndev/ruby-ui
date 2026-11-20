@@ -39,14 +39,14 @@ export type RuHeroLayout = 'backdrop' | 'center' | 'split';
           <div class="ru-hero-art" ruShapeClip><ng-container [ngTemplateOutlet]="art" /></div>
         </div>
       }
-      <div class="ru-hero-copy" ruStagger="blur" [ruStaggerStep]="80">
+      <div class="ru-hero-copy" ruStagger [ruStaggerStep]="80">
         <ng-content select="[ruHeroEyebrow]" />
         <ng-content select="[ruHeroTitle]" />
         <ng-content select="[ruHeroLede]" />
         <ng-content select="[ruHeroActions]" />
       </div>
       @if (layout() !== 'backdrop') {
-        <div class="ru-hero-art" ruInView="spring"><ng-container [ngTemplateOutlet]="art" /></div>
+        <div class="ru-hero-art" ruInView><ng-container [ngTemplateOutlet]="art" /></div>
       }
     </div>
   `,

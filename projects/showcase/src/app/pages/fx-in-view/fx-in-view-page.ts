@@ -14,26 +14,22 @@ import { FX_IMPORTS } from '../fx-shared/fx';
         </button>
       </div>
 
-      <sc-versions>
-        @for (v of versions; track v.variant) {
-          <sc-version [name]="v.name" [label]="v.label">
-            @for (r of [run()]; track r) {
-              <div class="scroller" tabindex="0" [attr.aria-label]="v.label + ' demo'">
-                <p class="hint fx-muted">Scroll</p>
-                <div class="fx-card hero" ruShape ruLayer="1" [ruInView]="v.variant">
-                  <b>Release 0.4</b>
-                  <span class="fx-muted">Shape engine, tokens and motion.</span>
-                </div>
-                <ul class="list" [ruStagger]="v.variant">
-                  @for (item of items; track item) {
-                    <li class="fx-card" ruShape ruLayer="1">{{ item }}</li>
-                  }
-                </ul>
-              </div>
-            }
-          </sc-version>
+      <sc-section>
+        @for (r of [run()]; track r) {
+          <div class="scroller" tabindex="0" aria-label="Entrance demo">
+            <p class="hint fx-muted">Scroll</p>
+            <div class="fx-card hero" ruShape ruLayer="1" ruInView>
+              <b>Release 0.4</b>
+              <span class="fx-muted">Shape engine, tokens and motion.</span>
+            </div>
+            <ul class="list" ruStagger>
+              @for (item of items; track item) {
+                <li class="fx-card" ruShape ruLayer="1">{{ item }}</li>
+              }
+            </ul>
+          </div>
         }
-      </sc-versions>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../fx-shared/fx.scss'],
@@ -59,9 +55,4 @@ export class FxInViewPage {
   protected readonly run = signal(0);
   protected readonly items = ['Tokens', 'Shape engine', 'Motion', 'Icons', 'Effects'];
   protected readonly ruRotateCcw = ruRotateCcw;
-  protected readonly versions = [
-    { name: 'A', label: 'Fade and rise', variant: 'rise' },
-    { name: 'B', label: 'Blur in', variant: 'blur' },
-    { name: 'C', label: 'Spring up', variant: 'spring' },
-  ] as const;
 }

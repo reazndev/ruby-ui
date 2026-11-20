@@ -42,7 +42,7 @@ export type HeroDemoLook = 'ascii' | 'matrix' | 'device';
         <ru-hero layout="backdrop">
           <ru-ascii-art ruHeroArt pattern="noise" cell="12" [color]="mist" label="Drifting noise" />
           <p ruHeroEyebrow>Ruby UI</p>
-          <h1 ruHeroTitle>Interfaces that feel <ru-text-loop class="word" [words]="words" variant="blur" /></h1>
+          <h1 ruHeroTitle>Interfaces that feel <ru-text-loop class="word" [words]="words" /></h1>
           <p ruHeroLede>Angular components with G2 corners, soft depth and one global speed.</p>
           <div ruHeroActions>
             <a ruButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>

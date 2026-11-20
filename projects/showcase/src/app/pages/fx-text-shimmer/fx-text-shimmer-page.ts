@@ -8,18 +8,14 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text shimmer" lede="For labels that are still working.">
-      <sc-versions>
-        @for (v of versions; track v.variant) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="demo">
-              <span class="status"><ru-icon class="fx-muted" [icon]="ruSparkles" /><span [ruTextShimmer]="v.variant">Thinking</span></span>
-              <div class="fx-card" ruShape ruLayer="1">
-                <span [ruTextShimmer]="v.variant">Searching 14 files for "useShape"…</span>
-              </div>
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+      <sc-section>
+        <div class="demo">
+          <span class="status"><ru-icon class="fx-muted" [icon]="ruSparkles" /><span ruTextShimmer>Thinking</span></span>
+          <div class="fx-card" ruShape ruLayer="1">
+            <span ruTextShimmer>Searching 14 files for "useShape"…</span>
+          </div>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../fx-shared/fx.scss'],
@@ -32,9 +28,4 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 })
 export class FxTextShimmerPage {
   protected readonly ruSparkles = ruSparkles;
-  protected readonly versions = [
-    { name: 'A', label: 'Soft sweep', variant: 'sweep' },
-    { name: 'B', label: 'Ruby glint', variant: 'glint' },
-    { name: 'C', label: 'Breathe', variant: 'breathe' },
-  ] as const;
 }

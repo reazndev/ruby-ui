@@ -22,17 +22,9 @@ import { FX_IMPORTS } from '../fx-shared/fx';
         </button>
       </div>
 
-      <sc-versions>
-        <sc-version name="A" label="Digit roll">
-          <ru-sliding-number class="big" [value]="value()" variant="roll" />
-        </sc-version>
-        <sc-version name="B" label="Whole slide">
-          <ru-sliding-number class="big" [value]="value()" variant="slide" />
-        </sc-version>
-        <sc-version name="C" label="Odometer">
-          <ru-sliding-number class="big" [value]="value()" variant="odometer" />
-        </sc-version>
-      </sc-versions>
+      <sc-section>
+        <ru-sliding-number class="big" [value]="value()" />
+      </sc-section>
 
       <sc-section title="Formats">
         <div class="fx-card formats" ruShape ruLayer="1">

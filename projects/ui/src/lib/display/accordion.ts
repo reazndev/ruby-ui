@@ -15,7 +15,7 @@ import {
 } from 'ng-primitives/accordion';
 import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { RuShape } from '../foundations/shape/shape';
-import { RU_ANIMATE_HEIGHT_DEFAULT, RuAnimateHeight } from '../effects/animate-height';
+import { RuAnimateHeight } from '../effects/animate-height';
 import { RuIcon } from '../icons/icon';
 import { ruChevronDown } from '../icons/icons';
 import { RU_DISCLOSURE_STYLES } from './collapsible';
@@ -120,16 +120,12 @@ export class RuAccordionTrigger {
   protected readonly chevron = ruChevronDown;
 }
 
-/**
- * The body. `motion`: `bounce` (default), `ease`, `spring` or
- * `fade` (see `ruAnimateHeight`).
- */
+/** The body. Its height follows `ruAnimateHeight`. */
 @Component({
   selector: 'ru-accordion-content',
   template: '<div class="ru-disclosure-inner"><div class="ru-accordion-body"><ng-content /></div></div>',
-  hostDirectives: [NgpAccordionContent, { directive: RuAnimateHeight, inputs: ['ruAnimateHeight: motion'] }],
+  hostDirectives: [NgpAccordionContent, RuAnimateHeight],
   host: { class: 'ru-disclosure-content ru-accordion-content' },
-  providers: [{ provide: RU_ANIMATE_HEIGHT_DEFAULT, useValue: 'bounce' }],
   styles: RU_DISCLOSURE_STYLES,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

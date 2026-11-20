@@ -55,7 +55,7 @@ export type RuThinkingIndicator = 'shimmer' | 'dots' | 'ascii';
         }
         <ru-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
-            <span [ruTextShimmer]="indicator() === 'shimmer' ? 'sweep' : 'breathe'">Thinking</span>
+            <span ruTextShimmer>Thinking</span>
           } @else {
             <span>Thought for {{ shownSeconds() }}s</span>
           }

@@ -20,27 +20,23 @@ const ROWS = ['Design review', 'Ship tokens', 'Port the toast', 'Shape engine do
         <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="error.set(!error())">Toggle error</button>
       </div>
 
-      <sc-versions>
-        @for (v of versions; track v.variant) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="demo">
-              <div class="fx-card" ruShape ruLayer="1" [ruAnimateHeight]="v.variant">
-                @for (row of rows.slice(0, count()); track row) {
-                  <div class="row">{{ row }}</div>
-                } @empty {
-                  <div class="row fx-muted">Nothing here</div>
-                }
-              </div>
-              <div class="field-wrap" [ruAnimateHeight]="v.variant">
-                <div class="field" ruShape ruLayer="-1">name@ruby.dev</div>
-                @if (error()) {
-                  <p class="error"><ru-icon [icon]="ruCircleAlert" /> That address is taken</p>
-                }
-              </div>
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+      <sc-section>
+        <div class="demo">
+          <div class="fx-card" ruShape ruLayer="1" ruAnimateHeight>
+            @for (row of rows.slice(0, count()); track row) {
+              <div class="row">{{ row }}</div>
+            } @empty {
+              <div class="row fx-muted">Nothing here</div>
+            }
+          </div>
+          <div class="field-wrap" ruAnimateHeight>
+            <div class="field" ruShape ruLayer="-1">name@ruby.dev</div>
+            @if (error()) {
+              <p class="error"><ru-icon [icon]="ruCircleAlert" /> That address is taken</p>
+            }
+          </div>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../fx-shared/fx.scss'],
@@ -59,11 +55,6 @@ export class FxAnimateHeightPage {
   protected readonly rows = ROWS;
   protected readonly count = signal(3);
   protected readonly error = signal(false);
-  protected readonly versions = [
-    { name: 'A', label: 'Ease out', variant: 'ease' },
-    { name: 'B', label: 'Spring', variant: 'spring' },
-    { name: 'C', label: 'Height and fade', variant: 'fade' },
-  ] as const;
   protected readonly ruMinus = ruMinus;
   protected readonly ruPlus = ruPlus;
   protected readonly ruCircleAlert = ruCircleAlert;

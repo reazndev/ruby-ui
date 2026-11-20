@@ -8,13 +8,9 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text loop" lede="Words cycle in place; the width follows.">
-      <sc-versions>
-        @for (v of versions; track v.variant) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <p class="line">Feels <ru-text-loop class="word" [words]="words" [variant]="v.variant" /></p>
-          </sc-version>
-        }
-      </sc-versions>
+      <sc-section>
+        <p class="line">Feels <ru-text-loop class="word" [words]="words" /></p>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -24,9 +20,4 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 })
 export class FxTextLoopPage {
   protected readonly words = ['tactile', 'quick', 'quiet', 'precise', 'yours'];
-  protected readonly versions = [
-    { name: 'A', label: 'Vertical roll', variant: 'roll' },
-    { name: 'B', label: 'Blur cross-fade', variant: 'blur' },
-    { name: 'C', label: 'Letter stagger', variant: 'letters' },
-  ] as const;
 }

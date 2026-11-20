@@ -19,29 +19,25 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
         </button>
       </div>
 
-      <sc-versions>
-        @for (v of versions; track v.variant) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="demo">
-              <div class="chips">
-                @for (chip of chips(); track chip) {
-                  <span class="chip" ruShape ruLayer="-1" [ruLayout]="v.variant">{{ chip }}</span>
-                }
-              </div>
-              <div class="dock" [class.open]="open()">
-                <div class="note" ruShape ruLayer="1" [ruLayout]="v.variant">
-                  <ru-icon [icon]="ruBell" />
-                  @if (open()) {
-                    <span><b>3 new</b> · Linear mentioned you in Shape engine docs</span>
-                  } @else {
-                    <b>3</b>
-                  }
-                </div>
-              </div>
+      <sc-section>
+        <div class="demo">
+          <div class="chips">
+            @for (chip of chips(); track chip) {
+              <span class="chip" ruShape ruLayer="-1" ruLayout>{{ chip }}</span>
+            }
+          </div>
+          <div class="dock" [class.open]="open()">
+            <div class="note" ruShape ruLayer="1" ruLayout>
+              <ru-icon [icon]="ruBell" />
+              @if (open()) {
+                <span><b>3 new</b> · Linear mentioned you in Shape engine docs</span>
+              } @else {
+                <b>3</b>
+              }
             </div>
-          </sc-version>
-        }
-      </sc-versions>
+          </div>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../fx-shared/fx.scss'],
@@ -72,11 +68,6 @@ export class FxLayoutPage {
   protected readonly open = signal(false);
   protected readonly ruShuffle = ruShuffle;
   protected readonly ruBell = ruBell;
-  protected readonly versions = [
-    { name: 'A', label: 'Glide', variant: 'glide' },
-    { name: 'B', label: 'Spring and blur', variant: 'spring' },
-    { name: 'C', label: 'Size tween', variant: 'size' },
-  ] as const;
 
   protected shuffle(): void {
     this.chips.update((c) => [...c].sort(() => Math.random() - 0.5));

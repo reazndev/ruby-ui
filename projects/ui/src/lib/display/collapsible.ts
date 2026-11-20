@@ -8,7 +8,7 @@ import { RuAnimateHeight } from '../effects/animate-height';
  *
  *   <div ruCollapsible [(open)]="open">
  *     <button ruCollapsibleTrigger>Details <ru-icon class="ru-chevron" [icon]="ruChevronDown" /></button>
- *     <ru-collapsible-content motion="spring">…</ru-collapsible-content>
+ *     <ru-collapsible-content>…</ru-collapsible-content>
  *   </div>
  *
  * Inputs: `open` (two-way), `defaultOpen`, `disabled`. A `.ru-chevron` inside the trigger turns
@@ -96,13 +96,11 @@ export const RU_DISCLOSURE_STYLES = `
   }
 `;
 
-/**
- * The part that opens. `motion`: `ease` (default), `spring` or `fade` (see `ruAnimateHeight`).
- */
+/** The part that opens. Its height follows `ruAnimateHeight`. */
 @Component({
   selector: 'ru-collapsible-content, [ruCollapsibleContent]',
   template: '<div class="ru-disclosure-inner"><ng-content /></div>',
-  hostDirectives: [NgpCollapsibleContent, { directive: RuAnimateHeight, inputs: ['ruAnimateHeight: motion'] }],
+  hostDirectives: [NgpCollapsibleContent, RuAnimateHeight],
   host: { class: 'ru-disclosure-content' },
   styles: RU_DISCLOSURE_STYLES,
   encapsulation: ViewEncapsulation.None,
