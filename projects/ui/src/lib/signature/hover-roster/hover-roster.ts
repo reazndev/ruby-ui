@@ -94,7 +94,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       @if (variant() === 'stack') {
         <span #tip class="tip-anchor" aria-hidden="true" [attr.data-on]="active() !== null ? '' : null" [style.--at]="tipAt()">
           <span class="tip" ruShape data-layer="2">
-            <ru-content-swap [key]="name()" [direction]="direction()">{{ name() }}</ru-content-swap>
+            <ru-content-swap [key]="tipKey()" [direction]="direction()">{{ people()[tipAt()]?.name }}</ru-content-swap>
           </span>
         </span>
       }
@@ -133,6 +133,12 @@ export class RuRoster {
   protected readonly tipAt = linkedSignal<number | null, number>({
     source: this.active,
     computation: (next, prev) => next ?? prev?.value ?? 0,
+  });
+
+  /** Changes only between avatars, so the tooltip appears with its name instead of swapping it in. */
+  protected readonly tipKey = linkedSignal<number | null, number>({
+    source: this.active,
+    computation: (next, prev) => (next === null || prev?.source === null || prev?.source === undefined ? (prev?.value ?? 0) : next),
   });
 
   private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
