@@ -28,8 +28,10 @@
   --s-focus: 1;
 }
 // The track is the rail inside the well, so the fill's percentages end where the well does.
+// A press anywhere on the bar drags, so the bar is the touch target: 40px tall at least.
 .track {
   position: relative;
+  @include interactions.hit-area(40px);
   height: 100%;
   cursor: pointer;
 }
@@ -49,7 +51,14 @@
   --s-drop: drop-shadow(0 0 0 transparent);
   transition:
     width var(--t-move) var(--ease-spring),
-    inset-inline-start var(--t-move) var(--ease-spring);
+    left var(--t-move) var(--ease-spring);
+}
+// The range fill runs from --low to --high (percent), kept inside the track when its minimum
+// width would push it past the end.
+:host(.ru-range-slider) .fill {
+  --start: min(var(--low) * 1%, 100% - var(--rail-h));
+  left: var(--start);
+  width: calc(var(--high) * 1% - var(--start));
 }
 :host(:not([data-disabled])) .track:hover .fill {
   @include choice.hover-paint('pri');
@@ -92,8 +101,12 @@
   outline: none;
   transition: inset-inline-start var(--t-move) var(--ease-spring);
 
-  &:is([data-hover], [data-press], [data-focus-visible]) {
+  // Ends that meet stack so the one that can still move is on top: the low end in the upper half.
+  &[data-upper] {
     z-index: 2;
+  }
+  &[data-press] {
+    z-index: 3;
   }
 }
 :host([data-dragging]) :is(.fill, .thumb, .both) {

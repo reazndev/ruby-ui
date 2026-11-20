@@ -14,7 +14,6 @@ import {
   viewChild,
 } from '@angular/core';
 import {
-  NgpRangeSliderRange,
   NgpRangeSliderThumb,
   NgpRangeSliderTrack,
   NgpSliderRange,
@@ -112,10 +111,14 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
     );
   }
 
+  /** Where a value sits on the track, in percent of its length. */
+  protected percent(value: number): number {
+    const span = this.max() - this.min();
+    return span > 0 ? ((value - this.min()) / span) * 100 : 0;
+  }
   /** Where a value sits on the track, in px from its start. */
   protected position(value: number): number {
-    const span = this.max() - this.min();
-    return span > 0 ? ((value - this.min()) / span) * this.metrics().track : 0;
+    return (this.percent(value) / 100) * this.metrics().track;
   }
 
   private measure(): void {
@@ -209,23 +212,26 @@ export class RuSlider extends RuSliderBase<number> {
  */
 @Component({
   selector: 'ru-range-slider',
-  imports: [NgpRangeSliderTrack, NgpRangeSliderRange, NgpRangeSliderThumb, RuShape, RuLayer, RuSlidingNumber],
+  imports: [NgpRangeSliderTrack, NgpRangeSliderThumb, RuShape, RuLayer, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideRangeSliderState(), provideValueAccessor(() => RuRangeSlider)],
   host: {
     class: 'ru-slider ru-range-slider',
     '[attr.data-merged]': 'merged() ? "" : null',
+    '[style.--low]': 'percent(value()[0])',
+    '[style.--high]': 'percent(value()[1])',
     '[style.--both-x]': 'bothX()',
   },
   template: `
     <div class="well" ruShape ruLayer="-2">
       <div #track class="track" ngpRangeSliderTrack (pointerdown)="pressTrack($event)">
-        <div class="fill" ngpRangeSliderRange ruShape ruLayer="1" ruPaint="primary"></div>
+        <div class="fill" ruShape ruLayer="1" ruPaint="primary"></div>
         @for (end of ends; track end.index) {
           <span
             class="thumb"
             ngpRangeSliderThumb
             [attr.data-end]="end.name"
+            [attr.data-upper]="end.index === 0 && upper() ? '' : null"
             [attr.aria-label]="label() ? label() + ' ' + end.name : end.name"
             (ngpRangeSliderThumbDragStart)="dragStart()"
             (ngpRangeSliderThumbDragEnd)="dragEnd()"
@@ -257,11 +263,14 @@ export class RuRangeSlider extends RuSliderBase<[number, number]> {
     { index: 1, name: 'maximum' },
   ];
 
+  /** The low end sits in the upper half, so where the ends meet only it can still move. */
+  protected readonly upper = computed(() => this.value()[0] > (this.min() + this.max()) / 2);
+
   /** Centres of the two grips; the fill never gets shorter than the rail is tall. */
   private readonly grips = computed(() => {
-    const { rail, gripInset, gripWidth } = this.metrics();
+    const { track, rail, gripInset, gripWidth } = this.metrics();
     const shift = gripInset + gripWidth / 2;
-    const low = this.position(this.value()[0]);
+    const low = Math.min(this.position(this.value()[0]), track - rail);
     const high = Math.max(low + rail, this.position(this.value()[1]));
     return [low + shift, high - shift];
   });
