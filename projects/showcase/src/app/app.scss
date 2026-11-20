@@ -192,7 +192,8 @@ $bar-height: 56px;
     justify-content: flex-start;
     height: 52px;
     padding: 0 20px;
-    background: color-mix(in oklab, var(--page) 72%, transparent);
+    // Nearly opaque: the hero under it is dark in both themes, and a thinner light bar turns gray.
+    background: color-mix(in oklab, var(--page) 92%, transparent);
     backdrop-filter: blur(14px) saturate(1.2);
     box-shadow: 0 1px 0 var(--row-line);
   }
