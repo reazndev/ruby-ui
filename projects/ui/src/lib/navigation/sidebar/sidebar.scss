@@ -44,6 +44,7 @@
   min-width: 0;
   height: var(--item-h);
   padding-left: 10px;
+  transition: padding-left var(--t-morph) var(--ease-io), gap var(--t-morph) var(--ease-io);
 
   > [ruSidebarHeader] {
     min-width: 0;
@@ -54,21 +55,10 @@
 }
 
 .ru-side-toggle {
-  display: grid;
   flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
   margin-left: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
   color: var(--fg-3);
-  font-size: 16px;
-  cursor: pointer;
-  transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
-  &:hover { color: var(--fg); background: var(--hover-fill); }
+  transition: margin-right var(--t-morph) var(--ease-io);
 }
 
 .ru-side-nav {
@@ -190,9 +180,12 @@
   border-radius: var(--r-card);
 }
 
-// Collapsed to an icon rail: labels, counts and headings fade out.
+// Collapsed to an icon rail: labels, counts and headings fade out; toggle and icons align on center.
 .ru-sidebar[data-collapsed] {
-  .ru-side-top > [ruSidebarHeader],
+  .ru-side-top { padding-left: 0; gap: 0; }
+  .ru-side-top > [ruSidebarHeader] { width: 0; opacity: 0; }
+  .ru-side-toggle { margin-inline: auto; }
+  .ru-side-item { padding: 0 13px; }
   .ru-side-label,
   .ru-side-badge,
   .ru-side-heading > span { opacity: 0; }
@@ -207,6 +200,7 @@
 
 // Drawer (phones): the main panel is the whole screen; the sidebar is a +2 sheet from the left.
 .ru-sidebar[data-mobile='drawer'] {
+  --item-h: var(--h-lg);
   --s-top: transparent;
   --s-bot: transparent;
   --s-ring: transparent;
@@ -255,7 +249,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: color-mix(in oklab, var(--gray-1000) 18%, transparent);
+  background: var(--scrim);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -267,10 +261,6 @@
     visibility: visible;
     transition: opacity var(--t-enter) var(--ease-out), visibility 0s;
   }
-}
-:root[data-theme='dark'] .ru-side-scrim { background: rgb(0 0 0 / 0.45); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .ru-side-scrim { background: rgb(0 0 0 / 0.45); }
 }
 
 // While the drawer is open the sidebar rises above the rest of the page.

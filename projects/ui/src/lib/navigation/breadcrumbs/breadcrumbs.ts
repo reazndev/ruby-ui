@@ -69,18 +69,27 @@ export interface RuCrumb {
         <span #thumb class="ru-crumbs-thumb" [ruIndicator]="currentEl()"></span>
         @for (c of head(); track c.label + $index) {
           <li ngpBreadcrumbItem class="ru-crumb" animate.enter="ru-crumb-in">
-            <a class="ru-crumb-link" ngpBreadcrumbLink [attr.href]="c.href" (click)="navigate.emit(c)">
-              @if (c.icon) {
-                <ru-icon [icon]="c.icon" />
-              }
-              <span>{{ c.label }}</span>
-            </a>
+            @if (c.href) {
+              <a class="ru-crumb-link" ngpBreadcrumbLink [href]="c.href" (click)="navigate.emit(c)">
+                @if (c.icon) {
+                  <ru-icon [icon]="c.icon" />
+                }
+                <span>{{ c.label }}</span>
+              </a>
+            } @else {
+              <button type="button" class="ru-crumb-link" ngpBreadcrumbLink (click)="navigate.emit(c)">
+                @if (c.icon) {
+                  <ru-icon [icon]="c.icon" />
+                }
+                <span>{{ c.label }}</span>
+              </button>
+            }
           </li>
           <li class="ru-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true"><ru-icon [icon]="chevronRight" /></li>
         }
         @if (hidden().length) {
           <li ngpBreadcrumbItem class="ru-crumb">
-            <button class="ru-crumb-link ru-crumb-more" [ruMenuTrigger]="menu" [attr.aria-label]="'Show ' + hidden().length + ' more'">
+            <button type="button" class="ru-crumb-link ru-crumb-more" [ruMenuTrigger]="menu" [attr.aria-label]="'Show ' + hidden().length + ' more'">
               <ru-icon [icon]="ellipsis" />
             </button>
           </li>
@@ -88,7 +97,11 @@ export interface RuCrumb {
         }
         @for (c of tail(); track c.label + $index) {
           <li ngpBreadcrumbItem class="ru-crumb" animate.enter="ru-crumb-in">
-            <a class="ru-crumb-link" ngpBreadcrumbLink [attr.href]="c.href" (click)="navigate.emit(c)"><span>{{ c.label }}</span></a>
+            @if (c.href) {
+              <a class="ru-crumb-link" ngpBreadcrumbLink [href]="c.href" (click)="navigate.emit(c)"><span>{{ c.label }}</span></a>
+            } @else {
+              <button type="button" class="ru-crumb-link" ngpBreadcrumbLink (click)="navigate.emit(c)"><span>{{ c.label }}</span></button>
+            }
           </li>
           <li class="ru-crumb-sep" ngpBreadcrumbSeparator aria-hidden="true"><ru-icon [icon]="chevronRight" /></li>
         }
@@ -102,7 +115,11 @@ export interface RuCrumb {
     <ng-template #menu>
       <ru-menu>
         @for (c of hidden(); track c.label + $index) {
-          <a ruMenuItem [attr.href]="c.href" (click)="navigate.emit(c)">{{ c.label }}</a>
+          @if (c.href) {
+            <a class="ru-crumb-menu-item" ruMenuItem [href]="c.href" (click)="navigate.emit(c)">{{ c.label }}</a>
+          } @else {
+            <button type="button" ruMenuItem (click)="navigate.emit(c)">{{ c.label }}</button>
+          }
         }
       </ru-menu>
     </ng-template>

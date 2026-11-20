@@ -6,6 +6,9 @@
   top: 0;
   z-index: var(--z-sticky);
   display: block;
+  // Inside a sidebar main panel, bleed into its padding so the pill sits inset from the panel
+  // edges once instead of double-padded, with balanced breathing room below it.
+  margin: calc(-1 * var(--ru-panel-pad-y, 0px)) calc(-1 * var(--ru-panel-pad-x, 0px)) calc(var(--ru-panel-pad-y, 0px) * 0.5);
   padding: 10px 10px 0;
   transition: transform var(--t-enter) var(--ease-out);
 
@@ -21,8 +24,14 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(4px, 1.5vw, 10px);
   height: var(--bar-h);
   padding: 0 8px 0 18px;
   border-radius: var(--r);
+
+  // When a button leads the bar, match the right edge's 8px inset instead of doubling its padding.
+  &:has(> .ru-shape-ring + :is(.ru-btn, .ru-side-trigger)),
+  &:not([data-shaped]):has(> :first-child:is(.ru-btn, .ru-side-trigger)) {
+    padding-left: 8px;
+  }
 }

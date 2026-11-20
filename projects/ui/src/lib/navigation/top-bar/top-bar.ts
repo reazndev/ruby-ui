@@ -45,6 +45,7 @@ export class RuTopBar {
 
   constructor() {
     effect((onCleanup) => {
+      if (!this.hideOnScroll()) this.hidden.set(false);
       const el = this.scrollTarget();
       const win = this.host.ownerDocument.defaultView;
       const target: HTMLElement | Window | null = el ?? win;

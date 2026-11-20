@@ -90,20 +90,41 @@ export class RuPagination {
   private readonly state = injectPaginationState();
   protected readonly page = computed(() => this.state().page());
   protected readonly count = computed(() => Math.max(1, this.state().pageCount()));
-  protected readonly slots = computed(() => pageWindow(this.page(), this.count(), Math.max(5, this.size())));
+  /** Narrow viewports keep the tray inside 390px even when `size` is large. */
+  private readonly fitSize = signal(Infinity);
+  protected readonly slots = computed(() => {
+    const want = Math.max(5, Math.min(this.size(), this.fitSize()));
+    return pageWindow(this.page(), this.count(), want);
+  });
   private readonly nums = viewChildren<ElementRef<HTMLElement>>('num');
-  protected readonly currentEl = computed(
-    () => this.nums().find((n) => n.nativeElement.dataset['page'] === String(this.page()))?.nativeElement ?? null,
-  );
+  protected readonly currentEl = computed(() => {
+    const pages = this.slots().filter((s): s is number => s !== null);
+    const i = pages.indexOf(this.page());
+    return this.nums()[i]?.nativeElement ?? null;
+  });
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly pages = viewChild.required<ElementRef<HTMLElement>>('pages');
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     let zone: HoverZone | null = null;
     afterNextRender(() => {
       zone = hoverZone(this.pages().nativeElement, '.ru-page', (item) => this.hot.set(item));
-      destroyRef.onDestroy(() => zone?.destroy());
+      const parent = this.host.parentElement ?? this.host;
+      const checkWidth = () => {
+        const avail = parent.clientWidth;
+        if (!avail) return;
+        const cap = avail < 360 ? 5 : avail < 440 ? 7 : Infinity;
+        this.fitSize.set(cap);
+      };
+      const resize = new ResizeObserver(() => requestAnimationFrame(checkWidth));
+      resize.observe(parent);
+      checkWidth();
+      destroyRef.onDestroy(() => {
+        zone?.destroy();
+        resize.disconnect();
+      });
     });
     // Reaching the first or last page disables the arrow under the pointer; it stops being hovered.
     afterRenderEffect(() => {

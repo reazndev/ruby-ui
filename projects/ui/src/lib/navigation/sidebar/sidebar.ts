@@ -27,6 +27,7 @@ import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { RuIcon } from '../../icons/icon';
 import { RuIconData } from '../../icons/format';
 import { ruChevronDown, ruPanelLeft, ruX } from '../../icons/icons';
+import { RuIconButton } from '../../actions/button';
 import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RuBreakpoints } from '../../services/breakpoints';
@@ -145,7 +146,7 @@ export type RuSidebarMobile = 'drawer' | 'rail';
  */
 @Component({
   selector: 'ru-sidebar',
-  imports: [RuIndicator, RuShape, RuIcon],
+  imports: [RuIndicator, RuShape, RuIconButton],
   providers: [provideRovingFocusGroupState()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -168,13 +169,9 @@ export type RuSidebarMobile = 'drawer' | 'rail';
         <div class="ru-side-top">
           <ng-content select="[ruSidebarHeader]" />
           @if (drawer()) {
-            <button class="ru-side-toggle" type="button" aria-label="Close navigation" (click)="setOpen(false)">
-              <ru-icon [icon]="close" />
-            </button>
+            <button ruIconButton round size="lg" class="ru-side-toggle" [icon]="close" aria-label="Close navigation" (click)="setOpen(false)"></button>
           } @else if (!forcedRail()) {
-            <button class="ru-side-toggle" type="button" [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())">
-              <ru-icon [icon]="panel" />
-            </button>
+            <button ruIconButton round size="sm" class="ru-side-toggle" [icon]="panel" [aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())"></button>
           }
         </div>
         <nav #nav class="ru-side-nav" [attr.aria-label]="label()" (click)="picked($event)">

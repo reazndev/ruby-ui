@@ -1,18 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuToc, RuTocItem } from '@ruby/ui';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RuSwitch, RuToc, RuTocItem } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-toc-page',
-  imports: [SC_KIT, RuToc],
+  imports: [SC_KIT, RuToc, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Table of contents" lede="Section links that follow the scroll.">
       <sc-section title="Follows the scroll">
+        <div class="controls">
+          <ru-switch [(checked)]="nested">Subsections</ru-switch>
+        </div>
         <div class="doc">
-          <ru-toc [items]="sections" [scrollRoot]="article" />
+          <ru-toc [items]="shown()" [scrollRoot]="article" />
           <article #article>
-            @for (s of sections; track s.id) {
+            @for (s of shown(); track s.id) {
               <section>
                 <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
                 <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
@@ -26,6 +29,7 @@ import { SC_KIT } from '../../kit/kit';
   `,
   styles: `
     sc-section { max-width: 640px; }
+    .controls { display: flex; align-items: center; gap: 14px; width: 100%; }
     .doc { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 16px; width: 100%; height: 280px; }
     ru-toc { align-self: start; }
     article { overflow: auto; padding-right: 8px; overscroll-behavior: contain; }
@@ -37,7 +41,8 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class NavTocPage {
-  protected readonly sections: RuTocItem[] = [
+  protected readonly nested = signal(true);
+  private readonly sections: RuTocItem[] = [
     { id: 'toc-intro', label: 'Introduction' },
     { id: 'toc-layers', label: 'Layers' },
     { id: 'toc-paint', label: 'Paint', level: 2 },
@@ -45,4 +50,7 @@ export class NavTocPage {
     { id: 'toc-corners', label: 'Inverted corners', level: 2 },
     { id: 'toc-motion', label: 'Motion' },
   ];
+  protected readonly shown = computed(() =>
+    this.nested() ? this.sections : this.sections.filter((s) => s.level !== 2),
+  );
 }

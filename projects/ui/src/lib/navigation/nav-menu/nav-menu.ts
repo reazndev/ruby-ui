@@ -10,9 +10,11 @@ import {
   ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
+  booleanAttribute,
   computed,
   contentChild,
   contentChildren,
+  effect,
   inject,
   input,
   signal,
@@ -63,7 +65,8 @@ export class RuNavItem {
   readonly value = input<string>();
   readonly href = input<string>();
   /** Marks the link of the current page. */
-  readonly current = input(false);
+  readonly current = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly content = contentChild(RuNavContent);
   readonly key = computed(() => this.value() ?? this.label());
 }
@@ -123,11 +126,11 @@ export class RuNavScope {
       @for (item of items(); track item.key()) {
         <div class="ru-nav-entry" ngpNavigationMenuItem [ngpNavigationMenuItemValue]="item.key()">
           @if (item.content()) {
-            <button class="ru-nav-trigger" [ngpNavigationMenuTrigger]="undefined" [ruNavScope]="item">
+            <button class="ru-nav-trigger" [ngpNavigationMenuTrigger]="undefined" [ngpNavigationMenuTriggerDisabled]="item.disabled()" [disabled]="item.disabled()" [ruNavScope]="item">
               {{ item.label() }}<ru-icon class="ru-nav-chevron" [icon]="chevron" />
             </button>
           } @else {
-            <a class="ru-nav-trigger" ngpNavigationMenuLink [ngpNavigationMenuLinkActive]="item.current()" [attr.href]="item.href()">{{ item.label() }}</a>
+            <a class="ru-nav-trigger" ngpNavigationMenuLink [ngpNavigationMenuLinkActive]="item.current()" [attr.aria-disabled]="item.disabled() ? 'true' : null" [attr.data-disabled]="item.disabled() ? '' : null" [attr.href]="item.disabled() ? null : item.href()">{{ item.label() }}</a>
           }
         </div>
       }
@@ -202,6 +205,29 @@ export class RuNavMenu {
       this.joinTo();
       this.variant();
       untracked(this.follow);
+    });
+    // The shared viewport replaces ng-primitives' per-trigger overlay, so Escape and outside clicks
+    // close the active item here regardless of which trigger holds focus.
+    effect((onCleanup) => {
+      if (!this.open()) return;
+      const doc = this.host.ownerDocument;
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key !== 'Escape') return;
+        e.preventDefault();
+        const trigger = untracked(this.shownScope)?.el;
+        const focusInside = this.host.contains(doc.activeElement);
+        this.state().setActiveItem(null);
+        if (focusInside) trigger?.focus();
+      };
+      const onDown = (e: PointerEvent) => {
+        if (!this.host.contains(e.target as Node)) this.state().setActiveItem(null);
+      };
+      doc.addEventListener('keydown', onKey);
+      doc.addEventListener('pointerdown', onDown);
+      onCleanup(() => {
+        doc.removeEventListener('keydown', onKey);
+        doc.removeEventListener('pointerdown', onDown);
+      });
     });
   }
 

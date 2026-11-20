@@ -46,6 +46,12 @@
     transition: width var(--t-morph) var(--ease-spring);
   }
   &:is([data-state='done'], [data-state='current'])::after { width: 100%; }
+
+  @media (max-width: 639.98px) {
+    height: 40px;
+    margin-block: -8px;
+    &::before, &::after { top: 18px; }
+  }
 }
 
 .ru-steps-caption {

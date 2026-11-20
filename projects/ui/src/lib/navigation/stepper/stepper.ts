@@ -83,11 +83,11 @@ export class RuStep extends CdkStep {}
     @if (controls()) {
       <div class="ru-steps-foot">
         @if (selectedIndex > 0) {
-          <button ruButton class="ru-steps-back" animate.enter="ru-steps-arrive" animate.leave="ru-steps-leave" (click)="back()">
+          <button ruButton class="ru-steps-back" animate.enter="ru-steps-arrive" animate.leave="ru-steps-leave" (click)="back($event)">
             {{ backLabel() }}
           </button>
         }
-        <button ruButton variant="primary" class="ru-steps-next" (click)="onLast() ? finish.emit() : next()">
+        <button ruButton variant="primary" class="ru-steps-next" (click)="advance($event)">
           <span class="ru-steps-labels">
             <span [attr.data-on]="onLast() ? null : ''" [attr.aria-hidden]="onLast()">{{ nextLabel() }}</span>
             <span [attr.data-on]="onLast() ? '' : null" [attr.aria-hidden]="!onLast()">{{ finishLabel() }}</span>
@@ -126,10 +126,25 @@ export class RuStepper extends CdkStepper implements AfterContentInit {
     return this.selectedIndex === this.steps.length - 1;
   }
 
-  /** Back leaves on the first step; focus moves on to Continue instead of falling to the page. */
-  protected back(): void {
+  /** Advances or finishes while keeping focus on the button (CdkStepper otherwise moves focus up to the groove). */
+  protected advance(event: Event): void {
+    const btn = event.currentTarget as HTMLElement | null;
+    const hadFocus = this.host.ownerDocument.activeElement === btn;
+    const focusVisible = btn?.matches(':focus-visible') ?? false;
+    if (this.onLast()) this.finish.emit();
+    else this.next();
+    if (hadFocus && btn?.isConnected) btn.focus({ preventScroll: true, focusVisible } as FocusOptions);
+  }
+
+  /** Steps back, keeping focus on Back (or moving it to Continue when Back leaves on the first step). */
+  protected back(event: Event): void {
+    const btn = event.currentTarget as HTMLElement | null;
+    const hadFocus = this.host.ownerDocument.activeElement === btn;
+    const focusVisible = btn?.matches(':focus-visible') ?? false;
     this.previous();
-    if (this.selectedIndex === 0) this.host.querySelector<HTMLElement>('.ru-steps-next')?.focus();
+    if (!hadFocus) return;
+    const target = this.selectedIndex === 0 ? this.host.querySelector<HTMLElement>('.ru-steps-next') : btn;
+    target?.focus({ preventScroll: true, focusVisible } as FocusOptions);
   }
 
   override ngAfterContentInit(): void {

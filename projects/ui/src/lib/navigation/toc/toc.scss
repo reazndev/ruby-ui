@@ -42,8 +42,12 @@
   transition: color var(--t-hover) var(--ease-out);
 
   &[data-level='2'] { padding-left: 24px; font-size: 12px; }
-  &:hover { color: var(--fg-2); }
+  &:is(:hover, [data-hot]) { color: var(--fg-2); }
   &[aria-current] { color: var(--fg); }
+
+  @media (max-width: 639.98px) {
+    padding-block: 10px;
+  }
 }
 
 .ru-toc-thumb {
