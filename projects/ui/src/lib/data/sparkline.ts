@@ -22,7 +22,7 @@ let uid = 0;
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-sparkline', role: 'img' },
   template: `
-    @for (run of [values()]; track run) {
+    @for (run of [values()]; track 'run:' + run) {
       <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient [attr.id]="fillId" x1="0" y1="0" x2="0" y2="1">

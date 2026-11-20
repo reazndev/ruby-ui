@@ -91,7 +91,7 @@ type PreloaderKind = 'words' | 'pixels' | 'counter';
     <div class="page" ruShape ruLayer="1">
       <span class="cover" ruShape><img ruShapeClip src="sig/cover-3.jpg" alt="" /></span>
       <b>Ruby Labs</b>
-      @for (k of [kind()]; track k) {
+      @for (k of [kind()]; track 'run:' + k) {
         @switch (k) {
           @case ('words') {
             <ru-words-preloader ruShapeClip />

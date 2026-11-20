@@ -40,7 +40,7 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
         }
       }
       <!-- A fresh count per run, so a replay starts at 0 instead of rolling down from 100. -->
-      @for (run of [run()]; track run) {
+      @for (run of [run()]; track 'run:' + run) {
         <ru-number-flow class="count" [value]="value()" [format]="percentFormat" />
         @if (variant() === 'rise') {
           <!-- A light copy clipped to the fill, so the digits change colour exactly where the fill passes them. -->

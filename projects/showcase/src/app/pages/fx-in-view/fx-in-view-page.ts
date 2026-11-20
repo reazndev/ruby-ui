@@ -18,7 +18,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       </div>
 
       <sc-section>
-        @for (r of [run()]; track r) {
+        @for (r of [run()]; track 'run:' + r) {
           <div class="scroller" tabindex="0" aria-label="Entrance demo">
             <p class="hint fx-muted">Scroll</p>
             <div class="fx-card hero" ruShape ruLayer="1" ruInView>

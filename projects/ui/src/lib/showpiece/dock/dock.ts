@@ -89,7 +89,7 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
         </button>
       }
       <span #tipBox class="ru-dock-tip" ruShape aria-hidden="true" [class.on]="tipOn()">
-        @for (s of [tipSession()]; track s) {
+        @for (s of [tipSession()]; track 'run:' + s) {
           @if (tip()) {
             <ru-content-swap [key]="tip()" [direction]="tipDir()">{{ tip() }}</ru-content-swap>
           }

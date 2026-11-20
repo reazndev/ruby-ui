@@ -112,7 +112,7 @@ function store(key: string, value: string): void {
 
     <div class="content">
       <h1 class="headline">
-        @for (take of [take()]; track take) {
+        @for (take of [take()]; track 'run:' + take) {
           @switch (headlineFx()) {
             @case ('scramble') {
               @for (word of words; track $index) {

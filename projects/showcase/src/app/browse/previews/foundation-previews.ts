@@ -233,7 +233,7 @@ export class SlidingIndicatorPreview {
   template: `
     <div class="tray" ruShape ruLayer="-1">
       <ru-fuse [items]="boxes()" [on]="on()" />
-      @for (label of labels; track label; let i = $index) {
+      @for (label of labels; track $index; let i = $index) {
         <span #box class="box" [class.on]="on()[i]">{{ label }}</span>
       }
     </div>

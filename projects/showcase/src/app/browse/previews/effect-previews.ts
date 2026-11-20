@@ -167,7 +167,7 @@ export class TextShimmerPreview {
   imports: [RuShape, RuLayer, RuStagger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @for (r of [run()]; track r) {
+    @for (r of [run()]; track 'run:' + r) {
       <ul ruStagger [ruStaggerStep]="step()">
         @for (item of items; track item) {
           <li class="fx-card" ruShape ruLayer="1">{{ item }}</li>
@@ -265,7 +265,7 @@ const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live']
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-text-scramble class="line" [text]="lines[index()]" />
-    @for (r of [index()]; track r) {
+    @for (r of [index()]; track 'run:' + r) {
       <ru-text-reveal class="quote" text="Text that arrives instead of appearing." />
     }
   `,

@@ -66,7 +66,7 @@ const ROWS: Row[] = [
             <ru-switch [checked]="icons()" (checkedChange)="icons.set($event)">Icons</ru-switch>
             <ru-switch [checked]="disabled()" (checkedChange)="disabled.set($event)">Disabled</ru-switch>
           </div>
-          @for (t of [type()]; track t) {
+          @for (t of [type()]; track 'run:' + t) {
             <ru-accordion class="demo" [look]="look()" [type]="t" [disabled]="disabled()">
               @for (row of rows; track row.value) {
                 <ru-accordion-item [value]="row.value" [title]="row.title" [icon]="icons() ? row.icon : undefined">{{ row.body }}</ru-accordion-item>

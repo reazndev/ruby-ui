@@ -25,7 +25,7 @@ const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and
       </sc-section>
 
       <sc-section title="Reveal">
-        @for (r of [run()]; track r) {
+        @for (r of [run()]; track 'run:' + r) {
           <ru-text-reveal class="quote" [text]="quote" [step]="step()" />
         }
       </sc-section>
