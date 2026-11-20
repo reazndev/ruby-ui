@@ -1,0 +1,244 @@
+import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, inject } from '@angular/core';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RU_BOUNCE, springCurve } from '../foundations/motion/spring';
+import { motionBlur } from '../foundations/motion/effects';
+
+interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const sameBox = (a: Box, b: Box) =>
+  Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1 && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
+
+const resizes = (a: Box, b: Box) => Math.abs(a.w - b.w) >= 1 || Math.abs(a.h - b.h) >= 1;
+
+const springProgress = springCurve(RU_BOUNCE.calm);
+
+/**
+ * Animates the host from its old layout box to its new one after every render that moves or
+ * resizes it (FLIP): position glides with transforms, size changes animate width and height so
+ * content and G2 corners never stretch, and a directional motion blur smears along the path.
+ * Reordered list items, a pill that grows, a panel that changes side. A window resize applies at
+ * once. At Instant nothing animates. Layout that moves without a render (a neighbour folding
+ * itself away) is followed too: steps along the line track it, a wrap to another line glides.
+ *
+ *   @for (chip of chips(); track chip.id) { <span ruLayout>{{ chip.label }}</span> }
+ */
+@Directive({ selector: '[ruLayout]' })
+export class RuLayout {
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly motion = inject(RuMotion);
+  /** The last resting box, relative to the offset parent; transforms do not affect it. */
+  private box?: Box;
+  private parent: Element | null = null;
+  private anim?: Animation;
+  private flight?: { from: Box; to: Box; duration: number };
+  /** Content children at the last layout, to tell which ones a change brought in. */
+  private seen = new Set<Element>();
+  /** The parent and siblings: when one resizes between renders, this element may have moved. */
+  private watch?: ResizeObserver;
+  private watched = new Set<Element>();
+  /** Width plus height of each watched element at the last observation. */
+  private sizes = new WeakMap<Element, number>();
+
+  constructor() {
+    afterEveryRender({ mixedReadWrite: () => this.measure() });
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const win = this.host.ownerDocument.defaultView!;
+      const resync = () => {
+        this.anim?.cancel();
+        this.anim = undefined;
+        this.flight = undefined;
+        this.box = undefined;
+      };
+      win.addEventListener('resize', resync);
+      destroyRef.onDestroy(() => {
+        this.anim?.cancel();
+        this.watch?.disconnect();
+        win.removeEventListener('resize', resync);
+      });
+    });
+  }
+
+  /**
+   * A neighbour resized between renders, so this element may have moved. A step no larger than
+   * the neighbours' change (`shift`) follows a neighbour that animates itself (a chip folding
+   * away) and is taken as it comes. A jump (wrapping to another line) glides, by transform only:
+   * animating size here would resize what the observer watches. A glide under way keeps its start
+   * and retargets its end.
+   * An element running its own animation (folding, entering) is left to it.
+   */
+  private follow(shift: number): void {
+    const el = this.host;
+    const prev = this.box;
+    if (!prev || el.offsetParent !== this.parent) return;
+    const anim = this.anim?.playState === 'running' ? this.anim : undefined;
+    const flight = anim && this.flight;
+    if (anim && (!flight || resizes(flight.from, flight.to))) return;
+    const next: Box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+    this.box = next;
+    if (flight) {
+      flight.to = next;
+      (anim.effect as KeyframeEffect).setKeyframes(this.travel(flight.from, next));
+      return;
+    }
+    const jumped = Math.abs(next.x - prev.x) + Math.abs(next.y - prev.y) > shift + 1;
+    if (!jumped || this.motion.instant() || el.getAnimations().length) return;
+    this.play({ ...prev, w: next.w, h: next.h }, next, []);
+  }
+
+  /** Keyframes that carry the element from one box to another of the same size. */
+  private travel(from: Box, to: Box): Keyframe[] {
+    return [{ transform: `translate(${from.x - to.x}px, ${from.y - to.y}px)` }, { transform: 'none' }];
+  }
+
+  /**
+   * How far the animating neighbours changed size since the last observation. A neighbour
+   * shrinking by this much moves this element by at most this much; anything further is a jump.
+   * Neighbours that only resize as a result (a flexible input taking the rest of a line) do not
+   * count.
+   */
+  private shift(entries: ResizeObserverEntry[]): number {
+    return entries.reduce((sum, e) => {
+      const size = e.contentRect.width + e.contentRect.height;
+      const before = this.sizes.get(e.target);
+      this.sizes.set(e.target, size);
+      const animating = before !== undefined && e.target.getAnimations().length > 0;
+      return sum + (animating ? Math.abs(size - before) : 0);
+    }, 0);
+  }
+
+  /** Watches the parent and its current children; drops the ones a render took out. */
+  private watchNeighbours(): void {
+    const parent = this.host.parentElement;
+    const watch = (this.watch ??= new ResizeObserver((entries) => this.follow(this.shift(entries))));
+    const now = new Set<Element>(parent ? [parent, ...parent.children] : []);
+    this.watched.forEach((e) => now.has(e) || watch.unobserve(e));
+    now.forEach((e) => this.watched.has(e) || watch.observe(e));
+    this.watched = now;
+  }
+
+  private measure(): void {
+    this.watchNeighbours();
+    const el = this.host;
+    const prev = this.box;
+    const anim = this.anim?.playState === 'running' ? this.anim : undefined;
+    const flight = anim ? this.flight : undefined;
+
+    // Where the element is drawn right now, mid-animation included.
+    let visual = prev;
+    let time: CSSNumberish | null = null;
+    if (anim && prev) {
+      time = anim.currentTime;
+      if (flight) {
+        const t = flight.duration > 0 ? Math.min(1, Math.max(0, Number(time ?? 0) / flight.duration)) : 1;
+        const e = springProgress(t);
+        visual = {
+          x: flight.from.x + (flight.to.x - flight.from.x) * e,
+          y: flight.from.y + (flight.to.y - flight.from.y) * e,
+          w: flight.from.w + (flight.to.w - flight.from.w) * e,
+          h: flight.from.h + (flight.to.h - flight.from.h) * e,
+        };
+      }
+      // Cancel briefly to read the true resting box without animated width/height interfering.
+      anim.cancel();
+    }
+
+    const next: Box = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+    const sameParent = el.offsetParent === this.parent;
+    if (anim && prev && sameParent && sameBox(next, prev)) {
+      anim.play();
+      if (time !== null) anim.currentTime = time;
+      return;
+    }
+
+    const content = this.content();
+    const fresh = content.filter((c) => !this.seen.has(c));
+    this.seen = new Set(content);
+    this.box = next;
+    this.parent = el.offsetParent;
+    this.anim = undefined;
+    this.flight = undefined;
+    if (!prev || !visual || !sameParent || sameBox(next, prev) || this.motion.instant()) return;
+    this.play(visual, next, fresh);
+  }
+
+  private play(from: Box, to: Box, fresh: Element[]): void {
+    const el = this.host;
+    const resizing = resizes(from, to);
+    let dx = from.x - to.x;
+    let dy = from.y - to.y;
+    if (resizing) {
+      // Alignment (flex-end, center, margin: auto) shifts offsetLeft/offsetTop as width and
+      // height change. Measure where layout places the box at `from` size so frame 0 lands on
+      // `from.x, from.y` exactly.
+      const saved = {
+        boxSizing: el.style.boxSizing,
+        width: el.style.width,
+        height: el.style.height,
+        minWidth: el.style.minWidth,
+        minHeight: el.style.minHeight,
+        maxWidth: el.style.maxWidth,
+        maxHeight: el.style.maxHeight,
+      };
+      Object.assign(el.style, {
+        boxSizing: 'border-box',
+        width: `${from.w}px`,
+        height: `${from.h}px`,
+        minWidth: '0px',
+        minHeight: '0px',
+        maxWidth: 'none',
+        maxHeight: 'none',
+      });
+      dx = from.x - el.offsetLeft;
+      dy = from.y - el.offsetTop;
+      Object.assign(el.style, saved);
+    }
+
+    const duration = this.motion.ms(RU_DURATION.morph);
+    const hold: Keyframe = resizing
+      ? {
+          boxSizing: 'border-box',
+          minWidth: '0px',
+          minHeight: '0px',
+          maxWidth: 'none',
+          maxHeight: 'none',
+          overflow: 'clip',
+        }
+      : {};
+    const frames: Keyframe[] = resizing
+      ? [
+          { transform: `translate(${dx}px, ${dy}px)`, width: `${from.w}px`, height: `${from.h}px`, ...hold },
+          { transform: 'none', width: `${to.w}px`, height: `${to.h}px`, ...hold },
+        ]
+      : this.travel(from, to);
+
+    this.flight = { from, to, duration };
+    this.anim = el.animate(frames, { duration, easing: this.motion.spring });
+
+    if (resizing) this.fadeIn(fresh, duration);
+
+    // Only travel smears. Blurring a resize reads as the content stretching, and text stays sharper
+    // than a bare surface (motion rule 3).
+    const spanX = Math.abs(from.x + from.w / 2 - (to.x + to.w / 2));
+    const spanY = Math.abs(from.y + from.h / 2 - (to.y + to.h / 2));
+    const cap = el.textContent?.trim() ? 1.2 : 1.8;
+    motionBlur(el, duration * 0.6, Math.min(cap, Math.hypot(spanX, spanY) / 60), spanX >= spanY ? 'x' : 'y');
+  }
+
+  /** Content that arrived with this layout change fades in, so it is not shown squeezed into the old box. */
+  private fadeIn(nodes: Element[], duration: number): void {
+    nodes.forEach((n) =>
+      n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.5, delay: duration * 0.1, easing: RU_EASE.out, fill: 'backwards' }),
+    );
+  }
+
+  /** Element children other than the shape engine's own layers. */
+  private content(): Element[] {
+    return [...this.host.children].filter((c) => !c.matches('.ru-shape, .ru-shape-ring'));
+  }
+}

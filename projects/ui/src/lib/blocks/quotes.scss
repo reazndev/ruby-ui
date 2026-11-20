@@ -1,0 +1,68 @@
+// ── Logo strip ──────────────────────────────────────────────────────────────
+
+.ru-logo-strip {
+  display: block;
+  --marquee-gap: 48px;
+  --marquee-fade: 64px;
+}
+
+.ru-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--fg-3);
+
+  ru-icon { font-size: 20px; }
+}
+
+// ── Quotes ──────────────────────────────────────────────────────────────────
+
+.ru-quotes { display: block; }
+
+.ru-quotes-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ru-quotes-row {
+  --marquee-gap: 14px;
+  --marquee-fade: 48px;
+  // Room for the cards' drop shadows inside the marquee's clip.
+  padding-block: 4px 10px;
+}
+
+.ru-quote-card {
+  --card-pad: 18px 18px 16px;
+  width: 300px;
+  min-height: 140px;
+  white-space: normal;
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+    margin: 0;
+  }
+  blockquote {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--fg-3);
+  }
+  figcaption span { display: grid; }
+  figcaption b { font-weight: 600; color: var(--fg); }
+}

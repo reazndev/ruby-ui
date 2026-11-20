@@ -1,0 +1,70 @@
+// The viewer is themed dark in both themes: photos read best on a near-black page.
+.ru-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  color: var(--fg);
+}
+
+.ru-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--page) 96%, transparent);
+  opacity: 0;
+}
+.ru-lightbox-stage {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.ru-lightbox-img {
+  position: absolute;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  cursor: grab;
+  will-change: left, top, width, height;
+}
+
+.ru-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.ru-lightbox-pager {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r);
+}
+.ru-lightbox-count {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-width: 48px;
+  font-size: 13px;
+  font-weight: var(--weight);
+  font-variant-numeric: tabular-nums;
+  > span { color: var(--fg-3); }
+}
+
+// The controls arrive after the photo has started to move, and leave first.
+.ru-lightbox :is(.ru-lightbox-close, .ru-lightbox-pager) {
+  animation: ru-lightbox-in var(--t-enter) var(--ease-out) var(--t-hover) backwards;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+.ru-lightbox[data-exit] :is(.ru-lightbox-close, .ru-lightbox-pager) { opacity: 0; }
+@keyframes ru-lightbox-in {
+  from { opacity: 0; }
+}
+

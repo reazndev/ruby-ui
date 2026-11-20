@@ -1,0 +1,11 @@
+// Shared demo styles for the Effects pages: a row of controls and a raised card.
+.fx-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--r-card);
+  font-size: 14px;
+}
+.fx-muted { color: var(--fg-3); }

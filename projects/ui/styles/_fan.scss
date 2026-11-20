@@ -1,0 +1,21 @@
+// The fan: overlapping items that spread apart while their row is open, each a beat after the one
+// before it. Include it in the element whose state opens the fan; items set `--i` (their index) to
+// stagger; `$item` is one compound selector (no combinators), as it is also joined with `+`.
+// `$open` is appended to that element's selector: hover or focus inside by default, or
+// a state attribute such as `[data-open]`. `$with` adds transitions the items run without a stagger.
+//
+//   @use '../../../styles/fan';
+//   .stack { @include fan.fan('.avatar', 14px, 6px); }
+//   .group { @include fan.fan('.avatar', 10px, 4px, '[data-open]', translate var(--t-hover) var(--ease-out)); }
+@mixin fan($item, $overlap: var(--overlap), $gap: var(--gap), $open: ':is(:hover, :focus-within)', $with: null) {
+  $transition: margin-left var(--t-move) var(--ease-spring) calc(var(--i, 0) * 12ms * var(--speed));
+  @if $with {
+    $transition: ($transition, $with);
+  }
+  #{$item} {
+    transition: $transition;
+
+    & + #{$item} { margin-left: calc(#{$overlap} * -1); }
+  }
+  &#{$open} #{$item} + #{$item} { margin-left: $gap; }
+}

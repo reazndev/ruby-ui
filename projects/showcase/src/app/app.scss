@@ -1,7 +1,227 @@
-.showcase {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 48px 16px;
-  font-family: 'Figtree', system-ui, sans-serif;
-  line-height: 1.5;
+$bar-height: 56px;
+
+:host {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 12px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  scrollbar-width: thin;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  padding: 4px 10px 0;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.filter { flex: none; }
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 10px 6px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-3);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover { color: var(--fg-2); }
+  &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
+
+  .chevron {
+    font-size: 12px;
+    transition: rotate var(--t-move) var(--ease-out);
+  }
+  &[aria-expanded='true'] .chevron { rotate: 90deg; }
+
+  .count { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+
+  a {
+    padding: 5px 10px 5px 22px;
+    border-radius: 8px;
+    color: var(--fg-2);
+    text-decoration: none;
+    transition: background-color var(--t-hover) var(--ease-out);
+
+    &:hover { background: var(--hover-fill); }
+    &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
+    &.active { color: var(--fg); font-weight: 600; background: var(--hover-fill); }
+  }
+}
+
+.none { margin: 0; padding: 6px 10px; color: var(--fg-3); }
+
+.sketch { margin-top: auto; padding: 8px 10px 0; color: var(--fg-3); }
+
+.drawer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+
+  .speed { display: flex; width: 100%; box-sizing: border-box; }
+  .speed button { flex: 1 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; }
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: $bar-height;
+  padding: 0 24px;
+  box-sizing: border-box;
+  background: var(--page);
+}
+
+.bar-brand {
+  margin-right: auto;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.content { padding: 16px 40px 80px; }
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-modal) - 1);
+  border: 0;
+  padding: 0;
+  background: color-mix(in oklab, var(--gray-1000) 18%, transparent);
+  animation: scrim-in var(--t-enter) var(--ease-out);
+}
+
+@keyframes scrim-in { from { opacity: 0; } }
+
+:host(.narrow) {
+  grid-template-columns: minmax(0, 1fr);
+
+  .side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: var(--z-modal);
+    width: min(300px, 86vw);
+    background: linear-gradient(var(--p2-top), var(--p2-bot));
+    box-shadow: inset -1px 0 0 var(--p2-ring);
+    filter: var(--p2-drop);
+    border-radius: 0 var(--r-card) var(--r-card) 0;
+    translate: -105% 0;
+    visibility: hidden;
+    transition:
+      translate var(--t-enter) var(--ease-out),
+      visibility 0s linear var(--t-enter);
+  }
+
+  .bar { padding: 0 16px; gap: 6px; }
+  .content { padding: 8px 16px 64px; }
+}
+
+:host(.narrow.drawer-open) .side {
+  translate: 0 0;
+  visibility: visible;
+  transition: translate var(--t-enter) var(--ease-out);
+}
+
+// Skip link: invisible until focused, then shown in the top-left corner.
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: var(--z-toast);
+  padding: 8px 14px;
+  border-radius: var(--r);
+  background: var(--p2-top);
+  box-shadow: var(--l-p2);
+  color: var(--fg);
+  font: 500 13px/1 var(--font);
+  text-decoration: none;
+  &:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.content:focus { outline: none; }
+
+// Browse page: full width under a slim bar that floats over the hero.
+:host(.home) {
+  grid-template-columns: minmax(0, 1fr);
+
+  .bar {
+    position: fixed;
+    inset: 0 0 auto;
+    justify-content: flex-start;
+    height: 52px;
+    padding: 0 20px;
+    // Nearly opaque: the hero under it is dark in both themes, and a thinner light bar turns gray.
+    background: color-mix(in oklab, var(--page) 92%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 1px 0 var(--row-line);
+  }
+  .bar-brand { margin-right: 4px; }
+  .content { padding: 0; }
+}
+
+.search-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h-sm);
+  margin-right: auto;
+  padding: 0 4px 0 10px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-3);
+  font: 500 13px/1 var(--font);
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
+
+  &:hover { color: var(--fg-2); background: var(--hover-fill); }
+  &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+}
+
+:host(.home.narrow) {
+  .bar { padding: 0 12px; gap: 6px; }
+  .search-hint span, .search-hint ru-kbd { display: none; }
+  .search-hint { width: var(--h-sm); padding: 0; justify-content: center; }
 }

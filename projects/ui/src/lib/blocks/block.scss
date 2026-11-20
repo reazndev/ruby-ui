@@ -1,0 +1,57 @@
+@use 'type';
+
+// Child combinators throughout: blocks nest (a pricing block inside a page section), and an outer
+// block's layout must not reach the inner one.
+
+.ru-block {
+  --block-gap: calc(var(--space-7, 32px) * var(--density, 1));
+  --block-align: center;
+  display: block;
+  container-type: inline-size;
+}
+
+.ru-block:is([data-align='start'], [data-layout='aside']) { --block-align: start; }
+
+.ru-block > .ru-block-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-gap);
+}
+
+.ru-block > .ru-block-inner > .ru-block-head {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--block-align);
+  gap: 10px;
+  text-align: var(--block-align);
+
+  // A block without heading parts is just its content.
+  &:empty { display: none; }
+}
+
+.ru-block-eyebrow { @include type.eyebrow; }
+.ru-block-heading { @include type.display(28px, 44px); }
+.ru-block-lede { @include type.lede; }
+
+.ru-block[data-align='center']:not([data-layout='aside']) > .ru-block-inner > .ru-block-head > .ru-block-heading {
+  max-width: 18ch;
+}
+
+// The body is a size container too, so blocks inside an aside column lay out against the column.
+.ru-block > .ru-block-inner > .ru-block-body {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+@container (min-width: 760px) {
+  .ru-block[data-layout='aside'] > .ru-block-inner:where(:has(> .ru-block-head:not(:empty))) {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 1.8fr);
+    align-items: start;
+    gap: calc(var(--space-8, 48px) * var(--density, 1));
+  }
+  .ru-block[data-layout='aside'] > .ru-block-inner > .ru-block-head {
+    position: sticky;
+    top: 24px;
+  }
+}

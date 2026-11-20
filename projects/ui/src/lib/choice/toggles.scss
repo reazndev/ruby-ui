@@ -1,0 +1,78 @@
+// Segmented control and toggle group: one look for both. Global (not encapsulated) because the
+// options are projected buttons; every selector starts with a `ru-` class.
+
+@use '../../../styles/interactions';
+
+.ru-toggles {
+  // Items fill the tray minus its padding, so the tray is one control height.
+  --item-h: calc(var(--h-md) - 6px);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: calc(var(--r) + 3px);
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
+  }
+}
+
+.ru-toggle-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--item-h);
+  min-width: var(--item-h);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-2);
+  font: var(--weight) 13px/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    transform var(--t-move) var(--ease-spring);
+
+  &:is([data-hot], [data-hover], [data-selected]) {
+    color: var(--fg);
+  }
+  // A disabled tray dims as a whole; a disabled option dims on its own.
+  .ru-toggles:not([data-disabled]) &[data-disabled] {
+    opacity: var(--disabled-opacity);
+  }
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+  &:has(> ru-icon:only-child) {
+    padding: 0;
+  }
+  ru-icon {
+    font-size: 16px;
+  }
+}
+
+.ru-toggles-thumb {
+  border-radius: var(--r);
+}
+
+// Options get a 40px target on touch screens; the tray stays one control height.
+.ru-toggle-item {
+  @include interactions.touch-target(before);
+}
+
+// In a segmented control that outgrows its container, options give up their padding first (text
+// may overflow the content box into it), and only then clip.
+.ru-segmented .ru-toggle-item {
+  flex-shrink: 1;
+  overflow: clip;
+}

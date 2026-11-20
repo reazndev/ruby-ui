@@ -1,0 +1,73 @@
+// Shared interaction motion (motion rule 6): hover sinks 0.5px, press moves 1px down.
+// Nothing lifts on hover. States come from `ruInteractive` (data-hover, data-press) and from
+// hover zones (data-hot, the nearest item in a group).
+
+@mixin interactions {
+  :focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  .ru-interactive {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--t-move) var(--ease-spring);
+
+    &:is([data-hover], [data-hot]):not([data-disabled]) {
+      transform: translateY(0.5px);
+    }
+    &[data-press]:not([data-disabled]) {
+      transform: translateY(1px);
+      transition-duration: var(--t-press);
+    }
+  }
+
+  // For component styles written in plain CSS (inline `styles` in a .ts file), which cannot
+  // include the touch-target mixin. The element must be positioned and leave ::after free.
+  .ru-touch {
+    @include touch-target;
+  }
+}
+
+// The smallest pointer target on touch screens (WCAG 2.5.5).
+$touch-size: 40px;
+
+// Every interactive control includes this once: on touch screens its pointer target grows to
+// $touch-size each way without changing its look. Controls in a row or a stack overlap their
+// neighbours' targets a little, which is fine: the nearer half of each overlap goes to the
+// control painted later. The element must be positioned.
+@mixin touch-target($pseudo: after) {
+  @media (pointer: coarse) {
+    @include hit-area($touch-size, $pseudo);
+  }
+}
+
+// Grows a small control's pointer target to at least $size (WCAG 2.5.8) without changing its
+// look: a transparent pseudo-element centred on it. The element must be positioned.
+@mixin hit-area($size: 24px, $pseudo: before) {
+  &::#{$pseudo} {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, #{$size});
+    height: max(100%, #{$size});
+    translate: -50% -50%;
+  }
+}
+
+// Sliding indicator (`ruIndicator`): springs between items, snaps while `data-still`.
+@mixin indicator {
+  .ru-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    transition:
+      transform var(--t-move) var(--ease-spring),
+      width var(--t-move) var(--ease-spring),
+      height var(--t-move) var(--ease-spring);
+
+    &[data-still] { transition: none; }
+    &[data-empty] { visibility: hidden; }
+  }
+}

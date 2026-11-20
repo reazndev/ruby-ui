@@ -1,0 +1,185 @@
+@use 'choice';
+@use '../../../styles/interactions';
+
+@include choice.host;
+
+// --bar-h is the well's height, --inset the gap between well and fill. Each end of the fill has a
+// white grip, --grip-w wide and --grip-inset in from its edge. The value starts --readout-inset in.
+// The component reads the px values of these three for its layout math.
+:host {
+  --bar-h: 30px;
+  --inset: 3px;
+  --rail-h: calc(var(--bar-h) - 2 * var(--inset));
+  --grip-inset: 8px;
+  --grip-w: 3px;
+  --readout-inset: 9px;
+  display: block;
+  min-width: 120px;
+  touch-action: none;
+}
+
+.well {
+  height: var(--bar-h);
+  box-sizing: border-box;
+  padding: var(--inset);
+  border-radius: var(--r);
+}
+.well:has(.thumb[data-focus-visible]) {
+  --s-focus: 1;
+}
+// The track is the rail inside the well, so the fill's percentages end where the well does.
+// A press anywhere on the bar drags, so the bar is the touch target: 40px tall at least.
+.track {
+  position: relative;
+  @include interactions.hit-area(40px);
+  height: 100%;
+  cursor: pointer;
+}
+:host([data-disabled]) .track {
+  cursor: not-allowed;
+}
+
+// The fill springs to a clicked or keyed value and follows the pointer directly while dragging.
+.fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  min-width: var(--rail-h);
+  overflow: hidden;
+  border-radius: var(--r);
+  --s-drop: drop-shadow(0 0 0 transparent);
+  transition:
+    width var(--t-move) var(--ease-spring),
+    left var(--t-move) var(--ease-spring);
+}
+// The range fill runs from --low to --high (percent), kept inside the track when its minimum
+// width would push it past the end.
+:host(.ru-range-slider) .fill {
+  --start: min(var(--low) * 1%, 100% - var(--rail-h));
+  left: var(--start);
+  width: calc(var(--high) * 1% - var(--start));
+}
+:host(:not([data-disabled])) .track:hover .fill {
+  @include choice.hover-paint('pri');
+  --s-drop: drop-shadow(0 0 0 transparent);
+}
+.fill::after,
+:host(.ru-range-slider) .fill::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: var(--grip-inset);
+  width: var(--grip-w);
+  height: 12px;
+  border-radius: var(--r);
+  background: var(--pri-fg);
+  translate: 0 -50%;
+  transition: scale var(--t-move) var(--ease-bounce);
+}
+:host(.ru-range-slider) .fill::before {
+  right: auto;
+  left: var(--grip-inset);
+}
+.track:has(.thumb[data-press]) .fill::after,
+.track:has(.thumb[data-press]) .fill::before,
+:host([data-dragging]) .fill::after,
+:host([data-dragging]) .fill::before {
+  scale: 1 1.5;
+}
+
+// The thumb is the invisible drag handle and focus target at each end of the fill.
+.thumb {
+  @include interactions.hit-area;
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: var(--rail-h);
+  height: var(--rail-h);
+  translate: -50% -50%;
+  cursor: ew-resize;
+  outline: none;
+  transition: inset-inline-start var(--t-move) var(--ease-spring);
+
+  // Ends that meet stack so the one that can still move is on top: the low end in the upper half.
+  &[data-upper] {
+    z-index: 2;
+  }
+  &[data-press] {
+    z-index: 3;
+  }
+}
+:host([data-dragging]) :is(.fill, .thumb, .both) {
+  transition-property: none;
+}
+
+// The value inside the bar: white over the fill, grey over the well. The white copy rides inside
+// the fill, which clips it at its end, so the two meet exactly where the fill does. A fill too
+// short to hold it sets --readout-x past its end, where only the grey copy shows. It jumps there
+// rather than sliding, so the moving fill sweeps over it instead of dragging it through the grip.
+.readout {
+  position: absolute;
+  top: 0;
+  left: var(--readout-x, var(--readout-inset));
+  display: grid;
+  align-items: center;
+  height: var(--rail-h);
+  color: var(--fg-2);
+  font: 600 13px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.fill .readout {
+  color: var(--pri-fg);
+}
+
+// Range value tips grow from their grip (motion rule 1) while that end is hovered, pressed or
+// focused. When the ends are close, one shared tip between the grips shows both values.
+.tip {
+  position: absolute;
+  bottom: calc(100% + var(--inset) + 8px);
+  left: 50%;
+  z-index: var(--z-tooltip);
+  padding: 4px 8px;
+  border-radius: min(var(--r), 8px);
+  background: var(--gray-1000);
+  color: var(--page);
+  font: 600 12px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  scale: 0.85;
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    translate var(--t-move) var(--ease-spring),
+    scale var(--t-move) var(--ease-spring);
+}
+.thumb .tip {
+  --tip-shift: calc(var(--grip-inset) + var(--grip-w) / 2);
+}
+.thumb[data-end='minimum'] .tip {
+  left: calc(50% + var(--tip-shift));
+}
+.thumb[data-end='maximum'] .tip {
+  left: calc(50% - var(--tip-shift));
+}
+.both {
+  left: var(--both-x);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    translate var(--t-move) var(--ease-spring),
+    scale var(--t-move) var(--ease-spring),
+    left var(--t-move) var(--ease-spring);
+}
+:host(:not([data-merged])) .thumb:is([data-hover], [data-press], [data-focus-visible]) .tip,
+:host(:not([data-merged])[data-dragging]) .thumb:focus .tip,
+:host([data-merged]) .track:has(.thumb:is([data-hover], [data-press], [data-focus-visible])) .both,
+:host([data-merged][data-dragging]) .both {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+}
+

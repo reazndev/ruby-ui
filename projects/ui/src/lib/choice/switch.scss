@@ -1,0 +1,79 @@
+@use 'choice';
+
+@include choice.host;
+@include choice.label;
+
+// Geometry: track width/height, inner padding, knob size. --x is the knob's travel when on;
+// --stretch widens the knob on press, toward the side it is not on.
+:host {
+  --tw: 46px;
+  --th: 26px;
+  --pad: 3px;
+  --kh: calc(var(--th) - 2 * var(--pad));
+  --kw: var(--kh);
+  --stretch: 0px;
+  --x: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  vertical-align: middle;
+}
+:host([data-checked]) {
+  --x: calc(var(--tw) - 2 * var(--pad) - var(--kw) - var(--stretch));
+}
+#{choice.$press} {
+  --stretch: calc(var(--kw) * 0.3);
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: var(--tw);
+  height: var(--th);
+  border-radius: min(var(--r), calc(var(--th) / 2));
+  @include choice.edge;
+}
+:host([data-focus-visible]) .track {
+  --s-focus: 1;
+}
+:host([data-checked]) .track {
+  @include choice.ruby-paint;
+  --s-inset: var(--pri-press-inset);
+}
+
+.knob {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  display: grid;
+  place-items: center;
+  width: calc(var(--kw) + var(--stretch));
+  height: var(--kh);
+  border-radius: min(var(--r), calc(var(--kh) / 2));
+  transform: translateX(var(--x));
+  transition:
+    transform var(--t-move) var(--ease-spring),
+    width var(--t-move) var(--ease-spring),
+    translate var(--t-move) var(--ease-spring);
+}
+#{choice.$hover} .knob {
+  @include choice.hover-paint('p1');
+  translate: 0 0.5px;
+}
+#{choice.$press} .knob {
+  translate: 0 1px;
+  transition-duration: var(--t-move), var(--t-move), var(--t-press);
+}
+
+// The glyph morphs from a cross to a check and turns ruby.
+.glyph {
+  --icon-stroke: var(--icon-stroke-mark);
+  font-size: 12px;
+  color: var(--fg-3);
+  transition: color var(--t-hover) var(--ease-out);
+}
+:host([data-checked]) .glyph {
+  color: var(--accent-fg);
+}

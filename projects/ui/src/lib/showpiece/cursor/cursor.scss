@@ -1,0 +1,71 @@
+// Global CSS for the custom cursor layer (ViewEncapsulation.None, every selector prefixed `ru-`).
+
+// The native pointer hides only while the custom one is drawn.
+[data-ru-cursor],
+[data-ru-cursor] * {
+  cursor: none !important;
+}
+
+.ru-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-toast, 60) + 1);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+
+  &[data-visible] {
+    opacity: 1;
+  }
+}
+
+.ru-cursor-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+// A solid dot between controls; a sunk highlight around a control; solid again as a label or caret.
+.ru-cursor-shape {
+  fill: color-mix(in oklab, var(--fg) 55%, transparent);
+  stroke: transparent;
+  stroke-width: 1;
+  transition:
+    fill var(--t-hover) var(--ease-out),
+    stroke var(--t-hover) var(--ease-out);
+}
+
+.ru-cursor-layer[data-state='hover'] .ru-cursor-shape {
+  fill: color-mix(in oklab, var(--fg) 8%, transparent);
+  stroke: color-mix(in oklab, var(--fg) 10%, transparent);
+}
+
+.ru-cursor-layer:is([data-state='label'], [data-state='caret']) .ru-cursor-shape {
+  fill: var(--fg);
+}
+
+// The caret fills in only as the highlight closes into it, so no solid blob flashes on the way.
+.ru-cursor-layer[data-state='caret'] .ru-cursor-shape {
+  transition-duration: var(--t-morph);
+  transition-timing-function: var(--ease-io);
+}
+
+.ru-cursor-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 14px;
+  color: var(--page);
+  font: 600 12px/32px var(--font, inherit);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+
+.ru-cursor-layer[data-state='label'] .ru-cursor-label {
+  opacity: 1;
+  transition-delay: calc(var(--t-hover) * 0.5);
+}

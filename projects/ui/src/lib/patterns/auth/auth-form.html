@@ -1,0 +1,56 @@
+<div class="ru-auth-shell" ruShape [attr.data-layer]="layer()">
+  <ng-content select="[ruAuthBrand]" />
+
+  <div class="ru-auth-main" ruAnimateHeight>
+    @if (step() === 'details') {
+      <ru-segmented class="ru-auth-mode" [(value)]="mode" aria-label="Account">
+        <button ruToggle="sign-in">Sign in</button>
+        <button ruToggle="sign-up">Sign up</button>
+      </ru-segmented>
+    }
+
+    <ru-content-swap class="ru-auth-steps" [key]="step()" [direction]="direction()" distance="40px">
+      <h2 class="ru-auth-title">{{ title() }}</h2>
+      @if (step() === 'details') {
+        <form class="ru-auth-form" (submit)="submitDetails($event)">
+          @if (mode() === 'sign-up') {
+            <ru-form-field>
+              <label ruLabel>Name</label>
+              <ru-field>
+                <ru-icon [icon]="icons.user" />
+                <input ruInput autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
+              </ru-field>
+            </ru-form-field>
+          }
+          <ru-form-field>
+            <label ruLabel>Email</label>
+            <ru-field>
+              <ru-icon [icon]="icons.mail" />
+              <input
+                ruInput
+                type="email"
+                autocomplete="email"
+                spellcheck="false"
+                placeholder="you@company.com"
+                [value]="email()"
+                (input)="email.set($any($event.target).value)"
+              />
+            </ru-field>
+          </ru-form-field>
+          <button ruButton variant="primary" type="submit" [loading]="pending()" [disabled]="!canContinue()">Continue</button>
+        </form>
+      } @else {
+        <form class="ru-auth-form" (submit)="submitCode($event)">
+          <p class="ru-auth-sub">Enter the code we sent to <b>{{ email() }}</b></p>
+          <ru-otp [(value)]="code" [length]="codeLength()" [invalid]="!!error()" (complete)="submitCode()" aria-label="Code" />
+          <div class="ru-auth-error" aria-live="polite" [attr.data-shown]="error() ? '' : null"><p>{{ error() }}</p></div>
+          <button ruButton variant="primary" type="submit" [loading]="pending()" [disabled]="code().length < codeLength()">Verify</button>
+          <div class="ru-auth-alt">
+            <button ruButton variant="ghost" size="sm" type="button" [icon]="icons.back" (click)="step.set('details')">Use another email</button>
+            <button ruButton variant="ghost" size="sm" type="button" [disabled]="pending()" (click)="resend()">Resend code</button>
+          </div>
+        </form>
+      }
+    </ru-content-swap>
+  </div>
+</div>

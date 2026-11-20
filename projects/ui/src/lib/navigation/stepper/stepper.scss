@@ -1,0 +1,83 @@
+@use 'step-seg';
+
+.ru-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ru-steps-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+// One groove per step (the same groove as `ru-step-track`), in a taller hit area.
+.ru-step-head {
+  @include step-seg.seg(10px);
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  cursor: pointer;
+
+  &[aria-disabled='true'] { cursor: default; }
+
+  @media (max-width: 639.98px) {
+    height: 40px;
+    margin-block: -8px;
+    &::before, &::after { top: 18px; }
+  }
+}
+
+.ru-steps-caption {
+  margin: -6px 0 0;
+  color: var(--fg-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ru-steps-body {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+// Outside the swapping body, so a button that both steps show never moves.
+.ru-steps-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ru-steps-next { margin-left: auto; }
+
+// Back comes and goes on its own; it only appears moving forward and only leaves moving back,
+// so it arrives from and leaves towards the right, with the content.
+.ru-steps-arrive { animation: ru-steps-back var(--t-move) var(--ease-out) backwards; }
+.ru-steps-leave { animation: ru-steps-back var(--t-move) var(--ease-io) reverse forwards; }
+@keyframes ru-steps-back {
+  from { opacity: 0; transform: translateX(12px); filter: blur(1.2px); }
+}
+
+// Continue and Finish share one cell, so the button keeps its width while the label swaps.
+.ru-steps-labels {
+  display: inline-grid;
+
+  > span {
+    grid-area: 1 / 1;
+    text-align: center;
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      filter var(--t-hover) var(--ease-out),
+      transform var(--t-move) var(--ease-out);
+  }
+  > span:not([data-on]) {
+    opacity: 0;
+    filter: blur(1.2px);
+    transform: translateY(4px);
+  }
+}

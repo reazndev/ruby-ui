@@ -1,0 +1,475 @@
+import { Directive, Signal, booleanAttribute, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
+import { RU_BOUNCE, RU_DURATION, RuMotion, springCurve } from '../foundations/motion/motion';
+import { RuShapeAnimator } from '../foundations/shape/animator';
+import { ChartPoint } from './paths';
+import {
+  ChartTick,
+  RuChartLabel,
+  axisFormat,
+  categoryTicks,
+  isTimeAxis,
+  labelText,
+  labelTitle,
+  linearMap,
+  niceDomain,
+  textWidth,
+  timeTicks,
+  valueFormat,
+} from './scale';
+import { Matrix, MatrixTween, easeOut } from './tween';
+
+/**
+ * - `ready`: the data.
+ * - `loading`: the auto skeleton while there is no data yet, or the last render dimmed while new data loads.
+ * - `empty`: a quiet "No data" over the empty frame (also shown when there are no values).
+ * - `error`: an alert line over the empty frame, with the chart's projected content (a retry button).
+ */
+export type RuChartState = 'ready' | 'loading' | 'empty' | 'error';
+
+export interface RuChartSeries {
+  readonly name: string;
+  readonly values: readonly number[];
+  /**
+   * Palette slot 1–8. Defaults to the series' position. Set it when series can be filtered out,
+   * so every series keeps its color.
+   */
+  readonly slot?: number;
+}
+
+export interface ChartRect {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+export interface ChartDot {
+  readonly x: number;
+  readonly y: number;
+  readonly slot: number;
+}
+export interface ChartTip {
+  readonly title: string;
+  readonly rows: readonly { readonly name: string; readonly value: string; readonly slot: number }[];
+}
+export interface ChartLegendItem {
+  readonly name: string;
+  readonly slot: number;
+  readonly hidden: boolean;
+  readonly value?: string;
+}
+export interface ChartTable {
+  readonly head: readonly string[];
+  readonly rows: readonly (readonly string[])[];
+}
+
+/** The color of a palette slot (1–8): `--chart-1` … `--chart-8`, ruby first. */
+export const chartColor = (slot: number) => `var(--chart-${((((slot - 1) % 8) + 8) % 8) + 1})`;
+
+const spring = springCurve(RU_BOUNCE.calm);
+
+/**
+ * What every chart shares: state, size, first-view and motion clock, the legend's hidden series,
+ * and the hooks the frame (`ru-chart-frame`) reads to draw axes, the crosshair, the tooltip, the
+ * legend and the data table.
+ */
+@Directive()
+export abstract class RuChartBase {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
+  readonly state = input<RuChartState>('ready');
+  /** Sparkline size: no axes, legend or padding, 120 × 32 by default. */
+  readonly mini = input(false, { transform: booleanAttribute });
+  /** How values read in tooltips, labels and the data table. */
+  readonly format = input<Intl.NumberFormatOptions>();
+  /** The point or mark under the pointer or keyboard focus. */
+  readonly active = model<number | null>(null);
+
+  /** Size of the plot box, written by the frame. */
+  readonly size = signal({ w: 0, h: 0 });
+  /** True once the chart has scrolled into view; the draw-in starts then. */
+  readonly seen = signal(false);
+  /** Corner smoothing (`--smooth`), read by the frame. */
+  readonly smooth = signal(0.6);
+  readonly hidden = signal<ReadonlySet<string>>(new Set());
+
+  protected readonly motion = inject(RuMotion);
+  private readonly animator = inject(RuShapeAnimator);
+  /** Ticks every frame while something moves. */
+  protected readonly clock = signal(0);
+  private until = 0;
+  private running = false;
+
+  readonly fmt = computed(() => valueFormat(this.format()));
+  /**
+   * The first load (no data yet) shows the auto skeleton: the plot as one bone and the legend's
+   * keys and names as bars. A reload with data on screen dims the last render instead.
+   */
+  readonly bones = computed(() => this.state() === 'loading' && this.empty());
+
+  /** Spoken chart type, e.g. "Line chart". */
+  abstract readonly kind: string;
+  /** Legend key: a short line for lines, a rounded box for fills. */
+  abstract readonly key: 'line' | 'box';
+  /** Hover feedback: a crosshair with dots, a band behind the category, or nothing (the chart shows it). */
+  abstract readonly hover: 'x' | 'band' | 'none';
+  /** An x/y plot with hairline rows, which stay behind an empty or error message. */
+  readonly grid: boolean = false;
+  /** Categories run down the side (horizontal bars), so arrows go up and down. */
+  abstract readonly horizontal: Signal<boolean>;
+  abstract readonly empty: Signal<boolean>;
+  abstract readonly plot: Signal<ChartRect>;
+  /** Value ticks with hairlines: rows on a vertical chart, columns on a horizontal one. */
+  abstract readonly valueTicks: Signal<readonly ChartTick[]>;
+  /** Category labels without lines. */
+  abstract readonly categoryTicks: Signal<readonly ChartTick[]>;
+  /** Where each point's tooltip and crosshair sit. */
+  abstract readonly anchors: Signal<readonly ChartPoint[]>;
+  abstract readonly cursor: Signal<readonly ChartDot[]>;
+  abstract readonly band: Signal<ChartRect | null>;
+  abstract readonly legend: Signal<readonly ChartLegendItem[]>;
+  /** Where the legend goes: in a row above the plot, or beside it. */
+  readonly legendPlace: 'top' | 'side' = 'top';
+  abstract readonly table: Signal<ChartTable>;
+  abstract readonly summary: Signal<string>;
+  abstract tip(index: number): ChartTip;
+  /** The nearest point to a pointer position in the plot box: no dead zones. */
+  abstract pick(x: number, y: number): number | null;
+
+  /** Hides or shows a series. The last visible one stays. */
+  toggle(name: string): void {
+    const next = new Set(this.hidden());
+    if (next.has(name)) next.delete(name);
+    else if (this.legend().filter((l) => !l.hidden).length > 1) next.add(name);
+    this.hidden.set(next);
+  }
+
+  /** Runs the shared frame loop until `endsAt`, ticking `clock`. */
+  protected play(endsAt: number): void {
+    this.until = Math.max(this.until, endsAt);
+    if (this.running) return;
+    this.running = true;
+    this.animator.drive(
+      (now) => {
+        this.clock.set(now);
+        this.running = now < this.until;
+        return this.running;
+      },
+      () => [],
+    );
+  }
+}
+
+/**
+ * Charts on an x/y plot (line, area, bar): categories or moments along one axis, values along the
+ * other. The data itself animates: a first view draws in, and new data or a legend toggle morphs
+ * every value, tick and label on the calm spring.
+ */
+@Directive()
+export abstract class RuCartesianChart extends RuChartBase {
+  readonly labels = input.required<readonly RuChartLabel[]>();
+  readonly series = input.required<readonly RuChartSeries[]>();
+
+  /** Bars grow from the baseline; lines reveal left to right. */
+  protected abstract readonly grow: boolean;
+  /** Categories sit in bands (bars) or on points (lines). */
+  protected abstract readonly banded: boolean;
+  /** Values stack on each other (stacked bars and areas). */
+  abstract readonly stacked: Signal<boolean>;
+
+  override readonly grid = true;
+  readonly horizontal: Signal<boolean> = signal(false);
+  readonly band: Signal<ChartRect | null> = computed(() => null);
+
+  readonly slots = computed(() => this.series().map((s, i) => s.slot ?? i + 1));
+  readonly visible = computed(() => {
+    const hidden = this.hidden();
+    return this.series().map((s) => !hidden.has(s.name));
+  });
+  readonly time = computed(() => !this.banded && isTimeAxis(this.labels()));
+  readonly empty = computed(() => !this.labels().length || !this.series().some((s) => s.values.length));
+
+  /** The values to show: hidden series fall to zero when they stack, so the rest close the gap. */
+  protected readonly target = computed<Matrix>(() => {
+    const n = this.labels().length;
+    const vis = this.visible();
+    const zero = this.stacked() || this.grow;
+    return this.series().map((s, k) => Array.from({ length: n }, (_, i) => (zero && !vis[k] ? 0 : (s.values[i] ?? 0))));
+  });
+
+  /** Lowest and highest value the axis must hold. */
+  private extent(values: Matrix, visible: readonly boolean[]): [number, number] {
+    const rows = values.filter((_, k) => visible[k]);
+    if (!rows.length) return [0, 1];
+    if (this.stacked()) {
+      const sums = rows[0].map((_, i) => rows.reduce((n, r) => n + Math.max(0, r[i]), 0));
+      return [0, Math.max(...sums)];
+    }
+    const all = rows.flat();
+    return [Math.min(...all), Math.max(...all)];
+  }
+
+  /** Extra room after the plot for direct labels. */
+  protected endRoom(): number {
+    return 0;
+  }
+
+  /** Axis tick text. */
+  private tickText(v: number): string {
+    return axisFormat(this.domain().max)(v);
+  }
+
+  private readonly valueLength = computed(() => {
+    const { w, h } = this.size();
+    return this.horizontal() ? w * 0.6 : h - 32;
+  });
+
+  /** Target domain with nice ticks (or the raw extent in mini mode). */
+  readonly domain = computed(() => {
+    const [lo, hi] = this.extent(this.target(), this.visible());
+    if (this.mini()) {
+      const low = this.grow || this.stacked() ? Math.min(0, lo) : lo;
+      return { min: low, max: hi === low ? low + 1 : hi, ticks: [] as number[] };
+    }
+    return niceDomain(lo, hi, Math.max(2, Math.round(this.valueLength() / 52)));
+  });
+
+  private readonly values = new MatrixTween(spring);
+  private readonly bounds = new MatrixTween(spring);
+  /** First and last moment on a time axis: a new range morphs the axis, not the points' order. */
+  private readonly span = new MatrixTween(spring);
+  private readonly alphas = new MatrixTween(easeOut);
+  private readonly reveal = new MatrixTween(easeOut);
+  private started = false;
+  /** The moments of the last data, to carry each drawn value over to the same moment in new data. */
+  private times: readonly number[] = [];
+
+  /** The data as it is drawn right now (mid-animation included). */
+  readonly frame = computed(() => {
+    const now = this.clock();
+    const [lo = 0, hi = 1] = this.bounds.at(now)[0] ?? [];
+    return {
+      values: this.values.at(now),
+      lo,
+      hi,
+      /** First and last moment of the time axis as drawn now; unset until the data first shows. */
+      span: this.span.at(now)[0] as readonly [number, number] | undefined,
+      alpha: this.alphas.at(now)[0] ?? [],
+      reveal: this.reveal.at(now)[0]?.[0] ?? 0,
+    };
+  });
+
+  constructor() {
+    super();
+    effect(() => {
+      const to = this.target();
+      const { min, max } = this.domain();
+      const vis = this.visible();
+      const times = this.time() ? this.labels().map((l) => (l as Date).getTime()) : [];
+      if (!this.seen()) return;
+      untracked(() => this.retarget(to, min, max, vis, times));
+    });
+  }
+
+  /**
+   * Where a time-axis morph starts: each series at its drawn value where the old data has the
+   * same moment, and at its new value where it does not, so new points slide in with the axis.
+   */
+  private carryOver(to: Matrix, times: readonly number[], now: number): Matrix | undefined {
+    if (!times.length || !this.times.length) return undefined;
+    const drawn = this.values.at(now);
+    const at = new Map(this.times.map((t, i) => [t, i]));
+    return to.map((row, k) => row.map((v, i) => drawn[k]?.[at.get(times[i]) ?? -1] ?? v));
+  }
+
+  private retarget(to: Matrix, min: number, max: number, vis: readonly boolean[], times: readonly number[]): void {
+    const now = performance.now();
+    const ms = (base: number) => this.motion.ms(base);
+    const alpha = [vis.map((v) => (v ? 1 : 0))];
+    const span = times.length ? [[times[0], times.at(-1)!]] : [];
+    const morphSpan = this.times.length > 0 && span.length > 0;
+    const from = this.carryOver(to, times, now);
+    this.times = times;
+    if (!this.started) {
+      this.started = true;
+      this.bounds.set([[min, max]], now, 0);
+      this.span.set(span, now, 0);
+      this.alphas.set(alpha, now, 0);
+      if (this.grow) {
+        const n = Math.max(1, to[0]?.length ?? 1);
+        this.values.set(to, now, ms(RU_DURATION.morph * 1.2), { from: to.map((r) => r.map(() => 0)), stagger: ms(Math.min(28, 360 / n)) });
+        this.reveal.set([[1]], now, 0);
+      } else {
+        this.values.set(to, now, 0);
+        this.reveal.set([[1]], now, ms(RU_DURATION.morph * 2), { from: [[0]] });
+      }
+    } else {
+      this.values.set(to, now, ms(RU_DURATION.morph), { from });
+      this.bounds.set([[min, max]], now, ms(RU_DURATION.morph));
+      this.span.set(span, now, morphSpan ? ms(RU_DURATION.morph) : 0);
+      this.alphas.set(alpha, now, ms(RU_DURATION.enter));
+    }
+    this.play(Math.max(this.values.end, this.bounds.end, this.span.end, this.alphas.end, this.reveal.end));
+  }
+
+  readonly plot = computed<ChartRect>(() => {
+    const { w, h } = this.size();
+    const right = this.endRoom();
+    if (this.mini()) return { x: 3, y: 4, w: Math.max(0, w - 6 - right), h: Math.max(0, h - 8) };
+    const left = this.horizontal()
+      ? Math.min(w * 0.4, Math.max(0, ...this.labels().map((l) => textWidth(labelText(l), 12)))) + 12
+      : Math.max(0, ...this.domain().ticks.map((t) => textWidth(this.tickText(t)))) + 10;
+    const top = 8;
+    const bottom = 24;
+    return { x: left, y: top, w: Math.max(0, w - left - 8 - right), h: Math.max(0, h - top - bottom) };
+  });
+
+  /**
+   * The clip that draws lines in from the left. It starts just before the plot (points sliding in
+   * on a range morph stay off the axis labels) and runs a little past the drawn part for the end dot.
+   */
+  readonly drawIn = computed<ChartRect>(() => {
+    const r = this.frame().reveal;
+    const p = this.plot();
+    const x = p.x - 6;
+    const end = r >= 1 ? this.size().w : p.x + p.w * r + 6;
+    return { x, y: 0, w: Math.max(0, end - x), h: this.size().h };
+  });
+
+  /** Pixel position of a value along the value axis, with the animated domain. */
+  readonly valueScale = computed(() => {
+    const { lo, hi } = this.frame();
+    const p = this.plot();
+    return this.horizontal() ? linearMap(lo, hi, p.x, p.x + p.w) : linearMap(lo, hi, p.y + p.h, p.y);
+  });
+
+  /** The time axis as drawn now: the animated span, or the labels' own span before the first draw. */
+  private readonly timeSpan = computed<readonly [number, number]>(() => {
+    const labels = this.labels();
+    return this.frame().span ?? [(labels[0] as Date).getTime(), (labels.at(-1) as Date).getTime()];
+  });
+
+  /** Pixel position of each category along the category axis (band centres or points). */
+  readonly positions = computed(() => {
+    const labels = this.labels();
+    const n = labels.length;
+    const p = this.plot();
+    const [start, len] = this.horizontal() ? [p.y, p.h] : [p.x, p.w];
+    if (this.banded) return labels.map((_, i) => start + ((i + 0.5) * len) / n);
+    if (this.time()) {
+      const [t0, t1] = this.timeSpan();
+      const toX = linearMap(t0, t1, start, start + len);
+      return labels.map((l) => toX((l as Date).getTime()));
+    }
+    return labels.map((_, i) => (n > 1 ? start + (i / (n - 1)) * len : start + len / 2));
+  });
+
+  /** Width of one category band. */
+  readonly bandwidth = computed(() => {
+    const p = this.plot();
+    return (this.horizontal() ? p.h : p.w) / Math.max(1, this.labels().length);
+  });
+
+  readonly valueTicks = computed<readonly ChartTick[]>(() =>
+    this.domain().ticks.map((t) => ({ pos: this.valueScale()(t), label: this.tickText(t), anchor: this.horizontal() ? 'middle' : 'end' })),
+  );
+
+  readonly categoryTicks = computed<readonly ChartTick[]>(() => {
+    if (this.mini()) return [];
+    const labels = this.labels();
+    const p = this.plot();
+    const { w } = this.size();
+    const edge = (pos: number, text: string): ChartTick['anchor'] => {
+      const half = textWidth(text) / 2;
+      return pos - half < 0 ? 'start' : pos + half > w ? 'end' : 'middle';
+    };
+    if (this.time()) {
+      const [t0, t1] = this.timeSpan();
+      const toX = linearMap(t0, t1, p.x, p.x + p.w);
+      return timeTicks(t0, t1, Math.floor(p.w / (textWidth('Mar 30') + 22))).map(({ t, label }) => ({ pos: toX(t), label, anchor: edge(toX(t), label) }));
+    }
+    const texts = labels.map(labelText);
+    const pos = this.positions();
+    if (this.horizontal()) return categoryTicks(labels.length, p.h, 0).map((i) => ({ pos: pos[i], label: texts[i], anchor: 'end' }));
+    const widest = Math.max(...texts.map((t) => textWidth(t)));
+    return categoryTicks(labels.length, p.w, widest).map((i) => ({ pos: pos[i], label: texts[i], anchor: edge(pos[i], texts[i]) }));
+  });
+
+  /** Each series as pixel points: its top line and the line under it (the baseline, or the series below in a stack). */
+  readonly lines = computed(() => {
+    const { values, alpha } = this.frame();
+    const scale = this.valueScale();
+    const pos = this.positions();
+    const base = scale(Math.max(this.frame().lo, Math.min(0, this.frame().hi)));
+    const run = pos.map(() => 0);
+    return values.map((row, k) => {
+      const bottom: ChartPoint[] = pos.map((x, i) => [x, this.stacked() ? scale(run[i]) : base]);
+      const top: ChartPoint[] = pos.map((x, i) => {
+        if (this.stacked()) run[i] += Math.max(0, row[i] ?? 0);
+        return [x, scale(this.stacked() ? run[i] : (row[i] ?? 0))];
+      });
+      return { top, bottom, slot: this.slots()[k], alpha: alpha[k] ?? 1, name: this.series()[k]?.name ?? '' };
+    });
+  });
+
+  readonly anchors = computed<readonly ChartPoint[]>(() => {
+    const vis = this.visible();
+    const shown = this.lines().filter((_, k) => vis[k]);
+    const p = this.plot();
+    return this.positions().map((c, i) => {
+      const ends = shown.map((l) => l.top[i]?.[1]).filter((v) => v !== undefined);
+      return this.horizontal() ? [ends.length ? Math.max(...ends) : p.x, c] : [c, ends.length ? Math.min(...ends) : p.y];
+    });
+  });
+
+  readonly cursor = computed<readonly ChartDot[]>(() => {
+    const i = this.active();
+    if (i === null || this.hover !== 'x') return [];
+    const vis = this.visible();
+    return this.lines()
+      .filter((_, k) => vis[k])
+      .map((l) => ({ x: l.top[i]?.[0] ?? 0, y: l.top[i]?.[1] ?? 0, slot: l.slot }));
+  });
+
+  readonly legend = computed<readonly ChartLegendItem[]>(() => {
+    if (this.mini() || this.series().length < 2) return [];
+    const hidden = this.hidden();
+    return this.series().map((s, k) => ({ name: s.name, slot: this.slots()[k], hidden: hidden.has(s.name) }));
+  });
+
+  readonly table = computed<ChartTable>(() => {
+    const fmt = this.fmt();
+    return {
+      head: ['', ...this.series().map((s) => s.name)],
+      rows: this.labels().map((l, i) => [labelTitle(l), ...this.series().map((s) => fmt(s.values[i] ?? 0))]),
+    };
+  });
+
+  readonly summary = computed(() => {
+    const labels = this.labels();
+    const fmt = this.fmt();
+    if (this.empty()) return `${this.kind}, no data.`;
+    const range = labels.length > 1 ? `, ${labelText(labels[0])} to ${labelText(labels.at(-1)!)}` : '';
+    const parts = this.series().filter((s) => s.values.length).map((s) => {
+      const v = s.values;
+      return `${s.name}: ${fmt(Math.min(...v))} to ${fmt(Math.max(...v))}, last ${fmt(v.at(-1) ?? 0)}.`;
+    });
+    return `${this.kind}, ${labels.length} points${range}. ${parts.join(' ')}`;
+  });
+
+  tip(i: number): ChartTip {
+    const fmt = this.fmt();
+    const vis = this.visible();
+    return {
+      title: labelTitle(this.labels()[i] ?? ''),
+      rows: this.series()
+        .map((s, k) => ({ name: s.name, value: fmt(s.values[i] ?? 0), slot: this.slots()[k] }))
+        .filter((_, k) => vis[k]),
+    };
+  }
+
+  pick(x: number, y: number): number | null {
+    const pos = this.positions();
+    if (!pos.length) return null;
+    const at = this.horizontal() ? y : x;
+    return pos.reduce((best, p, i) => (Math.abs(p - at) < Math.abs(pos[best] - at) ? i : best), 0);
+  }
+}

@@ -1,0 +1,135 @@
+@use '../../../../styles/shape';
+
+.ru-tabs {
+  --r-tabs: min(var(--r-card), 18px);
+  --inv: min(calc(var(--r-card) * 0.6), 12px);
+  --tab-join: var(--inv);
+  --tab-h: var(--h-md);
+  display: block;
+  min-width: 0;
+
+  @media (max-width: 639.98px) {
+    --tab-h: var(--h-lg);
+  }
+}
+
+.ru-tabs-frame {
+  border-radius: var(--r-tabs);
+}
+
+.ru-tab-list {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ru-tab-scroll {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+// Never shrinks to the scroller, so its end padding is part of the scroll range.
+.ru-tab-track {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 2px;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.ru-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: var(--tab-h);
+  padding: 0 14px;
+  border: 0;
+  // The tab paints nothing itself; its radius only rounds the focus ring, which stays inside the tab.
+  border-radius: var(--inv);
+  background: none;
+  color: var(--fg-3);
+  font: var(--weight) 13px var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  outline-offset: -2px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--t-hover) var(--ease-out);
+
+  &:is([data-hover], [data-hot]):not([data-disabled]) { color: var(--fg-2); }
+  &[data-active] { color: var(--fg); }
+  &[data-disabled] { opacity: var(--disabled-opacity); cursor: default; }
+  ru-icon { font-size: 14px; }
+}
+
+// Thumbs: the active one carries the paint (or is the invisible target of the join),
+// the hover one follows the nearest tab in the ghost variant.
+.ru-tabs-thumb { z-index: 0; border-radius: var(--inv) var(--inv) 0 0; }
+.ru-tabs-hover {
+  z-index: 0;
+  display: none;
+  border-radius: var(--r);
+  background: var(--hover-fill);
+  transition-property: transform, width, height, opacity;
+  &[data-empty] { visibility: visible; opacity: 0; }
+}
+
+.ru-tabs-panels {
+  position: relative;
+  overflow: clip;
+}
+.ru-tab-panel {
+  outline-offset: -2px;
+  &:not([data-active]) { display: none; }
+}
+
+// Fill: the tabs take the height their parent gives them, and the active panel takes the rest.
+.ru-tabs[data-fill] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  &, .ru-tabs-frame, .ru-tabs-panels { flex: 1; }
+  .ru-tabs-frame, .ru-tabs-panels { display: flex; flex-direction: column; min-height: 0; }
+  .ru-tab-list { flex: none; }
+  .ru-tab-panel[data-active] { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+}
+
+// Joined: the frame is one surface with the active tab.
+// Both ends get room for the panel corner plus the concave join, so the first and last tabs melt smoothly.
+.ru-tabs:is([data-variant='raised'], [data-variant='well']) {
+  .ru-tab-track { padding-inline: clamp(var(--r-tabs), 5%, calc(var(--r-tabs) + var(--inv))); }
+  .ru-tabs-panels { padding: 6px 10px 10px; }
+}
+.ru-tabs[data-variant='raised'] .ru-tabs-frame { @include shape.paint('s1'); }
+.ru-tabs[data-variant='well'] .ru-tabs-frame { @include shape.paint('n2'); }
+
+// Light tabs: the panel sits on the ground below the row.
+.ru-tabs:is([data-variant='pill'], [data-variant='ghost']) {
+  .ru-tab { border-radius: var(--r); }
+  .ru-tabs-thumb { border-radius: var(--r); }
+  .ru-tabs-panels { margin-top: 12px; }
+}
+.ru-tabs[data-variant='pill'] {
+  // The tray (3px padding) is one control height, like the segmented control.
+  --tab-h: calc(var(--h-md) - 6px);
+  @media (max-width: 639.98px) { --tab-h: calc(var(--h-lg) - 6px); }
+  .ru-tab-list { @include shape.paint('n2'); display: inline-flex; max-width: 100%; padding: 3px; border-radius: var(--r); }
+  .ru-tab-scroll { border-radius: inherit; }
+  .ru-tab-track { min-width: 0; }
+  .ru-tabs-thumb { @include shape.paint('p1'); }
+}
+.ru-tabs[data-variant='ghost'] {
+  .ru-tabs-thumb { @include shape.paint('n1'); }
+  .ru-tabs-hover { display: block; }
+  .ru-tab[data-hot]:not([data-active]) { color: var(--fg); }
+}

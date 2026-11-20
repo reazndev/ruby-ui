@@ -1,0 +1,10 @@
+// A hue painted like the raised primary: gradient cap, top highlight, edge shade, soft drop.
+// For shaped chips that carry a colour of their own (avatar faces, currency coins).
+@mixin hue-cap($color) {
+  --s-top: color-mix(in oklab, #{$color}, #fff calc(var(--grad) * 22%));
+  --s-bot: #{$color};
+  --s-ring: color-mix(in oklab, #{$color}, #000 22%);
+  --s-hl: var(--pri-hl);
+  --s-shade: var(--pri-shade);
+  --s-drop: var(--p1-drop);
+}

@@ -1,0 +1,423 @@
+// Charts. Global (ViewEncapsulation.None): the frame styles marks its charts project into it.
+
+// ---------------------------------------------------------------------------------------------
+// Categorical palette: eight slots, ruby first, in a fixed order. Validated with the dataviz
+// method (OKLCH lightness band, chroma floor, adjacent CVD ΔE ≥ 8, normal-vision ΔE ≥ 15,
+// 3:1 on the card): worst adjacent CVD ΔE 18.3 light / 16.8 dark, normal-vision 22.9 / 22.9,
+// and the first three slots also pass all-pairs (for dots and small multiples).
+// Dark mode lifts five hues one step so they hold 3:1 on the dark card.
+// ---------------------------------------------------------------------------------------------
+@mixin palette($lift) {
+  --chart-1: var(--accent-fg);
+  --chart-2: var(--cyan-800);
+  --chart-3: var(--indigo-700);
+  --chart-4: var(--orange-#{$lift});
+  --chart-5: var(--violet-#{$lift});
+  --chart-6: var(--green-#{$lift});
+  --chart-7: var(--blue-#{$lift});
+  --chart-8: var(--pink-#{$lift});
+  --chart-muted: var(--gray-500);
+}
+
+:root,
+[data-theme='light'] {
+  @include palette(700);
+}
+[data-theme='dark'] {
+  @include palette(600);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include palette(600);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Layout
+// ---------------------------------------------------------------------------------------------
+.ru-chart {
+  // Rings around dots and gaps between segments use the surface the chart sits on.
+  --chart-surface: var(--s1-top);
+  display: block;
+  min-width: 0;
+}
+.ru-chart[data-mini] {
+  display: inline-block;
+  width: 120px;
+  vertical-align: middle;
+}
+
+.ru-chart-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.ru-chart-frame[data-legend='side'] > .ru-chart-body {
+  flex: 1 1 140px;
+}
+.ru-chart-frame[data-legend='side'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.ru-chart-body {
+  position: relative;
+  min-width: 0;
+  height: var(--chart-h, 240px);
+  border-radius: 12px;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+.ru-donut .ru-chart-body {
+  height: var(--chart-h, 200px);
+}
+[data-mini] .ru-chart-body {
+  height: var(--chart-h, 32px);
+  border-radius: 6px;
+}
+
+.ru-chart-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Axes: hairline rows, quiet tabular numbers
+// ---------------------------------------------------------------------------------------------
+.ru-chart-grid {
+  line {
+    stroke: var(--row-line);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+  text {
+    fill: var(--fg-3);
+    font: 500 11px/1 var(--font);
+    font-variant-numeric: tabular-nums;
+  }
+  > * {
+    animation: ru-chart-fade var(--t-enter) var(--ease-out) backwards;
+  }
+  .ru-chart-cat {
+    fill: var(--fg-2);
+    font-size: 12px;
+  }
+}
+
+.ru-chart-end-label,
+.ru-chart-value {
+  fill: var(--fg-2);
+  font: 600 12px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Marks
+// ---------------------------------------------------------------------------------------------
+.ru-chart-line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ru-chart-wash {
+  transition: opacity var(--t-enter) var(--ease-out);
+
+  &[data-off] {
+    opacity: 0;
+  }
+}
+[data-mini] .ru-chart-line {
+  stroke-width: 1.75;
+}
+// Dots carry a 2px ring in the surface color, so they read where they cross a line.
+.ru-chart-dot,
+.ru-chart-cursor {
+  fill: var(--c);
+  stroke: var(--chart-surface);
+  stroke-width: 4;
+  paint-order: stroke;
+}
+// A mini line is short enough that the full ring would eat its last few pixels.
+[data-mini] .ru-chart-dot {
+  r: 2.5;
+  stroke-width: 2;
+}
+.ru-chart-cursor {
+  animation: ru-chart-pop var(--t-enter) var(--ease-spring) backwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ru-chart-cross {
+  stroke: var(--fg-3);
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.ru-chart-band {
+  fill: var(--hover-fill);
+}
+
+.ru-chart-bar {
+  transition: fill var(--t-hover) var(--ease-out);
+
+  &[data-muted] {
+    fill: var(--chart-muted);
+  }
+}
+
+.ru-donut-arc {
+  fill: none;
+  stroke: var(--c);
+  stroke-linecap: round;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+[data-mini] .ru-donut-arc {
+  stroke-linecap: butt;
+}
+.ru-chart-marks[data-hot] .ru-donut-arc:not([data-active]) {
+  opacity: 0.35;
+}
+.ru-donut-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.ru-donut-value {
+  color: var(--fg);
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.ru-donut-label {
+  max-width: 14ch;
+  overflow: hidden;
+  color: var(--fg-3);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Tooltip: the overlays tooltip paint (inverted), sliding along with the crosshair
+// ---------------------------------------------------------------------------------------------
+// A zero-size point at the anchor; the surface hangs off it to either side.
+.ru-chart-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+  transition: transform var(--t-move) var(--ease-out);
+}
+.ru-chart-tip-surface {
+  --s-top: var(--gray-1000);
+  --s-bot: color-mix(in oklab, var(--gray-1000) 92%, var(--gray-700));
+  --s-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
+  --s-drop: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.12 * var(--depth)))) drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  padding: 7px 11px 8px;
+  border-radius: var(--r-float);
+  color: var(--gray-100);
+  font: 500 12px/18px var(--font);
+  white-space: nowrap;
+  translate: calc(14px + var(--tip-nudge, 0px)) -50%;
+  transform-origin: left center;
+  transition: translate var(--t-move) var(--ease-out);
+  animation: ru-chart-tip-in var(--t-enter) var(--ease-spring) backwards;
+}
+.ru-chart-tip.flip .ru-chart-tip-surface {
+  translate: calc(-100% - 14px) -50%;
+  transform-origin: right center;
+}
+.ru-chart-tip-title {
+  color: color-mix(in oklab, var(--gray-100) 64%, transparent);
+}
+.ru-chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  b {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  span:last-child {
+    color: color-mix(in oklab, var(--gray-100) 64%, transparent);
+  }
+}
+.ru-chart-tip-key {
+  flex: none;
+  width: 10px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Legend: ghost buttons that toggle series
+// ---------------------------------------------------------------------------------------------
+.ru-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin-inline-start: -10px;
+}
+.ru-chart-legend-item {
+  color: var(--fg-2);
+  font-size: 12px;
+
+  .ru-btn-body {
+    gap: 8px;
+  }
+  &[data-off] {
+    color: var(--fg-3);
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+  }
+}
+.ru-chart-key {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c);
+  transition: opacity var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out), background var(--t-hover) var(--ease-out);
+
+  &[data-key='line'] {
+    width: 12px;
+    height: 2.5px;
+    border-radius: 2px;
+  }
+  [data-off] & {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--c);
+    opacity: 0.6;
+  }
+  [data-off] &[data-key='line'] {
+    background: var(--c);
+    box-shadow: none;
+    opacity: 0.3;
+  }
+}
+.ru-chart-legend-value {
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+}
+[data-legend='side'] .ru-chart-legend {
+  order: 2;
+  flex: 1 1 120px;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 240px;
+  margin: 0;
+
+  .ru-chart-legend-item {
+    width: 100%;
+  }
+  // The button centres its body in a grid cell; here the body spans it, so shares line up on the right.
+  .ru-btn-body {
+    justify-self: stretch;
+    justify-content: flex-start;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// States
+// ---------------------------------------------------------------------------------------------
+.ru-chart-body[data-status='busy'] .ru-chart-marks {
+  opacity: 0.4;
+  transition: opacity var(--t-enter) var(--ease-out);
+}
+.ru-chart-body:is([data-status='empty'], [data-status='error']) :is(.ru-chart-svg, .ru-donut-center),
+.ru-donut .ru-chart-body[data-status='loading'] .ru-chart-svg {
+  visibility: hidden;
+}
+// While a donut loads, the auto skeleton draws this circle as its one bone.
+.ru-donut-bone {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.ru-chart-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.ru-chart-rows {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+
+  line {
+    stroke: var(--row-line);
+    shape-rendering: crispEdges;
+  }
+}
+.ru-chart-message {
+  position: relative;
+}
+// The message sits on the chart's own surface, hiding the rows behind it.
+.ru-chart-message [data-layer] {
+  --s-top: var(--chart-surface);
+  --s-bot: var(--chart-surface);
+  --s-hl: transparent;
+  --s-shade: transparent;
+}
+.ru-chart-message[data-error] .icon {
+  color: var(--danger-fg);
+}
+.ru-chart-mini-alert {
+  position: relative;
+  color: var(--danger-fg);
+  font-size: 14px;
+}
+
+// Visually hidden summary, data table and live region.
+.ru-chart-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes ru-chart-fade {
+  from { opacity: 0; }
+}
+@keyframes ru-chart-pop {
+  from { scale: 0; }
+}
+@keyframes ru-chart-tip-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}

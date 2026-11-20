@@ -1,0 +1,114 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  ViewEncapsulation,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
+import { RuMotion } from '../../foundations/motion/motion';
+import { RuIndicator } from '../../foundations/indicator/indicator';
+import { hoverZone } from '../../foundations/interactions/hover-zone';
+
+export interface RuTocItem {
+  /** The id of the heading in the page. */
+  readonly id: string;
+  readonly label: string;
+  /** 1 for sections, 2 for subsections. */
+  readonly level?: 1 | 2;
+}
+
+/**
+ * In-page section links that follow the scroll: the section whose heading last passed the top
+ * third of the scroller is current, and a ruby thumb slides to it along a −2 rail. Clicking a link
+ * scrolls to its heading.
+ *
+ *   <ru-toc [items]="sections" [scrollRoot]="article" />
+ */
+@Component({
+  selector: 'ru-toc',
+  imports: [RuIndicator],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './toc.scss',
+  template: `
+    <nav #list class="ru-toc-list" [attr.aria-label]="label()">
+      <span class="ru-toc-thumb" [ruIndicator]="currentEl()"></span>
+      @for (item of items(); track item.id) {
+        <a
+          #link
+          class="ru-toc-link"
+          [href]="'#' + item.id"
+          [attr.data-level]="item.level ?? 1"
+          [attr.aria-current]="current() === item.id ? 'location' : null"
+          (click)="go($event, item.id)"
+          >{{ item.label }}</a
+        >
+      }
+    </nav>
+  `,
+  host: { class: 'ru-toc' },
+})
+export class RuToc {
+  readonly items = input.required<readonly RuTocItem[]>();
+  /** The element that scrolls; the window when empty. */
+  readonly scrollRoot = input<HTMLElement | null>(null);
+  readonly label = input('On this page');
+
+  protected readonly current = signal<string | null>(null);
+  private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
+  private readonly links = viewChildren<ElementRef<HTMLElement>>('link');
+  protected readonly currentEl = computed(() => {
+    const i = this.items().findIndex((item) => item.id === this.current());
+    return this.links()[i]?.nativeElement ?? null;
+  });
+  private readonly motion = inject(RuMotion);
+  private readonly doc = inject(ElementRef).nativeElement.ownerDocument as Document;
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const zone = hoverZone(this.list().nativeElement, '.ru-toc-link');
+      destroyRef.onDestroy(() => zone.destroy());
+    });
+    effect((onCleanup) => {
+      const root = this.scrollRoot();
+      const items = this.items();
+      const win = this.doc.defaultView;
+      if (!win) return;
+      const target: HTMLElement | Window = root ?? win;
+      const update = () => {
+        const top = root ? root.getBoundingClientRect().top : 0;
+        const height = root ? root.clientHeight : win.innerHeight;
+        const scrollable = root
+          ? root.scrollHeight > root.clientHeight + 2
+          : this.doc.documentElement.scrollHeight > win.innerHeight + 2;
+        const atEnd =
+          scrollable &&
+          (root
+            ? root.scrollTop + root.clientHeight >= root.scrollHeight - 2
+            : win.scrollY + win.innerHeight >= this.doc.documentElement.scrollHeight - 2);
+        const line = top + height / 3;
+        const passed = items.filter((item) => (this.doc.getElementById(item.id)?.getBoundingClientRect().top ?? Infinity) <= line);
+        this.current.set((atEnd ? items.at(-1) : (passed.at(-1) ?? items[0]))?.id ?? null);
+      };
+      update();
+      target.addEventListener('scroll', update, { passive: true });
+      onCleanup(() => target.removeEventListener('scroll', update));
+    });
+  }
+
+  protected go(event: Event, id: string): void {
+    const heading = this.doc.getElementById(id);
+    if (!heading) return;
+    event.preventDefault();
+    heading.scrollIntoView({ behavior: this.motion.instant() ? 'auto' : 'smooth', block: 'start' });
+  }
+}

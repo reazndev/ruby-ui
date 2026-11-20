@@ -1,0 +1,50 @@
+@use 'choice';
+
+@include choice.host;
+@include choice.label;
+@include choice.mark-row('.mark', var(--mark));
+
+:host {
+  --mark: 18px;
+}
+
+.mark {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--mark);
+  height: var(--mark);
+  border-radius: var(--r);
+  color: var(--pri-fg);
+  @include choice.sink;
+  @include choice.edge;
+}
+#{choice.$press} .mark {
+  scale: 0.88;
+}
+:host([data-focus-visible]) .mark {
+  --s-focus: 1;
+}
+
+// Picked: the well turns ruby and a white dot springs in.
+:host([data-checked]) .mark {
+  @include choice.ruby-paint;
+  --s-inset: transparent;
+  --s-drop: var(--pri-drop);
+}
+:host([data-checked][data-hover]:not([data-disabled])) .mark {
+  @include choice.hover-paint('pri');
+}
+.dot {
+  width: calc(var(--mark) / 3);
+  height: calc(var(--mark) / 3);
+  border-radius: 50%;
+  background: currentColor;
+  scale: 0;
+  transition: scale var(--t-move) var(--ease-out);
+}
+:host([data-checked]) .dot {
+  scale: 1;
+  transition: scale var(--t-enter) var(--ease-bounce) calc(var(--t-press) * 0.5);
+}

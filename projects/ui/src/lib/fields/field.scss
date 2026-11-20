@@ -1,0 +1,192 @@
+// Text field surface (`ru-field`) and the native controls inside it. Unencapsulated because the
+// controls are the user's own projected elements.
+@use '../../../styles/interactions';
+
+.ru-field {
+  --pad: 12px;
+  --icon-gap: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--h-md);
+  padding: 0 var(--pad);
+  border-radius: var(--r);
+  color: var(--fg);
+  cursor: text;
+
+  > ru-icon {
+    font-size: 16px;
+    color: var(--fg-3);
+    transition: color var(--t-hover) var(--ease-out);
+  }
+  &:focus-within > ru-icon:first-of-type { color: var(--fg-2); }
+
+  // A trailing button sits closer to the end so it looks centred in the pill's round cap.
+  &:has(> :is(button, .ru-kbd):last-child) { padding-right: 5px; }
+  &:has(> .ru-kbd:last-child) { padding-right: 8px; }
+
+  &[data-hover]:where(:not(:has(> :is(.ru-input, .ru-textarea):disabled))) { --s-ring: var(--n1-hover-ring); }
+  &:focus-within { --s-focus: 1; }
+  &:has([aria-invalid='true']) {
+    --s-ring: var(--danger-line);
+    --focus: var(--danger);
+  }
+  &:has(> :is(.ru-input, .ru-textarea):disabled) {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  // Multi-line: 20px corners, top-aligned items, height follows the textarea. A
+  // `.ru-field-footer` takes its own row below the text (actions, a counter).
+  &:has(> .ru-textarea) {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    height: auto;
+    padding: 9px 14px;
+    border-radius: var(--r-card);
+    > ru-icon { margin-top: 2px; }
+  }
+  &:has(> .ru-field-footer) { padding: 12px 8px 8px 16px; }
+}
+
+.ru-input,
+.ru-textarea {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 14px/1.45 var(--font);
+  outline: none;
+
+  &:focus-visible { outline: none; }
+  &::placeholder { color: var(--fg-3); opacity: 1; }
+  &:disabled { cursor: not-allowed; }
+  // Browser autofill keeps our surface instead of painting its own.
+  &:autofill { transition: background-color 600000s 0s, color 600000s 0s; }
+  &::-webkit-search-decoration,
+  &::-webkit-search-cancel-button { appearance: none; }
+}
+
+// Unfocused, a long value ends in an ellipsis instead of being cut mid-letter.
+.ru-input {
+  height: 100%;
+  text-overflow: ellipsis;
+}
+
+.ru-field-footer {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-top: 4px;
+  cursor: default;
+}
+
+.ru-textarea {
+  display: block;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+// ── Floating label ────────────────────────────────────────────────────
+
+// The label and the value are one two-line block, centred in the pill. At rest the label sits on
+// the pill's centre line, like a placeholder; on focus or when filled it shrinks onto the top line
+// and the value takes the bottom one. The centres sit `--float-shift` above and below the pill's
+// centre, so the block stays centred, and icons and trailing buttons never move: they are
+// centred on the block.
+//
+// The label and the value share one grid cell, so the label starts exactly where the text does
+// (whatever the leading icon's size) and a long label truncates before the trailing buttons.
+.ru-field[data-variant='floating'] {
+  --pad: 18px;
+  --float-shift: 8px;
+  --float-scale: 0.86;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: minmax(0, 1fr);
+  height: calc(48px * var(--density));
+
+  // A leading icon takes the first column; trailing items fill implicit columns after the text.
+  &:has(> ru-icon ~ .ru-input) { grid-template-columns: auto minmax(0, 1fr); }
+  > :is(.ru-label, .ru-input) { grid-area: 1 / -2 / 2 / -1; }
+
+  > .ru-label {
+    justify-self: start;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--fg-3);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transform-origin: left center;
+    transition:
+      transform var(--t-move) var(--ease-spring),
+      color var(--t-hover) var(--ease-out);
+  }
+
+  // The placeholder leaves fast so the returning label never lands on it.
+  > .ru-input::placeholder { opacity: 0; transition: opacity var(--t-press) var(--ease-out); }
+  // Without a label inside there is nothing to float: the value stays centred.
+  &:has(> .ru-label) > .ru-input { padding-top: calc(2 * var(--float-shift)); }
+  &:not(:has(> .ru-label)) > .ru-input::placeholder { opacity: 1; }
+  // The placeholder waits until the floating label has left the value line.
+  &:focus-within > .ru-input::placeholder {
+    opacity: 1;
+    transition-duration: var(--t-hover);
+    transition-delay: calc(var(--t-move) * 0.35);
+  }
+
+  // Browser autofill fills the control before scripts can read its value, so match it in CSS too.
+  &:is(:focus-within, [data-filled], :has(> .ru-input:autofill)) > .ru-label {
+    transform: translateY(calc(-1 * var(--float-shift))) scale(var(--float-scale));
+  }
+  &:focus-within > .ru-label { color: var(--fg-2); }
+  &:has([aria-invalid='true']) > .ru-label { color: var(--danger-fg); }
+
+  // A trailing button or Kbd sits concentric in the pill's round end, as in the well.
+  &:has(> :is(button, .ru-kbd):last-child) { padding-right: 10px; }
+  &:has(> .ru-kbd:last-child) { padding-right: 13px; }
+}
+
+// ── Search: clear button and Kbd hint trade places ──────────────────────
+
+.ru-search {
+  > .ru-search-clear {
+    @include interactions.hit-area;
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    translate: 0 -50%;
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      scale var(--t-move) var(--ease-spring),
+      transform var(--t-move) var(--ease-spring);
+
+    &[data-empty] {
+      opacity: 0;
+      scale: 0.6;
+      pointer-events: none;
+    }
+  }
+  &:not(:has(> .ru-kbd)) > .ru-input { padding-right: 26px; }
+
+  > .ru-kbd { transition: opacity var(--t-hover) var(--ease-out); }
+  // The faded hint sits above the clear button in paint order, so it must let clicks through.
+  &:not([data-empty]) > .ru-kbd {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

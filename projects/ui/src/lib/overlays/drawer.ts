@@ -1,0 +1,186 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  Injector,
+  ViewEncapsulation,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
+import { RuLayer, RuShape } from '../foundations/shape';
+import { RuScrollFade } from '../layout/scroll-fade';
+
+/** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
+export type RuDrawerSide = 'bottom' | 'right';
+
+/** Pointer travel before a press on the panel becomes a drag, so taps on buttons still work. */
+const DRAG_SLOP = 6;
+/** A flick faster than this (px/ms) moves one snap point in its direction. */
+const FLICK = 0.45;
+const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
+
+/**
+ * A sheet that follows the finger and snaps, reimplementing Vaul's drag on top of the ng-primitives
+ * dialog (focus trap, Escape, focus return). Open it with `[ruDialogTrigger]`.
+ *
+ *   <ng-template #sheet><ru-drawer [snapPoints]="[0.5, 1]">…</ru-drawer></ng-template>
+ *
+ * Snap points are visible fractions of the panel, smallest first; 1 is fully open. Dragging past
+ * the lowest point (or flicking down from it) closes the drawer. The handle is a −1 pill.
+ */
+@Component({
+  selector: 'ru-drawer',
+  imports: [NgpDialog, RuShape, RuLayer, RuScrollFade],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  hostDirectives: [NgpDialogOverlay],
+  host: {
+    class: 'ru-drawer-backdrop',
+    '[attr.data-side]': 'side()',
+    '[attr.data-dragging]': 'dragging() ? "" : null',
+    '[style.--drawer-shown]': 'shown()',
+  },
+  template: `
+    <div
+      #panel
+      class="ru-drawer"
+      ngpDialog
+      ruShape
+      ruLayer="2"
+      [attr.aria-label]="label() ?? null"
+      [style.--drawer-offset.px]="offset()"
+      [attr.data-expanded]="offset() < 1 ? '' : null"
+      (pointerdown)="press($event)"
+    >
+      @if (side() === 'bottom') {
+        <span class="ru-drawer-handle" ruShape ruLayer="-1" aria-hidden="true"></span>
+      }
+      <div class="ru-drawer-content" ruScrollFade="y"><ng-content /></div>
+    </div>
+  `,
+  styleUrl: './drawer.scss',
+})
+export class RuDrawer {
+  readonly side = input<RuDrawerSide>('bottom');
+  readonly snapPoints = input<readonly number[]>([1]);
+  /** The dialog's name when the content has no `ruDialogTitle`. One of the two is required. */
+  readonly label = input<string>();
+
+  /** How far the panel is pushed back from fully open, in px. */
+  protected readonly offset = signal(0);
+  protected readonly dragging = signal(false);
+  /** The panel's size along the drag axis. */
+  private readonly size = signal(0);
+  /** The backdrop: full at the lowest snap point and above, fading out as the panel is dragged below it. */
+  protected readonly shown = computed(() => {
+    const lowest = this.restAt(0);
+    const travel = this.size() - lowest;
+    return travel > 0 ? Math.max(0, Math.min(1, (this.size() - this.offset()) / travel)) : 1;
+  });
+
+  private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
+  private readonly ref = injectDialogRef();
+  private readonly injector = inject(Injector);
+  private snapIndex = 0;
+
+  constructor() {
+    let observer: ResizeObserver | null = null;
+    afterNextRender(() => {
+      observer = new ResizeObserver(() => this.measure());
+      observer.observe(this.panel().nativeElement);
+      this.measure();
+    });
+    inject(DestroyRef).onDestroy(() => observer?.disconnect());
+  }
+
+  private get vertical(): boolean {
+    return this.side() === 'bottom';
+  }
+
+  private measure(): void {
+    const el = this.panel().nativeElement;
+    this.size.set(this.vertical ? el.offsetHeight : el.offsetWidth);
+    if (!this.dragging()) this.offset.set(this.restAt(this.snapIndex));
+  }
+
+  /** Offset for a snap index. */
+  private restAt(i: number): number {
+    const points = this.snapPoints();
+    return this.size() * (1 - (points[i] ?? 1));
+  }
+
+  protected press(e: PointerEvent): void {
+    if (e.button !== 0 || (e.target as Element).closest(NO_DRAG)) return;
+    const panel = this.panel().nativeElement;
+    const scroller = (e.target as Element).closest('.ru-drawer-content');
+    if (scroller && scroller.scrollTop > 0) return;
+    const axis = (ev: PointerEvent) => (this.vertical ? ev.clientY : ev.clientX);
+    const start = axis(e);
+    const from = this.offset();
+    let samples: { t: number; at: number }[] = [{ t: e.timeStamp, at: start }];
+
+    const move = (ev: PointerEvent) => {
+      const delta = axis(ev) - start;
+      if (!this.dragging()) {
+        if (Math.abs(delta) < DRAG_SLOP) return;
+        this.dragging.set(true);
+      }
+      const raw = from + delta;
+      // Past fully open the panel resists, like pulling a rubber band.
+      this.offset.set(raw < 0 ? -Math.sqrt(-raw) * 2.2 : raw);
+      samples = [...samples.filter((s) => ev.timeStamp - s.t < 90), { t: ev.timeStamp, at: axis(ev) }];
+    };
+    // The finger leaves the panel as soon as it drags, so follow it on the window.
+    const win = panel.ownerDocument.defaultView ?? window;
+    const up = () => {
+      win.removeEventListener('pointermove', move);
+      win.removeEventListener('pointerup', up);
+      win.removeEventListener('pointercancel', up);
+      if (!this.dragging()) return;
+      this.dragging.set(false);
+      // A drag that ends off the panel would land as an outside click and close the drawer.
+      const swallow = (ev: Event) => ev.stopPropagation();
+      win.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => win.removeEventListener('click', swallow, { capture: true }));
+      const first = samples[0];
+      const last = samples[samples.length - 1];
+      const velocity = (last.at - first.at) / Math.max(1, last.t - first.t);
+      this.release(velocity);
+    };
+    win.addEventListener('pointermove', move);
+    win.addEventListener('pointerup', up);
+    win.addEventListener('pointercancel', up);
+  }
+
+  /** Snaps to the nearest point, or one point along a flick; past the lowest point it closes. */
+  private release(velocity: number): void {
+    const offsets = this.snapPoints().map((_, i) => this.restAt(i));
+    const closeAt = this.size();
+    const now = this.offset();
+    let target: number;
+    if (Math.abs(velocity) > FLICK) {
+      // Positive velocity pushes the panel back (down or right), towards smaller snap points.
+      const ahead = velocity > 0 ? offsets.filter((o) => o > now + 1) : offsets.filter((o) => o < now - 1);
+      target = velocity > 0 ? (ahead.length ? Math.min(...ahead) : closeAt) : ahead.length ? Math.max(...ahead) : offsets[offsets.length - 1];
+    } else {
+      const lowest = offsets[0];
+      target =
+        now > lowest + (closeAt - lowest) / 2
+          ? closeAt
+          : offsets.reduce((best, o) => (Math.abs(o - now) < Math.abs(best - now) ? o : best), offsets[offsets.length - 1]);
+    }
+    if (target >= closeAt) {
+      // Close once data-dragging is gone, so the exit transition runs from where the finger let go.
+      afterNextRender(() => this.ref.close(), { injector: this.injector });
+      return;
+    }
+    this.snapIndex = offsets.indexOf(target);
+    this.offset.set(target);
+  }
+}

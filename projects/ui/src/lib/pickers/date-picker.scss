@@ -1,0 +1,144 @@
+@use '../../../styles/interactions';
+// Date and date range pickers: the triggers and the panel inside the popover or sheet.
+.ru-date-picker {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+
+  ru-icon {
+    font-size: 16px;
+    color: var(--fg-3);
+  }
+}
+
+// The field trigger: a raised +1 control, like the select (click to pick; typed segments stay −1).
+.ru-date-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 220px;
+  max-width: 100%;
+  height: var(--h-md);
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: var(--weight) 14px var(--font);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible,
+  &[data-ru-open],
+  &[data-open] {
+    --s-focus: 1;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:disabled {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+.ru-date-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ru-date-placeholder {
+  color: var(--fg-3);
+}
+.ru-date-picker[data-look='presets'] .ru-date-text {
+  flex: none;
+}
+
+// Typed segments with a calendar button at the end of the field.
+.ru-date-segments {
+  gap: 4px;
+  padding-right: 4px;
+  cursor: default;
+}
+.ru-date-open {
+  position: relative;
+  @include interactions.touch-target;
+  display: inline-grid;
+  place-items: center;
+  width: calc(28px * var(--density));
+  height: calc(28px * var(--density));
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+
+  &:hover:not(:disabled),
+  &[data-ru-open],
+  &[data-open] {
+    background: var(--hover-fill);
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+// The panel: optional presets beside the calendar (above it in the sheet). The popover's own
+// width cap is narrower than presets plus a month, so this one sizes to its content.
+.ru-popover.ru-date-pop .ru-float-surface {
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 10px;
+}
+.ru-date-panel {
+  display: flex;
+  gap: 10px;
+
+  > .ru-calendar {
+    flex: none;
+  }
+}
+
+// Presets are list rows: the nearest row takes the hover fill, the matching one sits on the
+// raised thumb, and keyboard focus draws the rows' inset ring.
+.ru-date-presets {
+  --row-r: 10px;
+  flex: none;
+  min-width: 120px;
+  padding-right: 10px;
+  border-right: 1px solid var(--row-line);
+
+  > .ru-list-item {
+    min-height: calc(36px * var(--density));
+    font-size: 13px;
+  }
+}
+
+.ru-date-sheet .ru-date-panel {
+  --sheet-day: calc(40px * var(--density));
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 8px;
+
+  .ru-date-presets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-sizing: border-box;
+    width: calc(var(--sheet-day) * 7 + 12px);
+    max-width: 100%;
+    padding: 0 0 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--row-line);
+  }
+  .ru-cal {
+    --day: var(--sheet-day);
+  }
+}

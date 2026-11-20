@@ -1,0 +1,28 @@
+@use './preloader' as p;
+
+@include p.host;
+
+:host {
+  --ru-pre-bg: var(--page);
+}
+
+canvas {
+  @include p.fill;
+  // The canvas reads its fill from this color.
+  color: var(--ru-pre-bg);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-hover) var(--ease-out);
+}
+
+:host([data-phase='exit']) .center {
+  opacity: 0;
+  transform: scale(0.9);
+}

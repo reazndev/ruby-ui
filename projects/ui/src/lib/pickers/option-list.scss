@@ -1,0 +1,160 @@
+@use '../../../styles/interactions';
+@use '../../../styles/shape';
+
+// Option lists shared by listbox, select, combobox and multi-select. Unencapsulated: the option
+// rows are the consumers' own elements (they carry the ng-primitives option directive).
+
+// The list scrolls in the library scroll area, whose edges fade while more rows lie past them.
+.ru-option-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  --opt-h: var(--h-row);
+  --opt-r: var(--row-r);
+
+  > .ru-scroll-area {
+    flex: 1 1 auto;
+  }
+}
+
+.ru-option-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ru-option {
+  @include interactions.touch-target;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--opt-h);
+  padding: 0 8px;
+  border-radius: var(--opt-r);
+  color: var(--fg);
+  font: var(--row-font);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+
+.ru-option-content {
+  display: contents;
+}
+.ru-option-icon {
+  font-size: 16px;
+  color: var(--fg-3);
+  transition: color var(--t-hover) var(--ease-out);
+}
+.ru-option:is([data-active], [data-hot]) .ru-option-icon,
+.ru-option-content[data-checked] .ru-option-icon {
+  color: var(--fg-2);
+}
+.ru-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ru-option-content[data-checked] .ru-option-label {
+  font-weight: var(--weight);
+}
+.ru-option-hint {
+  color: var(--fg-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+// The check draws itself out of a dash (ru-icon morph) while it fades in.
+.ru-option-check {
+  font-size: 16px;
+  color: var(--accent-fg);
+  --icon-stroke: var(--icon-stroke-mark);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-move) var(--ease-spring);
+}
+.ru-option-content[data-checked] .ru-option-check {
+  opacity: 1;
+  transform: none;
+}
+
+// A −1 box that fills ruby when checked; the dash inside morphs into the check.
+.ru-option-box {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  color: var(--pri-fg);
+  font-size: 14px;
+  --icon-stroke: var(--icon-stroke-mark);
+
+  > ru-icon {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
+}
+.ru-option-content[data-checked] .ru-option-box {
+  @include shape.paint('pri');
+
+  > ru-icon {
+    opacity: 1;
+  }
+}
+
+// The one highlight (ruIndicator). Paint per look; `raised` takes the +1 control paint.
+.ru-option-highlight {
+  z-index: 0;
+  border-radius: var(--opt-r);
+  animation: ru-option-highlight-in var(--t-hover) var(--ease-out);
+}
+.ru-option-list:not([data-look='raised']) .ru-option-highlight {
+  --s-top: var(--hover-fill);
+  --s-bot: var(--hover-fill);
+}
+@keyframes ru-option-highlight-in {
+  from {
+    opacity: 0;
+  }
+}
+
+
+.ru-option-list[data-look='tint'] .ru-option-highlight {
+  --s-top: var(--selected-fill);
+  --s-bot: var(--selected-fill);
+}
+
+// Letters that matched the query (combobox `marks`).
+.ru-option-hit {
+  color: var(--fg);
+  font-weight: 650;
+}
+.ru-option-content[data-marked] .ru-option-label {
+  color: var(--fg-2);
+}
+
+.ru-option-empty {
+  display: block;
+  padding: 14px 10px;
+  color: var(--fg-3);
+  font: 400 13px var(--font);
+  text-align: center;
+}

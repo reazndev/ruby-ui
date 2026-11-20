@@ -1,0 +1,5 @@
+// Toggle button: off is a ghost button, on rises into a +1 control cap.
+.ru-toggle {
+  ru-icon { transition: color var(--t-hover) var(--ease-out); }
+  &[data-selected] { color: var(--fg); }
+}

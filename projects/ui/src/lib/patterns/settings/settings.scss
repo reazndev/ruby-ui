@@ -1,0 +1,61 @@
+// Settings section and rows. The section is a small `ru-section` (`size="sm"`).
+.ru-settings {
+  display: block;
+  color: var(--fg);
+  font: 400 14px/1.45 var(--font);
+}
+
+.ru-settings-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.ru-settings-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  min-height: 60px;
+  box-sizing: border-box;
+  padding: 12px 18px;
+
+  & + & {
+    border-top: 1px solid var(--row-line);
+  }
+}
+
+.ru-settings-text {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+// Its own color, not inherited: the label stays readable while the card is a skeleton.
+.ru-settings-label {
+  color: var(--fg);
+  font-weight: 550;
+}
+.ru-settings-desc {
+  color: var(--fg-2);
+  font-size: 13px;
+  text-wrap: pretty;
+}
+.ru-settings-control {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+// Short controls (a switch, a checkbox, a button) stay beside the label on narrow rows; only wide
+// controls such as fields, selects and sliders drop below it.
+.ru-settings-row:has(> .ru-settings-control > :is(.ru-switch, .ru-checkbox, .ru-btn):only-child) {
+  flex-wrap: nowrap;
+  .ru-settings-text { flex-basis: 0; }
+}

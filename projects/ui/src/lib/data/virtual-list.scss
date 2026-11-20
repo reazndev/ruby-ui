@@ -1,0 +1,65 @@
+// Virtual list. Rows recycle as they scroll, so they never use the shape engine.
+
+.ru-vlist {
+  --row-r: 8px;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-width: 0;
+  height: var(--vlist-h, 320px);
+  color: var(--fg-2);
+  font: var(--weight) 13px/1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ru-vlist-viewport {
+  height: 100%;
+  scrollbar-width: thin;
+  contain: strict;
+}
+
+.ru-vlist-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: var(--row-h);
+  padding: 0 12px;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out);
+
+  // Rows touch, so plain :hover already leaves no dead zone.
+  &:hover { background: var(--hover-fill); color: var(--fg); }
+}
+
+// Sample rows while loading and the empty state sit in the same box as the viewport.
+div.ru-vlist-viewport { overflow: hidden; }
+
+.ru-vlist-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.ru-vlist[data-look='lines'] .ru-vlist-row {
+  box-shadow: inset 0 -1px 0 var(--row-line);
+}
+
+.ru-vlist[data-look='well'] {
+  box-sizing: border-box;
+  padding: 6px;
+
+  .ru-vlist-well {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--r-card);
+  }
+  .ru-vlist-viewport {
+    --fade: 28px;
+    border-radius: calc(var(--r-card) - 6px);
+  }
+  .ru-vlist-row { border-radius: var(--row-r); }
+}

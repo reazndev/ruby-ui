@@ -1,0 +1,47 @@
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal } from '@angular/core';
+import { RuMotion } from '../foundations/motion/motion';
+import { RuContentSwap } from './content-swap';
+import { onScreen } from './on-screen';
+import { loadEffectStyles } from './styles';
+
+/**
+ * Cycles through `words` in place: the old word blurs out while the next one's letters rise one
+ * after another, and the width follows each word. Screen readers read the whole list once. It
+ * stands still at Instant (and so with reduced motion) and pauses while off screen.
+ *
+ *   A component library that feels <ru-text-loop [words]="['tactile', 'quick', 'quiet']" />
+ */
+@Component({
+  selector: 'ru-text-loop',
+  imports: [RuContentSwap],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <span class="ru-sr-only">{{ words().join(', ') }}</span>
+    <ru-content-swap aria-hidden="true" [key]="index()" [direction]="0">
+      @for (letter of letters(); track letter.id) {
+        <span class="ru-loop-letter" [style.--i]="$index">{{ letter.char }}</span>
+      }
+    </ru-content-swap>
+  `,
+  host: { class: 'ru-text-loop' },
+})
+export class RuTextLoop {
+  readonly words = input.required<readonly string[]>();
+  /** Time each word stays, in ms. Not scaled by the motion speed: it is reading time. */
+  readonly interval = input(2600);
+
+  protected readonly index = signal(0);
+  protected readonly word = computed(() => this.words()[this.index() % this.words().length] ?? '');
+  protected readonly letters = computed(() => [...this.word()].map((char, i) => ({ char, id: `${this.index()}:${i}` })));
+
+  constructor() {
+    loadEffectStyles();
+    const motion = inject(RuMotion);
+    const visible = onScreen(inject(ElementRef).nativeElement);
+    effect((onCleanup) => {
+      if (motion.instant() || !visible()) return;
+      const timer = setInterval(() => this.index.update((i) => (i + 1) % Math.max(1, this.words().length)), this.interval());
+      onCleanup(() => clearInterval(timer));
+    });
+  }
+}

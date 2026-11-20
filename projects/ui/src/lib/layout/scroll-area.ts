@@ -1,0 +1,182 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  ViewEncapsulation,
+  afterNextRender,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
+import { RuProgressiveBlur } from '../effects/progressive-blur';
+import { RuScrollFade } from './scroll-fade';
+
+/**
+ * - `none`: content runs to the edge.
+ * - `fade` (default): content fades out toward an edge that has more to scroll.
+ * - `blur`: the fade plus a progressive blur over that edge.
+ */
+export type RuScrollEdge = 'none' | 'fade' | 'blur';
+
+/** How long the thumb stays after the last scroll, in ms. Not motion, so it ignores the speed. */
+const IDLE = 900;
+
+/**
+ * A scroll container with a thin overlay thumb that shows while scrolling or when the pointer is
+ * over the track, and fades away when idle. The thumb can be dragged. Native scrolling, so wheel,
+ * touch and keyboard (the viewport is focusable) all work.
+ *
+ *   <ru-scroll-area style="height: 240px">…long content…</ru-scroll-area>
+ *   <ru-scroll-area edge="blur">…</ru-scroll-area>   fade plus a progressive blur; `none` for no fade
+ */
+@Component({
+  selector: 'ru-scroll-area',
+  imports: [RuProgressiveBlur, RuScrollFade],
+  template: `
+    <div
+      #viewport
+      class="ru-scroll-viewport"
+      [ruScrollFade]="vertical() ? 'y' : 'x'"
+      [ruScrollFadeMask]="edge() !== 'none'"
+      [attr.tabindex]="focusable() ? 0 : -1"
+      [attr.data-axis]="orientation()"
+    >
+      <ng-content />
+    </div>
+    @if (edge() === 'blur') {
+      <ru-progressive-blur [side]="vertical() ? 'top' : 'left'" [blur]="6" />
+      <ru-progressive-blur [side]="vertical() ? 'bottom' : 'right'" [blur]="6" />
+    }
+    <div #track class="ru-scroll-track" aria-hidden="true"><span #thumb class="ru-scroll-thumb"></span></div>
+  `,
+  host: {
+    class: 'ru-scroll-area',
+    '[attr.data-orientation]': 'orientation()',
+    '[attr.data-edge]': 'edge()',
+    // Read only for the blur edge, so plain scrolling never runs change detection.
+    '[style.--_fs]': "edge() === 'blur' ? fade()?.start() : null",
+    '[style.--_fe]': "edge() === 'blur' ? fade()?.end() : null",
+  },
+  styleUrl: './scroll-area.scss',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RuScrollArea {
+  readonly orientation = input<'vertical' | 'horizontal'>('vertical');
+  readonly edge = input<RuScrollEdge>('fade');
+  /**
+   * Off when something else owns the keyboard (a listbox moving its active option), so the
+   * viewport is no tab stop. -1, not none: Chrome makes a scroller without focusable children a
+   * tab stop of its own.
+   */
+  readonly focusable = input(true, { transform: booleanAttribute });
+
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  protected readonly fade = viewChild(RuScrollFade);
+  private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
+  private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
+  private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
+  private idle?: ReturnType<typeof setTimeout>;
+  private frame = 0;
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const vp = this.viewport().nativeElement;
+      const schedule = () => {
+        cancelAnimationFrame(this.frame);
+        this.frame = requestAnimationFrame(() => this.measure());
+      };
+      const onScroll = () => {
+        schedule();
+        this.wake();
+      };
+      vp.addEventListener('scroll', onScroll, { passive: true });
+      const onWheel = (e: WheelEvent) => this.wheel(e);
+      vp.addEventListener('wheel', onWheel, { passive: false });
+      const resize = new ResizeObserver(schedule);
+      resize.observe(vp);
+      [...vp.children].forEach((c) => resize.observe(c));
+      const mutations = new MutationObserver(schedule);
+      mutations.observe(vp, { childList: true, subtree: true });
+      const thumb = this.thumb().nativeElement;
+      thumb.addEventListener('pointerdown', (e) => this.drag(e));
+      this.measure();
+      destroyRef.onDestroy(() => {
+        vp.removeEventListener('scroll', onScroll);
+        vp.removeEventListener('wheel', onWheel);
+        resize.disconnect();
+        mutations.disconnect();
+        cancelAnimationFrame(this.frame);
+        clearTimeout(this.idle);
+      });
+    });
+  }
+
+  protected readonly vertical = computed(() => this.orientation() === 'vertical');
+
+  /** Places the thumb from the scroll position. */
+  private measure(): void {
+    const vp = this.viewport().nativeElement;
+    const size = this.vertical() ? vp.clientHeight : vp.clientWidth;
+    const full = this.vertical() ? vp.scrollHeight : vp.scrollWidth;
+    const pos = this.vertical() ? vp.scrollTop : vp.scrollLeft;
+    const max = Math.max(0, full - size);
+    const trackSize = this.vertical() ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
+    const thumbSize = max ? Math.max(28, (size / full) * trackSize) : 0;
+    const offset = max ? (pos / max) * (trackSize - thumbSize) : 0;
+    const s = this.host.style;
+    s.setProperty('--thumb-size', `${thumbSize}px`);
+    s.setProperty('--thumb-pos', `${offset}px`);
+    this.host.toggleAttribute('data-overflow', max > 0);
+  }
+
+  /**
+   * A mouse wheel only scrolls vertically, so a horizontal area turns it sideways while it can still
+   * move that way; at either end the page scrolls on.
+   */
+  private wheel(e: WheelEvent): void {
+    if (this.vertical() || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    const vp = this.viewport().nativeElement;
+    const max = vp.scrollWidth - vp.clientWidth;
+    if ((e.deltaY < 0 && vp.scrollLeft <= 0) || (e.deltaY > 0 && vp.scrollLeft >= max - 1)) return;
+    e.preventDefault();
+    vp.scrollLeft += e.deltaMode === WheelEvent.DOM_DELTA_LINE ? e.deltaY * 16 : e.deltaY;
+  }
+
+  private wake(): void {
+    this.host.setAttribute('data-scrolling', '');
+    clearTimeout(this.idle);
+    this.idle = setTimeout(() => this.host.removeAttribute('data-scrolling'), IDLE);
+  }
+
+  private drag(e: PointerEvent): void {
+    const vp = this.viewport().nativeElement;
+    const thumb = e.currentTarget as HTMLElement;
+    thumb.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    const start = this.vertical() ? e.clientY : e.clientX;
+    const from = this.vertical() ? vp.scrollTop : vp.scrollLeft;
+    const size = this.vertical() ? vp.clientHeight : vp.clientWidth;
+    const full = this.vertical() ? vp.scrollHeight : vp.scrollWidth;
+    const trackSize = this.vertical() ? this.track().nativeElement.clientHeight : this.track().nativeElement.clientWidth;
+    const ratio = (full - size) / Math.max(1, trackSize - thumb.getBoundingClientRect()[this.vertical() ? 'height' : 'width']);
+    this.host.setAttribute('data-dragging', '');
+    const move = (ev: PointerEvent) => {
+      const delta = ((this.vertical() ? ev.clientY : ev.clientX) - start) * ratio;
+      vp[this.vertical() ? 'scrollTop' : 'scrollLeft'] = from + delta;
+    };
+    const up = () => {
+      thumb.removeEventListener('pointermove', move);
+      thumb.removeEventListener('pointerup', up);
+      thumb.removeEventListener('pointercancel', up);
+      this.host.removeAttribute('data-dragging');
+    };
+    thumb.addEventListener('pointermove', move);
+    thumb.addEventListener('pointerup', up);
+    thumb.addEventListener('pointercancel', up);
+  }
+}

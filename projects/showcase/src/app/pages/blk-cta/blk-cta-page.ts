@@ -1,0 +1,36 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RuBlockAlign, RuBlockLayout, RuButton, RuCtaBand, ruArrowRight } from '@ruby/ui';
+import { SC_KIT } from '../../kit/kit';
+import { ScBlockSettings } from '../blk-shared/blk-settings';
+
+@Component({
+  selector: 'sc-blk-cta-page',
+  imports: [SC_KIT, RuCtaBand, RuButton, ScBlockSettings],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <sc-page title="Call to action" lede="The closing band of a page: one heading, one line, one primary action.">
+      <sc-block-settings [(layout)]="layout" [(align)]="align" />
+      <sc-versions class="stack">
+        <sc-version name="ripple" label="Dot ripple, default">
+          <ru-cta-band class="wide" heading="Start building today" lede="Free while you try it. No card needed." [layout]="layout()" [align]="align()">
+            <a ruButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+          </ru-cta-band>
+        </sc-version>
+        <sc-version name="ruby" label="Ruby band">
+          <ru-cta-band class="wide" look="ruby" heading="Start building today" lede="Free while you try it. No card needed." [layout]="layout()" [align]="align()">
+            <a ruButton variant="secondary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+          </ru-cta-band>
+        </sc-version>
+      </sc-versions>
+    </sc-page>
+  `,
+  styles: `
+    .stack { grid-template-columns: minmax(0, 1fr); }
+    .wide { width: 100%; }
+  `,
+})
+export class BlkCtaPage {
+  protected readonly arrow = ruArrowRight;
+  protected readonly layout = signal<RuBlockLayout>('stacked');
+  protected readonly align = signal<RuBlockAlign>('center');
+}

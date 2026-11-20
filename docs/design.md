@@ -17,7 +17,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 | `--r` | 999px (pill) | Control radius |
 | `--r-card` | 20px | Card radius |
 | `--smooth` | 0.6 | Corner smoothing: 0 = G1 arc, 0.6 = G2 (iOS-like), 1 = squircle |
-| bounce | 0.12 | Spring overshoot |
+| bounce | 0.12 / 0.42 | Spring overshoot: calm (`--ease-spring`) and bouncy (`--ease-bounce`, about 10%) |
 | `--density` | 0.95 | Control height scale |
 | `--weight` | 500 | Label weight |
 | `--glass` | 0 | Frosted floating layers |
@@ -25,7 +25,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 
 ## Colors
 
-14 scales of 10 steps, generated in OKLCH (`sketch/palette.js`) and stored as hex. Geist's roles:
+15 scales of 10 steps, generated in OKLCH (`sketch/palette.js`) and stored as hex. Geist's roles:
 
 | Steps | Role |
 | --- | --- |
@@ -34,11 +34,69 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 | 700–800 | Solid fills, the same in both themes |
 | 900–1000 | Text and icons: secondary and primary |
 
-- Hues: gray, ruby, pink, orange, amber, yellow, lime, green, teal, cyan, blue, indigo, violet, purple.
+- Hues: gray, ruby, pink, orange, amber, yellow, red, lime, green, teal, cyan, blue, indigo, violet,
+  purple. `red` (red-orange, hue 33°, 700 = `#e03c1b`) exists for danger, so danger never reads as
+  the ruby brand.
 - Ruby 700 = `#a50f18` and 800 = `#8a0c14` (pinned). Extras: ruby bright `#dc1826`, ruby deep
   `#760810`, used in the 108° ruby gradient from rubylabs.design.
 - Neutrals follow Linear: page `#fafafb` / `#0f1011`, gray 1000 `#111827` in light mode.
 - Every 900 text step passes 4.5:1 on the page in both themes.
+- In the library the scales are SCSS maps (`projects/ui/styles/_palette.scss`, `_layers.scss`),
+  generated from the sketch with `node sketch/tools/export-scss.js`. Edit the sketch, then export.
+
+### Roles
+
+`--fg --fg-2 --fg-3` (gray 1000/900/700), `--accent` (ruby 700), `--focus`, `--page`,
+`--hover-fill`, `--row-line`. Roles are emitted with each theme, so `data-theme` on any element
+themes that subtree.
+
+`--accent-fg` is ruby for marks, icons and text on neutral surfaces: a check, a radio dot, an
+active nav label. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.4:1), so
+dark mode lifts ruby bright 15% toward white: 5.1:1 on the ground, 4.8:1 on +1, 4.3:1 on +2. Light
+mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
+
+`--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--accent-fg` at
+10% / 14%, so dark mode stays ruby). `--scrim` dims the page behind dialogs, drawers and the command
+palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter spotlight version.
+
+`--selection-bg` / `--selection-fg` paint `::selection` on the whole page: `--accent-fg` at 22%
+(light) or 32% (dark) behind `--fg` text, so selected text reads in both themes.
+
+### Sizes and shared values
+
+In `_tokens.scss`. Heights multiply by `--density`.
+
+| Token | Value | Used by |
+| --- | --- | --- |
+| `--h-sm` `--h-md` `--h-lg` | 28 / 34 / 40px | Every control: buttons, fields, triggers, segmented trays, chips (sm), pagination |
+| `--h-row` | 32px | Rows in floats: menu items, options |
+| `--r-float` | 14px | Non-modal floats: menu, pickers, popover, hover card, rich tooltip |
+| `--r-tip` | 10px | Plain tooltip |
+| `--row-r`, `--row-font` | 10px, 13px `--weight` | Menu, option and command rows |
+| `--disabled-opacity` | 0.5 | Every disabled control and row, with `cursor: not-allowed` |
+| `--icon-stroke-mark` | 2.25 | Checks, dashes and dots at 12–16px |
+| `--icon-stroke-status` | 2 | Status icons in banners, alerts and toasts |
+
+`shape.solid-cap($color)` (`_shape.scss`) turns one solid color into raised cap paint (`--s-*`);
+`shape.solid-cap-css($color)` does the same with CSS backgrounds for small unshaped fills.
+
+### Spacing
+
+`--space-0` … `--space-8`: 0 2 4 8 12 16 24 32 48px (`$space` in `_tokens.scss`). Gaps multiply a
+step by `--density`, like control heights do.
+
+### Status colors
+
+| Role | Default hue | Tokens |
+| --- | --- | --- |
+| Success | green | `--success` (solid 700), `--success-fg` (text 900), `--success-bg` (tint 200), `--success-line` (500), `--success-on` (text on solid) |
+| Warning | amber | `--warning-*`, same parts |
+| Info | blue | `--info-*`, same parts |
+| Danger | red | `--danger-*`, same parts |
+
+Danger is brighter and more orange than ruby (`#e03c1b` against `#a50f18`), so a destructive button
+and a primary button never look alike. This set (A, "tomato danger") was picked on 2026-11-20 and
+is the only one; the `status-roles` mixin in `_theme.scss` emits it.
 
 ## Type
 
@@ -61,6 +119,21 @@ fallback; no rounded Figtree exists and Nunito's metrics are within ~1% of Figtr
   `hover-shade`, `drop-hover`).
 - Buttons and cards share +1 but use different fills, so a button on a card still stands out.
 - No raised-on-raised beyond one step. Down-then-up (tray holding raised buttons) is fine.
+- App shells (`ru-sidebar`): the chrome behind the sidebar is −1 (field tone, flat, with a ring),
+  the main panel is ground (0) with a ring, so +1 cards inside it stay one step up. On phones the
+  main panel is the whole screen and the sidebar is a +2 drawer.
+
+## Breakpoints
+
+One scale, in `RU_BREAKPOINTS` / `RuBreakpoints` (services/breakpoints.ts). SCSS media queries repeat
+the same numbers.
+
+| Name | Width | Used for |
+| --- | --- | --- |
+| `mobile` | < 640px | Components switch to their phone form: sheets, full-width dialogs, command menu sheet |
+| `narrowShell` | < 760px | App shells switch to their phone layout: sidebar drawer, one pane at a time (`isNarrowShell`) |
+| `tablet` | 640–1023px | Two-column layouts that tighten |
+| container 440px | < 440px container | Rows inside a component: settings rows, stepper, page header actions |
 
 ## Shape engine
 
@@ -70,7 +143,10 @@ corners match everywhere and work in every browser.
 - **Geometry:** a shape is an outline of straight edges with a radius per corner. Corners turning
   the other way are concave and get the same smoothed curve mirrored. Smoothing follows Figma's
   algorithm (as in the MIT-licensed figma-squircle). When a corner has too little room, smoothing
-  gives way first, then radius.
+  gives way first, then radius. Corners may turn by any angle, not only 90° (the flared walls of an
+  edge notch): the same construction runs in the corner's own frame, and right angles draw exactly
+  as before. A kind may return several outlines; they share one surface, and each gets its own
+  gradient and edge light.
 - **Inputs:** the element's own `border-*-radius` (so radius stays a CSS rule), `--smooth`, and
   `--s-kind` for the outline kind. Built-in kinds: `rect`, `notch` (card cut around its corner
   button: inner radius = button radius + gap), `tabs` (panel joined to the active tab). The toast's
@@ -80,11 +156,69 @@ corners match everywhere and work in every browser.
   from `--s-top --s-bot --s-ring --s-hl --s-shade --s-inset --s-drop`, so states and themes are CSS
   only. Paint does not inherit: every shaped element starts blank.
 - **Redraw:** on resize (ResizeObserver), when a tab is selected, and when a notch's button
-  resizes. Never on hover.
-- **In Angular:** becomes a `ruShape` directive with a kind registry, plus `ruLayer` for paint
-  bundles. Components should pass the element to measure (corner button, active tab) instead of
-  the directive searching with `closest()`.
-- **Fallback:** if JS fails, elements keep plain CSS backgrounds with G1 corners.
+  resizes. Never on hover. While something moves without resizing, see Animated redraws below.
+- **In Angular:** `[ruShape]` takes a kind function (`rectShape`, `notchShape`, `tabsShape`,
+  `badgeNotchShape`, tree-shakable) or a name registered with `provideShapeKinds()`, and
+  `[ruShapeTarget]` for the element the kind measures (corner button, active tab, badge), plus
+  `[ruShapeTargets]` for kinds that join several boxes. One ResizeObserver per shaped element
+  watches it and its targets. Kind settings are CSS lengths (`--notch-gap`, `--notch-shoulder`,
+  `--tab-join`, `--split-gap`, `--join-radius`, `--neck`, `--neck-radius`); `setVars()` and
+  `animateTo()` override them from JS.
+- **Layers:** `ruLayer="-2|-1|0|1|2"` sets the `--s-*` paint from the bundle, with hover and pressed
+  paint when the element also has `ruInteractive`. On +1, `ruPaint` picks `surface` (cards, `--s1-*`,
+  the default), `control` (raised controls, `--p1-*`) or `primary` (ruby fill, `--pri-*`).
+- **Buttons:** `primary` and `danger` wear the pillow cap (the call to action). `secondary`, the
+  default, is a quiet neutral fill (`data-paint="quiet"`, tweak with `--btn-quiet` and
+  `--btn-quiet-hover`) that does not stand out. `raised` is the +1 control cap used by triggers,
+  toolbars and icon buttons on a tray. `ghost` has no layer until hovered.
+- **Fallback:** until the engine draws (SSR, no JS), a `[data-layer]` element paints a plain CSS
+  gradient and 1px ring with its own G1 corners. The engine sets `data-shaped` once drawn.
+
+### Kinds that join boxes
+
+In `foundations/shape/joins.ts`. Group and bridge take their boxes from `[ruShapeTargets]`.
+
+| Kind | What it draws | Settings |
+| --- | --- | --- |
+| `groupShape` | Boxes that touch merge into one outline: straight joins where widths match, concave corners where they step. Boxes apart get their own outlines, and the corners facing a gap round off as it opens (box radius × gap ÷ `--split-gap`, up to 1.25×). Stacks vertically or side by side, whichever way the boxes spread. | `--split-gap` (10px), `--join-radius` (8px) |
+| `bridgeShape` | Two boxes joined by a neck with concave corners, a smooth waist. Below 0.5px the neck snaps into two outlines. | `--neck` (half the narrower box), `--neck-radius` (half the gap) |
+| `edgeNotchShape` | The edge nearest the target is cut around it with an even gap, meeting the edge in curved shoulders. The arc is centred on the target; when the target sits half outside the edge, the walls flare instead of the arc shrinking. | `--notch-gap` (6px), `--notch-shoulder` (10px) |
+
+Because the group kind derives corners from gaps, a component animates only the gaps (margins) and
+the corners follow on the same spring. The accordion works this way.
+
+### Fused runs (`ru-fuse`)
+
+`ru-fuse` (`foundations/fuse`) is the one primitive for items that sit next to each other and
+fuse into one shape while they are "on": selected toggles, filled rating pills, toolbar buttons,
+selected list rows, the number field's side buttons and table pills. Give it the items (elements
+or a selector) and which are on; it draws one `groupShape` per run behind them and springs the
+runs as items turn on, turn off, reorder or leave. `paint` picks the +1 paint, `tint`
+(`--selected-fill`) or `none`; `seam` draws a hairline between fused items. Do not hand-roll a
+fused group with `groupShape` for this.
+
+### Animated redraws
+
+`RuShapeAnimator` (root service) runs one animation-frame loop for every shape that moves. Each
+frame it runs every driver's step (writes: the styles that move things), then measures every shape
+named (reads only), then paints them all (writes only). However many shapes animate, a frame costs
+one layout and never reads after a write. A ResizeObserver firing for a shape the loop already
+painted that frame skips its redraw.
+
+```ts
+const stop = animator.drive((now) => {
+  item.style.marginTop = `${gap * spring.at(now)}px`; // write; the first step runs at once
+  return !spring.settled(now);                          // false ends it after this frame
+}, () => [shape]);                                       // redrawn after every step
+```
+
+- `RuShape.animateTo({ '--neck': 0 }, { duration?, bounce? })` springs the lengths a kind reads,
+  redrawing in the shared loop; it starts from the current value, keeps velocity when retargeted
+  and resolves when settled. `setVars()` sets them without motion.
+- `RuShape.measure()` returns the paint step, for anything batching shapes itself; `redraw()` still
+  measures and paints at once.
+- Durations scale with `--speed` (drivers use `RuMotion.ms()`); at Instant a spring is settled on
+  its first step, so the end state paints at once.
 
 ## Inverted corners in use
 
@@ -93,6 +227,11 @@ corners match everywhere and work in every browser.
 | Tabs | Active tab joins the panel with two concave corners (`tabs` kind). |
 | Card | Notch cut around the corner button with an even 6px gap (`notch` kind). |
 | Toast | Icon badge sits in a corner notch with curved shoulders (`badge-notch` kind). |
+| Accordion | Closed items fuse into one card; where widths step, the joins are concave (`groupShape`). |
+| Fused runs | Neighbouring "on" items share one shape with concave joins (`ru-fuse`). |
+| Menu | An open submenu grows out of the parent menu as one surface with a concave join. |
+| Swap field, player | A round button sits in a notch in the middle of an edge (`edgeNotchShape`). |
+| Bridge | Two cards joined by a concave waist that can pinch off (`bridgeShape`). |
 
 ## Interaction states
 
@@ -100,4 +239,21 @@ corners match everywhere and work in every browser.
   shadow; press moves 1px down and drops the shadow.
 - **Toolbars, menus, tab bars:** nearest-item hover, so gaps never leave nothing hovered
   (`hoverZone` in `sketch/src/shared.js`).
-- **Focus:** 2px outline in `--focus` (ruby), offset 2px.
+- **States:** `ruInteractive` uses ng-primitives interactions, which set `data-hover`, `data-press`
+  and `data-focus-visible` (touch-safe). Hover zones set `data-hot`; styles treat it like hover.
+- **Focus:** 2px `--focus` (ruby), offset 2px (`--focus-width`, `--focus-offset`). Shaped elements
+  draw the ring as a second SVG path that follows the outline, notches included, instead of
+  `outline`. Components can show it with `--s-focus: 1` (fields on `:focus-within`).
+- **Touch targets:** on coarse pointers every control's hit area grows to 40px each way without
+  changing its look. SCSS components include `interactions.touch-target` once (the element must
+  be positioned and leave `::after` free); plain-CSS components add the `ru-touch` class.
+- **Scroll edges:** scrollers fade their edges where more content hides with `[ruScrollFade]`
+  (`layout/scroll-fade.ts`). Each fade grows with the distance left to scroll, up to 28px
+  (`RU_SCROLL_FADE`). `ru-scroll-area` uses the same directive.
+
+## Stacking
+
+`--z-raised` 1, `--z-sticky` 10, `--z-lift` 20, `--z-modal` 30, `--z-popover` 40, `--z-tooltip` 50,
+`--z-toast` 60. Floating elements are positioned by ng-primitives (floating-ui) and portaled, so equal
+values resolve by DOM order. Popups stay on top: a shaped surface that contains an open trigger
+(`data-open` from ng-primitives, or `data-ru-open`) rises to `--z-lift`.

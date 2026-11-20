@@ -1,0 +1,51 @@
+.ru-showcase-frame {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+// The stage centres the live component on the +1 surface.
+.ru-sf-stage {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 180px;
+  padding: 28px 20px;
+  border-radius: var(--r-card);
+}
+
+.ru-showcase-frame[data-look='tabs'] {
+  .ru-tab-panel.ru-sf-stage { min-height: 180px; }
+  .ru-sf-code .ru-code-block { display: block; }
+}
+
+.ru-showcase-frame[data-look='drawer'] {
+  --notch-gap: 6px;
+  --notch-shoulder: 12px;
+  .ru-sf-stage { padding-bottom: 48px; }
+  .ru-sf-toggle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    border-radius: var(--r);
+  }
+}
+.ru-sf-drawer:empty { display: none; }
+
+.ru-sf-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+@container (min-width: 640px) {
+  .ru-sf-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+

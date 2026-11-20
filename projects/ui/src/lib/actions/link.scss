@@ -1,0 +1,26 @@
+// Link: a faint underline is always there and darkens to the full ink on hover.
+.ru-link {
+  --link-ink: var(--fg);
+  --link-line: color-mix(in oklab, currentColor 25%, transparent);
+  display: inline;
+  color: var(--link-ink);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color var(--t-hover) var(--ease-out);
+
+  .ru-link-text {
+    text-decoration: underline 1.5px var(--link-line);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--t-hover) var(--ease-out);
+  }
+  &:hover .ru-link-text { text-decoration-color: currentColor; }
+  .ru-link-arrow {
+    font-size: 0.85em;
+    margin-left: 0.15em;
+    color: var(--fg-3);
+    transition: color var(--t-hover) var(--ease-out);
+  }
+  &:hover .ru-link-arrow { color: currentColor; }
+}

@@ -1,0 +1,32 @@
+// Combobox and multi-select fields. The field surface itself is ru-field (a −1 pill).
+.ru-combobox,
+.ru-multi-select {
+  display: inline-block;
+  width: var(--pick-width, 260px);
+  max-width: 100%;
+  vertical-align: top;
+
+  > .ru-field {
+    width: 100%;
+  }
+}
+
+.ru-combo-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(26px * var(--density));
+  height: calc(26px * var(--density));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--fg-3);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out);
+
+  &:hover {
+    background: var(--hover-fill);
+  }
+}

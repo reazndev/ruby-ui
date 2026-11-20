@@ -1,0 +1,56 @@
+// Save bar. The host sits after the content and sticks to the bottom of the scroll container. It is
+// empty while nothing is dirty; while the bar shows it adds its height below the content, so the
+// bar never covers the last row and nothing above it moves.
+.ru-save-bar {
+  position: sticky;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  &:has(> .ru-save-bar-body) { margin-top: 16px; }
+}
+
+.ru-save-bar-body {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 6px 6px 18px;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: 400 13px/1.3 var(--font);
+  pointer-events: auto;
+}
+
+.ru-save-bar-note {
+  flex: 1;
+  min-width: 0;
+  margin-right: 8px;
+  overflow: hidden;
+  color: var(--fg-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--t-hover) var(--ease-out);
+
+  &[data-armed] { color: var(--danger-fg); }
+}
+
+// Rises from the bottom edge (where it lives) with the spring; sinks back out.
+.ru-save-bar-in { animation: ru-save-bar-in var(--t-enter) var(--ease-spring) backwards; }
+.ru-save-bar-out { animation: ru-save-bar-out var(--t-move) var(--ease-io) forwards; pointer-events: none; }
+
+@keyframes ru-save-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(100% + 16px)) scale(0.96);
+  }
+}
+@keyframes ru-save-bar-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(100% + 16px)) scale(0.96);
+  }
+}

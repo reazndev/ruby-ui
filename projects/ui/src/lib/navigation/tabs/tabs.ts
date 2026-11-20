@@ -1,0 +1,311 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  Injector,
+  ViewEncapsulation,
+  afterNextRender,
+  afterRenderEffect,
+  booleanAttribute,
+  computed,
+  contentChild,
+  contentChildren,
+  inject,
+  input,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
+import { NgpTabButton, NgpTabList, NgpTabPanel, NgpTabset } from 'ng-primitives/tabs';
+import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
+import { RuShape } from '../../foundations/shape/shape';
+import { RuShapeAnimator } from '../../foundations/shape/animator';
+import { ShapeKind, rectShape, tabsShape } from '../../foundations/shape/kinds';
+import { RuIndicator } from '../../foundations/indicator/indicator';
+import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { loadEffectStyles } from '../../effects/styles';
+import { playSwap, snapshotSwap } from '../../effects/swap';
+import { shapeFollower } from '../shared/follow';
+import { RuScrollFade } from '../../layout/scroll-fade';
+
+/**
+ * Joined tabs, where the active tab melts into its panel with two concave corners:
+ * - `raised`: the panel is a +1 surface (the sketch).
+ * - `well`: the panel is a −2 well and the active tab is part of it.
+ *
+ * Light tabs, with the panel on the ground below the row:
+ * - `pill`: a −2 tray with a raised thumb that slides between tabs.
+ * - `ghost`: no tray; a −1 thumb under the active tab and a hover pill that follows the pointer.
+ */
+export type RuTabsVariant = 'raised' | 'well' | 'pill' | 'ghost';
+
+const JOINED: readonly RuTabsVariant[] = ['raised', 'well'];
+const noSurface: ShapeKind = () => null;
+
+/**
+ * Wraps `tabsShape` for scrollable tab rows: clamps the active tab to the frame so scrolling a tab
+ * to or past either edge stays a clean outline instead of folding back on itself.
+ */
+const joinedTabsShape: ShapeKind = (ctx) => {
+  const { width: W, height: H, radii, target } = ctx;
+  if (!target) return rectShape(ctx);
+  const [tl, tr, br, bl] = radii;
+  const top = target.y + target.height;
+  if (target.x + target.width <= 0.5 || target.x >= W - 0.5) {
+    return {
+      points: [
+        [0, top],
+        [W, top],
+        [W, H],
+        [0, H],
+      ],
+      radii: [tl, tr, br, bl],
+    };
+  }
+  const x0 = Math.max(0, target.x);
+  const x1 = Math.min(W, target.x + target.width);
+  const join = ctx.length('--tab-join', 10);
+  const rTab = Math.min(target.radius || join, (x1 - x0) / 2);
+  const leftFlush = x0 < 0.5;
+  const rightFlush = W - x1 < 0.5;
+  if (!leftFlush && !rightFlush) return tabsShape(ctx);
+  if (leftFlush && rightFlush) {
+    return {
+      points: [
+        [0, 0],
+        [W, 0],
+        [W, H],
+        [0, H],
+      ],
+      radii: [rTab, rTab, br, bl],
+    };
+  }
+  if (leftFlush) {
+    return {
+      points: [
+        [0, 0],
+        [x1, 0],
+        [x1, top],
+        [W, top],
+        [W, H],
+        [0, H],
+      ],
+      radii: [rTab, rTab, join, tr, br, bl],
+    };
+  }
+  return {
+    points: [
+      [0, top],
+      [x0, top],
+      [x0, 0],
+      [W, 0],
+      [W, H],
+      [0, H],
+    ],
+    radii: [tl, join, rTab, rTab, br, bl],
+  };
+};
+
+/** A tab button. Put it inside `ru-tab-list`. */
+@Directive({
+  selector: '[ruTab]',
+  hostDirectives: [{ directive: NgpTabButton, inputs: ['ngpTabButtonValue: value', 'ngpTabButtonDisabled: disabled'] }],
+  host: { class: 'ru-tab' },
+})
+export class RuTab {
+  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly button = inject(NgpTabButton);
+  readonly value = this.button.value;
+  readonly active = this.button.active;
+}
+
+/**
+ * The content of one tab. Inactive panels are not rendered visible.
+ *
+ * The tabset holds the tab list's roving focus state, and a roving group below it (a toolbar, an
+ * action bar) would join that group and lose its own tab stop. The panel starts a fresh state so
+ * groups inside it stand alone; the group's own host cannot do this, because it looks one element up.
+ */
+@Directive({
+  selector: '[ruTabPanel]',
+  hostDirectives: [{ directive: NgpTabPanel, inputs: ['ngpTabPanelValue: value'] }],
+  providers: [provideRovingFocusGroupState({ inherit: false })],
+  host: { class: 'ru-tab-panel' },
+})
+export class RuTabPanel {
+  readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  readonly active = inject(NgpTabPanel).active;
+}
+
+/**
+ * The row of tabs. Holds the sliding thumb and the nearest-item hover (no dead zones). Arrow keys,
+ * Home and End move between tabs (ng-primitives roving focus).
+ */
+@Component({
+  selector: 'ru-tab-list',
+  imports: [RuIndicator, RuShape, RuScrollFade],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [NgpTabList, RuShape],
+  template: `
+    <div #scroll class="ru-tab-scroll" ruScrollFade>
+      <div #track class="ru-tab-track">
+        <span class="ru-tabs-hover" [ruIndicator]="hot()"></span>
+        <span #thumb class="ru-tabs-thumb" ruShape [ruIndicator]="tabs.activeTab()"></span>
+        <ng-content />
+      </div>
+    </div>
+  `,
+  host: { class: 'ru-tab-list' },
+})
+export class RuTabList {
+  protected readonly tabs = inject(RuTabs);
+  private readonly motion = inject(RuMotion);
+  protected readonly hot = signal<HTMLElement | null>(null);
+  private readonly scroll = viewChild.required<ElementRef<HTMLElement>>('scroll');
+  private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
+  readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
+  private ready = false;
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const scroller = this.scroll().nativeElement;
+      const zone = hoverZone(this.track().nativeElement, '.ru-tab', (item) => this.hot.set(item));
+      const onScroll = () => this.tabs.redrawJoin();
+      scroller.addEventListener('scroll', onScroll, { passive: true });
+      this.reveal(this.tabs.activeTab(), false);
+      this.ready = true;
+      destroyRef.onDestroy(() => {
+        zone.destroy();
+        scroller.removeEventListener('scroll', onScroll);
+      });
+    });
+    afterRenderEffect(() => {
+      const tab = this.tabs.activeTab();
+      if (this.ready) untracked(() => this.reveal(tab, !this.motion.instant()));
+    });
+  }
+
+  /** Scrolls only the tab row horizontally when the active tab sits near or past either edge. */
+  private reveal(tab: HTMLElement | null, smooth: boolean): void {
+    if (!tab) return;
+    const scroller = this.scroll().nativeElement;
+    if (scroller.scrollWidth <= scroller.clientWidth + 1) return;
+    const pad = 24;
+    const left = tab.offsetLeft;
+    const right = left + tab.offsetWidth;
+    if (left - pad < scroller.scrollLeft) {
+      scroller.scrollTo({ left: Math.max(0, left - pad), behavior: smooth ? 'smooth' : 'auto' });
+    } else if (right + pad > scroller.scrollLeft + scroller.clientWidth) {
+      scroller.scrollTo({ left: right + pad - scroller.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    }
+  }
+}
+
+/**
+ * Tabs on ng-primitives. The panel content swaps in the direction of travel with a motion blur,
+ * and the panel's height follows the new content.
+ *
+ *   <ru-tabs [(value)]="tab">
+ *     <ru-tab-list aria-label="Files">
+ *       <button ruTab value="diff">Diff</button>
+ *       <button ruTab value="readme">README.md</button>
+ *     </ru-tab-list>
+ *     <div ruTabPanel value="diff">…</div>
+ *     <div ruTabPanel value="readme">…</div>
+ *   </ru-tabs>
+ *
+ * In the joined variants (raised, well) the join slides from tab to tab with the thumb's spring.
+ */
+@Component({
+  selector: 'ru-tabs',
+  imports: [RuShape],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './tabs.scss',
+  hostDirectives: [
+    {
+      directive: NgpTabset,
+      inputs: ['ngpTabsetValue: value', 'ngpTabsetActivateOnFocus: activateOnFocus'],
+      outputs: ['ngpTabsetValueChange: valueChange'],
+    },
+  ],
+  template: `
+    <div class="ru-tabs-frame" [ruShape]="frameKind()" [ruShapeTarget]="join()">
+      <ng-content select="ru-tab-list" />
+      <div #panels class="ru-tabs-panels"><ng-content /></div>
+    </div>
+  `,
+  host: { class: 'ru-tabs', '[attr.data-variant]': 'variant()', '[attr.data-fill]': 'fill() ? "" : null' },
+})
+export class RuTabs {
+  readonly variant = input<RuTabsVariant>('raised');
+  /** Stretch the frame and the active panel to the height the parent gives the tabs (a flex column). */
+  readonly fill = input(false, { transform: booleanAttribute });
+
+  private readonly motion = inject(RuMotion);
+  private readonly animator = inject(RuShapeAnimator);
+  private readonly injector = inject(Injector);
+  private readonly tabset = inject(NgpTabset);
+  private readonly list = contentChild(RuTabList);
+  private readonly tabs = contentChildren(RuTab, { descendants: true });
+  private readonly panelList = contentChildren(RuTabPanel, { descendants: true });
+  private readonly frame = viewChild.required(RuShape);
+  private readonly panels = viewChild.required<ElementRef<HTMLElement>>('panels');
+  private readonly follow = shapeFollower(this.frame, () => [this.join(), this.panels().nativeElement]);
+
+  readonly activeTab = computed(() => this.tabs().find((t) => t.active())?.el ?? null);
+  protected readonly joined = computed(() => JOINED.includes(this.variant()));
+  protected readonly frameKind = computed<ShapeKind>(() => (this.joined() ? joinedTabsShape : noSurface));
+  protected readonly join = computed(() => (this.joined() ? (this.list()?.thumb().nativeElement ?? null) : null));
+
+  /** Queues a frame redraw when a scrollable tab row moves under the joined surface. */
+  redrawJoin(): void {
+    if (this.joined()) this.animator.queue(this.frame());
+  }
+
+  constructor() {
+    loadEffectStyles();
+    this.tabset.valueChange.subscribe((next) => this.swap(next));
+    afterRenderEffect(() => {
+      this.activeTab();
+      if (untracked(this.join)) untracked(this.follow);
+    });
+  }
+
+  /** Runs before the DOM updates: the old panel is still visible and can be cloned. */
+  private swap(next: string | undefined): void {
+    if (this.motion.instant()) return;
+    // The signals already hold the new value; the DOM still marks the old tab and panel.
+    const isOld = (el: HTMLElement) => el.hasAttribute('data-active');
+    const old = this.panelList().find((p) => isOld(p.el));
+    const values = this.tabs().map((t) => t.value());
+    const from = values.indexOf(this.tabs().find((t) => isOld(t.el))?.value());
+    const dir = Math.sign(values.indexOf(next) - from);
+    if (!old) return;
+    const host = this.panels().nativeElement;
+    const height = host.offsetHeight;
+    const snap = snapshotSwap(host, old.el);
+    snap.ghost.removeAttribute('id');
+    afterNextRender(
+      {
+        write: () => {
+          const body = this.panelList().find((p) => p.active())?.el;
+          if (!body) return;
+          const duration = this.motion.ms(RU_DURATION.move);
+          playSwap(host, body, snap, { dir, axis: 'x', distance: '24px', duration, easing: RU_EASE.io });
+          const to = host.offsetHeight;
+          if (!this.fill() && Math.abs(to - height) > 0.5) {
+            host.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RU_EASE.io });
+          }
+        },
+      },
+      { injector: this.injector },
+    );
+  }
+}
+
+export const RU_TABS = [RuTabs, RuTabList, RuTab, RuTabPanel] as const;

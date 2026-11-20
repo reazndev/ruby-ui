@@ -1,0 +1,355 @@
+import {
+  DestroyRef,
+  Directive,
+  ElementRef,
+  InjectionToken,
+  Provider,
+  afterNextRender,
+  afterRenderEffect,
+  inject,
+  input,
+  isDevMode,
+} from '@angular/core';
+import { RU_DURATION, RuMotion } from '../motion/motion';
+import { RU_BOUNCE, RuSpring } from '../motion/spring';
+import { RuDrawable, RuShapeAnimator } from './animator';
+import { ShapeGeometry, offsetGeometry, shapePath } from './geometry';
+import { ShapeBox, ShapeContext, ShapeKind, rectShape } from './kinds';
+
+/** Named kinds, for templates that pick a kind by string. Add them with `provideShapeKinds()`. */
+export const RU_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>('RU_SHAPE_KINDS', {
+  factory: () => ({ rect: rectShape }),
+});
+
+/** Registers named kinds next to the built-in `rect`, e.g. `provideShapeKinds({ notch: notchShape })`. */
+export function provideShapeKinds(kinds: Record<string, ShapeKind>): Provider {
+  return {
+    provide: RU_SHAPE_KINDS,
+    useFactory: () => ({ ...inject(RU_SHAPE_KINDS, { skipSelf: true, optional: true }), rect: rectShape, ...kinds }),
+  };
+}
+
+/** Options for `RuShape.animateTo()`. */
+export interface RuShapeAnimateOptions {
+  /** Base duration in ms at speed ×1 (default RU_DURATION.morph); scaled by the global speed. */
+  readonly duration?: number;
+  /** Spring bounce (default RU_BOUNCE.bouncy, ~10% overshoot). */
+  readonly bounce?: number;
+}
+
+type ElementInput = HTMLElement | ElementRef<HTMLElement> | null | undefined;
+
+const SVG = 'http://www.w3.org/2000/svg';
+const RADII = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'] as const;
+let uid = 0;
+
+function svg<T extends SVGElement = SVGElement>(tag: string, attrs: Record<string, string> = {}, children: Element[] = []): T {
+  const el = document.createElementNS(SVG, tag) as T;
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  el.append(...children);
+  return el;
+}
+
+interface Surface {
+  root: SVGSVGElement;
+  /** One fill and one edge path per outline, so each outline gets its own gradient box. */
+  fills: SVGPathElement[];
+  edges: SVGPathElement[];
+  /** Paths that take every outline at once. */
+  shared: SVGPathElement[];
+}
+
+/** The surface: gradient fill, inner shadow, 1px inner ring and an edge highlight/shade stroke. */
+function buildSurface(): Surface {
+  const id = `ru-sh${++uid}`;
+  const path = (cls: string, attrs: Record<string, string> = {}) => svg<SVGPathElement>('path', { class: `s-path ${cls}`, ...attrs });
+  const fill = path('s-fill', { fill: `url(#${id}f)` });
+  const inset = path('s-inset', { filter: `url(#${id}i)` });
+  const clip = path('');
+  const ring = path('s-ring');
+  const edge = path('s-edge', { stroke: `url(#${id}e)` });
+  const root = svg<SVGSVGElement>('svg', { class: 'ru-shape', 'aria-hidden': 'true', focusable: 'false' }, [
+    svg('defs', {}, [
+      svg('linearGradient', { id: `${id}f`, x1: '0', y1: '0', x2: '0', y2: '1' }, [
+        svg('stop', { class: 's-top', offset: '0' }),
+        svg('stop', { class: 's-bot', offset: '1' }),
+      ]),
+      svg('linearGradient', { id: `${id}e`, x1: '0', y1: '0', x2: '0', y2: '1' }, [
+        svg('stop', { class: 's-hl', offset: '0' }),
+        svg('stop', { class: 's-mid', offset: '.42' }),
+        svg('stop', { class: 's-mid', offset: '.58' }),
+        svg('stop', { class: 's-shade', offset: '1' }),
+      ]),
+      svg('clipPath', { id: `${id}c` }, [clip]),
+      svg('filter', { id: `${id}i`, x: '-50%', y: '-50%', width: '200%', height: '200%', 'color-interpolation-filters': 'sRGB' }, [
+        svg('feFlood', { class: 's-inset-flood', result: 'c' }),
+        svg('feComposite', { in: 'c', in2: 'SourceAlpha', operator: 'out', result: 'o' }),
+        svg('feGaussianBlur', { in: 'o', stdDeviation: '2.2', result: 'b' }),
+        svg('feOffset', { in: 'b', dy: '1.4', result: 'ob' }),
+        svg('feComposite', { in: 'ob', in2: 'SourceAlpha', operator: 'in' }),
+      ]),
+    ]),
+    fill,
+    inset,
+    svg('g', { 'clip-path': `url(#${id}c)` }, [ring, edge]),
+  ]);
+  return { root, fills: [fill], edges: [edge], shared: [inset, clip, ring] };
+}
+
+/** Matches the number of per-outline paths to the outlines, cloning or removing the extras. */
+function syncPaths(paths: SVGPathElement[], ds: readonly string[]): void {
+  const count = Math.max(1, ds.length);
+  while (paths.length < count) {
+    const copy = paths[0].cloneNode() as SVGPathElement;
+    paths[paths.length - 1].after(copy);
+    paths.push(copy);
+  }
+  paths.splice(count).forEach((p) => p.remove());
+  paths.forEach((p, i) => p.setAttribute('d', ds[i] ?? ''));
+}
+
+const px = (value: string, size: number) =>
+  value.endsWith('%') ? (parseFloat(value) / 100) * size : parseFloat(value) || 0;
+
+const element = (t: ElementInput) => (t instanceof ElementRef ? t.nativeElement : (t ?? null));
+
+/**
+ * Draws the element's surface as an SVG path with G2 corners, behind its content.
+ *
+ *   <div ruShape ruLayer="1">…</div>                                   rounded rect
+ *   <div [ruShape]="notch" [ruShapeTarget]="cornerButton" ruLayer="1"> card notched around a button
+ *   <div [ruShape]="group" [ruShapeTargets]="items" ruLayer="1">      items joined into one surface
+ *
+ * Reads `border-*-radius` and `--smooth` from CSS. Paint comes from the `--s-*` variables (see
+ * `ruLayer`), so states and themes stay CSS. Sets `data-shaped` once drawn; before that the element
+ * keeps a plain CSS background as the fallback. Redraws on resize of the element or its targets.
+ * While something moves without resizing, drive redraws through `RuShapeAnimator`, or animate the
+ * kind's lengths with `animateTo()`.
+ */
+@Directive({
+  selector: '[ruShape]',
+  exportAs: 'ruShape',
+  host: { 'data-shape': '' },
+})
+export class RuShape implements RuDrawable {
+  /** A kind function (tree-shakable) or a name registered with `provideShapeKinds()`. Empty = rect. */
+  readonly kind = input<ShapeKind | string | null | undefined>('', { alias: 'ruShape' });
+  /** The element the kind measures: the corner button, the active tab, the badge. */
+  readonly target = input<ElementInput>(null, { alias: 'ruShapeTarget' });
+  /** The elements a group or bridge kind joins, in order. */
+  readonly targets = input<readonly ElementInput[]>([], { alias: 'ruShapeTargets' });
+
+  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly kinds = inject(RU_SHAPE_KINDS);
+  private readonly animator = inject(RuShapeAnimator);
+  private readonly motion = inject(RuMotion);
+  private surface: Surface | null = null;
+  private ring: SVGSVGElement | null = null;
+  private observer: ResizeObserver | null = null;
+  private readonly observed = new Set<HTMLElement>();
+  private drawn = '';
+
+  /** Lengths set from JS; they win over the CSS value of the same name. */
+  private readonly vars = new Map<string, number>();
+  /** The value each length had at the last draw, so an animation can start from it. */
+  private readonly resolved = new Map<string, number>();
+  private readonly springs = new Map<string, RuSpring>();
+  private settle: (() => void)[] = [];
+  private animating = false;
+  private stopVars: (() => void) | null = null;
+
+  constructor() {
+    afterNextRender(() => {
+      this.ring = svg<SVGSVGElement>('svg', { class: 'ru-shape-ring', 'aria-hidden': 'true', focusable: 'false' }, [
+        svg('path', { class: 's-path' }),
+      ]);
+      this.surface = buildSurface();
+      this.host.prepend(this.surface.root, this.ring);
+      this.host.setAttribute('data-shaped', '');
+      // A shape the animator painted this frame is already up to date.
+      this.observer = new ResizeObserver(() => this.animator.paintedThisFrame(this) || this.redraw());
+      this.observer.observe(this.host);
+      this.observeTargets();
+      this.redraw();
+    });
+    afterRenderEffect(() => {
+      this.kind();
+      this.target();
+      this.targets();
+      this.observeTargets();
+      this.redraw();
+    });
+    inject(DestroyRef).onDestroy(() => {
+      this.stopVars?.();
+      this.settle.splice(0).forEach((resolve) => resolve());
+      this.observer?.disconnect();
+      this.surface?.root.remove();
+      this.ring?.remove();
+      this.host.removeAttribute('data-shaped');
+    });
+  }
+
+  /** Draws again now. Call it when something the kind depends on moved without resizing. */
+  redraw(): void {
+    this.measure()?.();
+  }
+
+  /**
+   * Reads everything the kind needs and returns the writes that draw it, so a batch of shapes can
+   * measure first and paint after (see RuShapeAnimator). `redraw()` does both at once.
+   */
+  measure(): (() => void) | null {
+    const surface = this.surface;
+    const ring = this.ring;
+    if (!surface || !ring) return null;
+    const W = this.host.offsetWidth;
+    const H = this.host.offsetHeight;
+    if (!W || !H) return null;
+    const cs = getComputedStyle(this.host);
+    const smooth = Math.min(1, Math.max(0, parseFloat(cs.getPropertyValue('--smooth')) || 0));
+    const result = this.resolveKind()(this.context(W, H, cs, smooth));
+    const outlines: readonly ShapeGeometry[] = !result ? [] : Array.isArray(result) ? result : [result as ShapeGeometry];
+    const ringOffset = (parseFloat(cs.getPropertyValue('--focus-offset')) || 2) + (parseFloat(cs.getPropertyValue('--focus-width')) || 2) / 2;
+    const ds = outlines.map((g) => shapePath(g, smooth));
+    const ringD = outlines.map((g) => shapePath(offsetGeometry(g, ringOffset), smooth)).join('');
+    const key = `${W} ${H} ${ringOffset} ${ds.join('')}`;
+    if (key === this.drawn) return null;
+    return () => {
+      this.drawn = key;
+      [surface.root, ring].forEach((el) => {
+        el.setAttribute('width', `${W}`);
+        el.setAttribute('height', `${H}`);
+        el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      });
+      syncPaths(surface.fills, ds);
+      syncPaths(surface.edges, ds);
+      surface.shared.forEach((p) => p.setAttribute('d', ds.join('')));
+      ring.firstElementChild!.setAttribute('d', ringD);
+    };
+  }
+
+  /**
+   * Sets lengths the kind reads (`--neck`, `--notch-gap`…) from JS, overriding CSS; null clears
+   * one. Redraws in the next frame's batch.
+   */
+  setVars(vars: Readonly<Record<string, number | null>>): void {
+    Object.entries(vars).forEach(([name, value]) => {
+      this.springs.delete(name);
+      if (value === null) this.vars.delete(name);
+      else this.vars.set(name, value);
+    });
+    this.animator.queue(this);
+  }
+
+  /**
+   * Springs lengths the kind reads to new values, redrawing every frame in the shared batch. Starts
+   * from the current value (JS or CSS) and keeps velocity when retargeted mid-flight. Resolves when
+   * every length has settled. At Instant it jumps.
+   *
+   *   shape.animateTo({ '--neck': 0 });          // the bridge pinches off with a bounce
+   */
+  animateTo(vars: Readonly<Record<string, number>>, options: RuShapeAnimateOptions = {}): Promise<void> {
+    const now = performance.now();
+    const duration = this.motion.ms(options.duration ?? RU_DURATION.morph);
+    Object.entries(vars).forEach(([name, value]) => {
+      const from = this.vars.get(name) ?? this.resolved.get(name) ?? value;
+      const spring = this.springs.get(name) ?? new RuSpring(from, options.bounce ?? RU_BOUNCE.bouncy);
+      spring.to(value, duration, now);
+      this.springs.set(name, spring);
+    });
+    const done = new Promise<void>((resolve) => this.settle.push(resolve));
+    if (this.animating) return done;
+    this.animating = true;
+    this.stopVars = this.animator.drive(
+      (t) => {
+        this.springs.forEach((spring, name) => {
+          this.vars.set(name, spring.at(t));
+          if (spring.settled(t)) this.springs.delete(name);
+        });
+        if (this.springs.size) return true;
+        this.animating = false;
+        this.settle.splice(0).forEach((resolve) => resolve());
+        return false;
+      },
+      () => [this],
+    );
+    return done;
+  }
+
+  private targetEls(): HTMLElement[] {
+    return [this.target(), ...this.targets()].map(element).filter((el): el is HTMLElement => !!el);
+  }
+
+  private observeTargets(): void {
+    if (!this.observer) return;
+    const now = new Set(this.targetEls());
+    this.observed.forEach((el) => {
+      if (now.has(el)) return;
+      this.observer!.unobserve(el);
+      this.observed.delete(el);
+    });
+    now.forEach((el) => {
+      if (this.observed.has(el)) return;
+      this.observer!.observe(el);
+      this.observed.add(el);
+    });
+  }
+
+  private resolveKind(): ShapeKind {
+    const kind = this.kind();
+    if (typeof kind === 'function') return kind;
+    if (!kind) return rectShape;
+    const named = this.kinds[kind];
+    if (!named && isDevMode()) console.warn(`ruShape: unknown kind "${kind}", drawing rect. Register it with provideShapeKinds().`);
+    return named ?? rectShape;
+  }
+
+  private context(W: number, H: number, cs: CSSStyleDeclaration, smooth: number): ShapeContext {
+    const [tl, tr, br, bl] = RADII.map((k) => px(cs[k].split(' ')[0], Math.min(W, H)));
+    const parts = this.targets().map(element);
+    const measured = parts.some(Boolean) || element(this.target()) ? this.measurer(W) : null;
+    return {
+      width: W,
+      height: H,
+      radii: [tl, tr, br, bl],
+      smooth,
+      target: measured?.(element(this.target())) ?? null,
+      targets: parts.map((el) => measured?.(el) ?? null).filter((b): b is ShapeBox => !!b),
+      length: (name, fallback) => {
+        const value = this.vars.get(name) ?? this.length(cs, name, fallback);
+        this.resolved.set(name, value);
+        return value;
+      },
+    };
+  }
+
+  /**
+   * Measures elements relative to the host, divided by the host's live scale so transforms don't
+   * skew them.
+   */
+  private measurer(W: number): (el: HTMLElement | null) => ShapeBox | null {
+    const box = this.host.getBoundingClientRect();
+    const k = box.width / W || 1;
+    return (el) => {
+      if (!el || !el.isConnected) return null;
+      const t = el.getBoundingClientRect();
+      const width = t.width / k;
+      const height = t.height / k;
+      const radius = Math.min(px(getComputedStyle(el).borderTopLeftRadius.split(' ')[0], Math.min(width, height)), width / 2, height / 2);
+      return { x: (t.left - box.left) / k, y: (t.top - box.top) / k, width, height, radius };
+    };
+  }
+
+  /** A length custom property; plain px values are parsed, anything else (min(), calc()) is measured. */
+  private length(cs: CSSStyleDeclaration, name: string, fallback: number): number {
+    const raw = cs.getPropertyValue(name).trim();
+    if (!raw) return fallback;
+    if (/^-?[\d.]+px$/.test(raw)) return parseFloat(raw);
+    const probe = document.createElement('i');
+    probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:0;width:var(${name}, ${fallback}px)`;
+    this.host.append(probe);
+    const value = probe.offsetWidth;
+    probe.remove();
+    return value;
+  }
+}

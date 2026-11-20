@@ -1,0 +1,52 @@
+@use 'status';
+
+:host {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  @include status.vars;
+}
+:host([hidden]) { display: none; }
+
+// A +1 card inset from the edges; the status sits in a small raised disc.
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: min(var(--r-card), 16px);
+}
+.icon {
+  @include status.disc;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+  --icon-stroke: var(--icon-stroke-status);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+}
+.close {
+  position: relative;
+  flex: none;
+  margin-left: 2px;
+  // Expanded 40px touch target while keeping the compact sm visual size.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+  }
+}
+.action {
+  display: flex;
+  flex: none;
+  &:empty { display: none; }
+}

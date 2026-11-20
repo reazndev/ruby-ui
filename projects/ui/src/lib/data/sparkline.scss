@@ -1,0 +1,59 @@
+// Sparkline. Durations scale with --speed, so Instant shows the finished chart at once.
+
+.ru-sparkline {
+  --draw: calc(var(--t-morph) * 2);
+  position: relative;
+  display: inline-block;
+  width: 96px;
+  height: 28px;
+  color: var(--accent-fg);
+  vertical-align: middle;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+.ru-spark-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  // The line runs left to right, so a clip sweeping right draws it in. A dash offset would not:
+  // with a non-scaling stroke Chrome lays the dashes out in screen space and a tail shows early.
+  animation: ru-spark-draw var(--draw) var(--ease-out) both;
+}
+
+.ru-spark-area {
+  animation: ru-spark-fade var(--draw) var(--ease-out) both;
+}
+
+.ru-spark-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 2px var(--spark-bg, var(--page));
+  animation: ru-spark-pop var(--t-enter) var(--ease-spring) var(--draw) both;
+}
+
+// The negative insets leave room for the stroke and its round caps outside the drawing box.
+@keyframes ru-spark-draw {
+  from { clip-path: inset(-4px 100% -4px -4px); }
+  to { clip-path: inset(-4px -4px -4px -4px); }
+}
+@keyframes ru-spark-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ru-spark-pop {
+  from { scale: 0; }
+  to { scale: 1; }
+}

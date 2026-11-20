@@ -1,0 +1,187 @@
+// Code block, diff view and their shared −2 well (ru-code-frame). Unencapsulated, ru-code-* names.
+// Rows are numerous, so they use plain CSS corners; only the well goes through the shape engine.
+
+.ru-code-frame {
+  --code-font: var(--font-mono, ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace);
+  --code-pad: 16px;
+  --tab-h: calc(30px * var(--density));
+  --tab-join: 10px;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ru-code-well {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  border-radius: calc(var(--r-card) - 4px);
+}
+
+.ru-code-body {
+  min-width: 0;
+  overflow-x: auto;
+  padding-block: 14px;
+  scrollbar-width: thin;
+}
+
+// The file name: a tab on the well's top-left edge, joined to it with a concave corner.
+.ru-code-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  max-width: 70%;
+  height: var(--tab-h);
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--fg-2);
+  font: var(--weight) 12px/1 var(--font);
+  white-space: nowrap;
+
+  ru-icon {
+    font-size: 14px;
+    color: var(--fg-3);
+  }
+}
+
+.ru-code-well > .ru-code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+
+.ru-code-well:has(> .ru-code-name) > .ru-code-copy {
+  top: calc(var(--tab-h) + 8px);
+}
+
+// The copy button sits beside the first line: that line ends before it, scrolling if it must.
+.ru-code-well:has(> .ru-code-copy) .ru-code > code > .ru-code-line:first-child {
+  padding-inline-end: calc(var(--h-sm) + 16px);
+}
+
+// Code lines.
+.ru-code {
+  margin: 0;
+  color: var(--fg);
+  font: 450 13px/1.7 var(--code-font);
+  font-variant-ligatures: none;
+  tab-size: 2;
+
+  > code {
+    display: grid;
+    min-width: max-content;
+    font: inherit;
+  }
+}
+
+.ru-code-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-inline: var(--code-pad) calc(var(--code-pad) + 8px);
+}
+
+.ru-code-no {
+  min-width: 2ch;
+  padding-right: 16px;
+  color: var(--fg-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.ru-code:not([data-numbers], .ru-diff-unified) .ru-code-no { display: none; }
+.ru-code:not([data-numbers], .ru-diff-unified) .ru-code-line { grid-template-columns: minmax(0, 1fr); }
+
+.ru-code-text {
+  white-space: pre;
+  &:empty::before { content: '\200b'; }
+}
+
+// Tokens. The 900 steps pass 4.5:1 on the well in both themes.
+.ru-code-text {
+  .t-comment { color: var(--fg-3); font-style: italic; }
+  .t-keyword { color: var(--ruby-900); }
+  .t-string { color: var(--green-900); }
+  .t-number { color: var(--orange-900); }
+  .t-fn { color: var(--blue-900); }
+  .t-type { color: var(--teal-900); }
+  .t-tag { color: var(--pink-900); }
+  .t-attr { color: var(--amber-900); }
+  .t-prop { color: var(--indigo-900); }
+  .t-var { color: var(--violet-900); }
+  .t-punct { color: var(--fg-2); }
+}
+
+// Diff rows: changed rows get a tinted fill.
+.ru-diff {
+  --add: var(--success);
+  --del: var(--danger);
+  display: block;
+  min-width: 0;
+}
+
+.ru-diff-unified .ru-code-line {
+  grid-template-columns: auto auto 2ch minmax(0, 1fr);
+  margin-inline: 6px;
+  padding-inline: calc(var(--code-pad) - 6px) calc(var(--code-pad) + 2px);
+  border-radius: 6px;
+}
+
+.ru-diff-mark {
+  color: var(--fg-3);
+  user-select: none;
+}
+.ru-code-line[data-kind='add'] .ru-diff-mark { color: var(--success-fg); }
+.ru-code-line[data-kind='del'] .ru-diff-mark { color: var(--danger-fg); }
+
+.ru-diff {
+  .ru-code-line[data-kind='add'] { background: color-mix(in oklab, var(--add) 8%, transparent); }
+  .ru-code-line[data-kind='del'] { background: color-mix(in oklab, var(--del) 8%, transparent); }
+  // Comments on a tinted row step up a level to keep 4.5:1.
+  .ru-code-line:is([data-kind='add'], [data-kind='del']) .t-comment { color: var(--fg-2); }
+}
+
+.ru-diff-hunk {
+  display: block;
+  margin: 6px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--hover-fill);
+  // --fg-3 drops under 4.5:1 on the hover fill over the well.
+  color: var(--fg-2);
+
+  .ru-code-text { font: 450 12px/1.7 var(--code-font); }
+}
+
+// Split view: two columns that wrap long lines instead of scrolling.
+.ru-diff-split {
+  display: grid;
+  color: var(--fg);
+  font: 450 13px/1.7 var(--code-font);
+  font-variant-ligatures: none;
+
+  .ru-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ru-diff-hunk .ru-code-text { white-space: pre; }
+}
+
+.ru-diff-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 4px;
+  padding-inline: 6px;
+
+  > .ru-code-line {
+    grid-template-columns: auto 2ch minmax(0, 1fr);
+    padding-inline: 10px;
+    border-radius: 6px;
+  }
+  > [data-kind='empty'] {
+    background: repeating-linear-gradient(-45deg, transparent 0 5px, var(--row-line) 5px 6px);
+  }
+}
+
+// A scrolling body takes keyboard focus; the scroll-fade mask clips its outline, so the well
+// draws the focus ring instead.
+.ru-code-body:focus-visible { outline: none; }
+.ru-code-well:has(> .ru-code-body:focus-visible) { --s-focus: 1; }

@@ -1,0 +1,58 @@
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { RuLayer } from '../foundations/shape/layer';
+import { RuShape } from '../foundations/shape/shape';
+
+const SHAPE_INPUTS = ['ruShape: shape', 'ruShapeTarget: shapeTarget'];
+
+/**
+ * The generic layered box: a layer's paint drawn through the shape engine with card corners.
+ * Most surfaces compose it; reach for `ru-card` when you want slots and padding.
+ *
+ *   <div ruSurface="1">raised</div>
+ *   <div ruSurface="2" [shape]="notch" [shapeTarget]="btn">float, notched</div>
+ *
+ * Inputs: `ruSurface` the layer (−2 … +2), `paint` for +1 (`surface | control | primary`),
+ * `shape` a kind (default rect) and `shapeTarget`. Radius comes from `--r-card` unless CSS sets one.
+ */
+@Component({
+  selector: '[ruSurface]',
+  template: '<ng-content />',
+  hostDirectives: [
+    { directive: RuShape, inputs: SHAPE_INPUTS },
+    { directive: RuLayer, inputs: ['ruLayer: ruSurface', 'ruPaint: paint'] },
+  ],
+  host: { class: 'ru-surface' },
+  styles: `
+    :where(.ru-surface) {
+      display: block;
+      border-radius: var(--r-card);
+    }
+  `,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RuSurface {}
+
+/**
+ * A sunken area (layer −2) for grouped controls, trays and empty drop targets. Raised controls
+ * inside it are fine (down-then-up); raised cards on raised cards are not.
+ *
+ *   <div ruWell>…</div>
+ *   <div ruWell class="tray">…pill buttons…</div>   (set border-radius in CSS for a pill tray)
+ */
+@Component({
+  selector: '[ruWell], ru-well',
+  template: '<ng-content />',
+  hostDirectives: [{ directive: RuShape, inputs: SHAPE_INPUTS }],
+  host: { class: 'ru-well', 'data-layer': '-2' },
+  styles: `
+    :where(.ru-well) {
+      display: block;
+      padding: 6px;
+      border-radius: var(--r-card);
+    }
+  `,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RuWell {}

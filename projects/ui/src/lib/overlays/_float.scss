@@ -1,0 +1,66 @@
+// Shared styles for floating elements (popover, menu, tooltip, hover card). Pair with floatMotion().
+
+// The floating element itself: hidden until floatMotion() has placed it, and an exit that
+// ng-primitives waits for before it removes the element.
+@mixin float($z: var(--z-popover)) {
+  position: absolute;
+  z-index: $z;
+  box-sizing: border-box;
+  outline: none;
+
+  &:not([data-ru-in]) {
+    opacity: 0;
+  }
+  &[data-exit] {
+    animation: ru-float-out var(--t-hover) var(--ease-out) forwards;
+    pointer-events: none;
+  }
+}
+
+// Emit once per stylesheet that uses float().
+@mixin keyframes {
+  @keyframes ru-float-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+}
+
+
+// Rules shared by every float with a shaped +2 surface and an optional bump arrow. The host is
+// what floating-ui positions; the surface inside it is what the shape engine paints.
+@mixin surface-rules {
+  .ru-float {
+    @include float;
+    display: block;
+    --arrow-h: 10px;
+    --arrow-w: 18px;
+    --arrow-join: 4px;
+  }
+  .ru-float-surface {
+    position: relative;
+    box-sizing: border-box;
+    color: var(--fg);
+    font: 400 14px/1.45 var(--font);
+  }
+  // The bump is drawn into the host's padding on the side that faces the trigger.
+  .ru-float-arrowed {
+    &[data-placement^='bottom'] { padding-top: var(--arrow-h); }
+    &[data-placement^='top'] { padding-bottom: var(--arrow-h); }
+    &[data-placement^='right'] { padding-left: var(--arrow-h); }
+    &[data-placement^='left'] { padding-right: var(--arrow-h); }
+  }
+  // An invisible marker that floating-ui slides along the edge; the shape reads its centre.
+  .ru-float-arrow {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  [data-placement^='bottom'] > * > .ru-float-arrow { top: -9px; }
+  [data-placement^='top'] > * > .ru-float-arrow { bottom: -9px; }
+  [data-placement^='right'] > * > .ru-float-arrow { left: -9px; }
+  [data-placement^='left'] > * > .ru-float-arrow { right: -9px; }
+}

@@ -1,0 +1,65 @@
+@use '../../../styles/interactions';
+// The select trigger: a +1 control pill.
+.ru-select {
+  @include interactions.touch-target;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+  max-width: 100%;
+  height: var(--h-md);
+  padding: 0 10px 0 14px;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: var(--weight) 14px var(--font);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &[data-focus-visible] {
+    --s-focus: 1;
+  }
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+.ru-select-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ru-select-placeholder {
+  color: var(--fg-3);
+}
+.ru-select-icon {
+  font-size: 16px;
+  color: var(--fg-2);
+}
+.ru-select-chevron {
+  font-size: 15px;
+  color: var(--fg-3);
+}
+
+// Quiet: the paint stays on the layer (so the shaped focus ring still works) but shows only on
+// hover and while open.
+.ru-select[data-look='quiet'] {
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-ring: transparent;
+  --s-hl: transparent;
+  --s-shade: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
+  color: var(--fg-2);
+
+  &:is([data-hover], [data-ru-open]) {
+    --s-top: var(--hover-fill);
+    --s-bot: var(--hover-fill);
+    color: var(--fg);
+  }
+}

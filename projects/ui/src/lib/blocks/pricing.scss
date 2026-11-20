@@ -1,0 +1,122 @@
+@use 'type';
+
+.ru-pricing { display: block; }
+
+// The period switch lines up with the heading; the tiers take the full width.
+.ru-pricing-body {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--block-align);
+  gap: 28px;
+  container-type: inline-size;
+}
+
+.ru-pricing-note {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--accent-fg);
+}
+
+.ru-pricing-tiers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+  // The badge hangs half above its card.
+  row-gap: 28px;
+  box-sizing: border-box;
+  width: 100%;
+  padding-top: 12px;
+}
+
+// Side by side once each tier has about 180px, so they fit beside an aside heading too.
+@container (min-width: 560px) {
+  .ru-pricing-tiers { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+}
+
+// ── One tier ────────────────────────────────────────────────────────────────
+
+.ru-price-tier {
+  --notch-gap: 5px;
+  --notch-shoulder: 10px;
+  position: relative;
+  display: block;
+  min-width: 0;
+  border-radius: var(--r-card);
+}
+
+.ru-price-surface {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  padding: 24px 22px 22px;
+  border-radius: inherit;
+}
+
+.ru-price-head { display: grid; gap: 4px; }
+.ru-price-name { @include type.card-title; }
+.ru-price-blurb { @include type.card-text; }
+
+.ru-price-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+
+  .ru-number-flow {
+    font-size: 40px;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+  }
+}
+
+.ru-price-per {
+  font-size: 13px;
+  color: var(--fg-3);
+}
+
+.ru-price-cta { width: 100%; }
+
+.ru-price-features {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--fg-2);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  ru-icon {
+    flex: none;
+    font-size: 14px;
+    color: var(--accent-fg);
+    --icon-stroke: var(--icon-stroke-mark);
+  }
+}
+
+.ru-price-badge {
+  position: absolute;
+  z-index: var(--z-raised);
+  display: inline-flex;
+  align-items: center;
+  height: var(--h-sm);
+  padding: 0 12px;
+  border-radius: var(--r);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--ruby-on);
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+}

@@ -1,0 +1,70 @@
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import { RuIconButton } from '../actions';
+import { RuMotion } from '../foundations/motion/motion';
+import { ruPause, ruPlay } from '../icons/icons';
+
+/**
+ * The pause button a pixel effect puts over a video source (WCAG 2.2.2: moving content that runs
+ * longer than 5s needs a way to stop it). At Instant the video holds its current frame until the
+ * user presses play; a video the user paused stays paused when the speed changes.
+ * Created by `hostPixelEffect`; not used in templates.
+ */
+@Component({
+  selector: 'ru-pixel-playback',
+  imports: [RuIconButton],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    :host {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 1;
+    }
+  `,
+  template: `
+    <button
+      ruIconButton
+      round
+      size="sm"
+      variant="raised"
+      [icon]="playing() ? pauseIcon : playIcon"
+      [aria-label]="playing() ? 'Pause video' : 'Play video'"
+      (click)="toggle()"
+    ></button>
+  `,
+})
+export class RuPixelPlayback {
+  readonly video = input.required<HTMLVideoElement>();
+
+  protected readonly playing = signal(false);
+  protected readonly playIcon = ruPlay;
+  protected readonly pauseIcon = ruPause;
+  private userPaused = false;
+
+  constructor() {
+    const motion = inject(RuMotion);
+    effect((onCleanup) => {
+      const video = this.video();
+      const sync = () => this.playing.set(!video.paused);
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      sync();
+      onCleanup(() => {
+        video.removeEventListener('play', sync);
+        video.removeEventListener('pause', sync);
+      });
+    });
+    effect(() => {
+      const video = this.video();
+      if (motion.instant()) video.pause();
+      else if (!this.userPaused && video.autoplay) void video.play().catch(() => {});
+    });
+  }
+
+  protected toggle(): void {
+    const video = this.video();
+    this.userPaused = !video.paused;
+    if (video.paused) void video.play().catch(() => {});
+    else video.pause();
+  }
+}
