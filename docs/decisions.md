@@ -19,6 +19,7 @@
 | Card paint | The card fill (`--s1-*`) is the official +1 surface paint; there are exactly five layers |
 | Icons | Our own morphable set: Lucide (ISC) redrawn with round caps and joins, normalized to one fixed anchor count so any icon morphs into any other. Pixel-dot icons are a separate set on one fixed grid |
 | Pixel art | Dot-matrix components (Nothing-style): every dot the same size, animated per dot, for loaders, progress and icons |
+| Positioning exceptions | Morphing popover/dialog and the navigation menu panel place their own boxes (they morph out of the trigger or live inside the bar); every other floating element uses ng-primitives' floating-ui |
 | Monospace | Figtree everywhere except code blocks, diffs, kbd-free ASCII art and ASCII renderers, which need a monospace font to align |
 | Versions | New components ship 2–3 versions side by side in the showcase; the user picks later |
 | Removed | All other directions (A–I, Carved/Studio iterations, Notch, Socket, Soft) and their component versions |
