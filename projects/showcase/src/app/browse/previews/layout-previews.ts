@@ -85,9 +85,9 @@ const LAYERS = [
     </div>
   `,
   styles: `
-    .tile { display: grid; align-items: end; width: 132px; height: 112px; padding: 14px; box-sizing: border-box; border-radius: 16px; }
-    .label { display: grid; gap: 2px; font-size: 12px; color: var(--fg-3); }
-    b { font-size: 22px; font-weight: 650; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .tile { display: grid; align-items: end; width: 140px; height: 112px; padding: 12px 14px; box-sizing: border-box; border-radius: 16px; }
+    .label { display: flex; align-items: baseline; gap: 6px; padding: 4px 0; font-size: 12px; color: var(--fg-3); }
+    b { font-size: 20px; font-weight: 650; color: var(--fg); font-variant-numeric: tabular-nums; }
   `,
 })
 export class SurfacePreview {
@@ -136,7 +136,7 @@ export class StackPreview {
   protected readonly density = signal(0.95);
 
   constructor() {
-    previewLoop([0.95, 0.8, 1.15].map((d) => () => this.density.set(d)));
+    previewLoop([0.95, 0.75, 1.3].map((d) => () => this.density.set(d)));
   }
 }
 
@@ -309,7 +309,7 @@ const PHOTOS = ['demo/pixel-dunes.jpg', 'demo/pixel-orbs.jpg', 'demo/pixel-ring.
   `,
   styles: `
     :host { display: grid; place-items: center; height: 100%; }
-    ru-aspect-frame { height: min(132px, 100%); --r-card: 18px; }
+    ru-aspect-frame { height: min(112px, 100%); --r-card: 18px; }
     .act { display: grid; border-radius: 50%; opacity: 0; transform: scale(0.6); transition: opacity var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-spring); }
     .act.on { opacity: 1; transform: none; }
   `,

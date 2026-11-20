@@ -130,7 +130,7 @@ export class ImagePreview {
   `,
   styles: `
     :host { width: 100%; }
-    ru-carousel ::ng-deep .ru-carousel-track { --slide-w: 104px; --slide-gap: 10px; }
+    :host ::ng-deep .ru-carousel[data-look='peek'] .ru-carousel-track { --slide-w: 104px; --slide-gap: 10px; }
     ru-image { --r-card: 14px; }
   `,
 })
@@ -327,7 +327,7 @@ const SOURCE = `<ru-switch [(checked)]="sync">Sync</ru-switch>`;
       <ru-switch [checked]="on()">Sync</ru-switch>
     </ru-showcase-frame>
   `,
-  styles: ':host { width: min(100%, 260px); } ru-showcase-frame ::ng-deep .ru-sf-stage { min-height: 96px; }',
+  styles: ':host { width: min(100%, 260px); } :host ::ng-deep .ru-showcase-frame .ru-tab-panel.ru-sf-stage { min-height: 112px; }',
 })
 export class ShowcaseFramePreview {
   protected readonly source = SOURCE;

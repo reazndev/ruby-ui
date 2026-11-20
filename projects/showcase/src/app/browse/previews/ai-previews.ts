@@ -181,7 +181,7 @@ export class StreamingPreview {
 
 const TOOLS = [
   { label: 'Read design.md', meta: '0.9s' },
-  { label: 'Searched components', meta: '4 results' },
+  { label: 'Searched docs', meta: '4 results' },
   { label: 'Ran the build', meta: '12.4s' },
 ];
 

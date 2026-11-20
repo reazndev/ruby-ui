@@ -10,6 +10,7 @@ import {
   RuContentSwap,
   RuEmptyState,
   RuEmptyStateVariant,
+  RuInView,
   RuSpinner,
   RuStatus,
   RuStatusDot,
@@ -46,9 +47,9 @@ export class SpinnerPreview {
 }
 
 const BANNERS: { status: RuStatus; text: string }[] = [
-  { status: 'warning', text: 'Billing fails in 3 days.' },
+  { status: 'warning', text: 'Billing fails Friday.' },
   { status: 'info', text: 'Maintenance on Sunday.' },
-  { status: 'success', text: 'Your domain is verified.' },
+  { status: 'success', text: 'Domain verified.' },
 ];
 
 /** A banner is dismissed and its height folds away; the next one arrives with another status. */
@@ -75,14 +76,16 @@ export class BannerPreview {
 
   constructor() {
     previewLoop(
+      // The next status is set while the banner is folded away, so it opens in its own colour.
       BANNERS.flatMap((_, i) => [
-        () => {
-          this.index.set(i);
-          this.open.set(true);
-        },
+        () => this.open.set(true),
         () => {
           this.open.set(false);
-          return 1200;
+          return 1100;
+        },
+        () => {
+          this.index.set((i + 1) % BANNERS.length);
+          return 100;
         },
       ]),
     );
@@ -99,22 +102,21 @@ const ALERTS: { status: RuStatus; variant: RuAlertVariant; heading: string; text
 /** The alert cycles its statuses, first as a block with a heading, then as one compact line. */
 @Component({
   selector: 'sc-alert-preview',
-  imports: [RuAlert, RuContentSwap],
+  imports: [RuAlert, RuInView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-content-swap [key]="alert()" axis="y" [direction]="1">
-      <ru-alert [status]="alert().status" [variant]="alert().variant" [heading]="alert().variant === 'block' ? alert().heading : undefined">
-        {{ alert().text }}
-      </ru-alert>
-    </ru-content-swap>
+    @for (a of shown(); track a.key) {
+      <ru-alert ruInView [status]="a.status" [variant]="a.variant" [heading]="a.variant === 'block' ? a.heading : undefined">{{ a.text }}</ru-alert>
+    }
   `,
-  styles: ':host { width: min(100%, 280px); } ru-content-swap { display: grid; justify-items: center; }',
+  styles: ":host { display: grid; justify-items: center; width: min(100%, 280px); } ru-alert:not([data-variant='compact']) { width: 100%; }",
 })
 export class AlertPreview {
-  protected readonly alert = signal(ALERTS[0]);
+  protected readonly shown = signal([{ ...ALERTS[0], key: 0 }]);
 
   constructor() {
-    previewLoop(ALERTS.map((a) => () => this.alert.set(a)));
+    let key = 0;
+    previewLoop(ALERTS.map((a) => () => this.shown.set([{ ...a, key: ++key }])));
   }
 }
 
@@ -191,9 +193,9 @@ const STAGES: Pick<Service, 'status' | 'pulse' | 'text'>[] = [
   styles: `
     :host { width: min(100%, 220px); }
     ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 14px; }
-    li { display: flex; align-items: center; gap: 10px; }
+    li { display: grid; grid-template-columns: auto 44px 1fr; align-items: center; gap: 10px; }
     .name { color: var(--fg); }
-    .state { margin-left: auto; color: var(--fg-3); font-size: 13px; }
+    .state { color: var(--fg-3); font-size: 13px; }
   `,
 })
 export class StatusDotPreview {
@@ -211,23 +213,24 @@ export class StatusDotPreview {
 /** One icon, one line, one action, in each of its three forms. */
 @Component({
   selector: 'sc-empty-state-preview',
-  imports: [RuEmptyState, RuButton, RuContentSwap],
+  imports: [RuEmptyState, RuButton, RuInView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-content-swap [key]="variant()" axis="y">
-      <ru-empty-state [variant]="variant()" [icon]="inbox" text="No issues yet">
-        <button ruButton size="sm" [variant]="variant() === 'row' ? 'secondary' : 'primary'" [icon]="plus">New issue</button>
+    @for (v of shown(); track v.key) {
+      <ru-empty-state ruInView [variant]="v.variant" [icon]="inbox" text="No issues yet">
+        <button ruButton size="sm" [variant]="v.variant === 'row' ? 'secondary' : 'primary'" [icon]="plus">{{ v.variant === 'row' ? 'Add' : 'New issue' }}</button>
       </ru-empty-state>
-    </ru-content-swap>
+    }
   `,
-  styles: ':host { width: min(100%, 280px); } ru-content-swap { display: grid; } ru-empty-state { width: 100%; }',
+  styles: ':host { display: grid; width: min(100%, 280px); }',
 })
 export class EmptyStatePreview {
   protected readonly inbox = ruInbox;
   protected readonly plus = ruPlus;
-  protected readonly variant = signal<RuEmptyStateVariant>('well');
+  protected readonly shown = signal<{ variant: RuEmptyStateVariant; key: number }[]>([{ variant: 'well', key: 0 }]);
 
   constructor() {
-    previewLoop((['well', 'badge', 'row'] as const).map((v) => () => this.variant.set(v)));
+    let key = 0;
+    previewLoop((['well', 'badge', 'row'] as const).map((variant) => () => this.shown.set([{ variant, key: ++key }])));
   }
 }

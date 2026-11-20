@@ -14,7 +14,7 @@ const WORDS: { text: string; transition: DotTransitionName }[] = [
   selector: 'sc-dot-text-preview',
   imports: [RuDotText],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-dot-text [text]="word().text" [transition]="word().transition" [cells]="5" align="center" [dot]="4" />`,
+  template: `<ru-dot-text [text]="word().text" [transition]="word().transition" [cells]="5" align="center" [dot]="5" />`,
 })
 export class DotTextPreview {
   protected readonly word = signal(WORDS[0]);
@@ -102,10 +102,10 @@ const ICONS: DotIconName[] = ['heart', 'bolt', 'smile', 'star', 'bell', 'music']
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (t of transitions; track t; let i = $index) {
-      <ru-dot-icon [name]="icons()[i]" [dot]="6" [transition]="t" [color]="i === 1 ? 0 : 3" />
+      <ru-dot-icon [name]="icons()[i]" [dot]="4" [transition]="t" [color]="i === 1 ? 0 : 3" />
     }
   `,
-  styles: ':host { display: flex; align-items: center; gap: 18px; }',
+  styles: ':host { display: flex; align-items: center; gap: 16px; }',
 })
 export class DotIconsPreview {
   protected readonly transitions: DotTransitionName[] = ['dissolve', 'travel', 'scanline'];
