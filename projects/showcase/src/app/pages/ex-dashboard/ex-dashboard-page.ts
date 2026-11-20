@@ -98,11 +98,14 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
           <button ruButton variant="primary" ruPageAction [icon]="icons.plus" (click)="newKey()">New key</button>
         </ru-page-header>
 
-        <ru-segmented class="range" [value]="range()" (valueChange)="pick($event)" aria-label="Range">
-          @for (r of ranges; track r.id) {
-            <button [ruToggle]="r.id">{{ r.label }}</button>
-          }
-        </ru-segmented>
+        <div class="toolbar">
+          <ru-segmented [value]="range()" (valueChange)="pick($event)" aria-label="Range">
+            @for (r of ranges; track r.id) {
+              <button [ruToggle]="r.id">{{ r.label }}</button>
+            }
+          </ru-segmented>
+          <button ruIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="loading()" (click)="load()"></button>
+        </div>
 
         <div class="stats">
           <ru-card><ru-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" [ruSkeleton]="loading()" /></ru-card>
@@ -111,27 +114,28 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
         </div>
 
         <div class="charts">
-        <ru-card class="chart">
-          <div class="chart-head">
-            <span class="label">Requests per day</span>
-            @if (!failed()) {
-              <span class="value">{{ chartValue() | number }}</span>
+          <ru-card class="chart" [ruSkeleton]="loading()">
+            <div class="chart-head">
+              <span class="label" ruSkeletonSkip>Requests per day</span>
+              @if (!failed()) {
+                <span class="value">{{ chartValue() | number }}</span>
+              }
+            </div>
+            @if (failed()) {
+              <ru-alert status="danger" heading="Couldn't load requests">
+                <button ruButton size="sm" ruAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
+              </ru-alert>
+            } @else {
+              <ru-dot-chart ruBone="12px" [values]="days()" [rows]="6" [dot]="20" [accent]="days().length - 1" [(active)]="day" aria-label="Requests per day" />
             }
-          </div>
-          @if (failed()) {
-            <ru-alert status="danger" heading="Couldn't load requests">
-              <button ruButton size="sm" ruAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
-            </ru-alert>
-          } @else {
-            <ru-dot-chart [values]="days()" [rows]="6" [dot]="20" [accent]="days().length - 1" [(active)]="day" aria-label="Requests per day" />
-          }
-        </ru-card>
-        <ru-card class="chart">
-          <span class="label">Tokens by model</span>
-          <ru-donut-chart [slices]="byModel()" [state]="failed() ? 'error' : loading() ? 'loading' : 'ready'" [format]="compact" label="Tokens" aria-label="Tokens by model">
-            <button ruButton size="sm" [icon]="icons.retry" (click)="retry()">Retry</button>
-          </ru-donut-chart>
-        </ru-card>
+          </ru-card>
+          <!-- The donut keeps its own ring-shaped loading look; a bone would be a square. -->
+          <ru-card class="chart">
+            <span class="label">Tokens by model</span>
+            <ru-donut-chart [slices]="byModel()" [state]="failed() ? 'error' : loading() ? 'loading' : 'ready'" [format]="compact" label="Tokens" aria-label="Tokens by model">
+              <button ruButton size="sm" [icon]="icons.retry" (click)="retry()">Retry</button>
+            </ru-donut-chart>
+          </ru-card>
         </div>
 
         <section class="keys">
@@ -146,7 +150,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
             </ru-field>
           </div>
           @if (rows().length) {
-            <ru-table [data]="rows()" [columns]="columns" selectable narrow="stack" [trackBy]="byId" [(selection)]="selection" [(sort)]="sort">
+            <ru-table [data]="rows()" [columns]="columns" [loading]="loading()" selectable narrow="stack" [trackBy]="byId" [(selection)]="selection" [(sort)]="sort">
               <ng-template ruCell="status" let-row><span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
               <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }} €</ng-template>
             </ru-table>
@@ -175,7 +179,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     .find { color: var(--fg-3); }
     .grow { flex: 1; }
     .screen { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
-    .range { align-self: flex-start; }
+    .toolbar { display: flex; align-items: center; gap: 8px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
     .chart { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -203,6 +207,7 @@ export class ExDashboardPage {
     plus: ruPlus,
     pause: ruPause,
     retry: ruRefreshCw,
+    reload: ruRefreshCw,
     download: ruDownload,
     link: ruLink,
     archive: ruArchive,
@@ -267,7 +272,7 @@ export class ExDashboardPage {
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    this.load(700);
+    this.load();
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
 
@@ -319,7 +324,8 @@ export class ExDashboardPage {
     this.toaster.show(text);
   }
 
-  private load(ms: number): void {
+  /** A fake fetch of the usage for the picked range. */
+  protected load(ms = 700): void {
     this.loading.set(true);
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.loading.set(false), ms);
