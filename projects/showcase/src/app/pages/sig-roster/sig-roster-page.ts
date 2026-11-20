@@ -49,6 +49,6 @@ export class SigRosterPage {
   protected readonly longName = signal(false);
   protected readonly people = computed(() => {
     const team = TEAM.slice(0, this.count());
-    return this.longName() ? [{ name: 'Maximiliane Oyelaran-Whitford' }, ...team.slice(1)] : team;
+    return this.longName() ? [{ name: 'Maximiliane van der Oyelaran-Whitford' }, ...team.slice(1)] : team;
   });
 }

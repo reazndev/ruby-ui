@@ -50,7 +50,13 @@ export class RuLetterRoll {
     const line = this.host.ownerDocument.createElement('span');
     line.className = 'ru-roll-line';
     line.dataset['text'] = text;
-    line.append(...[...text].map((c) => Object.assign(this.host.ownerDocument.createElement('span'), { className: 'ru-roll-ch', textContent: c })));
+    // A space alone in an inline-block collapses to nothing wherever white-space isn't preserved
+    // (a copied or restyled preview), so words would run together: draw it as a no-break space.
+    line.append(
+      ...[...text].map((c) =>
+        Object.assign(this.host.ownerDocument.createElement('span'), { className: 'ru-roll-ch', textContent: c === ' ' ? ' ' : c }),
+      ),
+    );
     // Lines already leaving are dropped, so fast moves never stack more than two lines.
     this.host.querySelectorAll('.ru-roll-line[data-leaving]').forEach((el) => el.remove());
     this.host.append(line);
