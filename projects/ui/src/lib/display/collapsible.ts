@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, ViewEncapsulation, inject } from '@angular/core';
 import { NgpCollapsible, NgpCollapsibleContent, NgpCollapsibleTrigger } from 'ng-primitives/collapsible';
 import { RuAnimateHeight } from '../effects/animate-height';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 
 /**
  * Shows and hides content with animated height. Behavior and ARIA come from the ng-primitives
@@ -107,4 +108,19 @@ export const RU_DISCLOSURE_STYLES = `
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuCollapsibleContent {}
+export class RuCollapsibleContent {
+  constructor() {
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const motion = inject(RuMotion);
+    // Content that starts closed is hidden (until-found) before it is ever drawn, so its CSS
+    // transition has no closed style to start from on the first open: fade it in from code.
+    const watch = new MutationObserver(() => {
+      const inner = host.firstElementChild;
+      const duration = motion.ms(RU_DURATION.enter);
+      if (host.hasAttribute('data-closed') || !inner || !duration) return;
+      inner.animate([{ opacity: 0, filter: 'blur(1.2px)' }, {}], { duration, easing: RU_EASE.out });
+    });
+    watch.observe(host, { attributes: true, attributeFilter: ['data-closed'] });
+    inject(DestroyRef).onDestroy(() => watch.disconnect());
+  }
+}
