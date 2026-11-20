@@ -81,9 +81,6 @@
 .ru-donut .ru-chart-body {
   height: var(--chart-h, 200px);
 }
-.ru-donut[data-look='half'] .ru-chart-body {
-  height: var(--chart-h, 132px);
-}
 [data-mini] .ru-chart-body {
   height: var(--chart-h, 32px);
   border-radius: 6px;
@@ -139,12 +136,6 @@
 [data-mini] .ru-chart-line {
   stroke-width: 1.75;
 }
-.ru-chart-glow {
-  fill: none;
-  stroke: var(--c);
-  stroke-width: 5;
-  opacity: 0.5;
-}
 // Dots carry a 2px ring in the surface color, so they read where they cross a line.
 .ru-chart-dot,
 .ru-chart-cursor {
@@ -178,11 +169,6 @@
     fill: var(--chart-muted);
   }
 }
-.ru-chart-track {
-  fill: var(--n1-top);
-  stroke: var(--n1-ring);
-  stroke-width: 1;
-}
 
 .ru-donut-arc {
   fill: none;
@@ -201,14 +187,6 @@
   gap: 2px;
   translate: -50% -50%;
   pointer-events: none;
-}
-.ru-donut[data-look='half'] {
-  .ru-donut-center {
-    translate: -50% -88%;
-  }
-  .ru-donut-value {
-    font-size: 22px;
-  }
 }
 .ru-donut-value {
   color: var(--fg);

@@ -268,10 +268,7 @@ export class RuChartFrame {
   });
   protected readonly ghostWave = computed(() => {
     const g = this.ghost();
-    return linePath(
-      WAVE.map((v, i) => [g.x + (i / (WAVE.length - 1)) * g.w, g.y + g.h * (1 - v)] as const),
-      'smooth',
-    );
+    return linePath(WAVE.map((v, i) => [g.x + (i / (WAVE.length - 1)) * g.w, g.y + g.h * (1 - v)] as const));
   });
   protected readonly ghostBars = computed(() => {
     const g = this.ghost();
