@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  Injector,
   ViewEncapsulation,
   afterNextRender,
   computed,
@@ -13,6 +14,7 @@ import {
 } from '@angular/core';
 import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
 import { RuLayer, RuShape } from '../foundations/shape';
+import { RuScrollFade } from '../data/scroll-fade';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
 export type RuDrawerSide = 'bottom' | 'right';
@@ -34,7 +36,7 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
  */
 @Component({
   selector: 'ru-drawer',
-  imports: [NgpDialog, RuShape, RuLayer],
+  imports: [NgpDialog, RuShape, RuLayer, RuScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpDialogOverlay],
@@ -53,12 +55,13 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
       ruLayer="2"
       [attr.aria-label]="label() ?? null"
       [style.--drawer-offset.px]="offset()"
+      [attr.data-expanded]="offset() < 1 ? '' : null"
       (pointerdown)="press($event)"
     >
       @if (side() === 'bottom') {
         <span class="ru-drawer-handle" ruShape ruLayer="-1" aria-hidden="true"></span>
       }
-      <div class="ru-drawer-content"><ng-content /></div>
+      <div class="ru-drawer-content" ruScrollFade="y"><ng-content /></div>
     </div>
   `,
   styleUrl: './drawer.scss',
@@ -74,11 +77,16 @@ export class RuDrawer {
   protected readonly dragging = signal(false);
   /** The panel's size along the drag axis. */
   private readonly size = signal(0);
-  /** 0 closed … 1 fully open; drives the backdrop while dragging. */
-  protected readonly shown = computed(() => (this.size() ? Math.max(0, Math.min(1, 1 - this.offset() / this.size())) : 1));
+  /** The backdrop: full at the lowest snap point and above, fading out as the panel is dragged below it. */
+  protected readonly shown = computed(() => {
+    const lowest = this.restAt(0);
+    const travel = this.size() - lowest;
+    return travel > 0 ? Math.max(0, Math.min(1, (this.size() - this.offset()) / travel)) : 1;
+  });
 
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
   private readonly ref = injectDialogRef();
+  private readonly injector = inject(Injector);
   private snapIndex = 0;
 
   constructor() {
@@ -168,7 +176,8 @@ export class RuDrawer {
           : offsets.reduce((best, o) => (Math.abs(o - now) < Math.abs(best - now) ? o : best), offsets[offsets.length - 1]);
     }
     if (target >= closeAt) {
-      this.ref.close();
+      // Close once data-dragging is gone, so the exit transition runs from where the finger let go.
+      afterNextRender(() => this.ref.close(), { injector: this.injector });
       return;
     }
     this.snapIndex = offsets.indexOf(target);

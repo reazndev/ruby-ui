@@ -54,8 +54,12 @@
   inset: 0 auto auto 0;
   pointer-events: none;
 }
+// Labels and descriptions wrap at --tooltip-max, and never wider than the screen leaves room for.
 .ru-tooltip-text {
   display: grid;
+  max-width: min(var(--tooltip-max), 100vw - 48px);
+  white-space: normal;
+  text-wrap: pretty;
 }
 
 .ru-tooltip-rich {
@@ -74,8 +78,6 @@
     font-weight: 600;
   }
   .ru-tooltip-description {
-    max-width: var(--tooltip-max);
-    white-space: normal;
     color: color-mix(in oklab, var(--gray-100) 70%, transparent);
     font-weight: 400;
   }

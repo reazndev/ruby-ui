@@ -26,6 +26,7 @@ import {
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { originFrom } from '../foundations/motion/effects';
 import { RuLayer, RuShape } from '../foundations/shape';
+import { RuScrollFade } from '../data/scroll-fade';
 
 /**
  * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and
@@ -75,7 +76,8 @@ export class RuDialogTrigger<R = unknown> {
 }
 
 /**
- * A modal panel on layer +2 with 20px corners over a blurred backdrop. It grows out of the
+ * A modal panel on layer +2 with 20px corners over a blurred backdrop. Content taller than the screen
+ * scrolls inside it while the actions stay in view. It grows out of the
  * trigger's box on the spring and its content fades in once it has room; it shrinks back toward
  * the trigger as it closes.
  *
@@ -93,7 +95,7 @@ export class RuDialogTrigger<R = unknown> {
  */
 @Component({
   selector: 'ru-dialog',
-  imports: [RuShape, RuLayer],
+  imports: [RuShape, RuLayer, RuScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpDialog, inputs: ['ngpDialogRole: role'] }],
@@ -103,7 +105,8 @@ export class RuDialogTrigger<R = unknown> {
   },
   template: `
     <div class="ru-dialog-surface" ruShape ruLayer="2">
-      <ng-content />
+      <div class="ru-dialog-body" ruScrollFade="y"><ng-content /></div>
+      <ng-content select="[ruDialogActions]" />
     </div>
   `,
   styleUrl: './dialog.scss',
@@ -160,7 +163,11 @@ export class RuDialog {
       { duration, easing: this.speed.spring },
     );
     const content = [...(panel.firstElementChild?.children ?? [])].filter((el) => !(el instanceof SVGElement));
-    content.forEach((el) => el.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration, easing: RU_EASE.out }));
+    // A delay, not a held keyframe: easing the whole effect would pull the hold forward and show
+    // the text while the panel is still squashed.
+    content.forEach((el) =>
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.65, delay: duration * 0.35, easing: RU_EASE.out, fill: 'backwards' }),
+    );
   }
 }
 

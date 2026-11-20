@@ -1,3 +1,4 @@
+import { FocusMonitor } from '@angular/cdk/a11y';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,6 +9,7 @@ import {
   afterNextRender,
   afterRenderEffect,
   inject,
+  input,
   signal,
   viewChild,
 } from '@angular/core';
@@ -23,14 +25,15 @@ import {
   injectSubmenuTriggerState,
   provideMenuConfig,
 } from 'ng-primitives/menu';
-import { injectOverlay } from 'ng-primitives/portal';
+import { NgpPlacement, injectOverlay } from 'ng-primitives/portal';
 import { RuIndicator } from '../foundations/indicator';
 import { hoverZone } from '../foundations/interactions';
-import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuLayer, RuShape, ShapeKind } from '../foundations/shape';
+import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion, RuSpring } from '../foundations/motion/motion';
+import { RuLayer, RuShape, RuShapeAnimator, ShapeKind } from '../foundations/shape';
+import { RuBreakpoints } from '../services/breakpoints';
 import { RuIcon } from '../icons/icon';
 import { ruCheck } from '../icons/icons';
-import { floatMotion } from './float';
+import { floatConfig, floatMotion } from './float';
 import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 
 /**
@@ -42,7 +45,7 @@ import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 @Directive({
   selector: '[ruMenuTrigger]',
   exportAs: 'ruMenuTrigger',
-  providers: [provideMenuConfig({ offset: 6 })],
+  providers: [floatConfig(provideMenuConfig, { offset: 6 })],
   hostDirectives: [
     {
       directive: NgpMenuTrigger,
@@ -61,30 +64,38 @@ export class RuMenuTrigger {}
 /**
  * Opens a submenu from a menu item on hover intent, ArrowRight or Enter. Put it next to `ruMenuItem`.
  * The submenu sits flush against the menu with its first row level with this one, so the two
- * surfaces fuse into one (see `ru-menu`).
+ * surfaces fuse into one (see `ru-menu`). On phones (below the `mobile` breakpoint) it opens under
+ * its row instead, inside the menu, which makes room for it.
  */
 @Directive({
   selector: '[ruSubmenuTrigger]',
-  hostDirectives: [
-    {
-      directive: NgpSubmenuTrigger,
-      inputs: ['ngpSubmenuTrigger: ruSubmenuTrigger', 'ngpSubmenuTriggerPlacement: ruSubmenuTriggerPlacement'],
-    },
-  ],
+  hostDirectives: [{ directive: NgpSubmenuTrigger, inputs: ['ngpSubmenuTrigger: ruSubmenuTrigger'] }],
   host: { class: 'ru-menu-sub' },
 })
 export class RuSubmenuTrigger {
+  /** The side the submenu opens on, from a desktop width up. */
+  readonly placement = input<NgpPlacement>('right-start', { alias: 'ruSubmenuTriggerPlacement' });
+
   constructor() {
     const state = injectSubmenuTriggerState();
     const row: HTMLElement = inject(ElementRef).nativeElement;
-    // The row is inset by the menu's padding; step out by as much so the panels touch, and along by
-    // as much so the submenu's first row (or last, when floating-ui aligns it to the end) lines up
-    // with this one.
-    afterNextRender(() => {
+    const inline = inject(RuBreakpoints).isMobile;
+    afterRenderEffect(() => {
+      if (inline()) {
+        state().setPlacement('bottom-start');
+        state().setOffset(0);
+        state().setFlip(false);
+        return;
+      }
+      // The row is inset by the menu's padding; step out by as much so the panels touch, and along
+      // by as much so the submenu's first row (or last, when floating-ui aligns it to the end) lines
+      // up with this one.
       const surface = row.closest('.ru-float-surface');
       if (!surface) return;
       const pad = getComputedStyle(surface);
+      state().setPlacement(this.placement());
       state().setOffset({ mainAxis: parseFloat(pad.paddingRight) || 0, alignmentAxis: -(parseFloat(pad.paddingTop) || 0) });
+      state().setFlip(true);
     });
   }
 }
@@ -92,7 +103,7 @@ export class RuSubmenuTrigger {
 /** Opens a context menu on right-click or long press, at the pointer. */
 @Directive({
   selector: '[ruContextMenuTrigger]',
-  providers: [provideContextMenuConfig({ offset: 2 })],
+  providers: [floatConfig(provideContextMenuConfig, { offset: 2 })],
   hostDirectives: [
     {
       directive: NgpContextMenuTrigger,
@@ -107,6 +118,18 @@ export class RuSubmenuTrigger {
 export class RuContextMenuTrigger {}
 
 const ITEMS = '.ru-menu-item';
+
+/** A submenu opened inside its parent's surface, in the gap its row makes under itself. */
+interface InlineRoom {
+  readonly row: HTMLElement;
+  /** The submenu's own height. */
+  readonly height: number;
+  /** The gaps its own open submenus add to it. */
+  nested: number;
+  /** 0 closed … 1 open. */
+  readonly spring: RuSpring;
+  stop: () => void;
+}
 
 /**
  * The panel logic shared by `ru-menu` and `ru-context-menu`: one highlight that follows the pointer
@@ -127,7 +150,14 @@ abstract class RuMenuPanel {
   private readonly destroyRef = inject(DestroyRef);
   private readonly overlay = injectOverlay();
   private readonly motion = inject(RuMotion);
+  private readonly animator = inject(RuShapeAnimator);
+  private readonly focusMonitor = inject(FocusMonitor);
+  private readonly inline = inject(RuBreakpoints).isMobile;
   private readonly parent = inject(RuMenuPanel, { optional: true, skipSelf: true });
+  /** Phones: the gap this submenu fills under its row in the parent (see `openInline`). */
+  private room: InlineRoom | null = null;
+  /** Replays the rows' arrival when a submenu grows back after a cancelled close. */
+  private arrival: (() => void) | null = null;
   /** The menu whose surface draws the whole chain of open submenus. */
   private readonly root: RuMenuPanel = this.parent?.root ?? this;
   /** Submenus fused into this (root) panel, open or folding away. */
@@ -140,6 +170,7 @@ abstract class RuMenuPanel {
     floatMotion({
       fromTrigger,
       enter: () => {
+        if (this.parent && this.inline()) return this.openInline();
         part = this.fuse();
         return !!part;
       },
@@ -148,11 +179,28 @@ abstract class RuMenuPanel {
       this.overlay.position();
       if (part) this.root.surface().redraw();
     });
+    // A submenu reopened during its exit is the same instance again, so it grows back.
+    let closing = false;
+    let focusWasInside = false;
     afterRenderEffect(() => {
-      if (part && this.overlay.isClosing()) this.root.unfuse(part);
+      if (this.overlay.isClosing() === closing) return;
+      closing = !closing;
+      focusWasInside = closing && !!host.ownerDocument.activeElement?.closest('.ru-menu');
+      if (part) this.root.fold(part, closing);
+      if (closing) return this.closeInline();
+      if (this.room) this.slideRoom(1, RU_DURATION.enter);
     });
+    // The exit's fade ends the moment ng-primitives drops data-exit, so the rows arrive again as
+    // the surface grows back; observed rather than an effect, which would show them for a frame.
+    const exit = new MutationObserver(() => !host.hasAttribute('data-exit') && this.arrival?.());
+    exit.observe(host, { attributes: true, attributeFilter: ['data-exit'] });
     // At Instant the exit takes no time, so the submenu can be gone before the effect above sees it close.
-    this.destroyRef.onDestroy(() => part && this.root.unfuse(part));
+    this.destroyRef.onDestroy(() => {
+      if (part) this.root.fold(part, true);
+      this.closeInline();
+      if (!this.parent && focusWasInside) this.returnFocus();
+      exit.disconnect();
+    });
 
     // Keep the highlight on a submenu's trigger while the pointer is inside that submenu.
     const settle = () => this.active.set(host.querySelector<HTMLElement>(`${ITEMS}[aria-expanded="true"]`));
@@ -178,6 +226,21 @@ abstract class RuMenuPanel {
   }
 
   /**
+   * Root only: ng-primitives returns focus to the trigger unless focus has left the menu, and once a
+   * submenu is torn down first its focused row no longer counts as inside, so an Escape from a
+   * hovered submenu dropped focus on the page. Catch that case once the rows are gone.
+   */
+  private returnFocus(): void {
+    const trigger = this.overlay.triggerInjector.get(ElementRef, null)?.nativeElement;
+    const origin = this.overlay.closeOrigin();
+    setTimeout(() => {
+      const active = document.activeElement;
+      if (active && active !== document.body) return;
+      if (trigger instanceof HTMLElement && trigger.isConnected) this.focusMonitor.focusVia(trigger, origin, { preventScroll: true });
+    });
+  }
+
+  /**
    * Hands this submenu's surface to the root menu, which grows it out of the row that opened it.
    * A submenu that had to overlap the chain (no room on either side) keeps its own card.
    */
@@ -193,26 +256,89 @@ abstract class RuMenuPanel {
 
     this.host.setAttribute('data-fused', '');
     const part = this.root.grow(row, panel);
-    if (!this.motion.instant()) {
-      // Each row arrives once the surface has grown under it: the row level with the trigger first,
-      // the others by their distance from it, travelling the way the surface grew.
-      const from = row.getBoundingClientRect();
-      const side = Math.sign(own.left - from.left) || 1;
-      const duration = this.motion.ms(RU_DURATION.enter);
-      [...panel.children]
-        .filter((el) => !(el instanceof SVGElement))
-        .forEach((el) => {
-          const r = el.getBoundingClientRect();
-          const rows = Math.abs(r.top + r.height / 2 - (from.top + from.height / 2)) / from.height;
-          el.animate([{ opacity: 0, transform: `translateX(${-6 * side}px)` }, { opacity: 1, transform: 'none' }], {
-            duration: duration * 0.6,
-            delay: duration * Math.min(0.6, 0.25 + 0.12 * rows),
-            easing: RU_EASE.out,
-            fill: 'backwards',
-          });
-        });
-    }
+    const from = row.getBoundingClientRect();
+    const offset = `translateX(${-6 * (Math.sign(own.left - from.left) || 1)}px)`;
+    this.arrival = () => this.arrive(row, offset);
+    this.arrival();
     return part;
+  }
+
+  /**
+   * Phones: opens this submenu inside its parent's surface. The parent's row makes room under
+   * itself and the submenu unrolls into the gap, so the menu just gets taller.
+   */
+  private openInline(): boolean {
+    const row = this.overlay.triggerInjector.get(ElementRef, null)?.nativeElement;
+    if (!this.parent || !(row instanceof HTMLElement)) return false;
+    const host = this.host;
+    host.setAttribute('data-fused', '');
+    host.setAttribute('data-inline', '');
+    host.style.setProperty('--menu-inline-width', `${row.offsetWidth}px`);
+    this.room = { row, height: host.offsetHeight, nested: 0, spring: new RuSpring(0, RU_BOUNCE.calm), stop: () => {} };
+    this.slideRoom(1, RU_DURATION.enter);
+    this.arrival = () => this.arrive(row, 'translateY(-6px)');
+    this.arrival();
+    return true;
+  }
+
+  /** Phones: folds the gap under the row away again, unless the whole menu is leaving as one piece. */
+  private closeInline(): void {
+    const room = this.room;
+    if (!room || room.spring.target === 0 || this.root.overlay.isClosing()) return;
+    this.slideRoom(0, RU_DURATION.move, () => room.row.style.removeProperty('margin-bottom'));
+  }
+
+  private slideRoom(target: number, base: number, done?: () => void): void {
+    const room = this.room!;
+    room.stop();
+    room.spring.to(target, this.motion.ms(base), performance.now());
+    room.stop = this.animator.drive(
+      (now) => {
+        this.layoutRoom(now);
+        if (!room.spring.settled(now)) return true;
+        done?.();
+        return false;
+      },
+      () => [this.root.surface()],
+    );
+  }
+
+  /**
+   * Writes the gap under the row and the part of this submenu that shows in it, then passes the
+   * gap up: the parent is that much taller, so a parent that is itself inline grows its own gap.
+   */
+  private layoutRoom(now: number): void {
+    const room = this.room!;
+    const p = room.spring.at(now);
+    const gap = p * (room.height + room.nested);
+    room.row.style.marginBottom = `${gap}px`;
+    this.host.style.clipPath = p < 1 ? `inset(0 0 ${room.height + room.nested - gap}px 0)` : '';
+    const up = this.parent?.room;
+    if (!up) return;
+    up.nested = gap;
+    this.parent!.layoutRoom(now);
+  }
+
+  /**
+   * Each row of a submenu arrives once the surface has grown under it: the row level with the
+   * trigger first, the others by their distance from it, travelling the way the surface grew.
+   */
+  private arrive(trigger: HTMLElement, offset: string): void {
+    if (this.motion.instant()) return;
+    const from = trigger.getBoundingClientRect();
+    const duration = this.motion.ms(RU_DURATION.enter);
+    [...this.surfaceEl().nativeElement.children]
+      .filter((el) => !(el instanceof SVGElement))
+      .forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const rows = Math.abs(r.top + r.height / 2 - (from.top + from.height / 2)) / from.height;
+        el.animate([{ opacity: 0, transform: offset }, { opacity: 1, transform: 'none' }], {
+          duration: duration * 0.6,
+          delay: duration * Math.min(0.6, 0.25 + 0.12 * rows),
+          easing: RU_EASE.out,
+          fill: 'backwards',
+        });
+      });
   }
 
   /** Root only: adds a submenu to the surface and grows it out of its row. */
@@ -227,17 +353,32 @@ abstract class RuMenuPanel {
     return part;
   }
 
-  /** Root only: folds a closing submenu back into its row, then forgets it. */
-  private unfuse(part: FusedPart): void {
+  /**
+   * Root only: folds a closing submenu back into its row, then forgets it; or grows it out again
+   * when its close is cancelled.
+   */
+  private fold(part: FusedPart, away: boolean): void {
     // When the whole menu closes, the surface leaves as one piece.
-    if (this.overlay.isClosing()) return;
+    if (this.overlay.isClosing() || part.folding === away) return;
+    part.folding = away;
     const shape = this.surface();
-    shape.animateTo({ [part.progress]: 0 }, { duration: RU_DURATION.move, bounce: 0 }).then(() => {
+    if (!away) {
+      shape.animateTo({ [part.progress]: 1 }, { duration: RU_DURATION.enter, bounce: RU_BOUNCE.calm });
+      return;
+    }
+    const forget = () => {
       const at = this.parts.indexOf(part);
-      if (at < 0) return;
+      if (!part.folding || at < 0) return;
       this.parts.splice(at, 1);
       shape.setVars({ [part.progress]: null });
-    });
+    };
+    // At Instant the submenu is already gone; a fold settling next frame would show its empty outline once.
+    if (this.motion.instant()) {
+      forget();
+      shape.redraw();
+      return;
+    }
+    shape.animateTo({ [part.progress]: 0 }, { duration: RU_DURATION.move, bounce: 0 }).then(forget);
   }
 }
 

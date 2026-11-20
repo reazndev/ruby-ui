@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation } from '@angular/core';
 import { NgpPopover, NgpPopoverTrigger, providePopoverConfig } from 'ng-primitives/popover';
 import { RuLayer, RuShape } from '../foundations/shape';
-import { floatMotion } from './float';
+import { floatConfig, floatMotion } from './float';
 
 /**
  * Opens a popover from this element.
@@ -14,7 +14,7 @@ import { floatMotion } from './float';
 @Directive({
   selector: '[ruPopoverTrigger]',
   exportAs: 'ruPopoverTrigger',
-  providers: [providePopoverConfig({ offset: 8 })],
+  providers: [floatConfig(providePopoverConfig, { offset: 8 })],
   hostDirectives: [
     {
       directive: NgpPopoverTrigger,

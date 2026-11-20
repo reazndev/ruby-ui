@@ -80,6 +80,8 @@ export interface FusedPart {
   readonly progress: string;
   /** Row and panel as last measured, so the part can fold away after the submenu has left the DOM. */
   boxes: { row: Rect; panel: Rect } | null;
+  /** Folding back into its row; cleared when the submenu reopens before it is gone. */
+  folding: boolean;
 }
 
 let uid = 0;
@@ -90,6 +92,7 @@ export const fusedPart = (row: HTMLElement, panel: HTMLElement): FusedPart => ({
   panel,
   progress: `--fuse-${++uid}`,
   boxes: null,
+  folding: false,
 });
 
 /**

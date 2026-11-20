@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   RuIconButton,
   RuIconData,
   RuLayer,
+  RuSegmented,
   RuShape,
+  RuSwitch,
+  RuToggle,
   RuTooltipTrigger,
   ruArchive,
   ruBold,
@@ -26,7 +29,7 @@ interface Tool {
 
 @Component({
   selector: 'sc-ovl-tooltip-page',
-  imports: [SC_KIT, RuIconButton, RuShape, RuLayer, RuTooltipTrigger],
+  imports: [SC_KIT, RuIconButton, RuShape, RuLayer, RuTooltipTrigger, RuSegmented, RuToggle, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Tooltip" lede="Inverted labels with a key hint. Moving between triggers is instant and the tooltip glides.">
@@ -64,9 +67,33 @@ interface Tool {
               [ruTooltip]="t.label"
               [ruTooltipKbd]="t.kbd"
               [ruTooltipPlacement]="i % 2 ? 'bottom' : 'top'"
-              [disabled]="i === format.length - 1"
+              [disabled]="i === format.length - 1 ? 'soft' : false"
             ></button>
           }
+        </div>
+      </sc-section>
+
+      <sc-section title="Live">
+        <div class="controls">
+          <ru-segmented [value]="placement()" (valueChange)="placement.set($event ?? 'top')" aria-label="Placement">
+            @for (p of placements; track p) {
+              <button [ruToggle]="p">{{ p }}</button>
+            }
+          </ru-segmented>
+          <ru-switch [(checked)]="withKbd">Key hint</ru-switch>
+          <ru-switch [(checked)]="withDescription">Description</ru-switch>
+          <ru-switch [(checked)]="longText">Long text</ru-switch>
+        </div>
+        <div class="tray" ruShape ruLayer="-2">
+          <button
+            ruIconButton
+            [icon]="send"
+            aria-label="Forward"
+            [ruTooltip]="longText() ? 'Forward to everyone on the thread, including people added later' : 'Forward'"
+            [ruTooltipKbd]="withKbd() ? 'f' : ''"
+            [ruTooltipDescription]="withDescription() ? (longText() ? longDescription : 'Sends a copy with the attachments.') : ''"
+            [ruTooltipPlacement]="placement()"
+          ></button>
         </div>
       </sc-section>
     </sc-page>
@@ -74,9 +101,18 @@ interface Tool {
   styles: `
     ${OVL_STYLES}
     .tray { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; width: 100%; margin-bottom: 16px; }
   `,
 })
 export class OvlTooltipPage {
+  protected readonly placements = ['top', 'right', 'bottom', 'left'] as const;
+  protected readonly placement = signal<(typeof this.placements)[number]>('top');
+  protected readonly withKbd = signal(true);
+  protected readonly withDescription = signal(false);
+  protected readonly longText = signal(false);
+  protected readonly send = ruSend;
+  protected readonly longDescription =
+    'Sends a copy of the whole thread with its attachments. People you add later see it in their inbox, and replies come back to everyone.';
   protected readonly mail: Tool[] = [
     { icon: ruSend, label: 'Forward', kbd: 'f' },
     { icon: ruArchive, label: 'Archive', kbd: 'e' },

@@ -1,0 +1,10 @@
+// The CDK block scroll strategy (`ruDialogTrigger` opens dialogs and drawers with it) adds this
+// class to <html>. Keep the scrollbar so locking the page doesn't shift it. Every modal stylesheet
+// emits it, since only the opened component's styles are loaded.
+@mixin rules {
+  .cdk-global-scrollblock {
+    position: fixed;
+    width: 100%;
+    overflow-y: scroll;
+  }
+}
