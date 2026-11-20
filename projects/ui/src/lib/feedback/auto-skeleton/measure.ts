@@ -146,12 +146,16 @@ function labelCount(el: Element, range: Range): number {
       const pcs = getComputedStyle(parent);
       if (pcs.display === 'none' || pcs.visibility === 'hidden' || parseFloat(pcs.opacity) === 0 || pcs.clipPath === 'inset(50%)') continue;
     }
-    for (const r of textRects(node as Text, range)) {
+    const clip = parent ? clipWithin(parent, el) : null;
+    for (const raw of textRects(node as Text, range)) {
+      // Lines scrolled out of an overflow window (a sliding number's other digits) are not labels.
+      const r = intersect(raw, clip);
+      if (!r || r.bottom - r.top < raw.height * 0.4) continue;
       if (!label) {
         label = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
         continue;
       }
-      const sameLine = Math.min(label.bottom, r.bottom) - Math.max(label.top, r.top) >= Math.min(label.bottom - label.top, r.height) / 2;
+      const sameLine = Math.min(label.bottom, r.bottom) - Math.max(label.top, r.top) >= Math.min(label.bottom - label.top, r.bottom - r.top) / 2;
       const near = r.left - label.right <= fontSize * SAME_LABEL_GAP && label.left - r.right <= fontSize * SAME_LABEL_GAP;
       if (!sameLine || !near) return 2;
       label = { left: Math.min(label.left, r.left), top: Math.min(label.top, r.top), right: Math.max(label.right, r.right), bottom: Math.max(label.bottom, r.bottom) };
@@ -209,6 +213,18 @@ function innerClipBox(rect: DOMRect, cs: CSSStyleDeclaration): Rect {
     right: rect.right - br - pr,
     bottom: rect.bottom - bb,
   };
+}
+
+/** The box that the overflow-clipping elements from `from` up to (not including) `root` leave visible. */
+function clipWithin(from: Element, root: Element): Rect | null {
+  let clip: Rect | null = null;
+  for (let el: Element | null = from; el && el !== root; el = el.parentElement) {
+    const cs = getComputedStyle(el);
+    if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+    const box = innerClipBox(el.getBoundingClientRect(), cs);
+    clip = clip ? (intersect(clip, box) ?? { ...box, right: box.left, bottom: box.top }) : box;
+  }
+  return clip;
 }
 
 /** Nearest block/cell/number-group ancestor so separate flex/grid/table cells never merge into one bar. */
