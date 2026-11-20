@@ -22,6 +22,7 @@ import { RuHoverZone } from '../../foundations/interactions/hover-zone';
 import { RuInteractive } from '../../foundations/interactions/interactive';
 import { RuShape } from '../../foundations/shape/shape';
 import { RuShapeClip } from '../shape-clip/shape-clip';
+import { RuAutoFit } from '../shared/auto-fit';
 import { RuLetterRoll } from './letter-roll';
 
 export interface RuRosterPerson {
@@ -44,12 +45,13 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
 /**
  * An avatar group that answers the pointer: the nearest avatar is always the hot one (no dead
  * zones), and its name rolls in the direction of travel. Arrow keys move between avatars.
+ * While loading under `ruSkeleton` the avatars become bones and the group label stays.
  *
- *   <ru-roster [people]="team" variant="stack" label="Design" (picked)="open($event)" />
+ *   <ru-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
  */
 @Component({
   selector: 'ru-roster',
-  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RuShape, RuInteractive, RuHoverZone, RuIndicator, RuShapeClip, RuLetterRoll, RuContentSwap],
+  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RuShape, RuInteractive, RuHoverZone, RuIndicator, RuShapeClip, RuLetterRoll, RuContentSwap, RuAutoFit],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -68,7 +70,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       @if (variant() === 'display') {
         <span class="dot" [ruIndicator]="activeItem()"></span>
       }
-      @for (p of people(); track p.name; let i = $index) {
+      @for (p of shown(); track p.name; let i = $index) {
         <button
           #item
           type="button"
@@ -91,16 +93,23 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           </span>
         </button>
       }
+      @if (more()) {
+        <span #item class="item more" role="img" [attr.aria-label]="moreName()" [attr.data-i]="shown().length" [attr.data-active]="active() === shown().length ? '' : null" [style.--i]="shown().length">
+          <span class="face" ruShape>+{{ more() }}</span>
+        </span>
+      }
       @if (variant() === 'stack') {
         <span #tip class="tip-anchor" aria-hidden="true" [attr.data-on]="active() !== null ? '' : null" [style.--at]="tipAt()">
           <span class="tip" ruShape data-layer="2">
-            <ru-content-swap [key]="tipKey()" [direction]="direction()">{{ people()[tipAt()]?.name }}</ru-content-swap>
+            <ru-content-swap [key]="tipKey()" [direction]="direction()">{{ nameAt(tipAt()) }}</ru-content-swap>
           </span>
         </span>
       }
     </div>
-    @if (variant() !== 'stack') {
-      <ru-letter-roll class="name" [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
+    @if (variant() === 'display') {
+      <ru-letter-roll class="name" ruSkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" [ruAutoFit]="name()" [ruAutoFitMax]="60" />
+    } @else if (variant() === 'tray') {
+      <ru-letter-roll class="name" ruSkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
     }
   `,
   styleUrl: './hover-roster.scss',
@@ -111,14 +120,19 @@ export class RuRoster {
   readonly variant = input<RuRosterVariant>('display');
   /** The group's name, shown while no avatar is hot. */
   readonly label = input('');
+  /** How many avatars to show; the rest gather in a `+N` chip. All by default. */
+  readonly max = input(Infinity);
   readonly picked = output<RuRosterPerson>();
 
   protected readonly hovered = signal<number | null>(null);
   protected readonly focused = signal<number | null>(null);
   protected readonly active = computed(() => this.hovered() ?? this.focused());
+  protected readonly shown = computed(() => this.people().slice(0, this.max()));
+  protected readonly more = computed(() => this.people().length - this.shown().length);
+  protected readonly moreName = computed(() => `${this.more()} more`);
   protected readonly name = computed(() => {
     const i = this.active();
-    return i === null ? this.label() : (this.people()[i]?.name ?? '');
+    return i === null ? this.label() : this.nameAt(i);
   });
   /** 1 when the hot avatar moved right, -1 when it moved left; kept while nothing is hot. */
   protected readonly direction = linkedSignal<number | null, number>({
@@ -170,6 +184,11 @@ export class RuRoster {
         });
       },
     });
+  }
+
+  /** The name for an item: a person's, or the `+N` chip's. */
+  protected nameAt(i: number): string {
+    return i === this.shown().length && this.more() ? this.moreName() : (this.shown()[i]?.name ?? '');
   }
 
   protected hue(p: RuRosterPerson, i: number): string {

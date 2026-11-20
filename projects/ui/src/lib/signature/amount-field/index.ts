@@ -1,2 +1,2 @@
 export * from './amount-field';
-export * from './auto-fit';
+export * from '../shared/auto-fit';

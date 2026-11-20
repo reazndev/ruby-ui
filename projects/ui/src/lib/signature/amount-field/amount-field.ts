@@ -15,14 +15,13 @@ import {
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuSlidingNumber } from '../../effects/sliding-number';
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
-import { RuInteractive } from '../../foundations/interactions/interactive';
 import { edgeNotchShape } from '../../foundations/shape/joins';
 import { RuLayer } from '../../foundations/shape/layer';
 import { RuShape } from '../../foundations/shape/shape';
-import { RuIcon } from '../../icons/icon';
+import { RuButton, RuIconButton } from '../../actions/button';
 import { ruArrowUpDown } from '../../icons/icons';
 import { RuSmoothCaret } from '../smooth-caret/smooth-caret';
-import { RuAutoFit } from './auto-fit';
+import { RuAutoFit } from '../shared/auto-fit';
 import { crossSwap } from './cross';
 
 export interface RuAmountCurrency {
@@ -52,7 +51,7 @@ export type RuAmountFieldVariant = 'well' | 'cards';
  */
 @Component({
   selector: 'ru-amount-field',
-  imports: [RuShape, RuLayer, RuInteractive, RuIcon, RuSlidingNumber, RuContentSwap, RuSmoothCaret, RuAutoFit],
+  imports: [RuShape, RuLayer, RuButton, RuIconButton, RuSlidingNumber, RuContentSwap, RuSmoothCaret, RuAutoFit],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './amount-field.html',
   styleUrl: './amount-field.scss',
@@ -102,6 +101,8 @@ export class RuAmountField {
       group: parts.find((p) => p.type === 'group')?.value ?? ',',
     };
   });
+  /** The cards' swap button, which both cards notch around. */
+  protected readonly swapEl = viewChild('swapButton', { read: ElementRef<HTMLElement> });
   private readonly layer = viewChild.required<ElementRef<HTMLElement>>('layer');
   private readonly entry = viewChild.required<ElementRef<HTMLElement>>('entry');
   /** Missing while the well shows the over-balance message instead of the converted line. */

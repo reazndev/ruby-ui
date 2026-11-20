@@ -40,13 +40,6 @@
 
 .max {
   margin-left: auto;
-  height: 26px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--r);
-  color: var(--fg);
-  font: 500 12px / 1 var(--font);
-  cursor: pointer;
 }
 
 .amount {
@@ -56,6 +49,9 @@
   color: var(--fg);
   // The auto-fit size glides instead of jumping (motion rule 4: reacting uses ease-out).
   transition: font-size var(--t-move) var(--ease-out);
+
+  // A shrinking size (and the first fit) lands at once: the text already overflows, a glide would clip it.
+  &[data-fit='snap'] { transition: none; }
 }
 
 input.amount {
@@ -81,15 +77,8 @@ input.amount {
   color: var(--danger-fg);
 }
 
+// The swap icon always turns the same way, half a turn per swap.
 .swap {
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r);
-  color: var(--fg-2);
-  cursor: pointer;
-
   ru-icon {
     rotate: calc(var(--turns) * 180deg);
     transition: rotate var(--t-morph) var(--ease-bounce);
@@ -118,9 +107,6 @@ input.amount {
     z-index: 2;
     align-self: center;
     justify-self: center;
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
   }
 }
 
@@ -162,10 +148,5 @@ input.amount {
       font-size: 13px;
       color: var(--fg-3);
     }
-  }
-  .swap {
-    width: 34px;
-    height: 34px;
-    font-size: 16px;
   }
 }

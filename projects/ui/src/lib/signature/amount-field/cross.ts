@@ -38,19 +38,46 @@ function unshareIds(copy: HTMLElement): void {
 /** Font longhands a ghost copies, since it leaves the cascade that styled the original. */
 const FONT = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'fontVariantNumeric', 'fontFeatureSettings', 'lineHeight', 'color'] as const;
 
+type Side = 0 | 1;
+
+/** A snapshot on its way to the part with the same name in side `to`. */
+interface Flight {
+  name: string;
+  to: Side;
+  copy: HTMLElement;
+  /** The snapshot's untransformed box; every flight's transform is relative to it. */
+  from: Box;
+  anim?: Animation;
+}
+
+/** The swap in flight on a layer, so a second swap can turn it around. */
+interface Run {
+  flights: Flight[];
+  hidden: HTMLElement[];
+  fades: Animation[];
+}
+
+const running = new WeakMap<HTMLElement, Run>();
+
 /**
- * Two sides trade their values. Every part marked `data-cross="name"` in side `a` flies to the
- * part with the same name in side `b`, and back. Snapshots travel in `layer` (positioned) while
- * the real parts, already holding their new content, stay hidden until the snapshots land.
- * Unmarked elements (a Max button, a note) never move.
+ * Two sides trade their values. Every part marked `data-cross="name"` in one side flies to the
+ * part with the same name in the other. Snapshots travel in `layer` (positioned) while the real
+ * parts, already holding their new content, stay hidden until the snapshots land. A part with
+ * nowhere to land fades out; a new part nothing flies to fades in (a side can be missing, e.g.
+ * while a message replaces it). Unmarked elements (a Max button, a note) never move.
+ *
+ * Swapping again mid-flight turns the snapshots around from where they are.
  *
  * `apply` swaps the content and must render it synchronously, because the flights end on the
  * parts' final boxes: they are measured after `apply`, with font-size transitions skipped, so
  * nothing jumps when a snapshot hands over to the real part. `sides` is read before and after.
  */
 export function crossSwap(layer: HTMLElement, sides: () => readonly [HTMLElement | null, HTMLElement | null], apply: () => void, motion: CrossMotion): void {
-  const [a, b] = sides();
-  if (!motion.duration || !a || !b) {
+  const before = sides();
+  const previous = running.get(layer);
+  running.delete(layer);
+  if (!motion.duration || (!previous && !before[0] && !before[1])) {
+    if (previous) settle(previous);
     apply();
     return;
   }
@@ -94,54 +121,77 @@ export function crossSwap(layer: HTMLElement, sides: () => readonly [HTMLElement
     return { copy, from: { ...from, y: from.y + from.h / 2 - h / 2, h } };
   };
 
-  const flying = ([[a, b], [b, a]] as const).flatMap(([side, other]) => {
-    const theirs = [...parts(other).keys()];
-    return [...parts(side)].filter(([name]) => theirs.includes(name)).map(([name, el]) => ({ name, to: other, ...ghost(el, box(el)) }));
-  });
+  // A swap in flight turns around: its snapshots stay where they are and head back.
+  const flights: Flight[] = previous
+    ? previous.flights.map((f) => {
+        f.anim?.commitStyles();
+        f.anim?.cancel();
+        return { ...f, to: (1 - f.to) as Side };
+      })
+    : ([0, 1] as const).flatMap((side) => {
+        const el = before[side];
+        return el ? [...parts(el)].map(([name, part]) => ({ name, to: (1 - side) as Side, ...ghost(part, box(part)) })) : [];
+      });
+  if (previous) settle(previous, false);
 
   apply();
 
   // The new state is rendered: hide the real parts at their final size and measure where they end.
-  const [na, nb] = sides();
-  const hidden: HTMLElement[] = [];
-  const flights = flying.map(({ name, to, copy, from }) => {
-    const side = to === a ? na : nb;
-    const target = side ? parts(side).get(name) : undefined;
-    if (!target) return copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: motion.duration / 2, easing: motion.easing, fill: 'forwards' });
+  const after = sides();
+  const run: Run = { flights, hidden: [], fades: [] };
+  const fade = (el: HTMLElement, from: number, to: number, duration = motion.duration) =>
+    el.animate([{ opacity: from }, { opacity: to }], { duration, easing: motion.easing, fill: 'forwards' });
+  flights.forEach((flight) => {
+    const { copy, from } = flight;
+    const side = after[flight.to];
+    const target = side ? parts(side).get(flight.name) : undefined;
+    const now = getComputedStyle(copy);
+    if (!target) {
+      flight.anim = fade(copy, parseFloat(now.opacity), 0, motion.duration / 2);
+      return;
+    }
     target.style.transition = 'none';
     target.style.visibility = 'hidden';
-    hidden.push(target);
+    run.hidden.push(target);
     const end = box(target);
     const scale = end.size / from.size;
     const dx = end.x - from.x;
     const dy = end.y + end.h / 2 - (from.h * scale) / 2 - from.y;
     // The text takes on its destination's look on the way, so the hand-over at the end is invisible.
     const look = getComputedStyle(target);
-    const start = getComputedStyle(copy);
     motionBlur(copy, motion.duration, 1.4, 'y');
-    return copy.animate(
+    flight.anim = copy.animate(
       [
-        { transform: 'none', color: start.color, fontWeight: start.fontWeight, letterSpacing: `${parseFloat(start.letterSpacing) || 0}px` },
+        { transform: copy.style.transform || 'none', opacity: now.opacity, color: now.color, fontWeight: now.fontWeight, letterSpacing: now.letterSpacing },
         {
           transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
+          opacity: 1,
           color: look.color,
           fontWeight: look.fontWeight,
           letterSpacing: `${(parseFloat(look.letterSpacing) || 0) / scale}px`,
         },
       ],
-      {
-        duration: motion.duration,
-        easing: motion.easing,
-        fill: 'forwards',
-      },
+      { duration: motion.duration, easing: motion.easing, fill: 'forwards' },
     );
   });
+  // New parts that no snapshot lands on appear in place.
+  after.forEach((side) => side && [...parts(side).values()].filter((el) => !run.hidden.includes(el)).forEach((el) => run.fades.push(fade(el, 0, 1))));
+
+  running.set(layer, run);
   const land = () => {
-    flying.forEach(({ copy }) => copy.remove());
-    hidden.forEach((el) => {
-      el.style.visibility = '';
-      el.style.transition = '';
-    });
+    if (running.get(layer) !== run) return;
+    running.delete(layer);
+    settle(run);
   };
-  Promise.all(flights.map((f) => f.finished)).then(land, land);
+  Promise.all([...flights.map((f) => f.anim!.finished), ...run.fades.map((a) => a.finished)]).then(land, land);
+}
+
+/** Shows the real parts again; `drop` also removes the snapshots and ends the fades. */
+function settle(run: Run, drop = true): void {
+  run.hidden.forEach((el) => {
+    el.style.visibility = '';
+    el.style.transition = '';
+  });
+  run.fades.forEach((a) => a.cancel());
+  if (drop) run.flights.forEach(({ copy }) => copy.remove());
 }

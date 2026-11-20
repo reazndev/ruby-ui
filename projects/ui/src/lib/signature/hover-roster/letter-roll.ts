@@ -50,7 +50,13 @@ export class RuLetterRoll {
     const line = this.host.ownerDocument.createElement('span');
     line.className = 'ru-roll-line';
     line.dataset['text'] = text;
-    line.append(...[...text].map((c) => Object.assign(this.host.ownerDocument.createElement('span'), { className: 'ru-roll-ch', textContent: c })));
+    // A space alone in an inline-block collapses to nothing wherever white-space isn't preserved
+    // (a copied or restyled preview), so words would run together: draw it as a no-break space.
+    line.append(
+      ...[...text].map((c) =>
+        Object.assign(this.host.ownerDocument.createElement('span'), { className: 'ru-roll-ch', textContent: c === ' ' ? ' ' : c }),
+      ),
+    );
     // Lines already leaving are dropped, so fast moves never stack more than two lines.
     this.host.querySelectorAll('.ru-roll-line[data-leaving]').forEach((el) => el.remove());
     this.host.append(line);
@@ -61,6 +67,8 @@ export class RuLetterRoll {
     }
 
     old.dataset['leaving'] = '';
+    // The leaving line keeps its size if the new text changes the host's (a name fitted to width).
+    old.style.fontSize = getComputedStyle(old).fontSize;
     const stagger = this.motion.ms(24);
     const order = (i: number, n: number) => (dir > 0 ? i : n - 1 - i);
     // Leaving letters fade as they go, so the two lines read apart where they cross.
