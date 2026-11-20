@@ -13,6 +13,8 @@
   z-index: var(--ngp-toast-z-index);
   width: min(356px, calc(100vw - 48px));
   touch-action: none;
+  // A drag that starts on the text is a swipe; a text selection would swallow it.
+  user-select: none;
   opacity: 0;
   transform: translate(calc(var(--x) + var(--sx)), calc(var(--y) + var(--dy) + var(--sy))) scale(var(--s));
   transition:

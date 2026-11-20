@@ -48,16 +48,25 @@
 
 // Initial mount delay: hides placeholder sample data before bones appear, so fake text never flashes
 // while keeping painted containers (cards, panels) steady.
-[data-ru-skeleton='pending'] {
-  pointer-events: none;
-  user-select: none;
+// Text hides by its fill. `color` goes clear too (for currentColor marks) except on the ancestors of
+// a skipped element, which must hand their real color down to it.
+@mixin clear-text {
   &,
   & :not([ruskeletonskip], [ruskeletonskip] *) {
-    color: transparent !important;
     -webkit-text-fill-color: transparent !important;
     text-shadow: none !important;
     caret-color: transparent !important;
   }
+  &:not(:has([ruskeletonskip])),
+  & :not([ruskeletonskip], [ruskeletonskip] *, :has([ruskeletonskip])) {
+    color: transparent !important;
+  }
+}
+
+[data-ru-skeleton='pending'] {
+  pointer-events: none;
+  user-select: none;
+  @include clear-text;
   & :is(img, video, canvas, iframe, ru-icon, ru-avatar, ru-status-dot, button, input, textarea, select, progress, meter, svg:not(.ru-shape, .ru-shape-ring), [rubone]):not([ruskeletonskip], [ruskeletonskip] *) {
     visibility: hidden !important;
   }
@@ -75,12 +84,9 @@
 [data-ru-skeleton='loading'] {
   pointer-events: none;
   user-select: none;
+  @include clear-text;
   &,
   & :not([ruskeletonskip], [ruskeletonskip] *) {
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    text-shadow: none !important;
-    caret-color: transparent !important;
     transition: none !important;
   }
   & [ruskeletonskip],

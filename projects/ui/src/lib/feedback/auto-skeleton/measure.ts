@@ -390,27 +390,33 @@ function toLayer(layer: HTMLElement) {
 /** Cuts overlapping circular bones (avatar stacks, status dots) around the circle in front of them. */
 function applyRingBites(entries: { bone: Bone; el: HTMLElement; cs: CSSStyleDeclaration }[]): Bone[] {
   const circles = entries.map((e) => asCircle(e.bone));
+  // A much smaller circle beside a larger one in the same parent is a badge on it (an avatar's status dot).
+  const badgeOn = (small: number, large: number) => {
+    const s = circles[small];
+    const l = circles[large];
+    return !!s && !!l && s.r < l.r * 0.65 && entries[small].el.parentElement === entries[large].el.parentElement;
+  };
   return entries.map((entry, i) => {
     const a = circles[i];
     if (!a) return entry.bone;
     const gap = notchGapOf(entry.cs, entry.bone.width);
-    // 1. A smaller overlapping circle inside the same parent (e.g. avatar status dot) cuts the larger one.
+    // 1. A badge on this circle cuts it.
     let cutter: Circle | null = null;
     for (let j = i + 1; j < entries.length; j++) {
       const b = circles[j];
-      if (!b || b.r >= a.r * 0.65) continue;
-      if (entries[j].el.parentElement !== entry.el.parentElement) continue;
+      if (!b || !badgeOn(j, i)) continue;
       if (Math.hypot(b.cx - a.cx, b.cy - a.cy) < a.r + b.r + gap) {
         cutter = b;
         break;
       }
     }
-    // 2. Otherwise an overlapping earlier circle (e.g. previous avatar in an avatar group) cuts this one.
+    // 2. Otherwise an overlapping earlier circle (e.g. previous avatar in an avatar group) cuts this
+    // one, unless this one is a badge sitting in front of it.
     if (!cutter) {
       let bestDist = Infinity;
       for (let j = i - 1; j >= 0; j--) {
         const b = circles[j];
-        if (!b) continue;
+        if (!b || badgeOn(i, j)) continue;
         const d = Math.hypot(b.cx - a.cx, b.cy - a.cy);
         if (d < a.r + b.r + gap && d < bestDist) {
           bestDist = d;

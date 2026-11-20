@@ -37,6 +37,23 @@ export function skeletonSamples<T>(count: number, sample: T | ((index: number) =
   return Array.from({ length: count }, (_, i) => (typeof sample === 'function' ? (sample as (index: number) => T)(i) : sample));
 }
 
+/**
+ * Regions whose delay ran out show their bones together in the next frame. Each region measures
+ * its content, which is slow enough that separate timers would let a paint fall between regions
+ * that started loading together.
+ */
+const dueRegions = new Set<() => void>();
+function showNextFrame(show: () => void): void {
+  if (!dueRegions.size) {
+    requestAnimationFrame(() => {
+      const due = [...dueRegions];
+      dueRegions.clear();
+      due.forEach((fn) => fn());
+    });
+  }
+  dueRegions.add(show);
+}
+
 /** Highest positive z-index on `el` or its ancestors (minimum 1 = `--z-raised`), so portaled bones match dialogs and popovers. */
 function stackZIndex(el: HTMLElement): number {
   let z = 1;
@@ -169,10 +186,18 @@ export class RuAutoSkeleton {
     } else {
       this.host.setAttribute('aria-busy', 'true');
     }
-    this.delayTimer = setTimeout(() => {
-      this.delayTimer = undefined;
-      if (this.loading()) this.showBones(fadeIn);
-    }, wait);
+    // The timer stays set until the frame that shows the bones, so a load that ends in between is
+    // still read as one that never showed them.
+    const timer = setTimeout(
+      () =>
+        showNextFrame(() => {
+          if (this.delayTimer !== timer) return;
+          this.delayTimer = undefined;
+          if (this.loading()) this.showBones(fadeIn);
+        }),
+      wait,
+    );
+    this.delayTimer = timer;
   }
 
   private endLoad(): void {
@@ -274,7 +299,10 @@ export class RuAutoSkeleton {
     layer.style.height = `${rect.height}px`;
     layer.style.zIndex = `${stackZIndex(this.host)}`;
     layer.style.clipPath = clipPath;
-    const theme = this.host.closest('[data-theme]')?.getAttribute('data-theme');
+    // The layer inherits the page theme from <html>; copy only a nested themed section's, so a theme
+    // switch on <html> is never pinned by a stale copy.
+    const themed = this.host.closest('[data-theme]');
+    const theme = themed && themed !== document.documentElement ? themed.getAttribute('data-theme') : null;
     if (theme) layer.setAttribute('data-theme', theme);
     else layer.removeAttribute('data-theme');
   }

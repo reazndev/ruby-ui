@@ -45,6 +45,11 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
           <button ruButton [icon]="retry" (click)="promise()">Promise</button>
           <ru-select class="place" [options]="placements" [(value)]="placement" aria-label="Placement" />
           <ru-switch [(checked)]="withAction">Action</ru-switch>
+          <ru-segmented [value]="duration()" (valueChange)="duration.set($event ?? 4000)" aria-label="Duration">
+            @for (d of durations; track d) {
+              <button [ruToggle]="d">{{ d / 1000 }} s</button>
+            }
+          </ru-segmented>
           <ru-segmented [value]="status()" (valueChange)="status.set($event ?? 'success')" aria-label="Status">
             @for (s of statusOrder; track s) {
               <button [ruToggle]="s">{{ s }}</button>
@@ -55,7 +60,7 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
 
       <sc-section title="Statuses">
         <div class="grid">
-          @for (s of statuses; track s.status) {
+          @for (s of statuses; track s.title) {
             <ru-toast-card [status]="s.status!" [heading]="s.title" [body]="s.body" />
           }
         </div>
@@ -85,6 +90,8 @@ export class FbToastPage {
   protected readonly placement = signal<RuToastPlacement>('bottom-end');
   protected readonly status = signal<RuToastStatus>('success');
   protected readonly withAction = signal(false);
+  protected readonly duration = signal(4000);
+  protected readonly durations = [2000, 4000, 10000];
   protected readonly statusOrder: RuToastStatus[] = ['success', 'warning', 'info', 'danger', 'neutral'];
   protected readonly statuses: RuToastData[] = [
     SAMPLES.success,
@@ -93,6 +100,7 @@ export class FbToastPage {
     SAMPLES.danger,
     SAMPLES.loading,
     { title: 'Saved', body: 'All changes are stored', status: 'neutral' },
+    { title: 'Export finished with warnings', body: '3 of 1,204 rows were skipped because their dates could not be read. Download the log to see which.', status: 'warning' },
   ];
 
   protected show(): void {
@@ -101,6 +109,7 @@ export class FbToastPage {
     this.toaster.show({
       ...base,
       placement: this.placement(),
+      duration: this.duration(),
       action: this.withAction() ? { label: pick === 'danger' ? 'Logs' : 'Undo', run: () => {} } : undefined,
     });
   }
