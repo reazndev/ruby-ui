@@ -11,8 +11,3 @@ export function nearestHover(itemSelector: string): void {
   afterNextRender(() => (destroy = hoverZone(host, itemSelector).destroy));
   inject(DestroyRef).onDestroy(() => destroy?.());
 }
-
-/** −1 when `b` sits left of `a`, else 1: the direction of travel from a to b. */
-export function travel(a: HTMLElement, b: HTMLElement): 1 | -1 {
-  return b.getBoundingClientRect().left < a.getBoundingClientRect().left ? -1 : 1;
-}

@@ -1,13 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  Directive,
-  computed,
-  input,
-  model,
-  numberAttribute,
-  signal,
-} from '@angular/core';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { ChangeDetectionStrategy, Component, Directive, Provider, computed, input, model, numberAttribute, signal } from '@angular/core';
 import {
   NgpRangeSliderRange,
   NgpRangeSliderThumb,
@@ -26,86 +18,55 @@ import { RuShape } from '../foundations/shape/shape';
 import { RuFormControl, provideValueAccessor } from './form-control';
 
 /**
- * - `thin`: a slim well with a ruby fill; the round thumb grows on press and shows a value tip.
- * - `bar`: a tall pill; the ruby fill carries a white grip and the value sits inside the bar.
- * - `steps`: a dotted well; the thumb springs from step to step and its tip rolls the digits.
+ * The thumbs already expose the value (`aria-valuenow`), so the rolling numbers on show stay quiet
+ * instead of announcing every step of a drag.
  */
-export type RuSliderLook = 'thin' | 'bar' | 'steps';
-
-const MAX_TICKS = 24;
+const QUIET_NUMBERS: Provider = { provide: LiveAnnouncer, useValue: { announce: () => Promise.resolve() } };
 
 /** Inputs and state shared by the single and the range slider. */
-@Directive({
-  host: {
-    '[attr.data-look]': 'look()',
-    '[attr.data-dragging]': 'dragging() ? "" : null',
-  },
-})
+@Directive({ host: { '[attr.data-dragging]': 'dragging() ? "" : null' } })
 export abstract class RuSliderBase<T> extends RuFormControl<T> {
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
   readonly step = input(1, { transform: numberAttribute });
-  readonly look = input<RuSliderLook>('thin');
   /** Accessible name of the thumb (each range thumb adds "minimum" or "maximum"). */
   readonly label = input<string>();
 
   protected readonly dragging = signal(false);
-
-  /** Step marks, as fractions of the track, when the look shows them and there are few enough. */
-  protected readonly ticks = computed(() => {
-    const count = Math.round((this.max() - this.min()) / this.step());
-    if (this.look() !== 'steps' || !(count > 0) || count > MAX_TICKS) return [];
-    return Array.from({ length: count + 1 }, (_, i) => i / count);
-  });
-
-  protected fraction(value: number): number {
-    const span = this.max() - this.min();
-    return span > 0 ? (value - this.min()) / span : 0;
-  }
 }
 
 /**
- * A slider with a value tip:
+ * A value bar: a tall well whose ruby fill ends in a white grip. The value sits inside the bar and
+ * rolls as it changes, white over the fill and grey over the well:
  *
  *   <ru-slider [(value)]="volume" label="Volume" />
- *   <ru-slider look="steps" min="0" max="10" formControlName="level" label="Level" />
+ *   <ru-slider min="0" max="10" formControlName="level" label="Level" />
  *
- * Track −2, ruby fill, thumb +1 that grows on press. Works with signal forms (`value` model),
- * reactive and template forms. Dragging, keys and ARIA come from ng-primitives' slider.
+ * Track −2, ruby fill +1. Works with signal forms (`value` model), reactive and template forms.
+ * Dragging, keys and ARIA come from ng-primitives' slider.
  */
 @Component({
   selector: 'ru-slider',
   imports: [NgpSliderTrack, NgpSliderRange, NgpSliderThumb, RuShape, RuLayer, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideSliderState(), provideValueAccessor(() => RuSlider)],
+  viewProviders: [QUIET_NUMBERS],
   host: { class: 'ru-slider' },
   template: `
-    <div class="track" ngpSliderTrack ruShape ruLayer="-2">
-      @for (t of ticks(); track t) {
-        <span class="tick" [style.left.%]="t * 100" [attr.data-on]="t <= fraction(value()) ? '' : null"></span>
-      }
-      <!-- The gray readout sits under the fill, so the fill hides it where the white copy shows.
-           The thumb already exposes the value, so both copies are hidden from screen readers. -->
-      @if (look() === 'bar') {
-        <span class="readout" aria-hidden="true">{{ value() }}</span>
-      }
-      <div class="fill" ngpSliderRange ruShape ruLayer="1" ruPaint="primary">
-        @if (look() === 'bar') {
-          <span class="readout on" aria-hidden="true">{{ value() }}</span>
-        }
+    <div class="well" ruShape ruLayer="-2">
+      <div class="track" ngpSliderTrack>
+        <span class="readout" aria-hidden="true"><ru-sliding-number [value]="value()" /></span>
+        <div class="fill" ngpSliderRange ruShape ruLayer="1" ruPaint="primary">
+          <span class="readout" aria-hidden="true"><ru-sliding-number [value]="value()" /></span>
+        </div>
+        <span
+          class="thumb"
+          ngpSliderThumb
+          [attr.aria-label]="label()"
+          (ngpSliderThumbDragStart)="dragging.set(true)"
+          (ngpSliderThumbDragEnd)="dragging.set(false)"
+        ></span>
       </div>
-      <span
-        class="thumb"
-        ngpSliderThumb
-        ruShape
-        ruLayer="1"
-        ruPaint="control"
-        [attr.aria-label]="label()"
-        (ngpSliderThumbDragStart)="dragging.set(true)"
-        (ngpSliderThumbDragEnd)="dragging.set(false)"
-      >
-        <span class="tip"><ru-sliding-number [value]="value()" /></span>
-      </span>
     </div>
   `,
   styleUrl: './slider.scss',
@@ -130,7 +91,8 @@ export class RuSlider extends RuSliderBase<number> {
 }
 
 /**
- * A slider with two thumbs that picks a range; its value is `[low, high]`:
+ * A value bar with a grip at each end that picks a range; its value is `[low, high]`. Each end
+ * shows its value in a tip while it is hovered, focused or dragged:
  *
  *   <ru-range-slider [(value)]="price" min="0" max="500" step="10" label="Price" />
  */
@@ -139,27 +101,25 @@ export class RuSlider extends RuSliderBase<number> {
   imports: [NgpRangeSliderTrack, NgpRangeSliderRange, NgpRangeSliderThumb, RuShape, RuLayer, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideRangeSliderState(), provideValueAccessor(() => RuRangeSlider)],
+  viewProviders: [QUIET_NUMBERS],
   host: { class: 'ru-slider ru-range-slider' },
   template: `
-    <div class="track" ngpRangeSliderTrack ruShape ruLayer="-2">
-      @for (t of ticks(); track t) {
-        <span class="tick" [style.left.%]="t * 100" [attr.data-on]="t >= fraction(value()[0]) && t <= fraction(value()[1]) ? '' : null"></span>
-      }
-      <div class="fill" ngpRangeSliderRange ruShape ruLayer="1" ruPaint="primary"></div>
-      @for (end of ends; track end.index) {
-        <span
-          class="thumb"
-          ngpRangeSliderThumb
-          ruShape
-          ruLayer="1"
-          ruPaint="control"
-          [attr.aria-label]="label() ? label() + ' ' + end.name : end.name"
-          (ngpRangeSliderThumbDragStart)="dragging.set(true)"
-          (ngpRangeSliderThumbDragEnd)="dragging.set(false)"
-        >
-          <span class="tip"><ru-sliding-number [value]="value()[end.index]" /></span>
-        </span>
-      }
+    <div class="well" ruShape ruLayer="-2">
+      <div class="track" ngpRangeSliderTrack>
+        <div class="fill" ngpRangeSliderRange ruShape ruLayer="1" ruPaint="primary"></div>
+        @for (end of ends; track end.index) {
+          <span
+            class="thumb"
+            ngpRangeSliderThumb
+            [attr.data-end]="end.name"
+            [attr.aria-label]="label() ? label() + ' ' + end.name : end.name"
+            (ngpRangeSliderThumbDragStart)="dragging.set(true)"
+            (ngpRangeSliderThumbDragEnd)="dragging.set(false)"
+          >
+            <span class="tip" aria-hidden="true"><ru-sliding-number [value]="value()[end.index]" /></span>
+          </span>
+        }
+      </div>
     </div>
   `,
   styleUrl: './slider.scss',

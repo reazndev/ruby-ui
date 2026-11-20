@@ -6,8 +6,8 @@
 // Geometry: track width/height, inner padding, knob size. --x is the knob's travel when on;
 // --stretch widens the knob on press, toward the side it is not on.
 :host {
-  --tw: 38px;
-  --th: 22px;
+  --tw: 46px;
+  --th: 26px;
   --pad: 3px;
   --kh: calc(var(--th) - 2 * var(--pad));
   --kw: var(--kh);
@@ -19,14 +19,6 @@
   gap: 12px;
   min-height: 24px;
   vertical-align: middle;
-}
-:host([data-look='icon']) {
-  --tw: 46px;
-  --th: 26px;
-}
-:host([data-look='liquid']) {
-  --tw: 52px;
-  --th: 28px;
 }
 :host([data-checked]) {
   --x: calc(var(--tw) - 2 * var(--pad) - var(--kw) - var(--stretch));
@@ -46,23 +38,20 @@
 :host([data-focus-visible]) .track {
   --s-focus: 1;
 }
-:host([data-checked]:not([data-look='liquid'])) .track {
+:host([data-checked]) .track {
   @include choice.ruby-paint;
   --s-inset: var(--pri-press-inset);
 }
 
-.knob,
-.flow {
+.knob {
   position: absolute;
   top: var(--pad);
   left: var(--pad);
-  height: var(--kh);
-  border-radius: min(var(--r), calc(var(--kh) / 2));
-}
-.knob {
   display: grid;
   place-items: center;
   width: calc(var(--kw) + var(--stretch));
+  height: var(--kh);
+  border-radius: min(var(--r), calc(var(--kh) / 2));
   transform: translateX(var(--x));
   transition:
     transform var(--t-move) var(--ease-spring),
@@ -73,8 +62,12 @@
   @include choice.hover-paint('p1');
   translate: 0 0.5px;
 }
+#{choice.$press} .knob {
+  translate: 0 1px;
+  transition-duration: var(--t-move), var(--t-move), var(--t-press);
+}
 
-// B · icon: the knob's glyph morphs from a cross to a check and turns ruby.
+// The glyph morphs from a cross to a check and turns ruby.
 .glyph {
   --icon-stroke: var(--icon-stroke-mark);
   font-size: 12px;
@@ -83,19 +76,4 @@
 }
 :host([data-checked]) .glyph {
   color: var(--accent-fg);
-}
-
-// C · liquid: ruby fills the track up to the knob's far edge and drains back when off.
-.flow {
-  width: calc(var(--x) + var(--kw) + var(--stretch));
-  opacity: 0;
-  transition:
-    width var(--t-move) var(--ease-spring),
-    opacity var(--t-hover) var(--ease-out) calc(var(--t-move) * 0.6);
-}
-:host([data-checked]) .flow {
-  opacity: 1;
-  transition:
-    width var(--t-move) var(--ease-spring),
-    opacity var(--t-press) var(--ease-out);
 }

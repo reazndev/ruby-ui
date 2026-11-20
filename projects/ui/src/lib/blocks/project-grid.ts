@@ -60,7 +60,7 @@ export type RuProjectGridLook = 'covers' | 'index' | 'gallery';
   host: { class: 'ru-project-grid', '[attr.data-look]': 'look()' },
   template: `
     @if (filters() && tags().length > 1) {
-      <ru-toggle-group class="ru-pg-filter" look="caps" [(value)]="picked" aria-label="Filter projects">
+      <ru-toggle-group class="ru-pg-filter" [(value)]="picked" aria-label="Filter projects">
         @for (tag of tags(); track tag) {
           <button [ruToggle]="tag">{{ tag }}</button>
         }

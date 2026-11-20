@@ -3,7 +3,7 @@
     <div class="ru-app-panel" ruShape data-layer="1">
       <div class="ru-app-line">
         <span class="ru-app-label">Theme</span>
-        <ru-segmented look="expand" [(value)]="theme.mode" aria-label="Theme">
+        <ru-segmented [(value)]="theme.mode" aria-label="Theme">
           @for (t of themes; track t.mode) {
             <button [ruToggle]="t.mode" [attr.aria-label]="t.label"><ru-icon [icon]="t.icon" /><span class="ru-toggle-label">{{ t.label }}</span></button>
           }
@@ -77,6 +77,6 @@
       }
       <ru-content-swap class="ru-app-speed" [key]="motion.speed()" [direction]="0">{{ speedName() }}</ru-content-swap>
     </div>
-    <ru-slider look="steps" [min]="0" [max]="speeds.length - 1" [value]="motion.speed()" (valueChange)="setSpeed($event)" label="Motion speed" />
+    <ru-slider [min]="0" [max]="speeds.length - 1" [value]="motion.speed()" (valueChange)="setSpeed($event)" label="Motion speed" />
   </div>
 </ng-template>
