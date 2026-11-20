@@ -3,6 +3,7 @@
  * WebGL2 when available, Canvas 2D otherwise. Framework-free.
  */
 import { RU_DURATION } from '../../foundations/motion/motion';
+import { GlProgram, glDraw, glProgram } from './gl';
 import { blueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
 import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
@@ -29,14 +30,6 @@ export interface PixelFxOptions {
 export const PIXEL_FX_DEFAULTS: PixelFxOptions = { mode: 'halftone', cell: 7, color: '--fg', pointer: true, trigger: 'none' };
 
 const MODES: Record<PixelFxMode, number> = { pixelate: 0, halftone: 1, crt: 2 };
-
-const VERT = `#version 300 es
-out vec2 vUv;
-void main() {
-  vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
-  vUv = p;
-  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
-}`;
 
 const FRAG = `#version 300 es
 precision highp float;
@@ -127,30 +120,16 @@ void main() {
   outColor = vec4(col, 1.0);
 }`;
 
-interface GlState {
-  gl: WebGL2RenderingContext;
-  program: WebGLProgram;
+const UNIFORMS = ['uTex', 'uMask', 'uRes', 'uCrop', 'uSrcScale', 'uCell', 'uMode', 'uUseMask', 'uScroll', 'uView', 'uPointer', 'uReach', 'uTime', 'uInk', 'uPaper', 'uSampled', 'uPaperLight'];
+
+interface GlState extends GlProgram {
   tex: WebGLTexture;
   mask: WebGLTexture;
-  vao: WebGLVertexArrayObject;
-  loc: Record<string, WebGLUniformLocation | null>;
 }
 
 function compile(gl: WebGL2RenderingContext): GlState | null {
-  const shader = (type: number, src: string) => {
-    const s = gl.createShader(type)!;
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error('[ruPixelFx]', gl.getShaderInfoLog(s));
-    return s;
-  };
-  const program = gl.createProgram()!;
-  gl.attachShader(program, shader(gl.VERTEX_SHADER, VERT));
-  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, FRAG));
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  const names = ['uTex', 'uMask', 'uRes', 'uCrop', 'uSrcScale', 'uCell', 'uMode', 'uUseMask', 'uScroll', 'uView', 'uPointer', 'uReach', 'uTime', 'uInk', 'uPaper', 'uSampled', 'uPaperLight'];
-  const loc = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(program, n)]));
+  const prog = glProgram(gl, FRAG, UNIFORMS, 'ruPixelFx');
+  if (!prog) return null;
   const texture = (filter: number) => {
     const t = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);
@@ -160,14 +139,7 @@ function compile(gl: WebGL2RenderingContext): GlState | null {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   };
-  return {
-    gl,
-    program,
-    tex: texture(gl.LINEAR_MIPMAP_LINEAR),
-    mask: texture(gl.NEAREST),
-    vao: gl.createVertexArray()!,
-    loc,
-  };
+  return { ...prog, tex: texture(gl.LINEAR_MIPMAP_LINEAR), mask: texture(gl.NEAREST) };
 }
 
 /** Draws a shader effect over the host's media child. */
@@ -270,7 +242,8 @@ export class PixelFx {
     return live || mask.busy || easing || (mode === 'crt' && f.speed > 0);
   }
 
-  private drawGl({ gl, program, tex, mask: maskTex, vao, loc }: GlState, f: PixelFrame, src: PixelSource, live: boolean, cell: number, mask: RevealMask): void {
+  private drawGl(state: GlState, f: PixelFrame, src: PixelSource, live: boolean, cell: number, mask: RevealMask): void {
+    const { gl, program, tex, mask: maskTex, loc } = state;
     const { mode, color, trigger } = this.options;
     gl.viewport(0, 0, f.width, f.height);
     gl.useProgram(program);
@@ -309,8 +282,7 @@ export class PixelFx {
     gl.uniform3f(loc['uPaper'], ...norm(this.paper));
     gl.uniform1f(loc['uSampled'], color === 'sampled' ? 1 : 0);
     gl.uniform1f(loc['uPaperLight'], luma(this.paper) > 0.5 ? 1 : 0);
-    gl.bindVertexArray(vao);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    glDraw(state);
   }
 
   /** Fallback: the same looks per cell, without the pointer lens and the barrel bend. */

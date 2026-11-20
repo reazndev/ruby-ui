@@ -50,6 +50,8 @@ export interface SurfaceOptions {
   pointer?: (event: PointerEventInfo) => void;
   /** Redraw on scroll (for scroll-linked effects). */
   scroll?: boolean;
+  /** Most backing pixels per CSS pixel, below the device ratio for soft art that needs fewer. */
+  resolution?: number;
 }
 
 /** Optional debug sink: set `globalThis.ruPixelDebug = []` to collect draw costs in ms. */
@@ -72,20 +74,8 @@ export class PixelSurface {
     private readonly name: string,
     private readonly options: SurfaceOptions,
   ) {
-    const canvas = (this.canvas = host.ownerDocument.createElement('canvas'));
-    canvas.setAttribute('aria-hidden', 'true');
-    canvas.className = 'ru-pixel-canvas';
-    Object.assign(canvas.style, {
-      position: 'absolute',
-      inset: '0',
-      width: '100%',
-      height: '100%',
-      display: 'block',
-      pointerEvents: 'none',
-      borderRadius: 'inherit',
-    });
-    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    host.appendChild(canvas);
+    // A canvas host is drawn into directly, so it can be the media source of another effect.
+    this.canvas = host instanceof HTMLCanvasElement ? host : this.cover(host);
 
     const resize = new ResizeObserver(() => this.resize());
     resize.observe(host);
@@ -128,7 +118,31 @@ export class PixelSurface {
   destroy(): void {
     this.pause();
     this.cleanups.forEach((fn) => fn());
-    this.canvas.remove();
+    if (this.canvas !== this.host) this.canvas.remove();
+  }
+
+  /** Backing pixels per CSS pixel: the device ratio, capped by `resolution`. */
+  get scale(): number {
+    return Math.min(devicePixelRatio || 1, this.options.resolution ?? Infinity);
+  }
+
+  /** Adds the canvas that covers the host (absolutely positioned, so no layout shift). */
+  private cover(host: HTMLElement): HTMLCanvasElement {
+    const canvas = host.ownerDocument.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.className = 'ru-pixel-canvas';
+    Object.assign(canvas.style, {
+      position: 'absolute',
+      inset: '0',
+      width: '100%',
+      height: '100%',
+      display: 'block',
+      pointerEvents: 'none',
+      borderRadius: 'inherit',
+    });
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    host.appendChild(canvas);
+    return canvas;
   }
 
   private pause(): void {
@@ -144,7 +158,7 @@ export class PixelSurface {
 
   /** Matches the backing store to the host at the current DPR. */
   private fit(): void {
-    const dpr = devicePixelRatio || 1;
+    const dpr = this.scale;
     const w = Math.round(this.host.clientWidth * dpr);
     const h = Math.round(this.host.clientHeight * dpr);
     if (w !== this.canvas.width || h !== this.canvas.height) {
@@ -160,7 +174,7 @@ export class PixelSurface {
     this.last = now;
     const speed = this.options.speed();
     if (speed > 0) this.time += dt / 1000 / speed;
-    const dpr = devicePixelRatio || 1;
+    const dpr = this.scale;
     const rect = this.options.scroll ? this.host.getBoundingClientRect() : null;
     const t0 = performance.now();
     const more = this.options.draw({
@@ -184,7 +198,7 @@ export class PixelSurface {
   private listenPointer(callback: (event: PointerEventInfo) => void): void {
     const handle = (type: PointerEventInfo['type']) => (e: PointerEvent) => {
       const rect = this.host.getBoundingClientRect();
-      const dpr = devicePixelRatio || 1;
+      const dpr = this.scale;
       const x = (e.clientX - rect.left) * dpr;
       const y = (e.clientY - rect.top) * dpr;
       this.pointer = { x, y, inside: type !== 'leave' };
