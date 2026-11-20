@@ -7,10 +7,12 @@ import { RuBlockAlign, RuBlockLayout, RuSegmented, RuToggle } from '@ruby/ui';
   imports: [RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-segmented [value]="layout()" (valueChange)="layout.set($event ?? 'stacked')" aria-label="Heading layout">
-      <button ruToggle="stacked">Stacked</button>
-      <button ruToggle="aside">Aside</button>
-    </ru-segmented>
+    @if (layouts()) {
+      <ru-segmented [value]="layout()" (valueChange)="layout.set($event ?? 'stacked')" aria-label="Heading layout">
+        <button ruToggle="stacked">Stacked</button>
+        <button ruToggle="aside">Aside</button>
+      </ru-segmented>
+    }
     @if (alignable()) {
       <ru-segmented [value]="align()" (valueChange)="align.set($event ?? 'center')" aria-label="Heading alignment">
         <button ruToggle="center">Center</button>
@@ -27,4 +29,6 @@ export class ScBlockSettings {
   readonly align = model<RuBlockAlign>('center');
   /** Footers always start, so their page hides the alignment switch. */
   readonly alignable = input(true);
+  /** The hero has no heading column, so its page hides the layout switch. */
+  readonly layouts = input(true);
 }

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwardRef } from '@angular/core';
 import { RuCartesianChart, RuChartBase, chartColor } from './chart';
+import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuChartFrame } from './frame';
 import { areaPath, linePath } from './paths';
 
@@ -14,17 +15,17 @@ let uid = 0;
  */
 @Component({
   selector: 'ru-area-chart',
-  imports: [RuChartFrame],
+  imports: [RuChartFrame, RuAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: RuChartBase, useExisting: forwardRef(() => RuAreaChart) }],
   host: { class: 'ru-chart', '[attr.data-mini]': 'mini() || null' },
   template: `
-    <ru-chart-frame>
+    <ru-chart-frame [ruSkeleton]="bones()">
       <svg:g ruChartMarks class="ru-chart-marks" [attr.clip-path]="'url(#' + id + '-clip)'">
         <svg:defs>
           <svg:clipPath [attr.id]="id + '-clip'">
-            <svg:rect x="0" y="0" [attr.width]="revealWidth()" [attr.height]="size().h" />
+            <svg:rect [attr.x]="plot().x - 6" y="0" [attr.width]="revealWidth() - plot().x + 6" [attr.height]="size().h" />
           </svg:clipPath>
           @for (s of bands(); track s.name) {
             <svg:linearGradient [attr.id]="id + '-fill-' + s.slot" x1="0" y1="0" x2="0" y2="1">
@@ -48,7 +49,6 @@ export class RuAreaChart extends RuCartesianChart {
   readonly kind = 'Area chart';
   readonly key = 'box';
   readonly hover = 'x';
-  readonly skeleton = 'line';
   protected readonly grow = false;
   protected readonly banded = false;
   readonly stacked = computed(() => false);

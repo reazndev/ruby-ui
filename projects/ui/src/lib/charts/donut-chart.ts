@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, effect
 import { RU_BOUNCE, RU_DURATION, springCurve } from '../foundations/motion/motion';
 import { RuSlidingNumber } from '../effects/sliding-number';
 import { ChartDot, ChartLegendItem, ChartRect, ChartTable, ChartTip, RuChartBase, chartColor } from './chart';
+import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuChartFrame } from './frame';
 import { ChartPoint, arcPath } from './paths';
 import { ChartTick, percentFormat } from './scale';
@@ -29,13 +30,13 @@ const spring = springCurve(RU_BOUNCE.calm);
  */
 @Component({
   selector: 'ru-donut-chart',
-  imports: [RuChartFrame, RuSlidingNumber],
+  imports: [RuChartFrame, RuAutoSkeleton, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: RuChartBase, useExisting: forwardRef(() => RuDonutChart) }],
   host: { class: 'ru-chart ru-donut', '[attr.data-mini]': 'mini() || null' },
   template: `
-    <ru-chart-frame>
+    <ru-chart-frame [ruSkeleton]="bones()">
       <svg:g ruChartMarks class="ru-chart-marks" [attr.data-hot]="active() !== null || null">
         @for (a of arcs(); track a.name) {
           <svg:path
@@ -47,6 +48,9 @@ const spring = springCurve(RU_BOUNCE.calm);
           />
         }
       </svg:g>
+      @if (bones()) {
+        <span ruChartOverlay class="ru-donut-bone" ruBone="50%" [style.left.px]="ring().cx" [style.top.px]="ring().cy" [style.width.px]="ring().r * 2 + ring().thickness"></span>
+      }
       @if (!mini() && !empty()) {
         <div ruChartOverlay class="ru-donut-center" [style.left.px]="ring().cx" [style.top.px]="ring().cy" aria-hidden="true">
           <ru-sliding-number class="ru-donut-value" [value]="center().value" [format]="format()" />
@@ -65,7 +69,6 @@ export class RuDonutChart extends RuChartBase {
   readonly kind = 'Donut chart';
   readonly key = 'box';
   readonly hover = 'none';
-  readonly skeleton = 'ring';
   override readonly legendPlace = 'side';
   readonly horizontal = signal(false);
   readonly valueTicks = signal<readonly ChartTick[]>([]);
@@ -110,8 +113,10 @@ export class RuDonutChart extends RuChartBase {
   protected readonly ring = computed(() => {
     const { w, h } = this.size();
     const thickness = this.mini() ? Math.max(3, Math.min(w, h) * 0.16) : THICKNESS;
-    const r = Math.max(0, Math.min(w, h) / 2 - thickness / 2 - 4);
-    return { cx: w / 2, cy: h / 2, r, thickness, gap: GAP };
+    const r = Math.max(0, Math.min(w, h) / 2 - thickness / 2 - (this.mini() ? 1 : 4));
+    // On a small ring the full gap and round ends would eat the slices, so the air scales down.
+    const gap = this.mini() ? Math.max(1.5, thickness * 0.3) : GAP;
+    return { cx: w / 2, cy: h / 2, r, thickness, gap };
   });
 
   /** Start and end angle of each slice, as drawn now. */
@@ -130,8 +135,9 @@ export class RuDonutChart extends RuChartBase {
 
   protected readonly arcs = computed(() => {
     const { cx, cy, r, thickness, gap } = this.ring();
-    // Round ends reach half the stroke past each end, so the gap is padded by the stroke.
-    const pad = r > 0 ? (gap + thickness) / r / 2 : 0;
+    // Round ends reach half the stroke past each end, so the gap is padded by the stroke. A mini
+    // ring has square ends (round ones would turn its slices into dots).
+    const pad = r > 0 ? (gap + (this.mini() ? 0 : thickness)) / r / 2 : 0;
     const count = this.target().filter((v) => v > 0).length;
     const active = this.active();
     return this.angles().map(([a0, a1], i) => {

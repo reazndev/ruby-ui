@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   RuAreaChart,
   RuBarChart,
@@ -22,26 +22,26 @@ import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/char
   template: `
     <sc-page title="Chart states and mini" lede="Loading, empty and error, and the sparkline size.">
       <ru-segmented class="pick" [value]="state()" (valueChange)="state.set($event ?? 'loading')" aria-label="State">
-        @for (s of states; track s) {
-          <button [ruToggle]="s">{{ s }}</button>
+        @for (s of states; track s.id) {
+          <button [ruToggle]="s.id">{{ s.label }}</button>
         }
       </ru-segmented>
       <div class="grid">
         <ru-card class="card">
           <span class="title">Requests</span>
-          <ru-line-chart [state]="state()" [labels]="days" [series]="blank() ? [] : line" aria-label="Requests per day">
+          <ru-line-chart [state]="state()" [labels]="days" [series]="shown(line)" aria-label="Requests per day">
             <button ruButton size="sm" variant="secondary" [icon]="retry" (click)="state.set('ready')">Retry</button>
           </ru-line-chart>
         </ru-card>
         <ru-card class="card">
           <span class="title">Sessions</span>
-          <ru-bar-chart [state]="state()" [labels]="weekdays" [series]="blank() ? [] : bars" aria-label="Sessions per weekday">
+          <ru-bar-chart [state]="state()" [labels]="weekdays" [series]="shown(bars)" aria-label="Sessions per weekday">
             <button ruButton size="sm" variant="secondary" [icon]="retry" (click)="state.set('ready')">Retry</button>
           </ru-bar-chart>
         </ru-card>
         <ru-card class="card">
           <span class="title">Tokens by model</span>
-          <ru-donut-chart [state]="state()" [slices]="blank() ? [] : slices" label="Tokens" aria-label="Tokens by model">
+          <ru-donut-chart [state]="state()" [slices]="state() === 'loading' ? pendingSlices : state() === 'empty' ? [] : slices" label="Tokens" aria-label="Tokens by model">
             <button ruButton size="sm" variant="secondary" [icon]="retry" (click)="state.set('ready')">Retry</button>
           </ru-donut-chart>
         </ru-card>
@@ -82,7 +82,7 @@ import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/char
     </sc-page>
   `,
   styles: `
-    .pick { align-self: flex-start; text-transform: capitalize; }
+    .pick { align-self: flex-start; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
     .card { display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; min-width: 0; }
     .wide { width: 100%; max-width: 720px; }
@@ -98,14 +98,25 @@ import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/char
 export class ChartStatesPage {
   protected readonly retry = ruRefreshCw;
   protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
-  protected readonly states: RuChartState[] = ['loading', 'empty', 'error', 'ready'];
+  protected readonly states: { id: RuChartState; label: string }[] = [
+    { id: 'loading', label: 'Loading' },
+    { id: 'empty', label: 'Empty' },
+    { id: 'error', label: 'Error' },
+    { id: 'ready', label: 'Ready' },
+  ];
   protected readonly state = signal<RuChartState>('loading');
-  /** No data yet: the first load shows a skeleton, an empty result says so. */
-  protected readonly blank = computed(() => this.state() === 'loading' || this.state() === 'empty');
+  /**
+   * The first load knows the series' names but no values yet, so the legend draws as bones; an
+   * empty result has neither.
+   */
+  protected shown(series: RuChartSeries[]): RuChartSeries[] {
+    const state = this.state();
+    return state === 'empty' ? [] : state === 'loading' ? series.map((s) => ({ ...s, values: [] })) : series;
+  }
   protected readonly refetching = signal(false);
   protected readonly days = dayLabels(30);
   protected readonly weekdays = WEEKDAYS;
-  protected readonly line = requests(30).slice(0, 1);
+  protected readonly line = requests(30);
   protected readonly area = tokensByModel(30);
   protected readonly bars: RuChartSeries[] = [{ name: 'Sessions', values: [312, 348, 371, 402, 356, 188, 142] }];
   protected readonly slices = [
@@ -114,6 +125,7 @@ export class ChartStatesPage {
     { name: 'Haiku', value: 18 },
     { name: 'Fable', value: 11 },
   ];
+  protected readonly pendingSlices = this.slices.map((s) => ({ ...s, value: 0 }));
   protected readonly minis: { label: string; value: string; kind: 'line' | 'area' | 'bar' | 'donut'; series: RuChartSeries[] }[] = [
     { label: 'Requests', value: '128K', kind: 'line', series: requests(30).slice(0, 1) },
     { label: 'Tokens', value: '3.1M', kind: 'area', series: tokensByModel(30).slice(0, 1) },

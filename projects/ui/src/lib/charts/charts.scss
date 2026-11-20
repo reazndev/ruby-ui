@@ -133,6 +133,13 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.ru-chart-wash {
+  transition: opacity var(--t-enter) var(--ease-out);
+
+  &[data-off] {
+    opacity: 0;
+  }
+}
 [data-mini] .ru-chart-line {
   stroke-width: 1.75;
 }
@@ -175,6 +182,9 @@
   stroke: var(--c);
   stroke-linecap: round;
   transition: opacity var(--t-hover) var(--ease-out);
+}
+[data-mini] .ru-donut-arc {
+  stroke-linecap: butt;
 }
 .ru-chart-marks[data-hot] .ru-donut-arc:not([data-active]) {
   opacity: 0.35;
@@ -232,7 +242,7 @@
   color: var(--gray-100);
   font: 500 12px/18px var(--font);
   white-space: nowrap;
-  translate: 14px -50%;
+  translate: calc(14px + var(--tip-nudge, 0px)) -50%;
   transform-origin: left center;
   transition: translate var(--t-move) var(--ease-out);
   animation: ru-chart-tip-in var(--t-enter) var(--ease-spring) backwards;
@@ -341,8 +351,15 @@
   opacity: 0.4;
   transition: opacity var(--t-enter) var(--ease-out);
 }
-.ru-chart-body:is([data-status='loading'], [data-status='empty'], [data-status='error']) :is(.ru-chart-svg, .ru-donut-center) {
+.ru-chart-body:is([data-status='empty'], [data-status='error']) :is(.ru-chart-svg, .ru-donut-center),
+.ru-donut .ru-chart-body[data-status='loading'] .ru-chart-svg {
   visibility: hidden;
+}
+// While a donut loads, the auto skeleton draws this circle as its one bone.
+.ru-donut-bone {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
 }
 .ru-chart-state {
   position: absolute;
@@ -350,7 +367,7 @@
   display: grid;
   place-items: center;
 }
-.ru-chart-skeleton {
+.ru-chart-rows {
   position: absolute;
   inset: 0;
   overflow: visible;
@@ -359,33 +376,6 @@
     stroke: var(--row-line);
     shape-rendering: crispEdges;
   }
-}
-.ru-chart-ghost-line,
-.ru-chart-ghost-ring {
-  fill: none;
-  stroke: var(--gray-300);
-  stroke-linecap: round;
-}
-.ru-chart-ghost-line {
-  stroke-width: 3;
-}
-.ru-chart-ghost-ring {
-  stroke-width: 14;
-}
-.ru-chart-ghost-fill {
-  fill: var(--gray-300);
-}
-// The skeleton sweep: a soft band of light that crosses, then rests a moment.
-.ru-chart-body[data-status='loading']::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%) no-repeat;
-  background-size: 260% 100%;
-  opacity: 0.8;
-  animation: ru-chart-sweep calc(1.8s * var(--speed)) var(--ease-io) infinite;
 }
 .ru-chart-message {
   position: relative;
@@ -427,8 +417,4 @@
     opacity: 0;
     scale: 0.94;
   }
-}
-@keyframes ru-chart-sweep {
-  0% { background-position: 100% 0; }
-  75%, 100% { background-position: 0% 0; }
 }
