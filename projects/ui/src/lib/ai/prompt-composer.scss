@@ -29,7 +29,8 @@
   display: block;
   width: 100%;
   min-width: 0;
-  max-height: 220px;
+  // A short screen (a phone with its keyboard up) keeps most of its height for the thread.
+  max-height: min(220px, 40dvh);
   margin: 0;
   padding: 0;
   border: 0;
