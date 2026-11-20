@@ -14,11 +14,23 @@
   overscroll-behavior: contain;
   scrollbar-width: none;
   border-radius: inherit;
-  outline-offset: calc(var(--focus-width) * -1);
 
+  &:focus-visible { outline: none; }
   &::-webkit-scrollbar { display: none; }
   &[data-axis='vertical'] { overflow: hidden auto; }
   &[data-axis='horizontal'] { overflow: auto hidden; }
+}
+
+// The focus ring sits on the host: on the viewport the edge mask would fade it out.
+.ru-scroll-area:has(> .ru-scroll-viewport:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(var(--focus-width) * -1);
+  pointer-events: none;
 }
 
 // The thumb: hidden at rest, shown while scrolling, dragging or hovering its track.
@@ -81,32 +93,10 @@
 .ru-scroll-area[data-orientation='vertical'] > .ru-scroll-viewport { --_dir: to bottom; }
 .ru-scroll-area[data-orientation='horizontal'] > .ru-scroll-viewport { --_dir: to right; }
 
-// Progressive blur: three bands, stronger toward the edge, each faded in by the scroll position.
-.ru-scroll-blur {
-  position: absolute;
+// Blur edge: the shared progressive blur, faded in by how much more there is past the edge.
+.ru-scroll-area > .ru-progressive-blur {
+  --ru-blur-size: 28px;
   z-index: 1;
-  pointer-events: none;
-
-  i {
-    position: absolute;
-    inset: 0;
-    mask-image: linear-gradient(var(--_to), #000 var(--_a), transparent var(--_b));
-  }
-  i:nth-child(1) { backdrop-filter: blur(1px); --_a: 40%; --_b: 100%; }
-  i:nth-child(2) { backdrop-filter: blur(2px); --_a: 20%; --_b: 70%; }
-  i:nth-child(3) { backdrop-filter: blur(4px); --_a: 0%; --_b: 40%; }
-}
-.ru-scroll-area[data-orientation='vertical'] > .ru-scroll-blur {
-  left: 0;
-  right: 0;
-  height: 28px;
-  &[data-side='start'] { top: 0; --_to: to bottom; opacity: calc(var(--_fs, 0) / 28); }
-  &[data-side='end'] { bottom: 0; --_to: to top; opacity: calc(var(--_fe, 0) / 28); }
-}
-.ru-scroll-area[data-orientation='horizontal'] > .ru-scroll-blur {
-  top: 0;
-  bottom: 0;
-  width: 28px;
-  &[data-side='start'] { left: 0; --_to: to right; opacity: calc(var(--_fs, 0) / 28); }
-  &[data-side='end'] { right: 0; --_to: to left; opacity: calc(var(--_fe, 0) / 28); }
+  &[data-side='top'], &[data-side='left'] { opacity: calc(var(--_fs, 0) / 28); }
+  &[data-side='bottom'], &[data-side='right'] { opacity: calc(var(--_fe, 0) / 28); }
 }
