@@ -11,6 +11,7 @@ import {
   model,
   untracked,
 } from '@angular/core';
+import { InteractivityChecker } from '@angular/cdk/a11y';
 import { RuIconButton } from '../actions';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer, RuShape } from '../foundations/shape';
@@ -58,7 +59,7 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
       <div class="text"><ng-content /></div>
       <span class="action"><ng-content select="[ruBannerAction]" /></span>
       @if (dismissible()) {
-        <button ruIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="open.set(false)"></button>
+        <button ruIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss()"></button>
       }
     </div>
   `,
@@ -80,6 +81,7 @@ export class RuBanner {
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RuMotion);
+  private readonly checker = inject(InteractivityChecker);
   private anim?: Animation;
   private shown: boolean | undefined;
 
@@ -89,6 +91,22 @@ export class RuBanner {
       untracked(() => this.toggle(open));
     });
     inject(DestroyRef).onDestroy(() => this.anim?.cancel());
+  }
+
+  /** Closes the banner; focus inside it moves on to what follows, never down to the page body. */
+  protected dismiss(): void {
+    const doc = this.host.ownerDocument;
+    if (this.host.contains(doc.activeElement)) this.neighbour()?.focus({ preventScroll: true });
+    this.open.set(false);
+  }
+
+  /** The first tabbable element after the banner, or the last one before it. */
+  private neighbour(): HTMLElement | null {
+    const tabbable = [...this.host.ownerDocument.body.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]')].filter(
+      (el) => !this.host.contains(el) && this.checker.isTabbable(el),
+    );
+    const after = (el: HTMLElement) => !!(this.host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return tabbable.find(after) ?? tabbable.filter((el) => !after(el)).at(-1) ?? null;
   }
 
   /** Collapses or expands the height (and any flex/grid row gap) with the content fading along. */
