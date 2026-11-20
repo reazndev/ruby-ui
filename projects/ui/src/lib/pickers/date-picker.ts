@@ -13,6 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { transformToFirstDayOfWeekNumber } from 'ng-primitives/date-picker';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import { RuButton } from '../actions/button';
 import { RuList, RuListItem } from '../display/list';
@@ -26,7 +27,7 @@ import { RuDialogTrigger } from '../overlays/dialog';
 import { RuDrawer } from '../overlays/drawer';
 import { RuPopover, RuPopoverTrigger } from '../overlays/popover';
 import { RuCalendar, RuRangeCalendar } from './calendar';
-import { addDays, dayKey, sameDay, startOfDay } from './dates';
+import { addDays, appFirstDayOfWeek, dayKey, sameDay, startOfDay } from './dates';
 import { RuSegmentSpec, RuSegments } from './segments';
 
 /** True below `px` wide, where pickers open a bottom sheet instead of a popover. */
@@ -119,7 +120,7 @@ export type RuDatePickerLook = 'presets' | 'field' | 'segments';
             }
           </ru-list>
         }
-        <ru-calendar bare autofocus [date]="date()" [focusedDate]="date() ?? today" (dateChange)="pick($event); done()" />
+        <ru-calendar bare autofocus [firstDayOfWeek]="firstDayOfWeek()" [date]="date()" [focusedDate]="date() ?? today" (dateChange)="pick($event); done()" />
       </div>
     </ng-template>
     <ng-template #pop>
@@ -136,6 +137,8 @@ export class RuDatePicker extends RuFormControl<Date | undefined> {
   readonly look = input<RuDatePickerLook>('presets');
   readonly placeholder = input('Pick a date');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
+  readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
 
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = ruCalendar;
@@ -268,6 +271,7 @@ export type RuDateRangePickerLook = 'presets' | 'field';
         <ru-range-calendar
           bare
           autofocus
+          [firstDayOfWeek]="firstDayOfWeek()"
           [startDate]="start()"
           [endDate]="end()"
           [focusedDate]="start() ?? today"
@@ -291,6 +295,8 @@ export class RuDateRangePicker {
   readonly look = input<RuDateRangePickerLook>('presets');
   readonly placeholder = input('Pick dates');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
+  /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
+  readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
 
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = ruCalendar;

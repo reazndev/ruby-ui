@@ -30,7 +30,6 @@ import {
   injectDatePickerState,
   injectDatePickerWeek,
   injectDateRangePickerState,
-  provideDatePickerConfig,
 } from 'ng-primitives/date-picker';
 import { RuContentSwap } from '../effects/content-swap';
 import { SwapSnapshot, playSwap, snapshotSwap } from '../effects/swap';
@@ -39,7 +38,7 @@ import { RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
 import { ruChevronLeft, ruChevronRight } from '../icons/icons';
 import { RU_CALENDAR_HOVER, RuRangeBand } from './range-band';
-import { addDays, sameDay, startOfWeek } from './dates';
+import { CALENDAR_CONFIG, addDays, sameDay, startOfWeek } from './dates';
 
 /**
  * - `month`: the whole month; the picked day is a raised ruby disc.
@@ -47,8 +46,6 @@ import { addDays, sameDay, startOfWeek } from './dates';
  */
 export type RuCalendarView = 'month' | 'week';
 
-/** Monday first. Override with ng-primitives' `provideDatePickerConfig`. */
-const CONFIG = provideDatePickerConfig({ firstDayOfWeek: 1 });
 
 /** Marks the row that holds the focused day, so the week strip can show only that row. */
 @Directive({
@@ -222,6 +219,8 @@ export class RuCalendarMonth {
  *
  *   <ru-calendar [(date)]="due" />
  *   <ru-calendar view="week" [(date)]="due" />
+ *   <ru-calendar firstDayOfWeek="7" [(date)]="due" />   Sunday first (default Monday, or the app's
+ *                                                         `provideDatePickerConfig`)
  *
  * Today is marked with a dot; the picked day is ruby. `bare` drops the card and `autofocus`
  * focuses the day, for use inside a popover or sheet.
@@ -231,7 +230,7 @@ export class RuCalendarMonth {
   imports: [RuCalendarMonth],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [CONFIG],
+  providers: [CALENDAR_CONFIG],
   hostDirectives: [
     {
       directive: NgpDatePicker,
@@ -242,6 +241,7 @@ export class RuCalendarMonth {
         'ngpDatePickerDisabled: disabled',
         'ngpDatePickerDateDisabled: dateDisabled',
         'ngpDatePickerFocusedDate: focusedDate',
+        'ngpDatePickerFirstDayOfWeek: firstDayOfWeek',
       ],
       outputs: ['ngpDatePickerDateChange: dateChange', 'ngpDatePickerFocusedDateChange: focusedDateChange'],
     },
@@ -270,7 +270,7 @@ export class RuCalendar {
   imports: [RuCalendarMonth],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [CONFIG],
+  providers: [CALENDAR_CONFIG],
   hostDirectives: [
     {
       directive: NgpDateRangePicker,
@@ -282,6 +282,7 @@ export class RuCalendar {
         'ngpDateRangePickerDisabled: disabled',
         'ngpDateRangePickerDateDisabled: dateDisabled',
         'ngpDateRangePickerFocusedDate: focusedDate',
+        'ngpDateRangePickerFirstDayOfWeek: firstDayOfWeek',
       ],
       outputs: [
         'ngpDateRangePickerStartDateChange: startDateChange',
