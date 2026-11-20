@@ -9,21 +9,18 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   template: `
     <sc-page title="Aspect frame" lede="Media at a fixed ratio, clipped to the G2 outline.">
       <sc-versions>
-        <sc-version name="A" label="G2 frame">
+        <sc-version name="G2 frame" label="default">
           <ru-aspect-frame class="demo" ratio="7/5">
             <img src="demo/pixel-dunes.jpg" alt="Dunes" />
           </ru-aspect-frame>
         </sc-version>
-        <sc-version name="B" label="Notched action">
+        <sc-version name="Notched action" label="shape + ruFrameAction">
           <ru-aspect-frame class="demo" ratio="7/5" [shape]="notch" [shapeTarget]="open">
             <img src="demo/pixel-orbs.jpg" alt="Orbs" />
             <span #open ruFrameAction class="act">
               <button ruIconButton round variant="secondary" [icon]="ruExpand" aria-label="Open"></button>
             </span>
           </ru-aspect-frame>
-        </sc-version>
-        <sc-version name="C" label="Loading field">
-          <ru-aspect-frame class="demo" ratio="7/5"></ru-aspect-frame>
         </sc-version>
       </sc-versions>
 

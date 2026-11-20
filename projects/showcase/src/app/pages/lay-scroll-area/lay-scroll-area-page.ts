@@ -9,7 +9,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   template: `
     <sc-page title="Scroll area" lede="The thumb shows while you scroll; edges fade where there is more.">
       <sc-versions>
-        @for (v of versions; track v.name) {
+        @for (v of versions; track v.edge) {
           <sc-version [name]="v.name" [label]="v.label">
             <ru-card class="demo box">
               <ru-scroll-area class="area" [edge]="v.edge">
@@ -23,7 +23,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-versions>
 
       <sc-section title="Horizontal">
-        <ru-scroll-area orientation="horizontal" edge="fade" class="h">
+        <ru-scroll-area orientation="horizontal" class="h">
           <div class="chips">
             @for (r of rows; track r.n) {
               <ru-chip variant="sunken">{{ r.title }}</ru-chip>
@@ -47,9 +47,9 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 })
 export class LayScrollAreaPage {
   protected readonly versions: { name: string; label: string; edge: RuScrollEdge }[] = [
-    { name: 'A', label: 'Overlay thumb', edge: 'none' },
-    { name: 'B', label: 'Edge fade', edge: 'fade' },
-    { name: 'C', label: 'Blur edge', edge: 'blur' },
+    { name: 'Edge fade', label: 'default', edge: 'fade' },
+    { name: 'Blur edge', label: 'edge=blur', edge: 'blur' },
+    { name: 'Plain', label: 'edge=none', edge: 'none' },
   ];
   protected readonly rows = [
     'Inbox', 'Drafts', 'Sent', 'Archive', 'Spam', 'Design review', 'Roadmap', 'Billing', 'Changelog',

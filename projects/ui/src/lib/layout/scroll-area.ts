@@ -12,7 +12,7 @@ import {
 
 /**
  * - `none`: content runs to the edge.
- * - `fade`: content fades out toward an edge that has more to scroll.
+ * - `fade` (default): content fades out toward an edge that has more to scroll.
  * - `blur`: the fade plus a progressive blur over that edge.
  */
 export type RuScrollEdge = 'none' | 'fade' | 'blur';
@@ -26,7 +26,8 @@ const EDGE = 28;
  * over the track, and fades away when idle. The thumb can be dragged. Native scrolling, so wheel,
  * touch and keyboard (the viewport is focusable) all work.
  *
- *   <ru-scroll-area style="height: 240px" edge="fade">…long content…</ru-scroll-area>
+ *   <ru-scroll-area style="height: 240px">…long content…</ru-scroll-area>
+ *   <ru-scroll-area edge="blur">…</ru-scroll-area>   fade plus a progressive blur; `none` for no fade
  */
 @Component({
   selector: 'ru-scroll-area',
@@ -51,7 +52,7 @@ const EDGE = 28;
 })
 export class RuScrollArea {
   readonly orientation = input<'vertical' | 'horizontal'>('vertical');
-  readonly edge = input<RuScrollEdge>('none');
+  readonly edge = input<RuScrollEdge>('fade');
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
