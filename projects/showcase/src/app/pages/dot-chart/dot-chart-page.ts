@@ -19,7 +19,7 @@ const DAYS = [
       </div>
 
       <sc-section title="Fits width">
-        <ru-dot-chart [values]="days()" [rows]="7" [dot]="24" [color]="0" [accent]="days().length - 1" [(active)]="hovered" aria-label="Requests per hour" />
+        <ru-dot-chart [values]="days()" [rows]="7" [dot]="16" [color]="0" [accent]="days().length - 1" [(active)]="hovered" aria-label="Requests per hour" />
       </sc-section>
 
       <sc-section title="Narrow container">

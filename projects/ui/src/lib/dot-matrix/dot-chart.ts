@@ -61,10 +61,11 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
       width: 100%;
       min-width: 0;
       touch-action: pan-y;
-      border-radius: 4px;
       outline: none;
     }
-    :host(:focus-visible) {
+    /* The host spans the container; the ring hugs the dots, which may stop short of its width. */
+    :host(:focus-visible) ru-dot-matrix {
+      border-radius: 4px;
       outline: var(--focus-width) solid var(--focus);
       outline-offset: calc(var(--focus-offset) + 2px);
     }
