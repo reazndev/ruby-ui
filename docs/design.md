@@ -50,6 +50,17 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 `--hover-fill`, `--row-line`. Roles are emitted with each theme, so `data-theme` on any element
 themes that subtree.
 
+`--accent-fg` is ruby for marks, icons and text on neutral surfaces: a check, a radio dot, an
+active nav label. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.4:1), so
+dark mode lifts ruby bright 15% toward white: 5.1:1 on the ground, 4.8:1 on +1, 4.3:1 on +2. Light
+mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
+Components that still use `--ruby-bright` for marks (choice) should move to it.
+
+### Spacing
+
+`--space-0` … `--space-8`: 0 2 4 8 12 16 24 32 48px (`$space` in `_tokens.scss`). Gaps multiply a
+step by `--density`, like control heights do.
+
 ### Status colors
 
 | Role | Default hue | Tokens |

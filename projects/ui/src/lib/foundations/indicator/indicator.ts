@@ -29,10 +29,19 @@ export class RuIndicator {
   private observer: ResizeObserver | null = null;
   private observed: HTMLElement | null = null;
   private at: { x: number; y: number; w: number; h: number } | null = null;
+  private frame = 0;
 
   constructor() {
     afterNextRender(() => {
-      this.observer = new ResizeObserver(() => this.place(false));
+      // Resizes snap a frame later: writing the thumb's size inside the callback would resize a
+      // shaped thumb's own observer in the same pass ("ResizeObserver loop completed…").
+      this.observer = new ResizeObserver(() => {
+        if (this.frame) return;
+        this.frame = requestAnimationFrame(() => {
+          this.frame = 0;
+          this.place(false);
+        });
+      });
       const track = this.thumb.offsetParent;
       if (track) this.observer.observe(track);
       this.place(false);
@@ -41,7 +50,10 @@ export class RuIndicator {
       this.item();
       this.place(this.at !== null);
     });
-    inject(DestroyRef).onDestroy(() => this.observer?.disconnect());
+    inject(DestroyRef).onDestroy(() => {
+      cancelAnimationFrame(this.frame);
+      this.observer?.disconnect();
+    });
   }
 
   /** Moves the thumb to the item; `animate` false snaps it there. */

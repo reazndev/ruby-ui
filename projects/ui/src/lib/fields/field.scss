@@ -95,9 +95,18 @@
 
 // ── B · Floating label ──────────────────────────────────────────────────
 
+// The value sits `--float-top` below centre under the floated label; a leading icon moves down
+// with it, so icon and value share a line.
 .ru-field[data-variant='floating'] {
   --pad: 16px;
+  --float-top: 15px;
   height: calc(48px * var(--density));
+
+  > ru-icon {
+    transition:
+      color var(--t-hover) var(--ease-out),
+      translate var(--t-move) var(--ease-spring);
+  }
 
   > .ru-label {
     position: absolute;
@@ -116,14 +125,17 @@
   &:has(> ru-icon ~ .ru-label) > .ru-label { left: calc(var(--pad) + 16px + var(--icon-gap)); }
 
   > .ru-input {
-    padding-top: 15px;
     &::placeholder { opacity: 0; transition: opacity var(--t-hover) var(--ease-out); }
   }
+  // Without a label inside there is nothing to float: the value stays centred.
+  &:has(> .ru-label) > .ru-input { padding-top: var(--float-top); }
+  &:not(:has(> .ru-label)) > .ru-input::placeholder { opacity: 1; }
 
   &:is(:focus-within, [data-filled]) > .ru-label {
     color: var(--fg-2);
     transform: translateY(calc(-50% - 10px)) scale(0.78);
   }
+  &:has(> .ru-label):is(:focus-within, [data-filled]) > ru-icon { translate: 0 calc(var(--float-top) / 2); }
   &:focus-within > .ru-input::placeholder { opacity: 1; }
 }
 

@@ -115,7 +115,7 @@
   display: flex;
   align-self: stretch;
   flex: none;
-  margin: calc(var(--lip) + var(--pocket-gap)) var(--pocket-gap) calc(var(--lip) + var(--pocket-gap)) 0;
+  margin: calc(var(--lip) + var(--pocket-gap)) 0;
   border-radius: var(--r);
 
   .ru-nf-btn {

@@ -15,7 +15,8 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/ui/tsconfig.lib.json"
+            "tsConfig": "projects/ui/tsconfig.lib.json",
+            "assets": [{ "glob": "*.scss", "input": "projects/ui/styles", "output": "styles" }]
           },
           "configurations": {
             "production": {},

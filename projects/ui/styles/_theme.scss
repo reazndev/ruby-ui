@@ -15,6 +15,12 @@ $roles: (
   'page': 'var(--l-0-bg)',
 );
 
+// Ruby marks, icons and text on neutral surfaces (checks, radio dots, active labels). The brand
+// ruby is too dark on the dark layers, so dark lifts the bright ruby: 5.1:1 on the ground,
+// 4.8:1 on +1 and 4.3:1 on +2.
+$accent-fg-light: ('accent-fg': 'var(--ruby-700)');
+$accent-fg-dark: ('accent-fg': 'color-mix(in oklab, var(--ruby-bright), #fff 15%)');
+
 // Status roles. Danger uses the red-orange `red` scale so it never reads as the ruby brand.
 // Each status has: solid fill, text on the page, tint fill, line and text on the solid.
 $status: (
@@ -72,6 +78,7 @@ $hover-dark: (
   @include tokens.emit(layers.$layers-light);
   @include tokens.emit($hover-light);
   @include tokens.emit($roles);
+  @include tokens.emit($accent-fg-light);
   @include status-roles;
   @include primary;
 }
@@ -82,6 +89,7 @@ $hover-dark: (
   @include tokens.emit(layers.$layers-dark);
   @include tokens.emit($hover-dark);
   @include tokens.emit($roles);
+  @include tokens.emit($accent-fg-dark);
   @include status-roles;
   @include primary;
 }

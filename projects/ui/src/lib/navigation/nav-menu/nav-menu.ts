@@ -40,7 +40,7 @@ import { RuIcon } from '../../icons/icon';
 import { ruChevronDown } from '../../icons/icons';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
-import { redrawWhileMoving } from '../shared/follow';
+import { shapeFollower } from '../shared/follow';
 
 /**
  * - `slide`: one floating panel below the bar that slides and resizes between triggers.
@@ -167,6 +167,7 @@ export class RuNavMenu {
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly shape = viewChild.required(RuShape);
   private readonly join = viewChild.required<ElementRef<HTMLElement>>('join');
+  private readonly follow = shapeFollower(this.shape, () => [this.viewport().nativeElement, this.join().nativeElement]);
 
   protected readonly hot = signal<HTMLElement | null>(null);
   /** The item whose panel is shown; kept while the panel closes so it can animate out. */
@@ -197,7 +198,7 @@ export class RuNavMenu {
     afterRenderEffect(() => {
       this.joinTo();
       this.variant();
-      untracked(() => this.follow());
+      untracked(this.follow);
     });
   }
 
@@ -275,10 +276,6 @@ export class RuNavMenu {
     );
   }
 
-  private follow(): void {
-    const shape = this.shape();
-    redrawWhileMoving(this, () => shape.redraw(), () => [this.viewport().nativeElement, this.join().nativeElement]);
-  }
 }
 
 export const RU_NAV_MENU = [RuNavMenu, RuNavItem, RuNavContent, RuNavLink] as const;

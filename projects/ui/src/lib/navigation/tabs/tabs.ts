@@ -25,7 +25,7 @@ import { RuIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
-import { redrawWhileMoving } from '../shared/follow';
+import { shapeFollower } from '../shared/follow';
 
 /**
  * - `joined`: the active tab melts into a raised panel with two concave corners (the sketch).
@@ -142,6 +142,7 @@ export class RuTabs {
   private readonly panelList = contentChildren(RuTabPanel, { descendants: true });
   private readonly frame = viewChild.required(RuShape);
   private readonly panels = viewChild.required<ElementRef<HTMLElement>>('panels');
+  private readonly follow = shapeFollower(this.frame, () => [this.join(), this.panels().nativeElement]);
 
   readonly activeTab = computed(() => this.tabs().find((t) => t.active())?.el ?? null);
   protected readonly joined = computed(() => JOINED.includes(this.variant()));
@@ -153,10 +154,7 @@ export class RuTabs {
     this.tabset.valueChange.subscribe((next) => this.swap(next));
     afterRenderEffect(() => {
       this.activeTab();
-      const thumb = untracked(this.join);
-      if (!thumb) return;
-      const frame = untracked(this.frame);
-      redrawWhileMoving(this, () => frame.redraw(), () => [thumb, this.panels().nativeElement]);
+      if (untracked(this.join)) untracked(this.follow);
     });
   }
 

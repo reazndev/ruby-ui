@@ -28,6 +28,9 @@ $durations: (
 // Index = the value of data-speed on <html>, as in RU_SPEEDS.
 $speeds: (0, 0.55, 0.75, 1, 1.35, 1.8);
 
+// Spacing scale, as --space-0 … --space-8. Gaps multiply it by --density.
+$space: (0px, 2px, 4px, 8px, 12px, 16px, 24px, 32px, 48px);
+
 // Stacking order of everything that floats. Equal values resolve by DOM order (portals append last).
 $z: (
   'raised': 1,
@@ -39,7 +42,7 @@ $z: (
   'toast': 60,
 );
 
-// A damped spring sampled into CSS linear(): the same curve as springEasing() in motion.ts,
+// A damped spring sampled into CSS linear(): the same curve as springEasing() in spring.ts,
 // so CSS transitions and the Web Animations API share one spring.
 @function spring($bounce: 0.12) {
   $z: math.max(0.08, 1 - $bounce);
@@ -81,9 +84,17 @@ $z: (
   }
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  // Calm spring for thumbs, menus and toasts; bouncy spring (~10% overshoot) for toggles and the
+  // accordion. Same bounces as RU_BOUNCE in spring.ts.
   --ease-spring: var(--ease-out);
+  --ease-bounce: var(--ease-out);
   @supports (transition-timing-function: linear(0, 1)) {
     --ease-spring: #{spring(0.12)};
+    --ease-bounce: #{spring(0.42)};
+  }
+
+  @each $value in $space {
+    --space-#{list.index($space, $value) - 1}: #{$value};
   }
 
   --focus-width: 2px;

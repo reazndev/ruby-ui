@@ -41,14 +41,20 @@ export function cleanGeometry({ points, radii }: ShapeGeometry): ShapeGeometry {
     R[0] = Math.max(R[0], R.pop()!);
     P.pop();
   }
+  // Removing a point changes its neighbour's corner (a spike out and back leaves two equal points),
+  // so step back and check that one again.
   for (let i = 0; i < P.length && P.length > 3; ) {
-    const a = P[(i - 1 + P.length) % P.length];
+    const h = (i - 1 + P.length) % P.length;
+    const a = P[h];
     const b = P[i];
     const c = P[(i + 1) % P.length];
     const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
-    if (Math.abs(cross) < 0.01) {
+    const same = near(a, b);
+    if (same || Math.abs(cross) < 0.01) {
+      if (same) R[h] = Math.max(R[h], R[i]);
       P.splice(i, 1);
       R.splice(i, 1);
+      i = Math.max(0, i - 1);
     } else i++;
   }
   return { points: P, radii: R };
@@ -186,18 +192,70 @@ export function shapePath(geometry: ShapeGeometry, smooth: number): string {
  */
 export function offsetGeometry(geometry: ShapeGeometry, distance: number): ShapeGeometry {
   const clean = cleanGeometry(geometry);
-  const cs = corners(clean);
-  // Outward normal of a clockwise edge with direction (dx, dy), in screen coordinates.
-  const normal = (dir: Point): Point => [dir[1], -dir[0]];
-  return {
-    points: cs.map(({ p, u, v }) => {
-      const a = normal(u);
-      const b = normal(v);
-      const k = distance / Math.max(0.05, 1 + a[0] * b[0] + a[1] * b[1]);
-      return [p[0] + k * (a[0] + b[0]), p[1] + k * (a[1] + b[1])] as Point;
-    }),
-    radii: cs.map(({ want, convex }) => (convex ? (want > 0 ? want + distance : 0) : Math.max(0, want - distance))),
-  };
+  if (clean.points.length < 3) return { points: [], radii: [] };
+  // Each edge shifted outward along its normal (clockwise on screen: (dy, −dx)). `want` is the
+  // radius asked for at the corner where the edge starts.
+  let lines: OffsetLine[] = corners(clean).map(({ p, v, want }) => ({
+    o: [p[0] + v[1] * distance, p[1] - v[0] * distance],
+    d: v,
+    want,
+  }));
+  // Narrow concave cuts (a pinched seam, a deep notch) close up when grown: an edge whose offset
+  // runs backwards has vanished, so drop it and meet its neighbours directly, until none inverts.
+  for (let guard = lines.length; guard > 0 && lines.length >= 3; guard--) {
+    const points = lines.map((line, i) => meet(lines[(i - 1 + lines.length) % lines.length], line));
+    const gone = lines.findIndex((line, i) => {
+      const a = points[i];
+      const b = points[(i + 1) % lines.length];
+      return !a || !b || (b[0] - a[0]) * line.d[0] + (b[1] - a[1]) * line.d[1] <= 0;
+    });
+    if (gone < 0) {
+      return {
+        points: points as Point[],
+        radii: lines.map((line, i) => {
+          const prev = lines[(i - 1 + lines.length) % lines.length];
+          const convex = prev.d[0] * line.d[1] - prev.d[1] * line.d[0] > 0;
+          return convex ? (line.want > 0 ? line.want + distance : 0) : Math.max(0, line.want - distance);
+        }),
+      };
+    }
+    lines = dropLine(lines, gone);
+  }
+  return { points: [], radii: [] };
+}
+
+interface OffsetLine {
+  /** A point on the line, its unit direction, and the radius at the corner where it starts. */
+  readonly o: Point;
+  readonly d: Point;
+  readonly want: number;
+}
+
+/** Where two lines cross, or null when they run parallel. */
+function meet(a: OffsetLine, b: OffsetLine): Point | null {
+  const cross = a.d[0] * b.d[1] - a.d[1] * b.d[0];
+  if (Math.abs(cross) < 1e-6) return null;
+  const t = ((b.o[0] - a.o[0]) * b.d[1] - (b.o[1] - a.o[1]) * b.d[0]) / cross;
+  return [a.o[0] + t * a.d[0], a.o[1] + t * a.d[1]];
+}
+
+/**
+ * Removes a vanished edge. The next corner inherits the larger radius. If its neighbours then run
+ * parallel, the sliver between them has closed too: the same direction merges into one line,
+ * opposite directions (the two walls of a cut) both go.
+ */
+function dropLine(lines: readonly OffsetLine[], i: number): OffsetLine[] {
+  const n = lines.length;
+  const next = (i + 1) % n;
+  const rest = lines.map((line, j) => (j === next ? { ...line, want: Math.max(line.want, lines[i].want) } : line));
+  rest.splice(i, 1);
+  const at = i % rest.length;
+  const prev = rest[(at - 1 + rest.length) % rest.length];
+  const cur = rest[at];
+  if (rest.length < 3 || meet(prev, cur)) return rest;
+  const same = prev.d[0] * cur.d[0] + prev.d[1] * cur.d[1] > 0;
+  const drop = same ? [at] : [at, (at - 1 + rest.length) % rest.length];
+  return rest.filter((_, j) => !drop.includes(j));
 }
 
 /** One path for several outlines, as separate subpaths. */

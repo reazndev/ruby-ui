@@ -25,7 +25,7 @@ import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { RuIcon } from '../../icons/icon';
 import { RuIconData } from '../../icons/format';
 import { ruChevronDown, ruPanelLeft } from '../../icons/icons';
-import { redrawWhileMoving } from '../shared/follow';
+import { shapeFollower } from '../shared/follow';
 import { sideTabsShape } from '../shared/shapes';
 
 /**
@@ -146,6 +146,7 @@ export class RuSidebar {
   private readonly aside = viewChild.required<ElementRef<HTMLElement>>('aside');
   private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
   private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
+  private readonly follow = shapeFollower(this.frame, () => [this.thumb().nativeElement, this.aside().nativeElement]);
   protected readonly joined = computed(() => this.variant() === 'joined');
   protected readonly kind = computed<ShapeKind>(() => (this.joined() ? sideTabsShape : () => null));
   /** The active item, unless its section is folded away. */
@@ -165,10 +166,7 @@ export class RuSidebar {
       this.activeEl();
       this.collapsed();
       this.variant();
-      untracked(() => {
-        const frame = this.frame();
-        redrawWhileMoving(this, () => frame.redraw(), () => [this.thumb().nativeElement, this.aside().nativeElement]);
-      });
+      untracked(this.follow);
     });
   }
 }

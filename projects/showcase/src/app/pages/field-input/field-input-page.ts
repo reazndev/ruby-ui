@@ -66,9 +66,14 @@ const badEmail = () => {
             <div class="state">
               <span class="cap">{{ v.name }} · error</span>
               <ru-form-field>
-                <label ruLabel class="sr">Email</label>
+                @if (v.variant !== 'floating') {
+                  <label ruLabel class="sr">Email</label>
+                }
                 <ru-field [variant]="v.variant">
                   <ru-icon [icon]="ruAtSign" />
+                  @if (v.variant === 'floating') {
+                    <label ruLabel>Email</label>
+                  }
                   <input ruInput [formControl]="v.error" />
                 </ru-field>
                 <p ruError="email">Not an email address.</p>
