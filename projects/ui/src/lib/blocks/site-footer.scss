@@ -11,11 +11,6 @@
   border-top: 1px solid var(--row-line);
 }
 
-.ru-footer-top {
-  display: grid;
-  gap: 32px;
-}
-
 .ru-footer-brand {
   font-size: 15px;
   font-weight: 650;
@@ -26,6 +21,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px 24px;
+}
+
+@container (min-width: 520px) {
+  .ru-footer-cols { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 }
 
 .ru-footer-col {
@@ -62,15 +61,4 @@
   margin: 0;
   font-size: 12px;
   color: var(--fg-3);
-}
-
-.ru-footer-mark { padding-block: 8px; }
-
-@container (min-width: 720px) {
-  .ru-footer-top {
-    grid-template-columns: minmax(160px, 1fr) minmax(0, 2.4fr);
-  }
-  .ru-footer-cols {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  }
 }

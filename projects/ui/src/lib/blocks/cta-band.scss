@@ -1,65 +1,41 @@
-@use 'type';
-
 .ru-cta-band {
   display: block;
   container-type: inline-size;
 }
 
-.ru-cta-surface { border-radius: var(--r-card); }
-
-// The band's own surface, or the inner surface of the notch look's card.
-.ru-cta-surface:not(.ru-card),
-.ru-cta-band .ru-card-surface {
+.ru-cta-surface {
   position: relative;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 22px;
-  padding: 40px 28px;
-}
-
-.ru-cta-copy {
-  position: relative;
-  display: grid;
-  gap: 10px;
-}
-
-.ru-cta-heading {
-  @include type.display(28px, 40px);
-  max-width: 20ch;
-}
-
-.ru-cta-text { @include type.lede; }
-
-.ru-cta-actions {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  padding: 56px 28px;
+  border-radius: var(--r-card);
 }
 
 @container (min-width: 720px) {
-  .ru-cta-band:not([data-look='grid']) :is(.ru-cta-surface:not(.ru-card), .ru-card-surface) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 44px 40px;
-  }
+  .ru-cta-surface { padding-inline: 40px; }
 }
 
-// ── Grid: centred copy over a rippling dot grid ─────────────────────────────
-
-.ru-cta-band[data-look='grid'] .ru-cta-surface {
-  align-items: center;
-  padding-block: 56px;
-  text-align: center;
-
-  .ru-cta-copy { justify-items: center; }
-  .ru-cta-actions { justify-content: center; }
+// Above the dot grid.
+.ru-cta-block {
+  position: relative;
+  --block-gap: 22px;
 }
 
-.ru-cta-band .ru-cta-grid {
+.ru-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: var(--block-align);
+  gap: 10px;
+}
+
+// Aside: the actions sit on the right, level with the heading.
+@container (min-width: 760px) {
+  .ru-cta-band .ru-cta-block[data-layout='aside'] > .ru-block-inner { align-items: center; }
+  .ru-cta-block[data-layout='aside'] .ru-cta-actions { justify-content: flex-end; }
+}
+
+// ── Ripple: a dot grid that clears under the copy ───────────────────────────
+
+.ru-cta-grid {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -69,21 +45,11 @@
   mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 35%, #000 100%);
 }
 
-// ── Notch: room for the corner action ───────────────────────────────────────
-
-@container (max-width: 719px) {
-  .ru-cta-band[data-look='notch'] .ru-card-surface { padding-top: 64px; }
-}
-
-@container (min-width: 720px) {
-  .ru-cta-band[data-look='notch'] .ru-card-surface { padding-right: 72px; }
-}
-
 // ── Ruby: light text on the ruby fill ───────────────────────────────────────
 
 .ru-cta-band[data-look='ruby'] .ru-cta-surface {
   color: var(--ruby-on);
 
-  .ru-cta-heading { color: var(--ruby-on); }
-  .ru-cta-text { color: color-mix(in oklab, var(--ruby-on) 78%, transparent); }
+  :is(.ru-block-heading, .ru-block-eyebrow) { color: var(--ruby-on); }
+  .ru-block-lede { color: color-mix(in oklab, var(--ruby-on) 78%, transparent); }
 }

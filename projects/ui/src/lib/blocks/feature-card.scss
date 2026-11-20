@@ -24,11 +24,6 @@
   border-radius: calc(var(--r-card) - var(--feature-inset));
 }
 
-.ru-feature-card[data-stage='bare'] .ru-feature-demo {
-  justify-items: start;
-  padding: 10px 10px 0;
-}
-
 .ru-feature-copy {
   display: grid;
   gap: 4px;

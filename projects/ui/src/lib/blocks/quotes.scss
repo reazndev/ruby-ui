@@ -1,5 +1,3 @@
-@use 'type';
-
 // ── Logo strip ──────────────────────────────────────────────────────────────
 
 .ru-logo-strip {
@@ -23,7 +21,9 @@
 
 // ── Quotes ──────────────────────────────────────────────────────────────────
 
-.ru-quotes {
+.ru-quotes { display: block; }
+
+.ru-quotes-rows {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -37,18 +37,19 @@
 }
 
 .ru-quote-card {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+  --card-pad: 18px 18px 16px;
   width: 300px;
   min-height: 140px;
-  margin: 0;
-  padding: 18px 18px 16px;
-  border-radius: var(--r-card);
   white-space: normal;
 
+  figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+    margin: 0;
+  }
   blockquote {
     margin: 0;
     font-size: 14px;
@@ -64,66 +65,4 @@
   }
   figcaption span { display: grid; }
   figcaption b { font-weight: 600; color: var(--fg); }
-}
-
-// ── Swap ────────────────────────────────────────────────────────────────────
-
-.ru-quotes[data-look='swap'] {
-  align-items: center;
-  gap: 28px;
-  text-align: center;
-  container-type: inline-size;
-}
-
-.ru-quote-stage { display: block; width: 100%; }
-
-.ru-quote-big {
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  margin: 0 auto;
-  max-width: 680px;
-
-  blockquote {
-    @include type.display(22px, 32px);
-    font-weight: 550;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-  figcaption {
-    font-size: 13px;
-    color: var(--fg-3);
-  }
-  figcaption b { font-weight: 600; color: var(--fg); }
-}
-
-.ru-quote-people {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.ru-quote-person {
-  display: grid;
-  padding: 3px;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-  opacity: 0.55;
-  box-shadow: 0 0 0 1.5px transparent;
-  transition:
-    opacity var(--t-hover) var(--ease-out),
-    box-shadow var(--t-hover) var(--ease-out);
-
-  &[data-hover] { opacity: 0.85; }
-  &[aria-pressed='true'] {
-    opacity: 1;
-    box-shadow: 0 0 0 1.5px var(--accent-fg);
-  }
-  &[data-focus-visible] {
-    outline: var(--focus-width) solid var(--focus);
-    outline-offset: var(--focus-offset);
-  }
 }
