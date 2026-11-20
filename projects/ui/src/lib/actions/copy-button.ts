@@ -18,7 +18,7 @@ import { NgpButton } from 'ng-primitives/button';
 import { RuShape } from '../foundations/shape';
 import { RuContentSwap } from '../effects';
 import { RuIcon, ruCheck, ruCopy } from '../icons';
-import { RuButtonSize, RuButtonVariant } from './button';
+import { RuButtonSize, RuButtonVariant, buttonPaint } from './button';
 
 /** How long the check stays before the icon morphs back. Feedback time, not motion: not scaled. */
 const COPIED_MS = 1600;
@@ -67,8 +67,8 @@ const COPIED_MS = 1600;
 })
 export class RuCopyButton {
   readonly value = input.required<string>();
-  /** Ghost or secondary; by default ghost when icon-only and secondary with text. */
-  readonly variant = input<Extract<RuButtonVariant, 'ghost' | 'secondary'> | null>(null);
+  /** Overrides the paint the content picks: ghost when icon-only, secondary (quiet) with text. */
+  readonly variant = input<Extract<RuButtonVariant, 'ghost' | 'secondary' | 'raised'> | null>(null);
   readonly size = input<RuButtonSize>('md');
   /** Announced to screen readers after copying. */
   readonly announce = input('Copied');
@@ -79,11 +79,7 @@ export class RuCopyButton {
   readonly copied = signal(false);
   protected readonly hasText = signal(false);
   protected readonly paintVariant = computed(() => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'));
-  /** Icon-only secondary raises like an icon button; with text it is the quiet regular button. */
-  protected readonly paint = computed(() => {
-    if (this.paintVariant() === 'ghost') return null;
-    return this.hasText() ? 'quiet' : 'control';
-  });
+  protected readonly paint = computed(() => buttonPaint(this.paintVariant()));
   protected readonly check = ruCheck;
   protected readonly copyIcon = ruCopy;
 

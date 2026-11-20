@@ -22,9 +22,9 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Icons only, small and disabled">
         <ru-button-group aria-label="Align">
-          <button ruIconButton variant="secondary" [icon]="left" aria-label="Left"></button>
-          <button ruIconButton variant="secondary" [icon]="center" aria-label="Center"></button>
-          <button ruIconButton variant="secondary" [icon]="right" aria-label="Right"></button>
+          <button ruIconButton variant="raised" [icon]="left" aria-label="Left"></button>
+          <button ruIconButton variant="raised" [icon]="center" aria-label="Center"></button>
+          <button ruIconButton variant="raised" [icon]="right" aria-label="Right"></button>
         </ru-button-group>
         <ru-button-group aria-label="Page">
           <button ruButton size="sm" [icon]="prev">Back</button>

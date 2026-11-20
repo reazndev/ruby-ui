@@ -16,26 +16,26 @@ import { SC_KIT } from '../../kit/kit';
         </sc-version>
         <sc-version name="B" label="Raised round">
           @for (i of icons; track i.label) {
-            <button ruIconButton variant="secondary" round [icon]="i.icon" [aria-label]="i.label"></button>
+            <button ruIconButton variant="raised" round [icon]="i.icon" [aria-label]="i.label"></button>
           }
           <button ruIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Sizes">
-        <button ruIconButton size="sm" variant="secondary" [icon]="settings" aria-label="Settings"></button>
-        <button ruIconButton variant="secondary" [icon]="settings" aria-label="Settings"></button>
-        <button ruIconButton size="lg" variant="secondary" [icon]="settings" aria-label="Settings"></button>
+        <button ruIconButton size="sm" variant="raised" [icon]="settings" aria-label="Settings"></button>
+        <button ruIconButton variant="raised" [icon]="settings" aria-label="Settings"></button>
+        <button ruIconButton size="lg" variant="raised" [icon]="settings" aria-label="Settings"></button>
         <button ruIconButton size="sm" variant="primary" round [icon]="plus" aria-label="New"></button>
         <button ruIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
         <button ruIconButton size="lg" variant="primary" round [icon]="plus" aria-label="New"></button>
       </sc-section>
 
       <sc-section title="Loading and disabled">
-        <button ruIconButton variant="secondary" [icon]="copy" aria-label="Copy" [loading]="busy()" (click)="run()"></button>
+        <button ruIconButton variant="raised" [icon]="copy" aria-label="Copy" [loading]="busy()" (click)="run()"></button>
         <button ruIconButton variant="danger" round [icon]="trash" aria-label="Delete" [loading]="busy()" (click)="run()"></button>
         <button ruIconButton [icon]="bell" aria-label="Notifications" disabled></button>
-        <button ruIconButton variant="secondary" [icon]="bell" aria-label="Notifications" disabled></button>
+        <button ruIconButton variant="raised" [icon]="bell" aria-label="Notifications" disabled></button>
       </sc-section>
     </sc-page>
   `,

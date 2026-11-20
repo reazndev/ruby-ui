@@ -30,7 +30,7 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
 
       <sc-section title="Labels, radio rows and a disabled row">
-        <button ruIconButton variant="secondary" [icon]="more" aria-label="More" [ruMenuTrigger]="issue"></button>
+        <button ruIconButton variant="raised" [icon]="more" aria-label="More" [ruMenuTrigger]="issue"></button>
       </sc-section>
 
       <sc-section title="Submenu on the left, nested submenu">

@@ -12,7 +12,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       <sc-section title="Dialog">
         <div class="row spread">
           <button ruButton [icon]="pencil" [ruDialogTrigger]="dialog">Rename</button>
-          <button ruIconButton variant="secondary" [icon]="settings" aria-label="Rename" [ruDialogTrigger]="dialog"></button>
+          <button ruIconButton variant="raised" [icon]="settings" aria-label="Rename" [ruDialogTrigger]="dialog"></button>
           <button ruButton variant="ghost" [ruDialogTrigger]="dialog">Rename from here</button>
         </div>
       </sc-section>

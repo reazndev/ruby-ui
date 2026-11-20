@@ -11,7 +11,7 @@ import { SC_KIT } from '../../kit/kit';
     <sc-page title="Split button" lede="An action joined to its menu.">
       <sc-section title="Primary and secondary">
         <ru-split-button [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ru-split-button>
-        <ru-split-button variant="secondary" [menu]="menu" (action)="last.set('Share')">Share</ru-split-button>
+        <ru-split-button variant="raised" [menu]="menu" (action)="last.set('Share')">Share</ru-split-button>
       </sc-section>
 
       <sc-section title="Sizes and disabled">

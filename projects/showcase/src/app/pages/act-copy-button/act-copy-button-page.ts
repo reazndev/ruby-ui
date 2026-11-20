@@ -24,7 +24,7 @@ import { SC_KIT } from '../../kit/kit';
         <button ruCopyButton size="lg" value="lg">Copy</button>
       </sc-section>
       <sc-section title="Raised icon and disabled">
-        <button ruCopyButton variant="secondary" value="raised" aria-label="Copy"></button>
+        <button ruCopyButton variant="raised" value="raised" aria-label="Copy"></button>
         <button ruCopyButton value="off" aria-label="Copy" disabled></button>
         <button ruCopyButton value="off" disabled>Copy link</button>
       </sc-section>

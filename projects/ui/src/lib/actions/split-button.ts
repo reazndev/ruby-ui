@@ -42,6 +42,7 @@ import { RuButtonGroup, RuButtonGroupVariant } from './button-group';
   `,
 })
 export class RuSplitButton {
+  /** primary (default), raised control cap or secondary quiet fill, as on a button group. */
   readonly variant = input<RuButtonGroupVariant>('primary');
   readonly size = input<RuButtonSize>('md');
   readonly disabled = input(false, { transform: booleanAttribute });

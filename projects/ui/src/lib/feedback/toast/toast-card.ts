@@ -44,7 +44,7 @@ export type RuToastStatus = RuStatus | 'loading';
       }
     </div>
     @if (closable()) {
-      <button ruIconButton round size="sm" variant="secondary" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss.emit()"></button>
+      <button ruIconButton round size="sm" variant="raised" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss.emit()"></button>
     }
   `,
   styleUrl: './toast-card.scss',

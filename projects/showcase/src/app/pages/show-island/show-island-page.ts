@@ -54,7 +54,7 @@ const STATES = [
           <span class="row call">
             <ru-avatar name="Ada Lovelace" [size]="34" />
             <span class="who"><b>Ada Lovelace</b><small>Mobile</small></span>
-            <button ruIconButton round variant="secondary" [icon]="ruX" aria-label="Decline"></button>
+            <button ruIconButton round variant="raised" [icon]="ruX" aria-label="Decline"></button>
             <button ruIconButton round variant="primary" [icon]="ruPhone" aria-label="Accept"></button>
           </span>
         </ng-template>
@@ -80,7 +80,7 @@ const STATES = [
             <span class="bar"><span [style.width.%]="38"></span></span>
             <span class="controls">
               <button ruIconButton round [icon]="ruSkipBack" aria-label="Previous"></button>
-              <button ruIconButton round variant="secondary" [icon]="ruPause" aria-label="Pause"></button>
+              <button ruIconButton round variant="raised" [icon]="ruPause" aria-label="Pause"></button>
               <button ruIconButton round [icon]="ruSkipForward" aria-label="Next"></button>
             </span>
           </span>
