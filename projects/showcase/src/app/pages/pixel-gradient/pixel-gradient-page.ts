@@ -7,7 +7,8 @@ const STOPS: Record<string, readonly string[]> = {
   '2': ['--page', '--ruby-700'],
   '3': ['--page', '--ruby-800', '--ruby-bright'],
   '5': ['--page', '--ruby-deep', '--ruby-800', '--ruby-700', '--ruby-bright'],
-  '8': ['--page', '--ruby-deep', '--ruby-900', '--ruby-800', '--ruby-700', '--ruby-bright', '--orange-600', '--orange-400'],
+  // Only steps that stay the same in both themes: the scales flip their light end in dark mode.
+  '8': ['--page', '--ruby-deep', '--ruby-800', '--ruby-700', '--ruby-bright', '--orange-800', '--orange-700', '--amber-700'],
 };
 
 type Effect = 'none' | 'dither' | 'ascii' | 'halftone';
