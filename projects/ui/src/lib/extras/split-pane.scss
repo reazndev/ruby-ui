@@ -56,9 +56,7 @@
 
   // ::before draws the hairline, so the hit area takes ::after; fingers get a wider one.
   @include interactions.hit-area($pseudo: after);
-  @media (pointer: coarse) {
-    @include interactions.hit-area(40px, after);
-  }
+  @include interactions.touch-target;
 
   &::before {
     content: '';

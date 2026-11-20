@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 @use '../../../styles/shape';
 
 // Calendar: a month grid. Day cells use plain CSS circles and rounded squares (there are 42 of
@@ -125,6 +126,7 @@
 }
 
 .ru-cal-day {
+  @include interactions.touch-target(before);
   position: relative;
   display: grid;
   place-items: center;

@@ -70,9 +70,7 @@ $press: ':host([data-press]:not([data-disabled]))';
     font: var(--weight) 14px/1.3 var(--font);
     user-select: none;
     cursor: pointer;
-    @media (pointer: coarse) {
-      @include interactions.hit-area(40px);
-    }
+    @include interactions.touch-target(before);
   }
   :host([data-disabled]) {
     cursor: not-allowed;

@@ -184,10 +184,6 @@ export class RuMessageButtons {
   `,
   styles: `
     .ru-message-actions { display: flex; }
-    /* Buttons sit side by side, so only the height grows to a 40px touch target. */
-    @media (pointer: coarse) {
-      .ru-message-actions .ru-btn::after { content: ''; position: absolute; inset: -4px 0; }
-    }
     .ru-message-actions[data-look='quiet'] > .ru-toolbar { gap: 0; padding: 0; margin-left: -6px; }
     .ru-message[data-from='user'] > .ru-message-actions[data-look='quiet'] > .ru-toolbar { margin: 0 -6px 0 0; }
     @media (hover: hover) {

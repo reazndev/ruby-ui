@@ -1,5 +1,7 @@
+@use '../../../styles/interactions';
 // The select trigger: a +1 control pill.
 .ru-select {
+  @include interactions.touch-target;
   position: relative;
   box-sizing: border-box;
   display: inline-flex;

@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 // Date and date range pickers: the triggers and the panel inside the popover or sheet.
 .ru-date-picker {
   display: inline-block;
@@ -62,6 +63,8 @@
   cursor: default;
 }
 .ru-date-open {
+  position: relative;
+  @include interactions.touch-target;
   display: inline-grid;
   place-items: center;
   width: calc(28px * var(--density));
