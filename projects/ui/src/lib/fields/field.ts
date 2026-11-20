@@ -104,12 +104,17 @@ export class RuTextarea {
 
   constructor() {
     afterNextRender(() => this.fit(false));
-    afterEveryRender({ read: () => this.el.value !== this.measured && this.fit(false) });
+    afterEveryRender({ read: () => this.key() !== this.measured && this.fit(false) });
+  }
+
+  /** What the height depends on: the text and the minimum rows. */
+  private key(): string {
+    return `${this.el.rows}:${this.el.value}`;
   }
 
   protected fit(animate: boolean): void {
     const el = this.el;
-    this.measured = el.value;
+    this.measured = this.key();
     const from = el.offsetHeight;
     el.style.height = 'auto';
     const borders = el.offsetHeight - el.clientHeight;
