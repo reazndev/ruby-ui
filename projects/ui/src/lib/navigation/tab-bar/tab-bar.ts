@@ -42,7 +42,7 @@ export interface RuTabBarItem {
     <div #list class="ru-tb-list" ngpTabList ruShape [attr.aria-label]="label()">
       <span class="ru-tb-thumb" ruShape [ruIndicator]="thumbTo()"></span>
       @for (item of items(); track item.value) {
-        <button #tab class="ru-tb-item" ngpTabButton [ngpTabButtonValue]="item.value">
+        <button #tab class="ru-tb-item" ngpTabButton [ngpTabButtonValue]="item.value" [attr.aria-label]="item.badge ? item.label + ' (' + item.badge + ')' : null">
           <span class="ru-tb-icon">
             <ru-icon [icon]="item.icon" />
             @if (item.badge) {

@@ -26,6 +26,9 @@
   min-width: 0;
   padding: 8px 4px 6px;
   border: 0;
+  // Only rounds the focus ring, which stays inside the bar's corners.
+  border-radius: var(--r-card);
+  outline-offset: -2px;
   background: none;
   color: var(--fg-3);
   font: var(--weight) 11px var(--font);
