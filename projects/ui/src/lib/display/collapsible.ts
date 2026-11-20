@@ -76,6 +76,7 @@ export const RU_DISCLOSURE_STYLES = `
     overflow: clip;
   }
   .ru-disclosure-inner {
+    display: flow-root;
     transition:
       opacity var(--t-enter) var(--ease-out),
       filter var(--t-enter) var(--ease-out);

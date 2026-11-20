@@ -11,13 +11,9 @@ const ROWS = ['Design review', 'Ship tokens', 'Port the toast', 'Shape engine do
   template: `
     <sc-page title="Animate height" lede="The box follows its content.">
       <div class="fx-controls">
-        <button class="fx-btn round" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Remove row" (click)="count.set(count() - 1)" [disabled]="count() === 0">
-          <ru-icon [icon]="ruMinus" />
-        </button>
-        <button class="fx-btn round" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Add row" (click)="count.set(count() + 1)" [disabled]="count() === rows.length">
-          <ru-icon [icon]="ruPlus" />
-        </button>
-        <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="error.set(!error())">Toggle error</button>
+        <button ruIconButton variant="raised" round [icon]="ruMinus" aria-label="Remove row" (click)="count.set(count() - 1)" [disabled]="count() === 0"></button>
+        <button ruIconButton variant="raised" round [icon]="ruPlus" aria-label="Add row" (click)="count.set(count() + 1)" [disabled]="count() === rows.length"></button>
+        <button ruButton variant="raised" (click)="error.set(!error())">Toggle error</button>
       </div>
 
       <sc-section>

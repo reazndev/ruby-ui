@@ -9,17 +9,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   template: `
     <sc-page title="Sliding number" lede="Digits roll in the direction of the change.">
       <div class="fx-controls">
-        <button class="fx-btn round" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Subtract 1" (click)="add(-1)">
-          <ru-icon [icon]="ruMinus" />
-        </button>
-        <button class="fx-btn round" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Add 1" (click)="add(1)">
-          <ru-icon [icon]="ruPlus" />
-        </button>
-        <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="add(25)">+25</button>
-        <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="add(-480)">−480</button>
-        <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="shuffle()">
-          <ru-icon [icon]="ruShuffle" /> Shuffle
-        </button>
+        <button ruIconButton variant="raised" round [icon]="ruMinus" aria-label="Subtract 1" (click)="add(-1)"></button>
+        <button ruIconButton variant="raised" round [icon]="ruPlus" aria-label="Add 1" (click)="add(1)"></button>
+        <button ruButton variant="raised" (click)="add(25)">+25</button>
+        <button ruButton variant="raised" (click)="add(-480)">−480</button>
+        <button ruButton variant="raised" [icon]="ruShuffle" (click)="shuffle()">Shuffle</button>
         <ru-switch [(checked)]="announce">Announce</ru-switch>
       </div>
 

@@ -12,6 +12,22 @@ function heightTween(el: HTMLElement): Keyframe {
   return { boxSizing: 'border-box', overflowY: 'clip', overflowClipMargin: `${ring}px` };
 }
 
+/** The shape engine redraws its own SVG; that never changes the layout. */
+const isShapeAttr = (r: MutationRecord) =>
+  r.type === 'attributes' &&
+  r.target instanceof SVGElement &&
+  (r.target.tagName.toLowerCase() !== 'svg' || !!r.target.closest('.ru-shape, .ru-shape-ring'));
+
+/**
+ * An attribute that ended the batch with the value it started with. ng-primitives rewrites its size
+ * variables on every resize of the host, so without this check the animation would retrigger itself
+ * every frame.
+ */
+const isUndone = (r: MutationRecord, batch: MutationRecord[]) =>
+  r.type === 'attributes' &&
+  batch.find((o) => o.target === r.target && o.attributeName === r.attributeName)!.oldValue ===
+    (r.target as Element).getAttribute(r.attributeName!);
+
 /**
  * Animates the host's height whenever its content changes size: children added, removed or
  * resized. The height eases out to the new size, and new children fade and rise in. Width changes
@@ -45,12 +61,8 @@ export class RuAnimateHeight {
         }
       };
       watch(this.host.children);
-      const isShapeAttr = (r: MutationRecord) =>
-        r.type === 'attributes' &&
-        r.target instanceof SVGElement &&
-        (r.target.tagName.toLowerCase() !== 'svg' || !!r.target.closest('.ru-shape, .ru-shape-ring'));
       const mutations = new MutationObserver((records) => {
-        if (records.every(isShapeAttr)) return;
+        if (records.every((r) => isShapeAttr(r) || isUndone(r, records))) return;
         const added = records.flatMap((r) => [...r.addedNodes]);
         const removed = records.flatMap((r) => [...r.removedNodes]);
         removed.forEach((n) => n instanceof Element && resize.unobserve(n));
@@ -64,7 +76,7 @@ export class RuAnimateHeight {
         this.fadeIn(added);
         this.update();
       });
-      mutations.observe(this.host, { childList: true, characterData: true, attributes: true, subtree: true });
+      mutations.observe(this.host, { childList: true, characterData: true, attributes: true, attributeOldValue: true, subtree: true });
       destroyRef.onDestroy(() => {
         this.anim?.cancel();
         resize.disconnect();
@@ -76,13 +88,18 @@ export class RuAnimateHeight {
   private update(): void {
     const running = this.running();
     const current = this.host.getBoundingClientRect().height;
+    const start = running?.startTime ?? null;
     const time = running?.currentTime ?? null;
     running?.cancel();
     const { height, width } = this.host.getBoundingClientRect();
     if (running && Math.abs(height - this.height) < 1) {
-      // Same target: keep the running animation where it was.
-      running.play();
-      if (time !== null) running.currentTime = time;
+      // Same target: keep the running animation where it was. Restoring the start time resumes it
+      // in this frame; play() would leave it pending and freeze it for one.
+      if (start !== null) running.startTime = start;
+      else {
+        running.play();
+        if (time !== null) running.currentTime = time;
+      }
       return;
     }
     const from = running ? current : this.height;

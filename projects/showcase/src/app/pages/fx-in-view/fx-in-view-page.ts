@@ -9,9 +9,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   template: `
     <sc-page title="In view and stagger" lede="Entrances run once, when scrolled into view.">
       <div class="fx-controls">
-        <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="run.set(run() + 1)">
-          <ru-icon [icon]="ruRotateCcw" /> Replay
-        </button>
+        <button ruButton variant="raised" [icon]="ruRotateCcw" (click)="run.set(run() + 1)">Replay</button>
         <ru-segmented aria-label="Stagger step" [value]="'' + step()" (valueChange)="$event && setStep(+$event)">
           <button ruToggle="25">25 ms</button>
           <button ruToggle="50">50 ms</button>
