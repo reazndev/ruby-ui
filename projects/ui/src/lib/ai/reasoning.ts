@@ -44,7 +44,7 @@ import { RuAnnouncer } from '../services/announcer';
         </span>
         <ru-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
-            <span ruTextShimmer="breathe">Thinking</span>
+            <span ruTextShimmer>Thinking</span>
           } @else {
             <span>Thought for {{ shownSeconds() }}s</span>
           }
@@ -77,6 +77,9 @@ import { RuAnnouncer } from '../services/announcer';
     .ru-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     .ru-reasoning-trigger > .ru-chevron { font-size: 14px; color: var(--fg-3); }
     .ru-reasoning-dots { color: var(--fg-2); }
+    /* Beside the scanner the label's light is softer and slower, one sweep to two scanner passes,
+       so the pair keeps one calm rhythm. */
+    .ru-reasoning-trigger .ru-shimmer { --ru-shimmer-peak: var(--fg-2); animation-duration: calc(3000ms * var(--speed, 1)); }
     /* The scanner folds away when thinking ends, so the label slides over instead of jumping. */
     .ru-reasoning-lead {
       display: grid;

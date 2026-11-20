@@ -71,7 +71,7 @@ export const MODELS: RuPickOption[] = [
                 }
               </div>
             }
-            <ru-streaming-text [text]="m.text" [streaming]="!!m.streaming" />
+            <ru-streaming-text [text]="m.text" [streaming]="!!m.streaming && !m.thinking" />
           }
           <ru-message-actions
             [look]="actions()"

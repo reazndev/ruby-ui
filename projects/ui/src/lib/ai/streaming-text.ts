@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute
 import { RuMotion } from '../foundations/motion/motion';
 import { RuAnnouncer } from '../services/announcer';
 import { RuCodeBlock } from '../data/code-block';
+import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { parseAnswer } from './markdown';
 
 /** Gap between two words of one burst, so a burst flows in instead of popping (ms at speed ×1). */
@@ -15,13 +16,13 @@ const MAX_LAG = 220;
  * already on screen keep their DOM nodes, so nothing re-renders, jumps or restarts. Understands
  * paragraphs, headings, lists, inline code, bold and fenced code blocks (shown in `ru-code-block`).
  * Text that is already there when the component appears, or arrives while `streaming` is off,
- * shows at once.
+ * shows at once. Streaming with no text yet, skeleton lines hold its place.
  *
  *   <ru-streaming-text [text]="answer()" [streaming]="busy()" />
  */
 @Component({
   selector: 'ru-streaming-text',
-  imports: [NgTemplateOutlet, RuCodeBlock],
+  imports: [NgTemplateOutlet, RuCodeBlock, RuAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -37,6 +38,9 @@ const MAX_LAG = 220;
           @default {@for (w of s.words; track w.i) {<span class="ru-w" [class.ru-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}}
         }}
     </ng-template>
+    @if (waiting()) {
+      <p class="ru-stream-wait" [ruSkeleton]="true">{{ sample }}</p>
+    }
     @for (b of blocks(); track $index + b.kind) {
       @switch (b.kind) {
         @case ('p') {
@@ -103,6 +107,11 @@ export class RuStreamingText {
   readonly text = input.required<string>();
   /** While on, new words reveal; turn it off when the stream ends. */
   readonly streaming = input(false, { transform: booleanAttribute });
+
+  /** Streaming with nothing received yet: skeleton lines hold the answer's place. */
+  protected readonly waiting = computed(() => this.streaming() && !this.text());
+  /** Sets the skeleton's line lengths: one full line and a shorter one. */
+  protected readonly sample = 'An answer is on its way and will begin streaming here in a moment, word by word.';
 
   private readonly motion = inject(RuMotion);
   /** Animation delay per word index; −1 means the word shows at once. */
