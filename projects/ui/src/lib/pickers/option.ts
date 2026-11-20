@@ -15,13 +15,15 @@ export interface RuPickOption<T = string> {
 }
 
 const SAMPLE_LABELS = ['Sample option', 'A longer sample option', 'Sample', 'Another sample', 'Sample row'];
+/** Matches no real value, so a sample row never shows as picked (not even next to an empty value). */
+const SAMPLE_VALUE = Symbol('loading');
 
 /**
  * Rows a loading list lays out under its skeleton (`[ruSkeleton]`). Disabled, so arrows, Enter
  * and clicks skip them while they show.
  */
 export function loadingOptions<T>(): RuPickOption<T>[] {
-  return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: undefined as T, label: SAMPLE_LABELS[i], disabled: true }));
+  return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: SAMPLE_VALUE as unknown as T, label: SAMPLE_LABELS[i], disabled: true }));
 }
 
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */

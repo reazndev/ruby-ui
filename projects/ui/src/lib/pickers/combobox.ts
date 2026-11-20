@@ -44,13 +44,14 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
     >
       <ru-icon [icon]="searchIcon" />
       <input
+        #input
         ngpComboboxInput
         class="ru-input"
         [value]="text()"
         [placeholder]="placeholder()"
         [attr.aria-label]="label()"
         (input)="typed($event)"
-        (focus)="selectLabel($event)"
+        (focus)="selectLabel()"
         (click)="cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
@@ -91,6 +92,7 @@ export class RuCombobox<T> {
   protected readonly searchIcon = ruSearch;
   protected readonly chevrons = ruChevronsUpDown;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
+  private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
 
   /** What the user typed since the list opened. While not typing, the field shows the picked label. */
   protected readonly query = signal('');
@@ -116,11 +118,11 @@ export class RuCombobox<T> {
   }
 
   /**
-   * Focus selects the picked label, so typing replaces it. A frame later: the click that focused
-   * the input places its caret after the focus event.
+   * Focus and a pick select the picked label, so typing replaces it. A frame later: the click
+   * that focused the input places its caret after the focus event.
    */
-  protected selectLabel(event: FocusEvent): void {
-    const input = event.target as HTMLInputElement;
+  protected selectLabel(): void {
+    const input = this.input().nativeElement;
     requestAnimationFrame(() => {
       if (document.activeElement === input && !this.typing()) input.select();
     });
@@ -135,6 +137,7 @@ export class RuCombobox<T> {
     this.value.set(value);
     this.typing.set(false);
     this.query.set('');
+    this.selectLabel();
   }
 
   /**
