@@ -9,5 +9,5 @@ const TEXT = 'Sample row';
  * They stay short, so auto-sized columns move little when the real rows replace them.
  */
 export function sampleText(row: number, col = 0, numeric = false): string {
-  return numeric ? '0'.repeat(2 + ((row + col) % 3)) : TEXT.slice(0, 4 + ((row * 7 + col * 5) % 7));
+  return numeric ? '0'.repeat(2 + ((row + col) % 3)) : TEXT.slice(0, 4 + ((row * 3 + col * 5) % 7));
 }

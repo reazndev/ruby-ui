@@ -20,6 +20,14 @@
     --cell-x: 10px;
     font-size: 12px;
   }
+
+  // Touch: rows and the header are at least 40px, the sort buttons' target fills the header.
+  &, &[data-density] {
+    @media (pointer: coarse) {
+      --row-h: max(40px, calc(44px * var(--density)));
+      --head-h: 40px;
+    }
+  }
 }
 
 .ru-table-scroll {
@@ -71,6 +79,7 @@
 
 // Sort button: the label plus an icon that morphs between unsorted, ascending and descending.
 .ru-table-sort {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -88,6 +97,12 @@
     background-color var(--t-hover) var(--ease-out);
 
   [data-numeric] > & { flex-direction: row-reverse; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc((24px - var(--head-h)) / 2) 0;
+  }
 
   ru-icon {
     font-size: 13px;
