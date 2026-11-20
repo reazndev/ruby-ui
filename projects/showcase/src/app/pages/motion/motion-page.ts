@@ -304,6 +304,8 @@ const CURVES = [
     }
 
     @media (max-width: 480px) {
+      .speed-pick { width: 100%; box-sizing: border-box; }
+      .speed-pick button { flex: 1; padding-inline: 4px; }
       .tracks.end .puck { transform: translateX(96px); }
       .stack-card.sibling { margin-left: 0; margin-top: 0; }
       .inline-pop { left: 16px; top: 82px; }

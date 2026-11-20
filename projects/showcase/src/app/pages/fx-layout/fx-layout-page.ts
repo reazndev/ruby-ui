@@ -11,12 +11,8 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
   template: `
     <sc-page title="Layout transition" lede="Elements glide to their new place and size.">
       <div class="fx-controls">
-        <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="shuffle()">
-          <ru-icon [icon]="ruShuffle" /> Shuffle
-        </button>
-        <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="open.set(!open())">
-          <ru-icon [icon]="ruBell" /> Expand
-        </button>
+        <button ruButton variant="raised" [icon]="ruShuffle" (click)="shuffle()">Shuffle</button>
+        <button ruButton variant="raised" [icon]="ruBell" (click)="open.set(!open())">Expand</button>
       </div>
 
       <sc-section>

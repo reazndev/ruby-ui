@@ -19,7 +19,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 
       <sc-section>
         <div class="demo">
-          <button class="fx-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="copy()">
+          <button ruButton variant="raised" (click)="copy()">
             <ru-content-swap [key]="copied()" [direction]="copied() ? 1 : -1" [axis]="axis()">
               @if (copied()) {
                 <ru-icon [icon]="ruCheck" /> Copied
@@ -30,15 +30,11 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
           </button>
 
           <div class="pager">
-            <button class="fx-btn round" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Previous month" (click)="step(-1)">
-              <ru-icon [icon]="ruChevronLeft" />
-            </button>
+            <button ruIconButton variant="raised" round [icon]="ruChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
             <ru-content-swap class="month" [key]="month()" [direction]="dir()" [axis]="axis()">
               {{ months[month()] }}
             </ru-content-swap>
-            <button class="fx-btn round" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Next month" (click)="step(1)">
-              <ru-icon [icon]="ruChevronRight" />
-            </button>
+            <button ruIconButton variant="raised" round [icon]="ruChevronRight" aria-label="Next month" (click)="step(1)"></button>
           </div>
         </div>
       </sc-section>
