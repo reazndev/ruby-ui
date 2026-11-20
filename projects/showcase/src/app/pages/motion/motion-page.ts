@@ -32,7 +32,7 @@ import { SC_KIT } from '../../kit/kit';
     table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
     th, td { padding: 6px 14px; text-align: left; }
     th { color: var(--fg-3); font-weight: 600; }
-    tr.current td { color: var(--accent); font-weight: 600; }
+    tr.current td { color: var(--accent-fg); font-weight: 600; }
   `,
 })
 export class MotionPage {

@@ -70,7 +70,7 @@ interface PickRow {
     h2 { margin: 0; font-size: 13px; font-weight: 600; color: var(--fg-3); }
     [ruMeta].open { color: var(--fg-3); }
     [ruMeta]:not(.open) { color: var(--fg); }
-    .done { color: var(--accent); }
+    .done { color: var(--accent-fg); }
     .empty { margin: 0; color: var(--fg-3); font-size: 14px; }
     @media (max-width: 560px) { .progress { flex-basis: 100%; max-width: none; margin-left: 0; } }
   `,

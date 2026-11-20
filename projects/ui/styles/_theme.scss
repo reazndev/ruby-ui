@@ -1,6 +1,7 @@
 // Light and dark: palette scales, layer paint bundles and color roles.
 // Light is the default on :root. `data-theme="light|dark"` on <html> (or any element, to theme a
 // subtree) picks one; without it the system setting decides.
+@use 'sass:list';
 @use 'palette';
 @use 'layers';
 @use 'tokens';
@@ -9,10 +10,25 @@
 $roles: (
   'fg': 'var(--gray-1000)',
   'fg-2': 'var(--gray-900)',
-  'fg-3': 'var(--gray-700)',
   'accent': 'var(--ruby-700)',
   'focus': 'color-mix(in oklab, var(--ruby-700), var(--ruby-900) 40%)',
   'page': 'var(--l-0-bg)',
+);
+
+// Text and boundaries tuned per theme to pass WCAG AA (docs/decisions.md, Contrast).
+// --fg-3: light gray-700 is 3.5:1 on the ground, so light uses a step between gray-800 and
+// gray-900 (4.6:1 on the darkest well, 5.1:1 on the ground); dark gray-700 already passes.
+// --choice-ring: the edge of unchecked checkboxes, radios and switches, 3:1 against the layers
+// around them. The edge is their only cue, so it is darker than the soft field rings.
+$contrast-light: (
+  'fg-3': 'color-mix(in oklab, var(--gray-800), var(--gray-900) 50%)',
+  'choice-ring': 'rgb(var(--ink) / 0.62)',
+  'choice-hover-ring': 'rgb(var(--ink) / 0.72)',
+);
+$contrast-dark: (
+  'fg-3': 'var(--gray-700)',
+  'choice-ring': 'rgb(255 255 255 / 0.5)',
+  'choice-hover-ring': 'rgb(255 255 255 / 0.6)',
 );
 
 // Ruby marks, icons and text on neutral surfaces (checks, radio dots, active labels). The brand
@@ -40,16 +56,24 @@ $scrim-dark: (
 
 // Status roles. Danger uses the red-orange `red` scale so it never reads as the ruby brand.
 // Each status has: solid fill, text on the page, tint fill, line and text on the solid.
+// The solid step is the one that keeps the -on text at 4.5:1: white needs the -800 step on red and
+// blue (5.6:1), the dark -on text reads fine on the brighter -700 green and amber.
 $status: (
-  'success': 'green',
-  'warning': 'amber',
-  'info': 'blue',
-  'danger': 'red',
+  'success': ('green', 700),
+  'warning': ('amber', 700),
+  'info': ('blue', 800),
+  'danger': ('red', 800),
 );
 
 @mixin status-roles($map: $status) {
-  @each $role, $hue in $map {
-    --#{$role}: var(--#{$hue}-700);
+  @each $role, $solid in $map {
+    // A bare hue uses the -700 solid.
+    $hue: list.nth($solid, 1);
+    $step: 700;
+    @if list.length($solid) > 1 {
+      $step: list.nth($solid, 2);
+    }
+    --#{$role}: var(--#{$hue}-#{$step});
     --#{$role}-fg: var(--#{$hue}-900);
     --#{$role}-bg: var(--#{$hue}-200);
     --#{$role}-line: var(--#{$hue}-500);
@@ -89,17 +113,30 @@ $hover-dark: (
   'n1-hover-ring': 'rgb(255 255 255 / calc(0.06 * var(--ring)))',
 );
 
+// Soft wells stay soft by default; when the user asks for more contrast, every well (fields,
+// selects, trays) gets the same 3:1 edge as the choice controls.
+@mixin contrast-more {
+  @media (prefers-contrast: more) {
+    --n1-ring: var(--choice-ring);
+    --n2-ring: var(--choice-ring);
+    --n1-hover-ring: var(--choice-hover-ring);
+    --n2-hover-ring: var(--choice-hover-ring);
+  }
+}
+
 @mixin light {
   color-scheme: light;
   @include tokens.emit(palette.$palette-light);
   @include tokens.emit(layers.$layers-light);
   @include tokens.emit($hover-light);
   @include tokens.emit($roles);
+  @include tokens.emit($contrast-light);
   @include tokens.emit($accent-fg-light);
   @include tokens.emit($roles-shared);
   @include tokens.emit($scrim-light);
   @include status-roles;
   @include primary;
+  @include contrast-more;
 }
 
 @mixin dark {
@@ -108,11 +145,13 @@ $hover-dark: (
   @include tokens.emit(layers.$layers-dark);
   @include tokens.emit($hover-dark);
   @include tokens.emit($roles);
+  @include tokens.emit($contrast-dark);
   @include tokens.emit($accent-fg-dark);
   @include tokens.emit($roles-shared);
   @include tokens.emit($scrim-dark);
   @include status-roles;
   @include primary;
+  @include contrast-more;
 }
 
 @mixin themes {

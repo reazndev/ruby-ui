@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 .ru-carousel {
   --slide-gap: 12px;
   display: flex;
@@ -79,6 +80,7 @@
   border-radius: var(--r);
 }
 .ru-carousel-dot {
+  @include interactions.hit-area($pseudo: after);
   position: relative;
   display: grid;
   place-items: center;

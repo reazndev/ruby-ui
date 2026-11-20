@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Signal, computed, inject, input, linkedSignal, numberAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, Signal, computed, inject, input, linkedSignal, numberAttribute } from '@angular/core';
 import { NgpProgress } from 'ng-primitives/progress';
 import { DOT_ORDER, DotMask, DotOrder, DotShape } from './dot-engine';
 import { DOT_FONT_3X5, dotText } from './dot-font';
@@ -8,6 +8,13 @@ import { RuDotMatrix } from './dot-matrix';
 import { RuDotText } from './dot-text';
 
 const PROGRESS = { directive: NgpProgress, inputs: ['ngpProgressValue: value', 'ngpProgressMin: min', 'ngpProgressMax: max'] };
+
+/** `label` names the host's progressbar or meter role, as on `ru-progress`. */
+@Directive({ host: { '[attr.aria-label]': 'label() ?? null' } })
+export class RuDotLabel {
+  readonly label = input<string>();
+}
+export const DOT_LABEL = { directive: RuDotLabel, inputs: ['label'] };
 
 /** The progress value as 0..1, with the value it changed from, so fills grow from the old edge. */
 function progressChange(): Signal<{ to: number; from: number }> {
@@ -29,7 +36,7 @@ const fill = (fraction: number, count: number, index: number) => Math.min(1, Mat
 @Component({
   selector: 'ru-dot-bar',
   imports: [RuDotMatrix],
-  hostDirectives: [PROGRESS],
+  hostDirectives: [PROGRESS, DOT_LABEL],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-dot-matrix [cols]="cols()" [rows]="rows()" [dot]="dot()" [shape]="shape()" [frame]="frame()" [order]="order()" [stagger]="260" />
@@ -53,7 +60,7 @@ export class RuDotBar {
 @Component({
   selector: 'ru-dot-ring',
   imports: [RuDotMatrix],
-  hostDirectives: [PROGRESS],
+  hostDirectives: [PROGRESS, DOT_LABEL],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-dot-matrix
@@ -114,7 +121,7 @@ export function ringOrder(size: number, from: number): DotOrder {
 @Component({
   selector: 'ru-dot-percent',
   imports: [RuDotText],
-  hostDirectives: [PROGRESS],
+  hostDirectives: [PROGRESS, DOT_LABEL],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-dot-text [text]="text()" [cells]="4" align="end" morph="travel" [dot]="dot()" [shape]="shape()" [color]="color()" />`,
   host: { style: 'display: inline-flex' },

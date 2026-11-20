@@ -4,7 +4,7 @@ import { DOT_ORDER, DotLoop, DotShape } from './dot-engine';
 import { DOT_FONT_5X7, dotText, dotTextWidth } from './dot-font';
 import { DotFrame } from './dot-frame';
 import { RuDotMatrix } from './dot-matrix';
-import { ringFrame, ringMask, ringOrder } from './dot-progress';
+import { DOT_LABEL, ringFrame, ringMask, ringOrder } from './dot-progress';
 
 /** `m:ss`, or `h:mm:ss` from an hour up. */
 function clock(seconds: number): string {
@@ -104,7 +104,7 @@ function batteryFrame(level: number, color: number, glint = -1): DotFrame {
 @Component({
   selector: 'ru-dot-battery',
   imports: [RuDotMatrix],
-  hostDirectives: [{ directive: NgpMeter, inputs: ['ngpMeterValue: value', 'ngpMeterMax: max'] }],
+  hostDirectives: [{ directive: NgpMeter, inputs: ['ngpMeterValue: value', 'ngpMeterMax: max'] }, DOT_LABEL],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-dot-matrix

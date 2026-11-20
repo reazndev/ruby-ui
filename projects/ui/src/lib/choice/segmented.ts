@@ -94,7 +94,7 @@ export class RuSegmented<T = unknown> extends RuFormControl<T | null> implements
       disabled: this.isDisabled,
       onValueChange: (value) => this.commit(value[0] ?? null),
     });
-    nearestHover('.ru-toggle');
+    nearestHover('.ru-toggle-item');
 
     let from: HTMLElement | null = null;
     effect(() => {

@@ -1,6 +1,7 @@
 // Text field surface (`ru-field`) and the native controls inside it. Unencapsulated because the
 // controls are the user's own projected elements.
 @use '../../../styles/shape';
+@use '../../../styles/interactions';
 
 .ru-field {
   --pad: 12px;
@@ -169,6 +170,7 @@
 
 .ru-search {
   > .ru-search-clear {
+    @include interactions.hit-area;
     position: absolute;
     top: 50%;
     right: 5px;

@@ -17,6 +17,7 @@ import { RuShape } from '../foundations/shape/shape';
 import { RuIcon } from '../icons/icon';
 import { ruCheck, ruX } from '../icons/icons';
 import { RuFormControl, provideValueAccessor } from './form-control';
+import { nameFromWrappingLabel } from './wrapping-label';
 import { liquidStretch } from './stretch';
 
 /**
@@ -71,6 +72,7 @@ export class RuSwitch extends RuFormControl<boolean> {
 
   constructor() {
     super();
+    nameFromWrappingLabel();
     ngpSwitch({
       checked: this.checked,
       disabled: this.isDisabled,

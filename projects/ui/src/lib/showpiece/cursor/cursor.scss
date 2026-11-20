@@ -141,8 +141,8 @@
   }
 
   &[data-state='hover'] .ru-cursor-shape {
-    fill: color-mix(in oklab, var(--accent) 22%, transparent);
-    stroke: color-mix(in oklab, var(--accent) 55%, transparent);
+    fill: color-mix(in oklab, var(--accent-fg) 22%, transparent);
+    stroke: color-mix(in oklab, var(--accent-fg) 55%, transparent);
     filter: none;
   }
 

@@ -7,6 +7,7 @@ import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { notchShape } from '../foundations/shape/kinds';
 import { RuFormControl, provideValueAccessor } from './form-control';
+import { nameFromWrappingLabel } from './wrapping-label';
 import { nearestHover } from './group';
 
 /**
@@ -31,7 +32,7 @@ export type RuRadioLook = 'dot' | 'pearl' | 'cards';
   selector: 'ru-radio-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideRadioGroupState(), provideRovingFocusGroupState(), provideValueAccessor(() => RuRadioGroup)],
-  host: { class: 'ru-radio-group', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-radio-group', '[attr.data-look]': 'look()', '(keydown)': 'crossArrows($event)' },
   template: `<ng-content />`,
   styles: `
     :host { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -62,6 +63,22 @@ export class RuRadioGroup<T = unknown> extends RuFormControl<T | null> {
       onValueChange: (value) => this.commit(value),
     });
     nearestHover('.ru-radio');
+  }
+
+  /**
+   * The radio pattern moves on all four arrows; ng-primitives' roving focus only follows the
+   * group's orientation, so the cross arrows are passed on as the matching ones.
+   */
+  protected crossArrows(event: KeyboardEvent): void {
+    const vertical = this.orientation() === 'vertical';
+    const map: Record<string, string> = vertical
+      ? { ArrowRight: 'ArrowDown', ArrowLeft: 'ArrowUp' }
+      : { ArrowDown: 'ArrowRight', ArrowUp: 'ArrowLeft' };
+    const key = map[event.key];
+    if (!key || !event.isTrusted) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.target?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
   }
 }
 
@@ -102,4 +119,8 @@ export class RuRadio {
   protected readonly notch = notchShape;
   /** Whether this option is the picked one. */
   readonly checked = computed(() => this.state().checked());
+
+  constructor() {
+    nameFromWrappingLabel();
+  }
 }

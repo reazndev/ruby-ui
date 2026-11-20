@@ -64,9 +64,26 @@ export class RuToast {
       motionBlur(this.host, this.motion.ms(RU_DURATION.move), 1.6, dir === 'left' || dir === 'right' ? 'x' : 'y');
     });
     exits.observe(this.host, { attributes: true, attributeFilter: ['data-exit'] });
+    // Keyboard focus inside a toast spreads the stack like hover does, which shows every toast's
+    // text and pauses the timers (WCAG 2.2.1). ng-primitives only listens to the pointer, so we
+    // send its container the same events.
+    const container = () => this.host.closest('[data-ngp-toast-container]');
+    const onFocusIn = () => {
+      if (!this.expanded()) container()?.dispatchEvent(new MouseEvent('mouseenter'));
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      const stack = container();
+      if (stack && !stack.contains(event.relatedTarget as Node | null) && !stack.matches(':hover')) {
+        stack.dispatchEvent(new MouseEvent('mouseleave'));
+      }
+    };
+    this.host.addEventListener('focusin', onFocusIn);
+    this.host.addEventListener('focusout', onFocusOut);
     inject(DestroyRef).onDestroy(() => {
       spread.disconnect();
       exits.disconnect();
+      this.host.removeEventListener('focusin', onFocusIn);
+      this.host.removeEventListener('focusout', onFocusOut);
     });
   }
 

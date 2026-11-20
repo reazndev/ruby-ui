@@ -4,6 +4,8 @@
 // Things that spring into place (radio dot, check disc, rating star) use the global bouncy spring,
 // --ease-bounce; its duration still scales with --speed.
 
+@use '../../../styles/interactions';
+
 $hover: ':host([data-hover]:not([data-disabled]))';
 $press: ':host([data-press]:not([data-disabled]))';
 
@@ -32,6 +34,15 @@ $press: ':host([data-press]:not([data-disabled]))';
   --s-shade: var(--pri-shade);
 }
 
+// The well of an unchecked box, radio or switch: its edge is the only cue that the control is
+// there, so it uses the 3:1 --choice-ring instead of the soft field ring. Checked paints override it.
+@mixin edge {
+  --s-ring: var(--choice-ring);
+  #{$hover} & {
+    --s-ring: var(--choice-hover-ring);
+  }
+}
+
 // Motion rule 6 on a part: hover sinks 0.5px, press goes 1px down. Also eases `scale`, which
 // parts use to squish on press and pop back.
 @mixin sink {
@@ -48,8 +59,11 @@ $press: ':host([data-press]:not([data-disabled]))';
 }
 
 // Host rules shared by every choice control. Emit at the top level of a component stylesheet.
+// A box or dot without a label still gets a 24px pointer target (WCAG 2.5.8).
 @mixin host {
   :host {
+    @include interactions.hit-area;
+    position: relative;
     -webkit-tap-highlight-color: transparent;
     outline: none;
     color: var(--fg);

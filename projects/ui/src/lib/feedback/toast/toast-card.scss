@@ -130,6 +130,9 @@ button.close.ru-btn:focus-visible {
   .more-inner {
     min-height: 0;
     overflow: hidden;
+    // Room for the action's focus ring inside the clip.
+    margin-inline: -4px;
+    padding-inline: 4px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -138,7 +141,7 @@ button.close.ru-btn:focus-visible {
   .more-inner > :first-child { margin-top: 2px; }
   .more-inner > :last-child { margin-bottom: 8px; }
 }
-:host([data-variant='island']:is(:hover, [data-open])) {
+:host([data-variant='island']:is(:hover, :focus-within, [data-open])) {
   .surface { width: 100%; }
   .more {
     grid-template-rows: 1fr;
@@ -195,6 +198,8 @@ button.close.ru-btn:focus-visible {
   }
 }
 :host-context([data-paused]) .timer circle { animation-play-state: paused; }
+// The ring is a timer, so at Instant it holds still as a full ring instead of running out.
+:host-context(:root[data-speed='0']) .timer circle { animation: none; }
 @keyframes run-out {
   to { stroke-dashoffset: 100; }
 }

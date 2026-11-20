@@ -65,7 +65,7 @@ import { OVL_STYLES, narrowViewport } from '../ovl-shared/ovl-shared';
       <ru-popover><ng-container [ngTemplateOutlet]="shareBody" /></ru-popover>
     </ng-template>
     <ng-template #shareSheet>
-      <ru-drawer><ng-container [ngTemplateOutlet]="shareBody" /></ru-drawer>
+      <ru-drawer label="Share"><ng-container [ngTemplateOutlet]="shareBody" /></ru-drawer>
     </ng-template>
     <ng-template #arrowPanel>
       <ru-popover arrow>

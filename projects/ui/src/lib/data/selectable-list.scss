@@ -36,7 +36,7 @@
   > [ruOptionLead] { position: relative; flex: none; }
   // data-active is only set while the list has focus, so arrows always show where they are.
   &:is([data-hot], [data-active]):not([data-selected]) { background-color: var(--hover-fill); }
-  &[data-disabled] { opacity: 0.45; cursor: default; }
+  &[data-disabled] { opacity: var(--disabled-opacity); cursor: default; }
 
   > [ruMeta] {
     flex: none;
@@ -45,6 +45,9 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+  // The selected tint darkens the row, so its quiet text steps up one level to keep 4.5:1.
+  &[data-selected] > [ruMeta],
+  &[data-selected] [ruOptionHint] { color: var(--fg-2); }
 }
 
 .ru-selectable .ru-option-label {
@@ -76,7 +79,7 @@
   border-radius: 5px;
   background: linear-gradient(var(--n1-top), var(--n1-bot));
   box-shadow:
-    inset 0 0 0 1px var(--n1-ring),
+    inset 0 0 0 1px var(--choice-ring),
     inset 0 1px 2px var(--n1-inset);
   color: var(--pri-fg);
   transition:
@@ -112,17 +115,16 @@
 .ru-option[data-selected] > .ru-option-check[data-mark] {
   background: none;
   box-shadow: none;
-  color: var(--accent);
+  color: var(--accent-fg);
   svg { stroke-width: 2.2; }
 }
-.ru-selectable[data-look='check'] .ru-option[data-selected] {
-  background-color: color-mix(in oklab, var(--accent) 6%, transparent);
+.ru-selectable:is([data-look='check'], [data-look='merge']) .ru-option[data-selected] {
+  background-color: var(--selected-fill);
+  &:is([data-hot], [data-active]) { background-color: var(--selected-fill-hot); }
 }
 
 // B: selected rows tint, and adjacent selected rows merge into one block.
 .ru-selectable[data-look='merge'] .ru-option[data-selected] {
-  background-color: color-mix(in oklab, var(--accent) 11%, transparent);
-
   &:has(+ .ru-option[data-selected]) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
   & + .ru-option[data-selected] { border-top-left-radius: 0; border-top-right-radius: 0; }
 }

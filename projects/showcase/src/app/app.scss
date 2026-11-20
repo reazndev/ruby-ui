@@ -161,3 +161,23 @@ $bar-height: 56px;
   visibility: visible;
   transition: translate var(--t-enter) var(--ease-out);
 }
+
+// Skip link: invisible until focused, then shown in the top-left corner.
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: var(--z-toast);
+  padding: 8px 14px;
+  border-radius: var(--r);
+  background: var(--p2-top);
+  box-shadow: var(--l-p2);
+  color: var(--fg);
+  font: 500 13px/1 var(--font);
+  text-decoration: none;
+  &:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.content:focus { outline: none; }

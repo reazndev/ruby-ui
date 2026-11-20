@@ -16,15 +16,15 @@ import { ScDotAction } from '../dot-kit/dot-kit';
       </div>
       <sc-versions>
         <sc-version name="A" label="Dot bar">
-          <ru-dot-bar [value]="value()" [cols]="28" [dot]="6" />
+          <ru-dot-bar label="Upload" [value]="value()" [cols]="28" [dot]="6" />
         </sc-version>
         <sc-version name="B" label="Dot ring">
-          <ru-dot-ring [value]="value()" [dot]="6" />
+          <ru-dot-ring label="Upload" [value]="value()" [dot]="6" />
         </sc-version>
         <sc-version name="C" label="Readout">
           <div class="readout">
-            <ru-dot-percent [value]="value()" [dot]="5" [color]="3" />
-            <ru-dot-bar [value]="value()" [cols]="23" [rows]="1" [dot]="5" />
+            <ru-dot-percent label="Upload" [value]="value()" [dot]="5" [color]="3" />
+            <ru-dot-bar label="Upload" [value]="value()" [cols]="23" [rows]="1" [dot]="5" />
           </div>
         </sc-version>
       </sc-versions>

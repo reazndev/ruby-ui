@@ -41,9 +41,7 @@
   width: var(--tw);
   height: var(--th);
   border-radius: min(var(--r), calc(var(--th) / 2));
-}
-#{choice.$hover} .track {
-  --s-ring: var(--n1-hover-ring);
+  @include choice.edge;
 }
 :host([data-focus-visible]) .track {
   --s-focus: 1;

@@ -1,6 +1,8 @@
 // Split pane: two panes and a divider. The start pane's size is a share of the space left after
 // the handle, clamped so neither pane drops under --split-min, also while the container shrinks.
 // Panes do not scroll themselves (that would clip their shadows); put a scroll area inside.
+@use '../../../styles/interactions';
+
 .ru-split {
   --handle: 14px;
   display: flex;
@@ -42,6 +44,7 @@
 
 // Above the panes, so the grip and its readout can spill over their edges.
 .ru-split-handle {
+  @include interactions.hit-area;
   position: relative;
   z-index: 1;
   flex: none;

@@ -24,7 +24,7 @@ import { SC_KIT } from '../../kit/kit';
   `,
   styles: `
     .sizes { display: flex; align-items: center; justify-content: center; gap: 28px; width: 100%; color: var(--fg-2); }
-    .accent { color: var(--accent); }
+    .accent { color: var(--accent-fg); }
     .chip {
       display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px 0 10px;
       border-radius: var(--r); background: var(--hover-fill); color: var(--fg-2); font-size: 13px;

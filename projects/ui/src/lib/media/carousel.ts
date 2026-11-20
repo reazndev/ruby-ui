@@ -125,7 +125,7 @@ const COAST = 170;
           }
         </div>
       } @else {
-        <ru-dot-bar class="ru-carousel-progress" [value]="index() + 1" [max]="slides().length" [cols]="slides().length * 5" rows="1" dot="5" />
+        <ru-dot-bar class="ru-carousel-progress" label="Slide" [value]="index() + 1" [max]="slides().length" [cols]="slides().length * 5" rows="1" dot="5" />
       }
       <button
         ruIconButton

@@ -84,6 +84,7 @@ export type RuChipVariant = 'raised' | 'sunken' | 'tint';
       }
       .ru-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
       .ru-chip-x {
+        position: relative;
         display: inline-grid;
         place-items: center;
         width: calc(20px * var(--density));
@@ -100,6 +101,8 @@ export type RuChipVariant = 'raised' | 'sunken' | 'tint';
           opacity var(--t-hover) var(--ease-out),
           background-color var(--t-hover) var(--ease-out);
       }
+      /* A 24px pointer target around the 20px mark (WCAG 2.5.8), same as the hit-area mixin. */
+      .ru-chip-x::before { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; translate: -50% -50%; }
       .ru-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
       .ru-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     `,

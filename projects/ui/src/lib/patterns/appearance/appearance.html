@@ -37,7 +37,7 @@
         <span class="ru-app-track" ruShape data-layer="-2" aria-hidden="true">
           <span class="ru-app-dot" ruShape data-layer="1" data-paint="primary" [attr.data-at]="beat() ? 'end' : null"></span>
         </span>
-        <ru-segmented class="ru-app-wide" [(value)]="motion.speed" aria-label="Motion speed">
+        <ru-segmented class="ru-app-wide" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
           @for (s of speeds; track s.name; let i = $index) {
             <button [ruToggle]="i">{{ s.name }}</button>
           }
@@ -57,7 +57,7 @@
         </ru-segmented>
       </ru-settings-row>
       <ru-settings-row label="Motion" description="Instant turns animation off.">
-        <ru-segmented class="ru-app-wide" [(value)]="motion.speed" aria-label="Motion speed">
+        <ru-segmented class="ru-app-wide" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
           @for (s of speeds; track s.name; let i = $index) {
             <button [ruToggle]="i">{{ s.name }}</button>
           }
@@ -77,6 +77,6 @@
       }
       <ru-content-swap class="ru-app-speed" [key]="motion.speed()" [direction]="0">{{ speedName() }}</ru-content-swap>
     </div>
-    <ru-slider look="steps" [min]="0" [max]="speeds.length - 1" [(value)]="motion.speed" label="Motion speed" />
+    <ru-slider look="steps" [min]="0" [max]="speeds.length - 1" [value]="motion.speed()" (valueChange)="setSpeed($event)" label="Motion speed" />
   </div>
 </ng-template>

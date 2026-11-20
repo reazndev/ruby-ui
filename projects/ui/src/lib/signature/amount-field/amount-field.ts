@@ -219,6 +219,11 @@ export class RuAmountField {
     return `var(--${c.hue ?? 'gray'}-700)`;
   }
 
+  /** Text on the coin: each hue's -on color (dark on bright hues like green, white on deep ones). */
+  protected hueOn(c: RuAmountCurrency): string {
+    return `var(--${c.hue ?? 'gray'}-on)`;
+  }
+
   /** Keeps digits and one decimal separator; groups the whole part; caps the decimals. */
   private parse(raw: string): { text: string; amount: number | null } {
     const { decimal } = this.symbols();

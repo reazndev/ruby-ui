@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -64,6 +65,7 @@ export type RuSelectLook = 'raised' | 'quiet';
     RuOptionList,
     RuOptionContent,
     RuPickFloat,
+    NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -100,15 +102,28 @@ export type RuSelectLook = 'raised' | 'quiet';
     }
     <ru-icon class="ru-select-chevron" [icon]="chevrons" />
 
-    <div *ngpSelectPortal ngpSelectDropdown [ruPickFloat]="host" [class.ru-pick-float-search]="search()">
+    <div *ngpSelectPortal ngpSelectDropdown [ruPickFloat]="host" [class.ru-pick-float-search]="search()" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
       <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="2">
+        <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
+             the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
         @if (search()) {
           <label class="ru-pick-search">
             <ru-icon [icon]="searchIcon" />
             <input ngpSelectInput class="ru-pick-search-input" [placeholder]="searchPlaceholder()" [value]="query()" (input)="filter($event)" />
           </label>
+          <ru-option-list ngpSelectList [attr.aria-label]="host.getAttribute('aria-label')" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+            <ng-container [ngTemplateOutlet]="optionRows" />
+          </ru-option-list>
+          <footer class="ru-pick-foot">
+            <span><ru-kbd keys="up" /><ru-kbd keys="down" /></span>
+            <span>Pick <ru-kbd keys="enter" /></span>
+          </footer>
+        } @else {
+          <ru-option-list [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+            <ng-container [ngTemplateOutlet]="optionRows" />
+          </ru-option-list>
         }
-        <ru-option-list ngpSelectList [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+        <ng-template #optionRows>
           @for (o of shown(); track o.value) {
             <div class="ru-option" ngpSelectOption [ngpSelectOptionValue]="o.value" [ngpSelectOptionDisabled]="!!o.disabled">
               <ru-option-content [option]="o" [selected]="isSelected(o.value)" />
@@ -116,13 +131,7 @@ export type RuSelectLook = 'raised' | 'quiet';
           } @empty {
             <p class="ru-pick-empty">No matches</p>
           }
-        </ru-option-list>
-        @if (search()) {
-          <footer class="ru-pick-foot">
-            <span><ru-kbd keys="up" /><ru-kbd keys="down" /></span>
-            <span>Pick <ru-kbd keys="enter" /></span>
-          </footer>
-        }
+        </ng-template>
       </div>
     </div>
   `,

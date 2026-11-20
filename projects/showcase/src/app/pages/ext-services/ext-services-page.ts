@@ -69,7 +69,7 @@ function liveRegion() {
     .on dd { color: var(--fg); }
     .lock { display: inline-flex; align-items: center; gap: 10px; color: var(--fg-2); font-size: 14px; cursor: pointer; }
     .state { color: var(--fg-3); font-size: 14px; }
-    .state.on { color: var(--accent); font-weight: 600; }
+    .state.on { color: var(--accent-fg); font-weight: 600; }
     .tall { height: 60vh; }
   `,
 })

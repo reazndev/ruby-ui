@@ -134,6 +134,7 @@ const SETTLE_MS = 1600;
               <input
                 type="search"
                 placeholder="Search"
+                aria-label="Search icons"
                 [value]="query()"
                 (input)="query.set($any($event.target).value)"
               />
@@ -283,6 +284,7 @@ const SETTLE_MS = 1600;
       font: inherit;
       font-size: 14px;
     }
+    .search input::placeholder { color: var(--fg-3); }
     .search:focus-within {
       outline: var(--focus-width) solid var(--focus);
       outline-offset: var(--focus-offset);

@@ -19,6 +19,10 @@
 .ru-composer:focus-within .ru-composer-frame {
   --s-ring: var(--p1-hover-ring);
 }
+// The text box draws no outline of its own, so the frame shows the focus ring, as ru-field does.
+.ru-composer:has(.ru-composer-text:focus-visible) .ru-composer-frame {
+  --s-focus: 1;
+}
 
 .ru-composer-text {
   box-sizing: border-box;

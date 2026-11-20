@@ -3,7 +3,8 @@
 ## Speed
 
 One global setting: Instant plus five speeds. Every duration is a base value times `--speed`, so
-all components keep the same feel at every speed. `prefers-reduced-motion` starts at Instant.
+all components keep the same feel at every speed. `prefers-reduced-motion` starts at Instant and
+beats a stored speed until the user picks one with `RuMotion.setSpeed()` in the current session.
 
 | Speed | Multiplier | Press | Hover | Move | Enter | Morph |
 | --- | --- | --- | --- | --- | --- | --- |

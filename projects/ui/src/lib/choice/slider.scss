@@ -1,4 +1,5 @@
 @use 'choice';
+@use '../../../styles/interactions';
 
 @include choice.host;
 
@@ -39,6 +40,7 @@
     inset-inline-start var(--t-move) var(--ease-spring);
 }
 .thumb {
+  @include interactions.hit-area;
   position: absolute;
   top: 50%;
   z-index: 1;

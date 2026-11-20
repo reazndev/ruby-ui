@@ -55,7 +55,7 @@ import { SC_KIT } from '../../kit/kit';
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 2px; }
     .col { display: grid; gap: 2px; min-width: 180px; }
     .col ru-icon { font-size: 15px; color: var(--fg-3); }
-    .badge { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--hover-fill); color: var(--accent); font-size: 16px; }
+    .badge { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--hover-fill); color: var(--accent-fg); font-size: 16px; }
     .text { display: grid; gap: 1px; min-width: 0; }
     b { font-weight: 550; }
     small { color: var(--fg-3); font-size: 12px; }

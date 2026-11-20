@@ -62,7 +62,7 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
         font-size: 14px;
       }
       .dock.open .note { max-width: 100%; padding: 14px 16px; }
-      .note ru-icon { flex: none; color: var(--accent); font-size: 16px; }
+      .note ru-icon { flex: none; color: var(--accent-fg); font-size: 16px; }
       .note span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     `,
   ],

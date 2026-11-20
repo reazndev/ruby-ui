@@ -17,7 +17,8 @@ import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 /**
  * A row of items that loops sideways. The items are copied as often as needed to fill the row;
  * the copies are hidden from screen readers and the keyboard. Pointing at it (or focusing inside)
- * eases it to a stop, and leaving eases it back up. At Instant it holds still.
+ * eases it to a stop, and leaving eases it back up. On touch, a tap stops it and the next tap
+ * starts it again (WCAG 2.2.2). At Instant it holds still.
  *
  *   <ru-marquee speed="40"><span>Linear</span><span>Figma</span>…</ru-marquee>
  *   <ru-marquee reverse>…</ru-marquee>                  travels right
@@ -30,6 +31,7 @@ import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
     class: 'ru-marquee',
     '(pointerenter)': '$event.pointerType === "mouse" && hold(true)',
     '(pointerleave)': 'hold(false)',
+    '(pointerup)': '$event.pointerType !== "mouse" && toggleLatch()',
     '(focusin)': 'hold(true)',
     '(focusout)': 'hold(false)',
   },
@@ -54,6 +56,8 @@ export class RuMarquee {
   private rate = 1;
   private raf = 0;
   private ready = false;
+  /** Stopped by a tap; hover and focus leaving do not restart it. */
+  private latched = false;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -87,13 +91,19 @@ export class RuMarquee {
     });
   }
 
+  /** A tap stops the loop until the next tap. */
+  protected toggleLatch(): void {
+    this.latched = !this.latched;
+    this.hold(this.latched);
+  }
+
   /** Eases the loop to a stop (`true`) or back to full speed. */
   hold(on: boolean): void {
     const anim = this.anim;
     if (!anim) return;
     cancelAnimationFrame(this.raf);
     const from = this.rate;
-    const to = on ? 0 : 1;
+    const to = on || this.latched ? 0 : 1;
     const duration = this.motion.ms(RU_DURATION.enter * 1.5);
     const t0 = performance.now();
     const step = (now: number) => {

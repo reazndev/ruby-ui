@@ -61,7 +61,7 @@ const STATES = [
 
         <ng-template ruIslandState="progress">
           <span class="row upload">
-            <ru-dot-ring [value]="upload()" [max]="100" [size]="9" [dot]="3" text="" />
+            <ru-dot-ring label="Upload" [value]="upload()" [max]="100" [size]="9" [dot]="3" text="" />
             <span>Uploading</span>
             <span class="time">{{ upload() }}%</span>
           </span>

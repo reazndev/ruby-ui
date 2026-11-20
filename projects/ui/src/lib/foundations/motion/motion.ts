@@ -22,18 +22,27 @@ export const RU_EASE = {
 } as const;
 
 const STORE_KEY = 'ru-speed';
+/** Session flag: the user picked a speed in this session, so it beats prefers-reduced-motion. */
+const CHOSEN_KEY = 'ru-speed-chosen';
+const REDUCE = '(prefers-reduced-motion: reduce)';
 
 /**
  * The global motion speed. Every duration in the library is a base value times `factor()`.
- * Reduced motion starts at Instant. Writes `data-speed` on <html>, which the SCSS tokens read.
+ * Writes `data-speed` on <html>, which the SCSS tokens read.
+ *
+ * `prefers-reduced-motion` wins over a stored speed: with it on, the page starts at Instant
+ * until the user picks a speed with `setSpeed()` in this session. Without a pick, the speed
+ * follows the system setting when it changes.
  */
 @Injectable({ providedIn: 'root' })
 export class RuMotion {
   private readonly doc = inject(DOCUMENT);
   private readonly win = this.doc.defaultView;
+  private readonly reduce = this.win?.matchMedia?.(REDUCE);
+  private readonly current = signal(this.systemSpeed());
 
-  /** Index into RU_SPEEDS. */
-  readonly speed = signal(this.initialSpeed());
+  /** Index into RU_SPEEDS. Change it with `setSpeed()`. */
+  readonly speed = this.current.asReadonly();
   readonly factor = computed(() => RU_SPEEDS[this.speed()].factor);
   readonly instant = computed(() => this.factor() === 0);
   /** The calm spring (`--ease-spring`) as a CSS `linear()` easing string. */
@@ -43,12 +52,21 @@ export class RuMotion {
 
   constructor() {
     effect(() => {
-      const value = String(this.speed());
-      this.doc.documentElement.dataset['speed'] = value;
-      try {
-        this.win?.localStorage.setItem(STORE_KEY, value);
-      } catch {}
+      this.doc.documentElement.dataset['speed'] = String(this.speed());
     });
+    this.reduce?.addEventListener('change', () => {
+      if (!this.chosen()) this.current.set(this.systemSpeed());
+    });
+  }
+
+  /** The user picked a speed: apply it, remember it, and let it beat reduced motion this session. */
+  setSpeed(index: number): void {
+    if (!RU_SPEEDS[index]) return;
+    this.current.set(index);
+    try {
+      this.win?.localStorage.setItem(STORE_KEY, String(index));
+      this.win?.sessionStorage.setItem(CHOSEN_KEY, '1');
+    } catch {}
   }
 
   /** Scales a base duration (ms at speed ×1) by the current speed. */
@@ -56,11 +74,21 @@ export class RuMotion {
     return base * this.factor();
   }
 
-  private initialSpeed(): number {
+  private chosen(): boolean {
+    try {
+      return this.win?.sessionStorage.getItem(CHOSEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  /** Instant under reduced motion (unless picked this session), else the stored speed or Default. */
+  private systemSpeed(): number {
+    if (this.reduce?.matches && !this.chosen()) return 0;
     try {
       const stored = this.win?.localStorage.getItem(STORE_KEY);
-      if (stored !== null && stored !== undefined && RU_SPEEDS[+stored]) return +stored;
+      if (stored != null && RU_SPEEDS[+stored]) return +stored;
     } catch {}
-    return this.win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 3;
+    return this.reduce?.matches ? 0 : 3;
   }
 }

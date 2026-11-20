@@ -56,7 +56,7 @@ export class RuStep extends CdkStep {}
   styleUrl: './stepper.scss',
   providers: [{ provide: CdkStepper, useExisting: RuStepper }],
   template: `
-    <div class="ru-steps-head" role="tablist" aria-orientation="horizontal" ruShape (keydown)="_onKeydown($event)">
+    <div class="ru-steps-head" role="tablist" aria-orientation="horizontal" [attr.aria-label]="label()" ruShape (keydown)="_onKeydown($event)">
       @if (variant() === 'track') {
         <span class="ru-steps-fill" ruShape [style.--p]="(selectedIndex + 1) / steps.length"></span>
       }
@@ -69,6 +69,7 @@ export class RuStep extends CdkStep {}
           class="ru-step-head"
           role="tab"
           [id]="_getStepLabelId(i)"
+          [attr.aria-label]="step.label"
           [attr.aria-controls]="_getStepContentId(i)"
           [attr.aria-selected]="selectedIndex === i"
           [attr.aria-disabled]="!step.isNavigable() ? 'true' : null"
@@ -104,6 +105,8 @@ export class RuStep extends CdkStep {}
 })
 export class RuStepper extends CdkStepper implements AfterContentInit {
   readonly variant = input<RuStepperVariant>('line');
+  /** Names the row of steps for screen readers. */
+  readonly label = input('Steps');
 
   @ContentChildren(RuStep, { descendants: true }) override _steps: QueryList<RuStep> = undefined!;
   @ViewChildren(CdkStepHeader) override _stepHeader: QueryList<CdkStepHeader> = undefined!;

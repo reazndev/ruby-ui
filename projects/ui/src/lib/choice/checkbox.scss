@@ -20,12 +20,10 @@
   border-radius: min(var(--r), calc(var(--box) / 3));
   color: var(--pri-fg);
   @include choice.sink;
+  @include choice.edge;
 }
 :host([data-look='round']) .box {
   border-radius: 50%;
-}
-#{choice.$hover} .box {
-  --s-ring: var(--n1-hover-ring);
 }
 :host(:not([data-look='draw'])[data-press]:not([data-disabled])) .box {
   scale: 0.88;
@@ -66,9 +64,14 @@
   @include choice.hover-paint('pri');
 }
 
-// C · draw: a raised neutral box; the ruby check runs past its corner.
+// C · draw: a raised neutral box; the ruby check runs past its corner. The raised paint's
+// highlight and shadow soften the edge, so it takes the stronger choice ring to stay at 3:1.
+:host([data-look='draw']) .box {
+  --s-ring: var(--choice-hover-ring);
+}
 :host([data-look='draw'][data-hover]:not([data-disabled])) .box {
   @include choice.hover-paint('p1');
+  --s-ring: var(--choice-hover-ring);
 }
 :host([data-look='draw'][data-press]:not([data-disabled])) .box {
   @include choice.press-paint;

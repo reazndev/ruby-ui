@@ -22,9 +22,7 @@
   border-radius: var(--r);
   color: var(--pri-fg);
   @include choice.sink;
-}
-#{choice.$hover} .mark {
-  --s-ring: var(--n1-hover-ring);
+  @include choice.edge;
 }
 :host(:not([data-look='cards'])[data-press]:not([data-disabled])) .mark {
   scale: 0.88;

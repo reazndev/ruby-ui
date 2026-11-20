@@ -3,6 +3,7 @@ import { ngpCheckbox, provideCheckboxState } from 'ng-primitives/checkbox';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { RuFormControl, provideValueAccessor } from './form-control';
+import { nameFromWrappingLabel } from './wrapping-label';
 
 /**
  * - `fill`: a sunken box that turns ruby, with the check drawn in white.
@@ -57,6 +58,7 @@ export class RuCheckbox extends RuFormControl<boolean> {
 
   constructor() {
     super();
+    nameFromWrappingLabel();
     ngpCheckbox({
       checked: this.checked,
       indeterminate: this.indeterminate,

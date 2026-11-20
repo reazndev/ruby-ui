@@ -21,7 +21,7 @@ const LEVELS = [86, 54, 18, 100];
         </sc-version>
         <sc-version name="C" label="Battery">
           <button class="battery" type="button" aria-label="Next level" (click)="nextLevel()">
-            <ru-dot-battery [value]="level()" [charging]="charging()" [dot]="7" />
+            <ru-dot-battery label="Battery" [value]="level()" [charging]="charging()" [dot]="7" />
           </button>
           <button scDotAction [icon]="plug" [label]="charging() ? 'Unplug' : 'Plug in'" [attr.aria-pressed]="charging()" (click)="charging.set(!charging())"></button>
         </sc-version>
@@ -30,7 +30,7 @@ const LEVELS = [86, 54, 18, 100];
   `,
   styles: `
     .battery { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; }
-    [aria-pressed='true'] { color: var(--accent); }
+    [aria-pressed='true'] { color: var(--accent-fg); }
   `,
 })
 export class DotGlyphsPage {

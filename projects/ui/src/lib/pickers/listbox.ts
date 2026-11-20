@@ -43,7 +43,7 @@ import { RuOptionContent, RuOptionList, RuOptionLook } from './option-list';
   template: `
     <ru-option-list [look]="look()" [quiet]="!state().isFocused()" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
       @for (o of options(); track o.value) {
-        <div class="ru-option" ngpListboxOption [ngpListboxOptionValue]="o.value" [ngpListboxOptionDisabled]="!!o.disabled" #opt="ngpListboxOption">
+        <div class="ru-option" ngpListboxOption [ngpListboxOptionValue]="o.value" [ngpListboxOptionDisabled]="!!o.disabled" #opt="ngpListboxOption" [attr.aria-selected]="opt.selected() ? 'true' : 'false'">
           <ru-option-content [option]="o" [selected]="opt.selected()" [mark]="multiple() ? 'box' : 'check'" />
         </div>
       }

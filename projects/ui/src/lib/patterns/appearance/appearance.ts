@@ -70,4 +70,8 @@ export class RuAppearanceSettings {
       onCleanup(() => clearInterval(timer));
     });
   }
+
+  protected setSpeed(value: unknown): void {
+    if (typeof value === 'number') this.motion.setSpeed(value);
+  }
 }

@@ -1,6 +1,7 @@
-import { Injectable, InjectionToken, Provider, inject } from '@angular/core';
+import { DOCUMENT, Injectable, InjectionToken, Provider, inject } from '@angular/core';
 import { NgpToastConfig, NgpToastManager, NgpToastRef, provideToastConfig } from 'ng-primitives/toast';
 import { RuIconData } from '../../icons';
+import { RuAnnouncer } from '../../services/announcer';
 import { RuToast, RuToastContext } from './toast';
 import { RuToastStatus, RuToastVariant } from './toast-card';
 
@@ -47,6 +48,8 @@ export type RuToastPlacement = NgpToastConfig['placement'];
 type SwipeDirection = NgpToastConfig['swipeDirections'][number];
 
 const DEFAULTS: RuToasterDefaults = { variant: 'notch', duration: 4000 };
+/** A toast with an action stays at least this long, so keyboard and screen-reader users can reach it. */
+const ACTION_MIN_DURATION = 10_000;
 
 export const RU_TOASTER_DEFAULTS = new InjectionToken<RuToasterDefaults>('RU_TOASTER_DEFAULTS', {
   factory: () => DEFAULTS,
@@ -91,9 +94,12 @@ function swipeDirections(placement: RuToastPlacement): SwipeDirection[] {
 export class RuToaster {
   private readonly manager = inject(NgpToastManager);
   private readonly defaults = inject(RU_TOASTER_DEFAULTS);
+  private readonly announcer = inject(RuAnnouncer);
+  private readonly doc = inject(DOCUMENT);
 
   show(input: string | RuToastOptions): RuToastRef {
-    const { variant = this.defaults.variant, placement, duration = this.defaults.duration, ...data } = asData(input) as RuToastOptions;
+    const { variant = this.defaults.variant, placement, duration: asked, ...data } = asData(input) as RuToastOptions;
+    const duration = asked ?? (data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
     const where = placement ?? this.defaults.placement ?? PLACEMENT[variant];
     const loading = data.status === 'loading';
     let context: RuToastContext = { data, variant, duration, persistent: loading };
@@ -104,14 +110,27 @@ export class RuToaster {
       persistent: loading,
       swipeDirections: swipeDirections(where),
     });
+    this.nameRegions();
+    this.announceDanger(data);
     return {
       dismiss: () => void ref.dismiss(),
       update: (changes) => {
         const persistent = (changes.status ?? context.data.status) === 'loading';
         context = { ...context, data: { ...context.data, ...changes }, persistent };
         ref.update({ context, persistent });
+        if (changes.status) this.announceDanger(context.data);
       },
     };
+  }
+
+  /** The toast regions are polite; a failure interrupts the screen reader as well. */
+  private announceDanger(data: RuToastData): void {
+    if (data.status === 'danger') void this.announcer.assertive(data.title);
+  }
+
+  /** F6 lands on a toast region, so each one gets a name. */
+  private nameRegions(): void {
+    this.doc.querySelectorAll('[data-ngp-toast-container]:not([aria-label])').forEach((region) => region.setAttribute('aria-label', 'Notifications (F6)'));
   }
 
   /** A loading toast that turns into success or error when the task settles. Returns the task. */

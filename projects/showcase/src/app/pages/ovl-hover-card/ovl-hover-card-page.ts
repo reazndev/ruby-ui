@@ -47,7 +47,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
   styles: `
     ${OVL_STYLES}
     .line { margin: 0; font-size: 14px; color: var(--fg-2); }
-    .mention { color: var(--accent); font-weight: 600; text-decoration: none; border-radius: 4px; }
+    .mention { color: var(--accent-fg); font-weight: 600; text-decoration: none; border-radius: 4px; }
     .avatar {
       display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
       background: linear-gradient(var(--ruby-600), var(--ruby-800)); color: #fff; font: 600 13px var(--font); cursor: default;

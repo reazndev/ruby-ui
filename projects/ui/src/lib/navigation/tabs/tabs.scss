@@ -4,7 +4,7 @@
   --r-tabs: min(var(--r-card), 18px);
   --inv: min(calc(var(--r-card) * 0.6), 12px);
   --tab-join: var(--inv);
-  --tab-h: calc(34px * var(--density));
+  --tab-h: var(--h-md);
   display: block;
   min-width: 0;
 }
@@ -41,7 +41,7 @@
 
   &:is([data-hover], [data-hot]):not([data-disabled]) { color: var(--fg-2); }
   &[data-active] { color: var(--fg); }
-  &[data-disabled] { opacity: 0.45; cursor: default; }
+  &[data-disabled] { opacity: var(--disabled-opacity); cursor: default; }
   ru-icon { font-size: 14px; }
 }
 
@@ -105,7 +105,8 @@
   .ru-tabs-panels { margin-top: 12px; }
 }
 .ru-tabs[data-variant='pill'] {
-  --tab-h: calc(30px * var(--density));
+  // The tray (3px padding) is one control height, like the segmented control.
+  --tab-h: calc(var(--h-md) - 6px);
   .ru-tab-list { @include shape.paint('n2'); display: inline-flex; max-width: 100%; padding: 3px; border-radius: var(--r); }
   .ru-tabs-thumb { @include shape.paint('p1'); }
 }

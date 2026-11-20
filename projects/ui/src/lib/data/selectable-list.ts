@@ -166,7 +166,8 @@ export class RuSelectableList<T = unknown> {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxOptionState()],
-  host: { class: 'ru-option' },
+  // ng-primitives sets no aria-selected; some readers only say "not selected" when it is explicit.
+  host: { class: 'ru-option', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
   template: `
     @if (list.look() === 'raised') {
       <span class="ru-option-card" ruShape ruLayer="1" aria-hidden="true"></span>

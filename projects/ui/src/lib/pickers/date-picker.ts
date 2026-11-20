@@ -126,7 +126,7 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
       <ru-popover class="ru-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ru-popover>
     </ng-template>
     <ng-template #sheet let-close="close">
-      <ru-drawer class="ru-date-sheet"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ru-drawer>
+      <ru-drawer class="ru-date-sheet" [label]="label() || 'Pick a date'"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ru-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',
@@ -274,7 +274,7 @@ export type RuDateRangePickerLook = 'field' | 'presets';
       <ru-popover class="ru-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ru-popover>
     </ng-template>
     <ng-template #sheet let-close="close">
-      <ru-drawer class="ru-date-sheet"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ru-drawer>
+      <ru-drawer class="ru-date-sheet" [label]="label() || 'Pick a date'"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ru-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',

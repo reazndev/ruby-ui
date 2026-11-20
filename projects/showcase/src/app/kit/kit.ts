@@ -162,7 +162,7 @@ export class ScVersions implements OnInit {
       box-shadow: inset 0 0 0 1px var(--row-line);
       transition: box-shadow var(--t-hover) var(--ease-out);
     }
-    :host(.picked) .stage { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent), transparent 35%); }
+    :host(.picked) .stage { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent-fg), transparent 35%); }
   `,
 })
 export class ScVersion implements OnInit {

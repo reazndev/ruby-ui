@@ -83,6 +83,7 @@ function isEditable(target: EventTarget | null): boolean {
     '(document:keydown)': 'onKey($event)',
   },
   template: `
+    <a class="skip" href="#sc-main" (click)="skipToContent($event)">Skip to content</a>
     <aside
       #side
       id="sc-side"
@@ -176,7 +177,7 @@ function isEditable(target: EventTarget | null): boolean {
           (click)="flipTheme()"
         ></button>
       </header>
-      <main class="content"><router-outlet /></main>
+      <main id="sc-main" class="content" tabindex="-1"><router-outlet /></main>
     </div>
 
     <ng-template #speedControl>
@@ -285,8 +286,14 @@ export class App {
     }
   }
 
+  /** The router owns the URL, so the skip link moves focus itself instead of changing the hash. */
+  protected skipToContent(event: Event): void {
+    event.preventDefault();
+    document.getElementById('sc-main')?.focus();
+  }
+
   protected setSpeed(value: unknown): void {
-    if (typeof value === 'number') this.motion.speed.set(value);
+    if (typeof value === 'number') this.motion.setSpeed(value);
   }
 
   protected setMode(value: unknown): void {

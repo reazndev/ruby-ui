@@ -15,7 +15,6 @@ import {
   viewChild,
 } from '@angular/core';
 import {
-  NgpBreadcrumbEllipsis,
   NgpBreadcrumbItem,
   NgpBreadcrumbLink,
   NgpBreadcrumbList,
@@ -60,7 +59,6 @@ export type RuBreadcrumbsVariant = 'text' | 'tray' | 'back';
     NgpBreadcrumbLink,
     NgpBreadcrumbPage,
     NgpBreadcrumbSeparator,
-    NgpBreadcrumbEllipsis,
     RuShape,
     RuIndicator,
     RuIcon,
@@ -86,7 +84,7 @@ export type RuBreadcrumbsVariant = 'text' | 'tray' | 'back';
           }
           @if (items().length > 2) {
             <li ngpBreadcrumbItem class="ru-crumb">
-              <button class="ru-crumb-link ru-crumb-more" ngpBreadcrumbEllipsis [ruMenuTrigger]="menu" [attr.aria-label]="'Show full path'">
+              <button class="ru-crumb-link ru-crumb-more" [ruMenuTrigger]="menu" [attr.aria-label]="'Show full path'">
                 <ru-icon [icon]="ellipsis" />
               </button>
             </li>
@@ -105,7 +103,7 @@ export type RuBreadcrumbsVariant = 'text' | 'tray' | 'back';
           }
           @if (hidden().length) {
             <li ngpBreadcrumbItem class="ru-crumb">
-              <button class="ru-crumb-link ru-crumb-more" ngpBreadcrumbEllipsis [ruMenuTrigger]="menu" [attr.aria-label]="'Show ' + hidden().length + ' more'">
+              <button class="ru-crumb-link ru-crumb-more" [ruMenuTrigger]="menu" [attr.aria-label]="'Show ' + hidden().length + ' more'">
                 <ru-icon [icon]="ellipsis" />
               </button>
             </li>

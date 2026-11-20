@@ -23,7 +23,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     </sc-page>
 
     <ng-template #snapping>
-      <ru-drawer [snapPoints]="[0.45, 1]">
+      <ru-drawer [snapPoints]="[0.45, 1]" label="Studio Aurora">
         <p class="title">Studio Aurora</p>
         <p class="muted">Drag up for the full sheet, down to close.</p>
         @for (r of rows; track r.label) {
@@ -35,7 +35,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     </ng-template>
 
     <ng-template #side>
-      <ru-drawer side="right">
+      <ru-drawer side="right" label="Filters">
         <p class="title">Filters</p>
         <p class="muted">Swipe right or press Escape to close.</p>
         @for (r of rows; track r.label) {
@@ -46,7 +46,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     </ng-template>
 
     <ng-template #fit>
-      <ru-drawer>
+      <ru-drawer label="Options">
         <p class="title">Options</p>
         <p class="muted">Sized to its content.</p>
         <div class="row end">

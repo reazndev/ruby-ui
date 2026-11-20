@@ -19,6 +19,7 @@ import {
   untracked,
   viewChild,
   viewChildren,
+  HostAttributeToken,
 } from '@angular/core';
 import {
   NgpNavigationMenu,
@@ -116,7 +117,7 @@ export class RuNavScope {
   providers: [provideNavigationMenuConfig({ showDelay: 90, hideDelay: 220 })],
   hostDirectives: [{ directive: NgpNavigationMenu, inputs: ['ngpNavigationMenuValue: value'], outputs: ['ngpNavigationMenuValueChange: valueChange'] }],
   template: `
-    <div #list class="ru-nav-list" ngpNavigationMenuList>
+    <div #list class="ru-nav-list" ngpNavigationMenuList [attr.aria-label]="label">
       <span class="ru-nav-hover" [ruIndicator]="hot()"></span>
       <span #join class="ru-nav-join" [ruIndicator]="joinTo()"></span>
       @for (item of items(); track item.key()) {
@@ -152,6 +153,8 @@ export class RuNavScope {
 })
 export class RuNavMenu {
   readonly variant = input<RuNavMenuVariant>('slide');
+  /** The host's aria-label also names the menubar inside the navigation landmark. */
+  protected readonly label = inject(new HostAttributeToken('aria-label'), { optional: true });
 
   protected readonly chevron = ruChevronDown;
   protected readonly items = contentChildren(RuNavItem);

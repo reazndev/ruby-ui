@@ -33,7 +33,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  color: var(--pri-fg);
+  color: var(--coin-on);
   font: 650 13px / 1 var(--font);
   @include paint.hue-cap(var(--coin));
 }

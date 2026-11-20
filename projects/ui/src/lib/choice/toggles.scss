@@ -20,7 +20,7 @@
   }
 }
 
-.ru-toggle {
+.ru-toggle-item {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -66,12 +66,12 @@
 }
 
 // Segmented B · ruby: white text on the ruby thumb.
-.ru-segmented[data-look='ruby'] .ru-toggle[data-selected] {
+.ru-segmented[data-look='ruby'] .ru-toggle-item[data-selected] {
   color: var(--pri-fg);
 }
 
 // Segmented C · expand: icon options; the picked one shows its label.
-.ru-segmented[data-look='expand'] .ru-toggle {
+.ru-segmented[data-look='expand'] .ru-toggle-item {
   gap: 0;
   padding: 0 8px;
 }
@@ -84,7 +84,7 @@
     margin var(--t-move) var(--ease-spring),
     opacity var(--t-hover) var(--ease-out);
 }
-.ru-segmented[data-look='expand'] .ru-toggle {
+.ru-segmented[data-look='expand'] .ru-toggle-item {
   &:not([data-selected]) .ru-toggle-label {
     max-width: 0;
     opacity: 0;
@@ -96,7 +96,7 @@
 }
 
 // Toggle group A · caps: a picked option rises into a raised cap of its own.
-.ru-toggle-group[data-look='caps'] .ru-toggle[data-selected] {
+.ru-toggle-group[data-look='caps'] .ru-toggle-item[data-selected] {
   animation: ru-toggle-pop var(--t-enter) var(--ease-bounce);
 }
 @keyframes ru-toggle-pop {
@@ -130,13 +130,13 @@
 .ru-toggle-group[data-look='sunk'] {
   gap: 6px;
   padding: 0;
-  .ru-toggle {
+  .ru-toggle-item {
     --item-h: var(--h-md);
     transition:
       color var(--t-hover) var(--ease-out),
       transform var(--t-move) var(--ease-spring);
   }
-  .ru-toggle[data-selected] {
+  .ru-toggle-item[data-selected] {
     color: var(--accent-fg);
     transform: translateY(1px);
   }

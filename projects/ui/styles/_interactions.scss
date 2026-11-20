@@ -22,6 +22,20 @@
   }
 }
 
+// Grows a small control's pointer target to at least $size (WCAG 2.5.8) without changing its
+// look: a transparent pseudo-element centred on it. The element must be positioned.
+@mixin hit-area($size: 24px, $pseudo: before) {
+  &::#{$pseudo} {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, #{$size});
+    height: max(100%, #{$size});
+    translate: -50% -50%;
+  }
+}
+
 // Sliding indicator (`ruIndicator`): springs between items, snaps while `data-still`.
 @mixin indicator {
   .ru-indicator {

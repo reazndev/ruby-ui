@@ -41,6 +41,8 @@
 }
 
 .ru-tree-node[data-selected] > .ru-tree-row {
+  // The tint darkens the row, so its quiet meta steps up a level.
+  --fg-3: var(--fg-2);
   background-color: var(--selected-fill);
   color: var(--fg);
   .ru-tree-icon { color: var(--accent-fg); }

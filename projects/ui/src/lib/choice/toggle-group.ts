@@ -128,7 +128,7 @@ export class RuToggleGroup<T = unknown> extends RuFormControl<T[]> implements Ru
       disabled: this.isDisabled,
       onValueChange: (value) => this.commit(value),
     });
-    nearestHover('.ru-toggle');
+    nearestHover('.ru-toggle-item');
 
     const measure = () =>
       this.boxes.set(

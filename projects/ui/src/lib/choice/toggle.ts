@@ -33,7 +33,7 @@ export const RU_TOGGLE_HOST = new InjectionToken<RuToggleHost>('RU_TOGGLE_HOST')
     { directive: NgpToggleGroupItem, inputs: ['ngpToggleGroupItemValue: ruToggle', 'ngpToggleGroupItemDisabled: disabled'] },
   ],
   host: {
-    class: 'ru-toggle ru-interactive',
+    class: 'ru-toggle-item ru-interactive',
     type: 'button',
     '[attr.data-layer]': 'layer()',
     '[attr.data-paint]': 'layer() === 1 ? "control" : null',

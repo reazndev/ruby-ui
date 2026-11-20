@@ -171,7 +171,7 @@
   box-sizing: border-box;
   border-radius: var(--r);
   background: var(--hover-fill);
-  color: var(--fg-3);
+  color: var(--fg-2);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -304,5 +304,5 @@
     background: linear-gradient(var(--pri-top), var(--pri-bot));
     box-shadow: inset 0 1px 0 var(--pri-hl);
   }
-  .ru-side-item[data-active] { color: var(--ruby-900); ru-icon { color: var(--ruby-900); } }
+  .ru-side-item[data-active] { color: var(--accent-fg); ru-icon { color: var(--accent-fg); } }
 }

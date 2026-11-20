@@ -20,6 +20,7 @@ import { RuTextShimmer } from '../effects/text-shimmer';
 import { RuDotLoader } from '../dot-matrix/dot-loader';
 import { RuAsciiArt } from '../pixel/ascii';
 import { RuIcon, ruCheck, ruChevronDown, ruCircle, ruLoaderCircle, ruX } from '../icons';
+import { RuAnnouncer } from '../services/announcer';
 
 /**
  * What shows while the model thinks:
@@ -211,6 +212,8 @@ export class RuToolCall {
   readonly look = input<RuToolCallLook>('spinner');
 
   private readonly motion = inject(RuMotion);
+  private readonly announcer = inject(RuAnnouncer);
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly spin = viewChild.required('spin', { read: ElementRef<HTMLElement> });
 
   protected readonly icon = computed(() => {
@@ -225,7 +228,12 @@ export class RuToolCall {
     effect(() => {
       const status = this.status();
       untracked(() => {
-        if (was === 'running' && status !== 'running' && this.look() === 'spinner') this.settle();
+        if (was === 'running' && status !== 'running') {
+          if (this.look() === 'spinner') this.settle();
+          // Only the icon changes, which the status role does not read out.
+          const label = this.host.querySelector('.ru-tool-label')?.textContent?.trim() ?? '';
+          void this.announcer.polite(`${status === 'error' ? 'Failed' : 'Done'}: ${label}`);
+        }
         was = status;
       });
     });

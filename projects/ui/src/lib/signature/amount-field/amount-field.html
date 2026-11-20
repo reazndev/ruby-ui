@@ -3,7 +3,7 @@
     <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapButton" ruLayer="1">
       <div #entry class="slot">
         <div class="meta">
-          <span class="coin" ruShape [style.--coin]="hueVar(from())">{{ from().symbol }}</span>
+          <span class="coin" ruShape [style.--coin]="hueVar(from())" [style.--coin-on]="hueOn(from())">{{ from().symbol }}</span>
           <span class="code">{{ from().code }}</span>
           @if (from().balance !== undefined) {
             <button type="button" class="max" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="max()">Max</button>
@@ -48,7 +48,7 @@
     <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapButton" ruLayer="1">
       <div #result class="slot">
         <div class="meta">
-          <span class="coin" ruShape [style.--coin]="hueVar(to())">{{ to().symbol }}</span>
+          <span class="coin" ruShape [style.--coin]="hueVar(to())" [style.--coin-on]="hueOn(to())">{{ to().symbol }}</span>
           <span class="code">{{ to().code }}</span>
         </div>
         <div class="amount-box">
@@ -62,7 +62,7 @@
     </section>
   } @else if (variant() === 'keypad') {
     <div #entry class="readout-row">
-      <span class="coin" ruShape [style.--coin]="hueVar(from())">{{ from().symbol }}</span>
+      <span class="coin" ruShape [style.--coin]="hueVar(from())" [style.--coin-on]="hueOn(from())">{{ from().symbol }}</span>
       <div class="amount-box">
         <span #readout class="amount readout" [class.empty]="!text()" [ruAutoFit]="text() || '0'" [ruAutoFitMax]="56" role="status" [attr.aria-label]="(text() || '0') + ' ' + from().code">{{ text() || '0' }}</span>
       </div>

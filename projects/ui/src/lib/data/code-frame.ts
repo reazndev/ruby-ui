@@ -41,7 +41,8 @@ export type RuCodeFrameLook = 'tab' | 'pill' | 'notch';
           aria-label="Copy code"
         ></button>
       }
-      <div class="ru-code-body" ruScrollFade><ng-content /></div>
+      <!-- Chrome makes an overflowing body a Tab stop; the group name tells what that stop is. -->
+      <div class="ru-code-body" ruScrollFade role="group" [attr.aria-label]="filename() || 'Code'"><ng-content /></div>
     </div>
     @if (look() === 'pill' && filename()) {
       <span class="ru-code-pill" #pill ruShape ruLayer="1" ruPaint="control"><ru-icon [icon]="fileIcon" />{{ filename() }}</span>

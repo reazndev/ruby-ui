@@ -103,7 +103,7 @@ export function demoCommands(theme: RuTheme, motion: RuMotion, say: (text: strin
       group: 'Preferences',
       keywords: ['animation', 'reduce'],
       placeholder: 'Pick a speed',
-      children: RU_SPEEDS.map((s, i) => ({ id: `speed-${i}`, label: s.name, hint: `×${s.factor}`, run: () => motion.speed.set(i) })),
+      children: RU_SPEEDS.map((s, i) => ({ id: `speed-${i}`, label: s.name, hint: `×${s.factor}`, run: () => motion.setSpeed(i) })),
     },
   ];
 }

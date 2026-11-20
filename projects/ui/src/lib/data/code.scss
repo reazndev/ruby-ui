@@ -167,8 +167,10 @@
 .ru-code-line[data-kind='del'] .ru-diff-mark { color: var(--danger-fg); }
 
 .ru-diff[data-look='tint'] {
-  .ru-code-line[data-kind='add'] { background: color-mix(in oklab, var(--add) 14%, transparent); }
-  .ru-code-line[data-kind='del'] { background: color-mix(in oklab, var(--del) 14%, transparent); }
+  .ru-code-line[data-kind='add'] { background: color-mix(in oklab, var(--add) 8%, transparent); }
+  .ru-code-line[data-kind='del'] { background: color-mix(in oklab, var(--del) 8%, transparent); }
+  // Comments on a tinted row step up a level to keep 4.5:1.
+  .ru-code-line:is([data-kind='add'], [data-kind='del']) .t-comment { color: var(--fg-2); }
 }
 
 .ru-diff[data-look='bar'] {
@@ -190,7 +192,8 @@
   padding: 2px 10px;
   border-radius: 6px;
   background: var(--hover-fill);
-  color: var(--fg-3);
+  // --fg-3 drops under 4.5:1 on the hover fill over the well.
+  color: var(--fg-2);
 
   .ru-code-text { font: 450 12px/1.7 var(--code-font); }
 }
@@ -221,3 +224,8 @@
     background: repeating-linear-gradient(-45deg, transparent 0 5px, var(--row-line) 5px 6px);
   }
 }
+
+// A scrolling body takes keyboard focus; the scroll-fade mask clips its outline, so the well
+// draws the focus ring instead.
+.ru-code-body:focus-visible { outline: none; }
+.ru-code-well:has(> .ru-code-body:focus-visible) { --s-focus: 1; }

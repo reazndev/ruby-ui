@@ -51,6 +51,7 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
       ngpDialog
       ruShape
       ruLayer="2"
+      [attr.aria-label]="label() ?? null"
       [style.--drawer-offset.px]="offset()"
       (pointerdown)="press($event)"
     >
@@ -65,6 +66,8 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
 export class RuDrawer {
   readonly side = input<RuDrawerSide>('bottom');
   readonly snapPoints = input<readonly number[]>([1]);
+  /** The dialog's name when the content has no `ruDialogTitle`. One of the two is required. */
+  readonly label = input<string>();
 
   /** How far the panel is pushed back from fully open, in px. */
   protected readonly offset = signal(0);

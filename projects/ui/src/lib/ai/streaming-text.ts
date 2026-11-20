@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, effect, inject, input, untracked } from '@angular/core';
 import { RuMotion } from '../foundations/motion/motion';
+import { RuAnnouncer } from '../services/announcer';
 import { RuCodeBlock } from '../data/code-block';
 import { parseAnswer } from './markdown';
 
@@ -126,6 +127,20 @@ export class RuStreamingText {
   /** The time the next new word may start, so each burst flows in word by word. */
   private clock = 0;
   private parsed = '';
+
+  constructor() {
+    // The thread log stays silent while tokens stream (announcing each would be noise), so the
+    // end of a stream is announced once.
+    const announcer = inject(RuAnnouncer);
+    let was = false;
+    effect(() => {
+      const streaming = this.streaming();
+      untracked(() => {
+        if (was && !streaming) void announcer.polite('Reply ready');
+        was = streaming;
+      });
+    });
+  }
 
   protected readonly blocks = computed(() => {
     const text = this.text();

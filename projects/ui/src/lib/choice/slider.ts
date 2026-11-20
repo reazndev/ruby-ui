@@ -84,14 +84,16 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
       @for (t of ticks(); track t) {
         <span class="tick" [style.left.%]="t * 100" [attr.data-on]="t <= fraction(value()) ? '' : null"></span>
       }
+      <!-- The gray readout sits under the fill, so the fill hides it where the white copy shows.
+           The thumb already exposes the value, so both copies are hidden from screen readers. -->
+      @if (look() === 'bar') {
+        <span class="readout" aria-hidden="true">{{ value() }}</span>
+      }
       <div class="fill" ngpSliderRange ruShape ruLayer="1" ruPaint="primary">
         @if (look() === 'bar') {
-          <span class="readout on">{{ value() }}</span>
+          <span class="readout on" aria-hidden="true">{{ value() }}</span>
         }
       </div>
-      @if (look() === 'bar') {
-        <span class="readout">{{ value() }}</span>
-      }
       <span
         class="thumb"
         ngpSliderThumb

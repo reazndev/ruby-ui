@@ -35,19 +35,19 @@ const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
     @if (variant() === 'matrix') {
       <ru-dot-matrix [cols]="ring" [rows]="ring" [dot]="dot()" [gap]="dot() / 2" [mask]="mask" [loop]="loop" />
     } @else if (motion.instant()) {
-      <svg viewBox="0 0 24 24">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         @for (d of still; track $index) {
           <circle [attr.cx]="d.x" [attr.cy]="d.y" r="1.9" [attr.opacity]="d.o" />
         }
       </svg>
     } @else if (variant() === 'orbit') {
-      <svg viewBox="0 0 24 24">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         @for (r of [2.6, 2.2, 1.8]; track $index) {
           <g class="orbit" [style.--i]="$index"><circle cx="12" cy="3.4" [attr.r]="r" /></g>
         }
       </svg>
     } @else {
-      <svg viewBox="0 0 24 24" class="arc">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="arc">
         <circle class="track" cx="12" cy="12" r="9" />
         <circle class="head" cx="12" cy="12" r="9" pathLength="100" />
       </svg>
