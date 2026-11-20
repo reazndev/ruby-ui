@@ -26,10 +26,12 @@ export const RU_TONE_STYLES = `
   imports: [RuSlidingNumber],
   template: `
     @if (count() !== undefined) {
-      <ru-sliding-number [value]="shown()" />
-      @if (over()) {
-        <span>+</span>
-      }
+      <span class="ru-badge-count">
+        <ru-sliding-number [value]="shown()" />
+        @if (over()) {
+          <span>+</span>
+        }
+      </span>
     }
     <ng-content />
   `,
@@ -59,6 +61,7 @@ export const RU_TONE_STYLES = `
           0 0 0 0.5px color-mix(in oklab, var(--t-solid), #000 30%),
           0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
       }
+      .ru-badge-count { display: inline-flex; }
     `,
   ],
   encapsulation: ViewEncapsulation.None,
