@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 // Prompt composer: the host is the tray (tray layout) or a plain wrapper; the frame carries the
 // raised surface, the text, the tools and the send button.
 .ru-composer {
@@ -155,4 +156,9 @@
   .ru-composer-send {
     grid-area: send;
   }
+}
+
+// Touch: tools and send reach 40px.
+@media (pointer: coarse) {
+  .ru-composer-frame .ru-btn { @include interactions.hit-area(40px, after); }
 }

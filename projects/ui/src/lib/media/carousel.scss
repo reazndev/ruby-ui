@@ -147,3 +147,9 @@
   color: var(--fg-2);
   > span { color: var(--fg-3); }
 }
+
+// Touch: prev and next reach 40px; dots grow only in height so neighbours never overlap.
+@media (pointer: coarse) {
+  .ru-carousel-bar > .ru-btn { @include interactions.hit-area(40px, after); }
+  .ru-carousel-dot::after { height: 40px; }
+}

@@ -76,6 +76,10 @@ import { RuAnnouncer } from '../services/announcer';
     .ru-reasoning-trigger:hover { background: var(--hover-fill); color: var(--fg); }
     .ru-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     .ru-reasoning-trigger > .ru-chevron { font-size: 14px; color: var(--fg-3); }
+    @media (pointer: coarse) {
+      .ru-reasoning-trigger { position: relative; }
+      .ru-reasoning-trigger::after { content: ''; position: absolute; inset: -6px 0; }
+    }
     .ru-reasoning-dots { color: var(--fg-2); }
     /* Beside the scanner the label's light is softer and slower, one sweep to two scanner passes,
        so the pair keeps one calm rhythm. */

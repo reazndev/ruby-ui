@@ -110,6 +110,9 @@ import { RuIcon, ruArrowDown } from '../icons';
       transition-delay: 0s, 0s, 0s, var(--t-hover);
     }
     .ru-thread-jump[data-focus-visible] { --s-focus: 1; }
+    @media (pointer: coarse) {
+      .ru-thread-jump::after { content: ''; position: absolute; inset: -3px; }
+    }
   `,
 })
 export class RuThread {
