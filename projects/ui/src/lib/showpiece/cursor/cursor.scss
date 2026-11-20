@@ -46,6 +46,12 @@
   fill: var(--fg);
 }
 
+// The caret fills in only as the highlight closes into it, so no solid blob flashes on the way.
+.ru-cursor-layer[data-state='caret'] .ru-cursor-shape {
+  transition-duration: var(--t-morph);
+  transition-timing-function: var(--ease-io);
+}
+
 .ru-cursor-label {
   position: absolute;
   top: 0;
