@@ -11,19 +11,21 @@ import {
   createComponent,
   inject,
   input,
+  numberAttribute,
   untracked,
 } from '@angular/core';
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
 import { RuSkeletonStyleLoader } from '../skeleton-styles';
 import { RuBones } from './bones';
-import { COVERED_ATTR, measureBones, revealPieces } from './measure';
+import { COVERED_ATTR, SKIP_ATTR, measureBones, revealPieces } from './measure';
 
-/** Host state for the global skeleton CSS: `loading` hides the content, `reveal` lets it in. */
+/** Host state for the global skeleton CSS: `pending` hides initial sample data, `loading` shows bones, `reveal` lets content in. */
 const STATE_ATTR = 'data-ru-skeleton';
 /** A blurred glyph sharpens into the text: the text shadow's blur radius at the start, in px. */
 const TEXT_BLUR = 3;
 /** Blocks (buttons, images, avatars) come in from this blur, in px. */
 const BLOCK_BLUR = 1.8;
+const FOCUSABLE_TAGS = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary']);
 
 /**
  * Sample items for content that does not exist yet, so a list or table can lay out its rows while
@@ -33,6 +35,35 @@ const BLOCK_BLUR = 1.8;
  */
 export function skeletonSamples<T>(count: number, sample: T | ((index: number) => T)): T[] {
   return Array.from({ length: count }, (_, i) => (typeof sample === 'function' ? (sample as (index: number) => T)(i) : sample));
+}
+
+/** Highest positive z-index on `el` or its ancestors (minimum 1 = `--z-raised`), so portaled bones match dialogs and popovers. */
+function stackZIndex(el: HTMLElement): number {
+  let z = 1;
+  for (let cur: HTMLElement | null = el; cur && cur !== document.documentElement; cur = cur.parentElement) {
+    const val = parseInt(getComputedStyle(cur).zIndex, 10);
+    if (!Number.isNaN(val) && val > z) z = val;
+  }
+  return z;
+}
+
+/** Intersects the viewport bounds of every overflow-clipping ancestor of `el`. */
+function ancestorClip(el: HTMLElement): { left: number; top: number; right: number; bottom: number } | null {
+  let clip: { left: number; top: number; right: number; bottom: number } | null = null;
+  for (let cur = el.parentElement; cur && cur !== document.documentElement; cur = cur.parentElement) {
+    const cs = getComputedStyle(cur);
+    if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+    const r = cur.getBoundingClientRect();
+    clip = clip
+      ? {
+          left: Math.max(clip.left, r.left),
+          top: Math.max(clip.top, r.top),
+          right: Math.min(clip.right, r.right),
+          bottom: Math.min(clip.bottom, r.bottom),
+        }
+      : { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+  }
+  return clip;
 }
 
 /**
@@ -47,6 +78,11 @@ export function skeletonSamples<T>(count: number, sample: T | ((index: number) =
  *   <span ruSkeletonSkip>Revenue</span>     stays as it is while loading
  *   <div ruBone="50%">…</div>               one bone for the whole element, with its own radius
  *
+ * A short delay (`ruSkeletonDelay`, default 150 ms) prevents fast loads from flashing bones, and
+ * `ruSkeletonMinDuration` (default 400 ms) keeps bones visible long enough not to blink once shown.
+ * Both remain active at Instant so reduced-motion users never get rapid flicker. The bone layer is
+ * portaled onto `document.body` so the host's child list (`:last-child`) and stacking are untouched.
+ *
  * The region is `aria-busy` while loading; the sample content is inert and the bones are hidden
  * from assistive tech.
  */
@@ -56,6 +92,10 @@ export function skeletonSamples<T>(count: number, sample: T | ((index: number) =
 })
 export class RuAutoSkeleton {
   readonly loading = input(false, { alias: 'ruSkeleton', transform: booleanAttribute });
+  /** Wait this long (ms) before showing bones, so fast loads never flash. */
+  readonly delay = input(150, { alias: 'ruSkeletonDelay', transform: numberAttribute });
+  /** Once bones appear, keep them at least this long (ms) so they never blink. */
+  readonly minDuration = input(400, { alias: 'ruSkeletonMinDuration', transform: numberAttribute });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RuMotion);
@@ -66,21 +106,28 @@ export class RuAutoSkeleton {
   private bones: ComponentRef<RuBones> | null = null;
   private covered: HTMLElement[] = [];
   private inert: HTMLElement[] = [];
+  private savedTabIndex: string | null | undefined;
   private animations: Animation[] = [];
   private frame = 0;
-  /** The first run shows the skeleton as the page renders; later loads fade it in over shown content. */
+  private delayTimer: ReturnType<typeof setTimeout> | undefined;
+  private minTimer: ReturnType<typeof setTimeout> | undefined;
+  private shownAt = 0;
+  private tracking = false;
+  /** The first run hides sample data during the delay; later loads keep existing content calm until delay elapses. */
   private initial = true;
+
   private readonly resize = new ResizeObserver(() => this.schedule());
-  private readonly mutations = new MutationObserver((records) => {
-    if (records.some((r) => !this.bones?.location.nativeElement.contains(r.target))) this.schedule();
-  });
+  private readonly layoutShift = new ResizeObserver(() => this.syncLayer());
+  private readonly mutations = new MutationObserver(() => this.schedule());
+  private readonly onScroll = () => this.syncLayer();
+  private readonly onResize = () => this.schedule();
 
   constructor() {
     inject(RuSkeletonStyleLoader).load();
     afterRenderEffect({
       write: () => {
         const loading = this.loading();
-        untracked(() => (loading ? this.load() : this.reveal()));
+        untracked(() => (loading ? this.startLoad() : this.endLoad()));
         this.initial = false;
       },
     });
@@ -91,24 +138,80 @@ export class RuAutoSkeleton {
     return this.host.getAttribute(STATE_ATTR);
   }
 
-  private setState(state: 'loading' | 'reveal' | null): void {
+  private setState(state: 'pending' | 'loading' | 'reveal-measure' | 'reveal' | null): void {
     if (state) this.host.setAttribute(STATE_ATTR, state);
     else this.host.removeAttribute(STATE_ATTR);
-    if (state === 'loading') this.host.setAttribute('aria-busy', 'true');
+    if (state === 'pending' || state === 'loading') this.host.setAttribute('aria-busy', 'true');
     else this.host.removeAttribute('aria-busy');
   }
 
-  private load(): void {
-    const overContent = !this.initial && this.state === null;
+  private startLoad(): void {
+    this.clearMinTimer();
+    const cur = this.state;
+    if (cur === 'loading') return;
+    if (cur === 'reveal') {
+      // Mid-reveal: bones are still on screen, so go straight back to loading without a delay.
+      this.showBones(false);
+      return;
+    }
+    const wait = Math.max(0, this.delay());
+    if (!wait) {
+      this.showBones(!this.initial);
+      return;
+    }
+    if (this.delayTimer) return;
+    // Initial mount likely renders placeholder sample data: hide it during the delay so fake text never flashes.
+    // Later reloads keep the already-shown real content calm until the delay elapses.
+    const fadeIn = !this.initial;
+    if (this.initial) {
+      this.setState('pending');
+      this.setInert();
+    } else {
+      this.host.setAttribute('aria-busy', 'true');
+    }
+    this.delayTimer = setTimeout(() => {
+      this.delayTimer = undefined;
+      if (this.loading()) this.showBones(fadeIn);
+    }, wait);
+  }
+
+  private endLoad(): void {
+    if (this.delayTimer) {
+      this.clearDelayTimer();
+      this.release();
+      this.setState(null);
+      return;
+    }
+    if (this.state !== 'loading') return;
+    const min = Math.max(0, this.minDuration());
+    const remaining = min - (performance.now() - this.shownAt);
+    if (remaining > 0) {
+      this.clearMinTimer();
+      this.minTimer = setTimeout(() => {
+        this.minTimer = undefined;
+        if (!this.loading()) this.reveal();
+      }, remaining);
+      return;
+    }
+    this.reveal();
+  }
+
+  private showBones(fadeIn: boolean): void {
+    this.clearDelayTimer();
     this.stopAnimations();
     this.setState('loading');
+    this.shownAt = performance.now();
     this.bones ??= this.createBones();
+    this.startTracking();
     this.measure();
     this.resize.observe(this.host);
     this.mutations.observe(this.host, { childList: true, subtree: true, characterData: true });
     document.fonts?.ready.then(() => this.schedule());
-    if (overContent) {
-      this.track(this.bones.location.nativeElement.animate([{ opacity: 0 }, {}], { duration: this.motion.ms(RU_DURATION.hover), easing: RU_EASE.out }));
+    if (fadeIn) {
+      const duration = this.motion.ms(RU_DURATION.hover);
+      if (duration) {
+        this.track(this.bones.location.nativeElement.animate([{ opacity: 0 }, {}], { duration, easing: RU_EASE.out }));
+      }
     }
   }
 
@@ -117,9 +220,63 @@ export class RuAutoSkeleton {
     const ref = createComponent(RuBones, { environmentInjector: this.environmentInjector, elementInjector: this.injector, hostElement: el });
     ref.setInput('ruShape', ref.instance.kind);
     this.appRef.attachView(ref.hostView);
-    this.host.append(el);
+    document.body.append(el);
     ref.changeDetectorRef.detectChanges();
     return ref;
+  }
+
+  private startTracking(): void {
+    if (this.tracking) return;
+    this.tracking = true;
+    window.addEventListener('scroll', this.onScroll, { capture: true, passive: true });
+    window.addEventListener('resize', this.onResize, { passive: true });
+    this.layoutShift.observe(document.body);
+  }
+
+  private stopTracking(): void {
+    if (!this.tracking) return;
+    this.tracking = false;
+    window.removeEventListener('scroll', this.onScroll, { capture: true });
+    window.removeEventListener('resize', this.onResize);
+    this.layoutShift.disconnect();
+  }
+
+  /** Positions the portaled bone layer over the host, clipped to scrolling ancestors, mirroring theme and stacking. */
+  private syncLayer(): void {
+    const layer = this.bones?.location.nativeElement as HTMLElement | undefined;
+    if (!layer) return;
+    if (!this.host.isConnected) {
+      layer.style.visibility = 'hidden';
+      return;
+    }
+    const rect = this.host.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) {
+      layer.style.visibility = 'hidden';
+      return;
+    }
+    const clip = ancestorClip(this.host);
+    let clipPath = '';
+    if (clip) {
+      if (clip.right <= rect.left || clip.left >= rect.right || clip.bottom <= rect.top || clip.top >= rect.bottom) {
+        layer.style.visibility = 'hidden';
+        return;
+      }
+      const ct = Math.max(0, clip.top - rect.top);
+      const cr = Math.max(0, rect.right - clip.right);
+      const cb = Math.max(0, rect.bottom - clip.bottom);
+      const cl = Math.max(0, clip.left - rect.left);
+      if (ct > 0 || cr > 0 || cb > 0 || cl > 0) clipPath = `inset(${ct}px ${cr}px ${cb}px ${cl}px)`;
+    }
+    layer.style.visibility = 'visible';
+    layer.style.left = `${rect.left}px`;
+    layer.style.top = `${rect.top}px`;
+    layer.style.width = `${rect.width}px`;
+    layer.style.height = `${rect.height}px`;
+    layer.style.zIndex = `${stackZIndex(this.host)}`;
+    layer.style.clipPath = clipPath;
+    const theme = this.host.closest('[data-theme]')?.getAttribute('data-theme');
+    if (theme) layer.setAttribute('data-theme', theme);
+    else layer.removeAttribute('data-theme');
   }
 
   /** Re-reads the content on the next frame; several changes in one frame cost one read. */
@@ -134,6 +291,7 @@ export class RuAutoSkeleton {
   private measure(): void {
     const bones = this.bones;
     if (!bones) return;
+    this.syncLayer();
     // Unmark first, so blocks hidden by the last read are read as they are now.
     this.covered.forEach((el) => el.removeAttribute(COVERED_ATTR));
     const measured = measureBones(this.host, bones.location.nativeElement);
@@ -143,12 +301,32 @@ export class RuAutoSkeleton {
     bones.instance.draw(measured.bones);
   }
 
-  /** The sample content cannot be focused, clicked or read while loading; only the region's busy state is. */
+  /**
+   * The sample content cannot be focused, clicked or read while loading; only the region's busy
+   * state and any `[ruSkeletonSkip]` controls stay reachable.
+   */
   private setInert(): void {
-    const layer = this.bones?.location.nativeElement;
-    const children = [...this.host.children].filter((el): el is HTMLElement => el instanceof HTMLElement && el !== layer && !el.inert);
-    children.forEach((el) => (el.inert = true));
-    this.inert.push(...children);
+    if (this.savedTabIndex === undefined) {
+      const tag = this.host.localName;
+      const hadTab = this.host.getAttribute('tabindex');
+      if (FOCUSABLE_TAGS.has(tag) || (hadTab !== null && parseInt(hadTab, 10) >= 0)) {
+        this.savedTabIndex = hadTab;
+        this.host.setAttribute('tabindex', '-1');
+      }
+    }
+    const mark = (parent: Element) => {
+      for (const child of parent.children) {
+        if (!(child instanceof HTMLElement) || child.inert) continue;
+        if (child.hasAttribute(SKIP_ATTR)) continue;
+        if (child.querySelector(`[${SKIP_ATTR}]`)) {
+          mark(child);
+          continue;
+        }
+        child.inert = true;
+        this.inert.push(child);
+      }
+    };
+    mark(this.host);
   }
 
   /** Loading ended: the bones dissolve top to bottom while the content sharpens in behind them. */
@@ -162,16 +340,21 @@ export class RuAutoSkeleton {
       this.finish();
       return;
     }
-    this.setState('reveal');
+    this.syncLayer();
+    // Disable CSS transitions synchronously while reading target colors, so elements with
+    // `transition: color` (like list rows) report their true final color instead of `transparent`.
+    this.setState('reveal-measure');
     const height = layer.offsetHeight || 1;
     const pieces = revealPieces(this.host, layer);
     const colors = pieces.map((p) => (p.block ? '' : getComputedStyle(p.el).color));
+    this.setState('reveal');
     pieces.forEach((piece, i) => {
       const options = { duration: enter, delay: spread * Math.min(1, Math.max(0, piece.y / height)), easing: RU_EASE.out, fill: 'backwards' as const };
       const keyframes = piece.block
         ? [{ opacity: 0, filter: `blur(${BLOCK_BLUR}px)` }, { opacity: 1, filter: 'blur(0px)' }]
         : [
-            { color: 'transparent', textShadow: `0 0 ${TEXT_BLUR}px ${colors[i]}` },
+            { color: 'transparent', textShadow: `0 0 ${TEXT_BLUR}px transparent` },
+            { offset: 0.25, color: 'transparent', textShadow: `0 0 ${TEXT_BLUR}px ${colors[i]}` },
             { color: colors[i], textShadow: `0 0 0 transparent` },
           ];
       this.track(piece.el.animate(keyframes, options));
@@ -204,10 +387,19 @@ export class RuAutoSkeleton {
     this.covered = [];
     this.inert.forEach((el) => (el.inert = false));
     this.inert = [];
+    if (this.savedTabIndex !== undefined) {
+      if (this.savedTabIndex === null) this.host.removeAttribute('tabindex');
+      else this.host.setAttribute('tabindex', this.savedTabIndex);
+      this.savedTabIndex = undefined;
+    }
   }
 
   private finish(): void {
+    this.clearDelayTimer();
+    this.clearMinTimer();
+    this.stopAnimations();
     this.release();
+    this.stopTracking();
     this.setState(null);
     if (this.bones) {
       this.appRef.detachView(this.bones.hostView);
@@ -215,6 +407,18 @@ export class RuAutoSkeleton {
       this.bones.location.nativeElement.remove();
       this.bones = null;
     }
+  }
+
+  private clearDelayTimer(): void {
+    if (!this.delayTimer) return;
+    clearTimeout(this.delayTimer);
+    this.delayTimer = undefined;
+  }
+
+  private clearMinTimer(): void {
+    if (!this.minTimer) return;
+    clearTimeout(this.minTimer);
+    this.minTimer = undefined;
   }
 
   private track(animation: Animation): void {

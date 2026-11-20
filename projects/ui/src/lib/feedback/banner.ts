@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   booleanAttribute,
   computed,
@@ -15,6 +16,28 @@ import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon, RuIconData, ruX } from '../icons';
 import { RU_STATUS_ICON, RuStatus } from './status';
+
+/**
+ * When a banner sits in a flex column or grid with a row gap, hiding it also drops one gap.
+ * Folding that gap into the collapsed margin keeps the content below from jumping on the last frame.
+ */
+function collapseGap(host: HTMLElement): { top: number; bottom: number } {
+  const parent = host.parentElement;
+  if (!parent) return { top: 0, bottom: 0 };
+  const pcs = getComputedStyle(parent);
+  const column = (pcs.display.includes('flex') && pcs.flexDirection.startsWith('column')) || pcs.display.includes('grid');
+  if (!column) return { top: 0, bottom: 0 };
+  const gap = parseFloat(pcs.rowGap) || 0;
+  if (!gap) return { top: 0, bottom: 0 };
+  const visible = (el: Element | null) => el instanceof HTMLElement && !el.hidden && getComputedStyle(el).display !== 'none';
+  for (let s = host.nextElementSibling; s; s = s.nextElementSibling) {
+    if (visible(s)) return { top: 0, bottom: -gap };
+  }
+  for (let s = host.previousElementSibling; s; s = s.previousElementSibling) {
+    if (visible(s)) return { top: -gap, bottom: 0 };
+  }
+  return { top: 0, bottom: 0 };
+}
 
 /**
  * A message across the top of a page or panel: a +1 card with the status in a small disc.
@@ -58,17 +81,23 @@ export class RuBanner {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RuMotion);
   private anim?: Animation;
-  private shown = true;
+  private shown: boolean | undefined;
 
   constructor() {
     effect(() => {
       const open = this.open();
       untracked(() => this.toggle(open));
     });
+    inject(DestroyRef).onDestroy(() => this.anim?.cancel());
   }
 
-  /** Collapses or expands the height (and the outer margin) with the content fading along. */
+  /** Collapses or expands the height (and any flex/grid row gap) with the content fading along. */
   private toggle(open: boolean): void {
+    if (this.shown === undefined) {
+      this.shown = open;
+      this.host.hidden = !open;
+      return;
+    }
     if (open === this.shown) return;
     this.shown = open;
     // Mid-way through a previous toggle: start from where it is now.
@@ -82,18 +111,22 @@ export class RuBanner {
     const start = this.anim ? frame(live, live.height, live.opacity) : null;
     this.anim?.cancel();
     this.host.hidden = false;
-    const full = frame(getComputedStyle(this.host), `${this.host.offsetHeight}px`, '1');
-    const gone = { height: '0px', marginTop: '0px', marginBottom: '0px', opacity: '0' };
+    const base = getComputedStyle(this.host);
+    const full = frame(base, `${this.host.offsetHeight}px`, '1');
+    const gap = collapseGap(this.host);
+    const gone = { height: '0px', marginTop: `${gap.top}px`, marginBottom: `${gap.bottom}px`, opacity: '0' };
     const duration = this.motion.ms(RU_DURATION.move);
     if (!duration) {
       this.host.hidden = !open;
       return;
     }
-    this.host.style.overflow = 'clip';
+    this.host.style.overflowX = 'visible';
+    this.host.style.overflowY = 'clip';
     this.anim = this.host.animate(open ? [start ?? gone, full] : [start ?? full, gone], { duration, easing: RU_EASE.out });
     this.anim.onfinish = () => {
       this.host.hidden = !open;
-      this.host.style.overflow = '';
+      this.host.style.overflowX = '';
+      this.host.style.overflowY = '';
       this.anim = undefined;
     };
   }

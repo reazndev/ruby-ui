@@ -6,15 +6,16 @@ import { Bone } from './measure';
 /** One sweep crosses and rests in this long at speed ×1, as the block skeleton's does. */
 const SWEEP_PERIOD = 1800;
 
-const geometry = ({ x, y, width, height, radii }: Bone): ShapeGeometry => ({
-  points: [
-    [x, y],
-    [x + width, y],
-    [x + width, y + height],
-    [x, y + height],
-  ],
-  radii,
-});
+const geometry = (bone: Bone): ShapeGeometry =>
+  bone.geometry ?? {
+    points: [
+      [bone.x, bone.y],
+      [bone.x + bone.width, bone.y],
+      [bone.x + bone.width, bone.y + bone.height],
+      [bone.x, bone.y + bone.height],
+    ],
+    radii: bone.radii,
+  };
 
 /**
  * The bones of one skeleton region: every bone is an outline of a single −1 field surface drawn by

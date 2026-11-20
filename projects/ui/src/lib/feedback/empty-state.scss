@@ -12,9 +12,15 @@
   padding: 24px 16px;
   text-align: center;
 }
-// Ground-level box: no paint of its own, it only lays the parts out.
-:host(:not([data-variant='well'])) .box {
+// Ground-level box: no paint of its own, it only lays the parts out, so it blends onto cards too.
+// Wrapped in :where() so overrides like `.ru-chart-message [data-layer]` still win.
+:host(:not([data-variant='well'])) :where(.box) {
+  --s-top: transparent;
+  --s-bot: transparent;
   --s-ring: transparent;
+  --s-hl: transparent;
+  --s-shade: transparent;
+  --s-inset: transparent;
 }
 .icon {
   font-size: 20px;

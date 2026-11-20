@@ -32,10 +32,18 @@
   flex: 1;
   min-width: 0;
   padding-block: 4px;
+  overflow-wrap: anywhere;
 }
 .close {
+  position: relative;
   flex: none;
   margin-left: 2px;
+  // Expanded 40px touch target while keeping the compact sm visual size.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+  }
 }
 .action {
   display: flex;
