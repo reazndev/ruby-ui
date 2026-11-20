@@ -59,7 +59,7 @@ $press: ':host([data-press]:not([data-disabled]))';
 }
 
 // Host rules shared by every choice control. Emit at the top level of a component stylesheet.
-// A box or dot without a label still gets a 24px pointer target (WCAG 2.5.8).
+// A box or dot without a label still gets a 24px pointer target (WCAG 2.5.8), and 40px on touch.
 @mixin host {
   :host {
     @include interactions.hit-area;
@@ -70,6 +70,9 @@ $press: ':host([data-press]:not([data-disabled]))';
     font: var(--weight) 14px/1.3 var(--font);
     user-select: none;
     cursor: pointer;
+    @media (pointer: coarse) {
+      @include interactions.hit-area(40px);
+    }
   }
   :host([data-disabled]) {
     cursor: not-allowed;
