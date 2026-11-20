@@ -79,20 +79,6 @@
 }
 .ru-scroll-area[data-dragging] .ru-scroll-thumb { cursor: grabbing; opacity: 0.7; }
 
-// Edge fade: each edge fades only while there is more content past it.
-.ru-scroll-area:is([data-edge='fade'], [data-edge='blur']) > .ru-scroll-viewport {
-  --_mask: linear-gradient(
-    var(--_dir),
-    transparent,
-    #000 var(--fade-start, 0px),
-    #000 calc(100% - var(--fade-end, 0px)),
-    transparent
-  );
-  mask-image: var(--_mask);
-}
-.ru-scroll-area[data-orientation='vertical'] > .ru-scroll-viewport { --_dir: to bottom; }
-.ru-scroll-area[data-orientation='horizontal'] > .ru-scroll-viewport { --_dir: to right; }
-
 // Blur edge: the shared progressive blur, faded in by how much more there is past the edge.
 .ru-scroll-area > .ru-progressive-blur {
   --ru-blur-size: 28px;

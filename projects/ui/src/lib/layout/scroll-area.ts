@@ -5,12 +5,14 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  booleanAttribute,
   computed,
   inject,
   input,
   viewChild,
 } from '@angular/core';
 import { RuProgressiveBlur } from '../effects/progressive-blur';
+import { RuScrollFade } from './scroll-fade';
 
 /**
  * - `none`: content runs to the edge.
@@ -21,7 +23,6 @@ export type RuScrollEdge = 'none' | 'fade' | 'blur';
 
 /** How long the thumb stays after the last scroll, in ms. Not motion, so it ignores the speed. */
 const IDLE = 900;
-const EDGE = 28;
 
 /**
  * A scroll container with a thin overlay thumb that shows while scrolling or when the pointer is
@@ -33,9 +34,16 @@ const EDGE = 28;
  */
 @Component({
   selector: 'ru-scroll-area',
-  imports: [RuProgressiveBlur],
+  imports: [RuProgressiveBlur, RuScrollFade],
   template: `
-    <div #viewport class="ru-scroll-viewport" tabindex="0" [attr.data-axis]="orientation()">
+    <div
+      #viewport
+      class="ru-scroll-viewport"
+      [ruScrollFade]="vertical() ? 'y' : 'x'"
+      [ruScrollFadeMask]="edge() !== 'none'"
+      [attr.tabindex]="focusable() ? 0 : -1"
+      [attr.data-axis]="orientation()"
+    >
       <ng-content />
     </div>
     @if (edge() === 'blur') {
@@ -48,6 +56,9 @@ const EDGE = 28;
     class: 'ru-scroll-area',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-edge]': 'edge()',
+    // Read only for the blur edge, so plain scrolling never runs change detection.
+    '[style.--_fs]': "edge() === 'blur' ? fade()?.start() : null",
+    '[style.--_fe]': "edge() === 'blur' ? fade()?.end() : null",
   },
   styleUrl: './scroll-area.scss',
   encapsulation: ViewEncapsulation.None,
@@ -56,8 +67,15 @@ const EDGE = 28;
 export class RuScrollArea {
   readonly orientation = input<'vertical' | 'horizontal'>('vertical');
   readonly edge = input<RuScrollEdge>('fade');
+  /**
+   * Off when something else owns the keyboard (a listbox moving its active option), so the
+   * viewport is no tab stop. -1, not none: Chrome makes a scroller without focusable children a
+   * tab stop of its own.
+   */
+  readonly focusable = input(true, { transform: booleanAttribute });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  protected readonly fade = viewChild(RuScrollFade);
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
@@ -100,7 +118,7 @@ export class RuScrollArea {
 
   protected readonly vertical = computed(() => this.orientation() === 'vertical');
 
-  /** Places the thumb and sizes the edge fades from the scroll position. */
+  /** Places the thumb from the scroll position. */
   private measure(): void {
     const vp = this.viewport().nativeElement;
     const size = this.vertical() ? vp.clientHeight : vp.clientWidth;
@@ -113,12 +131,6 @@ export class RuScrollArea {
     const s = this.host.style;
     s.setProperty('--thumb-size', `${thumbSize}px`);
     s.setProperty('--thumb-pos', `${offset}px`);
-    const fadeStart = Math.min(pos, EDGE);
-    const fadeEnd = Math.min(max - pos, EDGE);
-    s.setProperty('--fade-start', `${fadeStart}px`);
-    s.setProperty('--fade-end', `${fadeEnd}px`);
-    s.setProperty('--_fs', `${fadeStart}`);
-    s.setProperty('--_fe', `${fadeEnd}`);
     this.host.toggleAttribute('data-overflow', max > 0);
   }
 

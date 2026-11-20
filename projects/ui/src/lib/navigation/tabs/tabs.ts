@@ -29,7 +29,7 @@ import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
 import { shapeFollower } from '../shared/follow';
-import { RuScrollFade } from '../../data/scroll-fade';
+import { RuScrollFade } from '../../layout/scroll-fade';
 
 /**
  * Joined tabs, where the active tab melts into its panel with two concave corners:

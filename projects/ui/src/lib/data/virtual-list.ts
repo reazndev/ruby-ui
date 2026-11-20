@@ -7,7 +7,7 @@ import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { ruInbox } from '../icons';
 import { sampleRows, sampleText } from './placeholder';
-import { RuScrollFade } from './scroll-fade';
+import { RuScrollFade } from '../layout/scroll-fade';
 
 /**
  * - `well`: rows sit in one recessed (−2) well whose top and bottom edges fade while it scrolls.

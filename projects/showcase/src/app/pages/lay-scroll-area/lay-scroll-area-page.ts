@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCard, RuChip, RuScrollArea, RuScrollEdge, RuSegmented, RuSurface, RuToggle } from '@ruby/ui';
+import { RuCard, RuChip, RuScrollArea, RuScrollEdge, RuSegmented, RuSurface, RuSwitch, RuToggle } from '@ruby/ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 const ROWS = [
@@ -10,7 +10,7 @@ const ROWS = [
 
 @Component({
   selector: 'sc-lay-scroll-area-page',
-  imports: [LAY_IMPORTS, NgTemplateOutlet, RuScrollArea, RuCard, RuChip, RuSurface, RuSegmented, RuToggle],
+  imports: [LAY_IMPORTS, NgTemplateOutlet, RuScrollArea, RuCard, RuChip, RuSurface, RuSegmented, RuSwitch, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-template #list let-rows>
@@ -39,11 +39,12 @@ const ROWS = [
               <button [ruToggle]="v.edge">{{ v.name }}</button>
             }
           </ru-segmented>
+          <ru-switch [(checked)]="focusable">Tab stop</ru-switch>
           <div class="layers">
             @for (l of layers; track l.n) {
               <figure>
                 <div class="layer" [ruSurface]="l.n">
-                  <ru-scroll-area class="small" [edge]="edge()">
+                  <ru-scroll-area class="small" [edge]="edge()" [focusable]="focusable()">
                     <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
                   </ru-scroll-area>
                 </div>
@@ -105,4 +106,5 @@ export class LayScrollAreaPage {
   ];
   protected readonly rows = ROWS;
   protected readonly edge = signal<RuScrollEdge>('fade');
+  protected readonly focusable = signal(true);
 }

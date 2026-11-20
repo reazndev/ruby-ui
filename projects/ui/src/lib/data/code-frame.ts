@@ -5,7 +5,7 @@ import { RuShape } from '../foundations/shape/shape';
 import { ShapeKind, rectShape } from '../foundations/shape/kinds';
 import { RuIcon, ruFile } from '../icons';
 import { fileTabShape } from './kinds';
-import { RuScrollFade } from './scroll-fade';
+import { RuScrollFade } from '../layout/scroll-fade';
 
 /**
  * The −2 well that code blocks and diff views sit in: the file name is a tab joined to the well

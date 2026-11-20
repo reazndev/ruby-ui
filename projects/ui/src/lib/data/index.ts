@@ -1,6 +1,5 @@
 export * from './highlight';
 export * from './kinds';
-export * from './scroll-fade';
 export * from './code-frame';
 export * from './code-block';
 export * from './diff-view';
