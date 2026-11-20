@@ -276,14 +276,17 @@ const CLAMP_BODY = 'return Math.min(Math.max(n, lo), hi);';
   imports: [RuCodeBlock],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-code-block filename="clamp.ts" [code]="code()" />`,
-  styles: ':host { width: min(100%, 520px); }',
+  styles: `
+    :host { width: min(100%, 520px); container-type: inline-size; }
+    @container (max-width: 440px) { ru-code-block { zoom: 0.6; } }
+  `,
 })
 export class CodePreview {
-  private readonly body = signal('');
+  private readonly body = signal(CLAMP_BODY);
   protected readonly code = computed(() => `${CLAMP_HEAD}${this.body()}\n}`);
 
   constructor() {
-    previewLoop([() => this.body.set(''), ...typing(CLAMP_BODY, (v) => this.body.set(v), 55)]);
+    previewLoop([() => this.body.set(CLAMP_BODY), () => this.body.set(''), ...typing(CLAMP_BODY, (v) => this.body.set(v), 55)]);
   }
 }
 

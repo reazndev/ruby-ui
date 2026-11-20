@@ -87,7 +87,7 @@ export class PopoverPreview {
   imports: [RuContextMenu, RuContextMenuTrigger, RuMenu, RuMenuItem, RuSubmenuTrigger, RuIcon, RuKbd, RuShape, RuLayer, StageFloat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="area" ruShape ruLayer="-2" scStageFloat="context" [ruContextMenuTrigger]="canvas"></div>
+    <div class="area" ruShape ruLayer="-2" scStageFloat="context" [ruContextMenuTrigger]="canvas">Right-click or long press</div>
     <ng-template #canvas>
       <ru-context-menu>
         <button ruMenuItem><ru-icon [icon]="copy" />Copy<ru-kbd keys="mod+c" /></button>
@@ -107,7 +107,7 @@ export class PopoverPreview {
   `,
   styles: `
     :host { position: absolute; inset: 12px; }
-    .area { position: absolute; inset: 0; border-radius: calc(var(--r-card) - 12px); }
+    .area { position: absolute; inset: 0; display: grid; place-items: center; border-radius: calc(var(--r-card) - 12px); color: var(--fg-3); font-size: 13px; }
   `,
 })
 export class ContextMenuPreview {

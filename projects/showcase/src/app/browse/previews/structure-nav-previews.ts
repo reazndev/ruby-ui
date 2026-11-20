@@ -290,7 +290,7 @@ export class TabBarPreview {
     <ru-toc [items]="sections" [scrollRoot]="article" />
   `,
   styles: `
-    :host { display: grid; grid-template-columns: 1fr auto; gap: 14px; width: 100%; height: 100%; font-size: 12px; }
+    :host { position: absolute; inset: 16px; display: grid; grid-template: minmax(0, 1fr) / 1fr auto; gap: 14px; font-size: 12px; }
     .article { display: grid; align-content: start; gap: 7px; overflow: hidden; padding-bottom: 120px; }
     .h { margin: 6px 0 0; font-weight: 650; color: var(--fg); }
     .line { height: 6px; border-radius: 3px; background: var(--fg-3); opacity: 0.3; }

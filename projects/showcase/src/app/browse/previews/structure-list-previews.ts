@@ -49,10 +49,10 @@ export class CollapsiblePreview {
     { title: 'Advanced', body: 'Retries, timeouts and the region for new deploys.' },
     { title: 'Webhooks', body: 'Post each deploy to a URL you choose.' },
   ];
-  protected readonly open = signal<number | null>(null);
+  protected readonly open = signal<number | null>(0);
 
   constructor() {
-    previewLoop([null, 0, null, 1].map((i) => () => this.open.set(i)));
+    previewLoop([0, null, 1, null].map((i) => () => this.open.set(i)));
   }
 }
 
@@ -138,10 +138,10 @@ export class SplitAccordionPreview {
     { value: 'alerts', title: 'Alerts', icon: ruBell, body: 'Email and push.' },
     { value: 'security', title: 'Security', icon: ruLock, body: 'Keys and sessions.' },
   ];
-  protected readonly open = signal<string | null>(null);
+  protected readonly open = signal<string | null>('payments');
 
   constructor() {
-    previewLoop([null, 'payments', 'alerts', 'security'].map((v) => () => this.open.set(v)));
+    previewLoop(['payments', 'alerts', 'security', null].map((v) => () => this.open.set(v)));
   }
 }
 
