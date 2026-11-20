@@ -1,7 +1,5 @@
 import {
   ChangeDetectionStrategy,
-  DestroyRef,
-  afterNextRender,
   Component,
   ElementRef,
   ViewEncapsulation,
@@ -20,28 +18,21 @@ import { NgpCombobox } from 'ng-primitives/combobox';
 import { RuChip } from '../display/chip';
 import { RuLayout } from '../effects/layout';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { ruPlus, ruTag } from '../icons/icons';
+import { ruPlus } from '../icons/icons';
 import { RU_COMBO_IMPORTS } from '../pickers/combo-parts';
 import { RuPickOption, rankOptions } from '../pickers/option';
 import { RuAnnouncer } from '../services/announcer';
 
-/**
- * - `inside`: chips sit in the field before the text, and the field grows to fit them.
- * - `tray`: the field stays a pill; chips with a colour dot gather in a well under it.
- * - `line`: one line that never grows; chips scroll sideways and the newest stays in view.
- */
-export type RuTagInputLook = 'inside' | 'tray' | 'line';
-
 /** Characters that end a tag when typed or pasted. */
 const SEPARATORS = /[,;\n\t]+/;
-const DOT_HUES = ['blue', 'green', 'amber', 'violet', 'pink', 'teal', 'orange', 'cyan', 'indigo', 'lime'] as const;
 
 const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'accent' }) === 0;
 
 /**
- * A field that turns entries into removable chips, on ng-primitives combobox. Enter or a comma
- * adds what was typed, Backspace in an empty field removes the last chip, and a pasted list splits
- * on commas, semicolons, tabs and new lines. With `suggestions`, a list narrows as you type; Enter
+ * A field that turns entries into removable chips, on ng-primitives combobox. The chips sit in the
+ * field before the text, and the field grows a row at a time to fit them. Enter or a comma adds
+ * what was typed, Backspace in an empty field removes the last chip, and a pasted list splits on
+ * commas, semicolons, tabs and new lines. With `suggestions`, a list narrows as you type; Enter
  * takes the best match and a comma always takes the text as typed. Adding a tag that is already
  * there nudges the existing chip instead. Chips scale in, glide (ruLayout) and play out.
  *
@@ -52,7 +43,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
   imports: [RU_COMBO_IMPORTS, RuChip, RuLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-tag-input', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-tag-input' },
   template: `
     <ru-field
       #field
@@ -65,14 +56,9 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       ngpComboboxDropdownPlacement="bottom-start"
       [ngpComboboxDropdownOffset]="6"
     >
-      @if (look() === 'tray') {
-        <ru-icon [icon]="tagIcon" />
-      }
-      <div #track class="ru-tag-track" [attr.data-fade]="fade()" (scroll)="onScroll()">
-        @if (look() !== 'tray') {
-          @for (tag of value(); track tag) {
-            <ru-chip ruLayout variant="sunken" removable [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ru-chip-in" animate.leave="ru-chip-out">{{ tag }}</ru-chip>
-          }
+      <div class="ru-tag-track">
+        @for (tag of value(); track tag) {
+          <ru-chip ruLayout variant="sunken" [removable]="!disabled()" [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ru-chip-in" animate.leave="ru-chip-out">{{ tag }}</ru-chip>
         }
         <input
           #input
@@ -81,7 +67,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
           class="ru-input"
           enterkeyhint="enter"
           [value]="query()"
-          [placeholder]="value().length && look() !== 'tray' ? '' : placeholder()"
+          [placeholder]="value().length ? '' : placeholder()"
           [attr.aria-label]="label()"
           (input)="typed($event)"
           (paste)="pasted($event)"
@@ -108,15 +94,6 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
         }
       </div>
     </ru-field>
-    @if (look() === 'tray' && value().length) {
-      <div class="ru-tag-tray" ruShape ruLayer="-2" animate.enter="ru-tag-tray-in">
-        @for (tag of value(); track tag) {
-          <ru-chip ruLayout removable [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ru-chip-in" animate.leave="ru-chip-out">
-            <span ruLead class="ru-tag-dot" [style.--tag-dot]="dot(tag)"></span>{{ tag }}
-          </ru-chip>
-        }
-      </div>
-    }
   `,
   styleUrls: ['./tag-input.scss', '../pickers/combobox.scss', '../pickers/pick-panel.scss', '../pickers/multi-select.scss'],
 })
@@ -124,16 +101,12 @@ export class RuTagInput {
   readonly value = model<string[]>([]);
   /** Known tags offered while typing. Tags already added are left out. */
   readonly suggestions = input<readonly string[]>([]);
-  readonly look = input<RuTagInputLook>('inside');
   readonly placeholder = input('Add tag');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  protected readonly tagIcon = ruTag;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
-  /** Which edges of the `line` track hide chips and fade: `start`, `end`, `both` or none. */
-  protected readonly fade = signal<'start' | 'end' | 'both' | null>(null);
 
   /** The matching suggestions, best first, then the typed text as a new tag. */
   protected readonly shown = computed<RuPickOption<string>[]>(() => {
@@ -150,7 +123,6 @@ export class RuTagInput {
   });
 
   private readonly combobox = viewChild.required(NgpCombobox);
-  private readonly track = viewChild.required('track', { read: ElementRef<HTMLElement> });
   private readonly inputEl = viewChild.required('input', { read: ElementRef<HTMLInputElement> });
   private readonly chips = viewChildren(RuChip);
   private readonly chipEls = viewChildren(RuChip, { read: ElementRef<HTMLElement> });
@@ -158,13 +130,6 @@ export class RuTagInput {
   private readonly announcer = inject(RuAnnouncer);
 
   constructor() {
-    // The fades also change when the field is resized.
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const observer = new ResizeObserver(() => this.onScroll());
-      observer.observe(this.track().nativeElement);
-      destroyRef.onDestroy(() => observer.disconnect());
-    });
     // While typing, the best match is active so Enter takes it; with nothing to offer, the list closes.
     afterRenderEffect(() => {
       const shown = this.shown();
@@ -175,18 +140,6 @@ export class RuTagInput {
         if (!shown.length) cb.closeDropdown();
         else if (q) cb.activeDescendantManager.first({ origin: 'keyboard' });
       });
-    });
-    // On one line, keep the newest chip and the caret in view once tags change.
-    let first = true;
-    afterRenderEffect(() => {
-      this.value();
-      if (this.look() !== 'line') return;
-      const skip = first;
-      first = false;
-      this.onScroll();
-      if (skip) return;
-      const track = this.track().nativeElement;
-      track.scrollTo({ left: track.scrollWidth, behavior: this.motion.instant() ? 'instant' : 'smooth' });
     });
   }
 
@@ -248,18 +201,6 @@ export class RuTagInput {
     // Chips render a frame after the value changes; until then drop the value without the exit.
     if (chips.length === this.value().length && chips.length) chips[chips.length - 1].remove();
     else this.value.update((list) => list.slice(0, -1));
-  }
-
-  protected onScroll(): void {
-    const { scrollLeft, scrollWidth, clientWidth } = this.track().nativeElement;
-    const start = scrollLeft > 1;
-    const end = scrollLeft + clientWidth < scrollWidth - 1;
-    this.fade.set(start && end ? 'both' : start ? 'start' : end ? 'end' : null);
-  }
-
-  protected dot(tag: string): string {
-    const hash = [...tag.toLowerCase()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
-    return `var(--${DOT_HUES[Math.abs(hash) % DOT_HUES.length]}-700)`;
   }
 
   private clearQuery(): void {

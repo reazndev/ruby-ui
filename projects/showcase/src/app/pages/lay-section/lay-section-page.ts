@@ -10,12 +10,12 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   template: `
     <sc-page title="Section" lede="Heading, one line and content. Type and spacing only.">
       <sc-versions class="wide">
-        <sc-version name="A" label="Stacked">
+        <sc-version name="Stacked" label="default">
           <ru-section class="demo-wide" heading="Billing" description="Plan, seats and invoices.">
             <ng-container *ngTemplateOutlet="body" />
           </ru-section>
         </sc-version>
-        <sc-version name="B" label="Side heading">
+        <sc-version name="Aside" label="layout=aside">
           <ru-section class="demo-wide" layout="aside" heading="Billing" description="Plan, seats and invoices.">
             <ng-container *ngTemplateOutlet="body" />
           </ru-section>

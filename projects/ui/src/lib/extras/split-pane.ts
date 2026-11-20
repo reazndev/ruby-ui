@@ -14,27 +14,32 @@ import {
 import { RuSlidingNumber } from '../effects/sliding-number';
 import { RuShape } from '../foundations/shape';
 
-/**
- * - `pill`: a −1 pill grip always sits in the gap between the panes.
- * - `line`: a hairline; the pill shows on hover or focus and slides along the line to the pointer.
- */
-export type RuSplitPaneLook = 'pill' | 'line';
-
 /** `horizontal` puts the panes side by side; `vertical` stacks them. */
 export type RuSplitPaneOrientation = 'horizontal' | 'vertical';
+
+/**
+ * Which edge draws the snap ticks. Across side-by-side panes `start` is the top edge and `end` the
+ * bottom; across stacked panes `start` is the left edge and `end` the right.
+ */
+export type RuSplitPaneTicks = 'start' | 'end' | 'none';
 
 /** Keyboard step in percent; Shift takes a big step. */
 const STEP = 2;
 const BIG_STEP = 10;
+const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maximumFractionDigits: 0 };
 
 /**
- * Two panes with a draggable divider. Mark the panes `ruStart` and `ruEnd`. `size` is the start
- * pane's share in percent (two-way). Drag the grip, or focus it and use the arrow keys (Shift for
- * big steps, Home and End for the limits); double-click or Enter returns to the size it started at.
- * Neither pane gets smaller than `min` pixels, also when the container shrinks. With `snaps`, a
- * release lands on the nearest stop, arrows hop between stops, and the grip shows the split.
+ * Two panes with a hairline divider. Mark the panes `ruStart` and `ruEnd`. `size` is the start
+ * pane's share in percent (two-way). Hover shows a grip at the pointer; drag it and the grip shows
+ * the split in percent. Focus the divider for the arrow keys (Shift for big steps, Home and End for
+ * the limits); double-click or Enter returns to the size it started at. Neither pane gets smaller
+ * than `min` pixels, also when the container shrinks.
  *
- *   <ru-split-pane [(size)]="split" [min]="160">
+ * With `snaps`, the divider only rests on those stops: a release lands on the nearest one, the
+ * arrows hop between them, and Home and End go to the first and last. Each stop is drawn as a small
+ * tick on the `ticks` edge, and the tick the divider will land on lights up while dragging.
+ *
+ *   <ru-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]">
  *     <nav ruStart>…</nav>
  *     <main ruEnd>…</main>
  *   </ru-split-pane>
@@ -47,7 +52,6 @@ const BIG_STEP = 10;
   host: {
     class: 'ru-split',
     '[attr.data-orientation]': 'orientation()',
-    '[attr.data-look]': 'look()',
     '[attr.data-dragging]': 'dragging() ? "" : null',
     '[style.--split]': 'size()',
     '[style.--split-min]': 'min() + "px"',
@@ -73,13 +77,18 @@ const BIG_STEP = 10;
       (keydown)="key($event)"
       (focus)="gripAt.set('50%')"
     >
-      <span class="ru-split-grip" ruShape [attr.data-layer]="-1">
-        @if (snaps().length) {
-          <span class="ru-split-readout" aria-hidden="true"><ru-sliding-number [value]="rounded()" /></span>
-        }
+      <span class="ru-split-grip" ruShape data-layer="-1">
+        <span class="ru-split-readout" aria-hidden="true"><ru-sliding-number [value]="rounded()" [format]="percent" /></span>
       </span>
     </div>
     <ng-content select="[ruEnd]" />
+    @if (snaps().length && ticks() !== 'none') {
+      <div class="ru-split-ticks" [attr.data-edge]="ticks()" aria-hidden="true">
+        @for (stop of snaps(); track stop) {
+          <i [style.--at]="stop" [attr.data-on]="stop === landing() ? '' : null"></i>
+        }
+      </div>
+    }
   `,
   styleUrl: './split-pane.scss',
 })
@@ -87,19 +96,29 @@ export class RuSplitPane {
   /** The start pane's share of the space, in percent. */
   readonly size = model(50);
   readonly orientation = input<RuSplitPaneOrientation>('horizontal');
-  readonly look = input<RuSplitPaneLook>('pill');
   /** The smallest either pane may get, in pixels. */
   readonly min = input(120, { transform: numberAttribute });
-  /** Stops in percent that a release snaps to, e.g. [25, 50, 75]. */
+  /** Stops in percent that the divider snaps to, e.g. [25, 50, 75]. */
   readonly snaps = input<readonly number[]>([]);
+  /** The edge that shows a tick for each snap stop, or `none`. */
+  readonly ticks = input<RuSplitPaneTicks>('end');
   readonly label = input('Resize panes', { alias: 'aria-label' });
 
+  protected readonly percent = PERCENT;
   protected readonly dragging = signal(false);
-  /** Where the grip sits along the divider (the `line` look follows the pointer). */
+  /** Where the grip sits along the divider: it follows the pointer. */
   protected readonly gripAt = signal('50%');
   protected readonly horizontal = computed(() => this.orientation() === 'horizontal');
   protected readonly rounded = computed(() => Math.round(this.size()));
+  /** The stop the divider rests on, or while dragging, the one a release would land on. */
+  protected readonly landing = computed(() => {
+    const stops = this.sortedSnaps();
+    if (!stops.length) return null;
+    const stop = nearest(stops, this.size());
+    return this.dragging() || Math.abs(stop - this.size()) < 0.5 ? stop : null;
+  });
 
+  private readonly sortedSnaps = computed(() => [...this.snaps()].sort((a, b) => a - b));
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private initial = 50;
 
@@ -134,27 +153,37 @@ export class RuSplitPane {
     if (!this.dragging()) return;
     (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
     this.dragging.set(false);
-    const stops = this.snaps();
+    const stops = this.sortedSnaps();
     if (stops.length) this.size.set(this.clamp(nearest(stops, this.size())));
   }
 
   protected key(event: KeyboardEvent): void {
-    const stops = this.snaps();
-    const now = this.size();
-    const step = event.shiftKey ? BIG_STEP : STEP;
-    const back = () => (stops.length ? ([...stops].reverse().find((s) => s < now - 0.5) ?? 0) : now - step);
-    const fwd = () => (stops.length ? (stops.find((s) => s > now + 0.5) ?? 100) : now + step);
-    const targets: Record<string, () => number> = {
-      [this.horizontal() ? 'ArrowLeft' : 'ArrowUp']: back,
-      [this.horizontal() ? 'ArrowRight' : 'ArrowDown']: fwd,
-      Home: () => 0,
-      End: () => 100,
-      Enter: () => this.initial,
-    };
-    const target = targets[event.key];
-    if (!target) return;
+    const target = this.keyTarget(event);
+    if (target === undefined) return;
     event.preventDefault();
-    this.size.set(this.clamp(target()));
+    this.size.set(this.clamp(target));
+  }
+
+  /** The size a key moves to; with snap stops, only stops. */
+  private keyTarget(event: KeyboardEvent): number | undefined {
+    const stops = this.sortedSnaps();
+    const now = this.size();
+    const back = this.horizontal() ? 'ArrowLeft' : 'ArrowUp';
+    const fwd = this.horizontal() ? 'ArrowRight' : 'ArrowDown';
+    if (event.key === 'Enter') return this.initial;
+    if (stops.length) {
+      if (event.key === back) return [...stops].reverse().find((s) => s < now - 0.5) ?? stops[0];
+      if (event.key === fwd) return stops.find((s) => s > now + 0.5) ?? stops[stops.length - 1];
+      if (event.key === 'Home') return stops[0];
+      if (event.key === 'End') return stops[stops.length - 1];
+      return undefined;
+    }
+    const step = event.shiftKey ? BIG_STEP : STEP;
+    if (event.key === back) return now - step;
+    if (event.key === fwd) return now + step;
+    if (event.key === 'Home') return 0;
+    if (event.key === 'End') return 100;
+    return undefined;
   }
 
   /** Keeps both panes at least `min` pixels. */

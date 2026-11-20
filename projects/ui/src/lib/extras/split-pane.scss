@@ -1,10 +1,11 @@
-// Split pane: two panes and a divider. The start pane's size is a share of the space left after
-// the handle, clamped so neither pane drops under --split-min, also while the container shrinks.
-// Panes do not scroll themselves (that would clip their shadows); put a scroll area inside.
+// Split pane: two panes and a hairline divider. The start pane's size is a share of the space left
+// after the handle, clamped so neither pane drops under --split-min, also while the container
+// shrinks. Panes do not scroll themselves (that would clip their shadows); put a scroll area inside.
 @use '../../../styles/interactions';
 
 .ru-split {
-  --handle: 14px;
+  --handle: 11px;
+  position: relative;
   display: flex;
   width: 100%;
   min-width: 0;
@@ -42,39 +43,62 @@
   }
 }
 
-// Above the panes, so the grip and its readout can spill over their edges.
+// The handle: a hairline down the gap, above the panes so the grip can spill over their edges.
 .ru-split-handle {
   @include interactions.hit-area;
   position: relative;
   z-index: 1;
   flex: none;
-  display: grid;
-  place-items: center;
   touch-action: none;
   user-select: none;
   outline: none;
   cursor: col-resize;
   -webkit-tap-highlight-color: transparent;
+
+  &::before {
+    content: '';
+    position: absolute;
+    background: var(--row-line);
+    transition: background-color var(--t-hover) var(--ease-out);
+  }
+  &:is(:hover, :focus-visible)::before {
+    background: var(--fg-3);
+  }
+}
+.ru-split[data-dragging] > .ru-split-handle::before {
+  background: var(--fg-3);
 }
 .ru-split[data-orientation='horizontal'] > .ru-split-handle {
   width: var(--handle);
+  &::before {
+    inset: 0 auto 0 50%;
+    width: 1px;
+    translate: -50% 0;
+  }
 }
 .ru-split[data-orientation='vertical'] > .ru-split-handle {
   height: var(--handle);
   cursor: row-resize;
+  &::before {
+    inset: 50% 0 auto 0;
+    height: 1px;
+    translate: 0 -50%;
+  }
 }
 
-// The grip: a −1 pill across the gap. It lengthens on hover and while held.
+// The grip: a −1 pill that appears at the pointer on hover or focus and lengthens while held.
 .ru-split-grip {
-  --len: 36px;
-  position: relative;
+  --len: 52px;
+  position: absolute;
   display: grid;
   place-items: center;
   box-sizing: border-box;
   width: 6px;
   height: var(--len);
   border-radius: var(--r);
-  --s-ring: var(--n1-hover-ring);
+  --s-ring: var(--fg-3);
+  opacity: 0;
+  transform: translate(-50%, -50%);
   transition:
     height var(--t-move) var(--ease-spring),
     width var(--t-move) var(--ease-spring),
@@ -82,82 +106,88 @@
     left var(--t-hover) var(--ease-out),
     opacity var(--t-hover) var(--ease-out);
 }
-.ru-split[data-orientation='vertical'] .ru-split-grip {
-  width: var(--len);
-  height: 6px;
-}
-.ru-split-handle:hover .ru-split-grip {
-  --len: 52px;
-  --s-ring: var(--fg-3);
-}
+.ru-split-handle:is(:hover, :focus-visible) .ru-split-grip,
 .ru-split[data-dragging] .ru-split-grip {
-  --len: 64px;
+  opacity: 1;
 }
 .ru-split-handle:focus-visible .ru-split-grip {
   --s-focus: 1;
 }
+.ru-split[data-orientation='horizontal'] .ru-split-grip {
+  left: 50%;
+  top: clamp(var(--len), var(--grip-at), calc(100% - var(--len)));
+}
+.ru-split[data-orientation='vertical'] .ru-split-grip {
+  top: 50%;
+  left: clamp(var(--len), var(--grip-at), calc(100% - var(--len)));
+  width: var(--len);
+  height: 6px;
+}
 
-// Snap readout: the grip widens into a small pill that shows the split while held or focused.
+// Readout: while held or focused from the keyboard, the grip widens into a pill with the split.
 .ru-split-readout {
   color: var(--fg-2);
   font: 600 11px/1 var(--font);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   opacity: 0;
   transition: opacity var(--t-hover) var(--ease-out);
 }
-.ru-split-grip:has(.ru-split-readout) {
-  overflow: visible;
-}
-.ru-split:is([data-dragging], :has(.ru-split-handle:focus-visible)) .ru-split-grip:has(.ru-split-readout) {
-  width: 34px;
+.ru-split:is([data-dragging], :has(> .ru-split-handle:focus-visible)) .ru-split-grip {
+  width: 42px;
   height: 22px;
   .ru-split-readout {
     opacity: 1;
   }
 }
 
-// Line: a hairline down the gap; the grip appears on hover or focus at the pointer's height.
-.ru-split[data-look='line'] {
-  --handle: 11px;
-  > .ru-split-handle::before {
-    content: '';
+// Snap ticks: a short line on one edge for each stop; the stop the divider lands on lights up.
+.ru-split-ticks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  > i {
+    // Where the divider's centre sits for a share of --at percent, clamped like the start pane.
+    --_at: calc(
+      clamp(var(--split-min), calc((100% - var(--handle)) * var(--at) / 100), calc(100% - var(--handle) - var(--split-min))) +
+        var(--handle) / 2
+    );
     position: absolute;
-    background: var(--row-line);
-    transition: background-color var(--t-hover) var(--ease-out);
-  }
-  > .ru-split-handle:is(:hover, :focus-visible)::before,
-  &[data-dragging] > .ru-split-handle::before {
+    border-radius: 1px;
     background: var(--fg-3);
+    opacity: 0.5;
+    transition:
+      width var(--t-hover) var(--ease-out),
+      height var(--t-hover) var(--ease-out),
+      opacity var(--t-hover) var(--ease-out),
+      background-color var(--t-hover) var(--ease-out);
   }
-  .ru-split-grip {
-    position: absolute;
-    opacity: 0;
-    transform: translate(-50%, -50%);
-  }
-  > .ru-split-handle:is(:hover, :focus-visible) .ru-split-grip,
-  &[data-dragging] .ru-split-grip {
+  > i[data-on] {
+    background: var(--fg-2);
     opacity: 1;
   }
 }
-.ru-split[data-look='line'][data-orientation='horizontal'] > .ru-split-handle {
-  &::before {
-    inset: 0 auto 0 50%;
-    width: 1px;
-    translate: -50% 0;
-  }
-  .ru-split-grip {
-    left: 50%;
-    top: clamp(var(--len), var(--grip-at), calc(100% - var(--len)));
+.ru-split[data-orientation='horizontal'] > .ru-split-ticks > i {
+  left: var(--_at);
+  width: 1px;
+  height: 6px;
+  translate: -50% 0;
+  &[data-on] {
+    height: 10px;
   }
 }
-.ru-split[data-look='line'][data-orientation='vertical'] > .ru-split-handle {
-  &::before {
-    inset: 50% 0 auto 0;
-    height: 1px;
-    translate: 0 -50%;
-  }
-  .ru-split-grip {
-    top: 50%;
-    left: clamp(var(--len), var(--grip-at), calc(100% - var(--len)));
+.ru-split[data-orientation='horizontal'] > .ru-split-ticks[data-edge='start'] > i { top: 0; }
+.ru-split[data-orientation='horizontal'] > .ru-split-ticks[data-edge='end'] > i { bottom: 0; }
+.ru-split[data-orientation='vertical'] > .ru-split-ticks > i {
+  top: var(--_at);
+  width: 6px;
+  height: 1px;
+  translate: 0 -50%;
+  &[data-on] {
+    width: 10px;
   }
 }
+.ru-split[data-orientation='vertical'] > .ru-split-ticks[data-edge='start'] > i { left: 0; }
+.ru-split[data-orientation='vertical'] > .ru-split-ticks[data-edge='end'] > i { right: 0; }

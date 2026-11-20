@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuCard, RuSeparator, RuSeparatorVariant, ruBold, ruItalic, ruLink, ruUnderline } from '@ruby/ui';
+import { RuCard, RuSeparator, ruBold, ruItalic, ruLink, ruUnderline } from '@ruby/ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
@@ -7,25 +7,24 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   imports: [LAY_IMPORTS, RuSeparator, RuCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Separator" lede="Use rarely; spacing separates first.">
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ru-card class="demo">
-              <span class="t">Notifications</span>
-              <ru-separator [variant]="v.variant" />
-              <span class="m">Mentions and replies</span>
-              <div class="tools">
-                <button ruIconButton [icon]="ruBold" aria-label="Bold"></button>
-                <button ruIconButton [icon]="ruItalic" aria-label="Italic"></button>
-                <ru-separator orientation="vertical" [variant]="v.variant" />
-                <button ruIconButton [icon]="ruUnderline" aria-label="Underline"></button>
-                <button ruIconButton [icon]="ruLink" aria-label="Link"></button>
-              </div>
-            </ru-card>
-          </sc-version>
-        }
-      </sc-versions>
+    <sc-page title="Separator" lede="A hairline. Use rarely; spacing separates first.">
+      <sc-section title="Horizontal">
+        <ru-card class="demo">
+          <span class="t">Notifications</span>
+          <ru-separator />
+          <span class="m">Mentions and replies</span>
+        </ru-card>
+      </sc-section>
+
+      <sc-section title="Vertical">
+        <div class="tools">
+          <button ruIconButton [icon]="ruBold" aria-label="Bold"></button>
+          <button ruIconButton [icon]="ruItalic" aria-label="Italic"></button>
+          <ru-separator orientation="vertical" />
+          <button ruIconButton [icon]="ruUnderline" aria-label="Underline"></button>
+          <button ruIconButton [icon]="ruLink" aria-label="Link"></button>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: [
@@ -37,11 +36,6 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   ],
 })
 export class LaySeparatorPage {
-  protected readonly versions: { name: string; label: string; variant: RuSeparatorVariant }[] = [
-    { name: 'A', label: 'Hairline', variant: 'line' },
-    { name: 'B', label: 'Groove', variant: 'groove' },
-    { name: 'C', label: 'Fade ends', variant: 'fade' },
-  ];
   protected readonly ruBold = ruBold;
   protected readonly ruItalic = ruItalic;
   protected readonly ruUnderline = ruUnderline;
