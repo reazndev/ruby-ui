@@ -11,7 +11,7 @@ import { SC_KIT } from '../../kit/kit';
       <sc-section title="Dismiss">
         <div class="controls">
           <ru-segmented [value]="status()" (valueChange)="status.set($event ?? 'warning')" aria-label="Banner status">
-            @for (s of statuses; track s.status) {
+            @for (s of statuses; track $index) {
               <button [ruToggle]="s.status">{{ s.status }}</button>
             }
           </ru-segmented>
