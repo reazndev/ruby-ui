@@ -1,0 +1,15 @@
+@use 'step-seg';
+
+.ru-step-track {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ru-step-seg {
+  @include step-seg.seg;
+  height: 4px;
+}
