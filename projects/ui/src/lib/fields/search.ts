@@ -31,6 +31,11 @@ export class RuSearch {
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
+  /** Moves focus into the search input. */
+  focus(): void {
+    this.host.querySelector('input')?.focus();
+  }
+
   protected focusOnShortcut(event: KeyboardEvent): void {
     const shortcut = this.shortcut();
     const control = this.host.querySelector('input');
@@ -41,7 +46,10 @@ export class RuSearch {
   }
 }
 
-/** The clear button of a search field: a small ghost icon button that fades in with text. */
+/**
+ * The clear button of a search field: a small ghost icon button that fades in with text. It never
+ * takes focus: pressing it keeps the caret in the input, so the user can type the next query.
+ */
 @Component({
   selector: 'button[ruSearchClear]',
   imports: [RuIcon],
@@ -55,6 +63,8 @@ export class RuSearch {
     'data-size': 'sm',
     'data-round': '',
     '[attr.aria-label]': 'label()',
+    '(mousedown)': '$event.preventDefault()',
+    '(click)': 'search?.focus()',
   },
   template: `<span class="ru-btn-body"><ru-icon [icon]="icon" /></span>`,
   styleUrl: '../actions/button.scss',
@@ -62,4 +72,5 @@ export class RuSearch {
 export class RuSearchClear {
   readonly label = input('Clear search', { alias: 'aria-label' });
   protected readonly icon = ruX;
+  protected readonly search = inject(RuSearch, { optional: true });
 }

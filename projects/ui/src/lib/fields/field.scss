@@ -180,5 +180,9 @@
   &:not(:has(> .ru-kbd)) > .ru-input { padding-right: 26px; }
 
   > .ru-kbd { transition: opacity var(--t-hover) var(--ease-out); }
-  &:not([data-empty]) > .ru-kbd { opacity: 0; }
+  // The faded hint sits above the clear button in paint order, so it must let clicks through.
+  &:not([data-empty]) > .ru-kbd {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
