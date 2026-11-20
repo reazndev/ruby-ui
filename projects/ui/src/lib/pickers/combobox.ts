@@ -66,7 +66,7 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
             [active]="cb.activeDescendantManager.id()"
             (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
           >
-            @for (o of rows(); track o) {
+            @for (o of rows(); track o.value) {
               <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
                 <ru-option-content [option]="o" [selected]="o.value === value()" [query]="query()" />
               </div>

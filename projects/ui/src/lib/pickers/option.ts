@@ -14,16 +14,16 @@ export interface RuPickOption<T = string> {
   readonly disabled?: boolean;
 }
 
-const SAMPLE_LABELS = ['Sample option', 'A longer sample option', 'Sample', 'Another sample', 'Sample row'];
-/** Matches no real value, so a sample row never shows as picked (not even next to an empty value). */
-const SAMPLE_VALUE = Symbol('loading');
+// Short, so a loading panel keeps the trigger's width instead of widening and then snapping back.
+const SAMPLE_LABELS = ['Sample row', 'Longer sample', 'Sample', 'A sample row', 'Sample'];
 
 /**
  * Rows a loading list lays out under its skeleton (`[ruSkeleton]`). Disabled, so arrows, Enter
- * and clicks skip them while they show.
+ * and clicks skip them while they show; each value is a fresh symbol, so it is a unique track key
+ * and never matches a real value (a sample never shows as picked, not even next to an empty one).
  */
 export function loadingOptions<T>(): RuPickOption<T>[] {
-  return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: SAMPLE_VALUE as unknown as T, label: SAMPLE_LABELS[i], disabled: true }));
+  return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: Symbol('loading') as unknown as T, label: SAMPLE_LABELS[i], disabled: true }));
 }
 
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */

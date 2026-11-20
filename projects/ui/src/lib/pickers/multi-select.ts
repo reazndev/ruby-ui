@@ -91,7 +91,7 @@ export type RuMultiSelectLook = 'chips' | 'count';
             [active]="cb.activeDescendantManager.id()"
             (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
           >
-            @for (o of rows(); track o) {
+            @for (o of rows(); track o.value) {
               <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
                 <ru-option-content [option]="o" [selected]="value().includes(o.value)" mark="box" />
               </div>

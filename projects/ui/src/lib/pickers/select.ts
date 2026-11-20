@@ -131,7 +131,7 @@ export type RuSelectLook = 'raised' | 'quiet';
           </ru-option-list>
         }
         <ng-template #optionRows>
-          @for (o of rows(); track o) {
+          @for (o of rows(); track o.value) {
             <div class="ru-option" ngpSelectOption [ngpSelectOptionValue]="o.value" [ngpSelectOptionDisabled]="!!o.disabled">
               <ru-option-content [option]="o" [selected]="isSelected(o.value)" [query]="query()" />
             </div>
