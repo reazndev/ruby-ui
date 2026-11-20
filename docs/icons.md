@@ -95,7 +95,6 @@ elements, twice the strokes of an icon.
 | `ease` | ease-in-out | grow and shrink | all at once |
 | `spring` | the calm spring (`RuMotion.spring`) | grow and shrink | all at once |
 | `stagger` | the bouncy spring (`RuMotion.bouncy`, about 10% overshoot) | draw on and off | each stroke 12% of the morph after the one before (at most 24%); 1.25 × the duration |
-| `draw` | ease-in-out | draw on and off | old strokes leave, then new ones draw on |
 
 `stagger` is the Skiper99 look: strokes pass their target and settle, the second stroke starts a
 beat later, and new strokes draw on.
@@ -129,7 +128,8 @@ its hints on a frame sheet.
 A frame sheet renders `morphFrame` directly, the way `ru-icon` draws it: a page that bundles
 `morph.ts` and `hints.ts` with esbuild draws each pair in both directions at ten points of the
 timeline, and Playwright saves it at DPR 2. The night-run sheets are
-`~/Pictures/agent-screenshots/ruby-ui/2026-11-19-night-run-icons-hints-{ease,stagger,draw}.png`.
+`~/Pictures/agent-screenshots/ruby-ui/2026-11-19-night-run-icons-hints-{ease,stagger,draw}.png`
+(the `draw` sheet shows a style that was cut on 2026-11-20).
 
 ## State icons
 
@@ -169,7 +169,7 @@ import { RuIcon, ruCheck, ruCopy } from '@ruby/ui';
 | Input | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `icon` | `RuIconData` | required | The icon. Changing it morphs. |
-| `morph` | `RuIconMorph`: `'ease' \| 'spring' \| 'stagger' \| 'draw'` | `'ease'` | The morph style (see Styles). |
+| `morph` | `RuIconMorph`: `'ease' \| 'spring' \| 'stagger'` | `'ease'` | The morph style (see Styles). |
 | `badge` | boolean | `false` | Draws the icon inside a raised (+1) circle, 2em across. |
 
 | CSS | Default | What it does |

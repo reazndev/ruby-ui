@@ -24,7 +24,7 @@ Tokens: `--t-press --t-hover --t-move --t-enter --t-morph`. JavaScript uses `ms(
 | `--ease-out` | `cubic-bezier(.23, 1, .32, 1)` | Entering, reacting to input |
 | `--ease-io` | `cubic-bezier(.65, 0, .35, 1)` | Moving from one item to another |
 | `--ease-spring` | A damped spring sampled into CSS `linear()` (bounce 0.12, 0.3% overshoot) | Thumbs, menus, sliding numbers, toasts |
-| `--ease-bounce` | The same spring at bounce 0.42: about 10.7% overshoot, peaking at 34% of the duration | Toggles, the split accordion, playful moves |
+| `--ease-bounce` | The same spring at bounce 0.42: about 10.7% overshoot, peaking at 34% of the duration | Toggles, the accordion, playful moves |
 
 One formula in `foundations/motion/spring.ts` (mirrored by `tokens.spring()` in SCSS) serves every
 spring, so CSS and JS move together. Scaling a spring's duration keeps its shape.
@@ -54,9 +54,21 @@ spring, so CSS and JS move together. Scaling a spring's duration keeps its shape
    moves 1px down. Nothing lifts on hover.
 7. **Popups stay on top.** A surface holding an open popup rises above its siblings.
 8. **Instant works.** At speed 0 every state change is immediate and nothing breaks.
+9. **Off screen stops.** Canvases, marquees, text loops and other loops pause when they leave the
+   viewport or the tab is hidden. The showcase's live previews return to their resting state when
+   their card leaves view, so they never come back mid-animation.
 
 ## Effects
 
-Confirmed: Text Loop, Sliding Number, Tilt, Progressive Blur, Cursor, Motion Grid. Candidates:
-text shimmer/scramble, rolling numbers (NumberFlow), spotlight, magnetic hover, in-view entrance,
-change effects (Pow). Details in `components-v1.md`.
+Each effect has one version since the picks: sliding number (digit roll), number flow (spring
+roll), text loop (letter stagger), text shimmer (soft sweep), text scramble, text reveal (blur),
+animate height (height and fade), content swap (slide and blur), in view and stagger (fade and
+rise), layout transition (spring, blur only while travelling), tilt and spotlight, progressive
+blur. Magnetic hover was cut. Details in `components-v1.md` and `api.md`.
+
+### Rolling numbers and screen readers
+
+A sliding number announces its new value politely by default. Set `announce="false"` where another
+element already exposes the value: a slider thumb, a spinbutton (time field segments), a split
+pane divider. The slider takes `valueText`, a function from value to the words a screen reader
+reads (for example "Slow" for 5); unset, it reads the number.
