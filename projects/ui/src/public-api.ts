@@ -65,6 +65,9 @@ export * from './lib/layout';
 // Data
 export * from './lib/data';
 
+// Charts
+export * from './lib/charts';
+
 // AI
 export * from './lib/ai';
 
@@ -79,3 +82,6 @@ export * from './lib/extras';
 
 // Showpieces
 export * from './lib/showpiece';
+
+// Page blocks
+export * from './lib/blocks';

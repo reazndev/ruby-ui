@@ -1,0 +1,67 @@
+import {
+  RuFaqItem,
+  RuFooterColumn,
+  RuLogo,
+  RuPriceTier,
+  RuProject,
+  RuQuote,
+  ruBox,
+  ruCloud,
+  ruCompass,
+  ruGlobe,
+  ruLayers,
+  ruPalette,
+  ruZap,
+} from '@ruby/ui';
+
+/** Demo content shared by the block pages and the landing page. */
+
+export const HERO_WORDS = ['tactile', 'quick', 'calm', 'yours'] as const;
+
+export const PROJECTS: readonly RuProject[] = [
+  { title: 'Dunes', meta: 'Pixel study · 2026', cover: 'demo/pixel-dunes.jpg', tags: ['Motion', 'Web'], text: 'A dithered dusk that reacts to scroll. Built to test the pixel renderer at full screen.', href: '#' },
+  { title: 'Ruby line', meta: 'Brand · 2026', cover: 'sig/cover-8.jpg', tags: ['Brand'], text: 'One stroke, one colour: the identity behind this library.', href: '#' },
+  { title: 'Orbs', meta: 'Product site · 2025', cover: 'demo/pixel-orbs.jpg', tags: ['Web'], text: 'A launch page for a small audio tool, with three orbs that follow the pointer.', href: '#' },
+  { title: 'Rings', meta: 'iOS app · 2025', cover: 'sig/cover-6.jpg', tags: ['App', 'Motion'], text: 'A habit tracker whose rings close with a spring.', href: '#' },
+  { title: 'Glass ring', meta: 'Render · 2025', cover: 'demo/pixel-ring.jpg', tags: ['Motion'], text: 'A study in refraction for a product reveal.', href: '#' },
+  { title: 'Sunset disc', meta: 'Album art · 2024', cover: 'sig/cover-3.jpg', tags: ['Brand'], text: 'Cover art and a matching visualiser.', href: '#' },
+];
+
+export const TIERS: readonly RuPriceTier[] = [
+  { name: 'Starter', blurb: 'For side projects.', monthly: 0, yearly: 0, cta: 'Start free', features: ['All components', 'Light and dark', 'Community help'] },
+  { name: 'Pro', blurb: 'For one product team.', monthly: 24, yearly: 19, cta: 'Start trial', badge: 'Popular', features: ['Everything in Starter', 'Page blocks', 'Figma kit', 'Priority help'] },
+  { name: 'Studio', blurb: 'For agencies.', monthly: 59, yearly: 47, cta: 'Talk to us', features: ['Everything in Pro', 'Unlimited clients', 'Custom themes'] },
+];
+
+export const LOGOS: readonly RuLogo[] = [
+  { label: 'Boxwell', icon: ruBox },
+  { label: 'Stackline', icon: ruLayers },
+  { label: 'Voltage', icon: ruZap },
+  { label: 'Orbit', icon: ruGlobe },
+  { label: 'Northway', icon: ruCompass },
+  { label: 'Nimbus', icon: ruCloud },
+  { label: 'Hue', icon: ruPalette },
+];
+
+export const QUOTES: readonly RuQuote[] = [
+  { name: 'Mara Lind', role: 'Design lead, Stackline', text: 'The corners alone sold it. Our app finally feels like one thing.' },
+  { name: 'Theo Park', role: 'Founder, Orbit', text: 'We shipped the landing page in an afternoon and spent the rest tweaking springs.' },
+  { name: 'Ines Duarte', role: 'Engineer, Voltage', text: 'Keyboard and screen readers just work. I stopped writing ARIA by hand.' },
+  { name: 'Sam Okafor', role: 'Designer, Hue', text: 'Slow motion mode is how I review every animation now.' },
+  { name: 'Lea Brandt', role: 'Studio owner', text: 'Clients point at the dot loaders before anything else.' },
+  { name: 'Jun Ito', role: 'CTO, Northway', text: 'Tokens all the way down, so our brand colour was one line.' },
+];
+
+export const FAQ: readonly RuFaqItem[] = [
+  { question: 'Can I use it in a commercial project?', answer: 'Yes. Every plan includes a commercial licence for the projects it covers.' },
+  { question: 'Does it work without JavaScript?', answer: 'Surfaces fall back to CSS corners and paint until the shape engine runs, so pages render on the server.' },
+  { question: 'How do I change the brand colour?', answer: 'Set the accent tokens once; every control, mark and focus ring follows.' },
+  { question: 'What about reduced motion?', answer: 'It starts at Instant: nothing moves, and nothing breaks.' },
+  { question: 'Can I cancel any time?', answer: 'Yes. You keep what you downloaded.' },
+];
+
+export const FOOTER: readonly RuFooterColumn[] = [
+  { heading: 'Product', links: [{ label: 'Components', href: '#' }, { label: 'Blocks', href: '#' }, { label: 'Changelog', href: '#' }] },
+  { heading: 'Resources', links: [{ label: 'Docs', href: '#' }, { label: 'Figma kit', href: '#' }, { label: 'GitHub', href: '#' }] },
+  { heading: 'Company', links: [{ label: 'About', href: '#' }, { label: 'Contact', href: '#' }] },
+];

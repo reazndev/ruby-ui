@@ -1,0 +1,39 @@
+@use 'type';
+
+.ru-feature-card {
+  --feature-inset: 8px;
+  display: block;
+  min-width: 0;
+
+  > .ru-card { height: 100%; }
+}
+
+.ru-feature-card .ru-card {
+  --card-pad: var(--feature-inset) var(--feature-inset) 18px;
+  --card-gap: 14px;
+}
+
+.ru-feature-demo {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  padding: 16px;
+  // Concentric with the card: the card's radius minus the inset.
+  border-radius: calc(var(--r-card) - var(--feature-inset));
+}
+
+.ru-feature-card[data-stage='bare'] .ru-feature-demo {
+  justify-items: start;
+  padding: 10px 10px 0;
+}
+
+.ru-feature-copy {
+  display: grid;
+  gap: 4px;
+  padding: 0 10px;
+}
+
+.ru-feature-title { @include type.card-title; }
+.ru-feature-text { @include type.card-text; }

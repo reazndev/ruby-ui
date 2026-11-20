@@ -31,6 +31,8 @@ export const PAGE_GROUPS = [
   'Patterns',
   'Showpieces',
   'Examples',
+  'Blocks',
+  'Charts',
 ] as const;
 
 /**
@@ -205,4 +207,18 @@ export const PAGES: ShowcasePage[] = [
   { path: 'ex-dashboard', title: 'Dashboard', group: 'Examples', load: () => import('./ex-dashboard/ex-dashboard-page').then((m) => m.ExDashboardPage) },
   { path: 'ex-settings', title: 'Settings', group: 'Examples', load: () => import('./ex-settings/ex-settings-page').then((m) => m.ExSettingsPage) },
   { path: 'ex-inbox', title: 'Inbox', group: 'Examples', load: () => import('./ex-inbox/ex-inbox-page').then((m) => m.ExInboxPage) },
+  { path: 'blk-landing', title: 'Landing page', group: 'Blocks', load: () => import('./blk-landing/blk-landing-page').then((m) => m.BlkLandingPage) },
+  { path: 'blk-hero', title: 'Hero', group: 'Blocks', load: () => import('./blk-hero/blk-hero-page').then((m) => m.BlkHeroPage) },
+  { path: 'blk-bento', title: 'Feature bento', group: 'Blocks', load: () => import('./blk-bento/blk-bento-page').then((m) => m.BlkBentoPage) },
+  { path: 'blk-projects', title: 'Project grid', group: 'Blocks', load: () => import('./blk-projects/blk-projects-page').then((m) => m.BlkProjectsPage) },
+  { path: 'blk-pricing', title: 'Pricing', group: 'Blocks', load: () => import('./blk-pricing/blk-pricing-page').then((m) => m.BlkPricingPage) },
+  { path: 'blk-social', title: 'Logos and quotes', group: 'Blocks', load: () => import('./blk-social/blk-social-page').then((m) => m.BlkSocialPage) },
+  { path: 'blk-faq', title: 'FAQ', group: 'Blocks', load: () => import('./blk-faq/blk-faq-page').then((m) => m.BlkFaqPage) },
+  { path: 'blk-cta', title: 'Call to action', group: 'Blocks', load: () => import('./blk-cta/blk-cta-page').then((m) => m.BlkCtaPage) },
+  { path: 'blk-footer', title: 'Footer', group: 'Blocks', load: () => import('./blk-footer/blk-footer-page').then((m) => m.BlkFooterPage) },
+  { path: 'chart-line', title: 'Line chart', group: 'Charts', load: () => import('./chart-line/chart-line-page').then((m) => m.ChartLinePage) },
+  { path: 'chart-area', title: 'Area chart', group: 'Charts', load: () => import('./chart-area/chart-area-page').then((m) => m.ChartAreaPage) },
+  { path: 'chart-bar', title: 'Bar chart', group: 'Charts', load: () => import('./chart-bar/chart-bar-page').then((m) => m.ChartBarPage) },
+  { path: 'chart-donut', title: 'Donut chart', group: 'Charts', load: () => import('./chart-donut/chart-donut-page').then((m) => m.ChartDonutPage) },
+  { path: 'chart-states', title: 'States and mini', group: 'Charts', load: () => import('./chart-states/chart-states-page').then((m) => m.ChartStatesPage) },
 ];
