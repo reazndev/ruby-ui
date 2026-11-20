@@ -22,6 +22,19 @@ import { ScReadout } from '../choice-shared/readout';
         </div>
       </sc-section>
 
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <div class="stage">
+            <ru-checkbox [(checked)]="on" [(indeterminate)]="mixed" [disabled]="off()">{{ long() ? longLabel : 'Email' }}</ru-checkbox>
+          </div>
+          <div class="controls">
+            <ru-switch [(checked)]="mixed">Indeterminate</ru-switch>
+            <ru-switch [(checked)]="off">Disabled</ru-switch>
+            <ru-switch [(checked)]="long">Long label</ru-switch>
+          </div>
+        </div>
+      </sc-section>
+
       <sc-section title="Select all">
         <div class="col">
           <ru-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ru-checkbox>
@@ -45,6 +58,12 @@ import { ScReadout } from '../choice-shared/readout';
   styles: `.child { margin-left: 28px; }`,
 })
 export class ChoiceCheckboxPage {
+  protected readonly on = signal(true);
+  protected readonly mixed = signal(false);
+  protected readonly off = signal(false);
+  protected readonly long = signal(false);
+  protected readonly longLabel = 'Email me a weekly summary of new comments, mentions and review requests';
+
   protected readonly files = ['brief.pdf', 'logo.svg', 'notes.md'];
   protected readonly picked = signal([true, false, true]);
   protected readonly all = computed(() => this.picked().every(Boolean));

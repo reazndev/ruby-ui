@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RuIcon, RuSegmented, RuToggle, ruColumns2, ruLayoutGrid, ruLayoutList, ruTable } from '@ruby/ui';
+import { RuIcon, RuSegmented, RuSwitch, RuToggle, ruColumns2, ruLayoutGrid, ruLayoutList, ruTable } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-segmented-page',
-  imports: [SC_KIT, RuSegmented, RuToggle, RuIcon, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RuSegmented, RuToggle, RuSwitch, RuIcon, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Segmented control" lede="Pick one; the thumb springs to it.">
@@ -25,6 +25,26 @@ import { ScReadout } from '../choice-shared/readout';
             <button [ruToggle]="v.value" [attr.aria-label]="v.label"><ru-icon [icon]="v.icon" /></button>
           }
         </ru-segmented>
+      </sc-section>
+
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <div class="stage">
+            <ru-segmented value="1" [disabled]="off()" aria-label="Options">
+              @for (o of options.slice(0, count()); track o) {
+                <button [ruToggle]="o">Option {{ o }}</button>
+              }
+            </ru-segmented>
+          </div>
+          <div class="controls">
+            <ru-segmented [value]="count()" (valueChange)="count.set($event ?? 3)" aria-label="Number of options">
+              @for (n of counts; track n) {
+                <button [ruToggle]="n">{{ n }}</button>
+              }
+            </ru-segmented>
+            <ru-switch [(checked)]="off">Disabled</ru-switch>
+          </div>
+        </div>
       </sc-section>
 
       <sc-section title="Disabled">
@@ -64,6 +84,11 @@ export class ChoiceSegmentedPage {
     { value: 'grid', label: 'Grid', icon: ruLayoutGrid },
     { value: 'table', label: 'Table', icon: ruTable },
   ];
+
+  protected readonly counts = [2, 3, 5];
+  protected readonly options = ['1', '2', '3', '4', '5'];
+  protected readonly count = signal(3);
+  protected readonly off = signal(false);
 
   protected readonly range = new FormControl('month');
   protected readonly value = toSignal(this.range.valueChanges, { initialValue: this.range.value });

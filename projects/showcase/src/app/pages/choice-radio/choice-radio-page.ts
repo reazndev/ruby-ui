@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RuRadio, RuRadioGroup } from '@ruby/ui';
+import { RuRadio, RuRadioGroup, RuSegmented, RuSwitch, RuToggle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-radio-page',
-  imports: [SC_KIT, RuRadioGroup, RuRadio, FormsModule, ScReadout],
+  imports: [SC_KIT, RuRadioGroup, RuRadio, RuSegmented, RuToggle, RuSwitch, FormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Radio group" lede="Arrow keys move the pick; the well turns ruby and the dot springs in.">
@@ -16,6 +16,26 @@ import { ScReadout } from '../choice-shared/readout';
             <ru-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ru-radio>
           }
         </ru-radio-group>
+      </sc-section>
+
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <div class="stage">
+            <ru-radio-group value="week" [orientation]="orientation()" [disabled]="off()" aria-label="Digest">
+              @for (o of digests; track o.value) {
+                <ru-radio [value]="o.value" [disabled]="!!o.off">{{ long() ? o.label + ', sent at 9:00 in your time zone' : o.label }}</ru-radio>
+              }
+            </ru-radio-group>
+          </div>
+          <div class="controls">
+            <ru-segmented [value]="orientation()" (valueChange)="orientation.set($event ?? 'vertical')" aria-label="Orientation">
+              <button ruToggle="vertical">Vertical</button>
+              <button ruToggle="horizontal">Horizontal</button>
+            </ru-segmented>
+            <ru-switch [(checked)]="off">Disabled</ru-switch>
+            <ru-switch [(checked)]="long">Long labels</ru-switch>
+          </div>
+        </div>
       </sc-section>
 
       <sc-section title="Disabled group">
@@ -48,4 +68,7 @@ export class ChoiceRadioPage {
     { value: 'never', label: 'Never', off: true },
   ];
   protected readonly size = signal('m');
+  protected readonly orientation = signal<'vertical' | 'horizontal'>('vertical');
+  protected readonly off = signal(false);
+  protected readonly long = signal(false);
 }

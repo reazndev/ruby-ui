@@ -1,6 +1,8 @@
 // Segmented control and toggle group: one look for both. Global (not encapsulated) because the
 // options are projected buttons; every selector starts with a `ru-` class.
 
+@use '../../../styles/interactions';
+
 .ru-toggles {
   // Items fill the tray minus its padding, so the tray is one control height.
   --item-h: calc(var(--h-md) - 6px);
@@ -61,4 +63,18 @@
 
 .ru-toggles-thumb {
   border-radius: var(--r);
+}
+
+// Options get a 40px target on touch screens; the tray stays one control height.
+@media (pointer: coarse) {
+  .ru-toggle-item {
+    @include interactions.hit-area(40px);
+  }
+}
+
+// In a segmented control that outgrows its container, options give up their padding first (text
+// may overflow the content box into it), and only then clip.
+.ru-segmented .ru-toggle-item {
+  flex-shrink: 1;
+  overflow: clip;
 }

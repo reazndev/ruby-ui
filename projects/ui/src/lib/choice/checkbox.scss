@@ -2,13 +2,10 @@
 
 @include choice.host;
 @include choice.label;
+@include choice.mark-row('.box', var(--box));
 
 :host {
   --box: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 24px;
   vertical-align: middle;
 }
 
