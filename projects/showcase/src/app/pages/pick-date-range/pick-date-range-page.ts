@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuDateRangePicker } from '@ruby/ui';
+import { RuDateRangePicker, RuDateRangePickerLook, RuSegmented, RuToggle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 const today = new Date();
@@ -8,7 +8,7 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
 
 @Component({
   selector: 'sc-pick-date-range-page',
-  imports: [SC_KIT, RuDateRangePicker, DatePipe],
+  imports: [SC_KIT, RuDateRangePicker, DatePipe, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Date range picker" lede="Pick a start, then an end. The band follows the pointer.">
@@ -26,6 +26,24 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
           </div>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <div class="stage">
+            <ru-date-range-picker [look]="look()" [firstDayOfWeek]="firstDay()" [(start)]="c1" [(end)]="c2" aria-label="Dates" />
+          </div>
+          <div class="controls">
+            <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'presets')" aria-label="Look">
+              <button ruToggle="presets">Presets</button>
+              <button ruToggle="field">Field</button>
+            </ru-segmented>
+            <ru-segmented [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on">
+              <button [ruToggle]="1">Monday</button>
+              <button [ruToggle]="7">Sunday</button>
+            </ru-segmented>
+          </div>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
@@ -35,4 +53,9 @@ export class PickDateRangePage {
   protected readonly a2 = signal<Date | undefined>(undefined);
   protected readonly b1 = signal<Date | undefined>(day(-2));
   protected readonly b2 = signal<Date | undefined>(day(9));
+
+  protected readonly c1 = signal<Date | undefined>(undefined);
+  protected readonly c2 = signal<Date | undefined>(undefined);
+  protected readonly look = signal<RuDateRangePickerLook>('presets');
+  protected readonly firstDay = signal<1 | 7>(1);
 }

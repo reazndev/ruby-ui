@@ -15,7 +15,7 @@ import {
 import { NgpCombobox } from 'ng-primitives/combobox';
 import { ruChevronsUpDown, ruSearch } from '../icons/icons';
 import { RU_COMBO_IMPORTS } from './combo-parts';
-import { RuPickOption, rankOptions } from './option';
+import { RuPickOption, loadingOptions, rankOptions } from './option';
 
 /**
  * A text field with a list of suggestions that narrows as you type, on ng-primitives combobox
@@ -44,13 +44,14 @@ import { RuPickOption, rankOptions } from './option';
     >
       <ru-icon [icon]="searchIcon" />
       <input
+        #input
         ngpComboboxInput
         class="ru-input"
         [value]="text()"
         [placeholder]="placeholder()"
         [attr.aria-label]="label()"
         (input)="typed($event)"
-        (focus)="selectLabel($event)"
+        (focus)="selectLabel()"
         (click)="cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
@@ -61,10 +62,11 @@ import { RuPickOption, rankOptions } from './option';
       <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
         <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="2">
           <ru-option-list
+            [ruSkeleton]="loading()"
             [active]="cb.activeDescendantManager.id()"
             (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
           >
-            @for (o of shown(); track o.value) {
+            @for (o of rows(); track o.value) {
               <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
                 <ru-option-content [option]="o" [selected]="o.value === value()" [query]="query()" />
               </div>
@@ -84,10 +86,13 @@ export class RuCombobox<T> {
   readonly placeholder = input('Search');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** The options are on their way: the open list shows skeleton rows. */
+  readonly loading = input(false, { transform: booleanAttribute });
 
   protected readonly searchIcon = ruSearch;
   protected readonly chevrons = ruChevronsUpDown;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
+  private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
 
   /** What the user typed since the list opened. While not typing, the field shows the picked label. */
   protected readonly query = signal('');
@@ -95,15 +100,16 @@ export class RuCombobox<T> {
 
   private readonly selected = computed(() => this.options().find((o) => o.value === this.value()) ?? null);
   protected readonly text = computed(() => (this.typing() ? this.query() : (this.selected()?.label ?? '')));
-  protected readonly shown = computed(() => (this.typing() ? rankOptions(this.options(), this.query()) : [...this.options()]));
+  private readonly shown = computed(() => (this.typing() ? rankOptions(this.options(), this.query()) : [...this.options()]));
+  protected readonly rows = computed(() => (this.loading() ? loadingOptions<T>() : this.shown()));
 
   private readonly combobox = viewChild.required(NgpCombobox);
 
   constructor() {
     // While typing, the best match is the active one, so Enter picks it.
     afterRenderEffect(() => {
-      const shown = this.shown();
-      if (!this.typing() || !shown.length) return;
+      const rows = this.rows();
+      if (!this.typing() || !rows.length) return;
       untracked(() => {
         const cb = this.combobox();
         if (cb.open()) cb.activeDescendantManager.first({ origin: 'keyboard' });
@@ -112,11 +118,11 @@ export class RuCombobox<T> {
   }
 
   /**
-   * Focus selects the picked label, so typing replaces it. A frame later: the click that focused
-   * the input places its caret after the focus event.
+   * Focus and a pick select the picked label, so typing replaces it. A frame later: the click
+   * that focused the input places its caret after the focus event.
    */
-  protected selectLabel(event: FocusEvent): void {
-    const input = event.target as HTMLInputElement;
+  protected selectLabel(): void {
+    const input = this.input().nativeElement;
     requestAnimationFrame(() => {
       if (document.activeElement === input && !this.typing()) input.select();
     });
@@ -131,6 +137,7 @@ export class RuCombobox<T> {
     this.value.set(value);
     this.typing.set(false);
     this.query.set('');
+    this.selectLabel();
   }
 
   /**
@@ -138,7 +145,7 @@ export class RuCombobox<T> {
    * best match then, as the list shows it.
    */
   protected enter(cb: NgpCombobox): void {
-    const best = this.shown()[0];
+    const best = this.rows()[0];
     if (!this.typing() || !best || best.disabled || cb.activeDescendantManager.id()) return;
     this.pick(best.value);
     cb.closeDropdown();

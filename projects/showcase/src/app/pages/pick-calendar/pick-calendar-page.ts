@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCalendar, RuRangeCalendar } from '@ruby/ui';
+import { RuCalendar, RuCalendarView, RuRangeCalendar, RuSegmented, RuSwitch, RuToggle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 const today = new Date();
@@ -9,7 +9,7 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 @Component({
   selector: 'sc-pick-calendar-page',
-  imports: [SC_KIT, RuCalendar, RuRangeCalendar, DatePipe],
+  imports: [SC_KIT, RuCalendar, RuRangeCalendar, DatePipe, RuSegmented, RuToggle, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Calendar" lede="Months slide the way you travel. Today has a dot.">
@@ -27,6 +27,26 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
           </div>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <div class="stage">
+            <ru-calendar [view]="view()" [firstDayOfWeek]="firstDay()" [disabled]="disabled()" [(date)]="tweaked" />
+            <ru-range-calendar [firstDayOfWeek]="firstDay()" [disabled]="disabled()" [(startDate)]="from" [(endDate)]="to" />
+          </div>
+          <div class="controls">
+            <ru-segmented [value]="view()" (valueChange)="view.set($event ?? 'month')" aria-label="View">
+              <button ruToggle="month">Month</button>
+              <button ruToggle="week">Week</button>
+            </ru-segmented>
+            <ru-segmented [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on">
+              <button [ruToggle]="1">Monday</button>
+              <button [ruToggle]="7">Sunday</button>
+            </ru-segmented>
+            <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+          </div>
+        </div>
+      </sc-section>
 
       <sc-section title="Range">
         <div class="col">
@@ -57,4 +77,9 @@ export class PickCalendarPage {
   protected readonly workday = signal<Date | undefined>(undefined);
   protected readonly weekend = weekend;
   protected readonly min = day(-1);
+
+  protected readonly tweaked = signal<Date | undefined>(day(0));
+  protected readonly view = signal<RuCalendarView>('month');
+  protected readonly firstDay = signal<1 | 7>(1);
+  protected readonly disabled = signal(false);
 }

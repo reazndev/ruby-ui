@@ -3,14 +3,17 @@
 // Option lists shared by listbox, select, combobox and multi-select. Unencapsulated: the option
 // rows are the consumers' own elements (they carry the ng-primitives option directive).
 
+// The list scrolls in the library scroll area, whose edges fade while more rows lie past them.
 .ru-option-list {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
   --opt-h: var(--h-row);
   --opt-r: var(--row-r);
+
+  > .ru-scroll-area {
+    flex: 1 1 auto;
+  }
 }
 
 .ru-option-track {

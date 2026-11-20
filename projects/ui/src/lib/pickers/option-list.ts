@@ -17,6 +17,7 @@ import { RuIndicator } from '../foundations/indicator';
 import { HoverZone, hoverZone } from '../foundations/interactions';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
+import { RuScrollArea } from '../layout/scroll-area';
 import { ruCheck, ruMinus } from '../icons/icons';
 import { RuPickOption } from './option';
 
@@ -28,6 +29,8 @@ import { RuPickOption } from './option';
 export type RuOptionLook = 'pill' | 'raised' | 'tint';
 
 const OPTION = '[role="option"]';
+/** Length of the scroll area's edge fade, in px. */
+const EDGE_FADE = 28;
 
 /**
  * The body of every option list: one highlight that springs to the active option and follows the
@@ -41,27 +44,29 @@ const OPTION = '[role="option"]';
  */
 @Component({
   selector: 'ru-option-list',
-  imports: [RuIndicator, RuShape],
+  imports: [RuIndicator, RuShape, RuScrollArea],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ru-option-list',
     '[attr.data-look]': 'look()',
-    '(pointermove)': 'follow()',
+    '(pointermove)': 'moved()',
     '(pointerenter)': 'pointer.set(true)',
     '(pointerleave)': 'pointer.set(false)',
   },
   template: `
-    <div class="ru-option-track">
-      <span
-        class="ru-option-highlight"
-        [ruIndicator]="highlight()"
-        ruShape
-        [attr.data-layer]="look() === 'raised' ? 1 : null"
-        [attr.data-paint]="look() === 'raised' ? 'control' : null"
-      ></span>
-      <ng-content />
-    </div>
+    <ru-scroll-area edge="fade">
+      <div class="ru-option-track">
+        <span
+          class="ru-option-highlight"
+          [ruIndicator]="highlight()"
+          ruShape
+          [attr.data-layer]="look() === 'raised' ? 1 : null"
+          [attr.data-paint]="look() === 'raised' ? 'control' : null"
+        ></span>
+        <ng-content />
+      </div>
+    </ru-scroll-area>
   `,
   styleUrl: './option-list.scss',
 })
@@ -84,8 +89,19 @@ export class RuOptionList {
   private zone: HoverZone | null = null;
   private hot: HTMLElement | null = null;
 
+  private viewport: HTMLElement | null = null;
+  private movedAt = 0;
+
   constructor() {
     afterNextRender(() => {
+      this.viewport = this.host.querySelector<HTMLElement>('.ru-scroll-viewport');
+      // The primitive owns the keyboard (focus stays on the trigger, field or listbox). -1, not
+      // none: Chrome makes a scroller without focusable children a tab stop of its own.
+      this.viewport?.setAttribute('tabindex', '-1');
+      // A press in a gap between rows must not move focus to the viewport either.
+      this.viewport?.addEventListener('mousedown', (e) => {
+        if (!(e.target as Element).closest(OPTION)) e.preventDefault();
+      });
       this.zone = hoverZone(this.host, OPTION, (item) => {
         this.hot = item;
         this.follow();
@@ -98,17 +114,36 @@ export class RuOptionList {
         const engaged = !this.quiet() || this.pointer();
         const el = engaged && id ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
         this.highlight.set(el);
+        if (el) this.clearFade(el);
       },
     });
+  }
+
+  protected moved(): void {
+    this.movedAt = performance.now();
+    this.follow();
   }
 
   /**
    * The primitives drop the active option when the pointer leaves it, even into a gap; re-assert
    * the nearest one on every move so the highlight never blinks out between rows.
    */
-  protected follow(): void {
+  private follow(): void {
     const hot = this.hot;
     if (hot?.isConnected && hot.id && hot.id !== this.active()) this.activate.emit(hot.id);
+  }
+
+  /**
+   * The primitives scroll the active option flush with the edge, where the scroll area fades it
+   * out. Scroll on until it clears the fade. Not while the pointer moves: rows under the pointer
+   * never scroll away from it.
+   */
+  private clearFade(option: HTMLElement): void {
+    const vp = this.viewport;
+    if (!vp || vp.scrollHeight <= vp.clientHeight || performance.now() - this.movedAt < 200) return;
+    const [o, v] = [option.getBoundingClientRect(), vp.getBoundingClientRect()];
+    if (o.top < v.top + EDGE_FADE) vp.scrollTop -= v.top + EDGE_FADE - o.top;
+    else if (o.bottom > v.bottom - EDGE_FADE) vp.scrollTop += o.bottom - (v.bottom - EDGE_FADE);
   }
 }
 

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuListbox } from '@ruby/ui';
+import { RuListbox, RuListboxLook, RuSegmented, RuSwitch, RuToggle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
 
 @Component({
   selector: 'sc-pick-listbox-page',
-  imports: [SC_KIT, RuListbox],
+  imports: [SC_KIT, RuListbox, RuSegmented, RuToggle, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Listbox" lede="One highlight slides between rows and follows the pointer.">
@@ -23,6 +23,27 @@ import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
           </div>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Tweak">
+        <div class="tweak">
+          <div class="stage">
+            @if (multiple()) {
+              <ru-listbox class="wide" [look]="look()" mode="multiple" [disabled]="disabled()" [options]="long() ? people : labels" [(value)]="tweakedMany" aria-label="Demo" />
+            } @else {
+              <ru-listbox class="wide" [look]="look()" [disabled]="disabled()" [options]="long() ? people : labels" [(value)]="tweakedOne" aria-label="Demo" />
+            }
+          </div>
+          <div class="controls">
+            <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'raised')" aria-label="Look">
+              <button ruToggle="raised">Raised</button>
+              <button ruToggle="pill">Pill</button>
+            </ru-segmented>
+            <ru-switch [(checked)]="multiple">Several</ru-switch>
+            <ru-switch [(checked)]="long">Long list</ru-switch>
+            <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+          </div>
+        </div>
+      </sc-section>
 
       <sc-section title="Several choices">
         <ru-listbox class="wide" mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
@@ -50,4 +71,11 @@ export class PickListboxPage {
   protected readonly status2 = signal(['todo']);
   protected readonly picked = signal(['bug', 'design']);
   protected readonly person = signal(['grace-hopper']);
+
+  protected readonly tweakedOne = signal<string[]>([]);
+  protected readonly tweakedMany = signal<string[]>([]);
+  protected readonly look = signal<RuListboxLook>('raised');
+  protected readonly multiple = signal(false);
+  protected readonly long = signal(false);
+  protected readonly disabled = signal(false);
 }

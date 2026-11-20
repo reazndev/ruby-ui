@@ -1,4 +1,5 @@
 import { RuIconData } from '../icons/format';
+import { skeletonSamples } from '../feedback/auto-skeleton/auto-skeleton';
 import { commandScore } from './command-score';
 
 /** One choice in a listbox, select, combobox or multi-select. */
@@ -11,6 +12,18 @@ export interface RuPickOption<T = string> {
   /** Extra words the search matches that are not in the label. */
   readonly keywords?: readonly string[];
   readonly disabled?: boolean;
+}
+
+// Short, so a loading panel keeps the trigger's width instead of widening and then snapping back.
+const SAMPLE_LABELS = ['Sample row', 'Longer sample', 'Sample', 'A sample row', 'Sample'];
+
+/**
+ * Rows a loading list lays out under its skeleton (`[ruSkeleton]`). Disabled, so arrows, Enter
+ * and clicks skip them while they show; each value is a fresh symbol, so it is a unique track key
+ * and never matches a real value (a sample never shows as picked, not even next to an empty one).
+ */
+export function loadingOptions<T>(): RuPickOption<T>[] {
+  return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: Symbol('loading') as unknown as T, label: SAMPLE_LABELS[i], disabled: true }));
 }
 
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */
