@@ -9,8 +9,8 @@ import { SC_KIT } from '../../kit/kit';
   template: `
     <sc-page title="Theme and motion" lede="Changes apply to the whole app at once.">
       <sc-versions>
-        @for (v of versions; track v.look) {
-          <sc-version [name]="v.name" [label]="v.label">
+        @for (v of looks; track v.look) {
+          <sc-version [name]="v.look" [label]="v.label">
             <ru-appearance-settings [look]="v.look" />
           </sc-version>
         }
@@ -19,9 +19,8 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class PatAppearancePage {
-  protected readonly versions: { name: string; label: string; look: RuAppearanceLook }[] = [
-    { name: 'A', label: 'Settings rows', look: 'rows' },
-    { name: 'B', label: 'Compact panel', look: 'compact' },
-    { name: 'C', label: 'Preview tiles', look: 'tiles' },
+  protected readonly looks: { look: RuAppearanceLook; label: string }[] = [
+    { look: 'tiles', label: 'Preview tiles, default' },
+    { look: 'compact', label: 'Compact panel' },
   ];
 }

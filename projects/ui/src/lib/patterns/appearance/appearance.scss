@@ -7,7 +7,7 @@
   font: 400 14px/1.45 var(--font);
 }
 
-// B · Compact: a small raised panel.
+// Compact: a small raised panel.
 .ru-app-panel {
   position: relative;
   display: flex;
@@ -35,7 +35,7 @@
   font: 600 13px var(--font);
 }
 
-// C · Tiles: previews drawn in their own theme, a ring that slides to the picked one.
+// Tiles: previews drawn in their own theme, a ring that slides to the picked one.
 .ru-app-tiles-wrap {
   display: flex;
   flex-direction: column;
@@ -139,7 +139,7 @@
   .ru-app-tile:has(input:checked) & { color: var(--fg); }
 }
 
-// Live speed preview: a ruby dot crossing a well at the current speed.
+// The speed switch under the tiles.
 .ru-app-motion {
   display: flex;
   flex-direction: column;
@@ -148,24 +148,6 @@
 
   .ru-segmented { align-self: flex-start; max-width: 100%; overflow-x: auto; }
 }
-.ru-app-track {
-  position: relative;
-  display: block;
-  height: 14px;
-  border-radius: var(--r);
-}
-.ru-app-dot {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 30px;
-  height: 10px;
-  border-radius: var(--r);
-  transition: left var(--t-morph) var(--ease-spring);
-
-  &[data-at='end'] { left: calc(100% - 32px); }
-}
-
 .ru-app-speed-slider {
   display: flex;
   flex-direction: column;
