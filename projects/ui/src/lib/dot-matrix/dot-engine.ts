@@ -108,8 +108,6 @@ export class DotEngine {
   private layout: DotLayout = { cols: 0, rows: 0, dot: 8, gap: 4, shape: 'round' };
   private paint: DotPaint | null = null;
   private dpr = 1;
-  /** Room around the grid for the glow, in CSS px. */
-  private pad = 0;
 
   private from = new Float32Array(0);
   private to = new Float32Array(0);
@@ -130,6 +128,7 @@ export class DotEngine {
 
   private wells: HTMLCanvasElement | null = null;
   private lit: HTMLCanvasElement[] = [];
+  /** Room around the grid and each lit sprite for the glow, in device px. */
   private spritePad = 0;
   private raf = 0;
   private visible = true;
@@ -331,19 +330,19 @@ export class DotEngine {
   }
 
   private rebuild(): void {
-    const { cols, rows, dot, gap, shape } = this.layout;
+    const { cols, rows, dot, shape } = this.layout;
     if (!this.paint || !cols || !rows) return;
-    this.dpr = Math.max(1, globalThis.devicePixelRatio || 1);
-    this.pad = this.paint.glow > 0 ? Math.ceil(dot * 0.6) : 0;
-    const cssW = this.width + this.pad * 2;
-    const cssH = this.height + this.pad * 2;
-    this.canvas.width = Math.round(cssW * this.dpr);
-    this.canvas.height = Math.round(cssH * this.dpr);
-    this.canvas.style.width = `${cssW}px`;
-    this.canvas.style.height = `${cssH}px`;
-    this.canvas.style.left = this.canvas.style.top = `${-this.pad}px`;
+    this.dpr = globalThis.devicePixelRatio || 1;
+    // Everything below is in whole device pixels: one sprite size, and every cell starts on a
+    // pixel edge, so no dot is resampled and all of them look the same size at any ratio.
+    this.spritePad = this.paint.glow > 0 ? Math.ceil(dot * 0.6 * this.dpr) : 0;
+    const s = Math.max(1, Math.round(dot * this.dpr));
+    this.canvas.width = this.cellPx(cols - 1) + s + this.spritePad;
+    this.canvas.height = this.cellPx(rows - 1) + s + this.spritePad;
+    this.canvas.style.width = `${this.canvas.width / this.dpr}px`;
+    this.canvas.style.height = `${this.canvas.height / this.dpr}px`;
+    this.canvas.style.left = this.canvas.style.top = `${-this.spritePad / this.dpr}px`;
 
-    const s = dot * this.dpr;
     const well = wellSprite(s, shape, this.paint, this.dpr);
     this.wells = document.createElement('canvas');
     this.wells.width = this.canvas.width;
@@ -351,19 +350,22 @@ export class DotEngine {
     const wctx = this.wells.getContext('2d')!;
     const mask = this.loop?.mask ?? this.layout.mask;
     for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) if (!mask || mask(x, y)) wctx.drawImage(well, this.cellX(x), this.cellY(y));
+      for (let x = 0; x < cols; x++) if (!mask || mask(x, y)) wctx.drawImage(well, this.cellPx(x), this.cellPx(y));
     }
-    this.spritePad = Math.ceil(this.pad * this.dpr);
     this.lit = this.paint.lit.map((c) => litSprite(s, shape, c, this.paint!.glow, this.spritePad));
     this.schedule();
   }
 
-  private cellX(x: number): number {
-    return (this.pad + x * (this.layout.dot + this.layout.gap)) * this.dpr;
+  /** Device px from the canvas edge to cell `i`, on a whole pixel. Gaps may differ by one pixel; dots never do. */
+  private cellPx(i: number): number {
+    return this.spritePad + Math.round(i * (this.layout.dot + this.layout.gap) * this.dpr);
   }
 
-  private cellY(y: number): number {
-    return (this.pad + y * (this.layout.dot + this.layout.gap)) * this.dpr;
+  /** `cellPx` for a cell coordinate in flight, so a moving dot lands exactly where a still one sits. */
+  private between(v: number): number {
+    const i = Math.floor(v);
+    const a = this.cellPx(i);
+    return a + (this.cellPx(i + 1) - a) * (v - i);
   }
 
   private schedule(): void {
@@ -410,7 +412,7 @@ export class DotEngine {
   private dotAt(i: number, level: number, color: number): void {
     if (level < LIVE) return;
     const cols = this.layout.cols;
-    this.blit(this.cellX(i % cols), this.cellY((i / cols) | 0), level, color);
+    this.blit(this.cellPx(i % cols), this.cellPx((i / cols) | 0), level, color);
   }
 
   private blit(px: number, py: number, alpha: number, color: number): void {
@@ -423,8 +425,6 @@ export class DotEngine {
   /** Draws a travel in progress: landed cells, then dots in flight with a short smear behind them. */
   private drawMovers(now: number): boolean {
     if (!this.pending) return false;
-    const pitch = (this.layout.dot + this.layout.gap) * this.dpr;
-    const ox = this.pad * this.dpr;
     this.movers = this.movers.filter((m) => now < m.start + m.dur);
     const flying = this.flying();
     for (let i = 0; i < this.pending.level.length; i++) {
@@ -438,10 +438,10 @@ export class DotEngine {
           [0.14, 0.12],
         ] as const) {
           const g = this.moverAt({ ...m, start: m.start + lag * m.dur }, now);
-          this.blit(ox + g.x * pitch, ox + g.y * pitch, g.l * a, g.c);
+          this.blit(this.between(g.x), this.between(g.y), g.l * a, g.c);
         }
       }
-      this.blit(ox + p.x * pitch, ox + p.y * pitch, p.l, p.c);
+      this.blit(this.between(p.x), this.between(p.y), p.l, p.c);
     }
     if (!this.movers.length) this.landMovers();
     return !!this.movers.length;

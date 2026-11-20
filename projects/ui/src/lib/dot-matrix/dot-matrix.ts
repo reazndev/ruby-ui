@@ -22,8 +22,8 @@ import { DotFrame } from './dot-frame';
 
 /**
  * How a frame change plays.
- * - `auto`: `touch` when a pointer caused the change, `dissolve` for anything else (a timer,
- *   new data, a key).
+ * - `auto`: `touch` when a pointer on this grid (or on the control holding it) caused the
+ *   change, `dissolve` for anything else: a timer, new data, a key, or a control elsewhere.
  * - `touch`: dots change outward from where the user acted: the pointer, or the focused element
  *   after a key. With no user input it starts from the middle.
  * - `dissolve`: dots change in a stable random order.
@@ -45,7 +45,10 @@ export interface DotShowOptions {
   stagger?: number;
 }
 
-/** Bumps whenever the theme may have changed, so canvas paint can be re-read from the tokens. */
+/**
+ * Bumps whenever the theme or the device pixel ratio may have changed (zoom, another screen), so
+ * canvas paint is re-read from the tokens and redrawn at the new ratio.
+ */
 @Injectable({ providedIn: 'root' })
 export class RuThemeWatch {
   readonly version = signal(0);
@@ -57,6 +60,9 @@ export class RuThemeWatch {
     const bump = () => this.version.update((v) => v + 1);
     new MutationObserver(bump).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
     win.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', bump);
+    const watchRatio = () =>
+      win.matchMedia?.(`(resolution: ${win.devicePixelRatio}dppx)`).addEventListener('change', () => (bump(), watchRatio()), { once: true });
+    watchRatio();
   }
 }
 
@@ -109,10 +115,15 @@ export class RuDotMatrix {
   constructor() {
     afterNextRender(() => {
       const engine = new DotEngine(this.canvas().nativeElement);
-      const io = new IntersectionObserver(([entry]) => engine.setVisible(entry.isIntersecting));
+      const doc = this.host.ownerDocument;
+      let onScreen = false;
+      const sync = () => engine.setVisible(onScreen && !doc.hidden);
+      const io = new IntersectionObserver(([entry]) => ((onScreen = entry.isIntersecting), sync()));
       io.observe(this.host);
+      doc.addEventListener('visibilitychange', sync);
       this.destroy.onDestroy(() => {
         io.disconnect();
+        doc.removeEventListener('visibilitychange', sync);
         engine.destroy();
       });
       this.engine.set(engine);
@@ -158,7 +169,7 @@ export class RuDotMatrix {
   private orderFor(transition: Exclude<DotTransition, 'travel'>): DotOrder {
     if (typeof transition === 'function') return transition;
     const cause = this.cause.current();
-    if (transition === 'auto') transition = cause?.pointer ? 'touch' : 'dissolve';
+    if (transition === 'auto') transition = this.cause.touched(cause, this.host) ? 'touch' : 'dissolve';
     if (transition !== 'touch') return ORDERS[transition];
     if (!cause) return DOT_ORDER.radial((this.cols() - 1) / 2, (this.rows() - 1) / 2);
     const rect = this.host.getBoundingClientRect();
