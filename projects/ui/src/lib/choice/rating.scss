@@ -53,7 +53,7 @@ ru-fuse {
 :host([data-hovered]) ru-fuse {
   translate: 0 0.5px;
 
-  .ru-fuse-surface {
+  ::ng-deep .ru-fuse-surface {
     --s-top: color-mix(in oklab, var(--pri-top) 60%, var(--page));
     --s-bot: color-mix(in oklab, var(--pri-bot) 60%, var(--page));
     --s-ring: color-mix(in oklab, var(--pri-ring) 60%, var(--page));
