@@ -1,0 +1,162 @@
+// Dock. Widths and icon sizes are written every frame by dock.ts; the tray is centred in the host,
+// so it widens evenly on both sides and the page never moves.
+
+.ru-dock {
+  --dock-max: 44px;
+  --dock-gap: 6px;
+  --dock-pad-x: 8px;
+  --dock-icon-r: 12px;
+  display: flex;
+  container-type: inline-size;
+  justify-content: center;
+  width: 100%;
+  // Room above the tray for the swell and the tooltip.
+  padding-top: calc(var(--dock-max) * 0.55 + 40px);
+  box-sizing: border-box;
+}
+
+.ru-dock-tray {
+  // Icons shrink to fit a narrow container (--dock-n is the item count).
+  --dock-size: min(var(--dock-max), calc((100cqw - 2 * var(--dock-pad-x) - (var(--dock-n) - 1) * var(--dock-gap)) / var(--dock-n)));
+  display: flex;
+  align-items: flex-end;
+  gap: var(--dock-gap);
+  padding: 8px var(--dock-pad-x);
+  border-radius: var(--r-card);
+}
+
+.ru-dock-item {
+  position: relative;
+  flex: none;
+  width: var(--dock-size);
+  height: var(--dock-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  // Running: a small dot under the icon, in the tray's padding.
+  &[data-running]::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--fg-3);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// The tile grows from the bottom, out of the tray. Its glyph scales with it.
+.ru-dock-icon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--dock-size);
+  height: var(--dock-size);
+  margin: 0 auto;
+  border-radius: var(--dock-icon-r);
+  container-type: size;
+
+  ru-icon {
+    font-size: 46cqw;
+  }
+}
+.ru-dock-item:is([data-hover], [data-hot]) .ru-dock-icon {
+  --s-top: var(--p1-hover-top);
+  --s-bot: var(--p1-hover-bot);
+  --s-ring: var(--p1-hover-ring);
+  --s-hl: var(--p1-hover-hl);
+  --s-shade: var(--p1-hover-shade);
+  --s-drop: var(--p1-drop-hover);
+}
+.ru-dock-item[data-press] .ru-dock-icon {
+  --s-drop: drop-shadow(0 0 0 transparent);
+  --s-hl: transparent;
+  --s-inset: var(--n1-inset);
+}
+.ru-dock-item:focus-visible .ru-dock-icon {
+  --s-focus: 1;
+}
+
+// One tooltip above the hot icon; it rides the swell and slides between icons.
+.ru-dock-tip {
+  --s-top: var(--gray-1000);
+  --s-bot: color-mix(in oklab, var(--gray-1000), var(--gray-800) 30%);
+  --s-hl: rgb(255 255 255 / calc(0.12 * var(--hl)));
+  --s-drop: drop-shadow(0 4px 8px rgb(0 0 0 / calc(0.22 * var(--depth))));
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 8px + var(--lift, 0px) + 10px);
+  z-index: var(--z-tooltip);
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--gray-100);
+  font: 500 12px/1 var(--font);
+  white-space: nowrap;
+  pointer-events: none;
+  translate: calc(var(--x, 0px) - 50%) 4px;
+  scale: 0.96;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    translate var(--t-hover) var(--ease-out),
+    scale var(--t-hover) var(--ease-out);
+
+  &.on {
+    translate: calc(var(--x, 0px) - 50%) 0;
+    scale: 1;
+    opacity: 1;
+    // The x already follows smoothly from dock.ts; only the entrance is a transition.
+    transition-property: opacity, scale;
+  }
+}
+
+// Shelf: icons stand on a low shelf; the plate behind the hot icon rises out of it.
+.ru-dock[data-variant='shelf'] {
+  --dock-pad-x: 32px;
+
+  .ru-dock-tray {
+    // A tinted raised surface, so the white tiles read as standing on it.
+    --shelf: 14px;
+    --s-top: var(--gray-300);
+    --s-bot: var(--gray-400);
+    --s-ring: var(--p1-ring);
+    --s-hl: var(--p1-hl);
+    --s-shade: var(--p1-shade);
+    padding: 6px var(--dock-pad-x) calc(var(--shelf) + 6px);
+    border-radius: 0;
+  }
+  .ru-dock-item[data-running]::after {
+    bottom: calc(-6px - var(--shelf) / 2 - 2px);
+  }
+  .ru-dock-tip {
+    bottom: calc(100% - 6px + var(--lift, 0px) + 12px);
+  }
+}
+
+// Measured by the shelf kind: the plate's box behind the hot icon. Never painted itself.
+.ru-dock-plate {
+  position: absolute;
+  bottom: var(--shelf);
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: calc(var(--dock-icon-r) + 6px);
+  pointer-events: none;
+}

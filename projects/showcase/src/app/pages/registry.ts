@@ -30,6 +30,7 @@ export const PAGE_GROUPS = [
   'Effects',
   'Patterns',
   'Showpieces',
+  'Examples',
 ] as const;
 
 /**
@@ -196,4 +197,11 @@ export const PAGES: ShowcasePage[] = [
   { path: 'show2-preloaders', title: 'Preloaders', group: 'Showpieces', load: () => import('./show2-preloaders/show2-preloaders-page').then((m) => m.Show2PreloadersPage) },
   { path: 'show2-number-flow', title: 'Number flow', group: 'Showpieces', load: () => import('./show2-number-flow/show2-number-flow-page').then((m) => m.Show2NumberFlowPage) },
   { path: 'show2-motion-grid', title: 'Motion grid', group: 'Showpieces', load: () => import('./show2-motion-grid/show2-motion-grid-page').then((m) => m.Show2MotionGridPage) },
+  { path: 'show-island', title: 'Dynamic island', group: 'Showpieces', load: () => import('./show-island/show-island-page').then((m) => m.ShowIslandPage) },
+  { path: 'show-dock', title: 'Dock', group: 'Showpieces', load: () => import('./show-dock/show-dock-page').then((m) => m.ShowDockPage) },
+  { path: 'show-morph-popover', title: 'Morphing popover', group: 'Showpieces', load: () => import('./show-morph-popover/show-morph-popover-page').then((m) => m.ShowMorphPopoverPage) },
+  { path: 'show-morph-dialog', title: 'Morphing dialog', group: 'Showpieces', load: () => import('./show-morph-dialog/show-morph-dialog-page').then((m) => m.ShowMorphDialogPage) },
+  { path: 'ex-dashboard', title: 'Dashboard', group: 'Examples', load: () => import('./ex-dashboard/ex-dashboard-page').then((m) => m.ExDashboardPage) },
+  { path: 'ex-settings', title: 'Settings', group: 'Examples', load: () => import('./ex-settings/ex-settings-page').then((m) => m.ExSettingsPage) },
+  { path: 'ex-inbox', title: 'Inbox', group: 'Examples', load: () => import('./ex-inbox/ex-inbox-page').then((m) => m.ExInboxPage) },
 ];
