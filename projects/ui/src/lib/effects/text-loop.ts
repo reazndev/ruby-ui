@@ -15,7 +15,7 @@ import { loadEffectStyles } from './styles';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="ru-sr-only">{{ words().join(', ') }}</span>
-    <ru-content-swap aria-hidden="true" axis="y" [key]="index()" [direction]="0">
+    <ru-content-swap aria-hidden="true" [key]="index()" [direction]="0">
       @for (letter of letters(); track letter.id) {
         <span class="ru-loop-letter" [style.--i]="$index">{{ letter.char }}</span>
       }

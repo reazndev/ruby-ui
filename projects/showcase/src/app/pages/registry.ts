@@ -66,7 +66,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'dot-glyphs', title: 'Glyph widgets', group: 'Dot matrix', load: () => import('./dot-glyphs/dot-glyphs-page').then((m) => m.DotGlyphsPage) },
   { path: 'act-button', title: 'Button', group: 'Actions', load: () => import('./act-button/act-button-page').then((m) => m.ActButtonPage) },
   { path: 'fx-text-scramble', title: 'Text scramble and reveal', group: 'Effects', load: () => import('./fx-text-scramble/fx-text-scramble-page').then((m) => m.FxTextScramblePage) },
-  { path: 'fx-pointer', title: 'Tilt, spotlight, magnetic', group: 'Effects', load: () => import('./fx-pointer/fx-pointer-page').then((m) => m.FxPointerPage) },
+  { path: 'fx-pointer', title: 'Spotlight', group: 'Effects', load: () => import('./fx-pointer/fx-pointer-page').then((m) => m.FxPointerPage) },
   { path: 'fx-progressive-blur', title: 'Progressive blur', group: 'Effects', load: () => import('./fx-progressive-blur/fx-progressive-blur-page').then((m) => m.FxProgressiveBlurPage) },
   { path: 'pixel-dither', title: 'Dither', group: 'Pixel effects', load: () => import('./pixel-dither/pixel-dither-page').then((m) => m.PixelDitherPage) },
   { path: 'pixel-ascii', title: 'ASCII', group: 'Pixel effects', load: () => import('./pixel-ascii/pixel-ascii-page').then((m) => m.PixelAsciiPage) },
