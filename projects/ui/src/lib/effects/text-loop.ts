@@ -1,11 +1,13 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal } from '@angular/core';
+import { RuMotion } from '../foundations/motion/motion';
 import { RuContentSwap } from './content-swap';
+import { onScreen } from './on-screen';
 import { loadEffectStyles } from './styles';
 
 /**
  * Cycles through `words` in place: the old word blurs out while the next one's letters rise one
- * after another, and the width follows each word. Screen readers read the whole list once. At
- * Instant the words still change, without motion.
+ * after another, and the width follows each word. Screen readers read the whole list once. It
+ * stands still at Instant (and so with reduced motion) and pauses while off screen.
  *
  *   A component library that feels <ru-text-loop [words]="['tactile', 'quick', 'quiet']" />
  */
@@ -34,17 +36,12 @@ export class RuTextLoop {
 
   constructor() {
     loadEffectStyles();
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      let timer: ReturnType<typeof setTimeout>;
-      const next = () => {
-        timer = setTimeout(() => {
-          this.index.update((i) => (i + 1) % Math.max(1, this.words().length));
-          next();
-        }, this.interval());
-      };
-      next();
-      destroyRef.onDestroy(() => clearTimeout(timer));
+    const motion = inject(RuMotion);
+    const visible = onScreen(inject(ElementRef).nativeElement);
+    effect((onCleanup) => {
+      if (motion.instant() || !visible()) return;
+      const timer = setInterval(() => this.index.update((i) => (i + 1) % Math.max(1, this.words().length)), this.interval());
+      onCleanup(() => clearInterval(timer));
     });
   }
 }
