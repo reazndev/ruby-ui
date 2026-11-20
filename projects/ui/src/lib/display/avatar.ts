@@ -35,7 +35,8 @@ const squareNotch = cornerNotchShape('bottom-right');
 /**
  * A user picture with an initials fallback (ng-primitives avatar) and an optional status dot. The
  * dot sits in a cut-out drawn by the shape engine: a concentric ring on circles, a corner notch on
- * squares. The picture is clipped to the same outline.
+ * squares. Everything inside (photo, initials) is clipped to the same outline, so a cut shows what
+ * lies behind it.
  *
  *   <ru-avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
  *   <ru-avatar name="Linus" shape="square" [size]="48" />
@@ -46,10 +47,12 @@ const squareNotch = cornerNotchShape('bottom-right');
   imports: [RuShape, RuShapeClip, NgpAvatarImage, NgpAvatarFallback],
   template: `
     <span #body class="ru-avatar-body" [ruShape]="kind()" [ruShapeTarget]="target()" aria-hidden="true">
-      @if (src()) {
-        <img ngpAvatarImage ruShapeClip [src]="src()" alt="" />
-      }
-      <span ngpAvatarFallback class="ru-avatar-initials">{{ label() ?? initials() }}</span>
+      <span class="ru-avatar-face" ruShapeClip>
+        @if (src()) {
+          <img ngpAvatarImage [src]="src()" alt="" />
+        }
+        <span ngpAvatarFallback class="ru-avatar-initials">{{ label() ?? initials() }}</span>
+      </span>
     </span>
     @if (status()) {
       <span #dot class="ru-avatar-status" [attr.data-status]="status()" aria-hidden="true"></span>
@@ -82,6 +85,8 @@ export class RuAvatar {
   readonly bite = signal<HTMLElement | null>(null);
   /** The drawn picture, for neighbours to cut around. */
   readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
+  /** The outline, for a group to redraw while its avatars move. */
+  readonly outline = viewChild.required(RuShape);
 
   private readonly dot = viewChild<ElementRef<HTMLElement>>('dot');
   protected readonly initials = computed(() => initialsOf(this.name()));

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuAvatar, RuAvatarGroup, RuAvatarStatus } from '@ruby/ui';
+import { RuAvatar, RuAvatarGroup, RuAvatarPerson, RuAvatarStatus } from '@ruby/ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
@@ -23,23 +23,23 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         }
       </sc-section>
 
-      <sc-section title="Group">
-        <ru-avatar-group [total]="9" [size]="40">
-          @for (p of people; track p.name) {
-            <ru-avatar [name]="p.name" [src]="p.src" [size]="40" />
-          }
-        </ru-avatar-group>
+      <sc-section title="Group: hover or tab in to fan out">
+        <div class="groups">
+          <ru-avatar-group [people]="crew" [total]="9" [size]="40" />
+          <ru-avatar-group [people]="crew.slice(0, 3)" [size]="28" />
+        </div>
       </sc-section>
     </sc-page>
   `,
-  styles: [LAY_STYLES],
+  styles: [LAY_STYLES, `.groups { display: grid; justify-items: start; gap: 48px; padding-top: 36px; }`],
 })
 export class DispAvatarPage {
-  protected readonly people: { name: string; src?: string; status: RuAvatarStatus }[] = [
+  protected readonly people: (RuAvatarPerson & { status: RuAvatarStatus })[] = [
     { name: 'Ada Lovelace', status: 'online' },
     { name: 'Linus Park', src: 'demo/pixel-orbs.jpg', status: 'away' },
     { name: 'Mia Chen', status: 'busy' },
     { name: 'Noor Haddad', src: 'demo/pixel-dunes.jpg', status: 'offline' },
     { name: 'Theo Grant', status: 'online' },
   ];
+  protected readonly crew: RuAvatarPerson[] = this.people.map(({ name, src }) => ({ name, src }));
 }
