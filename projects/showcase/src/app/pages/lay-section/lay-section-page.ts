@@ -25,7 +25,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
     <ng-template #body>
       <ru-card>
-        <dl ruDescriptionList>
+        <dl ruDescriptionList surface="none">
           <div><dt>Plan</dt><dd>Pro, yearly</dd></div>
           <div><dt>Seats</dt><dd>18 of 25</dd></div>
           <div><dt>Next invoice</dt><dd>Dec 1</dd></div>

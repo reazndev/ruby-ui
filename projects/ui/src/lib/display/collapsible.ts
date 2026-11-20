@@ -27,7 +27,7 @@ import { RuAnimateHeight } from '../effects/animate-height';
 })
 export class RuCollapsible {}
 
-/** The button that opens and closes its collapsible. */
+/** The button that opens and closes its collapsible: an inline row with the label and a chevron. */
 @Directive({
   selector: '[ruCollapsibleTrigger]',
   hostDirectives: [NgpCollapsibleTrigger],
@@ -35,8 +35,39 @@ export class RuCollapsible {}
 })
 export class RuCollapsibleTrigger {}
 
-/** Shared CSS of collapsible and accordion content and of turning chevrons. */
+/**
+ * Shared CSS of collapsible and accordion content and of turning chevrons. The inline-row trigger
+ * look sits at zero specificity so a component with its own trigger (reasoning) restyles it freely.
+ */
 export const RU_DISCLOSURE_STYLES = `
+  :where(.ru-collapsible-trigger) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--fg);
+    font: var(--weight) 14px/1.3 var(--font);
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+  :where(.ru-collapsible-trigger) > .ru-chevron {
+    color: var(--fg-3);
+    transition-property: rotate, color;
+  }
+  :where(.ru-collapsible-trigger:is(:hover, [data-open])) > .ru-chevron { color: var(--fg); }
+  :where(.ru-collapsible-trigger:focus-visible) {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+  :where(.ru-collapsible-trigger[data-disabled]) {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
   .ru-disclosure-content {
     display: block;
     overflow: clip;

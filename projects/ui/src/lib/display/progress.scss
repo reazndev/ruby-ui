@@ -37,33 +37,6 @@
   to { transform: translateX(300%); }
 }
 
-// Segments
-.ru-progress[data-variant='segments'] {
-  display: flex;
-  gap: 3px;
-  height: calc(var(--track-h) + 2px);
-}
-.ru-progress-cell {
-  @include track.well;
-  flex: 1;
-  border-radius: var(--r);
-  transition: background var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out);
-  // Cells light up in order, in the direction the value travels.
-  transition-delay: calc(var(--i) * 16ms * var(--speed));
-
-  &[data-lit] {
-    @include track.fill;
-  }
-}
-.ru-progress[data-variant='segments'][data-indeterminate] .ru-progress-cell {
-  animation: ru-progress-wave calc(var(--t-morph) * 3) var(--ease-io) infinite;
-  animation-delay: calc(var(--i) * 70ms * var(--speed));
-}
-@keyframes ru-progress-wave {
-  0%, 60%, 100% { background: var(--l-n2-bg); }
-  25% { background: var(--fill); }
-}
-
 // Ring
 .ru-progress[data-variant='ring'] {
   display: inline-grid;

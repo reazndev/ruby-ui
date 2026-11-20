@@ -74,7 +74,7 @@ const NOW = Date.now();
                   <span ruMeta class="meta">
                     <time>{{ at(c) | ruRelativeTime }}</time>
                     @if (c.unread) {
-                      <ru-badge [count]="c.unread" tone="accent" variant="solid" />
+                      <ru-badge [count]="c.unread" tone="accent" />
                     }
                   </span>
                 </div>

@@ -6,6 +6,14 @@
   gap: 2px;
 }
 
+// Tray: a −2 well; rows stay concentric with its corners.
+.ru-list[data-look='tray'] {
+  --tray-pad: 4px;
+  --row-r: calc(var(--r-card) - var(--tray-pad));
+  padding: var(--tray-pad);
+  border-radius: var(--r-card);
+}
+
 .ru-list-thumb {
   z-index: 0;
   border-radius: var(--row-r);

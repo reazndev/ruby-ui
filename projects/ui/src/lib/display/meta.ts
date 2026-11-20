@@ -1,58 +1,50 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
+import { RuIcon } from '../icons/icon';
+import { RuIconData } from '../icons/format';
+
+/** One piece of inline metadata, led by an optional icon. */
+@Component({
+  selector: '[ruMetaItem]',
+  imports: [RuIcon],
+  template: `@if (icon(); as i) {<ru-icon [icon]="i" />}<ng-content />`,
+  host: { class: 'ru-meta-item' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RuMetaItem {
+  readonly icon = input<RuIconData>();
+}
 
 /**
- * - `dots`: items separated by a middle dot. Linear's "Updated 2h ago · main".
- * - `icons`: each item leads with its own icon, no separators.
- * - `chips`: each item in a small −1 pill.
- */
-export type RuMetaVariant = 'dots' | 'icons' | 'chips';
-
-/**
- * Inline metadata. Each child element is one item.
+ * Inline metadata, such as when something changed and on which branch. Each item leads with its
+ * icon and space separates the items; they wrap as a group on narrow screens. Each child element
+ * is one item.
  *
- *   <ru-meta><span>Updated {{ at | ruRelativeTime }}</span><span>main</span></ru-meta>
+ *   <ru-meta>
+ *     <span ruMetaItem [icon]="ruClock">{{ at | ruRelativeTime }}</span>
+ *     <span ruMetaItem [icon]="ruGitBranch">main</span>
+ *   </ru-meta>
  *
  * Pair it with `RuRelativeTimePipe` (lib/data) for times.
  */
 @Component({
   selector: 'ru-meta',
   template: '<ng-content />',
-  host: { class: 'ru-meta', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-meta' },
   styles: `
     .ru-meta {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px 10px;
+      gap: 4px 14px;
       min-width: 0;
-      font-size: 12px;
-      color: var(--fg-3);
+      font: var(--weight) 12px/1.4 var(--font);
+      color: var(--fg-2);
       font-variant-numeric: tabular-nums;
     }
     .ru-meta > * { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; }
-    .ru-meta ru-icon { font-size: 14px; }
-
-    .ru-meta[data-variant='dots'] { column-gap: 0; }
-    .ru-meta[data-variant='dots'] > * + *::before {
-      content: '·';
-      margin: 0 7px;
-      color: var(--fg-3);
-      opacity: 0.7;
-    }
-
-    .ru-meta[data-variant='chips'] { gap: 6px; }
-    .ru-meta[data-variant='chips'] > * {
-      height: 22px;
-      padding: 0 8px;
-      border-radius: var(--r);
-      background: var(--l-n1-bg);
-      box-shadow: var(--l-n1);
-      color: var(--fg-2);
-    }
+    .ru-meta ru-icon { font-size: 14px; color: var(--fg-3); }
   `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuMeta {
-  readonly variant = input<RuMetaVariant>('dots');
-}
+export class RuMeta {}

@@ -23,22 +23,13 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         }
       </sc-section>
 
-      <sc-versions>
-        <sc-version name="A" label="Inverted ring">
-          <ru-avatar-group [total]="9" [size]="40">
-            @for (p of people; track p.name) {
-              <ru-avatar [name]="p.name" [src]="p.src" [size]="40" />
-            }
-          </ru-avatar-group>
-        </sc-version>
-        <sc-version name="B" label="Fan stack">
-          <ru-avatar-group variant="fan" [total]="9" [size]="40">
-            @for (p of people; track p.name) {
-              <ru-avatar [name]="p.name" [src]="p.src" [size]="40" />
-            }
-          </ru-avatar-group>
-        </sc-version>
-      </sc-versions>
+      <sc-section title="Group">
+        <ru-avatar-group [total]="9" [size]="40">
+          @for (p of people; track p.name) {
+            <ru-avatar [name]="p.name" [src]="p.src" [size]="40" />
+          }
+        </ru-avatar-group>
+      </sc-section>
     </sc-page>
   `,
   styles: [LAY_STYLES],

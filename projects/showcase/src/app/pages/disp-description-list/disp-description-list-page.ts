@@ -1,45 +1,51 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuCard, RuDescriptionList, RuWell } from '@ruby/ui';
+import { RuCard, RuDescriptionList } from '@ruby/ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-disp-description-list-page',
-  imports: [LAY_IMPORTS, RuDescriptionList, RuCard, RuWell],
+  imports: [LAY_IMPORTS, RuDescriptionList, RuCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Description list" lede="Label and value pairs.">
       <sc-versions>
-        <sc-version name="A" label="Rows in card">
+        <sc-version name="well" label="Rows in well · default">
+          <dl ruDescriptionList class="demo">
+            @for (p of pairs; track p.k) {
+              <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+            }
+          </dl>
+        </sc-version>
+        <sc-version name="none" label="Rows in card">
           <ru-card class="demo">
-            <dl ruDescriptionList>
+            <dl ruDescriptionList surface="none">
               @for (p of pairs; track p.k) {
                 <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
               }
             </dl>
           </ru-card>
         </sc-version>
-        <sc-version name="B" label="Tiles">
+        <sc-version name="tiles" label="Tiles">
           <ru-card class="demo">
-            <dl ruDescriptionList layout="tiles">
+            <dl ruDescriptionList layout="tiles" surface="none">
               @for (p of pairs; track p.k) {
                 <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
               }
             </dl>
           </ru-card>
-        </sc-version>
-        <sc-version name="C" label="Rows in well">
-          <div ruWell class="demo well">
-            <dl ruDescriptionList>
-              @for (p of pairs; track p.k) {
-                <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
-              }
-            </dl>
-          </div>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Tiles in a well">
+        <dl ruDescriptionList class="demo" layout="tiles">
+          @for (p of pairs; track p.k) {
+            <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
+          }
+        </dl>
+      </sc-section>
     </sc-page>
   `,
-  styles: [LAY_STYLES, `.well { padding: 4px 16px; }`],
+  styles: [LAY_STYLES],
 })
 export class DispDescriptionListPage {
   protected readonly pairs = [

@@ -38,10 +38,16 @@ export class RuListItem {
 }
 
 /**
+ * - `plain`: rows on the surface around them.
+ * - `tray`: rows in a −2 well; the selected row rises out of it.
+ */
+export type RuListLook = 'plain' | 'tray';
+
+/**
  * A vertical list of rows. The row nearest the pointer gets the hover fill (no dead zones between
  * rows), and the selected row sits on a raised (+1) thumb that springs from row to row.
  *
- *   <ru-list>
+ *   <ru-list look="tray">
  *     <a ruListItem href="…" [selected]="…"><ru-icon ruLead … /> Title <span ruMeta>2h</span></a>
  *   </ru-list>
  *
@@ -52,12 +58,14 @@ export class RuListItem {
   selector: 'ru-list',
   imports: [RuShape, RuLayer, RuIndicator],
   template: `<span class="ru-list-thumb" ruShape ruLayer="1" [ruIndicator]="selected()"></span><ng-content />`,
-  host: { class: 'ru-list' },
+  hostDirectives: [RuShape],
+  host: { class: 'ru-list', '[attr.data-look]': 'look()', '[attr.data-layer]': 'look() === "tray" ? -2 : null' },
   styleUrl: './list.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RuList {
+  readonly look = input<RuListLook>('plain');
   private readonly items = contentChildren(RuListItem);
   protected readonly selected = computed(() => this.items().find((i) => i.selected())?.el ?? null);
 

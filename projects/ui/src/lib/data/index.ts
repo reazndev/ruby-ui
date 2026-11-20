@@ -10,6 +10,5 @@ export * from './virtual-list';
 export * from './tree';
 export * from './sortable-list';
 export * from './relative-time';
-export * from './meta-line';
 export * from './timeline';
 export * from './sparkline';

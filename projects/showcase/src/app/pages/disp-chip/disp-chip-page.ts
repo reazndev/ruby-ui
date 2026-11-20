@@ -35,7 +35,7 @@ const TAGS: { label: string; tone: RuTone }[] = [
 
       <sc-section title="With avatar">
         <ru-chip><ru-avatar ruLead name="Ada Lovelace" [size]="20" />Ada</ru-chip>
-        <ru-chip variant="sunken"><ru-avatar ruLead name="Linus Park" [size]="20" />Linus</ru-chip>
+        <ru-chip variant="raised"><ru-avatar ruLead name="Linus Park" [size]="20" />Linus</ru-chip>
       </sc-section>
     </sc-page>
   `,
@@ -48,9 +48,9 @@ const TAGS: { label: string; tone: RuTone }[] = [
 })
 export class DispChipPage {
   protected readonly versions: { name: string; label: string; variant: RuChipVariant }[] = [
-    { name: 'A', label: 'Raised pill', variant: 'raised' },
-    { name: 'B', label: 'Sunken pill', variant: 'sunken' },
-    { name: 'C', label: 'Tone tint', variant: 'tint' },
+    { name: 'sunken', label: 'Sunken pill · default', variant: 'sunken' },
+    { name: 'raised', label: 'Raised pill', variant: 'raised' },
+    { name: 'tint', label: 'Tone tint', variant: 'tint' },
   ];
   protected readonly tags = signal<Record<string, typeof TAGS>>(this.fresh());
   protected readonly ruReset = ruRotateCcw;
@@ -64,6 +64,6 @@ export class DispChipPage {
   }
 
   private fresh(): Record<string, typeof TAGS> {
-    return { A: [...TAGS], B: [...TAGS], C: [...TAGS] };
+    return { sunken: [...TAGS], raised: [...TAGS], tint: [...TAGS] };
   }
 }

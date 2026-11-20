@@ -15,11 +15,11 @@ import { ruX } from '../icons/icons';
 import { RU_TONE_STYLES, RuTone } from './badge';
 
 /**
+ * - `sunken`: a −1 field pill, quiet; the default.
  * - `raised`: a +1 control pill.
- * - `sunken`: a −1 field pill, quieter, for tags inside forms.
  * - `tint`: a tinted pill in a tone, with an optional leading dot or avatar.
  */
-export type RuChipVariant = 'raised' | 'sunken' | 'tint';
+export type RuChipVariant = 'sunken' | 'raised' | 'tint';
 
 /**
  * A compact pill label. `removable` adds a remove button; pressing it plays the chip out
@@ -111,7 +111,7 @@ export type RuChipVariant = 'raised' | 'sunken' | 'tint';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RuChip {
-  readonly variant = input<RuChipVariant>('raised');
+  readonly variant = input<RuChipVariant>('sunken');
   readonly tone = input<RuTone>('neutral');
   readonly removable = input(false, { transform: booleanAttribute });
   readonly removeLabel = input('Remove');

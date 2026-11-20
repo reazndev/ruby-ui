@@ -4,7 +4,6 @@ import {
   ViewEncapsulation,
   afterRenderEffect,
   inject,
-  input,
   untracked,
 } from '@angular/core';
 import {
@@ -22,17 +21,12 @@ import { ruChevronDown } from '../icons/icons';
 import { RU_DISCLOSURE_STYLES } from './collapsible';
 
 /**
- * - `tray`: rows lie flat in a −2 well and the open one rises to a +1 card inside it.
- * - `card`: one raised card with hairlines between rows.
- */
-export type RuAccordionVariant = 'tray' | 'card';
-
-/**
- * A stack of collapsibles where one (`type="single"`) or several (`type="multiple"`) are open.
- * Keyboard and ARIA come from the ng-primitives accordion. Rows take any trigger content.
+ * A stack of collapsibles in a −2 well where one (`type="single"`) or several (`type="multiple"`) are open.
+ * The open row rises to a +1 card inside the well. Keyboard and ARIA come from the ng-primitives
+ * accordion. Rows take any trigger content.
  * For the split stack (the open item breaks away, closed runs fuse) use `ru-split-accordion`.
  *
- *   <ru-accordion variant="card" [(value)]="open" collapsible>
+ *   <ru-accordion [(value)]="open" collapsible>
  *     <ru-accordion-item value="a">
  *       <button ruAccordionTrigger>Shipping</button>
  *       <ru-accordion-content>Ships in two days.</ru-accordion-content>
@@ -57,16 +51,13 @@ export type RuAccordionVariant = 'tray' | 'card';
   ],
   host: {
     class: 'ru-accordion',
-    '[attr.data-variant]': 'variant()',
-    '[attr.data-layer]': 'variant() === "tray" ? -2 : variant() === "card" ? 1 : null',
+    'data-layer': '-2',
   },
   styleUrl: './accordion.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuAccordion {
-  readonly variant = input<RuAccordionVariant>('card');
-}
+export class RuAccordion {}
 
 /** One item: a trigger and its content. Inputs: `value`, `disabled`. */
 @Component({
@@ -81,19 +72,18 @@ export class RuAccordion {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RuAccordionItem {
-  private readonly accordion = inject(RuAccordion);
   private readonly item = inject(NgpAccordionItem);
   private readonly shape = inject(RuShape);
   private readonly motion = inject(RuMotion);
   private frame = 0;
 
   protected layer(): number | null {
-    return this.accordion.variant() === 'tray' && this.item.open() ? 1 : null;
+    return this.item.open() ? 1 : null;
   }
 
   constructor() {
     const state = injectAccordionState();
-    // In the tray the open row's card changes size and margins without a resize, so redraw each
+    // The open row's card changes size and margins without a resize, so redraw each
     // frame while it moves.
     afterRenderEffect(() => {
       state().value();
