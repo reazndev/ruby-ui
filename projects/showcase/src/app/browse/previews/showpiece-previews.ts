@@ -6,7 +6,6 @@ import {
   RuIcon,
   RuIconButton,
   RuIsland,
-  RuIslandSide,
   RuIslandState,
   RuLineChart,
   RuMorphPopover,
@@ -16,7 +15,6 @@ import {
   ruLink,
   ruMail,
   ruMessageCircle,
-  ruMic,
   ruPaperclip,
   ruPhone,
   ruShare,
@@ -27,14 +25,13 @@ import { previewLoop } from '../preview';
 /** The island hangs from the top edge and morphs between a call, an upload and rest. */
 @Component({
   selector: 'sc-island-preview',
-  imports: [RuIsland, RuIslandState, RuIslandSide, RuIcon, RuWaveform, RuDotRing],
+  imports: [RuIsland, RuIslandState, RuIcon, RuWaveform, RuDotRing],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-island [state]="state()">
       <ng-template ruIslandState="live">
         <span class="row"><ru-icon class="ok" [icon]="phone" /><span class="time">0:42</span><ru-waveform class="ok" [bars]="5" /></span>
       </ng-template>
-      <ng-template ruIslandSide="live"><ru-icon class="rec" [icon]="mic" /></ng-template>
       <ng-template ruIslandState="progress">
         <span class="row">
           <ru-dot-ring label="Upload" [value]="upload()" [max]="100" [size]="9" [dot]="3" text="" />
@@ -42,7 +39,6 @@ import { previewLoop } from '../preview';
           <span class="time">{{ upload() }}%</span>
         </span>
       </ng-template>
-      <ng-template ruIslandSide="progress"><ru-icon [icon]="uploadIcon" /></ng-template>
     </ru-island>
   `,
   styles: `
@@ -55,7 +51,6 @@ import { previewLoop } from '../preview';
 })
 export class IslandPreview {
   protected readonly phone = ruPhone;
-  protected readonly mic = ruMic;
   protected readonly uploadIcon = ruUpload;
   protected readonly state = signal('idle');
   protected readonly upload = signal(24);
