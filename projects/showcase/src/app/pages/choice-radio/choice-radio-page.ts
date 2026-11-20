@@ -9,35 +9,24 @@ import { ScReadout } from '../choice-shared/readout';
   imports: [SC_KIT, RuRadioGroup, RuRadio, FormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Radio group" lede="Arrow keys move the pick; the dot springs in.">
-      <sc-versions>
-        <sc-version name="A" label="Ruby dot">
-          <ru-radio-group value="week" aria-label="Digest">
-            @for (o of digests; track o.value) {
-              <ru-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ru-radio>
-            }
-          </ru-radio-group>
-        </sc-version>
-        <sc-version name="B" label="Raised pearl">
-          <ru-radio-group look="pearl" value="week" aria-label="Digest">
-            @for (o of digests; track o.value) {
-              <ru-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ru-radio>
-            }
-          </ru-radio-group>
-        </sc-version>
-        <sc-version name="C" label="Notched cards">
-          <ru-radio-group look="cards" value="pro" aria-label="Plan" class="plans">
-            @for (p of plans; track p.value) {
-              <ru-radio [value]="p.value">
-                <b class="plan">{{ p.label }}</b>
-                <span class="price">{{ p.price }}</span>
-              </ru-radio>
-            }
-          </ru-radio-group>
-        </sc-version>
-      </sc-versions>
+    <sc-page title="Radio group" lede="Arrow keys move the pick; the well turns ruby and the dot springs in.">
+      <sc-section title="Vertical">
+        <ru-radio-group value="week" aria-label="Digest">
+          @for (o of digests; track o.value) {
+            <ru-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ru-radio>
+          }
+        </ru-radio-group>
+      </sc-section>
 
-      <sc-section title="Template form (ngModel)">
+      <sc-section title="Disabled group">
+        <ru-radio-group value="day" disabled aria-label="Digest">
+          @for (o of digests; track o.value) {
+            <ru-radio [value]="o.value">{{ o.label }}</ru-radio>
+          }
+        </ru-radio-group>
+      </sc-section>
+
+      <sc-section title="Horizontal, template form (ngModel)">
         <div class="col">
           <ru-radio-group orientation="horizontal" [(ngModel)]="size" name="size" aria-label="Size">
             <ru-radio value="s">Small</ru-radio>
@@ -50,11 +39,6 @@ import { ScReadout } from '../choice-shared/readout';
     </sc-page>
   `,
   styleUrls: ['../choice-shared/choice.scss'],
-  styles: `
-    .plans { width: 100%; }
-    .plan { font-size: 14px; font-weight: 600; }
-    .price { font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
-  `,
 })
 export class ChoiceRadioPage {
   protected readonly digests = [
@@ -62,11 +46,6 @@ export class ChoiceRadioPage {
     { value: 'week', label: 'Weekly' },
     { value: 'month', label: 'Monthly' },
     { value: 'never', label: 'Never', off: true },
-  ];
-  protected readonly plans = [
-    { value: 'free', label: 'Free', price: '$0' },
-    { value: 'pro', label: 'Pro', price: '$12 / mo' },
-    { value: 'team', label: 'Team', price: '$40 / mo' },
   ];
   protected readonly size = signal('m');
 }

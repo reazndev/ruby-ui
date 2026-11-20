@@ -1,6 +1,5 @@
 // Segmented control and toggle group: one look for both. Global (not encapsulated) because the
 // options are projected buttons; every selector starts with a `ru-` class.
-@use 'choice';
 
 .ru-toggles {
   // Items fill the tray minus its padding, so the tray is one control height.
@@ -60,84 +59,6 @@
   }
 }
 
-.ru-toggles-thumb,
-.ru-toggles-cap {
+.ru-toggles-thumb {
   border-radius: var(--r);
-}
-
-// Segmented B · ruby: white text on the ruby thumb.
-.ru-segmented[data-look='ruby'] .ru-toggle-item[data-selected] {
-  color: var(--pri-fg);
-}
-
-// Segmented C · expand: icon options; the picked one shows its label.
-.ru-segmented[data-look='expand'] .ru-toggle-item {
-  gap: 0;
-  padding: 0 8px;
-}
-.ru-toggle-label {
-  display: inline-block;
-  overflow: hidden;
-  max-width: 8em;
-  transition:
-    max-width var(--t-move) var(--ease-spring),
-    margin var(--t-move) var(--ease-spring),
-    opacity var(--t-hover) var(--ease-out);
-}
-.ru-segmented[data-look='expand'] .ru-toggle-item {
-  &:not([data-selected]) .ru-toggle-label {
-    max-width: 0;
-    opacity: 0;
-  }
-  &[data-selected] .ru-toggle-label {
-    margin-left: 6px;
-    margin-right: 4px;
-  }
-}
-
-// Toggle group A · caps: a picked option rises into a raised cap of its own.
-.ru-toggle-group[data-look='caps'] .ru-toggle-item[data-selected] {
-  animation: ru-toggle-pop var(--t-enter) var(--ease-bounce);
-}
-@keyframes ru-toggle-pop {
-  from {
-    scale: 0.9;
-  }
-}
-
-// Toggle group B · fused: caps of one run lie on top of each other; only the run's first cap
-// casts the shadow, so stacked caps don't darken it.
-.ru-toggles-cap {
-  position: absolute;
-  left: 0;
-  opacity: 0;
-  pointer-events: none;
-  &:not([data-lead]) {
-    --s-drop: drop-shadow(0 0 0 transparent);
-  }
-  &[data-on] {
-    opacity: 1;
-  }
-}
-.ru-toggle-group[data-ready] .ru-toggles-cap {
-  transition:
-    transform var(--t-move) var(--ease-spring),
-    width var(--t-move) var(--ease-spring),
-    opacity var(--t-hover) var(--ease-out);
-}
-
-// Toggle group C · sunk: raised keys; a picked key is pressed into the surface and turns ruby.
-.ru-toggle-group[data-look='sunk'] {
-  gap: 6px;
-  padding: 0;
-  .ru-toggle-item {
-    --item-h: var(--h-md);
-    transition:
-      color var(--t-hover) var(--ease-out),
-      transform var(--t-move) var(--ease-spring);
-  }
-  .ru-toggle-item[data-selected] {
-    color: var(--accent-fg);
-    transform: translateY(1px);
-  }
 }

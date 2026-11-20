@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { RuCheckbox, RuCheckboxLook, RuSwitch } from '@ruby/ui';
+import { RuCheckbox, RuSwitch } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
@@ -11,25 +11,22 @@ import { ScReadout } from '../choice-shared/readout';
   imports: [SC_KIT, RuCheckbox, RuSwitch, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Checkbox" lede="The check draws in at the motion speed.">
-      <sc-versions>
-        @for (v of versions; track v.look) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="col">
-              <ru-checkbox [look]="v.look">Email</ru-checkbox>
-              <ru-checkbox [look]="v.look" [checked]="true">Push</ru-checkbox>
-              <ru-checkbox [look]="v.look" [indeterminate]="true">Some</ru-checkbox>
-              <ru-checkbox [look]="v.look" [checked]="true" disabled>Locked</ru-checkbox>
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+    <sc-page title="Checkbox" lede="The box turns ruby and the check draws in at the motion speed.">
+      <sc-section title="States">
+        <div class="col">
+          <ru-checkbox>Email</ru-checkbox>
+          <ru-checkbox [checked]="true">Push</ru-checkbox>
+          <ru-checkbox [indeterminate]="true">Some</ru-checkbox>
+          <ru-checkbox disabled>Off and locked</ru-checkbox>
+          <ru-checkbox [checked]="true" disabled>On and locked</ru-checkbox>
+        </div>
+      </sc-section>
 
       <sc-section title="Select all">
         <div class="col">
-          <ru-checkbox look="round" [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ru-checkbox>
+          <ru-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ru-checkbox>
           @for (f of files; track f; let i = $index) {
-            <ru-checkbox look="round" class="child" [checked]="picked()[i]" (checkedChange)="pick(i, $event)">{{ f }}</ru-checkbox>
+            <ru-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick(i, $event)">{{ f }}</ru-checkbox>
           }
         </div>
       </sc-section>
@@ -48,12 +45,6 @@ import { ScReadout } from '../choice-shared/readout';
   styles: `.child { margin-left: 28px; }`,
 })
 export class ChoiceCheckboxPage {
-  protected readonly versions: { name: string; label: string; look: RuCheckboxLook }[] = [
-    { name: 'A', label: 'Ruby fill', look: 'fill' },
-    { name: 'B', label: 'Round disc', look: 'round' },
-    { name: 'C', label: 'Drawn check', look: 'draw' },
-  ];
-
   protected readonly files = ['brief.pdf', 'logo.svg', 'notes.md'];
   protected readonly picked = signal([true, false, true]);
   protected readonly all = computed(() => this.picked().every(Boolean));

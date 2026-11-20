@@ -22,64 +22,21 @@
   @include choice.sink;
   @include choice.edge;
 }
-:host([data-look='round']) .box {
-  border-radius: 50%;
-}
-:host(:not([data-look='draw'])[data-press]:not([data-disabled])) .box {
+#{choice.$press} .box {
   scale: 0.88;
 }
 :host([data-focus-visible]) .box {
   --s-focus: 1;
 }
 
-// A · fill: the well itself turns ruby.
-:host([data-look='fill']:is([data-checked], [data-indeterminate])) .box {
+// Checked or mixed: the well itself turns ruby.
+:host(:is([data-checked], [data-indeterminate])) .box {
   @include choice.ruby-paint;
   --s-inset: transparent;
   --s-drop: var(--pri-drop);
 }
-:host([data-look='fill']:is([data-checked], [data-indeterminate])[data-hover]:not([data-disabled])) .box {
+:host(:is([data-checked], [data-indeterminate])[data-hover]:not([data-disabled])) .box {
   @include choice.hover-paint('pri');
-}
-
-// B · round: a ruby disc springs out of the centre of the well.
-.disc {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  scale: 0;
-  opacity: 0;
-  transition:
-    scale var(--t-move) var(--ease-out),
-    opacity var(--t-press) var(--ease-out);
-}
-:host(:is([data-checked], [data-indeterminate])) .disc {
-  scale: 1;
-  opacity: 1;
-  transition:
-    scale var(--t-enter) var(--ease-bounce),
-    opacity var(--t-press) var(--ease-out);
-}
-#{choice.$hover} .disc {
-  @include choice.hover-paint('pri');
-}
-
-// C · draw: a raised neutral box; the ruby check runs past its corner. The raised paint's
-// highlight and shadow soften the edge, so it takes the stronger choice ring to stay at 3:1.
-:host([data-look='draw']) .box {
-  --s-ring: var(--choice-hover-ring);
-}
-:host([data-look='draw'][data-hover]:not([data-disabled])) .box {
-  @include choice.hover-paint('p1');
-  --s-ring: var(--choice-hover-ring);
-}
-:host([data-look='draw'][data-press]:not([data-disabled])) .box {
-  @include choice.press-paint;
-  --s-inset: var(--n1-inset);
-}
-:host([data-look='draw']) .mark {
-  color: var(--accent-fg);
-  stroke-width: 2.25;
 }
 
 // The check and the dash draw on (dash offset over a unit path length), after the fill starts.
@@ -105,7 +62,4 @@
 :host([data-indeterminate]) .dash {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset var(--t-enter) var(--ease-out) calc(var(--t-press) * 0.6);
-}
-:host([data-look='draw'][data-checked]:not([data-indeterminate])) .tick {
-  transition-duration: var(--t-morph);
 }

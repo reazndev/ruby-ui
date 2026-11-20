@@ -3,88 +3,124 @@
 
 @include choice.host;
 
+// --bar-h is the well's height, --inset the gap between well and fill. Each end of the fill has a
+// white grip --grip-inset in from its edge.
 :host {
-  --track-h: 6px;
-  --thumb: 18px;
+  --bar-h: 30px;
+  --inset: 3px;
+  --rail-h: calc(var(--bar-h) - 2 * var(--inset));
+  --grip-inset: 8px;
   display: block;
   min-width: 120px;
-  padding: calc((var(--thumb) - var(--track-h)) / 2 + 3px) 0;
   touch-action: none;
 }
-:host([data-look='bar']) {
-  --track-h: 30px;
-  padding: 0;
-}
-:host([data-look='steps']) {
-  --track-h: 8px;
-  --thumb: 20px;
-}
 
-.track {
-  position: relative;
-  height: var(--track-h);
+.well {
+  height: var(--bar-h);
+  box-sizing: border-box;
+  padding: var(--inset);
   border-radius: var(--r);
 }
+.well:has(.thumb[data-focus-visible]) {
+  --s-focus: 1;
+}
+// The track is the rail inside the well, so the fill's percentages end where the well does.
+.track {
+  position: relative;
+  height: 100%;
+  cursor: pointer;
+}
+:host([data-disabled]) .track {
+  cursor: not-allowed;
+}
 
-// The fill and the thumbs spring to a clicked or keyed value; while dragging they follow the
-// pointer directly, except on `steps`, where they spring from step to step.
+// The fill springs to a clicked or keyed value and follows the pointer directly while dragging.
 .fill {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  min-width: 0;
+  min-width: var(--rail-h);
+  overflow: hidden;
   border-radius: var(--r);
+  --s-drop: drop-shadow(0 0 0 transparent);
   transition:
     width var(--t-move) var(--ease-spring),
     inset-inline-start var(--t-move) var(--ease-spring);
 }
+:host(:not([data-disabled])) .track:hover .fill {
+  @include choice.hover-paint('pri');
+  --s-drop: drop-shadow(0 0 0 transparent);
+}
+.fill::after,
+:host(.ru-range-slider) .fill::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: var(--grip-inset);
+  width: 3px;
+  height: 12px;
+  border-radius: var(--r);
+  background: var(--pri-fg);
+  translate: 0 -50%;
+  transition: scale var(--t-move) var(--ease-bounce);
+}
+:host(.ru-range-slider) .fill::before {
+  right: auto;
+  left: var(--grip-inset);
+}
+.track:has(.thumb[data-press]) .fill::after,
+.track:has(.thumb[data-press]) .fill::before,
+:host([data-dragging]) .fill::after,
+:host([data-dragging]) .fill::before {
+  scale: 1 1.5;
+}
+
+// The thumb is the invisible drag handle and focus target at each end of the fill.
 .thumb {
   @include interactions.hit-area;
   position: absolute;
   top: 50%;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: var(--thumb);
-  height: var(--thumb);
-  border-radius: var(--r);
+  width: var(--rail-h);
+  height: var(--rail-h);
   translate: -50% -50%;
-  cursor: grab;
+  cursor: ew-resize;
   outline: none;
-  transition:
-    inset-inline-start var(--t-move) var(--ease-spring),
-    translate var(--t-move) var(--ease-spring),
-    scale var(--t-move) var(--ease-bounce);
+  transition: inset-inline-start var(--t-move) var(--ease-spring);
 
-  &[data-hover]:not([data-disabled]) {
-    @include choice.hover-paint('p1');
-    translate: -50% calc(-50% + 0.5px);
-  }
-  &[data-press]:not([data-disabled]),
-  :host([data-dragging]) &:focus {
-    scale: 1.22;
-    cursor: grabbing;
-  }
-  // The thumb is focused from script on pointer down; only keyboard focus shows the ring.
-  &:focus-visible:not([data-focus-visible]) {
-    --s-focus: 0;
-  }
-  &[data-focus-visible] {
-    --s-focus: 1;
-  }
   &:is([data-hover], [data-press], [data-focus-visible]) {
     z-index: 2;
   }
 }
-:host(:not([data-look='steps'])[data-dragging]) :is(.fill, .thumb) {
-  transition-property: scale, translate;
+:host([data-dragging]) :is(.fill, .thumb) {
+  transition-property: none;
 }
 
-// Value tip: grows from the thumb (motion rule 1) while it is hovered, focused or dragged.
-.tip {
+// The value inside the bar: white over the fill, grey over the well. The white copy rides inside
+// the fill, which clips it at its end, so the two meet exactly where the fill does.
+.readout {
   position: absolute;
-  bottom: calc(100% + 8px);
+  top: 0;
+  left: 9px;
+  display: grid;
+  align-items: center;
+  height: var(--rail-h);
+  color: var(--fg-2);
+  font: 600 13px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.fill .readout {
+  color: var(--pri-fg);
+}
+
+// Range value tips: each grows from its grip (motion rule 1) while that end is hovered, focused
+// or dragged.
+.tip {
+  --tip-shift: calc(var(--grip-inset) + 1.5px);
+  position: absolute;
+  bottom: calc(100% + var(--inset) + 8px);
   left: 50%;
   z-index: var(--z-tooltip);
   padding: 4px 8px;
@@ -104,125 +140,15 @@
     translate var(--t-move) var(--ease-spring),
     scale var(--t-move) var(--ease-spring);
 }
+.thumb[data-end='minimum'] .tip {
+  left: calc(50% + var(--tip-shift));
+}
+.thumb[data-end='maximum'] .tip {
+  left: calc(50% - var(--tip-shift));
+}
 .thumb:is([data-hover], [data-press], [data-focus-visible]) .tip,
 :host([data-dragging]) .thumb:focus .tip {
   opacity: 1;
   translate: -50% 0;
   scale: 1;
-}
-
-// B · bar: the ruby fill ends in a white grip and the value sits inside the bar, white over
-// the fill and grey over the well. The thumb stays the (invisible) drag handle and focus target.
-:host([data-look='bar']) {
-  .track {
-    cursor: pointer;
-  }
-  .track:has(.thumb[data-focus-visible]) {
-    --s-focus: 1;
-  }
-  .fill {
-    top: 3px;
-    bottom: 3px;
-    left: 3px;
-    min-width: calc(var(--track-h) - 6px);
-    overflow: hidden;
-    --s-drop: drop-shadow(0 0 0 transparent);
-
-    &::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      right: 8px;
-      width: 3px;
-      height: 12px;
-      border-radius: var(--r);
-      background: var(--pri-fg);
-      translate: 0 -50%;
-      transition: scale var(--t-move) var(--ease-bounce);
-    }
-  }
-  .track:has(.thumb[data-press]) .fill::after {
-    scale: 1 1.5;
-  }
-  .thumb {
-    width: var(--track-h);
-    height: var(--track-h);
-    cursor: ew-resize;
-    --s-top: transparent;
-    --s-bot: transparent;
-    --s-ring: transparent;
-    --s-hl: transparent;
-    --s-shade: transparent;
-    --s-drop: drop-shadow(0 0 0 transparent);
-    --s-focus: 0;
-    &[data-press]:not([data-disabled]) {
-      scale: 1;
-    }
-  }
-  .tip {
-    display: none;
-  }
-}
-:host([data-look='bar'][data-dragging]) .fill::after {
-  scale: 1 1.5;
-}
-// A range bar has a grip at each end.
-:host(.ru-range-slider[data-look='bar']) .fill::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 8px;
-  width: 3px;
-  height: 12px;
-  border-radius: var(--r);
-  background: var(--pri-fg);
-  translate: 0 -50%;
-}
-
-.readout {
-  position: absolute;
-  top: 0;
-  left: 12px;
-  display: grid;
-  align-items: center;
-  height: var(--track-h);
-  color: var(--fg-2);
-  font: 600 13px/1 var(--font);
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-.readout.on {
-  top: -3px;
-  left: 9px;
-  color: var(--pri-fg);
-}
-
-// C · steps: dots mark each step; the thumb carries a ruby centre.
-.tick {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--fg-3);
-  opacity: 0.6;
-  translate: -50% -50%;
-  pointer-events: none;
-  transition: background-color var(--t-hover) var(--ease-out);
-
-  &:nth-child(1 of .tick),
-  &:nth-last-child(1 of .tick) {
-    visibility: hidden;
-  }
-  &[data-on] {
-    background: var(--pri-fg);
-  }
-}
-:host([data-look='steps']) .thumb::after {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
 }
