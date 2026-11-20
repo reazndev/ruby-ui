@@ -16,6 +16,9 @@ const SAVED: Prefs = { name: 'Acme', digest: true, mentions: false };
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Save bar" lede="Change a setting. ⌘S saves, Esc twice discards.">
+      <sc-section title="Live">
+        <ru-switch [(checked)]="confirm">Ask before discarding</ru-switch>
+      </sc-section>
       <sc-section title="Floating pill">
         <div class="scroller">
           <ru-settings-section heading="Workspace">
@@ -29,7 +32,7 @@ const SAVED: Prefs = { name: 'Acme', digest: true, mentions: false };
               <ru-switch aria-label="Mentions" [checked]="draft().mentions" (checkedChange)="set('mentions', $event)" />
             </ru-settings-row>
           </ru-settings-section>
-          <ru-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="draft.set(saved())" />
+          <ru-save-bar [confirmDiscard]="confirm()" [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="draft.set(saved())" />
         </div>
       </sc-section>
     </sc-page>
@@ -44,6 +47,7 @@ export class PatSaveBarPage {
   protected readonly saved = signal(SAVED);
   protected readonly draft = signal(SAVED);
   protected readonly saving = signal(false);
+  protected readonly confirm = signal(true);
   protected readonly dirty = computed(() => JSON.stringify(this.saved()) !== JSON.stringify(this.draft()));
 
   protected set<K extends keyof Prefs>(key: K, value: Prefs[K]): void {

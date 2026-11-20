@@ -11,6 +11,7 @@ import {
   RuInput,
   RuPickOption,
   RuSaveBar,
+  RuSection,
   RuSegmented,
   RuSelect,
   RuSidebarTrigger,
@@ -19,6 +20,7 @@ import {
   RuToaster,
   RuToggle,
   ruMenu,
+  ruRefreshCw,
   ruTrash2,
 } from '@ruby/ui';
 import { ScExShell } from '../ex-shared/ex-shell';
@@ -68,6 +70,7 @@ const MODELS: RuPickOption[] = [
     RuIconButton,
     RuInput,
     RuSaveBar,
+    RuSection,
     RuSegmented,
     RuSelect,
     RuSidebarTrigger,
@@ -82,9 +85,10 @@ const MODELS: RuPickOption[] = [
         <header class="head">
           <button ruIconButton ruSidebarTrigger [icon]="menu" aria-label="Open navigation"></button>
           <h1>Settings</h1>
+          <button ruIconButton [icon]="reloadIcon" aria-label="Reload" [disabled]="loading()" (click)="load()"></button>
         </header>
 
-        <ru-settings-section heading="Profile">
+        <ru-settings-section heading="Profile" [loading]="loading()">
           <ru-settings-row label="Photo">
             <div class="photo">
               <ru-avatar [name]="draft().name" [src]="draft().photo ?? undefined" [size]="48" />
@@ -99,7 +103,7 @@ const MODELS: RuPickOption[] = [
           </ru-settings-row>
         </ru-settings-section>
 
-        <ru-settings-section heading="Workspace">
+        <ru-settings-section heading="Workspace" [loading]="loading()">
           <ru-settings-row label="Default model">
             <ru-select [options]="models" [value]="draft().model" (valueChange)="set('model', $event)" aria-label="Default model" />
           </ru-settings-row>
@@ -114,7 +118,7 @@ const MODELS: RuPickOption[] = [
           </ru-settings-row>
         </ru-settings-section>
 
-        <ru-settings-section heading="Notifications">
+        <ru-settings-section heading="Notifications" [loading]="loading()">
           <ru-settings-row label="Daily digest" description="Usage and spend, every morning.">
             <ru-switch aria-label="Daily digest" [checked]="draft().digest" (checkedChange)="set('digest', $event)" />
           </ru-settings-row>
@@ -126,7 +130,7 @@ const MODELS: RuPickOption[] = [
           </ru-settings-row>
         </ru-settings-section>
 
-        <ru-appearance-settings />
+        <ru-section heading="Appearance" size="sm"><ru-appearance-settings /></ru-section>
 
         <ru-settings-section heading="Danger zone">
           <ru-settings-row label="Delete workspace" description="Removes keys, usage and members.">
@@ -153,7 +157,7 @@ const MODELS: RuPickOption[] = [
     :host { display: block; }
     .screen { display: flex; flex-direction: column; gap: 32px; max-width: 720px; }
     .head { display: flex; align-items: center; gap: 8px; }
-    h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+    h1 { flex: 1; margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
     .photo { display: flex; align-items: center; gap: 14px; width: 100%; }
     .photo ru-dropzone { flex: 1; min-width: 0; }
     .text { width: 260px; max-width: 100%; }
@@ -173,10 +177,24 @@ export class ExSettingsPage {
     const b = this.draft();
     return (Object.keys(a) as (keyof Prefs)[]).some((k) => a[k] !== b[k]);
   });
+  protected readonly reloadIcon = ruRefreshCw;
+  protected readonly loading = signal(false);
   private photoUrl: string | null = null;
+  private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.photoUrl && URL.revokeObjectURL(this.photoUrl));
+    this.load();
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.timer);
+      if (this.photoUrl) URL.revokeObjectURL(this.photoUrl);
+    });
+  }
+
+  /** A fake fetch of the saved settings. */
+  protected load(): void {
+    this.loading.set(true);
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.loading.set(false), 900);
   }
 
   protected set<K extends keyof Prefs>(key: K, value: Prefs[K]): void {

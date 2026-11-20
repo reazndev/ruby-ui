@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import {
   RU_TABS,
   RuAvatar,
@@ -18,6 +18,9 @@ import {
   RuSidebarTrigger,
   RuStreamingText,
   RuThread,
+  RuAutoSkeleton,
+  skeletonSamples,
+  ruRefreshCw,
   ruArrowLeft,
   ruFile,
   ruMenu,
@@ -28,6 +31,18 @@ import { DEMO_SHORT } from '../ai-shared/ai';
 import { ChatDemo } from '../ai-shared/chat-demo';
 import { ScExShell } from '../ex-shared/ex-shell';
 import { CONVERSATIONS, Conversation } from './inbox-data';
+
+/** Rows the list lays out while it loads; their text sets the bone lengths. */
+const SAMPLES = skeletonSamples(5, (i): Conversation => ({
+  id: `sample-${i}`,
+  name: 'Mara Ruiz',
+  preview: 'A short line from the last message',
+  ago: 5,
+  unread: 0,
+  status: null,
+  files: [],
+  history: [],
+}));
 
 /** Fixed at load, so relative times read the same in every screenshot of a session. */
 const NOW = Date.now();
@@ -53,6 +68,7 @@ const NOW = Date.now();
     RuSidebarTrigger,
     RuStreamingText,
     RuThread,
+    RuAutoSkeleton,
   ],
   providers: [ChatDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,9 +80,17 @@ const NOW = Date.now();
             <header class="head">
               <button ruIconButton ruSidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
               <h1>Inbox</h1>
+              <button ruIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="!loaded()" (click)="load()"></button>
             </header>
-            <ru-selectable-list look="raised" [multiple]="false" [value]="picked()" (valueChange)="open($event[0])" aria-label="Conversations">
-              @for (c of conversations(); track c.id) {
+            <ru-selectable-list
+              look="raised"
+              [multiple]="false"
+              [value]="picked()"
+              (valueChange)="open($event[0])"
+              aria-label="Conversations"
+              [ruSkeleton]="!loaded()"
+            >
+              @for (c of listed(); track c.id) {
                 <div ruOption [value]="c.id">
                   <ru-avatar ruOptionLead [name]="c.name" [size]="32" [status]="c.status" />
                   <span ruOptionLabel [class.unread]="c.unread">{{ c.name }}</span>
@@ -146,6 +170,7 @@ const NOW = Date.now();
     .inbox:not([data-view='both']) { grid-template-columns: minmax(0, 1fr); }
     .list { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
     .head { display: flex; align-items: center; gap: 8px; }
+    h1 { flex: 1; }
     h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
     .unread { font-weight: 650; }
     .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: var(--fg-3); font-size: 11px; }
@@ -159,13 +184,29 @@ const NOW = Date.now();
 export class ExInboxPage {
   protected readonly chat = inject(ChatDemo);
   protected readonly narrow = inject(RuBreakpoints).isNarrowShell;
-  protected readonly icons = { back: ruArrowLeft, menu: ruMenu, messages: ruMessageSquare, file: ruFile, clip: ruPaperclip };
-  protected readonly conversations = signal(CONVERSATIONS);
+  protected readonly icons = { back: ruArrowLeft, menu: ruMenu, messages: ruMessageSquare, file: ruFile, clip: ruPaperclip, reload: ruRefreshCw };
+  /** Null while the list loads. */
+  private readonly conversations = signal<readonly Conversation[] | null>(null);
+  protected readonly loaded = computed(() => this.conversations() !== null);
+  protected readonly listed = computed(() => this.conversations() ?? SAMPLES);
   protected readonly picked = signal<string[]>([]);
   protected readonly tab = signal('messages');
-  protected readonly current = computed(() => this.conversations().find((c) => c.id === this.picked()[0]) ?? null);
+  protected readonly current = computed(() => this.conversations()?.find((c) => c.id === this.picked()[0]) ?? null);
   /** Wide screens show both panes; phones show the list or the open thread. */
   protected readonly view = computed(() => (!this.narrow() ? 'both' : this.current() ? 'thread' : 'list'));
+  private timer: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    this.load();
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
+  /** A fake fetch of the conversations. */
+  protected load(): void {
+    this.conversations.set(null);
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.conversations.set(CONVERSATIONS), 900);
+  }
 
   protected at(c: Conversation): number {
     return NOW - c.ago * 60_000;
@@ -173,13 +214,14 @@ export class ExInboxPage {
 
   protected open(id: string | undefined): void {
     if (!id) return;
-    const c = this.conversations().find((x) => x.id === id);
-    if (!c) return;
+    const all = this.conversations();
+    const c = all?.find((x) => x.id === id);
+    if (!all || !c) return;
     this.picked.set([id]);
     this.tab.set('messages');
     this.chat.stop();
     this.chat.seed(c.history);
-    this.conversations.update((all) => all.map((x) => (x.id === id ? { ...x, unread: 0 } : x)));
+    this.conversations.set(all.map((x) => (x.id === id ? { ...x, unread: 0 } : x)));
   }
 
   protected close(): void {

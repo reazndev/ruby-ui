@@ -8,11 +8,14 @@ import { SC_KIT } from '../../kit/kit';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Settings section" lede="Label, description and one control per row.">
+      <sc-section title="Live">
+        <ru-switch [(checked)]="loading">Loading</ru-switch>
+      </sc-section>
       <!-- One column: the aside layout needs a wide container to take its left column. -->
       <sc-versions class="one">
         @for (v of layouts; track v.layout) {
           <sc-version [name]="v.layout" [label]="v.label">
-            <ru-settings-section class="demo" heading="Notifications" description="Where we reach you." [layout]="v.layout">
+            <ru-settings-section class="demo" heading="Notifications" description="Where we reach you." [layout]="v.layout" [loading]="loading()">
               <ru-settings-row label="Email" description="A daily digest of your issues.">
                 <ru-switch [(checked)]="email" />
               </ru-settings-row>
@@ -40,6 +43,7 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class PatSettingsPage {
+  protected readonly loading = signal(false);
   protected readonly email = signal(true);
   protected readonly desktop = signal(false);
   protected readonly density = signal<'compact' | 'comfy'>('comfy');

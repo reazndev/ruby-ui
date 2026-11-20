@@ -8,7 +8,7 @@
 
   @if (look() === 'ring') {
     <div class="ru-ob-ring">
-      <ru-progress variant="ring" [value]="doneCount()" [max]="total()" [size]="64" showValue aria-label="Setup progress" />
+      <ru-progress variant="ring" [value]="doneCount()" [max]="total()" [size]="72" showValue aria-label="Setup progress" />
       <ru-content-swap class="ru-ob-next" [key]="next()?.id ?? 'done'" [direction]="1" distance="24px">
         @if (next(); as step) {
           <span class="ru-ob-title">{{ step.title }}</span>

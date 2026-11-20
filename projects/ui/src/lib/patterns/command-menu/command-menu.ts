@@ -25,16 +25,15 @@ import {
 } from '@angular/core';
 import { NgpDialog, NgpDialogContext, NgpDialogManager, NgpDialogOverlay, NgpDialogRef } from 'ng-primitives/dialog';
 import { NgpMenuTrigger } from 'ng-primitives/menu';
-import { RuButton } from '../../actions/button';
+import { RuButton, RuIconButton } from '../../actions/button';
 import { RuAnimateHeight } from '../../effects/animate-height';
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuKbd } from '../../fields/kbd';
-import { RuIndicator } from '../../foundations/indicator';
-import { hoverZone } from '../../foundations/interactions';
 import { originFrom } from '../../foundations/motion/effects';
 import { RuLayer, RuShape } from '../../foundations/shape';
-import { RuIcon, ruChevronLeft, ruChevronRight, ruCornerDownLeft, ruSearch } from '../../icons';
+import { RuIcon, ruChevronLeft, ruChevronRight, ruCornerDownLeft, ruSearch, ruX } from '../../icons';
 import { RuMenu, RuMenuItem, RuMenuTrigger } from '../../overlays/menu';
+import { RuOptionContent, RuOptionEmpty, RuOptionList } from '../../pickers/option-list';
 import { RuHotkeyScope, RuHotkeys, injectHotkey } from '../hotkeys';
 import { RuCommand, RuCommandHit, RuCommandSection, findCommand, rankCommands } from './commands';
 
@@ -46,7 +45,7 @@ let nextId = 0;
 @Directive({
   selector: '[ruCommandOption]',
   host: {
-    class: 'ru-cmd-item',
+    class: 'ru-option ru-cmd-item',
     role: 'option',
     '[id]': 'id',
     '[attr.aria-selected]': 'active()',
@@ -92,11 +91,14 @@ export class RuCommandOption implements Highlightable {
     NgpDialog,
     NgpDialogOverlay,
     RuButton,
+    RuIconButton,
     RuShape,
     RuLayer,
     RuIcon,
     RuKbd,
-    RuIndicator,
+    RuOptionList,
+    RuOptionContent,
+    RuOptionEmpty,
     RuAnimateHeight,
     RuContentSwap,
     RuMenu,
@@ -123,7 +125,7 @@ export class RuCommandMenu {
   /** Emits each command that ran, primary or secondary. */
   readonly ran = output<RuCommand>();
 
-  protected readonly icons = { search: ruSearch, back: ruChevronLeft, open: ruChevronRight, enter: ruCornerDownLeft };
+  protected readonly icons = { search: ruSearch, back: ruChevronLeft, open: ruChevronRight, enter: ruCornerDownLeft, close: ruX };
   protected readonly uid = nextId++;
   protected readonly listId = `ru-cmd-list-${this.uid}`;
   protected readonly scope = `ru-command-${this.uid}`;
@@ -156,7 +158,6 @@ export class RuCommandMenu {
   private readonly template = viewChild.required<TemplateRef<NgpDialogContext>>('panelTpl');
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
-  private readonly list = viewChild<ElementRef<HTMLElement>>('list');
   private readonly actionsTrigger = viewChild(NgpMenuTrigger);
   /** The action panel is open while its hotkey scope is on top. */
   private readonly actionsOpen = computed(() => this.hotkeys.scope() === `${this.scope}-actions`);
@@ -275,8 +276,9 @@ export class RuCommandMenu {
     }
   }
 
-  /** Highlights the row nearest the pointer (no dead zones between rows). */
-  protected hover(option: RuCommandOption | null): void {
+  /** Highlights the row the option list found nearest the pointer (no dead zones between rows). */
+  protected activate(id: string): void {
+    const option = this.options().find((o) => o.id === id);
     if (option && option !== this.keys.activeItem) this.keys.setActiveItem(option);
   }
 
@@ -338,15 +340,11 @@ export class RuCommandMenu {
     afterNextRender(() => this.field()?.nativeElement.focus(), { injector: this.injector });
   }
 
-  /** Entrance: focus the field, grow from the trigger, and wire the pointer to the list. */
+  /** Entrance: focus the field and grow from the trigger. */
   private enter(from: HTMLElement | null): void {
     const panel = this.panel()?.nativeElement;
-    const list = this.list()?.nativeElement;
-    if (!panel || !list) return;
+    if (!panel) return;
     this.field()?.nativeElement.focus();
-    const zone = hoverZone(list, '.ru-cmd-item', (item) => this.hover(this.options().find((o) => o.el === item) ?? null));
-    this.ref?.afterClosed.subscribe(() => zone.destroy());
-
     if (from && !this.win?.matchMedia(SHEET).matches) originFrom(from, panel);
   }
 

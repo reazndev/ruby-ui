@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
 import { NgpDescription, NgpFormField, NgpLabel } from 'ng-primitives/form-field';
+import { RuAutoSkeleton } from '../../feedback/auto-skeleton/auto-skeleton';
 import { RuSection } from '../../layout/section';
 import { RuSurface } from '../../layout/surface';
 
@@ -11,7 +12,7 @@ export type RuSettingsLayout = 'stacked' | 'aside';
 
 /**
  * A titled group of settings rows: a page section (`ru-section`) whose rows share one raised (+1)
- * card with hairlines between them.
+ * card with hairlines between them. `loading` turns the controls into skeleton bones.
  *
  *   <ru-settings-section heading="Notifications" description="Where we reach you.">
  *     <ru-settings-row label="Email" description="A daily digest."><ru-switch [(checked)]="mail" /></ru-settings-row>
@@ -19,13 +20,13 @@ export type RuSettingsLayout = 'stacked' | 'aside';
  */
 @Component({
   selector: 'ru-settings-section',
-  imports: [RuSection, RuSurface],
+  imports: [RuSection, RuSurface, RuAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-settings' },
   template: `
-    <ru-section [heading]="heading()" [description]="description()" [layout]="layout()">
-      <div class="ru-settings-card" ruSurface="1"><ng-content /></div>
+    <ru-section size="sm" [heading]="heading()" [description]="description()" [layout]="layout()">
+      <div class="ru-settings-card" ruSurface="1" [ruSkeleton]="loading()"><ng-content /></div>
     </ru-section>
   `,
   styleUrl: './settings.scss',
@@ -34,6 +35,8 @@ export class RuSettingsSection {
   readonly heading = input.required<string>();
   readonly description = input<string>();
   readonly layout = input<RuSettingsLayout>('stacked');
+  /** Draws the controls as skeleton bones (the auto skeleton); labels stay readable. */
+  readonly loading = input(false, { transform: booleanAttribute });
 }
 
 /**
@@ -53,7 +56,7 @@ export class RuSettingsSection {
   hostDirectives: [NgpFormField],
   host: { class: 'ru-settings-row' },
   template: `
-    <div class="ru-settings-text">
+    <div class="ru-settings-text" ruSkeletonSkip>
       <span ngpLabel class="ru-settings-label">{{ label() }}</span>
       @if (description()) {
         <span ngpDescription class="ru-settings-desc">{{ description() }}</span>

@@ -52,7 +52,8 @@ export class RuAuthBrand {}
  * Sign in and sign up with an emailed one-time code. A segmented control picks sign in or sign up;
  * step one asks for the email (and a name to sign up); step two takes the code. Steps slide in the
  * direction of travel and the form's height follows. The parent sends the code and checks it, then
- * moves `step` on. `surface` puts the form on a raised card or in a sunken well.
+ * moves `step` on; "Resend code" emits `requestCode` again. `surface` puts the form on a raised
+ * card or in a sunken well.
  *
  *   <ru-auth-form surface="raised" [(step)]="step" [pending]="busy()" [error]="error()"
  *                 (requestCode)="send($event)" (verify)="check($event)">
@@ -113,6 +114,22 @@ export class RuAuthForm {
   protected submitDetails(event: Event): void {
     event.preventDefault();
     if (!this.canContinue() || this.pending()) return;
+    this.requestCode.emit({ mode: this.mode(), email: this.email().trim(), name: this.name().trim() });
+  }
+
+  /** Asks the parent for a new code with the same details; the old code is cleared. */
+  protected resend(): void {
+    if (this.pending()) return;
+    this.code.set('');
+    // The OTP's thumb follows the caret, which a cleared value does not move: put it back at the start.
+    afterNextRender(
+      () => {
+        const input = this.host.querySelector<HTMLInputElement>('.ru-swap-body .ru-otp input');
+        input?.focus();
+        input?.setSelectionRange(0, 0);
+      },
+      { injector: this.injector },
+    );
     this.requestCode.emit({ mode: this.mode(), email: this.email().trim(), name: this.name().trim() });
   }
 

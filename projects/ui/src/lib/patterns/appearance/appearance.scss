@@ -152,6 +152,9 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+
+  // The slider's number is a speed index (0–5); the speed's name above it says what it means.
+  .ru-slider .readout { display: none; }
 }
 .ru-app-narrow {
   display: none;

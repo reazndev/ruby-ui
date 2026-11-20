@@ -64,10 +64,35 @@
   > .ru-btn { width: 100%; }
 }
 
-.ru-auth-error p {
-  margin: 0;
-  color: var(--danger-fg);
-  font-size: 13px;
+// The error line keeps its place, so the buttons below never move when it shows. Its negative
+// margins let it borrow half of each form gap.
+.ru-auth-error {
+  min-height: 18px;
+  margin-block: -4px;
+
+  p {
+    margin: 0;
+    color: var(--danger-fg);
+    font-size: 13px;
+    line-height: 18px;
+    opacity: 0;
+    transform: translateY(-3px);
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      transform var(--t-enter) var(--ease-out);
+  }
+  &[data-shown] p {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ru-auth-alt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  margin-inline: -10px;
 }
 
 // On a surface: the form keeps its width and the surface pads around it.
