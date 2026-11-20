@@ -1,4 +1,8 @@
 import { PreviewEntry } from './preview';
+import { CONTROLS_PREVIEWS } from './previews/registry-controls';
+import { EXTRAS_PREVIEWS } from './previews/registry-extras';
+import { STRUCTURE_PREVIEWS } from './previews/registry-structure';
+import { SURFACES_PREVIEWS } from './previews/registry-surfaces';
 
 const choice = () => import('./previews/choice-previews');
 const field = () => import('./previews/field-previews');
@@ -43,4 +47,8 @@ export const PREVIEWS: Record<string, PreviewEntry> = {
   'show-island': { load: () => showpiece().then((m) => m.IslandPreview), size: 'wide' },
   'show-morph-popover': { load: () => showpiece().then((m) => m.MorphPopoverPreview) },
   'ai-composer': { load: () => showpiece().then((m) => m.ComposerPreview), size: 'wide' },
+  ...CONTROLS_PREVIEWS,
+  ...STRUCTURE_PREVIEWS,
+  ...SURFACES_PREVIEWS,
+  ...EXTRAS_PREVIEWS,
 };
