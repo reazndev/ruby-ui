@@ -85,11 +85,11 @@ export class ListPreview {
   imports: [RuDescriptionList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <dl ruDescriptionList>
+    <ru-description-list>
       @for (p of plans[plan()]; track p.k) {
         <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
       }
-    </dl>
+    </ru-description-list>
   `,
   styles: ':host { width: min(100%, 250px); font-size: 13px; }',
 })
