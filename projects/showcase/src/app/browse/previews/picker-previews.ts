@@ -49,7 +49,7 @@ function fromToday(days: number): Date {
   imports: [RuListbox],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-listbox [options]="statuses" [value]="[status()]" aria-label="Status" />`,
-  styles: ':host { width: min(100%, 200px); font-size: 13px; } ru-listbox { width: 100%; }',
+  styles: ':host { min-width: 0; width: min(100%, 200px); font-size: 13px; } ru-listbox { width: 100%; }',
 })
 export class ListboxPreview {
   protected readonly statuses = STATUSES;
@@ -84,7 +84,7 @@ export class ListboxPreview {
     </div>
   `,
   styles: `
-    :host { display: grid; gap: 6px; width: min(100%, 220px); align-self: start; font-size: 13px; }
+    :host { display: grid; gap: 6px; min-width: 0; width: min(100%, 220px); align-self: start; font-size: 13px; }
     .panel { padding: 4px; border-radius: var(--r-float); }
   `,
 })
@@ -117,7 +117,7 @@ export class ComboboxPreview {
     <ru-multi-select [options]="labels" [value]="picked()" placeholder="Labels" aria-label="Labels" />
     <ru-multi-select look="count" [options]="labels" [value]="picked()" placeholder="Labels" aria-label="Labels" />
   `,
-  styles: ':host { display: grid; justify-items: center; gap: 12px; width: min(100%, 240px); }',
+  styles: ':host { display: grid; justify-items: center; gap: 12px; min-width: 0; width: min(100%, 240px); }',
 })
 export class MultiSelectPreview {
   protected readonly labels = LABELS;
@@ -150,7 +150,7 @@ export class MultiSelectPreview {
     </div>
   `,
   styles: `
-    :host { display: flex; align-items: flex-start; gap: 18px; }
+    :host { display: grid; grid-template-columns: 150px auto; align-items: start; justify-items: start; gap: 18px; }
     .panel { padding: 10px; border-radius: var(--r-float); zoom: 0.52; }
   `,
 })
@@ -193,7 +193,7 @@ export class DatePickerPreview {
     </div>
   `,
   styles: `
-    :host { display: flex; align-items: flex-start; gap: 18px; }
+    :host { display: grid; grid-template-columns: 150px auto; align-items: start; justify-items: start; gap: 18px; }
     .panel { padding: 10px; border-radius: var(--r-float); zoom: 0.52; }
   `,
 })

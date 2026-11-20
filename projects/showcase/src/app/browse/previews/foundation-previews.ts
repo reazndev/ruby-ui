@@ -48,7 +48,7 @@ import { hot, press } from './sim';
     <ru-badge [tone]="status().tone">{{ status().label }}</ru-badge>
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 18px; width: min(100%, 240px); }
+    :host { display: grid; justify-items: center; gap: 18px; min-width: 0; width: min(100%, 240px); }
     .ramp { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; }
     i { height: 26px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--row-line); transition: background-color var(--t-morph) var(--ease-io); }
   `,
@@ -211,7 +211,7 @@ export class InteractionsPreview {
   styles: `
     .track { position: relative; display: inline-flex; padding: 3px; border-radius: var(--r); }
     .thumb { border-radius: var(--r); }
-    .item { position: relative; z-index: 1; display: grid; place-items: center; height: 30px; padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--fg-2); transition: color var(--t-hover) var(--ease-out); }
+    .item { position: relative; z-index: 1; display: grid; place-items: center; height: 30px; padding: 0 10px; font-size: 13px; font-weight: 500; color: var(--fg-2); transition: color var(--t-hover) var(--ease-out); }
     .item.on { color: var(--fg); }
   `,
 })
@@ -303,10 +303,10 @@ export class MotionPreview {
     </div>
   `,
   styles: `
-    :host { width: min(100%, 250px); }
+    :host { min-width: 0; width: min(100%, 250px); }
     .well { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px 0 14px; border-radius: var(--r); }
     .icon { flex: none; font-size: 16px; color: var(--fg-2); }
-    .text { flex: 1; min-width: 0; font-size: 13px; color: var(--fg); white-space: nowrap; }
+    .text { flex: 1; min-width: 0; overflow: hidden; font-size: 13px; color: var(--fg); white-space: nowrap; }
   `,
 })
 export class ServicesPreview {

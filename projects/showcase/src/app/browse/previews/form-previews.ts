@@ -48,7 +48,7 @@ import { press, typeInto } from './sim';
     </label>
   `,
   styles: `
-    :host { width: min(100%, 230px); }
+    :host { min-width: 0; width: min(100%, 230px); }
     .field { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: var(--r); color: var(--fg-3); }
     input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: 500 14px var(--font); color: var(--fg); }
   `,
@@ -96,6 +96,7 @@ export class RadioPreview {
   imports: [RuRating],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-rating [value]="stars()" aria-label="Rating" />`,
+  styles: ':host { zoom: 1.5; }',
 })
 export class RatingPreview {
   protected readonly stars = signal(3);
@@ -121,7 +122,7 @@ export class RatingPreview {
       <p ruError="email">Not an email address.</p>
     </ru-form-field>
   `,
-  styles: ':host { width: min(100%, 240px); }',
+  styles: ':host { min-width: 0; width: min(100%, 240px); }',
 })
 export class FormFieldPreview {
   protected readonly at = ruAtSign;
@@ -149,7 +150,7 @@ export class FormFieldPreview {
   imports: [RuField, RuTextarea],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-field><textarea #area ruTextarea rows="1" placeholder="What changed?" aria-label="Description" tabindex="-1"></textarea></ru-field>`,
-  styles: ':host { width: min(100%, 230px); }',
+  styles: ':host { min-width: 0; width: min(100%, 230px); }',
 })
 export class TextareaPreview {
   private readonly area = viewChild.required<ElementRef<HTMLTextAreaElement>>('area');
@@ -177,7 +178,7 @@ export class TextareaPreview {
       <ru-kbd keys="mod+k" />
     </ru-field>
   `,
-  styles: ':host { width: min(100%, 240px); }',
+  styles: ':host { min-width: 0; width: min(100%, 240px); }',
 })
 export class SearchPreview {
   protected readonly search = ruSearch;
@@ -204,7 +205,7 @@ export class SearchPreview {
       <ru-password-strength [value]="pw()" />
     </ru-form-field>
   `,
-  styles: ':host { width: min(100%, 240px); }',
+  styles: ':host { min-width: 0; width: min(100%, 240px); }',
 })
 export class PasswordPreview {
   protected readonly pw = signal('');
@@ -228,7 +229,7 @@ export class PasswordPreview {
     <ru-number-field [value]="qty()" [min]="0" [max]="99" aria-label="Quantity" />
     <ru-number-field buttons="end" [value]="opacity()" [min]="0" [max]="100" aria-label="Opacity" />
   `,
-  styles: ':host { display: grid; gap: 12px; width: min(100%, 180px); }',
+  styles: ':host { display: grid; gap: 12px; min-width: 0; width: min(100%, 180px); }',
 })
 export class NumberPreview {
   protected readonly qty = signal(2);
@@ -280,7 +281,7 @@ export class NumberPreview {
       }
     </ru-file-list>
   `,
-  styles: ':host { display: grid; gap: 10px; width: min(100%, 250px); }',
+  styles: ':host { display: grid; align-content: start; gap: 10px; min-width: 0; width: min(100%, 250px); min-height: 112px; }',
 })
 export class UploadPreview {
   protected readonly progress = signal<number | null>(null);
@@ -420,7 +421,7 @@ export class AmountPreview {
   imports: [RuTagInput],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-tag-input [value]="tags()" aria-label="Tags" />`,
-  styles: ':host { width: min(100%, 250px); }',
+  styles: ':host { min-width: 0; width: min(100%, 250px); }',
 })
 export class TagInputPreview {
   protected readonly tags = signal(['design', 'motion']);

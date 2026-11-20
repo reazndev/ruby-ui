@@ -75,7 +75,7 @@ export class IconButtonPreview {
   protected readonly share = ruShare;
   protected readonly plus = ruPlus;
   protected readonly loading = signal(false);
-  private readonly items = viewChildren<ElementRef<HTMLElement>>('ghost');
+  private readonly items = viewChildren('ghost', { read: ElementRef });
 
   constructor() {
     const at = (i: number | null, down = false) => () => {
@@ -108,9 +108,9 @@ export class IconButtonPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-button-group aria-label="Align">
-      <button #seg ruButton [icon]="left">Left</button>
-      <button #seg ruButton [icon]="center">Center</button>
-      <button #seg ruButton [icon]="right">Right</button>
+      <button #seg ruButton size="sm" [icon]="left">Left</button>
+      <button #seg ruButton size="sm" [icon]="center">Center</button>
+      <button #seg ruButton size="sm" [icon]="right">Right</button>
     </ru-button-group>
     <ru-button-group variant="primary" aria-label="Page">
       <button #seg ruButton [icon]="prev">Back</button>
@@ -125,7 +125,7 @@ export class ButtonGroupPreview {
   protected readonly right = ruAlignRight;
   protected readonly prev = ruChevronLeft;
   protected readonly next = ruChevronRight;
-  private readonly segs = viewChildren<ElementRef<HTMLElement>>('seg');
+  private readonly segs = viewChildren('seg', { read: ElementRef });
 
   constructor() {
     const at = (i: number | null, down = false) => () => {
@@ -357,7 +357,7 @@ export class HoldButtonPreview {
     .feed { display: grid; gap: 12px; padding: 22px 24px; transition: transform var(--t-morph) var(--ease-io); }
     .feed.down { transform: translateY(-40px); }
     .line { height: 8px; border-radius: 4px; background: var(--fg-3); opacity: 0.25; }
-    .fab { position: absolute; right: 16px; bottom: 16px; }
+    :host .fab { position: absolute; right: 16px; bottom: 16px; }
   `,
 })
 export class FabPreview {
