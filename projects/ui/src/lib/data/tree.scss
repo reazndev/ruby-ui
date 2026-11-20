@@ -6,7 +6,7 @@
   --indent: 22px;
   // The chevron's centre, from the row's left edge: the indent guides line up on it.
   --spine: 15px;
-  --guide: var(--row-line);
+  --guide: var(--gray-400);
   display: block;
   min-width: 0;
   color: var(--fg-2);

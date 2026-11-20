@@ -7,8 +7,11 @@ const PAD = 3;
 
 let uid = 0;
 
-/** Smooth path through the points: Catmull-Rom turned into cubic Béziers, softened so it never loops. */
-function smoothPath(points: readonly (readonly [number, number])[]): string {
+/**
+ * An SVG path `d` through the points as one smooth curve: Catmull-Rom turned into cubic Béziers,
+ * softened so it never loops. Empty below two points. Shared by the sparkline and the charts.
+ */
+export function smoothLinePath(points: readonly (readonly [number, number])[]): string {
   if (points.length < 2) return '';
   const k = 0.18;
   return points
@@ -45,7 +48,7 @@ function smoothPath(points: readonly (readonly [number, number])[]): string {
           </linearGradient>
         </defs>
         <path class="ru-spark-area" [attr.d]="area()" [attr.fill]="'url(#' + fillId + ')'" />
-        <path class="ru-spark-line" pathLength="1" [attr.d]="line()" />
+        <path class="ru-spark-line" [attr.d]="line()" />
       </svg>
       @if (end(); as e) {
         <span class="ru-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
@@ -68,7 +71,7 @@ export class RuSparkline {
     return v.map((n, i) => [v.length > 1 ? (i / (v.length - 1)) * W : W / 2, H - PAD - ((n - min) / span) * (H - 2 * PAD)] as const);
   });
 
-  protected readonly line = computed(() => smoothPath(this.points()));
+  protected readonly line = computed(() => smoothLinePath(this.points()));
   protected readonly area = computed(() => (this.points().length > 1 ? `${this.line()}L${W},${H}L0,${H}Z` : ''));
 
   protected readonly end = computed(() => {

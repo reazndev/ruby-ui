@@ -18,12 +18,15 @@ import {
   model,
 } from '@angular/core';
 import { RuCheckbox } from '../choice/checkbox';
+import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RuEmptyState } from '../feedback/empty-state';
 import { hoverZone } from '../foundations/interactions/hover-zone';
 import { motionBlur } from '../foundations/motion/effects';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
-import { RuIcon, ruArrowDown, ruArrowUp, ruChevronsUpDown } from '../icons';
+import { RuIcon, ruArrowDown, ruArrowUp, ruChevronsUpDown, ruInbox } from '../icons';
+import { SAMPLE_ROWS, sampleText } from './placeholder';
 import { RuScrollFade } from './scroll-fade';
 
 export interface RuColumn<T> {
@@ -81,12 +84,18 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
  *
  * Set `--table-max-h` to scroll inside the table under a sticky header. Rows sort in the table;
  * bind `sort` to read or set the order. The header checkbox selects all rows, or clears them.
+ *
+ * `loading` draws the rows as skeleton bones (the auto skeleton; `ruSkeletonDelay` and
+ * `ruSkeletonMinDuration` tune it). With no rows yet, the table lays out sample rows under the
+ * bones; pass sample data instead for bones closer to the real cells. With no rows and not
+ * loading, the table shows an empty state; project your own `ru-empty-state` to change it.
  */
 @Component({
   selector: 'ru-table',
-  imports: [CdkTableModule, NgTemplateOutlet, RuCheckbox, RuIcon, RuShape, RuLayer, RuScrollFade],
+  imports: [CdkTableModule, NgTemplateOutlet, RuCheckbox, RuIcon, RuShape, RuLayer, RuScrollFade, RuEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  hostDirectives: [{ directive: RuAutoSkeleton, inputs: ['ruSkeleton: loading', 'ruSkeletonDelay', 'ruSkeletonMinDuration'] }],
   host: {
     class: 'ru-table',
     '[attr.data-look]': 'look()',
@@ -121,9 +130,10 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
               </td>
             </ng-container>
 
-            @for (col of columns(); track col.key) {
+            @for (col of columns(); track col.key; let c = $index) {
               <ng-container [cdkColumnDef]="col.key">
-                <th cdk-header-cell *cdkHeaderCellDef [attr.data-numeric]="col.numeric ? '' : null" [attr.aria-sort]="ariaSort(col)">
+                <!-- The column names are known while rows load, so they stay as they are. -->
+                <th cdk-header-cell *cdkHeaderCellDef [attr.data-numeric]="col.numeric ? '' : null" [attr.aria-sort]="ariaSort(col)" ruSkeletonSkip>
                   @if (col.sortable) {
                     <button type="button" class="ru-table-sort" [attr.data-active]="sort()?.key === col.key ? '' : null" (click)="sortBy(col)">
                       {{ col.label }}<ru-icon [icon]="sortIcon(col)" />
@@ -133,7 +143,9 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
                   }
                 </th>
                 <td cdk-cell *cdkCellDef="let row" [attr.data-numeric]="col.numeric ? '' : null" [attr.data-label]="col.label">
-                  @if (cellFor(col.key); as cell) {
+                  @if (sampling()) {
+                    {{ sample(row, c, col) }}
+                  } @else if (cellFor(col.key); as cell) {
                     <ng-container *ngTemplateOutlet="cell.template; context: { $implicit: row }" />
                   } @else {
                     {{ valueOf(col, row) }}
@@ -144,6 +156,11 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
 
             <tr cdk-header-row *cdkHeaderRowDef="shown(); sticky: true"></tr>
             <tr cdk-row *cdkRowDef="let row; columns: shown()" class="ru-table-row" [attr.data-selected]="isSelected(row) ? '' : null"></tr>
+            <tr *cdkNoDataRow class="ru-table-empty">
+              <td [attr.colspan]="shown().length">
+                <ng-content select="ru-empty-state"><ru-empty-state variant="row" [icon]="emptyIcon" text="No rows yet" /></ng-content>
+              </td>
+            </tr>
           </table>
         </div>
       </div>
@@ -164,10 +181,16 @@ export class RuTable<T> {
   readonly sort = model<RuSort | null>(null);
 
   private readonly cells = contentChildren(RuCell);
+  private readonly skeleton = inject(RuAutoSkeleton);
 
+  protected readonly emptyIcon = ruInbox;
   protected readonly shown = computed(() => [...(this.selectable() ? ['ru-select'] : []), ...this.columns().map((c) => c.key)]);
 
+  /** Loading with no rows yet: the table lays out sample rows (their indexes) for the bones. */
+  protected readonly sampling = computed(() => this.skeleton.loading() && this.data().length === 0);
+
   protected readonly rows = computed(() => {
+    if (this.sampling()) return SAMPLE_ROWS as unknown as readonly T[];
     const sort = this.sort();
     const col = sort && this.columns().find((c) => c.key === sort.key);
     if (!sort || !col) return [...this.data()];
@@ -185,10 +208,16 @@ export class RuTable<T> {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    // The zone is the body, so the pointer on the header (or the sticky header over scrolled rows)
+    // lights no row.
     afterNextRender(() => {
-      const zone = hoverZone(this.host, 'tr.ru-table-row');
+      const zone = hoverZone(this.host.querySelector<HTMLElement>('tbody')!, 'tr.ru-table-row');
       destroyRef.onDestroy(() => zone.destroy());
     });
+  }
+
+  protected sample(row: number, col: number, column: RuColumn<T>): string {
+    return sampleText(row, col, column.numeric);
   }
 
   protected isSelected(row: T): boolean {
@@ -219,6 +248,8 @@ export class RuTable<T> {
   /**
    * FLIP after a sort: the CDK moves the row elements, so each one starts where it was drawn
    * (mid-glide included) and glides to its new place, blurred along the way (motion rule 3).
+   * A gliding row gets the table's backing (`data-gliding`), so rows that cross cover each other
+   * instead of mixing their text.
    */
   private glide(before: Map<HTMLElement, DOMRect>): void {
     const rows = [...before.keys()].filter((tr) => tr.isConnected);
@@ -228,10 +259,13 @@ export class RuTable<T> {
       .map((tr) => ({ tr, old: before.get(tr)!, now: tr.getBoundingClientRect() }))
       .filter(({ old, now }) => Math.abs(old.top - now.top) >= 1 || Math.abs(old.left - now.left) >= 1)
       .forEach(({ tr, old, now }) => {
-        tr.animate([{ transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }, { transform: 'none' }], {
+        tr.setAttribute('data-gliding', '');
+        const glide = tr.animate([{ transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }, { transform: 'none' }], {
           duration,
           easing: RU_EASE.io,
         });
+        // A cancelled glide is replaced by the next one, which clears the mark when it finishes.
+        glide.onfinish = () => tr.removeAttribute('data-gliding');
         motionBlur(tr, duration, 1.2, 'y');
       });
   }

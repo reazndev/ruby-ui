@@ -105,6 +105,15 @@
   &[data-hot] > td { background: var(--hover-fill); }
   &[data-selected] > td { background: var(--selected-fill); }
   &[data-selected][data-hot] > td { background: var(--selected-fill-hot); }
+  // While rows glide after a sort, each carries the surface under it so crossing rows never mix.
+  &[data-gliding] { background: var(--table-row-bg, var(--table-bg)); }
+}
+
+// No rows: the empty state spans the table.
+.ru-table-empty > td {
+  height: auto;
+  padding: 4px 0;
+  white-space: normal;
 }
 
 // Lines: rows on the ground.
@@ -116,6 +125,7 @@
 // Panel: a raised panel; the header sits in a recessed well that stays put while rows scroll under it.
 .ru-table[data-look='panel'] {
   --table-bg: transparent;
+  --table-row-bg: color-mix(in oklab, var(--s1-top), var(--s1-bot));
 
   .ru-table-panel {
     padding: 6px;

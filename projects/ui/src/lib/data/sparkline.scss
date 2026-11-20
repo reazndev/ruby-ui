@@ -24,7 +24,8 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
+  // The line runs left to right, so a clip sweeping right draws it in. A dash offset would not:
+  // with a non-scaling stroke Chrome lays the dashes out in screen space and a tail shows early.
   animation: ru-spark-draw var(--draw) var(--ease-out) both;
 }
 
@@ -43,9 +44,10 @@
   animation: ru-spark-pop var(--t-enter) var(--ease-spring) var(--draw) both;
 }
 
+// The negative insets leave room for the stroke and its round caps outside the drawing box.
 @keyframes ru-spark-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+  from { clip-path: inset(-4px 100% -4px -4px); }
+  to { clip-path: inset(-4px -4px -4px -4px); }
 }
 @keyframes ru-spark-fade {
   from { opacity: 0; }
