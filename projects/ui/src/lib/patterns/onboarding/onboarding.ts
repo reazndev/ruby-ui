@@ -14,9 +14,9 @@ import { RuCollapsible, RuCollapsibleContent, RuCollapsibleTrigger } from '../..
 import { RuProgress } from '../../display/progress';
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuSlidingNumber } from '../../effects/sliding-number';
-import { RuShape } from '../../foundations/shape';
 import { RuIcon, ruCircle, ruCircleCheck } from '../../icons';
 import { RuSurface } from '../../layout/surface';
+import { RuStepTrack, RuStepTrackStep } from '../../navigation/stepper/step-track';
 
 /** One first-use step. */
 export interface RuOnboardingStep {
@@ -45,7 +45,7 @@ const NONE = '';
  */
 @Component({
   selector: 'ru-onboarding-checklist',
-  imports: [RuSurface, RuShape, RuIcon, RuButton, RuProgress, RuSlidingNumber, RuContentSwap, RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent],
+  imports: [RuSurface, RuStepTrack, RuIcon, RuButton, RuProgress, RuSlidingNumber, RuContentSwap, RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-onboarding', '[attr.data-look]': 'look()' },
@@ -64,6 +64,13 @@ export class RuOnboardingChecklist {
   protected readonly doneCount = computed(() => this.steps().filter((s) => s.done).length);
   /** The first step not done yet. */
   protected readonly next = computed(() => this.steps().find((s) => !s.done) ?? null);
+  /** One groove per step, filled once the step is done. */
+  protected readonly track = computed(() =>
+    this.steps().map((s): RuStepTrackStep => ({
+      state: s.done ? 'done' : 'next',
+      label: s.title + (s.done ? ', done' : ''),
+    })),
+  );
   /** A step the user opened (or `NONE` after closing one) by hand; otherwise the next step is open. */
   private readonly picked = signal<string | null>(null);
   protected readonly open = computed(() => {

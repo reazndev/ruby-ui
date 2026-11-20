@@ -155,17 +155,23 @@ export class RuAutoSkeleton {
     return this.host.getAttribute(STATE_ATTR);
   }
 
-  private setState(state: 'pending' | 'loading' | 'reveal-measure' | 'reveal' | null): void {
+  /** Bones are up: fully (`loading`) or still fading in over the content (`cover`). */
+  private get boned(): boolean {
+    const state = this.state;
+    return state === 'loading' || state === 'cover';
+  }
+
+  private setState(state: 'pending' | 'cover' | 'loading' | 'reveal-measure' | 'reveal' | null): void {
     if (state) this.host.setAttribute(STATE_ATTR, state);
     else this.host.removeAttribute(STATE_ATTR);
-    if (state === 'pending' || state === 'loading') this.host.setAttribute('aria-busy', 'true');
+    if (state === 'pending' || state === 'cover' || state === 'loading') this.host.setAttribute('aria-busy', 'true');
     else this.host.removeAttribute('aria-busy');
   }
 
   private startLoad(): void {
     this.clearMinTimer();
     const cur = this.state;
-    if (cur === 'loading') return;
+    if (this.boned) return;
     if (cur === 'reveal') {
       // Mid-reveal: bones are still on screen, so go straight back to loading without a delay.
       this.showBones(false);
@@ -207,7 +213,7 @@ export class RuAutoSkeleton {
       this.setState(null);
       return;
     }
-    if (this.state !== 'loading') return;
+    if (!this.boned) return;
     const min = Math.max(0, this.minDuration());
     const remaining = min - (performance.now() - this.shownAt);
     if (remaining > 0) {
@@ -224,7 +230,8 @@ export class RuAutoSkeleton {
   private showBones(fadeIn: boolean): void {
     this.clearDelayTimer();
     this.stopAnimations();
-    this.setState('loading');
+    const fade = fadeIn ? this.motion.ms(RU_DURATION.hover) : 0;
+    this.setState(fade ? 'cover' : 'loading');
     this.shownAt = performance.now();
     this.bones ??= this.createBones();
     this.startTracking();
@@ -232,12 +239,26 @@ export class RuAutoSkeleton {
     this.resize.observe(this.host);
     this.mutations.observe(this.host, { childList: true, subtree: true, characterData: true });
     document.fonts?.ready.then(() => this.schedule());
-    if (fadeIn) {
-      const duration = this.motion.ms(RU_DURATION.hover);
-      if (duration) {
-        this.track(this.bones.location.nativeElement.animate([{ opacity: 0 }, {}], { duration, easing: RU_EASE.out }));
-      }
-    }
+    if (fade) this.crossFade(this.bones.location.nativeElement, fade);
+  }
+
+  /**
+   * A reload: the bones fade in over the content while it fades out beneath them, so the region is
+   * never empty. The loading CSS hides content with `!important`, which animations cannot override,
+   * so it applies only once the fade is done.
+   */
+  private crossFade(layer: HTMLElement, duration: number): void {
+    const options = { duration, easing: RU_EASE.out, fill: 'forwards' as const };
+    const bones = layer.animate([{ opacity: 0 }, {}], options);
+    this.track(bones);
+    revealPieces(this.host, layer).forEach((piece) =>
+      this.track(piece.el.animate(piece.block ? [{}, { opacity: 0 }] : [{}, { color: 'transparent' }], options)),
+    );
+    bones.finished.then(() => {
+      if (this.state !== 'cover') return;
+      this.setState('loading');
+      this.stopAnimations();
+    }, () => {});
   }
 
   private createBones(): ComponentRef<RuBones> {
@@ -359,7 +380,9 @@ export class RuAutoSkeleton {
 
   /** Loading ended: the bones dissolve top to bottom while the content sharpens in behind them. */
   private reveal(): void {
-    if (this.state !== 'loading') return;
+    if (!this.boned) return;
+    // Loading may end while the bones still fade in: their cross-fade gives way to the reveal.
+    this.stopAnimations();
     this.release();
     const layer = this.bones?.location.nativeElement as HTMLElement | undefined;
     const spread = this.motion.ms(RU_DURATION.move);

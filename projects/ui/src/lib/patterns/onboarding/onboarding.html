@@ -23,19 +23,7 @@
         }
       </ru-content-swap>
     </div>
-    <ol class="ru-ob-dots" aria-label="Steps">
-      @for (step of steps(); track step.id) {
-        <li
-          class="ru-ob-dot"
-          ruShape
-          [attr.data-layer]="step.done ? 1 : -1"
-          [attr.data-paint]="step.done ? 'primary' : null"
-          [attr.data-next]="next()?.id === step.id ? '' : null"
-          [attr.data-fresh]="fresh().has(step.id) ? '' : null"
-          [attr.aria-label]="step.title + (step.done ? ', done' : '')"
-        ></li>
-      }
-    </ol>
+    <ru-step-track [steps]="track()" aria-label="Steps" />
   } @else {
     <ru-progress [value]="doneCount()" [max]="total()" aria-label="Setup progress" />
     <ol class="ru-ob-steps">

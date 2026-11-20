@@ -4,6 +4,7 @@ export * from './sidebar/sidebar';
 export * from './top-bar/top-bar';
 export * from './breadcrumbs/breadcrumbs';
 export * from './pagination/pagination';
+export * from './stepper/step-track';
 export * from './stepper/stepper';
 export * from './tab-bar/tab-bar';
 export * from './toc/toc';

@@ -74,7 +74,11 @@
   &::-webkit-search-cancel-button { appearance: none; }
 }
 
-.ru-input { height: 100%; }
+// Unfocused, a long value ends in an ellipsis instead of being cut mid-letter.
+.ru-input {
+  height: 100%;
+  text-overflow: ellipsis;
+}
 
 .ru-field-footer {
   display: flex;

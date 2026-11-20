@@ -73,10 +73,19 @@ const clock = (s: number) => {
           [ngpSliderMax]="duration() || 1"
           ngpSliderStep="0.1"
           (ngpSliderValueChange)="seek($event)"
+          (pointerdown)="keyed.set(false)"
         >
           <div class="ru-video-track" ngpSliderTrack>
             <div class="ru-video-fill" ngpSliderRange></div>
-            <span class="ru-video-thumb" ngpSliderThumb aria-label="Seek" [attr.aria-valuetext]="clock(time())"></span>
+            <span
+              class="ru-video-thumb"
+              ngpSliderThumb
+              aria-label="Seek"
+              [attr.aria-valuetext]="clock(time())"
+              [attr.data-keyed]="keyed() ? '' : null"
+              (keydown)="keyed.set(true)"
+              (blur)="keyed.set(false)"
+            ></span>
           </div>
         </div>
         <span class="ru-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
@@ -100,6 +109,8 @@ export class RuVideo {
   protected readonly time = signal(0);
   protected readonly duration = signal(0);
   protected readonly idle = signal(false);
+  /** Arrow keys seek after a click focused the thumb: the slider still counts it as pointer focus. */
+  protected readonly keyed = signal(false);
   protected readonly clock = clock;
   protected readonly playIcon = ruPlay;
   protected readonly pauseIcon = ruPause;
@@ -136,6 +147,6 @@ export class RuVideo {
   protected wake(): void {
     this.idle.set(false);
     clearTimeout(this.timer);
-    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':has(:focus-visible)') || this.idle.set(true), IDLE);
+    if (this.playing()) this.timer = setTimeout(() => this.host.matches(':has(:focus-visible, [data-keyed])') || this.idle.set(true), IDLE);
   }
 }

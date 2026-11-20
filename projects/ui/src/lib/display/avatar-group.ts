@@ -25,8 +25,8 @@ export interface RuAvatarPerson {
   readonly status?: RuAvatarStatus | null;
 }
 
-/** Stagger between avatars as the stack fans, as in the hover roster (also in the styles). */
-const STAGGER = 12;
+/** Stagger between avatars as a stack fans (the 12ms in the shared fan mixin, styles/_fan.scss). */
+export const FAN_STAGGER = 12;
 
 /**
  * Overlapping avatars, each cut around the one before it with an even ring, and a "+n" count when
@@ -77,35 +77,7 @@ const STAGGER = 12;
     '(focusin)': 'enterFocus($event)',
     '(focusout)': 'leaveFocus($event)',
   },
-  styles: `
-    .ru-avatar-group {
-      --overlap: calc(var(--group-size) * -0.3);
-      display: inline-flex;
-      max-width: 100%;
-      vertical-align: middle;
-    }
-    .ru-avatar-group[data-open] { --overlap: var(--fan-gap); }
-    .ru-avatar-group-row {
-      display: flex;
-      align-items: center;
-    }
-    .ru-avatar-group-row > .ru-avatar {
-      outline: none;
-      transition:
-        margin-left var(--t-move) var(--ease-spring) calc(var(--i, 0) * 12ms * var(--speed)),
-        translate var(--t-hover) var(--ease-out);
-    }
-    .ru-avatar-group-row > .ru-avatar + .ru-avatar { margin-left: var(--overlap); }
-    /* Each avatar's hit area reaches halfway into the gaps around it, so the pointer is always
-       over the nearest one and its tooltip stays up between avatars. */
-    .ru-avatar-group-row > .ru-avatar::after {
-      content: '';
-      position: absolute;
-      inset: 0 calc(max(0px, var(--overlap)) / -2);
-    }
-    .ru-avatar-group-row > .ru-avatar:hover { translate: 0 0.5px; }
-    .ru-avatar-group-row > .ru-avatar:focus-visible > .ru-avatar-body { --s-focus: 1; }
-  `,
+  styleUrl: './avatar-group.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -140,7 +112,7 @@ export class RuAvatarGroup {
       untracked(() => {
         const count = this.avatars().length;
         stop?.();
-        const end = performance.now() + this.motion.ms(RU_DURATION.move + STAGGER * count) + 60;
+        const end = performance.now() + this.motion.ms(RU_DURATION.move + FAN_STAGGER * count) + 60;
         stop = this.animator.drive(
           (now) => now < end,
           () => this.avatars().map((a) => a.outline()),

@@ -45,6 +45,8 @@ const PAINT_LAYERS = new Set(['ru-shape', 'ru-shape-ring']);
 const CONTROL_MAX_HEIGHT = 64;
 /** Icons up to this size get round bones; a bare glyph has no corners of its own. */
 const ICON_MAX = 32;
+/** Corner radius of a canvas bone; a canvas has no corners of its own. */
+const CANVAS_RADIUS = 12;
 /** Pieces of text closer than this (× font size) on one line in the same block are one label and one bar. */
 const SAME_LABEL_GAP = 0.5;
 const TAU = Math.PI * 2;
@@ -189,7 +191,19 @@ function blockRadii(el: Element, cs: CSSStyleDeclaration, rect: DOMRect): [numbe
     const pr = radiiOf(pcs, rect.width, rect.height);
     if (pr.some(Boolean)) return pr;
   }
-  return side <= ICON_MAX ? [side / 2, side / 2, side / 2, side / 2] : own;
+  if (side <= ICON_MAX) return [side / 2, side / 2, side / 2, side / 2];
+  // A canvas draws its own picture (a chart, a dot matrix) on a plain box: soften the bone's corners.
+  if (tagOf(el) === 'canvas') return [CANVAS_RADIUS, CANVAS_RADIUS, CANVAS_RADIUS, CANVAS_RADIUS];
+  return own;
+}
+
+/**
+ * The box an element holds in the layout. An absolutely placed canvas or image may bleed past its
+ * parent for a glow or shadow (the dot matrix); its bone keeps to the parent's box.
+ */
+function layoutBox(el: Element, cs: CSSStyleDeclaration): DOMRect {
+  const parent = el.parentElement;
+  return parent && cs.position === 'absolute' && MEDIA.has(tagOf(el)) ? parent.getBoundingClientRect() : el.getBoundingClientRect();
 }
 
 function intersect(a: Rect, b: Rect | null): Rect | null {
@@ -374,7 +388,7 @@ function walk(root: HTMLElement, layer: Element | null, visitor: Visitor): void 
       // Visually hidden text, for screen readers only.
       if (clips && (rect.width <= 1 || rect.height <= 1)) continue;
       if (isBlock(el, cs, rect)) {
-        const visible = intersect(rect, clip);
+        const visible = intersect(layoutBox(el, cs), clip);
         if (visible && rect.width >= 1 && rect.height >= 1) visitor.block(el, cs, visible);
         continue;
       }
@@ -455,7 +469,7 @@ export function measureBones(root: HTMLElement, layer: HTMLElement): { bones: Bo
   walk(root, layer, {
     block(el, cs, rect) {
       const r = local(rect);
-      const box = el.getBoundingClientRect();
+      const box = layoutBox(el, cs);
       const bone: Bone = {
         x: r.left,
         y: r.top,

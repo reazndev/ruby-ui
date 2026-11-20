@@ -72,7 +72,7 @@ export class GroupDemo {
   `,
   styles: `
     :host { display: flex; align-items: center; gap: 16px; }
-    .pair { display: flex; flex-direction: column; gap: 18px; width: 220px; --neck: 96px; }
+    .pair { display: flex; flex-direction: column; gap: 28px; width: 220px; --neck: 72px; }
     .card { display: flex; align-items: baseline; justify-content: space-between; height: 56px; box-sizing: border-box; padding: 18px 18px 0; border-radius: var(--r-card); }
     .card span { font-size: 13px; color: var(--fg-2); }
     .card b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -88,7 +88,7 @@ export class BridgeDemo {
   protected toggle(shape: RuShape): void {
     this.joined.update((j) => !j);
     // Past zero, so the spring's bounce can't rejoin the halves once they snap.
-    shape.animateTo({ '--neck': this.joined() ? 96 : -12 });
+    shape.animateTo({ '--neck': this.joined() ? 72 : -12 });
   }
 }
 
