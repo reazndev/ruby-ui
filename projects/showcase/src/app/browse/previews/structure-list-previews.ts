@@ -11,18 +11,13 @@ import {
   RuSelectableList,
   RuSortableItem,
   RuSortableList,
-  RuSplitAccordion,
-  RuSplitAccordionItem,
   RuTree,
   RuTreeNode,
   RuVirtualItem,
   RuVirtualList,
-  ruBell,
   ruChevronDown,
-  ruCreditCard,
   ruFileText,
   ruInbox,
-  ruLock,
   ruSend,
   ruStar,
 } from '@ruby/ui';
@@ -115,33 +110,6 @@ export class DescriptionListPreview {
 
   constructor() {
     previewLoop([0, 1].map((i) => () => this.plan.set(i)));
-  }
-}
-
-/** One spring opens an item, splits the stack and rounds every corner it touches. */
-@Component({
-  selector: 'sc-split-accordion-preview',
-  imports: [RuSplitAccordion, RuSplitAccordionItem],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-split-accordion [value]="open()">
-      @for (row of rows; track row.value) {
-        <ru-split-accordion-item [value]="row.value" [title]="row.title" [icon]="row.icon">{{ row.body }}</ru-split-accordion-item>
-      }
-    </ru-split-accordion>
-  `,
-  styles: ':host { width: min(100%, 260px); font-size: 13px; }',
-})
-export class SplitAccordionPreview {
-  protected readonly rows = [
-    { value: 'payments', title: 'Payments', icon: ruCreditCard, body: 'Cards and payouts.' },
-    { value: 'alerts', title: 'Alerts', icon: ruBell, body: 'Email and push.' },
-    { value: 'security', title: 'Security', icon: ruLock, body: 'Keys and sessions.' },
-  ];
-  protected readonly open = signal<string | null>('payments');
-
-  constructor() {
-    previewLoop(['payments', 'alerts', 'security', null].map((v) => () => this.open.set(v)));
   }
 }
 

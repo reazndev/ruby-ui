@@ -24,7 +24,6 @@ export const STRUCTURE_PREVIEWS: Record<string, PreviewEntry> = {
   'disp-collapsible': { load: () => list().then((m) => m.CollapsiblePreview) },
   'disp-list': { load: () => list().then((m) => m.ListPreview) },
   'disp-description-list': { load: () => list().then((m) => m.DescriptionListPreview) },
-  'sig-accordion': { load: () => list().then((m) => m.SplitAccordionPreview) },
   'data-selectable-list': { load: () => list().then((m) => m.SelectableListPreview) },
   'data-virtual-list': { load: () => list().then((m) => m.VirtualListPreview) },
   'data-tree': { load: () => list().then((m) => m.TreePreview) },

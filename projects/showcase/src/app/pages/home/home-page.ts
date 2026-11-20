@@ -4,6 +4,7 @@ import { BrowseCard } from '../../browse/browse-card';
 import { BrowseHero } from '../../browse/browse-hero';
 import { PREVIEWS } from '../../browse/previews';
 import { PAGES, PAGE_GROUPS } from '../registry';
+import { provideMenuConfig } from 'ng-primitives/menu';
 
 const ALL = 'All';
 
@@ -16,6 +17,8 @@ const CARDS = PAGES.filter((p) => p.group !== 'Start')
 @Component({
   selector: 'sc-home-page',
   imports: [BrowseHero, BrowseCard, RuButton, RuSegmented, RuToggle],
+  // Menus inside preview cards open in the card's stage; blocking page scroll would freeze the page.
+  providers: [provideMenuConfig({ scrollBehavior: 'reposition' })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-browse-hero [(query)]="query" />
