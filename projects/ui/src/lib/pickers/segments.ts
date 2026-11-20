@@ -140,6 +140,7 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
           >} @else {<ru-sliding-number
             [value]="values()[i]!"
             [direction]="roll()"
+            [max]="spec.max"
             [announce]="false"
             [format]="{ minimumIntegerDigits: spec.digits, useGrouping: false }"
           />}</span
