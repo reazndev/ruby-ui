@@ -19,7 +19,7 @@ type Effect = 'none' | 'dither' | 'ascii' | 'halftone';
   template: `
     <sc-page title="Gradient" lede="Soft folds of color that rise from the ground and melt back into it. Any pixel effect can use it as its source.">
       <sc-section title="Tweak">
-        <div class="tweak">
+        <div class="px-tweak">
           <ru-aspect-frame ratio="16/9">
             @switch (effect()) {
               @case ('dither') {
@@ -38,7 +38,7 @@ type Effect = 'none' | 'dither' | 'ascii' | 'halftone';
               }
             }
           </ru-aspect-frame>
-          <div class="controls">
+          <div class="px-controls">
             <ru-segmented [value]="stops()" (valueChange)="stops.set($event ?? '5')" aria-label="Color stops">
               @for (n of stopCounts; track n) {
                 <button [ruToggle]="n">{{ n }} stops</button>
@@ -56,7 +56,7 @@ type Effect = 'none' | 'dither' | 'ascii' | 'halftone';
                 <button ruToggle="half">Half</button>
                 <button ruToggle="quarter">Quarter</button>
               </ru-segmented>
-              <ru-slider class="grain" label="Grain" [min]="0" [max]="1" [step]="0.02" [(value)]="grain" />
+              <ru-slider class="px-slider" label="Grain" [min]="0" [max]="1" [step]="0.02" [(value)]="grain" />
             }
           </div>
         </div>
@@ -64,11 +64,6 @@ type Effect = 'none' | 'dither' | 'ascii' | 'halftone';
     </sc-page>
   `,
   styleUrl: '../pixel-shared/pixel.scss',
-  styles: `
-    .tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .grain { width: min(240px, 100%); }
-  `,
 })
 export class PixelGradientPage {
   protected readonly stopCounts = Object.keys(STOPS);

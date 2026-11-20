@@ -117,6 +117,11 @@ export class PixelSurface {
     this.raf = requestAnimationFrame(this.frame);
   }
 
+  /** Hides the canvas, so a source that failed shows the browser's own fallback, such as alt text. */
+  hide(hidden: boolean): void {
+    this.canvas.style.visibility = hidden ? 'hidden' : '';
+  }
+
   destroy(): void {
     this.pause();
     this.cleanups.forEach((fn) => fn());

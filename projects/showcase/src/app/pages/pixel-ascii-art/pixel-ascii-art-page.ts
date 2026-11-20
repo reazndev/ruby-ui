@@ -1,5 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { AsciiPatternName } from '@ruby/ui';
 import { PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
+
+const HEAT = ['--fg-3', '--fg', '--ruby-900'];
+const COLORS: Record<string, string | readonly string[]> = { ink: '--fg-2', ruby: '--ruby-900', heat: HEAT };
 
 @Component({
   selector: 'sc-pixel-ascii-art-page',
@@ -22,8 +26,28 @@ import { PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
           </div>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Tweak">
+        <div class="px-tweak">
+          <ru-ascii-art class="art" [pattern]="pattern()" [cell]="cell()" [color]="color()" label="Tweakable pattern" />
+          <div class="px-controls">
+            <ru-segmented [value]="pattern()" (valueChange)="pattern.set($event ?? 'noise')" aria-label="Pattern">
+              <button ruToggle="noise">Noise</button>
+              <button ruToggle="torus">Torus</button>
+              <button ruToggle="wave">Wave</button>
+            </ru-segmented>
+            <ru-segmented [value]="colorName()" (valueChange)="colorName.set($event ?? 'heat')" aria-label="Color">
+              <button ruToggle="heat">Heat</button>
+              <button ruToggle="ink">Ink</button>
+              <button ruToggle="ruby">Ruby</button>
+            </ru-segmented>
+            <ru-slider class="px-slider" label="Cell" [min]="6" [max]="18" [(value)]="cell" />
+          </div>
+        </div>
+      </sc-section>
     </sc-page>
   `,
+  styleUrl: '../pixel-shared/pixel.scss',
   styles: `
     .art { width: 100%; aspect-ratio: 4 / 3; }
     .loaders { display: flex; flex-direction: column; align-items: center; gap: 22px; }
@@ -34,5 +58,9 @@ import { PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
   `,
 })
 export class PixelAsciiArtPage {
-  protected readonly heat = ['--fg-3', '--fg', '--ruby-900'];
+  protected readonly heat = HEAT;
+  protected readonly pattern = signal<AsciiPatternName>('noise');
+  protected readonly colorName = signal('heat');
+  protected readonly color = computed(() => COLORS[this.colorName()]);
+  protected readonly cell = signal(10);
 }

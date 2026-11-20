@@ -9,7 +9,7 @@ import { RU_DURATION } from '../../foundations/motion/motion';
 import { blueNoise, hash3, thresholdAt, valueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
 import { PixelTrigger, easeOut } from './reveal';
-import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourcePolled, sourceReady } from './source';
+import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceFailed, sourcePolled, sourceReady } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 /** Character ramp from empty to dense. The first character should be a space. */
@@ -227,6 +227,12 @@ export class AsciiEffect extends AsciiBase {
     this.surface.invalidate();
   }
 
+  /** Plays the `view` scramble-in again. */
+  replay(): void {
+    this.introStart = -1;
+    this.surface.invalidate();
+  }
+
   override destroy(): void {
     this.unlisten();
     if (this.src) this.src.style.opacity = '';
@@ -240,7 +246,11 @@ export class AsciiEffect extends AsciiBase {
 
   protected override render(f: PixelFrame, themeChanged: boolean): boolean {
     const src = this.source();
-    if (!src || !sourceReady(src)) return false;
+    const failed = !!src && sourceFailed(src);
+    this.surface.hide(failed);
+    // The media stays in the DOM for its size and alt text; it shows only when it failed.
+    if (src) src.style.opacity = failed ? '' : '0';
+    if (!src || failed || !sourceReady(src)) return false;
     const { ramp, cell, color, trigger, pointer } = this.options;
     if (this.grid(f, cell, ramp)) {
       this.dirty = true;
@@ -348,7 +358,6 @@ export class AsciiEffect extends AsciiBase {
       if (this.src) this.src.style.opacity = '';
       this.src = src;
       this.dirty = true;
-      if (src) src.style.opacity = '0';
       this.unlisten = src
         ? onSourceChange(src, () => {
             this.dirty = true;

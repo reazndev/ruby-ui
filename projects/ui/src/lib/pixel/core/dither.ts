@@ -7,7 +7,7 @@ import { RU_DURATION } from '../../foundations/motion/motion';
 import { ThresholdMap, bayer, blueNoise, thresholdAt } from './noise';
 import { Rgb, resolveRamp } from './palette';
 import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
-import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceLive, sourcePolled, sourceReady } from './source';
+import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceFailed, sourceLive, sourcePolled, sourceReady } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 export type DitherAlgorithm = 'bayer2' | 'bayer4' | 'bayer8' | 'blue-noise' | 'floyd-steinberg' | 'atkinson';
@@ -132,6 +132,13 @@ export class DitherEffect {
     this.surface.invalidate();
   }
 
+  /** Plays the `view` entrance again. */
+  replay(): void {
+    this.mask = null;
+    this.entered = false;
+    this.surface.invalidate();
+  }
+
   destroy(): void {
     this.unlisten();
     this.surface.destroy();
@@ -139,7 +146,9 @@ export class DitherEffect {
 
   private draw(f: PixelFrame): boolean {
     const src = this.source();
-    if (!src || !sourceReady(src) || !f.width) return false;
+    const failed = !!src && sourceFailed(src);
+    this.surface.hide(failed);
+    if (!src || failed || !sourceReady(src) || !f.width) return false;
     const { algorithm, pixel, trigger } = this.options;
     const cell = Math.max(1, Math.round(pixel * f.dpr));
     const cols = Math.ceil(f.width / cell);

@@ -7,7 +7,7 @@ import { GlProgram, glDraw, glProgram } from './gl';
 import { blueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
 import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
-import { PixelSource, Sampler, coverCrop, findSource, onSourceChange, sourcePolled, sourceReady, sourceSize } from './source';
+import { PixelSource, Sampler, coverCrop, findSource, onSourceChange, sourceFailed, sourcePolled, sourceReady, sourceSize } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 export type PixelFxMode = 'pixelate' | 'halftone' | 'crt';
@@ -210,7 +210,9 @@ export class PixelFx {
 
   private draw(f: PixelFrame): boolean {
     const src = this.source();
-    if (!src || !sourceReady(src) || !f.width) return false;
+    const failed = !!src && sourceFailed(src);
+    this.surface.hide(failed);
+    if (!src || failed || !sourceReady(src) || !f.width) return false;
     const { mode, cell: cellCss, color, trigger, pointer } = this.options;
     const cell = Math.max(2, Math.round(cellCss * f.dpr));
     const cols = Math.ceil(f.width / cell);

@@ -11,3 +11,6 @@ ru-aspect-frame { width: 100%; }
 .px-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; width: 100%; }
 .px-grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .px-cap { margin-top: 6px; font-size: 12px; color: var(--fg-3); text-align: center; }
+.px-tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.px-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.px-slider { width: min(220px, 100%); }
