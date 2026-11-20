@@ -117,7 +117,7 @@ export class ComboboxPreview {
     <ru-multi-select [options]="labels" [value]="picked()" placeholder="Labels" aria-label="Labels" />
     <ru-multi-select look="count" [options]="labels" [value]="picked()" placeholder="Labels" aria-label="Labels" />
   `,
-  styles: ':host { display: grid; justify-items: center; gap: 12px; min-width: 0; width: min(100%, 240px); }',
+  styles: ':host { display: grid; gap: 12px; min-width: 0; width: min(100%, 240px); }',
 })
 export class MultiSelectPreview {
   protected readonly labels = LABELS;

@@ -126,7 +126,7 @@ export class RatingPreview {
 })
 export class FormFieldPreview {
   protected readonly at = ruAtSign;
-  protected readonly email = new FormControl('', { nonNullable: true, validators: [Validators.email] });
+  protected readonly email = new FormControl('mia@ruby.dev', { nonNullable: true, validators: [Validators.email] });
 
   constructor() {
     const set = (v: string) => {
@@ -140,7 +140,7 @@ export class FormFieldPreview {
       set('mia');
       return 1800;
     };
-    previewLoop([() => set(''), ...steps]);
+    previewLoop([() => set('mia@ruby.dev'), () => set(''), ...steps]);
   }
 }
 
@@ -149,19 +149,20 @@ export class FormFieldPreview {
   selector: 'sc-textarea-preview',
   imports: [RuField, RuTextarea],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-field><textarea #area ruTextarea rows="1" placeholder="What changed?" aria-label="Description" tabindex="-1"></textarea></ru-field>`,
+  template: `<ru-field><textarea #area ruTextarea rows="1" placeholder="What changed?" [value]="notes.join('\\n')" aria-label="Description" tabindex="-1"></textarea></ru-field>`,
   styles: ':host { min-width: 0; width: min(100%, 230px); }',
 })
 export class TextareaPreview {
+  protected readonly notes = ['Moves the toast stack', 'above sheets.', 'Fixes the focus ring.'];
   private readonly area = viewChild.required<ElementRef<HTMLTextAreaElement>>('area');
 
   constructor() {
-    const lines = ['Moves the toast stack', 'above sheets.', 'Fixes the focus ring.'];
+    const lines = this.notes;
     const write = (n: number) => () => {
       typeInto(this.area().nativeElement, lines.slice(0, n).join('\n'));
       return n === lines.length ? 2400 : 1400;
     };
-    previewLoop([write(0), write(1), write(2), write(3)]);
+    previewLoop([write(3), write(0), write(1), write(2)]);
   }
 }
 
@@ -173,7 +174,7 @@ export class TextareaPreview {
   template: `
     <ru-field ruSearch>
       <ru-icon [icon]="search" />
-      <input #input ruInput type="search" placeholder="Find a component" aria-label="Find a component" tabindex="-1" />
+      <input #input ruInput type="search" value="segmented" placeholder="Search" aria-label="Search" tabindex="-1" />
       <button ruSearchClear tabindex="-1"></button>
       <ru-kbd keys="mod+k" />
     </ru-field>
@@ -186,7 +187,7 @@ export class SearchPreview {
 
   constructor() {
     const set = (v: string) => typeInto(this.input().nativeElement, v);
-    previewLoop([() => set(''), ...typing('segmented', set, 110)]);
+    previewLoop([() => set('segmented'), () => set(''), ...typing('segmented', set, 110)]);
   }
 }
 
@@ -208,7 +209,7 @@ export class SearchPreview {
   styles: ':host { min-width: 0; width: min(100%, 240px); }',
 })
 export class PasswordPreview {
-  protected readonly pw = signal('');
+  protected readonly pw = signal('Ruby-2026!north');
   protected readonly shown = signal(false);
 
   constructor() {
@@ -216,7 +217,7 @@ export class PasswordPreview {
       this.pw.set(pw);
       this.shown.set(shown);
     };
-    previewLoop([set(''), set('ruby'), set('ruby2026'), set('Ruby-2026!'), set('Ruby-2026!', true), set('Ruby-2026!north', true)], 1500);
+    previewLoop([set('Ruby-2026!north'), set(''), set('ruby'), set('ruby2026'), set('Ruby-2026!'), set('Ruby-2026!', true)], 1500);
   }
 }
 
@@ -284,13 +285,17 @@ export class NumberPreview {
   styles: ':host { display: grid; align-content: start; gap: 10px; min-width: 0; width: min(100%, 250px); min-height: 112px; }',
 })
 export class UploadPreview {
-  protected readonly progress = signal<number | null>(null);
+  protected readonly progress = signal<number | null>(1);
   private readonly zone = viewChild.required(RuDropzone, { read: ElementRef });
 
   constructor() {
     const drag = (type: string) => this.zone().nativeElement.dispatchEvent(new DragEvent(type, { bubbles: true }));
     previewLoop([
-      () => this.progress.set(null),
+      () => this.progress.set(1),
+      () => {
+        this.progress.set(null);
+        return 900;
+      },
       () => drag('dragenter'),
       () => {
         drag('dragleave');
@@ -302,7 +307,6 @@ export class UploadPreview {
         this.progress.set(0.85);
         return 900;
       },
-      () => this.progress.set(1),
     ], 1300);
   }
 }
