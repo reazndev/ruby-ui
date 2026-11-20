@@ -47,7 +47,7 @@ export class RuSplitButton {
   readonly variant = input<RuButtonGroupVariant>('primary');
   readonly size = input<RuButtonSize>('md');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** The menu template (an element with `ngpMenu`). */
+  /** The menu template, a `<ru-menu>`. */
   readonly menu = input.required<NgpOverlayContent<unknown>>();
   /** Accessible name of the toggle. */
   readonly menuLabel = input('More options');
