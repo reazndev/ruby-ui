@@ -15,7 +15,7 @@ const lines = (s: string, n: number) => Array.from({ length: Math.ceil(s.length 
   template: `
     <sc-page title="Dot text" lede="A 5×7 dot font. Changes animate per dot. Click a word to change it from the pointer.">
       <sc-versions>
-        <sc-version name="Dissolve" label="default; from touch when a pointer changed it">
+        <sc-version name="Dissolve" label="default">
           <ru-dot-text [text]="word()" [cells]="7" align="center" [dot]="5" (click)="next()" />
         </sc-version>
         <sc-version name="Travel" label='transition="travel"'>

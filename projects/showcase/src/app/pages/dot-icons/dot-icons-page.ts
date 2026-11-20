@@ -8,9 +8,9 @@ import { every } from '../dot-kit/dot-kit';
   imports: [SC_KIT, RuDotIcon, RuInteractive, RuHoverZone],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Pixel icons" [lede]="names.length + ' icons on one 9×9 grid, so any icon morphs into any other.'">
+    <sc-page title="Pixel icons" [lede]="names.length + ' icons on one 9×9 grid, so any icon morphs into any other. Pick one from the set: the change starts where you clicked.'">
       <sc-versions>
-        <sc-version name="Dissolve" label="default; from touch when a pointer changed it">
+        <sc-version name="Dissolve" label="default">
           <ru-dot-icon [name]="current()" [dot]="9" />
         </sc-version>
         <sc-version name="Travel" label='transition="travel"'>
