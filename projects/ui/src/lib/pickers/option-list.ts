@@ -78,6 +78,8 @@ export class RuOptionList {
    * popup are always engaged while open.
    */
   readonly quiet = input(false, { transform: booleanAttribute });
+  /** Id of the option the highlight rests on while the list is quiet and the pointer is away. */
+  readonly rest = input<string | null>(null);
   /** Asks the primitive to activate the option with this id (the pointer is nearest to it). */
   readonly activate = output<string>();
 
@@ -106,11 +108,11 @@ export class RuOptionList {
     inject(DestroyRef).onDestroy(() => this.zone?.destroy());
     afterRenderEffect({
       read: () => {
-        const id = this.active();
         const engaged = !this.quiet() || this.pointer();
-        const el = engaged && id ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
+        const id = engaged ? (this.active() ?? this.rest()) : this.rest();
+        const el = id ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
         this.highlight.set(el);
-        if (el) this.clearFade(el);
+        if (el && engaged) this.clearFade(el);
       },
     });
   }
