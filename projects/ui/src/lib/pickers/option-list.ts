@@ -95,9 +95,13 @@ export class RuOptionList {
   constructor() {
     afterNextRender(() => {
       this.viewport = this.host.querySelector<HTMLElement>('.ru-scroll-viewport');
-      // The primitive owns the keyboard (focus stays on the trigger, field or listbox). A focusable
-      // viewport would add a second tab stop and take focus on a click between rows.
-      this.viewport?.removeAttribute('tabindex');
+      // The primitive owns the keyboard (focus stays on the trigger, field or listbox). -1, not
+      // none: Chrome makes a scroller without focusable children a tab stop of its own.
+      this.viewport?.setAttribute('tabindex', '-1');
+      // A press in a gap between rows must not move focus to the viewport either.
+      this.viewport?.addEventListener('mousedown', (e) => {
+        if (!(e.target as Element).closest(OPTION)) e.preventDefault();
+      });
       this.zone = hoverZone(this.host, OPTION, (item) => {
         this.hot = item;
         this.follow();

@@ -8,6 +8,7 @@ import {
   afterRenderEffect,
   booleanAttribute,
   computed,
+  effect,
   inject,
   input,
   linkedSignal,
@@ -164,6 +165,12 @@ export class RuCalendarMonth {
   private readonly grid = viewChild.required('grid', { read: ElementRef<HTMLElement> });
 
   constructor() {
+    // The picked day (or the range start), not today, is the grid's tab stop (ARIA date grid).
+    // Only the uncontrolled default: a bound `focusedDate` still wins.
+    effect(() => {
+      const picked = this.single()?.date() ?? this.range()?.startDate();
+      if (picked) untracked(() => this.state().setDefaultFocusedDate(picked));
+    });
     let shown: number | undefined;
     let snap: SwapSnapshot | null = null;
     afterRenderEffect({
