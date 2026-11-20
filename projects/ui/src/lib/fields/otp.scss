@@ -69,9 +69,13 @@
   }
 }
 
+// Fills the cell: it is the click target that focuses the code input.
 .ru-otp-char {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
+  display: grid;
+  place-items: center;
   font: 600 20px/1 var(--font);
   font-variant-numeric: tabular-nums;
 
