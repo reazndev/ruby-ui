@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuToc, RuTocItem, RuTocVariant } from '@ruby/ui';
+import { RuToc, RuTocItem } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
@@ -8,27 +8,24 @@ import { SC_KIT } from '../../kit/kit';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Table of contents" lede="Section links that follow the scroll.">
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="doc">
-              <ru-toc [items]="itemsFor(v.name)" [scrollRoot]="article" [variant]="v.variant" />
-              <article #article>
-                @for (s of sections; track s.id) {
-                  <section>
-                    <h3 [id]="v.name + s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
-                    <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
-                    <p>Every surface is drawn by one shape engine with G2 corners.</p>
-                  </section>
-                }
-              </article>
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+      <sc-section title="Follows the scroll">
+        <div class="doc">
+          <ru-toc [items]="sections" [scrollRoot]="article" />
+          <article #article>
+            @for (s of sections; track s.id) {
+              <section>
+                <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
+                <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
+                <p>Every surface is drawn by one shape engine with G2 corners.</p>
+              </section>
+            }
+          </article>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: `
+    sc-section { max-width: 640px; }
     .doc { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 16px; width: 100%; height: 280px; }
     ru-toc { align-self: start; }
     article { overflow: auto; padding-right: 8px; overscroll-behavior: contain; }
@@ -41,21 +38,11 @@ import { SC_KIT } from '../../kit/kit';
 })
 export class NavTocPage {
   protected readonly sections: RuTocItem[] = [
-    { id: 'intro', label: 'Introduction' },
-    { id: 'layers', label: 'Layers' },
-    { id: 'paint', label: 'Paint', level: 2 },
-    { id: 'shape', label: 'Shape engine' },
-    { id: 'corners', label: 'Inverted corners', level: 2 },
-    { id: 'motion', label: 'Motion' },
+    { id: 'toc-intro', label: 'Introduction' },
+    { id: 'toc-layers', label: 'Layers' },
+    { id: 'toc-paint', label: 'Paint', level: 2 },
+    { id: 'toc-shape', label: 'Shape engine' },
+    { id: 'toc-corners', label: 'Inverted corners', level: 2 },
+    { id: 'toc-motion', label: 'Motion' },
   ];
-  protected readonly versions: { name: string; label: string; variant: RuTocVariant }[] = [
-    { name: 'A', label: 'Ruby rail', variant: 'rail' },
-    { name: 'B', label: 'Raised pill', variant: 'pill' },
-  ];
-  private readonly cache = new Map<string, RuTocItem[]>();
-
-  protected itemsFor(prefix: string): RuTocItem[] {
-    if (!this.cache.has(prefix)) this.cache.set(prefix, this.sections.map((s) => ({ ...s, id: prefix + s.id })));
-    return this.cache.get(prefix)!;
-  }
 }

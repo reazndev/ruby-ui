@@ -10,6 +10,20 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
+  padding-left: 4px;
+
+  // A −2 groove on the left; the ruby thumb rides in it.
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--n2-top), var(--n2-bot));
+    box-shadow: inset 1px 0 1.5px var(--n2-inset), 0 0 0 1px var(--n2-ring);
+  }
 }
 
 .ru-toc-link {
@@ -32,24 +46,12 @@
   &[aria-current] { color: var(--fg); }
 }
 
-.ru-toc-thumb { z-index: 0; border-radius: 10px; }
+.ru-toc-thumb {
+  z-index: 0;
+  overflow: visible;
+  border-radius: 10px;
 
-// Rail: a −2 groove on the left; the ruby thumb rides in it.
-.ru-toc[data-variant='rail'] {
-  .ru-toc-list { padding-left: 4px; }
-  .ru-toc-list::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, var(--n2-top), var(--n2-bot));
-    box-shadow: inset 1px 0 1.5px var(--n2-inset), 0 0 0 1px var(--n2-ring);
-  }
-  .ru-toc-thumb { overflow: visible; }
-  .ru-toc-thumb::before {
+  &::before {
     content: '';
     position: absolute;
     left: -4px;
@@ -61,5 +63,3 @@
     box-shadow: 0 0 6px rgb(var(--pri-ink) / calc(0.4 * var(--depth)));
   }
 }
-
-.ru-toc[data-variant='pill'] .ru-toc-thumb { @include shape.paint('p1'); }
