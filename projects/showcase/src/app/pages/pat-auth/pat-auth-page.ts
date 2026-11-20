@@ -44,11 +44,13 @@ export class PatAuthPage {
   protected readonly demos = [demo('bare', 'Bare, default'), demo('raised', 'Raised card'), demo('lowered', 'Lowered well')];
 
   protected send(d: Demo): void {
+    const resent = d.step() === 'code';
     d.busy.set(true);
     setTimeout(() => {
       d.busy.set(false);
       d.error.set(null);
       d.step.set('code');
+      if (resent) this.toaster.show('We sent a new code');
     }, 900);
   }
 
