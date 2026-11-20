@@ -38,7 +38,7 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
       <sc-section title="Disabled days">
         <div class="col">
           <ru-calendar [dateDisabled]="weekend" [min]="min" [(date)]="workday" />
-          <p class="note">Weekends and days before yesterday are off</p>
+          <p class="note">Weekdays from yesterday on</p>
         </div>
         <div class="col">
           <ru-calendar disabled [date]="month()" />

@@ -17,6 +17,17 @@
   }
 }
 
+// A disabled calendar fades as one; its days and arrows do not fade a second time.
+.ru-calendar[data-disabled] {
+  .ru-cal {
+    opacity: var(--disabled-opacity);
+  }
+  .ru-cal-day[data-disabled],
+  .ru-cal-nav[data-disabled] {
+    opacity: 1;
+  }
+}
+
 .ru-cal {
   --day: calc(34px * var(--density));
   display: block;
@@ -68,8 +79,8 @@
     outline: var(--focus-width) solid var(--focus);
     outline-offset: var(--focus-offset);
   }
-  &[aria-disabled='true'] {
-    opacity: 0.35;
+  &[data-disabled] {
+    opacity: var(--disabled-opacity);
     pointer-events: none;
   }
 }
@@ -98,6 +109,10 @@
   flex-direction: column;
   gap: 2px;
   outline: none;
+}
+// Months span five or six weeks; room for six keeps the card (and a popover around it) still.
+.ru-cal[data-view='month'] .ru-cal-grid {
+  min-height: calc(var(--day) * 6 + 2px * 5);
 }
 .ru-cal-row {
   position: relative;
@@ -130,11 +145,11 @@
     color var(--t-hover) var(--ease-out),
     transform var(--t-press) var(--ease-out);
 
-  &:hover:not([data-selected], [aria-disabled='true']) {
+  &:hover:not([data-selected], [data-disabled]) {
     background: var(--hover-fill);
     transform: translateY(0.5px);
   }
-  &:active:not([aria-disabled='true']) {
+  &:active:not([data-disabled]) {
     transform: translateY(1px);
   }
   &:focus-visible {
@@ -143,7 +158,7 @@
   &[data-outside-month] {
     color: var(--fg-3);
   }
-  &[aria-disabled='true'] {
+  &[data-disabled] {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
