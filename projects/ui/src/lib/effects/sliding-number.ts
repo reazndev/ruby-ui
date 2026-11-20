@@ -65,6 +65,11 @@ export class RuSlidingNumber {
   readonly format = input<Intl.NumberFormatOptions>();
   readonly locale = input<string>(inject(LOCALE_ID));
   readonly variant = input<RuSlidingNumberVariant>('roll');
+  /**
+   * The direction of the next change when the value alone cannot tell, as in a clock that wraps
+   * from 59 to 00: 1 rolls up, -1 down, 0 jumps without rolling. Unset follows the value.
+   */
+  readonly direction = input<number>();
 
   protected readonly text = computed(() => new Intl.NumberFormat(this.locale(), this.format()).format(this.value()));
 
@@ -98,7 +103,7 @@ export class RuSlidingNumber {
       this.cells = [];
       this.whole = undefined;
     }
-    const animate = !!prev && sameVariant && !this.motion.instant();
+    const animate = !!prev && sameVariant && !this.motion.instant() && this.direction() !== 0;
     if (next.variant === 'slide') this.slide(host, next, prev, animate);
     else this.columns(host, next, prev, animate);
   }
@@ -116,7 +121,7 @@ export class RuSlidingNumber {
     const snap = snapshotSwap(host, this.whole);
     this.whole.textContent = next.text;
     playSwap(host, this.whole, snap, {
-      dir: Math.sign(next.value - prev.value),
+      dir: this.direction() || Math.sign(next.value - prev.value),
       axis: 'y',
       distance: '70%',
       duration: this.motion.ms(RU_DURATION.morph),
@@ -131,7 +136,7 @@ export class RuSlidingNumber {
     const old = this.cells;
     const from = prev ? digitsOf(prev.text) : 0;
     const to = digitsOf(next.text);
-    const dir = Math.sign(to - from);
+    const dir = this.direction() || Math.sign(to - from);
     const duration = this.motion.ms(RU_DURATION.morph) * (odometer ? 1.4 : 1);
     const easing = odometer ? ODOMETER_EASE : this.motion.spring;
 

@@ -10,6 +10,7 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
+import { RuContentSwap } from '../effects/content-swap';
 import { RuSlidingNumber } from '../effects/sliding-number';
 import { RuIndicator } from '../foundations/indicator';
 import { RuShape } from '../foundations/shape';
@@ -32,17 +33,20 @@ export interface RuSegmentSpec {
 }
 
 /**
- * - `well`: segments in a −1 pill; the focused one gets a ruby tint.
+ * - `tint`: the focused segment gets a ruby tint.
  * - `thumb`: a raised thumb springs to the focused segment (sliding indicator).
- * - `roll`: like `well`, and digits roll to each new value.
  */
-export type RuSegmentsLook = 'well' | 'thumb' | 'roll';
+export type RuSegmentsLook = 'tint' | 'thumb';
 
-/** What a key press does to a segment. `advance` moves focus to the next segment. */
+/**
+ * What a key press does to a segment. `advance` moves focus to the next segment. `dir` is the
+ * way the value went (1 up, -1 down), even when it wrapped; 0 for typed digits, which jump.
+ */
 export interface SegmentStep {
   value: number | null;
   buffer: string;
   advance: boolean;
+  dir: number;
 }
 
 const wrap = (v: number, min: number, max: number) => min + ((((v - min) % (max - min + 1)) + (max - min + 1)) % (max - min + 1));
@@ -54,7 +58,7 @@ const wrap = (v: number, min: number, max: number) => min + ((((v - min) % (max 
  * segment does not handle.
  */
 export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: string, key: string): SegmentStep | null {
-  const step = (by: number): SegmentStep => ({ value: wrap((value ?? (by > 0 ? spec.min - 1 : spec.max + 1)) + by, spec.min, spec.max), buffer: '', advance: false });
+  const step = (by: number): SegmentStep => ({ value: wrap((value ?? (by > 0 ? spec.min - 1 : spec.max + 1)) + by, spec.min, spec.max), buffer: '', advance: false, dir: Math.sign(by) });
   const big = Math.max(1, Math.round((spec.max - spec.min + 1) / 10));
   switch (key) {
     case 'ArrowUp':
@@ -66,16 +70,16 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
     case 'PageDown':
       return step(-big);
     case 'Home':
-      return { value: spec.min, buffer: '', advance: false };
+      return { value: spec.min, buffer: '', advance: false, dir: -1 };
     case 'End':
-      return { value: spec.max, buffer: '', advance: false };
+      return { value: spec.max, buffer: '', advance: false, dir: 1 };
     case 'Backspace':
     case 'Delete':
-      return { value: null, buffer: '', advance: false };
+      return { value: null, buffer: '', advance: false, dir: 0 };
   }
   if (spec.names) {
     const index = spec.names.findIndex((n) => n.toLowerCase().startsWith(key.toLowerCase()));
-    return index < 0 ? null : { value: spec.min + index, buffer: '', advance: true };
+    return index < 0 ? null : { value: spec.min + index, buffer: '', advance: true, dir: Math.sign(index - ((value ?? spec.min) - spec.min)) };
   }
   if (!/^\d$/.test(key)) return null;
   const typed = buffer + key;
@@ -83,19 +87,20 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
   if (n > spec.max) {
     // Too big with the old digits: start over with this one.
     const fresh = Number(key);
-    return { value: Math.max(spec.min, fresh), buffer: key, advance: fresh * 10 > spec.max };
+    return { value: Math.max(spec.min, fresh), buffer: key, advance: fresh * 10 > spec.max, dir: 0 };
   }
   const full = typed.length >= spec.digits || n * 10 > spec.max;
-  return { value: n < spec.min && full ? spec.min : n, buffer: full ? '' : typed, advance: full };
+  return { value: n < spec.min && full ? spec.min : n, buffer: full ? '' : typed, advance: full, dir: 0 };
 }
 
 /**
  * A row of spin-button segments, the base of the time field and the segmented date field. Each
- * segment is a tab stop with role spinbutton; Left and Right also move between them.
+ * segment is a tab stop with role spinbutton; Left and Right also move between them. Stepped
+ * numbers roll in the direction of the step (sliding number), names slide; typed digits jump.
  */
 @Component({
   selector: 'ru-segments',
-  imports: [RuSlidingNumber, RuIndicator, RuShape],
+  imports: [RuSlidingNumber, RuContentSwap, RuIndicator, RuShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -126,10 +131,17 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
         [attr.data-focused]="focused() === i ? '' : null"
         (focus)="focus(i)"
         (keydown)="key($event, i)"
-        >@if (look() === 'roll' && values()[i] !== null && !spec.names) {<ru-sliding-number
+        >@if (values()[i] === null) {<span>{{ spec.placeholder }}</span>} @else if (spec.names) {<ru-content-swap
+            [key]="values()[i]"
+            [direction]="roll() ?? 1"
+            axis="y"
+            distance="0.7em"
+            >{{ text(spec, values()[i]) }}</ru-content-swap
+          >} @else {<ru-sliding-number
             [value]="values()[i]!"
+            [direction]="roll()"
             [format]="{ minimumIntegerDigits: spec.digits, useGrouping: false }"
-          />} @else {<span>{{ text(spec, values()[i]) }}</span>}</span
+          />}</span
       >
       @if (spec.separator) {
         <span class="ru-segment-sep" aria-hidden="true">{{ spec.separator }}</span>
@@ -141,7 +153,7 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
 export class RuSegments {
   readonly specs = input.required<readonly RuSegmentSpec[]>();
   readonly values = model.required<(number | null)[]>();
-  readonly look = input<RuSegmentsLook>('well');
+  readonly look = input<RuSegmentsLook>('tint');
   readonly disabled = input(false, { transform: booleanAttribute });
 
   protected readonly focused = signal<number | null>(null);
@@ -151,6 +163,12 @@ export class RuSegments {
     return i === null ? null : (this.segments()[i]?.nativeElement ?? null);
   });
   private buffer = '';
+  /** The values the last key press made and the way they went; other changes follow the value. */
+  private readonly lastKey = signal<{ values: (number | null)[]; dir: number } | null>(null);
+  protected readonly roll = computed(() => {
+    const last = this.lastKey();
+    return last && last.values === this.values() ? last.dir : undefined;
+  });
 
   protected text(spec: RuSegmentSpec, value: number | null): string {
     if (value === null) return spec.placeholder;
@@ -181,7 +199,9 @@ export class RuSegments {
     if (!step) return;
     event.preventDefault();
     this.buffer = step.buffer;
-    this.values.update((list) => list.map((v, j) => (j === i ? step.value : v)));
+    const values = this.values().map((v, j) => (j === i ? step.value : v));
+    this.lastKey.set({ values, dir: step.dir });
+    this.values.set(values);
     if (step.advance) this.move(i + 1);
   }
 

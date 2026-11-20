@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import { RuButton } from '../actions/button';
+import { RuList, RuListItem } from '../display/list';
 import { RuFormControl, provideValueAccessor } from '../choice/form-control';
 import { RuField } from '../fields/field';
 import { RuInteractive } from '../foundations/interactions/interactive';
@@ -25,8 +26,7 @@ import { RuDialogTrigger } from '../overlays/dialog';
 import { RuDrawer } from '../overlays/drawer';
 import { RuPopover, RuPopoverTrigger } from '../overlays/popover';
 import { RuCalendar, RuRangeCalendar } from './calendar';
-import { addDays, dayKey, startOfDay } from './dates';
-import { RuRangeLook } from './range-band';
+import { addDays, dayKey, sameDay, startOfDay } from './dates';
 import { RuSegmentSpec, RuSegments } from './segments';
 
 /** True below `px` wide, where pickers open a bottom sheet instead of a popover. */
@@ -52,21 +52,21 @@ const PRESETS: readonly Preset[] = [
   { label: 'No date', date: () => undefined },
 ];
 
-const OVERLAY_IMPORTS = [NgTemplateOutlet, RuPopover, RuPopoverTrigger, RuDialogTrigger, RuDrawer, RuIcon] as const;
+const OVERLAY_IMPORTS = [NgTemplateOutlet, RuPopover, RuPopoverTrigger, RuDialogTrigger, RuDrawer, RuIcon, RuList, RuListItem] as const;
 
 /**
+ * - `presets`: a +1 button that opens quick presets next to the calendar.
  * - `field`: a raised trigger that opens the calendar.
- * - `pill`: a +1 button that opens quick presets next to the calendar.
  * - `segments`: day, month and year typed in place; the calendar button sits at the end.
  */
-export type RuDatePickerLook = 'field' | 'pill' | 'segments';
+export type RuDatePickerLook = 'presets' | 'field' | 'segments';
 
 /**
  * A field that opens a calendar in a popover, or in a bottom sheet on narrow screens. Picking a
  * day closes it and returns focus to the trigger.
  *
- *   <ru-date-picker [(date)]="due" aria-label="Due date" />
- *   <ru-date-picker look="pill" [(date)]="due" />          presets: today, tomorrow, next week
+ *   <ru-date-picker [(date)]="due" aria-label="Due date" />   presets: today, tomorrow, next week
+ *   <ru-date-picker look="field" [(date)]="due" />
  *   <ru-date-picker look="segments" [(date)]="due" />      type the date or pick it
  *   <ru-date-picker formControlName="due" />                 reactive and template forms
  */
@@ -96,7 +96,7 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
           <button type="button" class="ru-date-open" aria-label="Open calendar" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
         }
       </ru-field>
-    } @else if (look() === 'pill') {
+    } @else if (look() === 'presets') {
       @if (narrow()) {
         <button ruButton [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
@@ -112,14 +112,14 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
 
     <ng-template #body let-done="done">
       <div class="ru-date-panel">
-        @if (look() === 'pill') {
-          <div class="ru-date-presets" role="group" aria-label="Quick picks">
+        @if (look() === 'presets') {
+          <ru-list class="ru-date-presets" role="group" aria-label="Quick picks">
             @for (p of presets; track p.label) {
-              <button type="button" class="ru-date-preset" (click)="pick(p.date()); done()">{{ p.label }}</button>
+              <button type="button" ruListItem [selected]="isPicked(p)" (click)="pick(p.date()); done()">{{ p.label }}</button>
             }
-          </div>
+          </ru-list>
         }
-        <ru-calendar bare [date]="date()" [focusedDate]="date() ?? today" (dateChange)="pick($event); done()" />
+        <ru-calendar bare autofocus [date]="date()" [focusedDate]="date() ?? today" (dateChange)="pick($event); done()" />
       </div>
     </ng-template>
     <ng-template #pop>
@@ -133,7 +133,7 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
 })
 export class RuDatePicker extends RuFormControl<Date | undefined> {
   readonly date = model<Date | undefined>(undefined);
-  readonly look = input<RuDatePickerLook>('field');
+  readonly look = input<RuDatePickerLook>('presets');
   readonly placeholder = input('Pick a date');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
 
@@ -160,6 +160,12 @@ export class RuDatePicker extends RuFormControl<Date | undefined> {
   protected readonly hide = () => void this.trigger()?.hide();
   protected readonly control = this.date;
   protected readonly empty = undefined;
+
+  /** The preset that gives the current date is the selected row. */
+  protected isPicked(p: Preset): boolean {
+    const [a, b] = [p.date(), this.date()];
+    return a && b ? sameDay(a, b) : a === b;
+  }
 
   protected pick(date: Date | undefined): void {
     this.commit(date);
@@ -213,10 +219,10 @@ const RANGE_PRESETS: readonly RangePreset[] = [
 ];
 
 /**
- * - `field`: a raised trigger showing the range; the popover holds the range calendar.
  * - `presets`: a +1 button; the popover adds common ranges next to the calendar.
+ * - `field`: a raised trigger showing the range; the popover holds the range calendar.
  */
-export type RuDateRangePickerLook = 'field' | 'presets';
+export type RuDateRangePickerLook = 'presets' | 'field';
 
 /**
  * A field that opens a range calendar: pick the start, then the end. The band previews the range
@@ -253,15 +259,15 @@ export type RuDateRangePickerLook = 'field' | 'presets';
     <ng-template #body let-done="done">
       <div class="ru-date-panel">
         @if (look() === 'presets') {
-          <div class="ru-date-presets" role="group" aria-label="Quick ranges">
+          <ru-list class="ru-date-presets" role="group" aria-label="Quick ranges">
             @for (p of rangePresets; track p.label) {
-              <button type="button" class="ru-date-preset" (click)="preset(p); done()">{{ p.label }}</button>
+              <button type="button" ruListItem [selected]="isPicked(p)" (click)="preset(p); done()">{{ p.label }}</button>
             }
-          </div>
+          </ru-list>
         }
         <ru-range-calendar
           bare
-          [band]="band()"
+          autofocus
           [startDate]="start()"
           [endDate]="end()"
           [focusedDate]="start() ?? today"
@@ -282,8 +288,7 @@ export type RuDateRangePickerLook = 'field' | 'presets';
 export class RuDateRangePicker {
   readonly start = model<Date | undefined>(undefined);
   readonly end = model<Date | undefined>(undefined);
-  readonly look = input<RuDateRangePickerLook>('field');
-  readonly band = input<RuRangeLook>('bridge');
+  readonly look = input<RuDateRangePickerLook>('presets');
   readonly placeholder = input('Pick dates');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
 
@@ -308,6 +313,11 @@ export class RuDateRangePicker {
   protected ended(end: Date | undefined, done: () => void): void {
     this.end.set(end);
     if (end) done();
+  }
+
+  protected isPicked(p: RangePreset): boolean {
+    const [a, b] = p.range();
+    return sameDay(a, this.start()) && sameDay(b, this.end());
   }
 
   protected preset(p: RangePreset): void {
