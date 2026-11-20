@@ -58,14 +58,25 @@
     transform var(--t-move) var(--ease-spring),
     width var(--t-move) var(--ease-spring),
     height var(--t-move) var(--ease-spring),
-    opacity var(--t-hover) var(--ease-out),
-    scale var(--t-move) var(--ease-spring);
+    opacity var(--t-hover) var(--ease-out);
 
-  // Hidden while unfocused; it shrinks into the cell instead of blinking out.
+  // Hidden while unfocused; it shrinks into the cell instead of blinking out. The shape layers
+  // shrink, not the thumb: the indicator places the thumb with `transform`, so a `scale` on the
+  // thumb would pull it toward the track's start instead of its own centre.
+  > .ru-shape {
+    transition:
+      filter var(--t-hover) var(--ease-out),
+      scale var(--t-move) var(--ease-spring);
+  }
+  > .ru-shape-ring {
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      scale var(--t-move) var(--ease-spring);
+  }
   .ru-otp &[data-empty] {
     visibility: visible;
     opacity: 0;
-    scale: 0.85;
+    > :is(.ru-shape, .ru-shape-ring) { scale: 0.85; }
   }
 }
 

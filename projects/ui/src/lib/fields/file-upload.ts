@@ -171,7 +171,10 @@ export class RuFileItem {
   protected readonly percentText = computed(() => new Intl.NumberFormat(this.locale, { style: 'percent' }).format(this.progress() ?? 0));
 }
 
-/** A list of `ru-file-item`s that animates its height as files come and go. */
+/**
+ * A list of `ru-file-item`s that animates its height as files come and go. Rows pack to the top:
+ * while the height tweens down, stretched grid rows would grow the items and feed the observer.
+ */
 @Component({
   selector: 'ru-file-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -179,6 +182,6 @@ export class RuFileItem {
   hostDirectives: [RuAnimateHeight],
   host: { class: 'ru-file-list', role: 'list' },
   template: `<ng-content />`,
-  styles: `.ru-file-list { display: grid; gap: 8px; min-width: 0; }`,
+  styles: `.ru-file-list { display: grid; align-content: start; gap: 8px; min-width: 0; }`,
 })
 export class RuFileList {}

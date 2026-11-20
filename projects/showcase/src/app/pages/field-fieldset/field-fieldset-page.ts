@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RuFieldset, RuNumberField } from '@ruby/ui';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { RuFieldset, RuNumberField, RuSwitch } from '@ruby/ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 /** Three billing fields under one legend. */
@@ -8,7 +8,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   imports: [FIELD_IMPORTS, RuFieldset, RuNumberField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-fieldset legend="Billing" hint="Shown on every invoice." [disabled]="disabled()">
+    <ru-fieldset legend="Billing" [hint]="hint() ? 'Shown on every invoice.' : undefined" [disabled]="disabled()">
       <ru-form-field>
         <label ruLabel>Company</label>
         <ru-field><input ruInput value="Ruby Labs" /></ru-field>
@@ -27,17 +27,22 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 })
 export class FieldsetDemo {
   readonly disabled = input(false);
+  readonly hint = input(true);
 }
 
 @Component({
   selector: 'sc-field-fieldset-page',
-  imports: [FIELD_IMPORTS, FieldsetDemo],
+  imports: [FIELD_IMPORTS, FieldsetDemo, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: [FIELD_STYLES],
+  styles: [FIELD_STYLES, `.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }`],
   template: `
     <sc-page title="Fieldset" lede="Groups fields with spacing and type. No border.">
       <sc-section>
-        <div class="col"><sc-fieldset-demo /></div>
+        <div class="controls">
+          <ru-switch [(checked)]="hint">Hint</ru-switch>
+          <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+        </div>
+        <div class="col"><sc-fieldset-demo [hint]="hint()" [disabled]="disabled()" /></div>
       </sc-section>
       <sc-section title="Disabled">
         <div class="col"><sc-fieldset-demo [disabled]="true" /></div>
@@ -45,4 +50,7 @@ export class FieldsetDemo {
     </sc-page>
   `,
 })
-export class FieldFieldsetPage {}
+export class FieldFieldsetPage {
+  protected readonly hint = signal(true);
+  protected readonly disabled = signal(false);
+}
