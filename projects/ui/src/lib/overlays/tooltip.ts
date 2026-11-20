@@ -72,7 +72,7 @@ export class RuTooltipTrigger {
 }
 
 /** The tooltip shown last, so the next one in the delay group can glide over from it. */
-let last: { left: number; top: number; width: number; height: number; body: Node } | null = null;
+let last: { left: number; top: number; width: number; height: number; body: Node; trigger: Element | null } | null = null;
 
 @Component({
   selector: 'ru-tooltip',
@@ -85,7 +85,7 @@ let last: { left: number; top: number; width: number; height: number; body: Node
     '[class.ru-tooltip-rich]': '!!content().description',
   },
   template: `
-    <div class="ru-float-surface" ruShape>
+    <div #surface class="ru-float-surface" ruShape>
       <span #clip class="ru-tooltip-clip">
         <span #body class="ru-tooltip-body">
           <span class="ru-tooltip-text">
@@ -105,6 +105,7 @@ let last: { left: number; top: number; width: number; height: number; body: Node
 })
 export class RuTooltip {
   protected readonly content = injectTooltipContext<RuTooltipContent>();
+  private readonly surface = viewChild.required<ElementRef<HTMLElement>>('surface');
   private readonly clip = viewChild.required<ElementRef<HTMLElement>>('clip');
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly motion = inject(RuMotion);
@@ -121,11 +122,19 @@ export class RuTooltip {
       placed = { left: x, top: y, width: host.offsetWidth, height: host.offsetHeight };
     });
     inject(DestroyRef).onDestroy(() => {
-      if (placed) last = { ...placed, body: this.body().nativeElement.cloneNode(true) };
+      if (placed) last = { ...placed, body: this.body().nativeElement.cloneNode(true), trigger: this.trigger() };
     });
   }
 
-  /** Glides from the previous tooltip of the delay group: position, size and a directional label swap. */
+  private trigger(): Element | null {
+    return this.overlay.triggerInjector.get(ElementRef, null)?.nativeElement ?? null;
+  }
+
+  /**
+   * Glides from the previous tooltip of the delay group: position, size and a label swap in the
+   * direction the pointer travelled. The host stays at its final size, so floating-ui keeps it put;
+   * the surface inside grows from the old box to the new one.
+   */
   private glide(host: HTMLElement): boolean {
     const from = last;
     if (!from || this.motion.instant() || !this.overlay.instantTransition()) return false;
@@ -135,15 +144,28 @@ export class RuTooltip {
     if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return true;
     const duration = this.motion.ms(RU_DURATION.move);
     const easing = RU_EASE.io;
-    host.animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px)`, width: `${from.width}px`, height: `${from.height}px` },
-        { transform: 'none', width: `${host.offsetWidth}px`, height: `${host.offsetHeight}px` },
-      ],
-      { duration, easing },
-    );
-    const horizontal = Math.abs(dx) >= Math.abs(dy);
-    const dir = Math.sign(horizontal ? -dx : -dy);
+    const width = host.offsetWidth;
+    const height = host.offsetHeight;
+    host.style.width = `${width}px`;
+    host.style.height = `${height}px`;
+    this.surface()
+      .nativeElement.animate(
+        [
+          { transform: `translate(${dx}px, ${dy}px)`, width: `${from.width}px`, height: `${from.height}px` },
+          { transform: 'none', width: `${width}px`, height: `${height}px` },
+        ],
+        { duration, easing },
+      )
+      .finished.finally(() => {
+        host.style.removeProperty('width');
+        host.style.removeProperty('height');
+      });
+
+    const a = from.trigger?.getBoundingClientRect();
+    const b = this.trigger()?.getBoundingClientRect();
+    const travel = a && b ? [b.left + b.width / 2 - (a.left + a.width / 2), b.top + b.height / 2 - (a.top + a.height / 2)] : [-dx, -dy];
+    const horizontal = Math.abs(travel[0]) >= Math.abs(travel[1]);
+    const dir = Math.sign(horizontal ? travel[0] : travel[1]) || 1;
     const shift = (n: number) => (horizontal ? `translateX(${n}px)` : `translateY(${n}px)`);
     const out = from.body as HTMLElement;
     out.classList.add('ru-tooltip-out');

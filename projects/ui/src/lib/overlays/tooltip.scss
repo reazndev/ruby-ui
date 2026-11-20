@@ -14,8 +14,6 @@
     --s-bot: color-mix(in oklab, var(--gray-1000) 92%, var(--gray-700));
     --s-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
     --s-drop: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.12 * var(--depth)))) drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
-    // Follows the host while the glide animates its size.
-    height: 100%;
     padding: 5px 10px;
     border-radius: var(--r-tip);
     color: var(--gray-100);
@@ -41,6 +39,8 @@
 .ru-tooltip-clip {
   position: relative;
   display: block;
+  // Clips the swapped labels to the surface while the glide animates its size.
+  height: 100%;
   overflow: hidden;
 }
 .ru-tooltip-body {

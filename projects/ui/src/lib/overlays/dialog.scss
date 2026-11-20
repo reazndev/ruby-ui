@@ -52,7 +52,7 @@
     opacity: 0;
     transform: var(--dialog-exit, scale(0.97));
     transition:
-      opacity var(--t-move) var(--ease-out),
+      opacity var(--t-move) var(--ease-io),
       transform var(--t-move) var(--ease-io);
   }
 }
