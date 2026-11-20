@@ -75,41 +75,108 @@ const COVER_SVG =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a50f18"/><stop offset="55%" stop-color="#451220"/><stop offset="100%" stop-color="#14151a"/></linearGradient></defs><rect width="560" height="400" fill="url(#g)"/><circle cx="420" cy="120" r="88" fill="#ffffff" fill-opacity="0.12"/><path d="M0 320 Q160 220 320 290 T560 240 L560 400 L0 400 Z" fill="#0f1011" fill-opacity="0.45"/></svg>`,
   );
 
+const html = (title: string, code: string) => ({ title, filename: `${title.toLowerCase().replace(/ /g, '-')}.html`, lang: 'html' as const, code });
+
 const USAGE = [
-  {
-    title: 'Basic',
-    filename: 'profile.html',
-    lang: 'html' as const,
-    code: `
+  html(
+    'Card with buttons',
+    `
       <ru-card [ruSkeleton]="loading()">
-        <h3>{{ user().name }}</h3>
+        <ru-avatar [name]="user().name" status="online" />
         <p>{{ user().bio }}</p>
         <button ruButton variant="primary">Follow</button>
       </ru-card>
     `,
-  },
-  {
-    title: 'Skip',
-    filename: 'skip.html',
-    lang: 'html' as const,
-    code: `
+  ),
+  html(
+    'Stat card',
+    `
       <ru-card [ruSkeleton]="loading()">
-        <span ruSkeletonSkip>Revenue</span>
-        <ru-stat [value]="revenue()" [trend]="0.12" />
+        <ru-stat label="Visitors" [value]="visitors()" [trend]="trend()" />
       </ru-card>
     `,
-  },
-  {
-    title: 'Bone',
-    filename: 'bone.html',
-    lang: 'html' as const,
-    code: `
+  ),
+  html(
+    'List',
+    `
+      <ru-list [ruSkeleton]="loading()">
+        @for (p of people(); track $index) {
+          <div ruListItem>{{ p.name }}</div>
+        }
+      </ru-list>
+    `,
+  ),
+  html(
+    'Table',
+    `
+      <ru-table [ruSkeleton]="loading()"
+        [data]="rows()" [columns]="columns" />
+    `,
+  ),
+  html(
+    'Description list',
+    `
+      <dl ruDescriptionList [ruSkeleton]="loading()">
+        <div><dt>Plan</dt><dd>{{ plan() }}</dd></div>
+      </dl>
+    `,
+  ),
+  html(
+    'Chart',
+    `
+      <ru-card [ruSkeleton]="loading()">
+        <span ruSkeletonSkip>Requests</span>
+        <ru-line-chart [labels]="days" [series]="series()" />
+      </ru-card>
+    `,
+  ),
+  html(
+    'Image',
+    `
+      <ru-card [ruSkeleton]="loading()">
+        <ru-image [src]="cover()" alt="Cover" ratio="16/9" />
+        <b>{{ title() }}</b>
+      </ru-card>
+    `,
+  ),
+  html(
+    'Select options',
+    `
+      <ru-option-list [ruSkeleton]="loading()">
+        @for (o of options(); track o.value) {
+          <div class="ru-option" role="option">
+            <ru-option-content [option]="o" />
+          </div>
+        }
+      </ru-option-list>
+    `,
+  ),
+  html(
+    'Text',
+    `
+      <article [ruSkeleton]="loading()">
+        <h2>{{ post().title }}</h2>
+        <p>{{ post().body }}</p>
+      </article>
+    `,
+  ),
+  html(
+    'Skip and bone',
+    `
       <div [ruSkeleton]="loading()">
-        <div ruBone="50%" class="badge">A</div>
+        <span ruSkeletonSkip>Always shown</span>
         <div ruBone="12px" class="preview">…</div>
       </div>
     `,
-  },
+  ),
+  html(
+    'Delay and minimum time',
+    `
+      <ru-card [ruSkeleton]="loading()"
+        [ruSkeletonDelay]="150"
+        [ruSkeletonMinDuration]="400">…</ru-card>
+    `,
+  ),
   {
     title: 'Sample rows',
     filename: 'rows.ts',
