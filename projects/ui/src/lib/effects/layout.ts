@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, inject } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RU_BOUNCE, springCurve } from '../foundations/motion/spring';
 import { motionBlur } from '../foundations/motion/effects';
 
@@ -33,6 +33,8 @@ export class RuLayout {
   private parent: Element | null = null;
   private anim?: Animation;
   private flight?: { from: Box; to: Box; duration: number };
+  /** Content children at the last layout, to tell which ones a change brought in. */
+  private seen = new Set<Element>();
 
   constructor() {
     afterEveryRender({ mixedReadWrite: () => this.measure() });
@@ -86,15 +88,18 @@ export class RuLayout {
       return;
     }
 
+    const content = this.content();
+    const fresh = content.filter((c) => !this.seen.has(c));
+    this.seen = new Set(content);
     this.box = next;
     this.parent = el.offsetParent;
     this.anim = undefined;
     this.flight = undefined;
     if (!prev || !visual || !sameParent || sameBox(next, prev) || this.motion.instant()) return;
-    this.play(visual, next);
+    this.play(visual, next, fresh);
   }
 
-  private play(from: Box, to: Box): void {
+  private play(from: Box, to: Box, fresh: Element[]): void {
     const el = this.host;
     const resizing = Math.abs(from.w - to.w) >= 1 || Math.abs(from.h - to.h) >= 1;
     let dx = from.x - to.x;
@@ -147,8 +152,25 @@ export class RuLayout {
     this.flight = { from, to, duration };
     this.anim = el.animate([start, end], { duration, easing: this.motion.spring });
 
-    const spanX = Math.max(Math.abs(from.x - to.x), Math.abs(from.w - to.w) / 2);
-    const spanY = Math.max(Math.abs(from.y - to.y), Math.abs(from.h - to.h) / 2);
-    motionBlur(el, duration * 0.6, Math.min(1.8, Math.hypot(spanX, spanY) / 40), spanX >= spanY ? 'x' : 'y');
+    if (resizing) this.fadeIn(fresh, duration);
+
+    // Only travel smears. Blurring a resize reads as the content stretching, and text stays sharper
+    // than a bare surface (motion rule 3).
+    const spanX = Math.abs(from.x + from.w / 2 - (to.x + to.w / 2));
+    const spanY = Math.abs(from.y + from.h / 2 - (to.y + to.h / 2));
+    const cap = el.textContent?.trim() ? 1.2 : 1.8;
+    motionBlur(el, duration * 0.6, Math.min(cap, Math.hypot(spanX, spanY) / 60), spanX >= spanY ? 'x' : 'y');
+  }
+
+  /** Content that arrived with this layout change fades in, so it is not shown squeezed into the old box. */
+  private fadeIn(nodes: Element[], duration: number): void {
+    nodes.forEach((n) =>
+      n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.5, delay: duration * 0.1, easing: RU_EASE.out, fill: 'backwards' }),
+    );
+  }
+
+  /** Element children other than the shape engine's own layers. */
+  private content(): Element[] {
+    return [...this.host.children].filter((c) => !c.matches('.ru-shape, .ru-shape-ring'));
   }
 }
