@@ -1,14 +1,25 @@
+// A −2 well; the open row rises to a +1 card inside it (down-then-up).
 .ru-accordion {
   --acc-r: var(--r-card);
+  --acc-pad: 5px;
   display: flex;
   flex-direction: column;
+  gap: 2px;
+  padding: var(--acc-pad);
   border-radius: var(--acc-r);
 }
 
 .ru-accordion-item {
   display: block;
-  border-radius: 0;
+  border-radius: calc(var(--acc-r) - var(--acc-pad));
+  transition: margin var(--t-morph) var(--ease-spring);
 }
+.ru-accordion-item:not([data-open]) > .ru-accordion-trigger {
+  transition: background-color var(--t-hover) var(--ease-out);
+  &:hover { background-color: var(--hover-fill); }
+}
+.ru-accordion > .ru-accordion-item[data-open]:not(:nth-child(1 of .ru-accordion-item)) { margin-top: 4px; }
+.ru-accordion > .ru-accordion-item[data-open]:not(:nth-last-child(1 of .ru-accordion-item)) { margin-bottom: 4px; }
 
 .ru-accordion-trigger {
   box-sizing: border-box;
@@ -49,25 +60,3 @@
   outline-offset: calc(var(--focus-width) * -1);
 }
 
-// Tray: a −2 well; the open row rises to a +1 card inside it (down-then-up).
-.ru-accordion[data-variant='tray'] {
-  --acc-pad: 5px;
-  gap: 2px;
-  padding: var(--acc-pad);
-
-  > .ru-accordion-item {
-    border-radius: calc(var(--acc-r) - var(--acc-pad));
-    transition: margin var(--t-morph) var(--ease-spring);
-  }
-  > .ru-accordion-item:not([data-open]) > .ru-accordion-trigger {
-    transition: background-color var(--t-hover) var(--ease-out);
-    &:hover { background-color: var(--hover-fill); }
-  }
-  > .ru-accordion-item[data-open]:not(:nth-child(1 of .ru-accordion-item)) { margin-top: 4px; }
-  > .ru-accordion-item[data-open]:not(:nth-last-child(1 of .ru-accordion-item)) { margin-bottom: 4px; }
-}
-
-// Card: one raised card, hairlines between rows.
-.ru-accordion[data-variant='card'] > .ru-accordion-item + .ru-accordion-item {
-  border-top: 1px solid var(--row-line);
-}

@@ -24,6 +24,14 @@
   place-items: center;
   border-radius: 50%;
   color: var(--av-hue-fg);
+}
+
+// Photo and initials share one clipped face, so the ring cut takes both.
+.ru-avatar-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
 
   > img {
     position: absolute;

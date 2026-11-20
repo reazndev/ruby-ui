@@ -4,13 +4,6 @@ import { RuSlidingNumber } from '../effects/sliding-number';
 /** Status colors from the theme, plus neutral gray and the ruby accent. */
 export type RuTone = 'neutral' | 'accent' | 'success' | 'warning' | 'info' | 'danger';
 
-/**
- * - `soft`: tinted fill with colored text.
- * - `solid`: a raised pill with a gradient cap and top highlight.
- * - `dot`: a status dot in front of plain text, no fill.
- */
-export type RuBadgeVariant = 'soft' | 'solid' | 'dot';
-
 /** Tone → CSS custom properties, shared by badges and chips. Neutral and accent map to gray and ruby. */
 export const RU_TONE_STYLES = `
   [data-tone] { --t-solid: var(--gray-700); --t-fg: var(--fg-2); --t-bg: var(--gray-200); --t-on: var(--gray-on); }
@@ -22,27 +15,27 @@ export const RU_TONE_STYLES = `
 `;
 
 /**
- * A small count or status label. Counts roll with the sliding number; above `max` they show `max+`.
+ * A small raised pill for a count or status, with a gradient cap and top highlight. Counts roll with
+ * the sliding number; above `max` they show `max+`.
  *
- *   <ru-badge [count]="unread()" tone="accent" variant="solid" />
- *   <ru-badge tone="success" variant="dot">Live</ru-badge>
+ *   <ru-badge [count]="unread()" tone="accent" />
+ *   <ru-badge tone="success">Live</ru-badge>
  */
 @Component({
   selector: 'ru-badge',
   imports: [RuSlidingNumber],
   template: `
-    @if (variant() === 'dot') {
-      <span class="ru-badge-dot" aria-hidden="true"></span>
-    }
     @if (count() !== undefined) {
-      <ru-sliding-number [value]="shown()" />
-      @if (over()) {
-        <span>+</span>
-      }
+      <span class="ru-badge-count">
+        <ru-sliding-number [value]="shown()" />
+        @if (over()) {
+          <span>+</span>
+        }
+      </span>
     }
     <ng-content />
   `,
-  host: { class: 'ru-badge', '[attr.data-tone]': 'tone()', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-badge', '[attr.data-tone]': 'tone()' },
   styles: [
     RU_TONE_STYLES,
     `
@@ -60,13 +53,6 @@ export const RU_TONE_STYLES = `
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
         vertical-align: middle;
-      }
-      .ru-badge[data-variant='soft'] {
-        background: var(--t-bg);
-        color: var(--t-fg);
-        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--t-fg) 12%, transparent);
-      }
-      .ru-badge[data-variant='solid'] {
         background: linear-gradient(color-mix(in oklab, var(--t-solid), #fff calc(var(--grad) * 30%)), var(--t-solid));
         color: var(--t-on);
         box-shadow:
@@ -75,19 +61,7 @@ export const RU_TONE_STYLES = `
           0 0 0 0.5px color-mix(in oklab, var(--t-solid), #000 30%),
           0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
       }
-      .ru-badge[data-variant='dot'] {
-        padding: 0 2px;
-        color: var(--fg-2);
-        font-weight: var(--weight);
-        font-size: 12px;
-      }
-      .ru-badge-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--t-solid);
-        box-shadow: 0 0 0 3px color-mix(in oklab, var(--t-solid) 18%, transparent);
-      }
+      .ru-badge-count { display: inline-flex; }
     `,
   ],
   encapsulation: ViewEncapsulation.None,
@@ -99,7 +73,6 @@ export class RuBadge {
   });
   readonly max = input(99, { transform: numberAttribute });
   readonly tone = input<RuTone>('neutral');
-  readonly variant = input<RuBadgeVariant>('soft');
 
   protected readonly over = computed(() => (this.count() ?? 0) > this.max());
   protected readonly shown = computed(() => Math.min(this.count() ?? 0, this.max()));

@@ -163,7 +163,6 @@ export const PAGES: ShowcasePage[] = [
   { path: 'data-sortable-list', title: 'Sortable list', group: 'Disclosure and lists', load: () => import('./data-sortable-list/data-sortable-list-page').then((m) => m.DataSortableListPage) },
   { path: 'data-timeline', title: 'Timeline', group: 'Data display', load: () => import('./data-timeline/data-timeline-page').then((m) => m.DataTimelinePage) },
   { path: 'data-sparkline', title: 'Sparkline', group: 'Data display', load: () => import('./data-sparkline/data-sparkline-page').then((m) => m.DataSparklinePage) },
-  { path: 'data-meta', title: 'Key-value inline', group: 'Data display', load: () => import('./data-meta/data-meta-page').then((m) => m.DataMetaPage) },
   { path: 'pick-calendar', title: 'Calendar', group: 'Pickers', load: () => import('./pick-calendar/pick-calendar-page').then((m) => m.PickCalendarPage) },
   { path: 'pat-command-menu', title: 'Command menu', group: 'Patterns', load: () => import('./pat-command-menu/pat-command-menu-page').then((m) => m.PatCommandMenuPage) },
   { path: 'pick-date-picker', title: 'Date picker', group: 'Pickers', load: () => import('./pick-date-picker/pick-date-picker-page').then((m) => m.PickDatePickerPage) },

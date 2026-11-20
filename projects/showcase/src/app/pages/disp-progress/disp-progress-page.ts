@@ -14,19 +14,13 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         <button ruButton [icon]="ruLoader" [attr.aria-pressed]="value() === null" (click)="toggle()">Indeterminate</button>
       </div>
       <sc-versions>
-        <sc-version name="A" label="Well bar">
+        <sc-version name="bar" label="Well bar · default">
           <div class="demo col">
             <ru-progress [value]="value()" aria-label="Upload" />
             <ru-progress [value]="value()" aria-label="Upload" style="--track-h: 4px" />
           </div>
         </sc-version>
-        <sc-version name="B" label="Lit cells">
-          <div class="demo col">
-            <ru-progress variant="segments" [value]="value()" aria-label="Upload" />
-            <ru-progress variant="segments" [segments]="24" [value]="value()" aria-label="Upload" style="--track-h: 4px" />
-          </div>
-        </sc-version>
-        <sc-version name="C" label="Ring">
+        <sc-version name="ring" label="Ring">
           <ru-progress variant="ring" [value]="value()" [size]="72" showValue aria-label="Upload" />
           <ru-progress variant="ring" [value]="value()" [size]="28" aria-label="Upload" />
         </sc-version>

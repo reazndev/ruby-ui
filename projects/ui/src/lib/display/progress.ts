@@ -4,10 +4,9 @@ import { RuSlidingNumber } from '../effects/sliding-number';
 
 /**
  * - `bar`: a −2 well track with a raised ruby fill that springs to each value.
- * - `segments`: a row of cells that light up one after another.
  * - `ring`: a circular track with a ruby arc; `showValue` puts the percent in the middle.
  */
-export type RuProgressVariant = 'bar' | 'segments' | 'ring';
+export type RuProgressVariant = 'bar' | 'ring';
 
 const nullableNumber = (v: unknown) => (v === null || v === undefined || v === '' ? null : numberAttribute(v, 0));
 
@@ -38,11 +37,6 @@ export function rangeFraction(value: number | null, min: number, max: number): n
           <ru-sliding-number class="ru-progress-value" [value]="fraction()!" [format]="percent" aria-hidden="true" />
         }
       }
-      @case ('segments') {
-        @for (i of cells(); track i) {
-          <span class="ru-progress-cell" [style.--i]="i" [attr.data-lit]="lit() > i ? '' : null"></span>
-        }
-      }
       @default {
         <span class="ru-progress-fill"></span>
       }
@@ -63,15 +57,11 @@ export class RuProgress {
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
   readonly variant = input<RuProgressVariant>('bar');
-  /** Cells in the `segments` variant. */
-  readonly segments = input(12, { transform: numberAttribute });
   /** Diameter of the `ring` variant in px. */
   readonly size = input(48, { transform: numberAttribute });
   readonly showValue = input(false, { transform: booleanAttribute });
 
   protected readonly fraction = computed(() => rangeFraction(this.value(), this.min(), this.max()));
-  protected readonly cells = computed(() => Array.from({ length: this.segments() }, (_, i) => i));
-  protected readonly lit = computed(() => Math.round((this.fraction() ?? 0) * this.segments()));
   protected readonly percent: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 0 };
 
   constructor() {

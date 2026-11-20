@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
+import { RuShape } from '../foundations/shape/shape';
 
 /**
  * - `rows`: label on the left, value on the right, hairlines between rows. Settings and details.
@@ -7,19 +8,35 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@a
 export type RuDescriptionLayout = 'rows' | 'tiles';
 
 /**
+ * - `well`: the list sits in its own −2 well.
+ * - `none`: no surface, for a list inside a card, section or panel that already has one.
+ */
+export type RuDescriptionSurface = 'well' | 'none';
+
+/**
  * Label and value pairs. Group each pair in a `div` (valid HTML inside `dl`).
  *
  *   <dl ruDescriptionList>
  *     <div><dt>Plan</dt><dd>Pro</dd></div>
  *     <div><dt>Seats</dt><dd>12</dd></div>
  *   </dl>
+ *
+ *   <ru-card><dl ruDescriptionList layout="tiles" surface="none">…</dl></ru-card>
  */
 @Component({
   selector: 'dl[ruDescriptionList]',
   template: '<ng-content />',
-  host: { class: 'ru-dl', '[attr.data-layout]': 'layout()' },
+  hostDirectives: [RuShape],
+  host: {
+    class: 'ru-dl',
+    '[attr.data-layout]': 'layout()',
+    '[attr.data-surface]': 'surface()',
+    '[attr.data-layer]': 'surface() === "well" ? -2 : null',
+  },
   styles: `
-    .ru-dl { margin: 0; container-type: inline-size; }
+    .ru-dl { margin: 0; container-type: inline-size; border-radius: var(--r-card); }
+    .ru-dl[data-surface='well'] { padding: 4px 16px; }
+    .ru-dl[data-surface='well'][data-layout='tiles'] { padding: 16px; }
     .ru-dl dt { font-size: 13px; color: var(--fg-3); }
     .ru-dl dd { margin: 0; min-width: 0; font-size: 14px; color: var(--fg); font-variant-numeric: tabular-nums; }
 
@@ -50,4 +67,5 @@ export type RuDescriptionLayout = 'rows' | 'tiles';
 })
 export class RuDescriptionList {
   readonly layout = input<RuDescriptionLayout>('rows');
+  readonly surface = input<RuDescriptionSurface>('well');
 }

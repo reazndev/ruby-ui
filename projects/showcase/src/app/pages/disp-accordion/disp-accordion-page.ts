@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   RU_ACCORDION,
-  RuAccordionVariant,
   RuSplitAccordion,
   RuSplitAccordionItem,
   ruCreditCard,
@@ -18,35 +17,29 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   template: `
     <sc-page title="Accordion" lede="One or several collapsibles; the chevron turns on the spring.">
       <sc-versions>
-        <sc-version name="A" label="Split stack">
+        <sc-version name="ru-split-accordion" label="Split stack · default">
           <ru-split-accordion class="demo" look="stack" value="ship">
             @for (item of items; track item.id) {
               <ru-split-accordion-item [value]="item.id" [title]="item.title" [icon]="item.icon">{{ item.body }}</ru-split-accordion-item>
             }
           </ru-split-accordion>
         </sc-version>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ru-accordion class="demo" [variant]="v.variant" value="ship" collapsible>
-              @for (item of items; track item.id) {
-                <ru-accordion-item [value]="item.id">
-                  <button ruAccordionTrigger><ru-icon ruLead [icon]="item.icon" />{{ item.title }}</button>
-                  <ru-accordion-content>{{ item.body }}</ru-accordion-content>
-                </ru-accordion-item>
-              }
-            </ru-accordion>
-          </sc-version>
-        }
+        <sc-version name="ru-accordion" label="Tray">
+          <ru-accordion class="demo" value="ship" collapsible>
+            @for (item of items; track item.id) {
+              <ru-accordion-item [value]="item.id">
+                <button ruAccordionTrigger><ru-icon ruLead [icon]="item.icon" />{{ item.title }}</button>
+                <ru-accordion-content>{{ item.body }}</ru-accordion-content>
+              </ru-accordion-item>
+            }
+          </ru-accordion>
+        </sc-version>
       </sc-versions>
     </sc-page>
   `,
   styles: [LAY_STYLES],
 })
 export class DispAccordionPage {
-  protected readonly versions: { name: string; label: string; variant: RuAccordionVariant }[] = [
-    { name: 'B', label: 'Tray rise', variant: 'tray' },
-    { name: 'C', label: 'One card', variant: 'card' },
-  ];
   protected readonly items = [
     { id: 'pay', title: 'Payment', icon: ruCreditCard, body: 'Cards, SEPA and invoices. Charged on the first.' },
     { id: 'ship', title: 'Shipping', icon: ruPackage, body: 'Ships in two days from Zürich. Free over €80.' },

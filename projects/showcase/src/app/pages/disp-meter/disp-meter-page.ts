@@ -13,13 +13,13 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         <button ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="More" (click)="step(1.5)"></button>
       </div>
       <sc-versions>
-        <sc-version name="A" label="Bar with ticks">
+        <sc-version name="bar" label="Bar with ticks · default">
           <div class="demo quota">
             <div class="row between"><span class="m">Storage</span><span class="s">{{ used() }} of 20 GB</span></div>
             <ru-meter [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
           </div>
         </sc-version>
-        <sc-version name="B" label="Half gauge">
+        <sc-version name="gauge" label="Half gauge">
           <ru-meter variant="gauge" [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
         </sc-version>
       </sc-versions>
