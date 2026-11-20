@@ -92,7 +92,7 @@ export class RuAvatar {
   protected readonly initials = computed(() => initialsOf(this.name()));
   protected readonly hue = computed(() => (this.label() ? 'gray' : hueOf(this.name())));
   protected readonly description = computed(() =>
-    [this.label() ?? this.name(), this.status()].filter(Boolean).join(', ') || null,
+    [this.name() || this.label(), this.status()].filter(Boolean).join(', ') || null,
   );
   protected readonly target = computed(() => this.dot()?.nativeElement ?? (this.shape() === 'circle' ? this.bite() : null));
   protected readonly kind = computed(() => {

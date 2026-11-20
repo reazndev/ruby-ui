@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   ViewEncapsulation,
   afterRenderEffect,
   computed,
@@ -24,12 +25,16 @@ export interface RuAvatarPerson {
   readonly status?: RuAvatarStatus | null;
 }
 
+/** Stagger between avatars as the stack fans, as in the hover roster (also in the styles). */
+const STAGGER = 12;
+
 /**
  * Overlapping avatars, each cut around the one before it with an even ring, and a "+n" count when
  * `total` is larger than the people shown. On hover or keyboard focus the stack fans out on the
- * bouncy spring so every avatar is whole, and each shows its name in a tooltip. The nearest avatar
- * is always the hovered one: there are no dead zones between fanned avatars. Arrow keys move
- * between avatars.
+ * spring, one avatar a beat after the other (the hover roster's fan), so every avatar is whole, and
+ * each shows its name in a tooltip that glides between them. The fan never grows past its
+ * container: when there is no room for full gaps the avatars only part as far as it allows. The
+ * nearest avatar is always the hovered one, and arrow keys move between avatars.
  *
  *   <ru-avatar-group [people]="team.slice(0, 4)" [total]="team.length" [size]="32" />
  */
@@ -38,11 +43,26 @@ export interface RuAvatarPerson {
   imports: [RuAvatar, RuTooltipTrigger, NgpRovingFocusGroup, NgpRovingFocusItem],
   template: `
     <div class="ru-avatar-group-row" ngpRovingFocusGroup ngpRovingFocusGroupOrientation="horizontal">
-      @for (p of people(); track p.name) {
-        <ru-avatar ngpRovingFocusItem [ruTooltip]="p.name" [name]="p.name" [src]="p.src" [status]="p.status ?? null" [size]="size()" />
+      @for (p of people(); track p.name; let i = $index) {
+        <ru-avatar
+          ngpRovingFocusItem
+          [ruTooltip]="p.name"
+          [name]="p.name"
+          [src]="p.src"
+          [status]="p.status ?? null"
+          [size]="size()"
+          [style.--i]="i"
+        />
       }
       @if (rest() > 0) {
-        <ru-avatar ngpRovingFocusItem [ruTooltip]="rest() + ' more'" [label]="'+' + rest()" [size]="size()" />
+        <ru-avatar
+          ngpRovingFocusItem
+          [ruTooltip]="restName()"
+          [name]="restName()"
+          [label]="'+' + rest()"
+          [size]="size()"
+          [style.--i]="people().length"
+        />
       }
     </div>
   `,
@@ -51,7 +71,8 @@ export interface RuAvatarPerson {
     role: 'group',
     '[attr.data-open]': 'open() ? "" : null',
     '[style.--group-size.px]': 'size()',
-    '(pointerenter)': 'hovered.set(true)',
+    '[style.--fan-gap.px]': 'fanGap()',
+    '(pointerenter)': 'fit(); hovered.set(true)',
     '(pointerleave)': 'hovered.set(false)',
     '(focusin)': 'enterFocus($event)',
     '(focusout)': 'leaveFocus($event)',
@@ -60,9 +81,10 @@ export interface RuAvatarPerson {
     .ru-avatar-group {
       --overlap: calc(var(--group-size) * -0.3);
       display: inline-flex;
+      max-width: 100%;
       vertical-align: middle;
     }
-    .ru-avatar-group[data-open] { --overlap: calc(var(--group-size) * 0.12); }
+    .ru-avatar-group[data-open] { --overlap: var(--fan-gap); }
     .ru-avatar-group-row {
       display: flex;
       align-items: center;
@@ -70,7 +92,7 @@ export interface RuAvatarPerson {
     .ru-avatar-group-row > .ru-avatar {
       outline: none;
       transition:
-        margin var(--t-morph) var(--ease-bounce),
+        margin-left var(--t-move) var(--ease-spring) calc(var(--i, 0) * 12ms * var(--speed)),
         translate var(--t-hover) var(--ease-out);
     }
     .ru-avatar-group-row > .ru-avatar + .ru-avatar { margin-left: var(--overlap); }
@@ -97,7 +119,11 @@ export class RuAvatarGroup {
   protected readonly focused = signal(false);
   protected readonly open = computed(() => this.hovered() || this.focused());
   protected readonly rest = computed(() => this.total() - this.people().length);
+  protected readonly restName = computed(() => `${this.rest()} more`);
+  /** Gap between fanned avatars: 12% of the size, less when the container has no room for it. */
+  protected readonly fanGap = signal(0);
 
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly avatars = viewChildren(RuAvatar);
   private readonly animator = inject(RuShapeAnimator);
   private readonly motion = inject(RuMotion);
@@ -112,8 +138,9 @@ export class RuAvatarGroup {
     afterRenderEffect(() => {
       this.open();
       untracked(() => {
+        const count = this.avatars().length;
         stop?.();
-        const end = performance.now() + this.motion.ms(RU_DURATION.morph) + 60;
+        const end = performance.now() + this.motion.ms(RU_DURATION.move + STAGGER * count) + 60;
         stop = this.animator.drive(
           (now) => now < end,
           () => this.avatars().map((a) => a.outline()),
@@ -122,8 +149,22 @@ export class RuAvatarGroup {
     });
   }
 
+  /** Sets the widest gap up to 12% of the size that keeps the fanned row inside the container. */
+  protected fit(): void {
+    const count = this.avatars().length;
+    const size = this.size();
+    const full = size * 0.12;
+    const parent = this.host.parentElement;
+    if (count < 2 || !parent) return this.fanGap.set(full);
+    const style = getComputedStyle(parent);
+    const right = parent.getBoundingClientRect().right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
+    const room = right - this.host.getBoundingClientRect().left;
+    this.fanGap.set(Math.min(full, (room - count * size) / (count - 1)));
+  }
+
   /** Keyboard focus fans the stack; a click's focus leaves it to the pointer. */
   protected enterFocus(e: FocusEvent): void {
+    this.fit();
     this.focused.set((e.target as Element).matches(':focus-visible'));
   }
 

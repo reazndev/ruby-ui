@@ -103,6 +103,8 @@ export type RuChipVariant = 'sunken' | 'raised' | 'tint';
       }
       /* A 24px pointer target around the 20px mark (WCAG 2.5.8), same as the hit-area mixin. */
       .ru-chip-x::before { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; translate: -50% -50%; }
+      /* Fingers need 40px; the target grows past the chip, the mark stays 20px. */
+      @media (pointer: coarse) { .ru-chip-x::before { width: 40px; height: 40px; } }
       .ru-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
       .ru-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     `,
@@ -126,8 +128,13 @@ export class RuChip {
   remove(): void {
     if (this.leaving) return;
     this.leaving = true;
-    if (this.motion.instant()) {
+    const hadFocus = this.host.contains(document.activeElement);
+    const done = () => {
+      if (hadFocus) this.focusNeighbour();
       this.removed.emit();
+    };
+    if (this.motion.instant()) {
+      done();
       return;
     }
     const width = this.host.getBoundingClientRect().width;
@@ -141,9 +148,18 @@ export class RuChip {
         ],
         { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out, fill: 'forwards' },
       )
-      .finished.then(
-        () => this.removed.emit(),
-        () => this.removed.emit(),
-      );
+      .finished.then(done, done);
+  }
+
+  /** Keyboard removal keeps focus in the list: on the next chip's remove button, else the previous one. */
+  private focusNeighbour(): void {
+    const sibling = (el: Element | null, step: (e: Element) => Element | null): HTMLElement | null => {
+      for (let e = el && step(el); e; e = step(e)) {
+        const x = e.matches('.ru-chip') ? e.querySelector<HTMLElement>('.ru-chip-x') : null;
+        if (x) return x;
+      }
+      return null;
+    };
+    (sibling(this.host, (e) => e.nextElementSibling) ?? sibling(this.host, (e) => e.previousElementSibling))?.focus();
   }
 }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject, input } from '@angular/core';
-import { RuSplitAccordion, RuSplitAccordionItem } from '../signature/split-accordion/split-accordion';
+import { RuAccordion, RuAccordionItem } from '../display/accordion';
 import { RU_BLOCK_OPTIONS, RuBlock, RuBlockOptions } from './block';
 
 export interface RuFaqItem {
@@ -8,7 +8,7 @@ export interface RuFaqItem {
 }
 
 /**
- * Questions and answers on the split-stack accordion: closed questions fuse into one card, an
+ * Questions and answers on the accordion's split stack: closed questions fuse into one card, an
  * open one splits away from its neighbours. One open at a time. Takes the shared block heading;
  * the list is at most `--faq-width` (640px) wide and lines up with the heading.
  *
@@ -16,7 +16,7 @@ export interface RuFaqItem {
  */
 @Component({
   selector: 'ru-faq',
-  imports: [RuBlock, RuSplitAccordion, RuSplitAccordionItem],
+  imports: [RuBlock, RuAccordion, RuAccordionItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [RU_BLOCK_OPTIONS],
@@ -25,11 +25,11 @@ export interface RuFaqItem {
     <ru-block [options]="options">
       <ng-container ngProjectAs="[ruBlockHead]"><ng-content select="[ruBlockHead]" /></ng-container>
       <div class="ru-faq-body">
-        <ru-split-accordion class="ru-faq-list">
+        <ru-accordion class="ru-faq-list">
           @for (item of items(); track item.question; let i = $index) {
-            <ru-split-accordion-item [value]="i" [title]="item.question">{{ item.answer }}</ru-split-accordion-item>
+            <ru-accordion-item [value]="i" [title]="item.question">{{ item.answer }}</ru-accordion-item>
           }
-        </ru-split-accordion>
+        </ru-accordion>
       </div>
     </ru-block>
   `,
