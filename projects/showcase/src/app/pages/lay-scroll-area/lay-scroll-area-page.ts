@@ -81,8 +81,8 @@ const ROWS = [
       .fit { border-radius: 14px; }
       .r { display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0 12px; font-size: 14px; }
       .r + .r { border-top: 1px solid var(--row-line); }
-      .tweak { display: flex; flex-direction: column; gap: 14px; width: 100%; }
-      .layers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+      .tweak { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; }
+      .layers { align-self: stretch; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
       figure { display: grid; gap: 6px; justify-items: center; margin: 0; }
       .layer { box-sizing: border-box; width: 100%; padding: 6px; }
       .small { height: 150px; border-radius: 14px; }

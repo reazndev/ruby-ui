@@ -62,5 +62,10 @@ $on: ':is([data-hover], [data-hot]):not([data-disabled])';
     --s-hl: transparent;
     --s-inset: var(--n1-inset);
   }
-  &[data-focus-visible] > .ru-card-surface { --s-focus: 1; }
+}
+
+// Keyboard focus draws the surface's G2 ring instead of the host's plain CSS outline.
+.ru-card:focus-visible {
+  outline: none;
+  > .ru-card-surface { --s-focus: 1; }
 }

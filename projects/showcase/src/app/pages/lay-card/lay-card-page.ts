@@ -34,7 +34,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       <sc-section title="Try it">
         <div class="tweak">
           <a ruCard class="link" href="#" [layer]="layer()" [interactive]="interactive()" [ruSkeleton]="loading()" (click)="$event.preventDefault()">
-            <div ruCardHeader><span ruSkeletonSkip>Deploy</span> <ru-icon class="push" [icon]="ruArrowUpRight" /></div>
+            <div ruCardHeader>Deploy <ru-icon class="push" [icon]="ruArrowUpRight" /></div>
             <span class="t">main → production</span>
             <span class="m">Build passed in 48s. 3 checks green.</span>
           </a>
