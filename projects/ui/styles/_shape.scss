@@ -11,6 +11,36 @@ $paint-parts: ('top', 'bot', 'ring', 'hl', 'shade', 'inset', 'drop');
   }
 }
 
+// A solid color turned into a lowkey-3D cap: lighter top (scaled by --grad), darker ring, white
+// highlight and shade. The primary paint uses the same recipe. Small fills (badges, bars, dots)
+// pass a larger $lift so the gradient still shows at a few pixels tall.
+@function cap-top($color, $lift: 18%) {
+  @return color-mix(in oklab, #{$color}, #fff calc(var(--grad) * #{$lift}));
+}
+@function cap-ring($color) {
+  @return color-mix(in oklab, #{$color}, #000 24%);
+}
+$cap-hl: rgb(255 255 255 / calc(0.28 * var(--hl)));
+$cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
+
+// The --s-* paint of a shaped element in one solid color, e.g. `@include solid-cap(var(--danger))`.
+@mixin solid-cap($color, $lift: 18%) {
+  --s-top: #{cap-top($color, $lift)};
+  --s-bot: #{$color};
+  --s-ring: #{cap-ring($color)};
+  --s-hl: #{$cap-hl};
+  --s-shade: #{$cap-shade};
+}
+
+// The same cap as CSS paint, for small unshaped fills.
+@mixin solid-cap-css($color, $lift: 32%) {
+  background: linear-gradient(cap-top($color, $lift), $color);
+  box-shadow:
+    inset 0 1px 0 $cap-hl,
+    0 0 0 0.5px cap-ring($color),
+    0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
+}
+
 @mixin layers {
   // Paint does not inherit: every shaped or layered element starts blank.
   :where([data-shape], [data-layer]) {

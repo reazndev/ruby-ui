@@ -56,9 +56,9 @@
   font-variant-numeric: tabular-nums;
   transition: color var(--t-hover) var(--ease-out);
 
-  ru-icon { font-size: 14px; --icon-stroke: 2.2; }
+  ru-icon { font-size: 14px; --icon-stroke: var(--icon-stroke-mark); }
   [data-state='current'] > & { @include shape.paint('pri'); color: var(--pri-fg); }
-  [data-state='done'] > & { @include shape.paint('p1'); color: var(--accent); }
+  [data-state='done'] > & { @include shape.paint('p1'); color: var(--accent-fg); }
 }
 
 // The groove between two steps fills with ruby, springing from the left.

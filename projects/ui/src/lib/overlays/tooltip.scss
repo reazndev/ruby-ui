@@ -17,7 +17,7 @@
     --s-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
     --s-drop: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.12 * var(--depth)))) drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
     padding: 5px 10px;
-    border-radius: 10px;
+    border-radius: var(--r-tip);
     color: var(--gray-100);
     font: 500 12px/18px var(--font);
   }
@@ -61,7 +61,7 @@
 .ru-tooltip-rich {
   .ru-float-surface {
     padding: 8px 12px;
-    border-radius: 12px;
+    border-radius: var(--r-float);
   }
   &:has(.ru-kbd) .ru-float-surface {
     padding-right: 8px;

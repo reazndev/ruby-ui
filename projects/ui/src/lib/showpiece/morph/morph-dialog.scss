@@ -73,19 +73,11 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: color-mix(in oklab, var(--gray-1000) 18%, transparent);
+  background: var(--scrim);
   -webkit-backdrop-filter: blur(6px) saturate(1.1);
   backdrop-filter: blur(6px) saturate(1.1);
   // Follows the morph frame by frame, so a reversed close fades back on the same spring.
   opacity: var(--md-scrim, 0);
-}
-:root[data-theme='dark'] .ru-md-scrim {
-  background: rgb(0 0 0 / 0.45);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .ru-md-scrim {
-    background: rgb(0 0 0 / 0.45);
-  }
 }
 
 .ru-md-shell {

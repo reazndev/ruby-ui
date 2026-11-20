@@ -9,7 +9,7 @@
 
   &[data-form='pill'] {
     width: 96px;
-    height: calc(34px * var(--density));
+    height: var(--h-md);
     border-radius: var(--r);
   }
   &[data-form='card'] {

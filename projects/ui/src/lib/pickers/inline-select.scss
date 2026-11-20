@@ -7,7 +7,7 @@
   flex-direction: column;
   min-width: 200px;
   max-width: 100%;
-  border-radius: calc(18px * var(--density));
+  border-radius: calc(var(--h-md) / 2);
   color: var(--fg);
   vertical-align: top;
 }
@@ -16,13 +16,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: calc(36px * var(--density));
+  height: var(--h-md);
   padding: 0 12px 0 14px;
   border: 0;
   border-radius: inherit;
   background: none;
   color: inherit;
-  font: var(--weight) 13.5px var(--font);
+  font: var(--weight) 14px var(--font);
   text-align: left;
   cursor: pointer;
   outline: none;

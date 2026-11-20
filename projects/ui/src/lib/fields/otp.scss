@@ -16,7 +16,7 @@
     .ru-otp-cell,
     .ru-otp-strip { --s-ring: var(--danger-line); --focus: var(--danger); color: var(--danger-fg); }
   }
-  &:has(input:disabled) { opacity: 0.5; }
+  &:has(input:disabled) { opacity: var(--disabled-opacity); }
 }
 
 .ru-otp-cell {
@@ -49,7 +49,10 @@
     height: 20px;
     border-radius: 1px;
     background: var(--fg);
-    animation: ru-otp-blink calc(1s * var(--speed)) steps(1) infinite;
+    // A caret blink is a system cadence, not motion: fixed 1s, and steady at Instant.
+    animation: ru-otp-blink 1s steps(1) infinite;
+    :root[data-speed='0'] & { animation: none; }
+    @media (prefers-reduced-motion: reduce) { :root:not([data-speed]) & { animation: none; } }
   }
 }
 

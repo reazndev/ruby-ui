@@ -3,7 +3,8 @@
 @use 'choice';
 
 .ru-toggles {
-  --item-h: calc(28px * var(--density));
+  // Items fill the tray minus its padding, so the tray is one control height.
+  --item-h: calc(var(--h-md) - 6px);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -15,7 +16,7 @@
   -webkit-tap-highlight-color: transparent;
 
   &[data-disabled] {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
   }
 }
 
@@ -43,6 +44,10 @@
 
   &:is([data-hot], [data-hover], [data-selected]) {
     color: var(--fg);
+  }
+  // A disabled tray dims as a whole; a disabled option dims on its own.
+  .ru-toggles:not([data-disabled]) &[data-disabled] {
+    opacity: var(--disabled-opacity);
   }
   &[data-disabled] {
     cursor: not-allowed;
@@ -126,13 +131,13 @@
   gap: 6px;
   padding: 0;
   .ru-toggle {
-    --item-h: calc(32px * var(--density));
+    --item-h: var(--h-md);
     transition:
       color var(--t-hover) var(--ease-out),
       transform var(--t-move) var(--ease-spring);
   }
   .ru-toggle[data-selected] {
-    color: var(--ruby-bright);
+    color: var(--accent-fg);
     transform: translateY(1px);
   }
 }

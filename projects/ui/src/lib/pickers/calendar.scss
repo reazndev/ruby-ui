@@ -67,7 +67,7 @@
   }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);
-    outline-offset: 1px;
+    outline-offset: var(--focus-offset);
   }
   &[aria-disabled='true'] {
     opacity: 0.35;
@@ -145,8 +145,8 @@
     color: var(--fg-3);
   }
   &[aria-disabled='true'] {
-    opacity: 0.35;
-    cursor: default;
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
   }
 
   // Today: a small dot under the number.
@@ -159,7 +159,7 @@
     height: 4px;
     margin-left: -2px;
     border-radius: 50%;
-    background: var(--ruby-900);
+    background: var(--accent-fg);
   }
   &[data-today] {
     font-weight: 650;
@@ -239,7 +239,7 @@
       inset 0 -1px 0 var(--p1-shade),
       0 0 0 1px var(--p1-ring);
     filter: var(--p1-drop);
-    color: var(--ruby-900);
+    color: var(--accent-fg);
     font-weight: 700;
     transform: translateY(-1px);
     animation: ru-cal-rise var(--t-enter) var(--ease-spring);

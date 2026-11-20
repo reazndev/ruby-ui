@@ -9,8 +9,8 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   --seg-line-hl: transparent;
 
   &[data-variant='primary'] {
-    --seg-hover: rgb(255 255 255 / 0.12);
-    --seg-line: rgb(0 0 0 / 0.22);
+    --seg-hover: color-mix(in oklab, var(--pri-fg) 12%, transparent);
+    --seg-line: rgb(0 0 0 / calc(0.36 * var(--depth)));
     --seg-line-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
     color: var(--pri-fg);
   }

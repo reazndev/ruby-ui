@@ -1,7 +1,7 @@
 @use '../../../../styles/shape';
 
 .ru-breadcrumbs {
-  --crumb-h: calc(28px * var(--density));
+  --crumb-h: var(--h-sm);
   display: block;
   min-width: 0;
 }

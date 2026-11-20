@@ -9,7 +9,7 @@ export interface FloatMotionOptions {
    * else, like a context menu at the pointer; it then grows from the corner floating-ui placed.
    */
   fromTrigger?: boolean;
-  /** Scale the float starts from. */
+  /** Scale the float starts from (0.92; the tooltip uses 0.94). */
   from?: number;
   /** Runs instead of the default entrance, e.g. a tooltip sliding over from the previous trigger. */
   enter?: (host: HTMLElement) => boolean;
@@ -41,7 +41,7 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     if (overlay.instantTransition()) return;
     running = [
       host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: motion.ms(RU_DURATION.hover), easing: RU_EASE.out }),
-      host.animate([{ transform: `scale(${options.from ?? 0.9})` }, { transform: 'none' }], {
+      host.animate([{ transform: `scale(${options.from ?? 0.92})` }, { transform: 'none' }], {
         duration: motion.ms(RU_DURATION.enter),
         easing: motion.spring,
       }),

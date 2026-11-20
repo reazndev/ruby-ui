@@ -11,7 +11,7 @@
   gap: var(--icon-gap);
   box-sizing: border-box;
   min-width: 0;
-  height: calc(36px * var(--density));
+  height: var(--h-md);
   padding: 0 var(--pad);
   border-radius: var(--r);
   color: var(--fg);
@@ -35,7 +35,7 @@
     --focus: var(--danger);
   }
   &:has(> :is(.ru-input, .ru-textarea):disabled) {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
@@ -198,8 +198,8 @@
       padding var(--t-morph) var(--ease-spring);
 
     &[data-empty]:not(:focus-within) {
-      width: calc(36px * var(--density));
-      padding: 0 calc((36px * var(--density) - 16px) / 2);
+      width: var(--h-md);
+      padding: 0 calc((var(--h-md) - 16px) / 2);
       overflow: hidden;
       > :not(ru-icon:first-of-type, .ru-shape, .ru-shape-ring) { opacity: 0; }
       > .ru-input { flex: 0 0 0; }

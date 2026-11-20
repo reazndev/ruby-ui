@@ -56,7 +56,7 @@ export const RU_TONE_STYLES = `
         height: 20px;
         padding: 0 7px;
         border-radius: var(--r);
-        font: 600 11.5px/1 var(--font);
+        font: 600 11px/1 var(--font);
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
         vertical-align: middle;
@@ -79,7 +79,7 @@ export const RU_TONE_STYLES = `
         padding: 0 2px;
         color: var(--fg-2);
         font-weight: var(--weight);
-        font-size: 12.5px;
+        font-size: 12px;
       }
       .ru-badge-dot {
         width: 7px;

@@ -21,6 +21,23 @@ $roles: (
 $accent-fg-light: ('accent-fg': 'var(--ruby-700)');
 $accent-fg-dark: ('accent-fg': 'color-mix(in oklab, var(--ruby-bright), #fff 15%)');
 
+// Selected rows and pressed toggles: a tint of --accent-fg, so dark mode stays ruby instead of
+// the muddy brown the dark --accent gives. `-hot` is the selected row under the pointer.
+// Modal scrims: --scrim behind dialogs, drawers and the command palette, --scrim-soft for
+// overlays that open in place (spotlight).
+$roles-shared: (
+  'selected-fill': 'color-mix(in oklab, var(--accent-fg) 10%, transparent)',
+  'selected-fill-hot': 'color-mix(in oklab, var(--accent-fg) 14%, transparent)',
+);
+$scrim-light: (
+  'scrim': 'color-mix(in oklab, var(--gray-1000) 18%, transparent)',
+  'scrim-soft': 'color-mix(in oklab, var(--gray-1000) 6%, transparent)',
+);
+$scrim-dark: (
+  'scrim': 'rgb(0 0 0 / 0.45)',
+  'scrim-soft': 'rgb(0 0 0 / 0.2)',
+);
+
 // Status roles. Danger uses the red-orange `red` scale so it never reads as the ruby brand.
 // Each status has: solid fill, text on the page, tint fill, line and text on the solid.
 $status: (
@@ -79,6 +96,8 @@ $hover-dark: (
   @include tokens.emit($hover-light);
   @include tokens.emit($roles);
   @include tokens.emit($accent-fg-light);
+  @include tokens.emit($roles-shared);
+  @include tokens.emit($scrim-light);
   @include status-roles;
   @include primary;
 }
@@ -90,6 +109,8 @@ $hover-dark: (
   @include tokens.emit($hover-dark);
   @include tokens.emit($roles);
   @include tokens.emit($accent-fg-dark);
+  @include tokens.emit($roles-shared);
+  @include tokens.emit($scrim-dark);
   @include status-roles;
   @include primary;
 }

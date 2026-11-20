@@ -43,17 +43,17 @@ export type RuSuggestionsLook = 'chips' | 'cards' | 'list';
       border: 0;
       background: none;
       color: var(--fg);
-      font: var(--weight) 13.5px/1.35 var(--font);
+      font: var(--weight) 13px/1.35 var(--font);
       text-align: start;
       cursor: pointer;
       outline: none;
     }
     .ru-suggestion[data-focus-visible] { --s-focus: 1; }
     .ru-suggestion > ru-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
-    .ru-suggestion:is([data-hover], [data-focus-visible]) > ru-icon:not(.ru-suggestion-go) { color: var(--accent); }
+    .ru-suggestion:is([data-hover], [data-focus-visible]) > ru-icon:not(.ru-suggestion-go) { color: var(--accent-fg); }
     .ru-suggestion-text { min-width: 0; }
 
-    .ru-suggestions[data-look='chips'] .ru-suggestion { height: calc(34px * var(--density)); padding: 0 14px; border-radius: var(--r); white-space: nowrap; }
+    .ru-suggestions[data-look='chips'] .ru-suggestion { height: var(--h-md); padding: 0 14px; border-radius: var(--r); white-space: nowrap; }
     .ru-suggestions[data-look='chips'] .ru-suggestion:has(> ru-icon) { padding-left: 11px; }
 
     .ru-suggestions[data-look='cards'] .ru-suggestion {
@@ -69,7 +69,7 @@ export type RuSuggestionsLook = 'chips' | 'cards' | 'list';
 
     .ru-suggestions[data-look='list'] .ru-suggestion {
       width: 100%;
-      height: calc(40px * var(--density));
+      height: var(--h-lg);
       padding: 0 12px;
       border-radius: 12px;
       color: var(--fg-2);

@@ -31,7 +31,7 @@
   width: var(--b);
   height: var(--b);
   font-size: calc(var(--b) * 0.5);
-  --icon-stroke: 2;
+  --icon-stroke: var(--icon-stroke-status);
 }
 
 .title {

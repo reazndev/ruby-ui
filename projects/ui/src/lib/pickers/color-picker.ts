@@ -22,6 +22,7 @@ import {
   NgpColorSwatchPickerItem,
 } from 'ng-primitives/color';
 import { RuField } from '../fields/field';
+import { RuInteractive } from '../foundations/interactions/interactive';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
 import { ruPlus } from '../icons/icons';
@@ -70,6 +71,7 @@ const parse = (hex: string) => {
     RuIcon,
     RuShape,
     RuLayer,
+    RuInteractive,
     RuPopover,
     RuPopoverTrigger,
   ],
@@ -114,7 +116,7 @@ const parse = (hex: string) => {
     </ng-template>
 
     @if (look() === 'popover') {
-      <button type="button" class="ru-color-trigger" ruShape ruLayer="1" ruPaint="control" aria-label="Color" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start">
+      <button type="button" class="ru-color-trigger" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Color" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start">
         <span class="ru-color-dot" aria-hidden="true"></span>
         <span class="ru-color-code">{{ value() }}</span>
       </button>

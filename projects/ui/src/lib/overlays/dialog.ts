@@ -24,7 +24,7 @@ import {
   NgpDialogTitle,
   injectDialogRef,
 } from 'ng-primitives/dialog';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { originFrom } from '../foundations/motion/effects';
 import { RuLayer, RuShape, badgeNotchShape } from '../foundations/shape';
 
@@ -173,7 +173,7 @@ export class RuDialog {
       { duration, easing: this.speed.spring },
     );
     const content = [...(panel.firstElementChild?.children ?? [])].filter((el) => !(el instanceof SVGElement));
-    content.forEach((el) => el.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration, easing: 'ease-out' }));
+    content.forEach((el) => el.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration, easing: RU_EASE.out }));
   }
 }
 

@@ -2,11 +2,12 @@
 // Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
 // Paint comes from the layer bundles (--pri-*, --p1-*); danger mirrors primary on the red scale.
 @use 'looks';
+@use '../../../styles/shape';
 
 $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
 
 .ru-btn {
-  --h: calc(34px * var(--density));
+  --h: var(--h-md);
   --pad: 14px;
   position: relative;
   display: inline-grid;
@@ -31,8 +32,8 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   ru-icon { font-size: 16px; }
   &:not([data-layer]) { background: none; }
 
-  &[data-size='sm'] { --h: calc(28px * var(--density)); --pad: 10px; font-size: 13px; ru-icon { font-size: 14px; } }
-  &[data-size='lg'] { --h: calc(40px * var(--density)); --pad: 18px; font-size: 15px; ru-icon { font-size: 18px; } }
+  &[data-size='sm'] { --h: var(--h-sm); --pad: 10px; font-size: 13px; ru-icon { font-size: 14px; } }
+  &[data-size='lg'] { --h: var(--h-lg); --pad: 18px; font-size: 15px; ru-icon { font-size: 18px; } }
   &[data-icon] { padding-left: calc(var(--pad) - 2px); }
   &[data-icon-end] { padding-right: calc(var(--pad) - 2px); }
 
@@ -43,16 +44,12 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     &[data-press]:not([data-disabled]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
   }
   &[data-variant='danger'] {
-    --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 16%));
-    --s-bot: var(--danger);
-    --s-ring: color-mix(in oklab, var(--danger), #000 28%);
-    --s-hl: rgb(255 255 255 / calc(0.26 * var(--hl)));
-    --s-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
+    @include shape.solid-cap(var(--danger));
     --s-drop: drop-shadow(0 1px 1px color-mix(in oklab, var(--danger) calc(36% * var(--depth)), transparent))
       drop-shadow(0 3px 6px color-mix(in oklab, var(--danger) calc(30% * var(--depth)), transparent));
     color: var(--danger-on);
     &#{$hover} {
-      --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 16% + 12%));
+      --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 18% + 12%));
       --s-bot: color-mix(in oklab, var(--danger), #fff 4%);
       --s-hl: rgb(255 255 255 / calc(0.45 * var(--hl)));
     }
@@ -65,7 +62,7 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
 
   &[data-disabled]:not([data-disabled='soft']),
   &[data-disabled='soft'] {
-    opacity: 0.45;
+    opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 

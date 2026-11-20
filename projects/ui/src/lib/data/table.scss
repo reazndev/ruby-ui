@@ -18,7 +18,7 @@
     --row-h: calc(32px * var(--density));
     --head-h: calc(30px * var(--density));
     --cell-x: 10px;
-    font-size: 12.5px;
+    font-size: 12px;
   }
 }
 
@@ -103,8 +103,8 @@
 // Rows: hover follows the nearest row (no dead zones), selection tints with the accent.
 .ru-table-row {
   &[data-hot] > td { background: var(--hover-fill); }
-  &[data-selected] > td { background: color-mix(in oklab, var(--accent) 7%, transparent); }
-  &[data-selected][data-hot] > td { background: color-mix(in oklab, var(--accent) 11%, transparent); }
+  &[data-selected] > td { background: var(--selected-fill); }
+  &[data-selected][data-hot] > td { background: var(--selected-fill-hot); }
 }
 
 // A: lines on the ground.
@@ -165,7 +165,7 @@
       transition: background-color var(--t-hover) var(--ease-out);
 
       &[data-hot] { background: var(--hover-fill); }
-      &[data-selected] { background: color-mix(in oklab, var(--accent) 7%, transparent); }
+      &[data-selected] { background: var(--selected-fill); }
       > td {
         display: flex;
         justify-content: space-between;

@@ -78,13 +78,13 @@
 
 // B · icon: the knob's glyph morphs from a cross to a check and turns ruby.
 .glyph {
-  --icon-stroke: 2.25;
+  --icon-stroke: var(--icon-stroke-mark);
   font-size: 12px;
   color: var(--fg-3);
   transition: color var(--t-hover) var(--ease-out);
 }
 :host([data-checked]) .glyph {
-  color: var(--ruby-bright);
+  color: var(--accent-fg);
 }
 
 // C · liquid: ruby fills the track up to the knob's far edge and drains back when off.

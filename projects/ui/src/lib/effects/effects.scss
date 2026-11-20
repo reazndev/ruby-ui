@@ -134,7 +134,7 @@
 }
 
 .ru-shimmer[data-shimmer='glint'] {
-  --ru-shimmer-peak: var(--ruby-900);
+  --ru-shimmer-peak: var(--accent-fg);
   background-image: linear-gradient(
     100deg,
     var(--ru-shimmer-base) 44%,

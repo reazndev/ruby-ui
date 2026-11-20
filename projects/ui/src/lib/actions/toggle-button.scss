@@ -11,16 +11,16 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
 
 // B: on = ruby tint fill with ruby ink, no raise.
 .ru-toggle-tint .ru-toggle[data-selected] {
-  --s-top: color-mix(in oklab, var(--accent) 13%, transparent);
-  --s-bot: color-mix(in oklab, var(--accent) 13%, transparent);
-  --s-ring: color-mix(in oklab, var(--accent) 22%, transparent);
+  --s-top: var(--selected-fill);
+  --s-bot: var(--selected-fill);
+  --s-ring: color-mix(in oklab, var(--accent-fg) 22%, transparent);
   --s-hl: transparent;
   --s-shade: transparent;
   --s-drop: drop-shadow(0 0 0 transparent);
-  color: var(--ruby-900);
+  color: var(--accent-fg);
   &#{$hover} {
-    --s-top: color-mix(in oklab, var(--accent) 18%, transparent);
-    --s-bot: color-mix(in oklab, var(--accent) 18%, transparent);
+    --s-top: var(--selected-fill-hot);
+    --s-bot: var(--selected-fill-hot);
   }
 }
 

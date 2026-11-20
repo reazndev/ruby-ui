@@ -2,7 +2,7 @@
 
 :host {
   display: block;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--fg-2);
   @include status.vars;
@@ -20,7 +20,7 @@
   font-size: 18px;
   margin-top: 1px;
   color: var(--st-fg);
-  --icon-stroke: 1.9;
+  --icon-stroke: var(--icon-stroke-status);
 }
 .text {
   flex: 1;
@@ -50,7 +50,7 @@
   .icon {
     font-size: 16px;
     margin: 0;
-    --icon-stroke: 2;
+    --icon-stroke: var(--icon-stroke-status);
   }
 }
 

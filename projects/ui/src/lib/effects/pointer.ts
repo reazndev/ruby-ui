@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input, numberAttribute } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { loadEffectStyles } from './styles';
 
 /** Pointer effects follow a mouse or pen only; touch and Instant leave the element still. */
@@ -17,7 +17,7 @@ function listen(
 
 /** Moves `el` with a quick follow while tracking, and springs it back on release. */
 function follow(el: HTMLElement, motion: RuMotion, transform: string): void {
-  el.style.transition = `transform ${motion.ms(RU_DURATION.hover)}ms ease-out`;
+  el.style.transition = `transform ${motion.ms(RU_DURATION.hover)}ms ${RU_EASE.out}`;
   el.style.transform = transform;
 }
 

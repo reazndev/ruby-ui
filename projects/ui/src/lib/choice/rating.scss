@@ -116,7 +116,7 @@ svg {
     translate var(--t-move) var(--ease-spring);
 }
 .item[data-checked] .chip {
-  color: var(--ruby-900);
+  color: var(--accent-fg);
 }
 .item .chip[data-paint='primary'] {
   color: var(--pri-fg);

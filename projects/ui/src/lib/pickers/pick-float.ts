@@ -17,7 +17,6 @@ export class RuPickFloat {
 
   constructor() {
     floatMotion({
-      from: 0.92,
       enter: (host) => {
         const trigger = this.trigger();
         if (trigger) originFrom(trigger, host);

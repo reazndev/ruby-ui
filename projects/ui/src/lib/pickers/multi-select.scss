@@ -7,14 +7,16 @@
   flex-wrap: wrap;
   gap: 4px;
   height: auto;
-  min-height: calc(36px * var(--density));
-  padding: 4px 5px 4px 4px;
-  border-radius: calc(18px * var(--density));
+  min-height: var(--h-md);
+  padding: 3px 5px 3px 3px;
+  border-radius: calc(var(--h-md) / 2);
 
+  > :is(.ru-input, .ru-chip) {
+    height: calc(var(--h-md) - 6px);
+  }
   > .ru-input {
     flex: 1 1 56px;
     min-width: 56px;
-    height: calc(28px * var(--density));
     padding-left: 6px;
   }
   > .ru-combo-button {

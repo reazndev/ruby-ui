@@ -25,7 +25,7 @@ export type RuMetaVariant = 'dots' | 'icons' | 'chips';
       align-items: center;
       gap: 4px 10px;
       min-width: 0;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--fg-3);
       font-variant-numeric: tabular-nums;
     }

@@ -10,7 +10,7 @@
   }
 }
 
-// A · The −1 field trigger.
+// A · The trigger: a raised +1 control, like the select (click to pick; typed segments stay −1).
 .ru-date-field {
   display: inline-flex;
   align-items: center;
@@ -18,19 +18,16 @@
   box-sizing: border-box;
   width: 220px;
   max-width: 100%;
-  height: calc(36px * var(--density));
+  height: var(--h-md);
   padding: 0 14px 0 12px;
   border: 0;
   border-radius: var(--r);
   color: var(--fg);
-  font: 400 14px var(--font);
+  font: var(--weight) 14px var(--font);
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 
-  &:hover:not(:disabled) {
-    --s-ring: var(--n1-hover-ring);
-  }
   &:focus-visible,
   &[data-ru-open],
   &[data-open] {
@@ -40,7 +37,7 @@
     outline: none;
   }
   &:disabled {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 }
@@ -88,7 +85,7 @@
   }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);
-    outline-offset: 1px;
+    outline-offset: var(--focus-offset);
   }
 }
 
@@ -112,7 +109,7 @@
 .ru-date-preset {
   padding: 7px 10px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--row-r);
   background: none;
   color: var(--fg);
   font: 400 13px var(--font);
@@ -129,7 +126,7 @@
   }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);
-    outline-offset: -2px;
+    outline-offset: calc(-1 * var(--focus-width));
   }
 }
 

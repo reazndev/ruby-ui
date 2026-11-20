@@ -1,13 +1,11 @@
 // Track and fill paint shared by progress and meter: a −2 well and a raised fill in --fill.
+@use '../../../styles/shape';
+
 @mixin well {
   background: var(--l-n2-bg);
   box-shadow: var(--l-n2);
 }
 
 @mixin fill {
-  background: linear-gradient(color-mix(in oklab, var(--fill), #fff calc(var(--grad) * 34%)), var(--fill));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / calc(0.3 * var(--hl))),
-    0 0 0 0.5px color-mix(in oklab, var(--fill), #000 25%),
-    0 1px 2px rgb(var(--ink) / calc(0.2 * var(--depth)));
+  @include shape.solid-cap-css(var(--fill));
 }

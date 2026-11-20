@@ -32,14 +32,16 @@
 // Inside: the field grows a row at a time around its chips.
 .ru-tag-input[data-look='inside'] > .ru-field {
   height: auto;
-  min-height: calc(36px * var(--density));
-  padding: 4px;
-  border-radius: calc(18px * var(--density));
+  min-height: var(--h-md);
+  padding: 3px;
+  border-radius: calc(var(--h-md) / 2);
 
   > .ru-tag-track {
     flex-wrap: wrap;
+    > :is(.ru-input, .ru-chip) {
+      height: calc(var(--h-md) - 6px);
+    }
     > .ru-input {
-      height: calc(28px * var(--density));
       padding: 0 8px;
     }
   }

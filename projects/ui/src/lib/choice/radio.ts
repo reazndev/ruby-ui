@@ -42,7 +42,7 @@ export type RuRadioLook = 'dot' | 'pearl' | 'cards';
       align-items: stretch;
       gap: 12px;
     }
-    :host([data-disabled]) { opacity: 0.5; }
+    :host([data-disabled]) { opacity: var(--disabled-opacity); }
   `,
 })
 export class RuRadioGroup<T = unknown> extends RuFormControl<T | null> {

@@ -42,7 +42,7 @@
     --s-focus: 1;
     color: var(--fg);
     .ru-dropzone-icon {
-      color: var(--accent);
+      color: var(--accent-fg);
       transform: translateY(-3px);
     }
     .ru-shape-ring {
@@ -52,7 +52,7 @@
   }
 
   &[data-disabled] {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 }

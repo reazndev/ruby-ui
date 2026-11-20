@@ -10,7 +10,7 @@
   display: block;
   min-width: 0;
   color: var(--fg-2);
-  font: var(--weight) 13.5px/1.3 var(--font);
+  font: var(--weight) 13px/1.3 var(--font);
 }
 
 .ru-tree cdk-tree {
@@ -41,9 +41,9 @@
 }
 
 .ru-tree-node[data-selected] > .ru-tree-row {
-  background-color: color-mix(in oklab, var(--accent) 10%, transparent);
+  background-color: var(--selected-fill);
   color: var(--fg);
-  .ru-tree-icon { color: var(--accent); }
+  .ru-tree-icon { color: var(--accent-fg); }
 }
 
 .ru-tree-node:focus-visible > .ru-tree-row {

@@ -112,7 +112,7 @@ abstract class RuMenuPanel {
   /** Call from the subclass constructor. */
   protected setup(fromTrigger: boolean): void {
     const host = this.host;
-    floatMotion({ fromTrigger, from: 0.92 });
+    floatMotion({ fromTrigger });
 
     // Keep the highlight on a submenu's trigger while the pointer is inside that submenu.
     const settle = () => this.active.set(host.querySelector<HTMLElement>(`${ITEMS}[aria-expanded="true"]`));

@@ -6,14 +6,14 @@
 
 .ru-nf {
   --pad: 12px;
-  --pocket-gap: 3px;
-  --lip: 5px;
+  --pocket-gap: 2px;
+  --lip: 3px;
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
   box-sizing: border-box;
-  height: calc(38px * var(--density));
+  height: var(--h-md);
   padding: 0 0 0 var(--pad);
   border-radius: var(--r);
   color: var(--fg);
@@ -30,7 +30,7 @@
     --focus: var(--danger);
   }
   &:has(.ru-nf-input:disabled) {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 }
@@ -102,14 +102,10 @@
   ru-icon { font-size: 14px; }
   &[data-hover]:not([data-disabled]) { color: var(--fg); }
   &[data-press]:not([data-disabled]) { transform: translateY(1px); transition-duration: var(--t-press); }
-  &[data-disabled] { color: var(--fg-3); opacity: 0.45; cursor: default; }
+  &[data-disabled] { color: var(--fg-3); opacity: var(--disabled-opacity); cursor: not-allowed; }
 }
 
 // ── A · Pocket: a raised capsule carved into the field's end ────────────
-
-.ru-number-field[data-variant='pocket'] .ru-nf {
-  height: calc(42px * var(--density));
-}
 
 .ru-nf-stepper {
   display: flex;
@@ -129,16 +125,15 @@
 // ── B · Split: raised − and + at both ends, value centred ───────────────
 
 .ru-number-field[data-variant='split'] .ru-nf {
-  padding: 0 4px;
-  height: calc(42px * var(--density));
+  padding: 0 3px;
 
   .ru-nf-input { text-align: center; }
   .ru-nf-roll { justify-self: center; }
 }
 
 .ru-nf-round {
-  width: calc(32px * var(--density));
-  height: calc(32px * var(--density));
+  width: calc(var(--h-md) - 6px);
+  height: calc(var(--h-md) - 6px);
   border-radius: 50%;
 }
 

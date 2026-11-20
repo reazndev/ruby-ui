@@ -136,7 +136,7 @@
   }
   .ru-file-ring-track { stroke: var(--n2-top); }
   .ru-file-ring-fill {
-    stroke: var(--accent);
+    stroke: var(--accent-fg);
     stroke-linecap: round;
     stroke-dasharray: 1;
     stroke-dashoffset: calc(1 - var(--p));

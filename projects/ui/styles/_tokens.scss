@@ -97,6 +97,28 @@ $z: (
     --space-#{list.index($space, $value) - 1}: #{$value};
   }
 
+  // Control heights: buttons, fields, triggers, segmented trays and tabs share one scale.
+  // They resolve on :root, so a subtree that changes --density re-declares them.
+  --h-sm: calc(28px * var(--density));
+  --h-md: calc(34px * var(--density));
+  --h-lg: calc(40px * var(--density));
+
+  // Corners of floating panels (menus, pickers, popovers, hover cards) and of the small tooltip.
+  // Modal surfaces (dialog, drawer, command menu) keep --r-card.
+  --r-float: 14px;
+  --r-tip: 10px;
+
+  // List rows in floats (menu items, options, command items).
+  --h-row: calc(32px * var(--density));
+  --row-r: 10px;
+  --row-font: var(--weight) 13px/1.3 var(--font);
+
+  --disabled-opacity: 0.5;
+
+  // Stroke widths next to the icon default (1.5): checks, dashes and dots at 12–16px, and status icons.
+  --icon-stroke-mark: 2.25;
+  --icon-stroke-status: 2;
+
   --focus-width: 2px;
   --focus-offset: 2px;
   @include emit($z, 'z-');

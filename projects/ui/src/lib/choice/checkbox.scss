@@ -75,7 +75,7 @@
   --s-inset: var(--n1-inset);
 }
 :host([data-look='draw']) .mark {
-  color: var(--ruby-bright);
+  color: var(--accent-fg);
   stroke-width: 2.25;
 }
 

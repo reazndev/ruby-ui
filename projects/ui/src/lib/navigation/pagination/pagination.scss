@@ -1,7 +1,7 @@
 @use '../../../../styles/shape';
 
 .ru-pagination {
-  --page-h: calc(32px * var(--density));
+  --page-h: var(--h-md);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -24,8 +24,8 @@
 
   &[data-disabled] {
     color: var(--fg-3);
-    opacity: 0.5;
-    cursor: default;
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
   }
 }
 
@@ -79,11 +79,11 @@
 .ru-pagination[data-variant='tray'] {
   .ru-pages {
     @include shape.paint('n2');
+    --page-h: calc(var(--h-md) - 6px);
     padding: 3px;
     border-radius: var(--r);
   }
   .ru-pages-thumb { @include shape.paint('p1'); }
-  .ru-page-step { --page-h: calc(38px * var(--density)); }
 }
 
 .ru-pagination[data-variant='ghost'] {

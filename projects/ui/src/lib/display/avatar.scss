@@ -1,3 +1,5 @@
+@use '../../../styles/shape';
+
 .ru-avatar {
   --dot: max(8px, round(calc(var(--size) * 0.28), 1px));
   position: relative;
@@ -47,7 +49,7 @@
   width: var(--dot);
   height: var(--dot);
   border-radius: 50%;
-  background: linear-gradient(color-mix(in oklab, var(--_c), #fff 22%), var(--_c));
+  background: linear-gradient(shape.cap-top(var(--_c), 32%), var(--_c));
   box-shadow: inset 0 0.5px 0 rgb(255 255 255 / calc(0.4 * var(--hl)));
 
   &[data-status='online'] { --_c: var(--success); }

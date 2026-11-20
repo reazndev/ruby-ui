@@ -79,7 +79,7 @@ export type RuThinkingIndicator = 'shimmer' | 'dots' | 'ascii';
       border-radius: var(--r);
       background: transparent;
       color: var(--fg-2);
-      font: var(--weight) 13.5px/20px var(--font);
+      font: var(--weight) 13px/20px var(--font);
       cursor: pointer;
       transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
     }
@@ -93,7 +93,7 @@ export type RuThinkingIndicator = 'shimmer' | 'dots' | 'ascii';
       padding: 2px 0 2px 14px;
       box-shadow: inset 2px 0 0 var(--row-line);
       color: var(--fg-2);
-      font-size: 13.5px;
+      font-size: 13px;
     }
     .ru-reasoning-body .ru-stream { color: inherit; font-size: inherit; }
   `,
@@ -164,7 +164,7 @@ const STATUS_ICONS = { done: ruCheck, error: ruX };
       min-width: 0;
       min-height: 28px;
       color: var(--fg-2);
-      font: var(--weight) 13.5px/1.3 var(--font);
+      font: var(--weight) 13px/1.3 var(--font);
     }
     .ru-tool-icon {
       display: inline-grid;
@@ -181,10 +181,10 @@ const STATUS_ICONS = { done: ruCheck, error: ruX };
     .ru-tool-call[data-status='running'][data-look='spinner'] .ru-tool-icon { animation: ru-tool-spin calc(900ms * var(--speed)) linear infinite; }
     .ru-tool-call[data-status='running'][data-look='ring'] .ru-tool-icon { animation: ru-tool-breathe calc(1400ms * var(--speed)) var(--ease-io) infinite alternate; }
     .ru-tool-call[data-look='ring'] .ru-tool-icon { font-size: 14px; }
-    .ru-tool-call[data-look='ring'][data-status='running'] .ru-tool-icon { --icon-stroke: 2.4; }
+    .ru-tool-call[data-look='ring'][data-status='running'] .ru-tool-icon { --icon-stroke: var(--icon-stroke-mark); }
     .ru-tool-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ru-tool-label.ru-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
-    .ru-tool-meta { margin-left: auto; flex: none; color: var(--fg-3); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .ru-tool-meta { margin-left: auto; flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
     .ru-tool-meta:empty { display: none; }
 
     /* Rail: a badge on a line that runs through consecutive calls. */

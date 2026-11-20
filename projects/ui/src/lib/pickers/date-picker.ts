@@ -17,6 +17,7 @@ import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import { RuButton } from '../actions/button';
 import { RuFormControl, provideValueAccessor } from '../choice/form-control';
 import { RuField } from '../fields/field';
+import { RuInteractive } from '../foundations/interactions/interactive';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
 import { ruCalendar } from '../icons/icons';
@@ -54,7 +55,7 @@ const PRESETS: readonly Preset[] = [
 const OVERLAY_IMPORTS = [NgTemplateOutlet, RuPopover, RuPopoverTrigger, RuDialogTrigger, RuDrawer, RuIcon] as const;
 
 /**
- * - `field`: a −1 field that opens the calendar.
+ * - `field`: a raised trigger that opens the calendar.
  * - `pill`: a +1 button that opens quick presets next to the calendar.
  * - `segments`: day, month and year typed in place; the calendar button sits at the end.
  */
@@ -71,7 +72,7 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
  */
 @Component({
   selector: 'ru-date-picker',
-  imports: [OVERLAY_IMPORTS, RuButton, RuField, RuShape, RuLayer, RuCalendar, RuSegments],
+  imports: [OVERLAY_IMPORTS, RuButton, RuField, RuShape, RuLayer, RuInteractive, RuCalendar, RuSegments],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RuDatePicker)],
@@ -103,9 +104,9 @@ export type RuDatePickerLook = 'field' | 'pill' | 'segments';
       }
     } @else {
       @if (narrow()) {
-        <button type="button" class="ru-date-field" ruShape ruLayer="-1" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="1" ruPaint="control" [ruInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button type="button" class="ru-date-field" ruShape ruLayer="-1" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="1" ruPaint="control" [ruInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 
@@ -212,7 +213,7 @@ const RANGE_PRESETS: readonly RangePreset[] = [
 ];
 
 /**
- * - `field`: a −1 field showing the range; the popover holds the range calendar.
+ * - `field`: a raised trigger showing the range; the popover holds the range calendar.
  * - `presets`: a +1 button; the popover adds common ranges next to the calendar.
  */
 export type RuDateRangePickerLook = 'field' | 'presets';
@@ -225,7 +226,7 @@ export type RuDateRangePickerLook = 'field' | 'presets';
  */
 @Component({
   selector: 'ru-date-range-picker',
-  imports: [OVERLAY_IMPORTS, RuButton, RuShape, RuLayer, RuRangeCalendar],
+  imports: [OVERLAY_IMPORTS, RuButton, RuShape, RuLayer, RuInteractive, RuRangeCalendar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-date-picker ru-date-range-picker', '[attr.data-look]': 'look()' },
@@ -243,9 +244,9 @@ export type RuDateRangePickerLook = 'field' | 'presets';
       }
     } @else {
       @if (narrow()) {
-        <button type="button" class="ru-date-field" ruShape ruLayer="-1" [attr.aria-label]="label()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="1" ruPaint="control" [attr.aria-label]="label()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button type="button" class="ru-date-field" ruShape ruLayer="-1" [attr.aria-label]="label()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="1" ruPaint="control" [attr.aria-label]="label()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 

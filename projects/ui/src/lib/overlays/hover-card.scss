@@ -6,5 +6,5 @@
 .ru-hover-card .ru-float-surface {
   width: min(300px, calc(100vw - 24px));
   padding: 16px;
-  border-radius: 18px;
+  border-radius: var(--r-float);
 }

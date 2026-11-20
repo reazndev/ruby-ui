@@ -57,7 +57,7 @@ export type RuChipVariant = 'raised' | 'sunken' | 'tint';
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        height: calc(28px * var(--density));
+        height: var(--h-sm);
         padding: 0 12px;
         border-radius: var(--r);
         color: var(--fg);
@@ -101,7 +101,7 @@ export type RuChipVariant = 'raised' | 'sunken' | 'tint';
           background-color var(--t-hover) var(--ease-out);
       }
       .ru-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
-      .ru-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: 0; }
+      .ru-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     `,
   ],
   encapsulation: ViewEncapsulation.None,

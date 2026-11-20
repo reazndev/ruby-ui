@@ -32,7 +32,7 @@
   outline: none;
   background: transparent;
   color: var(--fg);
-  font: 400 14.5px/22px var(--font);
+  font: 400 15px/22px var(--font);
   resize: none;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -63,10 +63,9 @@
   }
 }
 
-// The model picker (look="quiet") is sized down to the tool buttons.
+// The model picker (look="quiet") is slimmed to sit among the tool buttons.
 .ru-composer-tools .ru-select {
   min-width: 0;
-  height: calc(32px * var(--density));
   padding: 0 8px 0 10px;
   font-size: 13px;
 }
@@ -139,7 +138,7 @@
   }
   .ru-composer-tools {
     grid-area: tools;
-    height: calc(36px * var(--density));
+    height: var(--h-md);
   }
   .ru-composer-text {
     grid-area: text;

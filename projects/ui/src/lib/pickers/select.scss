@@ -7,11 +7,11 @@
   gap: 8px;
   min-width: 160px;
   max-width: 100%;
-  height: calc(36px * var(--density));
+  height: var(--h-md);
   padding: 0 10px 0 14px;
   border-radius: var(--r);
   color: var(--fg);
-  font: var(--weight) 13.5px var(--font);
+  font: var(--weight) 14px var(--font);
   cursor: pointer;
   outline: none;
   user-select: none;
@@ -21,7 +21,7 @@
     --s-focus: 1;
   }
   &[data-disabled] {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 }

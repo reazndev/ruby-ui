@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: center;
   min-width: 1.6em;
-  height: calc(26px * var(--density));
+  height: calc(var(--h-md) - 8px);
   padding: 0 3px;
   border-radius: 7px;
   color: var(--fg);
@@ -34,7 +34,7 @@
   }
 }
 .ru-segments[data-disabled] {
-  opacity: 0.5;
+  opacity: var(--disabled-opacity);
   cursor: not-allowed;
 }
 .ru-segment-sep {

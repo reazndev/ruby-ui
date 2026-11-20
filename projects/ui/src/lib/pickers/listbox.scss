@@ -4,14 +4,14 @@
   min-width: 200px;
   max-width: 100%;
   padding: 4px;
-  border-radius: 14px;
+  border-radius: var(--r-float);
   outline: none;
 
   &[data-focus-visible] {
     --s-focus: 1;
   }
   &[aria-disabled='true'] {
-    opacity: 0.5;
+    opacity: var(--disabled-opacity);
   }
   > .ru-option-list {
     max-height: 296px;
@@ -20,7 +20,7 @@
 
 .ru-listbox[data-look='raised'] {
   padding: 3px;
-  border-radius: 13px;
+  border-radius: calc(var(--r-float) - 1px);
 }
 
 .ru-listbox[data-bare] {

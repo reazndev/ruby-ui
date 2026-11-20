@@ -11,7 +11,7 @@
   font: 500 13px/1.3 var(--font);
   cursor: default;
 
-  &[data-disabled] { opacity: 0.5; }
+  &[data-disabled] { opacity: var(--disabled-opacity); }
 }
 
 .ru-form-field-messages {

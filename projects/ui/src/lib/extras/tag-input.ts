@@ -19,7 +19,7 @@ import {
 import { NgpCombobox } from 'ng-primitives/combobox';
 import { RuChip } from '../display/chip';
 import { RuLayout } from '../effects/layout';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { ruPlus, ruTag } from '../icons/icons';
 import { RU_COMBO_IMPORTS } from '../pickers/combo-parts';
 import { RuPickOption, rankOptions } from '../pickers/option';
@@ -274,7 +274,7 @@ export class RuTagInput {
     el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     el.animate(
       [{ transform: 'none' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(-2px)' }, { transform: 'none' }],
-      { duration: this.motion.ms(RU_DURATION.morph), easing: 'ease-in-out' },
+      { duration: this.motion.ms(RU_DURATION.morph), easing: RU_EASE.io },
     );
   }
 }

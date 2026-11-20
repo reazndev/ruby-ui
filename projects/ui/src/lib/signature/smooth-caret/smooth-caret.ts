@@ -324,7 +324,8 @@ export class RuSmoothCaret {
 
   /** Blink only after the caret has rested a moment, never while it moves. */
   private settle(): void {
-    if (this.target.left !== this.target.right) return;
+    // A caret blink is a system cadence, not motion: fixed timing, and a steady caret at Instant.
+    if (this.target.left !== this.target.right || this.motion.instant()) return;
     clearTimeout(this.blinkTimer);
     this.blinkTimer = setTimeout(() => {
       this.blink = this.caret!.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.55 }, { opacity: 0 }], {

@@ -5,7 +5,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: color-mix(in oklab, var(--gray-1000) calc(18% * var(--drawer-shown, 1)), transparent);
+  background: color-mix(in oklab, var(--scrim) calc(100% * var(--drawer-shown, 1)), transparent);
   opacity: 0;
   transition:
     opacity var(--t-enter) var(--ease-out),
@@ -22,14 +22,6 @@
     align-items: stretch;
     justify-content: flex-end;
     padding: 8px;
-  }
-}
-:root[data-theme='dark'] .ru-drawer-backdrop {
-  background: rgb(0 0 0 / calc(0.45 * var(--drawer-shown, 1)));
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .ru-drawer-backdrop {
-    background: rgb(0 0 0 / calc(0.45 * var(--drawer-shown, 1)));
   }
 }
 

@@ -13,7 +13,7 @@
   padding: 0;
   border: 0;
 
-  &:disabled .ru-fieldset-head { opacity: 0.5; }
+  &:disabled .ru-fieldset-head { opacity: var(--disabled-opacity); }
 }
 
 .ru-fieldset-legend,

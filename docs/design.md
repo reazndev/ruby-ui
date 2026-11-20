@@ -54,7 +54,28 @@ themes that subtree.
 active nav label. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.4:1), so
 dark mode lifts ruby bright 15% toward white: 5.1:1 on the ground, 4.8:1 on +1, 4.3:1 on +2. Light
 mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
-Components that still use `--ruby-bright` for marks (choice) should move to it.
+
+`--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--accent-fg` at
+10% / 14%, so dark mode stays ruby). `--scrim` dims the page behind dialogs, drawers and the command
+palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter spotlight version.
+
+### Sizes and shared values
+
+In `_tokens.scss`. Heights multiply by `--density`.
+
+| Token | Value | Used by |
+| --- | --- | --- |
+| `--h-sm` `--h-md` `--h-lg` | 28 / 34 / 40px | Every control: buttons, fields, triggers, segmented trays, chips (sm), pagination |
+| `--h-row` | 32px | Rows in floats: menu items, options |
+| `--r-float` | 14px | Non-modal floats: menu, pickers, popover, hover card, rich tooltip |
+| `--r-tip` | 10px | Plain tooltip |
+| `--row-r`, `--row-font` | 10px, 13px `--weight` | Menu, option and command rows |
+| `--disabled-opacity` | 0.5 | Every disabled control and row, with `cursor: not-allowed` |
+| `--icon-stroke-mark` | 2.25 | Checks, dashes and dots at 12–16px |
+| `--icon-stroke-status` | 2 | Status icons in banners, alerts and toasts |
+
+`shape.solid-cap($color)` (`_shape.scss`) turns one solid color into raised cap paint (`--s-*`);
+`shape.solid-cap-css($color)` does the same with CSS backgrounds for small unshaped fills.
 
 ### Spacing
 

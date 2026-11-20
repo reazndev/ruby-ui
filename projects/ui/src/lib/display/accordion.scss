@@ -30,7 +30,7 @@
   [ruLead] { color: var(--fg-3); font-size: 18px; transition: color var(--t-hover) var(--ease-out); }
   .ru-chevron { color: var(--fg-3); font-size: 16px; transition-property: rotate, color; }
   &:is(:hover, [data-open]) :is([ruLead], .ru-chevron) { color: var(--fg); }
-  &[data-disabled] { cursor: default; color: var(--fg-3); }
+  &[data-disabled] { opacity: var(--disabled-opacity); cursor: not-allowed; }
 }
 .ru-accordion-title { flex: 1; min-width: 0; }
 

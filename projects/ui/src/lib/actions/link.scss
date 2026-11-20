@@ -39,8 +39,8 @@
 
 // C: ruby ink, no underline; the arrow nudges toward where the link goes.
 .ru-link-nudge .ru-link {
-  --link-ink: var(--accent);
+  --link-ink: var(--accent-fg);
   .ru-link-text { background: none; }
-  &:hover { color: color-mix(in oklab, var(--accent), var(--fg) 25%); }
+  &:hover { color: color-mix(in oklab, var(--accent-fg), var(--fg) 25%); }
   &:hover .ru-link-arrow { translate: 2px -2px; }
 }

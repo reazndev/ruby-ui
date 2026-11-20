@@ -58,7 +58,7 @@ export class RuHoverCard {
   private readonly surface = viewChild.required(RuShape);
 
   constructor() {
-    floatMotion({ from: 0.94 });
+    floatMotion();
     redrawOnArrowMove(() => this.surface());
   }
 }

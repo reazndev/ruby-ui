@@ -81,7 +81,7 @@ const MAX_LAG = 220;
       gap: 10px;
       min-width: 0;
       color: var(--fg);
-      font: 400 14.5px/1.6 var(--font);
+      font: 400 15px/1.6 var(--font);
       overflow-wrap: anywhere;
     }
     .ru-stream > :is(p, h4, ul, ol) { margin: 0; }
@@ -110,7 +110,7 @@ const MAX_LAG = 220;
 
     @keyframes ru-word-fade { from { opacity: 0; } }
     @keyframes ru-word-blur { from { opacity: 0; filter: blur(5px); } }
-    @keyframes ru-word-ink { from { color: var(--accent); } }
+    @keyframes ru-word-ink { from { color: var(--accent-fg); } }
   `,
 })
 export class RuStreamingText {
