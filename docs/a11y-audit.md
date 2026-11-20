@@ -1,5 +1,8 @@
 # Accessibility audit (WCAG 2.1 AA)
 
+> Record from the night run, before the picks were applied. Some files, pages and components named
+> here were cut or changed since; check `components-v1.md` and `api.md` for the current state.
+
 Date: 2026-11-20, branch `night-run`. Scope: every showcase page in
 `projects/showcase/src/app/pages/registry.ts` (167 pages) and the library code in `projects/ui/src/lib`.
 

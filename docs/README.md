@@ -12,14 +12,19 @@
 | [decisions.md](decisions.md) | Decisions made so far and the open questions. |
 | [picks.md](picks.md) | The record of which versions the user kept on 2026-11-20 (applied). |
 
+Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
+[consistency-review.md](consistency-review.md), [mobile-review.md](mobile-review.md),
+[sketch-parity.md](sketch-parity.md).
+
 ## Where things stand
 
 The picks in `picks.md` are applied: every component has its chosen version, and where several
 were kept they are named options with a default. Run `npm start` and open
 http://localhost:4200/review to check each pick request against a live preview.
 
-To refresh `api.md` after changing inputs, rerun the generator (`extract.cjs`, then `gen.cjs`,
-kept outside the repo in `.scratch/docs/`) or edit the affected rows by hand.
+`api.md` was generated from the `input()`, `model()` and `output()` declarations by scripts in a
+git-ignored `.scratch/docs/` folder, not in the repo. After changing inputs, edit the affected rows
+by hand.
 
 History: the direction was chosen in a long design session on 2026-11-19 that tried about 15
 directions and narrowed them to the Linear base with pill controls. The earlier plan doc lives at

@@ -1,5 +1,8 @@
 # Sketch parity review
 
+> Record from the night run, before the picks were applied. Some files, pages and components named
+> here were cut or changed since; check `components-v1.md` and `api.md` for the current state.
+
 Date: 2026-11-20, branch `night-run`. Each sketch component (`sketch/`, built with
 `node sketch/build.js`) was compared with version A of its library port on the matching showcase
 page. Both themes were captured at DPR 2. Hover, press and keyboard focus were simulated with

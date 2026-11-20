@@ -1,5 +1,8 @@
 # Mobile review
 
+> Record from the night run, before the picks were applied. Some files, pages and components named
+> here were cut or changed since; check `components-v1.md` and `api.md` for the current state.
+
 A pass over every showcase page at phone size, on 2026-11-20 (branch `night-run`). Desktop stays
 the primary target; this review covers what breaks or feels wrong on a phone.
 
