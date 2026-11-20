@@ -52,6 +52,8 @@ export interface SurfaceOptions {
   scroll?: boolean;
   /** Most backing pixels per CSS pixel, below the device ratio for soft art that needs fewer. */
   resolution?: number;
+  /** Most frames drawn per second; the frames in between are skipped. Read every frame. */
+  maxFps?: number;
 }
 
 /** Optional debug sink: set `globalThis.ruPixelDebug = []` to collect draw costs in ms. */
@@ -169,6 +171,12 @@ export class PixelSurface {
 
   private readonly frame = (now: number) => {
     this.raf = 0;
+    // Skips a frame that comes too soon; the 2 ms slack keeps a 30 fps cap from falling to 20 on a 60 Hz screen.
+    const gap = this.options.maxFps ? 1000 / this.options.maxFps - 2 : 0;
+    if (this.last && now - this.last < gap) {
+      this.raf = requestAnimationFrame(this.frame);
+      return;
+    }
     this.fit(); // Catches DPR changes (zoom, moving to another screen).
     const dt = this.last ? Math.min(now - this.last, 100) : 0;
     this.last = now;

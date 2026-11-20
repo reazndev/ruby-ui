@@ -5,7 +5,7 @@
  */
 import { GlProgram, glDraw, glProgram } from '../pixel/core/gl';
 import { Rgb, luma, resolveColor } from '../pixel/core/palette';
-import { PIXEL_SOURCE_CHANGE, PIXEL_STILL_ATTR } from '../pixel/core/source';
+import { PIXEL_PUSH_ATTR, PIXEL_SOURCE_CHANGE, PIXEL_STILL_ATTR } from '../pixel/core/source';
 import { PixelFrame, PixelSurface, SurfaceOptions } from '../pixel/core/surface';
 
 export interface GradientOptions {
@@ -30,6 +30,11 @@ const PERF_STEPS = [1, 0.78, 0.6] as const;
 const SLOW_FRAME_MS = 42;
 const WARMUP_FRAMES = 8;
 const SLOW_STREAK = 12;
+/**
+ * Frame cap while a pixel effect reads this canvas. The folds drift a fraction of a pixel per frame,
+ * so 30 fps looks the same and halves both renders and the effect's pixel copy.
+ */
+const STACKED_FPS = 30;
 /** Grid step of the Canvas 2D fallback, in backing pixels; the browser smooths the upscale. */
 const FALLBACK_STEP = 4;
 
@@ -266,6 +271,7 @@ export class MeltGradient {
     this.surfaceOptions = { speed, draw: (f) => this.draw(f) };
     this.updateResolutionCap();
     this.surface = new PixelSurface(canvas, 'gradient', this.surfaceOptions);
+    canvas.setAttribute(PIXEL_PUSH_ATTR, '');
     // Kept, so effects reading this canvas from their own frame never see a cleared buffer.
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true });
     this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'ruGradient') : null;
@@ -355,6 +361,7 @@ export class MeltGradient {
 
   private draw(f: PixelFrame): boolean {
     if (!f.width || !f.height) return false;
+    this.surfaceOptions.maxFps = this.canvas.parentElement?.querySelector(':scope > .ru-pixel-canvas') ? STACKED_FPS : undefined;
     this.adaptPerformance(f);
     const size = this.syncBackingSize(f);
     if (!size.width || !size.height) return false;
