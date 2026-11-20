@@ -182,14 +182,12 @@ const GRIDS: { pattern: RuMotionGridPattern; cell: RuMotionGridCell; size: numbe
 /** The grid's options in turn: rippling dots, swelling tiles, twinkling marks. */
 @Component({
   selector: 'sc-motion-grid-preview',
-  imports: [RuMotionGrid, RuContentSwap],
+  imports: [RuMotionGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-content-swap [key]="index()" [direction]="0">
-      <ru-motion-grid [pattern]="grid().pattern" [cell]="grid().cell" [size]="grid().size" [gap]="6" />
-    </ru-content-swap>
+    <ru-motion-grid [pattern]="grid().pattern" [cell]="grid().cell" [size]="grid().size" [gap]="6" />
   `,
-  styles: ':host { position: absolute; inset: 14px; } ru-content-swap, ru-motion-grid { display: block; height: 100%; }',
+  styles: ':host { position: absolute; inset: 14px; } ru-motion-grid { height: 100%; }',
 })
 export class MotionGridPreview {
   protected readonly index = signal(0);
@@ -214,7 +212,7 @@ const APPS: RuDockItem[] = [
   imports: [RuDock],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-dock [items]="apps" aria-label="Apps" />`,
-  styles: ':host { align-self: end; margin-bottom: 8px; --dock-size: 38px; }',
+  styles: ':host { width: 100%; }',
 })
 export class DockPreview {
   protected readonly apps = APPS;

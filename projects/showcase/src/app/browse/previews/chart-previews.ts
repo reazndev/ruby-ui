@@ -9,8 +9,8 @@ import { previewLoop } from '../preview';
   selector: 'sc-area-chart-preview',
   imports: [RuAreaChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-area-chart [labels]="labels()" [series]="series()" [format]="compact" aria-label="Tokens per day by model" />`,
-  styles: ':host { position: absolute; inset: 14px; } :host > * { height: 100%; --chart-h: 100%; }',
+  template: `<ru-area-chart class="chart" [labels]="labels()" [series]="series()" [format]="compact" aria-label="Tokens per day by model" />`,
+  styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class AreaChartPreview {
   protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
@@ -30,8 +30,8 @@ const SESSIONS = [312, 348, 371, 402, 356, 188, 142];
   selector: 'sc-bar-chart-preview',
   imports: [RuBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-bar-chart [labels]="weekdays" [series]="series()" [active]="active()" aria-label="Sessions per weekday" />`,
-  styles: ':host { position: absolute; inset: 14px; } :host > * { height: 100%; --chart-h: 100%; }',
+  template: `<ru-bar-chart class="chart" [labels]="weekdays" [series]="series()" [active]="active()" aria-label="Sessions per weekday" />`,
+  styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class BarChartPreview {
   protected readonly weekdays = WEEKDAYS;
@@ -57,7 +57,7 @@ const TOKENS = [4_210_000, 2_870_000, 1_140_000, 560_000];
   imports: [RuDonutChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-donut-chart [slices]="slices()" [active]="active()" [format]="compact" label="Tokens" aria-label="Tokens by model" />`,
-  styles: ':host { width: min(100%, 240px); }',
+  styles: ':host { width: 100%; --chart-h: 104px; font-size: 13px; }',
 })
 export class DonutChartPreview {
   protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
@@ -82,8 +82,8 @@ export class DonutChartPreview {
   selector: 'sc-chart-states-preview',
   imports: [RuLineChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-line-chart [state]="state()" [labels]="days" [series]="state() === 'empty' ? [] : line" aria-label="Requests per day" />`,
-  styles: ':host { position: absolute; inset: 14px; } :host > * { height: 100%; --chart-h: 100%; }',
+  template: `<ru-line-chart class="chart" [state]="state()" [labels]="days" [series]="state() === 'empty' ? [] : line" aria-label="Requests per day" />`,
+  styles: ':host { width: 100%; } .chart { --chart-h: 150px; }',
 })
 export class ChartStatesPreview {
   protected readonly days = dayLabels(14);

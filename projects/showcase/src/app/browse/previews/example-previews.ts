@@ -16,6 +16,7 @@ import {
 import { EX_RANGES, ExRange, KEYS } from '../../pages/ex-dashboard/dashboard-data';
 import { CONVERSATIONS } from '../../pages/ex-inbox/inbox-data';
 import { previewLoop } from '../preview';
+import { fitWidth } from './fit';
 import { MUTED } from './muted';
 
 /** The usage screen in small: the range changes and the totals and the daily dots follow. */
@@ -40,10 +41,11 @@ import { MUTED } from './muted';
     </div>
   `,
   styles: `
-    :host { display: grid; justify-items: start; gap: 12px; width: 620px; zoom: 0.8; }
+    :host { display: grid; justify-items: start; gap: 12px; }
     .row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; width: 100%; }
     .stats { display: grid; gap: 12px; }
-    .chart { min-width: 0; justify-content: center; }
+    .chart { min-width: 0; }
+    ru-dot-chart { margin: auto; }
   `,
 })
 export class DashboardPreview {
@@ -60,6 +62,7 @@ export class DashboardPreview {
   }));
 
   constructor() {
+    fitWidth(620, 0.85);
     previewLoop((['7d', '30d', '90d'] as const).map((r) => () => this.range.set(r)));
   }
 }
@@ -115,7 +118,7 @@ export class InboxPreview {
     <ru-save-bar [dirty]="dirty()" />
   `,
   styles: `
-    :host { display: grid; align-content: start; gap: 12px; width: 400px; zoom: 0.62; }
+    :host { display: grid; align-content: start; gap: 12px; }
     .limit { width: 140px; }
   `,
 })
@@ -126,6 +129,7 @@ export class SettingsExamplePreview {
   protected readonly dirty = signal(false);
 
   constructor() {
+    fitWidth(470, 0.6);
     previewLoop([
       () => {
         this.week.set('mon');

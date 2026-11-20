@@ -24,6 +24,7 @@ import {
 import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
 import { previewLoop } from '../preview';
+import { fitWidth } from './fit';
 
 /*
  * Blocks are page sections, so each preview is a miniature: the real block laid out at desktop
@@ -42,9 +43,13 @@ function layouts(set: (layout: RuBlockLayout) => void, first: RuBlockLayout = 's
   imports: [ScHeroDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<sc-hero-demo />`,
-  styles: ':host { width: 1040px; zoom: 0.5; }',
+  styles: ':host { align-self: start; }',
 })
-export class HeroPreview {}
+export class HeroPreview {
+  constructor() {
+    fitWidth(1040, 0.5);
+  }
+}
 
 /** A whole landing page glides past: hero, logos, pricing, the closing band and the footer. */
 @Component({
@@ -63,15 +68,12 @@ export class HeroPreview {}
     </div>
   `,
   styles: `
-    :host { position: absolute; inset: 0; overflow: hidden; }
+    :host { align-self: start; }
     .page {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 72px;
-      width: 1100px;
-      margin: 0 auto;
-      padding: 24px 0;
-      zoom: 0.46;
       transition: translate calc(var(--t-morph) * 2.4) var(--ease-io);
     }
   `,
@@ -85,7 +87,8 @@ export class LandingPreview {
   private readonly sections = viewChildren('section', { read: ElementRef<HTMLElement> });
 
   constructor() {
-    const show = (i: number) => () => this.offset.set(i ? this.sections()[i].nativeElement.offsetTop - 24 : 0);
+    fitWidth(1040, 0.5);
+    const show = (i: number) => () => this.offset.set(i ? this.sections()[i].nativeElement.offsetTop : 0);
     previewLoop([0, 1, 2, 3].map(show), 2600);
   }
 }
@@ -111,7 +114,7 @@ export class LandingPreview {
     </ru-block>
   `,
   styles: `
-    :host { width: 1040px; zoom: 0.5; align-self: start; }
+    :host { align-self: start; }
     .big { font-size: 64px; font-weight: 650; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
   `,
 })
@@ -121,6 +124,7 @@ export class BentoPreview {
   protected readonly on = signal(true);
 
   constructor() {
+    fitWidth(1040, 0.5);
     previewLoop([
       () => {
         this.stars.set(2481);
@@ -142,13 +146,14 @@ export class BentoPreview {
   imports: [RuProjectGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-project-grid heading="Selected work" [projects]="projects" [look]="look()" />`,
-  styles: ':host { width: 1040px; zoom: 0.48; align-self: start; }',
+  styles: ':host { align-self: start; }',
 })
 export class ProjectsPreview {
   protected readonly projects = PROJECTS;
   protected readonly look = signal<RuProjectGridLook>('gallery');
 
   constructor() {
+    fitWidth(1040, 0.5);
     previewLoop((['gallery', 'covers', 'index'] as const).map((l) => () => this.look.set(l)), 3000);
   }
 }
@@ -159,13 +164,14 @@ export class ProjectsPreview {
   imports: [RuPricing],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-pricing heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [period]="period()" yearlyNote="−20%" />`,
-  styles: ':host { width: 1040px; zoom: 0.46; align-self: start; }',
+  styles: ':host { align-self: start; }',
 })
 export class PricingPreview {
   protected readonly tiers = TIERS;
   protected readonly period = signal<RuPricingPeriod>('month');
 
   constructor() {
+    fitWidth(1040, 0.5);
     previewLoop((['month', 'year'] as const).map((p) => () => this.period.set(p)));
   }
 }
@@ -176,13 +182,14 @@ export class PricingPreview {
   imports: [RuQuotes],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-quotes eyebrow="Kind words" heading="Teams ship with it" [layout]="layout()" [quotes]="quotes" />`,
-  styles: ':host { width: 1040px; zoom: 0.5; }',
+  styles: ':host { align-self: start; }',
 })
 export class SocialPreview {
   protected readonly quotes = QUOTES;
   protected readonly layout = signal<RuBlockLayout>('stacked');
 
   constructor() {
+    fitWidth(1040, 0.5);
     previewLoop(layouts((l) => this.layout.set(l)), 3200);
   }
 }
@@ -193,12 +200,13 @@ export class SocialPreview {
   imports: [RuFaq],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-faq heading="Questions" [items]="faq" />`,
-  styles: ':host { width: 900px; zoom: 0.5; align-self: start; }',
+  styles: ':host { align-self: start; }',
 })
 export class FaqPreview {
   protected readonly faq = FAQ.slice(0, 4);
 
   constructor() {
+    fitWidth(1040, 0.5);
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const toggle = (i: number) => () => host.querySelectorAll<HTMLElement>('.ru-split-trigger')[i]?.click();
     previewLoop([toggle(2), toggle(0), toggle(1), toggle(2)]);
@@ -215,13 +223,14 @@ export class FaqPreview {
       <button ruButton [variant]="look() === 'ruby' ? 'secondary' : 'primary'" size="lg" [iconEnd]="arrow">Get started</button>
     </ru-cta-band>
   `,
-  styles: ':host { width: 1040px; zoom: 0.5; }',
+  styles: ':host { align-self: start; }',
 })
 export class CtaPreview {
   protected readonly arrow = ruArrowRight;
   protected readonly look = signal<RuCtaLook>('ripple');
 
   constructor() {
+    fitWidth(1040, 0.5);
     previewLoop((['ripple', 'ruby'] as const).map((l) => () => this.look.set(l)), 3000);
   }
 }
@@ -237,7 +246,7 @@ export class CtaPreview {
     </ru-site-footer>
   `,
   styles: `
-    :host { width: 1040px; zoom: 0.5; }
+    :host { align-self: start; }
     .brand { display: inline-flex; align-items: center; gap: 8px; }
     .brand i { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(var(--pri-top), var(--pri-bot)); }
   `,
@@ -247,6 +256,7 @@ export class FooterPreview {
   protected readonly layout = signal<RuBlockLayout>('aside');
 
   constructor() {
+    fitWidth(1040, 0.5);
     previewLoop(layouts((l) => this.layout.set(l), 'aside'), 3000);
   }
 }

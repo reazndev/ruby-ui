@@ -23,6 +23,7 @@ import {
   ruRotateCw,
 } from '@ruby/ui';
 import { previewLoop } from '../preview';
+import { fitWidth } from './fit';
 import { MUTED } from './muted';
 
 /** Rows of switches flip on their shared raised card. */
@@ -83,7 +84,7 @@ const HEADERS = [
       </ru-page-header>
     </ru-content-swap>
   `,
-  styles: ':host { width: min(100%, 300px); zoom: 0.85; } ru-content-swap { display: grid; }',
+  styles: 'ru-page-header { width: 300px; }',
 })
 export class PageHeaderPreview {
   protected readonly plus = ruPlus;
@@ -93,6 +94,7 @@ export class PageHeaderPreview {
   protected readonly page = computed(() => HEADERS[this.index()]);
 
   constructor() {
+    fitWidth(300, 0.85);
     previewLoop(HEADERS.map((_, i) => () => this.index.set(i)));
   }
 }
@@ -202,10 +204,14 @@ export class ErrorStatePreview {
       <button ruButton [icon]="back">Go home</button>
     </ru-state-view>
   `,
-  styles: ':host { width: 420px; zoom: 0.55; }',
+  styles: ':host { align-self: center; }',
 })
 export class NotFoundPreview {
   protected readonly back = ruArrowLeft;
+
+  constructor() {
+    fitWidth(420, 0.6);
+  }
 }
 
 const STEPS: RuOnboardingStep[] = [
@@ -221,13 +227,14 @@ const STEPS: RuOnboardingStep[] = [
   imports: [RuOnboardingChecklist],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-onboarding-checklist [steps]="steps()" />`,
-  styles: ':host { width: 320px; zoom: 0.78; }',
+  styles: ':host { align-self: center; }',
 })
 export class OnboardingPreview {
   private readonly done = signal(1);
   protected readonly steps = computed(() => STEPS.map((s, i) => ({ ...s, done: i < this.done() })));
 
   constructor() {
+    fitWidth(360, 0.66);
     previewLoop([1, 2, 3, 4].map((n) => () => this.done.set(n)));
   }
 }
@@ -242,7 +249,7 @@ export class OnboardingPreview {
       <ru-dot-icon ruAuthBrand name="heart" [dot]="3" />
     </ru-auth-form>
   `,
-  styles: ':host { width: 340px; zoom: 0.56; }',
+  styles: ':host { align-self: center; }',
 })
 export class AuthPreview {
   protected readonly surface = signal<RuAuthSurface>('bare');
@@ -250,6 +257,7 @@ export class AuthPreview {
   protected readonly pending = signal(false);
 
   constructor() {
+    fitWidth(340, 0.64);
     const show = (surface: RuAuthSurface, step: RuAuthStep, pending = false) => () => {
       this.surface.set(surface);
       this.step.set(step);
@@ -268,6 +276,10 @@ export class AuthPreview {
   imports: [RuAppearanceSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-appearance-settings />`,
-  styles: ':host { width: 440px; zoom: 0.55; }',
+  styles: ':host { align-self: center; }',
 })
-export class AppearancePreview {}
+export class AppearancePreview {
+  constructor() {
+    fitWidth(500, 0.5);
+  }
+}
