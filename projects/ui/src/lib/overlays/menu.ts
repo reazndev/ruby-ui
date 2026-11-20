@@ -77,13 +77,14 @@ export class RuSubmenuTrigger {
   constructor() {
     const state = injectSubmenuTriggerState();
     const row: HTMLElement = inject(ElementRef).nativeElement;
-    // The row is inset by the menu's padding; step out by as much so the panels touch, and up by as
-    // much so the submenu's first row lines up with this one.
+    // The row is inset by the menu's padding; step out by as much so the panels touch, and along by
+    // as much so the submenu's first row (or last, when floating-ui aligns it to the end) lines up
+    // with this one.
     afterNextRender(() => {
       const surface = row.closest('.ru-float-surface');
       if (!surface) return;
       const pad = getComputedStyle(surface);
-      state().setOffset({ mainAxis: parseFloat(pad.paddingRight) || 0, crossAxis: -(parseFloat(pad.paddingTop) || 0) });
+      state().setOffset({ mainAxis: parseFloat(pad.paddingRight) || 0, alignmentAxis: -(parseFloat(pad.paddingTop) || 0) });
     });
   }
 }
@@ -150,6 +151,8 @@ abstract class RuMenuPanel {
     afterRenderEffect(() => {
       if (part && this.overlay.isClosing()) this.root.unfuse(part);
     });
+    // At Instant the exit takes no time, so the submenu can be gone before the effect above sees it close.
+    this.destroyRef.onDestroy(() => part && this.root.unfuse(part));
 
     // Keep the highlight on a submenu's trigger while the pointer is inside that submenu.
     const settle = () => this.active.set(host.querySelector<HTMLElement>(`${ITEMS}[aria-expanded="true"]`));
@@ -191,20 +194,23 @@ abstract class RuMenuPanel {
     this.host.setAttribute('data-fused', '');
     const part = this.root.grow(row, panel);
     if (!this.motion.instant()) {
-      // The content arrives once the surface has grown under it, travelling the way the surface grew.
-      const side = Math.sign(own.left - row.getBoundingClientRect().left) || 1;
-      const content = [...panel.children].filter((el) => !(el instanceof SVGElement));
+      // Each row arrives once the surface has grown under it: the row level with the trigger first,
+      // the others by their distance from it, travelling the way the surface grew.
+      const from = row.getBoundingClientRect();
+      const side = Math.sign(own.left - from.left) || 1;
       const duration = this.motion.ms(RU_DURATION.enter);
-      content.forEach((el) =>
-        el.animate(
-          [
-            { opacity: 0, transform: `translateX(${-8 * side}px)` },
-            { opacity: 0, offset: 0.3 },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration, easing: RU_EASE.out },
-        ),
-      );
+      [...panel.children]
+        .filter((el) => !(el instanceof SVGElement))
+        .forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const rows = Math.abs(r.top + r.height / 2 - (from.top + from.height / 2)) / from.height;
+          el.animate([{ opacity: 0, transform: `translateX(${-6 * side}px)` }, { opacity: 1, transform: 'none' }], {
+            duration: duration * 0.6,
+            delay: duration * Math.min(0.6, 0.25 + 0.12 * rows),
+            easing: RU_EASE.out,
+            fill: 'backwards',
+          });
+        });
     }
     return part;
   }
