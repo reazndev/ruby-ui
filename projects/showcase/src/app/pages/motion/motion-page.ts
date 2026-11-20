@@ -5,10 +5,7 @@ import {
   RuButton,
   RuCard,
   RuContentSwap,
-  RuHoverZone,
-  RuIcon,
   RuIconButton,
-  RuInteractive,
   RuLayer,
   RuMotion,
   RuPopover,
@@ -18,6 +15,8 @@ import {
   RuSlidingNumber,
   RuSwitch,
   RuToggle,
+  RuToolbar,
+  RuToolbarItem,
   ruAlignCenter,
   ruAlignLeft,
   ruAlignRight,
@@ -29,7 +28,6 @@ import {
   ruUnderline,
 } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
-
 const STEPS = ['Origin', 'Direction', 'Blur', 'Spring', 'Speed'] as const;
 const CURVES = [
   { name: 'ease-out', token: '--ease-out', use: 'Enter' },
@@ -37,7 +35,6 @@ const CURVES = [
   { name: 'spring', token: '--ease-spring', use: 'Settle' },
   { name: 'bounce', token: '--ease-bounce', use: 'Toggle' },
 ] as const;
-
 @Component({
   selector: 'sc-motion-page',
   imports: [
@@ -45,10 +42,7 @@ const CURVES = [
     RuButton,
     RuCard,
     RuContentSwap,
-    RuHoverZone,
-    RuIcon,
     RuIconButton,
-    RuInteractive,
     RuLayer,
     RuPopover,
     RuPopoverTrigger,
@@ -57,6 +51,8 @@ const CURVES = [
     RuSlidingNumber,
     RuSwitch,
     RuToggle,
+    RuToolbar,
+    RuToolbarItem,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -141,7 +137,7 @@ const CURVES = [
         <div class="rule-demo ease-demo">
           <div class="ease-head">
             <button ruButton size="sm" [icon]="replayIcon" (click)="raced.set(!raced())">Play</button>
-            <ru-switch [(checked)]="toggleOn">Spring</ru-switch>
+            <ru-switch [(checked)]="toggleOn">Bounce</ru-switch>
           </div>
           <div class="tracks" [class.end]="raced()">
             @for (c of curves; track c.name) {
@@ -165,19 +161,11 @@ const CURVES = [
 
       <sc-section title="5 · No dead zones">
         <div class="rule-demo">
-          <div class="zone-tray" ruShape ruLayer="-2" ruHoverZone="button">
+          <ru-toolbar aria-label="Format">
             @for (tool of tools; track tool.label) {
-              <button
-                class="zone-btn"
-                type="button"
-                ruShape
-                ruInteractive
-                [attr.aria-label]="tool.label"
-              >
-                <ru-icon [icon]="tool.icon" />
-              </button>
+              <button ruIconButton ruToolbarItem [icon]="tool.icon" [aria-label]="tool.label"></button>
             }
-          </div>
+          </ru-toolbar>
         </div>
       </sc-section>
 
@@ -284,32 +272,6 @@ const CURVES = [
     }
     .tracks.end .puck {
       transform: translateX(calc(100% + 140px));
-    }
-
-    .zone-tray {
-      display: inline-flex;
-      gap: 12px;
-      padding: 5px;
-      border-radius: var(--r);
-    }
-    .zone-btn {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border: 0;
-      border-radius: var(--r);
-      background: transparent;
-      color: var(--fg-3);
-      font-size: 16px;
-      cursor: pointer;
-      transition: color var(--t-hover) var(--ease-out);
-    }
-    .zone-btn:is([data-hover], [data-hot]) {
-      --s-top: var(--hover-fill);
-      --s-bot: var(--hover-fill);
-      color: var(--fg);
     }
 
     .stack-cards {
