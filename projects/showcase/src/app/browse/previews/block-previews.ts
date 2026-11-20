@@ -100,7 +100,7 @@ export class LandingPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-block eyebrow="Features" heading="Small parts you feel everywhere" [layout]="layout()">
-      <ru-bento rowHeight="190px" [columns]="3">
+      <ru-bento rowHeight="210px" [columns]="3">
         <ru-feature-card ruBentoItem [rows]="2" heading="Numbers that slide" text="Each digit rolls on its own.">
           <ru-sliding-number class="big" [value]="stars()" />
         </ru-feature-card>
@@ -208,7 +208,8 @@ export class FaqPreview {
   constructor() {
     fitWidth(1040, 0.5);
     const host: HTMLElement = inject(ElementRef).nativeElement;
-    const toggle = (i: number) => () => host.querySelectorAll<HTMLElement>('.ru-split-trigger')[i]?.click();
+    // A click that does not bubble: the card around the preview is a link and must not hear it.
+    const toggle = (i: number) => () => void host.querySelectorAll('.ru-split-trigger')[i]?.dispatchEvent(new MouseEvent('click', { bubbles: false }));
     previewLoop([toggle(2), toggle(0), toggle(1), toggle(2)]);
   }
 }
@@ -223,7 +224,7 @@ export class FaqPreview {
       <button ruButton [variant]="look() === 'ruby' ? 'secondary' : 'primary'" size="lg" [iconEnd]="arrow">Get started</button>
     </ru-cta-band>
   `,
-  styles: ':host { align-self: start; }',
+  styles: ':host { align-self: center; }',
 })
 export class CtaPreview {
   protected readonly arrow = ruArrowRight;

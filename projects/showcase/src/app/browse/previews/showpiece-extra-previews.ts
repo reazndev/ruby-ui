@@ -19,7 +19,6 @@ import {
   RuShape,
   RuShapeClip,
   RuWordsPreloader,
-  ruCalendar,
   ruHeart,
   ruHouse,
   ruImage,
@@ -202,7 +201,6 @@ const APPS: RuDockItem[] = [
   { id: 'home', label: 'Home', icon: ruHouse },
   { id: 'mail', label: 'Mail', icon: ruMail, running: true },
   { id: 'messages', label: 'Messages', icon: ruMessageCircle },
-  { id: 'calendar', label: 'Calendar', icon: ruCalendar },
   { id: 'photos', label: 'Photos', icon: ruImage, running: true },
 ];
 
@@ -212,7 +210,7 @@ const APPS: RuDockItem[] = [
   imports: [RuDock],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-dock [items]="apps" aria-label="Apps" />`,
-  styles: ':host { width: 100%; }',
+  styles: ':host { width: 100%; } ru-dock { --dock-max: 32px; }',
 })
 export class DockPreview {
   protected readonly apps = APPS;
