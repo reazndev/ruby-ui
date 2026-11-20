@@ -6,8 +6,6 @@
   --code-pad: 16px;
   --tab-h: calc(30px * var(--density));
   --tab-join: 10px;
-  --notch-gap: 5px;
-  --notch-shoulder: 10px;
   display: block;
   min-width: 0;
   max-width: 100%;
@@ -27,7 +25,7 @@
   scrollbar-width: thin;
 }
 
-// The file name: a tab on the well's top-left edge (look tab) or a quiet label (look notch).
+// The file name: a tab on the well's top-left edge, joined to it with a concave corner.
 .ru-code-name {
   display: inline-flex;
   align-items: center;
@@ -54,41 +52,8 @@
   z-index: 1;
 }
 
-[data-look='tab'] > .ru-code-well:has(> .ru-code-name) > .ru-code-copy {
+.ru-code-well:has(> .ru-code-name) > .ru-code-copy {
   top: calc(var(--tab-h) + 8px);
-}
-
-[data-look='notch'] {
-  > .ru-code-well > .ru-code-name { height: calc(var(--tab-h) + 6px); padding-top: 6px; }
-  > .ru-code-well > .ru-code-name + .ru-code-copy + .ru-code-body,
-  > .ru-code-well > .ru-code-name + .ru-code-body { padding-top: 4px; }
-  > .ru-code-well > .ru-code-copy { top: 0; right: 0; }
-}
-
-// Look pill: a raised file pill sits in a notch cut from the well's top-left corner.
-.ru-code-frame[data-look='pill'] { position: relative; }
-.ru-code-pill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: calc(28px * var(--density));
-  padding: 0 12px 0 10px;
-  border-radius: var(--r);
-  color: var(--fg);
-  font: var(--weight) 12px/1 var(--font);
-  white-space: nowrap;
-
-  ru-icon {
-    font-size: 14px;
-    color: var(--fg-3);
-  }
-}
-[data-look='pill']:has(> .ru-code-pill) > .ru-code-well > .ru-code-body {
-  padding-top: calc(28px * var(--density) + 12px);
 }
 
 // Code lines.
@@ -143,7 +108,7 @@
   .t-punct { color: var(--fg-2); }
 }
 
-// Diff rows. `tint` fills changed rows; `bar` keeps them clear and marks the gutter.
+// Diff rows: changed rows get a tinted fill.
 .ru-diff {
   --add: var(--success);
   --del: var(--danger);
@@ -159,31 +124,17 @@
 }
 
 .ru-diff-mark {
-  position: relative;
   color: var(--fg-3);
   user-select: none;
 }
 .ru-code-line[data-kind='add'] .ru-diff-mark { color: var(--success-fg); }
 .ru-code-line[data-kind='del'] .ru-diff-mark { color: var(--danger-fg); }
 
-.ru-diff[data-look='tint'] {
+.ru-diff {
   .ru-code-line[data-kind='add'] { background: color-mix(in oklab, var(--add) 8%, transparent); }
   .ru-code-line[data-kind='del'] { background: color-mix(in oklab, var(--del) 8%, transparent); }
   // Comments on a tinted row step up a level to keep 4.5:1.
   .ru-code-line:is([data-kind='add'], [data-kind='del']) .t-comment { color: var(--fg-2); }
-}
-
-.ru-diff[data-look='bar'] {
-  .ru-code-line:is([data-kind='add'], [data-kind='del']) .ru-diff-mark::before {
-    content: '';
-    position: absolute;
-    inset: 3px auto 3px -6px;
-    width: 3px;
-    border-radius: 2px;
-    background: var(--add);
-  }
-  .ru-code-line[data-kind='del'] .ru-diff-mark::before { background: var(--del); }
-  .ru-code-line[data-kind='del'] .ru-code-text { color: var(--fg-3); }
 }
 
 .ru-diff-hunk {

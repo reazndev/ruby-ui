@@ -33,7 +33,7 @@ const notch = cornerNotchShape('bottom-right');
   host: { class: 'ru-showcase-frame', '[attr.data-look]': 'look()' },
   template: `
     <ng-template #preview><ng-content /></ng-template>
-    <ng-template #source><ru-code-block [code]="code()" [lang]="lang()" [filename]="filename()" look="notch" /></ng-template>
+    <ng-template #source><ru-code-block [code]="code()" [lang]="lang()" [filename]="filename()" /></ng-template>
     @switch (look()) {
       @case ('tabs') {
         <ru-tabs [(value)]="tab">

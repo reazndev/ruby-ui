@@ -53,17 +53,15 @@ const BASH = `
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Code block" lede="Highlighted, numbered, one tap to copy.">
-      <sc-versions>
-        <sc-version name="A" label="Joined tab">
-          <ru-code-block class="demo" filename="approach.ts" [code]="ts" />
-        </sc-version>
-        <sc-version name="B" label="Notched pill">
-          <ru-code-block class="demo" look="pill" filename="approach.ts" [code]="ts" />
-        </sc-version>
-        <sc-version name="C" label="Notched copy">
-          <ru-code-block class="demo" look="notch" filename="approach.ts" [code]="ts" />
-        </sc-version>
-      </sc-versions>
+      <sc-section title="Joined tab">
+        <ru-code-block class="demo" filename="approach.ts" [code]="ts" />
+      </sc-section>
+      <sc-section title="No file name, no copy">
+        <div class="grid">
+          <ru-code-block lang="bash" [lineNumbers]="false" code="npm i @ruby/ui" />
+          <ru-code-block lang="bash" [lineNumbers]="false" [copyable]="false" code="npx ng build ui" />
+        </div>
+      </sc-section>
       <sc-section title="Languages">
         <div class="grid">
           <ru-code-block filename="card.html" lang="html" [code]="html" />

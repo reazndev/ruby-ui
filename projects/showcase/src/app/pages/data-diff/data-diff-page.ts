@@ -21,14 +21,9 @@ const PATCH = `
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Diff view" lede="What changed, line by line.">
-      <sc-versions>
-        <sc-version name="A" label="Tinted rows">
-          <ru-diff class="demo" filename="clamp.ts" [diff]="patch" />
-        </sc-version>
-        <sc-version name="B" label="Gutter bars">
-          <ru-diff class="demo" filename="clamp.ts" look="bar" frame="pill" [diff]="patch" />
-        </sc-version>
-      </sc-versions>
+      <sc-section title="Unified">
+        <ru-diff class="demo" filename="clamp.ts" [diff]="patch" />
+      </sc-section>
       <sc-section title="Split">
         <ru-diff class="demo" filename="clamp.ts" view="split" [diff]="patch" />
       </sc-section>

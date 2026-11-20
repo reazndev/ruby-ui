@@ -22,17 +22,12 @@ export interface RuTreeNode {
   readonly open?: boolean;
 }
 
-/**
- * - `guides`: a straight indent guide runs down each open folder.
- * - `elbows`: each child hangs off its folder on a rounded elbow connector.
- */
-export type RuTreeLook = 'guides' | 'elbows';
-
 const hasChildren = (node: RuTreeNode) => !!node.children?.length;
 
 /**
  * Nested, expandable items on the CDK tree: arrows move, Right and Left open and close, Enter
- * selects, typeahead jumps. Opening animates the height at the global speed.
+ * selects, typeahead jumps. Opening animates the height at the global speed, and an indent guide
+ * runs down each open folder.
  *
  *   <ru-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
  */
@@ -41,7 +36,7 @@ const hasChildren = (node: RuTreeNode) => !!node.children?.length;
   imports: [CdkTreeModule, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-tree', '[attr.data-look]': 'look()', '[attr.aria-label]': 'null' },
+  host: { class: 'ru-tree', '[attr.aria-label]': 'null' },
   template: `
     <cdk-tree #tree [dataSource]="roots()" [childrenAccessor]="childrenOf" [attr.aria-label]="label()">
       <cdk-nested-tree-node
@@ -78,7 +73,6 @@ const hasChildren = (node: RuTreeNode) => !!node.children?.length;
 })
 export class RuTree {
   readonly nodes = input.required<readonly RuTreeNode[]>();
-  readonly look = input<RuTreeLook>('guides');
   readonly label = input<string>('', { alias: 'aria-label' });
   readonly selected = model<RuTreeNode | null>(null);
 

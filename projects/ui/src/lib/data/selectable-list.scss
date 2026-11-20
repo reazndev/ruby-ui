@@ -1,15 +1,55 @@
-// Selectable list. Rows are numerous, so they use plain CSS corners; the raised look's cards are shaped.
+@use '../../../styles/shape';
+
+// Selectable list. Rows are numerous, so they use plain CSS corners. The selection is one shaped
+// fill behind every row: the group shape fuses the pads of neighbouring selected rows.
 
 .ru-selectable {
   --row-h: calc(38px * var(--density));
   --row-r: 10px;
+  --row-gap: 2px;
+  // A selected row's pad reaches half the gap past its row, so neighbouring pads touch and fuse.
+  --pad-out: calc(var(--row-gap) / 2);
+  // How far in from the sides a pad starts growing.
+  --fuse-inset: 8px;
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--row-gap);
   min-width: 0;
   outline: none;
+}
 
-  &[data-look='merge'] { gap: 0; }
+.ru-selectable-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ru-selectable[data-look='check'] > .ru-selectable-fill {
+  --s-top: var(--selected-fill);
+  --s-bot: var(--selected-fill);
+}
+.ru-selectable[data-look='raised'] > .ru-selectable-fill {
+  @include shape.paint('s1');
+}
+
+// The box the fill draws around. At rest it is the row grown by --pad-out when selected, and
+// nothing when not; a spring writes the frames in between.
+.ru-option-pad {
+  position: absolute;
+  top: 50%;
+  left: var(--fuse-inset);
+  right: var(--fuse-inset);
+  height: 0;
+  border-radius: var(--row-r);
+  visibility: hidden;
+  pointer-events: none;
+}
+.ru-option[data-selected] > .ru-option-pad {
+  top: calc(-1 * var(--pad-out));
+  left: 0;
+  right: 0;
+  height: calc(100% + 2 * var(--pad-out));
 }
 
 // Scoped under the list: the pickers' option rows share the `.ru-option` class.
@@ -27,8 +67,7 @@
   user-select: none;
   transition:
     background-color var(--t-hover) var(--ease-out),
-    color var(--t-hover) var(--ease-out),
-    border-radius var(--t-move) var(--ease-io);
+    color var(--t-hover) var(--ease-out);
 
   &:has(> .ru-option-check) { padding-left: 10px; }
   &:is([data-hot], [data-active], [data-selected]) { color: var(--fg); }
@@ -64,13 +103,18 @@
   > [ruOptionHint] { color: var(--fg-3); font-size: 12px; }
 }
 
+// Over the tint, a hovered selected row deepens it; the raised card already reads as the top state.
+.ru-selectable[data-look='check'] .ru-option[data-selected]:is([data-hot], [data-active]) {
+  background-color: var(--hover-fill);
+}
+
 // The active row carries the keyboard focus ring; the list itself shows none.
 .ru-selectable[data-focus-visible] .ru-option[data-active] {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: calc(-1 * var(--focus-width));
 }
 
-// A: a check box per row; the check draws in when selected.
+// Check: a check box per row; the check draws in when selected.
 .ru-option-check {
   display: grid;
   place-items: center;
@@ -118,30 +162,4 @@
   color: var(--accent-fg);
   svg { stroke-width: 2.2; }
 }
-.ru-selectable:is([data-look='check'], [data-look='merge']) .ru-option[data-selected] {
-  background-color: var(--selected-fill);
-  &:is([data-hot], [data-active]) { background-color: var(--selected-fill-hot); }
-}
 
-// B: selected rows tint, and adjacent selected rows merge into one block.
-.ru-selectable[data-look='merge'] .ru-option[data-selected] {
-  &:has(+ .ru-option[data-selected]) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-  & + .ru-option[data-selected] { border-top-left-radius: 0; border-top-right-radius: 0; }
-}
-
-// C: a selected row rises onto a raised card that springs in.
-.ru-option-card {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  scale: 0.97;
-  transition:
-    opacity var(--t-hover) var(--ease-out),
-    scale var(--t-morph) var(--ease-spring);
-}
-.ru-option[data-selected] > .ru-option-card {
-  opacity: 1;
-  scale: 1;
-}
-.ru-selectable[data-look='raised'] .ru-option > [ruMeta] { position: relative; }

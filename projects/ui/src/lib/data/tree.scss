@@ -1,10 +1,10 @@
-// Tree. Rows use plain CSS corners (many small elements); guides and elbows are 1px lines.
+// Tree. Rows use plain CSS corners (many small elements); indent guides are 1px lines.
 
 .ru-tree {
   --row-h: calc(32px * var(--density));
   --row-r: 8px;
   --indent: 22px;
-  // The chevron's centre, from the row's left edge: guides and elbows line up on it.
+  // The chevron's centre, from the row's left edge: the indent guides line up on it.
   --spine: 15px;
   --guide: var(--row-line);
   display: block;
@@ -108,8 +108,8 @@
   padding-left: var(--indent);
 }
 
-// A: one straight guide down each open folder.
-.ru-tree[data-look='guides'] .ru-tree-group::before {
+// One straight guide down each open folder.
+.ru-tree-group::before {
   content: '';
   position: absolute;
   top: 2px;
@@ -119,32 +119,6 @@
   background: var(--guide);
   transition: background-color var(--t-hover) var(--ease-out);
 }
-.ru-tree[data-look='guides'] .ru-tree-node:has(> .ru-tree-row:hover) > .ru-tree-group::before {
+.ru-tree-node:has(> .ru-tree-row:hover) > .ru-tree-group::before {
   background: color-mix(in oklab, var(--fg-3) 60%, transparent);
-}
-
-// B: each child hangs off its folder's spine on a rounded elbow.
-.ru-tree[data-look='elbows'] .ru-tree-group-inner > .ru-tree-node {
-  --x: calc(var(--spine) - var(--indent));
-
-  &::before,
-  &:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    left: var(--x);
-    pointer-events: none;
-  }
-  &::before {
-    top: 0;
-    width: calc(-1 * var(--x) + 1px);
-    height: calc(var(--row-h) / 2);
-    border: solid var(--guide);
-    border-width: 0 0 1px 1px;
-    border-bottom-left-radius: 8px;
-  }
-  &:not(:last-child)::after {
-    top: 0;
-    bottom: 0;
-    border-left: 1px solid var(--guide);
-  }
 }

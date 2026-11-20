@@ -5,24 +5,39 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  afterRenderEffect,
   booleanAttribute,
   computed,
+  contentChildren,
   inject,
   input,
   model,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { ngpListbox, ngpListboxOption, provideListboxOptionState, provideListboxState } from 'ng-primitives/listbox';
 import { hoverZone } from '../foundations/interactions/hover-zone';
-import { RuLayer } from '../foundations/shape/layer';
+import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RU_BOUNCE, RuSpring } from '../foundations/motion/spring';
+import { RuShapeAnimator } from '../foundations/shape/animator';
 import { RuShape } from '../foundations/shape/shape';
+import { fusedRowsShape } from './kinds';
 
 /**
- * - `check`: a small check box leads each row and fills when the row is selected.
- * - `merge`: selected rows fill with the accent tint, and neighbours merge into one block.
- * - `raised`: a selected row rises onto a +1 card.
+ * Either way, neighbouring selected rows fuse into one shape and split again when a row between
+ * them is deselected.
+ * - `check`: a small check box leads each row; selected rows share one accent tint.
+ * - `raised`: selected rows rise onto one raised (+1) card.
  */
-export type RuSelectableLook = 'check' | 'merge' | 'raised';
+export type RuSelectableLook = 'check' | 'raised';
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+/**
+ * Where a row's pad grows from or shrinks to: the edge it shares with a selected neighbour, so the
+ * selection flows into the row from its run and retreats back into it, or its centre when alone.
+ */
+export type RuPadAnchor = 'top' | 'bottom' | 'center';
 
 /**
  * A list with keyboard selection and multi-select, on ng-primitives' listbox.
@@ -33,9 +48,14 @@ export type RuSelectableLook = 'check' | 'merge' | 'raised';
  *
  * Click toggles a row, Shift-click selects the range from the last clicked row, arrows move,
  * Shift+arrows extend, Space toggles, Ctrl/⌘+A selects all and Escape clears.
+ *
+ * The selection is one shaped surface behind the rows, drawn around each row's pad. A spring per
+ * row grows its pad out of the row's centre or shrinks it back; while any spring runs, every frame
+ * writes the pads and the shape redraws in the same batch. At rest CSS holds the pads.
  */
 @Component({
   selector: 'ru-selectable-list',
+  imports: [RuShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxState()],
@@ -44,7 +64,10 @@ export type RuSelectableLook = 'check' | 'merge' | 'raised';
     '[attr.data-look]': 'look()',
     '(keydown)': 'onKeydown($event)',
   },
-  template: `<ng-content />`,
+  template: `
+    <span class="ru-selectable-fill" [ruShape]="fused" [ruShapeTargets]="pads()" aria-hidden="true"></span>
+    <ng-content />
+  `,
   styleUrl: './selectable-list.scss',
 })
 export class RuSelectableList<T = unknown> {
@@ -52,20 +75,29 @@ export class RuSelectableList<T = unknown> {
   readonly multiple = input(true, { transform: booleanAttribute });
   readonly look = input<RuSelectableLook>('check');
 
+  protected readonly fused = fusedRowsShape;
   private readonly listbox = ngpListbox<T>({
     mode: computed(() => (this.multiple() ? 'multiple' : 'single')),
     value: this.value,
     onValueChange: (v) => this.value.set(v),
   });
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly options = new Map<HTMLElement, RuOption<T>>();
+  private readonly options = contentChildren(RuOption, { descendants: true });
+  protected readonly pads = computed(() => this.options().map((o) => o.pad()));
+  private readonly fill = viewChild.required(RuShape);
+  private readonly motion = inject(RuMotion);
+  private readonly animator = inject(RuShapeAnimator);
+  private driving = false;
+  private stop: (() => void) | null = null;
   /** A range runs from the anchor; `base` is what was selected before the range started. */
   private anchor: T | undefined;
   private base: T[] = [];
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    let ready = false;
     afterNextRender(() => {
+      ready = true;
       const zone = hoverZone(this.host, '.ru-option');
       // Capture phase, so a Shift-click selects the range before the option toggles itself.
       const click = (e: MouseEvent) => this.onClick(e);
@@ -75,25 +107,57 @@ export class RuSelectableList<T = unknown> {
         this.host.removeEventListener('click', click, { capture: true });
       });
     });
+    // After render: the options' inputs are set by then, and the first frame is written before paint.
+    afterRenderEffect(() => {
+      const options = this.options();
+      const on = options.map((o) => o.state.selected());
+      untracked(() => this.retarget(options, on, ready));
+    });
+    destroyRef.onDestroy(() => this.stop?.());
   }
 
-  /** @internal */
-  register(el: HTMLElement, option: RuOption<T>): () => void {
-    this.options.set(el, option);
-    return () => this.options.delete(el);
+  /** Points every row's spring at its selection and starts the frame loop if anything moves. */
+  private retarget(options: readonly RuOption<T>[], on: readonly boolean[], animate: boolean): void {
+    const now = performance.now();
+    const duration = animate ? this.motion.ms(RU_DURATION.morph) : 0;
+    const anchor = (i: number): RuPadAnchor => (on[i - 1] ? 'top' : on[i + 1] ? 'bottom' : 'center');
+    const moved = options.filter((o, i) => o.springTo(on[i] ? 1 : 0, duration, now, anchor(i)));
+    if (!moved.length || !duration || this.driving) return;
+    this.driving = true;
+    this.stop = this.animator.drive(
+      (t) => this.frame(t),
+      () => [this.fill()],
+    );
+  }
+
+  /** One frame: write every pad from its spring. Settled, CSS takes over again. */
+  private frame(now: number): boolean {
+    const options = this.options();
+    if (options.every((o) => o.spring.settled(now))) {
+      options.forEach((o) => o.rest());
+      this.driving = false;
+      return false;
+    }
+    options.forEach((o) => o.paint(o.spring.at(now)));
+    return true;
+  }
+
+  private optionAt(el: Element | null): RuOption<T> | undefined {
+    return el ? this.options().find((o) => o.host === el) : undefined;
   }
 
   /** Option values in DOM order. */
   private ordered(): T[] {
-    return [...this.host.querySelectorAll<HTMLElement>('.ru-option')]
-      .map((el) => this.options.get(el))
-      .filter((o): o is RuOption<T> => !!o && !o.disabled())
+    return this.options()
+      .filter((o) => !o.disabled())
       .map((o) => o.value());
   }
 
   private active(): T | undefined {
     const id = this.listbox.activeDescendantManager.id();
-    return [...this.options.values()].find((o) => o.state.id() === id)?.value();
+    return this.options()
+      .find((o) => o.state.id() === id)
+      ?.value();
   }
 
   private setAnchor(value: T | undefined): void {
@@ -112,8 +176,7 @@ export class RuSelectableList<T = unknown> {
   }
 
   private onClick(event: MouseEvent): void {
-    const el = (event.target as Element).closest<HTMLElement>('.ru-option');
-    const option = el && this.options.get(el);
+    const option = this.optionAt((event.target as Element).closest('.ru-option'));
     if (!option || option.disabled() || !this.multiple()) return;
     if (event.shiftKey && this.anchor !== undefined) {
       event.stopPropagation();
@@ -162,16 +225,13 @@ export class RuSelectableList<T = unknown> {
  */
 @Component({
   selector: '[ruOption]',
-  imports: [RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxOptionState()],
   // ng-primitives sets no aria-selected; some readers only say "not selected" when it is explicit.
   host: { class: 'ru-option', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
   template: `
-    @if (list.look() === 'raised') {
-      <span class="ru-option-card" ruShape ruLayer="1" aria-hidden="true"></span>
-    }
+    <span #pad class="ru-option-pad" aria-hidden="true"></span>
     @if (list.look() === 'check') {
       <!-- Single select gets a bare check mark: a box would promise more than one pick. -->
       <span class="ru-option-check" [attr.data-mark]="list.multiple() ? null : ''" aria-hidden="true">
@@ -188,16 +248,57 @@ export class RuOption<T = unknown> {
   readonly disabled = input(false, { transform: booleanAttribute });
   protected readonly list: RuSelectableList<T> = inject(RuSelectableList);
   private readonly label = viewChild.required<ElementRef<HTMLElement>>('label');
+  private readonly padRef = viewChild.required<ElementRef<HTMLElement>>('pad');
+  /** @internal */
+  readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  /** @internal The box the list's fused selection shape draws around. */
+  readonly pad = computed(() => this.padRef().nativeElement);
+  /** @internal 0 unselected, 1 selected. */
+  readonly spring = new RuSpring(0, RU_BOUNCE.calm);
   /** @internal */
   readonly state = ngpListboxOption<T>({ value: this.value, disabled: this.disabled });
 
   constructor() {
-    const unregister = this.list.register(inject(ElementRef).nativeElement, this);
-    inject(DestroyRef).onDestroy(unregister);
     // ng-primitives reads the whole row's text; the lead (avatar initials) and meta would pollute it.
     this.state.getLabel = () => {
       const label = this.label().nativeElement;
       return (label.querySelector('[ruOptionLabel]') ?? label).textContent?.trim() ?? '';
     };
+  }
+
+  private anchor: RuPadAnchor = 'center';
+
+  /** @internal Retargets the spring; returns whether the target changed. */
+  springTo(target: number, duration: number, now: number, anchor: RuPadAnchor): boolean {
+    if (this.spring.target === target) return false;
+    this.spring.to(target, duration, now);
+    this.anchor = anchor;
+    return true;
+  }
+
+  /**
+   * @internal Writes one frame of the pad. From an edge it wipes across the row while it widens
+   * from `--fuse-inset`, so where it meets its neighbour the join steps in with concave corners
+   * until it is full width. From the centre it scales up evenly, a pill that blooms into the row.
+   */
+  paint(p: number): void {
+    const k = clamp01(p);
+    const f = k.toFixed(4);
+    const s = this.padRef().nativeElement.style;
+    const span = `${f} * (100% + 2 * var(--pad-out))`;
+    if (this.anchor === 'center') {
+      s.top = `calc(50% - ${f} * (50% + var(--pad-out)))`;
+      s.left = s.right = `calc(${(1 - k).toFixed(4)} * 50%)`;
+    } else {
+      s.top = this.anchor === 'top' ? 'calc(-1 * var(--pad-out))' : `calc(100% + var(--pad-out) - ${span})`;
+      s.left = s.right = `calc(${(1 - k).toFixed(4)} * var(--fuse-inset))`;
+    }
+    s.height = `calc(${span})`;
+  }
+
+  /** @internal Clears the frame styles; the CSS resting state matches the spring's end. */
+  rest(): void {
+    const s = this.padRef().nativeElement.style;
+    ['top', 'height', 'left', 'right'].forEach((p) => s.removeProperty(p));
   }
 }

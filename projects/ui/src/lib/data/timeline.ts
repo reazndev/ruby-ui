@@ -4,11 +4,10 @@ import { RuIcon, RuIconData } from '../icons';
 import { RuRelativeTimePipe, RuTimeInput } from './relative-time';
 
 /**
- * - `rail`: small dots on a thin connector; the time sits on the right.
  * - `badges`: raised round icon badges on the connector; the time sits under the text.
- * - `dated`: a date column on the left, the connector in the middle.
+ * - `rail`: small dots on a thin connector; the time sits on the right.
  */
-export type RuTimelineLook = 'rail' | 'badges' | 'dated';
+export type RuTimelineLook = 'badges' | 'rail';
 
 /**
  * One dated event. Its content is the description.
@@ -27,10 +26,7 @@ export type RuTimelineLook = 'rail' | 'badges' | 'dated';
       }
     </span>
     <div class="ru-tl-body"><ng-content /></div>
-    <time class="ru-tl-time" [attr.datetime]="iso()" [title]="full()">
-      <span class="ru-tl-rel">{{ time() | ruRelativeTime }}</span>
-      <span class="ru-tl-date">{{ day() }}</span>
-    </time>
+    <time class="ru-tl-time" [attr.datetime]="iso()" [title]="full()">{{ time() | ruRelativeTime }}</time>
   `,
 })
 export class RuTimelineItem {
@@ -40,14 +36,13 @@ export class RuTimelineItem {
   private readonly date = computed(() => new Date(this.time()));
   protected readonly iso = computed(() => this.date().toISOString());
   protected readonly full = computed(() => this.date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }));
-  protected readonly day = computed(() => this.date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
 }
 
 /**
  * A vertical list of dated events joined by a connector line. Items enter one after another the
  * first time the list scrolls into view.
  *
- *   <ru-timeline look="badges">
+ *   <ru-timeline>
  *     <ru-timeline-item [time]="t" [icon]="ruCheck">Deployed</ru-timeline-item>
  *   </ru-timeline>
  */
@@ -61,5 +56,5 @@ export class RuTimelineItem {
   styleUrl: './timeline.scss',
 })
 export class RuTimeline {
-  readonly look = input<RuTimelineLook>('rail');
+  readonly look = input<RuTimelineLook>('badges');
 }

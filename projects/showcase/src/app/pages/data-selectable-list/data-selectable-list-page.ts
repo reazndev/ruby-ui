@@ -4,9 +4,8 @@ import { SC_KIT } from '../../kit/kit';
 import { FILES } from '../data-shared/demo-data';
 
 const VERSIONS: { name: string; label: string; look: RuSelectableLook; picked: string[] }[] = [
-  { name: 'A', label: 'Check rows', look: 'check', picked: ['b', 'c'] },
-  { name: 'B', label: 'Merged fill', look: 'merge', picked: ['b', 'c', 'e'] },
-  { name: 'C', label: 'Raised pick', look: 'raised', picked: ['c'] },
+  { name: 'Check rows', label: 'look="check", default', look: 'check', picked: ['b', 'c', 'e'] },
+  { name: 'Raised pick', label: 'look="raised"', look: 'raised', picked: ['b', 'c', 'e'] },
 ];
 
 @Component({
@@ -26,6 +25,13 @@ const VERSIONS: { name: string; label: string; look: RuSelectableLook; picked: s
           </sc-version>
         }
       </sc-versions>
+      <sc-section title="Disabled row">
+        <ru-selectable-list class="demo" [(value)]="withDisabled" aria-label="Files with a locked one">
+          @for (f of files.slice(0, 4); track f.id) {
+            <div ruOption [value]="f.id" [disabled]="f.id === 'b'">{{ f.name }}<span ruMeta>{{ f.size }}</span></div>
+          }
+        </ru-selectable-list>
+      </sc-section>
       <sc-section title="Single pick, two lines">
         <ru-selectable-list class="demo" [multiple]="false" [(value)]="person" aria-label="Owner">
           @for (p of people; track p.id) {
@@ -49,5 +55,6 @@ export class DataSelectableListPage {
     { id: 'alan', name: 'Alan Turing', role: 'Guest' },
   ];
   protected readonly person = signal(['grace']);
+  protected readonly withDisabled = signal(['a']);
   protected readonly versions = VERSIONS.map((v) => ({ ...v, picked: signal(v.picked) }));
 }

@@ -13,20 +13,20 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
   template: `
     <sc-page title="Table" lede="Sort, select, scroll.">
       <sc-versions class="wide">
-        <sc-version name="A" label="Lines on ground">
+        <sc-version name="Lines on ground" label='look="lines", default'>
           <ru-table class="demo" [data]="rows" [columns]="columns" selectable [(selection)]="pickedA" [(sort)]="sortA">
             <ng-template ruCell="status" let-row><span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
             <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
           </ru-table>
         </sc-version>
-        <sc-version name="B" label="Raised panel">
+        <sc-version name="Raised panel" label='look="panel"'>
           <ru-table class="demo" look="panel" [data]="rows" [columns]="columns" selectable [(selection)]="pickedB" narrow="stack">
             <ng-template ruCell="status" let-row><span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
             <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
           </ru-table>
         </sc-version>
-        <sc-version name="C" label="Dense pills">
-          <ru-table class="demo" look="pills" density="compact" [data]="rows" [columns]="columns" [(sort)]="sortC">
+        <sc-version name="Dense pills" label='look="pills"'>
+          <ru-table class="demo" look="pills" density="compact" [data]="rows" [columns]="columns" selectable [(selection)]="pickedC" [(sort)]="sortC">
             <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
           </ru-table>
         </sc-version>
@@ -56,6 +56,7 @@ export class DataTablePage {
   ];
   protected readonly pickedA = signal<readonly Usage[]>([USAGE[1]]);
   protected readonly pickedB = signal<readonly Usage[]>([]);
+  protected readonly pickedC = signal<readonly Usage[]>([USAGE[2], USAGE[3]]);
   protected readonly sortA = signal<RuSort | null>({ key: 'tokens', dir: 'desc' });
   protected readonly sortC = signal<RuSort | null>(null);
 

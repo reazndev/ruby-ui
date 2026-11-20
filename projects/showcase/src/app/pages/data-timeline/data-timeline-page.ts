@@ -27,9 +27,8 @@ const ago = (minutes: number) => Date.now() - minutes * 60_000;
 })
 export class DataTimelinePage {
   protected readonly versions: { name: string; label: string; look: RuTimelineLook }[] = [
-    { name: 'A', label: 'Dot rail', look: 'rail' },
-    { name: 'B', label: 'Icon badges', look: 'badges' },
-    { name: 'C', label: 'Date column', look: 'dated' },
+    { name: 'Icon badges', label: 'look="badges", default', look: 'badges' },
+    { name: 'Dot rail', label: 'look="rail"', look: 'rail' },
   ];
   protected readonly events = [
     { text: 'Deployed to production', at: ago(12), icon: ruCheck },

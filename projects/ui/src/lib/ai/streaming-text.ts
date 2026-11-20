@@ -69,7 +69,7 @@ const MAX_LAG = 220;
           </ol>
         }
         @case ('code') {
-          <ru-code-block class="ru-stream-block" look="notch" [code]="b.code" [lang]="b.lang" [lineNumbers]="false" [copyable]="!b.open" />
+          <ru-code-block class="ru-stream-block" [code]="b.code" [lang]="b.lang" [lineNumbers]="false" [copyable]="!b.open" />
         }
       }
     }

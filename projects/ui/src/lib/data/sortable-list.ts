@@ -1,5 +1,14 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDragPlaceholder, CdkDragPreview, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import {
+  CdkDrag,
+  CdkDragDrop,
+  CdkDragHandle,
+  CdkDragPlaceholder,
+  CdkDragPreview,
+  CdkDragStart,
+  CdkDropList,
+  moveItemInArray,
+} from '@angular/cdk/drag-drop';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -15,6 +24,7 @@ import {
   input,
   model,
 } from '@angular/core';
+import { motionBlur } from '../foundations/motion/effects';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
@@ -36,8 +46,9 @@ export class RuSortableItem<T = unknown> {
 }
 
 /**
- * Reorder items by dragging their grip, on the CDK drag-drop. With the grip focused, ArrowUp and
- * ArrowDown move the item one place and announce its new position.
+ * Reorder items by dragging their grip, on the CDK drag-drop. Escape during a drag sends the item
+ * back to its place. With the grip focused, ArrowUp and ArrowDown move the item one place and
+ * announce its new position.
  *
  *   <ru-sortable-list [(items)]="tasks" [label]="taskLabel">
  *     <ng-template ruSortableItem let-task>{{ task.title }}</ng-template>
@@ -48,14 +59,22 @@ export class RuSortableItem<T = unknown> {
   imports: [CdkDropList, CdkDrag, CdkDragHandle, CdkDragPreview, CdkDragPlaceholder, NgTemplateOutlet, RuShape, RuLayer, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-sortable', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-sortable', '[attr.data-look]': 'look()', '(document:keydown.escape)': 'cancelDrag()' },
   template: `
     <div class="ru-sortable-list" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
       @if (look() === 'rows') {
         <span class="ru-sortable-tray" ruShape ruLayer="-2" aria-hidden="true"></span>
       }
       @for (item of items(); track item; let i = $index) {
-        <div class="ru-sortable-item" cdkDrag cdkDragLockAxis="y" cdkDragBoundary=".ru-sortable-list" cdkDragPreviewContainer="parent">
+        <div
+          class="ru-sortable-item"
+          cdkDrag
+          cdkDragLockAxis="y"
+          cdkDragBoundary=".ru-sortable-list"
+          cdkDragPreviewContainer="parent"
+          (cdkDragStarted)="onDragStart($event)"
+          (cdkDragEnded)="pickup = null"
+        >
           @if (look() === 'cards') {
             <span class="ru-sortable-card" ruShape ruLayer="1" aria-hidden="true"></span>
           }
@@ -104,6 +123,25 @@ export class RuSortableList<T> {
   private readonly motion = inject(RuMotion);
   private readonly announcer = inject(LiveAnnouncer);
   private readonly injector = inject(Injector);
+  /** Where the pointer picked the item up, while a mouse drag runs. */
+  protected pickup: { clientX: number; clientY: number } | null = null;
+
+  protected onDragStart({ event }: CdkDragStart): void {
+    this.pickup = event instanceof MouseEvent ? { clientX: event.clientX, clientY: event.clientY } : null;
+  }
+
+  /**
+   * The CDK has no cancel, so the pointer is replayed back to the pickup point and released there:
+   * the others slide back, the item settles into its own slot, and the drop changes nothing.
+   */
+  protected cancelDrag(): void {
+    const at = this.pickup;
+    if (!at) return;
+    const doc = this.host.ownerDocument;
+    doc.dispatchEvent(new MouseEvent('mousemove', { ...at, bubbles: true, cancelable: true }));
+    doc.dispatchEvent(new MouseEvent('mouseup', { ...at, bubbles: true, cancelable: true }));
+    this.announcer.announce('Move cancelled');
+  }
 
   protected drop(event: CdkDragDrop<unknown>): void {
     if (event.previousIndex === event.currentIndex) return;
@@ -140,16 +178,15 @@ export class RuSortableList<T> {
     return new Map(this.elements().map((el) => [el, el.getBoundingClientRect().top]));
   }
 
-  /** FLIP: every item that moved slides from its old place to its new one. */
+  /** FLIP: every item that moved slides from its old place to its new one, blurred on the way. */
   private glide(before: Map<HTMLElement, number>): void {
     if (this.motion.instant()) return;
     this.elements().forEach((el) => {
       const dy = (before.get(el) ?? el.getBoundingClientRect().top) - el.getBoundingClientRect().top;
       if (Math.abs(dy) < 1) return;
-      el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], {
-        duration: this.motion.ms(RU_DURATION.move),
-        easing: RU_EASE.io,
-      });
+      const duration = this.motion.ms(RU_DURATION.move);
+      el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration, easing: RU_EASE.io });
+      motionBlur(el, duration, 1.2, 'y');
     });
   }
 }

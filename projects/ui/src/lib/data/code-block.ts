@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, input } from '@angular/core';
-import { RuCodeFrame, RuCodeFrameLook } from './code-frame';
+import { RuCodeFrame } from './code-frame';
 import { RuCodeLang, RuToken, highlightLines } from './highlight';
 
 /** Drops blank lines at both ends and the indent every line shares, so template literals read naturally. */
@@ -26,7 +26,7 @@ export class RuCodeTokens {
  * Highlighted code in a −2 well, with a file name, a copy button and line numbers.
  *
  *   <ru-code-block lang="ts" filename="clamp.ts" [code]="source" />
- *   <ru-code-block lang="bash" look="notch" [lineNumbers]="false" code="npm i @ruby/ui" />
+ *   <ru-code-block lang="bash" [lineNumbers]="false" code="npm i @ruby/ui" />
  *
  * Languages: ts, html, scss, json, bash and text, from a small built-in highlighter.
  */
@@ -37,7 +37,7 @@ export class RuCodeTokens {
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-code-block' },
   template: `
-    <ru-code-frame [filename]="filename()" [copy]="copyable() ? source() : undefined" [look]="look()">
+    <ru-code-frame [filename]="filename()" [copy]="copyable() ? source() : undefined">
       <pre class="ru-code" [attr.data-numbers]="lineNumbers() ? '' : null"><code>@for (line of lines(); track $index) {<span class="ru-code-line"><span class="ru-code-no" aria-hidden="true">{{ $index + 1 }}</span><span class="ru-code-text" [ruCodeTokens]="line"></span></span>}</code></pre>
     </ru-code-frame>
   `,
@@ -46,7 +46,6 @@ export class RuCodeBlock {
   readonly code = input.required<string>();
   readonly lang = input<RuCodeLang>('ts');
   readonly filename = input<string>();
-  readonly look = input<RuCodeFrameLook>('tab');
   readonly lineNumbers = input(true, { transform: booleanAttribute });
   readonly copyable = input(true, { transform: booleanAttribute });
 

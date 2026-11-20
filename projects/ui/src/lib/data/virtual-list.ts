@@ -6,10 +6,10 @@ import { RuShape } from '../foundations/shape/shape';
 import { RuScrollFade } from './scroll-fade';
 
 /**
- * - `lines`: rows on the ground with row lines.
  * - `well`: rows sit in one recessed (−2) well whose top and bottom edges fade while it scrolls.
+ * - `lines`: rows on the ground with row lines.
  */
-export type RuVirtualListLook = 'lines' | 'well';
+export type RuVirtualListLook = 'well' | 'lines';
 
 /** The template for one row; the item and its index are the context. */
 @Directive({ selector: 'ng-template[ruVirtualItem]' })
@@ -49,7 +49,7 @@ export class RuVirtualList<T> {
   readonly items = input.required<readonly T[]>();
   /** Row height in px. */
   readonly itemSize = input(36);
-  readonly look = input<RuVirtualListLook>('lines');
+  readonly look = input<RuVirtualListLook>('well');
   readonly trackBy = input<(index: number, item: T) => unknown>((i) => i);
 
   protected readonly row = contentChild(RuVirtualItem);

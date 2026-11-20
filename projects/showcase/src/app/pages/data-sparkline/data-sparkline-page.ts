@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuButton, RuSparkline, RuSparklineLook } from '@ruby/ui';
+import { RuButton, RuSparkline } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 const SERIES = [
@@ -14,23 +14,21 @@ const SERIES = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sparkline" lede="A trend in a line of text.">
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="stats">
-              @for (s of stats(); track s.label) {
-                <div class="stat">
-                  <span class="label">{{ s.label }}</span>
-                  <span class="value">{{ s.value }}</span>
-                  <ru-sparkline [look]="v.look" [values]="s.values" [class.down]="s.down" [attr.aria-label]="s.label + ' trend'" />
-                </div>
-              }
+      <sc-section title="Soft area">
+        <div class="stats">
+          @for (s of stats(); track s.label) {
+            <div class="stat">
+              <span class="label">{{ s.label }}</span>
+              <span class="value">{{ s.value }}</span>
+              <ru-sparkline [values]="s.values" [class.down]="s.down" [attr.aria-label]="s.label + ' trend'" />
             </div>
-          </sc-version>
-        }
-      </sc-versions>
-      <sc-section>
+          }
+        </div>
         <button ruButton variant="secondary" (click)="shuffle()">Redraw</button>
+      </sc-section>
+      <sc-section title="Sizes">
+        <ru-sparkline class="small" [values]="stats()[0].values" aria-label="Tokens trend, small" />
+        <ru-sparkline class="large" [values]="stats()[2].values" aria-label="Sessions trend, large" />
       </sc-section>
     </sc-page>
   `,
@@ -40,14 +38,11 @@ const SERIES = [
     .label { color: var(--fg-2); font-size: 13px; }
     .value { color: var(--fg); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
     ru-sparkline.down { color: var(--fg-3); }
+    ru-sparkline.small { width: 64px; height: 18px; }
+    ru-sparkline.large { width: 240px; height: 64px; }
   `,
 })
 export class DataSparklinePage {
-  protected readonly versions: { name: string; label: string; look: RuSparklineLook }[] = [
-    { name: 'A', label: 'Line and dot', look: 'line' },
-    { name: 'B', label: 'Soft area', look: 'area' },
-    { name: 'C', label: 'Tiny bars', look: 'bars' },
-  ];
   private readonly series = signal(SERIES);
   protected readonly stats = computed(() => {
     const [a, b, c] = this.series();

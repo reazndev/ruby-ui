@@ -11,7 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RuCodeFrame, RuCodeFrameLook } from './code-frame';
+import { RuCodeFrame } from './code-frame';
 import { RuCodeTokens, dedent } from './code-block';
 import { RuCodeLang, RuToken, highlightLines } from './highlight';
 
@@ -38,9 +38,6 @@ export interface RuDiffPair {
  * - `split`: old and new side by side; falls back to unified below 560px.
  */
 export type RuDiffLayout = 'unified' | 'split';
-
-/** - `tint`: changed rows get a tinted fill. - `bar`: rows stay clear; a colored bar marks the gutter. */
-export type RuDiffLook = 'tint' | 'bar';
 
 const MARK: Record<string, RuDiffKind> = { '+': 'add', '-': 'del', ' ': 'ctx' };
 
@@ -93,7 +90,8 @@ const SPLIT_MIN = 560;
 const MARKS: Record<RuDiffKind, string> = { add: '+', del: '−', ctx: '', hunk: '' };
 
 /**
- * Added and removed lines with line-number gutters, in the code block's well.
+ * Added and removed lines with line-number gutters, in the code block's well. Changed rows get a
+ * tinted fill and a + or − mark, so a change reads without color too.
  *
  *   <ru-diff lang="ts" filename="clamp.ts" [diff]="patch" view="split" />
  *
@@ -104,9 +102,9 @@ const MARKS: Record<RuDiffKind, string> = { add: '+', del: '−', ctx: '', hunk:
   imports: [RuCodeFrame, RuCodeTokens, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-diff', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-diff' },
   template: `
-    <ru-code-frame [filename]="filename()" [look]="frame()">
+    <ru-code-frame [filename]="filename()">
       @if (split()) {
         <div class="ru-diff-split" role="table" aria-label="Changes, side by side">
           @for (pair of pairs(); track $index) {
@@ -138,8 +136,6 @@ export class RuDiffView {
   readonly lang = input<RuCodeLang>('ts');
   readonly filename = input<string>();
   readonly view = input<RuDiffLayout>('unified');
-  readonly look = input<RuDiffLook>('tint');
-  readonly frame = input<RuCodeFrameLook>('tab');
 
   protected readonly lines = computed(() => parseDiff(this.diff(), this.lang()));
   protected readonly pairs = computed(() => pairDiff(this.lines()));

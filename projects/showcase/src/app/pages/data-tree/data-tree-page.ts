@@ -37,20 +37,19 @@ const FILES: RuTreeNode[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Tree" lede="Folders open with arrows or a click.">
-      <sc-versions>
-        <sc-version name="A" label="Indent guides">
-          <ru-tree class="demo" [nodes]="files" [(selected)]="a" aria-label="Files" />
-        </sc-version>
-        <sc-version name="B" label="Rounded elbows">
-          <ru-tree class="demo" look="elbows" [nodes]="files" [(selected)]="b" aria-label="Files" />
-        </sc-version>
-      </sc-versions>
+      <sc-section title="Indent guides">
+        <ru-tree class="demo" [nodes]="files" [(selected)]="a" aria-label="Files" />
+      </sc-section>
+      <sc-section title="Nothing selected, folders closed">
+        <ru-tree class="demo" [nodes]="closed" [(selected)]="b" aria-label="Closed files" />
+      </sc-section>
     </sc-page>
   `,
   styles: `.demo { width: 100%; max-width: 340px; align-self: flex-start; }`,
 })
 export class DataTreePage {
   protected readonly files = FILES;
+  protected readonly closed = FILES.map(({ open, ...node }) => node);
   protected readonly a = signal<RuTreeNode | null>(FILES[0].children![0].children![1].children![0]);
   protected readonly b = signal<RuTreeNode | null>(null);
 }
