@@ -24,6 +24,8 @@ import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/mo
 const STRETCH = { per: 0.12, max: 22 };
 const CARET_W = 2;
 const BLINK_AFTER = 500;
+/** One frame at 60 Hz, in ms. */
+const FRAME = 1000 / 60;
 const PASSWORD_DOT = '•';
 
 /** Global rules a directive cannot carry: the hidden native caret and the drawn one. */
@@ -87,12 +89,17 @@ export class RuSmoothCaret {
 
   private caret: HTMLElement | null = null;
   private mirror: HTMLElement | null = null;
-  /** The caret's two edges, on the calm spring; they differ only for a selection. */
-  private readonly left = new RuSpring(0, RU_BOUNCE.calm);
-  private readonly right = new RuSpring(0, RU_BOUNCE.calm);
-  /** The last painted edges, for the velocity that drives the stretch. */
-  private drawn = { left: 0, right: 0, at: 0 };
-  private target = { left: 0, right: 0, top: 0, height: 0 };
+  /** The caret's x, on the calm spring. */
+  private readonly x = new RuSpring(0, RU_BOUNCE.calm);
+  /** The last painted x, for the velocity that drives the smear. */
+  private drawn = { x: 0, at: 0 };
+  private target = { x: 0, top: 0, height: 0 };
+  /** When the target last moved, to tell a burst of keys from a single move. */
+  private movedAt = -Infinity;
+  /** 1 while the caret smears behind its travel, 0 while it keeps pace with a burst of keys. */
+  private smear = 1;
+  /** The pointer placed the caret: always a full move, whatever came before. */
+  private pointer = false;
   private shown = false;
   private frame = 0;
   private queued = 0;
@@ -111,6 +118,8 @@ export class RuSmoothCaret {
       });
     };
     const onSelection = () => this.doc.activeElement === this.input && schedule();
+    const onPointer = () => (this.pointer = true);
+    const onKey = () => (this.pointer = false);
     let following = 0;
     const track = () => {
       schedule();
@@ -139,6 +148,8 @@ export class RuSmoothCaret {
       this.mirror.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none';
       this.input.after(this.caret, this.mirror);
       events.forEach((e) => this.input.addEventListener(e, schedule));
+      this.input.addEventListener('pointerdown', onPointer);
+      this.input.addEventListener('keydown', onKey);
       this.input.addEventListener('pointermove', (e) => e.buttons && schedule());
       // A transitioning font (an auto-fitting amount) moves the text with no event: follow it.
       this.input.addEventListener('transitionrun', follow);
@@ -158,6 +169,8 @@ export class RuSmoothCaret {
 
     inject(DestroyRef).onDestroy(() => {
       events.forEach((e) => this.input.removeEventListener(e, schedule));
+      this.input.removeEventListener('pointerdown', onPointer);
+      this.input.removeEventListener('keydown', onKey);
       this.doc.removeEventListener('selectionchange', onSelection);
       this.resize?.disconnect();
       win.cancelAnimationFrame(this.frame);
@@ -169,23 +182,16 @@ export class RuSmoothCaret {
     });
   }
 
-  /** Reads the selection and moves the springs' targets there. */
+  /** Reads the caret position and moves the spring's target there. */
   private update(): void {
     const caret = this.caret!;
     const focused = this.doc.activeElement === this.input && !this.input.readOnly && !this.input.disabled;
-    if (!this.on() || !focused) {
-      this.hide();
-      return;
-    }
-    const metrics = this.measure();
+    const metrics = this.on() && focused ? this.measure() : null;
     if (!metrics) {
       this.hide();
       return;
     }
-    if (metrics.left !== metrics.right) {
-      this.hide();
-      return;
-    }
+    const previous = this.target;
     this.target = metrics;
     this.stopBlink();
 
@@ -193,26 +199,43 @@ export class RuSmoothCaret {
     if (!this.shown) {
       // The caret appears where the user acted, without travelling there.
       this.shown = true;
-      this.left.to(metrics.left, 0, now);
-      this.right.to(metrics.right, 0, now);
-      this.drawn = { left: metrics.left, right: metrics.right, at: now };
+      this.x.to(metrics.x, 0, now);
+      this.drawn = { x: metrics.x, at: now };
+      this.movedAt = now;
       caret.setAttribute('data-on', '');
-      this.paint(metrics.left, metrics.right, 0);
+      this.paint(metrics.x, 0);
       this.settle();
       return;
     }
-    if (metrics.left === this.left.target && metrics.right === this.right.target) {
+    if (metrics.x === this.x.target) {
       // Nothing moved sideways (a key without travel, a resize): redraw in place and rest again.
       if (!this.frame) {
-        this.paint(this.drawn.left, this.drawn.right, 0);
+        this.paint(this.drawn.x, 0);
         this.settle();
       }
       return;
     }
-    const duration = this.motion.ms(RU_DURATION.move);
-    this.left.to(metrics.left, duration, now);
-    this.right.to(metrics.right, duration, now);
-    this.run();
+    this.x.to(metrics.x, this.travel(now, Math.abs(metrics.x - previous.x), metrics.height), now);
+    this.movedAt = now;
+    // In a burst the first frame already shows the move: the new text paints in this frame too.
+    this.run(this.smear ? now : now + FRAME);
+  }
+
+  /**
+   * How long the caret takes to reach a new target. A single move, a click or a long jump gets the
+   * full smear. A change that lands while the last one is still travelling is part of a burst
+   * (fast typing, key repeat, a font that is still resizing): the caret retargets from where it is
+   * and arrives in half the gap between changes, so it is home before the next key; when that is
+   * shorter than a frame and a half it jumps. A burst does not smear.
+   */
+  private travel(now: number, step: number, lineHeight: number): number {
+    const full = this.motion.ms(RU_DURATION.move);
+    const gap = now - this.movedAt;
+    const burst = !this.pointer && gap < full && step <= lineHeight * 1.5;
+    this.smear = burst ? 0 : 1;
+    if (!burst) return full;
+    const travel = gap / 2;
+    return travel < FRAME * 1.5 ? 0 : travel;
   }
 
   private hide(): void {
@@ -223,11 +246,11 @@ export class RuSmoothCaret {
     this.caret?.removeAttribute('data-on');
   }
 
-  /** Caret or selection edges in the parent's pixels, or null when there is no selection to show. */
-  private measure(): { left: number; right: number; top: number; height: number } | null {
+  /** The caret's x and its line box in the parent's pixels, or null for a selection or none. */
+  private measure(): { x: number; top: number; height: number } | null {
     const el = this.input;
     const { selectionStart: start, selectionEnd: end } = el;
-    if (start === null || end === null) return null;
+    if (start === null || start !== end) return null;
     const cs = getComputedStyle(el);
     const mirror = this.mirror!;
     // Longhands: the `font` shorthand serializes as '' when e.g. tabular figures are on.
@@ -235,24 +258,19 @@ export class RuSmoothCaret {
       (prop) => (mirror.style[prop] = cs[prop]),
     );
     const text = el.type === 'password' ? PASSWORD_DOT.repeat(el.value.length) : el.value;
-    const width = (i: number) => {
-      mirror.textContent = text.slice(0, i);
-      return mirror.getBoundingClientRect().width / this.scale();
-    };
+    mirror.textContent = text.slice(0, start);
+    const k = this.scale();
+    const width = mirror.getBoundingClientRect().width / k;
 
     const parent = el.parentElement!.getBoundingClientRect();
     const box = el.getBoundingClientRect();
-    const k = this.scale();
     const contentLeft = (box.left - parent.left) / k + el.clientLeft + parseFloat(cs.paddingLeft);
     const contentRight = (box.left - parent.left) / k + el.clientLeft + el.clientWidth - parseFloat(cs.paddingRight);
-    const at = (i: number) => Math.min(contentRight, Math.max(contentLeft, contentLeft + width(i) - el.scrollLeft));
+    const x = Math.min(contentRight, Math.max(contentLeft, contentLeft + width - el.scrollLeft));
 
-    const fontSize = parseFloat(cs.fontSize);
-    const height = Math.round(fontSize * 1.25);
+    const height = Math.round(parseFloat(cs.fontSize) * 1.25);
     const top = (box.top - parent.top) / k + el.offsetHeight / 2 - height / 2;
-    const left = at(start);
-    const right = start === end ? left : at(end);
-    return { left, right, top, height };
+    return { x, top, height };
   }
 
   /** The parent's on-screen scale, so a scaled field still lines the caret up. */
@@ -261,38 +279,36 @@ export class RuSmoothCaret {
     return parent.getBoundingClientRect().width / parent.offsetWidth || 1;
   }
 
-  private run(): void {
+  /** Paints this frame at once (a jump lands with the text it follows), then every frame until rest. */
+  private run(now: number): void {
     const win = this.doc.defaultView!;
-    if (this.frame) return;
+    win.cancelAnimationFrame(this.frame);
     const tick = (now: number) => {
-      const left = this.left.at(now);
-      const right = this.right.at(now);
+      const x = this.x.at(now);
       const dt = Math.max(1, now - this.drawn.at) / 1000;
-      const velocity = (left + right - this.drawn.left - this.drawn.right) / 2 / dt;
-      this.drawn = { left, right, at: now };
-      this.paint(left, right, velocity);
-      if (this.left.settled(now) && this.right.settled(now)) {
+      const velocity = (x - this.drawn.x) / dt;
+      this.drawn = { x, at: now };
+      this.paint(x, velocity);
+      if (this.x.settled(now)) {
         this.frame = 0;
         this.settle();
         return;
       }
       this.frame = win.requestAnimationFrame(tick);
     };
-    this.frame = win.requestAnimationFrame(tick);
+    tick(now);
   }
 
-  /** Draws the caret between two edges; `velocity` (px/s) stretches it behind its travel. */
-  private paint(edgeLeft: number, edgeRight: number, velocity: number): void {
+  /** Draws the caret at `x`; `velocity` (px/s) smears it behind its travel. */
+  private paint(x: number, velocity: number): void {
     const caret = this.caret!;
     const { per, max } = STRETCH;
     const duration = Math.max(1, this.motion.ms(RU_DURATION.move)) / 1000;
-    const stretch = Math.min(max, Math.abs(velocity) * duration * per);
-    const left = Math.min(edgeLeft, edgeRight) - (velocity > 0 ? stretch : 0);
-    const right = Math.max(edgeLeft, edgeRight) + (velocity < 0 ? stretch : 0);
-    const range = this.target.left !== this.target.right;
+    const stretch = this.smear * Math.min(max, Math.abs(velocity) * duration * per);
+    const left = x - (velocity > 0 ? stretch : 0);
+    const right = x + (velocity < 0 ? stretch : 0);
     // A smear thins as it stretches, like a drop of ink being pulled.
-    const squash = range ? 1 : 1 - 0.55 * Math.min(1, stretch / 16);
-    const height = this.target.height * squash;
+    const height = this.target.height * (1 - 0.55 * Math.min(1, stretch / 16));
     caret.style.width = `${right - left + CARET_W}px`;
     caret.style.height = `${height}px`;
     caret.style.transform = `translate(${left - CARET_W / 2}px, ${this.target.top + (this.target.height - height) / 2}px)`;
@@ -301,7 +317,7 @@ export class RuSmoothCaret {
   /** Blink only after the caret has rested a moment, never while it moves. */
   private settle(): void {
     // A caret blink is a system cadence, not motion: fixed timing, and a steady caret at Instant.
-    if (this.target.left !== this.target.right || this.motion.instant()) return;
+    if (this.motion.instant()) return;
     clearTimeout(this.blinkTimer);
     this.blinkTimer = setTimeout(() => {
       this.blink = this.caret!.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.55 }, { opacity: 0 }], {
