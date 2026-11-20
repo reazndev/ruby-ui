@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuBarChart, RuBarChartLook, RuButton, RuCard, RuChartSeries, ruShuffle } from '@ruby/ui';
+import { RuBarChart, RuButton, RuCard, RuChartSeries, ruShuffle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { WEEKDAYS, jitter } from '../chart-data/chart-data';
 
@@ -14,34 +14,18 @@ const SPEND = [412, 268, 97, 74, 21];
   template: `
     <sc-page title="Bar chart" lede="Compare amounts. Columns, ranked bars, groups and stacks.">
       <button ruButton class="shuffle" variant="secondary" [icon]="shuffleIcon" (click)="seed.set(seed() + 1)">Shuffle data</button>
-      <sc-versions id="Columns">
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ru-card class="card">
-              <span class="title">Sessions</span>
-              <ru-bar-chart [look]="v.look" [labels]="weekdays" [series]="sessions()" aria-label="Sessions per weekday" />
-            </ru-card>
-          </sc-version>
-        }
-      </sc-versions>
-      <sc-versions id="Ranked bars">
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ru-card class="card">
-              <span class="title">Spend by model</span>
-              <ru-bar-chart
-                [look]="v.look"
-                orientation="horizontal"
-                [labels]="models"
-                [series]="spend()"
-                [format]="eur"
-                style="--chart-h: 200px"
-                aria-label="Spend by model"
-              />
-            </ru-card>
-          </sc-version>
-        }
-      </sc-versions>
+      <sc-section title="Columns and ranked bars">
+        <div class="pair">
+          <ru-card class="card">
+            <span class="title">Sessions</span>
+            <ru-bar-chart [labels]="weekdays" [series]="sessions()" aria-label="Sessions per weekday" />
+          </ru-card>
+          <ru-card class="card">
+            <span class="title">Spend by model</span>
+            <ru-bar-chart orientation="horizontal" [labels]="models" [series]="spend()" [format]="eur" style="--chart-h: 200px" aria-label="Spend by model" />
+          </ru-card>
+        </div>
+      </sc-section>
       <sc-section title="Grouped and stacked">
         <div class="pair">
           <ru-card class="card">
@@ -62,7 +46,6 @@ const SPEND = [412, 268, 97, 74, 21];
   `,
   styles: `
     .shuffle { align-self: flex-start; }
-    sc-version { --stage-pad: 12px; }
     .card { display: flex; flex-direction: column; gap: 10px; width: 100%; box-sizing: border-box; min-width: 0; }
     .title { color: var(--fg-2); font-size: 13px; }
     .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; width: 100%; }
@@ -73,11 +56,6 @@ export class ChartBarPage {
   protected readonly weekdays = WEEKDAYS;
   protected readonly models = MODELS;
   protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 };
-  protected readonly versions: { name: string; label: string; look: RuBarChartLook }[] = [
-    { name: 'A', label: 'Soft caps', look: 'soft' },
-    { name: 'B', label: 'Tracks', look: 'track' },
-    { name: 'C', label: 'Focus one', look: 'focus' },
-  ];
   protected readonly seed = signal(0);
   private readonly mix = (values: readonly number[], k: number) => (this.seed() ? jitter(values, this.seed() * 31 + k) : [...values]);
 

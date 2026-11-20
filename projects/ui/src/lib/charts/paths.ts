@@ -5,13 +5,6 @@ import { shapePath } from '../foundations/shape/geometry';
 
 export type ChartPoint = readonly [x: number, y: number];
 
-/**
- * - `smooth`: monotone cubic, so the line never overshoots a value it passes through.
- * - `linear`: straight segments.
- * - `step`: flat runs centred on each point, with the steps half-way between points.
- */
-export type ChartCurve = 'smooth' | 'linear' | 'step';
-
 const f = (n: number) => Math.round(n * 100) / 100;
 
 /** Tangents for a monotone cubic through the points (Fritsch–Carlson, as in d3's curveMonotoneX). */
@@ -26,23 +19,18 @@ function monotoneTangents(p: readonly ChartPoint[]): number[] {
     if (a * b <= 0) return 0;
     const h0 = p[i][0] - p[i - 1][0];
     const h1 = p[i + 1][0] - p[i][0];
-    return (3 * (h0 + h1)) / ((2 * h1 + h0) / a + (h1 + 2 * h0) / b);
+    // Points that share an x (a plot with no width yet) have no slope.
+    const t = (3 * (h0 + h1)) / ((2 * h1 + h0) / a + (h1 + 2 * h0) / b);
+    return Number.isFinite(t) ? t : 0;
   });
 }
 
-/** The segments after the first point (no leading move), so lines and areas share them. */
-function segments(p: readonly ChartPoint[], curve: ChartCurve): string {
+/**
+ * The segments after the first point (no leading move), so lines and areas share them: a monotone
+ * cubic, so the line never overshoots a value it passes through.
+ */
+function segments(p: readonly ChartPoint[]): string {
   if (p.length < 2) return '';
-  if (curve === 'linear') return p.slice(1).map(([x, y]) => `L${f(x)},${f(y)}`).join('');
-  if (curve === 'step') {
-    return p
-      .slice(1)
-      .map(([x, y], i) => {
-        const mid = (p[i][0] + x) / 2;
-        return `H${f(mid)}V${f(y)}H${f(x)}`;
-      })
-      .join('');
-  }
   const m = monotoneTangents(p);
   return p
     .slice(1)
@@ -54,16 +42,16 @@ function segments(p: readonly ChartPoint[], curve: ChartCurve): string {
     .join('');
 }
 
-export function linePath(p: readonly ChartPoint[], curve: ChartCurve): string {
+export function linePath(p: readonly ChartPoint[]): string {
   if (!p.length) return '';
-  return `M${f(p[0][0])},${f(p[0][1])}${segments(p, curve)}`;
+  return `M${f(p[0][0])},${f(p[0][1])}${segments(p)}`;
 }
 
 /** A band between two lines over the same x positions (the lower one is often the baseline). */
-export function areaPath(top: readonly ChartPoint[], bottom: readonly ChartPoint[], curve: ChartCurve): string {
+export function areaPath(top: readonly ChartPoint[], bottom: readonly ChartPoint[]): string {
   if (top.length < 2) return '';
   const back = [...bottom].reverse();
-  return `${linePath(top, curve)}L${f(back[0][0])},${f(back[0][1])}${segments(back, curve)}Z`;
+  return `${linePath(top)}L${f(back[0][0])},${f(back[0][1])}${segments(back)}Z`;
 }
 
 /** Which edge of a bar holds the data value; that edge gets the rounded corners. */

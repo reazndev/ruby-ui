@@ -14,24 +14,16 @@ export interface RuChartSlice {
   readonly slot?: number;
 }
 
-/**
- * - `ring`: a thin ring with round ends and air between slices; the total sits large in the middle.
- * - `segments`: a thick ring of rounded pill segments; the others fade back from the hovered one.
- * - `half`: a gauge-like half ring over its total.
- */
-export type RuDonutLook = 'ring' | 'segments' | 'half';
-
-const LOOKS: Record<RuDonutLook, { thickness: number; gap: number }> = {
-  ring: { thickness: 8, gap: 6 },
-  segments: { thickness: 22, gap: 4 },
-  half: { thickness: 16, gap: 5 },
-};
+/** Ring stroke and the air between slices, in px. */
+const THICKNESS = 8;
+const GAP = 6;
 const TAU = Math.PI * 2;
 const spring = springCurve(RU_BOUNCE.calm);
 
 /**
- * A donut for a whole split into a few parts (six at most reads well). The centre shows the total,
- * or the hovered slice; the legend beside it lists each share and toggles slices.
+ * A donut for a whole split into a few parts (six at most reads well): a thin ring with round
+ * ends and air between slices. The centre shows the total, or the hovered slice while the others
+ * fade back; the legend beside it lists each share and toggles slices.
  *
  *   <ru-donut-chart [slices]="byModel" label="Tokens" aria-label="Tokens by model" />
  */
@@ -41,7 +33,7 @@ const spring = springCurve(RU_BOUNCE.calm);
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: RuChartBase, useExisting: forwardRef(() => RuDonutChart) }],
-  host: { class: 'ru-chart ru-donut', '[attr.data-look]': 'look()', '[attr.data-mini]': 'mini() || null' },
+  host: { class: 'ru-chart ru-donut', '[attr.data-mini]': 'mini() || null' },
   template: `
     <ru-chart-frame>
       <svg:g ruChartMarks class="ru-chart-marks" [attr.data-hot]="active() !== null || null">
@@ -67,7 +59,6 @@ const spring = springCurve(RU_BOUNCE.calm);
 })
 export class RuDonutChart extends RuChartBase {
   readonly slices = input.required<readonly RuChartSlice[]>();
-  readonly look = input<RuDonutLook>('ring');
   /** What the total counts, under the centre value. */
   readonly label = input('Total');
 
@@ -118,14 +109,9 @@ export class RuDonutChart extends RuChartBase {
   /** Centre, radius and stroke of the ring for the current box. */
   protected readonly ring = computed(() => {
     const { w, h } = this.size();
-    const { thickness: t0, gap } = LOOKS[this.look()];
-    const thickness = this.mini() ? Math.max(3, Math.min(w, h) * 0.16) : t0;
-    if (this.look() === 'half') {
-      const r = Math.max(0, Math.min(w / 2 - thickness / 2 - 4, h - thickness / 2 - 8));
-      return { cx: w / 2, cy: thickness / 2 + 4 + r, r, thickness, gap, start: -Math.PI / 2, span: Math.PI };
-    }
+    const thickness = this.mini() ? Math.max(3, Math.min(w, h) * 0.16) : THICKNESS;
     const r = Math.max(0, Math.min(w, h) / 2 - thickness / 2 - 4);
-    return { cx: w / 2, cy: h / 2, r, thickness, gap, start: 0, span: TAU };
+    return { cx: w / 2, cy: h / 2, r, thickness, gap: GAP };
   });
 
   /** Start and end angle of each slice, as drawn now. */
@@ -133,12 +119,11 @@ export class RuDonutChart extends RuChartBase {
     const now = this.clock();
     const values = this.values.at(now)[0] ?? [];
     const reveal = this.reveal.at(now)[0]?.[0] ?? 0;
-    const { start, span } = this.ring();
     const sum = values.reduce((n, v) => n + v, 0) || 1;
-    let a = start;
+    let a = 0;
     return values.map((v) => {
       const a0 = a;
-      a += (v / sum) * span * reveal;
+      a += (v / sum) * TAU * reveal;
       return [a0, a] as const;
     });
   });
@@ -150,7 +135,7 @@ export class RuDonutChart extends RuChartBase {
     const count = this.target().filter((v) => v > 0).length;
     const active = this.active();
     return this.angles().map(([a0, a1], i) => {
-      const full = count === 1 && this.look() !== 'half';
+      const full = count === 1;
       const [s, e] = full ? [a0, a1] : [a0 + pad, a1 - pad];
       // A slice too thin for its round ends is drawn as a dot at its middle.
       const d = a1 - a0 < 1e-3 ? '' : e > s ? arcPath(cx, cy, r, s, e) : arcPath(cx, cy, r, (a0 + a1) / 2, (a0 + a1) / 2 + 1e-3);
@@ -209,10 +194,8 @@ export class RuDonutChart extends RuChartBase {
   pick(x: number, y: number): number | null {
     const spans = this.angles();
     if (!spans.length) return null;
-    const { cx, cy, start, span } = this.ring();
-    let a = Math.atan2(x - cx, cy - y);
-    if (span === TAU) a = (a + TAU) % TAU;
-    a = Math.min(Math.max(a, start), start + span);
+    const { cx, cy } = this.ring();
+    const a = (Math.atan2(x - cx, cy - y) + TAU) % TAU;
     const dist = ([a0, a1]: readonly [number, number]) => (a >= a0 && a <= a1 ? 0 : Math.min(Math.abs(a - a0), Math.abs(a - a1)));
     return spans.reduce((best, s, i) => (s[1] > s[0] && dist(s) < dist(spans[best]) ? i : best), spans.findIndex((s) => s[1] > s[0]));
   }

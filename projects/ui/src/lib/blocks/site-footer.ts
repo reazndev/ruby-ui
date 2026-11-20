@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
 import { RuLink } from '../actions/link';
 import { RuAppearanceSettings } from '../patterns/appearance/appearance';
-import { RuDotHeadline } from './dot-headline';
+import { RuBlock, RuBlockLayout } from './block';
 
 export interface RuFooterLink {
   readonly label: string;
@@ -14,29 +14,24 @@ export interface RuFooterColumn {
 }
 
 /**
- * - `columns`: brand on the left, link columns on the right, a note and the controls below.
- * - `wordmark`: the same, closed by a dot-matrix wordmark that fills the width.
- */
-export type RuFooterLook = 'columns' | 'wordmark';
-
-/**
  * A site footer: the brand (projected as `[ruFooterBrand]`), link columns, a short note and the
- * theme and motion speed controls, which apply to the whole site and are remembered.
+ * theme and motion speed controls, which apply to the whole site and are remembered. `layout`
+ * places the brand beside the columns (`aside`, stacked on narrow containers) or above them.
  *
- *   <ru-site-footer [columns]="links" note="© 2026 Ruby Labs" look="wordmark" wordmark="RUBY">
+ *   <ru-site-footer [columns]="links" note="© 2026 Ruby Labs">
  *     <a ruFooterBrand href="/">Ruby</a>
  *   </ru-site-footer>
  */
 @Component({
   selector: 'ru-site-footer',
-  imports: [RuLink, RuAppearanceSettings, RuDotHeadline],
+  imports: [RuBlock, RuLink, RuAppearanceSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-site-footer', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-site-footer' },
   template: `
     <footer class="ru-footer-inner">
-      <div class="ru-footer-top">
-        <div class="ru-footer-brand"><ng-content select="[ruFooterBrand]" /></div>
+      <ru-block class="ru-footer-top" [layout]="layout()" align="start">
+        <div ruBlockHead class="ru-footer-brand"><ng-content select="[ruFooterBrand]" /></div>
         <nav class="ru-footer-cols" aria-label="Footer">
           @for (col of columns(); track col.heading) {
             <div class="ru-footer-col">
@@ -49,10 +44,7 @@ export type RuFooterLook = 'columns' | 'wordmark';
             </div>
           }
         </nav>
-      </div>
-      @if (look() === 'wordmark' && wordmark()) {
-        <ru-dot-headline class="ru-footer-mark" [words]="words()" [label]="wordmark()" [maxDot]="24" />
-      }
+      </ru-block>
       <div class="ru-footer-bottom">
         <p class="ru-footer-note">{{ note() }}</p>
         <ru-appearance-settings look="compact" />
@@ -64,9 +56,5 @@ export type RuFooterLook = 'columns' | 'wordmark';
 export class RuSiteFooter {
   readonly columns = input<readonly RuFooterColumn[]>([]);
   readonly note = input('');
-  readonly look = input<RuFooterLook>('columns');
-  /** Text of the dot wordmark in the `wordmark` look; letters, digits and basic punctuation. */
-  readonly wordmark = input('');
-
-  protected readonly words = computed(() => [this.wordmark()]);
+  readonly layout = input<RuBlockLayout>('aside');
 }

@@ -185,16 +185,11 @@ export abstract class RuCartesianChart extends RuChartBase {
     const n = this.labels().length;
     const vis = this.visible();
     const zero = this.stacked() || this.grow;
-    return this.reshape(this.series().map((s, k) => Array.from({ length: n }, (_, i) => (zero && !vis[k] ? 0 : (s.values[i] ?? 0)))));
+    return this.series().map((s, k) => Array.from({ length: n }, (_, i) => (zero && !vis[k] ? 0 : (s.values[i] ?? 0))));
   });
 
-  /** Turns the values into what is drawn (shares of the total, for a percent stack). */
-  protected reshape(values: Matrix): Matrix {
-    return values;
-  }
-
   /** Lowest and highest value the axis must hold. */
-  protected extent(values: Matrix, visible: readonly boolean[]): [number, number] {
+  private extent(values: Matrix, visible: readonly boolean[]): [number, number] {
     const rows = values.filter((_, k) => visible[k]);
     if (!rows.length) return [0, 1];
     if (this.stacked()) {
@@ -211,7 +206,7 @@ export abstract class RuCartesianChart extends RuChartBase {
   }
 
   /** Axis tick text. */
-  protected tickText(v: number): string {
+  private tickText(v: number): string {
     return axisFormat(this.domain().max)(v);
   }
 
@@ -294,6 +289,13 @@ export abstract class RuCartesianChart extends RuChartBase {
     const top = 8;
     const bottom = 24;
     return { x: left, y: top, w: Math.max(0, w - left - 8 - right), h: Math.max(0, h - top - bottom) };
+  });
+
+  /** Width of the clip that draws lines in from the left; a little past the plot for the end dot. */
+  readonly revealWidth = computed(() => {
+    const r = this.frame().reveal;
+    const p = this.plot();
+    return r >= 1 ? this.size().w : p.x + p.w * r + 6;
   });
 
   /** Pixel position of a value along the value axis, with the animated domain. */

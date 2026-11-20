@@ -50,7 +50,7 @@ import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/char
       <sc-section title="Refetch keeps the frame">
         <ru-card class="card wide">
           <span class="title">Tokens by model</span>
-          <ru-area-chart stack="stack" [state]="refetching() ? 'loading' : 'ready'" [labels]="days" [series]="area" [format]="compact" aria-label="Tokens per day by model" />
+          <ru-area-chart [state]="refetching() ? 'loading' : 'ready'" [labels]="days" [series]="area" [format]="compact" aria-label="Tokens per day by model" />
           <button ruButton class="refetch" size="sm" variant="secondary" [icon]="retry" (click)="refetch()">Refetch</button>
         </ru-card>
       </sc-section>

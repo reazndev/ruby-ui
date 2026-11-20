@@ -1,30 +1,37 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuPricing, RuPricingPeriod } from '@ruby/ui';
+import { RuBlockAlign, RuBlockLayout, RuPricing, RuPricingPeriod } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { TIERS } from '../blk-shared/blk-data';
+import { ScBlockSettings } from '../blk-shared/blk-settings';
 
 @Component({
   selector: 'sc-blk-pricing-page',
-  imports: [SC_KIT, RuPricing],
+  imports: [SC_KIT, RuPricing, ScBlockSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Pricing" lede="Tiers with a monthly or yearly switch; the picked tier is raised and notched.">
-      <sc-versions class="stack">
-        <sc-version name="A" label="Edge badge">
-          <ru-pricing [tiers]="tiers" [(period)]="period" yearlyNote="−20%" look="edge" />
-        </sc-version>
-        <sc-version name="B" label="Corner badge">
-          <ru-pricing [tiers]="tiers" [(period)]="period" yearlyNote="−20%" look="corner" />
-        </sc-version>
-      </sc-versions>
+    <sc-page title="Pricing" lede="Tiers with a monthly or yearly switch; the picked tier is raised and cut around its badge.">
+      <sc-block-settings [(layout)]="layout" [(align)]="align" />
+      <sc-section title="Edge badge">
+        <ru-pricing
+          class="wide"
+          heading="Pick a plan"
+          lede="Change or cancel any time."
+          [layout]="layout()"
+          [align]="align()"
+          [tiers]="tiers"
+          [(period)]="period"
+          yearlyNote="−20%"
+        />
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .stack { grid-template-columns: minmax(0, 1fr); }
-    ru-pricing { width: 100%; }
+    .wide { width: 100%; }
   `,
 })
 export class BlkPricingPage {
   protected readonly tiers = TIERS;
   protected readonly period = signal<RuPricingPeriod>('month');
+  protected readonly layout = signal<RuBlockLayout>('stacked');
+  protected readonly align = signal<RuBlockAlign>('center');
 }

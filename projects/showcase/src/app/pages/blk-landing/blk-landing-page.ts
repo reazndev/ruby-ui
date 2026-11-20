@@ -47,34 +47,26 @@ import { ScBentoDemo, ScHeroDemo } from '../blk-shared/blk-demos';
     </ru-top-bar>
 
     <main class="page" id="top">
-      <sc-hero-demo look="device" />
-      <ru-logo-strip [logos]="logos" />
+      <sc-hero-demo />
+      <ru-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
 
       <ru-block id="features" eyebrow="Features" heading="Small parts you feel everywhere">
-        <sc-bento-demo look="well" />
+        <sc-bento-demo />
       </ru-block>
 
-      <ru-block id="work" layout="start" eyebrow="Work" heading="Selected projects">
-        <ru-project-grid [projects]="projects" look="covers" />
-      </ru-block>
+      <ru-project-grid id="work" align="start" eyebrow="Work" heading="Selected projects" [projects]="projects" look="covers" />
 
-      <ru-block eyebrow="Kind words" heading="Teams ship with it">
-        <ru-quotes [quotes]="quotes" look="rail" />
-      </ru-block>
+      <ru-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" />
 
-      <ru-block id="pricing" eyebrow="Pricing" heading="Pick a plan" lede="Change or cancel any time.">
-        <ru-pricing [tiers]="tiers" [(period)]="period" yearlyNote="−20%" />
-      </ru-block>
+      <ru-pricing id="pricing" eyebrow="Pricing" heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [(period)]="period" yearlyNote="−20%" />
 
-      <ru-block layout="aside" heading="Questions" lede="Short answers to what people ask first.">
-        <ru-faq [items]="faq" />
-      </ru-block>
+      <ru-faq layout="aside" heading="Questions" lede="Short answers to what people ask first." [items]="faq" />
 
-      <ru-cta-band heading="Start building today" text="Free while you try it. No card needed.">
+      <ru-cta-band heading="Start building today" lede="Free while you try it. No card needed.">
         <a ruButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
       </ru-cta-band>
 
-      <ru-site-footer [columns]="footer" note="© 2026 Ruby Labs" look="wordmark" wordmark="RUBY">
+      <ru-site-footer [columns]="footer" note="© 2026 Ruby Labs">
         <span ruFooterBrand class="brand"><i></i>Ruby</span>
       </ru-site-footer>
     </main>
