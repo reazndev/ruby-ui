@@ -1,4 +1,8 @@
-:host { display: block; }
+:host {
+  display: block;
+  // The hero themes itself dark; this keeps the real page colour for its bottom fade.
+  --outer-page: var(--page);
+}
 
 .browse {
   max-width: 1360px;
@@ -39,6 +43,10 @@
 
 @container (min-width: 560px) {
   .grid sc-browse-card[data-size='wide'] { grid-column: span 2; }
+}
+
+@container (max-width: 559px) {
+  .grid sc-browse-card:is([data-size='tall'], [data-size='wide']) { grid-row: span 3; }
 }
 
 .empty {

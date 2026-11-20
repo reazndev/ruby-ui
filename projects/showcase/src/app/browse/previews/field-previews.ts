@@ -2,6 +2,9 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RuCalendar, RuField, RuFormField, RuIcon, RuInput, RuLabel, RuOtp, RuSelect, ruFolder } from '@ruby/ui';
 import { previewLoop, typing } from '../preview';
 
+const NAME = 'portfolio-v3';
+const CODE = '482913';
+
 /** A project name types itself into the well. */
 @Component({
   selector: 'sc-input-preview',
@@ -20,25 +23,26 @@ import { previewLoop, typing } from '../preview';
 })
 export class InputPreview {
   protected readonly folder = ruFolder;
-  protected readonly name = signal('');
+  protected readonly name = signal(NAME);
 
   constructor() {
-    previewLoop([() => this.name.set(''), ...typing('portfolio-v3', (v) => this.name.set(v))]);
+    previewLoop([() => this.name.set(NAME), () => this.name.set(''), ...typing(NAME, (v) => this.name.set(v))]);
   }
 }
 
-/** A code arrives digit by digit, then clears. */
+/** A code clears and arrives again digit by digit. */
 @Component({
   selector: 'sc-otp-preview',
   imports: [RuOtp],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-otp [value]="code()" />`,
+  styles: ':host { zoom: 0.8; }',
 })
 export class OtpPreview {
-  protected readonly code = signal('');
+  protected readonly code = signal(CODE);
 
   constructor() {
-    previewLoop([() => this.code.set(''), ...typing('482913', (v) => this.code.set(v), 180)]);
+    previewLoop([() => this.code.set(CODE), () => this.code.set(''), ...typing(CODE, (v) => this.code.set(v), 180)]);
   }
 }
 
@@ -69,7 +73,7 @@ export class SelectPreview {
   imports: [RuCalendar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-calendar [date]="date()" />`,
-  styles: ':host { scale: 0.86; }',
+  styles: ':host { zoom: 0.78; }',
 })
 export class CalendarPreview {
   private readonly start = new Date(2026, 10, 12);

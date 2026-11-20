@@ -113,13 +113,15 @@ function store(key: string, value: string): void {
         @for (take of [take()]; track take) {
           @switch (headlineFx()) {
             @case ('scramble') {
-              <ru-text-scramble [text]="headline" />
+              @for (word of words; track $index) {
+                <ru-text-scramble [text]="word" />{{ ' ' }}
+              }
             }
             @case ('letters') {
               <span class="sr">{{ headline }}</span>
               <span class="letters" aria-hidden="true" ruStagger [ruStaggerStep]="24">
                 @for (letter of letters; track $index) {
-                  <span>{{ letter }}</span>
+                  <span [class.gap]="letter === ' '">{{ letter }}</span>
                 }
               </span>
             }
@@ -163,7 +165,7 @@ function store(key: string, value: string): void {
             <button [ruToggle]="h.value">{{ h.label }}</button>
           }
         </ru-segmented>
-        <button ruIconButton round [icon]="replayIcon" aria-label="Replay headline" (click)="replay()"></button>
+        <button ruIconButton round variant="secondary" [icon]="replayIcon" aria-label="Replay headline" (click)="replay()"></button>
       </div>
     </div>
   `,
@@ -175,6 +177,7 @@ export class BrowseHero {
 
   protected readonly headline = 'Tactile components for Angular';
   protected readonly letters = [...this.headline];
+  protected readonly words = this.headline.split(' ');
   protected readonly install = INSTALL;
   protected readonly searchId = BROWSE_SEARCH_ID;
   protected readonly searchIcon = ruSearch;
