@@ -80,7 +80,6 @@ export class PeekTrack implements CarouselEngine {
       track.removeEventListener('pointerup', up);
       track.removeEventListener('pointercancel', up);
       if (!moved) return;
-      track.removeAttribute('data-dragging');
       // A drag is not a click on the slide under the pointer.
       const swallow = (e: Event) => e.stopPropagation();
       track.addEventListener('click', swallow, { capture: true, once: true });
@@ -95,6 +94,9 @@ export class PeekTrack implements CarouselEngine {
       this.shown = target;
       this.host.settle(target);
       this.scrollTo(this.snapLeft(target), this.host.motion.ms(RU_DURATION.enter * 1.2), easeOut);
+      // Snapping comes back only once the coast holds it off; the layout reads above would
+      // otherwise let the browser snap the row in one jump.
+      track.removeAttribute('data-dragging');
     };
     track.addEventListener('pointermove', move);
     track.addEventListener('pointerup', up);

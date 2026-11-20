@@ -67,12 +67,17 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
   padding: 4px;
   border-radius: var(--r);
 }
+// Every dot keeps its width, so the thumb springs to a box that holds still; it reaches past the
+// active dot's cell into the gaps on both sides to read as a pill.
 .ru-carousel-thumb {
   position: absolute;
+  box-sizing: content-box;
+  margin-left: -6px;
+  padding-inline: 6px;
   border-radius: var(--r);
 }
 .ru-carousel-dot {
@@ -87,7 +92,6 @@
   border-radius: var(--r);
   background: none;
   cursor: pointer;
-  transition: width var(--t-move) var(--ease-spring);
   &::before {
     content: '';
     width: 6px;
@@ -95,13 +99,10 @@
     border-radius: 50%;
     background: var(--fg-3);
     opacity: 0.55;
-    transition: opacity var(--t-hover) var(--ease-out), width var(--t-move) var(--ease-spring);
+    transition: opacity var(--t-hover) var(--ease-out);
   }
   &:is([data-hot], :hover)::before { opacity: 1; }
-  &[data-active] {
-    width: 28px;
-    &::before { opacity: 0; }
-  }
+  &[data-active]::before { opacity: 0; }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);
     outline-offset: var(--focus-offset);
