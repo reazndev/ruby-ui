@@ -1,74 +1,47 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  RuButton,
-  RuDialogTrigger,
-  RuDrawer,
-  RuIconButton,
-  RuPopover,
-  RuPopoverTrigger,
-  ruCopy,
-  ruLink,
-  ruSettings,
-  ruShare,
-  ruUserPlus,
-} from '@ruby/ui';
+import { RuButton, RuIconButton, RuPopover, RuPopoverTrigger, ruCopy, ruLink, ruSettings, ruShare, ruUserPlus } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
-import { OVL_STYLES, narrowViewport } from '../ovl-shared/ovl-shared';
+import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
 @Component({
   selector: 'sc-ovl-popover-page',
-  imports: [SC_KIT, NgTemplateOutlet, RuButton, RuIconButton, RuPopover, RuPopoverTrigger, RuDialogTrigger, RuDrawer],
+  imports: [SC_KIT, RuButton, RuIconButton, RuPopover, RuPopoverTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Popover" lede="A floating +2 panel that grows from its trigger.">
-      <sc-versions>
-        <sc-version name="A" label="Spring scale">
+    <sc-page title="Popover" lede="A floating +2 panel that springs out of its trigger.">
+      <sc-section title="Popover">
+        <div class="row">
           <button ruButton [icon]="share" [ruPopoverTrigger]="sharePanel">Share</button>
-        </sc-version>
-        <sc-version name="B" label="Bump arrow">
-          <div class="row">
-            <button ruIconButton variant="secondary" [icon]="settings" aria-label="Settings" [ruPopoverTrigger]="arrowPanel"></button>
-            <button ruButton [icon]="invite" [ruPopoverTrigger]="arrowPanel" ruPopoverTriggerPlacement="right">Invite</button>
-          </div>
-        </sc-version>
-        <sc-version name="C" label="Drawer on mobile">
-          @if (narrow()) {
-            <button ruButton [icon]="share" [ruDialogTrigger]="shareSheet">Share</button>
-          } @else {
-            <button ruButton [icon]="share" [ruPopoverTrigger]="sharePanel" ruPopoverTriggerPlacement="top">Share</button>
-          }
-        </sc-version>
-      </sc-versions>
+          <button ruIconButton variant="secondary" [icon]="settings" aria-label="Invite settings" [ruPopoverTrigger]="invitePanel"></button>
+          <button ruButton disabled [icon]="invite" [ruPopoverTrigger]="invitePanel">Invite</button>
+        </div>
+      </sc-section>
 
-      <sc-section title="Arrow sides">
-        @for (side of sides; track side) {
-          <button ruButton variant="ghost" [ruPopoverTrigger]="sidePanel" [ruPopoverTriggerPlacement]="side">{{ side }}</button>
-        }
+      <sc-section title="Placements">
+        <div class="row">
+          @for (side of sides; track side) {
+            <button ruButton variant="ghost" [ruPopoverTrigger]="sidePanel" [ruPopoverTriggerPlacement]="side">{{ side }}</button>
+          }
+        </div>
       </sc-section>
     </sc-page>
 
-    <ng-template #shareBody>
-      <div class="stack">
-        <div>
-          <p class="title">Share project</p>
-          <p class="muted">Anyone with the link can view.</p>
-        </div>
-        <div class="row link">
-          <span class="url">ruby.design/p/aurora</span>
-          <button ruIconButton [icon]="copy" aria-label="Copy link" variant="secondary"></button>
-        </div>
-      </div>
-    </ng-template>
-
     <ng-template #sharePanel>
-      <ru-popover><ng-container [ngTemplateOutlet]="shareBody" /></ru-popover>
+      <ru-popover>
+        <div class="stack">
+          <div>
+            <p class="title">Share project</p>
+            <p class="muted">Anyone with the link can view.</p>
+          </div>
+          <div class="row link">
+            <span class="url">ruby.design/p/aurora</span>
+            <button ruIconButton [icon]="copy" aria-label="Copy link" variant="secondary"></button>
+          </div>
+        </div>
+      </ru-popover>
     </ng-template>
-    <ng-template #shareSheet>
-      <ru-drawer label="Share"><ng-container [ngTemplateOutlet]="shareBody" /></ru-drawer>
-    </ng-template>
-    <ng-template #arrowPanel>
-      <ru-popover arrow>
+    <ng-template #invitePanel>
+      <ru-popover>
         <div class="stack">
           <p class="title">Invite people</p>
           <p class="muted">They join as editors.</p>
@@ -77,7 +50,7 @@ import { OVL_STYLES, narrowViewport } from '../ovl-shared/ovl-shared';
       </ru-popover>
     </ng-template>
     <ng-template #sidePanel>
-      <ru-popover arrow><p class="muted">Points at its trigger.</p></ru-popover>
+      <ru-popover><p class="muted">Grows out of its trigger.</p></ru-popover>
     </ng-template>
   `,
   styles: `
@@ -87,7 +60,6 @@ import { OVL_STYLES, narrowViewport } from '../ovl-shared/ovl-shared';
   `,
 })
 export class OvlPopoverPage {
-  protected readonly narrow = narrowViewport();
   protected readonly sides = ['top', 'right', 'bottom', 'left'] as const;
   protected readonly share = ruShare;
   protected readonly settings = ruSettings;

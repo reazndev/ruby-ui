@@ -6,9 +6,7 @@
 .ru-float.ru-tooltip {
   z-index: var(--z-tooltip);
   pointer-events: none;
-  --arrow-h: 6px;
-  --arrow-w: 14px;
-  --arrow-join: 3px;
+  --tooltip-max: 220px;
 
   .ru-float-surface {
     // Inverted paint: the darkest step in light mode, the lightest in dark mode.
@@ -41,6 +39,8 @@
 .ru-tooltip-clip {
   position: relative;
   display: block;
+  // Clips the swapped labels to the surface while the glide animates its size.
+  height: 100%;
   overflow: hidden;
 }
 .ru-tooltip-body {
@@ -74,7 +74,7 @@
     font-weight: 600;
   }
   .ru-tooltip-description {
-    max-width: 220px;
+    max-width: var(--tooltip-max);
     white-space: normal;
     color: color-mix(in oklab, var(--gray-100) 70%, transparent);
     font-weight: 400;

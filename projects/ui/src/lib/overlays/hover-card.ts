@@ -10,15 +10,14 @@ import {
 } from '@angular/core';
 import { NgpPreviewCard, NgpPreviewCardArrow, NgpPreviewCardTrigger, providePreviewCardConfig } from 'ng-primitives/preview-card';
 import { RuLayer, RuShape } from '../foundations/shape';
-import { arrowShape } from './arrow';
+import { arrowShape, redrawOnArrowMove } from './arrow';
 import { floatMotion } from './float';
-import { redrawOnArrowMove } from './popover';
 
 /**
  * Shows a preview card while the pointer rests on (or keyboard focus is on) a link or avatar.
  *
  *   <a href="…" [ruHoverCardTrigger]="card">@reazn</a>
- *   <ng-template #card><ru-hover-card arrow>…</ru-hover-card></ng-template>
+ *   <ng-template #card><ru-hover-card>…</ru-hover-card></ng-template>
  */
 @Directive({
   selector: '[ruHoverCardTrigger]',
@@ -32,7 +31,10 @@ import { redrawOnArrowMove } from './popover';
 })
 export class RuHoverCardTrigger {}
 
-/** The preview card: a +2 surface that grows from the link, with an optional bump arrow. */
+/**
+ * The preview card: a +2 surface that grows from the link. By default a bump on its edge points at
+ * the link; `[arrow]="false"` drops it for a plain card, such as a link preview with a thumbnail.
+ */
 @Component({
   selector: 'ru-hover-card',
   imports: [RuShape, RuLayer, NgpPreviewCardArrow],
@@ -51,7 +53,7 @@ export class RuHoverCardTrigger {}
   styleUrl: './hover-card.scss',
 })
 export class RuHoverCard {
-  readonly arrow = input(false, { transform: booleanAttribute });
+  readonly arrow = input(true, { transform: booleanAttribute });
 
   protected readonly arrowShape = arrowShape;
   protected readonly marker = viewChild<ElementRef<HTMLElement>>('marker');

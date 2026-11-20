@@ -6,9 +6,10 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  afterRenderEffect,
   inject,
-  input,
   signal,
+  viewChild,
 } from '@angular/core';
 import { NgpContextMenu, NgpContextMenuTrigger, provideContextMenuConfig } from 'ng-primitives/context-menu';
 import {
@@ -19,23 +20,18 @@ import {
   NgpMenuItemRadioGroup,
   NgpMenuTrigger,
   NgpSubmenuTrigger,
+  injectSubmenuTriggerState,
   provideMenuConfig,
 } from 'ng-primitives/menu';
+import { injectOverlay } from 'ng-primitives/portal';
 import { RuIndicator } from '../foundations/indicator';
 import { hoverZone } from '../foundations/interactions';
-import { RuLayer, RuShape } from '../foundations/shape';
+import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RuLayer, RuShape, ShapeKind } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
 import { ruCheck } from '../icons/icons';
-import { railJoinShape } from './rail-join';
 import { floatMotion } from './float';
-
-/**
- * Looks of the menu panel:
- * - `pill`: a soft highlight pill that springs between items.
- * - `rail`: the highlight grows out of a rail on the left edge through two concave corners.
- * - `compact`: Raycast-style rows with a shortcut column and a sunken (−1) highlight.
- */
-export type RuMenuVariant = 'pill' | 'rail' | 'compact';
+import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 
 /**
  * Opens a menu from this element (click, Enter, Space, ArrowDown).
@@ -62,7 +58,11 @@ export type RuMenuVariant = 'pill' | 'rail' | 'compact';
 })
 export class RuMenuTrigger {}
 
-/** Opens a submenu from a menu item on hover intent, ArrowRight or Enter. Put it next to `ruMenuItem`. */
+/**
+ * Opens a submenu from a menu item on hover intent, ArrowRight or Enter. Put it next to `ruMenuItem`.
+ * The submenu sits flush against the menu with its first row level with this one, so the two
+ * surfaces fuse into one (see `ru-menu`).
+ */
 @Directive({
   selector: '[ruSubmenuTrigger]',
   hostDirectives: [
@@ -73,7 +73,21 @@ export class RuMenuTrigger {}
   ],
   host: { class: 'ru-menu-sub' },
 })
-export class RuSubmenuTrigger {}
+export class RuSubmenuTrigger {
+  constructor() {
+    const state = injectSubmenuTriggerState();
+    const row: HTMLElement = inject(ElementRef).nativeElement;
+    // The row is inset by the menu's padding; step out by as much so the panels touch, and along by
+    // as much so the submenu's first row (or last, when floating-ui aligns it to the end) lines up
+    // with this one.
+    afterNextRender(() => {
+      const surface = row.closest('.ru-float-surface');
+      if (!surface) return;
+      const pad = getComputedStyle(surface);
+      state().setOffset({ mainAxis: parseFloat(pad.paddingRight) || 0, alignmentAxis: -(parseFloat(pad.paddingTop) || 0) });
+    });
+  }
+}
 
 /** Opens a context menu on right-click or long press, at the pointer. */
 @Directive({
@@ -96,23 +110,49 @@ const ITEMS = '.ru-menu-item';
 
 /**
  * The panel logic shared by `ru-menu` and `ru-context-menu`: one highlight that follows the pointer
- * (nearest item, so gaps are never dead) and keyboard focus, and springs between items.
+ * (nearest item, so gaps are never dead) and keyboard focus, and springs between items; and the
+ * fused surface, where every open submenu grows out of the root menu's shape instead of floating
+ * as a second card.
  */
 @Directive()
 abstract class RuMenuPanel {
-  readonly variant = input<RuMenuVariant>('pill');
-
-  protected readonly railJoinShape = railJoinShape;
   /** The highlighted item. */
   protected readonly active = signal<HTMLElement | null>(null);
+  /** The surface's outline: this panel, plus the submenus fused into it when this is the root. */
+  protected readonly surfaceShape: ShapeKind = (ctx) => fusedShape(ctx, this.surfaceEl().nativeElement, this.parts);
 
+  private readonly surface = viewChild.required('surface', { read: RuShape });
+  private readonly surfaceEl = viewChild.required<ElementRef<HTMLElement>>('surface');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
+  private readonly overlay = injectOverlay();
+  private readonly motion = inject(RuMotion);
+  private readonly parent = inject(RuMenuPanel, { optional: true, skipSelf: true });
+  /** The menu whose surface draws the whole chain of open submenus. */
+  private readonly root: RuMenuPanel = this.parent?.root ?? this;
+  /** Submenus fused into this (root) panel, open or folding away. */
+  private readonly parts: FusedPart[] = [];
 
   /** Call from the subclass constructor. */
   protected setup(fromTrigger: boolean): void {
     const host = this.host;
-    floatMotion({ fromTrigger });
+    let part: FusedPart | null = null;
+    floatMotion({
+      fromTrigger,
+      enter: () => {
+        part = this.fuse();
+        return !!part;
+      },
+    });
+    afterRenderEffect(() => {
+      this.overlay.position();
+      if (part) this.root.surface().redraw();
+    });
+    afterRenderEffect(() => {
+      if (part && this.overlay.isClosing()) this.root.unfuse(part);
+    });
+    // At Instant the exit takes no time, so the submenu can be gone before the effect above sees it close.
+    this.destroyRef.onDestroy(() => part && this.root.unfuse(part));
 
     // Keep the highlight on a submenu's trigger while the pointer is inside that submenu.
     const settle = () => this.active.set(host.querySelector<HTMLElement>(`${ITEMS}[aria-expanded="true"]`));
@@ -136,20 +176,75 @@ abstract class RuMenuPanel {
       host.removeEventListener('focusin', onFocus);
     });
   }
+
+  /**
+   * Hands this submenu's surface to the root menu, which grows it out of the row that opened it.
+   * A submenu that had to overlap the chain (no room on either side) keeps its own card.
+   */
+  private fuse(): FusedPart | null {
+    const row = this.overlay.triggerInjector.get(ElementRef, null)?.nativeElement;
+    if (!this.parent || !(row instanceof HTMLElement)) return null;
+    const panel = this.surfaceEl().nativeElement;
+    const own = panel.getBoundingClientRect();
+    const chain = [this.root.surfaceEl().nativeElement, ...this.root.parts.map((p) => p.panel)]
+      .filter((el) => el.isConnected)
+      .map((el) => el.getBoundingClientRect());
+    if (chain.some((r) => Math.min(r.right, own.right) - Math.max(r.left, own.left) > 1)) return null;
+
+    this.host.setAttribute('data-fused', '');
+    const part = this.root.grow(row, panel);
+    if (!this.motion.instant()) {
+      // Each row arrives once the surface has grown under it: the row level with the trigger first,
+      // the others by their distance from it, travelling the way the surface grew.
+      const from = row.getBoundingClientRect();
+      const side = Math.sign(own.left - from.left) || 1;
+      const duration = this.motion.ms(RU_DURATION.enter);
+      [...panel.children]
+        .filter((el) => !(el instanceof SVGElement))
+        .forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const rows = Math.abs(r.top + r.height / 2 - (from.top + from.height / 2)) / from.height;
+          el.animate([{ opacity: 0, transform: `translateX(${-6 * side}px)` }, { opacity: 1, transform: 'none' }], {
+            duration: duration * 0.6,
+            delay: duration * Math.min(0.6, 0.25 + 0.12 * rows),
+            easing: RU_EASE.out,
+            fill: 'backwards',
+          });
+        });
+    }
+    return part;
+  }
+
+  /** Root only: adds a submenu to the surface and grows it out of its row. */
+  private grow(row: HTMLElement, panel: HTMLElement): FusedPart {
+    const part = fusedPart(row, panel);
+    this.parts.push(part);
+    const shape = this.surface();
+    shape.setVars({ [part.progress]: 0 });
+    shape.animateTo({ [part.progress]: 1 }, { duration: RU_DURATION.enter, bounce: RU_BOUNCE.calm });
+    // Draw the first frame now: the submenu's own paint is already off.
+    shape.redraw();
+    return part;
+  }
+
+  /** Root only: folds a closing submenu back into its row, then forgets it. */
+  private unfuse(part: FusedPart): void {
+    // When the whole menu closes, the surface leaves as one piece.
+    if (this.overlay.isClosing()) return;
+    const shape = this.surface();
+    shape.animateTo({ [part.progress]: 0 }, { duration: RU_DURATION.move, bounce: 0 }).then(() => {
+      const at = this.parts.indexOf(part);
+      if (at < 0) return;
+      this.parts.splice(at, 1);
+      shape.setVars({ [part.progress]: null });
+    });
+  }
 }
 
 const PANEL_TEMPLATE = `
-  <div class="ru-float-surface ru-menu-surface" ruShape ruLayer="2">
-    @if (variant() === 'rail') {
-      <span class="ru-menu-rail"></span>
-    }
+  <div #surface class="ru-float-surface ru-menu-surface" [ruShape]="surfaceShape" ruLayer="2">
     @if (active(); as item) {
-      <span
-        class="ru-menu-highlight"
-        [ruIndicator]="item"
-        [ruShape]="variant() === 'rail' ? railJoinShape : ''"
-        [attr.data-layer]="variant() === 'compact' ? -1 : null"
-      ></span>
+      <span class="ru-menu-highlight" [ruIndicator]="item" ruShape></span>
     }
     <ng-content />
   </div>
@@ -157,9 +252,14 @@ const PANEL_TEMPLATE = `
 
 /**
  * A dropdown menu on layer +2: icons, shortcuts, submenus, checkable items and one sliding
- * highlight instead of a fill per item.
+ * highlight pill instead of a fill per item.
  *
- *   <ru-menu variant="pill">
+ * An open submenu is part of the same surface: it grows out of the row that opened it, and the two
+ * panels share one outline with concave joins where their edges step, one fill and one shadow.
+ * It works on either side and wherever floating-ui shifts the submenu; a submenu that has to
+ * overlap the menu (no room on either side) floats as its own card.
+ *
+ *   <ru-menu>
  *     <button ruMenuItem><ru-icon [icon]="ruCopy" />Copy<ru-kbd keys="mod+c" /></button>
  *     <hr />
  *     <button ruMenuItem [ruSubmenuTrigger]="more">More<ru-icon [icon]="ruChevronRight" /></button>
@@ -171,7 +271,8 @@ const PANEL_TEMPLATE = `
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpMenu],
-  host: { class: 'ru-menu ru-float', '[attr.data-variant]': 'variant()' },
+  providers: [{ provide: RuMenuPanel, useExisting: RuMenu }],
+  host: { class: 'ru-menu ru-float' },
   template: PANEL_TEMPLATE,
   styleUrl: './menu.scss',
 })
@@ -182,14 +283,15 @@ export class RuMenu extends RuMenuPanel {
   }
 }
 
-/** The panel of a context menu. It grows from the pointer; items and looks are the same as `ru-menu`. */
+/** The panel of a context menu. It grows from the pointer; items, submenus and looks are the same as `ru-menu`. */
 @Component({
   selector: 'ru-context-menu',
   imports: [RuShape, RuLayer, RuIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpContextMenu],
-  host: { class: 'ru-menu ru-float', '[attr.data-variant]': 'variant()' },
+  providers: [{ provide: RuMenuPanel, useExisting: RuContextMenu }],
+  host: { class: 'ru-menu ru-float' },
   template: PANEL_TEMPLATE,
   styleUrl: './menu.scss',
 })

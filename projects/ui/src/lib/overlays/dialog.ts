@@ -10,7 +10,6 @@ import {
   afterNextRender,
   booleanAttribute,
   DestroyRef,
-  contentChild,
   inject,
   input,
   output,
@@ -26,7 +25,7 @@ import {
 } from 'ng-primitives/dialog';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { originFrom } from '../foundations/motion/effects';
-import { RuLayer, RuShape, badgeNotchShape } from '../foundations/shape';
+import { RuLayer, RuShape } from '../foundations/shape';
 
 /**
  * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and
@@ -76,29 +75,18 @@ export class RuDialogTrigger<R = unknown> {
 }
 
 /**
- * How the dialog enters:
- * - `scale`: centred, scales and fades in from the trigger.
- * - `morph`: grows out of the trigger's box; the content fades in once it has room.
- * - `sheet`: centred on wide screens, a bottom sheet below 640px.
- */
-export type RuDialogMotion = 'scale' | 'morph' | 'sheet';
-
-/** Marks the icon badge of an alert dialog; the panel is notched around it. */
-@Directive({ selector: '[ruDialogBadge]', host: { class: 'ru-dialog-badge' } })
-export class RuDialogBadge {}
-
-/**
- * A modal panel on layer +2 with 20px corners over a blurred backdrop.
+ * A modal panel on layer +2 with 20px corners over a blurred backdrop. It grows out of the
+ * trigger's box on the spring and its content fades in once it has room; it shrinks back toward
+ * the trigger as it closes.
  *
- *   <ru-dialog motion="scale">
+ *   <ru-dialog>
  *     <h2 ruDialogTitle>Rename</h2>
  *     <p ruDialogDescription>…</p>
  *     <footer ruDialogActions>…</footer>
  *   </ru-dialog>
  *
  * For a confirmation, set `role="alertdialog"` and `tone="danger"`, and open it with
- * `ruDialogTriggerCloseOnOutsideClick="false"`. A `[ruDialogBadge]` child sits in a notch cut into
- * the top-left corner.
+ * `ruDialogTriggerCloseOnOutsideClick="false"`.
  *
  * The host is the dialog itself (ng-primitives `ngpDialog`), so the title and description inside
  * can find it. The backdrop is a sibling element the component adds next to it.
@@ -111,22 +99,18 @@ export class RuDialogBadge {}
   hostDirectives: [{ directive: NgpDialog, inputs: ['ngpDialogRole: role'] }],
   host: {
     class: 'ru-dialog',
-    '[attr.data-motion]': 'motion()',
     '[attr.data-tone]': 'tone()',
   },
   template: `
-    <div class="ru-dialog-surface" [ruShape]="badge() ? notch : ''" [ruShapeTarget]="badge()?.nativeElement" ruLayer="2">
+    <div class="ru-dialog-surface" ruShape ruLayer="2">
       <ng-content />
     </div>
   `,
   styleUrl: './dialog.scss',
 })
 export class RuDialog {
-  readonly motion = input<RuDialogMotion>('scale');
   readonly tone = input<'neutral' | 'danger'>('neutral');
 
-  protected readonly notch = badgeNotchShape;
-  protected readonly badge = contentChild(RuDialogBadge, { read: ElementRef });
   private readonly ref = injectDialogRef();
   private readonly speed = inject(RuMotion);
 
@@ -145,7 +129,7 @@ export class RuDialog {
       const trigger = this.ref.config.triggerElement;
       if (!trigger?.isConnected) return;
       originFrom(trigger, host);
-      if (this.motion() === 'morph') this.morph(trigger, host);
+      this.morph(trigger, host);
     });
     inject(DestroyRef).onDestroy(() => {
       exit.disconnect();
@@ -158,16 +142,19 @@ export class RuDialog {
     this.ref.close(result);
   }
 
-  /** Grows the panel out of the trigger's box with the spring; the content fades in late. */
+  /** Grows the panel out of the trigger's box with the spring; the content fades in late. The exit reverses it. */
   private morph(trigger: HTMLElement, panel: HTMLElement): void {
     if (this.speed.instant()) return;
     const t = trigger.getBoundingClientRect();
-    const p = panel.getBoundingClientRect();
+    // The layout box, not the bounding box: the CSS entrance has already scaled the panel down.
+    const p = { left: panel.offsetLeft, top: panel.offsetTop, width: panel.offsetWidth, height: panel.offsetHeight };
     const duration = this.speed.ms(RU_DURATION.morph);
+    const inTrigger = `translate(${t.left - p.left}px, ${t.top - p.top}px) scale(${t.width / p.width}, ${t.height / p.height})`;
     panel.style.transformOrigin = '0 0';
+    panel.style.setProperty('--dialog-exit', inTrigger);
     panel.animate(
       [
-        { transform: `translate(${t.left - p.left}px, ${t.top - p.top}px) scale(${t.width / p.width}, ${t.height / p.height})`, opacity: 0.6 },
+        { transform: inTrigger, opacity: 0.6 },
         { transform: 'none', opacity: 1 },
       ],
       { duration, easing: this.speed.spring },
@@ -200,4 +187,4 @@ export class RuDialogClose {
   }
 }
 
-export const RU_DIALOG = [RuDialogTrigger, RuDialog, RuDialogBadge, RuDialogTitle, RuDialogDescription, RuDialogActions, RuDialogClose] as const;
+export const RU_DIALOG = [RuDialogTrigger, RuDialog, RuDialogTitle, RuDialogDescription, RuDialogActions, RuDialogClose] as const;

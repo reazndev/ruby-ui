@@ -11,7 +11,10 @@ export interface FloatMotionOptions {
   fromTrigger?: boolean;
   /** Scale the float starts from (0.92; the tooltip uses 0.94). */
   from?: number;
-  /** Runs instead of the default entrance, e.g. a tooltip sliding over from the previous trigger. */
+  /**
+   * Runs once the float is placed, at every speed; return true to replace the default entrance, e.g.
+   * a tooltip sliding over from the previous trigger or a submenu growing out of its menu.
+   */
   enter?: (host: HTMLElement) => boolean;
 }
 
@@ -36,8 +39,8 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     if (trigger instanceof Element) originFrom(trigger, host);
     else host.style.transformOrigin = overlay.transformOrigin();
     host.setAttribute('data-ru-in', '');
-    if (motion.instant()) return;
     if (options.enter?.(host)) return;
+    if (motion.instant()) return;
     if (overlay.instantTransition()) return;
     running = [
       host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: motion.ms(RU_DURATION.hover), easing: RU_EASE.out }),
