@@ -58,7 +58,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
     >
       <div class="ru-tag-track">
         @for (tag of value(); track tag) {
-          <ru-chip ruLayout variant="sunken" removable [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ru-chip-in" animate.leave="ru-chip-out">{{ tag }}</ru-chip>
+          <ru-chip ruLayout variant="sunken" [removable]="!disabled()" [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ru-chip-in" animate.leave="ru-chip-out">{{ tag }}</ru-chip>
         }
         <input
           #input

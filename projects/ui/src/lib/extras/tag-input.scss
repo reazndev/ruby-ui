@@ -13,6 +13,12 @@
     padding: 3px;
     border-radius: calc(var(--h-md) / 2);
   }
+  // The field's own disabled rule only sees a direct child input; ours sits in the track.
+  > .ru-field[data-disabled] {
+    --s-ring: var(--n1-ring);
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
 }
 
 .ru-tag-track {
