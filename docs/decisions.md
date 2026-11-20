@@ -20,6 +20,10 @@
 | Icons | Our own morphable set: Lucide (ISC) redrawn with round caps and joins, normalized to one fixed anchor count so any icon morphs into any other. Pixel-dot icons are a separate set on one fixed grid |
 | Pixel art | Dot-matrix components (Nothing-style): every dot the same size, animated per dot, for loaders, progress and icons |
 | Positioning exceptions | Morphing popover/dialog and the navigation menu panel place their own boxes (they morph out of the trigger or live inside the bar); every other floating element uses ng-primitives' floating-ui |
+| Control heights | One scale for every control: `--h-sm` 28px, `--h-md` 34px, `--h-lg` 40px, each × `--density` |
+| Trigger vs field | Click-to-pick triggers (select, date/time/color triggers, menus) are raised (+1); fields you type into are sunk (−1) |
+| Ruby on gray | `--accent-fg` for every ruby text, icon and mark on a neutral surface; `--accent` only for ruby fills |
+| Layer stacking in apps | App chrome behind a sidebar is one step down, the main panel is ground (0), so +1 cards inside it stay one step up |
 | Monospace | Figtree everywhere except code blocks, diffs, kbd-free ASCII art and ASCII renderers, which need a monospace font to align |
 | Versions | New components ship 2–3 versions side by side in the showcase; the user picks later |
 | Removed | All other directions (A–I, Carved/Studio iterations, Notch, Socket, Soft) and their component versions |
