@@ -30,6 +30,8 @@ import { RuBox, injectMorphLayer } from './morph';
 export type RuMorphPopoverVariant = 'pill' | 'corner';
 
 const EDGE = 12;
+/** Share of the way open at which the content shows. */
+const CONTENT_AT = 0.55;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
 
@@ -105,9 +107,9 @@ export class RuMorphPopover {
 
   protected readonly cornerKind = cornerKind;
   protected readonly closeButton = signal<HTMLElement | null>(null);
-  /** The corner button keeps the trigger's icon until the card is open, then shows a close mark. */
-  private readonly settledOpen = signal(false);
-  protected readonly closeIcon = computed(() => (this.settledOpen() ? ruX : this.icon()));
+  /** The corner button keeps the trigger's icon until the card's content shows, then a close mark. */
+  private readonly contentOn = signal(false);
+  protected readonly closeIcon = computed(() => (this.contentOn() ? ruX : this.icon()));
 
   private readonly trigger = viewChild.required<string, ElementRef<HTMLElement>>('trigger', { read: ElementRef });
   private readonly card = viewChild.required('card', { read: TemplateRef });
@@ -121,8 +123,10 @@ export class RuMorphPopover {
     open: this.open,
     measure: (shell, from) => this.target(shell, from),
     shapes: () => this.shapes(),
+    contentAt: CONTENT_AT,
     frame: (p) => {
       if (this.variant() !== 'corner') return;
+      this.contentOn.set(this.open() && p > CONTENT_AT);
       // The notch opens with the card, so the cut never shows while the card is button-sized.
       const k = clamp((p - 0.35) / 0.45, 0, 1);
       this.shape()?.setVars({ '--notch-gap': 6 * k, '--notch-shoulder': 10 * k });
@@ -132,9 +136,8 @@ export class RuMorphPopover {
       this.closeButton.set(shell.querySelector<HTMLElement>('.ru-mp-close'));
       this.doc.addEventListener('pointerdown', this.outside, true);
     },
-    opened: () => this.settledOpen.set(true),
     closing: () => {
-      this.settledOpen.set(false);
+      this.contentOn.set(false);
       this.doc.removeEventListener('pointerdown', this.outside, true);
     },
     detached: () => {
