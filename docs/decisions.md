@@ -26,6 +26,8 @@
 | Layer stacking in apps | App chrome behind a sidebar is one step down, the main panel is ground (0), so +1 cards inside it stay one step up |
 | Contrast | Text roles pass 4.5:1 in both themes (`--fg-3` darkened in light); checkbox, radio and switch outlines reach 3:1 everywhere (the edge is their only cue); soft field wells stay soft by default and get 3:1 edges under `prefers-contrast: more` |
 | Reduced motion | `prefers-reduced-motion` always wins over a stored speed until the user changes speed on purpose; countdown rings hold still; timers pause on hover and focus |
+| Icon buttons | Round (`--r`, pill/circle) everywhere, as in the sketch's `.ibtn`; square icon buttons only as an explicit variant |
+| Control labels | 500 14px for every control label (switch, checkbox, radio, settings row), not the sketch's 400 13px |
 | Monospace | Figtree everywhere except code blocks, diffs, kbd-free ASCII art and ASCII renderers, which need a monospace font to align |
 | Versions | New components ship 2–3 versions side by side in the showcase; the user picks later |
 | Removed | All other directions (A–I, Carved/Studio iterations, Notch, Socket, Soft) and their component versions |
