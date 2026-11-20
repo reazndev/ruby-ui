@@ -96,21 +96,29 @@
 // ── Floating label ────────────────────────────────────────────────────
 
 // The label and the value are one two-line block, centred in the pill. At rest the label sits on
-// the value's line, like a placeholder; on focus or when filled it shrinks onto the top line and
-// the value takes the bottom one. The centres sit `--float-shift` above and below the pill's
+// the pill's centre line, like a placeholder; on focus or when filled it shrinks onto the top line
+// and the value takes the bottom one. The centres sit `--float-shift` above and below the pill's
 // centre, so the block stays centred, and icons and trailing buttons never move: they are
 // centred on the block.
+//
+// The label and the value share one grid cell, so the label starts exactly where the text does
+// (whatever the leading icon's size) and a long label truncates before the trailing buttons.
 .ru-field[data-variant='floating'] {
   --pad: 18px;
   --float-shift: 8px;
   --float-scale: 0.86;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: minmax(0, 1fr);
   height: calc(48px * var(--density));
 
+  // A leading icon takes the first column; trailing items fill implicit columns after the text.
+  &:has(> ru-icon ~ .ru-input) { grid-template-columns: auto minmax(0, 1fr); }
+  > :is(.ru-label, .ru-input) { grid-area: 1 / -2 / 2 / -1; }
+
   > .ru-label {
-    position: absolute;
-    left: var(--pad);
-    top: 50%;
-    max-width: calc(100% - 2 * var(--pad));
+    justify-self: start;
+    max-width: 100%;
     overflow: hidden;
     color: var(--fg-3);
     font-size: 14px;
@@ -119,26 +127,27 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     pointer-events: none;
-    transform: translateY(-50%);
     transform-origin: left center;
     transition:
       transform var(--t-move) var(--ease-spring),
       color var(--t-hover) var(--ease-out);
   }
-  &:has(> ru-icon ~ .ru-label) > .ru-label { left: calc(var(--pad) + 16px + var(--icon-gap)); }
 
-  > .ru-input::placeholder { opacity: 0; transition: opacity var(--t-hover) var(--ease-out); }
+  // The placeholder leaves fast so the returning label never lands on it.
+  > .ru-input::placeholder { opacity: 0; transition: opacity var(--t-press) var(--ease-out); }
   // Without a label inside there is nothing to float: the value stays centred.
   &:has(> .ru-label) > .ru-input { padding-top: calc(2 * var(--float-shift)); }
   &:not(:has(> .ru-label)) > .ru-input::placeholder { opacity: 1; }
   // The placeholder waits until the floating label has left the value line.
   &:focus-within > .ru-input::placeholder {
     opacity: 1;
+    transition-duration: var(--t-hover);
     transition-delay: calc(var(--t-move) * 0.35);
   }
 
-  &:is(:focus-within, [data-filled]) > .ru-label {
-    transform: translateY(calc(-50% - var(--float-shift))) scale(var(--float-scale));
+  // Browser autofill fills the control before scripts can read its value, so match it in CSS too.
+  &:is(:focus-within, [data-filled], :has(> .ru-input:autofill)) > .ru-label {
+    transform: translateY(calc(-1 * var(--float-shift))) scale(var(--float-scale));
   }
   &:focus-within > .ru-label { color: var(--fg-2); }
   &:has([aria-invalid='true']) > .ru-label { color: var(--danger-fg); }
