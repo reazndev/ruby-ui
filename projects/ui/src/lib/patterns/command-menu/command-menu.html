@@ -28,7 +28,8 @@
         <ru-kbd keys="esc" />
       </div>
 
-      <div #list class="ru-cmd-list" ruAnimateHeight role="listbox" [id]="listId" aria-label="Commands">
+      <!-- The field drives the list (active descendant), so the scrolling list is not a tab stop. -->
+      <div #list class="ru-cmd-list" ruAnimateHeight role="listbox" tabindex="-1" [id]="listId" aria-label="Commands">
         <ru-content-swap class="ru-cmd-pages" [key]="stack().length" [direction]="direction()" distance="32px">
           @for (depth of [stack().length]; track depth) {
             <span class="ru-cmd-highlight" [ruIndicator]="activeOption()?.el" ruShape></span>
