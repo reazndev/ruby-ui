@@ -9,18 +9,19 @@ import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Prompt composer" lede="Enter sends, Shift+Enter adds a line. Send morphs into stop while it streams.">
+      <sc-section title="Auto: tray when wide, pill below 440px (default)">
+        <div class="auto">
+          <ru-segmented [value]="width()" (valueChange)="width.set($event ?? 640)" aria-label="Container width">
+            <button [ruToggle]="360">360px</button>
+            <button [ruToggle]="640">640px</button>
+          </ru-segmented>
+          <sc-demo-chat class="demo resizes" [style.width.px]="width()" />
+        </div>
+      </sc-section>
+
       <sc-versions>
-        <sc-version name="auto" label="Tray when wide, pill below 440px (default)">
-          <div class="auto">
-            <ru-segmented [value]="width()" (valueChange)="width.set($event ?? 640)" aria-label="Container width">
-              <button [ruToggle]="360">360px</button>
-              <button [ruToggle]="640">640px</button>
-            </ru-segmented>
-            <sc-demo-chat class="demo resizes" [style.width.px]="width()" />
-          </div>
-        </sc-version>
-        <sc-version name="tray" label="Notched tray"><sc-demo-chat class="demo" look="tray" /></sc-version>
-        <sc-version name="pill" label="Growing pill"><sc-demo-chat class="demo" look="pill" /></sc-version>
+        <sc-version name="tray" label="Notched tray, forced"><sc-demo-chat class="demo" look="tray" /></sc-version>
+        <sc-version name="pill" label="Growing pill, forced"><sc-demo-chat class="demo" look="pill" /></sc-version>
       </sc-versions>
 
       <sc-section title="Attached and streaming">
