@@ -45,7 +45,6 @@
 
 // The handle: a hairline down the gap, above the panes so the grip can spill over their edges.
 .ru-split-handle {
-  @include interactions.hit-area;
   position: relative;
   z-index: 1;
   flex: none;
@@ -54,6 +53,12 @@
   outline: none;
   cursor: col-resize;
   -webkit-tap-highlight-color: transparent;
+
+  // ::before draws the hairline, so the hit area takes ::after; fingers get a wider one.
+  @include interactions.hit-area($pseudo: after);
+  @media (pointer: coarse) {
+    @include interactions.hit-area(40px, after);
+  }
 
   &::before {
     content: '';
@@ -84,6 +89,17 @@
     height: 1px;
     translate: 0 -50%;
   }
+}
+
+// A split nested as a pane reaches its hairline across the parent's handle to meet the parent's
+// hairline, so the two dividers join in a T instead of stopping half a handle short.
+.ru-split[data-orientation='horizontal'] > .ru-split[data-orientation='vertical'] {
+  &[ruEnd] > .ru-split-handle::before { left: calc(var(--handle) / -2); }
+  &[ruStart] > .ru-split-handle::before { right: calc(var(--handle) / -2); }
+}
+.ru-split[data-orientation='vertical'] > .ru-split[data-orientation='horizontal'] {
+  &[ruEnd] > .ru-split-handle::before { top: calc(var(--handle) / -2); }
+  &[ruStart] > .ru-split-handle::before { bottom: calc(var(--handle) / -2); }
 }
 
 // The grip: a −1 pill that appears at the pointer on hover or focus and lengthens while held.

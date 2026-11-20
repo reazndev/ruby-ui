@@ -43,6 +43,11 @@ const NOTCH = {
  *
  * `notch` picks the corner for the action (default top-right). `notchTarget` notches around an
  * element outside the card instead, e.g. a hub button shared by bento cards.
+ *
+ * CSS: `--card-pad` and `--card-gap` space the slots, `--card-action` is the room the header keeps
+ * for a top corner action, `--notch-gap` and `--notch-shoulder` tune the cut. The inner
+ * `.ru-card-surface` is a flex column; give it another layout from the caller when the content
+ * needs one.
  */
 @Component({
   selector: 'ru-card, [ruCard]',

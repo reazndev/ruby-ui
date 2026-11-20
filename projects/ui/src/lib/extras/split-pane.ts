@@ -78,7 +78,7 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
       (focus)="gripAt.set('50%')"
     >
       <span class="ru-split-grip" ruShape data-layer="-1">
-        <span class="ru-split-readout" aria-hidden="true"><ru-sliding-number [value]="rounded()" [format]="percent" /></span>
+        <span class="ru-split-readout" aria-hidden="true"><ru-sliding-number [value]="rounded()" [format]="percent" [announce]="false" /></span>
       </span>
     </div>
     <ng-content select="[ruEnd]" />
@@ -121,6 +121,8 @@ export class RuSplitPane {
   private readonly sortedSnaps = computed(() => [...this.snaps()].sort((a, b) => a - b));
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private initial = 50;
+  /** How far from the divider's centre the pointer took hold, along the drag axis. */
+  private grabOffset = 0;
 
   constructor() {
     afterNextRender(() => (this.initial = this.size()));
@@ -132,9 +134,21 @@ export class RuSplitPane {
 
   protected grab(event: PointerEvent): void {
     if (event.button !== 0) return;
+    const handle = event.currentTarget as HTMLElement;
     // No preventDefault: the press focuses the handle (for the arrow keys) without a focus ring.
-    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    handle.setPointerCapture(event.pointerId);
+    // Hold the divider where it is drawn (it may still be springing to a stop) and keep the
+    // pointer's offset into it, so neither the divider nor the grab point jumps.
+    const box = handle.getBoundingClientRect();
+    const centre = this.horizontal() ? box.left + box.width / 2 : box.top + box.height / 2;
+    this.grabOffset = (this.horizontal() ? event.clientX : event.clientY) - centre;
+    const held = this.sizeAt(box, centre);
+    this.size.set(held);
     this.dragging.set(true);
+    // The bindings land at the next change detection; until then the snap transition would carry
+    // the divider on for a frame, so write the same values now.
+    this.host.style.setProperty('--split', `${held}`);
+    this.host.setAttribute('data-dragging', '');
   }
 
   protected move(event: PointerEvent): void {
@@ -143,10 +157,16 @@ export class RuSplitPane {
     const box = handle.getBoundingClientRect();
     this.gripAt.set(`${h ? event.clientY - box.top : event.clientX - box.left}px`);
     if (!this.dragging()) return;
+    this.size.set(this.clamp(this.sizeAt(box, (h ? event.clientX : event.clientY) - this.grabOffset)));
+  }
+
+  /** The start pane's share that puts the divider's centre at `centre` (a client coordinate). */
+  private sizeAt(handle: DOMRect, centre: number): number {
+    const h = this.horizontal();
     const area = this.host.getBoundingClientRect();
-    const span = (h ? area.width : area.height) - (h ? box.width : box.height);
-    const offset = (h ? event.clientX - area.left : event.clientY - area.top) - (h ? box.width : box.height) / 2;
-    this.size.set(this.clamp((offset / span) * 100));
+    const span = h ? area.width - handle.width : area.height - handle.height;
+    const offset = centre - (h ? area.left + handle.width / 2 : area.top + handle.height / 2);
+    return (offset / span) * 100;
   }
 
   protected release(event: PointerEvent): void {
