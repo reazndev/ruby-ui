@@ -1,23 +1,35 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuTextLoop } from '@ruby/ui';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RuSegmented, RuTextLoop, RuToggle } from '@ruby/ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-text-loop-page',
-  imports: [FX_IMPORTS, RuTextLoop],
+  imports: [FX_IMPORTS, RuTextLoop, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text loop" lede="Words cycle in place; the width follows.">
+      <div class="fx-controls">
+        <ru-segmented aria-label="Interval" [value]="'' + interval()" (valueChange)="$event && interval.set(+$event)">
+          <button ruToggle="1400">1.4 s</button>
+          <button ruToggle="2600">2.6 s</button>
+          <button ruToggle="4000">4.0 s</button>
+        </ru-segmented>
+      </div>
+
       <sc-section>
-        <p class="line">Feels <ru-text-loop class="word" [words]="words" /></p>
+        <p class="line">Feels <ru-text-loop class="word" [words]="words" [interval]="interval()" /></p>
       </sc-section>
     </sc-page>
   `,
-  styles: `
-    .line { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; }
-    .word { color: var(--ruby-900); }
-  `,
+  styleUrls: ['../fx-shared/fx.scss'],
+  styles: [
+    `
+      .line { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; }
+      .word { color: var(--accent-fg); }
+    `,
+  ],
 })
 export class FxTextLoopPage {
   protected readonly words = ['tactile', 'quick', 'quiet', 'precise', 'yours'];
+  protected readonly interval = signal(2600);
 }

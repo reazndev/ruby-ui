@@ -44,6 +44,13 @@ $accent-fg-dark: ('accent-fg': 'color-mix(in oklab, var(--ruby-bright), #fff 15%
 $roles-shared: (
   'selected-fill': 'color-mix(in oklab, var(--accent-fg) 10%, transparent)',
   'selected-fill-hot': 'color-mix(in oklab, var(--accent-fg) 14%, transparent)',
+  'selection-fg': 'var(--fg)',
+);
+$selection-light: (
+  'selection-bg': 'color-mix(in oklab, var(--accent-fg) 22%, transparent)',
+);
+$selection-dark: (
+  'selection-bg': 'color-mix(in oklab, var(--accent-fg) 32%, transparent)',
 );
 $scrim-light: (
   'scrim': 'color-mix(in oklab, var(--gray-1000) 18%, transparent)',
@@ -133,6 +140,7 @@ $hover-dark: (
   @include tokens.emit($contrast-light);
   @include tokens.emit($accent-fg-light);
   @include tokens.emit($roles-shared);
+  @include tokens.emit($selection-light);
   @include tokens.emit($scrim-light);
   @include status-roles;
   @include primary;
@@ -148,6 +156,7 @@ $hover-dark: (
   @include tokens.emit($contrast-dark);
   @include tokens.emit($accent-fg-dark);
   @include tokens.emit($roles-shared);
+  @include tokens.emit($selection-dark);
   @include tokens.emit($scrim-dark);
   @include status-roles;
   @include primary;
@@ -166,5 +175,9 @@ $hover-dark: (
     :root:not([data-theme='light']) {
       @include dark;
     }
+  }
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
   }
 }

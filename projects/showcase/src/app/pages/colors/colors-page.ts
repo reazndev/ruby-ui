@@ -4,7 +4,7 @@ import { SC_KIT } from '../../kit/kit';
 
 const HUES = ['gray', 'ruby', 'red', 'pink', 'orange', 'amber', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'purple'];
 const STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
-const ROLES = ['fg', 'fg-2', 'fg-3', 'accent', 'focus', 'page', 'hover-fill', 'row-line'];
+const ROLES = ['fg', 'fg-2', 'fg-3', 'accent', 'accent-fg', 'focus', 'selection-bg', 'page', 'hover-fill', 'row-line'];
 const STATUS = [
   { role: 'success', label: 'Saved' },
   { role: 'warning', label: 'Check' },

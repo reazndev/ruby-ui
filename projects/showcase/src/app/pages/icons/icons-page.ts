@@ -9,6 +9,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import {
+  RuIconMorph,
   RU_ICONS,
   RuHoverZone,
   RuIcon,
@@ -18,7 +19,10 @@ import {
   RuIndicator,
   RuInteractive,
   RuLayer,
+  RuSegmented,
   RuShape,
+  RuSwitch,
+  RuToggle,
   ruBell,
   ruBellOff,
   ruCheck,
@@ -68,13 +72,22 @@ const SETTLE_MS = 1600;
 
 @Component({
   selector: 'sc-icons-page',
-  imports: [SC_KIT, RuIcon, RuIconState, RuInteractive, RuHoverZone, RuIndicator, RuShape, RuLayer],
+  imports: [SC_KIT, RuIcon, RuIconState, RuInteractive, RuHoverZone, RuIndicator, RuShape, RuLayer, RuSegmented, RuToggle, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
       title="Icons"
       [lede]="count + ' Lucide icons, redrawn so any icon morphs into any other.'"
     >
+      <div class="controls">
+        <ru-segmented aria-label="Morph style" [value]="morph()" (valueChange)="$event && morph.set($any($event))">
+          <button ruToggle="ease">Ease</button>
+          <button ruToggle="spring">Spring</button>
+          <button ruToggle="stagger">Stagger</button>
+        </ru-segmented>
+        <ru-switch [(checked)]="badge">Badge</ru-switch>
+      </div>
+
       <sc-section title="Pairs">
         <div class="pairs" ruHoverZone=".pair">
           @for (pair of pairs; track $index; let i = $index) {
@@ -84,7 +97,7 @@ const SETTLE_MS = 1600;
               [attr.aria-label]="pair[flips()[i] % 2].name"
               (click)="flip(i)"
             >
-              <ru-icon [icon]="pair[flips()[i] % 2]" />
+              <ru-icon [icon]="pair[flips()[i] % 2]" [morph]="morph()" [badge]="badge()" />
             </button>
           }
         </div>
@@ -113,7 +126,7 @@ const SETTLE_MS = 1600;
       <sc-section title="Morph">
         <div class="play">
           <div class="stage" ruShape ruLayer="-2">
-            <ru-icon class="hero" [icon]="current()" />
+            <ru-icon class="hero" [icon]="current()" [morph]="morph()" />
             <span class="name">{{ current().name }}</span>
             <button
               class="auto"
@@ -162,6 +175,12 @@ const SETTLE_MS = 1600;
     </sc-page>
   `,
   styles: `
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
     .pairs {
       display: grid;
       grid-template-columns: repeat(4, auto);
@@ -342,6 +361,8 @@ export class IconsPage {
 
   /** How often each pair has been flipped; even shows the first icon. */
   protected readonly flips = signal(PAIRS.map(() => 0));
+  protected readonly morph = signal<RuIconMorph>('ease');
+  protected readonly badge = signal(false);
   protected readonly auto = signal(true);
   protected readonly current = signal<RuIconData>(ruMenu);
   protected readonly query = signal('');

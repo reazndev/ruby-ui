@@ -5,6 +5,7 @@ import {
   ElementRef,
   LOCALE_ID,
   afterRenderEffect,
+  booleanAttribute,
   computed,
   inject,
   input,
@@ -21,7 +22,6 @@ const MID = 10 * Math.floor(COPIES / 2);
 const STRIP = Array.from({ length: COPIES * 10 }, (_, i) => i % 10).join('\n');
 
 const isDigit = (c: string) => c >= '0' && c <= '9';
-const digitsOf = (text: string) => Number(text.replace(/\D/g, '')) || 0;
 const stripY = (index: number) => `translateY(calc(${-index} * var(--ru-num-h)))`;
 
 interface Cell {
@@ -54,6 +54,11 @@ export class RuSlidingNumber {
    * from 59 to 00: 1 rolls up, -1 down, 0 jumps without rolling. Unset follows the value.
    */
   readonly direction = input<number>();
+  /**
+   * Whether changes are announced politely to screen readers. Set to false when another element
+   * already exposes the value (a slider thumb, a spinbutton, a split pane divider).
+   */
+  readonly announce = input(true, { transform: booleanAttribute });
 
   protected readonly text = computed(() => new Intl.NumberFormat(this.locale(), this.format()).format(this.value()));
 
@@ -62,30 +67,39 @@ export class RuSlidingNumber {
   private readonly announcer = inject(LiveAnnouncer);
   private cells: Cell[] = [];
   private shown?: string;
+  private prevValue?: number;
 
   constructor() {
     loadEffectStyles();
     afterRenderEffect({
       write: () => {
         const next = this.text();
-        untracked(() => this.render(next));
+        const value = this.value();
+        untracked(() => this.render(next, value));
       },
     });
   }
 
-  private render(next: string): void {
+  private render(next: string, value: number): void {
     const prev = this.shown;
+    const prevValue = this.prevValue;
+    this.prevValue = value;
     if (prev === next) return;
     this.shown = next;
-    if (prev !== undefined) this.announcer.announce(next, 'polite');
-    this.columns(this.cellsRef().nativeElement, next, prev, prev !== undefined && !this.motion.instant() && this.direction() !== 0);
+    if (prev !== undefined && this.announce()) this.announcer.announce(next, 'polite');
+    const dir = this.direction() ?? Math.sign(value - (prevValue ?? value));
+    this.columns(
+      this.cellsRef().nativeElement,
+      next,
+      dir,
+      prev !== undefined && !this.motion.instant() && this.direction() !== 0,
+    );
   }
 
   /** Lines cells up from the right, so ones stay ones when the number gains or loses digits. */
-  private columns(host: HTMLElement, next: string, prev: string | undefined, animate: boolean): void {
+  private columns(host: HTMLElement, next: string, dir: number, animate: boolean): void {
     const chars = [...next];
     const old = this.cells;
-    const dir = this.direction() || Math.sign(digitsOf(next) - (prev ? digitsOf(prev) : 0));
     const duration = this.motion.ms(RU_DURATION.morph);
     const easing = this.motion.spring;
 

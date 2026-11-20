@@ -200,17 +200,35 @@
 
 .ru-progressive-blur {
   position: absolute;
-  inset-inline: 0;
-  height: 30%;
   pointer-events: none;
   border-radius: inherit;
+
+  &[data-side='top'],
+  &[data-side='bottom'] {
+    inset-inline: 0;
+    height: var(--ru-blur-size, 30%);
+  }
+
+  &[data-side='top'] {
+    top: 0;
+  }
 
   &[data-side='bottom'] {
     bottom: 0;
   }
 
-  &[data-side='top'] {
-    top: 0;
+  &[data-side='left'],
+  &[data-side='right'] {
+    inset-block: 0;
+    width: var(--ru-blur-size, 30%);
+  }
+
+  &[data-side='left'] {
+    left: 0;
+  }
+
+  &[data-side='right'] {
+    right: 0;
   }
 }
 

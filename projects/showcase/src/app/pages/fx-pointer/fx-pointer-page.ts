@@ -21,7 +21,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   styles: [
     `
       .project { width: 100%; max-width: 260px; min-height: 150px; padding: 22px; justify-content: flex-end; box-sizing: border-box; }
-      .link { display: inline-flex; align-items: center; gap: 4px; color: var(--ruby-900); font-weight: 500; }
+      .link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-fg); font-weight: 500; }
     `,
   ],
 })

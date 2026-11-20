@@ -31,21 +31,42 @@ export class RuAnimateHeight {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       ({ height: this.height, width: this.width } = this.host.getBoundingClientRect());
-      const win = this.host.ownerDocument.defaultView!;
-      // DOM changes start the animation in a microtask, before paint. Size changes from anything
-      // else (an image loading) arrive through the ResizeObserver; they wait a frame, because
-      // resizing inside its callback would resize the observed children again.
-      const resize = new ResizeObserver(() => !this.running() && win.requestAnimationFrame(() => this.update()));
-      const watch = (nodes: Iterable<Node>) => [...nodes].forEach((n) => n instanceof Element && resize.observe(n));
+      // DOM changes (children, text, attributes like data-open/data-closed/hidden/class/style)
+      // start the animation in a microtask, before paint. Size changes from anything else (an image
+      // loading, a font resolving, a resized child) arrive through the ResizeObserver, which also
+      // runs before paint; only direct content children are observed so animating the host does
+      // not feed back into the observer.
+      const resize = new ResizeObserver(() => this.update());
+      const watch = (nodes: Iterable<Node>) => {
+        for (const n of nodes) {
+          if (!(n instanceof Element) || n.matches('.ru-shape, .ru-shape-ring')) continue;
+          if (getComputedStyle(n).display === 'contents') watch(n.children);
+          else resize.observe(n);
+        }
+      };
       watch(this.host.children);
+      const isShapeAttr = (r: MutationRecord) =>
+        r.type === 'attributes' &&
+        r.target instanceof SVGElement &&
+        (r.target.tagName.toLowerCase() !== 'svg' || !!r.target.closest('.ru-shape, .ru-shape-ring'));
       const mutations = new MutationObserver((records) => {
+        if (records.every(isShapeAttr)) return;
         const added = records.flatMap((r) => [...r.addedNodes]);
-        watch(added);
+        const removed = records.flatMap((r) => [...r.removedNodes]);
+        removed.forEach((n) => n instanceof Element && resize.unobserve(n));
+        watch(
+          added.filter(
+            (n): n is Element =>
+              n instanceof Element &&
+              (n.parentElement === this.host || (!!n.parentElement && getComputedStyle(n.parentElement).display === 'contents')),
+          ),
+        );
         this.fadeIn(added);
         this.update();
       });
-      mutations.observe(this.host, { childList: true, characterData: true, attributeFilter: ['class'], subtree: true });
+      mutations.observe(this.host, { childList: true, characterData: true, attributes: true, subtree: true });
       destroyRef.onDestroy(() => {
+        this.anim?.cancel();
         resize.disconnect();
         mutations.disconnect();
       });
@@ -61,7 +82,7 @@ export class RuAnimateHeight {
     if (running && Math.abs(height - this.height) < 1) {
       // Same target: keep the running animation where it was.
       running.play();
-      running.currentTime = time;
+      if (time !== null) running.currentTime = time;
       return;
     }
     const from = running ? current : this.height;
