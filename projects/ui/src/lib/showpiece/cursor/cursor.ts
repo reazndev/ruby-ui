@@ -12,17 +12,9 @@ import {
   createComponent,
   effect,
   inject,
-  input,
 } from '@angular/core';
 import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
 import { g2Rect } from './g2';
-
-/**
- * - `ring`: a dot on the pointer and a ring that lags behind on a spring.
- * - `snap`: a soft highlight that wraps whatever control is under the pointer.
- * - `comet`: one ruby blob that stretches along its travel.
- */
-export type RuCursorVariant = 'ring' | 'snap' | 'comet';
 
 type CursorState = 'idle' | 'hover' | 'label' | 'caret';
 
@@ -39,11 +31,11 @@ const INTERACTIVE =
 const TEXT =
   'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, [contenteditable=""], [contenteditable="true"]';
 
-/** Rest size per variant: [idle diameter, hover diameter]. */
-const SIZE: Record<RuCursorVariant, [number, number]> = { ring: [30, 54], snap: [10, 10], comet: [14, 46] };
-/** Space around a control the snap highlight wraps. */
+/** Diameter of the dot shown between controls. */
+const IDLE = 10;
+/** Space around a control the highlight wraps. */
 const SNAP_PAD = 6;
-/** Share of the pointer's offset from the control's centre the snap highlight follows. */
+/** Share of the pointer's offset from the control's centre the highlight follows. */
 const SNAP_PULL = 0.12;
 
 /** The fixed layer the cursor draws in. Created once per `[ruCursor]` region, appended to <body>. */
@@ -52,34 +44,29 @@ const SNAP_PULL = 0.12;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './cursor.scss',
-  template: `<svg class="ru-cursor-svg"><path class="ru-cursor-shape" /></svg><span class="ru-cursor-label"></span><span class="ru-cursor-dot"></span>`,
+  template: `<svg class="ru-cursor-svg"><path class="ru-cursor-shape" /></svg><span class="ru-cursor-label"></span>`,
   host: { class: 'ru-cursor-layer', 'aria-hidden': 'true' },
 })
 export class RuCursorLayer {}
 
 /**
- * Replaces the pointer inside a region with a follower that reacts to what it is over: it grows on
- * controls, turns into a pill with the text of `data-cursor-label`, and becomes a caret over text
- * fields. Mouse and pen only; touch, devices without hover and Instant keep the native cursor.
+ * Replaces the pointer inside a region with a dot that snaps around whatever control is under it as
+ * a soft highlight, turns into a pill with the text of `data-cursor-label`, and becomes a caret over
+ * text fields. Mouse and pen only; touch, devices without hover and Instant keep the native cursor.
  *
- *   <section ruCursor="ring">
+ *   <section ruCursor>
  *     <a href="/work" data-cursor-label="Open">…</a>
  *   </section>
  */
 @Directive({ selector: '[ruCursor]' })
 export class RuCursor {
-  readonly variant = input<RuCursorVariant, RuCursorVariant | ''>('ring', {
-    alias: 'ruCursor',
-    transform: (v) => v || 'ring',
-  });
-
   private readonly region: HTMLElement = inject(ElementRef).nativeElement;
   private readonly doc = inject(DOCUMENT);
   private readonly motion = inject(RuMotion);
   private readonly appRef = inject(ApplicationRef);
   private readonly injector = inject(EnvironmentInjector);
 
-  private layer?: { host: HTMLElement; shape: SVGPathElement; label: HTMLElement; dot: HTMLElement; destroy: () => void };
+  private layer?: { host: HTMLElement; shape: SVGPathElement; label: HTMLElement; destroy: () => void };
   private readonly x = new RuSpring(0, RU_BOUNCE.calm);
   private readonly y = new RuSpring(0, RU_BOUNCE.calm);
   private readonly w = new RuSpring(0, RU_BOUNCE.bouncy);
@@ -93,7 +80,6 @@ export class RuCursor {
   private state: CursorState = 'idle';
   private target: Element | null = null;
   private labelWidth = 0;
-  private last = { x: 0, y: 0, t: 0, angle: 0, stretch: 1 };
   private raf = 0;
 
   constructor() {
@@ -109,10 +95,6 @@ export class RuCursor {
     });
     effect(() => {
       if (this.motion.instant()) this.hide();
-    });
-    effect(() => {
-      const variant = this.variant();
-      if (this.layer) this.layer.host.dataset['variant'] = variant;
     });
     destroyRef.onDestroy(() => {
       cancelAnimationFrame(this.raf);
@@ -136,7 +118,6 @@ export class RuCursor {
     const goal = this.goal();
     // Appear on the pointer, not flying in from the last place the cursor left.
     [this.x, this.y, this.w, this.h, this.r].forEach((s, i) => s.to([goal.x, goal.y, goal.w, goal.h, goal.r][i], 0, now));
-    this.last = { x: goal.x, y: goal.y, t: now, angle: 0, stretch: 1 };
     this.visible = true;
     this.region.setAttribute('data-ru-cursor', '');
     this.layer!.host.toggleAttribute('data-visible', true);
@@ -189,9 +170,7 @@ export class RuCursor {
 
   /** Where the shape wants to be, in viewport px. */
   private goal(): Goal {
-    const [idle, hover] = SIZE[this.variant()];
     const { px: x, py: y } = this;
-    const round = (d: number): Goal => ({ x, y, w: d, h: d, r: d / 2 });
     switch (this.state) {
       case 'label':
         return { x, y, w: this.labelWidth, h: 32, r: 16 };
@@ -204,7 +183,6 @@ export class RuCursor {
         return { x, y: single ? box.top + box.height / 2 : y, w: 2.5, h: line, r: 1.25 };
       }
       case 'hover': {
-        if (this.variant() !== 'snap') return round(hover);
         const box = this.target!.getBoundingClientRect();
         const radius = parseFloat(getComputedStyle(this.target!).borderTopLeftRadius) || 0;
         const cx = box.left + box.width / 2;
@@ -214,16 +192,15 @@ export class RuCursor {
         return { x: cx + (x - cx) * SNAP_PULL, y: cy + (y - cy) * SNAP_PULL, w, h, r: Math.min(radius + SNAP_PAD, Math.min(w, h) / 2) };
       }
       default:
-        return round(idle);
+        return { x, y, w: IDLE, h: IDLE, r: IDLE / 2 };
     }
   }
 
   private retarget(): void {
     const now = performance.now();
     const goal = this.goal();
-    const lag = this.variant() === 'comet' ? RU_DURATION.hover * 1.4 : RU_DURATION.move;
-    // Caret and snap hold still on their target: a short move. The ring lags behind the dot.
-    const follow = this.motion.ms(this.state === 'caret' ? RU_DURATION.hover : lag);
+    // The caret holds still on its field: a short move. Everything else follows on the move spring.
+    const follow = this.motion.ms(this.state === 'caret' ? RU_DURATION.hover : RU_DURATION.move);
     const grow = this.motion.ms(RU_DURATION.morph);
     const set = (s: RuSpring, v: number, d: number) => Math.abs(s.target - v) > 0.01 && s.to(v, d, now);
     set(this.x, goal.x, follow);
@@ -243,41 +220,15 @@ export class RuCursor {
     const layer = this.layer;
     if (!layer) return;
     // A snapped control can move under a still pointer (scroll, layout), so follow it every frame.
-    if (this.visible && this.state === 'hover' && this.variant() === 'snap') this.retarget();
+    if (this.visible && this.state === 'hover') this.retarget();
     const x = this.x.at(now);
     const y = this.y.at(now);
-    const w = this.w.at(now);
-    const h = this.h.at(now);
-    const r = this.r.at(now);
     const scale = this.scale.at(now);
-    const { angle, stretch } = this.stretch(x, y, now);
-    layer.shape.setAttribute('d', g2Rect(w, h, r));
-    layer.shape.setAttribute(
-      'transform',
-      `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angle.toFixed(1)}) scale(${(scale * stretch).toFixed(3)} ${(scale / Math.sqrt(stretch)).toFixed(3)}) rotate(${(-angle).toFixed(1)})`,
-    );
+    layer.shape.setAttribute('d', g2Rect(this.w.at(now), this.h.at(now), this.r.at(now)));
+    layer.shape.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(3)})`);
     layer.label.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${scale})`;
-    layer.dot.style.transform = `translate(${this.px}px, ${this.py}px) translate(-50%, -50%)`;
     const springs = [this.x, this.y, this.w, this.h, this.r, this.scale];
     if (this.visible || springs.some((s) => !s.settled(now))) this.schedule();
-  }
-
-  /** The comet stretches along its velocity and keeps its area, like a motion blur you can see. */
-  private stretch(x: number, y: number, now: number): { angle: number; stretch: number } {
-    if (this.variant() !== 'comet' || this.state === 'label' || this.state === 'caret') {
-      this.last = { x, y, t: now, angle: 0, stretch: 1 };
-      return { angle: 0, stretch: 1 };
-    }
-    const dt = Math.max(1, now - this.last.t);
-    const vx = (x - this.last.x) / dt;
-    const vy = (y - this.last.y) / dt;
-    const speed = Math.hypot(vx, vy);
-    const want = 1 + Math.min(1.1, speed * 0.55);
-    // Ease the stretch so a single fast frame does not flicker.
-    const stretch = this.last.stretch + (want - this.last.stretch) * 0.35;
-    const angle = speed > 0.02 ? (Math.atan2(vy, vx) * 180) / Math.PI : this.last.angle;
-    this.last = { x, y, t: now, angle, stretch };
-    return { angle, stretch };
   }
 
   private ensureLayer(): void {
@@ -285,14 +236,12 @@ export class RuCursor {
     const ref = createComponent(RuCursorLayer, { environmentInjector: this.injector });
     this.appRef.attachView(ref.hostView);
     const host = ref.location.nativeElement as HTMLElement;
-    host.dataset['variant'] = this.variant();
     host.dataset['state'] = 'idle';
     this.doc.body.append(host);
     this.layer = {
       host,
       shape: host.querySelector('.ru-cursor-shape')!,
       label: host.querySelector('.ru-cursor-label')!,
-      dot: host.querySelector('.ru-cursor-dot')!,
       destroy: () => {
         this.appRef.detachView(ref.hostView);
         ref.destroy();

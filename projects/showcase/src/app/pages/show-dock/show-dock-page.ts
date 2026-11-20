@@ -18,17 +18,12 @@ const APPS: RuDockItem[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Dock" lede="Icons swell toward the pointer; a click launches with a hop.">
-      <sc-versions>
-        <sc-version name="A" label="Magnify tray">
-          <ru-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
-        </sc-version>
-        <sc-version name="B" label="Shelf plate">
-          <ru-dock variant="shelf" [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
-        </sc-version>
-      </sc-versions>
+      <sc-section>
+        <ru-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
+      </sc-section>
     </sc-page>
   `,
-  styles: `sc-versions { --stage-pad: 8px 8px 22px; }`,
+  styles: `sc-section { width: 100%; }`,
 })
 export class ShowDockPage {
   protected readonly apps = signal(APPS);

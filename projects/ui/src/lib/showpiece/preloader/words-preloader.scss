@@ -8,16 +8,6 @@
   font-family: inherit;
 }
 
-:host([data-variant='aperture']) {
-  --ru-pre-bg: var(--accent);
-  --ru-pre-fg: var(--ruby-on);
-}
-
-:host([data-variant='split']) {
-  --ru-pre-bg: var(--fg);
-  --ru-pre-fg: var(--page);
-}
-
 .panel {
   @include p.fill;
   overflow: visible;
@@ -52,18 +42,12 @@
     width: 0.22em;
     height: 0.22em;
     border-radius: 50%;
-    background: currentColor;
-    opacity: 0.85;
+    background: var(--accent-fg);
   }
 
   &.first {
     animation: ru-word-first calc(var(--t-morph) * 1.4) var(--ease-out) backwards;
   }
-}
-
-:host([data-variant='curtain']) .w::before {
-  background: var(--accent-fg);
-  opacity: 1;
 }
 
 @keyframes ru-word-in {

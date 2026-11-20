@@ -70,7 +70,8 @@ function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, ri
  * box (give it a height) with as many cells as fit, centred. Colors come from `--ru-grid-base` and
  * `--ru-grid-lit`. Decorative: hidden from screen readers. At Instant it holds one still frame.
  *
- *   <ru-motion-grid pattern="ripple" cell="dot" style="height: 220px" />
+ *   <ru-motion-grid style="height: 220px" />
+ *   <ru-motion-grid pattern="wave" cell="tile" [size]="14" />
  */
 @Component({
   selector: 'ru-motion-grid',
@@ -80,10 +81,10 @@ function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, ri
   host: { class: 'ru-motion-grid', 'aria-hidden': 'true' },
 })
 export class RuMotionGrid {
-  readonly pattern = input<RuMotionGridPattern>('wave');
-  readonly cell = input<RuMotionGridCell>('tile');
+  readonly pattern = input<RuMotionGridPattern>('ripple');
+  readonly cell = input<RuMotionGridCell>('dot');
   /** Cell size in px. */
-  readonly size = input(14, { transform: numberAttribute });
+  readonly size = input(12, { transform: numberAttribute });
   /** Gap between cells in px. */
   readonly gap = input(6, { transform: numberAttribute });
 

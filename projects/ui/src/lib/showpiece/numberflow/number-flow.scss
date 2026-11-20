@@ -35,7 +35,7 @@
   overflow: hidden;
 }
 
-// Digits fade at the top and bottom of their window as they roll or drop.
+// Digits fade at the top and bottom of their window as they roll.
 .ru-nf-dg {
   mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
 }
@@ -47,12 +47,3 @@
   line-height: var(--ru-nf-h);
 }
 
-.ru-nf-face {
-  display: block;
-  text-align: center;
-
-  &.ru-nf-ghost {
-    position: absolute;
-    inset: 0;
-  }
-}

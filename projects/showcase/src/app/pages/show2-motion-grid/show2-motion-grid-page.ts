@@ -9,8 +9,8 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
   template: `
     <sc-page title="Motion grid" lede="Cells animating in patterns, for loading states and hero decoration.">
       <sc-versions id="grid">
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
+        @for (v of versions; track v.pattern) {
+          <sc-version [name]="v.pattern" [label]="v.label">
             <div class="tray" ruShape ruLayer="-2">
               <ru-motion-grid [pattern]="v.pattern" [cell]="v.cell" [size]="v.size" [gap]="v.gap" [class]="v.tone" />
             </div>
@@ -30,7 +30,7 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
       <sc-section title="Hero">
         <div class="hero" ruShape ruLayer="1">
-          <ru-motion-grid class="bg neutral" pattern="ripple" cell="dot" [size]="12" [gap]="8" />
+          <ru-motion-grid class="bg neutral" [gap]="8" />
           <div class="copy">
             <h2>Quiet motion</h2>
             <button ruButton variant="primary">Get started</button>
@@ -86,7 +86,6 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
 export class Show2MotionGridPage {
   protected readonly patterns: RuMotionGridPattern[] = ['wave', 'ripple', 'twinkle'];
   protected readonly versions: {
-    name: string;
     label: string;
     pattern: RuMotionGridPattern;
     cell: RuMotionGridCell;
@@ -94,8 +93,8 @@ export class Show2MotionGridPage {
     gap: number;
     tone: string;
   }[] = [
-    { name: 'A', label: 'Swelling tiles', pattern: 'wave', cell: 'tile', size: 14, gap: 6, tone: '' },
-    { name: 'B', label: 'Pointer ripple', pattern: 'ripple', cell: 'dot', size: 12, gap: 6, tone: '' },
-    { name: 'C', label: 'Twinkling marks', pattern: 'twinkle', cell: 'plus', size: 16, gap: 6, tone: 'neutral' },
+    { label: 'Pointer ripple, dots (default)', pattern: 'ripple', cell: 'dot', size: 12, gap: 6, tone: '' },
+    { label: 'Swelling tiles', pattern: 'wave', cell: 'tile', size: 14, gap: 6, tone: '' },
+    { label: 'Twinkling marks', pattern: 'twinkle', cell: 'plus', size: 16, gap: 6, tone: 'neutral' },
   ];
 }

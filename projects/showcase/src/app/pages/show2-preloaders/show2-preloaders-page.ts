@@ -4,11 +4,9 @@ import {
   RuCounterPreloader,
   RuCounterPreloaderVariant,
   RuPixelPreloader,
-  RuPixelPreloaderVariant,
   RuPreloader,
   RuShapeClip,
   RuWordsPreloader,
-  RuWordsPreloaderVariant,
   ruRotateCcw,
 } from '@ruby/ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
@@ -30,35 +28,23 @@ type Point = { x: number; y: number };
 
     <sc-page title="Preloaders" lede="Cover a page while it loads, then reveal it. Each takes progress and emits done; Instant skips them.">
       <sc-section title="Words">
-        <sc-versions id="words">
-          @for (v of words; track v.name; let i = $index) {
-            <sc-version [name]="v.name" [label]="v.label">
-              <div class="page" ruShape ruLayer="1">
-                <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i }" />
-                <ru-words-preloader #pre ruShapeClip [variant]="v.variant" />
-              </div>
-            </sc-version>
-          }
-        </sc-versions>
+        <div class="page" ruShape ruLayer="1">
+          <ng-container *ngTemplateOutlet="mock; context: { $implicit: words, i: 0 }" />
+          <ru-words-preloader #words ruShapeClip />
+        </div>
       </sc-section>
 
       <sc-section title="Pixels">
-        <sc-versions id="pixels">
-          @for (v of pixels; track v.name; let i = $index) {
-            <sc-version [name]="v.name" [label]="v.label">
-              <div class="page" ruShape ruLayer="1">
-                <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i }" />
-                <ru-pixel-preloader #pre ruShapeClip [variant]="v.variant" [origin]="origins()[i]" />
-              </div>
-            </sc-version>
-          }
-        </sc-versions>
+        <div class="page" ruShape ruLayer="1">
+          <ng-container *ngTemplateOutlet="mock; context: { $implicit: pixels, i: 1 }" />
+          <ru-pixel-preloader #pixels ruShapeClip [origin]="origin()" />
+        </div>
       </sc-section>
 
       <sc-section title="Counter">
         <sc-versions id="counter">
-          @for (v of counters; track v.name; let i = $index) {
-            <sc-version [name]="v.name" [label]="v.label">
+          @for (v of counters; track v.variant; let i = $index) {
+            <sc-version [name]="v.variant" [label]="v.label">
               <div class="page" ruShape ruLayer="1">
                 <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i }" />
                 <ru-counter-preloader #pre ruShapeClip [variant]="v.variant" />
@@ -70,6 +56,7 @@ type Point = { x: number; y: number };
     </sc-page>
   `,
   styles: `
+    sc-section { width: 100%; }
     sc-versions { width: 100%; }
     .page {
       position: relative;
@@ -77,11 +64,13 @@ type Point = { x: number; y: number };
       flex-direction: column;
       gap: 10px;
       width: 100%;
+      max-width: 420px;
       height: 250px;
       padding: 10px;
       box-sizing: border-box;
       border-radius: var(--r-card);
     }
+    sc-version .page { max-width: none; }
     .cover {
       position: relative;
       flex: 1;
@@ -99,22 +88,12 @@ type Point = { x: number; y: number };
 })
 export class Show2PreloadersPage {
   protected readonly replayIcon = ruRotateCcw;
-  protected readonly origins = signal<(Point | null)[]>([null, null, null]);
+  protected readonly origin = signal<Point | null>(null);
 
-  protected readonly words: { name: string; label: string; variant: RuWordsPreloaderVariant }[] = [
-    { name: 'A', label: 'Lifting curtain', variant: 'curtain' },
-    { name: 'B', label: 'Ruby aperture', variant: 'aperture' },
-    { name: 'C', label: 'Parting lids', variant: 'split' },
-  ];
-  protected readonly pixels: { name: string; label: string; variant: RuPixelPreloaderVariant }[] = [
-    { name: 'A', label: 'Radial dissolve', variant: 'radial' },
-    { name: 'B', label: 'Dot wave', variant: 'dots' },
-    { name: 'C', label: 'Dither wipe', variant: 'dither' },
-  ];
-  protected readonly counters: { name: string; label: string; variant: RuCounterPreloaderVariant }[] = [
-    { name: 'A', label: 'Corner count', variant: 'corner' },
-    { name: 'B', label: 'Ring iris', variant: 'ring' },
-    { name: 'C', label: 'Rising fill', variant: 'rise' },
+  protected readonly counters: { label: string; variant: RuCounterPreloaderVariant }[] = [
+    { label: 'Corner count (default)', variant: 'corner' },
+    { label: 'Ring iris', variant: 'ring' },
+    { label: 'Rising fill', variant: 'rise' },
   ];
 
   /** Replays a preloader; the pixel dissolve starts from the replay button (origin rule). */
@@ -122,9 +101,7 @@ export class Show2PreloadersPage {
     if (pre instanceof RuPixelPreloader) {
       const button = (event.currentTarget as HTMLElement).getBoundingClientRect();
       const page = (event.currentTarget as HTMLElement).closest('.page')!.getBoundingClientRect();
-      const at = { x: button.left + button.width / 2 - page.left, y: button.top + button.height / 2 - page.top };
-      const i = this.pixels.findIndex((v) => v.variant === pre.variant());
-      this.origins.update((list) => list.map((o, j) => (j === i ? at : o)));
+      this.origin.set({ x: button.left + button.width / 2 - page.left, y: button.top + button.height / 2 - page.top });
     }
     pre.play();
   }

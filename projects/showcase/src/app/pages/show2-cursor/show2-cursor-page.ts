@@ -3,7 +3,6 @@ import {
   RuCursor,
   RuCursorTrail,
   RuCursorTrailVariant,
-  RuCursorVariant,
   RuField,
   RuInput,
   RuShapeClip,
@@ -28,10 +27,7 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
   template: `
     <sc-page title="Cursor" lede="A follower that reacts to what it is over, and trails that follow the pointer. Mouse only.">
       <sc-section title="Follower">
-        <sc-versions id="follower">
-          @for (v of cursors; track v.name) {
-            <sc-version [name]="v.name" [label]="v.label">
-              <div class="region" ruShape ruLayer="1" [ruCursor]="v.variant">
+              <div class="region" ruShape ruLayer="1" ruCursor>
                 <a class="work" href="#" data-cursor-label="View" (click)="$event.preventDefault()">
                   <span class="cover" ruShape><img ruShapeClip src="sig/cover-3.jpg" alt="Project cover" /></span>
                   <span>Ruby Labs <ru-icon [icon]="arrow" /></span>
@@ -46,9 +42,6 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
                   <input ruInput placeholder="Search" aria-label="Search" />
                 </ru-field>
               </div>
-            </sc-version>
-          }
-        </sc-versions>
       </sc-section>
 
       <sc-section title="Trail">
@@ -117,14 +110,8 @@ export class Show2CursorPage {
   protected readonly star = ruStar;
   protected readonly search = ruSearch;
   protected readonly move = ruMove;
-  protected readonly cursors: { name: string; label: string; variant: RuCursorVariant }[] = [
-    { name: 'A', label: 'Lagging ring', variant: 'ring' },
-    { name: 'B', label: 'Snap highlight', variant: 'snap' },
-    { name: 'C', label: 'Ruby comet', variant: 'comet' },
-  ];
   protected readonly trails: { name: string; label: string; variant: RuCursorTrailVariant }[] = [
-    { name: 'A', label: 'Photo trail', variant: 'photo' },
-    { name: 'B', label: 'Icon chips', variant: 'chip' },
-    { name: 'C', label: 'Ring stamps', variant: 'stamp' },
+    { name: 'photo', label: 'Photo trail (default)', variant: 'photo' },
+    { name: 'icon', label: 'Icon trail', variant: 'icon' },
   ];
 }

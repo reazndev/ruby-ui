@@ -5,7 +5,6 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
-  computed,
   inject,
   input,
   output,
@@ -20,12 +19,10 @@ import { RuShapeAnimator } from '../../foundations/shape/animator';
 import { RuInteractive } from '../../foundations/interactions/interactive';
 import { RuLayer } from '../../foundations/shape/layer';
 import { RuShape } from '../../foundations/shape/shape';
-import { rectShape } from '../../foundations/shape/kinds';
 import { RuToolbarItem, injectBarHotItem } from '../../actions/toolbar';
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuIcon } from '../../icons/icon';
 import { RuIconData } from '../../icons/format';
-import { shelfShape } from './dock-kinds';
 
 export interface RuDockItem {
   readonly id: string;
@@ -35,20 +32,11 @@ export interface RuDockItem {
   readonly running?: boolean;
 }
 
-/**
- * - `magnify`: a +2 tray; icons grow out of it near the pointer and the tray widens with them.
- * - `shelf`: icons stand on a low shelf; a plate rises out of the shelf behind the hot icon,
- *   joined to it by concave corners, and slides along with the pointer.
- */
-export type RuDockVariant = 'magnify' | 'shelf';
-
 /** Peak scale under the pointer, and how far the swell reaches (in icon sizes, Gaussian sigma). */
 const PEAK = 1.55;
 const REACH = 1.35;
-/** Time constant (ms at speed ×1) of the follow that smooths the swell and the plate. */
+/** Time constant (ms at speed ×1) of the follow that smooths the swell and the tooltip. */
 const FOLLOW = 60;
-/** Margin of the shelf's plate around the hot icon. */
-const PLATE = 6;
 
 interface Metrics {
   size: number;
@@ -62,8 +50,9 @@ interface Metrics {
 const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
 
 /**
- * A row of app icons that magnify near the pointer, like a dock. Neighbours swell with the icon
- * under the pointer and the tray widens smoothly around them, so nothing jumps. One tooltip slides
+ * A row of app icons on a +2 tray that magnify near the pointer, like a dock. Icons grow out of the
+ * tray, neighbours swell with the icon under the pointer and the tray widens smoothly around them,
+ * so nothing jumps. One tooltip slides
  * between icons; a click bounces the icon. Arrow keys move focus (ng-primitives toolbar) and the
  * focused icon swells too. On touch there is no swell, a tap only bounces; at Instant nothing
  * swells or bounces.
@@ -80,16 +69,12 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
   hostDirectives: [NgpToolbar],
   host: {
     class: 'ru-dock',
-    '[attr.data-variant]': 'variant()',
     '[style.--dock-n]': 'items().length',
     '(pointermove)': 'track($event)',
     '(pointerleave)': 'track(null)',
   },
   template: `
-    <div #tray class="ru-dock-tray" [ruShape]="kind()" [ruShapeTarget]="plate()?.nativeElement" ruLayer="2">
-      @if (variant() === 'shelf') {
-        <span #plate class="ru-dock-plate" aria-hidden="true"></span>
-      }
+    <div #tray class="ru-dock-tray" ruShape ruLayer="2">
       @for (item of items(); track item.id) {
         <button
           type="button"
@@ -112,18 +97,15 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
 })
 export class RuDock {
   readonly items = input.required<readonly RuDockItem[]>();
-  readonly variant = input<RuDockVariant>('magnify');
   /** Emits the item that was clicked or tapped. */
   readonly activate = output<RuDockItem>();
 
-  protected readonly kind = computed(() => (this.variant() === 'shelf' ? shelfShape : rectShape));
   protected readonly tip = signal('');
   protected readonly tipOn = signal(false);
   protected readonly tipDir = signal(0);
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly tray = viewChild.required<ElementRef<HTMLElement>>('tray');
-  protected readonly plate = viewChild<ElementRef<HTMLElement>>('plate');
   private readonly tipEl = viewChild.required<ElementRef<HTMLElement>>('tipBox');
   private readonly shapes = viewChildren(RuShape);
   private readonly motion = inject(RuMotion);
@@ -135,8 +117,8 @@ export class RuDock {
   private client = { clientX: 0, clientY: 0 };
   private hot = -1;
   private scales: number[] = [];
-  /** The plate and tip follow the hot icon: x of its centre and its scale, smoothed. */
-  private follow = { x: 0, s: 1, on: 0 };
+  /** The tip follows the hot icon: x of its centre and its scale, smoothed. */
+  private follow = { x: 0, s: 1 };
   private metrics: Metrics | null = null;
   private stop: (() => void) | null = null;
   private running = false;
@@ -247,7 +229,7 @@ export class RuDock {
     return x;
   }
 
-  /** One frame: swell, tray width, plate and tip. Returns whether anything still moves. */
+  /** One frame: swell, tray width and tip. Returns whether anything still moves. */
   private step(now: number): boolean {
     const m = (this.metrics ??= this.measure());
     const n = this.items().length;
@@ -298,7 +280,6 @@ export class RuDock {
       }
     }
     const f = this.follow;
-    const on = this.hot >= 0 ? 1 : 0;
     if (this.hot >= 0) {
       const x = lefts[this.hot] + (m.size * this.scales[this.hot]) / 2;
       const s = this.scales[this.hot];
@@ -307,23 +288,11 @@ export class RuDock {
       f.s += (s - f.s) * k;
       if (Math.abs(x - f.x) > 0.3 || Math.abs(s - f.s) > 0.002) busy = true;
     }
-    f.on += (on - f.on) * k;
-    if (Math.abs(on - f.on) > 0.01) busy = true;
-    else f.on = on;
 
     const lift = m.size * (f.s - 1);
     const tip = this.tipEl().nativeElement.style;
     tip.setProperty('--x', `${f.x}px`);
     tip.setProperty('--lift', `${lift}px`);
-
-    const plate = this.plate()?.nativeElement.style;
-    if (plate) {
-      const w = m.size * f.s + PLATE * 2;
-      const h = (m.size * f.s + PLATE) * f.on;
-      plate.width = `${w}px`;
-      plate.height = `${h}px`;
-      plate.left = `${f.x - w / 2}px`;
-    }
     return busy;
   }
 }
