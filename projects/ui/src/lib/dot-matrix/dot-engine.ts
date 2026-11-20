@@ -335,10 +335,12 @@ export class DotEngine {
     this.dpr = globalThis.devicePixelRatio || 1;
     // Everything below is in whole device pixels: one sprite size, and every cell starts on a
     // pixel edge, so no dot is resampled and all of them look the same size at any ratio.
-    this.spritePad = this.paint.glow > 0 ? Math.ceil(dot * 0.6 * this.dpr) : 0;
+    const q = exactStep(this.dpr);
+    const up = (px: number) => Math.ceil(px / q) * q;
+    this.spritePad = this.paint.glow > 0 ? up(dot * 0.6 * this.dpr) : 0;
     const s = Math.max(1, Math.round(dot * this.dpr));
-    this.canvas.width = this.cellPx(cols - 1) + s + this.spritePad;
-    this.canvas.height = this.cellPx(rows - 1) + s + this.spritePad;
+    this.canvas.width = up(this.cellPx(cols - 1) + s + this.spritePad);
+    this.canvas.height = up(this.cellPx(rows - 1) + s + this.spritePad);
     this.canvas.style.width = `${this.canvas.width / this.dpr}px`;
     this.canvas.style.height = `${this.canvas.height / this.dpr}px`;
     this.canvas.style.left = this.canvas.style.top = `${-this.spritePad / this.dpr}px`;
@@ -488,6 +490,19 @@ function matchPoints(sources: Point[], targets: Point[]): [Point | null, Point |
   targets.forEach((t, ti) => usedT.has(ti) || pairs.push([nearest(t, sources), t]));
   sources.forEach((s, si) => usedS.has(si) || pairs.push([s, { ...nearest(s, targets) }]));
   return pairs;
+}
+
+/**
+ * The smallest number of device pixels whose CSS size is exact in the browser's layout units
+ * (1/64 px), such as 3 at a ratio of 1.5. A canvas sized in these steps is drawn 1:1; any other
+ * size is rescaled by a hair, which blurs some dots more than others.
+ */
+function exactStep(dpr: number): number {
+  for (let q = 1; q <= 16; q++) {
+    const units = (q / dpr) * 64;
+    if (Math.abs(units - Math.round(units)) < 1e-6) return q;
+  }
+  return 1;
 }
 
 function shapePath(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, shape: DotShape): void {
