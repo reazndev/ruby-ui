@@ -46,13 +46,19 @@ export class RuAnimateHeight {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      ({ height: this.height, width: this.width } = this.host.getBoundingClientRect());
+      this.follow();
       // DOM changes (children, text, attributes like data-open/data-closed/hidden/class/style)
       // start the animation in a microtask, before paint. Size changes from anything else (an image
       // loading, a font resolving, a resized child) arrive through the ResizeObserver, which also
       // runs before paint; only direct content children are observed so animating the host does
       // not feed back into the observer.
-      const resize = new ResizeObserver(() => this.update());
+      // Content that animates its own size (a CSS transition, a nested animate-height) already
+      // moves smoothly, so the host just follows it. Tweening over it would put the host back to
+      // its old height inside this callback, resizing ancestors that other observers (the shape
+      // engine) just measured: the browser reports that as a ResizeObserver loop.
+      const resize = new ResizeObserver((entries) =>
+        !this.running() && entries.some((e) => e.target.getAnimations({ subtree: true }).length) ? this.follow() : this.update(),
+      );
       const watch = (nodes: Iterable<Node>) => {
         for (const n of nodes) {
           if (!(n instanceof Element) || n.matches('.ru-shape, .ru-shape-ring')) continue;
@@ -117,6 +123,11 @@ export class RuAnimateHeight {
       ],
       { duration: this.motion.ms(RU_DURATION.move), easing: RU_EASE.out },
     );
+  }
+
+  /** Takes the current size as the resting one. */
+  private follow(): void {
+    ({ height: this.height, width: this.width } = this.host.getBoundingClientRect());
   }
 
   private running(): Animation | undefined {
