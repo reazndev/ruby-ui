@@ -10,12 +10,13 @@ import {
   untracked,
 } from '@angular/core';
 import { RuButton } from '../../actions/button';
+import { RuCollapsible, RuCollapsibleContent, RuCollapsibleTrigger } from '../../display/collapsible';
 import { RuProgress } from '../../display/progress';
-import { RuAnimateHeight } from '../../effects/animate-height';
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuSlidingNumber } from '../../effects/sliding-number';
 import { RuShape } from '../../foundations/shape';
-import { RuIcon, ruCheck, ruCircle, ruCircleCheck } from '../../icons';
+import { RuIcon, ruCircle, ruCircleCheck } from '../../icons';
+import { RuSurface } from '../../layout/surface';
 
 /** One first-use step. */
 export interface RuOnboardingStep {
@@ -28,22 +29,23 @@ export interface RuOnboardingStep {
 }
 
 /**
- * - `list`: a raised card with a progress bar and every step; the next step opens to show its
- *   description and action.
- * - `ring`: compact: a progress ring, only the next step, and one dot per step.
- * - `timeline`: steps on a vertical line that fills up to the next step.
+ * - `ring`: compact: a progress ring, only the next step, and one bar per step.
+ * - `list`: a progress bar and every step; the next step opens to show its description and action.
  */
-export type RuOnboardingLook = 'list' | 'ring' | 'timeline';
+export type RuOnboardingLook = 'ring' | 'list';
+
+/** The user closed every step by hand. */
+const NONE = '';
 
 /**
- * A first-use checklist with progress. When a step turns done, its check draws in with a spring,
- * the progress moves and the next step opens.
+ * A first-use checklist with progress on a raised card. When a step turns done, its mark pops
+ * with a spring, the progress moves and the next step comes up.
  *
  *   <ru-onboarding-checklist heading="Get started" [steps]="steps()" (start)="run($event)" />
  */
 @Component({
   selector: 'ru-onboarding-checklist',
-  imports: [RuShape, RuIcon, RuButton, RuProgress, RuSlidingNumber, RuAnimateHeight, RuContentSwap],
+  imports: [RuSurface, RuShape, RuIcon, RuButton, RuProgress, RuSlidingNumber, RuContentSwap, RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-onboarding', '[attr.data-look]': 'look()' },
@@ -53,20 +55,21 @@ export type RuOnboardingLook = 'list' | 'ring' | 'timeline';
 export class RuOnboardingChecklist {
   readonly heading = input('Get started');
   readonly steps = input.required<readonly RuOnboardingStep[]>();
-  readonly look = input<RuOnboardingLook>('list');
+  readonly look = input<RuOnboardingLook>('ring');
   /** The user pressed a step's action. */
   readonly start = output<RuOnboardingStep>();
 
-  protected readonly icons = { todo: ruCircle, done: ruCircleCheck, check: ruCheck };
+  protected readonly icons = { todo: ruCircle, done: ruCircleCheck };
   protected readonly total = computed(() => this.steps().length);
   protected readonly doneCount = computed(() => this.steps().filter((s) => s.done).length);
   /** The first step not done yet. */
   protected readonly next = computed(() => this.steps().find((s) => !s.done) ?? null);
-  /** A step the user opened by hand; otherwise the next step is open. */
+  /** A step the user opened (or `NONE` after closing one) by hand; otherwise the next step is open. */
   private readonly picked = signal<string | null>(null);
   protected readonly open = computed(() => {
-    const picked = this.steps().find((s) => s.id === this.picked() && !s.done);
-    return picked?.id ?? this.next()?.id ?? null;
+    const picked = this.picked();
+    if (picked === NONE) return null;
+    return this.steps().find((s) => s.id === picked && !s.done)?.id ?? this.next()?.id ?? null;
   });
   /** Steps that turned done since the last change; only they play the check animation. */
   protected readonly fresh = signal<ReadonlySet<string>>(new Set());
@@ -77,14 +80,17 @@ export class RuOnboardingChecklist {
     effect(() => {
       const done = new Set(this.steps().filter((s) => s.done).map((s) => s.id));
       untracked(() => {
-        if (!first) this.fresh.set(new Set([...done].filter((id) => !before.has(id))));
+        const fresh = first ? [] : [...done].filter((id) => !before.has(id));
+        this.fresh.set(new Set(fresh));
+        // A finished step hands over to the next one, even after the user closed them all.
+        if (fresh.length) this.picked.set(null);
         before = done;
         first = false;
       });
     });
   }
 
-  protected toggle(step: RuOnboardingStep): void {
-    if (!step.done) this.picked.set(step.id);
+  protected openChange(step: RuOnboardingStep, open: boolean): void {
+    this.picked.set(open ? step.id : NONE);
   }
 }

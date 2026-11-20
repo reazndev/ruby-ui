@@ -1,38 +1,27 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
-import { RuShape } from '../../foundations/shape';
-
-/**
- * - `art`: the art slot (a dot-matrix icon, loader or text) above one centred line and the action.
- * - `ascii`: a terminal: ASCII art (`ru-ascii-drawing`) and the line left-aligned in a −2 well.
- * - `quiet`: no art; one left-aligned line and the action, for panels and secondary views.
- */
-export type RuStateLook = 'art' | 'ascii' | 'quiet';
-
-/** The illustration slot of `ru-state-view`. */
-@Directive({ selector: '[ruStateArt]', host: { class: 'ru-state-art', 'aria-hidden': 'true' } })
-export class RuStateArt {}
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
 
 /**
  * What a page or panel shows when it has nothing to show: empty, failed to load, or not found.
- * One art slot, one line, one action.
+ * One line and one action (projected), left-aligned on one row when they fit.
  *
  *   <ru-state-view heading="No issues yet">
- *     <ru-dot-icon ruStateArt name="mail" />
- *     <button ruButton variant="primary">New issue</button>
+ *     <button ruButton size="sm" [icon]="ruPlus">New issue</button>
  *   </ru-state-view>
  *
- * `alert` makes the line an alert for screen readers (use it for errors).
+ * `code` turns it into a whole page: the code in large type, centred above the line and the
+ * action, as a 404 shows it. `alert` makes the line an alert for screen readers (use it for errors).
+ *
+ *   <ru-state-view code="404" heading="This page doesn’t exist">…</ru-state-view>
  */
 @Component({
   selector: 'ru-state-view',
-  imports: [RuShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-state', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-state', '[attr.data-page]': 'code() ? "" : null' },
   template: `
-    <div class="ru-state-stack" ruShape [attr.data-layer]="look() === 'ascii' ? -2 : null">
-      @if (look() !== 'quiet') {
-        <ng-content select="[ruStateArt]" />
+    <div class="ru-state-stack">
+      @if (code()) {
+        <span class="ru-state-code">{{ code() }}</span>
       }
       <p class="ru-state-line" [attr.role]="alert() ? 'alert' : null">{{ heading() }}</p>
       <div class="ru-state-action"><ng-content /></div>
@@ -42,8 +31,7 @@ export class RuStateArt {}
 })
 export class RuStateView {
   readonly heading = input.required<string>();
-  readonly look = input<RuStateLook>('art');
+  /** A status code shown large above the line, e.g. `404`. */
+  readonly code = input<string>('');
   readonly alert = input(false, { transform: booleanAttribute });
 }
-
-export const RU_STATE_VIEW = [RuStateView, RuStateArt] as const;

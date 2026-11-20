@@ -1,20 +1,10 @@
 <ng-template #panelTpl>
-  <div class="ru-cmd-backdrop" ngpDialogOverlay [attr.data-variant]="variant()">
-    <div
-      #panel
-      class="ru-cmd"
-      ngpDialog
-      aria-label="Command menu"
-      ruShape
-      ruLayer="2"
-      [ruHotkeyScope]="scope"
-      [attr.data-variant]="variant()"
-    >
-      <div class="ru-cmd-head" ruShape [attr.data-layer]="variant() === 'spotlight' ? -1 : null">
+  <div class="ru-cmd-backdrop" ngpDialogOverlay>
+    <div #panel class="ru-cmd" ngpDialog aria-label="Command menu" ruShape ruLayer="2" [ruHotkeyScope]="scope">
+      <div class="ru-cmd-head">
         @if (page(); as p) {
-          <button type="button" class="ru-cmd-crumb" ruShape ruLayer="-1" (click)="back()" [attr.aria-label]="'Back from ' + p.label">
-            <ru-icon [icon]="icons.back" />
-            <span>{{ p.label }}</span>
+          <button ruButton variant="ghost" size="sm" class="ru-cmd-crumb" [icon]="icons.back" (click)="back()" [attr.aria-label]="'Back from ' + p.label">
+            {{ p.label }}
           </button>
         } @else {
           <ru-icon class="ru-cmd-glass" [icon]="icons.search" />
@@ -35,103 +25,73 @@
           (input)="onInput($any($event.target).value)"
           (keydown)="keydown($event)"
         />
-        @if (variant() === 'spotlight') {
-          <button
-            type="button"
-            class="ru-cmd-more"
-            aria-label="Actions"
-            [ruMenuTrigger]="actionsTpl"
-            ruMenuTriggerPlacement="bottom-end"
-            [ruMenuTriggerDisabled]="!activeHit()"
-            (focus)="actionsFocused()"
-          >
-            <ru-icon [icon]="icons.more" />
-          </button>
-        } @else if (variant() === 'palette') {
-          <ru-kbd keys="esc" />
-        }
+        <ru-kbd keys="esc" />
       </div>
 
-      <div class="ru-cmd-body">
-        <div #list class="ru-cmd-list" ruAnimateHeight role="listbox" [id]="listId" aria-label="Commands">
-          <ru-content-swap class="ru-cmd-pages" [key]="stack().length" [direction]="direction()" distance="32px">
-            @for (depth of [stack().length]; track depth) {
-              <span class="ru-cmd-highlight" [ruIndicator]="activeOption()?.el" ruShape></span>
-            }
-            @for (section of sections(); track section.name; let s = $index) {
-              <div class="ru-cmd-section" role="group" [attr.aria-labelledby]="section.name ? listId + '-g' + s : null">
-                @if (section.name) {
-                  <div class="ru-cmd-heading" [id]="listId + '-g' + s">{{ section.name }}</div>
-                }
-                @for (hit of section.hits; track hit.key) {
-                  <div [ruCommandOption]="hit" (click)="choose(hit)">
-                    @if (hit.command.icon; as icon) {
-                      @if (variant() === 'raycast') {
-                        <span class="ru-cmd-icon" ruShape ruLayer="1" ruPaint="control"><ru-icon [icon]="icon" /></span>
-                      } @else {
-                        <span class="ru-cmd-icon"><ru-icon [icon]="icon" /></span>
-                      }
-                    }
-                    <span class="ru-cmd-label">
-                      @for (p of hit.path; track p.id) {
-                        <span class="ru-cmd-path">{{ p.label }}</span>
-                        <ru-icon class="ru-cmd-sep" [icon]="icons.open" />
-                      }
-                      <span class="ru-cmd-text">{{ hit.command.label }}</span>
-                    </span>
-                    @if (hit.command.hint) {
-                      <span class="ru-cmd-hint">{{ hit.command.hint }}</span>
-                    }
-                    @if (hit.command.shortcut) {
-                      <ru-kbd [keys]="hit.command.shortcut" />
-                    }
-                    @if (hit.command.children) {
-                      <ru-icon class="ru-cmd-chevron" [icon]="icons.open" />
-                    }
-                  </div>
-                }
-              </div>
-            } @empty {
-              <p class="ru-cmd-empty">No results</p>
-            }
-          </ru-content-swap>
-        </div>
-
-        @if (variant() !== 'spotlight') {
-          <div class="ru-cmd-foot">
-            @if (variant() === 'palette') {
-              <span class="ru-cmd-keys" aria-hidden="true">
-                <span><ru-kbd keys="up" /><ru-kbd keys="down" /></span>
-                <span><ru-kbd keys="enter" />{{ activeHit() ? primaryLabel(activeHit()!.command) : 'Open' }}</span>
-              </span>
-            } @else {
-              <span class="ru-cmd-where">
-                <ru-icon [icon]="page()?.icon ?? icons.search" />
-                {{ page()?.label ?? 'Search' }}
-              </span>
-              @if (activeHit(); as hit) {
-                <span class="ru-cmd-primary">{{ primaryLabel(hit.command) }}<ru-kbd keys="enter" /></span>
+      <div #list class="ru-cmd-list" ruAnimateHeight role="listbox" [id]="listId" aria-label="Commands">
+        <ru-content-swap class="ru-cmd-pages" [key]="stack().length" [direction]="direction()" distance="32px">
+          @for (depth of [stack().length]; track depth) {
+            <span class="ru-cmd-highlight" [ruIndicator]="activeOption()?.el" ruShape></span>
+          }
+          @for (section of sections(); track section.name; let s = $index) {
+            <div class="ru-cmd-section" role="group" [attr.aria-labelledby]="section.name ? listId + '-g' + s : null">
+              @if (section.name) {
+                <div class="ru-cmd-heading" [id]="listId + '-g' + s">{{ section.name }}</div>
               }
-            }
-            <button
-              type="button"
-              class="ru-cmd-actions"
-              [ruMenuTrigger]="actionsTpl"
-              ruMenuTriggerPlacement="top-end"
-              [ruMenuTriggerDisabled]="!activeHit()"
-              (focus)="actionsFocused()"
-            >
-              Actions<ru-kbd keys="mod+k" />
-            </button>
-          </div>
-        }
+              @for (hit of section.hits; track hit.key) {
+                <div [ruCommandOption]="hit" (click)="choose(hit)">
+                  @if (hit.command.icon; as icon) {
+                    <ru-icon class="ru-cmd-icon" [icon]="icon" />
+                  }
+                  <span class="ru-cmd-label">
+                    @for (p of hit.path; track p.id) {
+                      <span class="ru-cmd-path">{{ p.label }}</span>
+                      <ru-icon class="ru-cmd-sep" [icon]="icons.open" />
+                    }
+                    <span class="ru-cmd-text">{{ hit.command.label }}</span>
+                  </span>
+                  @if (hit.command.hint) {
+                    <span class="ru-cmd-hint">{{ hit.command.hint }}</span>
+                  }
+                  @if (hit.command.shortcut) {
+                    <ru-kbd [keys]="hit.command.shortcut" />
+                  }
+                  @if (hit.command.children) {
+                    <ru-icon class="ru-cmd-chevron" [icon]="icons.open" />
+                  }
+                </div>
+              }
+            </div>
+          } @empty {
+            <p class="ru-cmd-empty">No results</p>
+          }
+        </ru-content-swap>
+      </div>
+
+      <div class="ru-cmd-foot">
+        <span class="ru-cmd-keys" aria-hidden="true">
+          <span><ru-kbd keys="up" /><ru-kbd keys="down" /></span>
+          <span><ru-kbd keys="enter" />{{ activeHit() ? primaryLabel(activeHit()!.command) : 'Open' }}</span>
+        </span>
+        <button
+          ruButton
+          variant="ghost"
+          size="sm"
+          class="ru-cmd-actions"
+          [ruMenuTrigger]="actionsTpl"
+          ruMenuTriggerPlacement="top-end"
+          [ruMenuTriggerDisabled]="!activeHit()"
+          (focus)="actionsFocused()"
+        >
+          Actions<ru-kbd keys="mod+k" />
+        </button>
       </div>
     </div>
   </div>
 </ng-template>
 
 <ng-template #actionsTpl>
-  <ru-menu class="ru-cmd-action-menu" variant="compact" [ruHotkeyScope]="scope + '-actions'">
+  <ru-menu class="ru-cmd-action-menu" [ruHotkeyScope]="scope + '-actions'">
     @if (activeHit(); as hit) {
       <div ruMenuLabel>{{ hit.command.label }}</div>
       <button ruMenuItem (click)="choose(hit)">

@@ -16,8 +16,8 @@ const STEPS: RuOnboardingStep[] = [
   template: `
     <sc-page title="Onboarding checklist" lede="First-use steps with progress.">
       <sc-versions>
-        @for (v of versions; track v.look; let i = $index) {
-          <sc-version [name]="v.name" [label]="v.label">
+        @for (v of looks; track v.look; let i = $index) {
+          <sc-version [name]="v.look" [label]="v.label">
             <ru-onboarding-checklist [look]="v.look" [steps]="steps[i]()" (start)="complete(i, $event)" />
           </sc-version>
         }
@@ -30,12 +30,11 @@ const STEPS: RuOnboardingStep[] = [
 })
 export class PatOnboardingPage {
   protected readonly reset = ruRotateCcw;
-  protected readonly versions: { name: string; label: string; look: RuOnboardingLook }[] = [
-    { name: 'A', label: 'Checklist card', look: 'list' },
-    { name: 'B', label: 'Ring and next step', look: 'ring' },
-    { name: 'C', label: 'Timeline', look: 'timeline' },
+  protected readonly looks: { look: RuOnboardingLook; label: string }[] = [
+    { look: 'ring', label: 'Ring and next step, default' },
+    { look: 'list', label: 'Checklist card' },
   ];
-  protected readonly steps = this.versions.map(() => signal(STEPS));
+  protected readonly steps = this.looks.map(() => signal(STEPS));
 
   /** The demo finishes a step a moment after its action is pressed. */
   protected complete(i: number, step: RuOnboardingStep): void {
