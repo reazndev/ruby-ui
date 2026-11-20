@@ -37,15 +37,14 @@ import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
 import { ruChevronLeft, ruChevronRight } from '../icons/icons';
-import { RU_CALENDAR_HOVER, RuRangeBand, RuRangeLook } from './range-band';
+import { RU_CALENDAR_HOVER, RuRangeBand } from './range-band';
 import { addDays, sameDay, startOfWeek } from './dates';
 
 /**
- * - `disc`: plain day numbers; the picked day is a raised ruby disc.
- * - `well`: every day sits in a soft −1 well; the picked one rises to a +1 cap with ruby text.
+ * - `month`: the whole month; the picked day is a raised ruby disc.
  * - `week`: one week at a time, a compact strip for tight spaces.
  */
-export type RuCalendarLook = 'disc' | 'well' | 'week';
+export type RuCalendarView = 'month' | 'week';
 
 /** Monday first. Override with ng-primitives' `provideDatePickerConfig`. */
 const CONFIG = provideDatePickerConfig({ firstDayOfWeek: 1 });
@@ -86,13 +85,13 @@ export class RuCalendarRow {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: RU_CALENDAR_HOVER, useFactory: () => signal<Date | null>(null) }],
-  host: { class: 'ru-cal', '[attr.data-look]': 'look()', '[attr.data-band]': 'isRange ? band() : null' },
+  host: { class: 'ru-cal', '[attr.data-view]': 'view()' },
   template: `
     <header class="ru-cal-head">
       <h2 class="ru-cal-title" ngpDatePickerLabel>
         <ru-content-swap [key]="title()" [direction]="dir()" distance="14px">{{ title() }}</ru-content-swap>
       </h2>
-      @if (look() === 'week') {
+      @if (view() === 'week') {
         <button type="button" class="ru-cal-nav" aria-label="Previous week" (click)="shiftWeek(-1)"><ru-icon [icon]="prev" /></button>
         <button type="button" class="ru-cal-nav" aria-label="Next week" (click)="shiftWeek(1)"><ru-icon [icon]="next" /></button>
       } @else {
@@ -109,7 +108,7 @@ export class RuCalendarRow {
       <div class="ru-cal-grid" ngpDatePickerGrid #grid (pointerover)="hoverDay($event)" (pointerleave)="hover.set(null)">
         <div *ngpDatePickerRowRender ruCalendarRow>
           @if (isRange) {
-            <ru-range-band [look]="band()" />
+            <ru-range-band />
           }
           <div class="ru-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
             <button type="button" class="ru-cal-day" ngpDatePickerDateButton [attr.data-date]="date.getTime()">{{ date.getDate() }}</button>
@@ -121,9 +120,7 @@ export class RuCalendarRow {
   styleUrl: './calendar.scss',
 })
 export class RuCalendarMonth {
-  readonly look = input<RuCalendarLook>('disc');
-  /** How a range calendar draws the days between the ends. */
-  readonly band = input<RuRangeLook>('bridge');
+  readonly view = input<RuCalendarView>('month');
 
   private readonly single = injectDatePickerState<Date>({ optional: true });
   private readonly range = injectDateRangePickerState<Date>({ optional: true });
@@ -150,14 +147,14 @@ export class RuCalendarMonth {
   });
 
   /** What the grid shows: a month, or one week in the strip. Changes play the swap. */
-  private readonly view = computed(() => {
+  private readonly page = computed(() => {
     const d = this.focused();
-    if (this.look() !== 'week') return d.getFullYear() * 12 + d.getMonth();
+    if (this.view() !== 'week') return d.getFullYear() * 12 + d.getMonth();
     return Math.round(startOfWeek(d, this.state().firstDayOfWeek()).getTime() / 864e5 / 7);
   });
   /** Direction of the last view change: 1 forward, -1 back. */
   protected readonly dir = linkedSignal<number, number>({
-    source: this.view,
+    source: this.page,
     computation: (view, prev) => (prev ? Math.sign(view - prev.source) || prev.value : 1),
   });
 
@@ -169,7 +166,7 @@ export class RuCalendarMonth {
     let snap: SwapSnapshot | null = null;
     afterRenderEffect({
       write: () => {
-        const view = this.view();
+        const page = this.page();
         // Re-snapshot whenever what the grid draws changes, so the leaving copy is current.
         this.single()?.date();
         this.range()?.startDate();
@@ -178,7 +175,7 @@ export class RuCalendarMonth {
         untracked(() => {
           const viewport = this.viewport().nativeElement;
           const grid = this.grid().nativeElement;
-          if (shown !== undefined && view !== shown && snap && !this.motion.instant()) {
+          if (shown !== undefined && page !== shown && snap && !this.motion.instant()) {
             playSwap(viewport, grid, snap, {
               dir: this.dir(),
               axis: 'x',
@@ -187,7 +184,7 @@ export class RuCalendarMonth {
               easing: RU_EASE.io,
             });
           }
-          shown = view;
+          shown = page;
           snap = snapshotSwap(viewport, grid);
         });
       },
@@ -208,8 +205,7 @@ export class RuCalendarMonth {
  * A month grid for picking one date, on ng-primitives date picker.
  *
  *   <ru-calendar [(date)]="due" />
- *   <ru-calendar look="well" [(date)]="due" />
- *   <ru-calendar look="week" [(date)]="due" />
+ *   <ru-calendar view="week" [(date)]="due" />
  *
  * Today is marked with a dot; the picked day is ruby. `bare` drops the card, for use inside a
  * popover or sheet.
@@ -236,18 +232,17 @@ export class RuCalendarMonth {
     RuShape,
   ],
   host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : 1' },
-  template: `<ru-calendar-month [look]="look()" />`,
+  template: `<ru-calendar-month [view]="view()" />`,
   styleUrl: './calendar.scss',
 })
 export class RuCalendar {
-  readonly look = input<RuCalendarLook>('disc');
+  readonly view = input<RuCalendarView>('month');
   readonly bare = input(false, { transform: booleanAttribute });
 }
 
 /**
- * A month grid for picking a start and an end, on ng-primitives date range picker. The days between
- * are joined by a band; with `band="bridge"` it narrows into a neck between the two ruby ends with
- * concave joins (shape engine `bridgeShape`). While only the start is picked, the band previews
+ * A month grid for picking a start and an end, on ng-primitives date range picker. The ends are
+ * ruby discs and a tinted pill band joins them. While only the start is picked, the band previews
  * the range to the day under the pointer.
  *
  *   <ru-range-calendar [(startDate)]="from" [(endDate)]="to" />
@@ -279,10 +274,9 @@ export class RuCalendar {
     RuShape,
   ],
   host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : 1' },
-  template: `<ru-calendar-month [band]="band()" />`,
+  template: `<ru-calendar-month />`,
   styleUrl: './calendar.scss',
 })
 export class RuRangeCalendar {
-  readonly band = input<RuRangeLook>('bridge');
   readonly bare = input(false, { transform: booleanAttribute });
 }

@@ -5,6 +5,7 @@ import { SC_KIT } from '../../kit/kit';
 
 const today = new Date();
 const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 @Component({
   selector: 'sc-pick-calendar-page',
@@ -13,51 +14,47 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
   template: `
     <sc-page title="Calendar" lede="Months slide the way you travel. Today has a dot.">
       <sc-versions>
-        <sc-version name="A" label="Ruby disc">
+        <sc-version name="month" label="Default">
           <div class="col">
-            <ru-calendar [(date)]="a" />
-            <p class="note">{{ a() | date: 'mediumDate' }}</p>
+            <ru-calendar [(date)]="month" />
+            <p class="note">{{ month() | date: 'mediumDate' }}</p>
           </div>
         </sc-version>
-        <sc-version name="B" label="Soft wells">
+        <sc-version name="week" label="Week strip">
           <div class="col">
-            <ru-calendar look="well" [(date)]="b" />
-            <p class="note">{{ b() | date: 'mediumDate' }}</p>
-          </div>
-        </sc-version>
-        <sc-version name="C" label="Week strip">
-          <div class="col">
-            <ru-calendar look="week" [(date)]="c" />
-            <p class="note">{{ c() | date: 'mediumDate' }}</p>
+            <ru-calendar view="week" [(date)]="week" />
+            <p class="note">{{ week() | date: 'mediumDate' }}</p>
           </div>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Range">
-        <sc-versions class="full">
-          <sc-version name="A" label="Concave bridge">
-            <ru-range-calendar [(startDate)]="from" [(endDate)]="to" />
-          </sc-version>
-          <sc-version name="B" label="Pill band">
-            <ru-range-calendar band="pill" [(startDate)]="from2" [(endDate)]="to2" />
-          </sc-version>
-          <sc-version name="C" label="Well days">
-            <ru-range-calendar band="cells" [(startDate)]="from3" [(endDate)]="to3" />
-          </sc-version>
-        </sc-versions>
+        <div class="col">
+          <ru-range-calendar [(startDate)]="from" [(endDate)]="to" />
+          <p class="note">{{ from() | date: 'MMM d' }} → {{ to() | date: 'MMM d' }}</p>
+        </div>
+      </sc-section>
+
+      <sc-section title="Disabled days">
+        <div class="col">
+          <ru-calendar [dateDisabled]="weekend" [min]="min" [(date)]="workday" />
+          <p class="note">Weekends and days before yesterday are off</p>
+        </div>
+        <div class="col">
+          <ru-calendar disabled [date]="month()" />
+          <p class="note">Disabled</p>
+        </div>
       </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickCalendarPage {
-  protected readonly a = signal<Date | undefined>(day(2));
-  protected readonly b = signal<Date | undefined>(day(-3));
-  protected readonly c = signal<Date | undefined>(day(1));
+  protected readonly month = signal<Date | undefined>(day(2));
+  protected readonly week = signal<Date | undefined>(day(1));
   protected readonly from = signal<Date | undefined>(day(-2));
   protected readonly to = signal<Date | undefined>(day(9));
-  protected readonly from2 = signal<Date | undefined>(day(-2));
-  protected readonly to2 = signal<Date | undefined>(day(9));
-  protected readonly from3 = signal<Date | undefined>(day(-2));
-  protected readonly to3 = signal<Date | undefined>(day(9));
+  protected readonly workday = signal<Date | undefined>(undefined);
+  protected readonly weekend = weekend;
+  protected readonly min = day(-1);
 }

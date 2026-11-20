@@ -32,11 +32,10 @@ export interface RuSegmentSpec {
 }
 
 /**
- * - `well`: segments in a −1 pill; the focused one gets a ruby tint.
+ * - `tint`: the focused segment gets a ruby tint.
  * - `thumb`: a raised thumb springs to the focused segment (sliding indicator).
- * - `roll`: like `well`, and digits roll to each new value.
  */
-export type RuSegmentsLook = 'well' | 'thumb' | 'roll';
+export type RuSegmentsLook = 'tint' | 'thumb';
 
 /** What a key press does to a segment. `advance` moves focus to the next segment. */
 export interface SegmentStep {
@@ -126,10 +125,7 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
         [attr.data-focused]="focused() === i ? '' : null"
         (focus)="focus(i)"
         (keydown)="key($event, i)"
-        >@if (look() === 'roll' && values()[i] !== null && !spec.names) {<ru-sliding-number
-            [value]="values()[i]!"
-            [format]="{ minimumIntegerDigits: spec.digits, useGrouping: false }"
-          />} @else {<span>{{ text(spec, values()[i]) }}</span>}</span
+        ><span>{{ text(spec, values()[i]) }}</span></span
       >
       @if (spec.separator) {
         <span class="ru-segment-sep" aria-hidden="true">{{ spec.separator }}</span>
@@ -141,7 +137,7 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
 export class RuSegments {
   readonly specs = input.required<readonly RuSegmentSpec[]>();
   readonly values = model.required<(number | null)[]>();
-  readonly look = input<RuSegmentsLook>('well');
+  readonly look = input<RuSegmentsLook>('tint');
   readonly disabled = input(false, { transform: booleanAttribute });
 
   protected readonly focused = signal<number | null>(null);

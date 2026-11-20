@@ -12,7 +12,7 @@ import { RuFormControl, provideValueAccessor } from '../choice/form-control';
 import { RuField } from '../fields/field';
 import { RuIcon } from '../icons/icon';
 import { ruClock } from '../icons/icons';
-import { RuSegmentSpec, RuSegments, RuSegmentsLook } from './segments';
+import { RuSegmentSpec, RuSegments } from './segments';
 
 const HOURS_24: RuSegmentSpec = { key: 'h', label: 'Hours', min: 0, max: 23, digits: 2, placeholder: '––', separator: ':' };
 const HOURS_12: RuSegmentSpec = { ...HOURS_24, min: 1, max: 12 };
@@ -39,7 +39,7 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
  * 24-hour time, or null while incomplete.
  *
  *   <ru-time-field [(value)]="start" aria-label="Start time" />
- *   <ru-time-field look="thumb" hour12 [(value)]="start" />
+ *   <ru-time-field hour12 [(value)]="start" />
  *   <ru-time-field formControlName="start" />              reactive and template forms
  */
 @Component({
@@ -48,23 +48,21 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideValueAccessor(() => RuTimeField)],
-  host: { class: 'ru-time-field', role: 'group', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-time-field', role: 'group' },
   template: `
     <ru-field (click)="segments.focusFirst()">
       <ru-icon [icon]="clock" />
-      <ru-segments #segments [specs]="specs()" [values]="parts()" (valuesChange)="change($event)" [look]="look()" [disabled]="isDisabled()" />
+      <ru-segments #segments [specs]="specs()" [values]="parts()" (valuesChange)="change($event)" look="thumb" [disabled]="isDisabled()" />
     </ru-field>
   `,
   styles: `
     .ru-time-field { display: inline-block; vertical-align: top; }
-    .ru-time-field > .ru-field { gap: 6px; padding-left: 12px; padding-right: 8px; cursor: default; }
-    .ru-time-field[data-look='thumb'] > .ru-field { padding-right: 5px; }
+    .ru-time-field > .ru-field { gap: 6px; padding-left: 12px; padding-right: 5px; cursor: default; }
   `,
 })
 export class RuTimeField extends RuFormControl<string | null> {
   readonly value = model<string | null>(null);
   readonly hour12 = input(false, { transform: booleanAttribute });
-  readonly look = input<RuSegmentsLook>('well');
 
   protected readonly clock = ruClock;
   protected readonly specs = computed(() => (this.hour12() ? [HOURS_12, MINUTES, PERIOD] : [HOURS_24, MINUTES]));

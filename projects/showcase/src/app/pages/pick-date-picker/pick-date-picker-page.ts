@@ -15,19 +15,19 @@ const today = new Date();
   template: `
     <sc-page title="Date picker" lede="A field that opens a calendar. A sheet on phones.">
       <sc-versions>
-        <sc-version name="A" label="Field popover">
+        <sc-version name="presets" label="Default">
           <div class="col">
-            <ru-date-picker [(date)]="a" aria-label="Due date" />
-            <p class="note">{{ a() | date: 'mediumDate' }}</p>
+            <ru-date-picker [(date)]="a" placeholder="Due date" aria-label="Due date" />
+            <p class="note">{{ (a() | date: 'mediumDate') ?? '—' }}</p>
           </div>
         </sc-version>
-        <sc-version name="B" label="Pill presets">
+        <sc-version name="field" label="Field">
           <div class="col">
-            <ru-date-picker look="pill" [(date)]="b" placeholder="Due date" aria-label="Due date" />
-            <p class="note">{{ (b() | date: 'mediumDate') ?? '—' }}</p>
+            <ru-date-picker look="field" [(date)]="b" aria-label="Due date" />
+            <p class="note">{{ b() | date: 'mediumDate' }}</p>
           </div>
         </sc-version>
-        <sc-version name="C" label="Typed segments">
+        <sc-version name="segments" label="Typed segments">
           <div class="col">
             <ru-date-picker look="segments" [(date)]="c" aria-label="Due date" />
             <p class="note">{{ (c() | date: 'mediumDate') ?? '—' }}</p>
@@ -47,8 +47,8 @@ const today = new Date();
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickDatePickerPage {
-  protected readonly a = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3));
-  protected readonly b = signal<Date | undefined>(undefined);
+  protected readonly a = signal<Date | undefined>(undefined);
+  protected readonly b = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3));
   protected readonly c = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate()));
 
   protected readonly due = new FormControl<Date | undefined>(undefined);

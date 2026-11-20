@@ -6,7 +6,7 @@ export * from './select';
 export * from './inline-select';
 export * from './combobox';
 export * from './multi-select';
-export { type RangeSpan, type RuRangeLook, rangeBandShape } from './range-band';
+export { type RangeSpan, rangeBandShape } from './range-band';
 export * from './calendar';
 export * from './date-picker';
 export { type RuSegmentSpec, type RuSegmentsLook, RuSegments, segmentKey } from './segments';

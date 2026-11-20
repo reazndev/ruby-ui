@@ -10,7 +10,7 @@
   }
 }
 
-// A · The trigger: a raised +1 control, like the select (click to pick; typed segments stay −1).
+// The field trigger: a raised +1 control, like the select (click to pick; typed segments stay −1).
 .ru-date-field {
   display: inline-flex;
   align-items: center;
@@ -51,12 +51,11 @@
 .ru-date-placeholder {
   color: var(--fg-3);
 }
-.ru-date-picker[data-look='pill'] .ru-date-text,
 .ru-date-picker[data-look='presets'] .ru-date-text {
   flex: none;
 }
 
-// C · Typed segments with a calendar button at the end of the field.
+// Typed segments with a calendar button at the end of the field.
 .ru-date-segments {
   gap: 4px;
   padding-right: 4px;
