@@ -1,0 +1,158 @@
+// Global CSS for the custom cursor layer (ViewEncapsulation.None, every selector prefixed `ru-`).
+
+// The native pointer hides only while the custom one is drawn.
+[data-ru-cursor],
+[data-ru-cursor] * {
+  cursor: none !important;
+}
+
+.ru-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-toast, 60) + 1);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+
+  &[data-visible] {
+    opacity: 1;
+  }
+}
+
+.ru-cursor-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ru-cursor-shape {
+  transition:
+    fill var(--t-hover) var(--ease-out),
+    stroke var(--t-hover) var(--ease-out),
+    stroke-width var(--t-hover) var(--ease-out);
+}
+
+.ru-cursor-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 14px;
+  font: 600 12px/32px var(--font, inherit);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+
+.ru-cursor-layer[data-state='label'] .ru-cursor-label {
+  opacity: 1;
+  transition-delay: calc(var(--t-hover) * 0.5);
+}
+
+.ru-cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-fg);
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+
+// ── Ring: a ruby dot on the pointer, a quiet ring lagging behind ─────────
+
+.ru-cursor-layer[data-variant='ring'] {
+  .ru-cursor-shape {
+    fill: transparent;
+    stroke: color-mix(in oklab, var(--fg) 45%, transparent);
+    stroke-width: 1.5;
+  }
+
+  &[data-state='hover'] .ru-cursor-shape {
+    fill: color-mix(in oklab, var(--fg) 7%, transparent);
+    stroke: color-mix(in oklab, var(--fg) 22%, transparent);
+  }
+
+  &[data-state='label'] .ru-cursor-shape {
+    fill: var(--fg);
+    stroke: transparent;
+  }
+
+  &[data-state='caret'] .ru-cursor-shape {
+    fill: var(--accent-fg);
+    stroke: transparent;
+  }
+
+  .ru-cursor-label {
+    color: var(--page);
+  }
+
+  &:is([data-state='label'], [data-state='caret']) .ru-cursor-dot {
+    opacity: 0;
+  }
+}
+
+// ── Snap: a sunk highlight that wraps the control ───────────────────────
+
+.ru-cursor-layer[data-variant='snap'] {
+  .ru-cursor-dot {
+    display: none;
+  }
+
+  .ru-cursor-shape {
+    fill: color-mix(in oklab, var(--fg) 55%, transparent);
+    stroke: transparent;
+  }
+
+  &[data-state='hover'] .ru-cursor-shape {
+    fill: color-mix(in oklab, var(--fg) 8%, transparent);
+    stroke: color-mix(in oklab, var(--fg) 10%, transparent);
+    stroke-width: 1;
+  }
+
+  &[data-state='label'] .ru-cursor-shape {
+    fill: var(--fg);
+  }
+
+  &[data-state='caret'] .ru-cursor-shape {
+    fill: var(--fg);
+  }
+
+  .ru-cursor-label {
+    color: var(--page);
+  }
+}
+
+// ── Comet: one ruby blob that stretches along its travel ────────────────
+
+.ru-cursor-layer[data-variant='comet'] {
+  .ru-cursor-dot {
+    display: none;
+  }
+
+  .ru-cursor-shape {
+    fill: var(--accent);
+    stroke: color-mix(in oklab, #fff 18%, transparent);
+    stroke-width: 1;
+    filter: drop-shadow(0 2px 6px color-mix(in oklab, var(--ruby-900) 35%, transparent));
+  }
+
+  &[data-state='hover'] .ru-cursor-shape {
+    fill: color-mix(in oklab, var(--accent) 22%, transparent);
+    stroke: color-mix(in oklab, var(--accent) 55%, transparent);
+    filter: none;
+  }
+
+  &[data-state='caret'] .ru-cursor-shape {
+    fill: var(--accent-fg);
+    stroke: transparent;
+    filter: none;
+  }
+
+  .ru-cursor-label {
+    color: var(--ruby-on);
+  }
+}

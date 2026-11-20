@@ -1,0 +1,82 @@
+@use './preloader' as p;
+
+@include p.host;
+
+:host {
+  --ru-pre-bg: var(--page);
+  --ru-pre-fg: var(--fg);
+  font-family: inherit;
+}
+
+:host([data-variant='aperture']) {
+  --ru-pre-bg: var(--accent);
+  --ru-pre-fg: var(--ruby-on);
+}
+
+:host([data-variant='split']) {
+  --ru-pre-bg: var(--fg);
+  --ru-pre-fg: var(--page);
+}
+
+.panel {
+  @include p.fill;
+  overflow: visible;
+  fill: var(--ru-pre-bg);
+  // The panel sits above the page: its moving edge casts a soft shadow onto what it reveals.
+  filter: drop-shadow(0 6px 18px rgb(0 0 0 / calc(0.28 * var(--depth, 0.6))));
+}
+
+.word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ru-pre-fg);
+  font-size: clamp(28px, 9cqw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+// Every word after the first lands at once through a short blur; the first fades in slowly.
+.w {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  white-space: nowrap;
+  animation: ru-word-in var(--t-hover) var(--ease-out) backwards;
+
+  &::before {
+    content: '';
+    width: 0.22em;
+    height: 0.22em;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.85;
+  }
+
+  &.first {
+    animation: ru-word-first calc(var(--t-morph) * 1.4) var(--ease-out) backwards;
+  }
+}
+
+:host([data-variant='curtain']) .w::before {
+  background: var(--accent-fg);
+  opacity: 1;
+}
+
+@keyframes ru-word-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes ru-word-first {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.96);
+  }
+}

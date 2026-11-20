@@ -1,0 +1,58 @@
+// Global CSS for ru-number-flow (its cells are built in script, so the styles cannot be scoped).
+
+.ru-number-flow {
+  --ru-nf-h: 1.2em;
+  position: relative;
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ru-nf-h);
+  white-space: nowrap;
+}
+
+.ru-nf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ru-nf-row {
+  display: inline-flex;
+  align-items: flex-start;
+  height: var(--ru-nf-h);
+}
+
+.ru-nf-dg,
+.ru-nf-sym {
+  position: relative;
+  display: inline-block;
+  height: var(--ru-nf-h);
+  white-space: pre;
+  // A cell that grows or shrinks clips its text instead of pushing it out.
+  overflow: hidden;
+}
+
+// Digits fade at the top and bottom of their window as they roll or drop.
+.ru-nf-dg {
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+
+.ru-nf-strip {
+  display: block;
+  white-space: pre;
+  text-align: center;
+  line-height: var(--ru-nf-h);
+}
+
+.ru-nf-face {
+  display: block;
+  text-align: center;
+
+  &.ru-nf-ghost {
+    position: absolute;
+    inset: 0;
+  }
+}
