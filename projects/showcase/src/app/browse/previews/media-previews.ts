@@ -30,6 +30,7 @@ import {
   ruZap,
 } from '@ruby/ui';
 import { PreviewState, previewLoop } from '../preview';
+import { FIT } from './fit';
 
 const COVERS = [1, 3, 6, 2, 4, 8].map((n, i) => ({
   src: `sig/cover-${n}.jpg`,
@@ -119,17 +120,20 @@ export class ImagePreview {
   imports: [RuCarousel, RuImage, RuSlide],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-carousel label="Covers" [index]="index()">
+    <ru-carousel class="fit" label="Covers" [index]="index()">
       @for (c of covers; track c.src) {
         <ru-image ruSlide [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
       }
     </ru-carousel>
   `,
-  styles: `
-    :host { width: 100%; }
+  styles: [
+    FIT,
+    `
+    ru-carousel { width: 100%; }
     :host ::ng-deep .ru-carousel[data-look='peek'] .ru-carousel-track { --slide-w: 104px; --slide-gap: 10px; }
     ru-image { --r-card: 14px; }
   `,
+  ],
 })
 export class CarouselPreview {
   protected readonly covers = COVERS;
@@ -329,7 +333,7 @@ const SOURCE = `<ru-switch
   `,
   styles: `
     :host { width: min(100%, 260px); }
-    :host ::ng-deep .ru-showcase-frame .ru-tab-panel:is(.ru-sf-stage, .ru-sf-code) { min-height: 0; height: 104px; overflow: hidden; }
+    :host ::ng-deep .ru-showcase-frame[data-look] .ru-tab-panel:is(.ru-sf-stage, .ru-sf-code) { min-height: 0; height: 104px; overflow: hidden; }
   `,
 })
 export class ShowcaseFramePreview {

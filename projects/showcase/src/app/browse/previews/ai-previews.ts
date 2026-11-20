@@ -19,6 +19,7 @@ import {
   ruPaperclip,
 } from '@ruby/ui';
 import { PreviewStep, previewLoop } from '../preview';
+import { FIT } from './fit';
 
 /** Steps that stream `text` in like a model: one to three words at a time, at an uneven pace. */
 function streamSteps(text: string, set: (soFar: string) => void): PreviewStep[] {
@@ -45,7 +46,7 @@ const THOUGHTS = 'Start with the layers, then the notch.';
   imports: [RuThread, RuMessage, RuReasoning, RuStreamingText, RuToolCall],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-thread>
+    <ru-thread class="fit">
       <ru-message from="user">{{ question }}</ru-message>
       <ru-message [streaming]="streaming()">
         <ru-reasoning [running]="thinking()" [seconds]="2">
@@ -56,11 +57,13 @@ const THOUGHTS = 'Start with the layers, then the notch.';
       </ru-message>
     </ru-thread>
   `,
-  styles: `
-    :host { position: absolute; inset: 14px 20px; display: flex; justify-content: center; }
-    ru-thread { width: min(100%, 460px); height: 100%; }
+  styles: [
+    FIT,
+    `
+    ru-thread { width: min(100% - 40px, 460px); height: calc(100% - 28px); }
     ru-streaming-text { font-size: 14px; }
   `,
+  ],
 })
 export class ChatPreview {
   protected readonly question = QUESTION;
@@ -108,7 +111,7 @@ const REPLY = 'Raise the user bubble one step; answers sit on the ground.';
   imports: [RuThread, RuMessage, RuMessageActions, RuStreamingText],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-thread>
+    <ru-thread class="fit">
       <ru-message from="user">Which layer for messages?</ru-message>
       <ru-message class="shown">
         <ru-streaming-text [text]="reply" />
@@ -116,13 +119,15 @@ const REPLY = 'Raise the user bubble one step; answers sit on the ground.';
       </ru-message>
     </ru-thread>
   `,
-  styles: `
-    :host { position: absolute; inset: 14px; }
-    ru-thread { height: 100%; }
+  styles: [
+    FIT,
+    `
+    ru-thread { width: calc(100% - 28px); height: calc(100% - 28px); }
     ru-streaming-text { font-size: 14px; }
     /* Actions show on hover; the inert preview shows them for good. */
     ru-message.shown > ru-message-actions { opacity: 1; }
   `,
+  ],
 })
 export class MessagePreview {
   protected readonly reply = REPLY;

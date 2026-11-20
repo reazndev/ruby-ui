@@ -33,6 +33,7 @@ import {
   ruUnderline,
 } from '@ruby/ui';
 import { previewLoop } from '../preview';
+import { FIT } from './fit';
 
 /** The card moves between its two layers: raised (+1) and on the ground (0). */
 @Component({
@@ -227,19 +228,17 @@ export class ScrollAreaPreview {
   }
 }
 
-interface Spans {
+interface Arrangement {
+  /** The hero tile's column and row span; the two small tiles fill the rest of the 2 × 2 grid. */
   hero: [number, number];
-  stars: [number, number];
-  issues: [number, number];
-  prs: [number, number];
-  /** Order of the four tiles in the grid. */
-  order: ('hero' | 'stars' | 'issues' | 'prs')[];
+  /** Order of the three tiles in the grid. */
+  order: ('hero' | 'stars' | 'issues')[];
 }
 
-const ARRANGEMENTS: Spans[] = [
-  { hero: [1, 2], stars: [1, 1], issues: [1, 1], prs: [2, 1], order: ['hero', 'stars', 'issues', 'prs'] },
-  { hero: [2, 1], stars: [1, 2], issues: [1, 1], prs: [1, 1], order: ['hero', 'stars', 'issues', 'prs'] },
-  { hero: [1, 2], stars: [1, 1], issues: [1, 1], prs: [2, 1], order: ['stars', 'hero', 'issues', 'prs'] },
+const ARRANGEMENTS: Arrangement[] = [
+  { hero: [1, 2], order: ['hero', 'stars', 'issues'] },
+  { hero: [2, 1], order: ['hero', 'stars', 'issues'] },
+  { hero: [1, 2], order: ['stars', 'hero', 'issues'] },
 ];
 
 /** Cards trade spans and places; each glides to its new cell. */
@@ -248,22 +247,18 @@ const ARRANGEMENTS: Spans[] = [
   imports: [RuBento, RuBentoItem, RuCard, RuIcon, RuSlidingNumber, RuLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-bento [columns]="2" rowHeight="calc((100cqh - 24px) / 3)">
+    <ru-bento [columns]="2" rowHeight="calc((100cqh - 12px) / 2)">
       <ru-card ruBentoItem ruLayout [cols]="a().hero[0]" [rows]="a().hero[1]" [style.order]="a().order.indexOf('hero')">
         <div ruCardHeader><ru-icon [icon]="sparkles" /> Projects</div>
         <span class="hero">Ruby UI</span>
       </ru-card>
-      <ru-card ruBentoItem ruLayout [cols]="a().stars[0]" [rows]="a().stars[1]" [style.order]="a().order.indexOf('stars')">
+      <ru-card ruBentoItem ruLayout [style.order]="a().order.indexOf('stars')">
         <div ruCardHeader>Stars</div>
         <ru-sliding-number class="num" [value]="stars()" />
       </ru-card>
-      <ru-card ruBentoItem ruLayout layer="0" [cols]="a().issues[0]" [rows]="a().issues[1]" [style.order]="a().order.indexOf('issues')">
+      <ru-card ruBentoItem ruLayout layer="0" [style.order]="a().order.indexOf('issues')">
         <div ruCardHeader>Issues</div>
         <span class="num">14</span>
-      </ru-card>
-      <ru-card ruBentoItem ruLayout layer="0" [cols]="a().prs[0]" [rows]="a().prs[1]" [style.order]="a().order.indexOf('prs')">
-        <div ruCardHeader>PRs</div>
-        <span class="num">3</span>
       </ru-card>
     </ru-bento>
   `,
@@ -333,7 +328,7 @@ export class AspectFramePreview {
   imports: [RuSection, RuCard, RuDescriptionList, RuSlidingNumber, RuContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-section heading="Billing" description="Plan, seats and invoices.">
+    <ru-section class="fit" heading="Billing" description="Plan, seats and invoices.">
       <ru-card>
         <dl ruDescriptionList surface="none">
           <div>
@@ -348,12 +343,14 @@ export class AspectFramePreview {
       </ru-card>
     </ru-section>
   `,
-  styles: `
-    :host { width: min(100%, 250px); }
-    ru-section { --sec-gap: 12px; }
+  styles: [
+    FIT,
+    `
+    ru-section { width: min(100% - 32px, 250px); --sec-gap: 12px; }
     ru-section ::ng-deep h2 { font-size: 18px; }
     ru-section ::ng-deep .ru-section-head p { font-size: 13px; }
   `,
+  ],
 })
 export class SectionPreview {
   protected readonly plan = signal('Pro');

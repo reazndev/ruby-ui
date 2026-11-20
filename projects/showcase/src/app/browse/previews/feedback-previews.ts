@@ -18,6 +18,7 @@ import {
   ruPlus,
 } from '@ruby/ui';
 import { previewLoop } from '../preview';
+import { FIT } from './fit';
 
 /** The arc runs at three sizes; a button swaps its label for the spinner while it saves. */
 @Component({
@@ -126,7 +127,7 @@ export class AlertPreview {
   imports: [RuCard, RuAutoSkeleton, RuAvatar, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-card [ruSkeleton]="loading()">
+    <ru-card class="fit" [ruSkeleton]="loading()">
       <div class="head">
         <ru-avatar name="Mara Ruiz" [size]="40" />
         <div class="who">
@@ -141,9 +142,10 @@ export class AlertPreview {
       </div>
     </ru-card>
   `,
-  styles: `
-    :host { width: min(100%, 250px); }
-    ru-card { --card-gap: 12px; }
+  styles: [
+    FIT,
+    `
+    ru-card { width: min(100% - 32px, 250px); --card-gap: 12px; }
     .head { display: flex; align-items: center; gap: 10px; }
     .who { display: grid; gap: 2px; }
     b { font-size: 14px; font-weight: 600; color: var(--fg); }
@@ -151,6 +153,7 @@ export class AlertPreview {
     p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--fg-2); }
     .actions { display: flex; gap: 8px; }
   `,
+  ],
 })
 export class SkeletonPreview {
   protected readonly loading = signal(false);
