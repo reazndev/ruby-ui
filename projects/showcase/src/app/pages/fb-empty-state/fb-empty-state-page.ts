@@ -9,8 +9,8 @@ import { SC_KIT } from '../../kit/kit';
   template: `
     <sc-page title="Empty state" lede="One icon, one line, one action.">
       <sc-versions>
-        @for (v of versions; track v.variant) {
-          <sc-version [name]="v.name" [label]="v.label">
+        @for (v of variants; track v.variant) {
+          <sc-version [name]="v.variant" [label]="v.label">
             <ru-empty-state class="demo" [variant]="v.variant" [icon]="inbox" text="No issues yet">
               <button ruButton size="sm" [variant]="v.variant === 'row' ? 'secondary' : 'primary'" [icon]="plus">New issue</button>
             </ru-empty-state>
@@ -24,9 +24,9 @@ import { SC_KIT } from '../../kit/kit';
 export class FbEmptyStatePage {
   protected readonly inbox = ruInbox;
   protected readonly plus = ruPlus;
-  protected readonly versions: { name: string; label: string; variant: RuEmptyStateVariant }[] = [
-    { name: 'A', label: 'Raised badge', variant: 'badge' },
-    { name: 'B', label: 'Recessed well', variant: 'well' },
-    { name: 'C', label: 'Single row', variant: 'row' },
+  protected readonly variants: { variant: RuEmptyStateVariant; label: string }[] = [
+    { variant: 'well', label: 'Recessed well, default' },
+    { variant: 'badge', label: 'Raised badge' },
+    { variant: 'row', label: 'Single row' },
   ];
 }

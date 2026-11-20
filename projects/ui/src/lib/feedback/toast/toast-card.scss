@@ -1,6 +1,7 @@
 @use '../status';
 
 :host {
+  --b: 35px;
   display: block;
   position: relative;
   color: var(--fg);
@@ -13,19 +14,31 @@
   }
 }
 
+// The status badge sits in the top-left corner notch with curved shoulders.
 .surface {
+  --notch-gap: 5px;
+  --notch-shoulder: 8px;
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title action' 'body action';
+  align-content: center;
   align-items: center;
+  row-gap: 2px;
+  min-height: 58px;
   height: var(--ru-toast-h, auto);
   box-sizing: border-box;
+  padding: 12px 14px 12px calc(var(--b) + 13px);
+  border-radius: min(var(--r-card), 18px);
 }
 
 .badge {
   @include status.disc;
   // No color transition until the first frame is on screen, so a new toast starts in its color.
   :host(:not([data-ready])) & { transition: none; }
-  position: relative;
+  position: absolute;
+  left: 0;
+  top: 0;
   display: grid;
   place-items: center;
   width: var(--b);
@@ -35,46 +48,28 @@
 }
 
 .title {
+  grid-area: title;
   min-width: 0;
   font-weight: 600;
 }
 .body {
+  grid-area: body;
   min-width: 0;
   color: var(--fg-2);
   font-size: 13px;
 }
-// Toasts tucked behind the front one hide their text; only the badge and the outline show.
+.action {
+  grid-area: action;
+  margin-left: 12px;
+}
+// Toasts tucked behind the front one hide their text; only the badge and the outline show. The
+// action keeps the button's own transitions, so it only takes the opacity.
 .title,
-.more {
+.body {
   opacity: var(--ru-toast-content, 1);
   transition: opacity var(--t-hover) var(--ease-out);
 }
-
-// A: the notched badge card from the sketch.
-:host([data-variant='notch']) {
-  --b: 35px;
-  .surface {
-    --notch-gap: 5px;
-    --notch-shoulder: 8px;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'title action' 'body action';
-    align-content: center;
-    row-gap: 2px;
-    min-height: 58px;
-    padding: 12px 14px 12px calc(var(--b) + 13px);
-    border-radius: min(var(--r-card), 18px);
-  }
-  .badge {
-    position: absolute;
-    left: 0;
-    top: 0;
-  }
-  .more,
-  .more-inner { display: contents; }
-  .title { grid-area: title; }
-  .body { grid-area: body; }
-  .action { grid-area: action; margin-left: 12px; }
-}
+.action { opacity: var(--ru-toast-content, 1); }
 
 // The dismiss button rides the top-right corner and shows on hover or keyboard focus.
 button.close.ru-btn {
@@ -92,114 +87,4 @@ button.close.ru-btn {
 button.close.ru-btn:focus-visible {
   opacity: var(--ru-toast-content, 1);
   pointer-events: auto;
-}
-
-// B: an island pill that opens on hover or tap.
-:host([data-variant='island']) {
-  --b: 32px;
-  .surface {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 10px;
-    width: fit-content;
-    min-width: 0;
-    max-width: 100%;
-    min-height: 44px;
-    margin-inline: auto;
-    padding: 6px 18px 6px 6px;
-    border-radius: 22px;
-    pointer-events: auto;
-    cursor: default;
-    interpolate-size: allow-keywords;
-    transition: width var(--t-morph) var(--ease-spring);
-  }
-  .title {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  .more {
-    grid-column: 2;
-    display: grid;
-    grid-template-rows: 0fr;
-    contain: inline-size;
-    opacity: 0;
-    transition:
-      grid-template-rows var(--t-morph) var(--ease-spring),
-      opacity var(--t-enter) var(--ease-out);
-  }
-  .more-inner {
-    min-height: 0;
-    overflow: hidden;
-    // Room for the action's focus ring inside the clip.
-    margin-inline: -4px;
-    padding-inline: 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .more-inner > :first-child { margin-top: 2px; }
-  .more-inner > :last-child { margin-bottom: 8px; }
-}
-:host([data-variant='island']:is(:hover, :focus-within, [data-open])) {
-  .surface { width: 100%; }
-  .more {
-    grid-template-rows: 1fr;
-    opacity: var(--ru-toast-content, 1);
-  }
-}
-
-// C: one compact line with a countdown ring around the badge.
-:host([data-variant='ring']) {
-  --b: 28px;
-  .surface {
-    grid-auto-flow: column;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    column-gap: 10px;
-    width: fit-content;
-    max-width: 100%;
-    min-height: 44px;
-    margin-inline: auto;
-    padding: 4px 16px 4px 8px;
-    border-radius: var(--r);
-    pointer-events: auto;
-    &:has(.action) { padding-right: 4px; }
-  }
-  .badge { margin: 0 2px; }
-  .more,
-  .more-inner { display: contents; }
-  .title,
-  .body {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  .title { max-width: 14em; }
-  .action { margin-left: 2px; }
-}
-
-.timer {
-  position: absolute;
-  inset: -5px;
-  width: calc(100% + 10px);
-  height: calc(100% + 10px);
-  rotate: -90deg;
-  scale: 1 -1;
-  overflow: visible;
-  pointer-events: none;
-  circle {
-    fill: none;
-    stroke: var(--st);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-dasharray: 100 100;
-    animation: run-out linear forwards;
-    transition: stroke var(--t-morph) var(--ease-out);
-  }
-}
-:host-context([data-paused]) .timer circle { animation-play-state: paused; }
-// The ring is a timer, so at Instant it holds still as a full ring instead of running out.
-:host-context(:root[data-speed='0']) .timer circle { animation: none; }
-@keyframes run-out {
-  to { stroke-dashoffset: 100; }
 }

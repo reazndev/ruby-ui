@@ -1,5 +1,6 @@
 @use 'status';
 
+// A dot inside a tinted ring.
 :host {
   position: relative;
   display: inline-grid;
@@ -8,7 +9,10 @@
   width: 14px;
   height: 14px;
   vertical-align: middle;
+  border-radius: 50%;
   @include status.vars;
+  background: color-mix(in oklab, var(--st-bg), transparent 30%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--st), transparent 70%);
 }
 
 // Neutral is a quiet gray, not the brand color.
@@ -18,40 +22,16 @@
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 30%, rgb(255 255 255 / calc(0.45 * var(--hl))), transparent 60%) var(--st);
   box-shadow: inset 0 -1px 0 rgb(0 0 0 / calc(0.15 * var(--depth)));
   transition: background-color var(--t-morph) var(--ease-out);
 }
 
-// A: the bead; in progress a ring breathes out from it.
-:host([data-variant='halo'])::after {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  background: var(--st);
-  opacity: 0;
-  pointer-events: none;
-}
-:host([data-variant='halo'][data-pulse])::after {
-  animation: halo calc(1.6s * var(--speed)) var(--ease-out) infinite;
-}
-@keyframes halo {
-  0% { opacity: 0.45; scale: 1; }
-  80%, 100% { opacity: 0; scale: 2.3; }
-}
-
-// B: a dot inside a tinted ring; in progress an arc runs around the ring.
-:host([data-variant='ring']) {
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--st-bg), transparent 30%);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--st), transparent 70%);
-  .dot { width: 6px; height: 6px; }
-}
-:host([data-variant='ring'][data-pulse])::after {
+// In progress: an arc runs around the ring.
+:host([data-pulse])::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -62,34 +42,4 @@
 }
 @keyframes ring-run {
   to { rotate: 1turn; }
-}
-
-// C: a dot set in a recessed socket; it glows in its color.
-:host([data-variant='led']) {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: linear-gradient(var(--n2-top), var(--n2-bot));
-  box-shadow:
-    inset 0 1px 2px var(--n2-inset),
-    inset 0 0 0 1px var(--n2-ring),
-    0 1px 0 rgb(255 255 255 / calc(0.6 * var(--hl)));
-  .dot {
-    width: 8px;
-    height: 8px;
-    box-shadow:
-      inset 0 -1px 0 rgb(0 0 0 / calc(0.15 * var(--depth))),
-      0 0 6px 1px color-mix(in oklab, var(--st), transparent 45%);
-  }
-}
-:host([data-variant='led'][data-pulse]) .dot {
-  animation: glow calc(1.4s * var(--speed)) var(--ease-io) infinite;
-}
-@keyframes glow {
-  50% {
-    box-shadow:
-      inset 0 -1px 0 rgb(0 0 0 / calc(0.15 * var(--depth))),
-      0 0 2px 0 color-mix(in oklab, var(--st), transparent 80%);
-    filter: brightness(0.82);
-  }
 }

@@ -1,29 +1,28 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuSpinner, RuSpinnerVariant } from '@ruby/ui';
+import { RuButton, RuSpinner } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-fb-spinner-page',
-  imports: [SC_KIT, RuSpinner],
+  imports: [SC_KIT, RuSpinner, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Spinner" lede="A small loading mark for buttons, fields and toasts. Still dots at Instant.">
-      <sc-versions>
-        @for (v of versions; track v.variant) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="sizes">
-              <ru-spinner [variant]="v.variant" [size]="16" />
-              <ru-spinner [variant]="v.variant" [size]="24" />
-              <ru-spinner [variant]="v.variant" [size]="36" class="accent" />
-            </div>
-            <span class="chip"><ru-spinner [variant]="v.variant" [size]="14" />Saving</span>
-          </sc-version>
-        }
-      </sc-versions>
+    <sc-page title="Spinner" lede="A running arc for buttons, fields and toasts. Still dots at Instant.">
+      <sc-section title="Sizes">
+        <div class="sizes">
+          <ru-spinner [size]="16" />
+          <ru-spinner [size]="24" />
+          <ru-spinner [size]="36" class="accent" />
+        </div>
+      </sc-section>
+      <sc-section title="In context">
+        <span class="chip"><ru-spinner [size]="14" />Saving</span>
+        <button ruButton variant="primary" loading>Deploy</button>
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .sizes { display: flex; align-items: center; justify-content: center; gap: 28px; width: 100%; color: var(--fg-2); }
+    .sizes { display: flex; align-items: center; gap: 28px; color: var(--fg-2); }
     .accent { color: var(--accent-fg); }
     .chip {
       display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px 0 10px;
@@ -31,10 +30,4 @@ import { SC_KIT } from '../../kit/kit';
     }
   `,
 })
-export class FbSpinnerPage {
-  protected readonly versions: { name: string; label: string; variant: RuSpinnerVariant }[] = [
-    { name: 'A', label: 'Running arc', variant: 'arc' },
-    { name: 'B', label: 'Dot orbit', variant: 'orbit' },
-    { name: 'C', label: 'Dot matrix', variant: 'matrix' },
-  ];
-}
+export class FbSpinnerPage {}

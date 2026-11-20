@@ -1,5 +1,4 @@
 @use 'status';
-@use '../../../styles/shape';
 
 :host {
   display: block;
@@ -9,19 +8,24 @@
 }
 :host([hidden]) { display: none; }
 
+// A +1 card inset from the edges; the status sits in a small raised disc.
 .bar {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: 52px;
   box-sizing: border-box;
-  padding: 6px 8px 6px 16px;
+  padding: 8px 10px;
+  border-radius: min(var(--r-card), 16px);
 }
 .icon {
+  @include status.disc;
   display: grid;
   place-items: center;
   flex: none;
-  font-size: 18px;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
   --icon-stroke: var(--icon-stroke-status);
 }
 .text {
@@ -37,58 +41,4 @@
   display: flex;
   flex: none;
   &:empty { display: none; }
-}
-
-// A: a full-width strip in the status tint, with a soft top light and a line along its bottom.
-:host([data-variant='tint']) {
-  .bar {
-    --s-top: color-mix(in oklab, var(--st-bg), var(--page) 25%);
-    --s-bot: var(--st-bg);
-    --s-shade: color-mix(in oklab, var(--st-line), transparent 55%);
-    --s-hl: rgb(255 255 255 / calc(0.35 * var(--hl)));
-    color: var(--fg);
-  }
-  .icon { color: var(--st-fg); }
-}
-
-// B: a +1 card inset from the edges; the status sits in a small raised disc.
-:host([data-variant='raised']) {
-  .bar {
-    --s-top: var(--s1-top);
-    --s-bot: var(--s1-bot);
-    --s-ring: var(--s1-ring);
-    --s-hl: var(--s1-hl);
-    --s-shade: var(--s1-shade);
-    --s-drop: var(--s1-drop);
-    min-height: 52px;
-    padding: 8px 10px 8px 10px;
-    border-radius: min(var(--r-card), 16px);
-  }
-  .icon {
-    @include status.disc;
-    width: 28px;
-    height: 28px;
-    font-size: 15px;
-    --icon-stroke: var(--icon-stroke-status);
-  }
-}
-
-// C: a compact pill in the solid status color.
-:host([data-variant='solid']) {
-  display: flex;
-  justify-content: center;
-  .bar {
-    @include shape.solid-cap(var(--st));
-    --s-drop: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.12 * var(--depth)))) drop-shadow(0 4px 10px color-mix(in oklab, var(--st), transparent calc(100% - 30% * var(--depth))));
-    max-width: 100%;
-    min-height: 38px;
-    padding: 4px 4px 4px 14px;
-    border-radius: var(--r);
-    color: var(--st-on);
-    font-weight: 500;
-  }
-  .text { padding-block: 2px; }
-  .icon { font-size: 16px; }
-  .close { color: inherit; }
-  .bar:not(:has(.close, .action:not(:empty))) { padding-right: 16px; }
 }
