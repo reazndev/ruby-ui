@@ -5,10 +5,12 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  afterRenderEffect,
   computed,
   inject,
   input,
   signal,
+  untracked,
   viewChild,
   viewChildren,
 } from '@angular/core';
@@ -21,18 +23,9 @@ import {
 } from 'ng-primitives/pagination';
 import { RuShape } from '../../foundations/shape/shape';
 import { RuIndicator } from '../../foundations/indicator/indicator';
-import { RuInteractive } from '../../foundations/interactions/interactive';
-import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { HoverZone, hoverZone } from '../../foundations/interactions/hover-zone';
 import { RuIcon } from '../../icons/icon';
 import { ruChevronLeft, ruChevronRight } from '../../icons/icons';
-import { RuSlidingNumber } from '../../effects/sliding-number';
-
-/**
- * - `tray`: page numbers in a −2 tray; the current page is a raised thumb that slides.
- * - `ghost`: no tray; a −1 thumb slides and the numbers roll when the window of pages shifts.
- * - `compact`: previous, "3 / 12" with a rolling number, next, and a groove that fills to the page.
- */
-export type RuPaginationVariant = 'tray' | 'ghost' | 'compact';
 
 /** A page slot: a page number, or a gap (null) where pages are skipped. */
 type Slot = number | null;
@@ -51,14 +44,15 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
 }
 
 /**
- * Page numbers with previous and next, on ng-primitives pagination. The current page is a thumb
- * that slides between numbers (no dead zones between them either).
+ * Page numbers with previous and next, on ng-primitives pagination, all in one −2 tray. The current
+ * page is a raised thumb that slides between numbers; a hover pill follows the nearest item,
+ * arrows included (no dead zones).
  *
  *   <ru-pagination [(page)]="page" [pageCount]="12" />
  */
 @Component({
   selector: 'ru-pagination',
-  imports: [NgpPaginationButton, NgpPaginationNext, NgpPaginationPrevious, RuShape, RuIndicator, RuInteractive, RuIcon, RuSlidingNumber],
+  imports: [NgpPaginationButton, NgpPaginationNext, NgpPaginationPrevious, RuShape, RuIndicator, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './pagination.scss',
@@ -70,42 +64,23 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
     },
   ],
   template: `
-    <button class="ru-page-step" ngpPaginationPrevious ruShape ruInteractive aria-label="Previous page">
-      <ru-icon [icon]="prev" />
-    </button>
-    @if (variant() === 'compact') {
-      <div class="ru-page-count" aria-live="polite">
-        <span class="ru-page-now"><ru-sliding-number [value]="page()" /></span>
-        <span class="ru-page-of">/ {{ count() }}</span>
-        <span class="ru-page-groove" aria-hidden="true"><i [style.--p]="page() / count()"></i></span>
-      </div>
-    } @else {
-      <div #pages class="ru-pages" ruShape>
-        <span class="ru-pages-hover" [ruIndicator]="hot()"></span>
-        <span class="ru-pages-thumb" ruShape [ruIndicator]="currentEl()"></span>
-        @for (slot of slots(); track $index) {
-          @if (slot === null) {
-            <span class="ru-page-gap" aria-hidden="true">…</span>
-          } @else {
-            <button #num class="ru-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">
-              @if (variant() === 'ghost') {
-                <ru-sliding-number [value]="slot" />
-              } @else {
-                {{ slot }}
-              }
-            </button>
-          }
+    <div #pages class="ru-pages" ruShape>
+      <span class="ru-pages-hover" [ruIndicator]="hot()"></span>
+      <span class="ru-pages-thumb" ruShape [ruIndicator]="currentEl()"></span>
+      <button class="ru-page ru-page-step" ngpPaginationPrevious aria-label="Previous page"><ru-icon [icon]="prev" /></button>
+      @for (slot of slots(); track $index) {
+        @if (slot === null) {
+          <span class="ru-page-gap" aria-hidden="true">…</span>
+        } @else {
+          <button #num class="ru-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">{{ slot }}</button>
         }
-      </div>
-    }
-    <button class="ru-page-step" ngpPaginationNext ruShape ruInteractive aria-label="Next page">
-      <ru-icon [icon]="next" />
-    </button>
+      }
+      <button class="ru-page ru-page-step" ngpPaginationNext aria-label="Next page"><ru-icon [icon]="next" /></button>
+    </div>
   `,
-  host: { class: 'ru-pagination', '[attr.data-variant]': 'variant()', role: 'navigation', '[attr.aria-label]': 'label()' },
+  host: { class: 'ru-pagination', role: 'navigation', '[attr.aria-label]': 'label()' },
 })
 export class RuPagination {
-  readonly variant = input<RuPaginationVariant>('tray');
   /** Most page slots shown, gaps included. */
   readonly size = input(7);
   readonly label = input('Pagination');
@@ -121,15 +96,19 @@ export class RuPagination {
     () => this.nums().find((n) => n.nativeElement.dataset['page'] === String(this.page()))?.nativeElement ?? null,
   );
   protected readonly hot = signal<HTMLElement | null>(null);
-  private readonly pages = viewChild<ElementRef<HTMLElement>>('pages');
+  private readonly pages = viewChild.required<ElementRef<HTMLElement>>('pages');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    let zone: HoverZone | null = null;
     afterNextRender(() => {
-      const el = this.pages()?.nativeElement;
-      if (!el) return;
-      const zone = hoverZone(el, '.ru-page', (item) => this.hot.set(item));
-      destroyRef.onDestroy(() => zone.destroy());
+      zone = hoverZone(this.pages().nativeElement, '.ru-page', (item) => this.hot.set(item));
+      destroyRef.onDestroy(() => zone?.destroy());
+    });
+    // Reaching the first or last page disables the arrow under the pointer; it stops being hovered.
+    afterRenderEffect(() => {
+      this.page();
+      if (untracked(this.hot)?.matches('[data-disabled]')) zone?.set(null);
     });
   }
 }

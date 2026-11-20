@@ -36,8 +36,7 @@ export class NavJoinedTabsPage {
   protected readonly ruFileText = ruFileText;
   protected readonly ruTable = ruTable;
   protected readonly versions: { name: string; label: string; variant: RuTabsVariant; tab: string }[] = [
-    { name: 'A', label: 'Raised panel', variant: 'joined', tab: 'csv' },
-    { name: 'B', label: 'Well panel', variant: 'well', tab: 'csv' },
-    { name: 'C', label: 'Folder tabs', variant: 'folder', tab: 'csv' },
+    { name: 'raised', label: 'Raised panel (default)', variant: 'raised', tab: 'csv' },
+    { name: 'well', label: 'Well panel', variant: 'well', tab: 'csv' },
   ];
 }

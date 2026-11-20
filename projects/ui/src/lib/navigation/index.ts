@@ -1,4 +1,3 @@
-export * from './shared/shapes';
 export * from './tabs/tabs';
 export * from './nav-menu/nav-menu';
 export * from './sidebar/sidebar';

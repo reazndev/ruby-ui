@@ -66,8 +66,8 @@ export class NavMenuPage {
   protected readonly ruUsers = ruUsers;
   protected readonly ruGlobe = ruGlobe;
   protected readonly versions: { name: string; label: string; variant: RuNavMenuVariant }[] = [
-    { name: 'A', label: 'Sliding panel', variant: 'slide' },
-    { name: 'B', label: 'Morphing join', variant: 'morph' },
+    { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
+    { name: 'morph', label: 'Morphing join', variant: 'morph' },
   ];
   protected readonly products = [
     { icon: ruBox, title: 'Sites', text: 'Deploy on push' },

@@ -26,16 +26,10 @@ export interface RuTabBarItem {
 }
 
 /**
- * - `pill`: a bar on a raised surface; a soft pill slides behind the active icon.
- * - `dock`: a floating +2 capsule; the active item is a ruby pill that opens to show its label.
- * - `dot`: icons only; a ruby dot slides under the active one.
- */
-export type RuTabBarVariant = 'pill' | 'dock' | 'dot';
-
-/**
  * A bottom bar with 3–5 destinations for phones, on ng-primitives tabs (arrow keys, Home, End).
+ * The bar is a raised surface; a −1 pill slides behind the active icon.
  *
- *   <ru-tab-bar [items]="destinations" [(value)]="tab" variant="dock" />
+ *   <ru-tab-bar [items]="destinations" [(value)]="tab" />
  */
 @Component({
   selector: 'ru-tab-bar',
@@ -60,24 +54,19 @@ export type RuTabBarVariant = 'pill' | 'dock' | 'dot';
       }
     </div>
   `,
-  host: { class: 'ru-tab-bar', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-tab-bar' },
 })
 export class RuTabBar {
   readonly items = input.required<readonly RuTabBarItem[]>();
-  readonly variant = input<RuTabBarVariant>('pill');
   readonly label = input('Main');
 
   private readonly state = injectTabsetState();
   private readonly tabs = viewChildren<ElementRef<HTMLElement>>('tab');
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
-  private readonly activeTab = computed(() => {
-    const i = this.items().findIndex((item) => item.value === this.state().selectedTab());
-    return this.tabs()[i]?.nativeElement ?? null;
-  });
-  /** The pill hugs the icon in `pill`, the whole item otherwise. */
+  /** The pill hugs the active item's icon. */
   protected readonly thumbTo = computed(() => {
-    const tab = this.activeTab();
-    return this.variant() === 'pill' ? (tab?.querySelector<HTMLElement>('.ru-tb-icon') ?? null) : tab;
+    const i = this.items().findIndex((item) => item.value === this.state().selectedTab());
+    return this.tabs()[i]?.nativeElement.querySelector<HTMLElement>('.ru-tb-icon') ?? null;
   });
 
   constructor() {

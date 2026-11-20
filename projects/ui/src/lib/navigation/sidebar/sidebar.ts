@@ -8,7 +8,6 @@ import {
   Injector,
   ViewEncapsulation,
   afterNextRender,
-  afterRenderEffect,
   booleanAttribute,
   computed,
   contentChildren,
@@ -23,7 +22,6 @@ import {
 import { NgpCollapsibleContent, NgpCollapsibleTrigger, ngpCollapsible, provideCollapsibleState } from 'ng-primitives/collapsible';
 import { NgpRovingFocusItem, ngpRovingFocusGroup, provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { RuShape } from '../../foundations/shape/shape';
-import { ShapeKind } from '../../foundations/shape/kinds';
 import { RuIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { RuIcon } from '../../icons/icon';
@@ -33,15 +31,6 @@ import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RuBreakpoints } from '../../services/breakpoints';
 import { RuScrollLock } from '../../services/scroll-lock';
-import { shapeFollower } from '../shared/follow';
-import { sideTabsShape } from '../shared/shapes';
-
-/**
- * - `raised`: the active item is a +1 pill that slides between items.
- * - `joined`: the active item melts into the content panel with two concave corners.
- * - `marker`: no fill; a ruby marker slides along the left edge and the label turns ruby.
- */
-export type RuSidebarVariant = 'raised' | 'joined' | 'marker';
 
 /** A titled group of items that folds away (ng-primitives collapsible). */
 @Component({
@@ -136,14 +125,14 @@ interface RuSidebarOpen {
 export type RuSidebarMobile = 'drawer' | 'rail';
 
 /**
- * An app sidebar with sections, a sliding active item and a collapse toggle, next to the main
+ * An app sidebar with sections, a raised active item that slides between items and a collapse toggle, next to the main
  * content. Arrow keys, Home and End move between items (ng-primitives roving focus).
  *
  * The app chrome behind the sidebar is one step down (field tone) and the main panel is ground,
  * so +1 cards inside it stay one step up. On phones the sidebar becomes a drawer: focus stays
  * inside while it is open, and Escape, the scrim or picking an item closes it.
  *
- *   <ru-sidebar variant="joined" [(collapsed)]="collapsed">
+ *   <ru-sidebar [(collapsed)]="collapsed">
  *     <span ruSidebarHeader>Acme</span>
  *     <ru-sidebar-section label="Workspace">
  *       <a ruSidebarItem label="Inbox" [icon]="ruInbox" badge="4" active></a>
@@ -163,7 +152,7 @@ export type RuSidebarMobile = 'drawer' | 'rail';
   styleUrl: './sidebar.scss',
   hostDirectives: [RuShape],
   template: `
-    <div class="ru-side-frame" [ruShape]="kind()" [ruShapeTarget]="joinedPanel() ? thumb : null">
+    <div class="ru-side-frame">
       @if (drawer()) {
         <div class="ru-side-scrim" aria-hidden="true" (click)="setOpen(false)"></div>
       }
@@ -189,7 +178,7 @@ export type RuSidebarMobile = 'drawer' | 'rail';
           }
         </div>
         <nav #nav class="ru-side-nav" [attr.aria-label]="label()" (click)="picked($event)">
-          <span #thumb class="ru-side-thumb" ruShape [ruIndicator]="activeEl()"></span>
+          <span class="ru-side-thumb" ruShape [ruIndicator]="activeEl()"></span>
           <ng-content />
         </nav>
       </aside>
@@ -198,7 +187,6 @@ export type RuSidebarMobile = 'drawer' | 'rail';
   `,
   host: {
     class: 'ru-sidebar',
-    '[attr.data-variant]': 'variant()',
     '[attr.data-collapsed]': 'rail() ? "" : null',
     '[attr.data-mobile]': 'narrow() ? mobile() : null',
     '[attr.data-open]': 'drawerOpen() ? "" : null',
@@ -206,7 +194,6 @@ export type RuSidebarMobile = 'drawer' | 'rail';
   },
 })
 export class RuSidebar {
-  readonly variant = input<RuSidebarVariant>('raised');
   readonly collapsed = model(false);
   readonly label = input('Sidebar');
   readonly mobile = input<RuSidebarMobile>('drawer');
@@ -221,19 +208,13 @@ export class RuSidebar {
   private readonly injector = inject(Injector);
   protected readonly narrow = inject(RuBreakpoints).isNarrowShell;
   private readonly items = contentChildren(RuSidebarItem, { descendants: true });
-  private readonly frame = viewChild.required(RuShape);
   private readonly aside = viewChild.required<ElementRef<HTMLElement>>('aside');
-  private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');
   private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
-  private readonly follow = shapeFollower(this.frame, () => [this.thumb().nativeElement, this.aside().nativeElement]);
   protected readonly drawer = computed(() => this.narrow() && this.mobile() === 'drawer');
   protected readonly drawerOpen = computed(() => this.drawer() && this.open());
   protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
   protected readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsed()));
-  /** The joined panel needs the sidebar beside it; the drawer leaves the panel on its own. */
-  protected readonly joinedPanel = computed(() => this.variant() === 'joined' && !this.drawer());
-  protected readonly kind = computed<ShapeKind>(() => (this.joinedPanel() ? sideTabsShape : () => null));
   /** The active item, unless its section is folded away. */
   protected readonly activeEl = computed(
     () => this.items().find((i) => i.active() && i.section?.open() !== false)?.el ?? null,
@@ -249,13 +230,6 @@ export class RuSidebar {
     afterNextRender(() => {
       const zone = hoverZone(this.nav().nativeElement, '.ru-side-item');
       destroyRef.onDestroy(() => zone.destroy());
-    });
-    afterRenderEffect(() => {
-      this.activeEl();
-      this.rail();
-      this.variant();
-      this.drawer();
-      untracked(this.follow);
     });
     // Leaving the phone layout closes the drawer, so it doesn't pop open when the window narrows again.
     effect(() => {

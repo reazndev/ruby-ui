@@ -1,93 +1,51 @@
-@use '../../../../styles/shape';
-
 .ru-stepper {
-  --dot: calc(26px * var(--density));
   display: flex;
   flex-direction: column;
   gap: 16px;
   min-width: 0;
-  container-type: inline-size;
-}
-
-// Narrow: only the current step keeps its label.
-@container (max-width: 440px) {
-  .ru-stepper[data-variant='line'] .ru-step-head:not([data-state='current']) .ru-step-label { display: none; }
 }
 
 .ru-steps-head {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
+// One groove per step; done and current steps fill with ruby, springing from the left.
 .ru-step-head {
   position: relative;
-  z-index: 1;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  min-height: 24px;
-  padding: 4px;
+  flex: 1;
+  height: 24px;
+  padding: 0;
   border: 0;
   border-radius: var(--r);
   background: none;
-  color: var(--fg-3);
-  font: var(--weight) 13px var(--font);
-  white-space: nowrap;
   cursor: pointer;
-  transition: color var(--t-hover) var(--ease-out);
 
   &[aria-disabled='true'] { cursor: default; }
-  &:is([data-state='current'], [data-state='done']) { color: var(--fg); }
-}
 
-.ru-step-dot {
-  @include shape.paint('n1');
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--dot);
-  height: var(--dot);
-  border-radius: 50%;
-  color: var(--fg-3);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  transition: color var(--t-hover) var(--ease-out);
-
-  ru-icon { font-size: 14px; --icon-stroke: var(--icon-stroke-mark); }
-  [data-state='current'] > & { @include shape.paint('pri'); color: var(--pri-fg); }
-  [data-state='done'] > & { @include shape.paint('p1'); color: var(--accent-fg); }
-}
-
-// The groove between two steps fills with ruby, springing from the left.
-.ru-step-line {
-  flex: 1;
-  min-width: 12px;
-  height: 4px;
-  border-radius: 4px;
-  background: linear-gradient(var(--n2-top), var(--n2-bot));
-  box-shadow: inset 0 1px 1.5px var(--n2-inset), 0 0 0 1px var(--n2-ring);
-  overflow: hidden;
-
-  i {
-    display: block;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    height: 4px;
+    border-radius: 4px;
+  }
+  &::before {
+    right: 0;
+    background: linear-gradient(var(--n2-top), var(--n2-bot));
+    box-shadow: inset 0 1px 1.5px var(--n2-inset), 0 0 0 1px var(--n2-ring);
+  }
+  &::after {
     width: 0;
-    height: 100%;
-    border-radius: inherit;
     background: linear-gradient(var(--pri-top), var(--pri-bot));
-    box-shadow: inset 0 1px 0 var(--pri-hl);
     transition: width var(--t-morph) var(--ease-spring);
   }
-  &[data-on] i { width: 100%; }
-}
-
-.ru-steps-body {
-  position: relative;
-  overflow: clip;
-  overflow-clip-margin: 4px;
+  &:is([data-state='done'], [data-state='current'])::after { width: 100%; }
 }
 
 .ru-steps-caption {
@@ -97,61 +55,43 @@
   font-variant-numeric: tabular-nums;
 }
 
-// Track: the steps sit in one −2 track; a ruby fill springs to the current step.
-.ru-stepper[data-variant='track'] {
-  .ru-steps-head {
-    @include shape.paint('n2');
-    gap: 0;
-    padding: 3px;
-    border-radius: var(--r);
-  }
-  .ru-step-head { flex: 1; justify-content: center; padding: 4px 10px; }
-  .ru-step-dot { display: none; }
-  .ru-step-head[data-state='current'] { color: var(--pri-fg); }
-  .ru-step-head[data-state='done'] { color: color-mix(in oklab, var(--pri-fg) 82%, transparent); }
-  .ru-steps-fill {
-    @include shape.paint('pri');
-    position: absolute;
-    left: 3px;
-    top: 3px;
-    bottom: 3px;
-    width: calc((100% - 6px) * var(--p, 0));
-    border-radius: var(--r);
-    transition: width var(--t-morph) var(--ease-spring);
-  }
+.ru-steps-body {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 4px;
 }
 
-// Bars: one groove per step, labels hidden; the caption names the step.
-.ru-stepper[data-variant='bars'] {
-  .ru-steps-head { gap: 6px; }
-  .ru-step-head {
-    flex: 1;
-    height: 24px;
-    padding: 0;
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 10px;
-      height: 4px;
-      border-radius: 4px;
-      background: linear-gradient(var(--n2-top), var(--n2-bot));
-      box-shadow: inset 0 1px 1.5px var(--n2-inset), 0 0 0 1px var(--n2-ring);
-    }
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 10px;
-      width: 0;
-      height: 4px;
-      border-radius: 4px;
-      background: linear-gradient(var(--pri-top), var(--pri-bot));
-      transition: width var(--t-morph) var(--ease-spring);
-    }
-    &:is([data-state='done'], [data-state='current'])::after { width: 100%; }
+// Outside the swapping body, so a button that both steps show never moves.
+.ru-steps-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ru-steps-next { margin-left: auto; }
+
+// Back comes and goes on its own; it only appears moving forward and only leaves moving back,
+// so it arrives from and leaves towards the right, with the content.
+.ru-steps-arrive { animation: ru-steps-back var(--t-move) var(--ease-out) backwards; }
+.ru-steps-leave { animation: ru-steps-back var(--t-move) var(--ease-io) reverse forwards; }
+@keyframes ru-steps-back {
+  from { opacity: 0; transform: translateX(12px); filter: blur(1.2px); }
+}
+
+// Continue and Finish share one cell, so the button keeps its width while the label swaps.
+.ru-steps-labels {
+  display: inline-grid;
+
+  > span {
+    grid-area: 1 / 1;
+    text-align: center;
+    transition:
+      opacity var(--t-hover) var(--ease-out),
+      filter var(--t-hover) var(--ease-out),
+      transform var(--t-move) var(--ease-out);
   }
-  .ru-step-dot,
-  .ru-step-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  > span:not([data-on]) {
+    opacity: 0;
+    filter: blur(1.2px);
+    transform: translateY(4px);
+  }
 }

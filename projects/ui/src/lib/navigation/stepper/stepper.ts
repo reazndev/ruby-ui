@@ -12,22 +12,15 @@ import {
   ViewChildren,
   ViewEncapsulation,
   afterNextRender,
+  booleanAttribute,
   inject,
   input,
+  output,
 } from '@angular/core';
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuIcon } from '../../icons/icon';
-import { ruCheck } from '../../icons/icons';
+import { RuButton } from '../../actions/button';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
-
-/**
- * - `line`: numbered dots joined by grooves that fill with ruby as you advance.
- * - `track`: one −2 track; a ruby fill springs from the start to the current step.
- * - `bars`: one short groove per step and a "2 of 4" caption, compact enough for a phone.
- */
-export type RuStepperVariant = 'line' | 'track' | 'bars';
 
 /** One step: `<ru-step label="Details">…content…</ru-step>`. */
 @Component({
@@ -39,31 +32,29 @@ export type RuStepperVariant = 'line' | 'track' | 'bars';
 export class RuStep extends CdkStep {}
 
 /**
- * Steps of a multi-step flow on the CDK stepper (selection, linear mode, form validation).
- * Arrow keys, Home and End move between step headers. The connector fills with the spring, and
- * the content swaps in the direction of travel.
+ * Steps of a multi-step flow on the CDK stepper (selection, linear mode, form validation): one
+ * short groove per step that fills with ruby, and a "2 of 4 · Team" caption. Arrow keys, Home and
+ * End move between the grooves. The content swaps in the direction of travel.
  *
- *   <ru-stepper #s variant="line">
+ * Back and Continue sit below the content, outside the swap, so a button that both steps show
+ * stays perfectly still. Only Back comes and goes (it has nothing to do on the first step), and
+ * on the last step Continue changes its label to Finish in place and emits `finish`.
+ *
+ *   <ru-stepper (finish)="save()">
  *     <ru-step label="Account">…</ru-step>
- *     <ru-step label="Details">… <button (click)="s.next()">Next</button></ru-step>
+ *     <ru-step label="Details">…</ru-step>
  *   </ru-stepper>
  */
 @Component({
   selector: 'ru-stepper',
-  imports: [NgTemplateOutlet, CdkStepHeader, RuShape, RuIcon],
+  imports: [NgTemplateOutlet, CdkStepHeader, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './stepper.scss',
   providers: [{ provide: CdkStepper, useExisting: RuStepper }],
   template: `
-    <div class="ru-steps-head" role="tablist" aria-orientation="horizontal" [attr.aria-label]="label()" ruShape (keydown)="_onKeydown($event)">
-      @if (variant() === 'track') {
-        <span class="ru-steps-fill" ruShape [style.--p]="(selectedIndex + 1) / steps.length"></span>
-      }
+    <div class="ru-steps-head" role="tablist" aria-orientation="horizontal" [attr.aria-label]="label()" (keydown)="_onKeydown($event)">
       @for (step of steps; track step; let i = $index) {
-        @if (i > 0 && variant() === 'line') {
-          <span class="ru-step-line" [attr.data-on]="i <= selectedIndex ? '' : null" aria-hidden="true"><i></i></span>
-        }
         <button
           cdkStepHeader
           class="ru-step-head"
@@ -76,21 +67,10 @@ export class RuStep extends CdkStep {}
           [attr.tabindex]="_getFocusIndex() === i ? 0 : -1"
           [attr.data-state]="i < selectedIndex ? 'done' : i === selectedIndex ? 'current' : 'next'"
           (click)="step.select()"
-        >
-          <span class="ru-step-dot" ruShape>
-            @if (i < selectedIndex) {
-              <ru-icon [icon]="check" />
-            } @else {
-              {{ i + 1 }}
-            }
-          </span>
-          <span class="ru-step-label">{{ step.label }}</span>
-        </button>
+        ></button>
       }
     </div>
-    @if (variant() === 'bars') {
-      <p class="ru-steps-caption">{{ selectedIndex + 1 }} of {{ steps.length }} · {{ selected?.label }}</p>
-    }
+    <p class="ru-steps-caption">{{ selectedIndex + 1 }} of {{ steps.length }} · {{ selected?.label }}</p>
     <div #body class="ru-steps-body">
       @for (step of steps; track step; let i = $index) {
         @if (i === selectedIndex) {
@@ -100,19 +80,39 @@ export class RuStep extends CdkStep {}
         }
       }
     </div>
+    @if (controls()) {
+      <div class="ru-steps-foot">
+        @if (selectedIndex > 0) {
+          <button ruButton class="ru-steps-back" animate.enter="ru-steps-arrive" animate.leave="ru-steps-leave" (click)="back()">
+            {{ backLabel() }}
+          </button>
+        }
+        <button ruButton variant="primary" class="ru-steps-next" (click)="onLast() ? finish.emit() : next()">
+          <span class="ru-steps-labels">
+            <span [attr.data-on]="onLast() ? null : ''" [attr.aria-hidden]="onLast()">{{ nextLabel() }}</span>
+            <span [attr.data-on]="onLast() ? '' : null" [attr.aria-hidden]="!onLast()">{{ finishLabel() }}</span>
+          </span>
+        </button>
+      </div>
+    }
   `,
-  host: { class: 'ru-stepper', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-stepper' },
 })
 export class RuStepper extends CdkStepper implements AfterContentInit {
-  readonly variant = input<RuStepperVariant>('line');
   /** Names the row of steps for screen readers. */
   readonly label = input('Steps');
+  /** Shows the Back and Continue buttons under the content. */
+  readonly controls = input(true, { transform: booleanAttribute });
+  readonly backLabel = input('Back');
+  readonly nextLabel = input('Continue');
+  readonly finishLabel = input('Finish');
+  /** Emits when the user presses Finish on the last step. */
+  readonly finish = output<void>();
 
   @ContentChildren(RuStep, { descendants: true }) override _steps: QueryList<RuStep> = undefined!;
   @ViewChildren(CdkStepHeader) override _stepHeader: QueryList<CdkStepHeader> = undefined!;
   override readonly steps: QueryList<RuStep> = new QueryList<RuStep>();
 
-  protected readonly check = ruCheck;
   private readonly motion = inject(RuMotion);
   private readonly injector = inject(Injector);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -120,6 +120,16 @@ export class RuStepper extends CdkStepper implements AfterContentInit {
   constructor() {
     super();
     loadEffectStyles();
+  }
+
+  protected onLast(): boolean {
+    return this.selectedIndex === this.steps.length - 1;
+  }
+
+  /** Back leaves on the first step; focus moves on to Continue instead of falling to the page. */
+  protected back(): void {
+    this.previous();
+    if (this.selectedIndex === 0) this.host.querySelector<HTMLElement>('.ru-steps-next')?.focus();
   }
 
   override ngAfterContentInit(): void {

@@ -29,16 +29,17 @@ import { playSwap, snapshotSwap } from '../../effects/swap';
 import { shapeFollower } from '../shared/follow';
 
 /**
- * - `joined`: the active tab melts into a raised panel with two concave corners (the sketch).
- * - `well`: the same join, but the panel is a −2 well and the active tab is part of it.
- * - `folder`: the join with larger shoulders, taller tabs and faint inactive tabs behind.
+ * Joined tabs, where the active tab melts into its panel with two concave corners:
+ * - `raised`: the panel is a +1 surface (the sketch).
+ * - `well`: the panel is a −2 well and the active tab is part of it.
+ *
+ * Light tabs, with the panel on the ground below the row:
  * - `pill`: a −2 tray with a raised thumb that slides between tabs.
  * - `ghost`: no tray; a −1 thumb under the active tab and a hover pill that follows the pointer.
- * - `underline`: a ruby bar that slides under the active tab, with the hover pill.
  */
-export type RuTabsVariant = 'joined' | 'well' | 'folder' | 'pill' | 'ghost' | 'underline';
+export type RuTabsVariant = 'raised' | 'well' | 'pill' | 'ghost';
 
-const JOINED: readonly RuTabsVariant[] = ['joined', 'well', 'folder'];
+const JOINED: readonly RuTabsVariant[] = ['raised', 'well'];
 const noSurface: ShapeKind = () => null;
 
 /** A tab button. Put it inside `ru-tab-list`. */
@@ -100,7 +101,7 @@ export class RuTabList {
  * Tabs on ng-primitives. The panel content swaps in the direction of travel with a motion blur,
  * and the panel's height follows the new content.
  *
- *   <ru-tabs variant="joined" [(value)]="tab">
+ *   <ru-tabs [(value)]="tab">
  *     <ru-tab-list aria-label="Files">
  *       <button ruTab value="diff">Diff</button>
  *       <button ruTab value="readme">README.md</button>
@@ -109,7 +110,7 @@ export class RuTabList {
  *     <div ruTabPanel value="readme">…</div>
  *   </ru-tabs>
  *
- * In the joined variants the join slides from tab to tab with the thumb's spring.
+ * In the joined variants (raised, well) the join slides from tab to tab with the thumb's spring.
  */
 @Component({
   selector: 'ru-tabs',
@@ -133,7 +134,7 @@ export class RuTabList {
   host: { class: 'ru-tabs', '[attr.data-variant]': 'variant()', '[attr.data-fill]': 'fill() ? "" : null' },
 })
 export class RuTabs {
-  readonly variant = input<RuTabsVariant>('joined');
+  readonly variant = input<RuTabsVariant>('raised');
   /** Stretch the frame and the active panel to the height the parent gives the tabs (a flex column). */
   readonly fill = input(false, { transform: booleanAttribute });
 

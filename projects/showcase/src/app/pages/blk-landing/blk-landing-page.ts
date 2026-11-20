@@ -35,7 +35,7 @@ import { ScBentoDemo, ScHeroDemo } from '../blk-shared/blk-demos';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-top-bar variant="float" class="bar">
+    <ru-top-bar class="bar">
       <a class="brand" href="#top"><i></i>Ruby</a>
       <span class="grow"></span>
       <nav class="links" aria-label="Sections">

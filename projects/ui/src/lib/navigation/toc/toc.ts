@@ -11,7 +11,6 @@ import {
   viewChildren,
 } from '@angular/core';
 import { RuMotion } from '../../foundations/motion/motion';
-import { RuShape } from '../../foundations/shape/shape';
 import { RuIndicator } from '../../foundations/indicator/indicator';
 
 export interface RuTocItem {
@@ -23,26 +22,21 @@ export interface RuTocItem {
 }
 
 /**
- * - `rail`: a −2 rail beside the list; a ruby thumb slides along it to the section you read.
- * - `pill`: a raised pill slides behind the current link.
- */
-export type RuTocVariant = 'rail' | 'pill';
-
-/**
  * In-page section links that follow the scroll: the section whose heading last passed the top
- * third of the scroller is current. Clicking a link scrolls to its heading.
+ * third of the scroller is current, and a ruby thumb slides to it along a −2 rail. Clicking a link
+ * scrolls to its heading.
  *
  *   <ru-toc [items]="sections" [scrollRoot]="article" />
  */
 @Component({
   selector: 'ru-toc',
-  imports: [RuShape, RuIndicator],
+  imports: [RuIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './toc.scss',
   template: `
     <nav class="ru-toc-list" [attr.aria-label]="label()">
-      <span class="ru-toc-thumb" ruShape [ruIndicator]="currentEl()"></span>
+      <span class="ru-toc-thumb" [ruIndicator]="currentEl()"></span>
       @for (item of items(); track item.id) {
         <a
           #link
@@ -56,13 +50,12 @@ export type RuTocVariant = 'rail' | 'pill';
       }
     </nav>
   `,
-  host: { class: 'ru-toc', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-toc' },
 })
 export class RuToc {
   readonly items = input.required<readonly RuTocItem[]>();
   /** The element that scrolls; the window when empty. */
   readonly scrollRoot = input<HTMLElement | null>(null);
-  readonly variant = input<RuTocVariant>('rail');
   readonly label = input('On this page');
 
   protected readonly current = signal<string | null>(null);

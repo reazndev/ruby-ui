@@ -83,7 +83,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-ex-shell active="Overview">
-      <ru-top-bar variant="inset" [hideOnScroll]="false">
+      <ru-top-bar [hideOnScroll]="false">
         <button ruIconButton ruSidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
         <button ruButton variant="ghost" class="find" [icon]="icons.search" [ruCommandTrigger]="cmd">
           Search<ru-kbd keys="mod+k" />

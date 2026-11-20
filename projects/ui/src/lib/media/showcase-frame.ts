@@ -36,7 +36,7 @@ const notch = cornerNotchShape('bottom-right');
     <ng-template #source><ru-code-block [code]="code()" [lang]="lang()" [filename]="filename()" look="notch" /></ng-template>
     @switch (look()) {
       @case ('tabs') {
-        <ru-tabs variant="joined" [(value)]="tab">
+        <ru-tabs [(value)]="tab">
           <ru-tab-list aria-label="View">
             <button ruTab value="preview">Preview</button>
             <button ruTab value="code">Code</button>

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_SIDEBAR, RuIconButton, RuSidebarVariant, ruCalendar, ruFolder, ruHouse, ruInbox, ruLayers, ruMenu, ruSettings, ruStar, ruUsers } from '@ruby/ui';
+import { RU_SIDEBAR, RuIconButton, ruCalendar, ruFolder, ruHouse, ruInbox, ruLayers, ruMenu, ruSettings, ruStar, ruUsers } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
@@ -8,34 +8,32 @@ import { SC_KIT } from '../../kit/kit';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sidebar" lede="Sections, a sliding active item, a rail when collapsed and a drawer on phones.">
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ru-sidebar class="demo" [variant]="v.variant" [label]="'Workspace ' + v.name">
-              <span ruSidebarHeader class="brand"><i></i>Acme</span>
-              <ru-sidebar-section>
-                @for (i of top; track i.label) {
-                  <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="go($event, i.label)"></a>
-                }
-              </ru-sidebar-section>
-              <ru-sidebar-section label="Projects">
-                @for (i of projects; track i.label) {
-                  <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [active]="active() === i.label" (click)="go($event, i.label)"></a>
-                }
-              </ru-sidebar-section>
-              <div ruSidebarMain class="main">
-                <header><button ruIconButton ruSidebarTrigger [icon]="menu" aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
-                <p>Nothing new here.</p>
-              </div>
-            </ru-sidebar>
-          </sc-version>
-        }
-      </sc-versions>
+      @for (d of demos; track d.title) {
+        <sc-section [title]="d.title">
+          <ru-sidebar class="demo" [collapsed]="d.collapsed" [label]="'Workspace ' + d.title">
+            <span ruSidebarHeader class="brand"><i></i>Acme</span>
+            <ru-sidebar-section>
+              @for (i of top; track i.label) {
+                <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="go($event, i.label)"></a>
+              }
+            </ru-sidebar-section>
+            <ru-sidebar-section label="Projects">
+              @for (i of projects; track i.label) {
+                <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [active]="active() === i.label" (click)="go($event, i.label)"></a>
+              }
+            </ru-sidebar-section>
+            <div ruSidebarMain class="main">
+              <header><button ruIconButton ruSidebarTrigger [icon]="menu" aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
+              <p>Nothing new here.</p>
+            </div>
+          </ru-sidebar>
+        </sc-section>
+      }
     </sc-page>
   `,
   styles: `
-    sc-versions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
-    .demo { width: 100%; height: 420px; align-self: stretch; }
+    sc-section { max-width: 720px; }
+    .demo { width: 100%; height: 420px; }
     .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: 14px; }
     .brand i { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(var(--pri-top), var(--pri-bot)); }
     .main header { display: flex; align-items: center; gap: 8px; }
@@ -44,10 +42,9 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class NavSidebarPage {
-  protected readonly versions: { name: string; label: string; variant: RuSidebarVariant }[] = [
-    { name: 'A', label: 'Raised item', variant: 'raised' },
-    { name: 'B', label: 'Joined item', variant: 'joined' },
-    { name: 'C', label: 'Ruby marker', variant: 'marker' },
+  protected readonly demos = [
+    { title: 'Expanded', collapsed: false },
+    { title: 'Collapsed to a rail', collapsed: true },
   ];
   protected readonly top = [
     { label: 'Home', icon: ruHouse, badge: undefined },
