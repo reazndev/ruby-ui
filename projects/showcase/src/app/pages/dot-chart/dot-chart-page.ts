@@ -33,8 +33,8 @@ const DAYS = [
             <ru-dot-chart [values]="week()" [rows]="6" [dot]="12" [gap]="3" shape="square" [color]="0" [(active)]="hovered" />
           </div>
         </sc-version>
-        <sc-version name="C" label="Spark">
-          <ru-dot-chart [values]="days()" [rows]="7" [dot]="6" [gap]="3" [color]="0" />
+        <sc-version name="C" label="Spark, fits width">
+          <ru-dot-chart fit [values]="days()" [rows]="7" [dot]="10" [color]="0" aria-label="Requests per hour" />
         </sc-version>
       </sc-versions>
     </sc-page>

@@ -66,6 +66,17 @@
   &:not([data-active]) { display: none; }
 }
 
+// Fill: the tabs take the height their parent gives them, and the active panel takes the rest.
+.ru-tabs[data-fill] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  &, .ru-tabs-frame, .ru-tabs-panels { flex: 1; }
+  .ru-tabs-frame, .ru-tabs-panels { display: flex; flex-direction: column; min-height: 0; }
+  .ru-tab-list { flex: none; }
+  .ru-tab-panel[data-active] { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+}
+
 // Joined: the frame is one surface with the active tab.
 .ru-tabs:is([data-variant='joined'], [data-variant='well'], [data-variant='folder']) {
   .ru-tab-list { padding-left: var(--r-tabs); }

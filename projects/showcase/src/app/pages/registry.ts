@@ -184,6 +184,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'media-showcase-frame', title: 'Showcase frame', group: 'Media', load: () => import('./media-showcase-frame/media-showcase-frame-page').then((m) => m.MediaShowcaseFramePage) },
   { path: 'pat-settings', title: 'Settings section', group: 'Patterns', load: () => import('./pat-settings/pat-settings-page').then((m) => m.PatSettingsPage) },
   { path: 'pat-page-header', title: 'Page header', group: 'Patterns', load: () => import('./pat-page-header/pat-page-header-page').then((m) => m.PatPageHeaderPage) },
+  { path: 'pat-save-bar', title: 'Save bar', group: 'Patterns', load: () => import('./pat-save-bar/pat-save-bar-page').then((m) => m.PatSaveBarPage) },
   { path: 'pat-empty-state', title: 'Empty page', group: 'Patterns', load: () => import('./pat-empty-state/pat-empty-state-page').then((m) => m.PatEmptyStatePage) },
   { path: 'pat-error-state', title: 'Error state', group: 'Patterns', load: () => import('./pat-error-state/pat-error-state-page').then((m) => m.PatErrorStatePage) },
   { path: 'pat-not-found', title: 'Not found page', group: 'Patterns', load: () => import('./pat-not-found/pat-not-found-page').then((m) => m.PatNotFoundPage) },

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuOption, RuSelectableList, RuSelectableLook } from '@ruby/ui';
+import { RuAvatar, RuOption, RuSelectableList, RuSelectableLook } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 import { FILES } from '../data-shared/demo-data';
 
@@ -11,7 +11,7 @@ const VERSIONS: { name: string; label: string; look: RuSelectableLook; picked: s
 
 @Component({
   selector: 'sc-data-selectable-list-page',
-  imports: [SC_KIT, RuSelectableList, RuOption],
+  imports: [SC_KIT, RuSelectableList, RuOption, RuAvatar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Selectable list" lede="Click, Shift-click, arrows.">
@@ -26,11 +26,28 @@ const VERSIONS: { name: string; label: string; look: RuSelectableLook; picked: s
           </sc-version>
         }
       </sc-versions>
+      <sc-section title="Single pick, two lines">
+        <ru-selectable-list class="demo" [multiple]="false" [(value)]="person" aria-label="Owner">
+          @for (p of people; track p.id) {
+            <div ruOption [value]="p.id">
+              <ru-avatar ruOptionLead [name]="p.name" [size]="28" />
+              <span ruOptionLabel>{{ p.name }}</span>
+              <span ruOptionHint>{{ p.role }}</span>
+            </div>
+          }
+        </ru-selectable-list>
+      </sc-section>
     </sc-page>
   `,
   styles: `.demo { width: 100%; max-width: 320px; }`,
 })
 export class DataSelectableListPage {
   protected readonly files = FILES;
+  protected readonly people = [
+    { id: 'ada', name: 'Ada Lovelace', role: 'Owner' },
+    { id: 'grace', name: 'Grace Hopper', role: 'Reviewer' },
+    { id: 'alan', name: 'Alan Turing', role: 'Guest' },
+  ];
+  protected readonly person = signal(['grace']);
   protected readonly versions = VERSIONS.map((v) => ({ ...v, picked: signal(v.picked) }));
 }

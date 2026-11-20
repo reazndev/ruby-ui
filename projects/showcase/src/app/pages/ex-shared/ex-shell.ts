@@ -1,17 +1,6 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, Signal, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RU_SIDEBAR, ruFolder, ruHouse, ruInbox, ruLayers, ruSettings, ruUsers } from '@ruby/ui';
-import { map } from 'rxjs';
-
-/** Where the example screens switch to their phone layout (same as the showcase shell). */
-export const EX_NARROW = '(max-width: 760px)';
-
-export function injectNarrow(): Signal<boolean> {
-  const bp = inject(BreakpointObserver);
-  return toSignal(bp.observe(EX_NARROW).pipe(map((s) => s.matches)), { initialValue: bp.isMatched(EX_NARROW) });
-}
 
 /** The pages of the demo app. Each example screen marks its own one active. */
 const NAV = [
@@ -28,14 +17,15 @@ const PROJECTS = [
 
 /**
  * The frame every example screen shares: the library sidebar with the demo app's pages, and the
- * screen projected into its main panel. Phones get the icon rail.
+ * screen projected into its main panel. Below the shell breakpoint the sidebar is a drawer that
+ * each screen opens with its own `ruSidebarTrigger`.
  */
 @Component({
   selector: 'sc-ex-shell',
   imports: [RU_SIDEBAR, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-sidebar class="app" label="Acme" [collapsed]="narrow()">
+    <ru-sidebar class="app" label="Acme">
       <span ruSidebarHeader class="brand"><i></i>Acme</span>
       <ru-sidebar-section>
         @for (n of nav; track n.label) {
@@ -65,7 +55,6 @@ const PROJECTS = [
 export class ScExShell {
   /** Label of the active page. */
   readonly active = input.required<string>();
-  protected readonly narrow = injectNarrow();
   protected readonly nav = NAV;
   protected readonly projects = PROJECTS;
 

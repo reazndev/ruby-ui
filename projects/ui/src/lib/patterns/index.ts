@@ -8,3 +8,4 @@ export * from './state/ascii-drawing';
 export * from './onboarding/onboarding';
 export * from './auth/auth-form';
 export * from './appearance/appearance';
+export * from './save-bar/save-bar';

@@ -7,15 +7,18 @@ import {
   RuButton,
   RuDropzone,
   RuField,
+  RuIconButton,
   RuInput,
   RuPickOption,
+  RuSaveBar,
   RuSegmented,
   RuSelect,
+  RuSidebarTrigger,
   RuSlider,
-  RuSurface,
   RuSwitch,
   RuToaster,
   RuToggle,
+  ruMenu,
   ruTrash2,
 } from '@ruby/ui';
 import { ScExShell } from '../ex-shared/ex-shell';
@@ -62,11 +65,13 @@ const MODELS: RuPickOption[] = [
     RuButton,
     RuDropzone,
     RuField,
+    RuIconButton,
     RuInput,
+    RuSaveBar,
     RuSegmented,
     RuSelect,
+    RuSidebarTrigger,
     RuSlider,
-    RuSurface,
     RuSwitch,
     RuToggle,
   ],
@@ -74,7 +79,10 @@ const MODELS: RuPickOption[] = [
   template: `
     <sc-ex-shell active="Settings">
       <div class="screen">
-        <h1>Settings</h1>
+        <header class="head">
+          <button ruIconButton ruSidebarTrigger [icon]="menu" aria-label="Open navigation"></button>
+          <h1>Settings</h1>
+        </header>
 
         <ru-settings-section heading="Profile">
           <ru-settings-row label="Photo">
@@ -127,13 +135,7 @@ const MODELS: RuPickOption[] = [
         </ru-settings-section>
       </div>
 
-      @if (dirty()) {
-        <div class="save" ruSurface="2" role="region" aria-label="Unsaved changes">
-          <span class="note">Unsaved changes</span>
-          <button ruButton variant="ghost" (click)="discard()">Discard</button>
-          <button ruButton variant="primary" [loading]="saving()" (click)="save()">Save</button>
-        </div>
-      }
+      <ru-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />
     </sc-ex-shell>
 
     <ng-template #confirm>
@@ -149,34 +151,19 @@ const MODELS: RuPickOption[] = [
   `,
   styles: `
     :host { display: block; }
-    .screen { display: flex; flex-direction: column; gap: 32px; max-width: 720px; padding-bottom: 96px; }
+    .screen { display: flex; flex-direction: column; gap: 32px; max-width: 720px; }
+    .head { display: flex; align-items: center; gap: 8px; }
     h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
     .photo { display: flex; align-items: center; gap: 14px; width: 100%; }
     .photo ru-dropzone { flex: 1; min-width: 0; }
     .text { width: 260px; max-width: 100%; }
     .limit { width: 220px; max-width: 100%; }
-    .save {
-      position: sticky;
-      bottom: 16px;
-      z-index: var(--z-sticky);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      align-self: center;
-      width: fit-content;
-      max-width: 100%;
-      margin: -72px auto 0;
-      padding: 6px 6px 6px 16px;
-      border-radius: 999px;
-      animation: save-in var(--t-enter) var(--ease-spring) backwards;
-    }
-    .note { margin-right: 8px; color: var(--fg-2); font-size: 13px; white-space: nowrap; }
-    @keyframes save-in { from { opacity: 0; translate: 0 12px; } }
   `,
 })
 export class ExSettingsPage {
   private readonly toaster = inject(RuToaster);
   protected readonly trash = ruTrash2;
+  protected readonly menu = ruMenu;
   protected readonly models = MODELS;
   private readonly saved = signal<Prefs>(SAVED);
   protected readonly draft = signal<Prefs>(SAVED);

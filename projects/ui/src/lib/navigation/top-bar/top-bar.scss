@@ -38,6 +38,22 @@
   }
 }
 
+// Inset: the glass bar at the top of a panel, bleeding through the panel's padding to its edges.
+.ru-top-bar[data-variant='inset'] {
+  --bar-h: calc(48px * var(--density));
+  margin: calc(-1 * var(--ru-panel-pad-y, 0px)) calc(-1 * var(--ru-panel-pad-x, 0px)) 0;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  box-shadow: 0 1px 0 transparent;
+
+  .ru-top-bar-row { padding: 0 var(--ru-panel-pad-x, 16px); }
+
+  &[data-scrolled] {
+    background: color-mix(in oklab, var(--page) 76%, transparent);
+    backdrop-filter: blur(16px) saturate(1.5);
+    box-shadow: 0 1px 0 var(--row-line);
+  }
+}
+
 // Float: a +2 pill inset from the edges.
 .ru-top-bar[data-variant='float'] {
   padding: 10px 10px 0;

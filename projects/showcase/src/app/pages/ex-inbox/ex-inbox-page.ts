@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import {
   RU_TABS,
   RuAvatar,
+  RuBreakpoints,
   RuBadge,
   RuEmptyState,
   RuFileItem,
@@ -14,16 +15,18 @@ import {
   RuPromptComposer,
   RuRelativeTimePipe,
   RuSelectableList,
+  RuSidebarTrigger,
   RuStreamingText,
   RuThread,
   ruArrowLeft,
   ruFile,
+  ruMenu,
   ruMessageSquare,
   ruPaperclip,
 } from '@ruby/ui';
 import { DEMO_SHORT } from '../ai-shared/ai';
 import { ChatDemo } from '../ai-shared/chat-demo';
-import { ScExShell, injectNarrow } from '../ex-shared/ex-shell';
+import { ScExShell } from '../ex-shared/ex-shell';
 import { CONVERSATIONS, Conversation } from './inbox-data';
 
 /** Fixed at load, so relative times read the same in every screenshot of a session. */
@@ -47,6 +50,7 @@ const NOW = Date.now();
     RuPromptComposer,
     RuRelativeTimePipe,
     RuSelectableList,
+    RuSidebarTrigger,
     RuStreamingText,
     RuThread,
   ],
@@ -57,17 +61,16 @@ const NOW = Date.now();
       <div class="inbox" [attr.data-view]="view()">
         @if (view() !== 'thread') {
           <section class="list" aria-label="Conversations">
-            <h1>Inbox</h1>
+            <header class="head">
+              <button ruIconButton ruSidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
+              <h1>Inbox</h1>
+            </header>
             <ru-selectable-list look="raised" [multiple]="false" [value]="picked()" (valueChange)="open($event[0])" aria-label="Conversations">
               @for (c of conversations(); track c.id) {
                 <div ruOption [value]="c.id">
-                  <span class="row">
-                    <ru-avatar [name]="c.name" [size]="32" [status]="c.status" />
-                    <span class="text">
-                      <span class="name" [class.unread]="c.unread">{{ c.name }}</span>
-                      <span class="preview">{{ c.preview }}</span>
-                    </span>
-                  </span>
+                  <ru-avatar ruOptionLead [name]="c.name" [size]="32" [status]="c.status" />
+                  <span ruOptionLabel [class.unread]="c.unread">{{ c.name }}</span>
+                  <span ruOptionHint>{{ c.preview }}</span>
                   <span ruMeta class="meta">
                     <time>{{ at(c) | ruRelativeTime }}</time>
                     @if (c.unread) {
@@ -90,12 +93,12 @@ const NOW = Date.now();
                 <ru-avatar [name]="c.name" [size]="28" [status]="c.status" />
                 <h2>{{ c.name }}</h2>
               </header>
-              <ru-tabs class="tabs" [(value)]="tab">
+              <ru-tabs fill [(value)]="tab">
                 <ru-tab-list aria-label="Conversation">
                   <button ruTab value="messages"><ru-icon [icon]="icons.messages" />Messages</button>
                   <button ruTab value="files"><ru-icon [icon]="icons.file" />Files</button>
                 </ru-tab-list>
-                <div ruTabPanel value="messages" class="panel">
+                <div ruTabPanel value="messages">
                   <ru-thread class="thread">
                     @for (m of chat.messages(); track m.id) {
                       <ru-message [from]="m.from" [streaming]="!!m.streaming">
@@ -112,7 +115,7 @@ const NOW = Date.now();
                     </ru-prompt-composer>
                   </ru-thread>
                 </div>
-                <div ruTabPanel value="files" class="panel">
+                <div ruTabPanel value="files">
                   @if (c.files.length) {
                     <ru-file-list>
                       @for (f of c.files; track f.name) {
@@ -142,31 +145,21 @@ const NOW = Date.now();
     }
     .inbox:not([data-view='both']) { grid-template-columns: minmax(0, 1fr); }
     .list { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+    .head { display: flex; align-items: center; gap: 8px; }
     h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
-    .row { display: flex; align-items: center; gap: 10px; padding-block: 6px; }
-    .text { display: grid; min-width: 0; }
-    .name, .preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .name { font-size: 14px; }
-    .name.unread { font-weight: 650; }
-    .preview { color: var(--fg-3); font-size: 12px; }
+    .unread { font-weight: 650; }
     .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: var(--fg-3); font-size: 11px; }
     .pane { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
     .head { display: flex; align-items: center; gap: 10px; min-height: 36px; }
     .head h2 { margin: 0; font-size: 15px; font-weight: 600; }
-    .tabs { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-    /* Workaround: ru-tabs has no fill mode, so stretch its frame and panel box by class. */
-    .tabs ::ng-deep > .ru-tabs-frame { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-    .tabs ::ng-deep .ru-tabs-panels { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-    .panel { flex: 1; min-height: 0; }
-    .panel[data-active] { display: flex; flex-direction: column; }
     .thread { flex: 1; min-height: 0; }
     .none { margin: auto; }
   `,
 })
 export class ExInboxPage {
   protected readonly chat = inject(ChatDemo);
-  protected readonly narrow = injectNarrow();
-  protected readonly icons = { back: ruArrowLeft, messages: ruMessageSquare, file: ruFile, clip: ruPaperclip };
+  protected readonly narrow = inject(RuBreakpoints).isNarrowShell;
+  protected readonly icons = { back: ruArrowLeft, menu: ruMenu, messages: ruMessageSquare, file: ruFile, clip: ruPaperclip };
   protected readonly conversations = signal(CONVERSATIONS);
   protected readonly picked = signal<string[]>([]);
   protected readonly tab = signal('messages');

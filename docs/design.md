@@ -97,6 +97,21 @@ fallback; no rounded Figtree exists and Nunito's metrics are within ~1% of Figtr
   `hover-shade`, `drop-hover`).
 - Buttons and cards share +1 but use different fills, so a button on a card still stands out.
 - No raised-on-raised beyond one step. Down-then-up (tray holding raised buttons) is fine.
+- App shells (`ru-sidebar`): the chrome behind the sidebar is −1 (field tone, flat, with a ring),
+  the main panel is ground (0) with a ring, so +1 cards inside it stay one step up. On phones the
+  main panel is the whole screen and the sidebar is a +2 drawer.
+
+## Breakpoints
+
+One scale, in `RU_BREAKPOINTS` / `RuBreakpoints` (services/breakpoints.ts). SCSS media queries repeat
+the same numbers.
+
+| Name | Width | Used for |
+| --- | --- | --- |
+| `mobile` | < 640px | Components switch to their phone form: sheets, full-width dialogs, command menu sheet |
+| `narrowShell` | < 760px | App shells switch to their phone layout: sidebar drawer, one pane at a time (`isNarrowShell`) |
+| `tablet` | 640–1023px | Two-column layouts that tighten |
+| container 440px | < 440px container | Rows inside a component: settings rows, stepper, page header actions |
 
 ## Shape engine
 

@@ -71,7 +71,7 @@
     font-size: 14px;
     &::before {
       content: '› ';
-      color: var(--accent);
+      color: var(--accent-fg);
     }
   }
 }

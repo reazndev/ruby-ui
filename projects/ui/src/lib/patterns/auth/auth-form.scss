@@ -81,7 +81,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--accent);
+    color: var(--accent-fg);
     font: 600 13px var(--font);
     cursor: pointer;
     text-underline-offset: 3px;
@@ -89,7 +89,7 @@
     &:hover { text-decoration: underline; }
     &:focus-visible {
       outline: var(--focus-width) solid var(--focus);
-      outline-offset: 2px;
+      outline-offset: var(--focus-offset);
       border-radius: 4px;
     }
   }
@@ -117,7 +117,7 @@
   .ru-auth-panel {
     min-height: 120px;
     padding: 20px;
-    color: var(--pri-fg, #fff);
+    color: var(--pri-fg);
     overflow: hidden;
   }
 }

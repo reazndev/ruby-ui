@@ -10,6 +10,7 @@ import {
   inject,
   input,
   model,
+  viewChild,
 } from '@angular/core';
 import { ngpListbox, ngpListboxOption, provideListboxOptionState, provideListboxState } from 'ng-primitives/listbox';
 import { hoverZone } from '../foundations/interactions/hover-zone';
@@ -148,10 +149,16 @@ export class RuSelectableList<T = unknown> {
 }
 
 /**
- * One row of a selectable list. Its text is the label for typeahead. `[ruMeta]` content sits
- * on the right.
+ * One row of a selectable list. `[ruOptionLead]` (an avatar or icon) sits before the label and
+ * `[ruMeta]` on the right. For a two-line row, mark the title `[ruOptionLabel]` and the second
+ * line `[ruOptionHint]`. Typeahead matches the `[ruOptionLabel]` text, or the whole label when
+ * there is none, never the lead or the meta.
  *
  *   <div ruOption [value]="file.id">{{ file.name }} <span ruMeta>2 KB</span></div>
+ *   <div ruOption [value]="c.id">
+ *     <ru-avatar ruOptionLead [name]="c.name" />
+ *     <span ruOptionLabel>{{ c.name }}</span><span ruOptionHint>{{ c.preview }}</span>
+ *   </div>
  */
 @Component({
   selector: '[ruOption]',
@@ -165,11 +172,13 @@ export class RuSelectableList<T = unknown> {
       <span class="ru-option-card" ruShape ruLayer="1" aria-hidden="true"></span>
     }
     @if (list.look() === 'check') {
-      <span class="ru-option-check" aria-hidden="true">
+      <!-- Single select gets a bare check mark: a box would promise more than one pick. -->
+      <span class="ru-option-check" [attr.data-mark]="list.multiple() ? null : ''" aria-hidden="true">
         <svg viewBox="0 0 16 16" focusable="false"><path pathLength="1" d="M4.6 8.4 7 10.8 11.4 5.6" /></svg>
       </span>
     }
-    <span class="ru-option-label"><ng-content /></span>
+    <ng-content select="[ruOptionLead]" />
+    <span #label class="ru-option-label"><ng-content /></span>
     <ng-content select="[ruMeta]" />
   `,
 })
@@ -177,11 +186,17 @@ export class RuOption<T = unknown> {
   readonly value = input.required<T>();
   readonly disabled = input(false, { transform: booleanAttribute });
   protected readonly list: RuSelectableList<T> = inject(RuSelectableList);
+  private readonly label = viewChild.required<ElementRef<HTMLElement>>('label');
   /** @internal */
   readonly state = ngpListboxOption<T>({ value: this.value, disabled: this.disabled });
 
   constructor() {
     const unregister = this.list.register(inject(ElementRef).nativeElement, this);
     inject(DestroyRef).onDestroy(unregister);
+    // ng-primitives reads the whole row's text; the lead (avatar initials) and meta would pollute it.
+    this.state.getLabel = () => {
+      const label = this.label().nativeElement;
+      return (label.querySelector('[ruOptionLabel]') ?? label).textContent?.trim() ?? '';
+    };
   }
 }

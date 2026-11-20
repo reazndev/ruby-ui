@@ -78,6 +78,13 @@
   margin-left: auto;
 }
 
+// Short controls (a switch, a checkbox, a button) stay beside the label on narrow rows; only wide
+// controls such as fields, selects and sliders drop below it.
+.ru-settings-row:has(> .ru-settings-control > :is(.ru-switch, .ru-checkbox, .ru-btn):only-child) {
+  flex-wrap: nowrap;
+  .ru-settings-text { flex-basis: 0; }
+}
+
 // B · Aside: heading on the left on wide containers.
 @container (min-width: 440px) {
   .ru-settings[data-look='aside'] .ru-settings-inner {

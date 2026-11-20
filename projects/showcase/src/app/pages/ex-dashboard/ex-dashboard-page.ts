@@ -22,6 +22,7 @@ import {
   RuSearchClear,
   RuSegmented,
   RuSkeletonOf,
+  RuSidebarTrigger,
   RuSort,
   RuStat,
   RuStatusDot,
@@ -34,13 +35,14 @@ import {
   ruBell,
   ruDownload,
   ruLink,
+  ruMenu,
   ruPause,
   ruPlus,
   ruRefreshCw,
   ruSearch,
 } from '@ruby/ui';
 import { Router } from '@angular/router';
-import { ScExShell, injectNarrow } from '../ex-shared/ex-shell';
+import { ScExShell } from '../ex-shared/ex-shell';
 import { EX_RANGES, ExRange, KEYS, Key, exCommands } from './dashboard-data';
 
 const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as const;
@@ -67,6 +69,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     RuSearch,
     RuSearchClear,
     RuSegmented,
+    RuSidebarTrigger,
     RuSkeletonOf,
     RuStat,
     RuStatusDot,
@@ -78,7 +81,8 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-ex-shell active="Overview">
-      <ru-top-bar class="top" [hideOnScroll]="false">
+      <ru-top-bar variant="inset" [hideOnScroll]="false">
+        <button ruIconButton ruSidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
         <button ruButton variant="ghost" class="find" [icon]="icons.search" [ruCommandTrigger]="cmd">
           Search<ru-kbd keys="mod+k" />
         </button>
@@ -116,7 +120,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
               <button ruButton size="sm" ruAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
             </ru-alert>
           } @else {
-            <ru-dot-chart [values]="days()" [rows]="6" [dot]="dot()" [gap]="dot() > 8 ? 4 : 2" [accent]="days().length - 1" [(active)]="day" aria-label="Requests per day" />
+            <ru-dot-chart fit [values]="days()" [rows]="6" [dot]="20" [accent]="days().length - 1" [(active)]="day" aria-label="Requests per day" />
           }
         </ru-card>
 
@@ -158,14 +162,12 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
   `,
   styles: `
     :host { display: block; }
-    .top { margin: -18px -20px 0; }
     .find { color: var(--fg-3); }
     .grow { flex: 1; }
     .screen { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
     .range { align-self: flex-start; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .chart { display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
-    .chart ru-dot-chart { max-width: 100%; }
+    .chart { display: flex; flex-direction: column; gap: 14px; }
     .chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     .label { color: var(--fg-2); font-size: 13px; }
     .value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -174,7 +176,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     .keys-head h2 { margin: 0 auto 0 0; font-size: 15px; font-weight: 600; }
     .filter { width: 200px; }
     .status { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-2); }
-    @media (max-width: 760px) {
+    @media (max-width: 759.98px) {
       .find { padding-inline: 10px; }
       .filter { width: 100%; }
     }
@@ -185,6 +187,7 @@ export class ExDashboardPage {
   private readonly router = inject(Router);
   protected readonly icons = {
     search: ruSearch,
+    menu: ruMenu,
     bell: ruBell,
     plus: ruPlus,
     pause: ruPause,
@@ -213,9 +216,6 @@ export class ExDashboardPage {
   protected readonly day = signal<number | null>(null);
 
   private readonly scale = computed(() => EX_RANGES.find((r) => r.id === this.range())!.scale);
-  private readonly narrow = injectNarrow();
-  /** The chart doesn't scale to its card, so the dot size follows the range and the screen. */
-  protected readonly dot = computed(() => (this.days().length > 10 ? (this.narrow() ? 6 : 14) : this.narrow() ? 16 : 20));
   protected readonly days = computed(() => EX_RANGES.find((r) => r.id === this.range())!.days);
   protected readonly chartValue = computed(() => {
     const d = this.days();

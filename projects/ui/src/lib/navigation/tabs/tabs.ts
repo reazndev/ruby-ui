@@ -8,6 +8,7 @@ import {
   ViewEncapsulation,
   afterNextRender,
   afterRenderEffect,
+  booleanAttribute,
   computed,
   contentChild,
   contentChildren,
@@ -129,10 +130,12 @@ export class RuTabList {
       <div #panels class="ru-tabs-panels"><ng-content /></div>
     </div>
   `,
-  host: { class: 'ru-tabs', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-tabs', '[attr.data-variant]': 'variant()', '[attr.data-fill]': 'fill() ? "" : null' },
 })
 export class RuTabs {
   readonly variant = input<RuTabsVariant>('joined');
+  /** Stretch the frame and the active panel to the height the parent gives the tabs (a flex column). */
+  readonly fill = input(false, { transform: booleanAttribute });
 
   private readonly motion = inject(RuMotion);
   private readonly injector = inject(Injector);
@@ -180,7 +183,7 @@ export class RuTabs {
           const duration = this.motion.ms(RU_DURATION.move);
           playSwap(host, body, snap, { dir, axis: 'x', distance: '24px', duration, easing: RU_EASE.io });
           const to = host.offsetHeight;
-          if (Math.abs(to - height) > 0.5) {
+          if (!this.fill() && Math.abs(to - height) > 0.5) {
             host.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RU_EASE.io });
           }
         },

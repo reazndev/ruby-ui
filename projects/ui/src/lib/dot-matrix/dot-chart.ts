@@ -1,4 +1,19 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, linkedSignal, model, numberAttribute, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  model,
+  numberAttribute,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RU_DURATION } from '../foundations/motion/motion';
 import { DOT_ORDER, DotOrder, DotShape } from './dot-engine';
 import { DotFrame } from './dot-frame';
@@ -30,8 +45,8 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
     <ru-dot-matrix
       [cols]="values().length"
       [rows]="rows()"
-      [dot]="dot()"
-      [gap]="gap()"
+      [dot]="size().dot"
+      [gap]="size().gap"
       [shape]="shape()"
       [frame]="scene().frame"
       [order]="scene().order"
@@ -47,6 +62,11 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
       touch-action: pan-y;
       border-radius: 4px;
       outline: none;
+    }
+    :host([data-fit]) {
+      display: flex;
+      width: 100%;
+      min-width: 0;
     }
     :host(:focus-visible) {
       outline: var(--focus-width) solid var(--focus);
@@ -65,7 +85,9 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
     role: 'group',
     tabindex: '0',
     'aria-roledescription': 'chart',
-    '[attr.aria-label]': 'values().join(", ")',
+    '[attr.aria-label]': 'ariaLabel() ?? values().join(", ")',
+    '[attr.aria-description]': 'ariaLabel() ? values().join(", ") : null',
+    '[attr.data-fit]': 'fit() ? "" : null',
     '(pointermove)': 'point($event)',
     '(pointerdown)': 'point($event)',
     '(pointerleave)': 'focused() || active.set(null)',
@@ -79,8 +101,13 @@ export class RuDotChart {
   readonly rows = input(6, { transform: numberAttribute });
   /** The value of a full column. Defaults to the largest value. */
   readonly max = input<number | undefined>(undefined);
+  /** Dot size in px. With `fit`, the largest size the dots may grow to. */
   readonly dot = input(12, { transform: numberAttribute });
   readonly gap = input<number | undefined>(undefined);
+  /** Take the container's width and shrink the dots so every column fits. */
+  readonly fit = input(false, { transform: booleanAttribute });
+  /** The chart's name for screen readers; the values become its description. */
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly shape = input<DotShape>('round');
   /** Palette index of the bars. */
   readonly color = input(1, { transform: numberAttribute });
@@ -91,6 +118,28 @@ export class RuDotChart {
 
   private readonly matrix = viewChild.required(RuDotMatrix);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly width = signal(0);
+  /** Dot and gap in px: the inputs, or in fit mode the largest dot (up to `dot`) that fits the width. */
+  protected readonly size = computed(() => {
+    const max = this.dot();
+    const w = this.width();
+    const n = this.values().length;
+    if (!this.fit() || !w || n < 2) return { dot: max, gap: this.gap() };
+    const gapFor = (dot: number) => this.gap() ?? Math.max(1, Math.round(dot / 3));
+    // The default gap is a third of the dot, so start from that ratio and step down until it fits.
+    let dot = Math.min(max, Math.floor(w / (n + (n - 1) / 3)) + 1);
+    while (dot > 2 && n * dot + (n - 1) * gapFor(dot) > w) dot--;
+    return { dot, gap: gapFor(dot) };
+  });
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const observer = new ResizeObserver(([entry]) => this.width.set(entry.contentRect.width));
+      observer.observe(this.host);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
   /** Focused from the keyboard. A click also focuses the chart, but then the pointer leads. */
   protected readonly focused = signal(false);
   protected readonly announcement = computed(() => {

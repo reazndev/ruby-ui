@@ -80,6 +80,14 @@ export type RuMessageFrom = 'user' | 'assistant';
     @media (hover: none) {
       .ru-message > ru-message-actions { opacity: 1; }
     }
+    /* Hover screens: a user message's actions wait beside its bubble, so they hold no empty row
+       between the question and the reply. Touch screens show them below, always visible. */
+    @media (hover: hover) {
+      .ru-message[data-from='user']:has(> ru-message-actions:not([data-look='float'])) {
+        flex-direction: row-reverse;
+        align-items: flex-end;
+      }
+    }
     .ru-message[data-streaming] > ru-message-actions { visibility: hidden; }
   `,
 })
@@ -177,6 +185,9 @@ export class RuMessageButtons {
     }
     .ru-message-actions[data-look='quiet'] > .ru-toolbar { gap: 0; padding: 0; margin-left: -6px; }
     .ru-message[data-from='user'] > .ru-message-actions[data-look='quiet'] > .ru-toolbar { margin: 0 -6px 0 0; }
+    @media (hover: hover) {
+      .ru-message[data-from='user'] > .ru-message-actions[data-look='quiet'] > .ru-toolbar { margin: 0; }
+    }
   `,
 })
 export class RuMessageActions {

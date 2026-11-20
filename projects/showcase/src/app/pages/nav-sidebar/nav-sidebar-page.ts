@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_SIDEBAR, RuSidebarVariant, ruCalendar, ruFolder, ruHouse, ruInbox, ruLayers, ruSettings, ruStar, ruUsers } from '@ruby/ui';
+import { RU_SIDEBAR, RuIconButton, RuSidebarVariant, ruCalendar, ruFolder, ruHouse, ruInbox, ruLayers, ruMenu, ruSettings, ruStar, ruUsers } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-sidebar-page',
-  imports: [SC_KIT, RU_SIDEBAR],
+  imports: [SC_KIT, RU_SIDEBAR, RuIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Sidebar" lede="Sections, a sliding active item and a rail when collapsed.">
+    <sc-page title="Sidebar" lede="Sections, a sliding active item, a rail when collapsed and a drawer on phones.">
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
-            <ru-sidebar class="demo" [variant]="v.variant" [label]="'Workspace ' + v.name" [collapsed]="narrow">
+            <ru-sidebar class="demo" [variant]="v.variant" [label]="'Workspace ' + v.name">
               <span ruSidebarHeader class="brand"><i></i>Acme</span>
               <ru-sidebar-section>
                 @for (i of top; track i.label) {
@@ -24,7 +24,7 @@ import { SC_KIT } from '../../kit/kit';
                 }
               </ru-sidebar-section>
               <div ruSidebarMain class="main">
-                <h3>{{ active() }}</h3>
+                <header><button ruIconButton ruSidebarTrigger [icon]="menu" aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
                 <p>Nothing new here.</p>
               </div>
             </ru-sidebar>
@@ -38,6 +38,7 @@ import { SC_KIT } from '../../kit/kit';
     .demo { width: 100%; height: 420px; align-self: stretch; }
     .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: 14px; }
     .brand i { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(var(--pri-top), var(--pri-bot)); }
+    .main header { display: flex; align-items: center; gap: 8px; }
     .main h3 { margin: 0; font-size: 15px; font-weight: 600; }
     .main p { margin: 6px 0 0; color: var(--fg-3); font-size: 13px; }
   `,
@@ -61,8 +62,7 @@ export class NavSidebarPage {
     { label: 'Settings', icon: ruSettings },
   ];
   protected readonly active = signal('Inbox');
-  /** Phones start with the rail, so the content keeps the width. */
-  protected readonly narrow = globalThis.matchMedia?.('(max-width: 520px)').matches ?? false;
+  protected readonly menu = ruMenu;
 
   protected go(event: Event, label: string): void {
     event.preventDefault();

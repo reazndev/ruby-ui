@@ -12,12 +12,12 @@
   &[data-look='merge'] { gap: 0; }
 }
 
-.ru-option {
+// Scoped under the list: the pickers' option rows share the `.ru-option` class.
+.ru-selectable .ru-option {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  column-gap: 10px;
+  gap: 10px;
   min-height: var(--row-h);
   padding: 0 12px;
   border-radius: var(--row-r);
@@ -30,13 +30,16 @@
     color var(--t-hover) var(--ease-out),
     border-radius var(--t-move) var(--ease-io);
 
-  &:has(> .ru-option-check) { grid-template-columns: auto minmax(0, 1fr) auto; padding-left: 10px; }
+  &:has(> .ru-option-check) { padding-left: 10px; }
   &:is([data-hot], [data-active], [data-selected]) { color: var(--fg); }
+
+  > [ruOptionLead] { position: relative; flex: none; }
   // data-active is only set while the list has focus, so arrows always show where they are.
   &:is([data-hot], [data-active]):not([data-selected]) { background-color: var(--hover-fill); }
   &[data-disabled] { opacity: 0.45; cursor: default; }
 
   > [ruMeta] {
+    flex: none;
     color: var(--fg-3);
     font-size: 12px;
     font-variant-numeric: tabular-nums;
@@ -44,12 +47,18 @@
   }
 }
 
-.ru-option-label {
+.ru-selectable .ru-option-label {
   position: relative;
+  flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  // Two lines: a title and a quieter second line, each cut with an ellipsis.
+  &:has(> [ruOptionHint]) { display: grid; padding-block: 6px; }
+  > [ruOptionLabel], > [ruOptionHint] { overflow: hidden; text-overflow: ellipsis; }
+  > [ruOptionHint] { color: var(--fg-3); font-size: 12px; }
 }
 
 // The active row carries the keyboard focus ring; the list itself shows none.
@@ -89,6 +98,7 @@
     transition: stroke-dashoffset var(--t-move) var(--ease-out);
   }
 }
+.ru-option-check { flex: none; }
 .ru-option[data-selected] > .ru-option-check {
   background: linear-gradient(var(--pri-top), var(--pri-bot));
   box-shadow:
@@ -96,6 +106,14 @@
     inset 0 1px 0 var(--pri-hl);
 
   path { stroke-dashoffset: 0; }
+}
+// Single select: a bare ruby check mark draws in, with no box around it.
+.ru-option-check[data-mark],
+.ru-option[data-selected] > .ru-option-check[data-mark] {
+  background: none;
+  box-shadow: none;
+  color: var(--accent);
+  svg { stroke-width: 2.2; }
 }
 .ru-selectable[data-look='check'] .ru-option[data-selected] {
   background-color: color-mix(in oklab, var(--accent) 6%, transparent);

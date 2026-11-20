@@ -6,8 +6,16 @@
   --tab-join: 12px;
   --item-h: calc(34px * var(--density));
   --item-r: 11px;
+  // The main panel's padding; an inset top bar reads it to reach the panel's edges.
+  --ru-panel-pad-y: 18px;
+  --ru-panel-pad-x: 20px;
   display: block;
   min-width: 0;
+  border-radius: var(--r-card);
+  // The app chrome: one step down (field tone), flat, so the ground panel reads as the page.
+  --s-top: var(--n1-top);
+  --s-bot: var(--n1-bot);
+  --s-ring: var(--n1-ring);
 
   &[data-collapsed] { --side-w: var(--side-rail); }
 }
@@ -176,7 +184,7 @@
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
-  padding: 18px 20px;
+  padding: var(--ru-panel-pad-y) var(--ru-panel-pad-x);
   border-radius: var(--r-card);
 }
 
@@ -189,20 +197,98 @@
   .ru-side-heading { height: 10px; pointer-events: none; ru-icon { display: none; } }
 }
 
-// Raised: the active item is a +1 pill; the content is a separate card.
+// Raised: the active item is a +1 pill on the chrome; the content is a ground panel.
 .ru-sidebar:is([data-variant='raised'], [data-variant='marker']) .ru-side-main {
-  @include shape.paint('s1');
+  @include shape.paint('g0');
   margin: 8px 8px 8px 4px;
 }
 .ru-sidebar[data-variant='raised'] .ru-side-thumb { @include shape.paint('p1'); }
 
-// Joined: the content panel and the active item are one surface.
-.ru-sidebar[data-variant='joined'] {
-  .ru-side-frame { @include shape.paint('s1'); }
+// Joined: the content panel and the active item are one ground surface.
+.ru-sidebar[data-variant='joined']:not([data-mobile='drawer']) {
+  .ru-side-frame { @include shape.paint('g0'); }
   .ru-side { padding-right: 0; }
   .ru-side-item { padding-right: 14px; }
-  .ru-side-item[data-active] .ru-side-badge { background: var(--p1-top); }
+  .ru-side-item[data-active] .ru-side-badge { background: var(--n1-top); }
 }
+
+// The drawer trigger only shows while there is a drawer to open.
+.ru-sidebar:not([data-mobile='drawer']) .ru-side-trigger { display: none; }
+
+// Rail on phones: no expand toggle, so the header has nothing to hold.
+.ru-sidebar[data-mobile='rail'] .ru-side-top { padding-left: 0; }
+
+// Drawer (phones): the main panel is the whole screen; the sidebar is a +2 sheet from the left.
+.ru-sidebar[data-mobile='drawer'] {
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-ring: transparent;
+  --ru-panel-pad-y: 14px;
+  --ru-panel-pad-x: 16px;
+  border-radius: 0;
+
+  .ru-side-main {
+    margin: 0;
+    border-radius: 0;
+    @include shape.paint('g0');
+    --s-ring: transparent;
+  }
+
+  .ru-side {
+    @include shape.paint('p2');
+    position: fixed;
+    z-index: var(--z-modal);
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(288px, calc(100vw - 56px));
+    padding: max(12px, env(safe-area-inset-top)) 10px 12px;
+    border-radius: 0 var(--r-card) var(--r-card) 0;
+    overflow-y: auto;
+    outline: none;
+    translate: -100% 0;
+    visibility: hidden;
+    transition:
+      translate var(--t-enter) var(--ease-io),
+      visibility 0s linear var(--t-enter);
+  }
+  &[data-open] .ru-side {
+    translate: 0 0;
+    visibility: visible;
+    transition:
+      translate var(--t-enter) var(--ease-out),
+      visibility 0s;
+  }
+
+  // On the +2 sheet a raised pill would vanish; the active item sinks into a field instead
+  // (joined has no panel to melt into here either).
+  &:is([data-variant='raised'], [data-variant='joined']) .ru-side-thumb { @include shape.paint('n1'); }
+}
+
+.ru-side-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: color-mix(in oklab, var(--gray-1000) 18%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-enter) var(--ease-out),
+    visibility 0s linear var(--t-enter);
+
+  [data-open] > .ru-side-frame > & {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--t-enter) var(--ease-out), visibility 0s;
+  }
+}
+:root[data-theme='dark'] .ru-side-scrim { background: rgb(0 0 0 / 0.45); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ru-side-scrim { background: rgb(0 0 0 / 0.45); }
+}
+
+// While the drawer is open the sidebar rises above the rest of the page.
+.ru-sidebar[data-open] { position: relative; z-index: var(--z-modal); }
 
 // Marker: a ruby marker slides along the left edge.
 .ru-sidebar[data-variant='marker'] {

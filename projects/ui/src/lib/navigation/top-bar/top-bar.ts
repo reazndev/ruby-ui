@@ -15,8 +15,11 @@ import { RuShape } from '../../foundations/shape/shape';
  * - `glass`: a full-width frosted bar; an edge and shadow appear once content scrolls under it.
  * - `float`: a +2 pill that floats inset from the edges.
  * - `title`: a large title under the bar that folds into the bar as you scroll (iOS).
+ * - `inset`: the glass bar for the top of a panel. It reaches the panel's edges through its
+ *   padding (`--ru-panel-pad-x`, `--ru-panel-pad-y`, set by the sidebar's main panel) and follows
+ *   the panel's top corners.
  */
-export type RuTopBarVariant = 'glass' | 'float' | 'title';
+export type RuTopBarVariant = 'glass' | 'float' | 'title' | 'inset';
 
 /** How far (px) the content must scroll in one direction before the bar hides or shows. */
 const SLACK = 6;
