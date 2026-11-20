@@ -5,6 +5,7 @@
 @use 'theme';
 @use 'shape';
 @use 'interactions';
+@use '@angular/cdk' as cdk;
 
 :root {
   @include tokens.root;
@@ -15,3 +16,7 @@
 @include shape.engine;
 @include interactions.interactions;
 @include interactions.indicator;
+
+// The CDK live announcer (used by the sliding number and the announcer service) needs this rule,
+// or every announcement shows as text at the end of <body>.
+@include cdk.a11y-visually-hidden();
