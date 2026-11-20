@@ -3,24 +3,37 @@ import {
   RuAutoSkeleton,
   RuAvatar,
   RuAvatarGroup,
+  RuAvatarPerson,
   RuButton,
   RuCard,
+  RuCell,
+  RuCodeBlock,
   RuColumn,
+  RuDescriptionList,
+  RuImage,
+  RuLineChart,
   RuList,
   RuListItem,
+  RuOptionContent,
+  RuOptionList,
+  RuPickOption,
+  RuSegmented,
   RuSkeleton,
   RuStat,
   RuStatusDot,
   RuSwitch,
   RuTable,
-  RuCell,
+  RuToggle,
+  ruGlobe,
   ruRotateCw,
+  ruServer,
+  ruShield,
+  ruZap,
   skeletonSamples,
 } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
-interface Person {
-  name: string;
+interface Person extends RuAvatarPerson {
   role: string;
   seen: string;
 }
@@ -46,8 +59,72 @@ const DEPLOYS: Deploy[] = [
   { name: 'worker-sync', status: 'Failed', region: 'Frankfurt', ms: 3104 },
 ];
 
-/** How long the fake fetch takes. */
+const REGIONS: RuPickOption<string>[] = [
+  { value: 'fra', label: 'Frankfurt', hint: 'eu-central', icon: ruServer },
+  { value: 'iad', label: 'Virginia', hint: 'us-east', icon: ruGlobe },
+  { value: 'hnd', label: 'Tokyo', hint: 'ap-northeast', icon: ruShield },
+];
+
+const CHART_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const CHART_SERIES = [{ name: 'Requests', values: [420, 510, 480, 690, 740, 620, 810] }];
+
+/** Deterministic inline photo for offline verification. */
+const COVER_SVG =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a50f18"/><stop offset="55%" stop-color="#451220"/><stop offset="100%" stop-color="#14151a"/></linearGradient></defs><rect width="560" height="400" fill="url(#g)"/><circle cx="420" cy="120" r="88" fill="#ffffff" fill-opacity="0.12"/><path d="M0 320 Q160 220 320 290 T560 240 L560 400 L0 400 Z" fill="#0f1011" fill-opacity="0.45"/></svg>`,
+  );
+
+const USAGE = [
+  {
+    title: 'Basic',
+    filename: 'profile.html',
+    lang: 'html' as const,
+    code: `
+      <ru-card [ruSkeleton]="loading()">
+        <h3>{{ user().name }}</h3>
+        <p>{{ user().bio }}</p>
+        <button ruButton variant="primary">Follow</button>
+      </ru-card>
+    `,
+  },
+  {
+    title: 'Skip',
+    filename: 'skip.html',
+    lang: 'html' as const,
+    code: `
+      <ru-card [ruSkeleton]="loading()">
+        <span ruSkeletonSkip>Revenue</span>
+        <ru-stat [value]="revenue()" [trend]="0.12" />
+      </ru-card>
+    `,
+  },
+  {
+    title: 'Bone',
+    filename: 'bone.html',
+    lang: 'html' as const,
+    code: `
+      <div [ruSkeleton]="loading()">
+        <div ruBone="50%" class="badge">A</div>
+        <div ruBone="12px" class="preview">…</div>
+      </div>
+    `,
+  },
+  {
+    title: 'Sample rows',
+    filename: 'rows.ts',
+    lang: 'ts' as const,
+    code: `
+      const SAMPLE = { name: 'Placeholder', seen: '00m' };
+      rows = computed(() =>
+        this.data() ?? skeletonSamples(4, SAMPLE)
+      );
+    `,
+  },
+];
+
 const FETCH_MS = 1600;
+const FAST_MS = 80;
 
 @Component({
   selector: 'sc-fb-skeleton-page',
@@ -59,26 +136,52 @@ const FETCH_MS = 1600;
     RuButton,
     RuCard,
     RuCell,
+    RuCodeBlock,
+    RuDescriptionList,
+    RuImage,
+    RuLineChart,
     RuList,
     RuListItem,
+    RuOptionContent,
+    RuOptionList,
+    RuSegmented,
     RuSkeleton,
     RuStat,
     RuStatusDot,
     RuSwitch,
     RuTable,
+    RuToggle,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Skeleton" lede="Loading content draws itself as bones of its own size and corners, so nothing moves when the data lands.">
       <sc-section title="Auto skeleton">
         <div class="controls">
-          <button ruButton variant="primary" [icon]="reloadIcon" [disabled]="hold()" (click)="reload()">Reload</button>
+          <button ruButton variant="primary" [icon]="reloadIcon" [disabled]="hold()" (click)="reload(fetchMs)">Reload</button>
+          <button ruButton [icon]="fastIcon" [disabled]="hold()" (click)="reload(fastMs)">Fast load (80 ms)</button>
           <ru-switch [checked]="hold()" (checkedChange)="setHold($event)">Hold loading</ru-switch>
+          <label class="ctrl">
+            <span>Delay</span>
+            <ru-segmented [value]="delay()" (valueChange)="delay.set($event ?? 150)" aria-label="Skeleton delay">
+              <button [ruToggle]="0">0</button>
+              <button [ruToggle]="150">150 ms</button>
+              <button [ruToggle]="350">350 ms</button>
+            </ru-segmented>
+          </label>
+          <label class="ctrl">
+            <span>Min</span>
+            <ru-segmented [value]="minDuration()" (valueChange)="minDuration.set($event ?? 400)" aria-label="Minimum visible duration">
+              <button [ruToggle]="0">0</button>
+              <button [ruToggle]="400">400 ms</button>
+              <button [ruToggle]="800">800 ms</button>
+            </ru-segmented>
+          </label>
         </div>
+
         <div class="grid">
-          <ru-card class="profile" [ruSkeleton]="loading()">
+          <ru-card class="profile" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
             <div class="head">
-              <ru-avatar name="Mara Ruiz" [size]="44" />
+              <ru-avatar name="Mara Ruiz" [size]="44" status="online" />
               <div class="who">
                 <b>Mara Ruiz</b>
                 <small>Design engineer, Ruby Labs</small>
@@ -93,13 +196,15 @@ const FETCH_MS = 1600;
 
           <div class="stats">
             @for (s of stats; track s.label) {
-              <ru-card [ruSkeleton]="loading()"><ru-stat [label]="s.label" [value]="s.value" [trend]="s.trend" /></ru-card>
+              <ru-card [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+                <ru-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
+              </ru-card>
             }
           </div>
 
           <ru-card class="team">
             <span class="title" ruSkeletonSkip>Team</span>
-            <ru-list [ruSkeleton]="loading()">
+            <ru-list [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
               @for (p of people(); track $index) {
                 <div ruListItem role="listitem">
                   <ru-avatar ruLead [name]="p.name" [size]="28" />
@@ -111,22 +216,69 @@ const FETCH_MS = 1600;
           </ru-card>
 
           <ru-card class="crew">
-            <div class="avatars" [ruSkeleton]="loading()">
-              <ru-avatar-group [total]="12" [size]="32">
-                @for (p of people(); track $index) {
-                  <ru-avatar [name]="p.name" [size]="32" />
-                }
-              </ru-avatar-group>
+            <div class="avatars" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+              <ru-avatar-group [people]="people()" [total]="12" [size]="32" />
               <span>Mara, Ian and 10 others are viewing</span>
+            </div>
+          </ru-card>
+
+          <dl ruDescriptionList class="details" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+            <div><dt>Plan</dt><dd>Pro</dd></div>
+            <div><dt>Seats</dt><dd>12 / 20</dd></div>
+            <div><dt>Region</dt><dd>eu-central-1</dd></div>
+          </dl>
+
+          <ru-card class="media-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+            <ru-image [src]="cover" alt="Abstract ruby landscape" ratio="16/9" [lazy]="false" />
+            <div class="media-meta">
+              <b>Release 2.4</b>
+              <small>Auto skeleton and ring-cut bones</small>
             </div>
           </ru-card>
         </div>
 
-        <ru-table class="deploys" [data]="deploys()" [columns]="columns" [ruSkeleton]="loading()">
+        <div class="grid wide">
+          <ru-card class="chart-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+            <span class="title" ruSkeletonSkip>Requests</span>
+            <ru-line-chart class="chart" [labels]="chartLabels" [series]="chartSeries" aria-label="Requests per day" />
+          </ru-card>
+
+          <ru-card class="options-card">
+            <span class="title" ruSkeletonSkip>Select options</span>
+            <ru-option-list [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+              @for (o of regions(); track o.value) {
+                <div class="ru-option" role="option" [attr.aria-selected]="o.value === 'fra'">
+                  <ru-option-content [option]="o" [selected]="o.value === 'fra'" />
+                </div>
+              }
+            </ru-option-list>
+          </ru-card>
+
+          <ru-card class="type-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+            <span class="t-36">36px Display</span>
+            <span class="t-24">24px Heading</span>
+            <span class="t-16">16px Lead line</span>
+            <span class="t-13">13px Body copy that wraps to show bar width</span>
+            <span class="t-11">11px Caption</span>
+          </ru-card>
+        </div>
+
+        <ru-table class="deploys" [data]="deploys()" [columns]="columns" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
           <ng-template ruCell="status" let-row>
             <span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span>
           </ng-template>
         </ru-table>
+      </sc-section>
+
+      <sc-section title="Usage">
+        <div class="usage">
+          @for (u of usage; track u.title) {
+            <div class="usage-item">
+              <h3>{{ u.title }}</h3>
+              <ru-code-block [lang]="u.lang" [filename]="u.filename" [code]="u.code" [lineNumbers]="false" />
+            </div>
+          }
+        </div>
       </sc-section>
 
       <sc-section title="Blocks placed by hand">
@@ -145,7 +297,8 @@ const FETCH_MS = 1600;
     </sc-page>
   `,
   styles: `
-    .controls { display: flex; align-items: center; gap: 16px; width: 100%; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; width: 100%; }
+    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; width: 100%; align-items: start; }
     .head { display: flex; align-items: center; gap: 12px; width: 100%; }
     .who { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1; min-width: 0; }
@@ -155,10 +308,24 @@ const FETCH_MS = 1600;
     .actions { display: flex; gap: 8px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
     .stats ru-stat { --stat-size: 28px; }
-    .team .title { display: block; margin: 0 0 8px 8px; font-size: 13px; font-weight: 600; color: var(--fg-3); }
-    .avatars { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--fg-2); }
+    .title { display: block; margin: 0 0 8px 8px; font-size: 13px; font-weight: 600; color: var(--fg-3); }
+    .avatars { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--fg-2); }
+    .details { width: 100%; box-sizing: border-box; }
+    .media-meta { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+    .media-meta b { font-size: 14px; }
+    .media-meta small { font-size: 13px; color: var(--fg-2); }
+    .chart { --chart-h: 160px; }
+    .type-card { display: flex; flex-direction: column; gap: 8px; }
+    .t-36 { font-size: 36px; font-weight: 650; line-height: 1.15; letter-spacing: -0.02em; }
+    .t-24 { font-size: 24px; font-weight: 600; line-height: 1.2; }
+    .t-16 { font-size: 16px; line-height: 1.4; }
+    .t-13 { font-size: 13px; line-height: 1.45; color: var(--fg-2); }
+    .t-11 { font-size: 11px; line-height: 1.4; color: var(--fg-3); }
     .deploys { width: 100%; }
     .status { display: inline-flex; align-items: center; gap: 8px; }
+    .usage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; width: 100%; }
+    .usage-item { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .usage-item h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--fg-2); }
     .blocks { width: 100%; max-width: 320px; }
     .blocks .who { gap: 8px; }
     .blocks .who ru-skeleton { align-self: stretch; }
@@ -168,13 +335,25 @@ const FETCH_MS = 1600;
 export class FbSkeletonPage {
   protected readonly loading = signal(true);
   protected readonly hold = signal(false);
+  protected readonly delay = signal(150);
+  protected readonly minDuration = signal(400);
+  protected readonly fetchMs = FETCH_MS;
+  protected readonly fastMs = FAST_MS;
   protected readonly reloadIcon = ruRotateCw;
+  protected readonly fastIcon = ruZap;
+  protected readonly cover = COVER_SVG;
+  protected readonly chartLabels = CHART_LABELS;
+  protected readonly chartSeries = CHART_SERIES;
+  protected readonly usage = USAGE;
 
-  /** Rows that do not exist yet: four sample rows while the first load runs. */
+  /** Rows that do not exist yet: sample rows while the first load runs. */
   private readonly loaded = signal(false);
   protected readonly people = computed(() => (this.loaded() ? PEOPLE : skeletonSamples(4, { name: 'Placeholder name', role: '', seen: '00m' })));
   protected readonly deploys = computed(() =>
     this.loaded() ? DEPLOYS : skeletonSamples(4, { name: 'service-name', status: 'Ready' as const, region: 'Somewhere', ms: 1000 }),
+  );
+  protected readonly regions = computed(() =>
+    this.loaded() ? REGIONS : skeletonSamples(3, (i) => ({ value: `r${i}`, label: 'Region name', hint: 'zone-name', icon: ruServer })),
   );
 
   protected readonly stats = [
@@ -191,13 +370,13 @@ export class FbSkeletonPage {
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    this.fetch();
+    this.fetch(FETCH_MS);
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
 
-  protected reload(): void {
+  protected reload(ms: number): void {
     this.loading.set(true);
-    this.fetch();
+    this.fetch(ms);
   }
 
   protected setHold(hold: boolean): void {
@@ -211,11 +390,11 @@ export class FbSkeletonPage {
     return row.status === 'Ready' ? 'success' : row.status === 'Building' ? 'warning' : 'danger';
   }
 
-  private fetch(): void {
+  private fetch(ms: number): void {
     clearTimeout(this.timer);
     this.timer = setTimeout(() => {
       this.loaded.set(true);
       this.loading.set(false);
-    }, FETCH_MS);
+    }, ms);
   }
 }

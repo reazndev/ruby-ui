@@ -51,12 +51,14 @@
   grid-area: title;
   min-width: 0;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .body {
   grid-area: body;
   min-width: 0;
   color: var(--fg-2);
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 .action {
   grid-area: action;
@@ -82,6 +84,12 @@ button.close.ru-btn {
   pointer-events: none;
   transition: opacity var(--t-hover) var(--ease-out), transform var(--t-move) var(--ease-spring);
   ru-icon { font-size: 12px; }
+  // Expanded hit target (40px) while keeping the 22px visual badge.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+  }
 }
 :host(:hover) button.close.ru-btn,
 button.close.ru-btn:focus-visible {

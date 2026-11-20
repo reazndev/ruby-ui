@@ -107,7 +107,8 @@ export class RuToaster {
       update: (changes) => {
         const persistent = (changes.status ?? context.data.status) === 'loading';
         context = { data: { ...context.data, ...changes } };
-        ref.update({ context, persistent });
+        const nextDuration = asked ?? (context.data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
+        ref.update({ context, persistent, duration: nextDuration });
         if (changes.status) this.announceDanger(context.data);
       },
     };

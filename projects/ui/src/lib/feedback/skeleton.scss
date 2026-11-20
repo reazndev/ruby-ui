@@ -46,6 +46,29 @@
   75%, 100% { background-position: 0% 0; }
 }
 
+// Initial mount delay: hides placeholder sample data before bones appear, so fake text never flashes
+// while keeping painted containers (cards, panels) steady.
+[data-ru-skeleton='pending'] {
+  pointer-events: none;
+  user-select: none;
+  &,
+  & :not([ruskeletonskip], [ruskeletonskip] *) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    caret-color: transparent !important;
+  }
+  & :is(img, video, canvas, iframe, ru-icon, ru-avatar, ru-status-dot, button, input, textarea, select, progress, meter, svg:not(.ru-shape, .ru-shape-ring), [rubone]):not([ruskeletonskip], [ruskeletonskip] *) {
+    visibility: hidden !important;
+  }
+  & [ruskeletonskip],
+  & [ruskeletonskip] * {
+    visibility: visible !important;
+    -webkit-text-fill-color: currentColor !important;
+    pointer-events: auto;
+  }
+}
+
 // Auto skeleton, loading: the content keeps its layout but goes invisible; blocks hide their own
 // paint and text goes clear, while painted containers (cards, tiles) stay. `ruSkeletonSkip` keeps
 // an element as it is.
@@ -53,11 +76,17 @@
   pointer-events: none;
   user-select: none;
   &,
-  & :not(ru-bones, ru-bones *, [ruskeletonskip], [ruskeletonskip] *) {
+  & :not([ruskeletonskip], [ruskeletonskip] *) {
     color: transparent !important;
     -webkit-text-fill-color: transparent !important;
     text-shadow: none !important;
     caret-color: transparent !important;
+    transition: none !important;
+  }
+  & [ruskeletonskip],
+  & [ruskeletonskip] * {
+    -webkit-text-fill-color: currentColor !important;
+    pointer-events: auto;
   }
   &[data-ru-bone],
   & [data-ru-bone] {
@@ -65,18 +94,24 @@
   }
 }
 
-// The bones of one region, over the content.
+// Synchronous color-read frame at the start of reveal: suppress CSS transitions so `getComputedStyle`
+// reads final colors instead of mid-transition transparent.
+[data-ru-skeleton='reveal-measure'],
+[data-ru-skeleton='reveal-measure'] * {
+  transition: none !important;
+}
+
+// The bones of one region, portaled on document.body so the host's child list and stacking stay intact.
 ru-bones {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  margin: 0;
   z-index: var(--z-raised);
   display: block;
   visibility: visible;
   pointer-events: none;
-}
-// A position for the bones to sit in, only while the region needs it.
-:where([data-ru-skeleton]) {
-  position: relative;
+  box-sizing: border-box;
 }
 
 // One sweep for every bone of the region, clipped to their outlines.
