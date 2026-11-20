@@ -201,12 +201,8 @@
   }
 }
 
-// Sheet: full width, from just below the top edge to the bottom.
-.ru-md-layer[data-sheet] {
-  .ru-md-inner {
-    width: 100vw;
-  }
-  .ru-md-cover-slot {
-    height: 240px;
-  }
+// Sheet: full width (set by morph-dialog.ts, without the scrollbar), from just below the top edge
+// to the bottom.
+.ru-md-layer[data-sheet] .ru-md-cover-slot {
+  height: 240px;
 }
