@@ -39,6 +39,26 @@
   to { opacity: 0; }
 }
 
+// Phones: the submenu sits in a gap under its row, as wide as the row, inside the parent's surface.
+// Its rows step in so their icons line up with the parent's labels (row padding + icon + gap).
+.ru-menu[data-inline] > .ru-menu-surface {
+  min-width: 0;
+  width: var(--menu-inline-width);
+  padding: 0 0 0 26px;
+}
+// The trailing chevron points where the submenu opens: down under its row on phones, up once open.
+.ru-menu-sub > ru-icon:last-child:not(:first-child) {
+  transition: transform var(--t-move) var(--ease-spring);
+}
+@media (max-width: 639.98px) {
+  .ru-menu-sub > ru-icon:last-child:not(:first-child) {
+    transform: rotate(90deg);
+  }
+  .ru-menu-sub[aria-expanded='true'] > ru-icon:last-child:not(:first-child) {
+    transform: rotate(-90deg);
+  }
+}
+
 .ru-menu-item {
   position: relative;
   z-index: 1;
@@ -75,6 +95,12 @@
   > .ru-kbd,
   > ru-icon:last-child:not(:first-child) {
     margin-left: auto;
+  }
+  // Touch screens have no keys to press, and the row needs the room.
+  @media (pointer: coarse) {
+    > .ru-kbd {
+      display: none;
+    }
   }
   &[data-disabled] {
     opacity: var(--disabled-opacity);
