@@ -31,6 +31,7 @@ export * from './lib/dot-matrix';
 
 // Pixel effects
 export * from './lib/pixel/pixel';
+export * from './lib/gradient';
 
 // Signature
 export * from './lib/signature/smooth-caret';

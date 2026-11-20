@@ -17,13 +17,20 @@ export function sourceSize(src: PixelSource): readonly [number, number] {
 export const sourceReady = (src: PixelSource): boolean =>
   src instanceof HTMLVideoElement ? src.readyState >= 2 : sourceSize(src)[0] > 0;
 
-/** True when the source changes by itself: a playing video or a canvas. */
-export const sourceLive = (src: PixelSource): boolean =>
-  src instanceof HTMLVideoElement ? !src.paused && !src.ended : src instanceof HTMLCanvasElement;
+/**
+ * A canvas that draws a still frame sets this attribute, so effects reading it stop polling, and
+ * dispatches `PIXEL_SOURCE_CHANGE` when it draws a new one.
+ */
+export const PIXEL_STILL_ATTR = 'data-ru-still';
+export const PIXEL_SOURCE_CHANGE = 'ru-pixels';
 
-/** Calls `fn` when the source gets (new) pixels: image load, video data or play. */
+/** True when the source changes by itself: a playing video or a canvas that is not still. */
+export const sourceLive = (src: PixelSource): boolean =>
+  src instanceof HTMLVideoElement ? !src.paused && !src.ended : src instanceof HTMLCanvasElement && !src.hasAttribute(PIXEL_STILL_ATTR);
+
+/** Calls `fn` when the source gets (new) pixels: image load, video data or play, a new still canvas frame. */
 export function onSourceChange(src: PixelSource, fn: () => void): () => void {
-  const events = src instanceof HTMLVideoElement ? ['loadeddata', 'play', 'seeked'] : ['load'];
+  const events = src instanceof HTMLVideoElement ? ['loadeddata', 'play', 'seeked'] : src instanceof HTMLCanvasElement ? [PIXEL_SOURCE_CHANGE] : ['load'];
   events.forEach((e) => src.addEventListener(e, fn));
   return () => events.forEach((e) => src.removeEventListener(e, fn));
 }
