@@ -6,8 +6,22 @@
  * by a threshold map so its edge stays pixelated; without one it is a plain dither dissolve.
  * Cells keep their state, so reversing mid-way starts a new front from the new origin with no jump.
  */
-import { RU_EASE } from '../../foundations/motion/motion';
+import { RU_DURATION, RU_EASE } from '../../foundations/motion/motion';
 import { ThresholdMap, thresholdAt } from './noise';
+import { PixelFrame, PointerEventInfo } from './surface';
+
+/**
+ * When an effect shows. `none`: always. `view`: comes in over the clean picture the first time it
+ * scrolls into view. `hover`: the pointer wipes it away from where it enters, and back from where
+ * it leaves. `scroll`: clean at the middle of the viewport, effect toward the edges.
+ */
+export type PixelTrigger = 'none' | 'view' | 'hover' | 'scroll';
+
+/** For the `scroll` trigger: 0 with the host centred in the viewport, 1 toward the edges. */
+export function edgeAmount(frame: PixelFrame): number {
+  const centre = (frame.viewTop + frame.height / 2) / frame.viewHeight;
+  return Math.min(1, Math.max(0, Math.abs(centre - 0.5) * 2.4 - 0.15));
+}
 
 export type Ease = (t: number) => number;
 
@@ -86,6 +100,15 @@ export class RevealMask {
     for (let i = 0; i < keys.length; i++) if (keys[i] < front) state[i] = target;
     this.sweeping = t < 1;
     return this.sweeping;
+  }
+
+  /**
+   * The `hover` trigger: clears the effect outward from where the pointer enters and brings it back
+   * from where it leaves. `cell` is the cell size in the event's device pixels; `speed` the motion factor.
+   */
+  wipe(e: PointerEventInfo, cell: number, speed: number): void {
+    if (e.type === 'move') return;
+    this.go(e.type === 'enter' ? 0 : 1, [e.x / cell, e.y / cell], speed * RU_DURATION.morph);
   }
 
   /** Stateless: the effect shows in cells whose key is below `amount` (for scroll scrubbing). */

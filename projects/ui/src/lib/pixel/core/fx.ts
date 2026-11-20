@@ -3,10 +3,9 @@
  * WebGL2 when available, Canvas 2D otherwise. Framework-free.
  */
 import { RU_DURATION } from '../../foundations/motion/motion';
-import { edgeAmount } from './dither';
 import { blueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
-import { RevealMask } from './reveal';
+import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
 import { PixelSource, Sampler, coverCrop, findSource, onSourceChange, sourceLive, sourceReady, sourceSize } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
@@ -24,10 +23,10 @@ export interface PixelFxOptions {
    * `none`: always on. `hover`: the pointer wipes the effect away from where it enters and back from
    * where it leaves. `scroll`: clean in the middle of the viewport, effect toward its edges.
    */
-  trigger: 'none' | 'hover' | 'scroll';
+  trigger: Exclude<PixelTrigger, 'view'>;
 }
 
-export const PIXEL_FX_DEFAULTS: PixelFxOptions = { mode: 'pixelate', cell: 8, color: '--fg', pointer: false, trigger: 'none' };
+export const PIXEL_FX_DEFAULTS: PixelFxOptions = { mode: 'halftone', cell: 7, color: '--fg', pointer: true, trigger: 'none' };
 
 const MODES: Record<PixelFxMode, number> = { pixelate: 0, halftone: 1, crt: 2 };
 
@@ -234,8 +233,7 @@ export class PixelFx {
 
   private onPointer(e: PointerEventInfo): void {
     this.aim = { x: e.x, y: e.y, on: e.type !== 'leave' };
-    if (this.options.trigger !== 'hover' || !this.mask || e.type === 'move') return;
-    this.mask.go(e.type === 'enter' ? 0 : 1, [e.x / this.cell, e.y / this.cell], this.speed() * RU_DURATION.morph);
+    if (this.options.trigger === 'hover') this.mask?.wipe(e, this.cell, this.speed());
   }
 
   private draw(f: PixelFrame): boolean {

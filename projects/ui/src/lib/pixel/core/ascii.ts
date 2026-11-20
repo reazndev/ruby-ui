@@ -8,7 +8,7 @@
 import { RU_DURATION } from '../../foundations/motion/motion';
 import { blueNoise, hash3, thresholdAt, valueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
-import { easeOut } from './reveal';
+import { PixelTrigger, easeOut } from './reveal';
 import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceLive, sourceReady } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
@@ -105,12 +105,12 @@ export interface AsciiOptions {
   cell: number;
   color: AsciiColor;
   /** `view`: scrambles in the first time it is on screen. `hover`: a scramble wave from the pointer. */
-  trigger: 'none' | 'view' | 'hover';
+  trigger: Exclude<PixelTrigger, 'scroll'>;
   /** A ripple that follows the pointer and bends the picture around it. */
   pointer: boolean;
 }
 
-export const ASCII_DEFAULTS: AsciiOptions = { ramp: ASCII_RAMP, cell: 12, color: '--fg', trigger: 'none', pointer: false };
+export const ASCII_DEFAULTS: AsciiOptions = { ramp: ASCII_RAMP, cell: 9, color: 'sampled', trigger: 'none', pointer: true };
 
 /** Shared per-host state: cell grid, painter, ink and paper colors. */
 abstract class AsciiBase {
@@ -448,7 +448,7 @@ export interface AsciiArtOptions {
   color: string | readonly string[];
 }
 
-export const ASCII_ART_DEFAULTS: AsciiArtOptions = { pattern: 'torus', ramp: ASCII_RAMP, cell: 12, color: '--fg' };
+export const ASCII_ART_DEFAULTS: AsciiArtOptions = { pattern: 'noise', ramp: ASCII_RAMP, cell: 10, color: ['--fg-3', '--ruby-900'] };
 
 /** Seconds into each pattern that make a good still frame at Instant. */
 const STILL = { torus: 0.75, noise: 4, wave: 0.6 } as const;
