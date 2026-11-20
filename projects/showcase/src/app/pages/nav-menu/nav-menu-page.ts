@@ -1,21 +1,26 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_NAV_MENU, RuIcon, RuNavMenuVariant, RuSwitch, ruBox, ruCode, ruFileText, ruGlobe, ruLayers, ruMessageCircle, ruSparkles, ruUsers, ruZap } from '@ruby/ui';
+import { RU_NAV_MENU, RuIcon, RuNavMenuVariant, RuSegmented, RuSwitch, RuToggle, ruBox, ruCode, ruFileText, ruGlobe, ruLayers, ruMessageCircle, ruSparkles, ruUsers, ruZap } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-menu-page',
-  imports: [SC_KIT, RU_NAV_MENU, RuIcon, RuSwitch],
+  imports: [SC_KIT, RU_NAV_MENU, RuIcon, RuSegmented, RuSwitch, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Navigation menu" lede="One panel slides and resizes between triggers.">
       <div class="controls">
         <ru-switch [(checked)]="disableCompany">Disable Company</ru-switch>
+        <ru-segmented [value]="open() ?? 'none'" (valueChange)="open.set($event === 'none' ? null : ($event ?? null))" aria-label="Open from code">
+          <button ruToggle="none">Closed</button>
+          <button ruToggle="Products">Products</button>
+          <button ruToggle="Docs">Docs</button>
+        </ru-segmented>
       </div>
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
             <div class="bar">
-              <ru-nav-menu [variant]="v.variant" aria-label="Main">
+              <ru-nav-menu [variant]="v.variant" [value]="v.variant === 'slide' ? open() : null" (valueChange)="v.variant === 'slide' && open.set($event)" aria-label="Main">
                 <ru-nav-item label="Products">
                   <ng-template ruNavContent>
                     <div class="grid">
@@ -70,6 +75,8 @@ export class NavMenuPage {
   protected readonly ruUsers = ruUsers;
   protected readonly ruGlobe = ruGlobe;
   protected readonly disableCompany = signal(false);
+  /** The sliding menu's open item, also set from the control above it. */
+  protected readonly open = signal<string | null>(null);
   protected readonly versions: { name: string; label: string; variant: RuNavMenuVariant }[] = [
     { name: 'slide', label: 'Sliding panel (default)', variant: 'slide' },
     { name: 'morph', label: 'Morphing join', variant: 'morph' },
