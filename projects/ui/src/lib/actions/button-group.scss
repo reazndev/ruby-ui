@@ -14,7 +14,6 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     --seg-line-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
     color: var(--pri-fg);
   }
-  &[data-seam='pinch'] { --seam-pinch: 3px; --seg-r: 12px; --seg-line: transparent; --seg-line-hl: transparent; }
 }
 
 .ru-btn-group-surface {
@@ -30,7 +29,7 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     --s-inset: transparent;
     --s-drop: drop-shadow(0 0 0 transparent);
     color: inherit;
-    border-radius: var(--seg-r, 6px);
+    border-radius: 6px;
 
     // `of .ru-btn`: the shape engine prepends its <svg>, so plain :first-child never matches.
     // The end radius stops at half the height: a 999px pill radius next to the seam radius would

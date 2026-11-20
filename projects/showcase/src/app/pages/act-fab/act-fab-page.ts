@@ -7,25 +7,15 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RuFab],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Floating action button" lede="Scroll each feed down and back up.">
-      <sc-versions>
-        <sc-version name="A" label="Hides on scroll">
-          <div class="phone">
-            <div class="feed" #a>
-              @for (p of posts; track p) { <div class="post"></div> }
-            </div>
-            <button ruFab [icon]="pencil" aria-label="Compose" [scrollTarget]="a"></button>
+    <sc-page title="Floating action button" lede="Scroll the feed down and back up.">
+      <sc-section title="Folds to its icon on scroll down">
+        <div class="phone">
+          <div class="feed" #feed>
+            @for (p of posts; track p) { <div class="post"></div> }
           </div>
-        </sc-version>
-        <sc-version name="B" label="Folds to icon">
-          <div class="phone">
-            <div class="feed" #b>
-              @for (p of posts; track p) { <div class="post"></div> }
-            </div>
-            <button ruFab [icon]="pencil" onScroll="shrink" [scrollTarget]="b">Compose</button>
-          </div>
-        </sc-version>
-      </sc-versions>
+          <button ruFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: `

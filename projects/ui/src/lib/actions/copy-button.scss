@@ -1,13 +1,4 @@
-// Copy button. Default (A): the icon morphs copy → check. Candidate C (`.ru-copy-flash` on an
-// ancestor): the button flashes the success paint while copied.
+// Copy button: the copy icon morphs into a check in the success ink while copied; with text, the
+// label swaps too. An icon-only button has no label slot, so the icon stays centred.
 .ru-copy[data-copied] { color: var(--success-fg); }
-
-.ru-copy-flash .ru-copy[data-copied] {
-  --s-top: var(--success-bg);
-  --s-bot: var(--success-bg);
-  --s-ring: color-mix(in oklab, var(--success-line), transparent 40%);
-  --s-hl: transparent;
-  --s-shade: transparent;
-  --s-drop: drop-shadow(0 0 0 transparent);
-  .ru-shape stop { transition-duration: var(--t-enter); }
-}
+.ru-copy.ru-btn-only-icon .ru-copy-label { display: none; }

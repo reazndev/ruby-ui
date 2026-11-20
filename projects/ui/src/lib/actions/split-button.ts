@@ -3,7 +3,7 @@ import { NgpMenuTrigger } from 'ng-primitives/menu';
 import { NgpOverlayContent } from 'ng-primitives/portal';
 import { RuIcon, ruChevronDown } from '../icons';
 import { RuButton, RuButtonSize } from './button';
-import { RuButtonGroup, RuButtonGroupSeam, RuButtonGroupVariant } from './button-group';
+import { RuButtonGroup, RuButtonGroupVariant } from './button-group';
 
 /**
  * A primary action joined to a menu toggle. The menu is an ng-primitives menu template
@@ -19,7 +19,7 @@ import { RuButtonGroup, RuButtonGroupSeam, RuButtonGroupVariant } from './button
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-split' },
   template: `
-    <ru-button-group [variant]="variant()" [seam]="seam()">
+    <ru-button-group [variant]="variant()">
       <button ruButton [size]="size()" [disabled]="disabled()" (click)="action.emit()"><ng-content /></button>
       <button
         ruButton
@@ -43,7 +43,6 @@ import { RuButtonGroup, RuButtonGroupSeam, RuButtonGroupVariant } from './button
 })
 export class RuSplitButton {
   readonly variant = input<RuButtonGroupVariant>('primary');
-  readonly seam = input<RuButtonGroupSeam>('line');
   readonly size = input<RuButtonSize>('md');
   readonly disabled = input(false, { transform: booleanAttribute });
   /** The menu template (an element with `ngpMenu`). */

@@ -17,11 +17,11 @@ const SCROLL_SLOP = 6;
 
 /**
  * A floating primary button on layer +2, fixed to the bottom right by default (position it with
- * CSS). On scroll down it hides (`hide`) or folds to its icon (`shrink`); scrolling up brings it
- * back. Give it an `aria-label` when it has no text.
+ * CSS). On scroll down its label folds away and it becomes a round icon button; scrolling up
+ * unfolds it. Give it an `aria-label` when it has no text.
  *
+ *   <button ruFab [icon]="ruPencil" [scrollTarget]="feed">Compose</button>
  *   <button ruFab [icon]="ruPencil" aria-label="Compose"></button>
- *   <button ruFab [icon]="ruPencil" onScroll="shrink" [scrollTarget]="feed">Compose</button>
  */
 @Component({
   selector: 'button[ruFab]',
@@ -35,9 +35,7 @@ const SCROLL_SLOP = 6;
     'data-layer': '1',
     'data-paint': 'primary',
     'data-variant': 'primary',
-    '[attr.data-on-scroll]': 'onScroll()',
     '[attr.data-tucked]': 'tucked() ? "" : null',
-    '[attr.tabindex]': 'tucked() && onScroll() === "hide" ? -1 : null',
   },
   template: `
     <span class="ru-btn-body">
@@ -49,7 +47,6 @@ const SCROLL_SLOP = 6;
 })
 export class RuFab {
   readonly icon = input.required<RuIconData>();
-  readonly onScroll = input<'hide' | 'shrink'>('hide');
   /** The element that scrolls; the window when null. */
   readonly scrollTarget = input<HTMLElement | null>(null);
 

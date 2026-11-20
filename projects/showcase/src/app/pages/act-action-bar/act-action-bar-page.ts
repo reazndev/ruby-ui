@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuActionBar, RuActionBarMode, RuButton, RuIconButton, RuToolbarItem, ruArchive, ruClock, ruCornerDownLeft, ruShare, ruTrash2 } from '@ruby/ui';
+import { RuActionBar, RuButton, RuIconButton, RuToolbarItem, ruArchive, ruClock, ruCornerDownLeft, ruShare, ruTrash2 } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
@@ -8,28 +8,19 @@ import { SC_KIT } from '../../kit/kit';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Action bar" lede="One label slides to the hot action.">
-      <sc-versions>
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ru-action-bar [mode]="v.mode" aria-label="Message actions">
-              <button ruButton ruToolbarItem [icon]="reply">Reply</button>
-              @for (a of actions; track a.label) {
-                <button ruIconButton ruToolbarItem [icon]="a.icon" [aria-label]="a.label" [attr.aria-keyshortcuts]="a.key"></button>
-              }
-            </ru-action-bar>
-          </sc-version>
-        }
-      </sc-versions>
+      <sc-section title="Move the pointer along the bar, or tab in and use the arrow keys">
+        <ru-action-bar aria-label="Message actions">
+          <button ruButton ruToolbarItem [icon]="reply">Reply</button>
+          @for (a of actions; track a.label) {
+            <button ruIconButton ruToolbarItem [icon]="a.icon" [aria-label]="a.label" [attr.aria-keyshortcuts]="a.key"></button>
+          }
+        </ru-action-bar>
+      </sc-section>
     </sc-page>
   `,
-  styles: `sc-version { --stage-pad: 0; } ru-action-bar { margin-top: 28px; }`,
+  styles: `ru-action-bar { margin-top: 28px; }`,
 })
 export class ActActionBarPage {
-  protected readonly versions: { name: string; label: string; mode: RuActionBarMode }[] = [
-    { name: 'A', label: 'Sliding tooltip', mode: 'tip' },
-    { name: 'B', label: 'Sliding pill', mode: 'pill' },
-    { name: 'C', label: 'Inline label', mode: 'label' },
-  ];
   protected readonly reply = ruCornerDownLeft;
   protected readonly actions = [
     { icon: ruShare, label: 'Forward', key: 'F' },

@@ -9,16 +9,10 @@ import { SC_KIT } from '../../kit/kit';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Split button" lede="An action joined to its menu.">
-      <sc-versions>
-        <sc-version name="A" label="Hairline seam">
-          <ru-split-button [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ru-split-button>
-          <ru-split-button variant="secondary" [menu]="menu" (action)="last.set('Share')">Share</ru-split-button>
-        </sc-version>
-        <sc-version name="B" label="Pinched seam">
-          <ru-split-button seam="pinch" [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ru-split-button>
-          <ru-split-button seam="pinch" variant="secondary" [menu]="menu" (action)="last.set('Share')">Share</ru-split-button>
-        </sc-version>
-      </sc-versions>
+      <sc-section title="Primary and secondary">
+        <ru-split-button [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ru-split-button>
+        <ru-split-button variant="secondary" [menu]="menu" (action)="last.set('Share')">Share</ru-split-button>
+      </sc-section>
 
       <sc-section title="Sizes and disabled">
         <ru-split-button size="sm" [menu]="menu">Save</ru-split-button>

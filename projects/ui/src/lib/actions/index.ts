@@ -1,6 +1,5 @@
 export * from './button';
 export * from './button-group';
-export * from './group-shape';
 export * from './split-button';
 export * from './toggle-button';
 export * from './copy-button';

@@ -36,31 +36,4 @@
     .ru-hold-idle { opacity: 0; translate: 0 -6px; }
     .ru-hold-confirm { opacity: 1; translate: none; }
   }
-
-  // Ring: drawn just outside the round button.
-  .ru-hold-ring {
-    position: absolute;
-    inset: -5px;
-    width: calc(100% + 10px);
-    height: calc(100% + 10px);
-    rotate: -90deg;
-    pointer-events: none;
-    overflow: visible;
-    circle {
-      fill: none;
-      stroke: var(--danger);
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      transition: stroke-dashoffset var(--t-move) var(--ease-out), opacity var(--t-hover) var(--ease-out);
-      opacity: 0;
-    }
-  }
-  &[data-holding] .ru-hold-ring circle {
-    opacity: 1;
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset calc(var(--hold-ms) * 1ms) linear, opacity var(--t-hover) var(--ease-out);
-  }
-  &[data-arming] .ru-hold-ring circle { opacity: 1; stroke-dashoffset: 0; }
 }
