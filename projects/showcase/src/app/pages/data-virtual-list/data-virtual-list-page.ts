@@ -11,13 +11,13 @@ import { LOGS } from '../data-shared/demo-data';
   template: `
     <sc-page title="Virtual list" lede="10,000 rows, a few in the DOM.">
       <sc-versions>
-        <sc-version name="A" label="Ground lines">
+        <sc-version name="Fading well" label='look="well", default'>
           <ru-virtual-list class="demo" [items]="logs" [itemSize]="34">
             <ng-template ruVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
           </ru-virtual-list>
         </sc-version>
-        <sc-version name="B" label="Fading well">
-          <ru-virtual-list class="demo" look="well" [items]="logs" [itemSize]="34">
+        <sc-version name="Ground lines" label='look="lines"'>
+          <ru-virtual-list class="demo" look="lines" [items]="logs" [itemSize]="34">
             <ng-template ruVirtualItem let-log><ng-container *ngTemplateOutlet="row; context: { $implicit: log }" /></ng-template>
           </ru-virtual-list>
         </sc-version>

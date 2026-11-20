@@ -1,12 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
 
-/**
- * - `line`: a smooth line that draws in, ending in a dot.
- * - `area`: the same line over a soft fill that fades to nothing.
- * - `bars`: one rounded bar per value, growing from the baseline in sequence.
- */
-export type RuSparklineLook = 'line' | 'area' | 'bars';
-
 // The drawing box: 100 × 32 units, with room for the stroke at the top and bottom.
 const W = 100;
 const H = 32;
@@ -30,7 +23,8 @@ function smoothPath(points: readonly (readonly [number, number])[]): string {
 }
 
 /**
- * A tiny inline trend chart. It takes the color of its text (`currentColor`) and the size of its
+ * A tiny inline trend chart: a smooth line over a soft fill that fades to nothing, ending in a dot.
+ * It takes the color of its text (`currentColor`) and the size of its
  * box (96 × 28 by default). It draws in on first render and when the values change, at the global
  * motion speed.
  *
@@ -40,28 +34,20 @@ function smoothPath(points: readonly (readonly [number, number])[]): string {
   selector: 'ru-sparkline',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-sparkline', role: 'img', '[attr.data-look]': 'look()' },
+  host: { class: 'ru-sparkline', role: 'img' },
   template: `
     @for (run of [values()]; track run) {
       <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        @if (look() === 'bars') {
-          @for (bar of bars(); track $index) {
-            <rect class="ru-spark-bar" [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.w" [attr.height]="bar.h" [style.--i]="$index" />
-          }
-        } @else {
-          @if (look() === 'area') {
-            <defs>
-              <linearGradient [attr.id]="fillId" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="currentColor" stop-opacity=".22" />
-                <stop offset="1" stop-color="currentColor" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path class="ru-spark-area" [attr.d]="area()" [attr.fill]="'url(#' + fillId + ')'" />
-          }
-          <path class="ru-spark-line" pathLength="1" [attr.d]="line()" />
-        }
+        <defs>
+          <linearGradient [attr.id]="fillId" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="currentColor" stop-opacity=".22" />
+            <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="ru-spark-area" [attr.d]="area()" [attr.fill]="'url(#' + fillId + ')'" />
+        <path class="ru-spark-line" pathLength="1" [attr.d]="line()" />
       </svg>
-      @if (look() !== 'bars' && end(); as e) {
+      @if (end(); as e) {
         <span class="ru-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
       }
     }
@@ -70,7 +56,6 @@ function smoothPath(points: readonly (readonly [number, number])[]): string {
 })
 export class RuSparkline {
   readonly values = input.required<readonly number[]>();
-  readonly look = input<RuSparklineLook>('line');
 
   protected readonly w = W;
   protected readonly h = H;
@@ -89,16 +74,5 @@ export class RuSparkline {
   protected readonly end = computed(() => {
     const last = this.points().at(-1);
     return last ? { x: (last[0] / W) * 100, y: (last[1] / H) * 100 } : null;
-  });
-
-  protected readonly bars = computed(() => {
-    const v = this.values();
-    const max = Math.max(...v, 0) || 1;
-    const slot = W / v.length;
-    const w = Math.max(1, slot * 0.62);
-    return v.map((n, i) => {
-      const h = Math.max(1.5, (Math.max(n, 0) / max) * (H - 1));
-      return { x: i * slot + (slot - w) / 2, y: H - h, w, h };
-    });
   });
 }

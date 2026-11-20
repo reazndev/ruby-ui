@@ -21,12 +21,12 @@ const TASKS: Task[] = [
   template: `
     <sc-page title="Sortable list" lede="Drag the grip, or focus it and use the arrows.">
       <sc-versions>
-        <sc-version name="A" label="Raised cards">
+        <sc-version name="Raised cards" label='look="cards", default'>
           <ru-sortable-list class="demo" [(items)]="a" [label]="title">
             <ng-template ruSortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
           </ru-sortable-list>
         </sc-version>
-        <sc-version name="B" label="Tray rows">
+        <sc-version name="Tray rows" label='look="rows"'>
           <ru-sortable-list class="demo" look="rows" [(items)]="b" [label]="title">
             <ng-template ruSortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
           </ru-sortable-list>
