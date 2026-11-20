@@ -8,16 +8,6 @@
   font-family: inherit;
 }
 
-:host([data-variant='aperture']) {
-  --ru-pre-bg: var(--accent);
-  --ru-pre-fg: var(--ruby-on);
-}
-
-:host([data-variant='split']) {
-  --ru-pre-bg: var(--fg);
-  --ru-pre-fg: var(--page);
-}
-
 .panel {
   @include p.fill;
   overflow: visible;
@@ -52,8 +42,7 @@
     width: 0.22em;
     height: 0.22em;
     border-radius: 50%;
-    background: currentColor;
-    opacity: 0.85;
+    background: var(--accent-fg);
   }
 
   &.first {
@@ -61,14 +50,10 @@
   }
 }
 
-:host([data-variant='curtain']) .w::before {
-  background: var(--accent-fg);
-  opacity: 1;
-}
-
+// Not from 0: the old word is already gone, so a fully clear first frame would flash an empty panel.
 @keyframes ru-word-in {
   from {
-    opacity: 0;
+    opacity: 0.4;
     filter: blur(4px);
   }
 }

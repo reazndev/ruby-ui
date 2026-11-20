@@ -121,13 +121,19 @@ $exit: calc(var(--t-morph) * 1.6);
   .count {
     position: absolute;
     left: clamp(16px, 5cqw, 40px);
-    // The count rides the fill's edge, and tucks inside the fill near the top.
+    // The count rides the fill's edge until it reaches the top; then the fill passes behind it.
     bottom: min(calc(var(--p) * 100%), calc(100% - 1.3em));
-    transition:
-      bottom var(--t-move) var(--ease-spring),
-      color var(--t-hover) var(--ease-out);
+    transition: bottom var(--t-move) var(--ease-spring);
+  }
 
-    &.inside {
+  // Same box and spring as the fill's top edge.
+  .lit {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0);
+    transition: clip-path var(--t-move) var(--ease-spring);
+
+    .count {
       color: var(--ruby-on);
     }
   }

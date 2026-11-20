@@ -22,7 +22,7 @@ import { SC_KIT } from '../../kit/kit';
   template: `
     <sc-page title="Morphing popover" lede="The button you pressed grows into the popover.">
       <sc-versions>
-        <sc-version name="A" label="Pill to card">
+        <sc-version name="pill" label="Pill to card (default)">
           <div class="stage-row">
             <ru-morph-popover label="Share" [icon]="ruShare">
               <div class="share">
@@ -39,7 +39,7 @@ import { SC_KIT } from '../../kit/kit';
             </ru-morph-popover>
           </div>
         </sc-version>
-        <sc-version name="B" label="Corner notch">
+        <sc-version name="corner" label="Corner notch">
           <div class="stage-row end">
             <ru-morph-popover variant="corner" label="New" [icon]="ruPlus">
               <div class="menu">

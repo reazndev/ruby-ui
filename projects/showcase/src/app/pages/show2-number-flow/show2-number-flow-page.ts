@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuNumberFlow, RuNumberFlowVariant, ruRefreshCw } from '@ruby/ui';
+import { RuNumberFlow, ruRefreshCw } from '@ruby/ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 interface Scenario {
@@ -26,24 +26,20 @@ const SCENARIOS: Scenario[] = [
         <button ruButton variant="primary" [icon]="refresh" (click)="next()">Shuffle</button>
       </div>
 
-      <sc-versions id="flow">
-        @for (v of versions; track v.name) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <article class="stat" ruShape ruLayer="1">
-              <ru-number-flow class="price" [value]="s().price" [format]="formats.price" [variant]="v.variant" />
-              <span class="change" [class.down]="s().change < 0">
-                <ru-number-flow [value]="s().change" [format]="formats.change" [variant]="v.variant" />
-              </span>
-              <dl>
-                <dt>Followers</dt>
-                <dd><ru-number-flow [value]="s().followers" [format]="formats.compact" [variant]="v.variant" /></dd>
-                <dt>Speed</dt>
-                <dd><ru-number-flow [value]="s().speed" [format]="formats.speed" [variant]="v.variant" /></dd>
-              </dl>
-            </article>
-          </sc-version>
-        }
-      </sc-versions>
+      <sc-section title="Formats">
+        <article class="stat" ruShape ruLayer="1">
+          <ru-number-flow class="price" [value]="s().price" [format]="formats.price" />
+          <span class="change" [class.down]="s().change < 0">
+            <ru-number-flow [value]="s().change" [format]="formats.change" />
+          </span>
+          <dl>
+            <dt>Followers</dt>
+            <dd><ru-number-flow [value]="s().followers" [format]="formats.compact" /></dd>
+            <dt>Speed</dt>
+            <dd><ru-number-flow [value]="s().speed" [format]="formats.speed" /></dd>
+          </dl>
+        </article>
+      </sc-section>
 
       <sc-section title="Locales">
         <div class="locales">
@@ -120,11 +116,6 @@ export class Show2NumberFlowPage {
     { locale: 'de-DE', rate: 1, format: { style: 'currency', currency: 'EUR' } },
     { locale: 'en-IN', rate: 90, format: { style: 'currency', currency: 'INR', maximumFractionDigits: 0 } },
     { locale: 'ja-JP', rate: 160, format: { style: 'currency', currency: 'JPY' } },
-  ];
-  protected readonly versions: { name: string; label: string; variant: RuNumberFlowVariant }[] = [
-    { name: 'A', label: 'Spring roll', variant: 'roll' },
-    { name: 'B', label: 'Bouncy spin', variant: 'spin' },
-    { name: 'C', label: 'Blur drop', variant: 'drop' },
   ];
 
   protected next(): void {

@@ -9,4 +9,3 @@ export * from './island/island';
 export * from './island/island-kinds';
 export * from './island/waveform';
 export * from './dock/dock';
-export * from './dock/dock-kinds';

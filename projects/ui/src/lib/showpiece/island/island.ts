@@ -4,6 +4,8 @@ import {
   Component,
   Directive,
   ElementRef,
+  OnChanges,
+  SimpleChanges,
   TemplateRef,
   ViewEncapsulation,
   afterRenderEffect,
@@ -14,19 +16,10 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
+import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion, RuSpring } from '../../foundations/motion/motion';
 import { RuShapeAnimator } from '../../foundations/shape/animator';
 import { RuShape } from '../../foundations/shape/shape';
-import { RuContentSwap } from '../../effects/content-swap';
-import { islandShapes } from './island-kinds';
-
-/**
- * - `ink`: a dark pill floating below the top edge, like a hardware island.
- * - `hang`: glued to the top edge; its top corners are concave shoulders, so it drips from it.
- * - `split`: a state can send a side bubble out of the island's end; they stay joined by a
- *   concave neck that pinches off.
- */
-export type RuIslandVariant = keyof typeof islandShapes;
+import { islandShape } from './island-kinds';
 
 /** The content of the island in one state: `<ng-template ruIslandState="live">…</ng-template>`. */
 @Directive({ selector: 'ng-template[ruIslandState]' })
@@ -35,23 +28,12 @@ export class RuIslandState {
   readonly template = inject(TemplateRef);
 }
 
-/** The side bubble's content in one state (`split` only): `<ng-template ruIslandSide="live">`. */
-@Directive({ selector: 'ng-template[ruIslandSide]' })
-export class RuIslandSide {
-  readonly name = input.required<string>({ alias: 'ruIslandSide' });
-  readonly template = inject(TemplateRef);
-}
-
-/** The side bubble holds once its gap reaches this share of the resting gap, then snaps. */
-const SNAP_AT = 0.8;
-
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-
 /**
- * A pill at the top that morphs to show status. Each state is a template; switching `state`
- * springs the island's size on the bouncy curve (the corners follow, from pill to card, G2 all the
- * way) while the content cross-fades with a blur. It grows from its top centre. A state with no
- * template is the idle pill.
+ * A pill hanging from the top edge that morphs to show status. Its top corners are concave
+ * shoulders that flare into the edge above, so it drips from it. Each state is a template;
+ * switching `state` springs the island's size on the bouncy curve (the corners follow, from pill
+ * to card, G2 all the way) while the content cross-fades with a blur. It grows from its top
+ * centre. A state with no template is the idle pill. Place it at the top edge of its container.
  *
  *   <ru-island [state]="state()">
  *     <ng-template ruIslandState="live">…timer and waveform…</ng-template>
@@ -59,56 +41,44 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
  *   </ru-island>
  *
  * CSS: `--island-w`/`--island-h` (idle size), `--island-pad`, `--island-r` (card corners),
- * `--island-gap` (side bubble gap).
+ * `--hang` (shoulder size).
  */
 @Component({
   selector: 'ru-island',
-  imports: [RuShape, RuContentSwap, NgTemplateOutlet],
+  imports: [RuShape, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-island', '[attr.data-variant]': 'variant()', '[attr.data-state]': 'state()' },
+  host: { class: 'ru-island', '[attr.data-state]': 'state()' },
   template: `
-    <div class="ru-island-shell" [ruShape]="kind()" [ruShapeTargets]="targets()">
+    <div class="ru-island-shell" [ruShape]="kind" [ruShapeTargets]="targets()">
       <div #main class="ru-island-main">
-        <ru-content-swap class="ru-island-content" [key]="state()" [direction]="0">
+        <div #body class="ru-island-body">
           @if (content(); as t) {
             <ng-container [ngTemplateOutlet]="t" />
           }
-        </ru-content-swap>
-      </div>
-      @if (variant() === 'split') {
-        <div #bubble class="ru-island-bubble" aria-hidden="true">
-          @if (side(); as t) {
-            <ng-container [ngTemplateOutlet]="t" />
-          }
         </div>
-      }
+      </div>
     </div>
   `,
   styleUrl: './island.scss',
 })
-export class RuIsland {
+export class RuIsland implements OnChanges {
   readonly state = input('idle');
-  readonly variant = input<RuIslandVariant>('ink');
 
   private readonly states = contentChildren(RuIslandState);
-  private readonly sides = contentChildren(RuIslandSide);
   protected readonly content = computed(() => this.states().find((s) => s.name() === this.state())?.template ?? null);
-  protected readonly side = computed(() => this.sides().find((s) => s.name() === this.state())?.template ?? null);
-  protected readonly kind = computed(() => islandShapes[this.variant()]);
+  protected readonly kind = islandShape;
 
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
-  private readonly bubble = viewChild<ElementRef<HTMLElement>>('bubble');
+  private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly shape = viewChild.required(RuShape);
-  protected readonly targets = computed(() => [this.main(), this.bubble()].filter((t) => !!t));
+  protected readonly targets = computed(() => [this.main()]);
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RuMotion);
   private readonly animator = inject(RuShapeAnimator);
   private readonly width = new RuSpring(0, RU_BOUNCE.bouncy);
   private readonly height = new RuSpring(0, RU_BOUNCE.bouncy);
-  /** How far the side bubble is out: 0 tucked under the island's end, 1 apart. */
-  private readonly out = new RuSpring(0, RU_BOUNCE.bouncy);
   private running = false;
   private placed = false;
 
@@ -117,58 +87,83 @@ export class RuIsland {
     afterRenderEffect({
       write: () => {
         this.content();
-        this.side();
-        this.variant();
         untracked(() => this.retarget());
       },
     });
+  }
+
+  /** Clones the outgoing content before Angular replaces it, keeping it centred as the shell morphs. */
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['state'] || changes['state'].firstChange || this.motion.instant()) return;
+    const main = this.main().nativeElement;
+    const body = this.body().nativeElement;
+    main.querySelectorAll('.ru-island-ghost').forEach((g) => g.remove());
+    if (!body.childElementCount && !body.textContent?.trim()) return;
+    const ghost = body.cloneNode(true) as HTMLElement;
+    ghost.classList.add('ru-island-ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.inert = true;
+    main.append(ghost);
+    ghost
+      .animate(
+        [
+          { opacity: 1, filter: 'blur(0)' },
+          { opacity: 0, filter: 'blur(4px)' },
+        ],
+        { duration: this.motion.ms(RU_DURATION.enter) * 0.6, easing: RU_EASE.out, fill: 'forwards' },
+      )
+      .finished.then(
+        () => ghost.remove(),
+        () => ghost.remove(),
+      );
   }
 
   private retarget(): void {
     const cs = getComputedStyle(this.host);
     const len = (name: string, fallback: number) => parseFloat(cs.getPropertyValue(name)) || fallback;
     const pad = len('--island-pad', 8);
-    const body = this.main().nativeElement.querySelector<HTMLElement>('.ru-swap-body');
-    const w = body?.offsetWidth ?? 0;
-    const h = body?.offsetHeight ?? 0;
+    const body = this.body().nativeElement;
+    const w = body.offsetWidth;
+    const h = body.offsetHeight;
     const now = performance.now();
     // The first layout lands at once; later changes spring.
+    const animate = this.placed && !this.motion.instant();
     const duration = this.placed ? this.motion.ms(RU_DURATION.morph) : 0;
     this.placed = true;
+    if (animate) {
+      body.getAnimations().forEach((a) => a.cancel());
+      if (w || h) {
+        body.animate(
+          [
+            { opacity: 0, filter: 'blur(4px)', scale: '0.94' },
+            { opacity: 1, filter: 'blur(0)', scale: '1' },
+          ],
+          { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out },
+        );
+      }
+    }
     this.width.to(Math.max(len('--island-w', 120), w ? w + pad * 2 : 0), duration, now);
     this.height.to(Math.max(len('--island-h', 36), h ? h + pad * 2 : 0), duration, now);
-    this.out.to(this.side() ? 1 : 0, duration, now);
     if (this.running) return;
     // drive() runs the first step at once, so the flag is set before it can finish.
     this.running = true;
     this.animator.drive(
       (t) => {
-        this.frame(t, len('--island-r', 26), len('--island-gap', 8));
-        this.running = ![this.width, this.height, this.out].every((s) => s.settled(t));
+        this.frame(t, len('--island-r', 26));
+        this.running = !this.width.settled(t) || !this.height.settled(t);
         return this.running;
       },
       () => [this.shape()],
     );
   }
 
-  /** Writes the island's size and the bubble's place for one frame; the shape redraws after. */
-  private frame(now: number, cardRadius: number, gap: number): void {
+  /** Writes the island's size for one frame; the shape redraws after. */
+  private frame(now: number, cardRadius: number): void {
     const W = Math.max(0, this.width.at(now));
     const H = Math.max(0, this.height.at(now));
     const main = this.main().nativeElement.style;
     main.width = `${W}px`;
     main.height = `${H}px`;
     main.borderRadius = `${Math.min(H / 2, cardRadius)}px`;
-    const bubble = this.bubble()?.nativeElement;
-    if (!bubble) return;
-    // The bubble is the island's own height while it is a pill, so it reads as a piece of it.
-    const d = Math.min(H, this.height.target, 52);
-    const out = this.out.at(now);
-    const apart = (d + gap) * out - d;
-    bubble.style.width = bubble.style.height = `${d}px`;
-    bubble.style.marginLeft = `${apart}px`;
-    bubble.toggleAttribute('data-on', this.out.target === 1 && out > 0.85);
-    const hold = 1 - clamp01(apart / (gap * SNAP_AT));
-    this.shape().setVars({ '--neck': d * hold, '--neck-radius': Math.max(1, apart / 2) });
   }
 }

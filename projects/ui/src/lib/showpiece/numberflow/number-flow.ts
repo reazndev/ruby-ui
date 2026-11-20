@@ -12,14 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { motionBlur } from '../../foundations/motion/effects';
-import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion, springEasing } from '../../foundations/motion/motion';
-
-/**
- * - `roll`: each digit rolls to its new value on the calm spring, in the direction of the change.
- * - `spin`: the same roll on a bouncy spring, staggered left to right, with more blur.
- * - `drop`: the old digit falls out and the new one drops in through a blur, no strip.
- */
-export type RuNumberFlowVariant = 'roll' | 'spin' | 'drop';
+import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
 
 /** One formatted piece: a digit, or a symbol (sign, group, decimal, currency, unit, compact suffix). */
 interface Token {
@@ -33,7 +26,7 @@ interface Cell {
   el: HTMLElement;
   digit: boolean;
   text: string;
-  /** The rolling column of a digit (roll and spin). */
+  /** The rolling column of a digit. */
   strip?: HTMLElement;
   leaving?: boolean;
 }
@@ -41,7 +34,6 @@ interface Cell {
 /** Each strip holds 0–9 three times, so a roll never runs out of digits in either direction. */
 const STRIP = Array.from({ length: 30 }, (_, i) => i % 10).join('\n');
 const REST = 10;
-const SPIN_EASE = springEasing(RU_BOUNCE.bouncy);
 const stripY = (row: number) => `translateY(calc(${-row} * var(--ru-nf-h)))`;
 
 /**
@@ -75,13 +67,14 @@ export function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
 }
 
 /**
- * A formatted number that flows between values: digits roll, digits and signs entering or leaving
+ * A formatted number that flows between values: each digit rolls to its new value on the calm
+ * spring, in the direction of the change; digits and signs entering or leaving
  * grow and shrink the width, and symbols (K → M, + → −) cross-fade in place. Any `Intl.NumberFormat`
  * options work: currency, percent, compact notation, units, sign display. Screen readers get the
  * formatted text. At Instant the new value shows at once.
  *
  *   <ru-number-flow [value]="price()" [format]="{ style: 'currency', currency: 'EUR' }" />
- *   <ru-number-flow [value]="followers()" [format]="{ notation: 'compact' }" variant="spin" />
+ *   <ru-number-flow [value]="followers()" [format]="{ notation: 'compact' }" />
  */
 @Component({
   selector: 'ru-number-flow',
@@ -89,13 +82,12 @@ export function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
   encapsulation: ViewEncapsulation.None,
   styleUrl: './number-flow.scss',
   template: `<span class="ru-nf-sr">{{ text() }}</span><span #row class="ru-nf-row" aria-hidden="true"></span>`,
-  host: { class: 'ru-number-flow', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-number-flow' },
 })
 export class RuNumberFlow {
   readonly value = input.required<number>();
   readonly format = input<Intl.NumberFormatOptions>();
   readonly locale = input<string>(inject(LOCALE_ID));
-  readonly variant = input<RuNumberFlowVariant>('roll');
 
   private readonly formatter = computed(() => new Intl.NumberFormat(this.locale(), this.format()));
   protected readonly text = computed(() => this.formatter().format(this.value()));
@@ -104,27 +96,23 @@ export class RuNumberFlow {
   private readonly row = viewChild.required<ElementRef<HTMLElement>>('row');
   private readonly motion = inject(RuMotion);
   private cells: Cell[] = [];
-  private shown?: { value: number; variant: RuNumberFlowVariant };
+  private shown?: number;
 
   constructor() {
     afterRenderEffect({
       write: () => {
-        const next = { value: this.value(), variant: this.variant(), tokens: this.parts() };
-        untracked(() => this.render(next.value, next.variant, next.tokens));
+        const next = { value: this.value(), tokens: this.parts() };
+        untracked(() => this.render(next.value, next.tokens));
       },
     });
   }
 
-  private render(value: number, variant: RuNumberFlowVariant, tokens: Token[]): void {
+  private render(value: number, tokens: Token[]): void {
     const row = this.row().nativeElement;
     const prev = this.shown;
-    this.shown = { value, variant };
-    if (prev && prev.variant !== variant) {
-      row.replaceChildren();
-      this.cells = [];
-    }
-    const animate = !!prev && prev.variant === variant && !this.motion.instant();
-    const dir = prev ? Math.sign(value - prev.value) || 1 : 1;
+    this.shown = value;
+    const animate = prev !== undefined && !this.motion.instant();
+    const dir = prev !== undefined ? Math.sign(value - prev) || 1 : 1;
     const byKey = new Map(this.cells.map((c) => [c.key, c]));
     const wanted = new Set(tokens.map((t) => t.key));
     const entering: Cell[] = [];
@@ -150,7 +138,7 @@ export class RuNumberFlow {
         }
         if (cell.text !== token.text) changed.push(cell);
       } else {
-        cell = this.create(row.ownerDocument, token, variant);
+        cell = this.create(row.ownerDocument, token);
         entering.push(cell);
       }
       cell.text = token.text;
@@ -171,20 +159,18 @@ export class RuNumberFlow {
       return;
     }
 
-    const duration = this.motion.ms(RU_DURATION.morph) * (variant === 'spin' ? 1.25 : 1);
-    const easing = variant === 'spin' ? SPIN_EASE : this.motion.spring;
-    const digitsLeftToRight = order.filter((c) => c.digit && wanted.has(c.key));
+    const duration = this.motion.ms(RU_DURATION.morph);
+    const easing = this.motion.spring;
     changed.forEach((cell) => {
       if (entering.includes(cell)) return;
-      const delay = variant === 'spin' ? this.motion.ms(26) * digitsLeftToRight.indexOf(cell) : 0;
-      if (cell.digit) this.changeDigit(cell, dir, duration, easing, delay, variant);
+      if (cell.digit) this.changeDigit(cell, dir, duration, easing);
       else this.changeSymbol(cell, duration, easing);
     });
     entering.forEach((cell) => this.enter(cell, dir, duration, easing));
     leaving.forEach((cell) => this.leave(cell, dir, duration));
   }
 
-  private create(doc: Document, token: Token, variant: RuNumberFlowVariant): Cell {
+  private create(doc: Document, token: Token): Cell {
     const el = doc.createElement('span');
     const cell: Cell = { key: token.key, el, digit: token.digit, text: token.text };
     if (!token.digit) {
@@ -193,13 +179,6 @@ export class RuNumberFlow {
       return cell;
     }
     el.className = 'ru-nf-dg';
-    if (variant === 'drop') {
-      const face = doc.createElement('span');
-      face.className = 'ru-nf-face';
-      face.textContent = token.text;
-      el.append(face);
-      return cell;
-    }
     const strip = doc.createElement('span');
     strip.className = 'ru-nf-strip';
     strip.textContent = STRIP;
@@ -213,14 +192,12 @@ export class RuNumberFlow {
   private settle(cell: Cell): void {
     cell.el.getAnimations({ subtree: true }).forEach((a) => a.cancel());
     if (!cell.digit) cell.el.textContent = cell.text;
-    else if (cell.strip) cell.strip.style.transform = stripY(REST + +cell.text);
-    else cell.el.replaceChildren(Object.assign(cell.el.ownerDocument.createElement('span'), { className: 'ru-nf-face', textContent: cell.text }));
+    else cell.strip!.style.transform = stripY(REST + +cell.text);
   }
 
-  private changeDigit(cell: Cell, dir: number, duration: number, easing: string, delay: number, variant: RuNumberFlowVariant): void {
+  private changeDigit(cell: Cell, dir: number, duration: number, easing: string): void {
     const to = +cell.text;
-    if (!cell.strip) return this.dropDigit(cell, dir, duration, easing);
-    const strip = cell.strip;
+    const strip = cell.strip!;
     // Pick up from wherever an interrupted roll is right now.
     let pos = this.rowOf(strip);
     strip.getAnimations().forEach((a) => a.cancel());
@@ -230,9 +207,8 @@ export class RuNumberFlow {
     pos = Math.max(0, Math.min(29, target - steps + (pos - Math.round(pos))));
     strip.style.transform = stripY(target);
     if (pos === target) return;
-    strip.animate([{ transform: stripY(pos) }, { transform: stripY(target) }], { duration, easing, delay, fill: 'backwards' });
-    const blur = Math.min(variant === 'spin' ? 2 : 1.4, 0.5 + Math.abs(target - pos) * 0.14);
-    setTimeout(() => motionBlur(strip, duration * 0.55, blur, 'y'), delay);
+    strip.animate([{ transform: stripY(pos) }, { transform: stripY(target) }], { duration, easing });
+    motionBlur(strip, duration * 0.55, Math.min(1.4, 0.5 + Math.abs(target - pos) * 0.14), 'y');
   }
 
   /** The row a strip shows right now, mid-animation included. */
@@ -240,37 +216,6 @@ export class RuNumberFlow {
     const t = getComputedStyle(strip).transform;
     const y = t === 'none' ? 0 : new DOMMatrixReadOnly(t).f;
     return -y / (strip.parentElement!.offsetHeight || 1);
-  }
-
-  /** `drop`: the old face falls away in the direction of travel while the new one arrives. */
-  private dropDigit(cell: Cell, dir: number, duration: number, easing: string): void {
-    const doc = cell.el.ownerDocument;
-    const old = cell.el.querySelector<HTMLElement>('.ru-nf-face:not(.ru-nf-ghost)');
-    const face = doc.createElement('span');
-    face.className = 'ru-nf-face';
-    face.textContent = cell.text;
-    cell.el.append(face);
-    face.animate(
-      [
-        { transform: `translateY(${dir * 70}%)`, opacity: 0, filter: 'blur(2px)' },
-        { transform: 'none', opacity: 1, filter: 'blur(0)' },
-      ],
-      { duration, easing },
-    );
-    if (!old) return;
-    old.classList.add('ru-nf-ghost');
-    old
-      .animate(
-        [
-          { transform: 'none', opacity: 1, filter: 'blur(0)' },
-          { transform: `translateY(${-dir * 70}%)`, opacity: 0, filter: 'blur(2px)' },
-        ],
-        { duration: duration * 0.6, easing: RU_EASE.out, fill: 'forwards' },
-      )
-      .finished.then(
-        () => old.remove(),
-        () => old.remove(),
-      );
   }
 
   /** Symbols swap text through a short blur while the width eases between the two. */

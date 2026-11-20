@@ -1,6 +1,5 @@
 import { Point } from '../../foundations/shape/geometry';
-import { bridgeShape } from '../../foundations/shape/joins';
-import { ShapeKind, SingleShapeKind, rectShape } from '../../foundations/shape/kinds';
+import { ShapeKind, SingleShapeKind } from '../../foundations/shape/kinds';
 import { onFirstTarget } from '../../signature/pinch-player/player-kinds';
 
 /**
@@ -27,21 +26,5 @@ export const hangShape: SingleShapeKind = (ctx) => {
   return { points: ring.map(([p]) => p), radii: ring.map(([, rad]) => rad) };
 };
 
-const onMain = onFirstTarget(rectShape);
-
-/**
- * The island and its side bubble (targets: main, bubble). While the bubble is tucked under the
- * island's end it is one shape; once it moves out, the two are joined by a concave neck that thins
- * and snaps (`--neck`, `--neck-radius`), as in the bridge kind.
- */
-export const islandSplitShape: ShapeKind = (ctx) => {
-  const [main, bubble] = ctx.targets;
-  if (!main || !bubble || bubble.width < 1 || bubble.x <= main.x + main.width + 0.5) return onMain(ctx);
-  return bridgeShape(ctx);
-};
-
-export const islandShapes = {
-  ink: onMain,
-  hang: onFirstTarget(hangShape),
-  split: islandSplitShape,
-} as const;
+/** The hanging shape drawn on the island's main box (the shaped shell's first target). */
+export const islandShape: ShapeKind = onFirstTarget(hangShape);

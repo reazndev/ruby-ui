@@ -38,9 +38,18 @@ const STILL: Record<RuMotionGridPattern, number> = { wave: 0.55, ripple: 0.38, t
 const RING_SPEED = 9;
 const RING_LIFE = 1.7;
 const AUTO_RING = 1.2;
+/** Time constant (ms at speed ×1) of the glow following the pointer and fading in and out. */
+const GLOW_FOLLOW = 90;
+
+/** The glow under the pointer: where it is, in cells, and how strong (0..1). */
+interface Glow {
+  x: number;
+  y: number;
+  k: number;
+}
 
 /** Intensity 0..1 of a cell at pattern time `t` (seconds at speed ×1). */
-function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, rings: readonly Ring[], hover: { x: number; y: number } | null): number {
+function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, rings: readonly Ring[], glow: Glow): number {
   switch (pattern) {
     case 'wave': {
       const v = (Math.sin((x + y * 0.6) * 0.42 - t * 3.1) + 1) / 2;
@@ -59,7 +68,7 @@ function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, ri
         const d = Math.hypot(x - ring.x, y - ring.y) - age * RING_SPEED;
         v = Math.max(v, Math.exp(-(d * d) / 1.3) * (1 - age / RING_LIFE));
       }
-      if (hover) v = Math.max(v, Math.exp(-((x - hover.x) ** 2 + (y - hover.y) ** 2) / 3) * 0.85);
+      if (glow.k > 0.001) v = Math.max(v, Math.exp(-((x - glow.x) ** 2 + (y - glow.y) ** 2) / 3) * 0.85 * glow.k);
       return v;
     }
   }
@@ -70,7 +79,8 @@ function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, ri
  * box (give it a height) with as many cells as fit, centred. Colors come from `--ru-grid-base` and
  * `--ru-grid-lit`. Decorative: hidden from screen readers. At Instant it holds one still frame.
  *
- *   <ru-motion-grid pattern="ripple" cell="dot" style="height: 220px" />
+ *   <ru-motion-grid style="height: 220px" />
+ *   <ru-motion-grid pattern="wave" cell="tile" [size]="14" />
  */
 @Component({
   selector: 'ru-motion-grid',
@@ -80,10 +90,10 @@ function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, ri
   host: { class: 'ru-motion-grid', 'aria-hidden': 'true' },
 })
 export class RuMotionGrid {
-  readonly pattern = input<RuMotionGridPattern>('wave');
-  readonly cell = input<RuMotionGridCell>('tile');
+  readonly pattern = input<RuMotionGridPattern>('ripple');
+  readonly cell = input<RuMotionGridCell>('dot');
   /** Cell size in px. */
-  readonly size = input(14, { transform: numberAttribute });
+  readonly size = input(12, { transform: numberAttribute });
   /** Gap between cells in px. */
   readonly gap = input(6, { transform: numberAttribute });
 
@@ -97,6 +107,8 @@ export class RuMotionGrid {
   private colors = { base: '#0000', lit: '#000' };
   private rings: Ring[] = [];
   private hover: { x: number; y: number } | null = null;
+  private glow: Glow = { x: 0, y: 0, k: 0 };
+  private lastDraw = 0;
   private start = performance.now();
   private lastAuto = -AUTO_RING;
   private visible = true;
@@ -112,7 +124,7 @@ export class RuMotionGrid {
       });
       ro.observe(this.host);
       io.observe(this.host);
-      const move = (e: PointerEvent) => (this.hover = e.pointerType === 'touch' ? null : this.cellAt(e));
+      const move = (e: PointerEvent) => (this.hover = e.pointerType === 'touch' ? null : this.cellAt(e, false));
       const down = (e: PointerEvent) => {
         const at = this.cellAt(e);
         this.rings.push({ ...at, t: this.time(performance.now()) });
@@ -154,11 +166,12 @@ export class RuMotionGrid {
     return { cols, rows, pitch, ox: (w - (cols * pitch - this.gap())) / 2, oy: (h - (rows * pitch - this.gap())) / 2 };
   }
 
-  private cellAt(e: PointerEvent): { x: number; y: number } {
+  /** The cell under the pointer; `round` false keeps the fraction, so the glow can sit between cells. */
+  private cellAt(e: PointerEvent, round = true): { x: number; y: number } {
     const r = this.host.getBoundingClientRect();
     const { cols, rows, pitch, ox, oy } = this.grid;
     const s = this.size();
-    const clamp = (v: number, n: number) => Math.min(n - 1, Math.max(0, Math.round(v)));
+    const clamp = (v: number, n: number) => Math.min(n - 1, Math.max(0, round ? Math.round(v) : v));
     return { x: clamp((e.clientX - r.left - ox - s / 2) / pitch, cols), y: clamp((e.clientY - r.top - oy - s / 2) / pitch, rows) };
   }
 
@@ -209,15 +222,31 @@ export class RuMotionGrid {
       if (!animated) this.rings = [{ x: (cols - 1) / 2, y: (rows - 1) / 2, t: 0 }];
     }
 
+    this.follow(now, animated ? this.hover : null);
     const s = this.size();
     const tile = new Path2D(g2Box(s, s, s * 0.3));
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
-        const v = level(pattern, x, y, t, this.rings, animated ? this.hover : null);
+        const v = level(pattern, x, y, t, this.rings, this.glow);
         this.paintCell(ctx, ox + x * pitch, oy + y * pitch, s, v, tile);
       }
     }
     if (animated) this.schedule();
+  }
+
+  /** Eases the glow toward the pointer, and its strength in or out as the pointer comes and goes. */
+  private follow(now: number, target: { x: number; y: number } | null): void {
+    const tau = this.motion.ms(GLOW_FOLLOW);
+    const a = tau > 0 && this.lastDraw ? 1 - Math.exp(-(now - this.lastDraw) / tau) : 1;
+    this.lastDraw = now;
+    const g = this.glow;
+    if (target) {
+      // A glow fading in starts where the pointer is, not where it faded out.
+      const fresh = g.k < 0.02;
+      g.x = fresh ? target.x : g.x + (target.x - g.x) * a;
+      g.y = fresh ? target.y : g.y + (target.y - g.y) * a;
+    }
+    g.k += ((target ? 1 : 0) - g.k) * a;
   }
 
   private paintCell(ctx: CanvasRenderingContext2D, px: number, py: number, s: number, v: number, tile: Path2D): void {

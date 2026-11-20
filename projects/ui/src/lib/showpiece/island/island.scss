@@ -2,15 +2,17 @@
 // below, so the page never moves. Sizes are written every frame by island.ts; the shape engine
 // draws the outline from them.
 
+// Glued to the top edge. Only the space above the edge is clipped (the shoulder strip and the
+// shadow); the island still grows down over the page.
 .ru-island {
-  --island-w: 120px;
-  --island-h: 36px;
+  --island-w: 132px;
+  --island-h: 30px;
   --island-pad: 8px;
   --island-r: 26px;
-  --island-gap: 8px;
   position: relative;
   display: block;
   height: var(--island-h);
+  clip-path: inset(0 -100vw -100vh -100vw);
 }
 
 .ru-island-shell {
@@ -44,46 +46,24 @@
   overflow: clip;
 }
 
-// Centred in the island as it grows, so new content emerges from the top edge it grows out of.
-.ru-island-content {
+// Both incoming and outgoing bodies stay centred in the shell as it morphs.
+.ru-island-body {
   position: absolute;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
 }
 
-// Split: the bubble sits under the island's end until a state sends it out.
-.ru-island-bubble {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
+.ru-island-ghost {
+  pointer-events: none;
 
-  > * {
-    opacity: 0;
-    filter: blur(2px);
-    scale: 0.6;
-    transition:
-      opacity var(--t-hover) var(--ease-out),
-      filter var(--t-hover) var(--ease-out),
-      scale var(--t-hover) var(--ease-out);
-  }
-  &[data-on] > * {
-    opacity: 1;
-    filter: none;
-    scale: 1;
-    transition-duration: var(--t-enter);
-    transition-timing-function: var(--ease-spring);
+  &,
+  * {
+    animation: none !important;
   }
 }
 
-// Hang: glued to the top edge. Only the space above the edge is clipped (the shoulder strip and
-// the shadow); the island still grows down over the page.
-.ru-island[data-variant='hang'] {
-  --island-w: 132px;
-  --island-h: 30px;
-  clip-path: inset(0 -100vw -100vh -100vw);
-}

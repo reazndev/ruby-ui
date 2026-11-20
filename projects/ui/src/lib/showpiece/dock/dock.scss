@@ -11,7 +11,7 @@
   justify-content: center;
   width: 100%;
   // Room above the tray for the swell and the tooltip.
-  padding-top: calc(var(--dock-max) * 0.55 + 40px);
+  padding-top: calc(var(--dock-max) * 0.55 + 42px);
   box-sizing: border-box;
 }
 
@@ -98,7 +98,7 @@
   --s-drop: drop-shadow(0 4px 8px rgb(0 0 0 / calc(0.22 * var(--depth))));
   position: absolute;
   left: 0;
-  bottom: calc(100% - 8px + var(--lift, 0px) + 10px);
+  bottom: calc(100% - 8px + var(--lift, 0px) + 14px);
   z-index: var(--z-tooltip);
   display: flex;
   align-items: center;
@@ -127,36 +127,3 @@
   }
 }
 
-// Shelf: icons stand on a low shelf; the plate behind the hot icon rises out of it.
-.ru-dock[data-variant='shelf'] {
-  --dock-pad-x: 32px;
-
-  .ru-dock-tray {
-    // A tinted raised surface, so the white tiles read as standing on it.
-    --shelf: 14px;
-    --s-top: var(--gray-300);
-    --s-bot: var(--gray-400);
-    --s-ring: var(--p1-ring);
-    --s-hl: var(--p1-hl);
-    --s-shade: var(--p1-shade);
-    padding: 6px var(--dock-pad-x) calc(var(--shelf) + 6px);
-    border-radius: 0;
-  }
-  .ru-dock-item[data-running]::after {
-    bottom: calc(-6px - var(--shelf) / 2 - 2px);
-  }
-  .ru-dock-tip {
-    bottom: calc(100% - 6px + var(--lift, 0px) + 12px);
-  }
-}
-
-// Measured by the shelf kind: the plate's box behind the hot icon. Never painted itself.
-.ru-dock-plate {
-  position: absolute;
-  bottom: var(--shelf);
-  left: 0;
-  width: 0;
-  height: 0;
-  border-radius: calc(var(--dock-icon-r) + 6px);
-  pointer-events: none;
-}

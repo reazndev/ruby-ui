@@ -5,20 +5,16 @@ import {
   RuIcon,
   RuIconButton,
   RuIsland,
-  RuIslandSide,
   RuIslandState,
-  RuIslandVariant,
   RuLayer,
   RuSegmented,
   RuShape,
   RuToggle,
   RuWaveform,
-  ruMic,
   ruPause,
   ruPhone,
   ruSkipBack,
   ruSkipForward,
-  ruUpload,
   ruX,
 } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
@@ -34,20 +30,17 @@ const STATES = [
 /** One island with every state's content, on a phone-like screen. */
 @Component({
   selector: 'sc-island-demo',
-  imports: [RuIsland, RuIslandState, RuIslandSide, RuWaveform, RuAvatar, RuIconButton, RuIcon, RuDotRing, RuShape, RuLayer],
+  imports: [RuIsland, RuIslandState, RuWaveform, RuAvatar, RuIconButton, RuIcon, RuDotRing, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="screen" ruShape ruLayer="1" [attr.data-variant]="variant()">
-      <ru-island [state]="state()" [variant]="variant()">
+    <div class="screen" ruShape ruLayer="1">
+      <ru-island [state]="state()">
         <ng-template ruIslandState="live">
           <span class="row live">
             <ru-icon class="ok" [icon]="ruPhone" />
             <span class="time">{{ time() }}</span>
             <ru-waveform class="ok" [bars]="5" />
           </span>
-        </ng-template>
-        <ng-template ruIslandSide="live">
-          <ru-icon class="rec" [icon]="ruMic" />
         </ng-template>
 
         <ng-template ruIslandState="incoming">
@@ -65,9 +58,6 @@ const STATES = [
             <span>Uploading</span>
             <span class="time">{{ upload() }}%</span>
           </span>
-        </ng-template>
-        <ng-template ruIslandSide="progress">
-          <ru-icon [icon]="ruUpload" />
         </ng-template>
 
         <ng-template ruIslandState="expanded">
@@ -96,12 +86,11 @@ const STATES = [
       flex-direction: column;
       gap: 22px;
       height: 270px;
-      padding: 12px 16px 0;
+      padding: 0 16px;
       box-sizing: border-box;
       border-radius: 30px;
       overflow: clip;
     }
-    .screen[data-variant='hang'] { padding-top: 0; }
     .lines { display: grid; gap: 10px; padding: 0 6px; }
     .lines i { height: 10px; border-radius: 5px; background: var(--hover-fill); }
     .lines i:nth-child(2) { width: 72%; }
@@ -110,7 +99,6 @@ const STATES = [
     .row { display: flex; align-items: center; gap: 10px; padding: 0 4px; }
     .time { font-variant-numeric: tabular-nums; }
     .ok { color: var(--success); }
-    .rec { color: var(--ruby-bright, var(--accent)); font-size: 16px; }
     .live { gap: 12px; padding: 0 6px; }
     .live ru-icon { font-size: 15px; }
     .who { display: grid; gap: 1px; line-height: 1.2; }
@@ -130,15 +118,12 @@ const STATES = [
   `,
 })
 class IslandDemo {
-  readonly variant = input.required<RuIslandVariant>();
   readonly state = input.required<string>();
   readonly time = input.required<string>();
   readonly upload = input.required<number>();
 
   protected readonly ruPhone = ruPhone;
-  protected readonly ruMic = ruMic;
   protected readonly ruX = ruX;
-  protected readonly ruUpload = ruUpload;
   protected readonly ruPause = ruPause;
   protected readonly ruSkipBack = ruSkipBack;
   protected readonly ruSkipForward = ruSkipForward;
@@ -155,22 +140,13 @@ class IslandDemo {
           <button [ruToggle]="s.id">{{ s.label }}</button>
         }
       </ru-segmented>
-      <sc-versions>
-        <sc-version name="A" label="Ink pill">
-          <sc-island-demo variant="ink" [state]="current()" [time]="time()" [upload]="upload()" />
-        </sc-version>
-        <sc-version name="B" label="Hanging notch">
-          <sc-island-demo variant="hang" [state]="current()" [time]="time()" [upload]="upload()" />
-        </sc-version>
-        <sc-version name="C" label="Split bubble">
-          <sc-island-demo variant="split" [state]="current()" [time]="time()" [upload]="upload()" />
-        </sc-version>
-      </sc-versions>
+      <sc-section>
+        <sc-island-demo [state]="current()" [time]="time()" [upload]="upload()" />
+      </sc-section>
     </sc-page>
   `,
   styles: `
     ru-segmented { align-self: flex-start; max-width: 100%; }
-    sc-versions { --stage-pad: 16px; }
   `,
 })
 export class ShowIslandPage {
