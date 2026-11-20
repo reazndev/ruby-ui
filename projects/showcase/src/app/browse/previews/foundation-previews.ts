@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
 import {
   RuBadge,
   RuContentSwap,
@@ -12,23 +12,22 @@ import {
   RuShape,
   RuSlidingNumber,
   RuTone,
-  bridgeShape,
+  notchShape,
   ruBell,
   ruBellOff,
   ruCheck,
   ruEye,
   ruEyeOff,
   ruHeart,
-  ruLink,
   ruLock,
   ruLockOpen,
   ruMoon,
   ruPause,
+  ruPlus,
   ruPlay,
   ruSearch,
   ruSun,
   ruTriangleAlert,
-  ruUnlink,
   ruVolume2,
   ruVolumeX,
 } from '@ruby/ui';
@@ -78,30 +77,30 @@ export class ColorsPreview {
   imports: [RuShape, RuLayer, RuContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="tiles">
+    <div class="levels">
       @for (t of tiles; track t.level; let i = $index) {
-        <span class="tile" ruShape [ruLayer]="t.level" [class.on]="at() === i">{{ t.sign }}</span>
+        <span class="level" ruShape [ruLayer]="t.level" [class.on]="at() === i">{{ t.sign }}</span>
       }
     </div>
-    <ru-content-swap class="name" [key]="at()" [direction]="1">{{ tiles[at()].name }}</ru-content-swap>
+    <ru-content-swap class="caption" [key]="at()" [direction]="1">{{ tiles[at()].name }}</ru-content-swap>
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 14px; }
-    .tiles { display: flex; align-items: center; gap: 10px; }
-    .tile {
+    .levels { display: flex; align-items: center; gap: 8px; }
+    .level {
       display: grid;
       place-items: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
       color: var(--fg-3);
       font-variant-numeric: tabular-nums;
       transition: color var(--t-hover) var(--ease-out);
     }
-    .tile.on { --s-focus: 1; color: var(--fg); }
-    .name { font-size: 13px; font-weight: 500; color: var(--fg-2); }
+    .level.on { --s-focus: 1; color: var(--fg); }
+    .caption { font-size: 13px; font-weight: 500; color: var(--fg-2); }
   `,
 })
 export class LayersPreview {
@@ -119,41 +118,48 @@ export class LayersPreview {
   }
 }
 
-/** Two cards joined by a concave waist pinch off with a bounce and join again. */
+/** A card notched around its corner button grows and shrinks; the concave notch follows the corner. */
 @Component({
   selector: 'sc-shape-preview',
-  imports: [RuShape, RuLayer, RuIcon],
+  imports: [RuShape, RuLayer, RuIcon, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.wide]': 'wide()' },
   template: `
-    <div class="pair" [ruShape]="bridge" [ruShapeTargets]="[top, bottom]" ruLayer="1">
-      <div #top class="card"><span>From</span><b>1,250</b></div>
-      <div #bottom class="card"><span>To</span><b>0.42</b></div>
+    <div class="card" [ruShape]="notch" [ruShapeTarget]="corner" ruLayer="1">
+      <span class="label">Credits</span>
+      <ru-sliding-number class="num" [value]="wide() ? 12480 : 96" />
     </div>
-    <span class="round" ruShape ruLayer="1" ruPaint="control"><ru-icon [icon]="joined() ? link : unlink" morph="spring" /></span>
+    <span #corner class="corner" ruShape ruLayer="1" ruPaint="control"><ru-icon [icon]="plus" /></span>
   `,
   styles: `
-    :host { display: flex; align-items: center; gap: 14px; }
-    .pair { display: flex; flex-direction: column; gap: 16px; width: 168px; --neck: 72px; }
-    .card { display: flex; align-items: baseline; justify-content: space-between; height: 48px; box-sizing: border-box; padding: 15px 16px 0; border-radius: var(--r-card); }
-    .card span { font-size: 12px; color: var(--fg-2); }
-    .card b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .round { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--fg); font-size: 15px; }
+    :host { position: relative; display: block; width: 150px; transition: width var(--t-morph) var(--ease-io); }
+    :host(.wide) { width: 220px; }
+    .card { display: grid; gap: 2px; padding: 16px 18px 18px; border-radius: var(--r-card); }
+    .label { font-size: 13px; color: var(--fg-2); }
+    .num { font-size: 30px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r);
+      color: var(--fg);
+      font-size: 16px;
+      transition: width var(--t-morph) var(--ease-io), height var(--t-morph) var(--ease-io);
+    }
+    :host(.wide) .corner { width: 42px; height: 42px; }
   `,
 })
 export class ShapePreview {
-  protected readonly bridge = bridgeShape;
-  protected readonly link = ruLink;
-  protected readonly unlink = ruUnlink;
-  protected readonly joined = signal(true);
-  private readonly shape = viewChild.required(RuShape);
+  protected readonly notch = notchShape;
+  protected readonly plus = ruPlus;
+  protected readonly wide = signal(true);
 
   constructor() {
-    const set = (joined: boolean) => () => {
-      this.joined.set(joined);
-      // Past zero, so the bounce cannot rejoin the halves once they snap apart.
-      void this.shape().animateTo({ '--neck': joined ? 72 : -12 });
-    };
-    previewLoop([set(true), set(false)]);
+    previewLoop([true, false].map((w) => () => this.wide.set(w)));
   }
 }
 
