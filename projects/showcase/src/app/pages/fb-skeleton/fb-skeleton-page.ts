@@ -263,7 +263,7 @@ const FAST_MS = 80;
           </ru-card>
         </div>
 
-        <ru-table class="deploys" [data]="deploys()" [columns]="columns" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+        <ru-table class="deploys" [data]="deploys()" [columns]="columns" [loading]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
           <ng-template ruCell="status" let-row>
             <span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span>
           </ng-template>

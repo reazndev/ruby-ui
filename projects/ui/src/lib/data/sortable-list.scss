@@ -61,6 +61,18 @@
 
   &:hover { background: var(--hover-fill); color: var(--fg-2); }
   &:active { cursor: grabbing; }
+
+  // A 40px hit area for touch around the 28 × 32 grip.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px -6px;
+  }
+}
+
+// During a drag the pointer sits on the lifted copy; the items under it must not show hover.
+.ru-sortable-list.cdk-drop-list-dragging .ru-sortable-item {
+  pointer-events: none;
 }
 
 // Rows: flat rows inside a recessed tray; hover fills the row.
