@@ -83,11 +83,11 @@
   transition: scale var(--t-hover) var(--ease-out);
 }
 .ru-video-scrub:hover .ru-video-thumb,
-.ru-video-thumb:is([data-focus-visible], [data-dragging]) {
+.ru-video-thumb:is([data-focus-visible], [data-keyed], [data-dragging]) {
   scale: 1;
 }
 // The slider focuses the thumb from code on a click, which the browser counts as :focus-visible.
-.ru-video-thumb[data-focus-visible] {
+.ru-video-thumb:is([data-focus-visible], [data-keyed]) {
   box-shadow: 0 0 0 1px var(--p1-ring), 0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--focus);
 }
 
