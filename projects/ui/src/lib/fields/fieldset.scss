@@ -51,23 +51,3 @@
   gap: 16px;
   min-width: 0;
 }
-
-// ── B · Columns ─────────────────────────────────────────────────────────
-
-.ru-fieldset-host[data-variant='columns'] .ru-fieldset {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  column-gap: 32px;
-  align-items: start;
-
-  @container (max-width: 400px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.ru-fieldset-host[data-variant='columns'] { container-type: inline-size; }
-
-// ── C · Grid: fields flow into two columns when there is room ──────────
-
-.ru-fieldset-host[data-variant='grid'] .ru-fieldset-body {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  column-gap: 12px;
-}

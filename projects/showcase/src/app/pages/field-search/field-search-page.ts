@@ -8,38 +8,16 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Search field" lede="Escape clears. The clear button takes the shortcut's place.">
-      <sc-versions>
-        <sc-version name="A" label="Well with ⌘K">
-          <div class="col">
-            <ru-field ruSearch="mod+k">
-              <ru-icon [icon]="ruSearch" />
-              <input ruInput type="search" placeholder="Find a component" aria-label="Find a component" />
-              <button ruSearchClear></button>
-              <ru-kbd keys="mod+k" />
-            </ru-field>
-          </div>
-        </sc-version>
-        <sc-version name="B" label="Expanding button">
-          <div class="col">
-            <ru-field ruSearch="mod+shift+f" ruSearchCollapse variant="raised">
-              <ru-icon [icon]="ruSearch" />
-              <input ruInput type="search" placeholder="Search issues" aria-label="Search issues" />
-              <button ruSearchClear></button>
-              <ru-kbd keys="mod+shift+f" variant="joined" />
-            </ru-field>
-          </div>
-        </sc-version>
-        <sc-version name="C" label="Launcher sinks">
-          <div class="col">
-            <ru-field ruSearch="mod+/" variant="raised">
-              <ru-icon [icon]="ruSearch" />
-              <input ruInput type="search" placeholder="Search or jump to" aria-label="Search or jump to" />
-              <button ruSearchClear></button>
-              <ru-kbd keys="mod+/" variant="cap" />
-            </ru-field>
-          </div>
-        </sc-version>
-      </sc-versions>
+      <sc-section>
+        <div class="col">
+          <ru-field ruSearch="mod+k">
+            <ru-icon [icon]="ruSearch" />
+            <input ruInput type="search" placeholder="Find a component" aria-label="Find a component" />
+            <button ruSearchClear></button>
+            <ru-kbd keys="mod+k" />
+          </ru-field>
+        </div>
+      </sc-section>
 
       <sc-section title="States">
         <div class="states">

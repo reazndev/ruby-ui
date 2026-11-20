@@ -1,15 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  Directive,
-  ElementRef,
-  ViewEncapsulation,
-  booleanAttribute,
-  computed,
-  inject,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed, input } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { NgpPassword, NgpPasswordInput, NgpPasswordToggle, injectPasswordState } from 'ng-primitives/password';
 import { RuShape } from '../foundations/shape';
@@ -45,11 +34,7 @@ export class RuPassword {}
 })
 export class RuPasswordInput {}
 
-/**
- * The show/hide button. The eye morphs into the crossed eye and back. Labels and announcements
- * come from ng-primitives. With `hold`, the password shows only while the button is held down
- * (keyboard activation still toggles).
- */
+/** The show/hide button. The eye morphs into the crossed eye and back. Labels and announcements come from ng-primitives. */
 @Component({
   selector: 'button[ruPasswordToggle]',
   imports: [RuIcon],
@@ -61,36 +46,15 @@ export class RuPasswordInput {}
     'data-variant': 'ghost',
     'data-size': 'sm',
     'data-round': '',
-    '(pointerdown)': 'hold() && peek($event, true)',
-    '(pointerup)': 'hold() && peek($event, false)',
-    '(pointercancel)': 'hold() && peek($event, false)',
-    '(lostpointercapture)': 'hold() && peek($event, false)',
   },
   template: `<span class="ru-btn-body"><ru-icon [icon]="visible() ? eyeOff : eye" /></span>`,
   styleUrl: '../actions/button.scss',
 })
 export class RuPasswordToggle {
-  /** Show the password only while the button is held. */
-  readonly hold = input(false, { transform: booleanAttribute });
-
   private readonly password = injectPasswordState();
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly visible = computed(() => this.password().visible());
   protected readonly eye = ruEye;
   protected readonly eyeOff = ruEyeOff;
-
-  constructor() {
-    // In hold mode a pointer click must not toggle again after the release. Capture runs before
-    // the ng-primitives click listener on the same element.
-    const skip = (event: MouseEvent) => this.hold() && event.detail > 0 && event.stopImmediatePropagation();
-    this.host.addEventListener('click', skip, { capture: true });
-    inject(DestroyRef).onDestroy(() => this.host.removeEventListener('click', skip, { capture: true }));
-  }
-
-  protected peek(event: PointerEvent, show: boolean): void {
-    if (show) this.host.setPointerCapture(event.pointerId);
-    this.password().setVisible(show);
-  }
 }
 
 const STRENGTH_WORDS = ['', 'Weak', 'Fair', 'Good', 'Strong'] as const;

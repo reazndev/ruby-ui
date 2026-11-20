@@ -1,6 +1,5 @@
 // Text field surface (`ru-field`) and the native controls inside it. Unencapsulated because the
 // controls are the user's own projected elements.
-@use '../../../styles/shape';
 @use '../../../styles/interactions';
 
 .ru-field {
@@ -94,7 +93,7 @@
   scrollbar-width: thin;
 }
 
-// ── B · Floating label ──────────────────────────────────────────────────
+// ── Floating label ────────────────────────────────────────────────────
 
 // The value sits `--float-top` below centre under the floated label; a leading icon moves down
 // with it, so icon and value share a line.
@@ -140,32 +139,6 @@
   &:focus-within > .ru-input::placeholder { opacity: 1; }
 }
 
-// ── C · Inline: flat at rest, raised while editing ──────────────────────
-
-.ru-field[data-variant='inline'] {
-  &[data-hover]:not(:focus-within, :has(> :is(.ru-input, .ru-textarea):disabled)) {
-    --s-top: var(--hover-fill);
-    --s-bot: var(--hover-fill);
-  }
-  &:focus-within { @include shape.paint('p1'); }
-}
-
-// ── Raised: a +1 control at rest that sinks into the −1 well when editing ─
-
-.ru-field[data-variant='raised'] {
-  &:not(:focus-within) {
-    @include shape.paint('p1');
-    cursor: pointer;
-  }
-  &:not(:focus-within)[data-hover]:not(:has(> :is(.ru-input, .ru-textarea):disabled)) {
-    --s-top: var(--p1-hover-top);
-    --s-bot: var(--p1-hover-bot);
-    --s-ring: var(--p1-hover-ring);
-    --s-hl: var(--p1-hover-hl);
-    --s-drop: var(--p1-drop-hover);
-  }
-}
-
 // ── Search: clear button and Kbd hint trade places ──────────────────────
 
 .ru-search {
@@ -190,22 +163,4 @@
 
   > .ru-kbd { transition: opacity var(--t-hover) var(--ease-out); }
   &:not([data-empty]) > .ru-kbd { opacity: 0; }
-
-  // Collapsible: an empty, unfocused field folds into a round button around its icon and
-  // grows to the right, out of the icon, when focused.
-  &[data-collapse] {
-    width: 100%;
-    transition:
-      width var(--t-morph) var(--ease-spring),
-      padding var(--t-morph) var(--ease-spring);
-
-    &[data-empty]:not(:focus-within) {
-      width: var(--h-md);
-      padding: 0 calc((var(--h-md) - 16px) / 2);
-      overflow: hidden;
-      > :not(ru-icon:first-of-type, .ru-shape, .ru-shape-ring) { opacity: 0; }
-      > .ru-input { flex: 0 0 0; }
-      > .ru-kbd { display: none; }
-    }
-  }
 }

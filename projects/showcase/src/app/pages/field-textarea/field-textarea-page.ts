@@ -9,7 +9,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   template: `
     <sc-page title="Textarea" lede="Grows with its text. 20px corners instead of a pill.">
       <sc-versions>
-        <sc-version name="A" label="Growing well">
+        <sc-version name="well" label="Growing well, default">
           <ru-form-field class="col">
             <label ruLabel>Description</label>
             <ru-field>
@@ -18,7 +18,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
             <p ruDescription>Markdown works here.</p>
           </ru-form-field>
         </sc-version>
-        <sc-version name="B" label="Composer">
+        <sc-version name="composer" label="Footer row with actions">
           <ru-form-field class="col">
             <label ruLabel class="sr">Comment</label>
             <ru-field>
@@ -29,14 +29,6 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
                 <span class="count" [class.over]="comment().length > max">{{ max - comment().length }}</span>
                 <button ruIconButton variant="primary" size="sm" round [icon]="ruArrowUp" aria-label="Send" [disabled]="!comment().trim()"></button>
               </div>
-            </ru-field>
-          </ru-form-field>
-        </sc-version>
-        <sc-version name="C" label="Inline note">
-          <ru-form-field class="col">
-            <label ruLabel class="sr">Note</label>
-            <ru-field variant="inline">
-              <textarea ruTextarea placeholder="Add a note…">Ship after the Safari fix lands. Check the tabs join at 390px.</textarea>
             </ru-field>
           </ru-form-field>
         </sc-version>

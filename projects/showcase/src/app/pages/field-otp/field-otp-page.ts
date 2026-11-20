@@ -7,18 +7,10 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   imports: [FIELD_IMPORTS, RuOtp],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="OTP input" lede="Type or paste a code. Each character pops in.">
-      <sc-versions>
-        <sc-version name="A" label="Separate cells">
-          <ru-otp [(value)]="a" />
-        </sc-version>
-        <sc-version name="B" label="Sliding thumb">
-          <ru-otp variant="strip" [(value)]="b" />
-        </sc-version>
-        <sc-version name="C" label="Dots open">
-          <ru-otp variant="dots" [(value)]="c" />
-        </sc-version>
-      </sc-versions>
+    <sc-page title="OTP input" lede="Type or paste a code. A raised thumb slides to the next cell.">
+      <sc-section>
+        <ru-otp class="demo" [(value)]="code" />
+      </sc-section>
 
       <sc-section title="States">
         <div class="states">
@@ -41,7 +33,5 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   styles: [FIELD_STYLES],
 })
 export class FieldOtpPage {
-  protected readonly a = signal('4829');
-  protected readonly b = signal('48');
-  protected readonly c = signal('482');
+  protected readonly code = signal('48');
 }

@@ -1,17 +1,17 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { FormField, email, form, minLength, required } from '@angular/forms/signals';
-import { RuButton, RuFormFieldVariant, ruAtSign, ruUser } from '@ruby/ui';
+import { RuButton, ruAtSign, ruUser } from '@ruby/ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
-/** Sign-up fields in one layout, bound to a reactive form. */
+/** Sign-up fields bound to a reactive form. */
 @Component({
   selector: 'sc-signup-demo',
   imports: [FIELD_IMPORTS, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form class="col" [formGroup]="group" (ngSubmit)="group.markAllAsTouched()">
-      <ru-form-field [variant]="variant()">
+      <ru-form-field>
         <label ruLabel>Email</label>
         <ru-field>
           <ru-icon [icon]="ruAtSign" />
@@ -21,7 +21,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
         <p ruError="required">Enter your email.</p>
         <p ruError="email">Not an email address.</p>
       </ru-form-field>
-      <ru-form-field [variant]="variant()">
+      <ru-form-field>
         <label ruLabel>Username</label>
         <ru-field>
           <ru-icon [icon]="ruUser" />
@@ -36,7 +36,6 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   styles: [FIELD_STYLES, `button { justify-self: start; }`],
 })
 export class SignupDemo {
-  readonly variant = input<RuFormFieldVariant>('stack');
   protected readonly group = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     username: new FormControl('ad', Validators.minLength(3)),
@@ -55,17 +54,9 @@ export class SignupDemo {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Form field" lede="Label, control, help and error, wired for screen readers.">
-      <sc-versions>
-        <sc-version name="A" label="Stacked messages">
-          <sc-signup-demo />
-        </sc-version>
-        <sc-version name="B" label="Aside messages">
-          <sc-signup-demo variant="aside" />
-        </sc-version>
-        <sc-version name="C" label="Inline label">
-          <sc-signup-demo variant="inline" />
-        </sc-version>
-      </sc-versions>
+      <sc-section title="Reactive forms">
+        <sc-signup-demo />
+      </sc-section>
 
       <sc-section title="Signal forms">
         <form class="col" (submit)="$event.preventDefault(); touchAll()">

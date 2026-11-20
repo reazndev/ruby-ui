@@ -1,14 +1,6 @@
-import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed } from '@angular/core';
 import { NgpDescription, NgpError, NgpFormField, NgpLabel, injectErrorState, injectFormFieldState } from 'ng-primitives/form-field';
 import { RuAnimateHeight } from '../effects/animate-height';
-
-/**
- * - `stack`: label above, help text and errors below (the sketch).
- * - `aside`: help text and errors sit at the end of the label row, so nothing below the field
- *   moves; an error slides in over the help text.
- * - `inline`: label beside the control (stacks again in narrow containers).
- */
-export type RuFormFieldVariant = 'stack' | 'aside' | 'inline';
 
 /**
  * Wires a label, a control, help text and error messages together: ids, `for`,
@@ -31,7 +23,7 @@ export type RuFormFieldVariant = 'stack' | 'aside' | 'inline';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpFormField],
-  host: { class: 'ru-form-field', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ru-form-field' },
   template: `
     <ng-content />
     <div class="ru-form-field-messages" ruAnimateHeight aria-live="polite">
@@ -40,9 +32,7 @@ export type RuFormFieldVariant = 'stack' | 'aside' | 'inline';
   `,
   styleUrl: './form-field.scss',
 })
-export class RuFormField {
-  readonly variant = input<RuFormFieldVariant>('stack');
-}
+export class RuFormField {}
 
 /** The field's label. Gets `for` pointing at the control. */
 @Directive({

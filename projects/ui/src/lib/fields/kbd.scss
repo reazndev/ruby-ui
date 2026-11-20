@@ -1,4 +1,4 @@
-// Kbd chips. Each key is a −1 chip (or a +1 keycap) drawn by the shape engine.
+// Kbd: one raised +1 keycap per key, drawn by the shape engine.
 .ru-kbd {
   display: inline-flex;
   align-items: center;
@@ -20,11 +20,11 @@
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
-  min-width: 20px;
-  height: 20px;
+  min-width: 22px;
+  height: 22px;
   padding: 0 5px;
-  border-radius: 6px;
-  color: var(--fg-2);
+  border-radius: 7px;
+  color: var(--fg);
   font: 500 11px/1 var(--font);
   transition: transform var(--t-press) var(--ease-out);
 
@@ -35,16 +35,4 @@
     --s-drop: drop-shadow(0 0 0 transparent);
     --s-hl: transparent;
   }
-}
-
-.ru-kbd[data-variant='joined'] .ru-kbd-key {
-  padding: 0 6px;
-  letter-spacing: 0.04em;
-}
-
-.ru-kbd[data-variant='cap'] .ru-kbd-key {
-  min-width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  color: var(--fg);
 }
