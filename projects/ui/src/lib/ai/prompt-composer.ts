@@ -5,7 +5,6 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
-  afterRenderEffect,
   booleanAttribute,
   computed,
   inject,
@@ -147,18 +146,6 @@ export class RuPromptComposer {
     };
     host.addEventListener('keydown', guard, { capture: true });
     destroyRef.onDestroy(() => host.removeEventListener('keydown', guard, { capture: true }));
-
-    // The text box fits its height when its text changes. A new width or layout wraps the same
-    // text anew (and the pill pads it differently), so fit it again then.
-    afterRenderEffect({
-      write: () => {
-        this.width();
-        this.layout();
-        const text = this.textRef().nativeElement;
-        text.style.height = 'auto';
-        text.style.height = `${text.scrollHeight}px`;
-      },
-    });
 
     // The first width is read in the render that creates the composer, so a phone never paints
     // the tray first.
