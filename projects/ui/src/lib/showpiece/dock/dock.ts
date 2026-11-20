@@ -89,7 +89,11 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
         </button>
       }
       <span #tipBox class="ru-dock-tip" ruShape aria-hidden="true" [class.on]="tipOn()">
-        <ru-content-swap [key]="tip()" [direction]="tipDir()">{{ tip() }}</ru-content-swap>
+        @for (s of [tipSession()]; track s) {
+          @if (tip()) {
+            <ru-content-swap [key]="tip()" [direction]="tipDir()">{{ tip() }}</ru-content-swap>
+          }
+        }
       </span>
     </div>
   `,
@@ -103,6 +107,8 @@ export class RuDock {
   protected readonly tip = signal('');
   protected readonly tipOn = signal(false);
   protected readonly tipDir = signal(0);
+  /** Increments on each fresh tooltip appearance so it mounts at full width instead of swapping from the last label. */
+  protected readonly tipSession = signal(0);
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly tray = viewChild.required<ElementRef<HTMLElement>>('tray');
@@ -161,9 +167,9 @@ export class RuDock {
     icon?.animate(
       [
         { translate: '0 0', easing: up },
-        { translate: '0 -38%', easing: down, offset: 0.34 },
+        { translate: '0 -20%', easing: down, offset: 0.34 },
         { translate: '0 0', easing: up, offset: 0.62 },
-        { translate: '0 -12%', easing: down, offset: 0.8 },
+        { translate: '0 -7%', easing: down, offset: 0.8 },
         { translate: '0 0' },
       ],
       { duration: this.motion.ms(RU_DURATION.morph * 1.6) },
@@ -173,12 +179,18 @@ export class RuDock {
   private onHot(el: HTMLElement | null): void {
     const items = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ru-dock-item')];
     const index = el ? items.indexOf(el) : -1;
-    const sliding = this.tipOn() && index >= 0 && this.hot >= 0;
+    const wasOn = this.tipOn();
+    const sliding = wasOn && index >= 0 && this.hot >= 0;
     this.tipDir.set(sliding ? Math.sign(index - this.hot) : 0);
     if (sliding && this.hot !== index) {
+      // Clear any earlier ghost so rapid sweeps across icons never stack labels.
+      this.tipEl().nativeElement.querySelectorAll('.ru-swap-ghost').forEach((g) => g.remove());
       motionBlur(this.tipEl().nativeElement, this.motion.ms(RU_DURATION.move), 1.2, 'x');
     }
-    if (index >= 0 && this.hot < 0) this.follow.x = NaN; // appear in place, not slide in from the last spot
+    if (index >= 0 && !wasOn) {
+      this.follow.x = NaN; // appear in place, not slide in from the last spot
+      this.tipSession.update((s) => s + 1);
+    }
     this.hot = index;
     if (index >= 0) this.tip.set(el?.getAttribute('aria-label') ?? '');
     this.tipOn.set(index >= 0);
