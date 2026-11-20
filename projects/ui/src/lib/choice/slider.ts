@@ -56,6 +56,8 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
   readonly step = input(1, { transform: numberAttribute });
   /** Accessible name of the thumb (each range thumb adds "minimum" or "maximum"). */
   readonly label = input<string>();
+  /** What screen readers announce for a value, such as "Slow" for 5; the number when unset. */
+  readonly valueText = input<(value: number) => string>();
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly trackRef = viewChild.required<ElementRef<HTMLElement>>('track');
@@ -168,6 +170,7 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
           class="thumb"
           ngpSliderThumb
           [attr.aria-label]="label()"
+          [attr.aria-valuetext]="valueText()?.(value())"
           (ngpSliderThumbDragStart)="dragStart()"
           (ngpSliderThumbDragEnd)="dragEnd()"
         ></span>
@@ -233,6 +236,7 @@ export class RuSlider extends RuSliderBase<number> {
             [attr.data-end]="end.name"
             [attr.data-upper]="end.index === 0 && upper() ? '' : null"
             [attr.aria-label]="label() ? label() + ' ' + end.name : end.name"
+            [attr.aria-valuetext]="valueText()?.(value()[end.index])"
             (ngpRangeSliderThumbDragStart)="dragStart()"
             (ngpRangeSliderThumbDragEnd)="dragEnd()"
           >

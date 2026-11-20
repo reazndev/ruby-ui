@@ -119,8 +119,7 @@ export type RuSelectLook = 'raised' | 'quiet';
           <ru-field class="ru-pick-search" ruSearch>
             <ru-icon [icon]="searchIcon" />
             <input ruInput ngpSelectInput [id]="searchId" [placeholder]="searchPlaceholder()" [value]="query()" (input)="filter($event)" />
-            <!-- Keep focus in the input, so typing goes on filtering after a clear. -->
-            <button ruSearchClear (mousedown)="$event.preventDefault()"></button>
+            <button ruSearchClear></button>
           </ru-field>
           <ru-option-list ngpSelectList [ruSkeleton]="loading()" [attr.aria-label]="host.getAttribute('aria-label')" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />

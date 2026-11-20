@@ -18,6 +18,7 @@ import { HoverZone, hoverZone } from '../foundations/interactions';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
 import { RuScrollArea } from '../layout/scroll-area';
+import { RU_SCROLL_FADE } from '../layout/scroll-fade';
 import { ruCheck, ruMinus } from '../icons/icons';
 import { RuPickOption } from './option';
 
@@ -29,8 +30,6 @@ import { RuPickOption } from './option';
 export type RuOptionLook = 'pill' | 'raised' | 'tint';
 
 const OPTION = '[role="option"]';
-/** Length of the scroll area's edge fade, in px. */
-const EDGE_FADE = 28;
 
 /**
  * The body of every option list: one highlight that springs to the active option and follows the
@@ -55,7 +54,7 @@ const EDGE_FADE = 28;
     '(pointerleave)': 'pointer.set(false)',
   },
   template: `
-    <ru-scroll-area edge="fade">
+    <ru-scroll-area edge="fade" [focusable]="false">
       <div class="ru-option-track">
         <span
           class="ru-option-highlight"
@@ -79,6 +78,8 @@ export class RuOptionList {
    * popup are always engaged while open.
    */
   readonly quiet = input(false, { transform: booleanAttribute });
+  /** Id of the option the highlight rests on while the list is quiet and the pointer is away. */
+  readonly rest = input<string | null>(null);
   /** Asks the primitive to activate the option with this id (the pointer is nearest to it). */
   readonly activate = output<string>();
 
@@ -95,10 +96,7 @@ export class RuOptionList {
   constructor() {
     afterNextRender(() => {
       this.viewport = this.host.querySelector<HTMLElement>('.ru-scroll-viewport');
-      // The primitive owns the keyboard (focus stays on the trigger, field or listbox). -1, not
-      // none: Chrome makes a scroller without focusable children a tab stop of its own.
-      this.viewport?.setAttribute('tabindex', '-1');
-      // A press in a gap between rows must not move focus to the viewport either.
+      // The primitive owns the keyboard: a press in a gap between rows must not focus the viewport.
       this.viewport?.addEventListener('mousedown', (e) => {
         if (!(e.target as Element).closest(OPTION)) e.preventDefault();
       });
@@ -110,11 +108,11 @@ export class RuOptionList {
     inject(DestroyRef).onDestroy(() => this.zone?.destroy());
     afterRenderEffect({
       read: () => {
-        const id = this.active();
         const engaged = !this.quiet() || this.pointer();
-        const el = engaged && id ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
+        const id = engaged ? (this.active() ?? this.rest()) : this.rest();
+        const el = id ? this.host.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
         this.highlight.set(el);
-        if (el) this.clearFade(el);
+        if (el && engaged) this.clearFade(el);
       },
     });
   }
@@ -142,8 +140,8 @@ export class RuOptionList {
     const vp = this.viewport;
     if (!vp || vp.scrollHeight <= vp.clientHeight || performance.now() - this.movedAt < 200) return;
     const [o, v] = [option.getBoundingClientRect(), vp.getBoundingClientRect()];
-    if (o.top < v.top + EDGE_FADE) vp.scrollTop -= v.top + EDGE_FADE - o.top;
-    else if (o.bottom > v.bottom - EDGE_FADE) vp.scrollTop += o.bottom - (v.bottom - EDGE_FADE);
+    if (o.top < v.top + RU_SCROLL_FADE) vp.scrollTop -= v.top + RU_SCROLL_FADE - o.top;
+    else if (o.bottom > v.bottom - RU_SCROLL_FADE) vp.scrollTop += o.bottom - (v.bottom - RU_SCROLL_FADE);
   }
 }
 

@@ -50,6 +50,6 @@
       }
       <ru-content-swap class="ru-app-speed" [key]="motion.speed()" [direction]="0">{{ speedName() }}</ru-content-swap>
     </div>
-    <ru-slider [min]="0" [max]="speeds.length - 1" [value]="motion.speed()" (valueChange)="setSpeed($event)" label="Motion speed" />
+    <ru-slider [min]="0" [max]="speeds.length - 1" [value]="motion.speed()" (valueChange)="setSpeed($event)" [valueText]="speedText" label="Motion speed" />
   </div>
 </ng-template>

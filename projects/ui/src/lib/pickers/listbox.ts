@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, viewChildren } from '@angular/core';
 import { NgpListbox, NgpListboxOption, injectListboxState } from 'ng-primitives/listbox';
 import { RuShape } from '../foundations/shape';
 import { RuPickOption } from './option';
@@ -46,7 +46,7 @@ export type RuListboxLook = 'raised' | 'pill';
     '[attr.data-bare]': 'bare() ? "" : null',
   },
   template: `
-    <ru-option-list [look]="look()" [quiet]="!state().isFocused()" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+    <ru-option-list [look]="look()" [quiet]="!state().isFocused()" [active]="state().activeDescendantManager.id()" [rest]="rest()" (activate)="activate($event)">
       @for (o of options(); track o.value) {
         <div class="ru-option" ngpListboxOption [ngpListboxOptionValue]="o.value" [ngpListboxOptionDisabled]="!!o.disabled" #opt="ngpListboxOption" [attr.aria-selected]="opt.selected() ? 'true' : 'false'">
           <ru-option-content [option]="o" [selected]="opt.selected()" [mark]="multiple() ? 'box' : 'check'" />
@@ -65,6 +65,11 @@ export class RuListbox<T> {
   protected readonly state = injectListboxState<T>();
   private readonly listbox = inject<NgpListbox<T>>(NgpListbox);
   protected readonly multiple = computed(() => this.listbox.mode() === 'multiple');
+  private readonly rows = viewChildren(NgpListboxOption);
+  /** The raised thumb marks the picked row while the list is idle, like a vertical segmented control. */
+  protected readonly rest = computed(() =>
+    this.look() === 'raised' && !this.multiple() ? (this.rows().find((o) => o.selected())?.id() ?? null) : null,
+  );
 
   protected activate(id: string): void {
     this.state().activeDescendantManager.activateById(id, { origin: 'pointer', scroll: false });

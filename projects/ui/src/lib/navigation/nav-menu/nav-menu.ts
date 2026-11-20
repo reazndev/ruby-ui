@@ -188,7 +188,17 @@ export class RuNavMenu {
   constructor() {
     loadEffectStyles();
     const destroyRef = inject(DestroyRef);
-    inject(NgpNavigationMenu).valueChange.subscribe((next) => this.change(next));
+    // The open item, set by a trigger or from outside through [value], drives the panel. Started
+    // after the first render so the panel exists; effects run before the DOM updates.
+    afterNextRender(() =>
+      effect(
+        () => {
+          const next = this.state().activeItem();
+          untracked(() => this.change(next));
+        },
+        { injector: this.injector },
+      ),
+    );
     afterNextRender(() => {
       const zone = hoverZone(this.list().nativeElement, '.ru-nav-trigger', (item) => this.hot.set(item));
       const links = hoverZone(this.body().nativeElement, '.ru-nav-link');

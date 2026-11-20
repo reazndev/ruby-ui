@@ -20,9 +20,11 @@ import {
   ViewEncapsulation,
   afterNextRender,
   contentChild,
+  effect,
   inject,
   input,
   model,
+  untracked,
 } from '@angular/core';
 import { motionBlur } from '../foundations/motion/effects';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
@@ -132,6 +134,24 @@ export class RuSortableList<T> {
   private readonly injector = inject(Injector);
   /** Where the pointer picked the item up, while a mouse drag runs. */
   protected pickup: { clientX: number; clientY: number } | null = null;
+  /** Set by a drop: the CDK has already moved the items on screen. */
+  private dropped = false;
+
+  constructor() {
+    // A new order from a key or from outside: the items glide from where they stood. The effect
+    // runs before the DOM updates, so the old places can still be read.
+    effect(() => {
+      this.items();
+      untracked(() => {
+        if (this.dropped) {
+          this.dropped = false;
+          return;
+        }
+        const before = this.rects();
+        afterNextRender(() => this.glide(before), { injector: this.injector });
+      });
+    });
+  }
 
   protected onDragStart({ event }: CdkDragStart): void {
     this.pickup = event instanceof MouseEvent ? { clientX: event.clientX, clientY: event.clientY } : null;
@@ -152,6 +172,7 @@ export class RuSortableList<T> {
 
   protected drop(event: CdkDragDrop<unknown>): void {
     if (event.previousIndex === event.currentIndex) return;
+    this.dropped = true;
     this.move(event.previousIndex, event.currentIndex);
   }
 
@@ -161,15 +182,8 @@ export class RuSortableList<T> {
     const to = target[event.key] ?? index;
     if (to === index || to < 0 || to > last) return;
     event.preventDefault();
-    const before = this.rects();
     this.move(index, to);
-    afterNextRender(
-      () => {
-        this.glide(before);
-        this.elements()[to]?.querySelector<HTMLElement>('.ru-sortable-grip')?.focus();
-      },
-      { injector: this.injector },
-    );
+    afterNextRender(() => this.elements()[to]?.querySelector<HTMLElement>('.ru-sortable-grip')?.focus(), { injector: this.injector });
     this.announcer.announce(`${this.label()(this.items()[to])}, position ${to + 1} of ${this.items().length}`);
   }
 

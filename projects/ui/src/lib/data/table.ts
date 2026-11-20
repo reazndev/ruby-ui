@@ -28,7 +28,7 @@ import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
 import { RuIcon, ruArrowDown, ruArrowUp, ruChevronsUpDown, ruInbox } from '../icons';
 import { sampleRows, sampleText } from './placeholder';
-import { RuScrollFade } from './scroll-fade';
+import { RuScrollFade } from '../layout/scroll-fade';
 
 export interface RuColumn<T> {
   readonly key: string;

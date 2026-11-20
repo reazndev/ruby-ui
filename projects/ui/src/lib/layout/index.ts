@@ -4,6 +4,7 @@ export * from './card';
 export * from './stack';
 export * from './separator';
 export * from './scroll-area';
+export * from './scroll-fade';
 export * from './bento';
 export * from './aspect-frame';
 export * from './section';

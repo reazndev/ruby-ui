@@ -3,7 +3,7 @@ import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
 import { RuMotion } from '../foundations/motion/motion';
 import { RuInteractive } from '../foundations/interactions';
 import { RuLayer, RuShape } from '../foundations/shape';
-import { RuScrollFade } from '../data/scroll-fade';
+import { RuScrollFade } from '../layout/scroll-fade';
 import { RuIcon, ruArrowDown } from '../icons';
 
 /**
@@ -72,7 +72,6 @@ import { RuIcon, ruArrowDown } from '../icons';
       flex-direction: column;
     }
     .ru-thread-viewport {
-      --fade: 28px;
       flex: 1;
       min-height: 0;
       display: flex;
