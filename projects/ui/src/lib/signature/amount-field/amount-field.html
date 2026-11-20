@@ -1,12 +1,12 @@
 <div #layer class="layer">
   @if (variant() === 'cards') {
-    <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapButton" ruLayer="1">
+    <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapEl()" ruLayer="1">
       <div #entry class="slot">
         <div class="meta">
           <span class="coin" data-cross="coin" ruShape [style.--coin]="hueVar(from())" [style.--coin-on]="hueOn(from())">{{ from().symbol }}</span>
           <span class="code" data-cross="code">{{ from().code }}</span>
           @if (from().balance !== undefined) {
-            <button type="button" class="max" ruShape ruInteractive ruLayer="1" ruPaint="control" (click)="max()">Max</button>
+            <button ruButton size="sm" class="max" (click)="max()">Max</button>
           }
         </div>
         <input
@@ -31,22 +31,9 @@
       </div>
     </section>
 
-    <button
-      #swapButton
-      type="button"
-      class="swap"
-      ruShape
-      ruInteractive
-      ruLayer="1"
-      ruPaint="control"
-      aria-label="Swap currencies"
-      [style.--turns]="turns()"
-      (click)="swap()"
-    >
-      <ru-icon [icon]="ruArrowUpDown" />
-    </button>
+    <button #swapButton ruIconButton round variant="raised" size="lg" class="swap" [icon]="ruArrowUpDown" aria-label="Swap currencies" [style.--turns]="turns()" (click)="swap()"></button>
 
-    <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapButton" ruLayer="1">
+    <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapEl()" ruLayer="1">
       <div #result class="slot">
         <div class="meta">
           <span class="coin" data-cross="coin" ruShape [style.--coin]="hueVar(to())" [style.--coin-on]="hueOn(to())">{{ to().symbol }}</span>
@@ -92,19 +79,7 @@
             </span>
           }
         </ru-content-swap>
-        <button
-          type="button"
-          class="swap"
-          ruShape
-          ruInteractive
-          ruLayer="1"
-          ruPaint="control"
-          aria-label="Swap currencies"
-          [style.--turns]="turns()"
-          (click)="swap()"
-        >
-          <ru-icon [icon]="ruArrowUpDown" />
-        </button>
+        <button ruIconButton round variant="raised" class="swap" [icon]="ruArrowUpDown" aria-label="Swap currencies" [style.--turns]="turns()" (click)="swap()"></button>
       </div>
     </div>
   }
