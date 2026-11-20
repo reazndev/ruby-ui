@@ -65,7 +65,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
 | Button | Built `/act-button`; options: `variant` secondary (default, quiet fill), primary, danger, raised, ghost | Primary, secondary, ghost and danger buttons in sm, md and lg. | ng-primitives button | sketch `.btn` | P0 | Primary uses the ruby paint; secondary +1; ghost has hover fill only. Pill shape. Loading state swaps label for spinner without width change. |
-| Icon button | Built `/act-icon-button`; ghost square by default, `round` for the raised round option | A square or round button with only an icon and an accessible label. | ng-primitives button | sketch `.ibtn` | P0 | Requires `aria-label`; pairs with tooltip. |
+| Icon button | Built `/act-icon-button`; ghost G2 square by default, `variant="raised" round` for the raised circle | A square or round button with only an icon and an accessible label. | ng-primitives button | sketch `.ibtn` | P0 | Requires `aria-label`; pairs with tooltip. |
 | Split button | Built `/act-split-button` | A primary action joined to a menu toggle. | ng-primitives button + menu | sketch `.split` | P1 | Inner seam could use a small concave join. |
 | Button group | Built `/act-button-group` | Buttons joined into one pill with shared outer corners. | Custom | Linear toolbar groups | P1 | Shape engine draws one outline for the group. |
 | Toggle button | Built `/act-toggle-button` | A button that stays pressed. | ng-primitives toggle | sketch `.chip[aria-pressed]` | P1 | Off = ghost, on = +1. |
