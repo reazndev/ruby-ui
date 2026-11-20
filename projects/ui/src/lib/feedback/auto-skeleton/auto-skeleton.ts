@@ -274,7 +274,10 @@ export class RuAutoSkeleton {
     layer.style.height = `${rect.height}px`;
     layer.style.zIndex = `${stackZIndex(this.host)}`;
     layer.style.clipPath = clipPath;
-    const theme = this.host.closest('[data-theme]')?.getAttribute('data-theme');
+    // The layer inherits the page theme from <html>; copy only a nested themed section's, so a theme
+    // switch on <html> is never pinned by a stale copy.
+    const themed = this.host.closest('[data-theme]');
+    const theme = themed && themed !== document.documentElement ? themed.getAttribute('data-theme') : null;
     if (theme) layer.setAttribute('data-theme', theme);
     else layer.removeAttribute('data-theme');
   }
