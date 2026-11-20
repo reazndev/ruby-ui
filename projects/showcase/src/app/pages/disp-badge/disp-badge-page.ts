@@ -28,7 +28,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
       <sc-section title="On an icon">
         <span class="bell"><ru-icon [icon]="ruBell" /><ru-badge class="on-icon" tone="accent" [count]="count()" /></span>
-        <span class="bell"><ru-icon [icon]="ruBell" /><ru-badge class="on-icon" tone="accent" [count]="count()" [max]="9" /></span>
+        <span class="bell"><ru-icon [icon]="ruBell" /><ru-badge class="on-icon" tone="accent" [count]="count() + 120" /></span>
       </sc-section>
     </sc-page>
   `,

@@ -41,20 +41,23 @@ export class RuCollapsibleTrigger {}
  */
 export const RU_DISCLOSURE_STYLES = `
   :where(.ru-collapsible-trigger) {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-    width: 100%;
-    padding: 6px 0;
+    /* The pill's padding hangs into the margin so the label lines up with the content. */
+    margin-left: -8px;
+    padding: 6px 8px;
     border: 0;
-    border-radius: 8px;
-    background: none;
+    border-radius: var(--r);
+    background: transparent;
     color: var(--fg);
     font: var(--weight) 14px/1.3 var(--font);
     text-align: left;
     cursor: pointer;
     outline: none;
+    transition: background-color var(--t-hover) var(--ease-out);
   }
+  :where(.ru-collapsible-trigger:hover:not([data-disabled])) { background-color: var(--hover-fill); }
   :where(.ru-collapsible-trigger) > .ru-chevron {
     color: var(--fg-3);
     transition-property: rotate, color;
