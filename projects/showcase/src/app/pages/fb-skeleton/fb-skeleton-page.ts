@@ -109,7 +109,7 @@ const USAGE = [
   html(
     'Table',
     `
-      <ru-table [ruSkeleton]="loading()"
+      <ru-table [loading]="loading()"
         [data]="rows()" [columns]="columns" />
     `,
   ),
