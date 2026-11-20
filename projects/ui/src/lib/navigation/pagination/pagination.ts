@@ -78,7 +78,7 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
       <button class="ru-page ru-page-step" ngpPaginationNext aria-label="Next page"><ru-icon [icon]="next" /></button>
     </div>
   `,
-  host: { class: 'ru-pagination', role: 'navigation', '[attr.aria-label]': 'label()' },
+  host: { class: 'ru-pagination', role: 'navigation', '[attr.aria-label]': 'label()', '[style.--page-digits]': 'digits()' },
 })
 export class RuPagination {
   /** Most page slots shown, gaps included. */
@@ -90,6 +90,8 @@ export class RuPagination {
   private readonly state = injectPaginationState();
   protected readonly page = computed(() => this.state().page());
   protected readonly count = computed(() => Math.max(1, this.state().pageCount()));
+  /** Every slot is as wide as the longest page number, so the tray keeps its width from page to page. */
+  protected readonly digits = computed(() => String(this.count()).length);
   /** Narrow viewports keep the tray inside 390px even when `size` is large. */
   private readonly fitSize = signal(Infinity);
   protected readonly slots = computed(() => {
@@ -112,14 +114,22 @@ export class RuPagination {
     afterNextRender(() => {
       zone = hoverZone(this.pages().nativeElement, '.ru-page', (item) => this.hot.set(item));
       const parent = this.host.parentElement ?? this.host;
+      const tray = this.pages().nativeElement;
+      // Fits as many page slots as the parent has room for, measured from the rendered slots.
       const checkWidth = () => {
+        const num = tray.querySelector<HTMLElement>('.ru-page:not(.ru-page-step)');
+        const step = tray.querySelector<HTMLElement>('.ru-page-step');
         const avail = parent.clientWidth;
-        if (!avail) return;
-        const cap = avail < 360 ? 5 : avail < 440 ? 7 : Infinity;
-        this.fitSize.set(cap);
+        if (!avail || !num || !step) return;
+        const css = getComputedStyle(tray);
+        const gap = parseFloat(css.columnGap) || 0;
+        const room = avail - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - 2 * (step.offsetWidth + gap);
+        const fit = Math.floor((room + gap) / (num.offsetWidth + gap));
+        this.fitSize.set(fit % 2 ? fit : fit - 1);
       };
       const resize = new ResizeObserver(() => requestAnimationFrame(checkWidth));
       resize.observe(parent);
+      resize.observe(tray);
       checkWidth();
       destroyRef.onDestroy(() => {
         zone?.destroy();

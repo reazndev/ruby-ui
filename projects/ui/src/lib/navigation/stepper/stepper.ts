@@ -152,7 +152,7 @@ export class RuStepper extends CdkStepper implements AfterContentInit {
     // Emitted before the view updates: the old panel is still there to clone.
     this.selectionChange.pipe(takeUntil(this._destroyed)).subscribe(({ selectedIndex, previouslySelectedIndex }) => {
       const body = this.host.querySelector<HTMLElement>('.ru-steps-body');
-      const old = body?.querySelector<HTMLElement>('.ru-step-panel');
+      const old = body?.querySelector<HTMLElement>('.ru-step-panel:not(.ru-swap-ghost)');
       if (!body || !old || this.motion.instant()) return;
       const height = body.offsetHeight;
       const snap = snapshotSwap(body, old);
@@ -161,7 +161,7 @@ export class RuStepper extends CdkStepper implements AfterContentInit {
       afterNextRender(
         {
           write: () => {
-            const next = body.querySelector<HTMLElement>('.ru-step-panel');
+            const next = body.querySelector<HTMLElement>('.ru-step-panel:not(.ru-swap-ghost)');
             if (!next) return;
             const duration = this.motion.ms(RU_DURATION.move);
             playSwap(body, next, snap, { dir: Math.sign(selectedIndex - previouslySelectedIndex), axis: 'x', distance: '28px', duration, easing: RU_EASE.io });

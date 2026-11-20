@@ -28,6 +28,7 @@ import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
 import { shapeFollower } from '../shared/follow';
+import { RuScrollFade } from '../../data/scroll-fade';
 
 /**
  * Joined tabs, where the active tab melts into its panel with two concave corners:
@@ -137,11 +138,11 @@ export class RuTabPanel {
  */
 @Component({
   selector: 'ru-tab-list',
-  imports: [RuIndicator, RuShape],
+  imports: [RuIndicator, RuShape, RuScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NgpTabList, RuShape],
   template: `
-    <div #scroll class="ru-tab-scroll">
+    <div #scroll class="ru-tab-scroll" ruScrollFade>
       <div #track class="ru-tab-track">
         <span class="ru-tabs-hover" [ruIndicator]="hot()"></span>
         <span #thumb class="ru-tabs-thumb" ruShape [ruIndicator]="tabs.activeTab()"></span>

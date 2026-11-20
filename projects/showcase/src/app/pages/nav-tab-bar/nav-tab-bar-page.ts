@@ -26,7 +26,7 @@ import { SC_KIT } from '../../kit/kit';
   `,
   styles: `
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }
-    .phone { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; max-width: 360px; height: 200px; padding-bottom: 8px; border-radius: 22px; background: var(--page); box-shadow: inset 0 0 0 1px var(--row-line); overflow: hidden; }
+    .phone { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; max-width: 360px; height: 200px; border-radius: 22px; background: var(--page); box-shadow: inset 0 0 0 1px var(--row-line); overflow: hidden; }
   `,
 })
 export class NavTabBarPage {
