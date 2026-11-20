@@ -29,7 +29,7 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Statuses">
         <div class="stack">
-          @for (s of statuses; track s.status) {
+          @for (s of statuses; track $index) {
             <ru-banner [status]="s.status" dismissible>{{ s.text }}</ru-banner>
           }
         </div>
@@ -57,5 +57,9 @@ export class FbBannerPage {
     { status: 'warning', text: 'You have used 90% of your build minutes.' },
     { status: 'danger', text: 'Payments are failing. Check your card.' },
     { status: 'neutral', text: 'New: run previews on every branch.' },
+    {
+      status: 'info',
+      text: 'Scheduled maintenance: the dashboard and the API are read only on Sunday from 02:00 to 03:00 UTC while the database moves to a new region. Deploys queued in that window start right after.',
+    },
   ];
 }
