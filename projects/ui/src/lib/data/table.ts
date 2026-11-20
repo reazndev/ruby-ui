@@ -19,6 +19,7 @@ import {
 } from '@angular/core';
 import { RuCheckbox } from '../choice/checkbox';
 import { hoverZone } from '../foundations/interactions/hover-zone';
+import { motionBlur } from '../foundations/motion/effects';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuLayer } from '../foundations/shape/layer';
 import { RuShape } from '../foundations/shape/shape';
@@ -217,7 +218,7 @@ export class RuTable<T> {
 
   /**
    * FLIP after a sort: the CDK moves the row elements, so each one starts where it was drawn
-   * (mid-glide included) and glides to its new place.
+   * (mid-glide included) and glides to its new place, blurred along the way (motion rule 3).
    */
   private glide(before: Map<HTMLElement, DOMRect>): void {
     const rows = [...before.keys()].filter((tr) => tr.isConnected);
@@ -226,12 +227,13 @@ export class RuTable<T> {
     rows
       .map((tr) => ({ tr, old: before.get(tr)!, now: tr.getBoundingClientRect() }))
       .filter(({ old, now }) => Math.abs(old.top - now.top) >= 1 || Math.abs(old.left - now.left) >= 1)
-      .forEach(({ tr, old, now }) =>
+      .forEach(({ tr, old, now }) => {
         tr.animate([{ transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }, { transform: 'none' }], {
           duration,
           easing: RU_EASE.io,
-        }),
-      );
+        });
+        motionBlur(tr, duration, 1.2, 'y');
+      });
   }
 
   protected sortIcon(col: RuColumn<T>) {
