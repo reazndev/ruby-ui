@@ -1,5 +1,9 @@
 # Version picks (2026-11-20)
 
+**Status:** applied on 2026-11-20. Losing versions are deleted and kept versions are named options;
+`components-v1.md` and `api.md` describe the result, and `/review` lists every request below. This
+file stays as the record of what was picked and why.
+
 The night run built 2–3 versions of every component. The user picked on 2026-11-20. This file is
 the record: what stays, what is cut, and what must change. Version letters and labels are the ones
 shown on each showcase page (`sc-version name label`).

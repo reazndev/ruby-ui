@@ -5,19 +5,21 @@
 | [design.md](design.md) | Colors, type, the five layers, the shape engine, inverted corners and the current knob values. |
 | [motion.md](motion.md) | Speed setting, easing and the motion rules every component follows. |
 | [components-v1.md](components-v1.md) | The v1 component inventory with status, showcase routes, bases, references, priorities and build order. |
-| [api.md](api.md) | Selectors, inputs, models and outputs of every component, and which inputs only switch versions. |
+| [api.md](api.md) | Selectors, inputs, models and outputs of every component, with the values and default of each option. |
 | [icons.md](icons.md) | The icon set: format, morphing and how to add an icon. |
 | [sketch.md](sketch.md) | How the HTML prototype is organised and how to build and screenshot it. |
 | [references.md](references.md) | Everything collected as inspiration, with licenses. |
 | [decisions.md](decisions.md) | Decisions made so far and the open questions. |
+| [picks.md](picks.md) | The record of which versions the user kept on 2026-11-20 (applied). |
 
-## How to review the night run
+## Where things stand
 
-1. Run `npm start` and open http://localhost:4200/picks.
-2. Press "Scan all pages" so every page with versions shows up.
-3. Open each page from the list and pick a version (A, B, C…) in its version switcher.
-4. Press "Copy as markdown" and paste the result into a chat with the agent.
-5. The agent then removes the losing versions and the ★ inputs listed in `api.md`.
+The picks in `picks.md` are applied: every component has its chosen version, and where several
+were kept they are named options with a default. Run `npm start` and open
+http://localhost:4200/review to check each pick request against a live preview.
+
+To refresh `api.md` after changing inputs, rerun the generator (`extract.cjs`, then `gen.cjs`,
+kept outside the repo in `.scratch/docs/`) or edit the affected rows by hand.
 
 History: the direction was chosen in a long design session on 2026-11-19 that tried about 15
 directions and narrowed them to the Linear base with pill controls. The earlier plan doc lives at
