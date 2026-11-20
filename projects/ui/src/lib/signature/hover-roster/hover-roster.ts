@@ -45,8 +45,9 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
 /**
  * An avatar group that answers the pointer: the nearest avatar is always the hot one (no dead
  * zones), and its name rolls in the direction of travel. Arrow keys move between avatars.
+ * While loading under `ruSkeleton` the avatars become bones and the group label stays.
  *
- *   <ru-roster [people]="team" variant="stack" label="Design" (picked)="open($event)" />
+ *   <ru-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
  */
 @Component({
   selector: 'ru-roster',
@@ -106,9 +107,9 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       }
     </div>
     @if (variant() === 'display') {
-      <ru-letter-roll class="name" [class.idle]="active() === null" [text]="name()" [direction]="direction()" [ruAutoFit]="name()" [ruAutoFitMax]="60" />
+      <ru-letter-roll class="name" ruSkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" [ruAutoFit]="name()" [ruAutoFitMax]="60" />
     } @else if (variant() === 'tray') {
-      <ru-letter-roll class="name" [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
+      <ru-letter-roll class="name" ruSkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
     }
   `,
   styleUrl: './hover-roster.scss',
