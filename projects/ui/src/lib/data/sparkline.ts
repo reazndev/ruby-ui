@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
+import { linePath } from '../charts/paths';
 
 // The drawing box: 100 × 32 units, with room for the stroke at the top and bottom.
 const W = 100;
@@ -6,24 +7,6 @@ const H = 32;
 const PAD = 3;
 
 let uid = 0;
-
-/**
- * An SVG path `d` through the points as one smooth curve: Catmull-Rom turned into cubic Béziers,
- * softened so it never loops. Empty below two points. Shared by the sparkline and the charts.
- */
-export function smoothLinePath(points: readonly (readonly [number, number])[]): string {
-  if (points.length < 2) return '';
-  const k = 0.18;
-  return points
-    .map(([x, y], i) => {
-      if (i === 0) return `M${x},${y}`;
-      const [x0, y0] = points[i - 2] ?? points[i - 1];
-      const [x1, y1] = points[i - 1];
-      const [x3, y3] = points[i + 1] ?? [x, y];
-      return `C${x1 + (x - x0) * k},${y1 + (y - y0) * k} ${x - (x3 - x1) * k},${y - (y3 - y1) * k} ${x},${y}`;
-    })
-    .join('');
-}
 
 /**
  * A tiny inline trend chart: a smooth line over a soft fill that fades to nothing, ending in a dot.
@@ -71,7 +54,7 @@ export class RuSparkline {
     return v.map((n, i) => [v.length > 1 ? (i / (v.length - 1)) * W : W / 2, H - PAD - ((n - min) / span) * (H - 2 * PAD)] as const);
   });
 
-  protected readonly line = computed(() => smoothLinePath(this.points()));
+  protected readonly line = computed(() => linePath(this.points()));
   protected readonly area = computed(() => (this.points().length > 1 ? `${this.line()}L${W},${H}L0,${H}Z` : ''));
 
   protected readonly end = computed(() => {
