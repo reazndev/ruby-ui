@@ -58,8 +58,8 @@ const CONFIRM_WINDOW_MS = 3000;
         <ru-icon [icon]="i" />
       }
       <span class="ru-hold-label">
-        <span class="ru-hold-idle"><ng-content /></span>
-        <span class="ru-hold-confirm">{{ confirmLabel() }}</span>
+        <span class="ru-hold-idle" [attr.aria-hidden]="arming() ? 'true' : null"><ng-content /></span>
+        <span class="ru-hold-confirm" [attr.aria-hidden]="arming() ? null : 'true'">{{ confirmLabel() }}</span>
       </span>
     </span>
   `,
@@ -109,7 +109,7 @@ export class RuHoldButton {
 
   protected key(e: KeyboardEvent, down: boolean): void {
     if (e.key !== ' ' && e.key !== 'Enter') return;
-    if (this.motion.instant()) return;
+    if (this.ngp.disabled() === true || this.motion.instant()) return;
     e.preventDefault();
     if (down && !e.repeat) this.start();
     if (!down) this.release();
@@ -117,7 +117,7 @@ export class RuHoldButton {
 
   /** The Instant fallback: first press arms, second press fires. */
   protected click(): void {
-    if (!this.motion.instant()) return;
+    if (this.ngp.disabled() === true || !this.motion.instant()) return;
     clearTimeout(this.armTimer);
     if (this.arming()) {
       this.arming.set(false);

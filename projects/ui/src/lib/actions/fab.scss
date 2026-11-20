@@ -1,32 +1,40 @@
 // Floating action button: the primary pillow lifted to the float shadow, fixed bottom right.
+// Redefines --pri-drop instead of --s-drop so hover tightens and press clears the shadow normally.
 .ru-fab.ru-btn {
   --h: 52px;
   --pad: 18px;
-  --s-drop: var(--p2-drop);
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: var(--z-sticky);
   font-size: 15px;
-  ru-icon { font-size: 22px; }
+  ru-icon { font-size: 22px; flex: none; }
+  &[data-variant='primary'] { --pri-drop: var(--p2-drop); }
   transition:
     transform var(--t-enter) var(--ease-spring),
     opacity var(--t-hover) var(--ease-out),
     padding var(--t-move) var(--ease-io);
 
-  .ru-fab-label {
-    display: inline-block;
-    max-width: 160px;
-    overflow: hidden;
-    transition: max-width var(--t-move) var(--ease-io), opacity var(--t-hover) var(--ease-out);
-    &:empty { display: none; }
+  // Grid column 1fr -> 0fr collapses from the exact label width on frame 1 (no max-width dead zone).
+  .ru-fab-slot {
+    display: inline-grid;
+    grid-template-columns: 1fr;
+    transition: grid-template-columns var(--t-move) var(--ease-io), opacity var(--t-move) var(--ease-out);
   }
-  &:has(.ru-fab-label:empty) { padding: 0; width: var(--h); }
+  .ru-fab-label {
+    overflow: hidden;
+    min-width: 0;
+  }
+  &:has(.ru-fab-label:empty) {
+    padding: 0;
+    width: var(--h);
+    .ru-fab-slot { display: none; }
+  }
 
   // Tucked: the label folds away and the pill becomes a circle.
   &[data-tucked] {
     padding: 0 calc((var(--h) - 22px) / 2);
-    .ru-fab-label { max-width: 0; opacity: 0; }
+    .ru-fab-slot { grid-template-columns: 0fr; opacity: 0; }
     .ru-btn-body { gap: 0; }
   }
   .ru-btn-body { transition: gap var(--t-move) var(--ease-io); }

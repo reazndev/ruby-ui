@@ -4,19 +4,23 @@ import { RuShape } from '../foundations/shape';
 import { RuIcon, RuIconData } from '../icons';
 import { RuSpinner } from '../feedback/spinner';
 
-export type RuButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type RuButtonVariant = 'primary' | 'secondary' | 'raised' | 'ghost' | 'danger';
 export type RuButtonSize = 'sm' | 'md' | 'lg';
 
 /**
- * Layer and paint per variant: ghost has no layer, it only fills on hover. The regular text button
- * is quiet; an icon button raises its secondary variant instead (RuIconButton).
+ * Paint per variant, shared by every button-like component: primary and danger wear the pillow
+ * cap, secondary is the quiet neutral fill, raised is the +1 control cap, ghost has no layer and
+ * only fills on hover.
  */
 const PAINT: Record<RuButtonVariant, string | null> = {
   primary: 'primary',
   secondary: 'quiet',
+  raised: 'control',
   ghost: null,
   danger: 'danger',
 };
+
+export const buttonPaint = (variant: RuButtonVariant): string | null => PAINT[variant];
 
 /** Spinner size per button size: the icon size, so loading never changes the width. */
 const SPINNER_SIZE: Record<RuButtonSize, number> = { sm: 14, md: 16, lg: 18 };
@@ -35,7 +39,7 @@ export const RU_BUTTON_HOST = {
 /** Inputs shared by RuButton and RuIconButton. */
 @Directive()
 export abstract class RuButtonBase {
-  /** primary = ruby pillow cap, secondary = quiet fill, ghost = hover fill only, danger = red pillow cap. */
+  /** primary = ruby pillow cap, secondary = quiet fill, raised = control cap, ghost = hover fill only, danger = red pillow cap. */
   readonly variant = input<RuButtonVariant>('secondary');
   readonly size = input<RuButtonSize>('md');
   /** `type` on a <button>; ignored on links. */
@@ -44,7 +48,7 @@ export abstract class RuButtonBase {
   protected readonly ngp = inject(NgpButton);
   protected readonly isButton = inject(HOST_TAG_NAME) === 'button';
   protected paint(): string | null {
-    return PAINT[this.variant()];
+    return buttonPaint(this.variant());
   }
   protected spinnerSize(): number {
     return SPINNER_SIZE[this.size()];
@@ -100,8 +104,7 @@ export class RuButton extends RuButtonBase {
  *   <button ruIconButton [icon]="ruCopy" aria-label="Copy link"></button>
  *   <button ruIconButton [icon]="ruPlus" aria-label="New" variant="primary" round></button>
  *
- * Two looks: a ghost G2 square (the default) and a raised circle (`variant="secondary" round`).
- * Unlike the text button, `secondary` raises an icon button into a control cap.
+ * Two looks: a ghost G2 square (the default) and a raised circle (`variant="raised" round`).
  */
 @Component({
   selector: 'button[ruIconButton], a[ruIconButton]',
@@ -128,8 +131,4 @@ export class RuIconButton extends RuButtonBase {
   readonly label = input.required<string>({ alias: 'aria-label' });
   /** A circle instead of a G2 square. */
   readonly round = input(false, { transform: booleanAttribute });
-
-  protected override paint(): string | null {
-    return this.variant() === 'secondary' ? 'control' : super.paint();
-  }
 }

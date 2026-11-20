@@ -1,4 +1,8 @@
 // Copy button: the copy icon morphs into a check in the success ink while copied; with text, the
 // label swaps too. An icon-only button has no label slot, so the icon stays centred.
-.ru-copy[data-copied] { color: var(--success-fg); }
+// Beats ghost hover and icon-only variant colors so the check stays green while the pointer rests on it.
+.ru-btn.ru-copy[data-copied],
+.ru-btn.ru-copy[data-copied]:is([data-hover], [data-hot]):not([data-disabled]) {
+  color: var(--success-fg);
+}
 .ru-copy.ru-btn-only-icon .ru-copy-label { display: none; }

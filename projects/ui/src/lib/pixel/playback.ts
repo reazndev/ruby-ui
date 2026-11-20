@@ -26,7 +26,7 @@ import { ruPause, ruPlay } from '../icons/icons';
       ruIconButton
       round
       size="sm"
-      variant="secondary"
+      variant="raised"
       [icon]="playing() ? pauseIcon : playIcon"
       [aria-label]="playing() ? 'Pause video' : 'Play video'"
       (click)="toggle()"

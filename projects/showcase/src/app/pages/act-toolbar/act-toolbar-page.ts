@@ -41,9 +41,9 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Raised buttons side by side">
         <ru-toolbar aria-label="Insert">
-          <button ruIconButton ruToolbarItem variant="secondary" [icon]="link" aria-label="Link"></button>
-          <button ruIconButton ruToolbarItem variant="secondary" [icon]="code" aria-label="Code"></button>
-          <button ruIconButton ruToolbarItem variant="secondary" [icon]="list" aria-label="List"></button>
+          <button ruIconButton ruToolbarItem variant="raised" [icon]="link" aria-label="Link"></button>
+          <button ruIconButton ruToolbarItem variant="raised" [icon]="code" aria-label="Code"></button>
+          <button ruIconButton ruToolbarItem variant="raised" [icon]="list" aria-label="List"></button>
           <ru-toolbar-separator />
           <button ruIconButton ruToolbarItem [icon]="bold" aria-label="Bold"></button>
         </ru-toolbar>

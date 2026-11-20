@@ -181,7 +181,7 @@ export class SlidingNumberPreview {
     <ru-card>
       <div ruCardHeader>Credits</div>
       <ru-sliding-number class="num" [value]="credits()" />
-      <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="plus" aria-label="Add credits"></button>
+      <button ruCardAction ruIconButton round variant="raised" size="lg" [icon]="plus" aria-label="Add credits"></button>
     </ru-card>
   `,
   styles: ':host { width: min(100%, 220px); } .num { font-size: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }',

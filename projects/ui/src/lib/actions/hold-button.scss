@@ -25,10 +25,10 @@
     transform: scaleX(1);
     transition: transform calc(var(--hold-ms) * 1ms) linear;
   }
-  // Full: a small press-back pop says "let go now".
-  &[data-full] { transform: translateY(1px) scale(1.03); }
+  // Full: a small press-back pop says "let go now" (beats .ru-interactive[data-press]).
+  &.ru-interactive[data-full]:not([data-disabled]) { transform: translateY(1px) scale(1.03); }
 
-  .ru-hold-label { display: inline-grid; }
+  .ru-hold-label { display: inline-grid; place-items: center; }
   .ru-hold-idle,
   .ru-hold-confirm { grid-area: 1 / 1; transition: opacity var(--t-hover) var(--ease-out), translate var(--t-enter) var(--ease-spring); }
   .ru-hold-confirm { opacity: 0; translate: 0 6px; }

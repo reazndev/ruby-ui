@@ -12,7 +12,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       <sc-section title="Popover">
         <div class="row">
           <button ruButton [icon]="share" [ruPopoverTrigger]="sharePanel">Share</button>
-          <button ruIconButton variant="secondary" [icon]="settings" aria-label="Invite settings" [ruPopoverTrigger]="invitePanel"></button>
+          <button ruIconButton variant="raised" [icon]="settings" aria-label="Invite settings" [ruPopoverTrigger]="invitePanel"></button>
           <button ruButton disabled [icon]="invite" [ruPopoverTrigger]="invitePanel">Invite</button>
         </div>
       </sc-section>
@@ -35,7 +35,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
           </div>
           <div class="row link">
             <span class="url">ruby.design/p/aurora</span>
-            <button ruIconButton [icon]="copy" aria-label="Copy link" variant="secondary"></button>
+            <button ruIconButton [icon]="copy" aria-label="Copy link" variant="raised"></button>
           </div>
         </div>
       </ru-popover>

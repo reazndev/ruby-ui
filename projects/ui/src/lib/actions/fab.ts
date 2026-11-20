@@ -1,12 +1,13 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
+  PLATFORM_ID,
   ViewEncapsulation,
-  afterNextRender,
+  effect,
   inject,
   input,
-  signal,
+  model,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { RuShape } from '../foundations/shape';
@@ -18,7 +19,8 @@ const SCROLL_SLOP = 6;
 /**
  * A floating primary button on layer +2, fixed to the bottom right by default (position it with
  * CSS). On scroll down its label folds away and it becomes a round icon button; scrolling up
- * unfolds it. Give it an `aria-label` when it has no text.
+ * unfolds it. Bind `[(tucked)]` to read or drive the folded state. Give it an `aria-label` when
+ * it has no text.
  *
  *   <button ruFab [icon]="ruPencil" [scrollTarget]="feed">Compose</button>
  *   <button ruFab [icon]="ruPencil" aria-label="Compose"></button>
@@ -40,7 +42,7 @@ const SCROLL_SLOP = 6;
   template: `
     <span class="ru-btn-body">
       <ru-icon [icon]="icon()" />
-      <span class="ru-fab-label"><ng-content /></span>
+      <span class="ru-fab-slot"><span class="ru-fab-label"><ng-content /></span></span>
     </span>
   `,
   styleUrls: ['./button.scss', './fab.scss'],
@@ -49,12 +51,12 @@ export class RuFab {
   readonly icon = input.required<RuIconData>();
   /** The element that scrolls; the window when null. */
   readonly scrollTarget = input<HTMLElement | null>(null);
-
-  protected readonly tucked = signal(false);
+  /** Folded into a circle; updated automatically as `scrollTarget` scrolls. */
+  readonly tucked = model(false);
 
   constructor() {
-    let stop: (() => void) | undefined;
-    afterNextRender(() => {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    effect((onCleanup) => {
       const el = this.scrollTarget();
       const source: HTMLElement | Window = el ?? window;
       const read = () => (el ? el.scrollTop : window.scrollY);
@@ -66,8 +68,7 @@ export class RuFab {
         last = y;
       };
       source.addEventListener('scroll', onScroll, { passive: true });
-      stop = () => source.removeEventListener('scroll', onScroll);
+      onCleanup(() => source.removeEventListener('scroll', onScroll));
     });
-    inject(DestroyRef).onDestroy(() => stop?.());
   }
 }

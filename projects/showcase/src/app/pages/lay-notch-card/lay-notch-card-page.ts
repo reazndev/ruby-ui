@@ -13,7 +13,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <div ruCardHeader>Credits</div>
           <ru-sliding-number class="num" [value]="credits()" />
           <span class="s">Resets in 9 days</span>
-          <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="ruPlus" aria-label="Add 250 credits" (click)="add(250)"></button>
+          <button ruCardAction ruIconButton round variant="raised" size="lg" [icon]="ruPlus" aria-label="Add 250 credits" (click)="add(250)"></button>
         </ru-card>
       </sc-section>
 
@@ -21,12 +21,12 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         <ru-card class="w1">
           <div ruCardHeader>Narrow</div>
           <ru-sliding-number class="num" [value]="credits()" />
-          <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="Add 1 credit" (click)="add(1)"></button>
+          <button ruCardAction ruIconButton round variant="raised" [icon]="ruPlus" aria-label="Add 1 credit" (click)="add(1)"></button>
         </ru-card>
         <ru-card class="w2">
           <div ruCardHeader>Wide</div>
           <ru-sliding-number class="num" [value]="credits()" />
-          <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="Add 1 credit" (click)="add(1)"></button>
+          <button ruCardAction ruIconButton round variant="raised" [icon]="ruPlus" aria-label="Add 1 credit" (click)="add(1)"></button>
         </ru-card>
       </sc-section>
 
@@ -34,7 +34,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         @for (c of corners; track c) {
           <ru-card class="corner" [notch]="c">
             <div ruCardHeader>{{ c }}</div>
-            <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="Add"></button>
+            <button ruCardAction ruIconButton round variant="raised" [icon]="ruPlus" aria-label="Add"></button>
           </ru-card>
         }
       </sc-section>

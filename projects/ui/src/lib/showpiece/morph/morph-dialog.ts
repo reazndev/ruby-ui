@@ -109,7 +109,7 @@ interface Flight {
               </div>
             </div>
           </div>
-          <button ruIconButton round variant="secondary" class="ru-md-close" [icon]="ruX" aria-label="Close" (click)="open.set(false)"></button>
+          <button ruIconButton round variant="raised" class="ru-md-close" [icon]="ruX" aria-label="Close" (click)="open.set(false)"></button>
         </div>
       </div>
     </ng-template>

@@ -24,7 +24,7 @@ import { DEMO, NOTCH, PIXEL_IMPORTS, REPLAY_ICON } from '../pixel-shared/pixel-s
               </figure>
             }
             <span #replayButton ruFrameAction class="px-replay">
-              <button ruIconButton round variant="secondary" [icon]="replayIcon" aria-label="Replay" (click)="replay.set(replay() + 1)"></button>
+              <button ruIconButton round variant="raised" [icon]="replayIcon" aria-label="Replay" (click)="replay.set(replay() + 1)"></button>
             </span>
           </ru-aspect-frame>
         </sc-version>

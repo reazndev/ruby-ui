@@ -64,21 +64,6 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     &#{$hover} { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); color: var(--fg); }
     &[data-press]:not([data-disabled]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
   }
-  // Quiet: a neutral fill, a shade darker than the ground in light and lighter in dark. Tweak it
-  // per instance with --btn-quiet and --btn-quiet-hover. Kept at low specificity so a container
-  // that repaints its buttons (button group segments) wins.
-  &:where([data-paint='quiet']) {
-    --btn-quiet: color-mix(in oklab, var(--fg) 7%, transparent);
-    --btn-quiet-hover: color-mix(in oklab, var(--fg) 11%, transparent);
-    --s-top: var(--btn-quiet);
-    --s-bot: var(--btn-quiet);
-    --s-ring: transparent;
-    --s-hl: color-mix(in oklab, var(--p1-hl) 50%, transparent);
-    --s-shade: transparent;
-    --s-drop: drop-shadow(0 0 0 transparent);
-    &#{$hover} { --s-top: var(--btn-quiet-hover); --s-bot: var(--btn-quiet-hover); }
-    &[data-press]:not([data-disabled]) { --s-top: var(--btn-quiet-hover); --s-bot: var(--btn-quiet-hover); }
-  }
   &[data-variant='danger'] {
     --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 34%));
     --s-bot: color-mix(in oklab, var(--danger), #000 20%);
@@ -135,6 +120,28 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   }
 }
 
+// Quiet (secondary): a neutral fill, a shade darker than the ground in light and lighter in dark.
+// Tweak it per instance with --btn-quiet and --btn-quiet-hover. Kept at low specificity so a
+// container that repaints its buttons (button group segments) wins.
+.ru-btn:where([data-paint='quiet']),
+.ru-btn-group-surface:where([data-paint='quiet']) {
+  --btn-quiet: color-mix(in oklab, var(--fg) 7%, transparent);
+  --btn-quiet-hover: color-mix(in oklab, var(--fg) 11%, transparent);
+  --s-top: var(--btn-quiet);
+  --s-bot: var(--btn-quiet);
+  --s-ring: transparent;
+  --s-hl: color-mix(in oklab, var(--p1-hl) 50%, transparent);
+  --s-shade: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
+  &#{$hover} { --s-top: var(--btn-quiet-hover); --s-bot: var(--btn-quiet-hover); }
+  &[data-press]:not([data-disabled]) {
+    --s-top: var(--btn-quiet-hover);
+    --s-bot: var(--btn-quiet-hover);
+    --s-hl: transparent;
+    --s-inset: var(--n1-inset);
+  }
+}
+
 // Icon-only: square with G2 corners, or a circle.
 .ru-btn-only-icon {
   --r-btn: min(var(--r), 10px);
@@ -146,6 +153,5 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   &[data-size='sm'] ru-icon { font-size: 16px; }
   &[data-size='lg'] ru-icon { font-size: 20px; }
   &[data-round] { border-radius: 50%; }
-  &[data-variant='ghost'] { color: var(--fg-3); }
-  &[data-variant='secondary'] { color: var(--fg-2); }
+  &:is([data-variant='secondary'], [data-variant='raised']) { color: var(--fg-2); }
 }

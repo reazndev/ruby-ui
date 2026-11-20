@@ -31,7 +31,7 @@ import { RuButtonSize } from './button';
     class: 'ru-btn ru-interactive ru-toggle',
     '[class.ru-btn-only-icon]': 'iconOnly()',
     '[attr.data-size]': 'size()',
-    '[attr.data-variant]': 'toggle().selected() ? "secondary" : "ghost"',
+    '[attr.data-variant]': 'toggle().selected() ? "raised" : "ghost"',
     '[attr.data-layer]': 'toggle().selected() ? 1 : null',
     '[attr.data-paint]': 'toggle().selected() ? "control" : null',
   },
