@@ -19,11 +19,10 @@ import { ruChevronsUpDown, ruSearch } from '../icons/icons';
 import { RuPickOption, rankOptions } from './option';
 
 /**
- * - `inside`: chips sit in the field before the text, and the field grows to fit them.
- * - `below`: the field stays a pill; chips gather under it.
+ * - `chips`: chips sit in the field before the text, and the field grows to fit them.
  * - `count`: no chips; a rolling count in the field (ticks in the list show which).
  */
-export type RuMultiSelectLook = 'inside' | 'below' | 'count';
+export type RuMultiSelectLook = 'chips' | 'count';
 
 /**
  * A combobox that picks several values, on ng-primitives combobox (multiple). Picked values show
@@ -31,6 +30,7 @@ export type RuMultiSelectLook = 'inside' | 'below' | 'count';
  * Backspace in an empty field removes the last one.
  *
  *   <ru-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+ *   <ru-multi-select look="count" …/>   a rolling count instead of chips
  */
 @Component({
   selector: 'ru-multi-select',
@@ -50,7 +50,7 @@ export type RuMultiSelectLook = 'inside' | 'below' | 'count';
       ngpComboboxDropdownPlacement="bottom-start"
       [ngpComboboxDropdownOffset]="6"
     >
-      @if (look() === 'inside') {
+      @if (look() === 'chips') {
         @for (o of chosen(); track o.value) {
           <ru-chip ruLayout variant="sunken" removable [removeLabel]="'Remove ' + o.label" (removed)="drop(o.value)" animate.enter="ru-chip-in" animate.leave="ru-chip-out">{{ o.label }}</ru-chip>
         }
@@ -62,7 +62,7 @@ export type RuMultiSelectLook = 'inside' | 'below' | 'count';
         ngpComboboxInput
         class="ru-input"
         [value]="query()"
-        [placeholder]="value().length && look() === 'inside' ? '' : placeholder()"
+        [placeholder]="value().length && look() === 'chips' ? '' : placeholder()"
         [attr.aria-label]="label()"
         (input)="typed($event)"
         (click)="cb.openDropdown()"
@@ -93,20 +93,13 @@ export type RuMultiSelectLook = 'inside' | 'below' | 'count';
         </div>
       </div>
     </ru-field>
-    @if (look() === 'below' && chosen().length) {
-      <div class="ru-multi-chips">
-        @for (o of chosen(); track o.value) {
-          <ru-chip ruLayout variant="tint" tone="neutral" removable [removeLabel]="'Remove ' + o.label" (removed)="drop(o.value)" animate.enter="ru-chip-in" animate.leave="ru-chip-out">{{ o.label }}</ru-chip>
-        }
-      </div>
-    }
   `,
   styleUrls: ['./multi-select.scss', './combobox.scss', './pick-panel.scss'],
 })
 export class RuMultiSelect<T> {
   readonly options = input.required<readonly RuPickOption<T>[]>();
   readonly value = model<T[]>([]);
-  readonly look = input<RuMultiSelectLook>('inside');
+  readonly look = input<RuMultiSelectLook>('chips');
   readonly placeholder = input('Add');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly disabled = input(false, { transform: booleanAttribute });

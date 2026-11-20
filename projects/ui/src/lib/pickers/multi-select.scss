@@ -1,9 +1,9 @@
-// Multi-select: the field grows around its chips (`inside`), or chips gather under it (`below`).
+// Multi-select: the field grows around its chips (`chips`), or shows a rolling count (`count`).
 .ru-multi-select {
   --pick-width: 300px;
 }
 
-.ru-multi-select[data-look='inside'] > .ru-field {
+.ru-multi-select[data-look='chips'] > .ru-field {
   flex-wrap: wrap;
   gap: 4px;
   height: auto;
@@ -22,13 +22,6 @@
   > .ru-combo-button {
     margin-left: auto;
   }
-}
-
-.ru-multi-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
 }
 
 // A rolling count of the picked values, in a small raised pill.

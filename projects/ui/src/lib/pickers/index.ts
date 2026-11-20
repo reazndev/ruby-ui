@@ -3,7 +3,6 @@ export { type RuPickOption, rankOptions } from './option';
 export * from './option-list';
 export * from './listbox';
 export * from './select';
-export * from './inline-select';
 export * from './combobox';
 export * from './multi-select';
 export { type RangeSpan, type RuRangeLook, rangeBandShape } from './range-band';
