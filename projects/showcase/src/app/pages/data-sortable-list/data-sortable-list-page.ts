@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSegmented, RuSortableItem, RuSortableList, RuSortableLook, RuToggle } from '@ruby/ui';
+import { RuButton, RuSegmented, RuSortableItem, RuSortableList, RuSortableLook, RuToggle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Task {
@@ -17,7 +17,7 @@ const TASKS: Task[] = [
 
 @Component({
   selector: 'sc-data-sortable-list-page',
-  imports: [SC_KIT, RuSortableList, RuSortableItem, RuSegmented, RuToggle],
+  imports: [SC_KIT, RuButton, RuSortableList, RuSortableItem, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sortable list" lede="Drag the grip, or focus it and use the arrows, Home and End.">
@@ -45,6 +45,7 @@ const TASKS: Task[] = [
             <button [ruToggle]="1">One</button>
             <button [ruToggle]="5">Five</button>
           </ru-segmented>
+          <button ruButton size="sm" (click)="reverse()">Reverse</button>
         </div>
         <ru-sortable-list class="demo" [look]="look()" [(items)]="c" [label]="title">
           <ng-template ruSortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
@@ -66,6 +67,10 @@ export class DataSortableListPage {
   protected readonly look = signal<RuSortableLook>('cards');
   protected readonly count = signal(5);
   protected readonly title = (t: Task) => t.title;
+
+  protected reverse(): void {
+    this.c.update((items) => [...items].reverse());
+  }
 
   protected setCount(count: number): void {
     this.count.set(count);
