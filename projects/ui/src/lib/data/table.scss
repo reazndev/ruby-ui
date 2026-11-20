@@ -107,13 +107,13 @@
   &[data-selected][data-hot] > td { background: var(--selected-fill-hot); }
 }
 
-// A: lines on the ground.
+// Lines: rows on the ground.
 .ru-table[data-look='lines'] {
   th { box-shadow: inset 0 -1px 0 var(--row-line); }
   .ru-table-row + .ru-table-row > td { box-shadow: inset 0 1px 0 var(--row-line); }
 }
 
-// B: a raised panel; the header sits in a recessed well that stays put while rows scroll under it.
+// Panel: a raised panel; the header sits in a recessed well that stays put while rows scroll under it.
 .ru-table[data-look='panel'] {
   --table-bg: transparent;
 
@@ -140,7 +140,8 @@
   tr:first-child > td { border-top: 4px solid transparent; background-clip: padding-box; }
 }
 
-// C: no lines; rows are rounded fills on hover and selection.
+// Pills: no lines; rows are rounded fills on hover and selection. Neighbouring selected rows fuse
+// into one fill: the corners between them go square and the 1px gap takes the same tint.
 .ru-table[data-look='pills'] {
   th { color: var(--fg-3); }
   table { border-spacing: 0 1px; }
@@ -148,6 +149,12 @@
   .ru-table-row > td:last-child { border-radius: 0 var(--row-r) var(--row-r) 0; }
   td { color: var(--fg-2); }
   .ru-table-row:is([data-hot], [data-selected]) > td { color: var(--fg); }
+  .ru-table-row[data-selected]:has(+ [data-selected]) > td { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .ru-table-row[data-selected] + [data-selected] > td {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    box-shadow: 0 -1px 0 var(--selected-fill);
+  }
 }
 
 // Narrow, stack: each row becomes a block of label and value pairs; the first column is its title.
