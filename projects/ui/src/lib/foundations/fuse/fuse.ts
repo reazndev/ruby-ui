@@ -93,8 +93,12 @@ class Footprint {
     this.wasOn = wasOn;
   }
 
-  snap(a0: number, a1: number, b0: number, b1: number, inset: number, now: number): void {
-    this.to(a0, a1, b0, b1, inset, 0, now);
+  static folded(slot: Slot, f: Fold): Footprint {
+    return new Footprint(slot, f.a, f.a, f.b, f.b, f.inset, false);
+  }
+
+  fold(f: Fold, duration: number, now: number): void {
+    this.to(f.a, f.a, f.b, f.b, f.inset, duration, now);
   }
 
   to(a0: number, a1: number, b0: number, b1: number, inset: number, duration: number, now: number): void {
@@ -137,6 +141,32 @@ class Footprint {
 }
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+
+/** Where an item's two halves fold to (leaving) or grow out of (arriving), and its cross-axis inset. */
+interface Fold {
+  readonly a: number;
+  readonly b: number;
+  readonly inset: number;
+}
+
+/**
+ * The fold point of item `k` in the run `i..j` that is turning on or off. `left` and `right` are
+ * the edges of the neighbours that stay on (null when there is none). A run between two neighbours
+ * splits at its centre, each side folding into its own neighbour; a run with one neighbour folds into
+ * it; a lone run folds into its own centre, thinning on the cross axis too.
+ */
+function foldPoint(k: number, i: number, j: number, left: number | null, right: number | null, run: Span, edgeInset: number): Fold {
+  const mid = (i + j) / 2;
+  if (left !== null && right !== null) {
+    if (k === mid) return { a: left, b: right, inset: edgeInset };
+    const edge = k < mid ? left : right;
+    return { a: edge, b: edge, inset: edgeInset };
+  }
+  const edge = left ?? right;
+  if (edge !== null) return { a: edge, b: edge, inset: edgeInset };
+  const centre = (run.start + run.end) / 2;
+  return { a: centre, b: centre, inset: run.crossSize / 2 };
+}
 
 const unwrap = (t: ElementInput): HTMLElement | null => (t instanceof ElementRef ? t.nativeElement : (t ?? null));
 
@@ -191,6 +221,19 @@ function runs(spans: Span[], vertical: boolean): ShapeBox[] {
         ? { x: cross, y: start, width: crossSize, height: len, radius: r }
         : { x: start, y: cross, width: len, height: crossSize, radius: r };
     });
+}
+
+/** Index ranges [i, j] of consecutive joinable items that all match `changed`. */
+function changedRuns(slots: readonly Slot[], joinable: readonly boolean[], changed: (k: number) => boolean): [number, number][] {
+  const runs: [number, number][] = [];
+  for (let i = 0; i < slots.length; i++) {
+    if (!changed(i)) continue;
+    let j = i;
+    while (j + 1 < slots.length && joinable[j] && changed(j + 1)) j++;
+    runs.push([i, j]);
+    i = j;
+  }
+  return runs;
 }
 
 function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
@@ -542,11 +585,10 @@ export class RuFuse {
       for (let i = 0; i < n; i++) {
         const s = slots[i];
         const mid = (tStart[i] + tEnd[i]) / 2;
-        if (s.on) {
-          this.prints.set(s.el, new Footprint(s, tStart[i], mid, mid, tEnd[i], 0, true));
-        } else {
-          this.prints.set(s.el, new Footprint(s, mid, mid, mid, mid, s.crossSize / 2, false));
-        }
+        this.prints.set(
+          s.el,
+          s.on ? new Footprint(s, tStart[i], mid, mid, tEnd[i], 0, true) : Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset)),
+        );
       }
       this.step(now);
       this.surface().redraw();
@@ -556,112 +598,38 @@ export class RuFuse {
     const ms = this.motion.ms(this.duration());
     const wasOn = slots.map((s) => this.prints.get(s.el)?.wasOn ?? false);
 
-    // 1. Contiguous runs turning ON.
-    for (let i = 0; i < n; ) {
-      if (!slots[i].on || wasOn[i]) {
-        i++;
-        continue;
-      }
-      let j = i;
-      while (j + 1 < n && joinable[j] && slots[j + 1].on && !wasOn[j + 1]) j++;
-      const hasLeft = i > 0 && joinable[i - 1] && slots[i - 1].on && wasOn[i - 1];
-      const hasRight = j < n - 1 && joinable[j] && slots[j + 1].on && wasOn[j + 1];
-      const leftEdge = hasLeft ? (this.prints.get(slots[i - 1].el)?.bEnd.at(now) ?? slots[i - 1].end) : 0;
-      const rightEdge = hasRight ? (this.prints.get(slots[j + 1].el)?.aStart.at(now) ?? slots[j + 1].start) : 0;
-      const runMid = (slots[i].start + slots[j].end) / 2;
-      const midIdx = (i + j) / 2;
-
-      for (let kIdx = i; kIdx <= j; kIdx++) {
-        const s = slots[kIdx];
-        const tMid = (tStart[kIdx] + tEnd[kIdx]) / 2;
-        let a0: number;
-        let a1: number;
-        let b0: number;
-        let b1: number;
-        let spawnInset: number;
-        if (hasLeft && !hasRight) {
-          a0 = a1 = b0 = b1 = leftEdge;
-          spawnInset = edgeInset;
-        } else if (!hasLeft && hasRight) {
-          a0 = a1 = b0 = b1 = rightEdge;
-          spawnInset = edgeInset;
-        } else if (hasLeft && hasRight) {
-          spawnInset = edgeInset;
-          if (kIdx < midIdx) a0 = a1 = b0 = b1 = leftEdge;
-          else if (kIdx > midIdx) a0 = a1 = b0 = b1 = rightEdge;
-          else {
-            a0 = a1 = leftEdge;
-            b0 = b1 = rightEdge;
-          }
-        } else {
-          a0 = a1 = b0 = b1 = runMid;
-          spawnInset = s.crossSize / 2;
-        }
-
+    // 1. Runs turning on grow out of the neighbours already on (from where they are drawn now).
+    for (const [i, j] of changedRuns(slots, joinable, (k) => slots[k].on && !wasOn[k])) {
+      const left = i > 0 && joinable[i - 1] && slots[i - 1].on && wasOn[i - 1] ? (this.prints.get(slots[i - 1].el)?.bEnd.at(now) ?? slots[i - 1].end) : null;
+      const right = j < n - 1 && joinable[j] && slots[j + 1].on && wasOn[j + 1] ? (this.prints.get(slots[j + 1].el)?.aStart.at(now) ?? slots[j + 1].start) : null;
+      const run = { ...slots[i], end: slots[j].end };
+      for (let k = i; k <= j; k++) {
+        const s = slots[k];
+        const from = foldPoint(k, i, j, left, right, run, edgeInset);
         let print = this.prints.get(s.el);
-        if (!print) {
-          print = new Footprint(s, a0, a1, b0, b1, spawnInset, false);
-          this.prints.set(s.el, print);
-        } else if (print.isInvisible(now)) {
-          print.slot = s;
-          print.snap(a0, a1, b0, b1, spawnInset, now);
-        }
+        if (!print) this.prints.set(s.el, (print = Footprint.folded(s, from)));
+        else if (print.isInvisible(now)) print.fold(from, 0, now);
+        const tMid = (tStart[k] + tEnd[k]) / 2;
         print.slot = s;
         print.wasOn = true;
         print.leaving = false;
-        print.to(tStart[kIdx], tMid, tMid, tEnd[kIdx], 0, ms, now);
+        print.to(tStart[k], tMid, tMid, tEnd[k], 0, ms, now);
       }
-      i = j + 1;
     }
 
-    // 2. Contiguous runs turning OFF.
-    for (let i = 0; i < n; ) {
-      if (slots[i].on || !wasOn[i]) {
-        i++;
-        continue;
-      }
-      let j = i;
-      while (j + 1 < n && joinable[j] && !slots[j + 1].on && wasOn[j + 1]) j++;
-      const hasLeft = i > 0 && joinable[i - 1] && slots[i - 1].on;
-      const hasRight = j < n - 1 && joinable[j] && slots[j + 1].on;
-      const leftTarget = hasLeft ? slots[i - 1].end : 0;
-      const rightTarget = hasRight ? slots[j + 1].start : 0;
-      const runMid = (slots[i].start + slots[j].end) / 2;
-      const midIdx = (i + j) / 2;
-
-      for (let kIdx = i; kIdx <= j; kIdx++) {
-        const s = slots[kIdx];
-        const print = this.prints.get(s.el);
+    // 2. Runs turning off fold back into the neighbours that stay on.
+    for (const [i, j] of changedRuns(slots, joinable, (k) => !slots[k].on && wasOn[k])) {
+      const left = i > 0 && joinable[i - 1] && slots[i - 1].on ? slots[i - 1].end : null;
+      const right = j < n - 1 && joinable[j] && slots[j + 1].on ? slots[j + 1].start : null;
+      const run = { ...slots[i], end: slots[j].end };
+      for (let k = i; k <= j; k++) {
+        const print = this.prints.get(slots[k].el);
         if (!print) continue;
-        let a0: number;
-        let a1: number;
-        let b0: number;
-        let b1: number;
-        let targetInset: number;
-        if (hasLeft && !hasRight) {
-          a0 = a1 = b0 = b1 = leftTarget;
-          targetInset = edgeInset;
-        } else if (!hasLeft && hasRight) {
-          a0 = a1 = b0 = b1 = rightTarget;
-          targetInset = edgeInset;
-        } else if (hasLeft && hasRight) {
-          targetInset = edgeInset;
-          if (kIdx < midIdx) a0 = a1 = b0 = b1 = leftTarget;
-          else if (kIdx > midIdx) a0 = a1 = b0 = b1 = rightTarget;
-          else {
-            a0 = a1 = leftTarget;
-            b0 = b1 = rightTarget;
-          }
-        } else {
-          a0 = a1 = b0 = b1 = runMid;
-          targetInset = s.crossSize / 2;
-        }
-        print.slot = s;
+        print.slot = slots[k];
         print.wasOn = false;
         print.leaving = false;
-        print.to(a0, a1, b0, b1, targetInset, ms, now);
+        print.fold(foldPoint(k, i, j, left, right, run, edgeInset), ms, now);
       }
-      i = j + 1;
     }
 
     // 3. Items staying ON or staying OFF.
@@ -681,12 +649,8 @@ export class RuFuse {
         print.to(tStart[i], tMid, tMid, tEnd[i], 0, dur, now);
       } else if (!s.on && !wasOn[i]) {
         const print = this.prints.get(s.el);
-        const mid = (s.start + s.end) / 2;
-        if (!print) {
-          this.prints.set(s.el, new Footprint(s, mid, mid, mid, mid, s.crossSize / 2, false));
-        } else {
-          print.slot = s;
-        }
+        if (print) print.slot = s;
+        else this.prints.set(s.el, Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset)));
       }
     }
 
@@ -705,11 +669,7 @@ export class RuFuse {
         print.wasOn = false;
         const left = slots.find((s) => s.on && crossOverlaps(s, old) && old.start - s.end >= -1 && old.start - s.end <= maxGap);
         const right = slots.find((s) => s.on && crossOverlaps(s, old) && s.start - old.end >= -1 && s.start - old.end <= maxGap);
-        const mid = (old.start + old.end) / 2;
-        if (left && right) print.to(left.end, left.end, right.start, right.start, edgeInset, ms, now);
-        else if (left) print.to(left.end, left.end, left.end, left.end, edgeInset, ms, now);
-        else if (right) print.to(right.start, right.start, right.start, right.start, edgeInset, ms, now);
-        else print.to(mid, mid, mid, mid, old.crossSize / 2, ms, now);
+        print.fold(foldPoint(0, 0, 0, left?.end ?? null, right?.start ?? null, old, edgeInset), ms, now);
       }
     }
 
