@@ -1,18 +1,26 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAttachment, RuPromptComposer, RuSelect, ruPaperclip } from '@ruby/ui';
+import { RuAttachment, RuPromptComposer, RuSegmented, RuSelect, RuToggle, ruPaperclip } from '@ruby/ui';
 import { AI_IMPORTS } from '../ai-shared/ai';
 import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
 
 @Component({
   selector: 'sc-ai-composer-page',
-  imports: [AI_IMPORTS, ScDemoChat, RuPromptComposer, RuAttachment, RuSelect],
+  imports: [AI_IMPORTS, ScDemoChat, RuPromptComposer, RuAttachment, RuSelect, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Prompt composer" lede="Enter sends, Shift+Enter adds a line. Send morphs into stop while it streams.">
       <sc-versions>
-        <sc-version name="A" label="Notched tray"><sc-demo-chat class="demo" look="tray" /></sc-version>
-        <sc-version name="B" label="Growing pill"><sc-demo-chat class="demo" look="pill" /></sc-version>
-        <sc-version name="C" label="Floating dock"><sc-demo-chat class="demo" look="dock" /></sc-version>
+        <sc-version name="auto" label="Tray when wide, pill below 440px (default)">
+          <div class="auto">
+            <ru-segmented [value]="width()" (valueChange)="width.set($event ?? 640)" aria-label="Container width">
+              <button [ruToggle]="360">360px</button>
+              <button [ruToggle]="640">640px</button>
+            </ru-segmented>
+            <sc-demo-chat class="demo resizes" [style.width.px]="width()" />
+          </div>
+        </sc-version>
+        <sc-version name="tray" label="Notched tray"><sc-demo-chat class="demo" look="tray" /></sc-version>
+        <sc-version name="pill" label="Growing pill"><sc-demo-chat class="demo" look="pill" /></sc-version>
       </sc-versions>
 
       <sc-section title="Attached and streaming">
@@ -34,10 +42,13 @@ import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
   `,
   styles: `
     .demo { height: 320px; }
+    .auto { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+    .resizes { max-width: 100%; transition: width var(--t-morph) var(--ease-io); }
     .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; width: 100%; align-items: end; }
   `,
 })
 export class AiComposerPage {
+  protected readonly width = signal(640);
   protected readonly models = MODELS;
   protected readonly model = signal('deep');
   protected readonly files = signal(['brief.pdf', 'composer.ts']);

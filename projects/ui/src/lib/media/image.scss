@@ -1,4 +1,5 @@
-// Image: the placeholder and the photo stack inside the aspect frame's clipped media box.
+// Image: the photo sits in the aspect frame's clipped −1 field. Until it loads, the field sweeps
+// with light; then the photo fades in and settles from 104%.
 .ru-image {
   display: block;
   border-radius: var(--r-card);
@@ -6,63 +7,19 @@
   > .ru-aspect-frame {
     border-radius: inherit;
   }
-  .ru-frame-media > :is(.ru-image-lqip, .ru-image-photo, .ru-image-dots) {
+  .ru-image-photo {
     position: absolute;
     inset: 0;
-  }
-  .ru-image-photo {
     opacity: 0;
+    transform: scale(1.04);
     transition:
-      opacity var(--t-morph) var(--ease-out),
-      filter var(--t-morph) var(--ease-out),
-      transform var(--t-morph) var(--ease-out);
+      opacity var(--t-enter) var(--ease-out),
+      transform var(--t-enter) var(--ease-out);
   }
-  .ru-image-lqip {
-    transition: opacity var(--t-morph) var(--ease-out) var(--t-hover);
+  &[data-loaded] .ru-image-photo {
+    opacity: 1;
+    transform: none;
   }
-  &[data-loaded] {
-    .ru-image-photo {
-      opacity: 1;
-      filter: none;
-      transform: none;
-    }
-    .ru-image-lqip,
-    .ru-image-dots {
-      opacity: 0;
-    }
-  }
-}
-
-// Blur-up: the tiny version is scaled past the edges so the blur never shows a halo.
-.ru-image[data-reveal='blur'] {
-  .ru-image-lqip {
-    filter: blur(14px);
-    transform: scale(1.12);
-  }
-  &:not([data-loaded]) .ru-image-photo {
-    filter: blur(10px);
-  }
-}
-
-// LED dots: the tiny version drawn blocky, seen through a grid of round holes in the page colour.
-.ru-image[data-reveal='dots'] {
-  --dot-pitch: 8px;
-  .ru-image-lqip {
-    image-rendering: pixelated;
-  }
-  .ru-image-dots {
-    background: radial-gradient(circle at center, transparent 2.6px, var(--page) 3.1px) 0 0 / var(--dot-pitch) var(--dot-pitch);
-    transition: opacity var(--t-morph) var(--ease-out);
-  }
-  &:not([data-loaded]) .ru-image-photo {
-    filter: saturate(1.4) contrast(1.15);
-  }
-}
-
-// Rise: the field sweeps with light until the photo arrives, then the photo settles in.
-.ru-image[data-reveal='rise'] {
-  .ru-image-photo { transition-duration: var(--t-enter); }
-  &:not([data-loaded]) .ru-image-photo { transform: scale(1.04); }
   &:not([data-loaded]) .ru-frame-media::after {
     content: '';
     position: absolute;

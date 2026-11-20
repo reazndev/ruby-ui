@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuReasoning, RuStreamingText, RuThinkingIndicator, RuToolCall, RuToolCallLook, RuToolStatus, ruRotateCcw } from '@ruby/ui';
+import { RuReasoning, RuStreamingText, RuToolCall, RuToolStatus, ruRotateCcw } from '@ruby/ui';
 import { AI_IMPORTS, DEMO_THOUGHTS, FakeStream, fakeStream, streamsOfPage, wait } from '../ai-shared/ai';
 
 const TOOLS = ['Read design.md', 'Searched components', 'Ran the build'];
@@ -10,57 +10,44 @@ const METAS = ['0.9s', '4 results', '12.4s'];
   imports: [AI_IMPORTS, RuReasoning, RuStreamingText, RuToolCall],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Reasoning and tool calls" lede="A collapsible thinking section, and one row per tool call.">
+    <sc-page title="Reasoning and tool calls" lede="A collapsible thinking section with a dot scanner, and one row per tool call.">
       <div class="ai-controls">
         <button ruButton variant="primary" [icon]="replay" (click)="play()">Replay</button>
       </div>
-      <sc-versions>
-        @for (v of indicators; track v.indicator) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <div class="lane">
-              <ru-reasoning [running]="thinking()" [indicator]="v.indicator" [open]="true">
-                <ru-streaming-text [text]="thoughts()" [streaming]="thinking()" />
-              </ru-reasoning>
-            </div>
-          </sc-version>
-        }
-      </sc-versions>
+
+      <sc-section title="Reasoning">
+        <div class="lane">
+          <ru-reasoning [running]="thinking()" [open]="true">
+            <ru-streaming-text [text]="thoughts()" [streaming]="thinking()" />
+          </ru-reasoning>
+        </div>
+        <div class="lane">
+          <ru-reasoning [running]="false" [seconds]="4">
+            <ru-streaming-text [text]="allThoughts" />
+          </ru-reasoning>
+        </div>
+      </sc-section>
 
       <sc-section title="Tool calls">
-        <sc-versions class="fill">
-          @for (v of toolLooks; track v.look) {
-            <sc-version [name]="v.name" [label]="v.label">
-              <div class="lane tools">
-                @for (t of tools; track $index) {
-                  <ru-tool-call [status]="statuses()[$index]" [look]="v.look">{{ t }} <span ruToolMeta>{{ statuses()[$index] === 'running' ? '' : metas[$index] }}</span></ru-tool-call>
-                }
-              </div>
-            </sc-version>
+        <div class="lane tools">
+          @for (t of tools; track $index) {
+            <ru-tool-call [status]="statuses()[$index]">{{ t }} <span ruToolMeta>{{ statuses()[$index] === 'running' ? '' : metas[$index] }}</span></ru-tool-call>
           }
-        </sc-versions>
+        </div>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    .lane { width: 100%; align-self: flex-start; min-height: 120px; }
-    .tools { display: flex; flex-direction: column; gap: 2px; min-height: 0; }
-    .fill { width: 100%; }
+    .ai-controls { display: flex; gap: 8px; }
+    .lane { width: 100%; max-width: 520px; align-self: flex-start; }
+    .tools { display: flex; flex-direction: column; gap: 2px; }
   `,
 })
 export class AiReasoningPage {
   protected readonly replay = ruRotateCcw;
-  protected readonly indicators: { name: string; label: string; indicator: RuThinkingIndicator }[] = [
-    { name: 'A', label: 'Text shimmer', indicator: 'shimmer' },
-    { name: 'B', label: 'Dot scanner', indicator: 'dots' },
-    { name: 'C', label: 'ASCII wave', indicator: 'ascii' },
-  ];
-  protected readonly toolLooks: { name: string; label: string; look: RuToolCallLook }[] = [
-    { name: 'A', label: 'Spin to check', look: 'spinner' },
-    { name: 'B', label: 'Ring to check', look: 'ring' },
-    { name: 'C', label: 'Badge rail', look: 'rail' },
-  ];
   protected readonly tools = TOOLS;
   protected readonly metas = METAS;
+  protected readonly allThoughts = DEMO_THOUGHTS;
   protected readonly thinking = signal(false);
   protected readonly thoughts = signal('');
   protected readonly statuses = signal<RuToolStatus[]>(TOOLS.map(() => 'running'));

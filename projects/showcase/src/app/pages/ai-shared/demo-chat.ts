@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, booleanAttribute, inject, input, signal } from '@angular/core';
 import {
   RuAttachment,
-  RuComposerLook,
+  RuComposerLayout,
   RuIcon,
   RuIconButton,
   RuMessage,
@@ -10,17 +10,12 @@ import {
   RuPickOption,
   RuPromptComposer,
   RuReasoning,
-  RuRevealVariant,
   RuSelect,
   RuStreamingText,
   RuSuggestion,
   RuSuggestions,
-  RuSuggestionsLook,
-  RuThinkingIndicator,
   RuThread,
-  RuThreadJump,
   RuToolCall,
-  RuToolCallLook,
   ruCode,
   ruLayers,
   ruPaperclip,
@@ -57,27 +52,26 @@ export const MODELS: RuPickOption[] = [
   ],
   providers: [ChatDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[attr.data-look]': 'look()' },
   template: `
-    <ru-thread [jump]="jump()">
+    <ru-thread>
       @for (m of chat.messages(); track m.id) {
         <ru-message [from]="m.from" [streaming]="!!m.streaming">
           @if (m.from === 'user') {
             {{ m.text }}
           } @else {
             @if (m.thoughts !== undefined) {
-              <ru-reasoning [running]="!!m.thinking" [indicator]="indicator()">
+              <ru-reasoning [running]="!!m.thinking">
                 <ru-streaming-text [text]="m.thoughts" [streaming]="!!m.thinking" />
               </ru-reasoning>
             }
             @if (m.tools?.length) {
               <div class="tools">
                 @for (t of m.tools; track t.label) {
-                  <ru-tool-call [status]="t.status" [look]="toolLook()">{{ t.label }} <span ruToolMeta>{{ t.meta }}</span></ru-tool-call>
+                  <ru-tool-call [status]="t.status">{{ t.label }} <span ruToolMeta>{{ t.meta }}</span></ru-tool-call>
                 }
               </div>
             }
-            <ru-streaming-text [text]="m.text" [streaming]="!!m.streaming" [reveal]="reveal()" />
+            <ru-streaming-text [text]="m.text" [streaming]="!!m.streaming" />
           }
           <ru-message-actions
             [look]="actions()"
@@ -90,7 +84,7 @@ export const MODELS: RuPickOption[] = [
       }
       <div ruThreadFooter class="foot">
         @if (suggestions() && !chat.busy() && chat.messages().length < 4) {
-          <ru-suggestions [look]="suggestions()!">
+          <ru-suggestions>
             <button ruSuggestion="How should the composer handle attachments?"><ru-icon [icon]="icons.clip" />Attachments</button>
             <button ruSuggestion="Which layer should a floating composer use?"><ru-icon [icon]="icons.layers" />Layers</button>
             <button ruSuggestion="Show the composer API in Angular."><ru-icon [icon]="icons.code" />API</button>
@@ -101,7 +95,7 @@ export const MODELS: RuPickOption[] = [
             <ru-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
           }
           <button ruIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
-          @if (look() !== 'pill') {
+          @if (composer.layout() === 'tray') {
             <ru-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
           }
         </ru-prompt-composer>
@@ -113,20 +107,13 @@ export const MODELS: RuPickOption[] = [
     ru-thread { flex: 1; min-height: 0; }
     .tools { display: flex; flex-direction: column; gap: 2px; }
     .foot { display: flex; flex-direction: column; gap: 10px; }
-    /* The dock floats over the end of the thread. */
-    :host([data-look='dock']) .foot { position: relative; z-index: var(--z-raised); margin-top: -62px; padding-bottom: 4px; }
-    :host([data-look='dock']) ::ng-deep .ru-thread-viewport { padding-bottom: 72px; }
-    :host([data-look='dock']) ::ng-deep .ru-thread-jump { bottom: 74px; }
   `,
 })
 export class ScDemoChat {
-  readonly look = input<RuComposerLook>('tray');
-  readonly jump = input<RuThreadJump>('round');
+  readonly look = input<RuComposerLayout | 'auto'>('auto');
   readonly actions = input<RuMessageActionsLook>('tray');
-  readonly reveal = input<RuRevealVariant>('fade');
-  readonly indicator = input<RuThinkingIndicator>('shimmer');
-  readonly toolLook = input<RuToolCallLook>('spinner');
-  readonly suggestions = input<RuSuggestionsLook | null>(null);
+  /** Show starter prompts above the composer while the chat is short. */
+  readonly suggestions = input(false, { transform: booleanAttribute });
   /** Play reasoning and tool calls before each answer. */
   readonly steps = input(false, { transform: booleanAttribute });
   readonly history = input<readonly Omit<DemoMessage, 'id'>[]>(DEMO_HISTORY);

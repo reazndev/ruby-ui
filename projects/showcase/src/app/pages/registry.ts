@@ -182,7 +182,6 @@ export const PAGES: ShowcasePage[] = [
   { path: 'media-compare', title: 'Compare slider', group: 'Media', load: () => import('./media-compare/media-compare-page').then((m) => m.MediaComparePage) },
   { path: 'media-marquee', title: 'Marquee', group: 'Media', load: () => import('./media-marquee/media-marquee-page').then((m) => m.MediaMarqueePage) },
   { path: 'media-video', title: 'Video player', group: 'Media', load: () => import('./media-video/media-video-page').then((m) => m.MediaVideoPage) },
-  { path: 'media-device', title: 'Device mockup', group: 'Media', load: () => import('./media-device/media-device-page').then((m) => m.MediaDevicePage) },
   { path: 'media-showcase-frame', title: 'Showcase frame', group: 'Media', load: () => import('./media-showcase-frame/media-showcase-frame-page').then((m) => m.MediaShowcaseFramePage) },
   { path: 'pat-settings', title: 'Settings section', group: 'Patterns', load: () => import('./pat-settings/pat-settings-page').then((m) => m.PatSettingsPage) },
   { path: 'pat-page-header', title: 'Page header', group: 'Patterns', load: () => import('./pat-page-header/pat-page-header-page').then((m) => m.PatPageHeaderPage) },

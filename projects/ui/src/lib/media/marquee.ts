@@ -13,6 +13,15 @@ import {
   viewChild,
 } from '@angular/core';
 import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RuLayer } from '../foundations/shape/layer';
+import { RuShape } from '../foundations/shape/shape';
+
+/**
+ * - `strip`: items spaced wide on the ground, faded at both ends (a logo strip).
+ * - `rail`: items packed close, for cards and photos.
+ * - `tray`: items in a −2 well, faded inside it (a ticker).
+ */
+export type RuMarqueeLook = 'strip' | 'rail' | 'tray';
 
 /**
  * A row of items that loops sideways. The items are copied as often as needed to fill the row;
@@ -21,14 +30,18 @@ import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
  * starts it again (WCAG 2.2.2). At Instant it holds still.
  *
  *   <ru-marquee speed="40"><span>Linear</span><span>Figma</span>…</ru-marquee>
- *   <ru-marquee reverse>…</ru-marquee>                  travels right
+ *   <ru-marquee look="rail" reverse>…</ru-marquee>      cards, travels right
+ *
+ * The gap and the fade are `--marquee-gap` and `--marquee-fade`; each look sets its own.
  */
 @Component({
   selector: 'ru-marquee',
+  imports: [RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'ru-marquee',
+    '[attr.data-look]': 'look()',
     '(pointerenter)': '$event.pointerType === "mouse" && hold(true)',
     '(pointerleave)': 'hold(false)',
     '(pointerup)': '$event.pointerType !== "mouse" && toggleLatch()',
@@ -36,13 +49,19 @@ import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
     '(focusout)': 'hold(false)',
   },
   template: `
-    <div #track class="ru-marquee-track">
-      <div #group class="ru-marquee-group"><ng-content /></div>
+    @if (look() === 'tray') {
+      <span class="ru-marquee-well" ruShape ruLayer="-2" aria-hidden="true"></span>
+    }
+    <div class="ru-marquee-viewport">
+      <div #track class="ru-marquee-track">
+        <div #group class="ru-marquee-group"><ng-content /></div>
+      </div>
     </div>
   `,
   styleUrl: './marquee.scss',
 })
 export class RuMarquee {
+  readonly look = input<RuMarqueeLook>('strip');
   /** Pixels per second at the default speed; the global speed scales it. */
   readonly speed = input(40, { transform: numberAttribute });
   /** Travel right instead of left. */

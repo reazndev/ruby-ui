@@ -26,12 +26,6 @@ import { RuShape } from '../foundations/shape/shape';
 import { ruChevronLeft, ruChevronRight, ruX } from '../icons/icons';
 import { roundedClip } from './kinds';
 
-/**
- * - `bleed`: the photo fills the screen over a near-black page.
- * - `ambient`: the photo floats with a margin over a blurred, dimmed copy of itself.
- */
-export type RuLightboxLook = 'bleed' | 'ambient';
-
 interface Box {
   x: number;
   y: number;
@@ -43,7 +37,6 @@ interface Box {
 interface LightboxData {
   readonly items: readonly RuLightbox[];
   readonly index: WritableSignal<number>;
-  readonly look: RuLightboxLook;
 }
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -69,7 +62,6 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export class RuLightbox {
   /** The full-size source; empty uses the thumbnail's. */
   readonly src = input<string>('', { alias: 'ruLightbox' });
-  readonly look = input<RuLightboxLook>('bleed', { alias: 'ruLightboxLook' });
 
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly open = signal(false);
@@ -91,7 +83,7 @@ export class RuLightbox {
   show(): void {
     if (this.open()) return;
     const items = this.group?.items() ?? [this];
-    const data: LightboxData = { items, index: signal(Math.max(0, items.indexOf(this))), look: this.group?.look() ?? this.look() };
+    const data: LightboxData = { items, index: signal(Math.max(0, items.indexOf(this))) };
     const ref = this.manager.open(RuLightboxView, {
       data,
       viewContainerRef: this.vcr,
@@ -112,7 +104,6 @@ export class RuLightbox {
 /** Groups `ruLightbox` thumbnails so the viewer pages between them. */
 @Directive({ selector: '[ruLightboxGroup]' })
 export class RuLightboxGroup {
-  readonly look = input<RuLightboxLook, RuLightboxLook | ''>('bleed', { alias: 'ruLightboxGroup', transform: (v) => v || 'bleed' });
   readonly items = contentChildren(RuLightbox, { descendants: true });
 }
 
@@ -123,13 +114,9 @@ export class RuLightboxGroup {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpDialogOverlay],
-  host: { class: 'ru-lightbox', 'data-theme': 'dark', '[attr.data-look]': 'data.look' },
+host: { class: 'ru-lightbox', 'data-theme': 'dark' },
   template: `
-    <div #backdrop class="ru-lightbox-backdrop">
-      @if (data.look === 'ambient') {
-        <img class="ru-lightbox-ambient" [src]="current().fullSrc()" alt="" />
-      }
-    </div>
+    <div #backdrop class="ru-lightbox-backdrop"></div>
     <div
       class="ru-lightbox-stage"
       ngpDialog
@@ -365,14 +352,13 @@ export class RuLightboxView {
     return { x: r.left, y: r.top, w: r.width, h: r.height, r: Math.min(radius, r.width / 2, r.height / 2) };
   }
 
-  /** The photo fitted into the screen: edge to edge for `bleed`, with a margin for `ambient`. */
+  /** The photo fitted into the screen, edge to edge. */
   private fitBox(item: RuLightbox): Box {
     const thumb = item.image();
     const full = this.img().nativeElement;
     const [nw, nh] = full.naturalWidth ? [full.naturalWidth, full.naturalHeight] : [thumb?.naturalWidth || 4, thumb?.naturalHeight || 3];
     const [vw, vh] = [window.innerWidth, window.innerHeight];
-    const pad = this.data.look === 'ambient' ? Math.min(56, Math.min(vw, vh) * 0.06) : 0;
-    const s = Math.min((vw - pad * 2) / nw, (vh - pad * 2) / nh);
+    const s = Math.min(vw / nw, vh / nh);
     return { x: (vw - nw * s) / 2, y: (vh - nh * s) / 2, w: nw * s, h: nh * s, r: 0 };
   }
 

@@ -7,16 +7,14 @@ import { ScDemoChat } from '../ai-shared/demo-chat';
   imports: [AI_IMPORTS, ScDemoChat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Suggestions" lede="Starter prompts stagger in; picking one fills the composer.">
-      <sc-versions>
-        <sc-version name="A" label="Pill chips"><sc-demo-chat class="demo" look="pill" suggestions="chips" [history]="[]" /></sc-version>
-        <sc-version name="B" label="Small cards"><sc-demo-chat class="demo" look="pill" suggestions="cards" [history]="[]" /></sc-version>
-        <sc-version name="C" label="Quiet list"><sc-demo-chat class="demo" look="pill" suggestions="list" [history]="[]" /></sc-version>
-      </sc-versions>
+    <sc-page title="Suggestions" lede="Pill chips stagger in; picking one fills the composer.">
+      <sc-section title="Empty chat">
+        <sc-demo-chat class="demo" suggestions [history]="[]" />
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .demo { height: 380px; }
+    .demo { height: 380px; max-width: 640px; }
   `,
 })
 export class AiSuggestionsPage {}

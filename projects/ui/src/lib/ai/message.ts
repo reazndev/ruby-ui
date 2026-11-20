@@ -83,7 +83,7 @@ export type RuMessageFrom = 'user' | 'assistant';
     /* Hover screens: a user message's actions wait beside its bubble, so they hold no empty row
        between the question and the reply. Touch screens show them below, always visible. */
     @media (hover: hover) {
-      .ru-message[data-from='user']:has(> ru-message-actions:not([data-look='float'])) {
+      .ru-message[data-from='user']:has(> ru-message-actions) {
         flex-direction: row-reverse;
         align-items: flex-end;
       }
@@ -101,10 +101,9 @@ export type RuMessageAction = 'copy' | 'retry' | 'rate' | 'edit';
 /**
  * How the actions sit:
  * - `tray`: the action bar's −2 tray, with one tooltip that slides between buttons.
- * - `quiet`: ghost buttons with no tray.
- * - `float`: a small +2 bar that floats over the message's top corner (Slack-style).
+ * - `quiet`: ghost buttons in a plain row.
  */
-export type RuMessageActionsLook = 'tray' | 'quiet' | 'float';
+export type RuMessageActionsLook = 'tray' | 'quiet';
 
 /** The buttons, shared by every look. Lives inside the bar so the toolbar items find their toolbar. */
 @Component({
@@ -170,19 +169,13 @@ export class RuMessageButtons {
       @case ('tray') {
         <ru-action-bar aria-label="Message actions"><ru-message-buttons /></ru-action-bar>
       }
-      @default {
-        <ru-toolbar aria-label="Message actions" [surface]="look() === 'float' ? 'float' : 'none'"><ru-message-buttons /></ru-toolbar>
+      @case ('quiet') {
+        <ru-toolbar aria-label="Message actions" surface="none"><ru-message-buttons /></ru-toolbar>
       }
     }
   `,
   styles: `
     .ru-message-actions { display: flex; }
-    .ru-message-actions[data-look='float'] {
-      position: absolute;
-      top: -16px;
-      right: 8px;
-      z-index: var(--z-raised);
-    }
     .ru-message-actions[data-look='quiet'] > .ru-toolbar { gap: 0; padding: 0; margin-left: -6px; }
     .ru-message[data-from='user'] > .ru-message-actions[data-look='quiet'] > .ru-toolbar { margin: 0 -6px 0 0; }
     @media (hover: hover) {

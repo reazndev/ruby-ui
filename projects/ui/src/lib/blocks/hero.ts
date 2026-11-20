@@ -22,7 +22,7 @@ export type RuHeroLayout = 'backdrop' | 'center' | 'split';
  *     <h1 ruHeroTitle>Feels <ru-text-loop [words]="words" /></h1>
  *     <p ruHeroLede>One line.</p>
  *     <div ruHeroActions><a ruButton variant="primary">Start</a></div>
- *     <ru-device ruHeroArt kind="browser">…</ru-device>
+ *     <ru-image ruHeroArt src="shot.jpg" alt="…" ratio="16/10" />
  *   </ru-hero>
  */
 @Component({
