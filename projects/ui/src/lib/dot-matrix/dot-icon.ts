@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, numberAttribute } from '@angular/core';
-import { DOT_ORDER, DotOrder, DotShape } from './dot-engine';
+import { DotShape } from './dot-engine';
 import { DOT_ICON_SIZE, DotIconName, dotIcon } from './dot-icons';
-import { DotMorph, RuDotMatrix } from './dot-matrix';
+import { DotTransition, RuDotMatrix } from './dot-matrix';
 
 /** A pixel icon on the shared 9×9 grid. Changing `name` morphs it dot by dot. */
 @Component({
@@ -16,8 +16,7 @@ import { DotMorph, RuDotMatrix } from './dot-matrix';
       [gap]="gap()"
       [shape]="shape()"
       [frame]="frame()"
-      [morph]="morph()"
-      [order]="order()"
+      [transition]="transition()"
     />
   `,
   host: { role: 'img', '[attr.aria-label]': 'label() ?? name()', style: 'display: inline-flex' },
@@ -28,9 +27,7 @@ export class RuDotIcon {
   readonly gap = input<number | undefined>(undefined);
   readonly shape = input<DotShape>('round');
   readonly color = input(0, { transform: numberAttribute });
-  readonly morph = input<DotMorph>('travel');
-  /** Stagger pattern for `fade` morphs. */
-  readonly order = input<DotOrder>(DOT_ORDER.random);
+  readonly transition = input<DotTransition>('auto');
   readonly label = input<string | undefined>(undefined);
 
   protected readonly size = DOT_ICON_SIZE;

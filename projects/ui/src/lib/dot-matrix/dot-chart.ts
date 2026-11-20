@@ -4,7 +4,6 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
-  booleanAttribute,
   computed,
   inject,
   input,
@@ -33,7 +32,7 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
 };
 
 /**
- * A bar chart of dots: one column per value. It builds in column by column, bottom up. Hovering
+ * A spark bar chart of dots that fills its container's width: one column per value. It builds in column by column, bottom up. Hovering
  * picks the nearest column and dims the rest. It takes focus: the arrow keys, Home and End move the
  * active column, and a screen reader hears its position and value.
  */
@@ -49,7 +48,7 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
       [gap]="size().gap"
       [shape]="shape()"
       [frame]="scene().frame"
-      [order]="scene().order"
+      [transition]="scene().order"
       [duration]="scene().duration"
       [stagger]="scene().stagger"
     />
@@ -58,17 +57,15 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
   styles: `
     :host {
       position: relative;
-      display: inline-flex;
-      touch-action: pan-y;
-      border-radius: 4px;
-      outline: none;
-    }
-    :host([data-fit]) {
       display: flex;
       width: 100%;
       min-width: 0;
+      touch-action: pan-y;
+      outline: none;
     }
-    :host(:focus-visible) {
+    /* The host spans the container; the ring hugs the dots, which may stop short of its width. */
+    :host(:focus-visible) ru-dot-matrix {
+      border-radius: 4px;
       outline: var(--focus-width) solid var(--focus);
       outline-offset: calc(var(--focus-offset) + 2px);
     }
@@ -87,7 +84,6 @@ const KEYS: Record<string, (x: number, n: number) => number> = {
     'aria-roledescription': 'chart',
     '[attr.aria-label]': 'ariaLabel() ?? values().join(", ")',
     '[attr.aria-description]': 'ariaLabel() ? values().join(", ") : null',
-    '[attr.data-fit]': 'fit() ? "" : null',
     '(pointermove)': 'point($event)',
     '(pointerdown)': 'point($event)',
     '(pointerleave)': 'focused() || active.set(null)',
@@ -101,11 +97,9 @@ export class RuDotChart {
   readonly rows = input(6, { transform: numberAttribute });
   /** The value of a full column. Defaults to the largest value. */
   readonly max = input<number | undefined>(undefined);
-  /** Dot size in px. With `fit`, the largest size the dots may grow to. */
+  /** The largest dot size in px; dots shrink so every column fits the container's width. */
   readonly dot = input(12, { transform: numberAttribute });
   readonly gap = input<number | undefined>(undefined);
-  /** Take the container's width and shrink the dots so every column fits. */
-  readonly fit = input(false, { transform: booleanAttribute });
   /** The chart's name for screen readers; the values become its description. */
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly shape = input<DotShape>('round');
@@ -119,12 +113,12 @@ export class RuDotChart {
   private readonly matrix = viewChild.required(RuDotMatrix);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly width = signal(0);
-  /** Dot and gap in px: the inputs, or in fit mode the largest dot (up to `dot`) that fits the width. */
+  /** Dot and gap in px: the largest dot (up to `dot`) that fits the width. */
   protected readonly size = computed(() => {
     const max = this.dot();
     const w = this.width();
     const n = this.values().length;
-    if (!this.fit() || !w || n < 2) return { dot: max, gap: this.gap() };
+    if (!w || n < 2) return { dot: max, gap: this.gap() };
     const gapFor = (dot: number) => this.gap() ?? Math.max(1, Math.round(dot / 3));
     // The default gap is a third of the dot, so start from that ratio and step down until it fits.
     let dot = Math.min(max, Math.floor(w / (n + (n - 1) / 3)) + 1);

@@ -123,7 +123,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
               <button ruButton size="sm" ruAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
             </ru-alert>
           } @else {
-            <ru-dot-chart fit [values]="days()" [rows]="6" [dot]="20" [accent]="days().length - 1" [(active)]="day" aria-label="Requests per day" />
+            <ru-dot-chart [values]="days()" [rows]="6" [dot]="20" [accent]="days().length - 1" [(active)]="day" aria-label="Requests per day" />
           }
         </ru-card>
         <ru-card class="chart">

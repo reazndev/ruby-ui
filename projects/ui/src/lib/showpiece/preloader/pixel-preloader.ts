@@ -43,7 +43,7 @@ const easeOut = cubicBezier(0.23, 1, 0.32, 1);
   styleUrl: './pixel-preloader.scss',
   template: `
     <canvas #canvas aria-hidden="true"></canvas>
-    <div class="center" aria-hidden="true"><ru-dot-loader [variant]="variant() === 'dither' ? 'scan' : 'orbit'" [dot]="5" /></div>
+    <div class="center" aria-hidden="true"><ru-dot-loader [variant]="variant() === 'dither' ? 'sweep' : 'pulse'" [dot]="5" /></div>
   `,
   host: { class: 'ru-pixel-preloader', '[attr.data-variant]': 'variant()' },
 })

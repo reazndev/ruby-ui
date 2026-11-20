@@ -6,18 +6,12 @@
 import { RU_DURATION } from '../../foundations/motion/motion';
 import { ThresholdMap, bayer, blueNoise, thresholdAt } from './noise';
 import { Rgb, resolveRamp } from './palette';
-import { CellPoint, RevealMask } from './reveal';
+import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
 import { PixelSource, Sampler, findSource, luminance, onSourceChange, sourceLive, sourceReady } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
 export type DitherAlgorithm = 'bayer2' | 'bayer4' | 'bayer8' | 'blue-noise' | 'floyd-steinberg' | 'atkinson';
 
-/**
- * When the effect shows. `none`: always. `view`: dissolves in over the clean picture the first time
- * it scrolls into view. `hover`: the pointer wipes it away from where it enters, and back from where
- * it leaves. `scroll`: clean at the middle of the viewport, effect toward the edges.
- */
-export type PixelTrigger = 'none' | 'view' | 'hover' | 'scroll';
 
 /** Maps luminance (0..1) to palette indices with a tiled threshold map. */
 export function ditherOrdered(lum: Float32Array, cols: number, levels: number, map: ThresholdMap, out: Uint8Array): void {
@@ -73,10 +67,6 @@ const thresholdMapFor = (algorithm: DitherAlgorithm): ThresholdMap =>
   algorithm === 'bayer2' ? bayer(2) : algorithm === 'bayer4' ? bayer(4) : algorithm === 'bayer8' ? bayer(8) : blueNoise();
 
 /** Scroll amount: 0 with the host centred in the viewport, 1 when it touches an edge. */
-export function edgeAmount(frame: PixelFrame): number {
-  const centre = (frame.viewTop + frame.height / 2) / frame.viewHeight;
-  return Math.min(1, Math.max(0, Math.abs(centre - 0.5) * 2.4 - 0.15));
-}
 
 export interface DitherOptions {
   algorithm: DitherAlgorithm;
@@ -88,10 +78,10 @@ export interface DitherOptions {
 }
 
 export const DITHER_DEFAULTS: DitherOptions = {
-  algorithm: 'bayer4',
-  palette: ['--page', '--ruby-700', '--fg'],
-  pixel: 3,
-  trigger: 'none',
+  algorithm: 'atkinson',
+  palette: ['--page', '--gray-600', '--ruby-700', '--fg'],
+  pixel: 2,
+  trigger: 'hover',
 };
 
 /** Draws a dithered copy of the host's media child over it. */
@@ -186,9 +176,7 @@ export class DitherEffect {
   }
 
   private onPointer(e: PointerEventInfo): void {
-    if (this.options.trigger !== 'hover' || !this.mask || e.type === 'move') return;
-    const origin: CellPoint = [e.x / this.cell, e.y / this.cell];
-    this.mask.go(e.type === 'enter' ? 0 : 1, origin, this.speed() * RU_DURATION.morph);
+    if (this.options.trigger === 'hover') this.mask?.wipe(e, this.cell, this.speed());
   }
 
   private source(): PixelSource | null {

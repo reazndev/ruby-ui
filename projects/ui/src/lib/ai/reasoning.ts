@@ -49,7 +49,7 @@ export type RuThinkingIndicator = 'shimmer' | 'dots' | 'ascii';
     <div ruCollapsible [(open)]="open">
       <button type="button" class="ru-reasoning-trigger" ruCollapsibleTrigger>
         @if (running() && indicator() === 'dots') {
-          <ru-dot-loader class="ru-reasoning-dots" variant="scan" [dot]="2" [gap]="1.5" label="Thinking" />
+          <ru-dot-loader class="ru-reasoning-dots" variant="sweep" [dot]="2" [gap]="1.5" label="Thinking" />
         } @else if (running() && indicator() === 'ascii') {
           <ru-ascii-art class="ru-reasoning-ascii" pattern="wave" [cell]="9" color="var(--fg-3)" label="Thinking" />
         }

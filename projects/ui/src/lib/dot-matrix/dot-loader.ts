@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, numberAttribute } from '@angular/core';
 import { DotLoop, DotShape } from './dot-engine';
-import { DotFrame, dotHash } from './dot-frame';
+import { DotFrame } from './dot-frame';
 import { cellMask, discMask, ringCells, snakeCells } from './dot-geometry';
 import { RuDotMatrix } from './dot-matrix';
 
@@ -25,7 +25,7 @@ export const DOT_LOOPS = {
   },
 
   /** A column sweeping back and forth, each row a beat behind the one above. */
-  scan: (cols = 11, rows = 5): DotLoop => ({
+  sweep: (cols = 11, rows = 5): DotLoop => ({
     cols,
     rows,
     still: 0.45,
@@ -68,29 +68,10 @@ export const DOT_LOOPS = {
     const path = snakeCells(size, size);
     return { cols: size, rows: size, still: 0.6, frame: (t, out) => trail(path, t * 16, 10, out) };
   },
-
-  /** Drops falling at their own speed; bright heads, ruby tails. */
-  rain: (cols = 9, rows = 9): DotLoop => ({
-    cols,
-    rows,
-    still: 1.3,
-    frame: (t, out) => {
-      for (let x = 0; x < cols; x++) {
-        const speed = 7 + dotHash(x, 1) * 7;
-        const len = 3 + Math.round(dotHash(x, 2) * 3);
-        const period = rows + len + Math.round(dotHash(x, 3) * 6);
-        const head = wrap(t * speed + dotHash(x, 4) * period, period);
-        for (let y = 0; y < rows; y++) {
-          const behind = head - y;
-          if (behind >= 0 && behind < 1) out.set(x, y, 1, 3);
-          else if (behind >= 1 && behind < len) out.set(x, y, (1 - (behind - 1) / len) ** 1.5, 0);
-        }
-      }
-    },
-  }),
 } as const;
 
-export type DotLoaderVariant = keyof typeof DOT_LOOPS;
+/** The loader looks. `orbit` is not one: it stays in DOT_LOOPS for the matrix spinner. */
+export type DotLoaderVariant = Exclude<keyof typeof DOT_LOOPS, 'orbit'>;
 
 /** A waiting state drawn in dots. At Instant speed it holds a still frame of the animation. */
 @Component({
@@ -103,7 +84,7 @@ export type DotLoaderVariant = keyof typeof DOT_LOOPS;
   host: { role: 'status', '[attr.aria-label]': 'label()', style: 'display: inline-flex' },
 })
 export class RuDotLoader {
-  readonly variant = input<DotLoaderVariant>('orbit');
+  readonly variant = input<DotLoaderVariant>('sweep');
   readonly dot = input(6, { transform: numberAttribute });
   readonly gap = input<number | undefined>(undefined);
   readonly shape = input<DotShape>('round');

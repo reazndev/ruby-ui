@@ -1,5 +1,6 @@
 import { Directive, input, numberAttribute } from '@angular/core';
-import { DITHER_DEFAULTS, DitherAlgorithm, DitherEffect, PixelTrigger } from './core/dither';
+import { DITHER_DEFAULTS, DitherAlgorithm, DitherEffect } from './core/dither';
+import { PixelTrigger } from './core/reveal';
 import { hostPixelEffect } from './effect';
 
 /**

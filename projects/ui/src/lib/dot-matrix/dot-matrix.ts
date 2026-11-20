@@ -16,15 +16,29 @@ import {
   viewChild,
 } from '@angular/core';
 import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RuDotCause } from './dot-cause';
 import { DOT_ORDER, DotEngine, DotLoop, DotMask, DotOrder, DotPaint, DotShape } from './dot-engine';
 import { DotFrame } from './dot-frame';
 
-/** How a frame change plays: dots fade in place, or lit dots move to their new cells. */
-export type DotMorph = 'fade' | 'travel';
+/**
+ * How a frame change plays.
+ * - `auto`: `touch` when a pointer caused the change, `dissolve` for anything else (a timer,
+ *   new data, a key).
+ * - `touch`: dots change outward from where the user acted: the pointer, or the focused element
+ *   after a key. With no user input it starts from the middle.
+ * - `dissolve`: dots change in a stable random order.
+ * - `wave`: left to right. `scanline`: top to bottom.
+ * - `travel`: lit dots move to their new cells.
+ */
+export type DotTransitionName = 'auto' | 'touch' | 'dissolve' | 'wave' | 'scanline' | 'travel';
+
+/** A named transition, or a custom stagger order for dots that change in place. */
+export type DotTransition = DotTransitionName | DotOrder;
+
+const ORDERS = { dissolve: DOT_ORDER.random, wave: DOT_ORDER.wave, scanline: DOT_ORDER.scan } as const;
 
 export interface DotShowOptions {
-  morph?: DotMorph;
-  order?: DotOrder;
+  transition?: DotTransition;
   /** Base ms at speed ×1. */
   duration?: number;
   /** Base ms at speed ×1. */
@@ -73,14 +87,14 @@ export class RuDotMatrix {
   readonly mask = input<DotMask | null>(null);
   readonly frame = input<DotFrame | null>(null);
   readonly loop = input<DotLoop | null>(null);
-  readonly morph = input<DotMorph>('fade');
-  readonly order = input<DotOrder>(DOT_ORDER.random);
+  readonly transition = input<DotTransition>('auto');
   /** Time one dot takes, base ms at speed ×1. */
   readonly duration = input<number>(RU_DURATION.morph);
   /** Spread of start times across the grid, base ms at speed ×1. */
   readonly stagger = input<number>(RU_DURATION.morph);
 
   private readonly motion = inject(RuMotion);
+  private readonly cause = inject(RuDotCause);
   private readonly theme = inject(RuThemeWatch);
   private readonly destroy = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -128,19 +142,29 @@ export class RuDotMatrix {
   show(frame: DotFrame, options: DotShowOptions = {}): void {
     const engine = this.engine();
     if (!engine) return;
-    const transition = {
-      duration: this.motion.ms(options.duration ?? this.duration()),
-      stagger: this.motion.ms(options.stagger ?? this.stagger()),
-      order: options.order ?? this.order(),
-    };
-    if ((options.morph ?? this.morph()) === 'travel') engine.travel(frame, transition);
-    else engine.show(frame, transition);
+    const transition = options.transition ?? this.transition();
+    const duration = this.motion.ms(options.duration ?? this.duration());
+    const stagger = this.motion.ms(options.stagger ?? this.stagger());
+    if (transition === 'travel') engine.travel(frame, { duration, stagger });
+    else engine.show(frame, { duration, stagger, order: this.orderFor(transition) });
   }
 
   /** The nearest cell to a pointer position, so hover has no dead zones. */
   cellAt(event: { clientX: number; clientY: number }): { x: number; y: number } {
     const rect = this.host.getBoundingClientRect();
     return this.engine()?.cellAt(event.clientX - rect.left, event.clientY - rect.top) ?? { x: 0, y: 0 };
+  }
+
+  private orderFor(transition: Exclude<DotTransition, 'travel'>): DotOrder {
+    if (typeof transition === 'function') return transition;
+    const cause = this.cause.current();
+    if (transition === 'auto') transition = cause?.pointer ? 'touch' : 'dissolve';
+    if (transition !== 'touch') return ORDERS[transition];
+    if (!cause) return DOT_ORDER.radial((this.cols() - 1) / 2, (this.rows() - 1) / 2);
+    const rect = this.host.getBoundingClientRect();
+    const pitch = this.dot() + this.gapPx();
+    const cell = (client: number, edge: number) => (client - edge - this.dot() / 2) / pitch;
+    return DOT_ORDER.radial(cell(cause.x, rect.left), cell(cause.y, rect.top));
   }
 
   private readPaint(): DotPaint {

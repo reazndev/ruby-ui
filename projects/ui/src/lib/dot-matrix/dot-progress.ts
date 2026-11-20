@@ -5,7 +5,6 @@ import { DOT_FONT_3X5, dotText } from './dot-font';
 import { DotFrame, dotHash } from './dot-frame';
 import { cellMask, ringCells } from './dot-geometry';
 import { RuDotMatrix } from './dot-matrix';
-import { RuDotText } from './dot-text';
 
 const PROGRESS = { directive: NgpProgress, inputs: ['ngpProgressValue: value', 'ngpProgressMin: min', 'ngpProgressMax: max'] };
 
@@ -14,7 +13,7 @@ const PROGRESS = { directive: NgpProgress, inputs: ['ngpProgressValue: value', '
 export class RuDotLabel {
   readonly label = input<string>();
 }
-export const DOT_LABEL = { directive: RuDotLabel, inputs: ['label'] };
+const DOT_LABEL = { directive: RuDotLabel, inputs: ['label'] };
 
 /** The progress value as 0..1, with the value it changed from, so fills grow from the old edge. */
 function progressChange(): Signal<{ to: number; from: number }> {
@@ -39,7 +38,7 @@ const fill = (fraction: number, count: number, index: number) => Math.min(1, Mat
   hostDirectives: [PROGRESS, DOT_LABEL],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-dot-matrix [cols]="cols()" [rows]="rows()" [dot]="dot()" [shape]="shape()" [frame]="frame()" [order]="order()" [stagger]="260" />
+    <ru-dot-matrix [cols]="cols()" [rows]="rows()" [dot]="dot()" [shape]="shape()" [frame]="frame()" [transition]="order()" [stagger]="260" />
   `,
   host: { style: 'display: inline-flex' },
 })
@@ -70,7 +69,7 @@ export class RuDotBar {
       [shape]="shape()"
       [mask]="mask()"
       [frame]="frame()"
-      [order]="order()"
+      [transition]="order()"
       [stagger]="320"
     />
   `,
@@ -94,7 +93,7 @@ export class RuDotRing {
 }
 
 /** A ring filled to `fraction` clockwise from 12 o'clock, with `text` in 3×5 digits in the middle. */
-export function ringFrame(size: number, fraction: number, text: string, color = 0): DotFrame {
+function ringFrame(size: number, fraction: number, text: string, color = 0): DotFrame {
   const ring = ringCells(size);
   const frame = new DotFrame(size, size);
   ring.forEach((c, i) => frame.set(c.x, c.y, fill(fraction, ring.length, i), color));
@@ -103,34 +102,16 @@ export function ringFrame(size: number, fraction: number, text: string, color = 
 }
 
 /** Wells only on the ring; the digits inside light on the bare surface. */
-export function ringMask(size: number): DotMask {
+function ringMask(size: number): DotMask {
   return cellMask(ringCells(size));
 }
 
 /** Ring dots change along the ring outward from the old edge; the digits dissolve. */
-export function ringOrder(size: number, from: number): DotOrder {
+function ringOrder(size: number, from: number): DotOrder {
   const ring = ringCells(size);
   const index = new Map(ring.map((c, i) => [c.y * size + c.x, i]));
   return (x, y) => {
     const i = index.get(y * size + x);
     return i === undefined ? dotHash(x, y) * 0.4 : Math.abs(i - from * ring.length) / ring.length;
   };
-}
-
-/** The progress value as a percentage in the dot font; digits morph as the value changes. */
-@Component({
-  selector: 'ru-dot-percent',
-  imports: [RuDotText],
-  hostDirectives: [PROGRESS, DOT_LABEL],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-dot-text [text]="text()" [cells]="4" align="end" morph="travel" [dot]="dot()" [shape]="shape()" [color]="color()" />`,
-  host: { style: 'display: inline-flex' },
-})
-export class RuDotPercent {
-  readonly dot = input(6, { transform: numberAttribute });
-  readonly shape = input<DotShape>('round');
-  readonly color = input(0, { transform: numberAttribute });
-
-  private readonly change = progressChange();
-  protected readonly text = computed(() => `${Math.round(this.change().to * 100)}%`);
 }
