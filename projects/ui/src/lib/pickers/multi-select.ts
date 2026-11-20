@@ -87,7 +87,7 @@ export type RuMultiSelectLook = 'chips' | 'count';
                 <ru-option-content [option]="o" [selected]="value().includes(o.value)" mark="box" />
               </div>
             } @empty {
-              <p class="ru-pick-empty">No matches</p>
+              <ru-option-empty />
             }
           </ru-option-list>
         </div>

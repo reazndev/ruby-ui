@@ -68,7 +68,7 @@ import { RuPickOption, rankOptions } from './option';
                 <ru-option-content [option]="o" [selected]="o.value === value()" [query]="query()" />
               </div>
             } @empty {
-              <p class="ru-pick-empty">No matches</p>
+              <ru-option-empty />
             }
           </ru-option-list>
         </div>

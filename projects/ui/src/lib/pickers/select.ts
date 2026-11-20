@@ -22,12 +22,14 @@ import {
   injectSelectState,
   provideSelectConfig,
 } from 'ng-primitives/select';
+import { uniqueId } from 'ng-primitives/utils';
 import { RuLayer, RuShape } from '../foundations/shape';
-import { RuKbd } from '../fields/kbd';
+import { RuField, RuInput } from '../fields/field';
+import { RuSearch, RuSearchClear } from '../fields/search';
 import { RuIcon } from '../icons/icon';
 import { ruChevronsUpDown, ruSearch } from '../icons/icons';
 import { RuPickOption, isTypingKey, rankOptions, typeahead } from './option';
-import { RuOptionContent, RuOptionList } from './option-list';
+import { RuOptionContent, RuOptionEmpty, RuOptionList } from './option-list';
 import { RuPickFloat } from './pick-float';
 
 /**
@@ -47,8 +49,9 @@ export type RuSelectLook = 'raised' | 'quiet';
  *   <ru-select search [options]="people" [(value)]="owner" placeholder="Owner" />
  *   <ru-select look="quiet" …/>   a flat label until hovered, for toolbars on a raised surface
  *
- * `search` puts a filter field on top of the list (Raycast-style); results are ranked with cmdk's
- * command score, and typing on the closed trigger opens it with those letters.
+ * `search` puts the library search field on top of the list. It takes focus on open, arrows still
+ * move through the options, and results are ranked like the combobox's (cmdk's command score).
+ * Typing on the closed trigger opens it with those letters.
  */
 @Component({
   selector: 'ru-select',
@@ -61,9 +64,13 @@ export type RuSelectLook = 'raised' | 'quiet';
     RuIcon,
     RuShape,
     RuLayer,
-    RuKbd,
+    RuField,
+    RuInput,
+    RuSearch,
+    RuSearchClear,
     RuOptionList,
     RuOptionContent,
+    RuOptionEmpty,
     RuPickFloat,
     NgTemplateOutlet,
   ],
@@ -107,17 +114,15 @@ export type RuSelectLook = 'raised' | 'quiet';
         <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
              the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
         @if (search()) {
-          <label class="ru-pick-search">
+          <ru-field class="ru-pick-search" ruSearch>
             <ru-icon [icon]="searchIcon" />
-            <input ngpSelectInput class="ru-pick-search-input" [placeholder]="searchPlaceholder()" [value]="query()" (input)="filter($event)" />
-          </label>
+            <input ruInput ngpSelectInput [id]="searchId" [placeholder]="searchPlaceholder()" [value]="query()" (input)="filter($event)" />
+            <!-- Keep focus in the input, so typing goes on filtering after a clear. -->
+            <button ruSearchClear (mousedown)="$event.preventDefault()"></button>
+          </ru-field>
           <ru-option-list ngpSelectList [attr.aria-label]="host.getAttribute('aria-label')" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />
           </ru-option-list>
-          <footer class="ru-pick-foot">
-            <span><ru-kbd keys="up" /><ru-kbd keys="down" /></span>
-            <span>Pick <ru-kbd keys="enter" /></span>
-          </footer>
         } @else {
           <ru-option-list [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />
@@ -129,7 +134,7 @@ export type RuSelectLook = 'raised' | 'quiet';
               <ru-option-content [option]="o" [selected]="isSelected(o.value)" />
             </div>
           } @empty {
-            <p class="ru-pick-empty">No matches</p>
+            <ru-option-empty />
           }
         </ng-template>
       </div>
@@ -150,6 +155,8 @@ export class RuSelect<T> {
   protected readonly chevrons = ruChevronsUpDown;
   protected readonly searchIcon = ruSearch;
   protected readonly query = signal('');
+  /** One id for both directives on the search input (ng-primitives input and select input). */
+  protected readonly searchId = uniqueId('ru-select-search');
 
   protected readonly selected = computed(() => {
     const value = this.state().value();

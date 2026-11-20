@@ -9,7 +9,7 @@ import {
 import { RuField } from '../fields/field';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
-import { RuOptionContent, RuOptionList } from './option-list';
+import { RuOptionContent, RuOptionEmpty, RuOptionList } from './option-list';
 import { RuPickFloat } from './pick-float';
 
 /** The parts every combobox-like picker imports. */
@@ -26,5 +26,6 @@ export const RU_COMBO_IMPORTS = [
   NgpComboboxOption,
   RuOptionList,
   RuOptionContent,
+  RuOptionEmpty,
   RuPickFloat,
 ] as const;

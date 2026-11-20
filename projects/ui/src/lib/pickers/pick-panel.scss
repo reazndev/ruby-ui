@@ -22,66 +22,16 @@
   }
 }
 
-// Raycast-like: the filter sits on top, a footer lists the keys.
+// `search`: the library search field sits on top of the list.
 .ru-pick-float-search {
-  min-width: max(280px, var(--ngp-select-width, 0px));
-
-  .ru-pick-surface {
-    padding: 0 4px 0;
-    border-radius: var(--r-float);
-  }
+  min-width: max(260px, var(--ngp-select-width, 0px));
 }
+// Focus never leaves this field while the list is open, so its ring would only crowd the panel edge.
 .ru-pick-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 42px;
-  margin: 0 -4px 4px;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--row-line);
-  color: var(--fg-3);
-  cursor: text;
+  flex: none;
+  margin-bottom: 4px;
 
-  > ru-icon {
-    font-size: 16px;
+  &:focus-within {
+    --s-focus: 0;
   }
-}
-.ru-pick-search-input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--fg);
-  font: 400 14px var(--font);
-  outline: none;
-
-  &::placeholder {
-    color: var(--fg-3);
-  }
-}
-.ru-pick-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 4px -4px 0;
-  padding: 7px 12px;
-  border-top: 1px solid var(--row-line);
-  color: var(--fg-3);
-  font: 600 11px var(--font);
-
-  > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-}
-
-.ru-pick-empty {
-  margin: 0;
-  padding: 14px 10px;
-  color: var(--fg-3);
-  font: 400 13px var(--font);
-  text-align: center;
 }
