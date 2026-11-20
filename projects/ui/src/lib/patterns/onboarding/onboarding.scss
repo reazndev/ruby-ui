@@ -139,6 +139,12 @@
   transition: flex-grow var(--t-morph) var(--ease-spring);
 
   &[data-next] { flex-grow: 2.4; }
-  &[data-fresh] { animation: ru-ob-pop var(--t-morph) var(--ease-bounce, var(--ease-spring)); }
+  // Bars pop in height only, so a wide bar never grows over its neighbours.
+  &[data-fresh] { animation: ru-ob-bar-pop var(--t-morph) var(--ease-bounce, var(--ease-spring)); }
+}
+@keyframes ru-ob-bar-pop {
+  0% { transform: scaleY(1); }
+  35% { transform: scaleY(1.6); }
+  100% { transform: scaleY(1); }
 }
 

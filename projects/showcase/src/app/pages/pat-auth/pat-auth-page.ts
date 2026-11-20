@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RU_AUTH_FORM, RuAuthStep, RuAuthSurface, RuDotIcon, RuToaster } from '@ruby/ui';
+import { RU_AUTH_FORM, RuAuthStep, RuAuthSurface, RuDotIcon, RuSegmented, RuToaster, RuToggle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Demo {
@@ -16,15 +16,22 @@ function demo(surface: RuAuthSurface, label: string): Demo {
 
 @Component({
   selector: 'sc-pat-auth-page',
-  imports: [SC_KIT, RU_AUTH_FORM, RuDotIcon],
+  imports: [SC_KIT, RU_AUTH_FORM, RuDotIcon, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Auth form" lede="Sign in or sign up with an emailed code. 000000 fails.">
+    <sc-page title="Auth form" lede="Sign in or sign up with an emailed code. All zeros fails.">
+      <sc-section title="Live">
+        <ru-segmented [(value)]="codeLength" aria-label="Code length">
+          <button [ruToggle]="4">4 digits</button>
+          <button [ruToggle]="6">6 digits</button>
+        </ru-segmented>
+      </sc-section>
       <sc-versions>
         @for (d of demos; track d.surface) {
           <sc-version [name]="d.surface" [label]="d.label">
             <ru-auth-form
               [surface]="d.surface"
+              [codeLength]="codeLength()"
               [(step)]="d.step"
               [pending]="d.busy()"
               [error]="d.error()"
@@ -41,6 +48,7 @@ function demo(surface: RuAuthSurface, label: string): Demo {
 })
 export class PatAuthPage {
   private readonly toaster = inject(RuToaster);
+  protected readonly codeLength = signal(6);
   protected readonly demos = [demo('bare', 'Bare, default'), demo('raised', 'Raised card'), demo('lowered', 'Lowered well')];
 
   protected send(d: Demo): void {
@@ -58,7 +66,7 @@ export class PatAuthPage {
     d.busy.set(true);
     setTimeout(() => {
       d.busy.set(false);
-      if (code === '000000') return d.error.set('That code didn’t work.');
+      if (/^0+$/.test(code)) return d.error.set('That code didn’t work.');
       d.error.set(null);
       d.step.set('details');
       this.toaster.show({ title: 'Signed in', status: 'success' });
