@@ -26,6 +26,13 @@ const CARET_W = 2;
 const BLINK_AFTER = 500;
 /** One frame at 60 Hz, in ms. */
 const FRAME = 1000 / 60;
+/**
+ * Key moves take time by the characters they cross (one character is about `em` of the font
+ * size): at least `min` ms, so a typed character lands within two frames at any size, growing to
+ * the full move at `full` characters (a word jump, Home, End). Moves longer than `smear`
+ * characters smear; shorter ones only glide.
+ */
+const KEY_MOVE = { em: 0.55, min: FRAME * 2, full: 12, smear: 3 };
 const PASSWORD_DOT = '•';
 
 /** Global rules a directive cannot carry: the hidden native caret and the drawn one. */
@@ -93,7 +100,7 @@ export class RuSmoothCaret {
   private readonly x = new RuSpring(0, RU_BOUNCE.calm);
   /** The last painted x, for the velocity that drives the smear. */
   private drawn = { x: 0, at: 0 };
-  private target = { x: 0, top: 0, height: 0 };
+  private target = { x: 0, top: 0, height: 0, size: 0 };
   /** When the target last moved, to tell a burst of keys from a single move. */
   private movedAt = -Infinity;
   /** 1 while the caret smears behind its travel, 0 while it keeps pace with a burst of keys. */
@@ -215,26 +222,31 @@ export class RuSmoothCaret {
       }
       return;
     }
-    this.x.to(metrics.x, this.travel(now, Math.abs(metrics.x - previous.x), metrics.height), now);
+    this.x.to(metrics.x, this.travel(now, Math.abs(metrics.x - previous.x) / (metrics.size * KEY_MOVE.em)), now);
     this.movedAt = now;
     // In a burst the first frame already shows the move: the new text paints in this frame too.
     this.run(this.smear ? now : now + FRAME);
   }
 
   /**
-   * How long the caret takes to reach a new target. A single move, a click or a long jump gets the
-   * full smear. A change that lands while the last one is still travelling is part of a burst
-   * (fast typing, key repeat, a font that is still resizing): the caret retargets from where it is
-   * and arrives in half the gap between changes, so it is home before the next key; when that is
-   * shorter than a frame and a half it jumps. A burst does not smear.
+   * How long the caret takes to cross `chars` characters. A click always gets the full move and
+   * the smear. A key move takes time by its length (`KEY_MOVE`), so a typed character keeps up
+   * with the text while Home, End and word jumps still glide and smear. A change that lands while
+   * the last one is still travelling is part of a burst (fast typing, key repeat, a font that is
+   * still resizing): the caret retargets from where it is and arrives within half the gap between
+   * changes, so it is home before the next key; under a frame and a half it jumps.
    */
-  private travel(now: number, step: number, lineHeight: number): number {
+  private travel(now: number, chars: number): number {
     const full = this.motion.ms(RU_DURATION.move);
-    const gap = now - this.movedAt;
-    const burst = !this.pointer && gap < full && step <= lineHeight * 1.5;
-    this.smear = burst ? 0 : 1;
-    if (!burst) return full;
-    const travel = gap / 2;
+    if (this.pointer) {
+      this.smear = 1;
+      return full;
+    }
+    const keyed = Math.max(KEY_MOVE.min, full * Math.min(1, chars / KEY_MOVE.full));
+    const burst = now - this.movedAt < full && chars <= 1.5;
+    this.smear = !burst && chars > KEY_MOVE.smear ? 1 : 0;
+    if (!burst) return keyed;
+    const travel = Math.min(keyed, (now - this.movedAt) / 2);
     return travel < FRAME * 1.5 ? 0 : travel;
   }
 
@@ -247,7 +259,7 @@ export class RuSmoothCaret {
   }
 
   /** The caret's x and its line box in the parent's pixels, or null for a selection or none. */
-  private measure(): { x: number; top: number; height: number } | null {
+  private measure(): { x: number; top: number; height: number; size: number } | null {
     const el = this.input;
     const { selectionStart: start, selectionEnd: end } = el;
     if (start === null || start !== end) return null;
@@ -268,9 +280,10 @@ export class RuSmoothCaret {
     const contentRight = (box.left - parent.left) / k + el.clientLeft + el.clientWidth - parseFloat(cs.paddingRight);
     const x = Math.min(contentRight, Math.max(contentLeft, contentLeft + width - el.scrollLeft));
 
-    const height = Math.round(parseFloat(cs.fontSize) * 1.25);
+    const size = parseFloat(cs.fontSize);
+    const height = Math.round(size * 1.25);
     const top = (box.top - parent.top) / k + el.offsetHeight / 2 - height / 2;
-    return { x, top, height };
+    return { x, top, height, size };
   }
 
   /** The parent's on-screen scale, so a scaled field still lines the caret up. */
@@ -283,7 +296,9 @@ export class RuSmoothCaret {
   private run(now: number): void {
     const win = this.doc.defaultView!;
     win.cancelAnimationFrame(this.frame);
-    const tick = (now: number) => {
+    const tick = (frame: number) => {
+      // The first paint may run a frame ahead; a frame stamped earlier must not step back from it.
+      const now = Math.max(frame, this.drawn.at);
       const x = this.x.at(now);
       const dt = Math.max(1, now - this.drawn.at) / 1000;
       const velocity = (x - this.drawn.x) / dt;

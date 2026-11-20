@@ -1,11 +1,14 @@
-import { RuIcon, RuInteractive, RuLayer, RuShape } from '@ruby/ui';
+import { RuIcon, RuInteractive, RuLayer, RuSegmented, RuShape, RuSwitch, RuToggle } from '@ruby/ui';
 import { SC_KIT } from '../../kit/kit';
 
-/** Imports shared by the signature pages: the page kit plus paint and states for demo controls. */
-export const SIG_IMPORTS = [SC_KIT, RuShape, RuLayer, RuInteractive, RuIcon] as const;
+/** Imports shared by the signature pages: the page kit, paint and states, and the tweak controls. */
+export const SIG_IMPORTS = [SC_KIT, RuShape, RuLayer, RuInteractive, RuIcon, RuSegmented, RuToggle, RuSwitch] as const;
 
-/** Shared demo styles: a −1 field and round icon buttons. */
+/** Shared demo styles: a live demo over its tweak controls, a −1 field and round icon buttons. */
 export const SIG_STYLES = `
+  .sig-tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+  .sig-stage { display: flex; justify-content: center; align-items: center; min-height: 120px; }
+  .sig-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .sig-field {
     display: flex;
     align-items: center;
