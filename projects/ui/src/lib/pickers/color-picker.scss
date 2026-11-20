@@ -216,7 +216,18 @@
   border-radius: var(--r);
   color: var(--fg);
   font: var(--weight) 14px var(--font);
-  font-variant-numeric: tabular-nums;
-  text-transform: uppercase;
   cursor: pointer;
+}
+
+// Tabular figures cover only the digits; Figtree's A–F differ in width (F is 7.7px, C is 10.1px
+// at 14px). Each character gets the same cell, so neither the box nor the letters move while the
+// color is dragged.
+.ru-color-code {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+
+  > span {
+    width: 1ch;
+    text-align: center;
+  }
 }

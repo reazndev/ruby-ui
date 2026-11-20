@@ -2,7 +2,13 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute
 import { NgpListbox, NgpListboxOption, injectListboxState } from 'ng-primitives/listbox';
 import { RuShape } from '../foundations/shape';
 import { RuPickOption } from './option';
-import { RuOptionContent, RuOptionList, RuOptionLook } from './option-list';
+import { RuOptionContent, RuOptionList } from './option-list';
+
+/**
+ * - `raised`: a +1 thumb in a −2 well, like a vertical segmented control.
+ * - `pill`: a soft fill that springs between rows, on a +1 card.
+ */
+export type RuListboxLook = 'raised' | 'pill';
 
 /**
  * A list to pick one or several options from, on ng-primitives listbox (arrows, Home/End,
@@ -10,10 +16,9 @@ import { RuOptionContent, RuOptionList, RuOptionLook } from './option-list';
  * the pointer to the nearest row.
  *
  *   <ru-listbox [options]="people" [(value)]="picked" aria-label="Assignee" />
- *   <ru-listbox mode="multiple" look="tint" [options]="labels" [(value)]="labels" />
+ *   <ru-listbox mode="multiple" look="pill" [options]="labels" [(value)]="labels" />
  *
- * `value` is always an array, like the primitive's. Looks: `pill` on a +1 card, `raised` (a +1
- * thumb in a −2 well), `tint` (ruby tint, boxes when multiple).
+ * `value` is always an array, like the primitive's. With `mode="multiple"` each row shows a box.
  */
 @Component({
   selector: 'ru-listbox',
@@ -53,7 +58,7 @@ import { RuOptionContent, RuOptionList, RuOptionLook } from './option-list';
 })
 export class RuListbox<T> {
   readonly options = input.required<readonly RuPickOption<T>[]>();
-  readonly look = input<RuOptionLook>('pill');
+  readonly look = input<RuListboxLook>('raised');
   /** No surface of its own, for a listbox inside another surface. */
   readonly bare = input(false, { transform: booleanAttribute });
 

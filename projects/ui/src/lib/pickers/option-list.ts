@@ -112,6 +112,16 @@ export class RuOptionList {
   }
 }
 
+/** The quiet line a filtered list shows when nothing matches. */
+@Component({
+  selector: 'ru-option-empty',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: { class: 'ru-option-empty', role: 'status' },
+  template: `No results`,
+})
+export class RuOptionEmpty {}
+
 /**
  * - `check`: a trailing check on the selected option (single choice).
  * - `box`: a leading box that fills ruby when selected (several choices).

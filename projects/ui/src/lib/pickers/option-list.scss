@@ -145,3 +145,11 @@
 .ru-option-content[data-marked] .ru-option-label {
   color: var(--fg-2);
 }
+
+.ru-option-empty {
+  display: block;
+  padding: 14px 10px;
+  color: var(--fg-3);
+  font: 400 13px var(--font);
+  text-align: center;
+}
