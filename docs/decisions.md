@@ -26,19 +26,41 @@
 | Layer stacking in apps | App chrome behind a sidebar is one step down, the main panel is ground (0), so +1 cards inside it stay one step up |
 | Contrast | Text roles pass 4.5:1 in both themes (`--fg-3` darkened in light); checkbox, radio and switch outlines reach 3:1 everywhere (the edge is their only cue); soft field wells stay soft by default and get 3:1 edges under `prefers-contrast: more` |
 | Reduced motion | `prefers-reduced-motion` always wins over a stored speed until the user changes speed on purpose; countdown rings hold still; timers pause on hover and focus |
-| Icon buttons | Round (`--r`, pill/circle) everywhere, as in the sketch's `.ibtn`; square icon buttons only as an explicit variant |
+| Icon buttons | Superseded on 2026-11-20: a ghost G2 square is the default; `variant="raised" round` gives the raised circle |
 | Control labels | 500 14px for every control label (switch, checkbox, radio, settings row), not the sketch's 400 13px |
 | Monospace | Figtree everywhere except code blocks, diffs, kbd-free ASCII art and ASCII renderers, which need a monospace font to align |
-| Versions | New components ship 2–3 versions side by side in the showcase; the user picks later |
+| Versions | New components ship 2–3 versions side by side in the showcase; the user picks later (done on 2026-11-20, see below) |
 | Removed | All other directions (A–I, Carved/Studio iterations, Notch, Socket, Soft) and their component versions |
+
+## Made (2026-11-20, applying the picks)
+
+| Decision | Choice |
+| --- | --- |
+| Picks | Every component has its picked version. Losing versions, their inputs and the version-switch classes are deleted; the `/picks` page and the ★ inputs are gone. `picks.md` is the record. |
+| Kept options | Where several versions were kept they are named options of one component (`look="tray"`, not `look="B"`), on a shared base, never a second copy. The picked version is the default. |
+| Button paint | `secondary` (the default) is the quiet neutral fill everywhere; `primary` and `danger` wear the pillow cap and are the call to action; `raised` is the +1 control cap for triggers, toolbars and icon buttons on a tray. Use these names, not new paints. |
+| Fused shapes | One primitive, `ru-fuse` in `foundations/fuse`, fuses neighbouring "on" items with concave joins (toggle group, rating, toolbar, selectable list, number field, table pills). Do not hand-roll fused groups with `groupShape`. |
+| Submenus | An open submenu is part of the parent menu's surface, joined with a concave corner. On phones it opens under its row inside the menu. |
+| Accordion | One accordion: `ru-accordion` with `look` stack (default), tray or compact, on the split-stack engine. The separate split accordion is gone. |
+| Key-value inline | One component (`ru-meta`) and one page (`/disp-meta`). |
+| Loading | The auto skeleton (`[ruSkeleton]`) is the default loading state. Components that load take `loading` and forward it; write no per-component skeleton markup. |
+| Scroll fade | One directive, `[ruScrollFade]` in `layout`, fades scroll edges everywhere (scroll area, option lists, tab rows, dialogs, drawers). |
+| Overlay settings | `provideRuOverlays({ scrollBehavior })` sets what open floats do on page scroll for its part of the app. Menus and other triggers read it instead of replacing it with their own config; unset, menus block and context menus close. Floats keep 8px from the screen edge. |
+| Week start | Calendars and date pickers start on Monday. An app-level `provideDatePickerConfig({ firstDayOfWeek })` wins, and each calendar also takes a `firstDayOfWeek` input. |
+| Touch targets | On coarse pointers every control's hit area is at least 40px through the shared `touch-target` mixin or the `ru-touch` class, without changing its look. |
+| Off screen | Canvases, marquees, text loops and other loops pause off screen and in hidden tabs. Showcase previews return to their resting state when their card leaves view. |
+| Text selection | `::selection` uses the `--selection-bg` / `--selection-fg` tokens (ruby tint), set per theme. |
+| Screen readers and rolling numbers | A sliding number announces by default; turn `announce` off where a slider, spinbutton or divider already exposes the value. The slider's `valueText` sets what is read. |
+| Curves | Sparkline and charts share the charts' monotone curve; the separate `smoothLinePath` export was removed. |
+| Status colours | Set A (green, amber, blue, tomato-red danger) is the only set. |
+| Cut | Glyph widgets, device mockup, `ru-deck` (merged into the carousel as `look="deck"`), split accordion, the dot headline block, magnetic hover, the icon `draw` morph style and the duplicate key-value page. |
+| Blocks | Every block with a heading takes `layout` stacked or aside. Blocks stay thin and are built only from library pieces. |
 
 An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/Projects/ruby-ui-old`.
 
 ## Open questions
 
 1. **v1 scope:** keep all 157 rows in `components-v1.md` or drop the 38 P2 rows (→ 119)?
-4. **Status colors:** set A (green, amber, blue, red-orange danger) ships as the default; sets B and C
-   are on the Colors page. Pick one.
 5. **Shape engine cost:** plain CSS corners for very small or very numerous elements (table cells,
    virtual list rows), the engine for surfaces?
 6. **SSR:** how shaped elements look before hydration (CSS fallback paint).

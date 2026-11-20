@@ -59,6 +59,9 @@ mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for 
 10% / 14%, so dark mode stays ruby). `--scrim` dims the page behind dialogs, drawers and the command
 palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter spotlight version.
 
+`--selection-bg` / `--selection-fg` paint `::selection` on the whole page: `--accent-fg` at 22%
+(light) or 32% (dark) behind `--fg` text, so selected text reads in both themes.
+
 ### Sizes and shared values
 
 In `_tokens.scss`. Heights multiply by `--density`.
@@ -92,10 +95,8 @@ step by `--density`, like control heights do.
 | Danger | red | `--danger-*`, same parts |
 
 Danger is brighter and more orange than ruby (`#e03c1b` against `#a50f18`), so a destructive button
-and a primary button never look alike. The Colors page shows this set (A) next to two candidates:
-B "cool shift" (teal, amber, indigo, pink) and C "bright signal" (lime, yellow, cyan, orange). A is
-the default until the user picks; switching is one call to the `status-roles` mixin in
-`_theme.scss`.
+and a primary button never look alike. This set (A, "tomato danger") was picked on 2026-11-20 and
+is the only one; the `status-roles` mixin in `_theme.scss` emits it.
 
 ## Type
 
@@ -166,6 +167,10 @@ corners match everywhere and work in every browser.
 - **Layers:** `ruLayer="-2|-1|0|1|2"` sets the `--s-*` paint from the bundle, with hover and pressed
   paint when the element also has `ruInteractive`. On +1, `ruPaint` picks `surface` (cards, `--s1-*`,
   the default), `control` (raised controls, `--p1-*`) or `primary` (ruby fill, `--pri-*`).
+- **Buttons:** `primary` and `danger` wear the pillow cap (the call to action). `secondary`, the
+  default, is a quiet neutral fill (`data-paint="quiet"`, tweak with `--btn-quiet` and
+  `--btn-quiet-hover`) that does not stand out. `raised` is the +1 control cap used by triggers,
+  toolbars and icon buttons on a tray. `ghost` has no layer until hovered.
 - **Fallback:** until the engine draws (SSR, no JS), a `[data-layer]` element paints a plain CSS
   gradient and 1px ring with its own G1 corners. The engine sets `data-shaped` once drawn.
 
@@ -180,7 +185,17 @@ In `foundations/shape/joins.ts`. Group and bridge take their boxes from `[ruShap
 | `edgeNotchShape` | The edge nearest the target is cut around it with an even gap, meeting the edge in curved shoulders. The arc is centred on the target; when the target sits half outside the edge, the walls flare instead of the arc shrinking. | `--notch-gap` (6px), `--notch-shoulder` (10px) |
 
 Because the group kind derives corners from gaps, a component animates only the gaps (margins) and
-the corners follow on the same spring. The split accordion works this way.
+the corners follow on the same spring. The accordion works this way.
+
+### Fused runs (`ru-fuse`)
+
+`ru-fuse` (`foundations/fuse`) is the one primitive for items that sit next to each other and
+fuse into one shape while they are "on": selected toggles, filled rating pills, toolbar buttons,
+selected list rows, the number field's side buttons and table pills. Give it the items (elements
+or a selector) and which are on; it draws one `groupShape` per run behind them and springs the
+runs as items turn on, turn off, reorder or leave. `paint` picks the +1 paint, `tint`
+(`--selected-fill`) or `none`; `seam` draws a hairline between fused items. Do not hand-roll a
+fused group with `groupShape` for this.
 
 ### Animated redraws
 
@@ -212,7 +227,9 @@ const stop = animator.drive((now) => {
 | Tabs | Active tab joins the panel with two concave corners (`tabs` kind). |
 | Card | Notch cut around the corner button with an even 6px gap (`notch` kind). |
 | Toast | Icon badge sits in a corner notch with curved shoulders (`badge-notch` kind). |
-| Split accordion | Closed items fuse into one card; where widths step, the joins are concave (`groupShape`). |
+| Accordion | Closed items fuse into one card; where widths step, the joins are concave (`groupShape`). |
+| Fused runs | Neighbouring "on" items share one shape with concave joins (`ru-fuse`). |
+| Menu | An open submenu grows out of the parent menu as one surface with a concave join. |
 | Swap field, player | A round button sits in a notch in the middle of an edge (`edgeNotchShape`). |
 | Bridge | Two cards joined by a concave waist that can pinch off (`bridgeShape`). |
 
@@ -227,6 +244,12 @@ const stop = animator.drive((now) => {
 - **Focus:** 2px `--focus` (ruby), offset 2px (`--focus-width`, `--focus-offset`). Shaped elements
   draw the ring as a second SVG path that follows the outline, notches included, instead of
   `outline`. Components can show it with `--s-focus: 1` (fields on `:focus-within`).
+- **Touch targets:** on coarse pointers every control's hit area grows to 40px each way without
+  changing its look. SCSS components include `interactions.touch-target` once (the element must
+  be positioned and leave `::after` free); plain-CSS components add the `ru-touch` class.
+- **Scroll edges:** scrollers fade their edges where more content hides with `[ruScrollFade]`
+  (`layout/scroll-fade.ts`). Each fade grows with the distance left to scroll, up to 28px
+  (`RU_SCROLL_FADE`). `ru-scroll-area` uses the same directive.
 
 ## Stacking
 

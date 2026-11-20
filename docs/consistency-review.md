@@ -1,5 +1,8 @@
 # Consistency review (night run, 2026-11-20)
 
+> Record from the night run, before the picks were applied. Some files, pages and components named
+> here were cut or changed since; check `components-v1.md` and `api.md` for the current state.
+
 About 20 agents built the library in parallel. This review compares their groups against each other
 and against the sketch. Each item names the files, the screenshot that shows the problem, and one
 standard to fix it to. A fixer agent can work through the list from the top.
