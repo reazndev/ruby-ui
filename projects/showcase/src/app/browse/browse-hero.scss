@@ -15,15 +15,6 @@
 
   canvas, .fx { position: absolute; inset: 0; }
 
-  // The foot melts into the page around the hero (--outer-page is read outside the dark scope).
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 140px;
-    background: linear-gradient(transparent, var(--outer-page, var(--page)));
-    pointer-events: none;
-  }
   // The ASCII glyphs are monospace (docs/decisions.md: ASCII renderers need a monospace font).
   .fx { font-family: var(--font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace); }
 }

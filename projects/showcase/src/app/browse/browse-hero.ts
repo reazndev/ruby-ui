@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, model, signal } from '@angular/core';
 import {
   RuAscii,
   RuCopyButton,
@@ -18,6 +18,7 @@ import {
   RuStagger,
   RuTextReveal,
   RuTextScramble,
+  RuTheme,
   RuToggle,
   ruRotateCcw,
   ruSearch,
@@ -63,7 +64,7 @@ function store(key: string, value: string): void {
  * The browse page's hero: an animated gradient (raw or under one of the pixel effects), a headline
  * that animates in, the install line and the search field. A corner switcher swaps the backdrop
  * and the headline effect live, so the options can be compared; both choices are remembered.
- * The hero is dark in both themes.
+ * Follows the active theme so the gradient melts seamlessly into the page in both light and dark.
  */
 @Component({
   selector: 'sc-browse-hero',
@@ -89,18 +90,19 @@ function store(key: string, value: string): void {
     RuToggle,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { 'data-theme': 'dark' },
   template: `
     <div class="backdrop">
       @switch (backdrop()) {
         @case ('dither') {
-          <div class="fx" ruDither [palette]="ditherPalette"><canvas ruGradient></canvas></div>
+          <div class="fx" ruDither [palette]="ditherPalette"><canvas ruGradient [resolution]="0.5" [grain]="0"></canvas></div>
         }
         @case ('ascii') {
-          <div class="fx" ruAscii color="sampled"><canvas ruGradient></canvas></div>
+          <div class="fx" ruAscii color="sampled"><canvas ruGradient [resolution]="0.5" [grain]="0"></canvas></div>
         }
         @case ('halftone') {
-          <div class="fx" ruPixelFx="halftone" color="sampled"><canvas ruGradient></canvas></div>
+          <div class="fx" ruPixelFx="halftone" [color]="halftoneColor()">
+            <canvas ruGradient [colors]="halftoneSource()" [resolution]="0.5" [grain]="0"></canvas>
+          </div>
         }
         @default {
           <canvas ruGradient></canvas>
@@ -184,8 +186,21 @@ export class BrowseHero {
   protected readonly replayIcon = ruRotateCcw;
   protected readonly backdrops = BACKDROPS;
   protected readonly headlineEffects = HEADLINE_FX;
-  /** Dark to light: the ground, two rubies, and a pale blush for the brightest band. */
-  protected readonly ditherPalette = ['--page', '--ruby-deep', '--ruby-bright', '--ruby-900'];
+  private readonly theme = inject(RuTheme);
+
+  /** Real brand palette only: ground, deep ruby shadow, brand ruby, and bright ruby. */
+  protected readonly ditherPalette = ['--page', '--ruby-deep', '--ruby-700', '--ruby-bright'];
+  /**
+   * Halftone dot radius follows Rec.709 luminance. Pure red has low luma (~0.26), so in dark mode
+   * we drive dot radius from a high-contrast neutral ramp while drawing every dot in --ruby-bright;
+   * in light mode sampled ruby already spans dark-to-light cleanly.
+   */
+  protected readonly halftoneColor = computed(() => (this.theme.resolved() === 'dark' ? '--ruby-bright' : 'sampled'));
+  protected readonly halftoneSource = computed<readonly string[]>(() =>
+    this.theme.resolved() === 'dark'
+      ? ['--page', '--gray-600', '--gray-700', '--gray-900', '--fg']
+      : ['--page', '--ruby-deep', '--ruby-800', '--ruby-700', '--ruby-bright'],
+  );
 
   protected readonly backdrop = signal<Backdrop>(stored(BACKDROP_KEY, BACKDROPS, 'raw'));
   protected readonly headlineFx = signal<HeadlineFx>(stored(HEADLINE_KEY, HEADLINE_FX, 'blur'));
