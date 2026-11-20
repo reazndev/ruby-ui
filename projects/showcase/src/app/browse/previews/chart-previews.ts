@@ -44,7 +44,7 @@ export class BarChartPreview {
       this.seed.set(seed);
       this.active.set(active);
     };
-    previewLoop([show(0, null), show(0, 2), show(1, 2), show(1, 1), show(2, null)]);
+    previewLoop([show(0, null), show(0, 1), show(1, 1), show(1, 0), show(2, null)]);
   }
 }
 

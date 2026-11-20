@@ -250,7 +250,7 @@ export class DockPreview {
       }
     </ru-content-swap>
   `,
-  styles: ':host { zoom: 0.8; } ru-content-swap { justify-items: center; }',
+  styles: ':host { zoom: 0.8; } ru-morph-dialog { display: block; width: 170px; }',
 })
 export class MorphDialogPreview {
   protected readonly variant = signal<RuMorphDialogVariant>('stack');

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   RuAnimateHeight,
   RuButton,
@@ -23,7 +23,7 @@ import {
   ruCopy,
   ruSparkles,
 } from '@ruby/ui';
-import { previewLoop } from '../preview';
+import { PreviewState, previewLoop } from '../preview';
 
 
 /** Rows come and go; the card's height follows instead of jumping. */
@@ -104,18 +104,32 @@ export class ContentSwapPreview {
   }
 }
 
-/** Words cycle in place, letter by letter, and the line's width follows. Its own timer. */
+/**
+ * Words cycle in place, letter by letter, and the line's width follows. The text loop keeps its
+ * own timer and changes words even at Instant, so it is mounted only while the card plays; the
+ * rest of the time the first word stands still.
+ */
 @Component({
   selector: 'sc-text-loop-preview',
   imports: [RuTextLoop],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<p>Feels <ru-text-loop class="word" [words]="words" /></p>`,
+  template: `
+    <p>
+      Feels
+      @if (playing()) {
+        <ru-text-loop class="word" [words]="words" />
+      } @else {
+        <span class="word">{{ words[0] }}</span>
+      }
+    </p>
+  `,
   styles: `
     p { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; }
     .word { color: var(--accent-fg); }
   `,
 })
 export class TextLoopPreview {
+  protected readonly playing = inject(PreviewState).playing;
   protected readonly words = ['tactile', 'quick', 'quiet', 'precise'];
 }
 
