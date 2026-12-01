@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBento, RuBentoItem, RuCard, RuCardAction, RuSegmented, RuSlider, RuSlidingNumber, RuToggle, ruArrowUpRight, ruSparkles } from '@ruby/ui';
+import { RuBento, RuBentoItem, RuCard, RuCardAction, RuSegmented, RuSlider, RuSlidingNumber, RuToggle, ruArrowUpRight, ruSparkles } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

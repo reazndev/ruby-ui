@@ -152,7 +152,7 @@ combine. All of it scales with the motion speed and does nothing at Instant.
 ## API
 
 ```ts
-import { RuIcon, ruCheck, ruCopy } from '@ruby/ui';
+import { RuIcon, ruCheck, ruCopy } from '@reazndev/ruby-ui';
 ```
 
 ```html

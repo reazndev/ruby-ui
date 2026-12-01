@@ -35,7 +35,7 @@ import {
   ruTrash2,
   ruUnderline,
   ruUndo2,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { hot, pointAt, pointer, press } from './sim';
 
@@ -183,8 +183,8 @@ export class ToggleButtonPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="snippet" ruShape ruLayer="-1">
-      <code>npm i &#64;ruby/ui</code>
-      <button ruCopyButton value="npm i @ruby/ui" aria-label="Copy command"></button>
+      <code>npm i &#64;reazndev/ruby-ui</code>
+      <button ruCopyButton value="npm i @reazndev/ruby-ui" aria-label="Copy command"></button>
     </div>
     <button ruCopyButton value="https://ruby.dev/r/8f2a">Copy link</button>
   `,

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuProgressiveBlur, RuSegmented, RuToggle } from '@ruby/ui';
+import { RuProgressiveBlur, RuSegmented, RuToggle } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({

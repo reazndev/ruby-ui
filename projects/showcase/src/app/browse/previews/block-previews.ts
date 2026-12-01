@@ -20,7 +20,7 @@ import {
   RuSlidingNumber,
   RuSwitch,
   ruArrowRight,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
 import { previewLoop } from '../preview';

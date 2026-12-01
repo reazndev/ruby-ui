@@ -24,7 +24,7 @@ import {
   ruTimer,
   ruUser,
   ruUserPlus,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 
 /** Demo data for the command menu: a small issue tracker. `say` reports what ran. */
 export function demoCommands(theme: RuTheme, motion: RuMotion, say: (text: string) => void): RuCommand[] {

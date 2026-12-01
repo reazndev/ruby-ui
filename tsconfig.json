@@ -14,7 +14,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@ruby/ui": [
+      "@reazndev/ruby-ui": [
         "./projects/ui/src/public-api.ts"
       ]
     }

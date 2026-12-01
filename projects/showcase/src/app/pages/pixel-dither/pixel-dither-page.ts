@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DitherAlgorithm, PixelTrigger } from '@ruby/ui';
+import { DitherAlgorithm, PixelTrigger } from '@reazndev/ruby-ui';
 import { DEMO, DemoSource, NOTCH, PIXEL_IMPORTS, REPLAY_ICON, pickOptions } from '../pixel-shared/pixel-shared';
 
 const ALGORITHMS: DitherAlgorithm[] = ['atkinson', 'floyd-steinberg', 'bayer2', 'bayer4', 'bayer8', 'blue-noise'];

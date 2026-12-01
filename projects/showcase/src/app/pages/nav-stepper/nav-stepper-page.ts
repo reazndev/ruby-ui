@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RU_STEPPER, RuSegmented, RuSwitch, RuToggle } from '@ruby/ui';
+import { RU_STEPPER, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

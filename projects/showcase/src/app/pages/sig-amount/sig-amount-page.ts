@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAmountCurrency, RuAmountField } from '@ruby/ui';
+import { RuAmountCurrency, RuAmountField } from '@reazndev/ruby-ui';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 const EUR: RuAmountCurrency = { code: 'EUR', symbol: '€', rate: 1.08, balance: 2480, hue: 'indigo' };

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuButton, RuEmptyState, RuProgress, RuSegmented, RuSelect, RuSwitch, RuToggle, ruListChecks } from '@ruby/ui';
+import { RuButton, RuEmptyState, RuProgress, RuSegmented, RuSelect, RuSwitch, RuToggle, ruListChecks } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { REVIEW_ITEMS, ReviewItem, ReviewStatus } from './items';
 import { STATUS_LABEL, ScReviewItem } from './review-item';

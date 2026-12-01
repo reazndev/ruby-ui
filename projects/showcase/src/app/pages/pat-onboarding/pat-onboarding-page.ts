@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButton, RuOnboardingChecklist, RuOnboardingLook, RuOnboardingStep, RuSegmented, RuToggle, ruRotateCcw } from '@ruby/ui';
+import { RuButton, RuOnboardingChecklist, RuOnboardingLook, RuOnboardingStep, RuSegmented, RuToggle, ruRotateCcw } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const STEPS: RuOnboardingStep[] = [

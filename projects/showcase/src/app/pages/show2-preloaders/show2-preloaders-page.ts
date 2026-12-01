@@ -8,7 +8,7 @@ import {
   RuShapeClip,
   RuWordsPreloader,
   ruRotateCcw,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 type Point = { x: number; y: number };

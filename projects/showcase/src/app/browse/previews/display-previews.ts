@@ -13,7 +13,7 @@ import {
   RuTabPanel,
   RuTabs,
   ruPlus,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 const PEOPLE = ['Mia Chen', 'Ada Lovelace', 'Sam Ortiz', 'Noor Haddad', 'Lea Brandt'].map((name) => ({ name }));

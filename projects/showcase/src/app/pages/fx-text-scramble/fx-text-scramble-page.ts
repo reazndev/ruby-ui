@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSegmented, RuTextReveal, RuTextScramble, RuToggle, ruRotateCcw } from '@ruby/ui';
+import { RuSegmented, RuTextReveal, RuTextScramble, RuToggle, ruRotateCcw } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live'];

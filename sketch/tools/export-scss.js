@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Writes the sketch's palette and layer tokens as SCSS maps for @ruby/ui, so the library keeps one
+/* Writes the sketch's palette and layer tokens as SCSS maps for @reazndev/ruby-ui, so the library keeps one
    source of truth: run `node sketch/palette.js` after changing hues, then this script.
 
      node sketch/tools/export-scss.js   → projects/ui/styles/_palette.scss, _layers.scss */

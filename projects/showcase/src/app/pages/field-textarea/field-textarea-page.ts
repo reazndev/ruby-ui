@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuIconButton, RuSegmented, RuSwitch, RuTextarea, RuToggle, ruArrowUp, ruAtSign, ruPaperclip } from '@ruby/ui';
+import { RuIconButton, RuSegmented, RuSwitch, RuTextarea, RuToggle, ruArrowUp, ruAtSign, ruPaperclip } from '@reazndev/ruby-ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 @Component({

@@ -1,4 +1,4 @@
-import { RuIcon, RuInteractive, RuLayer, RuSegmented, RuShape, RuSwitch, RuToggle } from '@ruby/ui';
+import { RuIcon, RuInteractive, RuLayer, RuSegmented, RuShape, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the signature pages: the page kit, paint and states, and the tweak controls. */

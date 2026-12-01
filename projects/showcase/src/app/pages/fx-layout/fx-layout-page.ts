@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuLayout, ruBell, ruShuffle } from '@ruby/ui';
+import { RuLayout, ruBell, ruShuffle } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];

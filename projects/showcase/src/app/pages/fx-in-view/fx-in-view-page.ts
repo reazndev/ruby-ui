@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuInView, RuSegmented, RuStagger, RuToggle, ruRotateCcw } from '@ruby/ui';
+import { RuInView, RuSegmented, RuStagger, RuToggle, ruRotateCcw } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({

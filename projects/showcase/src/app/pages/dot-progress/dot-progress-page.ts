@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { DotShape, RuDotBar, RuDotRing, RuIconButton, ruPlay, ruRotateCcw } from '@ruby/ui';
+import { DotShape, RuDotBar, RuDotRing, RuIconButton, ruPlay, ruRotateCcw } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { DOT_COLORS, TWEAK_IMPORTS } from '../dot-kit/dot-kit';
 

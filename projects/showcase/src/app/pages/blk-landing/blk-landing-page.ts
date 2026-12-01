@@ -12,7 +12,7 @@ import {
   RuSiteFooter,
   RuTopBar,
   ruArrowRight,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../blk-shared/blk-data';
 import { ScBentoDemo, ScHeroDemo } from '../blk-shared/blk-demos';
 

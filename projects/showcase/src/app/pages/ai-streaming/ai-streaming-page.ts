@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuStreamingText, ruRotateCcw } from '@ruby/ui';
+import { RuStreamingText, ruRotateCcw } from '@reazndev/ruby-ui';
 import { AI_IMPORTS, DEMO_ANSWER, FakeStream, fakeStream, streamsOfPage } from '../ai-shared/ai';
 
 @Component({

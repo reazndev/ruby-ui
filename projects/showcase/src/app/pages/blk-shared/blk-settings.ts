@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { RuBlockAlign, RuBlockLayout, RuSegmented, RuToggle } from '@ruby/ui';
+import { RuBlockAlign, RuBlockLayout, RuSegmented, RuToggle } from '@reazndev/ruby-ui';
 
 /** The shared heading inputs of every block, as switches above a block page's demos. */
 @Component({

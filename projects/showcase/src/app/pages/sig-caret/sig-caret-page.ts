@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSmoothCaret, ruAtSign, ruLock, ruSearch } from '@ruby/ui';
+import { RuSmoothCaret, ruAtSign, ruLock, ruSearch } from '@reazndev/ruby-ui';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 @Component({

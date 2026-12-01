@@ -13,7 +13,7 @@ import {
   RuTableNarrow,
   RuToggle,
   ruRotateCw,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { USAGE, Usage } from '../data-shared/demo-data';
 import { demoLoad } from '../data-shared/demo-load';

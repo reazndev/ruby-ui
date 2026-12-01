@@ -17,7 +17,7 @@ import {
   ruLayers,
   ruList,
   ruPaperclip,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { PreviewStep, previewLoop } from '../preview';
 import { FIT } from './fit';
 

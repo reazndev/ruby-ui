@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RuRadio, RuRadioGroup, RuSegmented, RuSwitch, RuToggle } from '@ruby/ui';
+import { RuRadio, RuRadioGroup, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 

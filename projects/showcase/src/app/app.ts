@@ -37,7 +37,7 @@ import {
   ruMoon,
   ruSearch,
   ruSun,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { filter, map } from 'rxjs';
 import { BROWSE_SEARCH_ID } from './browse/search-id';
 import { PAGES, PAGE_GROUPS, ShowcasePage } from './pages/registry';

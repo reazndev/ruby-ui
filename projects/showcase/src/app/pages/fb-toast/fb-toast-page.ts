@@ -12,7 +12,7 @@ import {
   RuToaster,
   RuToggle,
   ruRotateCw,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const SAMPLES: Record<RuToastStatus, RuToastData> = {

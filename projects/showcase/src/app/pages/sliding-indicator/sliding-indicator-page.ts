@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
-import { RuHoverZone, RuIndicator, RuLayer, RuShape } from '@ruby/ui';
+import { RuHoverZone, RuIndicator, RuLayer, RuShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

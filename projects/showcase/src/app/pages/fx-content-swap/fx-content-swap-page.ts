@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuContentSwap, RuSegmented, RuToggle, ruCheck, ruChevronLeft, ruChevronRight, ruCopy } from '@ruby/ui';
+import { RuContentSwap, RuSegmented, RuToggle, ruCheck, ruChevronLeft, ruChevronRight, ruCopy } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

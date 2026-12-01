@@ -1,4 +1,4 @@
-import { RuPickOption, ruCircle, ruCircleCheck, ruCircleX, ruClock, ruLoaderCircle } from '@ruby/ui';
+import { RuPickOption, ruCircle, ruCircleCheck, ruCircleX, ruClock, ruLoaderCircle } from '@reazndev/ruby-ui';
 
 /** Demo data shared by the picker pages. */
 export const STATUSES: RuPickOption<string>[] = [

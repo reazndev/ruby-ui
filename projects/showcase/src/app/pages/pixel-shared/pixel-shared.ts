@@ -1,4 +1,4 @@
-import { RuPickOption, RuAscii, RuAsciiArt, RuAspectFrame, RuDither, RuIconButton, RuPixelFx, notchShape, ruRotateCcw } from '@ruby/ui';
+import { RuPickOption, RuAscii, RuAsciiArt, RuAspectFrame, RuDither, RuIconButton, RuPixelFx, notchShape, ruRotateCcw } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { TWEAK_IMPORTS } from '../dot-kit/dot-kit';
 

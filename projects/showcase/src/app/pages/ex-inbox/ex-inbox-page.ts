@@ -26,7 +26,7 @@ import {
   ruMenu,
   ruMessageSquare,
   ruPaperclip,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { DEMO_SHORT } from '../ai-shared/ai';
 import { ChatDemo } from '../ai-shared/chat-demo';
 import { ScExShell } from '../ex-shared/ex-shell';

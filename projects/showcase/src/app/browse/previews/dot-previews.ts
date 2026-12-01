@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DotIconName, DotTransitionName, RuDotBar, RuDotChart, RuDotIcon, RuDotRing, RuDotText } from '@ruby/ui';
+import { DotIconName, DotTransitionName, RuDotBar, RuDotChart, RuDotIcon, RuDotRing, RuDotText } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 const WORDS: { text: string; transition: DotTransitionName }[] = [

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuShowcaseFrame, RuSwitch, ruPlus } from '@ruby/ui';
+import { RuShowcaseFrame, RuSwitch, ruPlus } from '@reazndev/ruby-ui';
 import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 const SOURCE = `<button ruButton variant="primary" [icon]="ruPlus">New issue</button>

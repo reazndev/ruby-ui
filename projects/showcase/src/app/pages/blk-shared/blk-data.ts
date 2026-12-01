@@ -12,7 +12,7 @@ import {
   ruLayers,
   ruPalette,
   ruZap,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 
 /** Demo content shared by the block pages and the landing page. */
 

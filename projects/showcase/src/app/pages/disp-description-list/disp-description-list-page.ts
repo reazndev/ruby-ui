@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAutoSkeleton, RuCard, RuDescriptionLayout, RuDescriptionList, RuDescriptionSurface } from '@ruby/ui';
+import { RuAutoSkeleton, RuCard, RuDescriptionLayout, RuDescriptionList, RuDescriptionSurface } from '@reazndev/ruby-ui';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 
 interface Pair {

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, inject, signal, viewChild } from '@angular/core';
 import { NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
-import { RU_DIALOG, RuButton, RuIconButton, RuSwitch, ruPencil, ruSettings } from '@ruby/ui';
+import { RU_DIALOG, RuButton, RuIconButton, RuSwitch, ruPencil, ruSettings } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 

@@ -19,7 +19,7 @@ import {
   ruCode,
   ruLayers,
   ruPaperclip,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { DEMO_SHORT } from './ai';
 import { ChatDemo, DEMO_HISTORY, DemoMessage } from './chat-demo';
 

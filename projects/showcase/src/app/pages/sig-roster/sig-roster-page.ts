@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuAutoSkeleton, RuRoster, RuRosterPerson } from '@ruby/ui';
+import { RuAutoSkeleton, RuRoster, RuRosterPerson } from '@reazndev/ruby-ui';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 const TEAM: RuRosterPerson[] = [

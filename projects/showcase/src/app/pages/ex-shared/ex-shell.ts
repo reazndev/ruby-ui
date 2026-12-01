@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RU_SIDEBAR, ruFolder, ruHouse, ruInbox, ruLayers, ruSettings, ruUsers } from '@ruby/ui';
+import { RU_SIDEBAR, ruFolder, ruHouse, ruInbox, ruLayers, ruSettings, ruUsers } from '@reazndev/ruby-ui';
 
 /** The pages of the demo app. Each example screen marks its own one active. */
 const NAV = [

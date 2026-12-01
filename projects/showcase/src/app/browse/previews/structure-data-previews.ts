@@ -28,7 +28,7 @@ import {
   ruMessageSquare,
   ruZap,
   ruUser,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop, typing } from '../preview';
 
 /** The pointer moves along the team: the ruby dot springs to each face and the name rolls. */

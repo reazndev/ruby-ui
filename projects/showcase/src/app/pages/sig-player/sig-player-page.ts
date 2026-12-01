@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { RuPinchPlayer, RuPinchPlayerPaint } from '@ruby/ui';
+import { RuPinchPlayer, RuPinchPlayerPaint } from '@reazndev/ruby-ui';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 const LENGTH = 214; // seconds

@@ -41,7 +41,7 @@ import {
   ruPlus,
   ruRefreshCw,
   ruSearch,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { Router } from '@angular/router';
 import { ScExShell } from '../ex-shared/ex-shell';
 import { EX_RANGES, ExRange, KEYS, Key, exCommands } from './dashboard-data';

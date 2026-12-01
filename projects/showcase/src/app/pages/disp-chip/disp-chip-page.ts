@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAvatar, RuChip, RuChipVariant, RuTone, ruRotateCcw } from '@ruby/ui';
+import { RuAvatar, RuChip, RuChipVariant, RuTone, ruRotateCcw } from '@reazndev/ruby-ui';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 const TAGS: { label: string; tone: RuTone }[] = [

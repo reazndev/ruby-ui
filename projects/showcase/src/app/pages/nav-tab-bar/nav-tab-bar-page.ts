@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuSegmented, RuSwitch, RuTabBar, RuTabBarItem, RuToggle, ruBell, ruHouse, ruMessageCircle, ruSearch, ruUser } from '@ruby/ui';
+import { RuSegmented, RuSwitch, RuTabBar, RuTabBarItem, RuToggle, ruBell, ruHouse, ruMessageCircle, ruSearch, ruUser } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

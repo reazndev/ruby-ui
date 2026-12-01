@@ -16,7 +16,7 @@ import {
   RuStatusDot,
   ruInbox,
   ruPlus,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { FIT } from './fit';
 

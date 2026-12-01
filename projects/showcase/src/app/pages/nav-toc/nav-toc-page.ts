@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuSwitch, RuToc, RuTocItem } from '@ruby/ui';
+import { RuSwitch, RuToc, RuTocItem } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

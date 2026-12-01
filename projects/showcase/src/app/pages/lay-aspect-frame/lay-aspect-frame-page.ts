@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAspectFrame, RuSegmented, RuToggle, notchShape, ruExpand } from '@ruby/ui';
+import { RuAspectFrame, RuSegmented, RuToggle, notchShape, ruExpand } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

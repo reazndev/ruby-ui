@@ -7,7 +7,7 @@ import {
   RuShape,
   RuSwitch,
   RuToggle,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 type CopyVariant = 'auto' | 'ghost' | 'secondary' | 'raised';
@@ -20,8 +20,8 @@ type CopyVariant = 'auto' | 'ghost' | 'secondary' | 'raised';
     <sc-page title="Copy button" lede="Copies, then morphs to a check. The look follows the content: an icon alone stays a ghost, with text the label swaps too.">
       <sc-section title="Icon only and with text">
         <div class="snippet" ruShape ruLayer="-1">
-          <code>npm i &#64;ruby/ui</code>
-          <button ruCopyButton value="npm i @ruby/ui" aria-label="Copy command"></button>
+          <code>npm i &#64;reazndev/ruby-ui</code>
+          <button ruCopyButton value="npm i @reazndev/ruby-ui" aria-label="Copy command"></button>
         </div>
         <button ruCopyButton value="https://ruby.dev/r/8f2a">Copy link</button>
       </sc-section>
@@ -61,7 +61,7 @@ type CopyVariant = 'auto' | 'ghost' | 'secondary' | 'raised';
                 [variant]="copyVariant()"
                 [size]="size()"
                 [disabled]="disabled()"
-                value="npm i @ruby/ui"
+                value="npm i @reazndev/ruby-ui"
                 aria-label="Copy command"
               ></button>
             }

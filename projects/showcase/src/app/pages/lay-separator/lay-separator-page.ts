@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuCard, RuSeparator, ruBold, ruItalic, ruLink, ruUnderline } from '@ruby/ui';
+import { RuCard, RuSeparator, ruBold, ruItalic, ruLink, ruUnderline } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

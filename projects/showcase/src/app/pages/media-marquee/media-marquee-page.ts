@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuImage, RuMarquee, RuSegmented, RuSwitch, RuToggle, ruBox, ruLayers, ruPalette, ruSparkles, ruType, ruZap } from '@ruby/ui';
+import { RuImage, RuMarquee, RuSegmented, RuSwitch, RuToggle, ruBox, ruLayers, ruPalette, ruSparkles, ruType, ruZap } from '@reazndev/ruby-ui';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({

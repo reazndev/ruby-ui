@@ -9,7 +9,7 @@ import {
   ruDatabase,
   ruLock,
   ruUsers,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 interface Row {

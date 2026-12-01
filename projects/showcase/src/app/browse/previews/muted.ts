@@ -1,5 +1,5 @@
 import { Provider } from '@angular/core';
-import { RuAnnouncer, RuHotkeys } from '@ruby/ui';
+import { RuAnnouncer, RuHotkeys } from '@reazndev/ruby-ui';
 
 /**
  * Providers for a preview that shows a component with app-wide side effects (the save bar binds

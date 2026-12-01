@@ -21,7 +21,7 @@ import {
   ruLink,
   ruPencil,
   ruTrash2,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { InStage } from '../in-stage';
 import { previewLoop } from '../preview';
 

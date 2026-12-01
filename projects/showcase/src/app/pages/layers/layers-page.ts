@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuLayer, RuLayerLevel, RuPaint, RuShape } from '@ruby/ui';
+import { RuLayer, RuLayerLevel, RuPaint, RuShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Tile {

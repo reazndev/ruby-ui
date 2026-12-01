@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
-import { RuDropzone, RuDropzoneVariant, RuFileItem, RuFileList, RuSegmented, RuSwitch, RuToggle } from '@ruby/ui';
+import { RuDropzone, RuDropzoneVariant, RuFileItem, RuFileList, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface DemoFile {

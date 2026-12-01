@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RU_COMMAND_MENU, RuButton, RuHotkeys, RuKbd, RuMotion, RuSegmented, RuTheme, RuToaster, RuToggle, injectHotkey, ruSearch } from '@ruby/ui';
+import { RU_COMMAND_MENU, RuButton, RuHotkeys, RuKbd, RuMotion, RuSegmented, RuTheme, RuToaster, RuToggle, injectHotkey, ruSearch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { demoCommands } from './demo-commands';
 

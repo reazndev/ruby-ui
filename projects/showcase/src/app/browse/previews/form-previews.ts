@@ -32,7 +32,7 @@ import {
   RuTextarea,
   ruAtSign,
   ruSearch,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop, typing } from '../preview';
 import { press, typeInto } from './sim';
 

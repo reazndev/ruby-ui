@@ -12,7 +12,7 @@ import {
   RuStat,
   RuSwitch,
   RuToggle,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { EX_RANGES, ExRange, KEYS } from '../../pages/ex-dashboard/dashboard-data';
 import { CONVERSATIONS } from '../../pages/ex-inbox/inbox-data';
 import { previewLoop } from '../preview';

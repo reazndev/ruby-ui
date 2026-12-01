@@ -1,11 +1,11 @@
 # API reference
 
-Every public component, directive and pipe in `@ruby/ui`, grouped like `components-v1.md`.
+Every public component, directive and pipe in `@reazndev/ruby-ui`, grouped like `components-v1.md`.
 Generated from the `input()`, `model()` and `output()` declarations in `projects/ui/src/lib` on
-2026-11-20, after the picks were applied. Import everything from `@ruby/ui`.
+2026-11-20, after the picks were applied. Import everything from `@reazndev/ruby-ui`.
 
 ```ts
-import { RuButton, RuIcon, ruCheck } from '@ruby/ui';
+import { RuButton, RuIcon, ruCheck } from '@reazndev/ruby-ui';
 ```
 
 ## How to read the tables

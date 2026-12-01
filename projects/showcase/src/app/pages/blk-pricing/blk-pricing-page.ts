@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBlockAlign, RuBlockLayout, RuPricing, RuPricingPeriod } from '@ruby/ui';
+import { RuBlockAlign, RuBlockLayout, RuPricing, RuPricingPeriod } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { TIERS } from '../blk-shared/blk-data';
 import { ScBlockSettings } from '../blk-shared/blk-settings';

@@ -1,18 +1,31 @@
 {
-  "name": "@ruby/ui",
+  "name": "@reazndev/ruby-ui",
   "version": "0.0.1",
+  "description": "Angular component library with G2 corners, inverted corners, lowkey 3D surfaces and one global motion speed.",
+  "keywords": ["angular", "components", "ui", "design-system", "ng-primitives"],
+  "homepage": "https://reazndev.github.io/ruby-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reazndev/ruby-ui.git",
+    "directory": "projects/ui"
+  },
+  "bugs": "https://github.com/reazndev/ruby-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
+    "@angular/cdk": "^22.0.0",
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
-    "@angular/cdk": "^22.0.0",
-    "ng-primitives": "^0.132.0"
+    "@angular/forms": "^22.3.0",
+    "ng-primitives": "^0.132.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
   },
   "sideEffects": false,
   "exports": {
-    ".": "./src/public-api.ts",
-    "./styles/*": {
-      "sass": "./styles/*",
-      "default": "./styles/*"
-    }
+    ".": "./src/public-api.ts"
   }
 }

@@ -1,4 +1,4 @@
-import { RuChartSeries } from '@ruby/ui';
+import { RuChartSeries } from '@reazndev/ruby-ui';
 
 /** Demo data for the chart pages: seeded, so screenshots stay the same between runs. */
 function seeded(seed: number): () => number {

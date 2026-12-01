@@ -13,7 +13,7 @@ import {
   ruBold,
   ruItalic,
   ruUnderline,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** Files get checked one by one; the parent goes from empty to mixed to full. */

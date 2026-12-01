@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuAreaChart, RuBarChart, RuChartSeries, RuChartSlice, RuChartState, RuDonutChart, RuLineChart } from '@ruby/ui';
+import { RuAreaChart, RuBarChart, RuChartSeries, RuChartSlice, RuChartState, RuDonutChart, RuLineChart } from '@reazndev/ruby-ui';
 import { WEEKDAYS, dayLabels, jitter, requests, tokensByModel } from '../../pages/chart-data/chart-data';
 import { previewLoop } from '../preview';
 

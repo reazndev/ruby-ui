@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBlockAlign, RuBlockLayout, RuButton, RuCtaBand, ruArrowRight } from '@ruby/ui';
+import { RuBlockAlign, RuBlockLayout, RuButton, RuCtaBand, ruArrowRight } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScBlockSettings } from '../blk-shared/blk-settings';
 

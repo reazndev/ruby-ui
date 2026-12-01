@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { RuSlider } from '@ruby/ui';
+import { RuSlider } from '@reazndev/ruby-ui';
 
 /** A Tweak section slider with its name shown beside it; `ru-slider` alone names it for screen readers only. */
 @Component({

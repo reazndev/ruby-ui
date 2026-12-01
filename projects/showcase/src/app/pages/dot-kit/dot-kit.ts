@@ -1,5 +1,5 @@
 import { DestroyRef, inject } from '@angular/core';
-import { RuField, RuInput, RuSegmented, RuSelect, RuSwitch, RuToggle } from '@ruby/ui';
+import { RuField, RuInput, RuSegmented, RuSelect, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
 import { TweakSlider } from './tweak-slider';
 
 /** Calls `fn` every `ms` until the page is destroyed. */

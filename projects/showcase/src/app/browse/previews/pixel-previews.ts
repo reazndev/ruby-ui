@@ -17,7 +17,7 @@ import {
   ruSearch,
   ruSettings,
   ruUserPlus,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop, typing } from '../preview';
 
 const MEDIA = ':host { position: absolute; inset: 0; } figure { position: absolute; inset: 0; margin: 0; } img { width: 100%; height: 100%; object-fit: cover; display: block; }';

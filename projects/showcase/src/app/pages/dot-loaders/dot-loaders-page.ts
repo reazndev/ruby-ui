@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DotLoaderVariant, DotShape, RuDotLoader } from '@ruby/ui';
+import { DotLoaderVariant, DotShape, RuDotLoader } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { TWEAK_IMPORTS } from '../dot-kit/dot-kit';
 

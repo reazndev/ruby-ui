@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButton, ruCheck, ruPlus } from '@ruby/ui';
+import { RuButton, ruCheck, ruPlus } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** A primary button deploys: rest, loading, done; a quiet button sits beside it. */

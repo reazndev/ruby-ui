@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_TABS, RuSegmented, RuSwitch, RuTabsVariant, RuToggle } from '@ruby/ui';
+import { RU_TABS, RuSegmented, RuSwitch, RuTabsVariant, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { NAV_DEMO } from '../nav-shared/nav-demo';
 
