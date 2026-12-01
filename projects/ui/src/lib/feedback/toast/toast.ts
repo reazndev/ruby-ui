@@ -8,6 +8,7 @@ import { RuToastBadge, RuToastCard } from './toast-card';
 export interface RuToastContext {
   data: RuToastData;
   badge: RuToastBadge;
+  tint: boolean;
 }
 
 /**
@@ -29,6 +30,7 @@ export interface RuToastContext {
       [body]="c.data.body"
       [icon]="c.data.icon"
       [badge]="c.badge"
+      [tint]="c.tint"
       [actionLabel]="c.data.action?.label"
       [closable]="true"
       (action)="runAction()"

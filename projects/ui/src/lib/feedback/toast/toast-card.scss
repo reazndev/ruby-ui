@@ -66,6 +66,22 @@
   }
 }
 
+// None: text only, even padding on both sides.
+:host([data-badge='none']) .surface { padding-left: 14px; }
+
+// Tint: the +2 paint with the status color mixed in, a little more at the bottom and a lot in the
+// outline. The stops transition, so a promise toast fades from gray to its result with the badge.
+// Neutral stays plain: its ruby would read as danger.
+:host([data-tint]:not([data-status='neutral'])) .surface {
+  --s-top: color-mix(in oklab, var(--p2-top), var(--st) var(--ru-toast-tint, 9%));
+  --s-bot: color-mix(in oklab, var(--p2-bot), var(--st) calc(var(--ru-toast-tint, 9%) * 1.5));
+  --s-ring: color-mix(in oklab, var(--p2-ring), var(--st) 40%);
+  ::ng-deep .ru-shape {
+    stop,
+    .s-ring { transition-duration: var(--t-morph); }
+  }
+}
+
 .title {
   grid-area: title;
   min-width: 0;
