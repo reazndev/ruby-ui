@@ -1,0 +1,93 @@
+---
+name: Floating action button
+group: Actions
+classes: [RuFab]
+selectors: [button[ruFab]]
+showcase: /act-fab
+summary: A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
+layer: +1 ruby cap with the +2 float shadow
+related: [button, icon-button, mobile-tab-bar, dock]
+---
+
+# Floating action button
+
+A ruby pill fixed to the bottom right of the viewport. Scroll a feed down and its label folds away
+into a round icon; scroll up and it unfolds.
+
+## Use it when / not when
+
+- The one main action of a scrolling feed or list on a small screen: Compose, New message, Add item.
+- A main action that should always be visible at the top of a page: [button](button.md) in the header.
+- Several primary actions: a [split-button](split-button.md) or a menu in the header. Not several FABs.
+- Switching between sections: [mobile-tab-bar](mobile-tab-bar.md).
+
+## Quick start
+
+```ts
+import { RuFab, ruPencil } from '@reazndev/ruby-ui';
+// imports: [RuFab]
+// in the class: protected readonly pencil = ruPencil;
+```
+
+```html
+<div class="feed" #feed>...</div>
+<button ruFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `button[ruFab]` | `icon: RuIconData = required`<br>`scrollTarget: HTMLElement \| null = null`<br>`[(tucked)]: boolean = false`<br>from primitive: disabled |
+<!-- api:end -->
+
+## Options
+
+| Input | Effect |
+|---|---|
+| `scrollTarget` | The element that scrolls. The window when `null` |
+| `[(tucked)]` | Folded state. Scrolling drives it; set it yourself to fold or unfold from state |
+| Text content | The label. With no text, the button is a circle and needs an `aria-label` |
+| `disabled` | From ng-primitives |
+
+- The fold starts after 6px of scroll, so small jitters do nothing.
+- At scroll position 0 it never folds.
+
+## Patterns
+
+```html
+<!-- Feed as the scroll target -->
+<div class="feed" #feed>...</div>
+<button ruFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
+
+<!-- Icon only: always a circle -->
+<button ruFab [icon]="plus" aria-label="New"></button>
+
+<!-- Fold from your own state -->
+<button ruFab [icon]="pencil" [(tucked)]="tucked">Compose</button>
+```
+
+## Design advice
+
+- One FAB per screen, and it is that screen's main action.
+- Keep the label a short verb: "Compose", "New".
+- Use icon only for universal glyphs (plus, pencil). Otherwise keep the label.
+- Keep the bottom of the scroll area clear of content the user must tap, so the button does not
+  cover it.
+- On desktop pages where a header button fits, use the header button instead.
+
+## Accessibility and motion
+
+- Give it an `aria-label` when it has no text.
+- Folding only hides the label visually. The text stays in the accessible name.
+- Motion: the label collapses and the pill becomes a circle on the spring. It unfolds on scroll up.
+  Speed follows the global setting.
+
+## Gotchas
+
+- `icon` is required. There is no variant input; the button is always primary.
+- Position comes from CSS: `position: fixed`, 20px from the right and bottom, above the content.
+  To move it, override `.ru-fab` in CSS. The showcase's phone frame sets `position: absolute`.
+- `scrollTarget` must be the element that scrolls. If the feed is inside a container and you leave
+  it `null`, the fold never reacts.

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTypeOutline: RuIconData = { name: 'type-outline', lucide: { source: 'lucide', ref: 'type-outline', data: 'cIR-cIWqcIbWcIgCcIg6dFg0dsg0hug0hunEdsnEaknEXcnEUUnEQSnEQSg0UUg0U7g0V4g6V4gCV4bWV4WqV4R-V4QbRWRMQaRMPiRMPoSJPoSwPoUeOOV4MgV4H5V4H5K8MgK8U1K8dLK8lgK8phK8ooQIooSwooWyiYWyiYSwiYSJieRMhmRMgqRMcIQbcIR-' }, hugeicons: { source: 'hugeicons', ref: 'type-outline', data: 'WqO2UqO2SqO2QrO2QGO2PoPUPoP5PoS3K8SgK8PoK8PXK8PHK8O2K8MQNCKKPoKKV4KKcIKKiYKKljKKnEMznEPonESgiYS3iYP5iYN2ckO2bWO2bWVnbWcZbWjKb3jKcZjKc6jKf8jKf8n2c6n2aTn2Xtn2VGn2SEn2SEjKVGjKVnjKWJjKWqjKWqcZWqVnWqO2' } };

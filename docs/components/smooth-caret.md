@@ -1,0 +1,99 @@
+---
+name: Smooth caret
+group: Form controls
+classes: [RuSmoothCaret]
+selectors: [input[ruSmoothCaret]]
+showcase: /sig-caret
+summary: Add a gliding caret to a text input, so the cursor smears to its new place and keeps up with typing
+layer: none
+related: [field, search-field, password-field, amount-field]
+---
+
+# Smooth caret
+
+A directive that hides the native caret of an `input` and draws its own, which glides, smears on
+long moves and keeps up with fast typing. The input stays the real, accessible field.
+
+## Use it when / not when
+
+- Use it on a single-line text input where the caret's motion is visible: a search box, a value
+  edited in place.
+- An input inside [field](field.md), [search-field](search-field.md) or [password-field](password-field.md):
+  add the directive to the `input` there.
+- A textarea: the selector only matches `input`, so a textarea keeps the native caret.
+- The amount field already uses it. Don't add it again inside [amount-field](amount-field.md).
+
+## Quick start
+
+```ts
+import { RuSmoothCaret } from '@reazndev/ruby-ui';
+// imports: [RuSmoothCaret]
+```
+
+```html
+<label class="field">
+  <input ruSmoothCaret />
+</label>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `input[ruSmoothCaret]` | – |
+<!-- api:end -->
+
+## Options
+
+There are no inputs. Two things control the look, both set in CSS:
+
+- `--caret`: the colour of the drawn caret. Default `--focus`.
+- Speed: at Instant the native caret comes back, and the drawn one is off.
+
+```html
+<label class="field" [style.--caret]="'var(--accent)'">
+  <input ruSmoothCaret />
+</label>
+```
+
+## Patterns
+
+```html
+<!-- Search with the brand colour on the caret -->
+<label class="field" [style.--caret]="'var(--accent)'">
+  <input ruSmoothCaret type="search" aria-label="Search" />
+</label>
+
+<!-- Password: works the same; the drawn caret sits after each dot -->
+<label class="field">
+  <input ruSmoothCaret type="password" aria-label="Password" />
+</label>
+```
+
+## Design advice
+
+- Use it for inputs people type in often. On a one-off form field it adds motion without a reason.
+- Set the colour with `--caret`, not `caret-color`. The directive hides the native caret, so
+  `caret-color` does nothing.
+- The caret sits in the input's parent, which becomes `position: relative` when it is static. If
+  your layout depends on that parent's positioning, set it yourself.
+- A selection shows the native highlight and hides the drawn caret. That is intended.
+
+## Accessibility and motion
+
+- The native input keeps focus and value, so screen readers, autofill and IME composition behave
+  as they do on a plain input. The drawn caret is `aria-hidden`.
+- The caret glides on a calm spring. A key move takes longer the more characters it crosses, so a
+  word jump takes longer than one letter. A typed letter lands within about two frames.
+- Long key moves (more than three characters) smear the caret toward the new place. Pointer
+  placement is always a full move.
+- After the caret rests for half a second it blinks. It never blinks while moving.
+- Reduced motion, and the Instant speed, give back the native caret.
+
+## Gotchas
+
+- Only `input` elements match. A textarea or a contenteditable keeps the native caret.
+- The drawn caret is positioned inside the input's parent. Put the input directly inside the
+  element that frames it (a `label` or a wrapper) so the caret lines up.
+- The component adds one shared style sheet on first use. You don't need to import anything else.

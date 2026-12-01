@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPhone: RuIconData = { name: 'phone', lucide: { source: 'lucide', ref: 'phone', data: 'UUMgUUOEUUPoUURMUUSLT2TGTETsS0T4SlUDSVUPRvUsRjVgR4WKUBagXheAb3gJcigcdUgQdxfrd8fbeIfMeUe8e6eKf1dsg0dsiYdsj8dslgdsnOdsoofGoog0ooiYooj8oolgoonOnOoolgooV-ooJYcCJYMgJYKyKyJYMgJYOEJYPoJYRMJYS6JYUUKyUUMg' }, hugeicons: { source: 'hugeicons', ref: 'phone', data: 'N6WuOmWCPSVWP-UqQqT-RWTSSCSmS4RwTLQhS1PYSkOfSRNaSEMfR4LpRJK8QRK8PfK8OtK8N6K8MLK8KwMWK8OFLbSaM4WdPGZ-RXdlUagoYBi5bilHflmkj6nDlpnPnDl0nDkFnDjTnDignDhunDg2mWgJlff_kjf0jjfiiufRhhe5gMfKfTgDd9hZcnivbRkF' } };

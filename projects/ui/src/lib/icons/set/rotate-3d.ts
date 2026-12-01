@@ -1,0 +1,4 @@
+import type { RuIconData } from '../format';
+
+export const ruRotate3d: RuIconData = { name: 'rotate-3d', lucide: { source: 'lucide', ref: 'rotate-3d', data: 'f_SBfvQ_fbQCfEPKeqOKeNNRdsMgdELkcZK1bqKUayJrZ1JWY4JYX9JaXCJxWIKeVVLHUmL_T-NDTcN8S-O-SlQHSORIR8SORuTYRgUcRXVkRRWuRMX0RLY9RNaGRQbNRWcVRhddRrekR6fnSLgmSehsS2itTRjnTwkrUUlmU8mWVtnSWjn9XcoUYcouZgowakoUoUXcn2WTm6VRlmUYkkTrjUTEh5SlgqSKfUR0d4RlckRXbLRPZwRNYRRKW1RPVcRZT9RkSiR2ROSOPuSqOYTNNPT3L0UrKuVpKEWuJNYHJLZjJ1a4KZcALbdCM5d8N_enPVfNQ5frSGgDTYgVUsghV9gsXRgzYkg0Z4g1bMgxcdgodygefEgPgSf6hmfki1fIj8eld_brePbyefb6evcCe_cKfPcRffcZfvchf_cpgOcwgec4gudAg-dIhOdPhedXhudfh-dniOduidd2itd-i9eGjNeNjdeVjtedj9elj1e1jtfEjmfUjefkjWf0jOgEjHgUi_gki3g0ivhEiohUighjiYhziQiDiJiTiBijh5izhxjDhqjThijjhajyhSkChLkShDki' } };
+export const ruRotate3D: RuIconData = ruRotate3d;

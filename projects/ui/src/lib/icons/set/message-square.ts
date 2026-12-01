@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMessageSquare: RuIconData = { name: 'message-square', lucide: { source: 'lucide', ref: 'message-square', data: 'ZAK8dLK8hVK8lgK8nOK8ooMWooOEooRMooUUooXcooakoodsoog0oohroSidntjBnJjmmXj8lgj8iEj8epj8bNj8Xyj8UWj8Q7j8QGj8PTkROtk3NkmAMbnJLRoTK9onKeotKEoiJpoXJYn9JYnhJYjRJYfCJYayJYWjJYSTJYOEJYMWKyK8MgK8QrK8U1K8ZAK8' }, hugeicons: { source: 'hugeicons', ref: 'message-square', data: 'SXKTWgKHbfKHfoKTjcKdlWKim3MEoXNlobPcokTJopVZopX7okaLobd4oXfvm3hQlWiyjci3fojBefjEdTjHcFjIZyjLZxjLYCkqW5loVxmmUonkT6oMSwnrSwmtSwlfSwkQSwjCPDi5MpixLJhQJofvJkd4JcaLJZZCJYX3JYWqJYTLJUN5LJMEMpKiOjKdSXKT' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCircleLetterA: RuIconData = { name: 'circle-letter-a', lucide: { source: 'lucide', ref: 'circle-letter-a', data: 'ZAJYbIJYdJJze_Kkg5LXinMhkDN9lfPZmpRHncTBoNU3ooW4ooZAoobIoNdJnce_mpg5lfinkDkDinlfg5mpe_ncdJoNbIooZAooW4ooU3oNTBncRHmpPZlfN9kDMhinLXg5Kke_JzdJJYbIJYZAJYW4JzU3KkTBLXRHMhPZN9N9PZMhRHLXTBKkU3JzW4JYZAJYSwfQTAesTReHThdjTyc-UCcaUTb1UjbRU0atVEaIVUZkVlY_V1YbWGX3WWXSWnWuW3WJXIVlXYVAXoUcX5T4YJTTYTS-YoSwZASwZYSwZtS-Z3TTaHT4aYUcaoVAa4VlbJWJbZWubqXSb6X3cLYbcbY_csZkc8aIdMatddbRdtb1d-caeOc-efdjeveHfAesfQfQUUcIUhcIUtcIU6cIVGcIVTcIVfcIVscIV4cIWFcIWRcIWecIWqcIW3cIXDcIXQcIXccIXpcIX1cIYCcIYOcIYbcIYncIY0cIZAcIZNcIZZcIZmcIZycIZ_cIaLcIaYcIakcIaxcIa9cIbKcIbWcIbjcIbvcIb8cIcIcIcVcIchcIcucIc6cIdHcIdTcIdgcIdscI' } };

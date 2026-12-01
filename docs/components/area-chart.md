@@ -1,0 +1,87 @@
+---
+name: Area chart
+group: Charts
+classes: [RuAreaChart]
+selectors: [ru-area-chart]
+showcase: /chart-area
+summary: An area chart with a soft wash under each series, for volume over time where overlapping series are the point; use line-chart when exact values matter more
+layer: none
+related: [line-chart, bar-chart, donut-chart, chart-frame, auto-skeleton]
+---
+
+# Area chart
+
+A line chart where every series is a soft wash from its line down to the baseline. The washes overlap
+rather than stack, so the shape of each series stays readable against the others.
+
+## Use it when / not when
+
+- Volume over time from several sources that overlap: tokens per day by model, traffic by region.
+- A single series where the amount under the line is the message.
+- Exact comparisons: [line-chart](line-chart.md), or a [table](table.md) for the numbers.
+- Stacked totals per category: [bar-chart](bar-chart.md) with `layout="stacked"`. Area series never stack.
+- Parts of one whole: [donut-chart](donut-chart.md).
+
+## Quick start
+
+```ts
+import { RuAreaChart, RuCard } from '@reazndev/ruby-ui';
+// imports: [RuAreaChart, RuCard]
+```
+
+```html
+<ru-card>
+  <span>Tokens by model</span>
+  <ru-area-chart [labels]="labels" [series]="series" [format]="{ notation: 'compact' }" aria-label="Tokens per day by model" />
+</ru-card>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-area-chart` | `labels: readonly RuChartLabel[] = required`<br>`series: readonly RuChartSeries[] = required` |
+<!-- api:end -->
+
+## Options
+
+The inputs are the same as [line-chart](line-chart.md): `labels`, `series`, `mini`, `format`, `state`,
+`active` and `aria-label`. The differences:
+
+- Every visible series gets a wash, not only the first. Each wash fades from about 22% at the line to
+  about 2% at the baseline.
+- No end dot on the lines.
+- Series overlap. Hiding one from the legend lets the others show through.
+
+## Patterns
+
+```html
+<!-- Several models; the legend toggles each -->
+<ru-area-chart [labels]="labels" [series]="byModel()" aria-label="Tokens per day by model" />
+
+<!-- One series: the wash alone -->
+<ru-area-chart [labels]="labels" [series]="[{ name: 'Tokens', values: tokens }]" aria-label="Tokens per day" />
+
+<!-- Sparkline wash in a stat -->
+<ru-area-chart mini [labels]="labels" [series]="[{ name: 'Spend', values: spend }]" aria-label="Spend trend" />
+```
+
+## Design advice
+
+- Keep the series few. Overlapping washes turn muddy as their number grows.
+- Put the most important series first. The first series takes ruby, `--chart-1`.
+- Use a compact number format on the axis so the labels stay short.
+- Don't use it for exact reading. Add a [table](table.md) or switch to a line chart.
+
+## Accessibility and motion
+
+- Same as the line chart: focusable plot, arrow keys, a summary sentence and a data table.
+- The washes and lines reveal from left to right on first view, then morph on data changes.
+
+## Gotchas
+
+- Washes fill down to the bottom of the plot. The axis starts at zero for full charts, so the fill
+  reaches zero as well.
+- Missing values read as zero.
+- The chart is empty when `labels` or `series` is empty, whatever `state` says.

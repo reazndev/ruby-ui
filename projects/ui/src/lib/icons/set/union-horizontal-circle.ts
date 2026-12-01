@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruUnionHorizontalCircle: RuIconData = { name: 'union-horizontal-circle', hugeicons: { source: 'hugeicons', ref: 'union-horizontal-circle', data: 'SwPoUPPoVpP7W8QdYSRBZeR1afS1bfT2cTVCc3WYdZXrdsZFdsakdscDdZddc3ewcTgGbfhSafiTZejTYSkHW8krVplNUPlgSwlgRRlgP3lNOkkrNOkHMCjTLBiTKBhSJNgGIpewIHddH0cDH0akH0ZFIHXrIpWYJNVCKBT2LBS1MCR1NORBOkQdP3P7RRPoSwPofQPogvPoiJP7jcQdkyRBl-R1m_S1n_T2ozVCpXWYp5XrqMZFqMakqMcDp5ddpXewozgGn_hSm_iTl-jTkykHjckriJlNgvlgfQlgdxlgcXlNbEkrZukHYijTXhiTWhhSVtgGVJewUnddUUcDUUakUUZFUnXrVJWYVtVCWhT2XhS1YiR1ZuRBbEQdcXP7dxPofQPo' } };

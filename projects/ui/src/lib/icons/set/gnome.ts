@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruGnome: RuIconData = { name: 'gnome', hugeicons: { source: 'hugeicons', ref: 'gnome', data: 'ZAJYZfJYZ8JoaNKCbDLZb6MwcxOHdoPdefQ0fWSLgMTihDU4h6WPiUW5ioXli2YUjDZDjKZzjKakhyaCgFZoeJZWckZIa1ZAZAZAXLZAVcZIT3ZWR7ZoQOaCO2akO2ZzO9ZDPKYUPYXlPsW5QGWPQ9U4R0TiSqSLThQ0UYPdVPOHWGMwW8LZXzKCYEJoYhJYZAJYSwZySwZySZaWSKbTSDbwR-cTR-c6R-c6R-dmSOeVSXeySmfPS-fkTTf2TvgCUUgCVEgCVkfzV_feWefGW2eoXVeQXwd7YQdsZAdsZwdsaQd7areQbKeobifGcBfeccfzc8gCdsgCeRgCetf2fCfkfafPfpeyfyeVgCdmgCc6gCc6gCcTf9bwf2bTfnaWfQZyfQZyO2akO2akOebPOPceOJdCOEdsOEeeOEfgOSgYOqhJPEh-PriqQajQRGj0R4kSSwkuTslMUjluVUmQWVm9XJnpXpoGYBobYgooZAooZgooZ_obaXoGa3npbrm9csmQddlueUlMfQkugIkSg6j0hmjQiViqi8h-jWhJjugYj8fgj8eej8dsj3dCjxcejibPjKakjKak' } };

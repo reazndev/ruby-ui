@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruHeart: RuIconData = { name: 'heart', lucide: { source: 'lucide', ref: 'heart', data: 'ZpPWa1OBcXNIeBMufrMUhdMajHNDkyNsmLOznIQNoGRnopTUooVGooYrmSbWj8dsigfFhFgdfph2eOjOcyknbXl_axmrZ7nEZBnEYInEXRmsWrmBVPkoTzjPSXh3Q8gePgfFOEdsLubWJYYsJYVGJYRiLkOWO5NESOLzV_MtYXPWYiPiYwPoZAPoZQPoZePiZpPW' }, hugeicons: { source: 'hugeicons', ref: 'heart', data: 'ZAPoaSOWbcNdchM2eDL_fcLug0LujFLulDMpmbOHn0PlooRmooT1ooWJnnYjmGa1kwc4jAe2hOgkfKildDkSbfldavmAZ4mSZAmSYImSXRmAWhldU9kSS2ilQygkPAe2NQc4L6a1KZYjJYWJJYT1JYRmKMPlLlOHM9MpO7LuRMLuSkLuT9L_VfM2WkNdXuOWZAPo' } };

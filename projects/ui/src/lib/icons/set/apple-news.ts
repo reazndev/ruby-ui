@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruAppleNews: RuIconData = { name: 'apple-news', hugeicons: { source: 'hugeicons', ref: 'apple-news', data: 'k-KKlfKKl6KKmPKLmzKOnKKUnbKlnsK2nyLNn1Lxn2MHn2Mhn2NCn2OQn2Pdn2Qrn2R4n2TGn2UTn2Van2V-npWCngWEnUV3nAVbm3VOmsU9mfUqlwTik2SYj1RPi4QLh1PIgxOLfoNKeeMQdWLhcZK4b6Kkb-KXcCKKcmKKdtKKe6KKgIKKhVKKijKKjwKKk-KKUzL5akRqgWXcmHdNm-eEnZefnofCn2fln2gMn2hZn2ikn2jun2k4n2mSn2m-nanam-n2mSn2k4n2jun2ikn2hZn2gMn2fln2fCnoefnZeEm-dNmHXcgWRqakL5UzKMTGKKTBKKQnKKPcKKOSKKNIKKLuKKLCKmKmLCKKLuKKNIKKOSKKPcKKQnKKTBKKTGKMUzL5OLgxPIh1QLi4RPj1SYk2TilwUqmfU9msVOm3VbnAV3nUWEngWCnpV-n2Van2UTn2TGn2R4n2Qrn2Pdn2OQn2NCn2Mhn2MHn2Lxn1LNnyK2nsKlnbKUnKKOmzKLmPKKl5KKlfKKk-KKjwKKijKKhVKKgIKKe6KKdtKKcmKKcCKXb-Kkb6K4cZLhdWMQeeNKfoOLgx' } };

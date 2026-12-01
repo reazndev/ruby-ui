@@ -1,0 +1,108 @@
+---
+name: Morphing popover
+group: Showpieces
+classes: [RuMorphPopover]
+selectors: [ru-morph-popover]
+showcase: /show-morph-popover
+summary: A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list
+layer: trigger as its button, card +2
+related: [morphing-dialog, popover, dynamic-island]
+---
+
+# Morphing popover
+
+A pill or round button that springs open into a card anchored at its own corner, with the content
+fading in after the shape has grown.
+
+## Use it when / not when
+
+- A compact action that opens a small card: share targets, a new-item menu, a quick form.
+- Not for a plain anchored panel with no morph: use [popover](popover.md).
+- Not for a long choice list: use [select](select.md) or [menu](menu.md).
+- Not for a full modal task: use [morphing-dialog](morphing-dialog.md) or a dialog.
+
+## Quick start
+
+```ts
+import { RuMorphPopover, ruShare } from '@reazndev/ruby-ui';
+// imports: [RuMorphPopover]
+```
+
+```html
+<ru-morph-popover label="Share" [icon]="ruShare">
+  <div class="share">…share targets…</div>
+</ru-morph-popover>
+
+<ru-morph-popover variant="corner" label="New" [icon]="ruPlus" [(open)]="open">
+  <div class="menu">…items…</div>
+</ru-morph-popover>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-morph-popover` | `variant: 'pill' \| 'corner' = 'pill'`<br>`label: string = required`<br>`icon: RuIconData = required`<br>`[(open)]: boolean = false` |
+<!-- api:end -->
+
+## Options
+
+| `variant` | Trigger | Card | Use it for |
+| --- | --- | --- | --- |
+| `pill` (default) | Labelled pill with the icon; the pill's face stays on as the card heading | Card grows from the pill's position | Share, Filter, Add with a small form |
+| `corner` | Round icon button; the card grows out of its corner and stays docked in a notch around it, turning into the close button | Card with a notch cut around the button | A floating "New" or "More" menu in a corner |
+
+- `label`: the pill's text in `pill`; the accessible name of the button in `corner`. It is also the
+  card's heading and its `aria-label`.
+- `icon`: the trigger's icon. In `corner` it stays on the button while closed and becomes a close
+  mark once the content shows.
+- `[(open)]`: two-way, so the parent can open it or read the state.
+- Card width is `--mp-width` (300px by default).
+
+## Patterns
+
+```html
+<!-- Parent controls the open state, for example to close after an action -->
+<ru-morph-popover variant="corner" label="New" [icon]="ruPlus" [(open)]="newOpen">
+  <div class="menu">
+    <button ruButton variant="ghost" [icon]="ruListChecks" (click)="newIssue(); newOpen.set(false)">Issue</button>
+    <button ruButton variant="ghost" [icon]="ruFolder">Project</button>
+  </div>
+</ru-morph-popover>
+
+<!-- A pill at the end of a toolbar: the card opens toward the roomier side of the viewport -->
+<div class="stage-row end">
+  <ru-morph-popover label="Share" [icon]="ruShare">…</ru-morph-popover>
+</div>
+```
+
+## Design advice
+
+- Keep the card to one or two groups. It is a small surface; long content makes it feel like a
+  second page.
+- Use `corner` only where the trigger sits in a corner with room for a card hanging down and to
+  the side. The card always hangs down and left from it.
+- Put raised icon buttons (`variant="raised"`) inside the card for icon targets; use ghost buttons
+  for text rows.
+- Use one morph popover per corner or toolbar, not a stack of them.
+
+## Accessibility and motion
+
+- The trigger is a button with `aria-haspopup="dialog"` and `aria-expanded`; the card is a
+  `role="dialog"` labelled by `label`.
+- Focus moves into the card and is trapped (CDK). Escape, an outside pointer press or the close
+  button fold it back and return focus to the trigger.
+- Give icon-only content its own labels (`aria-label` on each icon button), as the showcase does.
+- Motion: the shell springs from the trigger's box to the card (corner radius goes from pill to the
+  card radius), the content fades in at 55% of the way, and the close runs back along the same
+  path with the content leaving first. Everything scales with the global speed; at Instant the
+  card appears at once.
+
+## Gotchas
+
+- The card is placed when it opens and re-placed on window resize for half a second after each
+  resize. It does not track scrolling while open.
+- Setting `open` from outside animates the card too; `[(open)]` and `(openChange)` both work.
+- The `pill` card has no close button: it closes on Escape or an outside press only. The `corner`
+  card has one. If an action inside should close the card, bind `[(open)]` and set it to false.

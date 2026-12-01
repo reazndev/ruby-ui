@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruBubbleChatUser: RuIconData = { name: 'bubble-chat-user', hugeicons: { source: 'hugeicons', ref: 'bubble-chat-user', data: 'ZAR-ZYR-ZuSDaDSLaYSUasSha8SxbMTBbZTVbiTqbqT_bvUVbvUtbvVFbqVbbiVwbZWFbMWZa8WpasW5aYXGaDXPZuXXZYXcZAXcYoXcYSXXX9XPXoXGXUW5XEWpW0WZWnWFWeVwWWVbWRVFWRUtWRUVWWT_WeTqWnTVW0TBXESxXUShXoSUX9SLYSSDYoR-ZAR-ZAKKbtKKePK4gbMJirNdkjPVl3RlnITxn2WTn2ZAn2btnIePl3gbkjirirkjgbl3ePnIbtn2ZAn2Xmn2WPnpU8nSTmm5SWmVRMlnQTmdPEm4Nym-MhnDLOmzKKmSLElELlj4LvirL5hbLrgKLIeyKadAKKbGKKZAKKWTK4TxMJRlNdPVPVNdRlMJTxK4WTKKZAKKTifQTke4TqehT0eLT9d2UKdhUZdOUoc8U5csVNcdVfcPV0cDWKb4WfbvW2bnXObhXkbcX8bYYUbXYbbXYjbXYqbXYxbWY4bWZAbWZHbWZPbXZWbXZdbYZkbYZsbYaEbaacbdaybjbKbobgbwb2b6cMcEcgcQczcedHcsdYc9dndPd2dheDd2eMeLeWehece4eefQ' } };

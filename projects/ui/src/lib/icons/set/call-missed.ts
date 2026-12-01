@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCallMissed: RuIconData = { name: 'call-missed', hugeicons: { source: 'hugeicons', ref: 'call-missed-01', data: 'eeOZeSOYeEOWd1OUdoOTdaORdLOPc-OOcwOMciOLcUOJcGOIb4OHbqOGbcOFbPOEbAOEayOEalOEaWOFaIOHZ8OJZrONZeOSZWOaZOOiZJOvZFPAZDPMZBPaZAPpZAP2ZAQEZAQTZBQgZCQuZDQ8ZERKZFRYZHRmZIR0ZKSCZLSPZNSeZPSsZQS5ZSTIZUTWZVTiZxO1aCPGaUPYalPpa3P7bJQNbaQebsQwb9RBcPRTcgRkcyR2dDSHdVSZdmSqd4S8eKTOebTfetTxe4T8fFUFfUULfiURfyUUgCUUgSUUgiURgwULg_UFhMT8hXTxhsTciATIiUS0ioSgi9SLjRR3jlRjj5RPkOQ6kiQmk2QSlKP-lfPplzPVmHPBmbOtmwOYnEOEN7WuOnWCPTVWP_UqQrT-RXTSSDSmS5RwTMQhS2PYSlOfSSNaSFMfR5LpRKK8QSK8PgK8OtK8N7K8MMK8KxMWK9OFLcSaM5WdPHZ-RYdlUbgoYCi5bjlHfmmkj7nDlqnPnEl0nEkFnEjTnEignEhunEg2mXgJlgf_kkf0jkfiivfRhie5gNfKfUgDd-hZcoivbSkF' } };

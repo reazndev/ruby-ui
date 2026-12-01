@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruGoForward30Sec: RuIconData = { name: 'go-forward-30-sec', hugeicons: { source: 'hugeicons', ref: 'go-forward-30-sec', data: 'ZAOEZSNqZlNQZ3M3aKMdacMDauLpbXKwbsKTbfJ4bSJeaxJcZvJZZgJYZQJYZAJYWKJYTfKJRMLeO0M2M2O0LeRMKJTfJYWKJYZAJYb2KJehLeg0M2jMO0lKRMmiTfn3WKooZAoob2ooehn3g0mijMlKlKjMmig0n3ehoob2ooZAooWfoCUHm_SBl5P1kUN9iYMgdpV4eHV4ekV3e-V6feV-f5WIgHWggZW9gcXXgcYMgcYpgbZMgbZ8gaaygbbogccXgddfgaeYgEetfxfCfcfLfBfOesfReTfQd1fRdWfQc6fRchfPcCfMbpfEbXeua8eRa7dca9cYa-bqbBa1a8Z8a-ZQa9Ypa9YHa9XWbAWxbXWYbpWEcAV8ccV5cyV3dMV4dpV4RlXoRpXIR0WwSDWgSWWMSuWBTKV8TjV3T-V3UaV4U0V3VUV3VyWBWLWKWjWbWyW6W9XPXDXrXDYQXDZBW3ZhWmZ3WBanVGaiVGakVGalWDajWnbTW5bpXFcKXDc8XDdhW8d9WxeTWhewWJfAVtfIVRfRUyfRUUfQT5fSTefRTGfLSsfFSVe6SDemR0eWRpd_Rldg' } };

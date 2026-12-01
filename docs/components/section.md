@@ -1,0 +1,88 @@
+---
+name: Section
+group: Layout and surfaces
+classes: [RuSection]
+selectors: [ru-section]
+showcase: /lay-section
+summary: A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel
+layer: none
+related: [stack-cluster-grid, card-and-notch-card, description-list]
+---
+
+# Section
+
+A titled group: an `h2` heading, an optional one-line description and the content. It sets type and spacing only.
+
+## Use it when / not when
+
+- A block of a page with a title, such as Billing or Notifications.
+- A settings group inside a page section: `size="sm"` on a nested section.
+- A box with its own header and corner action: [card](card-and-notch-card.md).
+- A dialog title: the dialog has its own title, see [dialog-and-alert-dialog](dialog-and-alert-dialog.md).
+
+## Quick start
+
+```ts
+import { RuCard, RuSection } from '@reazndev/ruby-ui';
+// imports: [RuCard, RuSection]
+```
+
+```html
+<ru-section heading="Billing" description="Plan, seats and invoices.">
+  <ru-card>…</ru-card>
+</ru-section>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-section` | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` |
+<!-- api:end -->
+
+## Options
+
+| Input | Values, default | Meaning |
+|---|---|---|
+| `heading` | string, required | The `h2` text |
+| `description` | string | One line under the heading, capped at 60ch wide |
+| `layout` | `stacked` (default), `aside` | `aside` puts the heading in a left column when the section is at least 720px wide, and stacks below that |
+| `size` | `md` (default), `sm` | `sm` is the smaller group heading for sections inside a page section |
+
+CSS: `--sec-gap` is the space between heading and content.
+
+## Patterns
+
+```html
+<!-- Page: sections one step apart -->
+<ru-stack gap="6">
+  <ru-section heading="Profile">…</ru-section>
+  <ru-section heading="Security">…</ru-section>
+</ru-stack>
+
+<!-- Settings page: aside headings, with a smaller group inside -->
+<ru-section heading="Notifications" layout="aside" description="Choose what reaches you.">
+  <ru-section heading="Email" size="sm">…</ru-section>
+</ru-section>
+```
+
+## Design advice
+
+- Give the page one `h1`. Each section's heading is an `h2`.
+- Keep the description to one line. Longer text goes in the content.
+- Use `aside` for settings pages on wide screens. Narrow sections stack on their own.
+- Use `md` for page sections and `sm` for groups inside them.
+- A section has no background or border. Put a card inside for a box.
+
+## Accessibility and motion
+
+- The heading is a real `h2`, so screen reader users get the outline.
+- No motion. Spacing follows the density knob.
+
+## Gotchas
+
+- There is no heading-level input. The heading is always an `h2`.
+- `aside` depends on the section's own width, not the viewport.
+- The section is an inline-size container and takes its width from its parent. Inside a shrink-to-fit
+  parent it collapses, so give it a width.

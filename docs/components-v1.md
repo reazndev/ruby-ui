@@ -44,17 +44,17 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Design tokens | Built `/colors`; one status set (tomato danger) | SCSS maps that emit color, type, radius, spacing and layer CSS variables. | Custom | sketch `base.css`, `palette.*.css`, `layers.js` | P0 | Gray, ruby and status scales; radius `--r` (pill) and `--r-card` (20px). Needs status colors (see open questions). |
 | Theme service | Built `/pat-appearance` | Sets light, dark or system on `<html data-theme>` and stores the choice. | Custom | sketch `initGlobalControls` | P0 | Signal for current theme. No layout shift between themes. |
 | Elevation layer directive | Built `/layers` | `[ruLayer]` sets the `--s-*` paint bundle for a layer from −2 to +2. | Custom | sketch `shape.css` layer rules | P0 | Also exposes hover and pressed paint. Sketch has an extra card paint `s1`; decide if it is layer +1 or its own. |
-| Shape directive | Built `/shape` | `[ruShape]` draws the element's surface as an SVG path with G2 corners. | Custom | sketch `shape.js` (figma-squircle algorithm, MIT) | P0 | Reads `border-radius` and `--smooth`; one ResizeObserver per element. All paint stays in CSS. |
+| Shape directive | Built `/shape` | `[ruShape]` draws the element's surface as an SVG path with G2 corners. | Custom | sketch `shape.js` (figma-squircle algorithm, MIT) | P0 | Reads `border-radius` and `--smooth`; one shared ResizeObserver, redraws batched per frame. All paint stays in CSS. |
 | Shape kind registry | Built `/shape` | Lets a component register a geometry kind (points + radii) for the shape engine. | Custom | sketch `Shape.kinds` | P0 | Kinds ship as tree-shakable functions, not globals. |
 | Inverted corner kinds | Built `/shape` | Built-in kinds: `notch` (card cut around a corner button), `tabs` (panel joined to tab), `badge-notch` (cut around an icon). | Custom | sketch `shape.js`, `variants/toast.shape.js` | P0 | The signature shape. Later kinds: edge tab, inner cutout, speech tail. |
 | Motion service | Built `/motion` | Holds the global speed (Instant + 5 speeds), maps reduced motion to Instant, and exposes `ms()` and the spring easing. | Custom | sketch `--speed`, `springEasing()` | P0 | CSS `linear()` spring with a fallback ease. One signal, read by every effect. |
 | Interaction states | Built `/interactions` | Hover, press and focus-visible attributes on any element. | ng-primitives interactions | sketch button lift/press | P0 | Drives `:hover` lift and press sink on shaped elements; touch-safe press. |
 | Focus ring | Built `/interactions` | A shared focus outline that follows the shaped outline. | ng-primitives interactions (focus) | sketch `:focus-visible` | P0 | Pills and notches need the ring drawn by the shape engine, not `outline`. |
-| Icon | Built `/icons`; options: `morph` ease (default), spring, stagger | 16px stroke icon from a sprite, sized by font. | Custom | sketch `.ic`, `sprite.html` | P0 | Stroke 1.5, `currentColor`. Lucide redrawn so any icon morphs into any other (`icons.md`). |
+| Icon | Built `/icons`; options: `morph` ease (default), spring, stagger | 16px stroke icon from a sprite, sized by font. | Custom | sketch `.ic`, `sprite.html` | P0 | Stroke 1.5, `currentColor`. Lucide and Hugeicons redrawn so any icon morphs into any other, one drawing per set (`icons.md`). |
 | Overlay host | Built `/ovl-popover` | One portal and positioning layer for all floating UI, with a z-index scale. | ng-primitives portal + CDK overlay | — | P0 | ng-primitives' floating-ui for every float (`decisions.md`). `provideRuOverlays({ scrollBehavior })` sets scroll behaviour app-wide. |
 | Sliding indicator | Built `/sliding-indicator` | A thumb that springs to the active item's box; shared by segmented control, tabs, nav, toggle group, action bar tooltip. | Custom | sketch `placeThumb`, `placeTabIndicator` | P0 | Snaps without animation on first layout and resize. |
 | Fuse | Built `/fuse` | One shape for neighbouring items that are "on", with concave joins; runs spring as items turn on, off, reorder or leave. | Custom (`foundations/fuse`) | Toggle group B "Fused runs" | P0 | `ru-fuse`. Used by toggle group, rating, toolbar, selectable list, number field and table pills. Paint `control`, `surface`, `primary`, `tint` or `none`. |
-| Kbd | Built `/field-kbd` | A key hint chip, for shortcuts in menus, tooltips and fields. | Custom | sketch `kbd` | P1 | Layer −1. Shows ⌘ or Ctrl by platform. |
+| Kbd | Built `/field-kbd` | A key hint chip, for shortcuts in menus, tooltips and fields. | Custom | sketch `kbd` | P1 | Layer +1 (raised keycaps). Shows ⌘ or Ctrl by platform. |
 | Hotkey service | Built `/pat-command-menu` | Registers keyboard shortcuts with scopes so overlays can take priority. | Custom | Linear, Raycast | P1 | Feeds Kbd labels, command menu and action bar. |
 | Live announcer | Built `/ext-services` | Polite and assertive screen reader announcements. | CDK a11y (LiveAnnouncer) | — | P1 | Used by toasts, sliding number, async buttons. |
 | Breakpoints | Built `/ext-services` | Signals for viewport size and pointer type. | CDK layout | — | P1 | Drives drawer vs popover and dialog vs sheet on mobile. |
@@ -73,7 +73,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Action bar | Built `/act-action-bar` | A tray of actions with one tooltip that slides between buttons. | ng-primitives toolbar + tooltip | sketch `.actionbar`, `initTip` | P1 | Tray on −2, buttons on +1 or ghost. Roving focus. |
 | Toolbar | Built `/act-toolbar`; neighbouring buttons fuse (`ru-fuse`) | A row of grouped controls with arrow-key focus. | ng-primitives toolbar | Figma toolbar | P1 | Base for action bar and editor bars. |
 | Link | Built `/act-link` | An inline or standalone text link with an underline on hover. | Custom | Linear | P1 | External-link icon option. |
-| Hold-to-confirm button | Built `/act-hold-button` | A destructive button that fills while held and fires on release. | ng-primitives button (press) | Emil Kowalski hold-to-delete | P2 | Fill duration scales with motion speed; Instant falls back to a confirm dialog. |
+| Hold-to-confirm button | Built `/act-hold-button` | A destructive button that fills while held and fires on release. | ng-primitives button (press) | Emil Kowalski hold-to-delete | P2 | Fill duration scales with motion speed; at Instant the first press arms a confirm label and the second press fires. |
 | Floating action button | Built `/act-fab` | A floating primary button for compose on mobile. | ng-primitives button | X compose button | P2 | Layer +2; hides on scroll down. |
 
 ## Form controls
@@ -304,7 +304,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | ASCII art | Built `/pixel-ascii-art`; options: `pattern` noise (default), torus, wave | Generated ASCII patterns: torus, noise, wave. | `ru-ascii-art` | |
 | Shaders | Built `/pixel-shader`; mode `'halftone'` with the pointer lens by default | Pixelate, halftone and CRT in WebGL. | `[ruPixelFx]` | |
 | Gradient | Built `/pixel-gradient` | An animated melt gradient in OKLab on its own canvas, so a pixel effect can sit on top. | `canvas[ruGradient]` | Pauses off screen and at Instant. Used by the Browse hero. |
-| Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ru-pixel-playback` | |
+| Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ru-pixel-playback` (internal, not exported; put a plain `<video>` in a pixel host) | |
 
 ### Showpieces
 

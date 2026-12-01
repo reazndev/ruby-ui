@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruRubElHizb: RuIconData = { name: 'rub-el-hizb', hugeicons: { source: 'hugeicons', ref: 'rub-el-hizb', data: 'ZANSbzNSelNShYNSi9NSjvNSkPNxkuORkuPDkuQokuTbkuWNkuZAkubzkuelkuhYkui9kujvkPkPjvkui9kuhYkuelkubzkuZAkuWNkuTbkuQokuPDkuORkuNxkPNSjvNSi9NShYNSelNSbzNSZANSWNNSTbNSQoNSPDNSORNxNxORNSPDNSQoNSTbNSWNNSZANSZAJYZsJYaPJ7bVLBdRM-fOO6hKQ2jGSylCUvm_WroFXxooYUooZAooZsoFaPm_bVlCdRjGfOhKhKfOjGdRlCbVm_aPoFZsooZAooYUooXxoFWrm_UvlCSyjGQ2hKO6fOM-dRLBbVJ7aPJYZsJYZAJYYUJ7XxLBWrM-UvO6SyQ2Q2SyO6UvM-WrLBXxJ7YUJYZAJYZAV4ZbV4Z1V9aNWHalWRa7WgbNWzbgXFbvXbb5XzcDYLcIYlcIZAcIZbcDZ1b5aNbvalbga7bNbNa7bgalbvaNb5Z1cDZbcIZAcIYlcIYLcDXzb5XbbvXFbgWzbNWga7WRalWHaNV9Z1V4ZbV4ZAV4YlV9YLWHXzWRXbWgXFWzWzXFWgXbWRXzWHYLV9YlV4ZAV4' } };

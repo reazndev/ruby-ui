@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruDiamond: RuIconData = { name: 'diamond', lucide: { source: 'lucide', ref: 'diamond', data: 'Y_JYZ_JYa9JybqKfdoMefnOchmQbjkSZliUYnhWWoOXDooYBooZBooaAoOa-nhbrlidqjkfohmhmfnjldolkbqnia9oPZ_opY_opYAopXCoPWVniUWlkSYjlQZhnObfoMcdqKebrJxa-JXaAJXZBJXYBJxXDKeWWMcUYObSZQZQbSYOcUWMeWVKfXCJyYAJYY_JY' }, hugeicons: { source: 'hugeicons', ref: 'diamond', data: 'bNJsdQKQfAMAigPgj2Q2k7R7lyS4nLUZn-VioUWzovYPovZxoUbNn-cenLdnlyfIk7gFj2hKigighKj2gFk7fIlydnnLcen-bNoUZxovYPovWzoUVin-UZnLS4lyR7k7Q2j2PgigMAfAKQdQJsbNJRZxJRYPJsWzKQUwMATAPgPgTAMAUwKQWzJsYPJRZxJRbNJs' } };

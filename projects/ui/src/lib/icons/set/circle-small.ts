@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCircleSmall: RuIconData = { name: 'circle-small', lucide: { source: 'lucide', ref: 'circle-small', data: 'ZAPoaRPobfP4cmQWdvQ0exRgfoSYggTPhMURhqVaiIWhiYXviYZAiYaRiIbfhqcmhMdvggexfofoexggdvhMcmhqbfiIaRiYZAiYXviYWhiIVahqURhMTPggSYfoRgexQ0dvQWcmP4bfPoaRPoZAPoXvP4WhQWVaQ0URRgTPSYSYTPRgURQ0VaQWWhP4XvPoZAPo' }, hugeicons: { source: 'hugeicons', ref: 'circle-small', data: 'ZAOEafOEb5OXdMO5eiPdfuQRgvRRhvSSijTejHU0jpWHj8Xhj8ZAj8afjpb5jHdMijeihvfugvgvfuhveiijdMjHb5jpafj8ZAj8Xhj8WHjpU0jHTeijSShvRRgvQRfuPdeiO5dMOXb5OEafOEZAOEXhOXWHO5U0PdTeQRSSRRRRSSQRTePdU0O5WHOXXhOEZAOE' } };

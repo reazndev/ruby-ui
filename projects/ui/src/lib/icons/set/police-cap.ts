@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPoliceCap: RuIconData = { name: 'police-cap', hugeicons: { source: 'hugeicons', ref: 'police-cap', data: 'ZARMZRRMZjRQZyRZaFRjaXRtaqR3a8SBbPSLbhSVbvSdb7SpcBS3cITFcKTVcGTlb-UDbxUnbeVLbOVqa4WJadWjaEW8ZlXQZAXcYbXQX8W8XjWjXIWJWyVqWiVLWPUnWCUDV6TlV2TVV4TFV_S3WFSpWRSdWfSVWxSLXESBXWR3XpRtX7RjYORZYdRQYvRMZARMZAK8aZK8bdLgdlMpe4NVgUOJhuPBjHP5kfQ1lnRxnKTDoSUVogVdozW_oiYRoEZRnKbLlgcIlgcIjacIhVcIfQcIdLcIbFcIZAcIW7cIU2cISwcIQrcIOmcIMhcIMhcIK2bLJ8ZRJeYRJNW_JgVdJuUVK2TDMZRxNhQ1O5P5QSPBRsOJTINVUbMpWjLgXnK8ZAK8MucIMGcsLmdeLSeWK-fMK3gGLAg-LIh1LgiqMNjUMxj2NikROjkiPgkyQglDRelTSfljTflzUamCVjmUWkmkXWmxYKm-YlnEZAnEZbnEZ2m-aqmxbcmkcdmUdmmCehlzfhljgilThglDigkyjdkikekRlPj2lzjUmgiqm4h1nAg-nJgGnCfMmueWmadel6cslScI' } };

@@ -1,0 +1,5 @@
+import type { RuIconData } from '../format';
+
+export const ruSquareArrowDownRightExit: RuIconData = { name: 'square-arrow-down-right-exit', lucide: { source: 'lucide', ref: 'square-arrow-down-right-exit', data: 'nEXcnEV4nEUUnESwnERMnEPonEOEnENNmuMbmJL3llLSkzK8j8K8hgK8fFK8cpK8aOK8XyK8VXK8S7K8QgK8OEK8NNK8MbLSL3L3LSMbK8NNK8OEK8QgK8S7K8VXK8XyK8aOK8cpK8fFK8hgK8j8K8kzLSllL3mJMbmuNNnEOEnEPonERMnESwnEUUnEV4nEXcnEZAZAZTZTZmZmZ4Z4aLaLaeaeaxaxbDbDbWbWbpbpb8b8cOcOchchc0c0dHdHdZdZdsdsd_d_eSeSekeke3e3fKfKfdfdfvfvgCgCgVgVgogog6g6hNhNhghghzhziFiFiYiYiriri-i-jQjQjjjjj2j2kJkJkbkbkukulBlBlUlUlmlml5l5mMmMmfmfmxmxnEnEnEdsnEeFnEeenEe3nEfQnEfpnEgCnEgbnEg0nEhNnEhmnEh_nEiYnEixnEjKnEjjnEj8nEkVnEkunElHnElgnEl5nEmSnEmrnEnEmrnEmSnEl5nElgnElHnEkunEkVnEj8nEjjnEjKnEixnEiYnEh_nEhmnEhNnEg0nEgbnEgCnEfpnEfQnEe3nEeenEeFnEdsnE' } };
+export const ruArrowDownRightFromSquare: RuIconData = ruSquareArrowDownRightExit;
+export const ruSquareArrowOutDownRight: RuIconData = ruSquareArrowDownRightExit;

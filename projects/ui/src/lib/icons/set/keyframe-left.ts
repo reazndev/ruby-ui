@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruKeyframeLeft: RuIconData = { name: 'keyframe-left', hugeicons: { source: 'hugeicons', ref: 'keyframe-left', data: 'MgK8MgLiMgMHMgMtMgNSMgN4MgOdMgPDMgPoMgQOMgQzMgRZMgR-MgSkMgTJMgTvMgUUMgU6MgVfMgWFMgWqMgXQMgX1MgYbMgZAMgZmMgaLMgaxMgbWMgb8MgchMgdHMgdsMgeSMge3MgfdMggCMggoMghNMghzMgiYMgi-MgjjMgkJMgkuMglUMgl5MgmfMgnEMgZAMoZAMxZAM5ZANBZANKZANSZANaZANjZANrZANzZAN8ZAOEZAOMZAOVZAOdZAOlZAOuZAO2ZAO-ZAPHZAPPZAPXZAPgZAPoZAPwZAP5ZAQBZAQJZAQSZAQaZAQiZAQrZAQzZAQ7ZAREZARMZARUZARdZARlZARtZAR2ZAR-ZASGZASPZASXZASfZASoZASwZAeeSwe-SwfcS_gCTegaTxg2UKhXUpiOVajFWMj8W9k_X6lgYYlgZAlgZok_aGj8bDjFb0iOcmhXdXg2d2gaePgCeifcfBe-fQeefQd-fQdgfBc6eiciePcGd2bldXaucmZ3b0ZAbDX9aGXcZoXcZAXcYYX9X6ZAW9Z3WMauVablUpcGUKciTxc6TedgS_d-SweeSw' } };

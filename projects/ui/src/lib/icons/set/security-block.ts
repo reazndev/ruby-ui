@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSecurityBlock: RuIconData = { name: 'security-block', hugeicons: { source: 'hugeicons', ref: 'security-block', data: 'Q8KsRyKaSrKKTlJ9UdJxVWJnWRJhXKJbYFJYZAJYZ7JYa1JbbtJhcoJndhJweYJ8fSKJgKKYg_Krh3K-isLUjfLukKMDkrMTlHMmlmM8l_NUmXN7mxOlm8PPnBQFnEQtnERcnESXnETRnEULnEVFnEV_nEW6nEX0nEYrnAZhm4aTmvbKmib-mRcvmAdjlqeUlSfCJYJYKCKCKrKrLVLVL_L_MoMoNSNSN8N8OlOlPPPPP5P5QiQiRMRMR2R2SfSfTJTJTzTzUcUcVGVGVwVwWZWZXDXDXtXtYWYWZAZAZqZqaTaTa9a9bnbncQcQc6c6dkdkeNeNe3e3fhfhgKgKg0g0heheiHiHixixjbjbkEkEkukulYlYmBmBmrmrnVnVn-n-ooooMuMuMUNCL-NZLpN7LPOlLEPPK_QFK8QtK8RcK8SXK8TRK8ULK8VFK8V_K8W6K8X0K8ZRLIaoLeb4L2dQMZegNEfpNyg3Ooh9Pji6Qij9Rmk2SplmT5mgVHnNWJnvWsoBXHoPXhoYX-ojYaooZAooaJooatoVb3nvcmnXdcm5eUmUfEl1f2lRgnkohUkDiBjZirir' } };

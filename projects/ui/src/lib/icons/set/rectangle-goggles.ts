@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruRectangleGoggles: RuIconData = { name: 'rectangle-goggles', lucide: { source: 'lucide', ref: 'rectangle-goggles', data: 'ZAPodLPohVPolgPonOPoooRCooSwooW7oobFoofQoog-nOiYlgiYjbiYhViYfQiYeRiYdWh6cwhIb7gBbFe6aQdzZ9daZfdLZAdLYhdLYDdaXwdzW7e6WFgBVQhIUqh6TviYSwiYQriYOliYMgiYKyiYJYg-JYfQJYbFJYW7JYSwJYRCKyPoMgPoQrPoU1PoZAPo' }, hugeicons: { source: 'hugeicons', ref: 'rectangle-goggles', data: 'R9QaWpQabVQagBQajsQalhQamyRYnHRonZR7npSPonTgonVVonZAoncopGfylyhNlGhggxhzfRhgdehJcygRbueralc9ZgboXsc2XTdGW9doWQerVMgRUghJSuhgROhzM4hgMMhNJSf9JXd7JXaeJXZ_JXZfJXZAJXVVJXTgKVSPKlR7K4RoLNRYMdQaOTQaR9Qa' } };

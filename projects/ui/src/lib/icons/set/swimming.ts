@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSwimming: RuIconData = { name: 'swimming', hugeicons: { source: 'hugeicons', ref: 'swimming', data: 'SzN3UDODUqOIVLObVZOjVmOtVxO3WNPSWeP2XAQ-ZPVvbdafdsfQaTfQZRdeVvbrS6aQO-afNzayPYZrQ9YjSiXcTfWxThWrTFVlS3VCSpUeSbT7SLTTSDS_R0SwRvSrRqSnRkSjRTSYQ-SUQTSMOnR5M7RmLORTKKRHJYQLJYPGJYNuKlMrL8M4OONNQhNiSzN3j8RMklRMlLRUlvRjmURym0SInQSknsTAoCTgoRUFogUpooVPooV4ooWhogXHoRXroCYQnsYwnQZMm0ZomUZ-lvaNlLacklakj8akjTakitaciJaNhkZ-hEZogoZMgMYwf2YQfnXrfYXHfQWhfQV4fQVPfYUpfnUFf2TggMTAgoSkhESIhkRyiJRjitRUjTRMj8RMJYigJnhvJ8hIKYgqK3gILdfwMJfiMxfVNefPOOfQO5fRPmfWQVffRAfoRrf0SYgCTCgPTtgeUYgvVBhAVrhSWUhlW-h4XmiMYOigY1i1ZdjIaEjaatjtbVj_b9kOcnkfdRktd6k6ellHfQlRf6lXgnlehTlhh9lfiqldjVlVj-lGkmk3lMkilvkEmOjqmqjJnEig' } };

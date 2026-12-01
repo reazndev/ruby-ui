@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruAccountSetting: RuIconData = { name: 'account-setting', hugeicons: { source: 'hugeicons', ref: 'account-setting-01', data: 'ZASwZbSwZ1S1aNS_alTJa7TYbNTrbgT9bvUTb5UrcDVDcIVdcIV4cIWTcDWtb5XFbvXdbgXzbNYFa7YYalYnaNYxZ1Y7ZbZAZAZAYlZAYLY7XzYxXbYnXFYYWzYFWgXzWRXdWHXFV9WtV4WTV4V4V4VdV9VDWHUrWRUTWgT9WzTrXFTYXbTJXzS_YLS1YlSwZASwZANFa_NFc-MHeHKKf6LMhuMNjhNPiZPKijRWjkTCkkUumaV7ooV7ooX-ooaCoocFkKcFhRg7jhkxhulzf6m0eHn2c-l5a_k7ZAk7XBk7VCl5T5n2SGm0QSlzOfkxQvg7N2cFJYcFJYaCJYX-JYV7LmV7NcUuOcTCPdRWPoPKOfNPQSMNSGLMT5KKVDMHXBNFZANFTigCTrfzT1fkT_fWUKfIUWe7UieuUveiU8eWVKeLVYeBVnd3V2duWFdlWVddWldXW2dQXGdKXXdGXodBX6c-YLc7Ydc5Yuc4ZAc4ZSc4Zjc5Z1c7aGc-aYdBapdGa6dKbKdQbbdXbrddb7dlcKducZd3coeBc2eLdEeWdReideeudqe7d2fIeBfWeLfkeVfzeegC' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMailEdit: RuIconData = { name: 'mail-edit', hugeicons: { source: 'hugeicons', ref: 'mail-edit-01', data: 'KKRMKzRgLdR0MGSHMwSbNZSvOCTDOsTWPVTqP-T-QoUSRRUmR7U5SkVNTNVhT3V1UgWIVJWcVzWwWTW_W1XKXXXRX6XYYdXcZAXcZjXcaGXYapXRbLXKbtW_cNWwc3WcdgWIeJV1ezVhfcVNgFU5gvUmhYUSiCT-irTqjUTWj-TDknSvlQSbl6SHmjR0nNRgn2RMZ0j8X_j8WJj8UUj8SXj8Qxj8Pej2NWjtL-jVK_iVJ_hWJnf-Jed2JYcjJYa9JYZAJYX9JYW7JYV4JYT7JYSVJeRCJnO6J_NiK_MjL-LjNWLLPeLCQxK8SXK8UUK8XcK8akK8dsK8fpK8hPK8iiLCkqLLmCLjnBMjoBNioZO6oiRCooSVooT7ooV4ooW7ooX9ooZAjfeMkRdakqdBlIc8lUc5lgc5lsc8mKdBmjdanWeMoIe_ohfYomf2opgCopgOomgaohg4oIhRnWiDmzilmRjIlvjqlNkMkrkukIlQjPmJizmmiPm1hqnEhCnEfxnEfVnEe6nEeenEeemoeemNeelxeekgeej4etjTe8ivfZiTgShag0g3hWgVh4fziafRi9evjfeM' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruEthereum: RuIconData = { name: 'ethereum', hugeicons: { source: 'hugeicons', ref: 'ethereum', data: 'OEZAOEYgOPYCOmXaO0XBPIWjPgV-P9VSQaUlQ3T4RUTLRySfSPRySsRFTJQZTmPsUEO_UhOSU-NmVoMlWLLvWqLGXhJ9YMJYZAJYZ0JYafJ9bWLGb1LvcYMldCNmdfOSd8O_eaPse3QZfURFfxRygOSfgsTLhJT4hmUliDVSigV-i4WjjMXBjaXajxYCj8Ygj8ZAOEZAOkZOPEZdPkZrQEZ5QkaIREaWRkakSEazSkbBTEbPTkbeUEbsUkb6VEcJVkcXWEclWkc0XEdCXcdNXwdWYAddYadnYsdsZAdsZUdsZmdnaAddaQdWakdNa8dCbcc0b8clcccXc8cJdcb6d8bsecbee8bPfcbBf8azgcakg8aWhcaIh8Z5icZri8ZdjcZOj8ZAOEZAOEZgOPZ-OmamO0a_PIbdPgcCP9cuQadbQ3eIRUe1RyfhSPgOSsg7TJhnTmiUUEjBUhjuU-kaVolbWLmRWqm6XhoDYMooZAooZ0ooafoDbWm6b1mRcYlbdCkadfjud8jBeaiUe3hnfUg7fxgOgOfhgse1hJeIhmdbiDcuigcCi4bdjMa_jaamjxZ-j8Zgj8ZA' } };
