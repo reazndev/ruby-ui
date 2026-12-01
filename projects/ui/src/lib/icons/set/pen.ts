@@ -1,0 +1,4 @@
+import type { RuIconData } from '../format';
+
+export const ruPen: RuIconData = { name: 'pen', lucide: { source: 'lucide', ref: 'pen', data: 'TNYkVhWQX2T8aKRncePTezM_hHKri1I8lnI8nVKrpEMZpDPLnVQ5lBTOitVigZX2eEaKbwcfZcezXHhHUzjcSflwSImHRrmYRMmiQDm4O7nONynkMpn6LhoQKYomKHorJ0omJnoZJaoMJVn5JanoJwmfKGlXKckOKyjFLIh9Leg0LogVL5f5MQfhOkdNQ5a5TNYk' }, hugeicons: { source: 'hugeicons', ref: 'pen-01', data: 'bWQabeQibnQrbvQzb3Q7cAREcIRMcQRUcZRdchRlcpRtcyR2c6R-dCSGdLSPdTSXdbSfdkSodsSwd0S4d9TBeFTJeNTReWTaeeTiemTqevTze3T7e_UDfIUMfQUUfYUcfhUlfpUtfxU1f6U-gCVGgKVOgTVXgbVfgjVngsVwg0V4g8WAhFWJhNWRhVWZheWihmWqd4N4fQMgf8LzgzLvg8LuhFLuhOLviELziwMgkIN4lgPQmMP8mRQymSQ7mSREmRRNmMSDlgSwkIUIhkWse_ZRcbb1Z3eZXSg-UujiTXk5SslkR1l7Q9mSQAmSOFmSNTmSMgmSLumSLulgLuktLuj7LuiALuhDMFgLMcfUNHepOedSRCauTnYJWLVlYvTBbUQcd4N4' } };
+export const ruEdit2: RuIconData = ruPen;

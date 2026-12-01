@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMymind: RuIconData = { name: 'mymind', hugeicons: { source: 'hugeicons', ref: 'mymind', data: 'TiV4TwV4T8V7UIWAUVWFUfWMUpWVUyWfU5WpU-W2VDXCVGXOVGXcVGXqVDX2U-YCU5YPUyYZUpYjUfYsUVYzUIY4T8Y9TwZATiZATUZATIY9S8Y4SvYzSlYsSbYjSSYZSLYPSGYCSBX2R-XqR-XcR-XOSBXCSGW2SLWpSSWfSbWVSlWMSvWFS8WATIV7TUV4TiV4aJJ5b1KbdeLYe8MrgSN1hfPSigQ8jbSekMUMkuWDlPX4lfZtlgbdlhdXlPfMksg2kGirjMkSh_lkgvm6fLn4dXoWbjozZrosX3oHWLnlUimoTElVRukLQhiuPghEOlfiN0d0NSb9MxaIMhYTMgWjMfUpMxS0NURKN6PVO0NuQBMcRRLGS1KIUpJqWdJNYVJUaJJ5bIWDbnW3cGXrclYedEZSdjaGeCa6ehbufAciffdVf6eCgHeYgAetf6fDfjfOe0fleVf0d3gDdZgSdEgcczgkclgqcNg0b8g3btgwbWglbQgHbEfKa4ePasdTafcXaTbcaHagZ7ZlZvYpZjXtZXWyZLV2Y-U6YyT_YmTDYaSIYORMYtSAZMS0ZrTnaKUbapVPbIWD' } };

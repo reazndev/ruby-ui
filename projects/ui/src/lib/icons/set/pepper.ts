@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPepper: RuIconData = { name: 'pepper', hugeicons: { source: 'hugeicons', ref: 'pepper', data: 'kuKKkyKOk2KSk6KWk-KalCKelGKilNKplTKwlZK4lfK_llLHlqLPlvLYl0Lgl4Lpl8LymAL7mDMEmHMNmJMWmLMgmOMpmPMzmQM9mRNGmSNQmSNamSNjmRNsmRN2mQN_mOOImMORmKOamIOjmFOsmCO1l_O-l7PIl4PRl1PalyPjlvPslsP1lpP_lmQIljQRlgQagCO2iMO2kJPulkRIm-Sjn2Ugn2Wqn2YsnMaql-cSl6cXl2cclzchlncxlUc6lBc6k1c6koc3kfcvi4bcjKZOjKYOiEYlg7YngAYhfBYbeQXreKWseCVWeSUGeeTideTibQT0Z9SNZ1SEZyR3ZyRrZyRYZ7RFaLQ5aQQ2aVQyaaQubOQHcHPpdEPVeBPBfBO2gCO2ZyTiY2UqYDV0XTW_WiYNV0ZbVDanUTbzThc-SmeFRufIQvgJPjhEPGhbOlhuODh_NoiNNNibMxioMWi2L7jELfjRKrjrKKkhKKlbKKmGKbmtK3nJLTnlL6n2Mln2M0n2NDn2NSn2O-n2QtnnScnNUHm0VymRXZlmZBk6alkHcDjPdmiUfChTgTgQhyfBjCdwj8ci' } };

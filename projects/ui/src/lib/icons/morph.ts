@@ -1,6 +1,6 @@
 import { RU_EASE } from '../foundations/motion/motion';
 import { Easing, cubicBezierEasing } from './easing';
-import { RU_ICON_POINTS, RU_ICON_STROKES, RuIconData, decodeStrokes } from './format';
+import { RU_ICON_POINTS, RU_ICON_STROKES, RuIconDrawing, decodeStrokes } from './format';
 
 /** The drawn part of a stroke, as fractions of its length: [start, end]. */
 export type Trim = readonly [number, number];
@@ -17,9 +17,9 @@ export interface Stroke {
 export type Shape = readonly Stroke[];
 
 const EMPTY: Stroke = { pts: new Float64Array(RU_ICON_POINTS * 2), alpha: 0, trim: WHOLE };
-const shapes = new WeakMap<RuIconData, Shape>();
+const shapes = new WeakMap<RuIconDrawing, Shape>();
 
-export function iconShape(icon: RuIconData): Shape {
+export function iconShape(icon: RuIconDrawing): Shape {
   let shape = shapes.get(icon);
   if (!shape) {
     const used = decodeStrokes(icon.data);

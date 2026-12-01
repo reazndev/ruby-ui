@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPlayOff: RuIconData = { name: 'play-off', lucide: { source: 'lucide', ref: 'play-off', data: 'WNNYWyNtXWOCX6OXYfOtZDPCZnPXaLPsawQBbUQWb4QrccRBdBRWdlRreJSAetSVfSSqf2TAgaTVg-TqhjT_iHUUirUpjPU-j0VUkYVpk8V-lgWTl1WfmHWumVXAmkXRmwXmm4X8nAYRnEYonEZAnEZXnAZum4aEmwaamlaumWbAmHbSl1bhlhbtlUb0lHb8k5cEJYJYKCKCKrKrLVLVL_L_MoMoNSNSN8N8OlOlPPPPP5P5QiQiRMRMR2R2SfSfTJTJTzTzUcUcVGVGVwVwWZWZXDXDXtXtYWYWZAZAZqZqaTaTa9a9bnbncQcQc6c6dkdkeNeNe3e3fhfhgKgKg0g0heheiHiHixixjbjbkEkEkukulYlYmBmBmrmrnVnVn-n-ooooOEOEOEPHOEQJOERMOESPOETROEUUOEVXOEWZOEXcOEYfOEZhOEakOEbnOEcpOEdsOEevOEfxOEg0OEh3OEi5OEj8OEkgOOlCOflgOwl-PJmYPompQHm7QqnERNnERvnESSm7SxmpTmmKUclqVRlLWHksW9kNXyjtYojOZdivaTiQbIhwb-hRc0gydpgTeffzfUfU' } };

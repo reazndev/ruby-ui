@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCoPresent: RuIconData = { name: 'co-present', hugeicons: { source: 'hugeicons', ref: 'co-present', data: 'L3iqLoifLaiULNiHKEg-JpfaJec-JYbfJYZrJYXcJYVNJYTZJeR6JpPeKEN6LNMxMWLoN6LNQWLCR1K8TpK8V4K8W7K8X9K8ZAK8aDK8bFK8cIK8eXK8gLK8hqLCkGLNlqLomzMxn8N6oXPeoiR6ooTZooVNooXcooZroobfoic-oXfan8g-mziHmmiUmYifmJiqZATiZiTiaCTpagT1a-UCbaUUbxUrcIVCcaVecnV8czWac6W6c6Xcc6X-czYecnY8caZacIZ2bxaNbaaka-a2agbDaCbPZibWZAbWYebWX-bPXgbDXCa2WmakWPaNV4Z2VmZaVZY8VNYeVGX-VGXcVGW6VNWaVZV8VmVeV4VCWPUrWmUUXCUCXgT1X-TpYeTiZATiZAfQZ6fQa0fYbsfncjf3dZgOeLgtepg_fXhXgBh1gpiRhOiyhejYhuj9hokng6lTgZl0f2mQfPmkeom4d9nEdNnEcSnEbWnEaanEZenEYinEXmnEWqnEVunEUznEUDnETYm4SxmkSKmQRnl0RGlTQAkQQXjTRKigR8huTKhHT1gtUngOVdf3WUfnXMfYYGfQZAfQ' } };

@@ -1,0 +1,94 @@
+---
+name: Lightbox
+group: Media
+classes: [RuLightbox, RuLightboxGroup, RuLightboxView]
+selectors: [[ruLightbox], [ruLightboxGroup], ru-lightbox-view]
+showcase: /media-lightbox
+summary: Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through
+layer: none on the page; +2 for the viewer's pager (the close button is +1)
+related: [image, carousel, morphing-dialog, dialog-and-alert-dialog, layout-transition]
+---
+
+# Lightbox
+
+A directive that turns a thumbnail into a button: the photo springs out of the thumbnail full screen and back into it on close.
+
+## Use it when / not when
+
+- Use it for an image that should open larger from where it sits: a gallery, a case-study cover.
+- Several images to page through: wrap them in `ruLightboxGroup`.
+- A video: [video-player](video-player.md). The viewer shows images only.
+- A form or a message: [dialog-and-alert-dialog](dialog-and-alert-dialog.md) or [morphing-dialog](morphing-dialog.md).
+- A photo that only needs to be seen where it is: [image](image.md) on its own.
+- A slideshow that moves by itself: [carousel](carousel.md).
+
+## Quick start
+
+```ts
+import { RuImage, RuLightbox, RuLightboxGroup } from '@reazndev/ruby-ui';
+// imports: [RuImage, RuLightbox, RuLightboxGroup]
+```
+
+```html
+<div ruLightboxGroup>
+  @for (c of covers; track c.src) {
+    <button ruLightbox [attr.aria-label]="'Open ' + c.alt">
+      <ru-image [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
+    </button>
+  }
+</div>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `[ruLightbox]` as ruLightbox (RuLightbox) | `ruLightbox: string = ''` |
+| `[ruLightboxGroup]` (RuLightboxGroup) | – |
+| `ru-lightbox-view` (RuLightboxView) | – |
+<!-- api:end -->
+
+## Options
+
+| Form | Use it for |
+|---|---|
+| `ruLightbox` on its own | One image; the full-size file is the thumbnail's own `src`. |
+| `ruLightbox="full.jpg"` | The thumbnail is small and the full-size file is separate. Empty uses the thumbnail's `src`. |
+| `ruLightboxGroup` on a container | Pages between every `ruLightbox` inside it, in DOM order. |
+
+## Patterns
+
+```html
+<!-- Thumbnail small, full-size file separate -->
+<button ruLightbox="photos/dunes-4k.jpg" aria-label="Open dunes">
+  <ru-image src="photos/dunes-thumb.jpg" alt="Dunes" ratio="3/2" />
+</button>
+
+<!-- Case study: one cover that opens large -->
+<button ruLightbox="cover-full.jpg" aria-label="Open cover">
+  <img src="cover-thumb.jpg" alt="Project cover, dunes at dusk" />
+</button>
+```
+
+## Design advice
+
+- Put the trigger on the thumbnail itself, with the card's radius. The photo morphs out of the thumbnail's corners, so a mismatch is visible.
+- Reset the trigger's button styles (padding, border, background) so it looks like the thumbnail, as the showcase does.
+- Show focus on the thumbnail: set `--s-focus: 1` on its shape under `:focus-visible`, as the showcase does.
+- Group only related images. The viewer pages through the whole group.
+- Do not put other buttons or links inside the trigger.
+- The viewer is always dark, in both themes, so photos read well on any page.
+
+## Accessibility and motion
+
+- The viewer is a dialog: focus moves in, Escape closes it, and focus returns to the thumbnail it closes on (after paging, the current one).
+- Arrow keys page. The pager buttons are labelled Previous image and Next image; the close button is labelled Close.
+- The viewer's alt text is the thumbnail's `alt`, so write real alt text on the thumbnail.
+- A trigger with no text needs `aria-label`. The directive sets `aria-haspopup="dialog"`.
+- Motion: the photo springs from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. At Instant everything jumps.
+
+## Gotchas
+
+- Without an `img` inside the trigger and without a `ruLightbox` value there is no photo to show.
+- The directive handles the click only. Put it on a `button` (or a link) so Enter and Space work.

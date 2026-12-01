@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruBookEdit: RuIconData = { name: 'book-edit', hugeicons: { source: 'hugeicons', ref: 'book-edit', data: 'ZAnEZAluZAkYZAjCZAhsZAgVZAe_ZAdpZAcTZAa9ZAZnZAYRZAW7ZAVlZAUOZAS4ZARiZAQMZAO2Z9OAbANScIMtdPMIecLsfqLZg4LGiJK8jbK8jtK8kAK8kSK9lDLAlpLCmJLImzLQnSLgnxMAoSMjofNKokOCooOoooPWooQQooRlooS6ooUPooVkooW5ooYOOlK8QgK8SZLSUKL8V7MnXkNlZAO2ZARiZAUOZAW7ZAZnZAcTZAe_ZAhsZAkYZAnEXklzV7k1UKkKSZjgQgjKOljKMJjKK7jKKZi0KEinJ7ieJuiJJYhnJYgpJYeuJYcUJYZ6JYXfJYVFJYSrJYQQJYPWJYOoJcOCJhNKJuMjKPMALGLGL-LDNuK9OAK8OTK8OlK8jFeXjqdykPdMk0cnleb-mhb-nLcnnfc8n0dRoJdloyePoyfSoJf8nkghm-hGmZhrl0iRlPi2kqjbkEkAjfkli6lLiklhiKl0hvmChUmRg2mcgXmifemtelm5dsnEdymnd3mLd9lueDlSeJk1eOkZeUj6efjceujBe8imfPiMflh2gLhRgwgshVgGh6fhife8jFeX' } };

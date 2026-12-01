@@ -1,0 +1,94 @@
+---
+name: Hover roster
+group: Data display
+classes: [RuRoster, RuLetterRoll]
+selectors: [ru-roster, ru-letter-roll]
+showcase: /sig-roster
+summary: An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter
+layer: none (the tray variant sits in a −2 well; the stack tooltip is +2)
+related: [avatar-group, hover-zone, auto-skeleton]
+---
+
+# Hover roster
+
+An avatar group where the nearest avatar is always the hot one, and its name rolls in the direction
+of travel. Three looks: a display name, a tray and a fanning stack.
+
+## Use it when / not when
+
+- Use it for a team, a set of owners or reviewers, where a name must show on hover.
+- Avatars that only show who is here, with no interaction: [avatar-group](avatar-group.md).
+- A list of people with columns or roles: [table](table.md) or [list](list.md).
+- A selection the user makes from many people: [combobox](combobox.md) or [multi-select](multi-select.md).
+
+## Quick start
+
+```ts
+import { RuAutoSkeleton, RuRoster, RuRosterPerson } from '@reazndev/ruby-ui';
+// imports: [RuRoster] (add RuAutoSkeleton for [ruSkeleton])
+
+team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/people/theo.jpg' }];
+```
+
+```html
+<ru-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-roster` (RuRoster) | `people: readonly RuRosterPerson[] = required`<br>`variant: 'display' \| 'tray' \| 'stack' = 'display'`<br>`label: string = ''`<br>`max: number = Infinity`<br>`(picked): RuRosterPerson` |
+| `ru-letter-roll` (RuLetterRoll) | `text: string = required`<br>`direction: number = 1` |
+<!-- api:end -->
+
+## Options
+
+| Variant | Looks like | Use it for |
+|---|---|---|
+| `display` (default) | A hero-sized name that rolls, with a ruby dot that springs to the hot avatar | A header or section where one name at a time is the point |
+| `tray` | Round-square avatars in a −2 well; the hot one grows and the name rolls below | Dense panels, sidebars, cards with several people |
+| `stack` | Overlapping circles that fan apart on hover, with a tooltip that slides between them | Rows and cards where the faces should read as a group |
+
+- `max` shows that many avatars; the rest gather in a `+N` chip. The default shows all.
+- `label` is the group's name. In `display` and `tray` it is the rolling name while no avatar is hot.
+- `RuRosterPerson.hue` takes a palette name (`ruby`, `teal`, `amber`…). Unset, the hues cycle.
+
+## Patterns
+
+```html
+<!-- Header: one name at a time -->
+<ru-roster [people]="team" label="Team" />
+
+<!-- Dense panel with overflow -->
+<ru-roster [people]="team" variant="tray" [max]="5" label="Design" />
+
+<!-- Loading: avatars become bones, the label stays -->
+<ru-roster [people]="team" variant="stack" [ruSkeleton]="loading()" label="Design" />
+```
+
+## Design advice
+
+- Do give the group a `label`. In `display` and `tray` it is the only name shown before anyone hovers.
+- Do set `max` in rows that must stay on one line; the `+N` chip keeps the row short.
+- Do keep names short. The `display` name fits its box, up to 60px, so long names shrink.
+- Don't use the stack in a tight row with little room; the fan needs space to open.
+- Don't set `hue` on every person unless the colors mean something. The default cycle reads as variety.
+
+## Accessibility and motion
+
+- Each avatar is a button whose accessible name is the person's name. `picked` fires on click or Enter.
+- Arrow keys move between avatars (roving focus). Focus shows the name the same way hover does.
+- The rolling name is decorative. The group's `label` names the group for screen readers.
+- The `+N` chip is an image labelled "N more"; it is not a button.
+- Motion: the name rolls in the direction of travel. The display dot springs to the hot avatar. The
+  stack fans out, and the tooltip slides between avatars with a light blur. The tray's hot avatar grows.
+
+## Gotchas
+
+- `people` is tracked by `name`. Names must be unique or rows can be reused for the wrong person.
+- Photos get `alt=""`: the avatar's button carries the name, so the photo is decoration.
+- `picked` emits the person object, not an index.
+- Loading needs `RuAutoSkeleton` in `imports`; `[ruSkeleton]` is its input, not the roster's.
+- `ru-letter-roll` is the rolling text on its own. It is decorative (`aria-hidden`); put the accessible text on the control that drives it.

@@ -1,0 +1,100 @@
+---
+name: Icon button
+group: Actions
+classes: [RuIconButton]
+selectors: [button[ruIconButton], a[ruIconButton]]
+showcase: /act-icon-button
+summary: A button with only an icon and a required accessible name, for familiar tools in headers, cards and toolbars
+layer: +1 for every variant except ghost, which has no layer
+related: [button, toolbar, action-bar, copy-button, toggle-button, tooltip]
+---
+
+# Icon button
+
+A button that shows only an icon, on the same ng-primitives button and shape engine as Button: a
+ghost G2 square by default, or a circle with `round`.
+
+## Use it when / not when
+
+- Use it for a glyph most readers know at once: close, settings, more, copy, add.
+- Icon plus a word: [button](button.md) with `[icon]`. A glyph that needs a word to be understood
+  is not clear alone.
+- On/off state (Bold, Mute): [toggle-button](toggle-button.md) with `iconOnly`.
+- Copying a value, with the check feedback built in: [copy-button](copy-button.md).
+- Several tools that need one tab stop and arrow keys: [toolbar](toolbar.md), or
+  [action-bar](action-bar.md) when each item also needs a tooltip.
+
+## Quick start
+
+```ts
+import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
+// imports: [RuIconButton]
+// in the class: protected readonly plus = ruPlus;
+```
+
+```html
+<button ruIconButton [icon]="plus" aria-label="New issue"></button>
+<button ruIconButton variant="primary" round [icon]="plus" aria-label="New issue"></button>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `button[ruIconButton], a[ruIconButton]` as ruIconButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`variant: 'primary' \| 'secondary' \| 'raised' \| 'ghost' \| 'danger' = 'ghost'`<br>`icon: RuIconData = required`<br>`aria-label: string = required`<br>`round: boolean = false`<br>from primitive: disabled, loading |
+<!-- api:end -->
+
+## Options
+
+| Variant | Looks like | Use it for |
+|---|---|---|
+| `ghost` (default) | No fill until hover | Headers, dense rows, tools inside cards and lists |
+| `secondary` | Quiet neutral fill | A control that must read as a button on a busy surface |
+| `raised` | +1 control cap | Tools in a toolbar or a card corner; pairs well with `round` |
+| `primary` | Ruby pillow cap | The one icon action of a view, such as compose or add |
+| `danger` | Red pillow cap | A destructive icon inside a confirming dialog |
+
+- `round`: a circle instead of the G2 square. Use it for a single standalone action; keep squares
+  in a row.
+- `size`: `sm` for dense toolbars, `md` (default), `lg` for hero areas.
+
+## Patterns
+
+```html
+<!-- Card header tool: ghost, with a tooltip that says the same as the label -->
+<button ruIconButton [icon]="more" aria-label="More" ruTooltip="More actions"></button>
+
+<!-- Round primary add button, one per view -->
+<button ruIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
+
+<!-- Busy while saving: the spinner takes the icon's place, clicks are ignored -->
+<button ruIconButton variant="raised" [icon]="copy" aria-label="Copy" [loading]="busy()"></button>
+```
+
+`ruTooltip` needs `RuTooltipTrigger` in the component's imports.
+
+## Design advice
+
+- Pick glyphs readers already know. If a glyph needs a word to make sense, use a button with text.
+- Pair it with a tooltip, and keep the tooltip text the same as `aria-label`.
+- Use ghost in dense UI. Use raised or primary only when the icon is the main action of its area.
+- One `primary` icon per view.
+- Keep one size per row.
+
+## Accessibility and motion
+
+- `aria-label` is a required input: Angular will not compile the template without it. The name is
+  the only label, so it must say what the button does.
+- Focus ring, pressed state and `disabled` (also `disabled="soft"`, as on Button) come from
+  ng-primitives.
+- `loading` sets `aria-busy`, keeps focus and ignores clicks. The spinner is the icon size, so the
+  button keeps its width.
+- Motion: hover brightens and sinks 0.5px, press moves 1px down, the spinner crossfades with the
+  icon. All durations follow the global speed.
+
+## Gotchas
+
+- `variant` defaults to `ghost` here, unlike Button (`secondary`).
+- `icon` is required and takes icon data (`[icon]="plus"`), not an `<ru-icon>` child.
+- `type` defaults to `button`. Set `type="submit"` for a form's submit button.

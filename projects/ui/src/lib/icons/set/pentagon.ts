@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPentagon: RuIconData = { name: 'pentagon', lucide: { source: 'lucide', ref: 'pentagon', data: 'a1J-c6LefAM9hFOdjKP9lQRcnVS8n4TWoST5oeUhorVIosV0oeWdnrY3m5bSmGdslTgGkhihjuk7jTmNiGnEgwnEeLnEblnEZAnEWbnET1nERQnEP6nEOtmNOSk7NfihMtgGL6dsLHbSKVY3JiWdJHVKJkTvKrS8MwRcO2P9Q7OdTAM9VGLeXLJ-YRJMZvJMa1J-' }, hugeicons: { source: 'hugeicons', ref: 'pentagon', data: 'ZAJYalJYb_KDd3LYfCMOgYNViDOtiMO0iUO7idPCmBR9n0TboaVepBXioTZtm3eEmxeWmrepmle7lDjlkSl5ibnPf2pFb-okZAokUDokRcokPlnPNul5M9jlLbe7LVepLPeWLJeEJtZtI_XiJmVeKMTbL_R9PjPCPsO7P0O0P9OtRoNVS-MOUJLYWBKDXbJYZAJY' } };

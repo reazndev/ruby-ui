@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruAiSparkles: RuIconData = { name: 'ai-sparkles', hugeicons: { source: 'hugeicons', ref: 'ai-sparkles', data: 'gdLPglLngtMAg1MYhGNKhuNyigODi4OLjROTjpObkCOkkCPIjpPRjRPZi4PhigPphuP6hGQig1RUgtRsglSFgdSdgUS2fwS2fnSdffSFfXRsfPRUe-QieWP6dkPpdMPhczPZcbPRcCPIcCOkcbObczOTdMOLdkODeWNye-NKfPMYfXMAffLnfnLPfwK2gUK2gdLPUdRFUvR6VASvVSTkV3VTXPWrY-XQZzXiaoXzbdYFcWYYcWZobdZ7aoaNZzaeY-awXPbVV3ctVSecVAfRUvgGUdg7UKh0S6h0Sng7SVgGSEfRRyecRNctP1bVOGawNRaeMcaNLnZ7KuZoKuYYLnYFMcXzNRXiOGXQP1WrRNVTRyTkSESvSVR6SnRFS6QMUKQMUdRFgdfjglf7gtgUg1gshGhehuiGigiXi4ifjRinjpivkCi4kCjcjpjljRjti4j1igj9hukOhGk2g1logtmAglmZgdmxgUnKfwnKfnmxffmZfXmAfPloe-k2eWkOdkj9dMj1czjtcbjlcCjccCi4cbivczindMifdkiXeWiGe-hefPgsfXgUfff7fnfjfwfKgUfKgdfj' } };

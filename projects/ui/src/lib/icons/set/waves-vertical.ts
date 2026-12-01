@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruWavesVertical: RuIconData = { name: 'waves-vertical', lucide: { source: 'lucide', ref: 'waves-vertical', data: 'OEJYOjJ_O7KmPMLNPfL5PoMmPoNSPoN-PfOrPMPXO7P-OjQlOERMNlRzNNSaM8TBMpTtMgUaMgVGMgVyMpWfM8XLNNXyNlYZOEZAOjZnO7aOPMa1PfbhPocOPoc6PodmPfeTPMe_O7fmOjgNOEg0NlhbNNiCM8ipMpjVMgkCMgkuMglaMpmHM8mzNNnaNloBOEooZAJYZfJ_Z3KmaILNabL5akMmakNSakN-abOraIPXZ3P-ZfQlZARMYhRzYJSaX4TBXlTtXcUaXcVGXcVyXlWfX4XLYJXyYhYZZAZAZfZnZ3aOaIa1abbhakcOakc6akdmabeTaIe_Z3fmZfgNZAg0YhhbYJiCX4ipXljVXckCXckuXclaXlmHX4mzYJnaYhoBZAooj8JYkbJ_kzKmlELNlXL5lgMmlgNSlgN-lXOrlEPXkzP-kbQlj8RMjdRzjFSai0TBihTtiYUaiYVGiYVyihWfi0XLjFXyjdYZj8ZAkbZnkzaOlEa1lXbhlgcOlgc6lgdmlXeTlEe_kzfmkbgNj8g0jdhbjFiCi0ipihjViYkCiYkuiYlaihmHi0mzjFnajdoBj8oo' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCircleUnlock: RuIconData = { name: 'circle-unlock', hugeicons: { source: 'hugeicons', ref: 'circle-unlock-01', data: 'R-VGR-UtR-UUR-T7R-TiR-TJR-SwR-SXR-R-R-RlR-RMR-QzR-QaR-P4SCPWSJO2SROVScN1SqNXS5M4TLMcTgMBT1LnUNLPUnK6VCKlVeKTV9KEWbJ2W7JrXcJjX8JcYeJYZAJYZeJYZ7JbaYJha1JmbRJvbsJ6cIKGciKTc6KkdTK0dpLHd-LceTLxemMHe2MgZASwafSwb5TDdMTleiUJfuU9gvV9hvW-ijYKjHZgjpazj8cNj8dsj8fLjpgljHh4ijjOhvkagvlbfumbeinPdMnzb5oVafooZAooXhooWHoVU0nzTenPSSmbRRlbQRkaPdjOO5h4OXglOEfLOEdsOEcNOXazO5ZgPdYKQRW-RRV9SSU9TeUJU0TlWHTDXhSwZASwZAdTZDdTZHdUZKdVZNdWZPdYZSdaZUddZWdfZXdiZYdlZZdpZZdsZZdvZYdzZXd2ZWd5ZUd7ZSd-ZPeAZNeCZKeDZHeEZDeFZAeFY9eFY5eEY2eDYzeCYxeAYud-Ysd7Yqd5Ypd2YodzYndvYndsYndpYodlYpdiYqdfYsddYudaYxdYYzdWY2dVY5dUY9dTZAdT' } };

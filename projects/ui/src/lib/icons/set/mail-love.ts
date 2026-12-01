@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMailLove: RuIconData = { name: 'mail-love', hugeicons: { source: 'hugeicons', ref: 'mail-love-01', data: 'JYO2J-PMKlPiLLP3LyQNMYQjM-Q5NlRPOLRkOyR6PYSQP-SmQlS8RLTRRyTnSYT9S-UTTlUpULU-U2VXVdVrWBV7WuWPXXWdX-WkYrWsZVWsaCWkapWdbSWPb_V7cjVrdKVXd1U-ejUkfRUKf_TwgtTWhbS8iJShi3SHjlRtkTRTlCQ5lwQfmeQEnMPqn6PQooO2YOlgXflfVNlhUelgSilcQ-laPslRNulDMZknLUjiKQidJ0hKJnfQJeeAJcceJaajJXZBJXXfJaV8JcUCJeSgJnRPJ0PVKQOCLUM9MZL4NuLcPsLOQ-LFSiLDUeLAXgK7agK7diLAfeLDhCLFiULOkSLclnL4mrM9nwOCoMPVoZRPoiSgokUComV8ooW-ooWbooXdiYdLifdLiqdCjBcyjhcakNcIlBcIlocImUcTnCcvoBdUoqefoof8omhAoOiNnWjamukSl2lLkqmBkPmVj6mkjmmvjNm9i2nEiYnEh6nEhjm9hKmvg2mkghmVgGmBe6lLeCkSdajaciiNcKhAcIf8cGefcvdUducveccTfIcIfvcIgjcIhPcahvcyiGdCiRdLiYdL' } };

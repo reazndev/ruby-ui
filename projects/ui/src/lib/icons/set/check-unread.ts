@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCheckUnread: RuIconData = { name: 'check-unread', hugeicons: { source: 'hugeicons', ref: 'check-unread-01', data: 'ctWdc1WUc-WMdGWDdPV7dYVzdgVqdpVidyVad6VReDVJeMVBeVU5eeUxenUpewUhe5UZfCURfLUKfVUCfeT6fnTzfxTrf6TkgETcgNTVgXTOggTHgqTAg0S5g-SyhISrhSSlhcSehmSYhwSRh7SLiFSFiPR_iaR5ilRzivRui6RpjFRjjQRejbRZjmRVjxRQj8RMOEOEOhOhO-O-PcPcP5P5QWQWQzQzRQRQRtRtSLSLSoSoTFTFTiTiT_T_UcUcU5U5VXVXV0V0WRWRWuWuXLXLXoXoYGYGYjYjZAZAZdZdZ6Z6aXaXa1a1bSbSbvbvcMcMcpcpdGdGdkdkeBeBeeeee7e7fYfYf1f1gTgTgwgwhNhNhqhqiHiHikikjCjCjfjfj8j8OEc6OEc6OedBPGdXPYdhPtduQDd_QUeMQnebQ6euRKe9RbfPRsfiR6f0SJgHSYgcSlguSyhCS_hYTLhsTXiBTiiYTiiYTwiAUKhYUWhGUkgxU0gZVBgGVPfxVefaVsfGV6eyWKecWYeIWmd0W2dfXEdLXTc2XjciXycOYBb6YRbmYgbSYwa-ZAaqZPaXZfaDZwZw' } };

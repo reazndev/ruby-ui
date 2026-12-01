@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTabletPen: RuIconData = { name: 'tablet-pen', hugeicons: { source: 'hugeicons', ref: 'tablet-pen', data: 'XcK8YfK8ZhK8akK8dFK8fIK8gzLDjiLPlSLumkNAooPEooSYooZAoobhoodkohfPoVh-n2jumklAlSmSjimxgzm9fInEdFnEaknEZhnEYfnEXcnEQ0nENgnELclAKKjuJrh-JffPJYdkJYbhJYZAJYWfJYUcJfSxJrQCKKOSLcNAMuLuOeLPRNLDS4K8U7K8XcK8QaK8QaLiQaMHQaMtQaNSQaN4QaOdQaPDQaPoQaQOQaQzQaRZQaR-QaSkQaTJQaTvQaUUQaU6QaVfQaWFQaWqQaXQQaX1QaYbQaZAQaZmQaaLQaaxQabWQab8QachQadHQadsQaeSQae3QafdQagCQagoQahNQahzQaiYQai-QajjQakJQakuQalUQal5QamfQanEd6UIeUTve2TifXTif5TigbTvg1UIhJUdhdUxhxVFiLVfiYWAiYWiiYXDiLXlhxX_g8Y1gHZqfSagedbWdocMczdCcadbb6dsbXdya2d5aVeBZ0eIZTePYyeWYRedXyekXWeIXddpXkdIXrcoXycHX5bnYAbGYHalYOaDYeZjY4ZKZtYUajXfbZWpcPV0dEU-d6UI' } };

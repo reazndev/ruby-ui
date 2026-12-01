@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruNextWeek: RuIconData = { name: 'next-week', hugeicons: { source: 'hugeicons', ref: 'next-week', data: 'TiRMTiQ7TiQrTiQaTiP5TiPbTiPBTjOeTkOBToNoTsNGT1MrUEMVUSL_UlLsU7LeVRLPVsLGWOLCWnK-XEK9XnK8YBK8YfK8ZAK8ZhK8Z_K8aZK8a8K9bZK-byLCcULGcvLPdFLedbLsduL_d8MVeLMreUNGeYNoecOBedOeeePBeePbeeP5eeQaeeQreeQ7eeRMZARMakRMcIRMdsRMiFRMkRRMl2SPmiStnHTSnlT-ooVjooXvoocIooghooitnlkSnHk-miljl2mBkRnEiFnEdsnEcInEaknEZAnEXcnEV4nEUUnEP7nENvnEMKmBLeljK5k-KbkSJYitJYghJYcIJYXvJYVjKbT-K5TSLeStMKSPNvRMP7RMUURMV4RMXcRMZARMXcXcXpXmX3XwYEX6YRYEYfYOYsYYY8YkZLYvZZY6ZpZGZ3ZRaFZcaVZoajZ0awZ_bAaNbOaZbZambna1bybEb6bScDbkcIb1cIcIcIcbcDcsb6c-bydMbndbbZdqbOd3bAeDaweRajecaVeoaFe0Z3e_ZpfKZZfWZLfhY8fsYsf4YfgCYRgMYEgWX3ggXpgqXcg0' } };

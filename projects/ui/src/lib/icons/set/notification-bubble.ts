@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruNotificationBubble: RuIconData = { name: 'notification-bubble', hugeicons: { source: 'hugeicons', ref: 'notification-bubble', data: 'iYKKjHKKj1KTkeKklJK2lvLQmPLwmwMQnKM3nbNintOLn2O4n2Pon2QXntREnbRunKSYmwS_mPTflvT_lJUZkeUrj1U8jHVGiYVGhpVGg7U8gSUrfnUZfBT_ehTfeAS_dmSYdVRudDREc6QXc6Poc6O4dDOLdVNidmM3eAMQehLwfBLQfnK2gSKkg7KThpKKiYKKZAKKWTKKTxK4RlMJPVNcNdPUMJRlK4TwKKWTKKZAKKaRKUbgKncrK7d5LZfDL_gIMdg_MoiAMUi8MFjoL2kULolALZlsLLmYK8nDLom1MUmmM_mYNrmJOXl6PDlsP_lYRAliR3mBS8mnUGnEVUnYWgnrXvn2ZAn2btn2ePnHgbl2irkjkjirl3gbnIePn2btn2ZA' } };

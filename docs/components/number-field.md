@@ -1,0 +1,104 @@
+---
+name: Number field
+group: Form controls
+classes: [RuNumberField]
+selectors: [ru-number-field]
+showcase: /field-number
+summary: A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices
+layer: −1
+related: [field, form-field, slider, sliding-number]
+---
+
+# Number field
+
+A numeric input on ng-primitives number-field: step buttons on the ends, arrow keys to step, and
+digits that roll to each new value when the user is not typing.
+
+## Use it when / not when
+
+- A count, quantity, seats, days or a price, where the exact number matters.
+- An approximate choice on a range, where dragging reads better: [slider](slider.md).
+- Free text, even if it holds digits: [field](field.md).
+
+## Quick start
+
+```ts
+import { RuNumberField } from '@reazndev/ruby-ui';
+// imports: [RuNumberField]
+```
+
+```html
+<ru-form-field>
+  <label ruLabel>Quantity</label>
+  <ru-number-field [(value)]="qty" [min]="0" [max]="99" />
+</ru-form-field>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-number-field` | `[(value)]: number \| null = null`<br>`min: number = -Infinity`<br>`max: number = Infinity`<br>`step: number = 1`<br>`largeStep: number = 10`<br>`disabled: boolean = false`<br>`readonly: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`buttons: 'split' \| 'start' \| 'end' = 'split'`<br>`placeholder: string = ''`<br>`aria-label: string \| null = null`<br>`decreaseLabel: string = 'Decrease'`<br>`increaseLabel: string = 'Increase'` |
+<!-- api:end -->
+
+## Options
+
+| `buttons` | Looks like | Use it for |
+|---|---|---|
+| `split` (default) | − at the start, + at the end, each its own raised button, value centred | A standalone quantity |
+| `start` | − and + fused together at the start, one raised pill | A count with a leading icon |
+| `end` | − and + fused together at the end | A value with a unit, such as a percentage |
+
+- `min`, `max`, `step` (1), `largeStep` (10): bounds and step sizes. Shift and Page keys step by
+  `largeStep`; Home and End jump to the bounds.
+- `format`: `Intl.NumberFormatOptions` for the display, e.g. `{ style: 'currency', currency: 'EUR' }`.
+  Defaults to the plain number with no grouping.
+- Project a `ru-icon` to lead the value and any other content (a unit) to follow it.
+- `placeholder`, `aria-label`, `decreaseLabel` and `increaseLabel` (English defaults) for the text.
+
+## Patterns
+
+```html
+<!-- Currency with half steps -->
+<ru-number-field [value]="12.5" [step]="0.5" [min]="0" [format]="{ style: 'currency', currency: 'EUR' }" aria-label="Price" />
+
+<!-- Fused at the start with an icon; fused at the end with a unit -->
+<ru-number-field buttons="start" [(value)]="seats" [min]="1" [max]="250">
+  <ru-icon [icon]="ruUsers" />
+</ru-number-field>
+<ru-number-field buttons="end" [(value)]="opacity" [min]="0" [max]="100">
+  <span class="unit">%</span>
+</ru-number-field>
+
+<!-- Reactive form with a range error -->
+<ru-form-field>
+  <label ruLabel>Days</label>
+  <ru-number-field [formControl]="days" />
+  <p ruError="max">Up to 30 days.</p>
+</ru-form-field>
+```
+
+## Design advice
+
+- Use `split` for a standalone quantity, `end` when a unit follows the number, `start` for a count
+  with an icon.
+- Set `min` and `max` to bound the stepping, and `step` to the precision the value needs (0.5 for
+  halves).
+- Label the unit next to the value, not in the label, so the number stays the thing being read.
+- Keep one placement per form; mixing split and fused fields in a column looks uneven.
+
+## Accessibility and motion
+
+- Arrow keys step; Shift and Page keys take large steps; Home and End go to the bounds
+  (ng-primitives).
+- Pass `aria-label` when there is no `ruLabel`. Translate `decreaseLabel` and `increaseLabel`.
+- When the user is not typing, the digits roll to each new value (sliding number). At Instant they change at once.
+- While typing, the plain value shows; once it commits, the digits roll to the formatted value.
+
+## Gotchas
+
+- The value commits on blur, Enter or a step. Until then the typed text is what shows.
+- The default `format` has no grouping, so 1234 shows as "1234". Set `format` for thousands.
+- `format` applies to the rolling display, not to the text inside the input while typing.
+- The default step button labels are English ("Decrease", "Increase").

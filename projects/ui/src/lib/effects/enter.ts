@@ -38,7 +38,8 @@ export function enterOnView(host: HTMLElement, targets: () => HTMLElement[], fra
         io.disconnect();
         anims.forEach((a) => (motion.instant() ? a.cancel() : a.play()));
       },
-      { threshold: 0.15 },
+      // A margin instead of a ratio: a block taller than a few screens never reaches 15% visible.
+      { threshold: 0, rootMargin: '0px 0px -15% 0px' },
     );
     io.observe(host);
     destroyRef.onDestroy(() => io.disconnect());

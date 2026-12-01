@@ -1,0 +1,112 @@
+---
+name: Virtual list
+group: Disclosure and lists
+classes: [RuVirtualList, RuVirtualItem]
+selectors: [ru-virtual-list, ng-template[ruVirtualItem]]
+showcase: /data-virtual-list
+summary: A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results
+layer: −2 (well look), none (lines look)
+related: [list, selectable-list, table, sortable-list]
+---
+
+# Virtual list
+
+A fixed-height list on the CDK virtual scroll viewport: it draws only the rows in view, and its
+well fades at the top and bottom edges while it scrolls.
+
+## Use it when / not when
+
+- Use it for a long list of rows with one height: logs, events, search results, a long command
+  menu.
+- A short list (a few dozen rows) that needs no scroll engine: [list](list.md).
+- Rows the user picks from: [selectable-list](selectable-list.md). It does not virtualize, so keep
+  the picked set small.
+- Columns, sorting and paging: [table](table.md).
+- Rows the user reorders: [sortable-list](sortable-list.md), which also does not virtualize.
+
+## Quick start
+
+```ts
+import { RuVirtualItem, RuVirtualList } from '@reazndev/ruby-ui';
+// imports: [RuVirtualList, RuVirtualItem]
+```
+
+```html
+<ru-virtual-list [items]="logs" [itemSize]="34">
+  <ng-template ruVirtualItem let-log>
+    <span class="at">{{ log.at }}</span>
+    <span class="msg">{{ log.message }}</span>
+  </ng-template>
+</ru-virtual-list>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-virtual-list` (RuVirtualList) | `items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration |
+| `ng-template[ruVirtualItem]` (RuVirtualItem) | – |
+<!-- api:end -->
+
+## Options
+
+| Look | Looks like | Use it for |
+|---|---|---|
+| `well` (default) | Rows inside one recessed well; the top and bottom fade as the list scrolls | A list that is the main content of a panel or card |
+| `lines` | Rows on the surrounding ground, with a hairline under each | Dense logs and tables without a panel |
+
+- `itemSize` is the row height in px. The rows take it as their height, so it must match what the
+  row template draws (the showcase uses 28, 34 and 44).
+- The list's height comes from `--vlist-h` (default 320px). Set it on the element:
+  `style="--vlist-h: 480px"`, or in CSS on a wrapper.
+
+## Patterns
+
+```html
+<!-- Loading: bones over sample rows until the first items arrive -->
+<ru-virtual-list [items]="rows()" [loading]="loading()" [itemSize]="36">
+  <ng-template ruVirtualItem let-row>{{ row.name }}</ng-template>
+</ru-virtual-list>
+
+<!-- Stable rows with trackBy on an id, so updates do not redraw every row -->
+<ru-virtual-list [items]="events" [trackBy]="byId" [itemSize]="44">
+  <ng-template ruVirtualItem let-e let-i="index">{{ i + 1 }}. {{ e.title }}</ng-template>
+</ru-virtual-list>
+
+<!-- Own empty state -->
+<ru-virtual-list [items]="results" [itemSize]="36">
+  <ru-empty-state text="No matches" />
+  <ng-template ruVirtualItem let-r>{{ r.title }}</ng-template>
+</ru-virtual-list>
+```
+
+`byId` is `(_: number, item: Event) => item.id`, defined on the component.
+
+## Design advice
+
+- Keep every row the same height. A row taller than `itemSize` is clipped; a shorter one leaves a gap.
+- Use `well` in a card or panel, and `lines` for dense data that sits on the page.
+- Keep rows to one line. Truncate the long part with an ellipsis instead of wrapping.
+- Give the list a clear empty state with `ru-empty-state` when a filter can return nothing.
+- Put the column labels above the list, not inside it; the rows scroll and the labels must not.
+
+## Accessibility and motion
+
+- The list adds no role or label of its own. Give the host a role and name when it is a list of
+  items (`role="list"` and `aria-label`) and set roles on the rows you render.
+- Rows are plain content, so they are not focusable by default. Any button or link you put in a
+  row joins the tab order and needs its own name.
+- Motion: the hover fill follows the pointer over rows, at the hover speed. The well's edges fade
+  while it scrolls.
+- Loading draws skeleton bones over sample rows, with the global delay and minimum duration.
+
+## Gotchas
+
+- `items` is required. The list shows its empty state only when there are no items and it is not
+  loading.
+- `trackBy` defaults to the index. With a list that changes order or gets new rows at the top, pass
+  `trackBy` on a stable id, or rows are reused for the wrong data.
+- `itemSize` sets the row height through `--row-h`; changing the template's height without changing
+  `itemSize` breaks the scroll math.
+- The template is a single `ng-template[ruVirtualItem]`. Only the first one is used.

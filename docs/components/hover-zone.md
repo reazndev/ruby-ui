@@ -1,0 +1,98 @@
+---
+name: Hover zone
+group: Foundations
+classes: [RuHoverZone]
+selectors: [[ruHoverZone]]
+showcase: /sliding-indicator
+summary: Nearest-item hover for toolbars, menus and tab bars, so the gaps between items never leave nothing hovered
+layer: none
+related: [interactive, sliding-indicator, toolbar, menu, tabs]
+---
+
+# Hover zone
+
+Marks the item nearest the pointer as hot inside a toolbar, menu or tab bar, so crossing a gap
+between items never leaves nothing highlighted.
+
+## Use it when / not when
+
+- Use it on a row or grid of close items where the pointer crosses gaps: a toolbar, a nav row, a
+  tab bar, a list of menu items, a row of avatars.
+- One element that only needs its own hover: [interactive](interactive.md).
+- Showing the selected item: [sliding-indicator](sliding-indicator.md). The hover zone only marks
+  the hot item; pair it with a second indicator to draw the highlight.
+- Touch: the zone ignores touch pointers, so there is no hot item on touch.
+
+## Quick start
+
+```ts
+import { RuHoverZone } from '@reazndev/ruby-ui';
+// imports: [RuHoverZone]
+```
+
+```html
+<div class="row" ruHoverZone="button" (ruHoverZoneChange)="tip($event)">
+  <button>Bold</button>
+  <button>Italic</button>
+</div>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `[ruHoverZone]` as ruHoverZone | `ruHoverZone: string = required`<br>`(ruHoverZoneChange): HTMLElement \| null` |
+<!-- api:end -->
+
+## Options
+
+| Member | Type | What it does |
+|---|---|---|
+| `ruHoverZone` | CSS selector (required) | The candidate items inside the host. Read at each event, so a changed value applies. |
+| `(ruHoverZoneChange)` | `HTMLElement \| null` | The hot item, or null when the pointer leaves the group. Emits on change only. |
+| `set(item)` | method | Sets the hot item by hand, for example to follow keyboard focus. |
+| `hoverZone()` | function | The same logic without Angular, for plain DOM. |
+
+## Patterns
+
+```html
+<!-- A hot item drives a shared highlight: a second indicator follows the pointer -->
+<div class="tabs" ruHoverZone="button" (ruHoverZoneChange)="hot.set($event)">
+  <span class="hover" [ruIndicator]="hot()"></span>
+  <button>Overview</button>
+  <button>Usage</button>
+</div>
+
+<!-- Hover roster: a list of items where the hot one is shown elsewhere -->
+<div class="row" ruShape ruHoverZone=".item" (ruHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)">
+  …
+</div>
+```
+
+```ts
+protected readonly hot = signal<HTMLElement | null>(null);
+```
+
+## Design advice
+
+- Keep the selector specific (`.item`, `button`) so headers, dividers and labels never become hot.
+- Disabled, hidden and `aria-disabled` items are skipped on their own; don't rely on a CSS-only fix.
+- Style the hot item with `[data-hot]` beside `:hover`. The shared styles already treat it as hover.
+- Use one hover highlight per row: a sliding hover thumb or per-item fill, not both.
+
+## Accessibility and motion
+
+- Pointer only. Keyboard movement and focus belong to the items; in a toolbar or tab bar pair it
+  with a roving focus group, as the hover roster does.
+- The hot state is not announced. Announce changes the user needs through the item's own text or
+  a live region.
+- Motion rule 5: the nearest item is always hovered, and gaps stay visible. The hot item sinks
+  like any hovered item.
+
+## Gotchas
+
+- Hit detection ignores gaps, but the visual gap stays empty. Only the hot marker moves.
+- It listens to pointer moves and leaves only. If items move under a still pointer (scroll, an
+  animation), the hot item updates on the next move.
+- Touch pointers are ignored, so tapping does not mark an item hot.

@@ -41,6 +41,11 @@ type ElementInput = HTMLElement | ElementRef<HTMLElement> | null | undefined;
 
 const SVG = 'http://www.w3.org/2000/svg';
 const RADII = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'] as const;
+/** The inner shadow's blur and drop, and the room its path keeps around the outlines for them. */
+const INSET_ID = 'ru-shape-inset';
+const INSET_BLUR = 2.2;
+const INSET_DROP = 1.4;
+const INSET_ROOM = 12;
 let uid = 0;
 
 function svg<T extends SVGElement = SVGElement>(tag: string, attrs: Record<string, string> = {}, children: Element[] = []): T {
@@ -57,6 +62,35 @@ interface Surface {
   edges: SVGPathElement[];
   /** Paths that take every outline at once. */
   shared: SVGPathElement[];
+  /** The inner shadow: everything around the outlines, blurred and clipped back into them. */
+  inset: SVGPathElement;
+}
+
+/**
+ * The inner shadow's filter, once per document (or shadow root): it only blurs and drops what the
+ * path paints, so every shape can use the same one and its color stays plain CSS.
+ */
+function shareInsetFilter(host: HTMLElement): void {
+  const root = host.getRootNode();
+  const scope = root instanceof ShadowRoot ? root : host.ownerDocument;
+  if (scope.getElementById(INSET_ID)) return;
+  const defs = svg('svg', { class: 'ru-shape-defs', 'aria-hidden': 'true', focusable: 'false', width: '0', height: '0' }, [
+    svg('filter', { id: INSET_ID, x: '0', y: '0', width: '1', height: '1', 'color-interpolation-filters': 'sRGB' }, [
+      svg('feGaussianBlur', { stdDeviation: `${INSET_BLUR}` }),
+      svg('feOffset', { dy: `${INSET_DROP}` }),
+    ]),
+  ]);
+  (root instanceof ShadowRoot ? root : host.ownerDocument.body).append(defs);
+}
+
+/** The area around the outlines, as far as the inner shadow's blur reaches. */
+function insetPath(outlines: readonly ShapeGeometry[], ds: readonly string[]): string {
+  const xs = outlines.flatMap((g) => g.points.map((p) => p[0]));
+  const ys = outlines.flatMap((g) => g.points.map((p) => p[1]));
+  if (!xs.length) return '';
+  const x0 = Math.min(...xs) - INSET_ROOM;
+  const y0 = Math.min(...ys) - INSET_ROOM;
+  return `M${x0} ${y0}H${Math.max(...xs) + INSET_ROOM}V${Math.max(...ys) + INSET_ROOM}H${x0}Z${ds.join('')}`;
 }
 
 /** The surface: gradient fill, inner shadow, 1px inner ring and an edge highlight/shade stroke. */
@@ -64,7 +98,7 @@ function buildSurface(): Surface {
   const id = `ru-sh${++uid}`;
   const path = (cls: string, attrs: Record<string, string> = {}) => svg<SVGPathElement>('path', { class: `s-path ${cls}`, ...attrs });
   const fill = path('s-fill', { fill: `url(#${id}f)` });
-  const inset = path('s-inset', { filter: `url(#${id}i)` });
+  const inset = path('s-inset', { filter: `url(#${INSET_ID})` });
   const clip = path('');
   const ring = path('s-ring');
   const edge = path('s-edge', { stroke: `url(#${id}e)` });
@@ -81,19 +115,11 @@ function buildSurface(): Surface {
         svg('stop', { class: 's-shade', offset: '1' }),
       ]),
       svg('clipPath', { id: `${id}c` }, [clip]),
-      svg('filter', { id: `${id}i`, x: '-50%', y: '-50%', width: '200%', height: '200%', 'color-interpolation-filters': 'sRGB' }, [
-        svg('feFlood', { class: 's-inset-flood', result: 'c' }),
-        svg('feComposite', { in: 'c', in2: 'SourceAlpha', operator: 'out', result: 'o' }),
-        svg('feGaussianBlur', { in: 'o', stdDeviation: '2.2', result: 'b' }),
-        svg('feOffset', { in: 'b', dy: '1.4', result: 'ob' }),
-        svg('feComposite', { in: 'ob', in2: 'SourceAlpha', operator: 'in' }),
-      ]),
     ]),
     fill,
-    inset,
-    svg('g', { 'clip-path': `url(#${id}c)` }, [ring, edge]),
+    svg('g', { 'clip-path': `url(#${id}c)` }, [inset, ring, edge]),
   ]);
-  return { root, fills: [fill], edges: [edge], shared: [inset, clip, ring] };
+  return { root, fills: [fill], edges: [edge], shared: [clip, ring], inset };
 }
 
 /** Matches the number of per-outline paths to the outlines, cloning or removing the extras. */
@@ -122,7 +148,8 @@ const element = (t: ElementInput) => (t instanceof ElementRef ? t.nativeElement 
  *
  * Reads `border-*-radius` and `--smooth` from CSS. Paint comes from the `--s-*` variables (see
  * `ruLayer`), so states and themes stay CSS. Sets `data-shaped` once drawn; before that the element
- * keeps a plain CSS background as the fallback. Redraws on resize of the element or its targets.
+ * keeps a plain CSS background as the fallback. Redraws on resize of the element or its targets,
+ * batched with every other shape that resized in the same frame.
  * While something moves without resizing, drive redraws through `RuShapeAnimator`, or animate the
  * kind's lengths with `animateTo()`.
  */
@@ -145,9 +172,10 @@ export class RuShape implements RuDrawable {
   private readonly motion = inject(RuMotion);
   private surface: Surface | null = null;
   private ring: SVGSVGElement | null = null;
-  private observer: ResizeObserver | null = null;
   private readonly observed = new Set<HTMLElement>();
   private drawn = '';
+  /** Until the first draw, which the resize batch does, so a page of new shapes costs one layout. */
+  private pending = true;
 
   /** Lengths set from JS; they win over the CSS value of the same name. */
   private readonly vars = new Map<string, number>();
@@ -164,25 +192,24 @@ export class RuShape implements RuDrawable {
         svg('path', { class: 's-path' }),
       ]);
       this.surface = buildSurface();
+      shareInsetFilter(this.host);
       this.host.prepend(this.surface.root, this.ring);
       this.host.setAttribute('data-shaped', '');
-      // A shape the animator painted this frame is already up to date.
-      this.observer = new ResizeObserver(() => this.animator.paintedThisFrame(this) || this.redraw());
-      this.observer.observe(this.host);
+      this.animator.observe(this.host, this);
       this.observeTargets();
-      this.redraw();
     });
     afterRenderEffect(() => {
       this.kind();
       this.target();
       this.targets();
       this.observeTargets();
-      this.redraw();
+      if (!this.pending) this.redraw();
     });
     inject(DestroyRef).onDestroy(() => {
       this.stopVars?.();
       this.settle.splice(0).forEach((resolve) => resolve());
-      this.observer?.disconnect();
+      this.animator.unobserve(this.host, this);
+      this.observed.forEach((el) => this.animator.unobserve(el, this));
       this.surface?.root.remove();
       this.ring?.remove();
       this.host.removeAttribute('data-shaped');
@@ -202,6 +229,7 @@ export class RuShape implements RuDrawable {
     const surface = this.surface;
     const ring = this.ring;
     if (!surface || !ring) return null;
+    this.pending = false;
     const W = this.host.offsetWidth;
     const H = this.host.offsetHeight;
     if (!W || !H) return null;
@@ -212,18 +240,16 @@ export class RuShape implements RuDrawable {
     const ringOffset = (parseFloat(cs.getPropertyValue('--focus-offset')) || 2) + (parseFloat(cs.getPropertyValue('--focus-width')) || 2) / 2;
     const ds = outlines.map((g) => shapePath(g, smooth));
     const ringD = outlines.map((g) => shapePath(offsetGeometry(g, ringOffset), smooth)).join('');
-    const key = `${W} ${H} ${ringOffset} ${ds.join('')}`;
+    // The SVGs are sized by CSS and have no viewBox, so a redraw only writes paths.
+    const key = `${ringOffset} ${ds.join('')}`;
     if (key === this.drawn) return null;
+    const insetD = insetPath(outlines, ds);
     return () => {
       this.drawn = key;
-      [surface.root, ring].forEach((el) => {
-        el.setAttribute('width', `${W}`);
-        el.setAttribute('height', `${H}`);
-        el.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      });
       syncPaths(surface.fills, ds);
       syncPaths(surface.edges, ds);
       surface.shared.forEach((p) => p.setAttribute('d', ds.join('')));
+      surface.inset.setAttribute('d', insetD);
       ring.firstElementChild!.setAttribute('d', ringD);
     };
   }
@@ -281,16 +307,16 @@ export class RuShape implements RuDrawable {
   }
 
   private observeTargets(): void {
-    if (!this.observer) return;
+    if (!this.surface) return;
     const now = new Set(this.targetEls());
     this.observed.forEach((el) => {
       if (now.has(el)) return;
-      this.observer!.unobserve(el);
+      this.animator.unobserve(el, this);
       this.observed.delete(el);
     });
     now.forEach((el) => {
       if (this.observed.has(el)) return;
-      this.observer!.observe(el);
+      this.animator.observe(el, this);
       this.observed.add(el);
     });
   }

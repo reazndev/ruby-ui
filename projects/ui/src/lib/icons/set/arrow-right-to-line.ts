@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruArrowRightToLine: RuIconData = { name: 'arrow-right-to-line', lucide: { source: 'lucide', ref: 'arrow-right-to-line', data: 'K8ZALZZAL2ZAMTZAMxZANOZANrZAOIZAOlZAPCZAPgZAP9ZAQaZAQ3ZARUZARyZASPZASsZATJZATmZAUDZAUhZAU-ZAVbZAV4ZAWVZAWyZAXQZAXtZAYKZAYnZAZEZAZhZAZ_ZAacZAa5ZAbWZAbzZAcQZAcuZAdLZAdoZAeFZAeiZAe_ZAfcZAf6ZAgXZAg0ZAXcPoX1QBYOQaYnQzZARMZZRlZyR-aLSXakSwa9TJbWTibvT7cIUUchUtc6VGdTVfdsV4eFWReeWqe3XDfQXcfpX1gCYOgbYng0ZAgbZZgCZyfpaLfQake3a9eebWeFbvdscIdTchc6c6chdTcIdsbveFbWeea9e3akfQaLfpZygCZZgbZAg0YnhNYOhmX1h_XciYnEOEnEOhnEO-nEPcnEP5nEQWnEQznERQnERtnESKnESonETFnETinET_nEUcnEU5nEVXnEV0nEWRnEWunEXLnEXonEYGnEYjnEZAnEZdnEZ6nEaYnEa1nEbSnEbvnEcMnEcpnEdHnEdknEeBnEeenEe7nEfYnEf2nEgTnEgwnEhNnEhqnEiHnEilnEjCnEjfnEj8' } };

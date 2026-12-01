@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSigma: RuIconData = { name: 'sigma', lucide: { source: 'lucide', ref: 'sigma', data: 'iYRMiYQJiYPHiYOEiYNNhrMgg0MgeFMgbWMgYnMgV4MgTJMgQaMgQHMgP2MrPtM8PlNNPnNhPyNwQ9PUSIQ4TTScUeUAVpVkW0XIXpYPXpZxW0a4UeeASIhIPykQPnkfPlkzPtlEP2lVQHlgQalgTJlgV4lgYnlgbWlgeFlgg0lghrlgiYkziYj8iYi5iYh3iYg0' }, hugeicons: { source: 'hugeicons', ref: 'sigma', data: 'jJQajJQJjJP5jJPojJNbjJMUiaLohrK8gfK8eHK8btK8ZSK8W4K8SEK8PpK8O_MVOUNtP7PZTHSvUHTyVHU2WHV5XiXYYPYHYPZAYPZ5XiaoWHcHVHdKUHeOTHfRP7inOUkTO_lrPpnESEnEW4nEZSnEbtnEeHnEgfnEhrnEiamYjJlsjJkljJiYjJiHjJh3jJhm' } };

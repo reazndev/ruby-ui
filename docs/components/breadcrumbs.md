@@ -1,0 +1,92 @@
+---
+name: Breadcrumbs
+group: Navigation
+classes: [RuBreadcrumbs]
+selectors: [ru-breadcrumbs]
+showcase: /nav-breadcrumbs
+summary: The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies
+layer: "−2 (tray), +1 (current page pill)"
+related: [navigation-menu, sidebar, tabs, top-bar, menu]
+---
+
+# Breadcrumbs
+
+The trail from the top of the app to the current page, in a tray with the current page as a raised
+pill. Long trails fold their middle into a menu.
+
+## Use it when / not when
+
+- Showing where a page sits in a hierarchy (Projects / Ruby / Components / Breadcrumbs).
+- A single-level page has nothing to trail: leave it out.
+- Moving between sibling pages: [tabs](tabs.md) or [sidebar](sidebar.md).
+- Going back one step: give the page a back button instead.
+- A menu of actions for the current page: [menu](menu.md).
+
+## Quick start
+
+```ts
+import { RuBreadcrumbs, RuCrumb, ruHouse } from '@reazndev/ruby-ui';
+// imports: [RuBreadcrumbs]
+
+readonly crumbs: RuCrumb[] = [
+  { label: 'Home', href: '/', icon: ruHouse },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Ruby' },
+];
+```
+
+```html
+<ru-breadcrumbs [items]="crumbs" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-breadcrumbs` | `items: readonly RuCrumb[] = required`<br>`max: number = 4`<br>`label: string = 'Breadcrumb'`<br>`(navigate): RuCrumb` |
+<!-- api:end -->
+
+## Options
+
+- `max` (default 4): the most crumbs shown, the current page included. When the middle folds, the
+  first crumb and the last few stay visible, and the rest go into a `…` menu. The component also
+  folds further by itself when a label is cut off.
+- `label` (default `Breadcrumb`): names the navigation landmark.
+- `RuCrumb` `href`: a link. Without it the crumb is a button, for an in-app action.
+- `RuCrumb` `icon`: an icon before the label; the showcase uses it on Home.
+- `(navigate)`: emits the crumb that was clicked. Links with `href` still navigate natively, so use
+  this output for your router or analytics, not to route.
+
+## Patterns
+
+```html
+<!-- Narrow page header: fold early -->
+<ru-breadcrumbs [items]="crumbs" [max]="3" />
+
+<!-- Tell the router or analytics which crumb was clicked -->
+<ru-breadcrumbs [items]="crumbs" (navigate)="goTo($event)" />
+```
+
+## Design advice
+
+- Keep labels short. The component cuts labels to fit; the menu shows the full label.
+- Put the trail above the page title, not inside a card.
+- Don't link the current page. The last crumb is the page you are on and is shown as text.
+
+## Accessibility and motion
+
+- The trail is a `nav` named by `label`, with an ordered list. Separators are hidden from screen
+  readers.
+- The current page is marked as the current page by ng-primitives, so it is not announced as a link.
+- The overflow button is labelled with how many crumbs it hides ("Show 2 more") and opens a menu,
+  which the keyboard can use.
+- Motion: new crumbs slide in from the right as the user goes deeper; the raised current pill slides
+  to the new page; the hover pill follows the nearest crumb.
+
+## Gotchas
+
+- The last item is always the current page, even if it has an `href`. It renders as text.
+- `items` is read as a whole. Pass a new array when the trail changes; mutating the same array does
+  not update the trail.
+- Values of `max` below 2 behave as 2.

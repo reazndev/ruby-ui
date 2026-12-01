@@ -1,0 +1,11 @@
+# Hand-made pairs for tools/icons/build.mjs: `lucide-name hugeicons-name`.
+# Most pairs match by name (Hugeicons uses many Lucide names); list the ones that don't here.
+# A Hugeicons name may be a base (home) or an exact variant (home-03). `-` means no partner.
+columns-2 layout-two-column
+chevrons-up-down unfold-more
+sliders-horizontal filter-horizontal
+clipboard-check task-done-01
+volume volume
+volume-1 volume-low
+volume-2 volume-high
+volume-x volume-mute-02

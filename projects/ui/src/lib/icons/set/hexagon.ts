@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruHexagon: RuIconData = { name: 'hexagon', lucide: { source: 'lucide', ref: 'hexagon', data: 'akJzcZK2eNL4gCM7h3N-jrPAlgQDmeQnnERpnESwnEW7nEbFnEfQnEgXmehZlgh9jrjAh3kCgClFeNmIcZnKakoNZmoxYaoxXcoNVnnKTzmIR-lFQJkCOVjAMgh9LihZK8gXK8fQK8bFK8W7K8SwK8RpLiQnMgQDOVPAQJN-R-M7TzL4VnK2XcJzYaJPZmJPakJz' }, hugeicons: { source: 'hugeicons', ref: 'hexagon', data: 'fgMMf3MagNMngkM1jvOtlVPpmMRMnESvnEUnnEYXnEYynEZOnEZpnEdZnEfRmMg0lViXjvjTgklLgNlZf3lmfgl0ZMpjY0pjSgl0SJlmRzlZRclLORjTMriXL0g0K8fRK8dZK8ZpK8ZOK8YyK8YXK8UnK8SvL0RMMrPpOROtRcM1RzMnSJMaSgMMY0IdZMIdfgMM' } };

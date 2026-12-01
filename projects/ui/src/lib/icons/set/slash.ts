@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSlash: RuIconData = { name: 'slash', lucide: { source: 'lucide', ref: 'slash', data: 'ooJYn-KCnVKrmrLVmBL_lYMokuNSkEN8jbOlixPPiHP5heQig0RMgKR2fhSfe3TJeNTzdkUcc6VGcQVwbnWZa9XDaTXtZqYWZAZAYWZqXtaTXDa9WZbnVwcQVGc6UcdkTzeNTJe3SffhR2gKRMg0QiheP5iHPPixOljbN8kENSkuMolYL_mBLVmrKrnVKCn-JYoo' }, hugeicons: { source: 'hugeicons', ref: 'slash', data: 'lfMgk-NBkdNjj7OEjaOli5PHiXPoh2QJhVQrgzRMgSRtfxSPfPSweuTReNTzdrUUdKU1cpVXcHV4bmWZbFW7ajXcaCX9ZhYfY_ZAYeZhX9aDXbakW6bFWZbnV3cIVWcpU1dLUTdsTyeNTRevSvfQSOfxRtgTRLg0QqhVQJh3PniYPGi5OljbODj8NikdNBk_Mflg' } };

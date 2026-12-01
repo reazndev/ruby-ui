@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruBabyGirlDress: RuIconData = { name: 'baby-girl-dress', hugeicons: { source: 'hugeicons', ref: 'baby-girl-dress', data: 'RMXJP0X0N-XPMbWSKdVEI9TOJfSjKZRZLTQOMOPDNIN4ODMuO9LjPQLLPvK8QQK8RXK8SdK8TjK8T8K8UQLMUYLiU-NMXEPMZAPMa8PMdCNMdoLidwLMeEK8edK8fjK8gpK8hwK8iRK8iwLLjDLjj9Muk4N4lyPDmtQOnnRZohSjpDTOnjVDllWSkCXPiMX0g0XJZAZmZEZmZLZhZaZYZuZKaJZAaqZAbCZAbeZGb7ZWciZsc8aXc6bMc5bzcpcgcFdNbsdsbKeMaceqaKe1Z9e-ZxfEZhfMZTfQZAfQYtfQYffMYPfEYDe-X2e1XkeqW2eMWUdsV7dNVXcgVHbzVGbMVEaXVeZsWFZWWiZGW-ZAXWZAX3ZAYSZKYmZYY1ZhY8ZmZAZmTFUUSkVSSEWRRjXPRCYNQhZLQBaKPgbIO_cGOedFN9eDNdfBM8gAMJhgMgiuNfjtOVkhPnlKRClpSTmFTsmaU-mpWqm8YLnEZAnEZ1nEbWm8dCmpeUmaftmFg-lpiZlKjrkhkhjtlgiul3hglEgAkjfBkDeDjidFjBcGigbIh_aKhfZLg-YNgdXPf8WRfcVSe7UU' } };

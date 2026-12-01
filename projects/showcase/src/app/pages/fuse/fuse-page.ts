@@ -130,9 +130,7 @@ interface BoxItem {
       color: var(--fg-2);
       font: 500 13px/1 var(--font);
       cursor: pointer;
-      transition:
-        color var(--t-hover) var(--ease-out),
-        transform var(--t-move) var(--ease-spring);
+      transition: color var(--t-hover) var(--ease-out);
     }
     .box:is([data-hover], [aria-pressed='true']) {
       color: var(--fg);
@@ -156,12 +154,14 @@ interface BoxItem {
       color: var(--fg-2);
       font: 500 13px/1 var(--font);
       cursor: pointer;
-      transition:
-        color var(--t-hover) var(--ease-out),
-        transform var(--t-move) var(--ease-spring);
+      transition: color var(--t-hover) var(--ease-out);
     }
     .seg[data-hover] {
       color: var(--fg);
+    }
+    /* Labels sit over the fused pill, which does not move: no hover sink or press shift. */
+    :is(.box, .seg).ru-interactive:is([data-hover], [data-hot], [data-press]) {
+      transform: none;
     }
   `,
 })

@@ -4,7 +4,8 @@ ruby-ui is an Angular 22 + SCSS component library (`@reazndev/ruby-ui`, selector
 and accessibility come from ng-primitives and the Angular CDK; we write the visuals and the motion.
 The look is decided and lives in the sketch (`sketch/`), which is the reference for every component.
 
-Read `docs/README.md` first. The rules below are non-negotiable unless the user changes them.
+Read `docs/README.md` first. To use or compose components, start at `docs/components/README.md`
+(index plus one usage guide per component). When you add or change a component, update its guide. The rules below are non-negotiable unless the user changes them.
 
 ## Workspace
 

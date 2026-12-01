@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruFingerAccess: RuIconData = { name: 'finger-access', hugeicons: { source: 'hugeicons', ref: 'finger-access', data: 'UUlgTukwTLkCSsjTSLihRuhvRVg8Q7gHQmfSQWeZQGdjP6crPybuPra4PoZ-PoZAPoYKPvXWP8WlQKVxQeVBQ4UURTTmRzS9SYSYS9RzTmRTUUQ4VBQeVxQKWlP8XWPvYKPoZAPoaBPoa_Pyb5QFc2QZduQ2ehRbfUSAgASsglTfhKUShnVKh7WHiOXBiYX_iYZALScILEbIK8aFK8ZAK8WcLoUCM0R-ODP1P1ODR-M0UCLoWcK8ZAK8bkK8d-LogCM0iLODj9P1lMR-mYUCnEWcnEZAnEbmk-dsiYdshFdsf6dKfEcUeObedsaTdsZAdsXtdKWicUVsbeU2aTUUZAUUXtUUWiU2VsVsU2WiUUXtUUZAUUarUpdwXKhMYkjGaolHdsnEZAZAZCZUZFZnZIZ6ZLaNZQagZUazZZbGZfbYZlbrZrb9ZycPZ6chaCczaKdFaTdWacdnamd4aweIa6eZbFepbQe5bcfJbofYb0fncBf2cOgEcbgScoghc2gudEg7dThJdhhWdwhid_hveOh7ediGeuiSe-idfNiofeizfvi-f-jHgRjSgjjbgxjjhSj0hmj8hmj8' } };

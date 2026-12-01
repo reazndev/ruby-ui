@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruShield: RuIconData = { name: 'shield', lucide: { source: 'lucide', ref: 'shield', data: 'aMJ0bgK-dGL_euMwgfNkiUOEj8OEkzOElgOxlgPolgRdlgTRlgVGlgW7lgYvlgaklgeckKhWiBjlf1l2c0naZiojZMoqY1oqYfoiVNnZSLl2QAjlN2hWMgecMgakMgYvMgW7MgVGMgTRMgRdMgPoMgOxNNOEOEOEPsOERhNkTSMwU7L_WgK9X0J0YgJPZgJPaMJ0' }, hugeicons: { source: 'hugeicons', ref: 'shield-01', data: 'ZAJYa4JYcrJleYJ8gOKWh8K8jfLuk8MclqMzmXN7nEPEnEQKnESXnEULnEV_nEX0nEbulse4jzhWhZkfeKmkb3nvatoVaJooZAooX3ooXToVWJnvT2mkQnkfONhWMUe4K8buK8X0K8V_K8ULK8SXK8QKK8PELpN7MWMzNEMcOhLuQEK8RyKWToJ8VVJlXIJYZAJY' } };

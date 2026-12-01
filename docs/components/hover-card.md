@@ -1,0 +1,97 @@
+---
+name: Hover card
+group: Overlays
+classes: [RuHoverCardTrigger, RuHoverCard]
+selectors: [[ruHoverCardTrigger], ru-hover-card]
+showcase: /ovl-hover-card
+summary: A +2 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text
+layer: +2
+related: [popover, tooltip, avatar, link, avatar-group]
+---
+
+# Hover card
+
+A +2 preview card that grows from a link or avatar after the pointer rests on it, with a bump
+pointing at the trigger unless turned off.
+
+## Use it when / not when
+
+- A person behind a name or avatar: a name, a role, a line of meta.
+- A preview of a linked page: a thumbnail, a title and a line, with `arrow` off.
+- Content to read only: anything the reader must click, type into or pick goes in a
+  [popover](popover.md).
+- A short label for a control: [tooltip](tooltip.md).
+- Information a touch user must have: touch has no hover, so put it on the page or the profile.
+
+## Quick start
+
+```ts
+import { RuHoverCard, RuHoverCardTrigger } from '@reazndev/ruby-ui';
+// imports: [RuHoverCard, RuHoverCardTrigger]
+```
+
+```html
+<a href="/people/mira" [ruHoverCardTrigger]="profile">&#64;mira</a>
+
+<ng-template #profile>
+  <ru-hover-card>
+    <p class="title">Mira Holt</p>
+    <p class="muted">Design engineer</p>
+  </ru-hover-card>
+</ng-template>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `[ruHoverCardTrigger]` (RuHoverCardTrigger) | from primitive: ruHoverCardTrigger, ruHoverCardTriggerPlacement |
+| `ru-hover-card` (RuHoverCard) | `arrow: boolean = true` |
+<!-- api:end -->
+
+## Options
+
+| Input | Values | Use it for |
+| --- | --- | --- |
+| `arrow` on `ru-hover-card` | boolean, default true | Keep the bump for a mention in running text. `[arrow]="false"` for a plain card |
+| `ruHoverCardTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side the card opens on |
+
+- Timing is fixed: the card opens after 500ms and closes after 200ms. The trigger has no input for it.
+
+## Patterns
+
+```html
+<!-- Mention with the arrow -->
+<p>Reviewed by <a href="/people/mira" [ruHoverCardTrigger]="profile">&#64;mira</a> today.</p>
+
+<!-- Avatar: an icon-free trigger needs a name for screen readers -->
+<button class="avatar" [attr.aria-label]="'Mira Holt, bottom'" [ruHoverCardTrigger]="profile" ruHoverCardTriggerPlacement="bottom">MH</button>
+
+<!-- Link preview, no arrow -->
+<a href="/motion" [ruHoverCardTrigger]="preview">Motion rules</a>
+<ng-template #preview>
+  <ru-hover-card [arrow]="false">
+    <p class="title">Motion rules</p>
+    <p class="muted">Origin, direction, blur and one global speed.</p>
+  </ru-hover-card>
+</ng-template>
+```
+
+## Design advice
+
+- Keep it to a name, one line of role and one meta line. A card that needs scrolling is a page.
+- Use the arrow when the card belongs to one word in a sentence. Drop it for a standalone preview.
+- Use the same content on the profile or page the link goes to, so touch users lose nothing.
+- Don't put a button or a form in it. Those belong in a [popover](popover.md).
+
+## Accessibility and motion
+
+- Opens on pointer rest and on keyboard focus.
+- A link keeps its own name. An avatar with no text needs `aria-label`, as the showcase does.
+- Motion: it grows from the trigger. The arrow is redrawn as the card is placed.
+
+## Gotchas
+
+- The delays are 500ms to open and 200ms to close. The trigger has no input for them.
+- Set `[ruHoverCardTrigger]` on the element that is hovered, not on a wrapper around it.

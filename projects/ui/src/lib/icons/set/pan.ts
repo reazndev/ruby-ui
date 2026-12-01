@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPan: RuIconData = { name: 'pan', hugeicons: { source: 'hugeicons', ref: 'pan-01', data: 'c6JYecJYf9JrhZKRiyK2kELslMM0mUN8nKPOnvQnoVSDooTkooVGooWooVYJnvZlnKa-mUcQlMdYkEegiyfWhZf7f9ghecg0c6g0bYg0Z3ghYbf7XCfWVwegUodYTgcQSqa-SFZlRfYJRMWoRMVGRMTkRfSDSFQnSqPOTgN8UoM0VwLsXCK2YbKRZ3JrbYJYc6JYc6O2duO2eiPAfTPUgCPoguQFhVQrh7RSiYR-isStjATejKUSjKVGjKV6jAWuisXfiYYOh7Y6hVZhguaHgCakfTa4eibMdubWc6bWcGbWbSbMaha4ZyakZGaHYfZhX5Y6XcYOXIXfW0WuWqV6WqVGWqUSW0TeXIStXcR-X5RSYfQrZGQFZyPoahPUbSPAcGO2c6O2SzakSkbaSNcIRxcxRTdcQveBQIekPhfFO3fkOMgCNiggM2g9MMhdLjh7K7icKWjBJ6jcJoj9JfkgJWlDJWlpJfmMJomvJ6nPKWnqKxoGLRoYL0ohMXoqM9oqNgohODoYOkoGO_nqPknFQFmdQjl0RDlJRgkeR-j0ScjJS7ifTch4T_hRUkgtVPgPV4fzWmfcXcfN' } };

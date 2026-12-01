@@ -1,0 +1,92 @@
+---
+name: Key-value inline
+group: Data display
+classes: [RuMeta, RuMetaItem]
+selectors: [ru-meta, [ruMetaItem]]
+showcase: /disp-meta
+summary: A row of inline metadata with each item led by an optional icon, such as a time, a branch and an author; reach for it under a title or in a list row
+layer: none
+related: [relative-time, timeline, description-list]
+---
+
+# Key-value inline
+
+A wrapping row of short metadata items, each led by an optional icon and separated by space.
+
+## Use it when / not when
+
+- Use it for a few short facts about one thing: "Updated 2h ago · main · Mira".
+- Many labelled pairs, or pairs that must line up: [description-list](description-list.md).
+- A dated event history: [timeline](timeline.md).
+- A count or a single number with a trend: [stat](stat.md) or [sparkline](sparkline.md).
+
+## Quick start
+
+```ts
+import { RuMeta, RuMetaItem, RuRelativeTimePipe, ruClock, ruGitBranch } from '@reazndev/ruby-ui';
+// imports: [RuMeta, RuMetaItem, RuRelativeTimePipe]
+```
+
+```html
+<ru-meta>
+  <span ruMetaItem [icon]="ruClock">{{ updated | ruRelativeTime }}</span>
+  <span ruMetaItem [icon]="ruGitBranch">main</span>
+</ru-meta>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-meta` (RuMeta) | – |
+| `[ruMetaItem]` (RuMetaItem) | `icon: RuIconData = –` |
+<!-- api:end -->
+
+## Options
+
+There is one look. Each item chooses its own lead:
+
+- With `[icon]`, the item starts with a 14px icon in the tertiary text color (`--fg-3`).
+- Without `icon`, the item is plain text, spaced like the others.
+
+## Patterns
+
+```html
+<!-- Under a title, in a card or list row -->
+<div class="row">
+  <span class="title">Ship the notch card</span>
+  <ru-meta>
+    <span ruMetaItem [icon]="ruClock">{{ updated | ruRelativeTime }}</span>
+    <span ruMetaItem [icon]="ruGitBranch">main</span>
+    <span ruMetaItem [icon]="ruUser">Mira</span>
+  </ru-meta>
+</div>
+
+<!-- Plain text items, no icons -->
+<ru-meta>
+  <span ruMetaItem>Draft</span>
+  <span ruMetaItem>3 comments</span>
+</ru-meta>
+```
+
+## Design advice
+
+- Do keep it to two to four items. Past that, use a [description-list](description-list.md).
+- Do put the most useful fact first. On narrow screens the items wrap as a group.
+- Don't use the icon as the only label. The icon is decoration; the text must say what it is.
+- Don't color the items. They use the secondary text color; a status belongs in a badge.
+
+## Accessibility and motion
+
+- Items are plain text in document order, so a screen reader reads them left to right, top to bottom.
+- Icons add no meaning on their own. Write the words ("main", "Updated"), not only the glyph.
+- Motion: none. The row is static; the time text changes only when the pipe re-renders.
+
+## Gotchas
+
+- Every item must be an element with `ruMetaItem`. A bare text node gets no icon and no spacing.
+- `ru-meta` has no inputs; the icon is set per item on `[ruMetaItem]`.
+- Items do not truncate. Long text runs past the edge; shorten it or cut it yourself before it reaches
+  the row.
+- Pipe times through `ruRelativeTime` ([relative-time](relative-time.md)); a raw date prints as a full timestamp.

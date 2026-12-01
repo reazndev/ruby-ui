@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruAudioWaveform: RuIconData = { name: 'audio-waveform', lucide: { source: 'lucide', ref: 'audio-waveform', data: 'JYakLGakMgZKMgXcMgVXMgTRMgRMMgPeN6OEPoOERWOESwPeSwRMSwX9SwevSwlgSwnOUKooV4ooXmooZAnOZAlgZAhVZAdLZAZAZAU1ZAQrZAMgZAKyaaJYcIJYd2JYfQKyfQMgfQTRfQaDfQg0fQiigqj8iYj8kGj8lgiilgg0lgevlgcplgaklgY2m6XcooXc' }, hugeicons: { source: 'hugeicons', ref: 'audio-waveform', data: 'JYcIJ3cIKtcIK8cEMTbxMrayM1ZdNAYGM7V4O1V4PuV4QeWkQkXdQ_bnRZfyR0j9SBl-VDl9VPj8V7cpWnVWXTOEXfMDahMDatOEbZVWcFcpcxj8c2k1dllgeelgfXlggGk1gMj9gnfyhBbnhcXdhiWkiSV4jLV4lFV4lAYGlLZdlVayltbxnEcEnTcIoJcIoocI' } };

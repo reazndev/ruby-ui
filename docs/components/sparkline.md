@@ -1,0 +1,97 @@
+---
+name: Sparkline
+group: Data display
+classes: [RuSparkline]
+selectors: [ru-sparkline]
+showcase: /data-sparkline
+summary: A tiny smooth trend line with a soft fill and an end dot; reach for it next to a number to show its direction over time
+layer: none
+related: [stat, line-chart, bar-chart, area-chart]
+---
+
+# Sparkline
+
+A small inline trend line with a soft fill that fades out and a dot on the latest value. It draws
+itself in and takes its size and color from CSS.
+
+## Use it when / not when
+
+- Use it beside a number that has a trend: tokens per day, latency, sessions.
+- A chart a reader must read values from: [line-chart](line-chart.md) with axes.
+- Parts of a whole: [donut-chart](donut-chart.md) or [bar-chart](bar-chart.md).
+- A single number with no history: [stat](stat.md).
+
+## Quick start
+
+```ts
+import { RuSparkline } from '@reazndev/ruby-ui';
+// imports: [RuSparkline]
+```
+
+```html
+<ru-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-sparkline` | `values: readonly number[] = required` |
+<!-- api:end -->
+
+## Options
+
+There are no variants. Size and color are set in CSS on the host:
+
+| Setting | Default | How |
+|---|---|---|
+| Size | 96 × 28px | `width` and `height` on `ru-sparkline` |
+| Color | The accent text color | `color` on `ru-sparkline`; a dimmer color for a bad trend |
+
+The line is `currentColor`; the fill fades from the same color to transparent.
+
+## Patterns
+
+```html
+<!-- A stat row: label, value and the trend -->
+<div class="stat">
+  <span class="label">Tokens</span>
+  <span class="value">1.4M</span>
+  <ru-sparkline [values]="tokens" aria-label="Tokens trend, up 12%" />
+</div>
+
+<!-- A small trend next to text -->
+<ru-sparkline class="small" [values]="latency" aria-label="Latency, small" />
+
+<!-- A worse direction dimmed -->
+<ru-sparkline [class.down]="latencyDown" [values]="latency" aria-label="Latency trend, down" />
+```
+
+```css
+ru-sparkline.small { width: 64px; height: 18px; }
+ru-sparkline.down { color: var(--fg-3); }
+```
+
+## Design advice
+
+- Do pair it with its number. A sparkline has no axes or labels, so the value must say what it is.
+- Do keep one series per sparkline and the same size for every one in a row.
+- Don't put a border or a well around it. The soft fill is its whole frame.
+- Don't read exact values from it. Each line scales to its own range, so a small change can fill
+  the height.
+- Don't use it for a bad-trend color alone. Dim it and say "down" in the label as well.
+
+## Accessibility and motion
+
+- The host has `role="img"`; the SVG inside is hidden from screen readers. Pass an `aria-label` that
+  states the trend and its direction, because the image has no name without one.
+- Motion: the line draws in from left to right on first render and again when `values` changes. The
+  draw takes twice the morph duration and scales with the global speed. At Instant the chart shows
+  finished at once.
+
+## Gotchas
+
+- `values` is required. A single value draws only the end dot; an empty array draws nothing.
+- Changing the numbers redraws the line; identical numbers do not. Keep the array stable when nothing changed.
+- The fill and dot use the same color as the line; there is no separate fill color input.

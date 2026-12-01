@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSignLanguageC: RuIconData = { name: 'sign-language-c', hugeicons: { source: 'hugeicons', ref: 'sign-language-c', data: 'WDSwWDSwWUSoWvSbW8SVXLSOXcSGXqSAX5R5YJRyYYRsYnRlY2RfZFRYZVRSZkRMZ0RGaDRAaSQ7ajQ2ayQwbBQsbTQnbjQkbxQib-QgcLQgcZQgcmQgczQidBQjdOQldbQndoQqd1QteCQwePQzecQ3epQ6e2Q-fARBfKRFfURIfeRLfoROfyRRf9RUgHRXgRRagRRag4RphhRmiERWinRFjEQnjSP_jrO1jHNjh9NFg-Mrf-MRe-L2d6LddYLQc2LIcGK9bZK7a0K8amK9afK9aBLDZkLIZTLOYzLZXhL1WiMKVvMdUhM6TtNTS3N6RyOtQjPxPeQ9OYSKNeTgNEUyMuV4MmXEMiYvMgZ1MgbIMgcvMgedMggMMgh6MgjoMglWMgnEgRRahgR4iwSWkASzlHTOluUZlbVhlGWyjxXhigXJhXWzgOWefEWJdtVmbrVtZ_WYYPXFW2YXW2aIW2bbXncfYrdFZtdqbCdycLdOdfcje1b0gNbehlbIi_bMkbcJlUculzd6k0etkFfMjWfrimgKh3gohIhHgZhmfkiRdsjKcajocajobSkEaUk-ZvlgZNmMZAnE' } };

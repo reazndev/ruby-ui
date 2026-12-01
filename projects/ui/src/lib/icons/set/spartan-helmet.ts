@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSpartanHelmet: RuIconData = { name: 'spartan-helmet', hugeicons: { source: 'hugeicons', ref: 'spartan-helmet', data: 'ZASXZDSXZHSYZKSZZNSaZPScZSSeZUShZWSjZXSmZYSpZZStZZSwZZSzZYS3ZXS6ZWS9ZUS_ZSTCZPTEZNTGZKTHZHTIZDTJZATJY9TJY5TIY2THYzTGYxTEYuTCYsS_YqS9YpS6YoS3YnSzYnSwYnStYoSpYpSmYqSjYsShYuSeYxScYzSaY2SZY5SYY9SXZASXZAJYiYNYnPTtkqd1kCgTmEjXm7lknwntkroOjXoffvpQcPmxbpjCbPgZcuf-ere-ere-hHeJhHbphHYJc7XYaxZtY3bxZJbxXPZtVFXYQ5YJQ5bpQ5eJTVe-TVe-VSf-WxgZWXjCVxmxSRpQOpofNVoOKQntLFlkLzjuMhh5NPgDNgfWNiekNWd1KxTtPoNYZAJYV4lgWAlgWJlgWRlgWZlgWilgWqlgWylgW7lgXDlgXLlgXUlgXclgXklgXtlgX1lgX9lgYGlgYOlgYWlgYflgYnlgYvlgY4lgZAlgZIlgZRlgZZlgZhlgZqlgZylgZ6lgaDlgaLlgaTlgaclgaklgaslga1lga9lgbFlgbOlgbWlgbelgbnlgbvlgb3lgcAlgcIlg' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruClockHourNine: RuIconData = { name: 'clock-hour-nine', hugeicons: { source: 'hugeicons', ref: 'clock-hour-nine', data: 'ZAPoZAP-ZAQUZAQrZARBZARXZARtZASEZASaZASwZATGZATcZATzZAUJZAUfZAU1ZAVMZAViZAV4ZAWOZAWkZAW7ZAXRZAXnZAX9ZAYUZAYqZAZAYtZAYaZAYHZAX0ZAXhZAXOZAW7ZAWoZAWVZAWCZAVuZAVbZAVIZAU1ZAUiZAUPZAT8ZATpZATWZATDZASwZAZAJYbIJYdJJze_Kkg5LXinMhkDN9lfPZmpRHncTBoNU3ooW4ooZAoobIoNdJnce_mpg5lfinkDkDinlfg5mpe_ncdJoNbIooZAooW4ooU3oNTBncRHmpPZlfN9kDMhinLXg5Kke_JzdJJYbIJYZAJYW4JzU3KkTBLXRHMhPZN9N9PZMhRHLXTBKkU3JzW4JYZAJY' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruArrowDataTransferDiagonal: RuIconData = { name: 'arrow-data-transfer-diagonal', hugeicons: { source: 'hugeicons', ref: 'arrow-data-transfer-diagonal', data: 'MgVzMgWYMhW9MhXiMiYHMiYrMiZQMjZ1MjaaMka_MkbjMkcBMmcZMpdHMwdhNGdpNbdyNydlOVdHOnc3O8ciPWcJP4bnQabGQ8alReaDSAZiSiZATEYfTmX-UIXcUqW7VMWaVuV4WQVXWyU2XUUUX2TzYYTSY6SwZcSPZ-RtagRMbCQrbkQJcGPocoPHdKOldsOEUUj8U2jbVYi5V6iYWch3W-hVXgg0YCgTYkfxZGfQZoeuaKeNasdsbOdKbwcpcScIc0bmdWbFd4akeaaCe8ZhfeZAgAYegiX9hEXbhmW6iIWZiqV3jEVejZVJjrU5kOUbklUOk6UXlQUflXU5laVnlcV_lcWdlcXBldXmldYLleYwleZVleZ5lfaelfbDlgbolgcN' } };

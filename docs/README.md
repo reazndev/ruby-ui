@@ -2,6 +2,7 @@
 
 | Doc | What it covers |
 | --- | --- |
+| [components/](components/README.md) | **Start here to use a component.** One usage guide per component (when to use, quick start, API, options, patterns, design advice, a11y, gotchas) and an index with "Which one?" tables. |
 | [design.md](design.md) | Colors, type, the five layers, the shape engine, inverted corners and the current knob values. |
 | [motion.md](motion.md) | Speed setting, easing and the motion rules every component follows. |
 | [components-v1.md](components-v1.md) | The v1 component inventory with status, showcase routes, bases, references, priorities and build order. |
@@ -23,7 +24,9 @@ were kept they are named options with a default. Run `npm start` and open
 http://localhost:4200/review to check each pick request against a live preview.
 
 `api.md` is generated from the `input()`, `model()` and `output()` declarations. After changing
-inputs, run `node sketch/tools/api-docs/extract.cjs && node sketch/tools/api-docs/gen.cjs`.
+inputs, run `node sketch/tools/api-docs/extract.cjs && node sketch/tools/api-docs/gen.cjs`. The same
+run refreshes the API block of every guide in `components/`, creates a skeleton for a new spec row
+and rebuilds `components/README.md` from the guides' frontmatter.
 
 History: the direction was chosen in a long design session on 2026-11-19 that tried about 15
 directions and narrowed them to the Linear base with pill controls. The earlier plan doc lives at

@@ -1,0 +1,98 @@
+---
+name: Command menu
+group: Page-level patterns
+classes: [RuCommandMenu, RuCommandTrigger, RuCommandOption]
+selectors: [ru-command-menu, [ruCommandTrigger], [ruCommandOption]]
+showcase: /pat-command-menu
+summary: A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything
+layer: +2 palette
+related: [hotkey, kbd, menu, combobox, button]
+---
+
+# Command menu
+
+A ⌘K palette for the whole app: one search field, grouped commands, nested pages, recent picks, and a panel of secondary actions for the highlighted item.
+
+## Use it when / not when
+
+- Use it once per app shell as the "go anywhere, do anything" search. Triggers anywhere open it.
+- Picking one value in a form: [combobox](combobox.md) or [select](select.md).
+- The actions of one page or row: [menu](menu.md) or [page-header](page-header.md).
+- Shortcuts that work on the page without opening a palette: [hotkey](hotkey.md).
+
+## Quick start
+
+```ts
+import { RuButton, RuCommand, RuCommandMenu, RuCommandTrigger, ruSearch } from '@reazndev/ruby-ui';
+// imports: [RuCommandMenu, RuCommandTrigger, RuButton]
+
+readonly commands: RuCommand[] = [
+  { id: 'new', label: 'New issue', group: 'Create', shortcut: 'mod+shift+n', run: () => this.newIssue() },
+  { id: 'go', label: 'Go to', group: 'Navigate', children: [{ id: 'inbox', label: 'Inbox', run: () => this.go('/inbox') }] },
+];
+```
+
+```html
+<ru-command-menu #menu [commands]="commands" shortcut="mod+k" />
+<button ruButton [icon]="ruSearch" [ruCommandTrigger]="menu">Search</button>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-command-menu` as ruCommandMenu (RuCommandMenu) | `commands: readonly RuCommand[] = required`<br>`placeholder: string = 'Search'`<br>`shortcut: string = ''`<br>`recents: number = 4`<br>`storageKey: string = 'ru-command-recent'`<br>`(ran): RuCommand` |
+| `[ruCommandTrigger]` (RuCommandTrigger) | `ruCommandTrigger: RuCommandMenu = required` |
+| `[ruCommandOption]` (RuCommandOption) | `ruCommandOption: RuCommandHit = required` |
+<!-- api:end -->
+
+## Options
+
+| Input | Meaning |
+|---|---|
+| `commands` (required) | The tree of `RuCommand`s: `id`, `label`, `group`, `keywords`, `shortcut`, `hint`, `children`, `actions`, `run` |
+| `placeholder` | Search placeholder. Default "Search" |
+| `shortcut` | Key that opens and closes the palette from anywhere, e.g. `mod+k`. Empty means none |
+| `recents` | How many recent picks show above the list. Default 4; 0 turns them off |
+| `storageKey` | localStorage key for recent picks. Default `ru-command-recent` |
+| `(ran)` | Emits every command that ran, primary or secondary |
+
+A command's `hint` is short text on the right ("Page", a count). Its `shortcut` shows as a key chip.
+
+## Patterns
+
+```ts
+// Nested pages: a command with children opens a page; Backspace on an empty search goes back
+{ id: 'theme', label: 'Change theme', children: [
+  { id: 'light', label: 'Light', run: () => this.theme.mode.set('light') },
+  { id: 'dark', label: 'Dark', run: () => this.theme.mode.set('dark') },
+] }
+```
+
+```ts
+// Secondary actions: the highlighted item's ⌘K panel lists them, and their shortcuts work while it is highlighted
+{ id: 'issue-42', label: 'Fix login redirect', group: 'Issues', run: () => this.open(42),
+  actions: [{ id: 'close-42', label: 'Close issue', shortcut: 'mod+shift+c', run: () => this.close(42) }] }
+```
+
+## Design advice
+
+- Give every command a `group`; groups become section headings, in the order they first appear.
+- Write labels as short verbs with their object: "New issue", "Go to inbox".
+- Use `keywords` for synonyms ("bug" for an issue), not longer labels.
+- Keep `id`s unique across the whole tree. Recent picks are stored by id.
+- Mount one menu per app shell. Several menus need different `storageKey`s.
+
+## Accessibility and motion
+
+- Focus stays in the search field. The list is an active-descendant listbox: arrow keys move the highlight (wrapping), Enter runs the highlighted command.
+- Escape clears the query, goes back a page, or closes the palette.
+- The dialog traps focus and returns it to the trigger on close. While open, its keys take priority over the page's hotkeys.
+- Motion: the palette grows from its trigger. The highlight slides between rows, and changing page animates the height. Below 640px it is a full-height sheet that rises from the bottom. At Instant, it all snaps.
+
+## Gotchas
+
+- A `shortcut` on a command only shows its key chip. The key works outside the open palette only if you bind it with `RuHotkeys` (see [hotkey](hotkey.md)).
+- Recent picks live in the browser's localStorage under `storageKey`. They are per browser, not per account.
+- `ruCommandTrigger` takes the menu's template reference (`#menu`), so the trigger and the menu must be in the same template.

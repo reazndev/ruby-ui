@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruRouteArrowRight: RuIconData = { name: 'route-arrow-right', lucide: { source: 'lucide', ref: 'route-arrow-right', data: 'PoJYQRJYQ3JgRbJvSAJ-SgKUS8KwTYLMTuLsT9MRUMM1UUNbUUOEUUOtUMPTT9P3TuQcTYQ8S8RYSgR0SASKRbSZQ3SoQRSwPoSwO_SwOZSoN1SZNQSKMwR0MURYL4Q8LiQcLTP3LEPTK8OtK8OEK8NbLEM1LTMRLiLsL4LMMUKwMwKUNQJ-N1JvOZJgO_JYPoJYUUOEWiOEYvOEa9OEdLOEfYOEhmOEjHOEkeOrldPrmdQqnESBnETinEVDmdWaldXZkeYZjHZAhmZAfsZAdyZAb3ZAZ9ZAYDZAWJZAUOZASUZAQaZAO5ZANiZnMjanLjbmK8c9K8eeK8f_LjhWMjiVNijVO5j8Qaj8S7j8Vcj8X9j8aej8dAj8fhj8iCj8kjj8nEj8iYfQilfdixfpi-f2jKgCjXgPjjgbjwgoj8g0kJhBkVhNkihakuhmk7hzlHh_lUiMlgiYltill5ixmGi-mSjKmfjXmrjjm4jwnEj8m4kJmrkVmfkimSkumGk7l5lHltlUlglglUltlHl5k7mGkumSkimfkVmrkJm4j8nEjwnRjjndjXnqjKn2i-oDixoPilociYoo' } };

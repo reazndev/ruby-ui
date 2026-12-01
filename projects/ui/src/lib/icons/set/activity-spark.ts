@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruActivitySpark: RuIconData = { name: 'activity-spark', hugeicons: { source: 'hugeicons', ref: 'activity-spark', data: 'nEaknEaEnEZjnEZAnEWfnEUcm9SxmxQCmSOSlANAkFMFi6LkhTLSgKLFezLAdKK-b8K8akK8ZAK8WfK8UcK8SxLDQCLPOSLuNANALuOSLPQCLDSxK8UcK8WfK8ZAK8akK8b8K-dKLAezLFgKLShTLki6MFkFNAlAOSmSQCmxSxm9UcnEWfnEZAnEZjnEaEnEaknERMcIRjbxR7bZSSbCSparTAaUTYZ8TvZlUGZOUdY3U1YfVMYIVjXxVwXkWAXbWQXXWhXSWzXSXEXXXUXbXkXkXxXxYCYCYUYUYmYmY3Y3ZJZJZaZaZsZsZ-Z-aPaPajaja8atbWatbwatcJajcdaPc0Z4dLZhdjZJd6YyeRYbeoYEfAXsfXXVfuW-gFWngdWPg0V4j5fSj6fPj-fPj_fSkJgDkcgxk3hZlTiCl2ilmfjBnHjcn1jvomj5opj6opj-omj_n1kJnHkcmfk3l2lTlTl2k3mfkcnHkJn1j_omj-opj6opj5omjvn1jcnHjBmfill2iClThZk3gxkcgDkJfSj_fPj-fPj6fSj5gDjvgxjchZjBiCililiCjBhZjcgxjvgDj5fS' } };

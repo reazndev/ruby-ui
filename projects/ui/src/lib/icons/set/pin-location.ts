@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPinLocation: RuIconData = { name: 'pin-location', hugeicons: { source: 'hugeicons', ref: 'pin-location-01', data: 'ZAK8Z2K8aqLHbZLacKLvc2MMdbMxeANWedOCeyOzfFPifQQWfQRMfQSCfFS2eyTledUWeAVCdbVnc2WMcKWpbZW-aqXRZ2XcZAXcYKXcXWXRWnW-V2WpVKWMUlVnUAVCTjUWTOTlS7S2SwSCSwRMSwQWS7PiTOOzTjOCUANWUlMxVKMMV2LvWnLaXWLHYKK8ZAK8ZAXcZAXrZAX5ZAYIZAYWZAYlZAY0ZAZCZAZRZAZfZAZuZAZ8ZAaLZAaaZAaoZAa3ZAbFZAbUZAbjZAbxZAcAZAcOZAcdZAcrZAc6ZAdJZAdXZAdmZAd0ZAeDZAeRZAegZAevZAe9ZAfMZAfaZAfpZAf4ZAgGZAgVZAgjZAgyZAhAZAhPZAheZAhsZAh7ZAiJZAiYS_fQScf-R8gnRghMQ7h-QdioQJjNPnkKPek4PzlhP3loP8lwQBl3QdmcRPmwSdm6TMnAUFnCVKnDV-nEW3nEX4nEYQnEYonEZAnEZYnEZwnEaInEbJnEcCnEc2nDd7nCe0nAfjm6gxmwhjmch_l3iElwiJloiNlhiik4iZkKh3jNhjiohFh-gghMgEgnfkf-fBfQ' } };

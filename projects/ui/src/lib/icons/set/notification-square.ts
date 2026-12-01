@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruNotificationSquare: RuIconData = { name: 'notification-square', hugeicons: { source: 'hugeicons', ref: 'notification-square', data: 'iYKKjHKKj1KTkeKllJK2lvLQmPLxmwMRnKM3nbNintOLn2O5n2Pon2QXntRFnbRunKSZmwS_mPTflvUAlJUakeUrj1U9jHVGiYVGhpVGg7U9gSUrfnUafBUAehTfeAS_dmSZdVRudDRFc6QXc6Poc6O5dDOLdVNidmM3eAMRehLxfBLQfnK2gSKlg7KThpKKiYKKWqLuUsLuTHLuRzLzPsL6OSMNNKM_MfNdL5ODLbOuKpP2KWRQKPTXKKUrKKWQKKYOKKYvKKZRKKZyKKcTKKeWKRgBKdiwK8kgMOlyNgnEPQnjR_nvTqn2Vtn2YOn2Yvn2ZRn2Zyn2bwn2dVn2epnxgwnqiKnXjSmlj9mHkjlhlBk2lzjumGiUmNgNmSe5mSdUmSbW' } };

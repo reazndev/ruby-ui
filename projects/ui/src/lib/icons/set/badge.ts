@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruBadge: RuIconData = { name: 'badge', lucide: { source: 'lucide', ref: 'badge', data: 'ZAJYbIJYdHKeeRMRgXLzijMbkEN8llPdmNRplvTvniU5ooW4ooZAoobInidHlveRmNgXlliikEkDijlkgYmNeSlvdJnibJooZBooW4ooU4niTvlvRpmNPellN9kEMcijLzgYMReSKddJJXbJJXZAJXW3KdU3MRTuLzRoMcPdN9N8PeMbRpLzTvMRU5KeW4JYZAJY' }, hugeicons: { source: 'hugeicons', ref: 'badge', data: 'VpKnX2IvarJLcvK8d6L8fTMVgzMdjVMqlWOrljRNlsS7mRUVnZVppCXlpCabnZcXmRdrlsfFljgzlWjVjVlWgzljfFlsdrmRcXnZabpCXlpCVpnZUVmRS7lsRNljOrlWMqjVMdgzMUfFLvdrKncXI-abI-XlKnVpLvUVMUS7MdRNMqOrOrMqRNMdS7MUUVLvVpKn' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruWebhook: RuIconData = { name: 'webhook', lucide: { source: 'lucide', ref: 'webhook', data: 'egMmeJL8dqLXdHK5cjKab6KBbNJxahJhZyJYZCJYYSJYXjJhW3JxWLKBVhKaU9K5UaLXT8L8TkMmTNNQS-N-S3OsSwPbSxQKS6Q5TERnTVSTTvS8UDTaUUT7UhUdUvVAU4VlU5WIU6WtUzXRUhXyUHYiTtZSTTaCS5azSfbjSEcTRqdDRQdzQ2ejQcfUQCgEPog0ZAPoZVQOZqQ0Z_RbaTSBaoSna9TNbSTzbnUab8VAcRVmcmWMc6WydPXZdkX_d5YleLZGemZgfFZyfjaFgGaRgraZhPahh0akiYakjOakkCavkxbClibXmOb0mzcZnYc-n1dqoKebodfKoof-oog0oohqodieoKjNn1j-nYkqmzlPmOl0limRkxmmkCm5jOnEiYnEKRdsJ_eKJxeqJnfMJefuJZgRJYg0JYhhJgiNJui2J8jgKSkHKtkqLIlNLplrMOmDMymbNbmtOHm4OznDPfnGQLnCQ3m_RimzSKmhSzmQTYl3T5lZUYk7U0kYVJjwVjjBWFiTWthvXXhLYJgyZBgyZzgyalgybXgycJgyc7gydsgyeegyfQgygCgyg0gyhmgyiYgy' } };

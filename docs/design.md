@@ -152,7 +152,8 @@ corners match everywhere and work in every browser.
   button: inner radius = button radius + gap), `tabs` (panel joined to the active tab). The toast's
   `badge-notch` kind lives in `sketch/variants/toast.shape.js`.
 - **Paint:** an `<svg class="shape">` behind the content holds a gradient fill, an inner 1px ring,
-  an edge highlight/shade stroke, an inner-shadow filter and outer `drop-shadow()`s. All colors come
+  an edge highlight/shade stroke, an inner shadow (the area around the outline, blurred by one
+  filter the whole document shares and clipped back inside) and outer `drop-shadow()`s. All colors come
   from `--s-top --s-bot --s-ring --s-hl --s-shade --s-inset --s-drop`, so states and themes are CSS
   only. Paint does not inherit: every shaped element starts blank.
 - **Redraw:** on resize (ResizeObserver), when a tab is selected, and when a notch's button
@@ -160,8 +161,10 @@ corners match everywhere and work in every browser.
 - **In Angular:** `[ruShape]` takes a kind function (`rectShape`, `notchShape`, `tabsShape`,
   `badgeNotchShape`, tree-shakable) or a name registered with `provideShapeKinds()`, and
   `[ruShapeTarget]` for the element the kind measures (corner button, active tab, badge), plus
-  `[ruShapeTargets]` for kinds that join several boxes. One ResizeObserver per shaped element
-  watches it and its targets. Kind settings are CSS lengths (`--notch-gap`, `--notch-shoulder`,
+  `[ruShapeTargets]` for kinds that join several boxes. One ResizeObserver for the whole page
+  watches every shaped element and its targets; the shapes that resized in a frame measure first
+  and paint after, so they share one layout. The SVGs are sized by CSS and have no viewBox, so a
+  redraw only writes paths. Kind settings are CSS lengths (`--notch-gap`, `--notch-shoulder`,
   `--tab-join`, `--split-gap`, `--join-radius`, `--neck`, `--neck-radius`); `setVars()` and
   `animateTo()` override them from JS.
 - **Layers:** `ruLayer="-2|-1|0|1|2"` sets the `--s-*` paint from the bundle, with hover and pressed

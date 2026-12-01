@@ -5,6 +5,7 @@ import {
   RuSegmented,
   RuSelect,
   RuSwitch,
+  RuToastBadge,
   RuToastCard,
   RuToastData,
   RuToastPlacement,
@@ -44,6 +45,10 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
           <button ruButton variant="primary" (click)="show()">Show</button>
           <button ruButton [icon]="retry" (click)="promise()">Promise</button>
           <ru-select class="place" [options]="placements" [(value)]="placement" aria-label="Placement" />
+          <ru-segmented [value]="badge()" (valueChange)="badge.set($event ?? 'notch')" aria-label="Badge">
+            <button ruToggle="notch">Notch</button>
+            <button ruToggle="inline">Inline</button>
+          </ru-segmented>
           <ru-switch [(checked)]="withAction">Action</ru-switch>
           <ru-segmented [value]="duration()" (valueChange)="duration.set($event ?? 4000)" aria-label="Duration">
             @for (d of durations; track d) {
@@ -63,6 +68,16 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
           @for (s of statuses; track s.title) {
             <ru-toast-card [status]="s.status!" [heading]="s.title" [body]="s.body" />
           }
+        </div>
+      </sc-section>
+
+      <sc-section title="Inline badge">
+        <div class="grid">
+          @for (s of statuses; track s.title) {
+            <ru-toast-card badge="inline" [status]="s.status!" [heading]="s.title" [body]="s.body" />
+          }
+          <ru-toast-card badge="inline" status="danger" heading="Build failed" body="2 errors in app.ts" actionLabel="Logs" closable />
+          <ru-toast-card badge="inline" status="success" heading="Saved" />
         </div>
       </sc-section>
 
@@ -89,6 +104,7 @@ export class FbToastPage {
   protected readonly placements = PLACEMENTS;
   protected readonly placement = signal<RuToastPlacement>('bottom-end');
   protected readonly status = signal<RuToastStatus>('success');
+  protected readonly badge = signal<RuToastBadge>('notch');
   protected readonly withAction = signal(false);
   protected readonly duration = signal(4000);
   protected readonly durations = [2000, 4000, 10000];
@@ -109,6 +125,7 @@ export class FbToastPage {
     this.toaster.show({
       ...base,
       placement: this.placement(),
+      badge: this.badge(),
       duration: this.duration(),
       action: this.withAction() ? { label: pick === 'danger' ? 'Logs' : 'Undo', run: () => {} } : undefined,
     });
@@ -125,7 +142,7 @@ export class FbToastPage {
           success: (n) => ({ title: 'Deployed', body: `Preview ready in ${n}s` }),
           error: { title: 'Deploy failed', body: 'The build timed out', action: { label: 'Retry', run: () => this.promise() } },
         },
-        { placement: this.placement() },
+        { placement: this.placement(), badge: this.badge() },
       )
       .catch(() => {});
   }

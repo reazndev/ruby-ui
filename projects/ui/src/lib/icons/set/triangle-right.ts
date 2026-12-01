@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTriangleRight: RuIconData = { name: 'triangle-right', lucide: { source: 'lucide', ref: 'triangle-right', data: 'gkReibP-kROemIM-niL4ooMWooOEooQUooSlooU1ooXGooZWoobnood3oogIooiYoojPoSkBntklnJlKmXlglglgjSlghFlge3lgcplgaclgYOlgWAlgTzlgRllgPXlgNKlgK8lgJOlgI6kkKUjeMLh-OBgeP4e-RvdeTlb-VcaeXTY-ZJXebAV-c3UeetS-gkRe' }, hugeicons: { source: 'hugeicons', ref: 'triangle-right', data: 'enQzgJPphaOsifN-kdMqlxMLm5MvoBNToaOpojRBooSTooT5ooV0ooXYooY9ooahoocGoodqoofOooiMoojqntklmzlglUlgiXlggSlgeMlgcGlgaBlgX7lgV2lgTPlgRElgPUlbL1lRJ9kyJejXJAh7KOgbM6eMORdFQAbxSFaNULYpWQXEYWVgacT7chSXenQz' } };

@@ -1,0 +1,89 @@
+---
+name: Kbd
+group: Foundations
+classes: [RuKbd]
+selectors: [ru-kbd]
+showcase: /field-kbd
+summary: A keyboard shortcut hint of raised keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held
+layer: +1 (raised keycaps, control paint)
+related: [hotkey, menu, command-menu, button]
+---
+
+# Kbd
+
+A keyboard shortcut hint drawn as one raised keycap per key. `mod` shows ⌘ on Apple platforms and
+Ctrl elsewhere, and a key goes down while the user holds it.
+
+## Use it when / not when
+
+- Use it to show a shortcut next to its action: in a button, a menu item, a tooltip or a field hint.
+- Binding the shortcut: [hotkey](hotkey.md). Kbd only shows the keys.
+- Menu items with a trailing shortcut: [menu](menu.md).
+- A list of commands and their keys: [command-menu](command-menu.md).
+
+## Quick start
+
+```ts
+import { RuKbd } from '@reazndev/ruby-ui';
+// imports: [RuKbd]
+```
+
+```html
+<button ruButton>Search<ru-kbd keys="mod+k" /></button>
+<button ruButton variant="ghost">Copy link<ru-kbd keys="mod+shift+c" /></button>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-kbd` | `keys: string = required`<br>`platform: 'auto' \| 'apple' \| 'other' = 'auto'` |
+<!-- api:end -->
+
+## Options
+
+| `platform` | `mod` shows | Use it for |
+|---|---|---|
+| `auto` (default) | ⌘ on Apple devices, Ctrl elsewhere | Almost everything |
+| `apple` | Always ⌘ | Copy that describes Mac shortcuts |
+| `other` | Always Ctrl | Screens that only describe Windows or Linux |
+
+Key tokens in `keys`, joined with `+`:
+
+- `mod` ⌘ / Ctrl, `ctrl` ⌃ / Ctrl, `alt` ⌥ / Alt, `shift` ⇧ / Shift.
+- `enter` ↵ / Enter, `esc` Esc, `tab`, `backspace`, `up`, `down`, `left`, `right`, `space`.
+- Letters and digits show in upper case. Any other token shows upper-cased as typed.
+
+## Patterns
+
+```html
+<!-- Trailing shortcut in a menu item -->
+<button ruMenuItem>Rename<ru-kbd keys="r" /></button>
+
+<!-- A shortcut list driven by the registered hotkeys (see hotkey) -->
+@for (b of hotkeys.active(); track b.shortcut) {
+  <div class="key"><ru-kbd [keys]="b.shortcut" />{{ b.label }}</div>
+}
+```
+
+## Design advice
+
+- Put the Kbd at the trailing end of its item, and keep it quiet.
+- Show only shortcuts that really work, written with the same string that binds them.
+- One shortcut per hint. Don't line up several Kbd to show a sequence.
+- Use `platform="apple"` only where the copy is about Mac shortcuts.
+
+## Accessibility and motion
+
+- The keycaps are `aria-hidden`. A visually hidden span reads the shortcut as words: "Command K" on
+  Apple, "Control K" elsewhere.
+- A held key takes the pressed look. It is visual only.
+- Keys react to any key press on the page, so the hint answers the keyboard even when focus is
+  elsewhere.
+
+## Gotchas
+
+- Kbd does not bind anything. Pair it with [hotkey](hotkey.md) or your own handler.
+- It listens for keys on the whole document, so a held key lights up even when focus is in a field.
+- `keys` is case-insensitive, but keep the lower-case form used in the showcase.

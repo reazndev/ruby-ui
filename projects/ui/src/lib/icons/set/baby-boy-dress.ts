@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruBabyBoyDress: RuIconData = { name: 'baby-boy-dress', hugeicons: { source: 'hugeicons', ref: 'baby-boy-dress', data: 'PjUUPjUUMAX1K-XaKPXGJuVgJfT3JRSMJXQeJ3QBLJO3MbNtNtMjPeK9PhK8R4K8SqK8TdK8UQK8UbMAVCNLV4OFWuO-X1PnZAPnaLPnbSO-cIOFc-NLdlMAdwK8ejK8fWK8gIK8ifK8iiK9kTMjllNtm3O3oJQBopQeovSMohT3oSVgnxXGnCXamAX1idUUidUUPoV4P4WNQLWgQhWyQ2XCRNXQRmXeR9XqSWX1SwX_TJYITjYRT-YYUXYfUyYlVNYqVnYvWCYzWdY2W4Y6XTY8XvY-YKY_YlZAZAZAZbZAZ2Y_aRY-atY8bIY6bjY2b-YzcZYvczYqdOYldpYfeCYYedYRe3YIfQX_fqX1gDXqgaXegzXQhKXChfWyh1WgiIWNiYV4PoSwPoUIPoVfPoW3PoYPPoZnPoa-PocWPoduPofGPogdPoh1PojNPojwPrkLP2khQBk4QUlKQzlbR5mATSmcUzmtWIm8XknEZAnEacnEb4m8dNmteumcgHmAhNlbhslKh_k4iKkhiVkLiYjwiYjNiYh1iYgdiYfGiYduiYcWiYa-iYZniYYPiYW3iYVfiYUIiYSw' } };

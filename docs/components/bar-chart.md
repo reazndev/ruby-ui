@@ -1,0 +1,95 @@
+---
+name: Bar chart
+group: Charts
+classes: [RuBarChart]
+selectors: [ru-bar-chart]
+showcase: /chart-bar
+summary: A column or horizontal bar chart for comparing categories or a few periods, with the focused bar in color and the rest in gray; use line-chart for many points over time
+layer: none
+related: [line-chart, area-chart, donut-chart, chart-frame, table]
+---
+
+# Bar chart
+
+Columns or horizontal bars for comparing values across categories. The focused bar takes its color and
+its value, and the others stay quiet gray. Several series can sit side by side or stack.
+
+## Use it when / not when
+
+- Comparing categories: sessions per weekday, spend per model.
+- A ranking: horizontal bars with the category names beside them.
+- A split inside each category: `layout="stacked"` with two or more series.
+- Many points along time: [line-chart](line-chart.md), or [area-chart](area-chart.md) for overlapping volume.
+- Parts of one whole: [donut-chart](donut-chart.md).
+
+## Quick start
+
+```ts
+import { RuBarChart, RuCard } from '@reazndev/ruby-ui';
+// imports: [RuBarChart, RuCard]
+
+weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+sessions = [420, 510, 480, 530, 390];
+```
+
+```html
+<ru-card>
+  <span>Sessions</span>
+  <ru-bar-chart [labels]="weekdays" [series]="[{ name: 'Sessions', values: sessions }]" aria-label="Sessions per weekday" />
+</ru-card>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-bar-chart` | `labels: readonly RuChartLabel[] = required`<br>`series: readonly RuChartSeries[] = required`<br>`orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`layout: 'grouped' \| 'stacked' = 'grouped'`<br>`focus: number = –` |
+<!-- api:end -->
+
+## Options
+
+- `orientation`: `vertical` (default) for columns; `horizontal` for bars with category names at the
+  left. Horizontal bars label every value at the bar end.
+- `layout`: `grouped` (default) side by side; `stacked` puts the series on top of each other. Stacked
+  needs two or more series to stack. Hidden series fall to zero, so the rest close the gap.
+- `focus`: the index of the category that keeps its color and value when nothing is hovered. Default:
+  the last column, or the largest total on horizontal bars.
+- `mini`: sparkline-sized bars, with no axes or labels.
+- Also: `labels`, `series` (`{ name, values, slot? }`), `state`, `format`, `active` and `aria-label`,
+  as in [line-chart](line-chart.md).
+
+## Patterns
+
+```html
+<!-- Ranked: horizontal, the third model highlighted -->
+<ru-bar-chart orientation="horizontal" [labels]="models" [series]="[{ name: 'Spend', values: spend }]" [focus]="2" [format]="{ style: 'currency', currency: 'EUR' }" aria-label="Spend by model" />
+
+<!-- Split by client: stacked -->
+<ru-bar-chart layout="stacked" [labels]="weekdays" [series]="byClient()" aria-label="Sessions per weekday by client" />
+
+<!-- Horizontal bars need a height that fits the category list -->
+<ru-bar-chart orientation="horizontal" style="--chart-h: 200px" [labels]="models" [series]="[{ name: 'Spend', values: spend }]" aria-label="Spend by model" />
+```
+
+## Design advice
+
+- Start the reading at zero. The axis includes zero for full charts, so bars never exaggerate a gap.
+- Use horizontal bars when the category names are long or the list is a ranking.
+- Highlight one category with `focus` to point at the answer. Don't highlight several.
+- Keep the category labels short. Long labels push the plot narrower.
+- Use stacked bars for a split of one total, not for unrelated series.
+
+## Accessibility and motion
+
+- Same as the other charts: a focusable plot, arrow keys to move the focus between categories, a
+  summary sentence and a data table.
+- Bars grow in sequence from the baseline on first view, then morph when the data changes. At Instant
+  they appear at once.
+
+## Gotchas
+
+- Date labels on bars are category labels. Bars are not spaced by time.
+- Values print at the bar ends only for a single horizontal series and for stacked bars. Otherwise the
+  focused bar shows its value.
+- `layout="stacked"` with one series looks grouped, because there is nothing to stack.

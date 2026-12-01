@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruLockSync: RuIconData = { name: 'lock-sync', hugeicons: { source: 'hugeicons', ref: 'lock-sync-01', data: 'WRWmWRWiWRWSWSV8WSVwWSVhWSVSWSVFWSU4WSUrWSUeWTUSWVUFWXT5WbTtWiThWrTOW3S-XESxXSSjXjSXX0SPYGSHYZSBYtR_ZAR9ZUR-ZoSCZ7SGaNSNaeSYavSia-SvbLS-bWTNbgTebnTybsT_buUPbvUhbwUxbwVCbwVSbwVhbwVvbwV8bwWUbxWmbxWmkyWqmEW7nWXLooXcocVfn4TonBR9mJQOk9OsjjNaiIMIgeLHerKac7JwbBJYZCJYW7JYU5JzTDKkRJLWPaMgN-N8MiPZLXRHKkTBJzU3JYW4JYZAJYbIJzdJKke_LXg5MiinN-kEPalgRJmqTDncU5oNW7ooZCoobIoodIoOe8nfg1muiilmj-kMlaiymlhHnafQZCXQZ6XQayXQbqXQcLXQczXZdUXydvYGeHYkeVZOecZreeameebheeciebdheYd0eJeodxfMdRficvf6cDgDbSgCaxgCZqgDYkgDXagCWRgCV2f_VVf5U0fqUZfPUEe6TyecTnd0TjdSTicZTibhTiajTlZnTsZOTzYyUIYMUtXxVIXeVsXQWaXQXSXQYKXQZCXQ' } };

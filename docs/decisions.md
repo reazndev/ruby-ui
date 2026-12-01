@@ -17,7 +17,7 @@
 | Toast | Notched-badge version |
 | Overlay engine | ng-primitives' floating-ui positioning for every floating element; CDK only for a11y, layout, scroll lock, drag-drop, table, tree, stepper |
 | Card paint | The card fill (`--s1-*`) is the official +1 surface paint; there are exactly five layers |
-| Icons | Our own morphable set: Lucide (ISC) redrawn with round caps and joins, normalized to one fixed anchor count so any icon morphs into any other. Pixel-dot icons are a separate set on one fixed grid |
+| Icons | Our own morphable set: Lucide (ISC) and Hugeicons free (MIT) redrawn with round caps and joins, normalized to one fixed anchor count so any icon morphs into any other. Each icon pairs one drawing per set, tagged with its source; Lucide is the default set. Pixel-dot icons are a separate set on one fixed grid |
 | Pixel art | Dot-matrix components (Nothing-style): every dot the same size, animated per dot, for loaders, progress and icons |
 | Positioning exceptions | Morphing popover/dialog the navigation menu panel and the chart crosshair tooltip place their own boxes (they morph out of the trigger or live inside the bar); every other floating element uses ng-primitives' floating-ui |
 | Control heights | One scale for every control: `--h-sm` 28px, `--h-md` 34px, `--h-lg` 40px, each × `--density` |

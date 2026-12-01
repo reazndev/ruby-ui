@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruColumnInsert: RuIconData = { name: 'column-insert', hugeicons: { source: 'hugeicons', ref: 'column-insert', data: 'UUJYUhJlUuJyU8J-VJKLVWKYVjKlVxKxV-K-WLLLWYLYWlLlWzLxW-L8XIMGXSMQXeMbXpMlXzMtYAM4YLNAYWNGYkNOYyNSZANSZONSZcNOZqNGZ1NAaAM4aNMtaXMlaiMbauMQa4MGbCL8bNLxbbLlboLYb1LLcCK-cPKxcdKlcqKYc3KLdEJ-dSJydfJldsJYQaRMSmRMTtRMUfRuU1R8VISPVWSlV4TXV4UeV4WqV4YvV4a1V4c6V4e_V4hFV4jKV4lWV4mdVWnPVInlU1n4UfoGTtooSmooQaooOOooNHooMVoGL_n4LsnlLenPK8mdK8lWK8jKK8hFK8e_K8c6K8a1K8YvK8WqK8UeK8TXLeSlLsSPL_R8MVRuNHRMOORMQaRMhmRMjyRMk5RMlrRumBR8mUSPmiSlnETXnEUenEWqnEYvnEa1nEc6nEe_nEhFnEjKnElWnEmdminPmUnlmBn4lroGk5oojyoohmoofaooeToodhoGdLn4c4nlcqnPcImdcIlWcIjKcIhFcIe_cIc6cIa1cIYvcIWqcIUecITXcqSlc4SPdLR8dhRueTRMfaRMhmRM' } };

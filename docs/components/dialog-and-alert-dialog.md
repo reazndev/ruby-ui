@@ -1,0 +1,121 @@
+---
+name: Dialog and alert dialog
+group: Overlays
+classes: [RuDialogTrigger, RuDialog, RuDialogTitle, RuDialogDescription, RuDialogActions, RuDialogClose]
+selectors: [[ruDialogTrigger], ru-dialog, [ruDialogTitle], [ruDialogDescription], [ruDialogActions], [ruDialogClose]]
+showcase: /ovl-dialog
+summary: A modal +2 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one
+layer: +2
+related: [drawer, popover, inline-alert, toast-card, morphing-dialog, button]
+---
+
+# Dialog and alert dialog
+
+A modal +2 panel with 20px corners over a scrim, with a focus trap and actions pinned at the foot.
+An alert dialog is the same panel with `role="alertdialog"`, used to confirm a risky action.
+
+## Use it when / not when
+
+- A short task that needs the whole focus: rename, a short form, a detail view.
+- A destructive action that must be confirmed: alert dialog with `tone="danger"`.
+- Small content tied to one button: [popover](popover.md).
+- A list of commands: [menu](menu.md).
+- A phone sheet, or a panel that snaps to heights: [drawer](drawer.md).
+- A message that stays on the page: [inline-alert](inline-alert.md). A result that needs no answer:
+  [toast-card](toast-card.md).
+
+## Quick start
+
+```ts
+import { RU_DIALOG, RuButton, ruPencil } from '@reazndev/ruby-ui';
+// imports: [RU_DIALOG, RuButton]
+```
+
+```html
+<button ruButton [icon]="pencil" [ruDialogTrigger]="rename">Rename</button>
+
+<ng-template #rename>
+  <ru-dialog>
+    <h2 ruDialogTitle>Rename project</h2>
+    <p ruDialogDescription>The new name shows up for everyone on the team.</p>
+    <footer ruDialogActions>
+      <button ruButton variant="ghost" ruDialogClose>Cancel</button>
+      <button ruButton variant="primary" ruDialogClose>Save</button>
+    </footer>
+  </ru-dialog>
+</ng-template>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `[ruDialogTrigger]` as ruDialogTrigger (RuDialogTrigger) | `ruDialogTrigger: TemplateRef<NgpDialogContext> = required`<br>`ruDialogTriggerCloseOnOutsideClick: boolean = true`<br>`(ruDialogTriggerClosed): R \| undefined` |
+| `ru-dialog` (RuDialog) | `tone: 'neutral' \| 'danger' = 'neutral'`<br>from primitive: role |
+| `[ruDialogTitle]` (RuDialogTitle) | – |
+| `[ruDialogDescription]` (RuDialogDescription) | – |
+| `[ruDialogActions]` (RuDialogActions) | – |
+| `[ruDialogClose]` (RuDialogClose) | `ruDialogClose: unknown = undefined` |
+<!-- api:end -->
+
+## Options
+
+| Setting | Values | Use it for |
+| --- | --- | --- |
+| `ru-dialog` `role` | `dialog` (default), `alertdialog` | `alertdialog` for a confirmation |
+| `ru-dialog` `tone` | `neutral` (default), `danger` | `danger` turns the title red. The danger colour belongs on the action button, not the whole panel |
+| `ruDialogTriggerCloseOnOutsideClick` | boolean, default true | `"false"` for an alert dialog, so a stray click cannot dismiss the question |
+| `ruDialogClose` | any value | The result the dialog closes with. The trigger emits it on `(ruDialogTriggerClosed)` |
+
+## Patterns
+
+```html
+<!-- Confirm a destructive action -->
+<button
+  ruButton
+  variant="danger"
+  [icon]="trash"
+  [ruDialogTrigger]="confirm"
+  ruDialogTriggerCloseOnOutsideClick="false"
+>Delete project</button>
+
+<ng-template #confirm>
+  <ru-dialog role="alertdialog" tone="danger">
+    <h2 ruDialogTitle>Delete Aurora?</h2>
+    <p ruDialogDescription>Its 48 issues and files go with it. This can't be undone.</p>
+    <footer ruDialogActions>
+      <button ruButton variant="ghost" ruDialogClose>Cancel</button>
+      <button ruButton variant="danger" ruDialogClose>Delete</button>
+    </footer>
+  </ru-dialog>
+</ng-template>
+```
+
+```ts
+// Open with no trigger element (a shortcut): NgpDialogManager from 'ng-primitives/dialog'
+this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
+```
+
+## Design advice
+
+- Name the consequence in the title ("Delete Aurora?") and the detail in the description.
+- One primary action per dialog, last in `ruDialogActions`, on the right. Cancel is `ghost`.
+- Use `danger` on the button that destroys, and only in an alert dialog.
+- Keep the content short. Long content scrolls inside the panel and the actions stay in view.
+
+## Accessibility and motion
+
+- Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
+  locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
+- `ruDialogTitle` and `ruDialogDescription` name and describe the dialog. Always give it a title.
+- Motion: the panel grows out of the trigger's box on the spring and shrinks back on close. Content
+  fades in once there is room. At Instant it appears in place.
+
+## Gotchas
+
+- `ruDialogClose` must sit in the same `<ng-template>` as its dialog. A shared fragment included
+  with `ngTemplateOutlet` has no dialog to close: write the close buttons where the dialog is written.
+- An alert dialog needs `ruDialogTriggerCloseOnOutsideClick="false"`. Without it, a click outside
+  dismisses the confirmation as if the user had cancelled.
+- Put the buttons in `ruDialogActions`. Other markup in the footer scrolls away with the content.

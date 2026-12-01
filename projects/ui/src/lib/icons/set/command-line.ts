@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCommandLine: RuIconData = { name: 'command-line', hugeicons: { source: 'hugeicons', ref: 'command-line', data: 'RMUURbUhRrUuR6U8SJVJSZVWSoVjS3VxTHV-TWWLTlWYT1WlUEWzURW-UdXIUnXRU1XdVAXnVKXxVXX-VhYJVpYUVzYjV4YxV4ZAV4ZPVzZdVpZsVhZ3VXaCVKaPVAaZU1ajUnavUda4URbCUEbNT1bbTlboTWb1THcCS3cPSocdSZcqSJc3R6dERrdSRbdfRMdscIMgiBMgk-MgmzOVn8PeoXRCoiTeooU9ooWxooZAoobPoodDoieioXg-n8iimzjrlqk0kGlPhqlagLlgeXlgcIlgaDlgX9lgV4lgTplgR1lgQWlaN6lPMWk0LNjrJYh2JYe5JYZAJYWxJYU9JeTeJpRCKEPeLNOVMWNMN6MxQWMmR1MgTpMgV4MgX9MgaDMgcIMgakfQasfQa1fQa9fQbFfQbOfQbWfQbefQbnfQbvfQb3fQcAfQcIfQcQfQcZfQchfQcpfQcyfQc6fQdCfQdLfQdTfQdbfQdkfQdsfQd0fQd9fQeFfQeNfQeWfQeefQemfQevfQe3fQe_fQfIfQfQfQfYfQfhfQfpfQfxfQf6fQgCfQgKfQgTfQgbfQgjfQgsfQg0fQ' } };

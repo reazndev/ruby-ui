@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruWedding: RuIconData = { name: 'wedding', hugeicons: { source: 'hugeicons', ref: 'wedding', data: 'ZALUZVKqZwKLaRJ3ayJibZJYcIJYdDJYd1JxeZKYe7K_fQL0fQMufQNnfBOdeqPNeSP_dwQsdKRTciR-b2SibNS_aAT2ZAUUZAUUZAUUYAT2WzS_WKSiVeR-U2RTUQQsTuP_TWPNS_OdSwNnSwMuSwL0TFK_TnKYULJxU9JYV4JYWnJYXOJiXvJ3YQKLYrKqZALUTiXcUtXcV0XrW1YGX4YiY0ZKZnZ9aaawbCbsbecvb5dwcIe3cIgCcIhNb5iUbejVbCkYaalUZnmHY0m6X4niW1n-V0oZUtooTiooSXooRQoZQPn-PMniOQm6NdmHMqlUMCkYLmjVLLiUK8hNK8gCK8e3LLdwLmcvMCbsMqawNdZ9OQZKPMYiQPYGRQXrSXXcTiXceeXcfpXcgwXrhxYGi0YijwZKkjZ9lWawl-bsmacvm1dwnEe3nEgCnEhNm1iUmajVl-kYlWlUkjmHjwm6i0nihxn-gwoZfpooeeoodToocMoZbLn-aIniZMm6YZmHXmlUW-kYWijVWHiUV4hNV4gCV4e3WHdwWicvW-bsXmawYZZ9ZMZKaIYibLYGcMXrdTXceeXc' } };

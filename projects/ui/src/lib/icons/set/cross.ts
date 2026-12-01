@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCross: RuIconData = { name: 'cross', lucide: { source: 'lucide', ref: 'cross', data: 'XcJYZ4JYdsI_dsMgdsOldsQrdsSwdsTneZUUfQUUiBUUooTDooXcooZ4pBdslgdsjbdshVdsfQdseZdsdseZdsfQdsiBe9ooakooYIooUUpBUUlgUUjbUUhVUUfQUUeZTndsSwdsP_dsJYe9JYakJYYII_UUMgUUOlUUQrUUSwUUTnUUUUTnUUSwUUP_TDJYXcJY' }, hugeicons: { source: 'hugeicons', ref: 'cross', data: 'XnLAYAK7aAK7aZLAdnLpc6Pdc6R-c6U6dGVGgCVGijVGmXUZnAXnnFYAnFaAnAaZmXdnijc6gCc6dGc6c6dGc6gCc6ijdnmXaZnAaAnFYAnFXnnAUZmXVGijVGgCVGdGU6c6R-c6Pdc6LpdnLAaZK7aAK7YALAXnLpUZPdVGR-VGU6VGVGU6VGR-VGPdUZLpXnLA' } };

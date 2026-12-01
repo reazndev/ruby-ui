@@ -1,0 +1,88 @@
+---
+name: Shape clip
+group: Layout and surfaces
+classes: [RuShapeClip]
+selectors: [[ruShapeClip]]
+showcase: /show2-cursor
+summary: A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media
+layer: none
+related: [aspect-frame, surface-and-well, card-and-notch-card]
+---
+
+# Shape clip
+
+A directive that clips its element to the outline of the nearest `ruShape` box, so media takes the same corners and notches as the box.
+
+## Use it when / not when
+
+- A photo or video inside a shaped box you wrote yourself.
+- A fixed-ratio frame with media in it: [aspect-frame](aspect-frame.md) already clips its media, so do
+  not add this directive again.
+- A card with text and no media: no clip needed.
+
+## Quick start
+
+```ts
+import { RuLayer, RuShape, RuShapeClip } from '@reazndev/ruby-ui';
+// imports: [RuLayer, RuShape, RuShapeClip]
+```
+
+```html
+<figure ruShape ruLayer="1" class="cover">
+  <img ruShapeClip src="cover.jpg" alt="Project cover" />
+</figure>
+```
+
+```css
+.cover { position: relative; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `[ruShapeClip]` | – |
+<!-- api:end -->
+
+## Options
+
+No inputs. The clip reads the outline of the nearest `[ruShape]` ancestor. Choose the corners and
+notches with `ruShape` (its `kind` and `target`), and the paint with `ruLayer`.
+
+## Patterns
+
+```html
+<!-- Notched cover: the action sits in the cut, outside the clip -->
+<figure ruShape [ruShape]="notch" [ruShapeTarget]="open" ruLayer="1" class="cover">
+  <img ruShapeClip src="cover.jpg" alt="Project cover" />
+  <button #open ruIconButton round variant="raised" [icon]="expand" aria-label="Open"></button>
+</figure>
+```
+
+In the component, `notch` is `notchShape` from `@reazndev/ruby-ui`, and the figure needs
+`position: relative` and a size.
+
+## Design advice
+
+- Clip media only. Text inside a clipped box is cut at the corners.
+- Match the media to the shaped box's size. The clip maps the outline one to one.
+- Don't set your own `clip-path` or `border-radius` on the media. The outline does that job.
+
+## Accessibility and motion
+
+- No semantics of its own. The image keeps its `alt` text.
+- The clip follows every redraw of the shape (resize, a moving target) in the same frame, so it
+  stays in step with morphs.
+- No motion of its own.
+
+## Gotchas
+
+- Until the shape has drawn (after first render) the media is not clipped yet.
+- The directive finds the nearest `[data-shape]` ancestor. Without one it does nothing and does not
+  warn.
+- The media must sit at the top-left of the shaped element at its full size. Padding or margin on the
+  media shifts the clip out of line.
+- The directive sets `clip-path` inline, so a `clip-path` of your own on the same element is
+  overridden.

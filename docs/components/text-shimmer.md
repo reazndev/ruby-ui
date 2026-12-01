@@ -1,0 +1,84 @@
+---
+name: Text shimmer
+group: Effects
+classes: [RuTextShimmer]
+selectors: [[ruTextShimmer]]
+showcase: /fx-text-shimmer
+summary: A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating)
+layer: none
+related: [text-loop, skeleton, reasoning-and-tool-call, spinner]
+---
+# Text shimmer
+
+A soft light band sweeps across text without a break. Its colours come from the text tokens, so it
+works in both themes.
+
+## Use it when / not when
+
+- A label that shows work in progress: "Thinking", "Searching 14 files…", "Generating".
+- A whole block that is loading: [skeleton](skeleton.md).
+- A known amount of progress: [progress](progress.md).
+- A status that changes once: [content-swap](content-swap.md).
+- Text that is done: no shimmer.
+
+## Quick start
+
+```ts
+import { RuTextShimmer } from '@reazndev/ruby-ui';
+// imports: [RuTextShimmer]
+```
+
+```html
+<span ruTextShimmer>Thinking</span>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `[ruTextShimmer]` | – |
+<!-- api:end -->
+
+## Options
+
+The directive has no inputs. Change the colours with two custom properties on the element, and keep
+them on tokens:
+
+| Property | Default | Meaning |
+|---|---|---|
+| `--ru-shimmer-base` | `--fg-3` | The resting colour of the text. |
+| `--ru-shimmer-peak` | `--fg` | The colour of the band as it passes. |
+
+## Patterns
+
+```html
+<!-- Status line: the icon sits outside the shimmering span -->
+<span class="status"><ru-icon [icon]="ruSparkles" /><span ruTextShimmer>Thinking</span></span>
+
+<!-- A sentence inside a card -->
+<div class="fx-card" ruShape ruLayer="1">
+  <span ruTextShimmer>Searching 14 files for "useShape"…</span>
+</div>
+```
+
+## Design advice
+
+- Use it on one short label at a time. Several shimmering labels on one screen compete.
+- Pair it with a visible icon or action. A shimmer alone is easy to miss.
+- Do not put a background behind the text. The band is drawn by clipping the text to a gradient.
+- Keep the label short and in sentence case, like the other status text.
+
+## Accessibility and motion
+
+- The directive adds no ARIA. The label must say what is happening. If the status changes, put it in
+  a live region yourself.
+- Motion: a 2.2 s sweep that loops. The speed scales the loop.
+- At Instant it stops and the label shows in its resting colour.
+- It is a CSS animation, so the browser skips it off screen; unlike the text loop it needs no
+  observer. Still keep the number of shimmering labels in a long list small.
+
+## Gotchas
+
+- It only works on inline text. An icon or other element inside the span is not shimmered.
+- It loops forever. To stop it, remove the directive.

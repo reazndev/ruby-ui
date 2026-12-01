@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMaleSymbol: RuIconData = { name: 'male-symbol', hugeicons: { source: 'hugeicons', ref: 'male-symbol', data: 'dsK8e9K8gLLMhSLqibMIjdM0kUNslMOjl4PlmWQum0R1nETDnEUUnEVlm0WzmWX6l4ZDlMaFkUa8jdb0ibcghSc-gLdce9dsdsdscbdsbNdcaGc-Y9cgX7b0XEa8WMaFVgZDVCX6UkWzUUVlUUUUUUTDUkR1VCQuVgPlWMOjXENsX7M0Y9MIaGLqbNLMcbK8dsK8WqbWWcbkWPbxWBb_V0cMVmcaVZcnVLc1U-dCUwdQUjddUVdrUHd4T6eGTseUTfehTRevTEe8S2fKSpfXSbflSOfySAgARzgNRlgbRXgpRKg2Q8hEQvhRQhhfQUhsQGh6P5iHPriVPeiiPQiwPCi9O1jLOnjZOajmOMj0N_kBNxkPNkkcNWkqNJk3M7lFMulSMglgK8dsK8eCK8eYK8evK8fFK8fbK8fxK8gIK8geK8g0K8hNK8hlK8h7K8iVK9isK9jCK-jcLAjzLCkJLGkjLKk6LSlOLallLml5L3mJMHmaMbmmMymuNGm2Ndm6N3m-ONnAOknCO-nDPUnDPrnEQFnEQbnEQznERMnERinER4nESPnESlnES7nETRnETonET-nEUUnE' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruNewJob: RuIconData = { name: 'new-job', hugeicons: { source: 'hugeicons', ref: 'new-job', data: 'RMO2RPOsRTOhRWOXRiNyRsNSR2M1SDMPSPLvScLVSuKxTBKXTbKET1JxUSJmU4JgVUJbV1JZWcJZW6JYXbJYYBJYYKJYYSJYYbJYZBJYZiJYaAJZanJZbIJbbkJgcKJmcnJxdBKEdbKXduKxeALVeNLveZMPemM1ewNSe6NyfGOXfIOcfJOhfLOnfNOsfOOxfQO2nEXcnCWBm-U2mzT2mkScmIRblWQnkRPhiyPGgeO8fEO2dVO2bNO2aNO2ZOO2YPO2XPO2WQO2VRO2TIO2RaO2P_O8NrPGMMPhLHQnKCRuJoTPJeVmJYXCJYYyJYa9JYdIJYe4JegUJoirKCkMLHlSMMmZNrm0P_m-RanETInEVRnEVonEV_nEWXnEWunEXFnEXdnEiNa-ilbTi8bpjUb_kQc3mKbRmZc8mpe1mqe2oJgBpdhEnJh8najMnhjsnokNnvkuoGmXlxlilLmqk8nHktnkkeoCjrpjicnYhQn3gToRfTpJeuoCefnkeQnHeBmqdblibGmXbdkubkkNbrjsbyjMcDh8ZvhEbDgBcie2cje1czc8c-bteNcMfPcOghcSg8ZziNa-' } };

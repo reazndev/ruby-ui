@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSquareUnlock: RuIconData = { name: 'square-unlock', hugeicons: { source: 'hugeicons', ref: 'square-unlock-01', data: 'R-UUR-T4R-TcR-TBR-SlR-SJR-RtR-RSR-Q2R-QaR-P4SCPWSJO2SROVScN1SqNXS5M4TLMcTgMBT1LnUNLPUnK6VCKlVeKTV9KEWbJ2W7JrXcJjX8JcYeJYZAJYZgJYaAJbafJia-JobdJxb6J-cYKKc0KZdPKqdqK8eDLPeaLmexL8fFMVfXMvfpNKf3NmgCOEZAUUbeUUduUXf8UehQUiidVFjYV7kSWyk6X8lFZQlUa9lgcslgeelggQlUh_lFjsk6lAkSmKjYnBidn3hQoaf8oeduolbeooZAooWiooUSolSEoeQwoaPjn3OonBNumKNGlAM7jsMsh_MggQMgeeMgcsMsa9M7ZQNGX8NuWyOoV7PjVFQwUiSEUeUSUXWiUUZAUUZAcIZAcOZAcVZAcbZAchZAcnZAcuZAc0ZAc6ZAdAZAdHZAdNZAdTZAdZZAdgZAdmZAdsZAdyZAd5ZAd_ZAeFZAeLZAeSZAeYZAeeZAekZAerZAexZAe3ZAe9ZAfEZAfKZAfQZAfWZAfdZAfjZAfpZAfvZAf2ZAf8ZAgCZAgIZAgPZAgVZAgbZAghZAgoZAguZAg0' } };

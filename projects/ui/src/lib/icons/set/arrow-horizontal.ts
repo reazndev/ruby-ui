@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruArrowHorizontal: RuIconData = { name: 'arrow-horizontal', hugeicons: { source: 'hugeicons', ref: 'arrow-horizontal', data: 'OEUUN6UdNsUpNbU3NOVBNAVMMxVYMjVjMVVuMHV6L5WFLrWQLdWcLPWoLBW0K0W_KmXMKZXZKOXlKAXzJ0YBJrYPJfYhJYYxJYZAJYZPJfZfJrZxJ0Z_KAaNKOabKZanKma0K0bBLBbMLPbYLdbkLrbwL5b7MHcGMVcSMjcdMxcoNAc0NOc_NbdJNsdXN6djOEdsKCY-KrY-LTY-L8Y-MkY-NNY-N1Y-OeY-PGY-PvY-QXY-RAY-RoY-SRY-S5Y-TiY-UKY-UzY-VbY-WEY-WsY-XVY-X-Y-YmY-ZPY-Z3Y-agY-bIY-bxY-cZY-dCY-dqY-eTY-e7Y-fkY-gMY-g1Y-hdY-iGY-iuY-jXY-j_Y-koY-lQY-l5Y-mhY-nKY-nyY-obY-j8UUkGUdkUUpklU3kyVBlAVMlPVYldVjlrVul5V6mHWFmVWQmjWcmxWom_W0nMW_naXMnnXZnyXloAXzoMYBoVYPohYhooYxooZAooZPohZfoVZxoMZ_oAaNnyabnnannaa0nMbBm_bMmxbYmjbkmVbwmHb7l5cGlrcSldcdlPcolAc0kyc_kldJkUdXkGdjj8ds' } };

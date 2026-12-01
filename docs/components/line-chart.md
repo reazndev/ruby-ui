@@ -1,0 +1,100 @@
+---
+name: Line chart
+group: Charts
+classes: [RuLineChart]
+selectors: [ru-line-chart]
+showcase: /chart-line
+summary: A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat
+layer: none
+related: [area-chart, bar-chart, donut-chart, sparkline, chart-frame, auto-skeleton]
+---
+
+# Line chart
+
+A chart of smooth 2 px lines, each ending in a dot, over an x/y plot. Hover or arrow keys move a
+crosshair that snaps to the nearest point, and the legend toggles series.
+
+## Use it when / not when
+
+- Trends over time (days, weeks) or ordered categories: requests, latency, revenue.
+- Several series that should be compared as lines: a few at a time.
+- Volume that overlaps across series, where the wash matters more: [area-chart](area-chart.md).
+- Counts per category: [bar-chart](bar-chart.md).
+- Parts of one whole: [donut-chart](donut-chart.md).
+- A tiny trend inside a stat or table cell: `mini` (see Options), or [sparkline](sparkline.md).
+
+## Quick start
+
+```ts
+import { RuCard, RuLineChart } from '@reazndev/ruby-ui';
+// imports: [RuCard, RuLineChart]
+
+labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+requests = [120, 180, 150, 210, 190];
+```
+
+```html
+<ru-card>
+  <span>Requests</span>
+  <ru-line-chart [labels]="labels" [series]="[{ name: 'Requests', values: requests }]" aria-label="Requests per day" />
+</ru-card>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-line-chart` | `labels: readonly RuChartLabel[] = required`<br>`series: readonly RuChartSeries[] = required` |
+<!-- api:end -->
+
+## Options
+
+- `labels` (required): `string | number | Date` values. Dates make a time axis, spaced by time and
+  morphing when the range changes. Strings and numbers are evenly spaced categories.
+- `series` (required): `{ name, values, slot? }` objects. Colors follow the position unless you set
+  `slot` (1–8). Set `slot` when series can be hidden, so each keeps its color.
+- `mini`: sparkline size, 120 × 32 px by default. No axes, legend or grid.
+- `format`: an `Intl.NumberFormatOptions` for axis, tooltip and table, for example
+  `{ notation: 'compact', maximumFractionDigits: 1 }`.
+- `state`: `ready`, `loading`, `empty` or `error` (see [chart-frame](chart-frame.md)).
+- `active` (two-way): index of the point under the pointer or focus.
+- `aria-label`: the name of the chart.
+
+Only the first visible series gets the faint fill. Lines stay bare so they don't muddy each other.
+
+## Patterns
+
+```html
+<!-- Dates make a time axis; a new range morphs it -->
+<ru-line-chart [labels]="dates()" [series]="series()" aria-label="Requests per day" />
+
+<!-- Compact numbers on the axis and in the tooltip -->
+<ru-line-chart [labels]="labels" [series]="series" [format]="{ notation: 'compact' }" aria-label="Tokens per day" />
+
+<!-- Sparkline inside a stat -->
+<ru-line-chart mini [labels]="labels" [series]="[{ name: 'Latency', values: latency }]" aria-label="Latency trend" />
+```
+
+## Design advice
+
+- The card carries the title. The chart has none, and a legend appears only with two or more series.
+- One chart per question. Two or three series read best; more lines turn into noise.
+- Use `mini` only where there is no room for axes. A full chart needs its 240 px default.
+- The value axis always starts at zero for full charts. Use bars when a truncated axis would mislead.
+- Use the legend for hiding series, not as a substitute for picking fewer series.
+
+## Accessibility and motion
+
+- The plot is focusable while interactive. Arrow keys move the crosshair; Home and End jump to the
+  ends; Escape clears it.
+- Screen readers get a summary sentence and a data table with every value.
+- Lines reveal from left to right on first view. Data changes and legend toggles morph the points on
+  the calm spring. At Instant the chart appears at once.
+
+## Gotchas
+
+- Missing values read as zero. Pad the `values` array yourself if a gap should show as a gap.
+- The chart is empty when `labels` is empty or every series is empty, whatever `state` says.
+- The last visible series cannot be hidden from the legend.
+- The legend does not appear in `mini`, and neither do axes.

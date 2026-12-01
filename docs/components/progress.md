@@ -1,0 +1,92 @@
+---
+name: Progress
+group: Data display
+classes: [RuProgress]
+selectors: [ru-progress]
+showcase: /disp-progress
+summary: A linear or ring progress indicator for a task with a known percent, or indeterminate when the length is unknown; reach for it while someone waits on work
+layer: −2 well (bar track); none for the ring
+related: [meter, spinner, skeleton, dot-progress, stat]
+---
+
+# Progress
+
+A linear or circular progress indicator. A `null` value makes it indeterminate, with a shimmer that
+travels the track.
+
+## Use it when / not when
+
+- A task with a known share: an upload, an import, steps done out of total.
+- A task with no known length: leave `value` null.
+- A known range that fills and does not finish, such as storage used: [meter](meter.md).
+- A region that loads content: [skeleton](skeleton.md). A small busy mark: [spinner](spinner.md).
+- A decorative dot-matrix bar for a hero or a showpiece: [dot-progress](dot-progress.md).
+
+## Quick start
+
+```ts
+import { RuProgress } from '@reazndev/ruby-ui';
+// imports: [RuProgress]
+```
+
+```html
+<ru-progress [value]="42" aria-label="Upload" />
+<ru-progress variant="ring" [value]="done()" [max]="total()" showValue aria-label="Upload" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-progress` | `value: number \| null = null`<br>`min: number = 0`<br>`max: number = 100`<br>`variant: 'bar' \| 'ring' = 'bar'`<br>`size: number = 48`<br>`showValue: boolean = false` |
+<!-- api:end -->
+
+## Options
+
+| Variant | Looks like | Use it for |
+|---|---|---|
+| `bar` (default) | Well track with a ruby fill that springs to each value | Most progress: uploads, tasks, inside cards |
+| `ring` | Circular track with a ruby arc | Tight spots, such as a card header, with the percent in the middle |
+
+- `value`: a number in the `min`..`max` range (default 0 to 100), not a fraction. `null` is indeterminate.
+- `size`: the ring's diameter in px (default 48). Ignored by `bar`.
+- `showValue`: puts the percent in the middle of a ring. A bar never shows text.
+- `--track-h` (CSS variable, 8px default): bar height. The showcase uses 4px for a thin one.
+
+## Patterns
+
+```html
+<!-- Label and percent in text, the bar for the shape -->
+<div class="row"><span>Uploading report.pdf</span><span>{{ pct() }}%</span></div>
+<ru-progress [value]="pct()" aria-label="Uploading report.pdf" />
+
+<!-- Unknown length -->
+<ru-progress aria-label="Syncing" />
+
+<!-- Ring, larger, with the value in the middle -->
+<ru-progress variant="ring" [value]="done()" [max]="total()" [size]="72" showValue aria-label="Upload" />
+```
+
+## Design advice
+
+- Pair the bar with a label or the percent in text. The bar alone does not say what is happening.
+- Use indeterminate only when the total is truly unknown. A known total should show a value.
+- Use the bar almost everywhere. Use the ring only where space is tight.
+- For a button that starts work, use the button's `loading` state rather than a bar inside it.
+
+## Accessibility and motion
+
+- ARIA comes from ng-primitives: `role="progressbar"` with the value, min and max. Indeterminate
+  state is handled there too.
+- Give every instance an accessible name with `aria-label`. The showcase and `ru-stat` always do.
+- The ring's percent text is hidden from screen readers; the progressbar still exposes the value.
+- Motion: the fill springs to each new value, the ring arc sweeps, and indeterminate shimmer loops.
+  At Instant the value jumps and the indeterminate state rests in the middle.
+
+## Gotchas
+
+- `showValue` does nothing on the bar. Write the percent yourself next to a bar.
+- `value` is in the same units as `min` and `max`. `[value]="0.4"` shows 0.4%, not 40%.
+- Values outside `min`..`max` are clamped; `max` at or below `min` shows empty.
+- The ring needs `size` in px. It is ignored for the bar.

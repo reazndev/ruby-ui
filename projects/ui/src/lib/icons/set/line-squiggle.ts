@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruLineSquiggle: RuIconData = { name: 'line-squiggle', lucide: { source: 'lucide', ref: 'line-squiggle', data: 'RMLuUmKXXHK7YWMMZ8N2ZaQpV4R-TQSwRKTrPkUrM-WSLnYGLJZxKdcSLzegOEfQQNgHSOfVULd2VycoXXa8Y7ZSaiXlcIV7dxU1fwThhyTBj8UUl4Vem5XXnPZfnjbfnSdsmlfwl5h2kwjyjZlLhum3ftnvdsnEarljaGipbCgccAeMejcthreSjXfJlNg6nEj8' }, hugeicons: { source: 'hugeicons', ref: 'line-squiggle', data: 'X1K8VTLaS7MnQ7OMOyP4NFR_MCUEKnW6KdZsMMbPNgcaP4c3TmcIWnbiZHatbJZxeLYXgLWrhXVAjiR-i-PCg_OEfENIcUN7ZtPpXoRAVqS8UOVFSpXdRwaESNcYSneiULgcXahqaGircajJeXjOhdjXjriilGhWnkfTnocOlubWjsabflceebfkdohweTkeiRnE' } };

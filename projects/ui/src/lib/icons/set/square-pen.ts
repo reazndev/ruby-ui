@@ -1,0 +1,6 @@
+import type { RuIconData } from '../format';
+
+export const ruSquarePen: RuIconData = { name: 'square-pen', lucide: { source: 'lucide', ref: 'square-pen', data: 'eRPDf1NfhZL7i-KXjnJtkdJYlTJYmKJYnAJtnqKXoTLAooL2ooMtooNjoTOZnqPDmFQnkhSLi9TvhZVTf1W3eRYbcsaAbIbkZkdIZMdgYvdxYPd6WveWVPeyTwfOTefUTLfPS-fCSxe1SseiSyeQTOcxTqbRUGZxUPZRUgY0U4YcWcW4YAVUZlTvbJSLctQneRPDZAK8XLK8VXK8TiK8RtK8P5K8OEK8NNK8MbLSL3L3LSMbK8NNK8OEK8QgK8S7K8VXK8XyK8aOK8cpK8fFK8hgK8j8K8kzLSllL3mJMbmuNNnEOEnEQgnES7nEVXnEXynEaOnEcpnEfFnEhgnEj8nEkznEllmumJmJmullnEkznEj8nEiHnEgTnEeenEcpnEa1nEZA' }, hugeicons: { source: 'hugeicons', ref: 'square-pen', data: 'f6NdgbM8g8MbhdL6iGLRi7K8jxK8knK8ldLRmGL6mvMjnDNYnDOOnDPEmvP5mGQjllRElERlkjSGjZTPiPUZhFVjf7WtexX3dnZBcdaLbTbVaJcfZWdSYWd2XReIVwegUQe4SvfQTHdvTfcPT4auUJZpUtYpVgX2WqWsX0ViY-UYaITObSSEccQ6dmPwewOnf6NdWpOEUsOETGOERzOJPrOROSOnNNPfM5PvMnQCMWQWLeRbLIS0LAU7K7WPK7X1K7ZyK7aDK7aTK7akK7czK7enLCgGLMiiLokGMwlPN5mYPdmzR5m-TYnEVMnEXbnEXsnEX9nEYNnEaLnEbwnEdEm_fMm3glmhhplph9lZiQlGigkyjZjtjuiUj2gNj7e5j7dTj7bW' } };
+export const ruEdit: RuIconData = ruSquarePen;
+export const ruPenBox: RuIconData = ruSquarePen;
+export const ruPenSquare: RuIconData = ruSquarePen;

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruFlickr: RuIconData = { name: 'flickr', hugeicons: { source: 'hugeicons', ref: 'flickr', data: 'ZAJYbIJYdJJze_Kkg5LXinMhkDN9lfPZmpRHncTBoNU3ooW4ooZAoobIoNdJnce_mpg5lfinkDkDinlfg5mpe_ncdJoNbIooZAooW4ooU3oNTBncRHmpPZlfN9kDMhinLXg5Kke_JzdJJYbIJYZAJYW4JzU3KkTBLXRHMhPZN9N9PZMhRHLXTBKkU3JzW4JYZAJYSwVGTSVGTyVNUQVZUuVmVKV4VhWPV4WmWKXCWXXgWjX-WqYeWqZAWqZiWjaCWXagWKa-V4baVhbxVKcIUucaUQcnTyczTSc6Swc6SOc6RuczRQcnQycaQWcIP_bxPobaPWa-PJagO9aCO2ZiO2ZAO2YeO9X-PJXgPWXCPoWmP_WPQWV4QyVmRQVZRuVNSOVGSwVGfQVGfyVGgSVNgwVZhOVmhqV4iBWPiYWmiqXCi3XgjDX-jKYejKZAjKZijDaCi3agiqa-iYbaiBbxhqcIhOcagwcngSczfyc6fQc6euc6eOczdwcndScac2cIcfbxcIbab2a-bpagbdaCbWZibWZAbWYebdX-bpXgb2XCcIWmcfWPc2V4dSVmdwVZeOVNeuVGfQVG' } };

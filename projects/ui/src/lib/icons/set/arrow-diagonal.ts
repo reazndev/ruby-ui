@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruArrowDiagonal: RuIconData = { name: 'arrow-diagonal', hugeicons: { source: 'hugeicons', ref: 'arrow-diagonal', data: 'gCLXgPLWgiLVg4LShILRhaLOhtLMh-LKiQLIiiLGi0LEjGLCjYLBjqK_j8K-kOK9kgK8kyK8lDK8lXK9lpK-l5LBmOLGmfLMmpLXm0Lhm6Lym_MHnCMXnDMpnEM9nENOnENgnDNynCOEnBOWm_Oom-O6m8PMm6Pem4Pwm2QCm0QTmyQmmvQ4muRImrRemqRxmpR-MWlmM3lENZkjN7kBOdjfO-i-PgicQCh7QkhZRFg4RngWSJf0SrfTTNexTueQUQduUydNVUcrV1cJWXboW5bGXbalX8aDYeZiZAZAZiYeaEX9alXbbHW6bpWYcLV3csVVdOUzdwUSeSTwezTPfVStf3SMgZRqg7RIhcQnh-QFigPkjCPCjjOhkFN_knNdlJM8lqMaLXgCLWgPLVgiLSg4LRhILOhaLMhtLKh-LIiQLGiiLEi0LCjGLBjYK_jqK-j8K9kOK8kgK8kyK8lDK9lXK-lpLBl5LGmOLMmfLXmpLhm0Lym6MHm_MXnCMpnDM9nENOnENgnENynDOEnCOWnBOom_O6m-PMm8Pem6Pwm4QCm2QTm0QmmyQ4mvRImuRemrRxmqR-mp' } };

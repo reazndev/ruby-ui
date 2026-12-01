@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTrapezoidLineVertical: RuIconData = { name: 'trapezoid-line-vertical', hugeicons: { source: 'hugeicons', ref: 'trapezoid-line-vertical', data: 'ZAJYZAKCZAKrZALVZAL_ZAMoZANSZAN8ZAOlZAPPZAP5ZAQiZARMZAR2ZASfZATJZATzZAUcZAVGZAVwZAWZZAXDZAXtZAYWZAZAZAZqZAaTZAa9ZAbnZAcQZAc6ZAdkZAeNZAe3ZAfhZAgKZAg0ZAheZAiHZAixZAjbZAkEZAkuZAlYZAmBZAmrZAnVZAn-ZAooZAOEdLOEfQOEguPDg5PKhDPRhMPZiiQgi1SRjbVzjnW8jzYGj_ZPkTbHkkcpkqd6k2f-knhUjmiVikjWhBjuejj3dGj8bVj8ZKj8ZDj8Y9j8Y2j8Wrj8U6j8Tdj3Q_juPcjWOaiVMxgtNMeOOBZPONYGOZW8OlVzPLSRPeQgQ0PZQ9PRRHPKRSPDSwOEU1OEZAOE' } };

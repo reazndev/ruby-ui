@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruKnives: RuIconData = { name: 'knives', hugeicons: { source: 'hugeicons', ref: 'knives', data: 'ZASWZfR4Z-RaadQ7a8QdbcP_b7PhcaPDc5OldYOHd3NpeWNKe1MsfUMOf0LwgTLSgzKyhbKdiFKSiwKHjdKHkIKSkxKdlZKyl6LSmaLymwMYm7NAnHNqnHOWm7PAmwPomaQOl6QuldRKk6RekWRpjxR1jJR4iiRziFSQhoSthLTKgvTngSUEf1UhfYU-e7VbeeV4m1PonCP3nNQInWQZnfQqnmQ9nrRQnxRin0R2n1SJn3Sdn2Sxn0TEnxTXnsTrnmT9nfUPnXUhnNUynCVCm2VSmoVgmcVtmPV3mCWBl0WLllWTlWWalHWhk3WmknWqkWWukGWwj1WxjkWyjTWxjDWui3W7irXHifXTiTXfiHXrh7X3hvYDhkYPhYYchMYohAY0g0ZAbljGcniFdqhDesgBgoeHhmdJhmb9hmaxgoZ0esX5dqW4cpV3bnU2ZrS7YtR-XgR-WTR-VVS7TZU2Q5XVOYZ0L3cTLBdJKmdjKYeFKKenKKfMKKgYKKg8KKhhKKiGKKk0KKmKLAnAL3n2NOn2P-n2TVn2Wtn2aFn2c2n2eOn2fFnAf8mKf8k0f8iHf8hAf8f4f8ex' } };

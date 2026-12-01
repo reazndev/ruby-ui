@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCapRound: RuIconData = { name: 'cap-round', hugeicons: { source: 'hugeicons', ref: 'cap-round', data: 'WqVGXMVGXsVNYKVZYoVmZEV4ZbWPZyWmaEXCaRXgadX-akYeakZAakZiadaCaRagaEa-ZybaZbbxZEcIYocaYKcnXsczXMc6Wqc6WIc6VoczVKcnUscaUQcIT5bxTibaTQa-TDagS3aCSwZiSwZASwYeS3X-TDXgTQXCTiWmT5WPUQV4UsVmVKVZVoVNWIVGWqVGnEOEloOEkNOEixOEhVOEf6OEeeOEdCOEbnOEaLOEYvOEXUOEV4OEUZOES_OXRsO5QWPdPKQROJRRNJSSMVTeLxU0LPWHK8XhK8ZAK8afLPb5LxdMMVeiNJfuOJgvPKhvQWijRsjHS_jpUZj8V4j8XUj8Yvj8aLj8bnj8dCj8eej8f6j8hVj8ixj8kNj8loj8nEj8akZAa1ZAbFZAbWZAbnZAb3ZAcIZAcZZAcpZAc6ZAdLZAdbZAdsZAd9ZAeNZAeeZAevZAe_ZAfQZAfhZAfxZAgCZAgTZAgjZAg0ZAhFZAhVZAhmZAh3ZAiHZAiYZAipZAi5ZAjKZAjbZAjrZAj8ZAkNZAkdZAkuZAk_ZAlPZAlgZAlxZAmBZAmSZAmjZAmzZAnEZA' } };

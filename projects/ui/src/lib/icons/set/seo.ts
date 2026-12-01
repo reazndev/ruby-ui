@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSeo: RuIconData = { name: 'seo', hugeicons: { source: 'hugeicons', ref: 'seo', data: 'K8d_KcdHKCcLJxbLJhaOJYZNJYYKJYWlJsVEKRTsK3SRLvQ_M0P6N5O1PMN-QoNYSAM0ThMgVGMgWZMgXtMgZAMgaTMgbnMgc6MgefMggAM0hYNYi0N-kHO1lMP6mRQ_nJSRnvTsoUVEooWlooYKooZZocaloFbtntc3nKd8mee6lxf4k7gwj-hejBiLh9iwg0jKWwV4XsV4YlWEZaWaaQWwbBXRbqX6cTYjc0ZUdKaKdga_dsb4dsc0dsdxdgeqdKffc0gVcThGbqhvbBiYaQi5ZajPYljlXsjxWwjxVzjxU6jlUFjPTPi5SeiYR1hvRMhGQrgVQVffP_eqPzdxPzc0Pzb4P_a_QVaKQrZURMYjR1X6SeXRTPWwUFWaU6WEVzV4WwV4R1hvRwh0Rrh5Rmh-RhiDRciIRXiNRSiSRNiXRIicRDihQ-imQ5irQ0iwQvi1Qqi6Qli_QgjEQbjJQWjOQRjTQMjYQHjdQCjiP9jnP4jsPzjxPuj2Ppj7PkkAPekGPZkLPUkQPPkVPKkaPFkfPAkkO7kpO2kuOxkzOsk4Onk9OilCOdlHOYlMOTlROOlWOJlbOElg' } };

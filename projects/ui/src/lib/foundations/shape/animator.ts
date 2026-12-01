@@ -33,6 +33,49 @@ export class RuShapeAnimator {
   /** Shapes painted by the latest frame, so their ResizeObservers can skip the same redraw. */
   private readonly painted = new Set<RuDrawable>();
   private frame = 0;
+  /** One ResizeObserver for every shape: the shapes to redraw when each element resizes. */
+  private observer: ResizeObserver | null = null;
+  private readonly watched = new Map<Element, Set<RuDrawable>>();
+  private readonly fresh = new Set<RuDrawable>();
+
+  /**
+   * Redraws `shape` whenever `el` resizes, and once now (before the next paint). Every resize in a
+   * frame is handled in one batch: all shapes measure first, then all paint, so a page of shapes
+   * costs one layout instead of one per shape.
+   */
+  observe(el: Element, shape: RuDrawable): void {
+    const shapes = this.watched.get(el);
+    if (shapes) {
+      // The observer only reports a newly observed element, so draw this one ourselves.
+      shapes.add(shape);
+      if (!this.fresh.size) {
+        queueMicrotask(() => {
+          const fresh = [...this.fresh];
+          this.fresh.clear();
+          this.paint(fresh);
+        });
+      }
+      this.fresh.add(shape);
+      return;
+    }
+    if (!this.win) return;
+    this.watched.set(el, new Set([shape]));
+    this.observer ??= new this.win.ResizeObserver((entries) => {
+      const resized = new Set<RuDrawable>();
+      // A shape the animator painted this frame is already up to date.
+      for (const entry of entries) this.watched.get(entry.target)?.forEach((s) => this.painted.has(s) || resized.add(s));
+      this.paint(resized);
+    });
+    this.observer.observe(el);
+  }
+
+  /** Stops redrawing `shape` when `el` resizes. */
+  unobserve(el: Element, shape: RuDrawable): void {
+    const shapes = this.watched.get(el);
+    if (!shapes?.delete(shape) || shapes.size) return;
+    this.watched.delete(el);
+    this.observer?.unobserve(el);
+  }
 
   /**
    * Calls `step(now)` every frame until it returns false, redrawing `shapes()` after each step in
@@ -57,9 +100,10 @@ export class RuShapeAnimator {
     this.schedule();
   }
 
-  /** Whether the latest frame already painted this shape (a ResizeObserver firing for it can skip). */
-  paintedThisFrame(shape: RuDrawable): boolean {
-    return this.painted.has(shape);
+  /** Measures every shape (reads only), then paints them all (writes only). */
+  private paint(shapes: Iterable<RuDrawable>): void {
+    const paints = Array.from(shapes, (shape) => shape.measure());
+    paints.forEach((paint) => paint?.());
   }
 
   private schedule(): void {
@@ -78,8 +122,7 @@ export class RuShapeAnimator {
       for (const shape of driver.shapes()) shapes.add(shape);
     });
     // Reads, then writes.
-    const paints = [...shapes].map((shape) => shape.measure());
-    paints.forEach((paint) => paint?.());
+    this.paint(shapes);
     // ResizeObservers fire after this frame's layout; timers run after it.
     this.painted.clear();
     shapes.forEach((s) => this.painted.add(s));

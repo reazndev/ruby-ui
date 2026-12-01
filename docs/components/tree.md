@@ -1,0 +1,102 @@
+---
+name: Tree
+group: Disclosure and lists
+classes: [RuTree]
+selectors: [ru-tree]
+showcase: /data-tree
+summary: Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters
+layer: none
+related: [list, accordion, selectable-list, table]
+---
+
+# Tree
+
+A nested list of expandable nodes on the CDK tree, with folder icons, indent guides and one
+selected node.
+
+## Use it when / not when
+
+- Use it for hierarchy the user browses: a project's files, a category tree, a document outline.
+- One level of titled sections that expand in place: [accordion](accordion.md).
+- A flat list of rows that navigate: [list](list.md).
+- A flat list the user picks several rows from: [selectable-list](selectable-list.md).
+- Hierarchy shown as columns with sorting: [table](table.md).
+
+## Quick start
+
+```ts
+import { signal } from '@angular/core';
+import { RuTree, RuTreeNode, ruFileText } from '@reazndev/ruby-ui';
+// imports: [RuTree]
+```
+
+```html
+<ru-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
+```
+
+```ts
+files: RuTreeNode[] = [
+  { label: 'src', open: true, children: [
+    { label: 'app.ts', meta: '2 KB' },
+    { label: 'README.md', icon: ruFileText },
+  ] },
+];
+file = signal<RuTreeNode | null>(null);
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-tree` | `nodes: readonly RuTreeNode[] = required`<br>`aria-label: string = ''`<br>`[(selected)]: RuTreeNode \| null = null` |
+<!-- api:end -->
+
+## Options
+
+The tree has one look. The node data sets each row:
+
+| Field | Effect |
+|---|---|
+| `label` | The row text (required) |
+| `children` | Makes the node a folder: it shows a folder icon and an expand chevron |
+| `icon` | Leaf icon. Defaults to a file icon. Folders always show folder or open-folder icons |
+| `meta` | A quiet trailing value, such as a size |
+| `open` | Starts the folder expanded. Read once, on first render |
+
+## Patterns
+
+```html
+<!-- Preselect a node: the same object reference from the nodes array -->
+<ru-tree [nodes]="files" [(selected)]="current" aria-label="Project files" />
+
+<!-- React to the selection; folders also open and close when picked -->
+<ru-tree [nodes]="files" (selectedChange)="open($event)" aria-label="Files" />
+```
+
+## Design advice
+
+- Keep the depth shallow. Deep trees get hard to follow; flatten the data or use a table.
+- Use `meta` for a size or count, not a second line of text. Rows stay single-line.
+- Give leaves meaningful icons (`icon`) and let folders keep the default folder icons, so files and
+  folders read differently at a glance.
+- Start with the path to the current item open (`open: true` on its ancestors), not the whole tree.
+
+## Accessibility and motion
+
+- The CDK tree handles the keyboard: arrows move, Right and Left open and close, Enter selects and
+  typeahead jumps to a label. Nothing to add.
+- Pass `aria-label` so the tree has a name; it is an input and is applied to the inner tree.
+- Selecting a folder also toggles it, so a click on a folder both selects and expands.
+- Motion: opening animates the height at the global speed, and an indent guide runs down each
+  open folder. Instant drops both.
+
+## Gotchas
+
+- `selected` is compared by object identity (`node === selected()`). If you rebuild `nodes` with
+  new objects, the selection stops matching; keep the same node objects or select by a stable
+  reference you own.
+- `open` is read once, on first render. The tree has no input to expand nodes later, so if the
+  data loads after the first render, create the tree after it loads (for example under an `@if`).
+- Folder icons follow the open state automatically; don't pass `icon` on folders expecting it to
+  replace them.

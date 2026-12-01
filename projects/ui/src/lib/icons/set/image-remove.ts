@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruImageRemove: RuIconData = { name: 'image-remove', hugeicons: { source: 'hugeicons', ref: 'image-remove-01', data: 'cIPocZPocpPoc6PodLPodbPodsPod9PoeNPoeePoevPoe_PofQPofhPofxPogCPogTPogjPog0PohFPohVPohmPoh3PoiHPoiYPoipPoi5PojKPojbPojrPoj8PokNPokdPokuPok_PolPPolgPolxPomBPomSPomjPomzPonEPonVPonlPon2PooHPooXPoooPoYOK8VkK8TaK8RpLEOwLQM5LxLjNHKNOdJsQUJgTNJYU-JYXIJYZyJYbbJYc4JaeLJcf6JihVJviiKCkPKllfLjmdM5nzOwoURpogTaooVkooYOooZ3oobUoocnomeWokfxoeg-oRirn-j7nbk5mdl3lfmakPmtiim6hVnAf6nCeLnEc4nEbbnEZynEZRnEYynEYTOEnEOemmO5mIPUlpPulLQJktQkkOQ-jwRZjSR0i0SQiWSrh5THhcTjg-UAgiUdgGU6fqVYfPV2e0WVeaW0eAXUdpX1dQYWc5Y4clZbcPZ_b8ajbsbIbbbubMcUbBc7a2diaueLapeyakfaajgDalgranhSath7a2iha_jHbLjvbakTbok3b5lccNl-cfmhc0nEdL' } };

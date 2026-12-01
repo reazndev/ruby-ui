@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruUserSharing: RuIconData = { name: 'user-sharing', hugeicons: { source: 'hugeicons', ref: 'user-sharing', data: 'OLc6Nob-NNa9M7Z5MpY3MgXyMgWqMgViMpUdM7TbNNSXNoRWOLQaOuPdPZOmQKN0Q8NDRzMYSwL1TsLSUtK3VxKlWzKTX4KKZAKKaIKKbNKTcPKldTK3eULSfQL1gNMYhENDh2N0inOmjSPdj1QakYRWkzSXlFTblXUdlgVilgWqlgXylXY3lFZ5kza9kYb-j1c6ZAQaZpQaaPQiazQxbYRAb5RWcURycwSOdGSudVTTdkT3dsUddsVGdsVvdkWVdVW5dGXecwX_cUYab5Y2bYZMazZbaPZqZpZyZAZyYXZyXxZqXNZbWoZMWHY2VsYaVQX_U6XeUrW5UcWVUUVvUUVGUUUdUcT3UrTTU6SuVQSOVsRyWHRWWoRAXNQxXxQiYXQaZAQaOEn2OInCOTmPOjleO0ktPKj-PmjSQBimQih-RHhaRsg1SVgWTCf7TufgUefLVQe8WAetW0ekXoehX3ehYFegYUefYiefYxeeZAeeZOefZdegZrehZ6eiaIejaXekbMenb_excve_dhfPeRfke9f-fqgYgTg3g4hbheh_h_iniajTi2j-jNktjdlejtmPj4nBj8n2' } };

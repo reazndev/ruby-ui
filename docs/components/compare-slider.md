@@ -1,0 +1,93 @@
+---
+name: Compare slider
+group: Media
+classes: [RuCompare, RuBefore, RuAfter]
+selectors: [ru-compare, [ruBefore], [ruAfter]]
+showcase: /media-compare
+summary: Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side
+layer: +1 (the handle)
+related: [image, slider, lightbox, expand-gallery, carousel]
+---
+
+# Compare slider
+
+Two images on one frame, split by a handle the user drags, clicks or moves with the keyboard.
+
+## Use it when / not when
+
+- Use it for before and after of one picture: colour grade, retouch, render against photo, old against new.
+- Two images to choose between with no shared subject: a grid of [image](image.md) is clearer.
+- A number to pick: [slider](slider.md).
+- Several pairs to flip through: [carousel](carousel.md).
+- Photos that open full screen: [lightbox](lightbox.md).
+
+## Quick start
+
+```ts
+import { RuAfter, RuBefore, RuCompare } from '@reazndev/ruby-ui';
+// imports: [RuCompare, RuBefore, RuAfter]
+// protected readonly split = signal(50);
+```
+
+```html
+<ru-compare label="Colour grade" [(value)]="split">
+  <img ruBefore src="raw.jpg" alt="Before: flat grey" />
+  <img ruAfter src="graded.jpg" alt="After: graded" />
+</ru-compare>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-compare` (RuCompare) | `label: string = 'Compare'`<br>`ratio: string \| number = '3/2'`<br>`[(value)]: number = 50` |
+| `[ruBefore]` (RuBefore) | – |
+| `[ruAfter]` (RuAfter) | – |
+<!-- api:end -->
+
+## Options
+
+| Input | Default | Use it for |
+|---|---|---|
+| `value` | `50` | How much of the before image shows, 0 to 100. Two-way with `[(value)]`. |
+| `ratio` | `'3/2'` | The frame's aspect ratio. Both images fill it. |
+| `label` | `'Compare'` | The handle's accessible name. Set it to say what is compared. |
+
+## Patterns
+
+```html
+<!-- Square frame, before image ends at 30% -->
+<ru-compare ratio="1" label="Focus" [value]="30">
+  <img ruBefore src="before.jpg" alt="Before: soft" />
+  <img ruAfter src="after.jpg" alt="After: sharp" />
+</ru-compare>
+
+<!-- Caption under the frame, outside the component -->
+<ru-compare label="Colour grade" [(value)]="split">
+  <img ruBefore src="raw.jpg" alt="Before: flat grey" />
+  <img ruAfter src="graded.jpg" alt="After: graded" />
+</ru-compare>
+<span>{{ split() }}% before</span>
+```
+
+## Design advice
+
+- Use the same subject, crop and angle on both sides. Different framing defeats the comparison.
+- Start at 50 unless one side matters more. The showcase starts a grade at 40 to show more of the result.
+- Keep the caption outside the frame. The frame is the photo; the handle is the only control.
+- Pick a ratio that matches the photos. The images fill the frame, so a mismatch crops or stretches them.
+
+## Accessibility and motion
+
+- The handle is an ng-primitives slider: arrow keys move it, Home and End go to the ends.
+- Set `label` on the handle. The default "Compare" says nothing about the photos.
+- Both images need `alt`; the before and after are both in the reading order.
+- Pointer: drag anywhere on the photo. On touch, a horizontal drag moves the handle and a vertical one scrolls the page.
+- Motion: a click or key press glides the split with a calm spring, retargeted mid-glide without a jump. Dragging follows the pointer exactly. The notch around the handle follows it. At Instant it jumps.
+
+## Gotchas
+
+- `value` is a percentage of the before image (0 to 100), not a fraction.
+- Both `ruBefore` and `ruAfter` are needed; a missing side leaves an empty half.
+- `ratio` is a CSS aspect ratio. `"1"`, `"4/5"` and `"3/2"` all work.

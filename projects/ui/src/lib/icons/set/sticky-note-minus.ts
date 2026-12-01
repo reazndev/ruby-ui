@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruStickyNoteMinus: RuIconData = { name: 'sticky-note-minus', lucide: { source: 'lucide', ref: 'sticky-note-minus', data: 'dsK8dsLUdsLsdsMDdsMbdsMzdsNLdsNjdsN6dsOSdsOqdsPCdsPadsPydsQJdsQhdsQ5dsRRdsRpdsSAdsSYdsSwdsTCdxTTd5TieCTxePT-eeUHetUPe-UUfQUUfsUUgIUUgjUUg_UUhbUUh3UUiSUUiuUUjKUUjmUUkCUUkdUUk5UUlVUUlxUUmMUUmoUUnEUUZjnEXpnEVunET0nER5nEP-nEOEnEMWnEK8lqK8j8K8hgK8fFK8cpK8aOK8XyK8VXK8S7K8QgK8OEK8NNLSMbL3L3MbLSNNK8OEK8QrK8TRK8V4K8YfK8bFK8dsK8esK8fpLVgXMDhSM-iON6jKO2kGPylCQul9RpmrSXnETUnEUUnEVnnEW7nEYOnEZhnEa1nEcIdsiYd5iYeFiYeSiYeeiYeriYe3iYfEiYfQiYfdiYfpiYf2iYgCiYgPiYgbiYgoiYg0iYhBiYhNiYhaiYhmiYhziYh_iYiMiYiYiYiliYixiYi-iYjKiYjXiYjjiYjwiYj8iYkJiYkViYkiiYkuiYk7iYlHiYlUiYlgiYltiYl5iYmGiYmSiYmfiYmriYm4iYnEiY' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCprogramming: RuIconData = { name: 'cprogramming', hugeicons: { source: 'hugeicons', ref: 'cprogramming', data: 'ZAKKbqKKd0KKflKSieKekVK_lrMVnBNrniPinuSbn2UMn2WWn2ZAn2bqn2d0nuflniienBkVlrlrkVnBieniflnud0n2bqn2ZAn2WWn2UMn2SbnuPiniNrnBMVlrK_kVKeieKSflKKd0KKbqKKZAKKWWKKUMKSSbKePiK_NrMVMVNrK_PiKeSbKSUMKKWWKKZAKKeeUld_UHdbTuc2TbcPTIbmS7a8S1aSSuZmSuY8S1YSS7XpTIXCTbWdTuV6UHVaUlU7VEUiVmUPWKT7WwTuXYTnYBTgYrTgZVTnZ_TuaoT7bQUPb2UicaU7c8VadbV0d0WReKWvebXPesXwe6YSfDY1fMZYfQZ8fQagfQbDfMbmfDcIe6cpesdJebdneKeEd0eedb' } };

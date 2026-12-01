@@ -1,0 +1,97 @@
+---
+name: Toggle button
+group: Actions
+classes: [RuToggleButton]
+selectors: [button[ruToggleButton]]
+showcase: /act-toggle-button
+summary: A button that stays pressed, for persistent on/off state such as Bold or Mute
+layer: none when off (ghost); +1 when selected (raised control cap)
+related: [button, icon-button, toolbar, toggle-group, segmented-control, switch]
+---
+
+# Toggle button
+
+A button that stays pressed (ng-primitives toggle: `aria-pressed`, `data-selected`). Off is a
+ghost; on rises into a raised control cap.
+
+## Use it when / not when
+
+- A persistent on/off state on one control: Bold, Mute, Pin, Show hidden files.
+- An action that fires once and does not stay on: [button](button.md) or
+  [icon-button](icon-button.md).
+- Several independent toggles that belong together, such as formatting marks:
+  [toolbar](toolbar.md), where adjacent selected toggles fuse.
+- Several toggles where any number can be on: [toggle-group](toggle-group.md).
+- One choice among options: [segmented-control](segmented-control.md).
+- A setting in a form with its own label: [switch](switch.md).
+
+## Quick start
+
+```ts
+import { RuToggleButton, ruBell, ruBellOff } from '@reazndev/ruby-ui';
+// imports: [RuToggleButton]
+// in the class: muted = signal(false); protected readonly bell = ruBell; protected readonly bellOff = ruBellOff;
+```
+
+```html
+<button ruToggleButton [(selected)]="muted" [icon]="bell" [iconOn]="bellOff">Mute</button>
+<button ruToggleButton iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
+```
+
+Bind with `[(selected)]` so clicks update your state.
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `button[ruToggleButton]` as ruToggleButton | `icon: RuIconData \| null = null`<br>`iconOn: RuIconData \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`iconOnly: boolean = false`<br>from primitive: selected, disabled<br>outputs from primitive: (selectedChange) |
+<!-- api:end -->
+
+## Options
+
+| Look | When |
+|---|---|
+| Off: ghost, no fill | Default. The control sits in the flow of the content |
+| On: raised +1 control cap, full ink | The state is set. Adjacent on toggles in a toolbar fuse into one shape |
+
+- `iconOnly`: a square icon button. Give it an `aria-label`.
+- `icon` with `iconOn`: while selected the icon morphs on the spring to `iconOn`. Without `iconOn`
+  it keeps `icon`.
+- `size`: `sm`, `md` (default), `lg`.
+
+## Patterns
+
+```html
+<!-- Formatting toolbar: icon-only toggles fuse when both are on -->
+<ru-toolbar aria-label="Format">
+  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
+  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="isItalic" [icon]="italic" aria-label="Italic"></button>
+</ru-toolbar>
+
+<!-- Label names the control; the icon shows the state -->
+<button ruToggleButton [(selected)]="muted" [icon]="bell" [iconOn]="bellOff">Mute</button>
+```
+
+## Design advice
+
+- Use the on look only for state that persists. A toggle that fires an action once is a button.
+- Name the control, not the state: "Bold" and "Mute", never "Bold on" or "Muted". The pressed state
+  is announced by `aria-pressed`.
+- Put related toggles in a [toolbar](toolbar.md) so their on states fuse into one shape.
+- Keep one size per row.
+
+## Accessibility and motion
+
+- ng-primitives toggle gives `aria-pressed`, `data-selected`, keyboard activation and focus.
+- `iconOnly` needs an `aria-label`. Do not project text into an icon-only toggle.
+- Motion: the on state rises into the control cap; the icon morphs on the spring when `iconOn` is
+  set; hover and press follow the Button rules.
+
+## Gotchas
+
+- Off is a ghost and on is raised, the reverse of Button's default look. Do not add a second
+  "selected" style on top.
+- A one-way `[selected]` binding does not receive clicks. Use `[(selected)]` or handle
+  `(selectedChange)`.
+- `iconOn` only changes the icon. The label stays the same.

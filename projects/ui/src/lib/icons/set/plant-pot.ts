@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPlantPot: RuIconData = { name: 'plant-pot', lucide: { source: 'lucide', ref: 'plant-pot', data: 'cITmcISRcIQ9cIPocIN6c1MWd9LNfGKFgqJYiYJYjKJYj8JYkuJYlKJYlgJulgKKlgK8lgLulgMglgOOkzPyjrQ7iiSDg-SwfQSwdiSwb-Tda1UlZtVuZAXSZAZAX0Z5WcaaVBaiTmaqSJaaQ0ZvOLYbMgVtMgSwO4Q-SCQsUsSBXVTVZAWDZAZAZAcIakdsakg0OEg0Ohg0O-g0Pcg0P5g0QWg0Qzg0RQg0Rtg0SKg0Sog0TFg0Tig0T_g0Ucg0U5g0VXg0V0g0WRg0Wug0XLg0Xog0YGg0Yjg0ZAg0Zdg0Z6g0aYg0a1g0bSg0bvg0cMg0cpg0dHg0dkg0eBg0eeg0e7g0fYg0f2g0gTg0gwg0hNg0hqg0iHg0ilg0jCg0jfg0j8g0Pog0P0hcQAiEQMirQYjTQkj7QxkjQ9lLRJlyRVmaRinER8noSdoBS_oaToooUUooU8ooVkooWMooW0ooXcooYEooYsooZUooZ8ooakoobMoob0ooccoodEoodsooeJooeloie_oWfZoKfwn5gCnkgVnPgjm2grmag4lyhElKhQkjhcj7hojTh0iriAiEiMhciYg0' } };

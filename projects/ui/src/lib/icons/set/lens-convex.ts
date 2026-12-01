@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruLensConvex: RuIconData = { name: 'lens-convex', lucide: { source: 'lucide', ref: 'lens-convex', data: 'ZAJYZwJYagJYbPJYbxJYcPJpciKFd8MVfAOwfuRPgdTxg0WZg0ZAg0bngdePfugxfAjQd8lrcin7cPoXbxoobPooagooZwooZAooYQooXgooWxooWPooVxoXVen7UElrTAjQSSgxRjePRMbnRMZARMWZRjTxSSRPTAOwUEMVVeKFVxJpWPJYWxJYXgJYYQJYZAJY' }, hugeicons: { source: 'hugeicons', ref: 'lens-convex', data: 'ZxJYbHJYbyJYccJtdHKDdcKfeFLYfeNQgkPchUR2iAUEiYWfiYZAiYeQgwjCeFmodcnhdHn9ccoTbyoobHooZxooZQooYvooYOooW4ooWNooVjoTU4n9UknhT6moRPjCPoeQPoZAPoWfQAUEQrR2RbPcShNQT6LYUkKfU4KDVjJtWNJYW4JYYOJYYvJYZQJYZxJY' } };

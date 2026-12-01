@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMousePointer2: RuIconData = { name: 'mouse-pointer-2', lucide: { source: 'lucide', ref: 'mouse-pointer-2', data: 'V6P8YsRFbeSNePTVhBUdjzVlmlWum5W2nFXKnEXfnCX1mzYHmfYMjSZBgGZ2c6aqb0a9a9bzaqc6aQegZ2gGZbhsZBjSYnk4YMmfYHmzX1nCXfnEXKnFW2m5WumlVljzUdhBTVePSNbeRFYsP8V6O0TINsQXMkNlMcNSMgM8MuMuM8MgNSMcNlMkQXNsTIO0V6P8' }, hugeicons: { source: 'hugeicons', ref: 'mouse-pointer-01', data: 'VjNfXIOGYtOuaRPVb2P8daQke_RLkbTTnJUXnDWDm_XLluX5jMYth7ZHgWZjedaEcwahb6awbVbWavb7ahcxaDedZigXZGh8YsjNX4luXKnAWDnEUXnKTSkcRKfAQjdbP8b3PUaSOtYtOGXJNeVkMtTmMER-LoQoKyOFKoMiLlLlMhKpOEKzQnLoR9MFTlMuVjNf' } };

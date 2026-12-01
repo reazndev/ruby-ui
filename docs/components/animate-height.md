@@ -1,0 +1,95 @@
+---
+name: Animate height
+group: Effects
+classes: [RuAnimateHeight]
+selectors: [[ruAnimateHeight]]
+showcase: /fx-animate-height
+summary: Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content
+layer: none
+related: [collapsible, form-field, layout-transition, banner]
+---
+# Animate height
+
+Eases the host's height to its new size whenever its children are added, removed or resized, and
+fades new children in.
+
+## Use it when / not when
+
+- Content that appears or disappears inside a box: an error under a field, a banner, a details panel,
+  a list that grows.
+- A disclosure section: [collapsible](collapsible.md) already uses it.
+- The position of an element moving rather than its height: [layout-transition](layout-transition.md).
+- A width change: it applies at once, it is not tweened.
+
+## Quick start
+
+```ts
+import { RuAnimateHeight } from '@reazndev/ruby-ui';
+// imports: [RuAnimateHeight]
+```
+
+```html
+<div ruAnimateHeight>
+  @if (error()) {
+    <p class="error">That address is taken</p>
+  }
+</div>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `[ruAnimateHeight]` | – |
+<!-- api:end -->
+
+## Options
+
+No inputs. What the directive does for each change:
+
+| Change | Result |
+|---|---|
+| A child is added or removed | The height eases to the new size. The new child fades in from a 4 px drop and a 2 px blur. |
+| A child resizes (text, an image loading, a nested transition) | The height follows the child. |
+| The host's width changes (a window resize) | Applies at once. |
+
+## Patterns
+
+```html
+<!-- Field messages: the wrapper animates, the message appears inside it -->
+<div class="messages" ruAnimateHeight aria-live="polite">
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
+</div>
+
+<!-- Card that grows with its rows -->
+<div class="card" ruShape ruLayer="1" ruAnimateHeight>
+  @for (row of rows(); track row.id) {
+    <div class="row">{{ row.label }}</div>
+  }
+</div>
+```
+
+## Design advice
+
+- Put the directive on the box that must grow, and put the changing content inside it.
+- Do not give the host a fixed height. The height is what it animates.
+- Nested regions work: the inner one moves itself and the outer one follows.
+- Use it for messages and panels, not for whole pages.
+
+## Accessibility and motion
+
+- The directive hides nothing and announces nothing. For messages that appear, set `aria-live` on
+  the host, as the form field does.
+- The clip during the tween keeps a focused field's ring inside the box while it grows.
+- Motion: the height eases out over the move duration. New children fade and rise. At Instant
+  every change applies at once.
+
+## Gotchas
+
+- Only direct children are watched for resizing. Deeper changes still reach it through DOM
+  mutations and the child's own size.
+- A child with its own CSS transition or its own `ruAnimateHeight` moves itself; the host follows.
+- Set no `height` in CSS on the host.

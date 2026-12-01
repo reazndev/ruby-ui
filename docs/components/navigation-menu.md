@@ -1,0 +1,115 @@
+---
+name: Navigation menu
+group: Navigation
+classes: [RuNavMenu, RuNavItem, RuNavContent, RuNavLink, RuNavScope]
+selectors: [ru-nav-menu, ru-nav-item, ng-template[ruNavContent], [ruNavLink], [ruNavScope]]
+showcase: /nav-menu
+summary: Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links
+layer: +2 (the shared panel)
+related: [sidebar, top-bar, breadcrumbs, tabs, menu]
+---
+
+# Navigation menu
+
+A top navigation bar whose triggers open one shared panel below it. Moving from one trigger to
+another slides and resizes that panel instead of closing and reopening it.
+
+## Use it when / not when
+
+- A site or app header with grouped links that need a panel of short descriptions (Products, Docs).
+- Plain top links with no panel: an `ru-nav-item` with only `href` (Pricing) works too.
+- Many destinations that stay on screen all the time: [sidebar](sidebar.md).
+- A menu of commands opened from a button: [menu](menu.md).
+- Switching views of one page: [tabs](tabs.md).
+- Showing where the user is in a hierarchy: [breadcrumbs](breadcrumbs.md) alongside it.
+
+## Quick start
+
+```ts
+import { RU_NAV_MENU } from '@reazndev/ruby-ui';
+// imports: [RU_NAV_MENU]
+```
+
+```html
+<ru-nav-menu aria-label="Main">
+  <ru-nav-item label="Products">
+    <ng-template ruNavContent>
+      <a ruNavLink href="/sites">Sites</a>
+      <a ruNavLink href="/functions">Functions</a>
+    </ng-template>
+  </ru-nav-item>
+  <ru-nav-item label="Pricing" href="/pricing" />
+</ru-nav-menu>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-nav-menu` (RuNavMenu) | `variant: 'slide' \| 'morph' = 'slide'`<br>from primitive: value<br>outputs from primitive: (valueChange) |
+| `ru-nav-item` (RuNavItem) | `label: string = required`<br>`value: string = –`<br>`href: string = –`<br>`current: boolean = false`<br>`disabled: boolean = false` |
+| `ng-template[ruNavContent]` (RuNavContent) | – |
+| `[ruNavLink]` (RuNavLink) | from primitive: current |
+| `[ruNavScope]` as ruNavScope (RuNavScope) | `ruNavScope: RuNavItem \| null = required` |
+<!-- api:end -->
+
+## Options
+
+| `variant` | Looks like | Use it for |
+|---|---|---|
+| `slide` (default) | One floating +2 panel under the bar; it slides and resizes between triggers | Most bars |
+| `morph` | The panel grows out of the open trigger, joined to it by concave corners; the join travels with the panel | When the trigger that opened the panel should read as its source |
+
+- `value` / `valueChange` opens an item from code. The value matches an item's `value`, or its
+  `label` when no `value` is set.
+- `ru-nav-item` `current`: marks the link of the page you are on.
+- `ru-nav-item` `disabled`: the trigger is shown and cannot open.
+
+## Patterns
+
+```html
+<!-- Mark the current page; no panel, so it is a link -->
+<ru-nav-item label="Docs" href="/docs" current />
+
+<!-- Open from code, e.g. from a control or a route -->
+<ru-nav-menu aria-label="Main" [value]="open()" (valueChange)="open.set($event)">…</ru-nav-menu>
+
+<!-- Grouped links in two columns, with short descriptions -->
+<ru-nav-item label="Products">
+  <ng-template ruNavContent>
+    <div class="grid">
+      <a ruNavLink href="/sites"><b>Sites</b><small>Deploy on push</small></a>
+      <a ruNavLink href="/functions"><b>Functions</b><small>Run at the edge</small></a>
+    </div>
+  </ng-template>
+</ru-nav-item>
+```
+
+## Design advice
+
+- Keep the top level short: four or five triggers, plus at most one plain link.
+- Every link inside a panel is a `ruNavLink`. Each panel should hold a few links, with a title and
+  one line of text when they need explaining.
+- Use `slide` by default. Pick `morph` only where the trigger itself should read as the source.
+- Use `disabled` for a place the user cannot reach yet, and say why in the panel or a tooltip.
+
+## Accessibility and motion
+
+- The menubar, triggers and arrow-key movement come from ng-primitives' navigation menu. Between
+  links in a panel, arrow keys move focus.
+- Give the host an `aria-label` (Main). The component passes it to the menubar inside the
+  navigation landmark.
+- Escape and a click outside close the open panel; Escape returns focus to its trigger. Don't add
+  your own handlers for this.
+- Timing: a panel opens 90ms after the pointer reaches a trigger and closes 220ms after it leaves.
+- The panel grows out of the trigger that opened it. Content swapped between triggers slides in the
+  direction of travel.
+
+## Gotchas
+
+- An `ru-nav-item` with `ruNavContent` is a button trigger. Its `href` is ignored. Without content it
+  is a link to `href`.
+- A link inside a panel without `ruNavLink` is not in the arrow-key order.
+- The panel is one shared element positioned under the open trigger; it is not an ng-primitives
+  overlay, so don't add a second positioning layer around it.

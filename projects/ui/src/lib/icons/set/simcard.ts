@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSimcard: RuIconData = { name: 'simcard', hugeicons: { source: 'hugeicons', ref: 'simcard-01', data: 'aWJYcCJYc3JYdoJreYJ9fAKegRLhhaMeijNbjsOYlWPxmLQdmoRZnESWnETbnEVlnEXPnEY6nEaknEgbnEjWlllalGmEkgmqj2nJhyooe3ooZAooTJooQOooOKnJNgmqM6mEMblaK8jWK8gbK8akK8Z-K8ZYK8YyK8RoK8ODNHLyNMLtNRLoNWLjPnJYTMJYaWJYVGcIU9cQUzcYUqcfUhcnUYcvUOc3UFc_T8dHTzdOTpdWTgdeTXdmTNduTEd2S8d9SyeGSpeNSheVSXeeSPenSKevSCe6R-fFR-fQR-fbSCfmSKfxSPf5SXgCShgLSpgTSygaS8gjTEgqTNgyTXg6TghCTphKTzhST8hZUFhhUOhpUYhxUhh5UqiBUziIU9iQVGiYc6cIdDcQdNcYdWcfdfcndocvdyc3d7c_eEdHeNdOeXdWegdeepdmezdue8d2fEd9fOeGfXeNffeVfpeefxenf2evf-e6gCfFgCfQgCfbf-fmf2fxfxf5fpgCffgLfXgTfOgafEgje8gqezgyepg6eghCeXhKeNhSeEhZd7hhdyhpdohxdfh5dWiBdNiIdDiQc6iY' } };

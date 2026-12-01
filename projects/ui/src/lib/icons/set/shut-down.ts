@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruShutDown: RuIconData = { name: 'shut-down', hugeicons: { source: 'hugeicons', ref: 'shut-down', data: 'ZAK8ZALLZALZZALoZAL2ZAMFZAMTZAMiZAMxZAM_ZANOZANcZANrZAN6ZAOIZAOXZAOlZAO0ZAPCZAPRZAPgZAPuZAP9ZAQLZAQaZAQpZAQ3ZARGZARUZARjZARyZASAZASPZASdZASsZAS6ZATJZATYZATmZAT1ZAUDZAUSZAUhZAUvZAU-ZAVMZAVbZAVpZAV4SjMgRBNTPqOXOhPoNYQ5MeSXL3T_LRViK8XPK8ZAK8ahLLb-LodWMFexMxgFNohROfidPjjgQvkYR7lPTPl7UqmYWBm0XfnEZAnEahnEb_m0dWmYexl7gFlPhRkYidjgjhidkYhRlPgFl7exmYdWm1b-nEahnEZAnEXPmvVimJT_liSXkoQ5jfPoiWOXg_NTfdMg' } };

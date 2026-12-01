@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCursorHold: RuIconData = { name: 'cursor-hold', hugeicons: { source: 'hugeicons', ref: 'cursor-hold-01', data: 'fkNwfhNzfdN3faN6fXN9fTOBfQOEfNOHfJOLfGOOfDORe_OVe8OYe5Obe1OfeyOievOlerOpeoOselOvehOzeeO2ebO5eXO9eUPAeRPDeNPHeKPKeHPNeDPReAPUd9PXd5Pbd2PedzPhdvPldsPodpPrdlPvdiPydfP1dbP5dYP8dVP_dRQDdOQGdLQJdHQNdEQQdsJYeiJYfWJjgFJ2g2KLhiKoiHLNisLyjJMejeNPjxN-j8Oyj8Poj8QejxRSjeSBjJSyisTeiHUDhiUog2VFgFVafWVteiV4dsV4c2V4cCVtbTVaaiVFZ2UoZRUDYsTeYPSyX6SBXnRSXcQeXcPoXcOyXnN-X6NPYPMeYsLyZRLNZ2KoaiKLbTJ2cCJjc2JYdsJYVJK5TkJnScJERRJjPiKQPZMePHQqO0UsOiYtOPcvOBflN7hAOfhtO4iNPcihQEilQ-irSGhzUWgFVlfJWKeiXMfOXlffXzgDYQhKZBjGZzlBakm8a_n-bOoocRoocsooefn5eynnfim4fRmPe2lNeFjRdThWcifbbhc4b3cPelb6hZblizbajZatkNZvkGYrjPXr' } };
