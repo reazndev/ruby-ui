@@ -1,15 +1,28 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, inject, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  ViewEncapsulation,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
 import { RuMotion } from '../foundations/motion/motion';
-import { RuInteractive } from '../foundations/interactions';
-import { RuLayer, RuShape } from '../foundations/shape';
 import { RuScrollFade } from '../layout/scroll-fade';
-import { RuIcon, ruArrowDown } from '../icons';
+import { RuScrollJump, countArrivals } from './message-scroller';
 
 /**
  * A chat: a scrolling list of messages that sticks to the bottom while an answer streams, and a
  * footer slot for the composer. Built on ng-primitives thread: scrolling up lets go of the bottom,
- * and a floating round arrow brings the reader back. Messages (`ru-message`) go straight inside;
+ * and a floating round arrow brings the reader back; messages that arrive meanwhile stretch it
+ * into a pill that counts them ("↓ 2 new"). Messages (`ru-message`) go straight inside;
  * anything marked `ruThreadFooter` (usually `ru-prompt-composer`) sits below the list. Give the
  * thread a height.
  *
@@ -21,7 +34,7 @@ import { RuIcon, ruArrowDown } from '../icons';
 @Component({
   selector: 'ru-thread',
   exportAs: 'ruThread',
-  imports: [NgpThreadViewport, RuIcon, RuShape, RuLayer, RuInteractive, RuScrollFade],
+  imports: [NgpThreadViewport, RuScrollFade, RuScrollJump],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpThread],
@@ -40,20 +53,7 @@ import { RuIcon, ruArrowDown } from '../icons';
       >
         <ng-content />
       </div>
-      <button
-        type="button"
-        class="ru-thread-jump ru-touch"
-        ruShape
-        ruInteractive
-        [ruLayer]="2"
-        [class.on]="!viewport.isAtBottom()"
-        [attr.aria-hidden]="viewport.isAtBottom() || null"
-        [attr.tabindex]="viewport.isAtBottom() ? -1 : null"
-        aria-label="Jump to latest"
-        (click)="toLatest()"
-      >
-        <ru-icon [icon]="arrowDown" />
-      </button>
+      <ru-scroll-jump [away]="!viewport.isAtBottom()" [count]="arrived()" [newLabel]="newLabel()" (jump)="toLatest()" />
     </div>
     <ng-content select="[ruThreadFooter]" />
   `,
@@ -83,56 +83,39 @@ import { RuIcon, ruArrowDown } from '../icons';
       scrollbar-width: thin;
       scrollbar-color: var(--row-line) transparent;
     }
-    .ru-thread-jump {
-      position: absolute;
-      left: 50%;
-      bottom: 12px;
-      z-index: var(--z-raised);
-      box-sizing: border-box;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border: 0;
-      border-radius: var(--r);
-      background: none;
-      color: var(--fg);
-      cursor: pointer;
-      translate: -50% 0;
-      transition:
-        opacity var(--t-enter) var(--ease-out),
-        scale var(--t-enter) var(--ease-spring),
-        translate var(--t-enter) var(--ease-spring),
-        visibility 0s linear 0s;
-    }
     /* Focus lands here after the jump button hides itself; the log needs no ring. */
     .ru-thread-viewport:focus { outline: none; }
-    .ru-thread-jump > ru-icon { font-size: 16px; }
-    .ru-thread-jump:not(.on) {
-      opacity: 0;
-      scale: 0.9;
-      translate: -50% 10px;
-      visibility: hidden;
-      pointer-events: none;
-      transition-duration: var(--t-hover), var(--t-hover), var(--t-hover), 0s;
-      transition-delay: 0s, 0s, 0s, var(--t-hover);
-    }
-    .ru-thread-jump[data-focus-visible] { --s-focus: 1; }
   `,
 })
 export class RuThread {
-  protected readonly arrowDown = ruArrowDown;
+  /** Word after the count on the jump pill: "2 new". */
+  readonly newLabel = input('new');
+
   private readonly thread = inject(NgpThread);
   private readonly motion = inject(RuMotion);
   private readonly log = viewChild.required<ElementRef<HTMLElement>>('log');
+  private readonly viewport = viewChild.required(NgpThreadViewport);
+  private counter: ReturnType<typeof countArrivals> | null = null;
+  private readonly ready = signal(false);
+  /** Messages that arrived below while the reader was scrolled up. */
+  protected readonly arrived = computed(() => (this.ready() ? (this.counter?.count() ?? 0) : 0));
+
+  constructor() {
+    afterNextRender(() => {
+      this.counter = countArrivals(this.log().nativeElement, () => !untracked(this.viewport().isAtBottom), 'ru-message');
+      this.ready.set(true);
+    });
+    effect(() => {
+      if (this.viewport().isAtBottom()) untracked(() => this.counter?.count.set(0));
+    });
+    inject(DestroyRef).onDestroy(() => this.counter?.stop());
+  }
 
   /** Scrolls to the newest message; the thread then follows the stream again. */
   toLatest(): void {
     const log = this.log().nativeElement;
     // The button hides once at the bottom; focus on it moves to the log instead of the page.
-    const hadFocus = log.parentElement?.querySelector('.ru-thread-jump') === document.activeElement;
+    const hadFocus = !!document.activeElement?.closest('.ru-scroll-jump') && log.parentElement!.contains(document.activeElement);
     this.thread.scrollToBottom(this.motion.instant() ? 'instant' : 'smooth');
     if (hadFocus) log.focus({ preventScroll: true });
   }

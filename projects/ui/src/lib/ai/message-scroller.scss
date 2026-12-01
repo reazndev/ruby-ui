@@ -1,0 +1,97 @@
+.ru-message-scroller {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ru-message-scroller-viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 4px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--row-line) transparent;
+  // The scroller is focusable so keyboards can scroll it; the fade edges are its cue.
+  &:focus { outline: none; }
+  &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: -2px; border-radius: 12px; }
+}
+
+// The jump control floats over the bottom of the scroller, centred.
+.ru-scroll-jump-host {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: var(--z-raised);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+// A round arrow that stretches into a "↓ 3 new" pill once new entries arrive below. The label's
+// width opens on the spring (grid 0fr → 1fr), so the pill grows out of the circle.
+.ru-scroll-jump {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-template-columns: auto 0fr;
+  align-items: center;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg);
+  font: 600 12.5px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    opacity var(--t-enter) var(--ease-out),
+    scale var(--t-enter) var(--ease-spring),
+    translate var(--t-enter) var(--ease-spring),
+    grid-template-columns var(--t-move) var(--ease-spring),
+    padding var(--t-move) var(--ease-spring),
+    visibility 0s linear 0s;
+
+  > ru-icon { font-size: 16px; }
+
+  &[data-count] {
+    grid-template-columns: auto 1fr;
+    padding: 0 13px 0 10px;
+    color: var(--accent-fg);
+  }
+
+  &:not(.on) {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 10px;
+    visibility: hidden;
+    pointer-events: none;
+    transition-duration: var(--t-hover), var(--t-hover), var(--t-hover), var(--t-move), var(--t-move), 0s;
+    transition-delay: 0s, 0s, 0s, 0s, 0s, var(--t-hover);
+  }
+  &[data-focus-visible] { --s-focus: 1; }
+}
+
+.ru-scroll-jump-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-left: 0;
+  opacity: 0;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    padding var(--t-move) var(--ease-spring);
+
+  [data-count] > & {
+    padding-left: 6px;
+    opacity: 1;
+  }
+}

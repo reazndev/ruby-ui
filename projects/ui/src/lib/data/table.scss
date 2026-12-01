@@ -236,3 +236,157 @@
     .ru-table-row + .ru-table-row[data-hot] { box-shadow: none; }
   }
 }
+
+// Toolbar: a filter field, the caller's own controls, and the column menu at the end.
+.ru-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+
+  > .ru-table-filter {
+    flex: 0 1 240px;
+    min-width: 160px;
+    height: var(--h-sm);
+  }
+  > .ru-table-toolbar-slot { display: contents; }
+  > .ru-table-columns { margin-left: auto; }
+}
+
+// Resize: a grip on the header cell's trailing edge. It lights ruby while dragged or focused.
+.ru-table th { position: relative; }
+.ru-table-resize {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -4px;
+  z-index: 2;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 4px;
+    width: 1px;
+    border-radius: 1px;
+    background: var(--row-line);
+    transition:
+      background-color var(--t-hover) var(--ease-out),
+      width var(--t-hover) var(--ease-out),
+      left var(--t-hover) var(--ease-out);
+  }
+  &:hover::after,
+  &:focus-visible::after,
+  .ru-table[data-resizing] &:active::after {
+    left: 3px;
+    width: 3px;
+    background: var(--accent-fg);
+  }
+  &:dir(rtl) { right: auto; left: -4px; }
+}
+.ru-table[data-resizing] { cursor: col-resize; user-select: none; }
+// A sized column cuts long text with an ellipsis instead of growing.
+.ru-table td[data-sized] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Pinned columns stay in view (CDK sticky) on the table's own background; the inner edge of a
+// pinned group casts a soft shadow while rows scroll under it.
+.ru-table :is(th, td):is([data-pin], .cdk-table-sticky) {
+  background-color: var(--table-row-bg, var(--table-bg));
+}
+.ru-table .ru-table-row[data-hot] > td:is([data-pin], .cdk-table-sticky) {
+  background-image: linear-gradient(var(--hover-fill), var(--hover-fill));
+}
+.ru-table .ru-table-row[data-selected] > td:is([data-pin], .cdk-table-sticky) {
+  background-image: linear-gradient(var(--selected-fill), var(--selected-fill));
+}
+.ru-table :is(th, td)[data-pin-edge] {
+  transition: box-shadow var(--t-hover) var(--ease-out);
+}
+.ru-table-scroll[data-fade-start] :is(th, td)[data-pin='start'][data-pin-edge] {
+  box-shadow: 8px 0 10px -8px rgb(var(--ink) / calc(0.28 * var(--depth)));
+  clip-path: inset(0 -16px 0 0);
+}
+.ru-table-scroll[data-fade-end] :is(th, td)[data-pin='end'][data-pin-edge] {
+  box-shadow: -8px 0 10px -8px rgb(var(--ink) / calc(0.28 * var(--depth)));
+  clip-path: inset(0 0 0 -16px);
+}
+
+// Expand: a chevron that turns down as its detail opens under the row.
+.ru-table :is(th, td).ru-table-expand {
+  width: 1%;
+  padding-right: 0;
+}
+.ru-table-expander {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--fg-3);
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out);
+
+  > ru-icon { transition: transform var(--t-move) var(--ease-spring); }
+  &[aria-expanded='true'] > ru-icon { transform: rotate(90deg); }
+  &:dir(rtl) > ru-icon { transform: scaleX(-1); }
+  &:dir(rtl)[aria-expanded='true'] > ru-icon { transform: rotate(90deg); }
+  &:hover { color: var(--fg); background: var(--hover-fill); }
+}
+
+// The detail row folds to nothing when closed; open, it unrolls (grid 0fr → 1fr) and its content
+// rises in. It sits in a −2 well so it reads as belonging to the row above.
+.ru-table-detail > td.ru-table-detail-cell {
+  height: auto;
+  padding: 0;
+  white-space: normal;
+  box-shadow: none !important;
+  background: none;
+}
+.ru-table-detail-clip {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t-enter) var(--ease-out);
+  .ru-table-detail[data-open] & { grid-template-rows: 1fr; }
+}
+.ru-table-detail-body {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0 var(--cell-x);
+  border-radius: 12px;
+  color: var(--fg-2);
+  background: var(--l-n2-bg);
+  box-shadow: var(--l-n2);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-enter) var(--ease-out),
+    margin var(--t-enter) var(--ease-out);
+
+  > * { padding: 12px 14px; }
+  .ru-table-detail[data-open] & {
+    margin: 2px var(--cell-x) 10px;
+    opacity: 1;
+    transform: none;
+  }
+}
+// Lines look: the row line goes between a row and the next row, past any detail in between.
+.ru-table[data-look='lines'] .ru-table-detail + .ru-table-row > td { box-shadow: inset 0 1px 0 var(--row-line); }
+.ru-table-row[data-expanded] > td { color: var(--fg); }
