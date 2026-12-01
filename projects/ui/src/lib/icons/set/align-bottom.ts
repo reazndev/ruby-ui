@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruAlignBottom: RuIconData = { name: 'align-bottom', hugeicons: { source: 'hugeicons', ref: 'align-bottom', data: 'R-MgSoMgTVMeT-MmUnMuVMNBVkNrV4OOV4O9V4QaV4SPV4UEV4V4V4XtV4ZiV4bWV4c0V4diVkeFVMevUnfCT-fKTVfSSofQR-fQRUfQQnfSP_fKPVfCOxevOYeFOEdiOEc0OEbWOEZiOEXtOEV4OEUEOESPOEQaOEO9OEOOOYNrOxNBPVMuP_MmQnMeRUMgR-MggCV4gsV4hZV2iCV-irWGjQWZjoXDj0XZj5Xzj7YZj8Yxj8ZOj8Zyj8aUj8a1j8bWj8b6j8cXj7cvj5dWj0dwjoeFjQevirfCiCfKhZfSgsfQgCfQfYfQerfSeDfKdZfCc1evcceFcIdicIc0cIbWcIa1cIaUcIZycIYVcIXmccXDc1WZdZWGeDV-erV2fYV4gCV4JYlgKClgKrlgLVlgL_lgMolgNSlgN8lgOllgPPlgP5lgQilgRMlgR2lgSflgTJlgTzlgUclgVGlgVwlgWZlgXDlgXtlgYWlgZAlgZqlgaTlga9lgbnlgcQlgc6lgdklgeNlge3lgfhlggKlgg0lghelgiHlgixlgjblgkElgkulglYlgmBlgmrlgnVlgn-lgoolg' } };

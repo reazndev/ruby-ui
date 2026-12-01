@@ -13,10 +13,25 @@ export const RU_ICON_SEGMENTS = 16;
 /** Points per stroke: the start point, then three per segment. */
 export const RU_ICON_POINTS = RU_ICON_SEGMENTS * 3 + 1;
 
-/** A generated icon. `data` holds only the used strokes, packed; empty strokes are implied. */
+/** Where a drawing comes from. */
+export type RuIconSource = 'lucide' | 'hugeicons';
+
+/** One drawing of an icon. `data` holds only the used strokes, packed; empty strokes are implied. */
+export interface RuIconDrawing {
+  readonly source: RuIconSource;
+  /** The icon's name in its source set (`home-01` in Hugeicons). */
+  readonly ref: string;
+  readonly data: string;
+}
+
+/**
+ * A generated icon: one concept with up to one drawing per source set. `ru-icon` draws the one
+ * for the active set (see `RuIconSet`) and falls back to the other.
+ */
 export interface RuIconData {
   readonly name: string;
-  readonly data: string;
+  readonly lucide?: RuIconDrawing;
+  readonly hugeicons?: RuIconDrawing;
 }
 
 // Each coordinate is stored in 12 bits as two characters: (value + OFFSET) * SCALE, rounded.

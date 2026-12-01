@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCheck: RuIconData = { name: 'check', lucide: { source: 'lucide', ref: 'check', data: 'MgZANBZhNjaDOEakOlbFPHbnPocIQJcpQrdLRMdsRteNSPevSwfQTRfxTzgTUUg0U1gTVXfxV4fQWZevW7eNXcdsX9dLYfcpZAcIZhbnaDbFakakbFaDbnZhcIZAcpYfdLX9dsXceNW7evWZfQV4fxVXgTU1g0UUhVTzh3TRiYSwi5SPjbRtj8RMkdQrk_QJlgPo' }, hugeicons: { source: 'hugeicons', ref: 'check', data: 'OEa-OhbcO9b6PacYP3c2QUdUQwdyRNeQRqeuSHfMSgfmS0f7TGgMTkgnT6g0UUg0Uug0VEgnVigMV0f7WIfmWhfMXBerXheJYBdoYhdHZAcmZgcFaAbjagbCbAahbfaAb_ZfcfY-c_YcdfX7d-XaeeW5e-WYfeV3f-VVgdU0g9UThdTyh9TRidSwi8SOjcRtj8RM' } };

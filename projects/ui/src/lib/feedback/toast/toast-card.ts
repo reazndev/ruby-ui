@@ -19,19 +19,23 @@ import { RU_STATUS_ICON, RuStatus } from '../status';
 /** A status, or `loading` while a task runs. */
 export type RuToastStatus = RuStatus | 'loading';
 
+/** Where the status badge sits: in a notch on the top-left corner, or inside the card before the text. */
+export type RuToastBadge = 'notch' | 'inline';
+
 /**
  * The look of one toast, without the stack: a card with its status badge set in a corner notch
  * with curved shoulders. `ru-toast` renders it inside the toaster; use it directly for a static
- * preview.
+ * preview. `badge="inline"` drops the notch and sets the badge inside the card instead.
  *
  *   <ru-toast-card status="success" heading="Deployed" body="main is live" />
+ *   <ru-toast-card badge="inline" status="success" heading="Deployed" body="main is live" />
  */
 @Component({
   selector: 'ru-toast-card',
   imports: [RuShape, RuLayer, RuIcon, RuButton, RuIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="surface" [ruShape]="notch" [ruShapeTarget]="badge" ruLayer="2">
+    <div class="surface" [ruShape]="inline() ? '' : notch" [ruShapeTarget]="inline() ? null : badge" ruLayer="2">
       <span class="badge" #badge>
         <ru-icon #glyph [icon]="shownIcon()" />
       </span>
@@ -50,6 +54,7 @@ export type RuToastStatus = RuStatus | 'loading';
   styleUrl: './toast-card.scss',
   host: {
     '[attr.data-status]': 'status()',
+    '[attr.data-badge]': 'badge()',
     '[attr.data-ready]': 'ready() ? "" : null',
   },
 })
@@ -59,6 +64,7 @@ export class RuToastCard {
   readonly body = input<string>();
   /** Replaces the status icon. */
   readonly icon = input<RuIconData>();
+  readonly badge = input<RuToastBadge>('notch');
   readonly actionLabel = input<string>();
   /** Shows a dismiss button in the top-right corner on hover and keyboard focus. */
   readonly closable = input(false, { transform: booleanAttribute });
@@ -68,6 +74,7 @@ export class RuToastCard {
 
   protected readonly notch = badgeNotchShape;
   protected readonly ready = signal(false);
+  protected readonly inline = computed(() => this.badge() === 'inline');
   protected readonly shownIcon = computed(() => this.icon() ?? RU_STATUS_ICON[this.status()]);
   protected readonly closeIcon = ruX;
 

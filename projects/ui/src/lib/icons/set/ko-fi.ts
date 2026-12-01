@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruKoFi: RuIconData = { name: 'ko-fi', hugeicons: { source: 'hugeicons', ref: 'ko-fi', data: 'g0SwhWSwh2S3iUTDiyTQjOTijlT5j8UQkOUskbVKknVokuWIkuWqkuXMknXskbYKkOYoj8ZEjlZbjOZyiyaEiUaRh2adhWakg0akgjakgTakgCakfxakfhakfQakfQZ6fQZRfQYnfQX9fQXUfQWqfQWAfQVXfQUtfQUDfQTafQSwfhSwfxSwgCSwgTSwgjSwg0SwUUVaUoVGU7UyVPUeV2T2WpTiXcTiYPTiZCT2ZpUeaQVGakV7akWvakXjaQYYZpZAZDZnYeaOX4a1XSbcWscCWGcpVgdQU6d3UUeeTud3TIdQSicpR8cCRWbcQwa1QKaOPlZnO_ZAOYYYOEXjOEWvOEV7OYVGO_UePmT2QZTiRMTiR_TiSyT2TZUeTtUyUAVGUUVaWqO2aDO2dbO2g0O2i-O2k7PumWRInwSjooUgooWqooY0nwaxmWcMk7dmi-eeg0eegTeefxeefQeefQf7fQgqfBhPesiAeGimdVi7cwjKcBjKakjKW7jKTRjKPojKMrjKLNjKKTiPJYhVJYf3JYc6JYZRJYVnJYR-JYQgJYPxJ1PTKTO2LCO2MgO2P5O2TRO2WqO2' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruUserRoundStar: RuIconData = { name: 'user-round-star', lucide: { source: 'lucide', ref: 'user-round-star', data: 'UNaYTiaPS7aBSWZuRvZbRMZDQtYnQNYLPxXrPaXIPCWlOvV_OhVXOTUvOJUGOGTbOCSyOESIOLRdOUQpOkP5O7PNPSOfPwN2QTNSQ3MuRgMPSNL3S5LfTpLOUcLFVMK7V_K5WzLAXnLGYYLUZFLoZ0L9afMZbEM7bqNccLOEclOvc_PbdSQKdeQ8dqRsduSfdrTTT-atTmaxTPa2S4a7ShbBSLbIR0bPRebXRIbgQybpQdbzQIb9PzcJPecUPKchO3cuOjc7OQdKN-dYNsdnNad3NJeIM4eYMoepMZe7MJfNL7fgLtfzLfgGLSgaLGgvK6hDKvhYKlhtKbiCKSiYKKiuKBjEJ6jbJ0jyJukJJpkgJkk3JglOJdlmJbl9JZmVJYmsJYnEfVZ-fzYjh5YkiUaAi1bAjUc6kndHledPmUdYnLdgopdhpSfdoGgVnfg8m3hjmQiKlUjGmDk6mOmCmundlBotj0nziznShSmBgGmofVnBelnad0nzcnosa6ncbamCbilMbrkWb0jgcBiNaXhJZkgWYVfgY9dgaddgbUdYcKdPdAdHdgdCd8cueKcRejbge8avfVZ-' } };

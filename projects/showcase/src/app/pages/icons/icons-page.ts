@@ -10,10 +10,12 @@ import {
 } from '@angular/core';
 import {
   RuIconMorph,
-  RU_ICONS,
+  RuButton,
   RuHoverZone,
   RuIcon,
   RuIconData,
+  RuIconSet,
+  RuIconSource,
   RuIconState,
   RuIconStatus,
   RuIndicator,
@@ -46,6 +48,7 @@ import {
   ruX,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
+import { loadIcons } from './icon-data';
 
 const PAIRS: readonly (readonly [RuIconData, RuIconData])[] = [
   [ruMenu, ruX],
@@ -67,19 +70,34 @@ const RUNS: readonly { icon: RuIconData; ends: RuIconStatus; wait: number }[] = 
 const REACTS = [ruSend, ruRefreshCw, ruBell, ruHeart] as const;
 
 const AUTO_MS = 1800;
+/** Tiles drawn at first, and added by each "Show more". */
+const PAGE = 240;
+
+type Filter = 'all' | 'both' | 'lucide' | 'hugeicons';
+const FILTERS: Record<Filter, (i: RuIconData) => boolean> = {
+  all: () => true,
+  both: (i) => !!(i.lucide && i.hugeicons),
+  lucide: (i) => !i.hugeicons,
+  hugeicons: (i) => !i.lucide,
+};
+
 /** How long a finished state shows before the icon returns to idle. */
 const SETTLE_MS = 1600;
 
 @Component({
   selector: 'sc-icons-page',
-  imports: [SC_KIT, RuIcon, RuIconState, RuInteractive, RuHoverZone, RuIndicator, RuShape, RuLayer, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RuButton, RuIcon, RuIconState, RuInteractive, RuHoverZone, RuIndicator, RuShape, RuLayer, RuSegmented, RuToggle, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page
       title="Icons"
-      [lede]="count + ' Lucide icons, redrawn so any icon morphs into any other.'"
+      [lede]="lede()"
     >
       <div class="controls">
+        <ru-segmented aria-label="Icon set" [value]="iconSet.set()" (valueChange)="$event && iconSet.set.set($any($event))">
+          <button ruToggle="lucide">Lucide</button>
+          <button ruToggle="hugeicons">Hugeicons</button>
+        </ru-segmented>
         <ru-segmented aria-label="Morph style" [value]="morph()" (valueChange)="$event && morph.set($any($event))">
           <button ruToggle="ease">Ease</button>
           <button ruToggle="spring">Spring</button>
@@ -128,6 +146,13 @@ const SETTLE_MS = 1600;
           <div class="stage" ruShape ruLayer="-2">
             <ru-icon class="hero" [icon]="current()" [morph]="morph()" />
             <span class="name">{{ current().name }}</span>
+            <span class="sources">
+              @for (s of sources; track s.key) {
+                <span class="source" [class.on]="drawnFrom() === s.key" [class.none]="!current()[s.key]">
+                  {{ s.label }} <b>{{ current()[s.key]?.ref ?? '—' }}</b>
+                </span>
+              }
+            </span>
             <button
               class="auto"
               ruInteractive
@@ -138,6 +163,7 @@ const SETTLE_MS = 1600;
             </button>
           </div>
           <div class="pick">
+            <div class="find">
             <label class="search" ruShape ruLayer="-1">
               <ru-icon [icon]="search" />
               <input
@@ -145,9 +171,17 @@ const SETTLE_MS = 1600;
                 placeholder="Search"
                 aria-label="Search icons"
                 [value]="query()"
-                (input)="query.set($any($event.target).value)"
+                (input)="query.set($any($event.target).value); limit.set(page)"
               />
             </label>
+            <ru-segmented aria-label="Source" [value]="filter()" (valueChange)="setFilter($event)">
+              <button ruToggle="all">All</button>
+              <button ruToggle="both">Both</button>
+              <button ruToggle="lucide">Lucide only</button>
+              <button ruToggle="hugeicons">Hugeicons only</button>
+            </ru-segmented>
+            </div>
+            <p class="legend">{{ matches().length }} icons · <b>L</b> Lucide · <b>H</b> Hugeicons</p>
             @if (shown().length) {
               <div class="grid" ruHoverZone=".tile">
                 <span class="thumb" ruShape ruLayer="-1" [ruIndicator]="selectedTile()"></span>
@@ -163,9 +197,15 @@ const SETTLE_MS = 1600;
                     (click)="pick(icon)"
                   >
                     <ru-icon [icon]="icon" />
+                    <span class="src" aria-hidden="true">{{ tag(icon) }}</span>
                   </button>
                 }
               </div>
+              @if (shown().length < matches().length) {
+                <button ruButton variant="ghost" class="more" (click)="limit.set(limit() + page)">
+                  Show more ({{ matches().length - shown().length }} left)
+                </button>
+              }
             } @else {
               <p class="empty">No icons match.</p>
             }
@@ -234,6 +274,23 @@ const SETTLE_MS = 1600;
       font-size: 13px;
       color: var(--fg-3);
     }
+    .sources {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      color: var(--fg-3);
+    }
+    .source b {
+      font-weight: 500;
+    }
+    .source.on {
+      color: var(--fg);
+    }
+    .source.none {
+      opacity: 0.5;
+    }
     .auto {
       position: absolute;
       right: 10px;
@@ -264,7 +321,26 @@ const SETTLE_MS = 1600;
       gap: 16px;
       min-width: 0;
     }
+    .find {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .legend {
+      margin: 0;
+      font-size: 12px;
+      color: var(--fg-3);
+    }
+    .legend b {
+      font-weight: 600;
+      color: var(--fg-2);
+    }
+    .more {
+      align-self: center;
+    }
     .search {
+      flex: 1 1 200px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -324,6 +400,16 @@ const SETTLE_MS = 1600;
     .tile.on {
       color: var(--fg);
     }
+    .src {
+      position: absolute;
+      right: 4px;
+      bottom: 2px;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--fg-3);
+    }
     .empty {
       margin: 0;
       color: var(--fg-3);
@@ -350,7 +436,23 @@ const SETTLE_MS = 1600;
   `,
 })
 export class IconsPage {
-  protected readonly count = RU_ICONS.length;
+  /**
+   * Every icon, fetched as data: importing RU_ICONS would put the whole set (several MB) in the
+   * showcase's main bundle. tools/icons/build.mjs writes the file.
+   */
+  private readonly all = signal<readonly RuIconData[]>([]);
+  protected readonly lede = computed(() => {
+    const all = this.all();
+    if (!all.length) return 'Lucide and Hugeicons, redrawn so any icon morphs into any other.';
+    const both = all.filter(FILTERS.both).length;
+    return `${all.length} icons from Lucide and Hugeicons, redrawn so any icon morphs into any other. ${both} exist in both sets, paired: switch the set and every icon morphs into its other drawing.`;
+  });
+  protected readonly iconSet = inject(RuIconSet);
+  protected readonly page = PAGE;
+  protected readonly sources: readonly { key: RuIconSource; label: string }[] = [
+    { key: 'lucide', label: 'Lucide' },
+    { key: 'hugeicons', label: 'Hugeicons' },
+  ];
   protected readonly pairs = PAIRS;
   protected readonly runs = RUNS;
   protected readonly reacts = REACTS;
@@ -366,9 +468,22 @@ export class IconsPage {
   protected readonly auto = signal(true);
   protected readonly current = signal<RuIconData>(ruMenu);
   protected readonly query = signal('');
-  protected readonly shown = computed(() => {
+  protected readonly filter = signal<Filter>('all');
+  protected readonly limit = signal(PAGE);
+  protected readonly matches = computed(() => {
     const q = this.query().trim().toLowerCase();
-    return q ? RU_ICONS.filter((i) => i.name.includes(q)) : RU_ICONS;
+    const fits = FILTERS[this.filter()];
+    return this.all().filter(
+      (i) =>
+        fits(i) &&
+        (!q || i.name.includes(q) || !!i.lucide?.ref.includes(q) || !!i.hugeicons?.ref.includes(q)),
+    );
+  });
+  protected readonly shown = computed(() => this.matches().slice(0, this.limit()));
+  /** The set the stage's icon is drawn from: the active one, or the other if it has none there. */
+  protected readonly drawnFrom = computed<RuIconSource>(() => {
+    const set = this.iconSet.set();
+    return this.current()[set] ? set : set === 'lucide' ? 'hugeicons' : 'lucide';
   });
 
   private readonly tiles = viewChildren('tile', { read: ElementRef<HTMLElement> });
@@ -377,6 +492,12 @@ export class IconsPage {
   );
 
   constructor() {
+    loadIcons().then((icons) => {
+        this.all.set(icons);
+        // The stage starts on the imported icon; switch to the fetched one so its tile is selected.
+        const name = this.current().name;
+        this.current.set(icons.find((i) => i.name === name) ?? this.current());
+      });
     const timer = setInterval(() => {
       if (!this.auto()) return;
       this.flips.update((f) => f.map((n) => n + 1));
@@ -387,6 +508,17 @@ export class IconsPage {
       clearInterval(timer);
       this.timers.forEach(clearTimeout);
     });
+  }
+
+  protected setFilter(value: unknown): void {
+    if (!value) return;
+    this.filter.set(value as Filter);
+    this.limit.set(PAGE);
+  }
+
+  /** The sets an icon is drawn in: L, H or LH. */
+  protected tag(icon: RuIconData): string {
+    return (icon.lucide ? 'L' : '') + (icon.hugeicons ? 'H' : '');
   }
 
   /** Runs a state demo: busy for a while (unless it finishes at once), then its end, then idle. */

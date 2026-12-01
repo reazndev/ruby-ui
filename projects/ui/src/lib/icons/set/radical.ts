@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruRadical: RuIconData = { name: 'radical', lucide: { source: 'lucide', ref: 'radical', data: 'K8ZALzZAMpZANgZAOXZAPNZAQEZAQvZARVZcRjaER8bdSWc1SveNTJflTig9T8iVUWjtUvlGVJmeVQmzVknBV6nAWRm_WjmvWpmZW_kwXVjHXrhdYCf0YYeLYuchZEa4ZaZPZxXlaHV8adUTazSpbKRAbgPWb2NtcBNAcpMgdXMge_MggmMgiOMgj1MgldMgnEMg' }, hugeicons: { source: 'hugeicons', ref: 'radical', data: 'JXcIJxb4KPbiKvbTLQbDLya6MTbDM_bQNVb8OAdVOTd9OmekO5fLPcgSP4hMQSh7RDjURqkASaj8TKj4TmjHUEhnUTg1Uif3U1esVPdFVpbeWDZ3WcYQW2WpXQVCXqTbYDRzYdQMYtPOY_OsZdOaZ7OHakOEbhOEc-OEebOEf4OEhVOEizOEkQOEltOEnKOEonOE' } };

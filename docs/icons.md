@@ -1,8 +1,51 @@
 # Icons
 
-ruby-ui has its own icon set: Lucide (ISC) redrawn so that every icon has the same structure.
-Because every icon has the same number of points, any icon can morph into any other, point by
-point. The morph is the point of the set; there is no blur or scale on top of it.
+ruby-ui has its own icon set: Lucide (ISC) and the free Hugeicons set (MIT), redrawn so that every
+drawing has the same structure. Because every drawing has the same number of points, any icon can
+morph into any other, point by point, across sets too. The morph is the point of the set; there is
+no blur or scale on top of it.
+
+## Two sets, paired
+
+Each icon (`ruHouse`) is a concept with up to one drawing per set: `lucide` and `hugeicons`. Every
+drawing records where it is from: `source` (`'lucide'` or `'hugeicons'`) and `ref`, its name in
+that set (`house-05`). Lucide is the default set; Hugeicons fills in the concepts Lucide lacks.
+
+| | Count (lucide-static 1.85.0, @hugeicons/core-free-icons 4.4.0) |
+| --- | --- |
+| Icons | 4,901 |
+| In both sets | 1,582 |
+| Lucide only | 537 |
+| Hugeicons only | 2,782 |
+
+`ru-icon` draws the active set's drawing (`RuIconSet`, or its own `set` input) and falls back to
+the other set when the icon has none there. Changing the set morphs every icon on screen into its
+other drawing.
+
+**Pairing** (`tools/icons/build.mjs`):
+
+1. **Lucide icons** are the canonical names in `tags.json`. Other Lucide files with the same SVG
+   are aliases (`more-horizontal` for `ellipsis`) and are exported as the same object.
+2. **Hugeicons variants collapse to one.** Hugeicons numbers style variants (`home-01` …
+   `home-13`); the base name is the concept.
+3. **A Lucide icon pairs with a Hugeicons concept** from `tools/icons/pairs.txt` first, then by
+   the same name or one of its aliases (compared without dashes, so `grid-2x-2-check` is
+   `grid-2x2-check`), then by the name without Lucide's number (`trash-2` to `trash`). Hugeicons
+   uses many Lucide names, so most pairs match by name.
+4. **The closest variant wins.** Of a paired concept's variants, the one whose anchors lie
+   closest to the Lucide drawing is used, so the two sets look alike and switching morphs little.
+   A Hugeicons-only concept uses variant 01, else the unnumbered one, else the lowest number.
+5. **One drawing per set.** A Hugeicons concept named like a Lucide icon or alias belongs to that
+   icon and never becomes a second concept.
+
+Names that differ between the sets (`columns-2` and `layout-two-column`) go in `pairs.txt`, as
+`lucide-name hugeicons-name`. The Hugeicons name may be a base (closest variant) or an exact
+variant; `-` means no partner.
+
+**Skipped:** drawings with more than 10 strokes (50 Lucide icons, such as `virus` and `cog`;
+Hugeicons has some of them) and Hugeicons drawings with filled shapes. Hugeicons fills its dots
+with a short line inside a small ring; the line is dropped, since the ring alone reads as the dot
+at our stroke width.
 
 ## Format
 
@@ -14,10 +57,10 @@ point. The morph is the point of the set; there is no blur or scale on top of it
 | Stroke | `currentColor`, round caps and joins, width `--icon-stroke` (default 1.5) |
 | Size | 1em square, so `font-size` sizes it |
 
-Why 10 × 16: across the 199 curated icons, 191 have six strokes or fewer and the most is 9 (sun,
-sliders, grip), so 10 leaves one spare. Most strokes have 1 to 8 native segments; 16 keeps every
-icon within 0.25 units of Lucide (the star, the worst case, after merging its rounded points),
-while 12 would bend the gear, receipt and star by up to 0.5 units.
+Why 10 × 16: it was chosen on the first 199 curated Lucide icons (the most was 9 strokes, and 16
+segments kept every icon within 0.25 units). On the full sets, 10 strokes fit 98% of Lucide and
+94% of Hugeicons. 16 segments keep 99% of Lucide and 94% of Hugeicons within 0.25 units; the worst
+(piggy-bank, new-releases) move up to 0.9 units where many rounded corners merge.
 
 - **Unused strokes** are not stored. At rest they are not drawn. In a morph, a stroke with no
   partner shrinks into its own middle (the middle anchor of an open stroke, the centre of a closed
@@ -31,14 +74,27 @@ while 12 would bend the gear, receipt and star by up to 0.5 units.
 
 ### Packing
 
-`data` holds only the used strokes, each as 49 points × 2 coordinates. A coordinate is stored in
-12 bits as two URL-safe base64 characters: `round((v + 4) × 100)`, so values from −4 to 36.95 at
-0.01 precision. One stroke is 196 characters; icons range from 196 (a single line) to 1764
-characters. Each icon is its own export, so apps only bundle the icons they import.
+A drawing's `data` holds only the used strokes, each as 49 points × 2 coordinates. A coordinate
+is stored in 12 bits as two URL-safe base64 characters: `round((v + 4) × 100)`, so values from −4
+to 36.95 at 0.01 precision. One stroke is 196 characters; drawings range from 196 (a single line)
+to 1960 characters.
+
+Each icon is its own file (`projects/ui/src/lib/icons/set/<name>.ts`) and its own export, so apps
+only bundle the icons they import, with both drawings. `RU_ICONS` (`all.ts`) lists them all and
+pulls in the whole set, about 6 MB. Bundlers put a file in the main chunk when the main entry
+can reach it, and every icon file is reachable through the library's barrel. So `RU_ICONS` used on
+a lazy page still lands in the main bundle. The showcase's Icons and Icon library pages fetch
+`projects/showcase/public/icons.json` (written by the build) for that reason.
+
+The showcase's **Icon library** page (`/icon-library`) shows every icon with its Lucide (L) and
+Hugeicons (H) drawings side by side, filtered by name and by set. Picking one shows its export, both
+source names and the morph between its drawings; the URL keeps it (`/icon-library?icon=bell`).
 
 ## Normalization (build time)
 
-`tools/icons/build.mjs` reads Lucide's SVGs and writes `projects/ui/src/lib/icons/icons.ts`.
+`tools/icons/build.mjs` reads Lucide's SVGs and Hugeicons' icon arrays and writes
+`projects/ui/src/lib/icons/set/`, `icons.ts` (the exports), `all.ts` (`RU_ICONS`) and the
+showcase's `icons.json`.
 
 1. **To cubics.** `path`, `circle`, `ellipse`, `line`, `rect` (with rounded corners), `polyline`
    and `polygon` become subpaths of cubic segments. Arcs split into pieces of at most 90°.
@@ -101,7 +157,9 @@ beat later, and new strokes draw on.
 
 ### Morph hints
 
-Least travel is right for most pairs, but not for pairs whose strokes mean something.
+Least travel is right for most pairs, but not for pairs whose strokes mean something. Hints name
+strokes of the Lucide drawings, so they apply only when both drawings are Lucide's; Hugeicons
+morphs use least travel.
 `projects/ui/src/lib/icons/hints.ts` is a small table of those pairs. Each entry names strokes by
 their index in the icon's canonical order (−1 for none) and how they move. A hint also serves the
 reverse morph, and `'*'` matches any icon. Strokes the entry doesn't name are matched as usual,
@@ -121,7 +179,8 @@ Checked and left to the general algorithm: chevrons (they flatten and flip, whic
 arrow-right ↔ check, lock ↔ lock-open, sun ↔ moon, and volume ↔ volume-1 ↔ volume-2.
 
 Stroke indices come from the generated data. If a Lucide update changes an icon's strokes, check
-its hints on a frame sheet.
+its hints on a frame sheet. (Lucide 1.76 to 1.85 changed only link, unlink and smartphone among
+the first 199 icons; none has a hint.)
 
 ### Frame sheets
 
@@ -152,13 +211,20 @@ combine. All of it scales with the motion speed and does nothing at Instant.
 ## API
 
 ```ts
-import { RuIcon, ruCheck, ruCopy } from '@reazndev/ruby-ui';
+import { RuIcon, provideRuIconSet, ruCheck, ruCopy } from '@reazndev/ruby-ui';
+
+// app.config.ts: start on Hugeicons (Lucide by default)
+providers: [provideRuIconSet('hugeicons')];
+
+// switch at run time; every icon morphs to its other drawing
+inject(RuIconSet).set.set('lucide');
 ```
 
 ```html
 <ru-icon [icon]="ruCheck" />
 <ru-icon [icon]="open() ? ruX : ruMenu" morph="stagger" />
 <ru-icon [icon]="ruBell" badge />
+<ru-icon [icon]="ruHouse" set="hugeicons" />
 
 <ru-icon-state [icon]="ruCopy" [state]="copied() ? 'done' : 'idle'" />
 <button aria-label="Notify" (click)="bell.play()"><ru-icon-state #bell [icon]="ruBell" /></button>
@@ -171,6 +237,9 @@ import { RuIcon, ruCheck, ruCopy } from '@reazndev/ruby-ui';
 | `icon` | `RuIconData` | required | The icon. Changing it morphs. |
 | `morph` | `RuIconMorph`: `'ease' \| 'spring' \| 'stagger'` | `'ease'` | The morph style (see Styles). |
 | `badge` | boolean | `false` | Draws the icon inside a raised (+1) circle, 2em across. |
+| `set` | `RuIconSource`: `'lucide' \| 'hugeicons'` | `RuIconSet` | The set to draw from; falls back to the other set. |
+
+The host carries `data-source="lucide"` or `"hugeicons"`: the set of the drawing on screen.
 
 | CSS | Default | What it does |
 | --- | --- | --- |
@@ -192,22 +261,30 @@ Both are decorative (`aria-hidden`). The control around them carries the accessi
 should name the state too (for example "Copied").
 
 Exports: `RuIcon` and `RuIconState` (the components), the types `RuIconMorph`, `RuIconStatus` and
-`RuIconReaction`, one `ru<Name>` constant per icon (`ruChevronDown` for
-`chevron-down`), `RU_ICONS` (every icon, for pickers and docs; it pulls in the whole set),
-`RuIconData`, and the format constants `RU_ICON_STROKES`, `RU_ICON_SEGMENTS`, `RU_ICON_POINTS`.
+`RuIconReaction`, one `ru<Name>` constant per icon (`ruChevronDown` for `chevron-down`, plus
+Lucide's aliases), `RU_ICONS` (every icon, for pickers and docs; it pulls in the whole set, see
+Packing), `RuIconData`, `RuIconDrawing` and `RuIconSource`, the set (`RuIconSet`,
+`provideRuIconSet`, `RU_ICON_SET`, and `iconDrawing(icon, set)` for the drawing an icon shows),
+and the format constants `RU_ICON_STROKES`, `RU_ICON_SEGMENTS`, `RU_ICON_POINTS`.
 
-## Adding icons
+## Updating the set
 
-1. Add Lucide names to `tools/icons/icons.txt`. The build fails if an icon has more than 10 strokes.
-2. Fetch Lucide and build:
+1. Fetch both packages and build:
 
    ```bash
-   mkdir -p /tmp/lucide && npm pack lucide-static --pack-destination /tmp/lucide
-   tar xzf /tmp/lucide/lucide-static-*.tgz -C /tmp/lucide
-   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/icons/build.mjs /tmp/lucide/package
+   mkdir -p /tmp/icons && cd /tmp/icons
+   npm pack lucide-static @hugeicons/core-free-icons
+   mkdir lucide hugeicons
+   tar xzf lucide-static-*.tgz -C lucide && tar xzf hugeicons-core-free-icons-*.tgz -C hugeicons
+   cd -
+   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/icons/build.mjs /tmp/icons/lucide/package /tmp/icons/hugeicons/package
    ```
 
-3. Check the icon and a few morphs on the Icons page of the showcase.
+   The build prints the counts and every skipped icon with its reason.
+2. Fix pairs whose names differ in `tools/icons/pairs.txt` and build again.
+3. Check the hinted pairs on a frame sheet, and a few morphs in both sets on the Icons page of the
+   showcase (the set switch at the top morphs every icon).
 
-The set was built from lucide-static 1.76.0. Lucide's license (ISC, and MIT for the icons derived
-from Feather) is kept in `projects/ui/src/lib/icons/LICENSE`.
+The set was built from lucide-static 1.85.0 and @hugeicons/core-free-icons 4.4.0. Both licenses
+(Lucide's ISC, with MIT for the icons derived from Feather, and Hugeicons' MIT) are kept in
+`projects/ui/src/lib/icons/LICENSE`.

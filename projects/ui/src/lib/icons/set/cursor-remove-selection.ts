@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruCursorRemoveSelection: RuIconData = { name: 'cursor-remove-selection', hugeicons: { source: 'hugeicons', ref: 'cursor-remove-selection-01', data: 'ZAQaZNQaZZQaZmQaZyQaZ_QaaLQaaYQaakQaaxQaa9QabKQabWQabjQabvQab8QacIQacVQachQacuQac6QadHQadTQadgQadsQad5QaeFQaeSQaeeQaerQae3QafEQafQQafdQafpQaf2QagCQagPQagbQagoQag0QahBQahNQahaQahmQahzQah_QaiMQaiYQaV4LgT6JzSnJARRJjPiKQPZMePHQqO0UsOiYtOPcvOBflN7hAOfhtO4iNPcihQEilQ-irSGhzUWgFVlfJWKeiXMfOXlffXzgDYQhKZBjGZzlBakm8a_n-bOoocRoocsooefn5eynnfim4fRmPe2lNeFjRdThWcifbbhc4b3cPelb6hZblizbajZatklZTj1YLiYWy' } };

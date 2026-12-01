@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruChevronUp: RuIconData = { name: 'chevron-up', lucide: { source: 'lucide', ref: 'chevron-up', data: 'PodsQBdTQac6QzchRMcIRlbvR-bWSXa9SwakTJaLTiZyT7ZZUUZAUtYnVGYOVfX1V4XcWRXDWqWqXDWRXcV4X1VfYOVGYnUtZAUUZZUtZyVGaLVfakV4a9WRbWWqbvXDcIXcchX1c6YOdTYndsZAeFZZeeZye3aLfQakfpa9gCbWgbbvg0cIhNchhmc6h_dTiYds' }, hugeicons: { source: 'hugeicons', ref: 'chevron-up', data: 'PodsPodsQBdKQpcWQ8b-RTbhRsbCSBaoSYaMSwZvTHZUTfY5T3YeUPYDUnXoVAXPVZW0VzWaWMWDWpVpXFVRXfU_YFUkYmUUZAUUZaUUZ7UkahU_a7VRbXVpb0WDcNWacnW0dAXPdZXodxYDeJYeehY5e5ZUfQZvfoaMf_aogUbCgtbhhEb-hXcWh_dKiYdsiYds' } };

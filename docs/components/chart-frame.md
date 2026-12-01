@@ -1,0 +1,97 @@
+---
+name: Chart frame
+group: Charts
+classes: [RuChartFrame]
+selectors: [ru-chart-frame]
+showcase: /chart-states
+summary: The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself
+layer: none
+related: [line-chart, area-chart, bar-chart, donut-chart, empty-state-block, auto-skeleton]
+---
+
+# Chart frame
+
+The shell that every built-in chart renders into: legend, axis labels, hairline rows, tooltip,
+crosshair, keyboard focus, the visually hidden summary and data table, and the loading, empty and
+error states. You use it through the charts, not directly.
+
+## Use it when / not when
+
+- Use a chart for showing data: [line-chart](line-chart.md), [area-chart](area-chart.md),
+  [bar-chart](bar-chart.md) or [donut-chart](donut-chart.md).
+- The frame is not exported. `RuChartFrame` is not in the public API (`charts/index.ts` exports only
+  the four charts), so `import { RuChartFrame } from '@reazndev/ruby-ui'` does not work.
+- Building a new chart kind inside the library is the only case that uses the frame directly. It reads
+  its state from `RuChartBase`, which each chart provides.
+
+## Quick start
+
+There is no frame to place. The chart's `state` input drives the frame:
+
+```ts
+import { RuButton, RuLineChart, ruRefreshCw } from '@reazndev/ruby-ui';
+// imports: [RuLineChart, RuButton]
+```
+
+```html
+<ru-line-chart [state]="state()" [labels]="days" [series]="series()" aria-label="Requests per day">
+  <button ruButton size="sm" variant="secondary" [icon]="ruRefreshCw" (click)="reload()">Retry</button>
+</ru-line-chart>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-chart-frame` | – |
+<!-- api:end -->
+
+## Options
+
+The frame shows one of these states, set on the chart with `state`:
+
+| `state` | Shows | Use it for |
+|---|---|---|
+| `ready` (default) | The data | Normal rendering |
+| `loading` | Bones while there is no data; the last render dimmed while new data loads | First load, and refetch that keeps the frame |
+| `empty` | "No data" over hairline rows | A query that returned nothing |
+| `error` | An alert line over hairline rows, with the chart's projected content | A failed request, with a retry button |
+
+Parts the frame always provides: the legend (two or more series, not in `mini`), the tooltip, the
+crosshair or band, and the keyboard focus.
+
+## Patterns
+
+```html
+<!-- Refetch: keep the chart on screen, dim it while loading -->
+<ru-area-chart [state]="refetching() ? 'loading' : 'ready'" [labels]="days" [series]="area" aria-label="Tokens per day by model" />
+
+<!-- Empty result -->
+<ru-line-chart state="empty" [labels]="[]" [series]="[]" aria-label="Requests per day" />
+```
+
+## Design advice
+
+- Let `state` drive the look. Don't put your own spinner or "No data" text over a chart.
+- Put exactly one retry action in the error projection. It is the only content shown in that state.
+- Give every chart an `aria-label`. Without one, the chart is announced by its kind ("Line chart").
+- Set the height with `--chart-h`. Defaults: 240 px for cartesian charts, 200 px for the donut,
+  32 px for `mini`.
+
+## Accessibility and motion
+
+- The plot is `role="img"`, named by the chart's `aria-label`. A hidden summary and data table follow it.
+- While interactive, the plot is focusable. Arrow keys move the active point, Home and End jump to the
+  first and last, and Escape clears it. The active point is announced.
+- Pointer movement snaps to the nearest point. The tooltip gets a short directional blur when it jumps.
+- Charts draw in when they scroll into view. Data changes morph on the calm spring. At Instant nothing
+  animates and the first draw appears at once.
+
+## Gotchas
+
+- Not exported. Use the charts.
+- Empty is decided from the data, not only from `state`: an empty `labels` or `series` shows "No data"
+  even with `state="ready"`.
+- The projected content goes only into the error state. Anything else you project is not shown.
+- `loading` shows bones only when there is no data yet. With data on screen it dims instead.

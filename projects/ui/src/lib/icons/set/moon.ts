@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMoon: RuIconData = { name: 'moon', lucide: { source: 'lucide', ref: 'moon', data: 'Y3MOYGNcXpOyXgQJXWRjXgS9X-USYbVlZLWzaMX0bvZXdtaRfwagh0avj8aTlyZJmVYznFZInCZxm6cQmIekk4gijlilhykQfqlZdnmgbQnHYwnEWQnBT6mVR5lJP0j7OFiMM3gHLreGK_bwK8ZQK5WwLgUZMnSWNwQOPbObRdNITcL4VwLGYPK9Y4K7ZNLrY3MO' }, hugeicons: { source: 'hugeicons', ref: 'moon-02', data: 'VwKKVQLHU2MIUlNNUVOPUMPVUMQcUMS4U1VLV-XIXJZKY2a3a4cCc1dLfId0hkd0ird0jxdrkzdbl4dKm5cwn2cQnVeemUghk7iPjhj-hvlZftmYdvnUbin2ZNn2Wdn2T5nHRrl1PZkhNfinMLgVK5eHKKbjKKYzKKWeKsURLoSTMnQROCOfPxNFRfLsTiKrVwKK' } };

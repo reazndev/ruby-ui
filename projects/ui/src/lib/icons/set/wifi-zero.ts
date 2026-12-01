@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruWifiZero: RuIconData = { name: 'wifi-zero', lucide: { source: 'lucide', ref: 'wifi-zero', data: 'ZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZAlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlgZBlg' }, hugeicons: { source: 'hugeicons', ref: 'wifi-zero', data: 'ZAj8ZDj8ZHj9ZKj-ZNj_ZPkBZSkDZUkGZWkIZXkLZYkOZZkSZZkVZZkYZYkcZXkfZWkiZUkkZSknZPkpZNkrZKksZHktZDkuZAkuY9kuY5ktY2ksYzkrYxkpYuknYskkYqkiYpkfYokcYnkYYnkVYnkSYokOYpkLYqkIYskGYukDYxkBYzj_Y2j-Y5j9Y9j8ZAj8' } };

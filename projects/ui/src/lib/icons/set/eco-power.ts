@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruEcoPower: RuIconData = { name: 'eco-power', hugeicons: { source: 'hugeicons', ref: 'eco-power', data: 'h_TihaSbgvRWgAQWfQPTecOUdoNacvMab1Lha-KwaUKJZiJvYuJiX4JVXAJVWKJiVWJvUkKJT6KwTGLeSOMVRVNRQiOHPwPBPAQAORQ8NlR8NAS_MZUDL5VJLiWRLKXbK8YnK8ZzK8a3LGb8Lac_LteAMJfAMtf8NQg2N7htOtidPejMQVj2RTkXSOk3TOlQUUlgfpYhgkYNhhX-ifXzjeXokdXhlYXemKXbmjXam0XrnGX8nFYUnDZFnAaBm6bAmwcAmlc9mXd7mDe2lvfzlWgtk2hgkUiXjsjIi7jtiLkShSksgRk4falDeclCdXk1cgkrbkkYakj8aHi8Z0iBZphLZbgGZbfIZleRZxdQaMcYaybobYa4cIaQc_ZudzZPesY1fpYhg0eegmeogWeygGe-f4fIfpfTfZfffLfqe8f1etgBefgNeRgYeCgld1gxdng9dZhKdLhWc-hjcwhwcjh9cWiKcJiYb8ilbviybijAbWjObKjba9jqaxj4alkGaZkUaOkjaCkxZ3lAZrlPZgldZVltZKl8ZAmLY1maYqmpYgm5YWnJYMnYYCnoX4n4XvoIXloYXcoo' } };

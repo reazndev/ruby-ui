@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruFlashOff: RuIconData = { name: 'flash-off', hugeicons: { source: 'hugeicons', ref: 'flash-off', data: 'V4PNWUOnWvOCXLNcXnM3YDMRYeLsY6LGZWKhZyJ7aNJWa1JQbVJhbyJwcJKScJK_cJL5cJM0cJNvcJOpcJPkcJQecJRZcJSUcJTOcJUJcJVDcJV-cJW3cvXldfXleVXlfMXlgCXlg5XlhvXlimXljMXljqYBj2YmkBZHj-ZvjmaPjXajjJa3i6bLirbgicb0iNcIJYJYKCKCKrKrLVLVL_L_MoMoNSNSN8N8OlOlPPPPP5P5QiQiRMRMR2R2SfSfTJTJTzTzUcUcVGVGVwVwWZWZXDXDXtXtYWYWZAZAZqZqaTaTa9a9bnbncQcQc6c6dkdkeNeNe3e3fhfhgKgKg0g0heheiHiHixixjbjbkEkEkukulYlYmBmBmrmrnVnVn-n-ooooSZSwRvTnREUfQaVWPvWOPFXFOaX9OCYdN_ZFOLZmOXaKO1amPdamQUamRMamSEamS8amT0amUramVFamVcayVsbGV7bYWEbwWEcLWEdYWEemWEfzWEhAWEiNWEjbWEkoWEl1WEnCWEnvWboRW6ogXaowYDoqYfoFZPnHZ_mIavlJbfkKcPjLdAiMdwhOeggPfQfQ' } };

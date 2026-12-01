@@ -47,6 +47,25 @@
   --icon-stroke: var(--icon-stroke-status);
 }
 
+// Inline: no notch; the badge sits inside the card, centered on the text block.
+:host([data-badge='inline']) {
+  --b: 28px;
+  .surface {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'badge title action' 'badge body action';
+    column-gap: 12px;
+    padding-left: 13px;
+    // Title only: one row, so the title centers on the badge.
+    &:not(:has(.body)) { grid-template-areas: 'badge title action'; }
+  }
+  .badge {
+    grid-area: badge;
+    position: relative;
+    align-self: center;
+    font-size: calc(var(--b) * 0.55);
+  }
+}
+
 .title {
   grid-area: title;
   min-width: 0;

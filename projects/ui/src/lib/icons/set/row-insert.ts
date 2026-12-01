@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruRowInsert: RuIconData = { name: 'row-insert', hugeicons: { source: 'hugeicons', ref: 'row-insert', data: 'c6K8e_K8hFK8jKK8lWK8mdK8nPLenlLsn4L_oGMVooNHooOOooQaooSmooTtoGUfn4U1nlVInPVWmdV4lWV4jKV4hFV4e_V4c6V4a1V4YvV4WqV4UeV4TXV4SlVWSPVIR8U1RuUfRMTtRMSmRMQaRMOORMNHRuMVR8L_SPLsSlLeTXK8UeK8WqK8YvK8a1K8c6K8JYUUJlUhJyUuJ-U8KLVJKYVWKlVjKxVxK-V-LLWLLYWYLlWlLxWzL8W-MGXIMQXSMbXeMlXpMtXzM4YANAYLNGYWNOYkNSYyNSZANSZONOZcNGZqNAZ1M4aAMtaNMlaXMbaiMQauMGa4L8bCLxbNLlbbLYboLLb1K-cCKxcPKlcdKYcqKLc3J-dEJydSJldfJYdsc6cIe_cIhFcIjKcIlWcImdcInPcqnlc4n4dLoGdhooeToofaoohmoojyook5oGlrn4mBnlmUnPmimdnElWnEjKnEhFnEe_nEc6nEa1nEYvnEWqnEUenETXnESlmiSPmUR8mBRulrRMk5RMjyRMhmRMfaRMeTRudhR8dLSPc4SlcqTXcIUecIWqcIYvcIa1cIc6cI' } };

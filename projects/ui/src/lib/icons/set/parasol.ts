@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruParasol: RuIconData = { name: 'parasol', lucide: { source: 'lucide', ref: 'parasol', data: 'mKOimeO4mkPUmfPumaQImJQglwQvkKRqikSlg-TgfXUbdxVWcLWRalXMY_YHXZZCVzZ9UMa4SmbzRAcuPadpN0ekNBfBL_esLsd0LIcFK5aUK8YlK_WyLWVCL-TZMnRvNhQNOrO2PzNhRLMXSwLdUUKjWAJ8XtJoZeJTbQJSdAJkevJ1gcKaiBLQjiMFk9NLmLOiZyXpZ-X-aKYTaWYnahY8atZQa5ZlbFZ5bRaObdaibpa3b1bLcAbgcMb1cYcJckcecwcyc8dHdIdbdTdwdfeEdreZd3eueDfCePfXebfrengAeygUe-gpfKg9fWhSfihnfuh7f6iQgFikgRi5gdjNgpjig1j2hBkLhNkghZk0hklJhwldh8lyiImGiUmbigmvisnEK8nELinEMHnEMtnENSnEN4nEOdnEPDnEPonEQOnEQznERZnER-nESknETJnETvnEUUnEU6nEVfnEWFnEWqnEXQnEX1nEYbnEZAnEZmnEaLnEaxnEbWnEb8nEchnEdHnEdsnEeSnEe3nEfdnEgCnEgonEhNnEhznEiYnEi-nEjjnEkJnEkunElUnEl5nEmfnEnEnE' } };

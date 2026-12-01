@@ -1,0 +1,99 @@
+---
+name: Listbox
+group: Pickers
+classes: [RuListbox]
+selectors: [ru-listbox]
+showcase: /pick-listbox
+summary: A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once
+layer: −2 well with a +1 thumb (`raised`), +1 card (`pill`), none when `bare`
+related: [select, combobox, multi-select, option-list, selectable-list, segmented-control]
+---
+
+# Listbox
+
+A vertical list on the ng-primitives listbox that picks one value or several, with one highlight
+that springs between rows and follows the pointer.
+
+## Use it when / not when
+
+- Use it when all options should be visible at once in a fixed place: a settings panel, a filter
+  column, an assignee list in a dialog.
+- A value picked from a closed control in a form or toolbar: [select](select.md).
+- Long lists the user searches by typing: [combobox](combobox.md), or [select](select.md) with `search`.
+- Several values shown as removable chips in a field: [multi-select](multi-select.md).
+- Rows the user selects to act on (bulk edit, delete): [selectable-list](selectable-list.md).
+- Two to four mutually exclusive views: [segmented-control](segmented-control.md).
+
+## Quick start
+
+```ts
+import { RuListbox, RuPickOption } from '@reazndev/ruby-ui';
+// imports: [RuListbox]
+
+statuses: RuPickOption<string>[] = [
+  { value: 'todo', label: 'Todo', hint: '8' },
+  { value: 'progress', label: 'In progress', hint: '5' },
+];
+status = signal<string[]>(['progress']); // always an array, even for one value
+```
+
+```html
+<ru-listbox [options]="statuses" [(value)]="status" aria-label="Status" />
+<ru-listbox mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-listbox` | `options: readonly RuPickOption<T>[] = required`<br>`look: 'raised' \| 'pill' = 'raised'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>outputs from primitive: (valueChange) |
+<!-- api:end -->
+
+## Options
+
+| Option | Looks like | Use it for |
+|---|---|---|
+| `look="raised"` (default) | A +1 thumb in a −2 well that springs to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
+| `look="pill"` | A soft fill that springs between rows, on a +1 card | A list on the ground or in a popover |
+| `mode="multiple"` | Each row shows a box that fills ruby when on | Several values; `value` holds all of them |
+| `bare` | No surface of its own | A listbox inside another surface |
+
+- `disabled`, `id`, `compareWith` and `mode` come from the ng-primitives listbox.
+
+## Patterns
+
+```html
+<!-- Single choice in a settings panel -->
+<ru-listbox [options]="people" [(value)]="owner" aria-label="Owner" />
+
+<!-- Several choices, soft look -->
+<ru-listbox look="pill" mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
+
+<!-- Read-only: shows the value and cannot change -->
+<ru-listbox disabled [options]="statuses" [value]="status()" aria-label="Status" />
+```
+
+## Design advice
+
+- Use `raised` on the ground or in a dialog. Use `pill` on the ground too; on a raised card a pill
+  would stack a second +1 step, so prefer `raised` there (its well steps back).
+- Keep labels short. Put quiet trailing text (a count, a shortcut) in `hint`, not in the label.
+- Give the list one job per view. Two listboxes side by side compete; use one with clear groups.
+- Pick one look per page. Do not mix `raised` and `pill` lists in the same section.
+
+## Accessibility and motion
+
+- Arrows, Home/End, type-ahead, Enter and Space come from ng-primitives; nothing to add.
+- Name the list yourself with `aria-label` (or `aria-labelledby`). It has no default name.
+- The highlight follows the pointer to the nearest row, so gaps between rows are never dead.
+- Motion: the highlight springs from row to row; the raised thumb moves with the picked value.
+  Durations follow the global speed; nothing to configure.
+
+## Gotchas
+
+- `value` is always an array, even for a single choice. Use `signal<string[]>`, not a string.
+- A listbox is not a form control: there is no `formControl` or `ngModel`. Bind `[(value)]`.
+- `aria-label` is not an input; pass it as a plain attribute, as the showcase does.
+- With `raised`, the thumb is drawn from the picked row when idle. A value that matches no option
+  shows no thumb.

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSquareOff: RuIconData = { name: 'square-off', lucide: { source: 'lucide', ref: 'square-off', data: 'T2K8UnK8VYK8WJK8W6K8XrK8YcK8ZNK8Z-K8avK8bgK8cSK8dDK8d0K8elK8fWK8gHK8g4K8hpK8iaK8jLK8j8K8kgK8lDLGlgLXl-LomYMCmpMgm6M9nENgnEOEnEO9nEP2nEQwnERpnESinETbnEUVnEVOnEWHnEXAnEX5nEYznEZsnEalnEbenEcYnEdRnEeKJYJYKCKCKrKrLVLVL_L_MoMoNSNSN8N8OlOlPPPPP5P5QiQiRMRMR2R2SfSfTJTJTzTzUcUcVGVGVwVwWZWZXDXDXtXtYWYWZAZAZqZqaTaTa9a9bnbncQcQc6c6dkdkeNeNe3e3fhfhgKgKg0g0heheiHiHixixjbjbkEkEkukulYlYmBmBmrmrnVnVn-n-ooooL3L3LkMKLWMgLLM4LBNQK8NqK8OEK8PhK8Q_K8ScK8T5K8VXK8W0K8YRK8ZvK8bMK8cpK8eHK8fkK8hBK8ifK8j8K8kzLSllL3mJMbmuNNnEOEnEPhnEQ_nEScnET5nEVXnEW0nEYRnEZvnEbMnEcpnEeHnEfknEhBnEifnEj8nEkWnEkwm-lIm0lgmql2mbmImI' } };

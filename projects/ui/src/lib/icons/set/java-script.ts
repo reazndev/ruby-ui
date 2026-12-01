@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruJavaScript: RuIconData = { name: 'java-script', hugeicons: { source: 'hugeicons', ref: 'java-script', data: 'ZAKKbqKKd0KKflKSieKekVK_lrMVnBNrniPinuSbn2UMn2WWn2ZAn2bqn2d0nuflniienBkVlrlrkVnBieniflnud0n2bqn2ZAn2WWn2UMn2SbnuPiniNrnBMVlrK_kVKeieKSflKKd0KKbqKKZAKKWWKKUMKSSbKePiK_NrMVMVNrK_PiKeSbKSUMKKWWKKZAKKjHaki1aGicZsh9ZbhgZKg-ZAgZZAgJZAf4ZAfnZAe-ZAeZZRd9ZsdiaHdRatdRbWdRb_dicld9dAeZdbe-dsfndsf4dsgJdsgZdsgqdsg7dshLdsh1dsiad9i2eYjRezjhfZjhgCjhgrjRhRi2hsiaiHh1iYhLiYg7iYgqiYgZiYf1iYfTiOe1h9eXhsd-hSdsg0YlZAYlZTYlZmYlZ5YlaMYlafYlayYlbFYlbYYlbrYlb-YlcSYlclYlc4YldLYldeYldxYleEYleXYleqYle9YlfQYlfmYif6YcgOYVgiYLg1X_hGXzhXXkhlXThyXCh-WviIWbiOWIiVVziYVdiYVLiYU6iWUpiRUYiNUIiGT5h9Tqh0TchqTQhdTDhRS5hDSwg0' } };

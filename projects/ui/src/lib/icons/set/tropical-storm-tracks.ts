@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTropicalStormTracks: RuIconData = { name: 'tropical-storm-tracks', hugeicons: { source: 'hugeicons', ref: 'tropical-storm-tracks-01', data: 'dIKIgvJTg_J5eaMkdWNrcbOpcbOpgEQGjLSFlEVqmWYEnTann7dPowgwoIhAlhegkYdZjXcbjXcbjHdCi4doioePgOj5abmlUxn7RQowRAoITglhUmkYVljXVljXSziQQRg-OZehMKbrK4YFKIU4JTRQJ5RBMlTmNrUqOpVlOpVlPySvRHQKTpORWdMHZ_K3dIKIZAUUZpUUaPUcazUrbYU6b4VQcUVscwWIdGWodVXNdkXxdsYXdsZAdsZpdkaPdVazdGbYcwb4cUcUb4cwbYdGazdVaPdkZpdsZAdsYXdsXxdkXNdVWodGWIcwVscUVQb4U6bYUrazUcaPUUZpUUZAUUYXUcXxUrXNU6WoVQWIVsVsWIVQWoU6XNUrXxUcYXUUZAUU' } };

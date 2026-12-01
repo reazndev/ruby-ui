@@ -1,0 +1,110 @@
+---
+name: Dither
+group: Pixel effects
+classes: [RuDither]
+selectors: [[ruDither]]
+showcase: /pixel-dither
+summary: A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear
+layer: none
+related: [ascii, shaders, gradient, video-source, image]
+---
+
+# Dither
+
+A directive that turns the media inside a host into a dithered picture of 2 to 4 colors taken from
+the theme tokens.
+
+## Use it when / not when
+
+- Use it for a picture as art: a hero image, an empty-state illustration, a card thumbnail, a
+  backdrop with a [gradient](gradient.md) behind it.
+- A picture people must read in detail (a product photo, a face, a document scan): use the picture
+  as it is with [image](image.md).
+- Characters instead of dots: [ascii](ascii.md). Halftone, pixelate or CRT: [shaders](shaders.md).
+- Generated character art with no picture: [ascii-art](ascii-art.md).
+
+## Quick start
+
+```ts
+import { RuDither } from '@reazndev/ruby-ui';
+// imports: [RuDither]
+```
+
+```html
+<!-- Give the figure a size, and let the media fill it (see Patterns) -->
+<figure ruDither class="fill">
+  <img src="orbs.jpg" alt="Three spheres on a floor" width="960" height="640" />
+</figure>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `[ruDither]` as ruDither | `ruDither: 'bayer2' \| 'bayer4' \| 'bayer8' \| 'blue-noise' \| 'floyd-steinberg' \| 'atkinson' = 'atkinson'`<br>`palette: readonly string[] = ['--page', '--gray-600', '--ruby-700', '--fg']`<br>`pixel: number = 2`<br>`trigger: 'none' \| 'view' \| 'hover' \| 'scroll' = 'hover'` |
+<!-- api:end -->
+
+## Options
+
+| Input | Values | Use it for |
+|---|---|---|
+| `ruDither` (the algorithm, as the attribute value) | `atkinson` (default) and `floyd-steinberg`: error diffusion, where the dots follow the picture's detail. `bayer2`, `bayer4`, `bayer8`: a regular threshold pattern; a bigger number is a bigger repeat. `blue-noise`: a non-repeating pattern | Atkinson for most pictures; a Bayer pattern for a deliberate retro look |
+| `palette` | 2 to 4 tokens or CSS colors; sorted dark to light when drawn | 2 tones for bold art, 3 for a calm one, 4 by default |
+| `pixel` | Dither pixel size in CSS px, default 2 | 1 to 2 for detail, 3 or more for chunky art |
+| `trigger` | `hover` (default): the pointer wipes the effect in from where it enters and back from where it leaves. `view`: comes in the first time it scrolls into view. `scroll`: clean at the centre of the viewport, dithered toward the edges. `none`: always on | `view` for heroes, `scroll` for long pages, `hover` for cards, `none` for static art |
+
+- `replay()` plays the `view` entrance again. Get the directive with `#ref="ruDither"`.
+
+## Patterns
+
+```html
+<!-- Hero image, comes in on view, with a replay button (imports RuIconButton; replayIcon = ruRotateCcw) -->
+<figure ruDither="bayer4" trigger="view" pixel="3" [palette]="threeTone" #dither="ruDither" class="fill">
+  <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
+</figure>
+<button ruIconButton round variant="raised" [icon]="replayIcon" aria-label="Replay" (click)="dither.replay()"></button>
+
+<!-- Backdrop: a gradient as the source, dithered to the theme -->
+<div class="fx fill" ruDither [palette]="ditherPalette">
+  <canvas ruGradient [resolution]="0.5" [grain]="0"></canvas>
+</div>
+```
+
+```css
+/* The media fills its host; the host has a size from its parent */
+.fill { position: absolute; inset: 0; margin: 0; }
+.fill > img, .fill > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+```
+
+```ts
+readonly threeTone = ['--page', '--ruby-700', '--fg'];
+readonly ditherPalette = ['--page', '--ruby-deep', '--ruby-700', '--ruby-bright'];
+```
+
+## Design advice
+
+- Use 3 or 4 tones for art and 2 for a bold poster. More than 4 is not used.
+- Use theme tokens in the palette, never hex, so the picture follows the theme in both modes.
+- Order does not matter; the palette is sorted dark to light when drawn.
+- Don't dither a picture that carries information. Text inside it gets hard to read at larger pixel sizes.
+- Give a hero `view` and a long page `scroll`. Use `hover` on a card so the picture is clean at rest.
+- Keep the picture's aspect ratio with the host, and crop with `object-fit: cover`.
+
+## Accessibility and motion
+
+- The effect is visual only. The media stays in the DOM, so its `alt` is what a screen reader
+  hears. Write a real `alt` for art that means something; `alt=""` for decoration.
+- `hover` needs a pointer. Do not rely on it for anything a keyboard or touch user must see.
+- The `view` entrance and the hover wipe animate on the global speed. At Instant the effect draws
+  one still frame.
+- The effect stops drawing when it is off screen.
+
+## Gotchas
+
+- The media must be a direct child of the host (`img`, `video` or `canvas`). A wrapper around it
+  is not found and nothing is dithered.
+- The host needs a size. A figure with no height shows nothing.
+- A palette with fewer than 2 entries falls back to the default palette.
+- Only the first 4 palette entries are used.
+- `replay()` only plays the `view` entrance; it does nothing for other triggers.

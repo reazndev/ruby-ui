@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTextNumberSign: RuIconData = { name: 'text-number-sign', hugeicons: { source: 'hugeicons', ref: 'text-number-sign', data: 'j8MgkoMglTMkl6MrmtM0nYNEnuNaoENwoUObodPOokP1ooQgooRMooR4okSjodTKoUT9oEUonuU-nYVUmtVkl6VtlTV0koV4j8V4jQV4ilV0h-VthLVkggVUgKU-f0UofkT9fbTKfUSjfQR4fQRMfQQgfUP1fbPOfkObf0NwgKNaggNEhLM0h-MrilMkjQMgj8MgakMgakOwakRAakTRakVhakXxakaBakcRakeiakgyakhwakilajjRafktaWlgZ4lgZUlgY4lCYOj_X5jdXhiyXDh9V7f9Uzd-Tqb_SiaARaYAQSWBPJUCOBSDM5QDLeNiK4MgKEMgJmMgJdNTJZOvJYPbJYQQJYROJYTeJYVvJYX_JYaPJYcfJYevJYhAJYjQJYlgfQakfdakfpakf2akgCakgPakgbakgoakg0akhBakhNakhaakhmakhzakh_akiMakiYakilakixaki-akjKakjXakjjakjwakj8akkJakkVakkiakkuakk7aklHaklUaklgakltakl5akmGakmSakmfakmrakm4aknEaknRakndaknqakn2akoDakoPakocakooak' } };

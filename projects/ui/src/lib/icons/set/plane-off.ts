@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPlaneOff: RuIconData = { name: 'plane-off', lucide: { source: 'lucide', ref: 'plane-off', data: 'bFSPbfR1b6RacURAcvQldJQLdjPxd-PWeYO8ezOhfNOHfoNsgCNSghMzhBMZhiMDiHLrisLXjRLJj7K4kkKulKKrl6KmmkKsnEK8nULcnaMGnVM2nSNcnIOFm3OvmpPUmVP5l9QelnQ_lNRfkuR-kUSYj5SzjfTNjEToiqUCiPUdh1U3hbVRhAVsgmWGgLWhfxW7JYJYKCKCKrKrLVLVL_L_MoMoNSNSN8N8OlOlPPPPP5P5QiQiRMRMR2R2SfSfTJTJTzTzUcUcVGVGVwVwWZWZXDXDXtXtYWYWZAZAZqZqaTaTa9a9bnbncQcQc6c6dkdkeNeNe3e3fhfhgKgKg0g0heheiHiHixixjbjbkEkEkukulYlYmBmBmrmrnVnVn-n-ooooQjQjPoQWOsQJNwP8MfPsMFQpLkRgLQSSLaTEMCTiOzVXRjXLUUZATRakSPcIRMdsPodsOEdsMgdsL_eNLdevK8fQMggTOEhVPoiYQrj8RtlgSwnETRmjTzmBUUlgUUj8UUiYUUg0V4fxXcevZAdsa1gdcpjNeel-fNm9gUmhhSmIh6lqiOlCiEkQh3jUhqiYhdhd' } };

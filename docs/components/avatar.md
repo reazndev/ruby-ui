@@ -1,0 +1,96 @@
+---
+name: Avatar
+group: Data display
+classes: [RuAvatar]
+selectors: [ru-avatar]
+showcase: /disp-avatar
+summary: A user picture or initials in a circle or square, with an optional status dot; reach for it to show who someone is
+layer: none
+related: [avatar-group, chip, badge, status-dot]
+---
+
+# Avatar
+
+A user picture or initials on the ng-primitives avatar, drawn by the shape engine, with an optional
+status dot cut into its edge.
+
+## Use it when / not when
+
+- Use it to show one person: a photo or initials, with a status dot where presence matters.
+- Several people in a compact row: [avatar-group](avatar-group.md).
+- A count in the same shape: pass `label`, such as `+4`. For a plain count, use [badge](badge.md).
+- A thing that is not a person: [icon](icon.md) or [status-dot](status-dot.md).
+
+## Quick start
+
+```ts
+import { RuAvatar } from '@reazndev/ruby-ui';
+// imports: [RuAvatar]
+```
+
+```html
+<ru-avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
+<ru-avatar name="Linus" shape="square" [size]="48" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-avatar` | `name: string = ''`<br>`src: string = –`<br>`label: string = –`<br>`size: number = 36`<br>`shape: 'circle' \| 'square' = 'circle'`<br>`status: 'online' \| 'away' \| 'busy' \| 'offline' \| null = null` |
+<!-- api:end -->
+
+## Options
+
+- `src`: photo URL. Without it, the avatar shows initials.
+- `name`: source of the initials (first and last word), of the colour (picked by name, so a person
+  keeps it), and of the accessible name.
+- `label`: replaces the initials, such as `+4`. It also turns the background gray.
+- `size` (36): diameter or side in px. The showcase uses 24, 32, 40, 56 and 72.
+- `shape`: `circle` (default) or `square`. A square with a status dot gets a corner notch.
+
+| `status` | Dot | Meaning |
+|---|---|---|
+| `online` | Green | Available now |
+| `away` | Amber | Away for a while |
+| `busy` | Red | Unavailable, do not interrupt |
+| `offline` | Gray | Not available |
+
+## Patterns
+
+```html
+<!-- Team list: photo or initials, status only where presence matters -->
+@for (p of people; track p.name) {
+  <ru-avatar [name]="p.name" [src]="p.src" [status]="p.status" [size]="40" />
+}
+
+<!-- Square, for the same content in a dense layout -->
+<ru-avatar name="Linus Park" shape="square" [size]="48" />
+
+<!-- A count in the same shape -->
+<ru-avatar label="+4" />
+```
+
+## Design advice
+
+- Give every avatar a `name`. Initials and colour come from it, and the name is what screen readers hear.
+- Use sizes 24 to 40 in lists and 56 to 72 on profile headers.
+- Use the status dot only where the status changes a decision, such as assigning or messaging.
+- Keep one shape per list.
+- Don't add your own ring or border; the cut around the status dot is drawn by the component.
+
+## Accessibility and motion
+
+- The avatar is `role="img"` with an `aria-label` built from the name and the status, such as
+  "Ada Lovelace, online". The dot itself is hidden from screen readers.
+- The photo has an empty `alt`; the name carries the meaning.
+- Without a `name` or `label` there is no accessible name.
+- The avatar has no motion of its own. Inside a group, it fans out; see [avatar-group](avatar-group.md).
+
+## Gotchas
+
+- `label` replaces the initials and makes the background gray. Use it for counts, not for people.
+- The status is only in the accessible name; the dot is decorative, so colour alone never carries it.
+- Two people with the same `name` get the same colour.
+- The photo is clipped to the same outline as the initials, so the status cut shows what lies behind it.

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruSmartWatch: RuIconData = { name: 'smart-watch', hugeicons: { source: 'hugeicons', ref: 'smart-watch-01', data: 'SwR-SwR-TJRTTiQPTvPtT8PGUGOaUPN1UXNMUaMiUdMBUfLmUiLQUoKrUvKTU_KDVYJqV2JmWyJgXHJdXfJbX5JaYPJZYnJYZAJYZZJYZxJZaHJaahJba5JdbOJgcKJmcoJqdBKDdRKTdYKrdeLQdhLmdjMBdmMidpNMdxN1d6OaeEPGeRPteeQPe3RTfQR-fQR-ZAPoaRPobfP4cmQWdvQ0exRgfoSYggTPhMURhqVaiIWhiYXviYZAiYaRiIbfhqcmhMdvggexfofoexggdvhMcmhqbfiIaRiYZAiYXviYWhiIVahqURhMTPggSYfoRgexQ0dvQWcmP4bfPoaRPoZAPoXvP4WhQWVaQ0URRgTPSYSYTPRgURQ0VaQWWhP4XvPoZAPoSwgCSwgCTJgtTihxTviTT8i6UGjmUPkLUXk0UaleUdl_UfmaUimwUonVUvntU_n9VYoWV2oaWyogXHojXfolX5omYPonYnooZAooZZooZxonaHomahola5ojbOogcKoacooWdBn9dRntdYnVdemwdhmadjl_dmledpk0dxkLd6jmeEi6eRiTeehxe3gtfQgCfQgC' } };

@@ -1,0 +1,104 @@
+---
+name: Project grid
+group: Page blocks
+classes: [RuProjectGrid]
+selectors: [ru-project-grid]
+showcase: /blk-projects
+summary: A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page
+layer: +1 cards; the open dialog is +2
+related: [block-frame, bento-grid, morphing-dialog, expand-gallery]
+---
+
+# Project grid
+
+A work section built from library parts: tag filters, then the projects as an expand gallery or
+a grid of cards. Each project opens into a [morphing dialog](morphing-dialog.md) that grows out of
+its card.
+
+## Use it when / not when
+
+- A portfolio or case-study index on a landing page: covers, titles, tags and a link.
+- Not for a catalogue with prices and stock, or a dense data index: use a [table](table.md).
+- Not for a bento of feature cards with live demos: [bento-grid](bento-grid.md).
+
+## Quick start
+
+```ts
+import { RuProjectGrid, RuProject } from '@reazndev/ruby-ui';
+// imports: [RuProjectGrid]
+
+projects: RuProject[] = [
+  { title: 'Ruby Labs', meta: 'Brand · 2026', cover: '/covers/ruby.jpg', tags: ['Brand', 'Web'],
+    text: 'A brand system for a lab.', href: '/work/ruby-labs' },
+];
+```
+
+```html
+<ru-project-grid heading="Selected work" [projects]="projects" look="covers" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-project-grid` | `projects: readonly RuProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []` |
+<!-- api:end -->
+
+`RuProject` fields: `title`, `meta` (one short line: role and year), `cover` (image URL), `tags`,
+`text` (optional, shown once open), `href` (optional, adds the link button in the dialog).
+
+## Options
+
+| `look` | Shows | Use it for |
+| --- | --- | --- |
+| `gallery` (default) | A wide expand gallery of covers; the picked project's card sits below it | Few projects (3 to 6) with strong covers |
+| `covers` | A grid of cover cards that tilt toward the pointer under a soft spotlight | Visual portfolios |
+| `index` | A grid of rows: thumbnail beside title and meta | Long lists of work, text-led portfolios |
+
+- `cardWidth`: smallest card width in `covers` (260px) and `index` (300px); columns fill the row.
+- `filters`: show the tag filter chips (default on). They appear only when there is more than one tag.
+- `[(picked)]`: the picked tags. Empty shows every project; picked tags keep projects with any of
+  them.
+- `linkLabel`: text of the link button in the dialog.
+
+## Patterns
+
+```html
+<!-- Index of work, no filters, custom link label -->
+<ru-project-grid look="index" [filters]="false" linkLabel="Read case study" [projects]="work" />
+
+<!-- Controlled filter -->
+<ru-project-grid look="covers" [projects]="work" [(picked)]="tags" />
+
+<!-- Aligned with a block heading action -->
+<ru-project-grid eyebrow="Work" heading="Selected projects" align="start" [projects]="projects" look="covers">
+  <a ruBlockHead ruButton variant="ghost" href="/work">All projects</a>
+</ru-project-grid>
+```
+
+## Design advice
+
+- Give every project a cover of the same aspect ratio so the grid stays even.
+- Write `meta` as a short role and year. Put the real description in `text`.
+- Keep tags to a few per project and a few distinct tags overall; the filter row grows with them.
+- Use `gallery` only for a handful of projects; long lists belong in `covers` or `index`.
+
+## Accessibility and motion
+
+- The grid is a `list` with `listitem` cards; each card is a dialog trigger with its title as the
+  name.
+- Filters are a toggle group; the tags are announced as toggle buttons.
+- Inside the dialog, focus is trapped and returns to the card on close (see
+  [morphing-dialog](morphing-dialog.md)).
+- Motion: filtered cards glide to their new places (stagger 60 ms at ×1); cards tilt under the
+  pointer in `covers`; the gallery's current card swaps with a vertical slide. All scale with the
+  global speed; at Instant the change is immediate.
+
+## Gotchas
+
+- `projects` is required and must not be empty; with no projects the grid renders nothing.
+- The dialog's `text` and `href` are only shown in the dialog, not on the card.
+- A picked filter that matches no project shows an empty grid, not "no results". Add an empty
+  state yourself if that can happen.
+- The gallery restarts at the first project whenever the filter changes.

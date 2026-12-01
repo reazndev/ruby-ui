@@ -1,0 +1,113 @@
+---
+name: Fuse
+group: Foundations
+classes: [RuFuse]
+selectors: [ru-fuse]
+showcase: /fuse
+summary: One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece
+layer: +1 (control paint by default; tint and none paint no layer)
+related: [toggle-group, toolbar, rating, selectable-list, sliding-indicator, shape]
+---
+
+# Fuse
+
+Draws one shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar
+buttons reads as one piece that stretches and splits on a spring.
+
+## Use it when / not when
+
+- Use it for a row of items where "on" means picked: toggle group, rating, toolbar, selectable list,
+  table rows, the +/- pair of a number field.
+- A single item on its own: [button](button.md) or [toggle-button](toggle-button.md).
+- One selected item that slides between options: [sliding-indicator](sliding-indicator.md) (the
+  segmented control uses it).
+- Buttons that are always joined, never toggled: [button-group](button-group.md).
+
+## Quick start
+
+```ts
+import { RuFuse, RuLayer, RuShape } from '@reazndev/ruby-ui';
+// imports: [RuFuse, RuShape, RuLayer]
+// boxEls = viewChildren<ElementRef<HTMLElement>>('box') mapped to elements; boxOn = boolean[]
+```
+
+```html
+<div class="tray" ruShape ruLayer="-1">
+  <ru-fuse [items]="boxEls()" [on]="boxOn()" />
+  @for (item of boxes(); track item.id) {
+    <button #box class="box" ruInteractive [attr.aria-pressed]="item.on" (click)="toggle(item.id)">
+      {{ item.label }}
+    </button>
+  }
+</div>
+```
+
+The tray needs `position: relative`. Each item needs `position: relative` too.
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'surface' \| 'control' \| 'primary' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`duration: number = RU_DURATION.move` |
+<!-- api:end -->
+
+## Options
+
+| Input | Values | What it does |
+|---|---|---|
+| `paint` | `control` (default), `surface`, `primary` | A +1 raised paint: a cap, a card, or the ruby cap |
+| `paint` | `tint` | A soft selected fill (`--selected-fill`), no layer |
+| `paint` | `none` | No paint; style the surface with CSS |
+| `orientation` | `auto` (default), `horizontal`, `vertical` | The axis items fuse along. `auto` reads the layout |
+| `maxGap` | `Infinity` (default), a px value | With the default, items fuse across any gap. A small value (such as `1`) fuses only touching items |
+| `seam` | `false` (default), `true` | A 1px divider between fused neighbours, for a +/- pair |
+| `duration` | ms at speed 1 | Base spring duration |
+
+Items can be an element array or a CSS selector queried inside the parent (for example
+`items="tr.ru-table-row"` with `on="[data-selected]"`).
+
+## Patterns
+
+```html
+<!-- Toggle run, as the library toggle group uses it -->
+<ru-fuse [items]="items()" [on]="picked()" />
+
+<!-- Rating pills filled in ruby -->
+<ru-fuse [items]="pills()" [on]="filled()" paint="primary" />
+
+<!-- A +/- pair with a seam between the two buttons -->
+<ru-fuse [items]="[dec, inc]" seam />
+<button #dec>−</button><button #inc>+</button>
+
+<!-- Selected table rows as one tint -->
+<ru-fuse items="tr.ru-table-row" on="[data-selected]" paint="tint" />
+```
+
+## Design advice
+
+- `control` for toggles, `tint` for quiet selection lists, `primary` where "on" should carry weight
+  (ratings).
+- One `ru-fuse` per row. It draws one surface for the whole row.
+- Keep the items the same height, so the surface reads as one piece.
+- With the default `maxGap`, items fuse across any gap. Set `maxGap` to a few pixels when a gap is
+  meant to split the run.
+
+## Accessibility and motion
+
+- `ru-fuse` is `aria-hidden`. The items carry the state: `aria-pressed`, `aria-checked` or
+  `aria-selected`.
+- Items turn on and off, and neighbours stretch and fold back on a spring. A lone item blooms from
+  its centre. At Instant it snaps.
+- The items' own hover and press sinks are removed from the measurement, so the surface does not
+  wobble with them.
+
+## Gotchas
+
+- The container and the items need `position: relative`. The surface is absolutely placed, and an
+  unpositioned item paints beneath it.
+- `on` must have one entry per item, in the same order. A mismatch draws the wrong run.
+- `items` and `on` are your state. Fuse does not handle clicks.
+- `tint` and `none` set no `data-layer`, so the layer's hover paint does not apply to the surface.
+- The `primary` look also needs the items to be styled: the showcase adds a `primary` class to the
+  on item.

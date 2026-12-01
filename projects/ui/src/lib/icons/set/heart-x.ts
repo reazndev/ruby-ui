@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruHeartX: RuIconData = { name: 'heart-x', lucide: { source: 'lucide', ref: 'heart-x', data: 'ojT9oVSTnpQymmPjlkOUkLNYilM4g-MZfTMYdwM0cMNPaxOGZpPWZSPsYuPsYXPWXLOCVpNJT_MvSVMWQkMcO5NENPNtL3O1K5QOJ7RoJYTUJYVGJYW5J9YcK1Z2LtbQM5chOEdsPBenP-fiQ8geR5hZS2iUTzjPUwkLVulGWrmBXMmmX3m8YlnCZTnIaCm_asmkmSZymIZ8l9aHlzaRloacleamlTawlJa7k_bFk0bQkqbakfblkVbvkLb5kAcEj2cOjrcZjhcjjWctjMc4jCdCi3dNitdXiidiiYdsiOd2iDeBh5eLhueWhkeghZerhPe1hFe_g6fKgwfUglffgbfpgRfzgGf-f8gIfxgTfngdfcgofSgyfIg8e9hHezhReohceehmeeZyeoZ8ezaHe9aRfIacfSamfdawfna7fxbFf8bQgGbagRblgbbvglb5gwcEg6cOhFcZhPcjhacthkc4hudCh5dNiDdXiOdiiYdsiid2iteBi3eLjCeWjMegjXerjhe1jre_j2fKkAfUkLffkVfpkffzkqf-k0gIk_gTlJgdlUgolegylog8lzhHl9hRmIhcmShm' } };

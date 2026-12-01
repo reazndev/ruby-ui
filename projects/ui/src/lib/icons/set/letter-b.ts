@@ -1,0 +1,4 @@
+import type { RuIconData } from '../format';
+
+export const ruLetterB: RuIconData = { name: 'letter-b', lucide: { source: 'lucide', ref: 'letter-b', data: 'PoZAR-ZAUUZAWqZAZAZAbWZAdsZAfaZAg-ZtiHa1jPb-j8dij8fQj8g-jPiiiHjrg-kzfalgdslgbnlgZhlgXclgVXlgTRlgRMlgQVlgPokzPoj8PogTPocpPoZAPoVXPoRtPoOEPoNNQVMgRMMgTBMgU1MgWqMgYfMgaTMgcIMgflMgiYPTiYSwiYWNflZAcIZA' }, hugeicons: { source: 'hugeicons', ref: 'bold', data: 'V4MgWqMgXcMgYOMgZAMgZyMgakMgbtMgcxMzdsNWepN5fbOrf-PoghQjg0Rng0Swg0UegHWCe_XLd2YTcSZAakZAZWZAYIZAW7ZAVtZAUfZATRZASEZAQ2ZAPoZAPoX9PoW7PoV4PoU1PoTzPoSwPoRoPoQuPrP_PwOxP-N_QjNbRHM2R5MoTHMjT2MgUwMgV4MgX9ZAZWZAavZAcIZAd2ZAfaZtgja1hrb-iYdiiYfQiYgZiFhdhiiYg_jVgNkHfQkqeVlNdRlgcIlgbFlgaDlgZAlgX9lgW7lgV4lgUwlgT2lgTHldR5lYRHlKQjklP-kBPwjPPriBPohSPogYPofQPoeNPodLPocIPobFPoaDPoZARBZASaZATzZAVMZAWkZAX9ZA' } };
+export const ruBold: RuIconData = ruLetterB;

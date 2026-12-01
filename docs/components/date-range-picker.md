@@ -1,0 +1,87 @@
+---
+name: Date range picker
+group: Pickers
+classes: [RuDateRangePicker]
+selectors: [ru-date-range-picker]
+showcase: /pick-date-range
+summary: A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
+layer: +1 trigger (`presets` button or `field`), +2 popover
+related: [date-picker, calendar, select]
+---
+
+# Date range picker
+
+A trigger that opens a range calendar: pick the start, then the end. A tinted band joins the two
+ends and previews the range under the pointer. Closes once both ends are set.
+
+## Use it when / not when
+
+- Use it for a span of days: a report period, a booking, a date filter.
+- One date: [date-picker](date-picker.md).
+- A range shown inline on the page: [calendar](calendar.md) with `ru-range-calendar`.
+- Fixed ranges only (Last 7 days, This quarter) with no custom dates: [select](select.md).
+
+## Quick start
+
+```ts
+import { RuDateRangePicker } from '@reazndev/ruby-ui';
+// imports: [RuDateRangePicker]
+
+from = signal<Date | undefined>(undefined);
+to = signal<Date | undefined>(undefined);
+```
+
+```html
+<ru-date-range-picker [(start)]="from" [(end)]="to" aria-label="Dates" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-date-range-picker` | `[(start)]: Date \| undefined = undefined`<br>`[(end)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' = 'presets'`<br>`placeholder: string = 'Pick dates'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideDatePickerConfig)` |
+<!-- api:end -->
+
+## Options
+
+| `look` | Looks like | Use it for |
+|---|---|---|
+| `presets` (default) | A +1 button; the popover adds quick ranges beside the calendar | Reports and filters with common periods |
+| `field` | A raised field showing the range as text, in the locale's short format | A range that should read like a value in a form |
+
+- Quick ranges: Last 7 days, Last 30 days, This month, Next 2 weeks. A preset sets both ends and closes.
+- `placeholder` defaults to "Pick dates". `firstDayOfWeek` works as on the date picker.
+
+## Patterns
+
+```html
+<!-- Filter with presets -->
+<ru-date-range-picker [(start)]="from" [(end)]="to" aria-label="Period" />
+
+<!-- Form row, Sunday first -->
+<ru-date-range-picker look="field" [firstDayOfWeek]="7" [(start)]="from" [(end)]="to" aria-label="Stay" />
+```
+
+## Design advice
+
+- Use `presets` when the common periods are known. Use `field` when the range is one value among
+  several inputs.
+- Keep the presets to what the product reports on. Each one is a fixed period, so do not add
+  near-duplicates.
+
+## Accessibility and motion
+
+- The grid and keys are the calendar's: arrows, PageUp/PageDown and Enter from ng-primitives.
+- The presets form a group named "Quick ranges".
+- The band previews the range while the end is open. The ends are ruby discs.
+- Under 560px the trigger opens a bottom sheet, labelled with `aria-label`.
+- Motion: the popover springs out of the trigger.
+
+## Gotchas
+
+- The picker uses `start` and `end`. The inner `ru-range-calendar` uses `startDate` and `endDate`.
+- Not a form control. Bind `[(start)]` and `[(end)]`.
+- "Last 7 days" includes today: it runs from six days ago to today.
+- Picking only the start does not close the popover; the end closes it.
+

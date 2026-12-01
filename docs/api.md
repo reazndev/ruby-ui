@@ -35,7 +35,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Interactive | `[ruInteractive]` | `ruInteractiveDisabled: boolean = false` | `<div ruInteractive ruLayer="1">…</div>` |
 | Hover zone | `[ruHoverZone]` as ruHoverZone | `ruHoverZone: string = required`<br>`(ruHoverZoneChange): HTMLElement \| null` | `<div ruHoverZone="button" (ruHoverZoneChange)="tip($event)">…</div>` |
 | Sliding indicator | `[ruIndicator]` as ruIndicator | `ruIndicator: HTMLElement \| ElementRef<HTMLElement> \| null \| undefined = null` | `<span class="thumb" [ruIndicator]="active()" ruShape ruLayer="1"></span>` |
-| Icon | `ru-icon` | `icon: RuIconData = required`<br>`morph: 'ease' \| 'spring' \| 'stagger' = 'ease'`<br>`badge: boolean = false` | `<ru-icon [icon]="ruCheck" />` |
+| Icon | `ru-icon` | `icon: RuIconData = required`<br>`morph: 'ease' \| 'spring' \| 'stagger' = 'ease'`<br>`badge: boolean = false`<br>`set: 'lucide' \| 'hugeicons' = –` | `<ru-icon [icon]="ruCheck" />` |
 | Icon state | `ru-icon-state` | `icon: RuIconData = required`<br>`state: 'idle' \| 'busy' \| 'done' \| 'error' = 'idle'`<br>`morph: 'ease' \| 'spring' \| 'stagger' = 'stagger'`<br>`reaction: 'spin' \| 'ring' \| 'pop' \| 'fly' \| 'shake' = –` | `<ru-icon-state [icon]="ruCopy" [state]="copied() ? 'done' : 'idle'" />` |
 | Kbd | `ru-kbd` | `keys: string = required`<br>`platform: 'auto' \| 'apple' \| 'other' = 'auto'` | `<ru-kbd keys="mod+k" />` |
 | Hotkey | `[ruHotkey]` as ruHotkey<br>`[ruHotkeyScope]` | **RuHotkey**<br>`ruHotkey: string = required`<br>`ruHotkeyIn: string = RU_GLOBAL_SCOPE`<br>**RuHotkeyScope**<br>`ruHotkeyScope: string = required`<br>`ruHotkeyScopeModal: boolean = true` | `<button ruButton ruHotkey="mod+enter">Send</button>` |

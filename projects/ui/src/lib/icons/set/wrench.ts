@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruWrench: RuIconData = { name: 'wrench', lucide: { source: 'lucide', ref: 'wrench', data: 'dOQGcoQtcoRrdOSSeDTHe5T9fuUygVVYhTVYh6UyjiTKlJRjmxP7nRPboHPloTQRpRTyoHXhlWZ5ilcQetczbZbTZVdXXRfbVNhfTKjiRGlmPCnqNvo9Lpo9KWnqJDmXJDkRKWi-Oee2SlavWtWnVNTTVwPbYIMqafJ5eOIvhvJtibJ5ilKviFLPgdM3e2OedOQG' }, hugeicons: { source: 'hugeicons', ref: 'wrench-01', data: 'c6KKevKKgjKKiYKKgzMafPOqdqQ5dORhdTSXd1S5erTvfyVRhHUWjWSxlmRNn2Pon2Rdn2TRn2VGn2ZakWc6gCc6eOc6cbc6anc6Zmc6YqdZYEeOWPgyUajWSll6QDpdKKnqKKjNKKhtK4gTMGfbOqdmRObxTyZ8UnZWVGYaVGXZVGVlVGTyVGR-VGNqYmKKc6KK' } };

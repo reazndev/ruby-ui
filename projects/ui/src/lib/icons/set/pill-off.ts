@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPillOff: RuIconData = { name: 'pill-off', hugeicons: { source: 'hugeicons', ref: 'pill-off', data: 'WqQaXMP4XuPWYROzYzORZVNvZ3NNaWMua4MUbeL-cDLpcrLYdVLNd-LCepK8fVK8gKK8g-LEhuLUigLkjOL8j4MbkiM5lHNelmOImEOymcPgmsQSm8RCnER2nESrnETXm-UCmzUrmoVVmXV9mCWilsXIlSXqkzYJkcYgkFY3jvZNjYZkjBZ7iqaSiUaoh9a_hmbWK8K8LiLiMHMHMtMtNSNSN4N4OdOdPDPDPoPoQOQOQzQzRZRZR-R-SkSkTJTJTvTvUUUUU6U6VfVfWFWFWqWqXQXQX1X1YbYbZAZAZmZmaLaLaxaxbWbWb8b8chchdHdHdsdseSeSe3e3fdfdgCgCgogohNhNhzhziYiYi-i-jjjjkJkJkukulUlUl5l5mfmfnEnETiTiS1UPSIU8RbVpQuWWQBXDPUXwOnYdN6ZKNNZ3MuaWMUa4L-beLpcDLYcrLNdVLCd-K8epK8fVK8gYLJhYLiiSL7jPMfkFNNkzN7lhOxmFPumeQom3RonESrnETXnEUCm-UrmzVVmoV9mXWimCXIlsXqlSYJkzY2kGZjjZaQisa9h_bqhScXgldEf4dxfLeeee' } };

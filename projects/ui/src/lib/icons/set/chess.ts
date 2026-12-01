@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruChess: RuIconData = { name: 'chess', hugeicons: { source: 'hugeicons', ref: 'chess-01', data: 'XONDYaNDZmNDayNDbJNDbgM6byMrdCLmeRKifhJdfuJSgCJbgCJtgCLPgCMxgCOTgCPDfyPyfUQXeaRfdgSncmTvcTUGb3UUbZUUZzUUYNUUWnUUWJUUVtUGVaTvUgSnTmRfSsQXSOPyR-PDR-OTR-MxR-LPR-JtR-JbSSJSSfJdTvKiU-LmWOMrWgM6W3NDXONDZAUUaDUUbFUUcIUUcXV5cnXec2ZDdGaodVcNdldydxfBeggQfXhcgNinhLjuh1kuinl4iyoogzoofEoodVoobmooZ3ooYJooWaooUrooS8ooRNooQNooPwn7PpnEPjmPPylSQLkuQ1juRzinSphcTggQUPfBUbdyUrcNU6aoVKZDVZXeVpV5V4UUW7UUX9UUZAUUPoiYQBiYQaiYQziYRMiYRliYR-iYSXiYSwiYTJiYTiiYT7iYUUiYUtiYVGiYVfiYV4iYWRiYWqiYXDiYXciYX1iYYOiYYniYZAiYZZiYZyiYaLiYakiYa9iYbWiYbviYcIiYchiYc6iYdTiYdsiYeFiYeeiYe3iYfQiYfpiYgCiYgbiYg0iYhNiYhmiYh_iYiYiY' } };

@@ -1,0 +1,100 @@
+---
+name: Select
+group: Pickers
+classes: [RuSelect]
+selectors: [ru-select]
+showcase: /pick-select
+summary: A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar
+layer: +1 trigger (`raised`), +2 list panel
+related: [listbox, combobox, multi-select, date-picker, segmented-control]
+---
+
+# Select
+
+A +1 pill that opens a +2 list to pick one value, on the ng-primitives select, with an optional
+search field and skeleton rows while options load.
+
+## Use it when / not when
+
+- Use it for one value from a list the user can scan: status, priority, owner, region.
+- Few options, all visible at once, in a page or panel: [listbox](listbox.md) or
+  [segmented-control](segmented-control.md).
+- The user must type to find an option in a long list: [combobox](combobox.md).
+- Several values at once: [multi-select](multi-select.md).
+- A date: [date-picker](date-picker.md).
+
+## Quick start
+
+```ts
+import { RuSelect, RuPickOption } from '@reazndev/ruby-ui';
+// imports: [RuSelect]
+
+statuses: RuPickOption<string>[] = [
+  { value: 'todo', label: 'Todo', hint: '8' },
+  { value: 'progress', label: 'In progress', hint: '5' },
+];
+status = signal<string | undefined>(undefined); // undefined shows the placeholder
+```
+
+```html
+<ru-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-select` | `options: readonly RuPickOption<T>[] = required`<br>`look: 'raised' \| 'quiet' = 'raised'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false`<br>from primitive: value, disabled, compareWith, placement<br>outputs from primitive: (valueChange), (openChange) |
+<!-- api:end -->
+
+## Options
+
+| Option | Looks like | Use it for |
+|---|---|---|
+| `look="raised"` (default) | A +1 control pill; the panel is +2 | Forms, dialogs, and controls on the ground |
+| `look="quiet"` | No paint until hovered or open | A toolbar that already sits on a raised surface |
+| `search` | A search field on top of the list; results ranked like the combobox | Lists longer than one screen |
+| `loading` | Skeleton rows in the open list; the trigger keeps its width | Options still being fetched |
+
+- `placeholder` defaults to "Select"; `searchPlaceholder` to "Search".
+- `icon` and `hint` on an option show in the row; the trigger shows the picked option's icon and label.
+
+## Patterns
+
+```html
+<!-- Toolbar: quiet until hovered -->
+<ru-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
+
+<!-- Long list with a filter -->
+<ru-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
+
+<!-- Options arriving from a request -->
+<ru-select [loading]="loadingPeople()" [options]="people" placeholder="Owner" aria-label="Owner" />
+```
+
+## Design advice
+
+- Use `raised` in forms and dialogs. Use `quiet` only in toolbars; on a raised surface a raised
+  pill would stack a second step.
+- Set `placeholder` to the field's name ("Status", "Owner"), so an empty trigger still reads.
+- Keep option labels short. Use `hint` for quiet trailing text instead of longer labels.
+- Turn on `search` when the list outgrows one screen, not by default.
+
+## Accessibility and motion
+
+- Enter, Space, arrows, Home/End and Escape come from ng-primitives; focus returns to the trigger on
+  close.
+- Name the trigger with `aria-label`. With `search`, the list is named after it.
+- Type letters on the closed trigger to pick the matching option. With `search`, typing opens the
+  list with those letters as the query.
+- Motion: the panel springs out of the trigger; one highlight slides between rows; the check draws
+  on the picked row. Durations follow the global speed.
+
+## Gotchas
+
+- `value` is a single value, `undefined` for none. Use `signal<T | undefined>`.
+- Not a form control: `formControl` is not supported. Bind `[(value)]`.
+- The search text clears each time the list closes.
+- `loading` shows fixed sample rows, so the panel width does not jump when real options arrive.
+

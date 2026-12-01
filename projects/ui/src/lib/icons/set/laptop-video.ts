@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruLaptopVideo: RuIconData = { name: 'laptop-video', hugeicons: { source: 'hugeicons', ref: 'laptop-video', data: 'LugCLuepLudQLub3LuaeLuZGLuXtLuWULuU7LuTiLuSJLuRALyQEL5OjMKNlM3M3NlMKOjL5QELyRALuSILuTiLuVXLuXLLuZALua1LucpLueeLuf3LuhALuh8LyjdL5kbMKlJM3l2NlmHOjmOQEmSRAmSSJmSTimSU7mSWUmSXtmSZGmSaemSb3mSdQmSepmSgCZjTDaCTWagTqa-T9bcURb6UlcYU4ctVGc6Vec6V4c6WSctWqcYW4b6XLbcXfa-XzagYGaCYaZjYtZFZBYnZVYJZoX_ZvX0ZyXoZyXXZyXHZrW8ZfWxZTWqZDWqYxWqYIWqXfWqW2WqWNWqVjWqU6WqURWqToWqS_WqSbXGR-XoR-X0R-X_SBYJSIYnSbZFSvZjTDWWgCYHgCZ5gCbqgCdbgCfNgCg-gCivgCkhgCmSgCmyg5nThvnzimoUjco0kTpUlKpmlrpNmSommSmhmSkcmSiXmSgSmSeNmScImSaDmSX9mSV4mSTzmSRumSPpmSNkmSLfmSJamSIzmSIalrIrlKJMkTJsjcKNimKthvLOg5LugCNfgCPRgCRCgCSzgCUlgCWWgC' } };
