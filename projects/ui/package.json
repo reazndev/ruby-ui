@@ -24,6 +24,7 @@
   "dependencies": {
     "tslib": "^2.3.0"
   },
+  "license": "AGPL-3.0-only",
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts"
