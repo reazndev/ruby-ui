@@ -21,3 +21,7 @@ npx ng build ui      # build the library
 ```
 
 Start with [AGENTS.md](AGENTS.md) and [docs/README.md](docs/README.md).
+
+## License
+
+[AGPL-3.0](LICENSE)
