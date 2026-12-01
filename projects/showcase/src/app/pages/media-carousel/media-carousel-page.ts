@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCarousel, RuImage, RuSlide } from '@ruby/ui';
+import { RuCarousel, RuImage, RuSlide } from '@reazndev/ruby-ui';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuTextShimmer, ruSparkles } from '@ruby/ui';
+import { RuTextShimmer, ruSparkles } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({

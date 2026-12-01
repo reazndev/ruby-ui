@@ -1,6 +1,6 @@
 import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, resource } from '@angular/core';
-import { RuSpinner } from '@ruby/ui';
+import { RuSpinner } from '@reazndev/ruby-ui';
 import { PAGES } from '../registry';
 
 /**

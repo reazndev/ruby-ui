@@ -22,7 +22,7 @@ import {
   ruMenu,
   ruRefreshCw,
   ruTrash2,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { ScExShell } from '../ex-shared/ex-shell';
 
 interface Prefs {

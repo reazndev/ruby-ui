@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCard, RuDescriptionList, RuSection, RuSegmented, RuToggle } from '@ruby/ui';
+import { RuCard, RuDescriptionList, RuSection, RuSegmented, RuToggle } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

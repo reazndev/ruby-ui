@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAutoSkeleton, RuCard, RuMeta, RuSegmented, RuSwitch, RuToggle, RuWell, ruArrowUpRight, ruGitBranch } from '@ruby/ui';
+import { RuAutoSkeleton, RuCard, RuMeta, RuSegmented, RuSwitch, RuToggle, RuWell, ruArrowUpRight, ruGitBranch } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

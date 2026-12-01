@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
-import { RuFieldset, RuNumberField, RuSwitch } from '@ruby/ui';
+import { RuFieldset, RuNumberField, RuSwitch } from '@reazndev/ruby-ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 /** Three billing fields under one legend. */

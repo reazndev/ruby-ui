@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PixelFxMode, PixelFxOptions } from '@ruby/ui';
+import { PixelFxMode, PixelFxOptions } from '@reazndev/ruby-ui';
 import { DEMO, DemoSource, PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
 
 @Component({

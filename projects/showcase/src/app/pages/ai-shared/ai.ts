@@ -1,5 +1,5 @@
 import { DestroyRef, inject } from '@angular/core';
-import { RuButton, RuIcon, RuIconButton } from '@ruby/ui';
+import { RuButton, RuIcon, RuIconButton } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the AI pages. */

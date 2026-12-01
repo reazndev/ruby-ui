@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DotShape, RuAutoSkeleton, RuDotChart, RuIconButton, ruShuffle, skeletonSamples } from '@ruby/ui';
+import { DotShape, RuAutoSkeleton, RuDotChart, RuIconButton, ruShuffle, skeletonSamples } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { DOT_COLORS, TWEAK_IMPORTS } from '../dot-kit/dot-kit';
 

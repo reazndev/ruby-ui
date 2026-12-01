@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSwitch } from '@ruby/ui';
+import { RuSwitch } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** Two settings flip in turn. */

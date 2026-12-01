@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuNumberFlow, ruRefreshCw } from '@ruby/ui';
+import { RuNumberFlow, ruRefreshCw } from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 interface Scenario {

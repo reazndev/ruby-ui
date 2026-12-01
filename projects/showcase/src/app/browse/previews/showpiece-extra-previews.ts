@@ -29,7 +29,7 @@ import {
   ruSparkles,
   ruStar,
   ruZap,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { PreviewStep, previewLoop } from '../preview';
 
 /** Sends a mouse move to `el` at a point given as fractions of its box, as a pointer would. */

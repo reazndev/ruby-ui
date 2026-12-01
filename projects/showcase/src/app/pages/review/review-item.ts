@@ -16,7 +16,7 @@ import {
   ruArrowUpRight,
   ruEye,
   ruEyeOff,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { PAGES } from '../registry';
 import { ReviewItem, ReviewStatus } from './items';
 import { ScPagePreview } from './page-preview';

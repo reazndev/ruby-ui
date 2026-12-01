@@ -4,7 +4,7 @@
 
 | Decision | Choice |
 | --- | --- |
-| Name, package, prefix | `ruby-ui`, `@ruby/ui`, `ru-` |
+| Name, package, prefix | `ruby-ui`, `@reazndev/ruby-ui`, `ru-` |
 | Stack | Angular 22, standalone, signals, SCSS; ng-primitives 0.132 + Angular CDK 22 for behavior |
 | Workspace | Angular CLI: library `projects/ui` + app `projects/showcase` (no Nx, no Storybook yet) |
 | Style | The Linear base only: pill controls, 20px cards, Linear colors, ruby primary |

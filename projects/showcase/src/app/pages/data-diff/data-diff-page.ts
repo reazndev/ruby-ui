@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuDiffLayout, RuDiffView, RuSegmented, RuSwitch, RuToggle } from '@ruby/ui';
+import { RuDiffLayout, RuDiffView, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const PATCH = `

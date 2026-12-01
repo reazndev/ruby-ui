@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuAvatar, RuAvatarGroup, RuAvatarPerson, RuAvatarStatus } from '@ruby/ui';
+import { RuAvatar, RuAvatarGroup, RuAvatarPerson, RuAvatarStatus } from '@reazndev/ruby-ui';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 const NAMES = [

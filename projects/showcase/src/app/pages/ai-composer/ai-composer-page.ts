@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAttachment, RuPromptComposer, RuSegmented, RuSelect, RuToggle, ruPaperclip } from '@ruby/ui';
+import { RuAttachment, RuPromptComposer, RuSegmented, RuSelect, RuToggle, ruPaperclip } from '@reazndev/ruby-ui';
 import { AI_IMPORTS } from '../ai-shared/ai';
 import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
 

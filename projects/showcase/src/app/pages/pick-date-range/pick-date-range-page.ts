@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuDateRangePicker, RuDateRangePickerLook, RuSegmented, RuToggle } from '@ruby/ui';
+import { RuDateRangePicker, RuDateRangePickerLook, RuSegmented, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const today = new Date();

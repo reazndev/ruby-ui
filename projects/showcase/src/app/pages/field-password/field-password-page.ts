@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuPassword, RuPasswordInput, RuPasswordStrength, RuPasswordToggle, RuSwitch } from '@ruby/ui';
+import { RuPassword, RuPasswordInput, RuPasswordStrength, RuPasswordToggle, RuSwitch } from '@reazndev/ruby-ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 @Component({

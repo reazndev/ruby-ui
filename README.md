@@ -1,7 +1,17 @@
 # ruby-ui
 
-Angular 22 + SCSS component library (`@ruby/ui`, prefix `ru`) with Linear-style colors, lowkey 3D
+Angular 22 + SCSS component library (`@reazndev/ruby-ui`, prefix `ru`) with Linear-style colors, lowkey 3D
 surfaces, G2 corners, inverted corners and one global motion speed.
+
+Showcase: https://reazndev.github.io/ruby-ui/
+
+```bash
+npm i @reazndev/ruby-ui
+```
+
+```scss
+@use '@reazndev/ruby-ui/styles/ruby';
+```
 
 ```bash
 npm install

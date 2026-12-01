@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCombobox, RuSwitch } from '@ruby/ui';
+import { RuCombobox, RuSwitch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { PEOPLE } from '../pick-shared/data';
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAutoSkeleton, RuCard, RuStat, ruShuffle } from '@ruby/ui';
+import { RuAutoSkeleton, RuCard, RuStat, ruShuffle } from '@reazndev/ruby-ui';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 
 interface Metric {

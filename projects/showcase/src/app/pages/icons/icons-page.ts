@@ -44,7 +44,7 @@ import {
   ruVolume2,
   ruVolumeX,
   ruX,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const PAIRS: readonly (readonly [RuIconData, RuIconData])[] = [

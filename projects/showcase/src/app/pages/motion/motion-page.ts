@@ -26,7 +26,7 @@ import {
   ruItalic,
   ruRotateCcw,
   ruUnderline,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 const STEPS = ['Origin', 'Direction', 'Blur', 'Spring', 'Speed'] as const;
 const CURVES = [

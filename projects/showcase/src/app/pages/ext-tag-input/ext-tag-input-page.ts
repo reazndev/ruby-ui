@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSwitch, RuTagInput } from '@ruby/ui';
+import { RuSwitch, RuTagInput } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const KNOWN = ['angular', 'design', 'motion', 'tokens', 'a11y', 'icons', 'shape', 'docs', 'release', 'bug', 'perf'];

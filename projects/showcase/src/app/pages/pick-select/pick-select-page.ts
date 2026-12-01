@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSegmented, RuSelect, RuSelectLook, RuSwitch, RuToggle } from '@ruby/ui';
+import { RuSegmented, RuSelect, RuSelectLook, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { PEOPLE, STATUSES } from '../pick-shared/data';
 

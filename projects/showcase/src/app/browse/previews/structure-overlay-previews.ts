@@ -29,7 +29,7 @@ import {
   ruShare,
   ruStar,
   ruTrash2,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { StageFloat } from './stage-float';
 

@@ -21,7 +21,7 @@ import {
   ruDownload,
   ruPlus,
   ruRotateCw,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
 import { MUTED } from './muted';

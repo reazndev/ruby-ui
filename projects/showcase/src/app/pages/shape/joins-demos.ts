@@ -15,7 +15,7 @@ import {
   ruSearch,
   ruUnlink,
   ruUser,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 
 /** Joined group: boxes that touch fuse (with a concave step), a box apart rounds off by its gap. */
 @Component({

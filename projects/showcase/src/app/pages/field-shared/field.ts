@@ -1,5 +1,5 @@
 import { ReactiveFormsModule } from '@angular/forms';
-import { RuDescription, RuError, RuField, RuFormField, RuIcon, RuInput, RuLabel } from '@ruby/ui';
+import { RuDescription, RuError, RuField, RuFormField, RuIcon, RuInput, RuLabel } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the text-entry pages: the page kit, forms and the field building blocks. */

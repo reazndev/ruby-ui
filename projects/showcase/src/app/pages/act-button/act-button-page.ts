@@ -12,7 +12,7 @@ import {
   ruPlus,
   ruTrash2,
   ruUpload,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

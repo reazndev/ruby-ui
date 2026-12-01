@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuMotionGrid, RuMotionGridCell, RuMotionGridPattern } from '@ruby/ui';
+import { RuMotionGrid, RuMotionGridCell, RuMotionGridPattern } from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 @Component({

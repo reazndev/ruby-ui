@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RU_SETTINGS, RuField, RuInput, RuSaveBar, RuSwitch, RuToaster } from '@ruby/ui';
+import { RU_SETTINGS, RuField, RuInput, RuSaveBar, RuSwitch, RuToaster } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Prefs {

@@ -30,7 +30,7 @@ import {
   ruShield,
   ruZap,
   skeletonSamples,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Person extends RuAvatarPerson {

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RU_MENU, RU_PAGE_HEADER, RuButton, RuIcon, RuToaster, ruArchive, ruDownload, ruLink, ruPlus } from '@ruby/ui';
+import { RU_MENU, RU_PAGE_HEADER, RuButton, RuIcon, RuToaster, ruArchive, ruDownload, ruLink, ruPlus } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

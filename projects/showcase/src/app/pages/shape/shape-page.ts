@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, input, signal, viewChildren } from '@angular/core';
-import { RuInteractive, RuLayer, RuShape, badgeNotchShape, notchShape, tabsShape } from '@ruby/ui';
+import { RuInteractive, RuLayer, RuShape, badgeNotchShape, notchShape, tabsShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
 

@@ -14,7 +14,7 @@ import {
   ruSettings,
   ruSun,
   ruTimer,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 
 export interface Key {
   readonly id: number;

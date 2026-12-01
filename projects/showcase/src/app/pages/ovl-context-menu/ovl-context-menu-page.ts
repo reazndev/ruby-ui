@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_MENU, RuIcon, RuKbd, RuLayer, RuShape, ruChevronRight, ruCopy, ruLayers, ruShare, ruTrash2 } from '@ruby/ui';
+import { RU_MENU, RuIcon, RuKbd, RuLayer, RuShape, ruChevronRight, ruCopy, ruLayers, ruShare, ruTrash2 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

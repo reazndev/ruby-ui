@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RuButton, RuStateView, ruArrowLeft } from '@ruby/ui';
+import { RuButton, RuStateView, ruArrowLeft } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCodeBlock, RuSwitch } from '@ruby/ui';
+import { RuCodeBlock, RuSwitch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const TS = `
@@ -33,7 +33,7 @@ const SCSS = `
 
 const JSON_SRC = `
   {
-    "name": "@ruby/ui",
+    "name": "@reazndev/ruby-ui",
     "version": "0.1.0",
     "private": false,
     "peerDependencies": { "@angular/core": "^22.0.0" }
@@ -63,7 +63,7 @@ const BASH = `
       </sc-section>
       <sc-section title="No file name, no copy">
         <div class="grid">
-          <ru-code-block lang="bash" [lineNumbers]="false" code="npm i @ruby/ui" />
+          <ru-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
           <ru-code-block lang="bash" [lineNumbers]="false" [copyable]="false" code="npx ng build ui" />
         </div>
       </sc-section>

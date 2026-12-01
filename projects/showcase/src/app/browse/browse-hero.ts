@@ -22,7 +22,7 @@ import {
   RuToggle,
   ruRotateCcw,
   ruSearch,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { BROWSE_SEARCH_ID } from './search-id';
 
 const BACKDROPS = [
@@ -41,7 +41,7 @@ type HeadlineFx = (typeof HEADLINE_FX)[number]['value'];
 
 const BACKDROP_KEY = 'sc-browse-backdrop';
 const HEADLINE_KEY = 'sc-browse-headline';
-const INSTALL = 'npm i @ruby/ui';
+const INSTALL = 'npm i @reazndev/ruby-ui';
 
 function stored<T extends string>(key: string, options: readonly { value: T }[], fallback: T): T {
   try {

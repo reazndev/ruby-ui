@@ -30,7 +30,7 @@ import {
   ruTriangleAlert,
   ruVolume2,
   ruVolumeX,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { hot, press } from './sim';
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { DOT_FONT_3X5, DOT_FONT_5X7, DotShape, DotTransitionName, RuDotText } from '@ruby/ui';
+import { DOT_FONT_3X5, DOT_FONT_5X7, DotShape, DotTransitionName, RuDotText } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { DOT_COLORS, TWEAK_IMPORTS, every } from '../dot-kit/dot-kit';
 

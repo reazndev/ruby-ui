@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuHoverZone, RuInteractive, RuLayer, RuShape } from '@ruby/ui';
+import { RuHoverZone, RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { NotchDemo } from '../shape/shape-page';
 

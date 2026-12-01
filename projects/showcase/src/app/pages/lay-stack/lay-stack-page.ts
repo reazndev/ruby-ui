@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButtonGroup, RuCard, RuChip, RuCluster, RuGrid, RuSlider, RuSpace, RuStack } from '@ruby/ui';
+import { RuButtonGroup, RuCard, RuChip, RuCluster, RuGrid, RuSlider, RuSpace, RuStack } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

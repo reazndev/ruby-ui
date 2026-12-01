@@ -22,7 +22,7 @@ import {
   ruChevronRight,
   ruCopy,
   ruSparkles,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { PreviewState, previewLoop } from '../preview';
 
 

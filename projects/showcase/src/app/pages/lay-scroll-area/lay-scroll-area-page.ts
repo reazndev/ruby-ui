@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCard, RuChip, RuScrollArea, RuScrollEdge, RuSegmented, RuSurface, RuSwitch, RuToggle } from '@ruby/ui';
+import { RuCard, RuChip, RuScrollArea, RuScrollEdge, RuSegmented, RuSurface, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 const ROWS = [

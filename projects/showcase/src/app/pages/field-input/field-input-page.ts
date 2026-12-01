@@ -13,7 +13,7 @@ import {
   ruLink,
   ruMail,
   ruX,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 /** An email control that is already touched and invalid, to show the error state. */

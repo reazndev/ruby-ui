@@ -1,5 +1,5 @@
 import { Injectable, Signal, Type, effect, inject, signal, untracked } from '@angular/core';
-import { RuMotion } from '@ruby/ui';
+import { RuMotion } from '@reazndev/ruby-ui';
 
 /**
  * The preview contract. A preview is a small standalone component that shows one component in

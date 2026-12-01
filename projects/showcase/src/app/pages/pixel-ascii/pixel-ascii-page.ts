@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { ASCII_RAMP, AsciiOptions } from '@ruby/ui';
+import { ASCII_RAMP, AsciiOptions } from '@reazndev/ruby-ui';
 import { DEMO, DemoSource, NOTCH, PIXEL_IMPORTS, REPLAY_ICON } from '../pixel-shared/pixel-shared';
 
 const BLOCKS = ' .·:░▒▓█';
