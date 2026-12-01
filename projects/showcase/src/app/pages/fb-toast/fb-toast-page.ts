@@ -48,7 +48,9 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
           <ru-segmented [value]="badge()" (valueChange)="badge.set($event ?? 'notch')" aria-label="Badge">
             <button ruToggle="notch">Notch</button>
             <button ruToggle="inline">Inline</button>
+            <button ruToggle="none">None</button>
           </ru-segmented>
+          <ru-switch [(checked)]="tint">Tint</ru-switch>
           <ru-switch [(checked)]="withAction">Action</ru-switch>
           <ru-segmented [value]="duration()" (valueChange)="duration.set($event ?? 4000)" aria-label="Duration">
             @for (d of durations; track d) {
@@ -81,6 +83,27 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
         </div>
       </sc-section>
 
+      <sc-section title="No badge">
+        <div class="grid">
+          @for (s of statuses; track s.title) {
+            <ru-toast-card badge="none" [status]="s.status!" [heading]="s.title" [body]="s.body" />
+          }
+          <ru-toast-card badge="none" status="neutral" heading="Invite sent" body="mara@ruby.dev can join now" actionLabel="Undo" closable />
+          <ru-toast-card badge="none" status="success" heading="Saved" />
+        </div>
+      </sc-section>
+
+      <sc-section title="Tinted">
+        <div class="grid">
+          @for (s of statuses; track s.title) {
+            <ru-toast-card badge="none" tint [status]="s.status!" [heading]="s.title" [body]="s.body" />
+          }
+          <ru-toast-card badge="none" tint status="neutral" heading="Invite sent" body="mara@ruby.dev can join now" actionLabel="Undo" closable />
+          <ru-toast-card badge="inline" tint status="success" heading="Deployed" body="main is live on production" />
+          <ru-toast-card tint status="danger" heading="Build failed" body="2 errors in app.ts" actionLabel="Logs" />
+        </div>
+      </sc-section>
+
       <sc-section title="With action and dismiss">
         <div class="grid">
           <ru-toast-card status="danger" heading="Build failed" body="2 errors in app.ts" actionLabel="Logs" closable />
@@ -105,6 +128,7 @@ export class FbToastPage {
   protected readonly placement = signal<RuToastPlacement>('bottom-end');
   protected readonly status = signal<RuToastStatus>('success');
   protected readonly badge = signal<RuToastBadge>('notch');
+  protected readonly tint = signal(false);
   protected readonly withAction = signal(false);
   protected readonly duration = signal(4000);
   protected readonly durations = [2000, 4000, 10000];
@@ -126,6 +150,7 @@ export class FbToastPage {
       ...base,
       placement: this.placement(),
       badge: this.badge(),
+      tint: this.tint(),
       duration: this.duration(),
       action: this.withAction() ? { label: pick === 'danger' ? 'Logs' : 'Undo', run: () => {} } : undefined,
     });
@@ -142,7 +167,7 @@ export class FbToastPage {
           success: (n) => ({ title: 'Deployed', body: `Preview ready in ${n}s` }),
           error: { title: 'Deploy failed', body: 'The build timed out', action: { label: 'Retry', run: () => this.promise() } },
         },
-        { placement: this.placement(), badge: this.badge() },
+        { placement: this.placement(), badge: this.badge(), tint: this.tint() },
       )
       .catch(() => {});
   }
