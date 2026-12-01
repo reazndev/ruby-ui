@@ -12,7 +12,7 @@ import {
   ruEyeOff,
   ruItalic,
   ruUnderline,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

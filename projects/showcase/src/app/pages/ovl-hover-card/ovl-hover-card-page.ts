@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuHoverCard, RuHoverCardTrigger, RuIcon, ruCalendar, ruExternalLink } from '@ruby/ui';
+import { RuHoverCard, RuHoverCardTrigger, RuIcon, ruCalendar, ruExternalLink } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 

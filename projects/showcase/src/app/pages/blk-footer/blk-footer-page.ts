@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBlockLayout, RuSiteFooter } from '@ruby/ui';
+import { RuBlockLayout, RuSiteFooter } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { FOOTER } from '../blk-shared/blk-data';
 import { ScBlockSettings } from '../blk-shared/blk-settings';

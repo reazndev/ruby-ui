@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuShape } from '@ruby/ui';
+import { RuShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const HUES = ['gray', 'ruby', 'red', 'pink', 'orange', 'amber', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'purple'];

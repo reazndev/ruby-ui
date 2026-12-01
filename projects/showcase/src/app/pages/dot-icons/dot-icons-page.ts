@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DOT_ICON_NAMES, DotIconName, DotShape, DotTransitionName, RuDotIcon, RuHoverZone, RuInteractive } from '@ruby/ui';
+import { DOT_ICON_NAMES, DotIconName, DotShape, DotTransitionName, RuDotIcon, RuHoverZone, RuInteractive } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { DOT_COLORS, TWEAK_IMPORTS, every } from '../dot-kit/dot-kit';
 

@@ -31,7 +31,7 @@ import {
   ruLink,
   ruSparkles,
   ruUnderline,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { FIT } from './fit';
 

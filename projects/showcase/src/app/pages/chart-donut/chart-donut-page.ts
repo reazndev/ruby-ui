@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuButton, RuCard, RuChartSlice, RuDonutChart, RuSegmented, RuToggle, ruShuffle } from '@ruby/ui';
+import { RuButton, RuCard, RuChartSlice, RuDonutChart, RuSegmented, RuToggle, ruShuffle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { jitter } from '../chart-data/chart-data';
 

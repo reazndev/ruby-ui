@@ -10,7 +10,7 @@ import {
   RuShape,
   RuSwitch,
   RuToggle,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface BoxItem {

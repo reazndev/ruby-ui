@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSlidingNumber, RuSwitch, ruMinus, ruPlus, ruShuffle } from '@ruby/ui';
+import { RuSlidingNumber, RuSwitch, ruMinus, ruPlus, ruShuffle } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({

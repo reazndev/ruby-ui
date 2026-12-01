@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuMeta, RuMetaItem, RuRelativeTimePipe, ruClock, ruGitBranch, ruMessageCircle, ruUser } from '@ruby/ui';
+import { RuMeta, RuMetaItem, RuRelativeTimePipe, ruClock, ruGitBranch, ruMessageCircle, ruUser } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

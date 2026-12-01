@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuDock, RuDockItem, ruCalendar, ruHouse, ruImage, ruMail, ruMessageCircle, ruMusic, ruSettings } from '@ruby/ui';
+import { RuDock, RuDockItem, ruCalendar, ruHouse, ruImage, ruMail, ruMessageCircle, ruMusic, ruSettings } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const APPS: RuDockItem[] = [

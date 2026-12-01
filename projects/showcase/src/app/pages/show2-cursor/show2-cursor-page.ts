@@ -15,7 +15,7 @@ import {
   ruSparkles,
   ruStar,
   ruZap,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);

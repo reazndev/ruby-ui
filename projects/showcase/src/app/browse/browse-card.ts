@@ -15,7 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DotIconName, RuLayer, RuShape, RuCard, RuCardAction, RuDotIcon, RuIcon, RuMotion, ruArrowUpRight } from '@ruby/ui';
+import { DotIconName, RuLayer, RuShape, RuCard, RuCardAction, RuDotIcon, RuIcon, RuMotion, ruArrowUpRight } from '@reazndev/ruby-ui';
 import { ShowcasePage } from '../pages/registry';
 import { watchInView } from './in-view';
 import { PreviewEntry, PreviewState } from './preview';

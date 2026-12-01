@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RU_AUTH_FORM, RuAuthStep, RuAuthSurface, RuDotIcon, RuSegmented, RuToaster, RuToggle } from '@ruby/ui';
+import { RU_AUTH_FORM, RuAuthStep, RuAuthSurface, RuDotIcon, RuSegmented, RuToaster, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Demo {

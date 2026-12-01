@@ -19,7 +19,7 @@ import {
   ruPhone,
   ruShare,
   ruUpload,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** The island hangs from the top edge and morphs between a call, an upload and rest. */

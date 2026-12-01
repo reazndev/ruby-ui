@@ -32,7 +32,7 @@ import {
   ruUser,
   ruUsers,
   ruZap,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /**

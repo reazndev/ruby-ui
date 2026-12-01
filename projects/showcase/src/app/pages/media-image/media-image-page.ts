@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuAutoSkeleton, RuImage, RuSegmented, RuToggle, ruRotateCcw, skeletonSamples } from '@ruby/ui';
+import { RuAutoSkeleton, RuImage, RuSegmented, RuToggle, ruRotateCcw, skeletonSamples } from '@reazndev/ruby-ui';
 import { COVERS, DemoPhoto, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/media';
 
 const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };

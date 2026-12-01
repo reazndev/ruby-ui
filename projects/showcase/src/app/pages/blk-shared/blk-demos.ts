@@ -18,7 +18,7 @@ import {
   ruArrowRight,
   ruLayoutGrid,
   ruLayoutList,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { HERO_WORDS } from './blk-data';
 
 /** The hero with demo copy, shared by the hero page and the landing page. */

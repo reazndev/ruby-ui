@@ -12,7 +12,7 @@ import {
   RuToggle,
   ruArrowUpRight,
   ruPlus,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

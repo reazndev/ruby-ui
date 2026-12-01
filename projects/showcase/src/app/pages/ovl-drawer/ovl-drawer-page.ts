@@ -13,7 +13,7 @@ import {
   ruClock,
   ruFilter,
   ruMapPin,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 

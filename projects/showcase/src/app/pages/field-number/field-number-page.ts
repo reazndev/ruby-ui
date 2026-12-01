@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
-import { RuNumberField, RuNumberFieldButtons, ruUsers } from '@ruby/ui';
+import { RuNumberField, RuNumberFieldButtons, ruUsers } from '@reazndev/ruby-ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 @Component({

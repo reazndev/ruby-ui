@@ -20,7 +20,7 @@ import {
   RuTimeField,
   rankOptions,
   ruSearch,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop, typing } from '../preview';
 
 const STATUSES: RuPickOption[] = [

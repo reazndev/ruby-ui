@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuFab, RuSwitch, ruPencil, ruPlus } from '@ruby/ui';
+import { RuFab, RuSwitch, ruPencil, ruPlus } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

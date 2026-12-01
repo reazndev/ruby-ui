@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DotFrame, DotLoop, DotShape, DotTransitionName, RU_DURATION, RuDotMatrix, dotIcon, dotText } from '@ruby/ui';
+import { DotFrame, DotLoop, DotShape, DotTransitionName, RU_DURATION, RuDotMatrix, dotIcon, dotText } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { TWEAK_IMPORTS, every } from '../dot-kit/dot-kit';
 

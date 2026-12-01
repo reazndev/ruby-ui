@@ -28,7 +28,7 @@ import {
   ruType,
   ruX,
   ruZap,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { PreviewState, previewLoop } from '../preview';
 import { FIT } from './fit';
 

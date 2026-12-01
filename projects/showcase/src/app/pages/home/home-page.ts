@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuButton, RuSegmented, RuToggle, provideRuOverlays } from '@ruby/ui';
+import { RuButton, RuSegmented, RuToggle, provideRuOverlays } from '@reazndev/ruby-ui';
 import { BrowseCard } from '../../browse/browse-card';
 import { BrowseHero } from '../../browse/browse-hero';
 import { PREVIEWS } from '../../browse/previews';

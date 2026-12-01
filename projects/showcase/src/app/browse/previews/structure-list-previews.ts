@@ -20,7 +20,7 @@ import {
   ruInbox,
   ruSend,
   ruStar,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** Two rows open and close in turn; the height animates and the chevron turns. */

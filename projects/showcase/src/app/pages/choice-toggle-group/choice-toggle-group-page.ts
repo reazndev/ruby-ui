@@ -13,7 +13,7 @@ import {
   ruCode,
   ruItalic,
   ruUnderline,
-} from '@ruby/ui';
+} from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_NAV_MENU, RuIcon, RuNavMenuVariant, RuSegmented, RuSwitch, RuToggle, ruBox, ruCode, ruFileText, ruGlobe, ruLayers, ruMessageCircle, ruSparkles, ruUsers, ruZap } from '@ruby/ui';
+import { RU_NAV_MENU, RuIcon, RuNavMenuVariant, RuSegmented, RuSwitch, RuToggle, ruBox, ruCode, ruFileText, ruGlobe, ruLayers, ruMessageCircle, ruSparkles, ruUsers, ruZap } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

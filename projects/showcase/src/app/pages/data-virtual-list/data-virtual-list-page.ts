@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButton, RuSegmented, RuToggle, RuVirtualItem, RuVirtualList, RuVirtualListLook, ruRotateCw } from '@ruby/ui';
+import { RuButton, RuSegmented, RuToggle, RuVirtualItem, RuVirtualList, RuVirtualListLook, ruRotateCw } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { LOGS } from '../data-shared/demo-data';
 import { demoLoad } from '../data-shared/demo-load';

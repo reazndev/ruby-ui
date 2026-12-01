@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuIconButton, RuSwitch, RuTopBar, ruBell, ruSearch } from '@ruby/ui';
+import { RuIconButton, RuSwitch, RuTopBar, ruBell, ruSearch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

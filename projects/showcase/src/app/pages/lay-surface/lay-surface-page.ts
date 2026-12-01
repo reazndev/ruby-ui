@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSegmented, RuSurface, RuToggle, RuWell, ruUpload } from '@ruby/ui';
+import { RuSegmented, RuSurface, RuToggle, RuWell, ruUpload } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
