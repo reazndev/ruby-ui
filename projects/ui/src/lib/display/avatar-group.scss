@@ -8,8 +8,7 @@
     '.ru-avatar',
     calc(var(--group-size) * 0.3),
     var(--fan-gap),
-    '[data-open]',
-    translate var(--t-hover) var(--ease-out)
+    '[data-open]'
   );
 }
 .ru-avatar-group-row {
@@ -27,5 +26,4 @@
 .ru-avatar-group[data-open] .ru-avatar-group-row > .ru-avatar::after {
   inset: 0 calc(max(0px, var(--fan-gap)) / -2);
 }
-.ru-avatar-group-row > .ru-avatar:hover { translate: 0 0.5px; }
 .ru-avatar-group-row > .ru-avatar:focus-visible > .ru-avatar-body { --s-focus: 1; }
