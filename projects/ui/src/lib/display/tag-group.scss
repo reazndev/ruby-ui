@@ -40,6 +40,8 @@
 
   &:has(.ru-tag-x) { padding-right: 4px; }
   &[data-disabled] { cursor: not-allowed; }
+  // A single disabled tag dims itself; a disabled group dims as a whole.
+  .ru-tag-group:not([data-disabled]) > &[data-disabled] { opacity: var(--disabled-opacity); }
 
   // Picked: the fused +1 surface (`ru-fuse`) draws the paint, so runs of picked tags share one pill.
   &[data-selected] {

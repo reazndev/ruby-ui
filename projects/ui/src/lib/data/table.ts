@@ -183,7 +183,7 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
           }
           <table cdk-table [dataSource]="rows()" [trackBy]="trackBy()" [multiTemplateDataRows]="!!detail()">
             <ng-container cdkColumnDef="ru-expand" [sticky]="pinnedStart()">
-              <th cdk-header-cell *cdkHeaderCellDef class="ru-table-expand"><span class="ru-sr-only">Details</span></th>
+              <th cdk-header-cell *cdkHeaderCellDef class="ru-table-expand" aria-label="Details"></th>
               <td cdk-cell *cdkCellDef="let row" class="ru-table-expand">
                 <button
                   type="button"
@@ -400,6 +400,12 @@ export class RuTable<T> {
     afterNextRender(() => {
       const zone = hoverZone(this.host.querySelector<HTMLElement>('tbody')!, 'tr.ru-table-row');
       destroyRef.onDestroy(() => zone.destroy());
+      // Row details stay in view while the columns scroll sideways: they take the scroller's width.
+      const scroll = this.host.querySelector<HTMLElement>('.ru-table-scroll');
+      if (!scroll) return;
+      const sizes = new ResizeObserver(() => this.host.style.setProperty('--table-view-w', `${scroll.clientWidth}px`));
+      sizes.observe(scroll);
+      destroyRef.onDestroy(() => sizes.disconnect());
     });
   }
 

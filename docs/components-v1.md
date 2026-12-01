@@ -105,6 +105,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Listbox | Built `/pick-listbox`; options: `look` raised (default), pill | A selectable list with keyboard navigation; base for select and combobox. | ng-primitives listbox | sketch `.menu` items | P0 | Highlight is a sliding indicator, not per-item fill. |
 | Select | Built `/pick-select`; optional `search` in the popover | A button that opens a list to pick one value. | ng-primitives select | Linear select | P1 | Trigger +1 pill, panel +2. Panel scales from the trigger. |
 | Combobox | Built `/pick-combobox` | A text field with a filtered list of suggestions. | ng-primitives combobox | cmdk filtering | P1 | Uses command-score for ranking. |
+| Autocomplete | Built `/pick-autocomplete` | A free-text field that suggests completions; any text is valid. | ng-primitives combobox | Mantine Autocomplete | P1 | Command-score ranking; Enter keeps the typed text unless a row is active; no empty panel. |
 | Multi-select | Built `/pick-multi-select`; options: `look` chips (default), count | A combobox that picks several values shown as chips. | ng-primitives combobox | Linear labels | P1 | Depends on chip and tag input. |
 | Calendar | Built `/pick-calendar`; options: `view` month (default), week; range calendar with the pill band | A month grid for picking dates. | ng-primitives date-picker | — | P1 | Month change slides; selected day ruby. |
 | Date picker | Built `/pick-date-picker`; options: `look` presets (default), field, segments | A field that opens a calendar in a popover. | ng-primitives date-picker | — | P1 | Natural-language input ("next fri") is P2. |
@@ -124,6 +125,8 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Alert dialog | Built `/ovl-alert-dialog` | A dialog that asks to confirm a risky action. | ng-primitives dialog (role alertdialog) | — | P1 | Primary action on the right; danger variant. |
 | Drawer | Built `/ovl-drawer`; options: `side` bottom (default, snap points), right | A bottom or side sheet that follows the finger and snaps. | ng-primitives dialog + custom drag | Vaul (reimplement drag and snap points) | P1 | Mobile replacement for dialog and popover. Handle is a −1 pill. |
 | Hover card | Built `/ovl-hover-card`; options: `arrow` true (default), false | A preview card shown on hover over a link or avatar. | ng-primitives preview-card | — | P2 | Layer +2. |
+| Menubar | Built `/ovl-menubar`; options: `surface` well (default), none | File / Edit / View entries that open `ru-menu`s. | ng-primitives menu trigger + roving focus | macOS menu bar, shadcn Menubar | P1 | Hover or ← → switches menus once one is open; one sliding highlight that rises to +1 on the open entry. |
+| Tour | Built `/ovl-tour` | A spotlight walkthrough with a step card. | ng-primitives overlay (floating-ui) | Mantine Tour, Ark Tour | P1 | G2 hole cut from the scrim by the shape engine; the hole travels between targets, the card glides and its text slides. |
 | Morphing popover | Built `/show-morph-popover`; options: `variant` pill (default), corner | A trigger that grows into its popover. | ng-primitives popover + layout transition | Motion Primitives morphing popover | P2 | Depends on FLIP effect and shape engine animating radius. |
 | Morphing dialog | Built `/show-morph-dialog`; options: `variant` stack (default), split | A card that expands into a full dialog. | ng-primitives dialog + layout transition | Motion Primitives morphing dialog | P2 | Used by project showcase. |
 | Toaster | Built `/fb-toast` | A stack of toasts that expands on hover and dismisses by swipe. | ng-primitives toast | Sonner (MIT), sketch `toaster` | P0 | Toast shape uses `badge-notch` around the icon. Layer +2. |
@@ -163,8 +166,12 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Table | Built `/data-table`; options: `look` lines (default), panel, pills | A data table with sticky header, sorting and row selection. | CDK table | sketch `.tbl` | P1 | Tabular numbers; row lines from `--row-line`. Sits on 0 or inside a panel. |
+| Table | Built `/data-table`; options: `look` lines (default), panel, pills | A data table with sticky header, sorting and row selection; filter toolbar, column menu, resize, pinned columns and row details. | CDK table | sketch `.tbl` | P1 | Tabular numbers; row lines from `--row-line`. Sits on 0 or inside a panel. |
 | Badge | Built `/disp-badge` | A small count or status label. | Custom | — | P1 | Numbers use sliding number. Status colors needed. |
+| Indicator | Built `/disp-indicator` | A dot or count pinned to a corner of an avatar, icon or button. | Custom | Mantine Indicator, MUI Badge | P1 | The content gets a concave pocket around the mark (shape-engine G2 outline); counts roll. Class `RuIndicatorBadge`. |
+| Tag group | Built `/disp-tag-group` | Selectable or removable tags with one tab stop. | ng-primitives roving focus | React Aria TagGroup | P1 | Picked neighbours fuse across the gap (`ru-fuse`); tags scale in and fold away. |
+| Countdown | Built `/disp-countdown`; options: `look` inline (default), tiles | Time left to a moment or through a span. | Custom | — | P2 | Units roll down with the sliding number; a non-live timer for screen readers. |
+| Typography | Built `/disp-prose` | Prose styles, a pull-quote card and a sweeping highlight. | Custom | Tailwind Typography, shadcn Typography | P1 | `[ruProse]`, `ru-blockquote` (badge-notch card), `mark[ruMark]`. |
 | Chip | Built `/disp-chip`; options: `variant` sunken (default), raised, tint | A compact label, filter or removable tag. | ng-primitives toggle (filter) / Custom | sketch `.chip` | P1 | Pill; removable variant animates out. |
 | Avatar | Built `/disp-avatar`; inverted ring cuts the content | A user image with initials fallback and status dot. | ng-primitives avatar | — | P1 | Status dot sits in a `badge-notch` style cutout. |
 | Avatar group | Built `/disp-avatar`; fans out on hover, names in tooltips | Overlapping avatars with a "+n" count. | ng-primitives avatar | — | P2 | Each avatar cut around its neighbor (inverted ring). |
@@ -229,6 +236,8 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Streaming text | Built `/ai-streaming` | Text that reveals smoothly as tokens arrive. | Custom | — | P1 | Fades in by word; no caret jump. |
 | Reasoning block | Built `/ai-reasoning` | A collapsible "thinking" or tool-call section. | ng-primitives collapsible | — | P2 | Shimmer label while running. |
 | Suggestion chips | Built `/ai-suggestions` | Starter prompts below the composer. | Custom | — | P2 | Chips stagger in. |
+| Message scroller | Built `/ai-scroller` | A scroller that follows new content, with a jump pill that counts new entries. | ng-primitives thread | shadcn Message Scroller | P1 | `ru-thread` uses the same jump pill. |
+| Citation | Built `/ai-citation`; options: `look` number (default), chip | An inline source marker with a hover card. | ng-primitives preview card | shadcn Marker, Perplexity | P1 | Site, title, snippet and address in the card. |
 
 ## Effects
 

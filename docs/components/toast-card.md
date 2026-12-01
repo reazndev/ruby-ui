@@ -53,7 +53,7 @@ save(): void {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`body: string = –`<br>`icon: RuIconData = –`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
+| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`body: string = –`<br>`icon: RuIconData = –`<br>`badge: 'notch' \| 'inline' = 'notch'`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
 | `ru-toast` (RuToast) | – |
 <!-- api:end -->
 

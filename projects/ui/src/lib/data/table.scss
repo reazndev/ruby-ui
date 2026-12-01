@@ -31,6 +31,8 @@
 }
 
 .ru-table-scroll {
+  // The CDK's sticky cells carry their own z-index; keep it inside the table, under any popup.
+  isolation: isolate;
   max-height: var(--table-max-h, none);
   overflow: auto;
   overscroll-behavior-x: contain;
@@ -360,6 +362,10 @@
   background: none;
 }
 .ru-table-detail-clip {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--table-view-w, 100%);
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows var(--t-enter) var(--ease-out);

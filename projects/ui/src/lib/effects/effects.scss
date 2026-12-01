@@ -5,8 +5,9 @@
 // direction when it first scrolls into view. Wraps across lines (each line gets its own band).
 .ru-mark {
   --mark: var(--accent-fg);
-  padding: 0.04em 0.18em;
-  margin: 0 -0.06em;
+  // The band reaches a little past the letters without moving them.
+  padding: 0.04em 0.16em;
+  margin: 0 -0.16em;
   border-radius: 0.3em;
   color: inherit;
   background-color: transparent;

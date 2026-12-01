@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   ViewEncapsulation,
+  afterNextRender,
   booleanAttribute,
   computed,
   inject,
@@ -86,7 +87,7 @@ const asTag = <T>(t: T | RuTag<T>): RuTag<T> =>
         [attr.data-selected]="isSelected(tag.value) ? '' : null"
         [attr.data-disabled]="tag.disabled || disabled() ? '' : null"
         [attr.data-tone]="tag.tone ?? null"
-        animate.enter="ru-tag-in"
+        [animate.enter]="settled() ? 'ru-tag-in' : ''"
         (click)="toggle(tag)"
         (keydown)="key($event, tag)"
       >
@@ -142,7 +143,11 @@ export class RuTagGroup<T = string> {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly leaving = new Set<T>();
 
+  /** After the first render: only tags added later scale in, so the fused pills measure full-size tags. */
+  protected readonly settled = signal(false);
+
   constructor() {
+    afterNextRender(() => this.settled.set(true));
     ngpRovingFocusGroup({ orientation: signal('horizontal'), wrap: signal(true), disabled: this.disabled });
   }
 

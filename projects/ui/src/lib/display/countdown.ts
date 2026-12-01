@@ -23,7 +23,9 @@ export type RuCountdownFormat = 'auto' | 'dhms' | 'hms' | 'ms';
 /** `inline`: digits in the text flow with colons. `tiles`: one raised tile per unit with its name under it. */
 export type RuCountdownLook = 'inline' | 'tiles';
 
-type Unit = 'd' | 'h' | 'm' | 's';
+/** A unit of time the countdown can show. */
+export type RuCountdownUnit = 'd' | 'h' | 'm' | 's';
+type Unit = RuCountdownUnit;
 
 const MS: Record<Unit, number> = { d: 86_400_000, h: 3_600_000, m: 60_000, s: 1000 };
 /** Largest value per unit, so wrapping columns roll the short way (59 → 00, not through 60–99). */
@@ -112,7 +114,7 @@ export class RuCountdown {
   readonly format = input<RuCountdownFormat>('auto');
   readonly look = input<RuCountdownLook>('inline');
   /** Unit names under the tiles. Defaults to English short names. */
-  readonly unitLabels = input<Partial<Record<Unit, string>>>({});
+  readonly unitLabels = input<Partial<Record<RuCountdownUnit, string>>>({});
   /** Words announced when the time runs out. */
   readonly endedText = input('Time is up');
 

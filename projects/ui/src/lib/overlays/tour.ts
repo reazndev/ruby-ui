@@ -273,7 +273,7 @@ export class RuTour {
       untracked(() => {
         if (!this.overlay) return;
         if (open && !this.overlay.isOpen()) this.show();
-        else if (!open && this.overlay.isOpen()) this.hide();
+        else if (!open) this.hide();
       });
     });
 

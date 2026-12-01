@@ -10,6 +10,7 @@ const display = () => import('./previews/display-previews');
 const overlay = () => import('./previews/overlay-previews');
 const showpiece = () => import('./previews/showpiece-previews');
 const pixel = () => import('./previews/pixel-previews');
+const fresh = () => import('./previews/new-component-previews');
 
 /**
  * Live previews for the browse grid, by page path (see pages/registry.ts). Pages without an entry
@@ -47,6 +48,14 @@ export const PREVIEWS: Record<string, PreviewEntry> = {
   'show-island': { load: () => showpiece().then((m) => m.IslandPreview), size: 'wide' },
   'show-morph-popover': { load: () => showpiece().then((m) => m.MorphPopoverPreview), size: 'wide' },
   'ai-composer': { load: () => showpiece().then((m) => m.ComposerPreview), size: 'wide' },
+  'ovl-menubar': { load: () => fresh().then((m) => m.MenubarPreview) },
+  'disp-indicator': { load: () => fresh().then((m) => m.IndicatorPreview) },
+  'disp-tag-group': { load: () => fresh().then((m) => m.TagGroupPreview) },
+  'disp-countdown': { load: () => fresh().then((m) => m.CountdownPreview) },
+  'disp-prose': { load: () => fresh().then((m) => m.ProsePreview) },
+  'pick-autocomplete': { load: () => fresh().then((m) => m.AutocompletePreview) },
+  'ai-citation': { load: () => fresh().then((m) => m.CitationPreview) },
+  'ai-scroller': { load: () => fresh().then((m) => m.ScrollerPreview) },
   ...CONTROLS_PREVIEWS,
   ...STRUCTURE_PREVIEWS,
   ...SURFACES_PREVIEWS,
