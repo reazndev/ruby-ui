@@ -1,0 +1,91 @@
+---
+name: Multi-select
+group: Pickers
+classes: [RuMultiSelect]
+selectors: [ru-multi-select]
+showcase: /pick-multi-select
+summary: A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees
+layer: −1 field with sunken chips, +2 suggestion panel
+related: [combobox, listbox, chip, select]
+---
+
+# Multi-select
+
+A combobox that picks several values on the ng-primitives combobox. Picked values sit in the field as
+chips (the field grows to fit them), or as a rolling count.
+
+## Use it when / not when
+
+- Use it for several values from one known set, where each pick should stay visible: labels,
+  assignees, tags.
+- One value: [select](select.md) or [combobox](combobox.md).
+- Several values that fit on screen as visible rows: [listbox](listbox.md) with `mode="multiple"`.
+- Free-text tags the user invents: this picks from `options` only.
+
+## Quick start
+
+```ts
+import { RuMultiSelect, RuPickOption } from '@reazndev/ruby-ui';
+// imports: [RuMultiSelect]
+
+labels: RuPickOption<string>[] = [
+  { value: 'bug', label: 'Bug' },
+  { value: 'design', label: 'Design' },
+];
+picked = signal<string[]>(['bug']);
+```
+
+```html
+<ru-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-multi-select` | `options: readonly RuPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`loading: boolean = false` |
+<!-- api:end -->
+
+## Options
+
+| Option | Looks like | Use it for |
+|---|---|---|
+| `look="chips"` (default) | Chips in the field before the text; the field grows to fit them | Up to a handful of picks that the user should read |
+| `look="count"` | A rolling count in the field; ticks in the list show which are on | Many picks, or a narrow field |
+
+- `placeholder` defaults to "Add", and hides once chips are shown.
+- `loading` shows skeleton rows in the open list.
+
+## Patterns
+
+```html
+<!-- Chips -->
+<ru-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+
+<!-- Count in a narrow filter bar -->
+<ru-multi-select look="count" [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+```
+
+## Design advice
+
+- Use chips when the picks are worth reading in place. Switch to `count` when the chips would push
+  the text out of a narrow field.
+- Keep labels short. Each chip shows its full label, so long names make the field grow.
+- Pick the list order yourself if it matters: `value` keeps the order the user picked in.
+
+## Accessibility and motion
+
+- Combobox keys come from ng-primitives. Backspace in an empty field removes the last chip.
+- Each chip's remove button is named "Remove <label>".
+- Name the field with `aria-label`.
+- Motion: a new chip scales in and its neighbours glide over; a removed chip folds away. Under
+  `count` the number rolls. Reduced motion starts at Instant.
+
+## Gotchas
+
+- `value` is an array in pick order. It is never a single value.
+- The query clears after each pick, so the user can type the next label at once.
+- Not a form control. Bind `[(value)]`.
+- Chips use the option's `label` only; an option's `hint` and `icon` are not shown in the field.
+

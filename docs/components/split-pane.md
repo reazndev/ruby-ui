@@ -1,0 +1,99 @@
+---
+name: Split pane
+group: Layout and surfaces
+classes: [RuSplitPane]
+selectors: [ru-split-pane]
+showcase: /ext-split-pane
+summary: Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors
+layer: −1 for the divider grip; the panes paint their own
+related: [scroll-area, separator, stack-cluster-grid, sidebar]
+---
+
+# Split pane
+
+Two panes with a divider the user drags or steps with the arrow keys. The start pane's share is a percentage bound with `[(size)]`.
+
+## Use it when / not when
+
+- Two panes the user resizes: a file list and an editor, a navigation column and content.
+- An app shell whose sidebar collapses: [sidebar](sidebar.md).
+- A fixed two-column layout that never resizes: [stack-cluster-grid](stack-cluster-grid.md).
+- A line between two items that do not resize: [separator](separator.md).
+- More than two panes: nest split panes, as the showcase does.
+
+## Quick start
+
+```ts
+import { RuSplitPane } from '@reazndev/ruby-ui';
+// imports: [RuSplitPane]
+```
+
+```html
+<ru-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]" style="height: 320px">
+  <nav ruStart>…</nav>
+  <main ruEnd>…</main>
+</ru-split-pane>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-split-pane` | `[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` |
+<!-- api:end -->
+
+## Options
+
+| Input | Default | Meaning |
+|---|---|---|
+| `[(size)]` | `50` | The start pane's share in percent. Two-way |
+| `orientation` | `horizontal` | `horizontal` puts the panes side by side; `vertical` stacks them |
+| `min` | `120` | The smallest either pane may get, in px, also while the container shrinks |
+| `snaps` | `[]` | Stops in percent. A release lands on the nearest one; arrow keys hop between them |
+| `ticks` | `end` | Edge that draws a tick per stop: `start` (top or left), `end` (bottom or right), `none` |
+| `aria-label` | `Resize panes` | The name of the divider |
+
+## Patterns
+
+```html
+<!-- Nested: a navigation column, and a vertical split on the right -->
+<ru-split-pane [(size)]="outer" [min]="96">
+  <div ruStart>…tree…</div>
+  <ru-split-pane ruEnd orientation="vertical" [(size)]="inner" [min]="72" [snaps]="[30, 50, 70]">
+    <div ruStart>…editor…</div>
+    <div ruEnd>…output…</div>
+  </ru-split-pane>
+</ru-split-pane>
+
+<!-- Scrollable pane: the area fills the pane (the pane is a flex column) -->
+<div ruStart class="pane">
+  <ru-scroll-area style="flex: 1">…files…</ru-scroll-area>
+</div>
+```
+
+## Design advice
+
+- Keep snap stops few and meaningful, such as 25, 50 and 75. Many stops feel like a slider with notches.
+- Set `min` to the narrowest width at which each pane still works.
+- Give the host a height, or the panes' own height. The host only sets its width.
+- Store `size` yourself if the user's layout should survive a reload.
+- The divider is a −1 pill. Put a surface inside a pane when that pane needs its own paint.
+
+## Accessibility and motion
+
+- The divider is a focusable `role="separator"` with `aria-valuenow` (percent), `aria-valuemin` 0,
+  `aria-valuemax` 100 and the perpendicular `aria-orientation`. Give it a real `aria-label` when the
+  panes have a meaning, such as `Resize sidebar`.
+- Keys: arrows step 2%, Shift with an arrow steps 10%, Home and End go to the limits (the first and
+  last stop when `snaps` is set). Enter or a double-click returns to the size the pane started at.
+- Pointer: hovering shows a grip that follows the pointer. Dragging shows the split in percent.
+- Motion: while dragging there is no transition. On release the start pane springs to a snap stop at
+  the morph speed.
+
+## Gotchas
+
+- Panes do not scroll themselves. Put a scroll area inside each pane that overflows.
+- Double-click and Enter return to the size the bound value had at first render, not to `50`.
+- `min` also clamps the snap stops: a stop that falls inside `min` lands at the limit.
+- Snap ticks show only when `snaps` is set and `ticks` is not `none`.

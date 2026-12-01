@@ -1,0 +1,121 @@
+---
+name: File upload
+group: Form controls
+classes: [RuDropzone, RuFileList, RuFileItem]
+selectors: [ru-dropzone, ru-file-list, ru-file-item]
+showcase: /field-upload
+summary: Take files by drop, paste or picker, and list each one with progress, size, errors and remove
+layer: −2 (dropzone well), +1 (file rows)
+related: [progress, inline-alert, button, field]
+---
+
+# File upload
+
+A `ru-dropzone` well that picks or receives files and emits them, plus a `ru-file-list` of
+`ru-file-item` rows that you fill in and drive with progress and errors.
+
+## Use it when / not when
+
+- Use it when the user attaches one or more files to a form or a page: documents, images, a
+  recording.
+- A link or a typed file name: [field](field.md).
+- A plain pick of one file from a button: [button](button.md) is enough, with no list to show.
+
+## Quick start
+
+```ts
+import { RuDropzone, RuFileItem, RuFileList } from '@reazndev/ruby-ui';
+// imports: [RuDropzone, RuFileList, RuFileItem]
+```
+
+```html
+<ru-dropzone multiple accept="image/*" (selected)="add($event)" (rejected)="reject($event)" />
+
+<ru-file-list>
+  @for (f of files(); track f.id) {
+    <ru-file-item [name]="f.name" [size]="f.size" [progress]="f.progress" (remove)="remove(f.id)" />
+  }
+</ru-file-list>
+```
+
+The dropzone keeps no files. `selected` emits what was dropped or picked; your code adds those to
+the list and runs the upload.
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-dropzone` (RuDropzone) | `accept: string[] \| undefined = undefined`<br>`multiple: boolean = false`<br>`maxFileSize: number \| undefined = undefined`<br>`disabled: boolean = false`<br>`variant: 'well' \| 'row' = 'well'`<br>`label: string = 'Drop files or browse'`<br>`(selected): FileList \| null`<br>`(rejected): NgpFileRejection[]` |
+| `ru-file-list` (RuFileList) | – |
+| `ru-file-item` (RuFileItem) | `name: string = required`<br>`size: number = –`<br>`progress: number \| null = null`<br>`error: string \| null = null`<br>`(remove): void` |
+<!-- api:end -->
+
+## Options
+
+| Dropzone `variant` | Look | Use it for |
+|---|---|---|
+| `well` (default) | A −2 well with an icon and the label, at least 148px tall | The main upload area of a form or page |
+| `row` | A field-height −2 row | Dense forms, and a secondary "attach" next to other fields |
+
+- `accept`: a string (`"image/*, .pdf"`) or an array of types. It filters the file dialog and drops.
+- `multiple`: allow more than one file per pick or drop.
+- `maxFileSize`: the largest file in bytes; larger ones go to `(rejected)`.
+- `label`: the text under the icon. Projected content replaces the icon and label.
+- `size` on a file item is in bytes and shows as "4.2 MB". `progress` runs from 0 to 1; `null`
+  or 1 means done.
+- `error` replaces the size with a message and turns the row red.
+
+## Patterns
+
+```ts
+// Upload, then track progress on the row
+async add(list: FileList | null) {
+  for (const file of list ?? []) {
+    const id = nextId++;
+    this.files.update((f) => [...f, { id, name: file.name, size: file.size, progress: 0 }]);
+    // your upload calls back with progress from 0 to 1, then set progress to 1
+  }
+}
+```
+
+```html
+<!-- Rejected files go on the list with an error, not in a toast -->
+<ru-dropzone multiple maxFileSize="5000000" (rejected)="reject($event)" />
+<ru-file-item [name]="f.name" [error]="f.error" />
+
+<!-- Your own words in the zone -->
+<ru-dropzone>
+  <span>Drop a PDF contract here</span>
+</ru-dropzone>
+```
+
+## Design advice
+
+- The dropzone does not state limits by itself. Say the accepted types and the size in the label
+  or a hint, and use `accept` and `maxFileSize` so the picker enforces them.
+- Use `well` when the upload is the task; use `row` in a dense form.
+- Show an error on the file's row with `error`. Keep the failed row in the list so the user can
+  remove it.
+
+## Accessibility and motion
+
+- The dropzone is a focusable `role="button"`. Enter and Space open the file dialog, as a click does.
+- Drag-and-drop, paste and picking come from ng-primitives' file upload.
+- The list is a `role="list"` and each row a `listitem`. The remove button is labelled "Remove" plus
+  the file name.
+- The caller provides the words for the zone. Projected content must still say what it is for.
+- Motion: while files are dragged over the well, it rises to −1 and a dashed ring follows its
+  shape. A removed row fades and folds away so rows below glide up. Progress fills the bar under
+  the name. Timings follow the global speed.
+- The component does not announce added files. Use the announcer service if the result matters
+  to users who cannot see the list.
+
+## Gotchas
+
+- The dropzone holds no files and uploads nothing. `selected` fires once per drop or pick; add the
+  files to your own list.
+- `progress` of `null` means done, and a progress of `1` also means done. Set `progress` to a
+  number below 1 only while the upload runs.
+- `error` on a file item turns it red and hides its size. Set it to `null` to clear it.
+- `accept` as a single string is split on commas, so `"image/*, .pdf"` is two types.

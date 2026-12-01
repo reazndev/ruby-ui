@@ -1,0 +1,81 @@
+---
+name: Separator
+group: Layout and surfaces
+classes: [RuSeparator]
+selectors: [ru-separator]
+showcase: /lay-separator
+summary: A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate
+layer: none
+related: [stack-cluster-grid, split-pane, card-and-notch-card, toolbar]
+---
+
+# Separator
+
+A 1px divider in the row-line color, horizontal by default, announced to assistive tech as a separator.
+
+## Use it when / not when
+
+- Two groups in a card or list that spacing alone makes look merged.
+- Groups inside a toolbar: use the toolbar's own `ru-toolbar-separator` in [toolbar](toolbar.md).
+- Two areas the user resizes: [split-pane](split-pane.md).
+- Space between sections: a gap in [stack-cluster-grid](stack-cluster-grid.md), not a line.
+
+## Quick start
+
+```ts
+import { RuCard, RuSeparator } from '@reazndev/ruby-ui';
+// imports: [RuCard, RuSeparator]
+```
+
+```html
+<ru-card>
+  <span>Notifications</span>
+  <ru-separator />
+  <span>Mentions and replies</span>
+</ru-card>
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-separator` | from primitive: orientation |
+<!-- api:end -->
+
+## Options
+
+| `orientation` | Size | Use it for |
+|---|---|---|
+| `horizontal` (default) | 1px tall, full width | Between stacked rows and groups |
+| `vertical` | 1px wide, full height of its row | Between items in a row |
+
+## Patterns
+
+```html
+<!-- Vertical divider between icon groups in a row with a fixed height -->
+<div class="tools">
+  <button ruIconButton [icon]="bold" aria-label="Bold"></button>
+  <button ruIconButton [icon]="italic" aria-label="Italic"></button>
+  <ru-separator orientation="vertical" />
+  <button ruIconButton [icon]="link" aria-label="Link"></button>
+</div>
+```
+
+Set the row in CSS: `.tools { display: flex; align-items: center; height: 34px; } .tools ru-separator { margin: 6px; }`.
+
+## Design advice
+
+- Prefer spacing. A card with a heading and padding rarely needs a line.
+- One line per boundary. Don't add a separator next to a border or a gap that already does the job.
+- Keep the row-line color. Don't recolor a separator per use.
+
+## Accessibility and motion
+
+- The primitive sets `role="separator"` and the orientation. Nothing to add.
+- No motion.
+
+## Gotchas
+
+- A vertical separator has height only inside a row with a height. Give the row one.
+- It has no margin of its own. Add spacing in the parent's CSS.

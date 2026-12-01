@@ -1,0 +1,87 @@
+---
+name: Rating
+group: Form controls
+classes: [RuRating]
+selectors: [ru-rating]
+showcase: /choice-rating
+summary: Score something on a short scale drawn as a row of pills that fuse into one fill as the value grows
+layer: +1 (fused fill); the empty pills are inset
+related: [slider, segmented-control, toggle-group, number-field]
+---
+
+# Rating
+
+A row of pills, the filled ones fused into one ruby pill that stretches with the value; hover
+previews a value, a click sets it.
+
+## Use it when / not when
+
+- Use it for a score the user sets on a small scale: 1 to 5, or an effort from 1 to 6.
+- A value along a continuous range: [slider](slider.md).
+- A choice between named options: [segmented-control](segmented-control.md).
+- An exact number typed in: [number-field](number-field.md).
+
+## Quick start
+
+```ts
+import { RuRating } from '@reazndev/ruby-ui';
+// imports: [RuRating]
+protected readonly score = signal(3);
+```
+
+```html
+<ru-rating [(value)]="score" aria-label="Rating" />
+<ru-rating count="6" [formControl]="effort" aria-label="Effort" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-rating` | `disabled: boolean = false`<br>`[(value)]: number = 0`<br>`count: number = 5`<br>`readonly: boolean = false` |
+<!-- api:end -->
+
+## Options
+
+There are no variants. The scale is set with inputs:
+
+| Input | Default | Use |
+|---|---|---|
+| `count` | 5 | The number of pills, and the top value. |
+| `value` | 0 | The score. `0` is unrated: no pill is filled. |
+| `readonly` | false | Shows the score; the user cannot change it. |
+| `disabled` | false | Locks and dims it. Also set by a form's disabled state. |
+
+## Patterns
+
+```html
+<!-- Read-only average on a product card -->
+<ru-rating [value]="4" readonly aria-label="Average rating" />
+
+<!-- Six steps, in a reactive form -->
+<ru-rating count="6" [formControl]="effort" aria-label="Effort" />
+
+<!-- Count from state -->
+<ru-rating [(value)]="score" [count]="count()" aria-label="Score" />
+```
+
+## Design advice
+
+- Name the scale in the label ("Effort, 1 to 6"). The pills alone don't say what the number means.
+- Use the default 5 unless the copy or a known scale calls for another count.
+- For a yes or no, use a [switch](switch.md) or a [toggle-button](toggle-button.md) instead.
+
+## Accessibility and motion
+
+- Keyboard and ARIA (the slider role) come from ng-primitives' rating. The focus ring is on the
+  host.
+- The component has no visible label. Pass `aria-label`, or the control is unnamed.
+- Hover is a preview only. The value changes on click or on a key.
+- Motion: the fused fill stretches and springs as the value changes. On hover it sinks 0.5px and
+  turns lighter until a value is picked. Timings follow the global speed.
+
+## Gotchas
+
+- `value` is a number, and `0` is "no rating", not the lowest step.
+- `count` is coerced to a number, so `count="6"` works as an attribute.

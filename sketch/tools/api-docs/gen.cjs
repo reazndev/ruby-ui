@@ -141,3 +141,4 @@ fs.writeFileSync(require('path').join(__dirname, '../../../docs/api.md'), md);
 const missing = out.filter(c => c.kind && !seen.has(c.cls) && (c.meta.selector||c.meta.name)).map(c => c.cls + ' ' + c.file);
 console.log('unlisted:', missing.join('\n'));
 console.log('examples found', Object.keys(examples).length);
+require('./guides.cjs')({ spec, apiCell, sel });

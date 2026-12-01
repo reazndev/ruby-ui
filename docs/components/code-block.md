@@ -1,0 +1,103 @@
+---
+name: Code block
+group: Data display
+classes: [RuCodeBlock, RuCodeFrame, RuCodeTokens]
+selectors: [ru-code-block, ru-code-frame, [ruCodeTokens]]
+showcase: /data-code
+summary: Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy
+layer: −2 (the well; the file name tab and copy button sit on it)
+related: [diff-view, copy-button, surface-and-well]
+---
+
+# Code block
+
+Highlighted code in a −2 well, with line numbers, an optional file name tab and a copy button.
+
+## Use it when / not when
+
+- Use it for code a reader reads or copies: snippets, install commands, config files.
+- Showing a change between two versions of code: [diff-view](diff-view.md).
+- Inline code inside a sentence: use a plain `<code>` element, not this block.
+- Output that is not code, such as logs or a table: use [table](table.md) or plain text.
+
+## Quick start
+
+```ts
+import { RuCodeBlock } from '@reazndev/ruby-ui';
+// imports: [RuCodeBlock]
+```
+
+```html
+<ru-code-block lang="ts" filename="clamp.ts" [code]="source" />
+<ru-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-code-block` (RuCodeBlock) | `code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true` |
+| `ru-code-frame` (RuCodeFrame) | `filename: string = –`<br>`copy: string = –` |
+| `[ruCodeTokens]` (RuCodeTokens) | `ruCodeTokens: readonly RuToken[] = required` |
+<!-- api:end -->
+
+## Options
+
+| Setting | Effect | Use it for |
+|---|---|---|
+| `filename="…"` | Adds a file name tab joined to the well | Source and config files |
+| `lineNumbers` (default on) | Numbers each line; the numbers are hidden from screen readers | Code the reader discusses by line. Turn off for one-line commands |
+| `copyable` (default on) | Copy button that copies the dedented source | Commands and snippets people paste |
+| `lang` | `ts` (default), `html`, `scss`, `json`, `bash`, `text` | Pick the language that matches the code. `text` has no highlighting |
+
+## Patterns
+
+```html
+<!-- A command with no chrome -->
+<ru-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
+
+<!-- A source file, with its name in the tab -->
+<ru-code-block filename="approach.ts" [code]="source" />
+
+<!-- Several snippets in a responsive grid -->
+<div class="grid">
+  <ru-code-block filename="card.html" lang="html" [code]="html" />
+  <ru-code-block filename="card.scss" lang="scss" [code]="scss" />
+</div>
+```
+
+```ts
+// Template literals may be indented inside the component: the shared indent is removed.
+readonly source = `
+  export function approach(value: number, target: number): number {
+    return value + (target - value) * 0.2;
+  }
+`;
+```
+
+```css
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+```
+
+## Design advice
+
+- Do show the file name whenever the snippet comes from a file; the tab tells the reader where it goes.
+- Do keep snippets to the lines that matter. The block grows with its code and scrolls only sideways.
+- Don't wrap the block in another well or a raised card. It already sits on −2.
+- Don't pick `lang` by guess. The wrong language colors keywords that are not keywords.
+- Don't use it for a change between two versions; a diff shows the change, a code block hides it.
+
+## Accessibility and motion
+
+- The code is real text in a `<pre><code>`, so it can be selected and read in order.
+- The copy button is labelled "Copy code". Its focus ring and keyboard come from the button.
+- The body is a labelled group (the file name, or "Code"), so a keyboard user who tabs into a sideways scroll knows what the stop is.
+- Motion: the copy icon morphs into a check on the spring and back. Nothing else moves.
+
+## Gotchas
+
+- Indentation is normalised: the indent shared by every line is removed, and tabs become two spaces.
+- The copy button copies the dedented source, not the raw string you passed in.
+- The highlighter is a small built-in one, not a full parser. Unusual syntax can be colored loosely.
+- Both `copyable` and `lineNumbers` default to on. Turn one off with `[lineNumbers]="false"` or the static `lineNumbers="false"`.

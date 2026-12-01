@@ -1,0 +1,84 @@
+---
+name: Time field
+group: Pickers
+classes: [RuTimeField]
+selectors: [ru-time-field]
+showcase: /pick-time-field
+summary: Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value
+layer: −1 field, +1 thumb that springs to the focused segment
+related: [date-picker, number-field, segmented-control]
+---
+
+# Time field
+
+Hour and minute segments in a field, with AM/PM when `hour12` is set. Each segment is a spin button;
+the value is "HH:mm" in 24-hour time, or `null` while incomplete.
+
+## Use it when / not when
+
+- Use it for a time of day: a start or end time, a reminder, an opening hour.
+- A date: [date-picker](date-picker.md).
+- A duration or quantity (minutes, hours as a number): [number-field](number-field.md).
+- A small fixed set of times: [select](select.md) with the times as options.
+
+## Quick start
+
+```ts
+import { RuTimeField } from '@reazndev/ruby-ui';
+// imports: [RuTimeField]
+
+start = signal<string | null>(null);
+```
+
+```html
+<ru-time-field [(value)]="start" aria-label="Start time" />
+<ru-time-field hour12 [(value)]="start" aria-label="Start time" />
+```
+
+## API
+
+<!-- api:start (generated, do not edit) -->
+| Selector | Inputs, models, outputs |
+|---|---|
+| `ru-time-field` | `disabled: boolean = false`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false` |
+<!-- api:end -->
+
+## Options
+
+- `hour12`: adds an AM/PM segment and shows hours 1 to 12. The value stays 24-hour ("13:05").
+- `disabled`: all segments stop taking input.
+- Reactive and template forms work through `formControl` and `ngModel`.
+
+## Patterns
+
+```html
+<!-- A start and end pair -->
+<ru-time-field [(value)]="start" aria-label="Start" />
+<ru-time-field [(value)]="end" aria-label="End" />
+
+<!-- Form control, 12-hour -->
+<ru-time-field hour12 formControlName="start" aria-label="Start" />
+```
+
+## Design advice
+
+- Use `hour12` for audiences that read AM and PM; leave it off otherwise.
+- Pair start and end in a row. The field does not check that the end is after the start; do that in
+  your code and show the message next to the pair.
+
+## Accessibility and motion
+
+- Each segment is a spin button. Arrows step and wrap; PageUp/PageDown step a tenth of the range;
+  Home/End jump to the ends; digits type and the focus moves on; Backspace clears; Left and Right
+  move between segments.
+- The field is a group. Name it with `aria-label` on the element.
+- Clicking anywhere in the field focuses the first segment.
+- Motion: a stepped number rolls in the direction of the step; AM/PM slides; the thumb springs to the
+  focused segment.
+
+## Gotchas
+
+- The value is a string, "HH:mm" in 24-hour time. It is `null` while any segment is empty.
+- Partial input (an hour with no minutes) is kept in the segments, but the value stays `null`.
+- There is no `aria-label` input; pass it as an attribute, as the showcase does.
+

@@ -113,6 +113,9 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     position: absolute;
     left: 0;
     top: 0;
+    // Sized here, with no viewBox, so the engine only ever writes paths (one unit = 1px).
+    width: 100%;
+    height: 100%;
     z-index: -1;
     overflow: visible;
     pointer-events: none;
@@ -127,8 +130,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     .s-mid { stop-color: transparent; }
     .s-shade { stop-color: var(--s-shade); }
     stop { transition: stop-color var(--t-hover) var(--ease-out); }
-    .s-inset { fill: #000; }
-    .s-inset-flood { flood-color: var(--s-inset); }
+    .s-inset { fill: var(--s-inset); fill-rule: evenodd; }
     .s-ring {
       fill: none;
       stroke: var(--s-ring);
@@ -136,6 +138,12 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
       transition: stroke var(--t-hover) var(--ease-out);
     }
     .s-edge { fill: none; stroke-width: 2; }
+  }
+
+  // Holds the inner-shadow filter every shape shares.
+  .ru-shape-defs {
+    position: absolute;
+    pointer-events: none;
   }
 
   // Focus ring that follows the outline. Shown on keyboard focus, or when a component sets
