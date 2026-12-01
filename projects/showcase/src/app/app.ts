@@ -151,7 +151,10 @@ function isEditable(target: EventTarget | null): boolean {
           <ng-container [ngTemplateOutlet]="themeControl" />
         </div>
       }
-      <a class="sketch" href="sketch/index.html">Sketch</a>
+      <div class="side-links">
+        <a href="sketch/index.html">Sketch</a>
+        <a href="https://www.npmjs.com/package/@reazndev/ruby-ui" target="_blank" rel="noopener">npm</a>
+      </div>
     </aside>
     }
     @if (drawerOpen()) {

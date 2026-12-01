@@ -85,7 +85,8 @@ $bar-height: 56px;
 
 .none { margin: 0; padding: 6px 10px; color: var(--fg-3); }
 
-.sketch { margin-top: auto; padding: 8px 10px 0; color: var(--fg-3); }
+.side-links { display: flex; gap: 16px; margin-top: auto; padding: 8px 10px 0; }
+.side-links a { color: var(--fg-3); }
 
 .drawer-controls {
   display: flex;
