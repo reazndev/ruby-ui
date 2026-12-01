@@ -24,7 +24,7 @@ action, `raised` is the control cap used by triggers and toolbars, `ghost` has n
 
 Inputs with a `ru` alias are directive inputs: `[ruTooltip]="'Save'"` sets the tooltip's label.
 Components that can load take `loading` and forward it to the auto skeleton (`[ruSkeleton]`), so
-`ruSkeletonDelay` and `ruSkeletonMinDuration` appear under "from primitive".
+`ruSkeletonDelay`, `ruSkeletonMinDuration` and `ruSkeletonFrom` appear under "from primitive".
 
 ## Foundations
 
@@ -132,7 +132,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | List | `ru-list`<br>`[ruListItem], ru-list-item` | **RuList**<br>`look: 'plain' \| 'tray' = 'plain'`<br>**RuListItem**<br>`selected: boolean = false` | `<ru-list look="tray">` |
 | Selectable list | `ru-selectable-list`<br>`[ruOption]` | **RuSelectableList**<br>`[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'check' \| 'raised' = 'check'`<br>**RuOption**<br>`value: T = required`<br>`disabled: boolean = false` | `<ru-selectable-list [(value)]="picked" aria-label="Files">` |
 | Tree | `ru-tree` | `nodes: readonly RuTreeNode[] = required`<br>`aria-label: string = ''`<br>`[(selected)]: RuTreeNode \| null = null` | `<ru-tree [nodes]="files" [(selected)]="file" aria-label="Files" />` |
-| Virtual list | `ru-virtual-list`<br>`ng-template[ruVirtualItem]` | **RuVirtualList**<br>`items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration | `<ru-virtual-list [items]="logs" [itemSize]="36">` |
+| Virtual list | `ru-virtual-list`<br>`ng-template[ruVirtualItem]` | **RuVirtualList**<br>`items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom | `<ru-virtual-list [items]="logs" [itemSize]="36">` |
 | Sortable list | `ru-sortable-list`<br>`ng-template[ruSortableItem]` | **RuSortableList**<br>`[(items)]: T[] = required`<br>`look: 'cards' \| 'rows' = 'cards'`<br>`label: (item: T) => string = (item) => String(item)` | `<ru-sortable-list [(items)]="tasks" [label]="taskLabel">` |
 | Description list | `ru-description-list` | `layout: 'rows' \| 'tiles' = 'rows'`<br>`surface: 'well' \| 'none' = 'well'` | `<ru-description-list>` |
 
@@ -140,7 +140,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
-| Table | `ru-table`<br>`ng-template[ruCell]` | **RuTable**<br>`data: readonly T[] = required`<br>`columns: readonly RuColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RuSort \| null = null`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration<br>**RuCell**<br>`ruCell: string = required` | `<ru-table [data]="rows" [columns]="cols" selectable [(selection)]="picked" [(sort)]="sort">` |
+| Table | `ru-table`<br>`ng-template[ruCell]` | **RuTable**<br>`data: readonly T[] = required`<br>`columns: readonly RuColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RuSort \| null = null`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom<br>**RuCell**<br>`ruCell: string = required` | `<ru-table [data]="rows" [columns]="cols" selectable [(selection)]="picked" [(sort)]="sort">` |
 | Badge | `ru-badge` | `count: number \| undefined = undefined`<br>`max: number = 99`<br>`tone: 'neutral' \| 'accent' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'` | `<ru-badge [count]="unread()" tone="accent" />` |
 | Chip | `ru-chip` | `variant: 'sunken' \| 'raised' \| 'tint' = 'sunken'`<br>`tone: 'neutral' \| 'accent' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`removable: boolean = false`<br>`removeLabel: string = 'Remove'`<br>`(removed): void` | `<ru-chip variant="tint" tone="info" removable (removed)="drop(tag)">{{ tag }}</ru-chip>` |
 | Avatar | `ru-avatar` | `name: string = ''`<br>`src: string = –`<br>`label: string = –`<br>`size: number = 36`<br>`shape: 'circle' \| 'square' = 'circle'`<br>`status: 'online' \| 'away' \| 'busy' \| 'offline' \| null = null` | `<ru-avatar name="Ada Lovelace" src="/ada.jpg" status="online" />` |
@@ -150,7 +150,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Meter | `ru-meter` | `value: number = 0`<br>`min: number = 0`<br>`max: number = 100`<br>`warn: number \| undefined = undefined`<br>`danger: number \| undefined = undefined`<br>`variant: 'bar' \| 'gauge' = 'bar'`<br>`showValue: boolean = true` | `<ru-meter [value]="used()" [max]="quota()" [warn]="quota() * 0.75" [danger]="quota() * 0.9" />` |
 | Code block | `ru-code-block`<br>`ru-code-frame`<br>`[ruCodeTokens]` | **RuCodeBlock**<br>`code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true`<br>**RuCodeFrame**<br>`filename: string = –`<br>`copy: string = –`<br>**RuCodeTokens**<br>`ruCodeTokens: readonly RuToken[] = required` | `<ru-code-block lang="ts" filename="clamp.ts" [code]="source" />` |
 | Diff view | `ru-diff` | `diff: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`view: 'unified' \| 'split' = 'unified'` | `<ru-diff lang="ts" filename="clamp.ts" [diff]="patch" view="split" />` |
-| Timeline | `ru-timeline`<br>`ru-timeline-item` | **RuTimeline**<br>`look: 'badges' \| 'rail' = 'badges'`<br>from primitive: step, loading, ruSkeletonDelay, ruSkeletonMinDuration<br>**RuTimelineItem**<br>`time: RuTimeInput = required`<br>`icon: RuIconData = –` | `<ru-timeline [loading]="!events()">` |
+| Timeline | `ru-timeline`<br>`ru-timeline-item` | **RuTimeline**<br>`look: 'badges' \| 'rail' = 'badges'`<br>from primitive: step, loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom<br>**RuTimelineItem**<br>`time: RuTimeInput = required`<br>`icon: RuIconData = –` | `<ru-timeline [loading]="!events()">` |
 | Key-value inline | `ru-meta`<br>`[ruMetaItem]` | **RuMetaItem**<br>`icon: RuIconData = –` | `<ru-meta>` |
 | Relative time | `ruRelativeTime` | – | `{{ updatedAt \| ruRelativeTime }}` |
 | Sparkline | `ru-sparkline` | `values: readonly number[] = required` | `<ru-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />` |
@@ -180,7 +180,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Inline alert | `ru-alert` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`variant: 'block' \| 'compact' = 'block'`<br>`heading: string = –`<br>`icon: RuIconData = –` | `<ru-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ru-alert>` |
 | Spinner | `ru-spinner` | `size: number = 16`<br>`label: string = 'Loading'` | `<ru-spinner />` |
 | Skeleton | `ru-skeleton` | `shape: 'text' \| 'pill' \| 'card' \| 'circle' = 'text'` | `<ru-skeleton shape="circle" />` |
-| Auto skeleton | `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400` | `<section [ruSkeleton]="loading()">…</section>` |
+| Auto skeleton | `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: RuSkeletonFrom = 'top'` | `<section [ruSkeleton]="loading()">…</section>` |
 | Status dot | `ru-status-dot` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`pulse: boolean = false`<br>`label: string = –` | `<ru-status-dot status="success" /> Ready` |
 | Empty state block | `ru-empty-state` | `icon: RuIconData = required`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` | `<ru-empty-state [icon]="ruInbox" text="No issues yet">` |
 
