@@ -175,6 +175,10 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
     </sc-page>
   `,
   styles: `
+    /* The library uses the whole width; other pages stop at 1180px. */
+    sc-page {
+      max-width: none;
+    }
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -182,37 +186,37 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       gap: 12px 16px;
     }
     .search {
-      flex: 1 1 240px;
-      max-width: 360px;
+      flex: 1 1 280px;
+      max-width: 480px;
     }
     .count {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--fg-3);
     }
 
     .library {
       display: grid;
-      grid-template-columns: 1fr 300px;
+      grid-template-columns: 1fr 400px;
       align-items: start;
-      gap: 24px;
+      gap: 32px;
     }
     .list {
       min-width: 0;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 6px;
     }
     .tile {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       min-width: 0;
-      padding: 12px 6px 8px;
+      padding: 20px 10px 14px;
       border: 0;
-      border-radius: 14px;
+      border-radius: 18px;
       background: transparent;
       color: var(--fg-2);
       font: inherit;
@@ -229,18 +233,18 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
     }
     .pair {
       display: flex;
-      gap: 14px;
+      gap: 24px;
     }
     .half {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 6px;
     }
     .half svg,
     .dash {
-      width: 24px;
-      height: 24px;
+      width: 40px;
+      height: 40px;
     }
     .half svg {
       overflow: visible;
@@ -256,14 +260,14 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
     }
     .dash::before {
       content: '';
-      width: 8px;
-      height: 1.5px;
+      width: 12px;
+      height: 2px;
       border-radius: 1px;
       background: var(--fg-3);
       opacity: 0.5;
     }
     .src {
-      font-size: 9px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--fg-3);
@@ -274,7 +278,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
     .name {
       max-width: 100%;
       overflow: hidden;
-      font-size: 11px;
+      font-size: 13px;
       color: var(--fg-3);
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -287,7 +291,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
     }
     .empty {
       margin: 0;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--fg-3);
     }
 
@@ -297,18 +301,18 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 14px;
-      padding: 16px;
+      gap: 18px;
+      padding: 20px;
       border-radius: var(--r-card);
     }
     .stage {
       display: grid;
       place-items: center;
-      height: 190px;
+      height: 280px;
       border-radius: calc(var(--r-card) - 6px);
     }
     .hero {
-      font-size: 104px;
+      font-size: 168px;
       color: var(--fg);
       --icon-stroke: 1;
     }
@@ -317,7 +321,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
     }
     h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: 20px;
       font-weight: 600;
       overflow-wrap: anywhere;
     }
@@ -329,7 +333,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
     }
     code {
       font-family: var(--font-mono, ui-monospace, monospace);
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--fg-2);
       overflow-wrap: anywhere;
     }
@@ -343,7 +347,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      font-size: 13px;
+      font-size: 14px;
     }
     dt {
       color: var(--fg-3);
@@ -359,10 +363,21 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       color: var(--fg-3);
     }
     .usage {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--fg-3);
     }
 
+    @media (max-width: 1400px) {
+      .library {
+        grid-template-columns: 1fr 320px;
+      }
+      .stage {
+        height: 220px;
+      }
+      .hero {
+        font-size: 128px;
+      }
+    }
     @media (max-width: 860px) {
       .library {
         grid-template-columns: 1fr;
@@ -371,6 +386,14 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
         position: relative;
         top: 0;
         order: -1;
+      }
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+      .half svg,
+      .dash {
+        width: 32px;
+        height: 32px;
       }
     }
   `,
