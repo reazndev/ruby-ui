@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruShell: RuIconData = { name: 'shell', lucide: { source: 'lucide', ref: 'shell', data: 'SGP-S3PGTFN3SqMySPLtRQK8QGK0O8KrN0LMNKMKKtPaJYTXJYXcJYbwLIfqN9ifQylUUsnEZAnEdUnEhOlUkDifm4fqoobwooXcooQijCK8cIK8VOK8PoQiPoXcPocnT1g0ZAg0eLg0iYcniYXciYT_flRMcIRMYrRMV4T_V4XcV4ZKXSakZAakauakcIZKcIXc' }, hugeicons: { source: 'hugeicons', ref: 'shell', data: 'XcRMXcPoXcOEXcMgXcKyY2JYakJYd4JYhNLmjlO1lsRsnEVXnEZAnEc1ligsjDjngfmnc8ooZAooUrooRfnTPQlYMOiyK8fGK8cIK8Y1L-WPNoUZPgSTSMRMVGRMXvRMZ1SGbTTlc3VJdsXXdsZydsc6bWg0Wqg0Swg0RMdgRMbWRMZMS8XcVGXcWYXcXgYDYOZA' } };

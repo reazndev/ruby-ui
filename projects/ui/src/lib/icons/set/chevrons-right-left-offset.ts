@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruChevronsRightLeftOffset: RuIconData = { name: 'chevrons-right-left-offset', lucide: { source: 'lucide', ref: 'chevrons-right-left-offset', data: 'g0K8gfLRgKLmf2L7fhMPfMMke3M5eiNOeNNjd5N4dkOMdPOhc6O2clPLcQPgb8P1bnQJbSQea9QzaoRIaTRdZ_RyZqSGZVSbZASwZVTFZqTaZ_TvaTUDaoUYa9UtbSVCbnVXb8VscQWAclWVc6WqdPW_dkXUd5XoeNX9eiYSe3YnfMY8fhZRf2ZlgKZ6gfaPg0akRMXcRhXxR2YGSLYbSfYvS0ZETJZZTeZuTzaDUIaYUcasUxbBVGbWVbbrVwcAWEcUWZcpWuc-XDdTXYdoXtd9YBeRYWemYre7ZAfQYrflYWf6YCgPXtgjXYg4XDhNWuhiWZh3WFiMVwigVbi1VGjKUxjfUcj0UIkJTzkdTekyTJlHS0lcSflxSLmGR2maRhmvRMnE' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruRectangleVertical: RuIconData = { name: 'rectangle-vertical', lucide: { source: 'lucide', ref: 'rectangle-vertical', data: 'ZAJYbnJYeNJYg0JYhrJYidJujBKTjmK3j8Lpj8Mgj8PSj8SEj8U1j8Xnj8aZj8dLj8f8j8iuj8lgj8nOiioog0ooeNoobnooZAooWZooTzooRMooPeooOEnOOElgOEiuOEf8OEdLOEaZOEXnOEU1OESEOEPSOEMgOELpOaK3O_KTPjJuQVJYRMJYTzJYWZJYZAJY' }, hugeicons: { source: 'hugeicons', ref: 'rectangle-vertical', data: 'Y_JYdXJYfjJYhOKOisK-j5MLkpNplfPUlfRglfV4lfX9lfaDlfcIlfd0lffLlcgTlXiHlKjVkpkXj5l1isnChOnxfjoodXooY_ooUnooSbooQwnxPSnCOGl1NWkXM0jVMniHMigTMffLMfd0MfcIMfaDMfX9MfV4MfRgMfPUNWNpOGMLPSK-QwKOSbJYUnJYY_JY' } };

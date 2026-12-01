@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPaperclip: RuIconData = { name: 'paperclip', lucide: { source: 'lucide', ref: 'paperclip', data: 'fQPodER3a4UGYrWVWfYkUTa0SHdDQ4eRQ4gPSHhdTVisVTisWihdYufOa6c_dGawfSYhhfWSjrUDmHRnmHNpjrLNhPIxdRIxa1LNYqNcWePqUSR5SHUHP7WWNvYkLWa7KZeZLQhqMHk6OqndR6oUTjowVOouWzoTYXn3Z0nCbAl1dLjmfXhYhjfJjuc7l6asoGYe' }, hugeicons: { source: 'hugeicons', ref: 'paperclip', data: 'S9coT-bnU-anV-ZnXpX8aWX8cAZndrbRdrd-cAfpbGgjaMhcZTiWYZjQXfkKWllEVQmZTgnERwnEQAnEOQmZM7lELmjvK7h_K7gPK7efLmcwM7baPWZARwWmUKULWlRxY_PWbaM8cvLnefK8gOK8h-K8juLnlDM8mZORnDQBnDRxnDThmZVQlDWmkQXZjcYNipZA' } };

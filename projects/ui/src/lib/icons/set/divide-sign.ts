@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruDivideSign: RuIconData = { name: 'divide-sign', hugeicons: { source: 'hugeicons', ref: 'divide-sign', data: 'ZAK8ZiK8aCLDagLPa-LcbaLubxMFcIMccaM4cnNWczN0c6OUc6O2c6PYczP4cnQWcaQ0cIRQbxRnbaR-a-SQagSdaCSpZiSwZASwYeSwX-SpXgSdXCSQWmR-WPRnV4RQVmQ0VZQWVNP4VGPYVGO2VGOUVNN0VZNWVmM4V4McWPMFWmLuXCLcXgLPX-LDYeK8ZAK8K8ZALiZAMHZAMtZANSZAN4ZAOdZAPDZAPoZAQOZAQzZARZZAR-ZASkZATJZATvZAUUZAU6ZAVfZAWFZAWqZAXQZAX1ZAYbZAZAZAZmZAaLZAaxZAbWZAb8ZAchZAdHZAdsZAeSZAe3ZAfdZAgCZAgoZAhNZAhzZAiYZAi-ZAjjZAkJZAkuZAlUZAl5ZAmfZAnEZAZAfQZifQaCfXagfja-fwbagCbxgZcIgwcahMcnhqcziIc6ioc6jKc6jsczkMcnkqcalIcIlkbxl7bamSa-mkagmxaCm9ZinEZAnEYenEX-m9XgmxXCmkWmmSWPl7V4lkVmlIVZkqVNkMVGjsVGjKVGioVNiIVZhqVmhMV4gwWPgZWmgCXCfwXgfjX-fXYefQZAfQ' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruHikingStick: RuIconData = { name: 'hiking-stick', lucide: { source: 'lucide', ref: 'hiking-stick', data: 'nERMnESunEUPnEVxnEY2l2byjrd9jkeEjeeKjXeRiEfkf-fkereRdYc-dYa4erZlhzWdk8TUoFQLo0Pco0OQoFNhm4MUlsLIkfJ7jwJMikJMh1J7hBKvgFLef2MpfiONe_PrdNQCc5QGclQKcRQObGQdaXRZZjSNY0S8Y0UIZjU3awWEb8XQdJYdd4ZMfEZMfzYdbWWqa-XCamXaaOXyZ2YKZeYiZGY6YuZSYWZqX-aCXmaaXOayW2bKWfbhWHb5VvcRVXcpU_dBUndZUPdxT3eJTfehTHe5SvfRSXfpR_gBRngZRPgxQ3hJQfhhQHh5PviRPXipO_jBOnjZOPjxN3kINgkgNIk4MwlQMYloMAmALomYLQmwK4nIKgngKIn4JwoQJYooK8iYLCieLJilLPirLVixLbi3Lii-LojELujKL0jQL7jXMBjdMHjjMNjpMUjwMaj2Mgj8MmkCMtkJMzkPM5kVM_kbNGkiNMkoNSkuNYk0Nfk7NllBNrlHNxlNN4lUN-laOElgOKlmORltOXlzOdl5Ojl_OqmGOwmMO2mSO8mYPDmfPJmlPPmrPVmxPcm4Pim-PonE' } };

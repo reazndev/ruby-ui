@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruAlignTop: RuIconData = { name: 'align-top', hugeicons: { source: 'hugeicons', ref: 'align-top', data: 'JYMgKCMgKrMgLVMgL_MgMoMgNSMgN8MgOlMgPPMgP5MgQiMgRMMgR2MgSfMgTJMgTzMgUcMgVGMgVwMgWZMgXDMgXtMgYWMgZAMgZqMgaTMga9MgbnMgcQMgc6MgdkMgeNMge3MgfhMggKMgg0MgheMgiHMgixMgjbMgkEMgkuMglYMgmBMgmrMgnVMgn-MgooMggCSwgsSwhZSuiCS2irS-jQTRjoT7j0UQj5Uqj7VRj8Vpj8WGj8Wqj8XLj8Xtj8YOj8Yyj8ZPj7Znj5aOj0aojoa9jQbnirb6iCcChZcKgscIgCcIfYcIercKeDcCdZb6c1bncca9cIaacIZrcIYOcIXtcIXLcIWqcIVNcIUeccT7c1TRdZS-eDS2erSufYSwgCSwR-SwSoSwTVSuT-S2UnS-VMTRVkT7V4UeV4VNV4WqV4YfV4aTV4cIV4d9V4fxV4hmV4jDV4jyVkkVVMk_UnlST-laTVliSolgR-lgRUlgQnliP_laPVlSOxk_OYkVOEjyOEjDOEhmOEfxOEd9OEcIOEaTOEYfOEWqOEVNOEUeOYT7OxTRPVS-P_S2QnSuRUSwR-Sw' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTableTennis: RuIconData = { name: 'table-tennis', lucide: { source: 'lucide', ref: 'table-tennis', data: 'MLSbMgSwM2TGNLTbNgTwN1UFOLUbOgUwO1VFPKVaPgVwP1WFQKWaQgWwQ1XFRKXaRfXvR1YFSKYaSfYvS0ZETKZaTfZvT0aEUKaaUfavU0bEVJbZVfbvV0cEWJcZWecuW0dEXJdZXeduXzeDYJeZYeeuYzfDZJfZZefuZzgDaIgYaeguazhDbIhYbdhtbziDcIiYdxmmacnpW0mwUWkSUNkJUEkAT8j3TyjuTljoTYjoTLjoS-juS1j3RklIQTmZPDnpNwo8Lqo8KXnpJEmXJEkQKXi9LnhtM4gcOIfMOce4OceZOIeFN_d8N2dzNudqL9b6K-ZhK-XCK-UjL9SKNuQaOsPcPqOeQoNgVjIjdXH-i-MJlxOPnmRMoTUZpBXmonbCm9eHiYcIjOcIkCcTkxcmlic7mOdYmzd9nYein1fOoKf_odguoohiooiYoojOodkCoKkxn1linYmOmzmzmOnYlin1kxoKkCodjOooiYoohiooguodf_oKfOn1einYd9mzdYmOc7licmkxcTkCcIjOcIiYcIhicTgucmf_c7fOdYeid9d9eidYfOc7f_cmgucThicIiYcI' } };

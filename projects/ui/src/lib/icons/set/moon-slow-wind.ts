@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMoonSlowWind: RuIconData = { name: 'moon-slow-wind', hugeicons: { source: 'hugeicons', ref: 'moon-slow-wind', data: 'PqZyPlYnPrXdP7WUQLVMQmUGRKTERtSESaRITPQSUCPfU9OxWAOLW-NoX_NOZBM8aFMqbLMhcQMgdWMfecMofgM5etN6eJPEd0QRdfRfdaSxdlUDdvVReKWfe0XnffYwgXZthXaeiZbPjlbzk0cJmDcenWckoocaoadLoHd6nweonYfVm9gBmdgpl9hRlah2kziYJYeRJqefJ-eqKReyKme8K7fDLQfHLmfML8fOMSfOMofOM_fMNUfHNqfDN_e8OTeyOneqO6efPNeRPeeFPwd8QDd2QWdvQqdsQ-dsRTdsRndvR6d2SNd8SfeFSweRTCefTWeqTpezT-e8UTfDUofIU-fMVUfPVqfPWAfPWWfNWsfJXCfEXXe-Xre0X_esYSehYleTOEk6OblKO0lVPNlbPolhQDlgQelbQ3lVRQlKRnk6R9kqSVkdStkTTFkJTfkDT5j_UTj8Uuj8VIj_VikDV8kJWVkTWtkdXEkqXak6XxlKYKlVYklbY_lhZaliZ1lcaPlXaplMa_k8bVksbtkfcFkVcekLc4kFdSkBdsj-eHj-ehkBe7kFfVkLfukVgGkfgeksg0k8' } };

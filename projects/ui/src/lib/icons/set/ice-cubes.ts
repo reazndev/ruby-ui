@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruIceCubes: RuIconData = { name: 'ice-cubes', hugeicons: { source: 'hugeicons', ref: 'ice-cubes', data: 'ZXL7aKMOa0MebXMscONDcwNZdHN4dWONdhOldoO_dxPkdrQMdaRFdPRpdASTctTHb7VObjWSawW3abXGaDXRZpXYYtXnXpXOVhWdUuWKUEV6ThVsSqVVSIU_RxUgRiULRXTzRQTaRBSdRaRZSLPSSeOeSuN0S8NRTTMaTpL4UILhUdLSU1LHVPLAWLKxXPLKZXL7hAYkhmYriJZBi2ZqjSaDjyajkabKlBbylhcSl7cumjdbm6d-nBeknFe9nFfWnBfum1gsmBhgkajIiykvh-ljhAlvgolzgOlzf2lve4ljeEkvccjIa1hgaBgsZ1fuZxfWZxe9Z1ekZ8d-aTdba7cubVcSb1byccbKdEajdkaDeAZqetZBfQYrf2YkgOYfgoYfhAYkQacISmcITtcIUfcqU1c4VIdLVWdhVreAVzenV2fhV4gFV4gwV4hmV4jyV4k5VWlrVImBU1mUUfmiUAm3TZm_SfnCR7nERQnEQanEPknEO5nEOVnCNbm_M0m3MVmiL_mULsmBLelrK8k5K8jyK8hmK8gwK8gFK-fhLBenLJeALedhLsdLL_c4MVcqNHcIOOcIQacI' } };

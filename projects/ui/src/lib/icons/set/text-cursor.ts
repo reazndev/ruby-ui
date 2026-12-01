@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTextCursor: RuIconData = { name: 'text-cursor', lucide: { source: 'lucide', ref: 'text-cursor', data: 'RMJYRXJYRiJYRtJYR4JYSEJYSPJYSaJYSlJYSwJYTAJYTQJZTgJbTwJdUAJgUQJkUgJnUvJsU-JyVNJ4VcJ-VqKGV4KNWGKWWTKfWhKoWtKyW5K9XFLHXRLTXbLfXmLrXwL3X5MFYCMSYLMgYSMuYaM8YgNLYmNaYsNpYxN4Y0OIY4OYY7OoY9O4Y_PIZAPYZAPog0JYgTJYfxJYfQJYeaJYdmJjc3J2cGKLbaKoa1LNaQLyZzMeZeNPZLN-ZAOyZAPoZAQrZARtZASwZATzZAU1ZAV4ZAW7ZAX9ZAZAZAaDZAbFZAcIZAdLZAeNZAfQZAgTZAhVZAiYZAjOZLkCZekxZzliaQmOa1mzbanYcGn1c3oKdmodeaoofQoofxoogToog0ooRMooRXooRiooRtooR4ooSEooSPooSaooSlooSwooTAooTQonTgolTwojUAogUQocUgoZUvoUU-oOVNoIVcoCVqn6V4nzWGnqWTnhWhnYWtnOW5nDXFm5XRmtXbmhXmmVXwmJX5l7YCluYLlgYSlSYalEYgk1YmkmYskXYxkIY0j4Y4joY7jYY9jIY_i4ZAioZAiY' } };

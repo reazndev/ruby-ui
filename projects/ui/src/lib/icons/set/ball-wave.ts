@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruBallWave: RuIconData = { name: 'ball-wave', lucide: { source: 'lucide', ref: 'ball-wave', data: 'ZAK8aRK8bfLMcmLqdvMIexM0foNsggOjhMPlhqQuiIR1iYTDiYUUiYVliIWzhqX6hMZDggaFfoa8exb0dvcgcmc-bfdcaRdsZAdsXvdsWhdcVac-URcgTPb0SYa8RgaFQ0ZDQWX6P4WzPoVlPoUUPoTDP4R1QWQuQ0PlRgOjSYNsTPM0URMIVaLqWhLMXvK8ZAK8YuQWZcPwaJPPa1OzbqORcdN4dJNoeRNOfKNNfoNsgHOKgGPDfsQLfcQ3fDRqehSfeFTLdkT4c-UmccVPb2V4bNWhakXKZ7XwZSYSYkY4X3ZZXLZ1WWaXVjawU3bATvbaS2bbSYa8R5aeR6ZlSUYdSkXxS9W-TfWJT7VdUcUwVCUCVkTZWKSwWzSHXcReYFQ4YuQWJYlgJ6l8KcmZLLmsLvm7ManENSnEOJnEO0m6PZmrQGmYQpl8RMlgRvlESSkoS_kVTkkGUPj8VGj8V-j8WpkFXNkUX8knYelEZAlgZil8aEmZazmsbXm7cCnEc6nEdxnEecm6fBmrfumYgRl8g0lghXlEh6koinkVjMkGj3j8kuj8lmj8mRkFm1kUnkknoGlEoolg' } };

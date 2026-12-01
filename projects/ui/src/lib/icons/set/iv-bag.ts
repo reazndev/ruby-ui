@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruIvBag: RuIconData = { name: 'iv-bag', lucide: { source: 'lucide', ref: 'iv-bag', data: 'YjJYY2JYZKJYZdJYaLJYa2JqbWKKb2KqchK8dPK8d6K8elK8fQK8g-K8iYMWiYOEiYQ7iYTziYWqiYZhiYcZiYfQiYg-g-iYfQiYbFiYW7iYSwiYRCiYPog-PofQPocZPoZhPoWqPoTzPoQ7PoOEPoMWRCK8SwK8TbK8UGK8UxK8VfK8WKKqWqKKXKJqX1JYYjJYPoXcP-XrQUX6QsYIRCYURZYgR1YpSMYxSmY3TEY7TcY-T2ZAUUZAUxZAVMY-VkY7WBY2WbYwWzYoXOYfXmYTX8YHYUX5YqXrZAXcZWXNZsW_aEWxaaWlayWZbNWQblWIb_WCccV9c0V6dPV4dsV4eKV4ekV6e8V9faWBf0WHgLWPgnWYg-WkhUWwhsW-iCXNiYXcZAiYZAiuZAjEZAjbZAjxZAkHZAkdZAk0ZAlKZAlgZAl2ZDmKZKmeZQmyZanFZmnWZznnaBn1aSoCajoOa2oYbKoebeolbyoocIoochooc6oodToodsooeFooeeooe3oofQoofpoogCoogboog0oohNoohmooh_ooiYooixoojKoojjooj8ookVookuoolHoolgoo' } };

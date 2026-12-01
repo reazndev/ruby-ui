@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruTickDouble: RuIconData = { name: 'tick-double', hugeicons: { source: 'hugeicons', ref: 'tick-double-01', data: 'WfYuWrYgW3YSXDYEXPX2XbXoXnXbX0XNYAW_YNWxYZWkYlWWYyWJY_V7ZMVuZYVhZlVTZyVGZ_U5aMUsaaUfanUSa0UGbCT5bPTsbdTgbqTTb4THcGS7cUSvciSjcwSXc_SLdNSAdcR0dqRpd5ReeIRTeXRIemQ-e1QzfEQpfUQffkQVfzQLgDQCgUP5gkPwg0PoSwbFSwbFTXbXUYcPUycmVRdEVydpWMeGWnemXEfMXcfrX0gOYOg0YOg0YogMZWfKZresaEeJagdia4dDbRcgbtb8cGbccga6c8aYdWZ3dxZWeNY1eoYVfEX0fhXUf9W1gaWVg4V2hVVXhzU5iSUbiwT9jQTgjvTEkQSokxSMlSRzl0RYmXQ_m5QoneQQoDP6ooPoK8bFK8bFLJbLLhbbLqbiL2bqMDb0MNb8MYcFMkcPMucYM4ciNDcsNNc1NXc_NhdKNrdUN0deN-dpOHd0ORd-OaeJOjeUOsefO2eqO-e1PHfAPQfMPYfXPhfiPpfuPxf5P6gFQCgRQKgcQSgoQag0Qag0QhgpQugUQzgLQ6gBRCf1RIfsRPfhRXfWRdfMRlfCRse3' } };

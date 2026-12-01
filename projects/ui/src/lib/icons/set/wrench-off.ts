@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruWrenchOff: RuIconData = { name: 'wrench-off', lucide: { source: 'lucide', ref: 'wrench-off', data: 'XDONXvM9YsL6ZzLIa7KUcPJxdmJhe8JSgWJVhvJtibJ5ilKviFLPhRMDgdM3fpNre2OeeCPSdOQGcoQtcoRrdOSSdpSteDTHeeTie5T9fTUXfuUygVVYhTVYh6UyiuT-jiTKkVSXlJRjl9QvmxP7nRPboHPloTQRorRqouTEofUaoPVynsXFm4YOmGZVlDaRjza9JYJYKCKCKrKrLVLVL_L_MoMoNSNSN8N8OlOlPPPPP5P5QiQiRMRMR2R2SfSfTJTJTzTzUcUcVGVGVwVwWZWZXDXDXtXtYWYWZAZAZqZqaTaTa9a9bnbncQcQc6c6dkdkeNeNe3e3fhfhgKgKg0g0heheiHiHixixjbjbkEkEkukulYlYmBmBmrmrnVnVn-n-ooooWqWqV-XWVTYCUnYtT7ZZTPaFSjaxR4bcRMcIQgc0P0dgPJeMOde3NxfjNFgPMZg7LuhmLCiSKWi-JtjnJYkeJYlUJYmKJtnBKWnqK_oTL2ooMsooNiooOZoTPCnqPum-QamSRFlnRxk7SdkPTJjjT0i4UgiMVMhgV4g0WkgIXPfdX7exYneFZTdZZ-cuaqcCbWbW' } };

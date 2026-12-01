@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruHockey: RuIconData = { name: 'hockey', hugeicons: { source: 'hugeicons', ref: 'hockey', data: 'fQRMfURPfYRSfdRVfhRZflRcfpRfftRifxRlf2Rof6Rrf-RugCRygGR1gKR4gPR7gTR-gXSBgbSEgfSHgjSLgoSOgsSRgwSUg0SXg4Sag8SdhBSghFSkhJSnhNSqhRSthVSwhaSzheS2hiS5hmS9hqTAhuTDhzTGh3TJh7TMh_TPiDTSiHTWiMTZiQTciUTfiYTijjKOkGJZlPJJmHJonBKHnVLNm1MElROwjtRdiJUJglW1fCZhdecOb6e6aWhmYykSX0l-WPnWUeoESpo0Qno4O0n5NKm-L5lTLTjcKuhlKzfhL1d1MjcpN7b-PSctQTdRQvecQVffP5glPth0Q9igR6jBTIivTth3VefPXPcnY_Z-awXWchUueRSGgCPehzM2jjKOjKg0jsg0kMg7kqhHlIhUlkhml7h9mSiUmkiwmxjOm9jsnEkMnEkunElQm9lwmxmOmkmsmSnIl7nflkn2lIoIkqoVkMohjsoojKooioooiIohhqoVhMoIgwn2gZnfgCnIfwmsfjmOfXlwfQlQfQkufQkMfXjsfjjOfwiwgCiUgZh9gwhmhMhUhqhHiIg7iog0jKg0' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruGolfBat: RuIconData = { name: 'golf-bat', hugeicons: { source: 'hugeicons', ref: 'golf-bat', data: 'hyLmh8LAiWKhi2KQjXJ_j-J6kkKHlNKUlrKzl5LZmHL-mGMplwNPlYN4lAOikpPMkRP2j5QgjhRJjJRzixSdiZTHiCTwhqUahSVEhJVSg8VdgtVhgeVmgNVlf-VdfxVWfnVLfhU-fbUxfZUjfdUUfqTmf2S3gDSJgPRagbQsgoP9g0PPhAOghNNyhZNDhmMVhyLmgCV4f5WPfvWmfmW9fdXUfTXrfKYBfAYYe3YveuZGekZdebZ0eSaLeIaid_a5d1bQdsbndjb-dZcUdQcrdHdCc9dZc0dwcqeHcheecYe1cOfMcFfjb8f6bygRbpgnbfg-bWhVbNhsbDiDa6iaaxixanjIaejfaUj2aLkNaCkkZ4k6ZvlRZmloZcl_ZTmWZJmtZAnER7hOSth4TgihUSjKVEjzV3kcWplGXblvYOmYZAnBYtnVYanpYGn5XxoKXboYXAogWlooWIooVOooUdooTsooS7ooSKooRaooQpooP3ooPGojOZoWNpoJM9nzMZnTL4m0LdmNLMlZK7koK4jrLCiwLLh3Lig_MGgWMqfrNcfQOcfQPGfQPpffQUf-QxgSRSgtR7hO' } };

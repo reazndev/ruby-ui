@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruLaptopCloud: RuIconData = { name: 'laptop-cloud', hugeicons: { source: 'hugeicons', ref: 'laptop-cloud', data: 'LugCLuepLudQLub3LuaeLuZGLuXtLuWULuU7LuTiLuSJLuRALyQEL5OjMKNlM3M3NlMKOjL5QELyRALuSILuTiLuVXLuXLLuZALua1LucpLueeLuf3LuhALuh8LyjdL5kbMKlJM3l2NlmHOjmOQEmSRAmSSJmSTimSU7mSWUmSXtmSZGmSaemSb3mSdQmSepmSgCZAR-Z3R-apSUbNS5byTdcIUPcIVGcZVGcpVGc6VGdjVGeJVXekVye_WNfQWzfQXcfQYFe_YrekZGeJZhdjZyc6ZybnZyaTZyZAZyXtZyWZZyVGZyUdZyT3ZhTcZGTBYrSwYFSwXcSwWzTBWNTcVyT3VXUdVGVGVGVXVGVnVGV4VGV4UPWOTdWzS5XXSUYJR-ZAR-WWgCYHgCZ5gCbqgCdbgCfNgCg-gCivgCkhgCmSgCmyg5nThvnzimoUjco0kTpUlKpmlrpNmSommSmhmSkcmSiXmSgSmSeNmScImSaDmSX9mSV4mSTzmSRumSPpmSNkmSLfmSJamSIzmSIalrIrlKJMkTJsjcKNimKthvLOg5LugCNfgCPRgCRCgCSzgCUlgCWWgC' } };

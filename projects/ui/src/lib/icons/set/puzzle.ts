@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPuzzle: RuIconData = { name: 'puzzle', lucide: { source: 'lucide', ref: 'puzzle', data: 'WVKfZTHhcQLEeTNHfJN9gpNig7MYi8D-uCPEloRFiTR4muVinhWVo-Xyo-aOnhbrmucejEg5iRdkgQVKVKgQdkiRg5jEcemubrnhaOo-Xyo-WVnhVimuR4iTRFloPEuCD-i8MYg7PtgILSceKfbrJCaOJCXyKfWVLSViO8RHPvUcRwc2c2RwUcPvRHO8ViLSWVKf' }, hugeicons: { source: 'hugeicons', ref: 'puzzle', data: 'V4JYZFJYbWMqaTPohaPqiWQmiYXtlWWqooY6oocIoofWlWhmiYgjiWnqhaomaTooaeoJaknnaknEakkeYeiYV4iYTSiYRMkeRMnERMnnRSoJRdooKWomJanqJYgjJ3guKZg0K8g0Nig0PoeuPocIPoZiNiXcK8XcKZXcJ3XiJYXtJaQmKWPqRdPoQaMqSqJYV4JY' } };

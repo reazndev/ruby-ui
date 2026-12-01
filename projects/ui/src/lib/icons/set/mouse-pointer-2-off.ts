@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruMousePointer2Off: RuIconData = { name: 'mouse-pointer-2-off', lucide: { source: 'lucide', ref: 'mouse-pointer-2-off', data: 'YRQ6XwQsXQQfWvQSWPQFVuP3VNPqUtPdUMPQTsPDTLO1SrOoSKObRpOORJOAQoNzQINmPnNZPHNLOmM-OFMxNlMkNSMcM8MgMuMuMgM8McNSMkNlMxOFM-OmNLPHNZPnNmQINzQoOARJOORpObSKOoSrO1TLPDTsPQUMPdUtPqVNP3VuQFWPQSWvQfXQQsXwQ6YRooJYn-KCnVKrmrLVmBL_lYMokuNSkEN8jbOlixPPiHP5heQig0RMgKR2fhSfe3TJeNTzdkUcc6VGcQVwbnWZa9XDaTXtZqYWZAZAYWZqXtaTXDa9WZbnVwcQVGc6UcdkTzeNTJe3SffhR2gKRMg0QiheP5iHPPixOljbN8kENSkuMolYL_mBLVmrKrnVKCn-JYooejTdf5UAhOUjikVFj6VolPWLmlWum5W2nFXKnEXfnCX1mzYHmfYMlaYekWYwjSZBiOZThKZkgGZ2fCaHd-aZc6aqcXazb3bGbfbfbGb3azcXaqc6aZd-aHfCZ2gGZkhKZTiOZBjSYvkWYelaYMmfYHmzX1nCXfnEXKnFW2m5WumlWLlPVoj6VFikUjhOUAf5Tdej' } };

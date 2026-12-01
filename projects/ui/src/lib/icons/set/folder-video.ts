@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruFolderVideo: RuIconData = { name: 'folder-video', hugeicons: { source: 'hugeicons', ref: 'folder-video', data: 'SwlgOVlgMIlgKwkIJYiwJYgjJYcIJYasJYZQJYX1JYWZJYU9JYThJYP3JYODKWMyKmMdK5MKLOL6MfK8OTK8R9K8TBK8TiK8UBLGUKLJUSLNUaLRU3LfVPL3V_MmWZNAWzNaXNNzYHOtYjPJZIPYZtPnaVPnbnPnc0PneCPnfQPnjrPnl4PnnQQ_ooSXooUlooY_eedsfUdsf_dsgjduhddyiDd9ieeYi5ezjEfZjIgTjKg3jKhijKiYjKjOjKj5jIkdjElXi5l9iemYiDmzhdm-gjnCf_nEfUnEeenEeNnEd9nEdsnEc2nEcLnEbnnCatm-aHmzZsmYZRl9ZGlXZCkdZAj5ZAjOZAiYZAgLZAfEZseYaYdsbfdsdsdsd9dseNdseedsmxepm-einLeenaeenveeoDenoRe1offDoofXoofsoogSoog5oohfooiFooiroojRooj3ookeoolEoolZofltoRl7oDmJnvmSnamSnLmSm-mOmxmHmLlwlklZk-lBkXkqjxkTjKj8jKjbjKi5jKiYjKh3jKhVjKg0jkglj9gVkXgGkxf2lLfnlkfXl-fImYe5mxep' } };

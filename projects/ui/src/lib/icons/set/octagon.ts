@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruOctagon: RuIconData = { name: 'octagon', lucide: { source: 'lucide', ref: 'octagon', data: 'T1JYXSJYauJYeLJYfAJYfzJtgZKTi1MvlRPLntRnoTSNooTAooT1ooXSooauooeLoofAoTfzntgZlRi1i1lRgZntfzoTfAooeLooauooXSooT1ooTAooSNoTRnntPLlRMvi1KTgZJtfzJYfAJYeLJYauJYXSJYT1JYTAJtSNKTRnMvPLPLMvRnKTSNJtTAJYT1JY' }, hugeicons: { source: 'hugeicons', ref: 'octagon', data: 'bXJYfMJYfTJbiAMIjTNbklOtl4QAolStooS0ooWpooYOooZyoobXoofMolfTl4iAkljTjTkliAl4fTolfMoobXooZyooYNooWpooS0ooStolQAl4OtklNbjTMIiAJbfTJYfMJYbXJYZyJYYOJYWpJYS0JbStMIQANbOtOtNbQAMIStJbS0JYWpJYYNJYZyJYbXJY' } };

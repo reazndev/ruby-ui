@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruPlay: RuIconData = { name: 'play', lucide: { source: 'lucide', ref: 'play', data: 'ZBPAbGQOdLRcfRSqhWT3jbVFlgWTmeW3nEX5nEZAnEaHmebJlhbtjbc7hWeIfRfWdLgkbGhyZBi_W7kNU2lbSxmpRznNQmnNPompPJmYOwl-OflgOOlCOEkgOEj8OEhgOEfFOEcpOEaOOEXyOEVXOES7OEQgOEOEOEM8OqL6PoLXQmKzRzKzSxLXU2MlW7NzZBPA' }, hugeicons: { source: 'hugeicons', ref: 'play', data: 'WyOmYDPPZjQGbZRIdSSNe1TGgET4iPVQjbWWjxXrj4YHj8Ykj8ZAj8Zcj4Z5jxaVjbbqiPcwgEeIe1e6dSfzbZg4Zjh6YDixWyjaUkkhTFk9RykmQ8kXQLj6PkjSOniUORgyOJeTOEc4OEbIOEZAOEW4OEVIOJTtORROOnPsPkOuQLOGQ8NpRyNaTFNDUkNfWyOm' } };

@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruWebProtection: RuIconData = { name: 'web-protection', hugeicons: { source: 'hugeicons', ref: 'web-protection', data: 'LuR-MRR-M1R-NYR-N8R-OfR-PCR-PmR-QJR-QtR-RQR-R0R-SXR-S6R-TeR-UBR-UlR-VIR-VrR-WPR-WyR-XWR-X5R-YdR-ZAR-ZjR-aHR-aqR-bOR-bxR-cUR-c4R-dbR-d_R-eiR-fGR-fpR-gMR-gwR-hTR-h3R-iaR-i-R-jhR-kER-koR-lLR-lvR-mSR-nEWqnEUbnESnm-RImzOsmYNIlPL_kGK2iiKbgGKQenKKczKKakKKaDKKZhKKZAKKYfKKX9KKXcKKVNKKTZKKR6KQPeKbN6K2MxL_LoNILNOsLCRIK8SnK8UbK8WqK8XLK8XtK8YOK8YvK8ZRK8ZyK8cBK8d1LCfULNhwLojUMxkdN6lmPemBR6mMTZmSVNmSXcmSiGbeiibtjPcEkHcYkwcnlec0mQc9mtdCnEdcnEd7nEecnEe9nEfdnEf-nEgfnEhAnEirmYkClelGkPmkimnch7nxhtn4hfn4hRnxgmnce9mkdulGc0kCcIircIhAcIgfcIf-cIfdcIe9cIeccId7cIdccfdCc8c9duc0eccnfFcYf9cEgqbthGbehabThybTiGbe' } };

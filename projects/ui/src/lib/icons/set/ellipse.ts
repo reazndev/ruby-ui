@@ -1,0 +1,3 @@
+import type { RuIconData } from '../format';
+
+export const ruEllipse: RuIconData = { name: 'ellipse', lucide: { source: 'lucide', ref: 'ellipse', data: 'ZAPoavPocZPzd9QHfsQdhSQ_isRpkVSbluTamuUhn8V2ooXYooZAooaon8cKmudfluemkVflisgXhShBfshjd9h5cZiNaviYZAiYXRiYVniNUDh5SUhjQuhBPUgXNrflMSemLSdfKEcKJYaoJYZAJYXYKEV2LSUhMSTaNrSbPURpQuQ_SUQdUDQHVnPzXRPoZAPo' }, hugeicons: { source: 'hugeicons', ref: 'ellipse', data: 'ZAOEa1OEclOSeNOsgAPIhpPzjEQpksRmmBSxm-UGoCVlooXPooZAooaxoCcbm-d6mBfPksgajEhXhpiNgAi4eNjUcljua1j8ZAj8XLj8VbjuTzjUSAi4QXiNO8hXNUgaL_fPLCd6J-cbJYaxJYZAJYXPJ-VlLCUGL_SxNURmO8QpQXPzSAPITzOsVbOSXLOEZAOE' } };
