@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9393d"/>
+      <stop offset="1" stop-color="#a50f18"/>
+    </linearGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="card" transform="translate(2 2)" d="M0 21.58L0 21.58C0 17.32 0 15.2 0.38 13.43A17 17 0 0 1 13.43 0.38C15.2 0 17.32 0 21.58 0L23.28 0C23.95 0 24.28 0 24.57 0.02A9 9 0 0 1 32.98 8.43C33 8.72 33 9.05 33 9.72L33 9.72C33 10.91 33 11.5 33.03 12A16 16 0 0 0 48 26.97C48.5 27 49.09 27 50.28 27L50.28 27C50.95 27 51.28 27 51.57 27.02A9 9 0 0 1 59.98 35.43C60 35.72 60 36.05 60 36.72L60 38.42C60 42.68 60 44.8 59.62 46.57A17 17 0 0 1 46.57 59.62C44.8 60 42.68 60 38.42 60L27.2 60C17.68 60 12.92 60 9.28 58.15A17 17 0 0 1 1.85 50.72C0 47.08 0 42.32 0 32.8Z"/>
+    <clipPath id="cardClip"><use href="#card"/></clipPath>
+    <clipPath id="dotClip"><circle cx="51" cy="13" r="11"/></clipPath>
+  </defs>
+  <use href="#card" fill="url(#cap)"/>
+  <use href="#card" fill="none" stroke="url(#hi)" stroke-width="3" clip-path="url(#cardClip)"/>
+  <use href="#card" fill="none" stroke="#6e0a10" stroke-opacity=".55" stroke-width="2" clip-path="url(#cardClip)"/>
+  <circle cx="51" cy="13" r="11" fill="url(#cap)"/>
+  <circle cx="51" cy="13" r="11" fill="none" stroke="url(#hi)" stroke-width="3" clip-path="url(#dotClip)"/>
+  <circle cx="51" cy="13" r="11" fill="none" stroke="#6e0a10" stroke-opacity=".55" stroke-width="2" clip-path="url(#dotClip)"/>
+</svg>
