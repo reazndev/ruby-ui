@@ -47,7 +47,7 @@ import { RuDotLoader } from '@reazndev/ruby-ui';
 | Variant | Looks like | Grid | Use it for |
 |---|---|---|---|
 | `sweep` (default) | A column sweeps left and right, each row a beat behind | 11 × 5 | Inline waits, panels and lists, the wide default |
-| `pulse` | Rings breathe out from the centre | 7 × 7 disc | Square areas and a calm wait |
+| `pulse` | Rings breathe out from the center | 7 × 7 disc | Square areas and a calm wait |
 | `snake` | A snake crawls a closed path through every dot | 6 × 6 | A busy process, a background sync |
 
 - `dot` sets the dot size in px (default 6). `gap` defaults to a third of `dot`. Use `[dot]="3"`

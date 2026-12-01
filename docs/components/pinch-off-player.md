@@ -73,7 +73,7 @@ Size is set with CSS variables on the element, not inputs: `--size` (button, 48p
 ## Accessibility and motion
 
 - The button is a native `<button>`: Enter and Space toggle it.
-- Its label flips between Play and Pause, and it also sets `aria-pressed`, so a screen reader may announce the state twice. Do not add a label of your own.
+- It names itself: the label flips between Play and Pause and `aria-pressed` carries the state. Do not add a label of your own.
 - The bar and the time are `aria-hidden`. Progress is visual only; give the position in text elsewhere if it matters.
 - Motion: play grows the bar out of the button on a bouncy spring, the content appears once it is open, and the neck thins and snaps as the bar pinches off. Play morphs into pause. Pause hides the content first, then folds the bar in. At Instant it jumps.
 

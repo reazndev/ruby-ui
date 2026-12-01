@@ -4,7 +4,7 @@ group: Dot matrix
 classes: [RuDotMatrix]
 selectors: [ru-dot-matrix]
 showcase: /dot-matrix
-summary: A grid of equal dots that morphs between frames; the base of every dot component, and the one to reach for for a custom dot picture or animation
+summary: A grid of equal dots that morphs between frames; the base of every dot component, and the one to use for a custom dot picture or animation
 layer: −2 well
 related: [dot-text, dot-loader, dot-progress, dot-chart, dot-icon]
 ---
@@ -63,12 +63,12 @@ readonly heart = DotFrame.parse([
 | `wave` | Left to right | Sweeps and reveals |
 | `scanline` | Top to bottom | Line-by-line changes |
 | `travel` | Lit dots move to their new cells | Things that move from place to place |
-| `DotOrder` function | `(x, y, cols, rows) => number`, the start time of each dot from 0 to 1 | A custom stagger |
+| `DotOrder` function | `(x, y, cols, rows) => number`: each dot's start time, 0 to 1 | A custom stagger |
 
 - `frame` shows a static picture and animates each change. `loop` runs a procedural animation (a
   `DotLoop`; `DOT_LOOPS` in the package holds the loaders' loops).
 - `duration` and `stagger` are base ms, scaled by the global speed.
-- `shape="square"` for a LED-panel look; `gap` defaults to a third of `dot`.
+- `shape="square"` for a LED-panel look.
 
 ## Patterns
 
@@ -78,9 +78,6 @@ readonly heart = DotFrame.parse([
 
 <!-- A procedural loop from the package -->
 <ru-dot-matrix [cols]="7" [rows]="7" [dot]="5" [loop]="rings" />
-
-<!-- Square dots, a wave on change -->
-<ru-dot-matrix [cols]="8" [rows]="8" [dot]="6" [gap]="2" shape="square" [frame]="level" transition="wave" />
 ```
 
 ```ts
@@ -99,7 +96,6 @@ onDone(): void {
 
 ## Design advice
 
-- Use the gap default (a third of `dot`) unless the grid must look like a LED panel.
 - Keep the default `transition="auto"`. Use `travel` only for things that really move between cells.
 - Colors are palette indexes (0 ruby, 1 teal, 2 orange, 3 ink) set in the frame or by a wrapper.
   Retint with the `--dot-c0` to `--dot-c3` tokens on an ancestor, never with hardcoded colors.

@@ -4,18 +4,35 @@ group: Page blocks
 classes: [RuCtaBand]
 selectors: [ru-cta-band]
 showcase: /blk-cta
-summary: TODO one line, what it is and when to reach for it
-layer: TODO
-related: []
+summary: A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page
+layer: -2 (ripple well) or +1 (ruby band)
+related: [block-frame, hero, footer]
 ---
 
 # Call to action
 
-TODO one sentence.
+The closing band of a page: the shared block heading and the projected actions on one band,
+either a sunken ripple field or a raised ruby surface.
 
 ## Use it when / not when
 
+- The last section of a landing page, after the proof and pricing, to ask for one action.
+- Not for the first screen: use [hero](hero.md).
+- Not for a banner or notice inside an app: use [banner](banner.md).
+- Not for a modal ask: use [dialog-and-alert-dialog](dialog-and-alert-dialog.md).
+
 ## Quick start
+
+```ts
+import { RuCtaBand } from '@reazndev/ruby-ui';
+// imports: [RuCtaBand, RuButton]
+```
+
+```html
+<ru-cta-band heading="Start building today" lede="Free while you try it. No card needed.">
+  <a ruButton variant="primary" size="lg" href="/start">Get started</a>
+</ru-cta-band>
+```
 
 ## API
 
@@ -25,12 +42,52 @@ TODO one sentence.
 | `ru-cta-band` | `look: 'ripple' \| 'ruby' = 'ripple'` |
 <!-- api:end -->
 
+Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) and the
+`ruBlockHead` slot.
+
 ## Options
+
+| `look` | Surface | Use it for |
+| --- | --- | --- |
+| `ripple` (default) | Sunken band (−2) with a dot grid that ripples out from the pointer behind the copy | Most pages; the band stays quiet |
+| `ruby` | Raised ruby band (+1) with light text | The one strong closing moment of a page |
+
+- `layout="aside"`: the heading takes the left and the actions sit on the right.
+- Actions are projected into the default slot; put one primary action, optionally a quiet one
+  beside it.
 
 ## Patterns
 
+```html
+<!-- Ruby band: the button is secondary, because the band is already ruby -->
+<ru-cta-band look="ruby" heading="Start building today" lede="Free while you try it.">
+  <a ruButton variant="secondary" size="lg" href="/start">Get started</a>
+</ru-cta-band>
+
+<!-- Aside layout with two actions -->
+<ru-cta-band layout="aside" heading="Ready when you are" align="start">
+  <a ruButton variant="primary" href="/start">Get started</a>
+  <a ruButton variant="ghost" href="/contact">Talk to us</a>
+</ru-cta-band>
+```
+
 ## Design advice
+
+- Use one band per page. Two closing bands in a row dilute the ask.
+- Make the lede one line that says what the visitor gets or what it costs ("No card needed").
+- Keep the action label a verb ("Get started", "Book a demo").
+- On the `ripple` band use `primary`. On the `ruby` band the showcase uses `secondary`.
 
 ## Accessibility and motion
 
+- The ripple field is decorative (`aria-hidden`). Keyboard focus and the button labels carry the
+  action.
+- The ruby band's text colour is set by the component; keep action labels plain text.
+- Motion: the heading parts stagger in on scroll; the ripple field reacts to the pointer and pauses
+  when off screen. At Instant the field holds still.
+
 ## Gotchas
+
+- The `ripple` field only draws with the `ripple` look; on `ruby` there is no grid.
+- The band paints its own surface, so do not put it inside another raised card; it would sit two
+  layers deep.

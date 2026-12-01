@@ -80,12 +80,12 @@ import { RuHoldButton, ruTrash2 } from '@reazndev/ruby-ui';
 - A full fill adds a small press pop (scale 1.03) that says "let go now".
 - At Instant speed there is no fill. The first activation arms the button, which shows
   `confirmLabel`. A second activation within 3 s fires `confirm`.
-- Screen readers: a click event does nothing at any speed except Instant. At other speeds, use
-  the keyboard hold, or confirm the action another way for assistive tech.
+- Activation is a hold: the primary pointer button, or Space or Enter held down. A plain click
+  acts only at Instant, where it arms and then confirms.
 
 ## Gotchas
 
 - Instant speed (and reduced motion, which starts at Instant) does not hold. It arms and confirms.
   It does not open a dialog.
 - `duration` is the time at ×1 speed. The real hold is `duration` times the speed multiplier.
-- The `confirm` output is the only result. There is no `click` to rely on at non-Instant speeds.
+- Listen to `(confirm)`, not `(click)`: above Instant a click alone does not confirm.

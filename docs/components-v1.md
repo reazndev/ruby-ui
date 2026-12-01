@@ -54,7 +54,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Overlay host | Built `/ovl-popover` | One portal and positioning layer for all floating UI, with a z-index scale. | ng-primitives portal + CDK overlay | — | P0 | ng-primitives' floating-ui for every float (`decisions.md`). `provideRuOverlays({ scrollBehavior })` sets scroll behaviour app-wide. |
 | Sliding indicator | Built `/sliding-indicator` | A thumb that springs to the active item's box; shared by segmented control, tabs, nav, toggle group, action bar tooltip. | Custom | sketch `placeThumb`, `placeTabIndicator` | P0 | Snaps without animation on first layout and resize. |
 | Fuse | Built `/fuse` | One shape for neighbouring items that are "on", with concave joins; runs spring as items turn on, off, reorder or leave. | Custom (`foundations/fuse`) | Toggle group B "Fused runs" | P0 | `ru-fuse`. Used by toggle group, rating, toolbar, selectable list, number field and table pills. Paint `control`, `surface`, `primary`, `tint` or `none`. |
-| Kbd | Built `/field-kbd` | A key hint chip, for shortcuts in menus, tooltips and fields. | Custom | sketch `kbd` | P1 | Layer −1. Shows ⌘ or Ctrl by platform. |
+| Kbd | Built `/field-kbd` | A key hint chip, for shortcuts in menus, tooltips and fields. | Custom | sketch `kbd` | P1 | Layer +1 (raised keycaps). Shows ⌘ or Ctrl by platform. |
 | Hotkey service | Built `/pat-command-menu` | Registers keyboard shortcuts with scopes so overlays can take priority. | Custom | Linear, Raycast | P1 | Feeds Kbd labels, command menu and action bar. |
 | Live announcer | Built `/ext-services` | Polite and assertive screen reader announcements. | CDK a11y (LiveAnnouncer) | — | P1 | Used by toasts, sliding number, async buttons. |
 | Breakpoints | Built `/ext-services` | Signals for viewport size and pointer type. | CDK layout | — | P1 | Drives drawer vs popover and dialog vs sheet on mobile. |
@@ -73,7 +73,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Action bar | Built `/act-action-bar` | A tray of actions with one tooltip that slides between buttons. | ng-primitives toolbar + tooltip | sketch `.actionbar`, `initTip` | P1 | Tray on −2, buttons on +1 or ghost. Roving focus. |
 | Toolbar | Built `/act-toolbar`; neighbouring buttons fuse (`ru-fuse`) | A row of grouped controls with arrow-key focus. | ng-primitives toolbar | Figma toolbar | P1 | Base for action bar and editor bars. |
 | Link | Built `/act-link` | An inline or standalone text link with an underline on hover. | Custom | Linear | P1 | External-link icon option. |
-| Hold-to-confirm button | Built `/act-hold-button` | A destructive button that fills while held and fires on release. | ng-primitives button (press) | Emil Kowalski hold-to-delete | P2 | Fill duration scales with motion speed; Instant falls back to a confirm dialog. |
+| Hold-to-confirm button | Built `/act-hold-button` | A destructive button that fills while held and fires on release. | ng-primitives button (press) | Emil Kowalski hold-to-delete | P2 | Fill duration scales with motion speed; at Instant the first press arms a confirm label and the second press fires. |
 | Floating action button | Built `/act-fab` | A floating primary button for compose on mobile. | ng-primitives button | X compose button | P2 | Layer +2; hides on scroll down. |
 
 ## Form controls
@@ -304,7 +304,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | ASCII art | Built `/pixel-ascii-art`; options: `pattern` noise (default), torus, wave | Generated ASCII patterns: torus, noise, wave. | `ru-ascii-art` | |
 | Shaders | Built `/pixel-shader`; mode `'halftone'` with the pointer lens by default | Pixelate, halftone and CRT in WebGL. | `[ruPixelFx]` | |
 | Gradient | Built `/pixel-gradient` | An animated melt gradient in OKLab on its own canvas, so a pixel effect can sit on top. | `canvas[ruGradient]` | Pauses off screen and at Instant. Used by the Browse hero. |
-| Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ru-pixel-playback` | |
+| Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ru-pixel-playback` (internal, not exported; put a plain `<video>` in a pixel host) | |
 
 ### Showpieces
 

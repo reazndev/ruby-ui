@@ -4,18 +4,33 @@ group: Page-level patterns
 classes: [RuAppearanceSettings]
 selectors: [ru-appearance-settings]
 showcase: /pat-appearance
-summary: TODO one line, what it is and when to reach for it
-layer: TODO
-related: []
+summary: Theme (system, light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
+layer: +1 panel (compact look); tiles sit on the ground
+related: [settings, segmented-control, slider, toggle-button, popover]
 ---
 
 # Theme and motion settings
 
-TODO one sentence.
+The app's appearance controls. They are wired to the theme and motion services, so a change applies to the whole app at once and is remembered in the browser.
 
 ## Use it when / not when
 
+- A preferences page: the default `tiles` look.
+- A user menu or popover: the `compact` look.
+- Preferences of your own app, such as notification or density settings: [settings](settings.md) rows.
+- Theming one part of the page differently: set `data-theme` on that subtree instead; the roles follow it (see [design.md](../design.md)).
+
 ## Quick start
+
+```ts
+import { RuAppearanceSettings } from '@reazndev/ruby-ui';
+// imports: [RuAppearanceSettings]
+```
+
+```html
+<ru-appearance-settings />
+<ru-appearance-settings look="compact" />
+```
 
 ## API
 
@@ -27,10 +42,50 @@ TODO one sentence.
 
 ## Options
 
+| `look` | Looks like | Use it for |
+|---|---|---|
+| `tiles` (default) | Three theme previews, each drawn in its own theme, a sliding ring on the picked one, and a motion segmented control with a slider | Preferences pages |
+| `compact` | A small raised panel: an icon theme switch and a speed slider | Menus and popovers |
+
+Under the hood: `RuTheme` holds the theme mode (`system`, `light`, `dark`) and stores it under `ru-theme`. `RuMotion` holds the speed index and stores it under `ru-speed`.
+
 ## Patterns
+
+```ts
+// Read or set the same state from your own code
+readonly theme = inject(RuTheme);
+readonly motion = inject(RuMotion);
+
+goDark() {
+  this.theme.mode.set('dark');
+}
+
+setInstant() {
+  this.motion.setSpeed(0); // index into RU_SPEEDS: 0 is Instant
+}
+```
+
+```html
+<!-- Compact look inside a popover opened from the user's avatar -->
+<ru-appearance-settings look="compact" />
+```
 
 ## Design advice
 
+- Use `tiles` on a settings page and `compact` in a menu. Do not show both on one screen.
+- Keep one source of truth: do not add a second theme switch that writes elsewhere.
+- Keep Instant as a choice. It is the default under reduced-motion preferences.
+- Do not put the compact panel on a raised card; it is already +1, and the one-step rule applies.
+
 ## Accessibility and motion
 
+- The theme tiles are radio buttons in a group labelled "Theme", each named by its theme.
+- In the tiles look, the speed is a segmented control labelled "Motion speed", and a slider labelled "Motion speed" shows the speed name as its value text.
+- Motion: the ring slides between the theme tiles, and the speed name cross-fades when it changes. At Instant nothing moves.
+- Reduced motion starts at Instant until the user picks a speed in the session.
+
 ## Gotchas
+
+- Changes apply at once and need no save step.
+- Both settings live in the browser's localStorage. They are per browser, not per account; store them yourself if they must follow the user.
+- The speed is an index into the six speeds (Instant, Swift, Brisk, Default, Calm, Slow), not a number of milliseconds. See [motion.md](../motion.md).
