@@ -139,6 +139,12 @@ function syncPaths(paths: SVGPathElement[], ds: readonly string[]): void {
 const px = (value: string, size: number) =>
   value.endsWith('%') ? (parseFloat(value) / 100) * size : parseFloat(value) || 0;
 
+/** A numeric custom property, or the fallback when it is unset; 0 is a value, not unset. */
+const cssNumber = (cs: CSSStyleDeclaration, name: string, fallback: number) => {
+  const value = parseFloat(cs.getPropertyValue(name));
+  return Number.isNaN(value) ? fallback : value;
+};
+
 const element = (t: ElementInput) => (t instanceof ElementRef ? t.nativeElement : (t ?? null));
 
 /**
@@ -236,10 +242,10 @@ export class RuShape implements RuDrawable {
     const H = this.host.offsetHeight;
     if (!W || !H) return null;
     const cs = getComputedStyle(this.host);
-    const smooth = Math.min(1, Math.max(0, parseFloat(cs.getPropertyValue('--smooth')) || 0));
+    const smooth = Math.min(1, Math.max(0, cssNumber(cs, '--smooth', 0)));
     const result = this.resolveKind()(this.context(W, H, cs, smooth));
     const outlines: readonly ShapeGeometry[] = !result ? [] : Array.isArray(result) ? result : [result as ShapeGeometry];
-    const ringOffset = (parseFloat(cs.getPropertyValue('--focus-offset')) || 2) + (parseFloat(cs.getPropertyValue('--focus-width')) || 2) / 2;
+    const ringOffset = cssNumber(cs, '--focus-offset', 2) + cssNumber(cs, '--focus-width', 2) / 2;
     const ds = outlines.map((g) => shapePath(g, smooth));
     // The SVGs are sized by CSS and have no viewBox, so a redraw only writes paths.
     const key = `${ringOffset} ${ds.join('')}`;
