@@ -19,6 +19,7 @@ import {
   RuPickOption,
   RuSegmented,
   RuSkeleton,
+  RuSkeletonFrom,
   RuStat,
   RuStatusDot,
   RuSwitch,
@@ -177,6 +178,13 @@ const USAGE = [
         [ruSkeletonMinDuration]="400">…</ru-card>
     `,
   ),
+  html(
+    'Reveal direction',
+    `
+      <ru-card [ruSkeleton]="loading()"
+        ruSkeletonFrom="left">…</ru-card>
+    `,
+  ),
   {
     title: 'Sample rows',
     filename: 'rows.ts',
@@ -243,10 +251,20 @@ const FAST_MS = 80;
               <button [ruToggle]="800">800 ms</button>
             </ru-segmented>
           </label>
+          <label class="ctrl">
+            <span>From</span>
+            <ru-segmented [value]="from()" (valueChange)="from.set($event ?? 'top')" aria-label="Reveal direction">
+              <button ruToggle="top">Top</button>
+              <button ruToggle="bottom">Bottom</button>
+              <button ruToggle="left">Left</button>
+              <button ruToggle="right">Right</button>
+              <button ruToggle="center">Center</button>
+            </ru-segmented>
+          </label>
         </div>
 
         <div class="grid">
-          <ru-card class="profile" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+          <ru-card class="profile" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
             <div class="head">
               <ru-avatar name="Mara Ruiz" [size]="44" status="online" />
               <div class="who">
@@ -263,7 +281,7 @@ const FAST_MS = 80;
 
           <div class="stats">
             @for (s of stats; track s.label) {
-              <ru-card [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+              <ru-card [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
                 <ru-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
               </ru-card>
             }
@@ -271,7 +289,7 @@ const FAST_MS = 80;
 
           <ru-card class="team">
             <span class="title" ruSkeletonSkip>Team</span>
-            <ru-list [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+            <ru-list [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
               @for (p of people(); track $index) {
                 <div ruListItem role="listitem">
                   <ru-avatar ruLead [name]="p.name" [size]="28" />
@@ -283,19 +301,19 @@ const FAST_MS = 80;
           </ru-card>
 
           <ru-card class="crew">
-            <div class="avatars" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+            <div class="avatars" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
               <ru-avatar-group [people]="people()" [total]="12" [size]="32" />
               <span>Mara, Ian and 10 others are viewing</span>
             </div>
           </ru-card>
 
-          <ru-description-list class="details" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+          <ru-description-list class="details" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
             <div><dt>Plan</dt><dd>Pro</dd></div>
             <div><dt>Seats</dt><dd>12 / 20</dd></div>
             <div><dt>Region</dt><dd>eu-central-1</dd></div>
           </ru-description-list>
 
-          <ru-card class="media-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+          <ru-card class="media-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
             <ru-image [src]="cover" alt="Abstract ruby landscape" ratio="16/9" [lazy]="false" />
             <div class="media-meta">
               <b>Release 2.4</b>
@@ -305,14 +323,14 @@ const FAST_MS = 80;
         </div>
 
         <div class="grid wide">
-          <ru-card class="chart-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+          <ru-card class="chart-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
             <span class="title" ruSkeletonSkip>Requests</span>
             <ru-line-chart class="chart" [labels]="chartLabels" [series]="chartSeries" aria-label="Requests per day" />
           </ru-card>
 
           <ru-card class="options-card">
             <span class="title" ruSkeletonSkip>Select options</span>
-            <ru-option-list [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+            <ru-option-list [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
               @for (o of regions(); track o.value) {
                 <div class="ru-option" role="option" [attr.aria-selected]="o.value === 'fra'">
                   <ru-option-content [option]="o" [selected]="o.value === 'fra'" />
@@ -321,7 +339,7 @@ const FAST_MS = 80;
             </ru-option-list>
           </ru-card>
 
-          <ru-card class="type-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+          <ru-card class="type-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
             <span class="t-36">36px Display</span>
             <span class="t-24">24px Heading</span>
             <span class="t-16">16px Lead line</span>
@@ -330,7 +348,7 @@ const FAST_MS = 80;
           </ru-card>
         </div>
 
-        <ru-table class="deploys" [data]="deploys()" [columns]="columns" [loading]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()">
+        <ru-table class="deploys" [data]="deploys()" [columns]="columns" [loading]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
           <ng-template ruCell="status" let-row>
             <span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span>
           </ng-template>
@@ -404,6 +422,7 @@ export class FbSkeletonPage {
   protected readonly hold = signal(false);
   protected readonly delay = signal(150);
   protected readonly minDuration = signal(400);
+  protected readonly from = signal<RuSkeletonFrom>('top');
   protected readonly fetchMs = FETCH_MS;
   protected readonly fastMs = FAST_MS;
   protected readonly reloadIcon = ruRotateCw;

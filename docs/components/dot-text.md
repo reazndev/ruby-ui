@@ -71,7 +71,7 @@ import { RuDotText } from '@reazndev/ruby-ui';
 
 ## Design advice
 
-- Use it at display sizes. The showcase uses 5 to 8 px dots for 5×7 and 3 px for captions.
+- Use it at display sizes. The showcase uses 5 px dots for 5×7 and 3 px for the 3×5 sets.
 - Pick one `font` per view. Mixing 5×7 and 3×5 looks like two systems.
 - Set `cells` for any text that changes, so the layout stays still.
 - Keep it to one line. Dot text does not wrap.
@@ -84,7 +84,7 @@ import { RuDotText } from '@reazndev/ruby-ui';
 - The dots are not read individually; the canvas inside is hidden.
 - Changes animate per dot with the matrix's transition and the global speed. At Instant they are
   immediate.
-- The text is not a live region. If a change must be announced, put the same text in a
+- The text is not a live region. If a change must be announced, put the same text in an
   `aria-live` element.
 
 ## Gotchas

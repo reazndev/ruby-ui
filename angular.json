@@ -18,11 +18,8 @@
           "options": {
             "tsConfig": "projects/ui/tsconfig.lib.json",
             "assets": [
-              {
-                "glob": "*.scss",
-                "input": "projects/ui/styles",
-                "output": "styles"
-              }
+              { "glob": "*.scss", "input": "projects/ui/styles", "output": "styles" },
+              { "glob": "LICENSE", "input": ".", "output": "." }
             ]
           },
           "configurations": {

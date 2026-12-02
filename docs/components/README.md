@@ -12,7 +12,92 @@ Edit the guides (and the "Which one?" block below), not the tables.
 ## Which one?
 
 <!-- choose:start -->
-_To be written._
+Pick the component by the job. Each row names the usual choice first and what it is often
+confused with.
+
+### Pick one or more values
+
+| Need | Use | Not |
+|---|---|---|
+| 2–5 short options, all visible, switch a mode or filter | [segmented-control](segmented-control.md) | [tabs](tabs.md) (tabs own a panel of content) |
+| A few options, all visible, exactly one, in a form | [radio-group](radio-group.md) | [select](select.md) (hides the options) |
+| Several on/off options in one row | [toggle-group](toggle-group.md) | a row of [checkbox](checkbox.md) (use checkboxes in forms) |
+| Independent yes/no in a form | [checkbox](checkbox.md) | [switch](switch.md) (switch applies at once) |
+| A setting that takes effect immediately | [switch](switch.md) | [checkbox](checkbox.md) |
+| One value from a short list, closed until opened | [select](select.md) | [menu](menu.md) (menu runs actions, holds no value) |
+| One value from a long list that must be searched | [combobox](combobox.md) | [select](select.md) |
+| Several values from a list (labels, assignees) | [multi-select](multi-select.md) | [tag-input](tag-input.md) (free text, no fixed list) |
+| Options that stay on the page | [listbox](listbox.md) | [selectable-list](selectable-list.md) (rows with richer content) |
+| A number in a range by dragging | [slider](slider.md) | [number-field](number-field.md) (exact typed values) |
+| A date in a form | [date-picker](date-picker.md) | [calendar](calendar.md) (inline, the date is the whole question) |
+
+### Run an action
+
+| Need | Use | Not |
+|---|---|---|
+| An action with a label | [button](button.md) | [link](link.md) (navigation in text) |
+| An action with only an icon | [icon-button](icon-button.md) + [tooltip](tooltip.md) | [button](button.md) with empty text |
+| A main action plus related variants | [split-button](split-button.md) | two primary buttons |
+| A button that opens a list of commands | [menu](menu.md) | [popover](popover.md) (free content, forms) |
+| Extra actions on right-click or long press | [context-menu](context-menu.md) | a hidden-only menu (keep main actions visible) |
+| Hover actions on a message or row | [action-bar](action-bar.md) | [toolbar](toolbar.md) (editor and format bars) |
+| Destroy something | [hold-to-confirm-button](hold-to-confirm-button.md), or [dialog-and-alert-dialog](dialog-and-alert-dialog.md) with a `danger` button | a single click on a danger button |
+| Jump anywhere, app-wide | [command-menu](command-menu.md) | a long [menu](menu.md) |
+
+### Show something on top
+
+| Need | Use | Not |
+|---|---|---|
+| Name an icon-only control or show its shortcut | [tooltip](tooltip.md) | [hover-card](hover-card.md) (rich preview) |
+| Preview a person or page on hover | [hover-card](hover-card.md) | [popover](popover.md) (opens on click) |
+| Small form or content anchored to a trigger | [popover](popover.md) | [dialog-and-alert-dialog](dialog-and-alert-dialog.md) |
+| A task or confirmation that blocks until answered | [dialog-and-alert-dialog](dialog-and-alert-dialog.md) | [drawer](drawer.md) (phones, side panels) |
+| A panel on phones or a side panel such as filters | [drawer](drawer.md) | [dialog-and-alert-dialog](dialog-and-alert-dialog.md) |
+
+### Tell the user something
+
+| Need | Use | Not |
+|---|---|---|
+| Confirm a result that needs no answer | [toast-card](toast-card.md) | [banner](banner.md) |
+| A notice that applies to the whole page or panel | [banner](banner.md) | [inline-alert](inline-alert.md) |
+| A problem or note about one part of the content | [inline-alert](inline-alert.md) | [toast-card](toast-card.md) (it disappears) |
+| A list, table or panel with nothing in it | [empty-state-block](empty-state-block.md) | [state-view](state-view.md) (whole page, errors, not found) |
+| A state next to a label (online, failed) | [status-dot](status-dot.md) | [badge](badge.md) (counts and short words) |
+| A count or a short status word | [badge](badge.md) | [chip](chip.md) (tags and filters the user adds or removes) |
+
+### Waiting and progress
+
+| Need | Use | Not |
+|---|---|---|
+| A region loading real content | [auto-skeleton](auto-skeleton.md) (`[loading]` on most components) | [spinner](spinner.md) |
+| Placeholder with no markup yet | [skeleton](skeleton.md) | [auto-skeleton](auto-skeleton.md) |
+| A button doing work | `loading` on [button](button.md) | a [spinner](spinner.md) next to it |
+| A short wait on one small element | [spinner](spinner.md) | [progress](progress.md) |
+| Work with a known percent | [progress](progress.md) | [meter](meter.md) (a level, such as quota used) |
+| A model still thinking | [text-shimmer](text-shimmer.md), [reasoning-and-tool-call](reasoning-and-tool-call.md) | [spinner](spinner.md) |
+
+### Navigate and organize
+
+| Need | Use | Not |
+|---|---|---|
+| Views that share a page | [tabs](tabs.md) | [segmented-control](segmented-control.md) |
+| Main navigation of an app | [sidebar](sidebar.md), [mobile-tab-bar](mobile-tab-bar.md) on phones | [tabs](tabs.md) |
+| A site header with grouped links | [navigation-menu](navigation-menu.md) | [menu](menu.md) |
+| A multi-step flow | [stepper](stepper.md) | [step-track](step-track.md) (progress only, no panels) |
+| One optional hidden section | [collapsible](collapsible.md) | [accordion](accordion.md) (a stack of sections) |
+| Nested items | [tree](tree.md) | an [accordion](accordion.md) |
+| Thousands of rows | [virtual-list](virtual-list.md) or [table](table.md) | [list](list.md) |
+| Label and value details | [description-list](description-list.md) | [table](table.md) (many records) |
+
+### Surfaces and layout
+
+| Need | Use | Not |
+|---|---|---|
+| Group content in a panel | [card-and-notch-card](card-and-notch-card.md) | a hand-written box with a border |
+| A box on a chosen layer, or a sunken tray | [surface-and-well](surface-and-well.md) | nesting raised on raised |
+| Spacing between items | [stack-cluster-grid](stack-cluster-grid.md) | [separator](separator.md) (only when spacing fails) |
+| A custom shaped element | [shape](shape.md) + [layer](layer.md) | CSS `border-radius`, `clip-path` or masks |
+| A number that changes while watched | [sliding-number](sliding-number.md), [number-flow](number-flow.md) for formatted values | plain text |
 <!-- choose:end -->
 
 ## Catalog
@@ -121,7 +206,7 @@ _To be written._
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Collapsible](collapsible.md) | `[ruCollapsible], ru-collapsible`, `[ruCollapsibleTrigger]`, `ru-collapsible-content, [ruCollapsibleContent]` | – |
+| [Collapsible](collapsible.md) | `[ruCollapsible], ru-collapsible`, `[ruCollapsibleTrigger]`, `ru-collapsible-content, [ruCollapsibleContent]` | One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced" |
 | [Accordion](accordion.md) | `ru-accordion`, `ru-accordion-item` | A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see |
 | [List](list.md) | `ru-list`, `[ruListItem], ru-list-item` | A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection |
 | [Selectable list](selectable-list.md) | `ru-selectable-list`, `[ruOption]` | A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline |
@@ -199,12 +284,12 @@ _To be written._
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Prompt composer](prompt-composer.md) | `ru-prompt-composer`, `ru-attachment` | – |
-| [Thread](thread.md) | `ru-thread` | A chat's scrolling list of messages that follows a streaming answer, with a footer for the composer |
-| [Message](message.md) | `ru-message`, `ru-message-actions`, `ru-message-buttons` | – |
-| [Streaming text](streaming-text.md) | `ru-streaming-text` | – |
-| [Reasoning and tool call](reasoning-and-tool-call.md) | `ru-reasoning`, `ru-tool-call` | – |
-| [Suggestions](suggestions.md) | `ru-suggestions`, `button[ruSuggestion]` | – |
+| [Prompt composer](prompt-composer.md) | `ru-prompt-composer`, `ru-attachment` | The chat prompt box with attachments, a tools slot and a send button that turns into stop while streaming; reach for it as the input of any AI chat |
+| [Thread](thread.md) | `ru-thread` | A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view |
+| [Message](message.md) | `ru-message`, `ru-message-actions`, `ru-message-buttons` | One chat turn, a user bubble or a full-width answer, with copy, retry, edit and rate actions that show on hover or focus; reach for it for each turn inside a thread |
+| [Streaming text](streaming-text.md) | `ru-streaming-text` | Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token |
+| [Reasoning and tool call](reasoning-and-tool-call.md) | `ru-reasoning`, `ru-tool-call` | A collapsible "Thinking" block and one status row per tool call, shown above an answer while the model works; reach for them to show what the answer is doing |
+| [Suggestions](suggestions.md) | `ru-suggestions`, `button[ruSuggestion]` | Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step |
 | [Message scroller](message-scroller.md) | `ru-message-scroller` | A scroller that follows new content at the bottom and offers a jump back that counts what arrived; for logs, feeds and streams |
 | [Citation](citation.md) | `ru-citation` | An inline source marker for an AI answer that shows the source in a hover card; also a source chip |
 
@@ -229,7 +314,7 @@ _To be written._
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Dot matrix](dot-matrix.md) | `ru-dot-matrix` | A grid of equal dots that morphs between frames; the base of every dot component, and the one to reach for for a custom dot picture or animation |
+| [Dot matrix](dot-matrix.md) | `ru-dot-matrix` | A grid of equal dots that morphs between frames; the base of every dot component, and the one to use for a custom dot picture or animation |
 | [Dot text](dot-text.md) | `ru-dot-text` | Short text set in a 5×7 or 3×5 dot font that animates per dot when it changes; use it for a status word, a clock or a counter that is a display, not body copy |
 | [Dot loader](dot-loader.md) | `ru-dot-loader` | A looping waiting state drawn in dots, with sweep, pulse and snake looks; use it for a wait with no known progress, where a spinner would feel generic |
 | [Dot progress](dot-progress.md) | `ru-dot-bar`, `ru-dot-ring` | A bar or a ring of dots that fills to a known value, for an upload, a download or a step count; use it where the dot style is the look, and plain progress elsewhere |
@@ -243,22 +328,22 @@ _To be written._
 | [Dither](dither.md) | `[ruDither]` | A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear |
 | [ASCII](ascii.md) | `[ruAscii]` | A directive that draws the image, video or canvas inside its host as characters, tinted by brightness; use it for a textured picture or backdrop with a retro terminal feel |
 | [ASCII art](ascii-art.md) | `ru-ascii-art` | A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration |
-| [Shaders](shaders.md) | `[ruPixelFx]` | – |
-| [Video source](video-source.md) | `ru-pixel-playback` | – |
-| [Gradient](gradient.md) | `canvas[ruGradient]` | – |
+| [Shaders](shaders.md) | `[ruPixelFx]` | A directive that runs a WebGL pixelate, halftone or CRT shader over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear |
+| [Video source](video-source.md) | `ru-pixel-playback` | How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component |
+| [Gradient](gradient.md) | `canvas[ruGradient]` | An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect |
 
 ### Page-level patterns
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Command menu](command-menu.md) | `ru-command-menu`, `[ruCommandTrigger]`, `[ruCommandOption]` | – |
-| [Settings](settings.md) | `ru-settings-section`, `ru-settings-row` | – |
-| [Page header](page-header.md) | `ru-page-header`, `[ruPageAction]` | – |
-| [State view (empty, error, not found)](state-view.md) | `ru-state-view` | – |
-| [Onboarding checklist](onboarding-checklist.md) | `ru-onboarding-checklist` | – |
-| [Auth form](auth-form.md) | `ru-auth-form`, `[ruAuthBrand]` | – |
-| [Save bar](save-bar.md) | `ru-save-bar` | – |
-| [Theme and motion settings](theme-and-motion-settings.md) | `ru-appearance-settings` | – |
+| [Command menu](command-menu.md) | `ru-command-menu`, `[ruCommandTrigger]`, `[ruCommandOption]` | A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything |
+| [Settings](settings.md) | `ru-settings-section`, `ru-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one raised card; reach for it for any preferences page |
+| [Page header](page-header.md) | `ru-page-header`, `[ruPageAction]` | The title, an optional description, one primary action and an overflow menu at the top of a page; reach for it on every page that has a heading |
+| [State view (empty, error, not found)](state-view.md) | `ru-state-view` | A one-line empty, error or not-found view with one optional action, for a panel or a whole page; reach for it when a view has nothing to show |
+| [Onboarding checklist](onboarding-checklist.md) | `ru-onboarding-checklist` | A first-use checklist with progress on a raised card, showing the next step and its action; reach for it on a home screen for a new account with setup steps |
+| [Auth form](auth-form.md) | `ru-auth-form`, `[ruAuthBrand]` | Sign in and sign up with an emailed one-time code, on a bare, raised or sunken surface; reach for it on a login page that uses email codes instead of passwords |
+| [Save bar](save-bar.md) | `ru-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
+| [Theme and motion settings](theme-and-motion-settings.md) | `ru-appearance-settings` | Theme (system, light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
 
 ### Showpieces
 
@@ -278,12 +363,12 @@ _To be written._
 |---|---|---|
 | [Block frame](block-frame.md) | `ru-block` | The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section |
 | [Hero](hero.md) | `ru-hero` | The opening block of a site: eyebrow, title, lede and actions over a sunken art field; reach for it for the first screen of a landing page |
-| [Feature card](feature-card.md) | `ru-feature-card` | – |
+| [Feature card](feature-card.md) | `ru-feature-card` | A bento card that sells one feature with a live demo on a sunken stage and a short title and line; reach for it inside a feature bento on a landing page |
 | [Project grid](project-grid.md) | `ru-project-grid` | A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page |
 | [Pricing](pricing.md) | `ru-pricing`, `ru-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
 | [Logos and quotes](logos-and-quotes.md) | `ru-logo-strip`, `ru-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
 | [FAQ](faq.md) | `ru-faq` | A centred accordion of questions and answers with one open at a time; reach for it on a landing or support page where visitors need short answers |
-| [Call to action](call-to-action.md) | `ru-cta-band` | – |
+| [Call to action](call-to-action.md) | `ru-cta-band` | A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page |
 | [Footer](footer.md) | `ru-site-footer` | The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site |
 
 ### Charts

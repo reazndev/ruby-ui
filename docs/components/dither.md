@@ -52,7 +52,7 @@ import { RuDither } from '@reazndev/ruby-ui';
 | `ruDither` (the algorithm, as the attribute value) | `atkinson` (default) and `floyd-steinberg`: error diffusion, where the dots follow the picture's detail. `bayer2`, `bayer4`, `bayer8`: a regular threshold pattern; a bigger number is a bigger repeat. `blue-noise`: a non-repeating pattern | Atkinson for most pictures; a Bayer pattern for a deliberate retro look |
 | `palette` | 2 to 4 tokens or CSS colors; sorted dark to light when drawn | 2 tones for bold art, 3 for a calm one, 4 by default |
 | `pixel` | Dither pixel size in CSS px, default 2 | 1 to 2 for detail, 3 or more for chunky art |
-| `trigger` | `hover` (default): the pointer wipes the effect in from where it enters and back from where it leaves. `view`: comes in the first time it scrolls into view. `scroll`: clean at the centre of the viewport, dithered toward the edges. `none`: always on | `view` for heroes, `scroll` for long pages, `hover` for cards, `none` for static art |
+| `trigger` | `hover` (default): dithered at rest; the pointer wipes the effect away from where it enters, and it returns from where the pointer leaves. `view`: comes in the first time it scrolls into view. `scroll`: clean at the center of the viewport, dithered toward the edges. `none`: always on | `view` for heroes, `scroll` for long pages, `hover` for cards, `none` for static art |
 
 - `replay()` plays the `view` entrance again. Get the directive with `#ref="ruDither"`.
 
@@ -88,7 +88,7 @@ readonly ditherPalette = ['--page', '--ruby-deep', '--ruby-700', '--ruby-bright'
 - Use theme tokens in the palette, never hex, so the picture follows the theme in both modes.
 - Order does not matter; the palette is sorted dark to light when drawn.
 - Don't dither a picture that carries information. Text inside it gets hard to read at larger pixel sizes.
-- Give a hero `view` and a long page `scroll`. Use `hover` on a card so the picture is clean at rest.
+- Give a hero `view` and a long page `scroll`. Use `hover` on a card: dithered at rest, clean under the pointer.
 - Keep the picture's aspect ratio with the host, and crop with `object-fit: cover`.
 
 ## Accessibility and motion
