@@ -92,14 +92,80 @@
   }
 }
 
+// Dictation: the mic is a ghost circle; while it listens it grows into a quiet pill with a level
+// meter beside the mic. The bars read --ru-level-N, written each frame by watchMicLevel.
+.ru-composer-mic {
+  grid-area: mic;
+  align-self: center;
+  // A pill radius, so the circle stays round at rest and the ends stay round as it widens.
+  &[data-round] { border-radius: calc(var(--h) / 2); }
+  width: auto;
+  min-width: var(--h);
+  transition: color var(--t-hover) var(--ease-out);
+
+  .ru-btn-body {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+.ru-composer-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  max-width: 0;
+  margin-right: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width var(--t-morph) var(--ease-spring),
+    margin-right var(--t-morph) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out);
+
+  span {
+    flex: none;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: currentColor;
+    // A quiet room still shows short bars, so the meter reads as listening, not broken.
+    transform: scaleY(calc(0.2 + var(--v, 0) * 0.8));
+  }
+  @for $i from 0 through 4 {
+    span:nth-child(#{$i + 1}) { --v: var(--ru-level-#{$i}, 0); }
+  }
+}
+.ru-composer[data-dictating] {
+  .ru-composer-mic {
+    color: var(--accent-fg);
+    padding-inline: 10px 8px;
+  }
+  .ru-composer-level {
+    max-width: 40px;
+    margin-right: 6px;
+    opacity: 1;
+  }
+  // The card's ring takes the accent while listening, so the whole composer says "recording".
+  .ru-composer-frame { --s-ring: color-mix(in srgb, var(--accent-fg) 45%, transparent); }
+}
+
+// Files dragged over the composer: the card lights its focus ring as the drop target.
+.ru-composer[data-drop] .ru-composer-frame {
+  --s-focus: 1;
+}
+
 // Tray: a raised card in a −2 tray; the send button sits in the card's bottom-right notch.
 .ru-composer[data-look='tray'] {
   padding: 6px;
   border-radius: calc(var(--r-card) + 6px);
 
   .ru-composer-frame {
-    grid-template-areas: 'files' 'text' 'tools';
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'files files' 'text text' 'tools mic';
     padding: 14px 16px 8px;
+    // Room the notched send button takes from the bottom row.
+    --notch-room: calc(var(--h, 40px) + var(--notch-gap, 6px) + 4px);
   }
   .ru-composer-files {
     grid-area: files;
@@ -114,8 +180,15 @@
     grid-area: tools;
     min-height: 34px;
     margin: 8px 0 0 -8px;
+  }
+  .ru-composer-mic {
+    margin-top: 8px;
     // Keep clear of the notch.
-    padding-right: calc(var(--h, 40px) + var(--notch-gap, 6px) + 4px);
+    margin-right: var(--notch-room);
+  }
+  // Without a mic the tools keep clear of the notch themselves.
+  .ru-composer-frame:not(:has(.ru-composer-mic)) .ru-composer-tools {
+    padding-right: var(--notch-room);
   }
   .ru-composer-send {
     position: absolute;
@@ -128,8 +201,8 @@
 // radius is half the one-line height, so one line reads as a pill and more lines as a card.
 .ru-composer[data-look='pill'] {
   .ru-composer-frame {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'files files files' 'tools text send';
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'files files files files' 'tools text mic send';
     align-items: end;
     column-gap: 6px;
     padding: 6px;

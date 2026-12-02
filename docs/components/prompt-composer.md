@@ -4,14 +4,14 @@ group: AI
 classes: [RuPromptComposer, RuAttachment]
 selectors: [ru-prompt-composer, ru-attachment]
 showcase: /ai-composer
-summary: The chat prompt box with attachments, a tools slot and a send button that turns into stop while streaming; reach for it as the input of any AI chat
+summary: The chat prompt box with attachments, a tools slot, voice dictation and a send button that turns into stop while streaming; reach for it as the input of any AI chat
 layer: −2 tray holding a +1 card (tray look); +1 pill (pill look)
-related: [thread, message, suggestions, streaming-text]
+related: [thread, message, suggestions, streaming-text, model-picker]
 ---
 
 # Prompt composer
 
-A growing prompt box on the ng-primitives prompt composer: a text area, a row of attachments above it, a tools slot and a notched send button.
+A growing prompt box on the ng-primitives prompt composer: a text area, a row of attachments above it, a tools slot, a mic for dictation and a notched send button.
 
 ## Use it when / not when
 
@@ -41,7 +41,7 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-prompt-composer` as ruPromptComposer (RuPromptComposer) | `look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`(attach): File[]`<br>outputs from primitive: (send) |
+| `ru-prompt-composer` as ruPromptComposer (RuPromptComposer) | `look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`dictation: boolean = true`<br>`dictationLanguage: string = –`<br>`(attach): File[]`<br>outputs from primitive: (send) |
 | `ru-attachment` (RuAttachment) | `name: string = required`<br>`(removed): void` |
 <!-- api:end -->
 
@@ -55,19 +55,20 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 
 - `streaming`: send becomes stop and Enter does nothing until the answer ends.
 - `placeholder` and `label`: the empty-text hint, and the accessible name of the text box.
+- `dictation` (default on): a mic button that types what you say into the text, through the browser's speech recognition (ng-primitives dictation). It grows into a level meter that moves with your voice. Browsers without speech recognition (Firefox) do not show it. `dictationLanguage` sets the BCP 47 language; the page's `lang` is used when unset.
 - `ru-attachment` (`name` required): a removable file chip. Its icon comes from the file extension.
 
 ## Patterns
 
 ```html
-<!-- Model picker beside the text: only in the tray, the pill has no room for it -->
+<!-- Model and effort picker beside the text: only in the tray, the pill has no room for it -->
 <ru-prompt-composer #composer [look]="look()" [streaming]="chat.busy()" (send)="send($event)" (stop)="chat.stop()" (attach)="chat.attach(names($event))">
   @for (f of chat.files(); track f.id) {
     <ru-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
   }
   <button ruIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
   @if (composer.layout() === 'tray') {
-    <ru-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
+    <ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
   }
 </ru-prompt-composer>
 ```
@@ -91,11 +92,14 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 - Send is a labelled button, disabled while the text is empty. While streaming it becomes "Stop".
 - Enter sends, Shift+Enter adds a line. Enter does nothing while streaming and during IME composition.
 - A click on empty space in the frame focuses the text box.
-- Pasted files go to `(attach)`; pasted text still pastes.
-- Motion: an attachment grows in from nothing when added and shrinks away when removed; `(removed)` fires after the shrink. The send button morphs into stop. The layout switches tray and pill by width.
+- Pasted and dropped files go to `(attach)`; pasted text still pastes. While files are dragged over it the card shows its focus ring.
+- The mic is a toggle button ("Dictate", then "Stop dictation", with `aria-pressed`). A second press or Escape stops. Words appear in the text as they are spoken; typing during dictation wins over the transcript.
+- The level meter asks for the microphone a second time through `getUserMedia` (the browser keeps one permission per site). If that is refused, dictation still works and the bars rest at their low height.
+- Motion: an attachment grows in from nothing when added and shrinks away when removed; `(removed)` fires after the shrink. The send button morphs into stop. Dictating, the mic grows into a pill with five bars; their heights follow the voice every frame through CSS variables, without change detection. The layout switches tray and pill by width.
 
 ## Gotchas
 
-- The component keeps no file list. Render one `ru-attachment` per file yourself; `(attach)` only reports pasted files, so the attach button needs its own file picker.
+- The component keeps no file list. Render one `ru-attachment` per file yourself; `(attach)` only reports pasted and dropped files, so the attach button needs its own file picker.
+- Chrome's speech recognition sends audio to a server, so it needs a network connection; turn `dictation` off where audio must stay on the device.
 - A model picker in the pill layout is cramped. Hide it with `@if (composer.layout() === 'tray')`, as the showcase does.
 - Sending clears the text box (`submitPrompt` empties it), so keep the text from `(send)` if you need it.

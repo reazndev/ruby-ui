@@ -278,7 +278,8 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Prompt composer](prompt-composer.md) | `ru-prompt-composer`, `ru-attachment` | The chat prompt box with attachments, a tools slot and a send button that turns into stop while streaming; reach for it as the input of any AI chat |
+| [Prompt composer](prompt-composer.md) | `ru-prompt-composer`, `ru-attachment` | The chat prompt box with attachments, a tools slot, voice dictation and a send button that turns into stop while streaming; reach for it as the input of any AI chat |
+| [Model picker](model-picker.md) | `ru-model-picker` | One quiet trigger that picks a chat's model and its effort level; reach for it in the prompt composer's tools |
 | [Thread](thread.md) | `ru-thread` | A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view |
 | [Message](message.md) | `ru-message`, `ru-message-actions`, `ru-message-buttons` | One chat turn, a user bubble or a full-width answer, with copy, retry, edit and rate actions that show on hover or focus; reach for it for each turn inside a thread |
 | [Streaming text](streaming-text.md) | `ru-streaming-text` | Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token |

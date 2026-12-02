@@ -24,7 +24,7 @@ action, `raised` is the control cap used by triggers and toolbars, `ghost` has n
 
 Inputs with a `ru` alias are directive inputs: `[ruTooltip]="'Save'"` sets the tooltip's label.
 Components that can load take `loading` and forward it to the auto skeleton (`[ruSkeleton]`), so
-`ruSkeletonDelay`, `ruSkeletonMinDuration` and `ruSkeletonFrom` appear under "from primitive".
+`ruSkeletonDelay` and `ruSkeletonMinDuration` appear under "from primitive".
 
 ## Foundations
 
@@ -180,7 +180,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Inline alert | `ru-alert` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`variant: 'block' \| 'compact' = 'block'`<br>`heading: string = –`<br>`icon: RuIconData = –` | `<ru-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ru-alert>` |
 | Spinner | `ru-spinner` | `size: number = 16`<br>`label: string = 'Loading'` | `<ru-spinner />` |
 | Skeleton | `ru-skeleton` | `shape: 'text' \| 'pill' \| 'card' \| 'circle' = 'text'` | `<ru-skeleton shape="circle" />` |
-| Auto skeleton | `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: RuSkeletonFrom = 'top'` | `<section [ruSkeleton]="loading()">…</section>` |
+| Auto skeleton | `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: 'top' \| 'bottom' \| 'left' \| 'right' \| 'center' = 'top'` | `<section [ruSkeleton]="loading()">…</section>` |
 | Status dot | `ru-status-dot` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`pulse: boolean = false`<br>`label: string = –` | `<ru-status-dot status="success" /> Ready` |
 | Empty state block | `ru-empty-state` | `icon: RuIconData = required`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` | `<ru-empty-state [icon]="ruInbox" text="No issues yet">` |
 
@@ -202,7 +202,8 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
-| Prompt composer | `ru-prompt-composer` as ruPromptComposer<br>`ru-attachment` | **RuPromptComposer**<br>`look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`(attach): File[]`<br>outputs from primitive: (send)<br>**RuAttachment**<br>`name: string = required`<br>`(removed): void` | `<ru-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" (attach)="add($event)">` |
+| Prompt composer | `ru-prompt-composer` as ruPromptComposer<br>`ru-attachment` | **RuPromptComposer**<br>`look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`dictation: boolean = true`<br>`dictationLanguage: string = –`<br>`(attach): File[]`<br>outputs from primitive: (send)<br>**RuAttachment**<br>`name: string = required`<br>`(removed): void` | `<ru-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" (attach)="add($event)">` |
+| Model picker | `ru-model-picker` | `models: readonly RuPickOption<M>[] = required`<br>`[(model)]: M \| null = null`<br>`efforts: readonly RuPickOption<E>[] = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'` | `<ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />` |
 | Thread | `ru-thread` as ruThread | – | `<ru-thread>` |
 | Message | `ru-message`<br>`ru-message-actions`<br>`ru-message-buttons` | **RuMessage**<br>`from: 'user' \| 'assistant' = 'assistant'`<br>`streaming: boolean = false`<br>**RuMessageActions**<br>`look: 'tray' \| 'quiet' = 'tray'`<br>`actions: readonly RuMessageAction[] = ['copy', 'retry', 'rate']`<br>`text: string = ''`<br>`[(rating)]: 'up' \| 'down' \| null = null`<br>`(retry): void`<br>`(edit): void` | `<ru-message from="assistant" [streaming]="busy()">` |
 | Streaming text | `ru-streaming-text` | `text: string = required`<br>`streaming: boolean = false` | `<ru-streaming-text [text]="answer()" [streaming]="busy()" />` |
