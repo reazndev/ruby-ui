@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { RuMotion } from '../../foundations/motion/motion';
 import { RuShape, ShapeGeometry, ShapeKind, shapesPath } from '../../foundations/shape';
+import { skeletonSweepPhase } from '../skeleton-styles';
 import { Bone } from './measure';
-
-/** One sweep crosses and rests in this long at speed ×1, as the block skeleton's does. */
-const SWEEP_PERIOD = 1800;
 
 const geometry = (bone: Bone): ShapeGeometry =>
   bone.geometry ?? {
@@ -56,10 +54,7 @@ export class RuBones {
   });
 
   /** Every region's sweep runs on one clock, so regions that load together shine together. */
-  protected readonly phase = computed(() => {
-    const period = this.motion.ms(SWEEP_PERIOD);
-    return period ? -(performance.now() % period) : 0;
-  });
+  protected readonly phase = computed(() => skeletonSweepPhase(this.motion));
 
   draw(bones: readonly Bone[]): void {
     this.bones.set(bones);

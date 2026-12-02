@@ -99,7 +99,7 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
   imports: [CdkTableModule, NgTemplateOutlet, RuCheckbox, RuFuse, RuIcon, RuShape, RuLayer, RuScrollFade, RuEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: RuAutoSkeleton, inputs: ['ruSkeleton: loading', 'ruSkeletonDelay', 'ruSkeletonMinDuration'] }],
+  hostDirectives: [{ directive: RuAutoSkeleton, inputs: ['ruSkeleton: loading', 'ruSkeletonDelay', 'ruSkeletonMinDuration', 'ruSkeletonFrom'] }],
   host: {
     class: 'ru-table',
     '[attr.data-look]': 'look()',

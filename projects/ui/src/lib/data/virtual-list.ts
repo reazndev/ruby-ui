@@ -38,7 +38,7 @@ export class RuVirtualItem<T = unknown> {
   imports: [ScrollingModule, NgTemplateOutlet, RuShape, RuLayer, RuScrollFade, RuEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: RuAutoSkeleton, inputs: ['ruSkeleton: loading', 'ruSkeletonDelay', 'ruSkeletonMinDuration'] }],
+  hostDirectives: [{ directive: RuAutoSkeleton, inputs: ['ruSkeleton: loading', 'ruSkeletonDelay', 'ruSkeletonMinDuration', 'ruSkeletonFrom'] }],
   host: { class: 'ru-vlist', '[attr.data-look]': 'look()', '[style.--row-h.px]': 'itemSize()' },
   template: `
     @if (look() === 'well') {

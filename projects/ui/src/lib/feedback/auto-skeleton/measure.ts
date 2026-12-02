@@ -23,8 +23,8 @@ export interface Bone {
 /** An element that appears when the content is revealed: a block, or the parent of a line of text. */
 export interface RevealPiece {
   readonly el: HTMLElement;
-  /** Its top edge in the layer, which orders the reveal top to bottom. */
-  readonly y: number;
+  /** Its box in the layer, which orders the reveal from the side it comes in from. */
+  readonly box: Rect;
   readonly block: boolean;
 }
 
@@ -51,7 +51,7 @@ const CANVAS_RADIUS = 12;
 const SAME_LABEL_GAP = 0.5;
 const TAU = Math.PI * 2;
 
-type Rect = { left: number; top: number; right: number; bottom: number };
+export type Rect = { left: number; top: number; right: number; bottom: number };
 
 interface Metrics {
   ascent: number;
@@ -521,12 +521,22 @@ export function revealPieces(root: HTMLElement, layer: HTMLElement): RevealPiece
   const pieces = new Map<HTMLElement, RevealPiece>();
   walk(root, layer, {
     block(el, _cs, rect) {
-      pieces.set(el, { el, y: local(rect).top, block: true });
+      pieces.set(el, { el, box: local(rect), block: true });
     },
     text(node, _cs, hits) {
       const el = node.parentElement;
       if (!el || pieces.has(el)) return;
-      pieces.set(el, { el, y: Math.min(...hits.map((h) => local(h.visible).top)), block: false });
+      const boxes = hits.map((h) => local(h.visible));
+      pieces.set(el, {
+        el,
+        box: {
+          left: Math.min(...boxes.map((b) => b.left)),
+          right: Math.max(...boxes.map((b) => b.right)),
+          top: Math.min(...boxes.map((b) => b.top)),
+          bottom: Math.max(...boxes.map((b) => b.bottom)),
+        },
+        block: false,
+      });
     },
   });
   return [...pieces.values()];

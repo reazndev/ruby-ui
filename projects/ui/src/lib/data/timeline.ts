@@ -57,7 +57,7 @@ export class RuTimelineItem {
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
     { directive: RuStagger, inputs: ['ruStaggerStep: step'] },
-    { directive: RuAutoSkeleton, inputs: ['ruSkeleton: loading', 'ruSkeletonDelay', 'ruSkeletonMinDuration'] },
+    { directive: RuAutoSkeleton, inputs: ['ruSkeleton: loading', 'ruSkeletonDelay', 'ruSkeletonMinDuration', 'ruSkeletonFrom'] },
   ],
   host: { class: 'ru-timeline', role: 'list', '[attr.data-look]': 'look()' },
   template: `

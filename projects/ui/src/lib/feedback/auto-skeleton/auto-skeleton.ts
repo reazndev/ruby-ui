@@ -17,7 +17,7 @@ import {
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
 import { RuSkeletonStyleLoader } from '../skeleton-styles';
 import { RuBones } from './bones';
-import { COVERED_ATTR, SKIP_ATTR, measureBones, revealPieces } from './measure';
+import { COVERED_ATTR, Rect, SKIP_ATTR, measureBones, revealPieces } from './measure';
 
 /** Host state for the global skeleton CSS: `pending` hides initial sample data, `loading` shows bones, `reveal` lets content in. */
 const STATE_ATTR = 'data-ru-skeleton';
@@ -26,6 +26,31 @@ const TEXT_BLUR = 3;
 /** Blocks (buttons, images, avatars) come in from this blur, in px. */
 const BLOCK_BLUR = 1.8;
 const FOCUSABLE_TAGS = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary']);
+
+/** The side the content comes in from when loading ends; `center` spreads out from the middle. */
+export type RuSkeletonFrom = 'top' | 'bottom' | 'left' | 'right' | 'center';
+
+/** How far along the reveal a box starts, 0 to 1: its nearest edge's distance from where the reveal starts. */
+function revealAt(box: Rect, from: RuSkeletonFrom, width: number, height: number): number {
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  switch (from) {
+    case 'bottom':
+      return clamp((height - box.bottom) / height);
+    case 'left':
+      return clamp(box.left / width);
+    case 'right':
+      return clamp((width - box.right) / width);
+    case 'center': {
+      const cx = width / 2;
+      const cy = height / 2;
+      const dx = Math.max(box.left - cx, 0, cx - box.right);
+      const dy = Math.max(box.top - cy, 0, cy - box.bottom);
+      return clamp(Math.hypot(dx, dy) / Math.hypot(cx, cy));
+    }
+    default:
+      return clamp(box.top / height);
+  }
+}
 
 /**
  * Sample items for content that does not exist yet, so a list or table can lay out its rows while
@@ -88,8 +113,8 @@ function ancestorClip(el: HTMLElement): { left: number; top: number; right: numb
  * invisible, and each line of text, image, icon, avatar and control is drawn as a bone of the same
  * size and corners, so nothing moves when the data arrives. Render the content with sample data
  * while loading (see `skeletonSamples`). One light sweep crosses every bone of the region; it holds
- * still at Instant. When loading ends, the bones dissolve top to bottom and the content sharpens in
- * where each bone was.
+ * still at Instant. When loading ends, the bones dissolve from one side (`ruSkeletonFrom`, top by
+ * default) and the content sharpens in where each bone was.
  *
  *   <article [ruSkeleton]="loading()">…</article>
  *   <span ruSkeletonSkip>Revenue</span>     stays as it is while loading
@@ -113,6 +138,8 @@ export class RuAutoSkeleton {
   readonly delay = input(150, { alias: 'ruSkeletonDelay', transform: numberAttribute });
   /** Once bones appear, keep them at least this long (ms) so they never blink. */
   readonly minDuration = input(400, { alias: 'ruSkeletonMinDuration', transform: numberAttribute });
+  /** Where the content comes in from when loading ends: a side, or `center` to spread out from the middle. */
+  readonly from = input<RuSkeletonFrom>('top', { alias: 'ruSkeletonFrom' });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RuMotion);
@@ -378,7 +405,7 @@ export class RuAutoSkeleton {
     mark(this.host);
   }
 
-  /** Loading ended: the bones dissolve top to bottom while the content sharpens in behind them. */
+  /** Loading ended: the bones dissolve from the `from` side while the content sharpens in behind them. */
   private reveal(): void {
     if (!this.boned) return;
     // Loading may end while the bones still fade in: their cross-fade gives way to the reveal.
@@ -395,12 +422,14 @@ export class RuAutoSkeleton {
     // Disable CSS transitions synchronously while reading target colors, so elements with
     // `transition: color` (like list rows) report their true final color instead of `transparent`.
     this.setState('reveal-measure');
+    const width = layer.offsetWidth || 1;
     const height = layer.offsetHeight || 1;
+    const from = this.from();
     const pieces = revealPieces(this.host, layer);
     const colors = pieces.map((p) => (p.block ? '' : getComputedStyle(p.el).color));
     this.setState('reveal');
     pieces.forEach((piece, i) => {
-      const options = { duration: enter, delay: spread * Math.min(1, Math.max(0, piece.y / height)), easing: RU_EASE.out, fill: 'backwards' as const };
+      const options = { duration: enter, delay: spread * revealAt(piece.box, from, width, height), easing: RU_EASE.out, fill: 'backwards' as const };
       const keyframes = piece.block
         ? [{ opacity: 0, filter: `blur(${BLOCK_BLUR}px)` }, { opacity: 1, filter: 'blur(0px)' }]
         : [
@@ -410,22 +439,47 @@ export class RuAutoSkeleton {
           ];
       this.track(piece.el.animate(keyframes, options));
     });
-    // A soft front passes down over the bones in step with the pieces: a bone at y starts to go as
-    // its piece starts to come in, and is gone in a hover's time, while the piece eases in behind it.
+    // A soft front passes over the bones in step with the pieces: a bone starts to go as its piece
+    // starts to come in, and is gone in a hover's time, while the piece eases in behind it.
     const fade = this.motion.ms(RU_DURATION.hover);
-    const band = spread ? (height * fade) / spread : height;
-    Object.assign(layer.style, {
-      maskImage: `linear-gradient(transparent ${height}px, #000 ${height + band}px)`,
-      maskSize: `100% ${2 * height + band}px`,
-      maskRepeat: 'no-repeat',
-    });
-    const front = layer.animate([{ maskPosition: `0 ${-height - band}px` }, { maskPosition: '0 0px' }], {
-      duration: spread + fade,
-      easing: 'linear',
-      fill: 'forwards',
-    });
+    const front = this.sweepFront(layer, from, width, height, spread, fade);
     this.track(front);
     front.finished.then(() => this.finish(), () => {});
+  }
+
+  /**
+   * The mask that clears the bones: a linear front from a side, or a growing hole from the middle.
+   * Its leading edge travels the region in `spread`, and each bone is gone `fade` after it reaches it.
+   */
+  private sweepFront(layer: HTMLElement, from: RuSkeletonFrom, width: number, height: number, spread: number, fade: number): Animation {
+    const timing = { duration: spread + fade, easing: 'linear', fill: 'forwards' as const };
+    if (from === 'center') {
+      const reach = Math.hypot(width, height) / 2;
+      const band = spread ? (reach * fade) / spread : reach;
+      // The hole is a disc excluded from a solid layer; its soft rim is the band.
+      const end = 2 * (reach + band);
+      Object.assign(layer.style, {
+        maskImage: `linear-gradient(#000 0 0), radial-gradient(closest-side, #000 calc(100% - ${band}px), transparent)`,
+        maskComposite: 'exclude',
+        maskRepeat: 'no-repeat',
+        maskPosition: 'center',
+      });
+      return layer.animate([{ maskSize: '100% 100%, 0px 0px' }, { maskSize: `100% 100%, ${end}px ${end}px` }], timing);
+    }
+    const vertical = from === 'top' || from === 'bottom';
+    const length = vertical ? height : width;
+    const band = spread ? (length * fade) / spread : length;
+    const toward = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }[from];
+    // Clear for `length`, then the soft band, then solid for `length`; it slides from solid to clear.
+    const travel = length + band;
+    const [start, end] = from === 'top' || from === 'left' ? [-travel, 0] : [0, -travel];
+    const at = (p: number) => (vertical ? `0 ${p}px` : `${p}px 0`);
+    Object.assign(layer.style, {
+      maskImage: `linear-gradient(to ${toward}, transparent ${length}px, #000 ${travel}px)`,
+      maskSize: vertical ? `100% ${2 * length + band}px` : `${2 * length + band}px 100%`,
+      maskRepeat: 'no-repeat',
+    });
+    return layer.animate([{ maskPosition: at(start) }, { maskPosition: at(end) }], timing);
   }
 
   /** Lifts the loading state from the content: marks, inert and observers. */
@@ -474,13 +528,17 @@ export class RuAutoSkeleton {
 
   private track(animation: Animation): void {
     this.animations.push(animation);
-    animation.finished.then(() => (this.animations = this.animations.filter((a) => a !== animation)), () => {});
+    const fill = animation.effect?.getTiming().fill;
+    // Keep forward-filling animations tracked so `stopAnimations()` always cancels their held end state.
+    if (fill !== 'forwards' && fill !== 'both') {
+      animation.finished.then(() => (this.animations = this.animations.filter((a) => a !== animation)), () => {});
+    }
   }
 
   private stopAnimations(): void {
     this.animations.forEach((a) => a.cancel());
     this.animations = [];
     const layer = this.bones?.location.nativeElement as HTMLElement | undefined;
-    if (layer) Object.assign(layer.style, { maskImage: '', maskSize: '', maskRepeat: '' });
+    if (layer) Object.assign(layer.style, { maskImage: '', maskSize: '', maskRepeat: '', maskPosition: '', maskComposite: '' });
   }
 }

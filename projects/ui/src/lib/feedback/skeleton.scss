@@ -1,11 +1,29 @@
 // Skeletons. Global, because the auto skeleton styles content it does not own.
 
-// The light sweep: a soft band that crosses left to right, then rests a moment. Holds still at
-// Instant (and so under reduced motion).
-@mixin sweep {
-  background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%) no-repeat;
-  opacity: 0.8;
+// The light sweep: a soft band that crosses left to right, then rests a moment. Translates a full
+// width off-screen at both ends so the loop reset never shows at the edges. Holds still at Instant
+// (and so under reduced motion).
+.ru-skeleton-sweep,
+.ru-bones-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%) no-repeat;
+    opacity: 0.8;
+    animation: ru-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) var(--phase, 0ms) infinite;
+  }
+}
+.ru-skeleton-sweep {
+  border-radius: inherit;
+}
+@keyframes ru-skeleton-sweep {
+  0% { translate: -100% 0; }
+  75%, 100% { translate: 100% 0; }
 }
 
 // A block placed by hand.
@@ -30,20 +48,7 @@
     height: 40px;
     border-radius: 50%;
   }
-  &::after {
-    @include sweep;
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background-size: 260% 100%;
-    animation: ru-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) infinite;
-  }
-  &[data-still]::after { content: none; }
-}
-@keyframes ru-skeleton-sweep {
-  0% { background-position: 100% 0; }
-  75%, 100% { background-position: 0% 0; }
+  &[data-still] > .ru-skeleton-sweep { display: none; }
 }
 
 // Initial mount delay: hides placeholder sample data before bones appear, so fake text never flashes
@@ -118,22 +123,4 @@ ru-bones {
   visibility: visible;
   pointer-events: none;
   box-sizing: border-box;
-}
-
-// One sweep for every bone of the region, clipped to their outlines.
-.ru-bones-sweep {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  &::before {
-    @include sweep;
-    content: '';
-    position: absolute;
-    inset: 0;
-    animation: ru-bones-sweep calc(1.8s * var(--speed)) var(--ease-io) var(--phase, 0ms) infinite;
-  }
-}
-@keyframes ru-bones-sweep {
-  0% { translate: -100% 0; }
-  75%, 100% { translate: 100% 0; }
 }
