@@ -6,7 +6,8 @@ const path = require('path');
 const { chromium } = require(path.join(__dirname, '../../node_modules/playwright-core'));
 (async () => {
   const [page, mode = 'light', width = '1280', out = 'shot.png', sel, setup] = process.argv.slice(2);
-  const browser = await chromium.launch({ executablePath: `${process.env.HOME}/.cache/ms-playwright/chromium-1194/chrome-linux/chrome` });
+  // Playwright's own headless build by default; CHROME points at another Chromium.
+  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const p = await browser.newPage({ viewport: { width: +width, height: 900 }, colorScheme: mode, deviceScaleFactor: +(process.env.DPR || 1) });
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));

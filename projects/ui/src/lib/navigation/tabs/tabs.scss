@@ -123,7 +123,7 @@
   // The tray (3px padding) is one control height, like the segmented control.
   --tab-h: calc(var(--h-md) - 6px);
   @media (max-width: 639.98px) { --tab-h: calc(var(--h-lg) - 6px); }
-  .ru-tab-list { @include shape.paint('n2'); display: inline-flex; max-width: 100%; padding: 3px; border-radius: var(--r); }
+  .ru-tab-list { @include shape.paint('n2'); display: inline-flex; box-sizing: border-box; max-width: 100%; padding: 3px; border-radius: var(--r); }
   .ru-tab-scroll { border-radius: inherit; }
   .ru-tab-track { min-width: 0; }
   .ru-tabs-thumb { @include shape.paint('p1'); }
