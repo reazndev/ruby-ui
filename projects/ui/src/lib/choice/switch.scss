@@ -55,16 +55,12 @@
   transform: translateX(var(--x));
   transition:
     transform var(--t-move) var(--ease-spring),
-    width var(--t-move) var(--ease-spring),
-    translate var(--t-move) var(--ease-spring);
+    width var(--t-move) var(--ease-spring);
 }
+// The knob sits centred inside a stationary track, so it brightens on hover and stretches on press
+// without sinking vertically off-centre.
 #{choice.$hover} .knob {
   @include choice.hover-paint('p1');
-  translate: 0 0.5px;
-}
-#{choice.$press} .knob {
-  translate: 0 1px;
-  transition-duration: var(--t-move), var(--t-move), var(--t-press);
 }
 
 // The glyph morphs from a cross to a check and turns ruby.

@@ -44,19 +44,11 @@
   opacity: 0;
 }
 
-// The fused fill sinks with the pointer over the meter; a preview shows lighter until picked.
-// The lighter paint is mixed, not faded: wells fading back in under a shrinking translucent fill
-// would show through it.
-ru-fuse {
-  transition: translate var(--t-move) var(--ease-spring);
-}
-:host([data-hovered]) ru-fuse {
-  translate: 0 0.5px;
-
-  ::ng-deep .ru-fuse-surface {
-    --s-top: color-mix(in oklab, var(--pri-top) 60%, var(--page));
-    --s-bot: color-mix(in oklab, var(--pri-bot) 60%, var(--page));
-    --s-ring: color-mix(in oklab, var(--pri-ring) 60%, var(--page));
-    --s-drop: var(--pri-drop-hover);
-  }
+// A preview shows lighter until picked. The lighter paint is mixed, not faded: wells fading back
+// in under a shrinking translucent fill would show through it.
+:host([data-hovered]) ru-fuse ::ng-deep .ru-fuse-surface {
+  --s-top: color-mix(in oklab, var(--pri-top) 60%, var(--page));
+  --s-bot: color-mix(in oklab, var(--pri-bot) 60%, var(--page));
+  --s-ring: color-mix(in oklab, var(--pri-ring) 60%, var(--page));
+  --s-drop: var(--pri-drop-hover);
 }

@@ -27,6 +27,10 @@
   // A trailing button sits closer to the end so it looks centred in the pill's round cap.
   &:has(> :is(button, .ru-kbd):last-child) { padding-right: 5px; }
   &:has(> .ru-kbd:last-child) { padding-right: 8px; }
+  // Trailing buttons stay vertically centred inside the field pill.
+  > :is(.ru-search-clear, .ru-password-toggle).ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
+    transform: none;
+  }
 
   &[data-hover]:where(:not(:has(> :is(.ru-input, .ru-textarea):disabled))) { --s-ring: var(--n1-hover-ring); }
   &:focus-within { --s-focus: 1; }
@@ -172,8 +176,7 @@
     translate: 0 -50%;
     transition:
       opacity var(--t-hover) var(--ease-out),
-      scale var(--t-move) var(--ease-spring),
-      transform var(--t-move) var(--ease-spring);
+      scale var(--t-move) var(--ease-spring);
 
     &[data-empty] {
       opacity: 0;

@@ -49,8 +49,12 @@
   transition:
     flex-grow var(--t-move) var(--ease-io),
     --ru-gallery-gap var(--t-move) var(--ease-io),
-    --ru-gallery-shoulder var(--t-move) var(--ease-io),
-    transform var(--t-move) var(--ease-spring);
+    --ru-gallery-shoulder var(--t-move) var(--ease-io);
+
+  // Strips sit flush in a row; sinking the hovered strip breaks the shared top/bottom edge.
+  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
+    transform: none;
+  }
 }
 
 img,
