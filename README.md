@@ -3,7 +3,7 @@
 Angular 22 + SCSS component library (`@reazndev/ruby-ui`, prefix `ru`) with Linear-style colors, lowkey 3D
 surfaces, G2 corners, inverted corners and one global motion speed.
 
-Showcase: https://reazndev.github.io/ruby-ui/
+Showcase: https://ui.rubylabs.design/
 
 ```bash
 npm i @reazndev/ruby-ui

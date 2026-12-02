@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "description": "Angular component library with G2 corners, inverted corners, lowkey 3D surfaces and one global motion speed.",
   "keywords": ["angular", "components", "ui", "design-system", "ng-primitives"],
-  "homepage": "https://reazndev.github.io/ruby-ui/",
+  "homepage": "https://ui.rubylabs.design/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/reazndev/ruby-ui.git",
