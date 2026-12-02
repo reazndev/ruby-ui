@@ -27,6 +27,47 @@ export function provideRuOverlays(config: RuOverlayConfig): Provider {
 /** Space floating-ui keeps between a shifted float and the screen edge. */
 const EDGE_PADDING = 8;
 
+/** The part of floating-ui's middleware state that `restingOffset` reads. */
+interface OffsetState {
+  readonly placement: string;
+  readonly elements: { readonly reference: unknown; readonly floating: HTMLElement };
+}
+
+/**
+ * The translate a trigger's hover sink or press adds on top of its layout position (motion rule 6),
+ * or 0 for a virtual reference (a context menu at the pointer).
+ */
+function sinkOf(reference: unknown): [number, number] {
+  if (!(reference instanceof Element) || !reference.classList.contains('ru-interactive')) return [0, 0];
+  const transform = getComputedStyle(reference).transform;
+  if (!transform || transform === 'none') return [0, 0];
+  const m = new DOMMatrixReadOnly(transform);
+  return [m.e, m.f];
+}
+
+/**
+ * A floating-ui `offset` that places the float against the trigger at rest. floating-ui measures
+ * the trigger with its transform, and `autoUpdate` re-places the float whenever the trigger moves,
+ * so without this a float opened by a click lands against the pressed trigger and then jumps by
+ * half a pixel once the press settles into the hover sink.
+ */
+export function restingOffset(gap: number): number {
+  const offset = ({ placement, elements }: OffsetState) => {
+    const [tx, ty] = sinkOf(elements.reference);
+    if (!tx && !ty) return gap;
+    const side = placement.split('-')[0];
+    const vertical = side === 'top' || side === 'bottom';
+    // floating-ui adds mainAxis away from the trigger and negates crossAxis on top/bottom in RTL.
+    const main = side === 'bottom' ? -ty : side === 'top' ? ty : side === 'right' ? -tx : tx;
+    let cross = vertical ? -tx : -ty;
+    if (vertical && getComputedStyle(elements.floating).direction === 'rtl') cross = -cross;
+    return { mainAxis: gap + main, crossAxis: cross };
+  };
+  // ng-primitives types `offset` as a number or options, but hands it to floating-ui untouched,
+  // and floating-ui accepts a function of its state.
+  return offset as unknown as number;
+}
+
 /**
  * The ng-primitives config provider for one kind of float (`provideMenuConfig`, …) with our own
  * settings, built where the trigger is so it picks up the nearest `provideRuOverlays`. A plain
@@ -37,7 +78,9 @@ export function floatConfig<C extends object>(provide: (config: Partial<C>) => P
   return {
     provide: token,
     useFactory: () => {
-      const config = { shift: { padding: EDGE_PADDING }, ...own, ...inject(RU_OVERLAY_CONFIG) } as Partial<C>;
+      const gap = (own as { offset?: unknown }).offset;
+      const offset = typeof gap === 'number' ? { offset: restingOffset(gap) } : {};
+      const config = { shift: { padding: EDGE_PADDING }, ...own, ...offset, ...inject(RU_OVERLAY_CONFIG) } as Partial<C>;
       return (provide(config) as ValueProvider[])[0].useValue;
     },
   };

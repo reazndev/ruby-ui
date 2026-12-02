@@ -32,6 +32,7 @@ import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuPickOption, isTypingKey, loadingOptions, rankOptions, typeahead } from './option';
 import { RuOptionContent, RuOptionEmpty, RuOptionList } from './option-list';
 import { RuPickFloat } from './pick-float';
+import { restingOffset } from '../overlays/float';
 
 /**
  * - `raised`: a +1 control pill.
@@ -78,7 +79,7 @@ export type RuSelectLook = 'raised' | 'quiet';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideSelectConfig({ offset: 6, placement: 'bottom-start' })],
+  providers: [provideSelectConfig({ offset: restingOffset(6), placement: 'bottom-start' })],
   hostDirectives: [
     {
       directive: NgpSelect,
