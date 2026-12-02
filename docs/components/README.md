@@ -285,6 +285,15 @@ confused with.
 | [Reasoning and tool call](reasoning-and-tool-call.md) | `ru-reasoning`, `ru-tool-call` | A collapsible "Thinking" block and one status row per tool call, shown above an answer while the model works; reach for them to show what the answer is doing |
 | [Suggestions](suggestions.md) | `ru-suggestions`, `button[ruSuggestion]` | Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step |
 
+### Social
+
+| Component | Selector | Use it for |
+|---|---|---|
+| [Story](story.md) | `button[ruStory]`, `ru-story-rail`, `ru-story-viewer` | An avatar in a ring that says there are new stories, a rail of them, and a full-screen viewer that grows out of the ring; reach for it for stories, status updates or highlights |
+| [Post](post.md) | `ru-post` | A feed card with author, media, like, comment, share and save, likes, a folding caption, a comments preview and a composer slot; double tap the media to like |
+| [Comment](comment.md) | `ru-comment` | A comment with avatar, name, time, text, like and reply, with nested replies on a thread line; reach for it for comments under posts, docs or tasks |
+| [Like toggle](like-toggle.md) | `button[ruLike]` | A heart (or any icon) that fills, pops and bursts when on, with an optional rolling count; reach for it for likes, saves and favorites |
+
 ### Effects
 
 | Component | Selector | Use it for |

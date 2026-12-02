@@ -72,6 +72,9 @@ export * from './lib/charts';
 // AI
 export * from './lib/ai';
 
+// Social
+export * from './lib/social';
+
 // Page-level patterns
 export * from './lib/patterns';
 

@@ -146,6 +146,12 @@ module.exports = [
  ['Reasoning and tool call', ['RuReasoning', 'RuToolCall'], []],
  ['Suggestions', ['RuSuggestions', 'RuSuggestion'], []],
 ]],
+['Social', [
+ ['Story', ['RuStory', 'RuStoryRail', 'RuStoryViewer'], []],
+ ['Post', ['RuPost'], []],
+ ['Comment', ['RuComment'], []],
+ ['Like toggle', ['RuLike'], []],
+]],
 ['Effects', [
  ['Sliding number', ['RuSlidingNumber'], []],
  ['Number flow', ['RuNumberFlow'], []],

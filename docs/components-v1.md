@@ -230,6 +230,17 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Reasoning block | Built `/ai-reasoning` | A collapsible "thinking" or tool-call section. | ng-primitives collapsible | — | P2 | Shimmer label while running. |
 | Suggestion chips | Built `/ai-suggestions` | Starter prompts below the composer. | Custom | — | P2 | Chips stagger in. |
 
+## Social
+
+| Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
+|---|---|---|---|---|---|---|
+| Story ring | Built `/soc-story` | An avatar inside a ring that splits into one arc per story; gradient while new, gray once seen, green for close friends. | ng-primitives button, `ru-avatar` | Instagram stories | P2 | Arcs are SVG strokes with a gloss and a colored glow; seen arcs fade gray one by one. The add badge is cut into the picture by the shape engine. |
+| Story rail | Built `/soc-story`, `/soc-feed` | A sideways row of story rings that opens the viewer and tracks what was seen. | ng-primitives roving focus | — | P2 | Scroll fade at the edges. |
+| Story viewer | Built `/soc-story` | Full-screen 9:16 stories with one progress bar each; tap, hold, swipe and keys. | ng-primitives dialog | Instagram stories | P2 | Grows out of the ring's picture (transform plus G2 clip), lands back in it; people change with a slide and blur. Full screen on phones. |
+| Post | Built `/soc-post`, `/soc-feed` | A feed card: author, media, like, comment, share and save, likes, caption, comments preview, composer slot. | Custom | Instagram feed | P2 | Layer +1, media inset with parallel corners. Double tap likes with a heart at the finger. |
+| Comment | Built `/soc-comment` | A comment with like and reply, and nested replies on a thread line. | Custom | Threads, Instagram | P2 | The trunk and elbows are opaque, so joins never darken. |
+| Like toggle | Built `/soc-post`, `/soc-comment` | A heart (or any icon) that fills, pops and bursts when on, with an optional rolling count. | ng-primitives button | — | P2 | `tone="neutral"` for saves. |
+
 ## Effects
 
 Directives that add motion to any element. All read the motion service and do nothing at Instant.

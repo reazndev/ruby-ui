@@ -37,6 +37,7 @@ const GROUP_GLYPHS: Record<string, DotIconName> = {
   'Pixel effects': 'cloud',
   Media: 'play',
   AI: 'chat',
+  Social: 'smile',
   Effects: 'moon',
   Patterns: 'user',
   Showpieces: 'music',
