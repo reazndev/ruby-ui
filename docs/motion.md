@@ -54,8 +54,9 @@ spring, so CSS and JS move together. Scaling a spring's duration keeps its shape
    moves 1px down. Nothing lifts on hover.
 7. **Popups stay on top.** A surface holding an open popup rises above its siblings.
 8. **Instant works.** At speed 0 every state change is immediate and nothing breaks.
-9. **Off screen stops.** Canvases, marquees, text loops and other loops pause when they leave the
-   viewport or the tab is hidden. The showcase's live previews return to their resting state when
+9. **Off screen stops.** Canvases, marquees, text loops and other script-driven loops pause when they
+   leave the viewport or the tab is hidden. Pure CSS loops such as the text shimmer are left to the
+   browser. The showcase's live previews return to their resting state when
    their card leaves view, so they never come back mid-animation.
 
 ## Effects

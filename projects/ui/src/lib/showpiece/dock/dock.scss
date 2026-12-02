@@ -53,6 +53,10 @@
   &:focus-visible {
     outline: none;
   }
+  // Icons magnify upward out of the tray; sinking the item would pull the icon and running dot down.
+  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
+    transform: none;
+  }
 }
 
 // The tile grows from the bottom, out of the tray. Its glyph scales with it.

@@ -48,7 +48,7 @@ people = computed(() => this.data() ?? skeletonSamples(4, { name: 'Placeholder n
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400` |
+| `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: RuSkeletonFrom = 'top'` |
 <!-- api:end -->
 
 ## Options
@@ -58,6 +58,7 @@ people = computed(() => this.data() ?? skeletonSamples(4, { name: 'Placeholder n
 | `ruSkeleton` | `false` | Loading flag. While true, the region shows bones |
 | `ruSkeletonDelay` | `150` | Milliseconds before bones show, so fast loads never flash |
 | `ruSkeletonMinDuration` | `400` | Milliseconds bones stay once shown, so they never blink |
+| `ruSkeletonFrom` | `'top'` | Side the content reveals from (`'top' \| 'bottom' \| 'left' \| 'right' \| 'center'`) |
 
 Attributes used inside the region:
 
@@ -99,8 +100,8 @@ length of its bar. Pass a function to vary each sample.
 - Controls inside the region are inert while loading unless they carry `ruSkeletonSkip`.
 - Announce the result when it matters (a toast, or a live region), since bones say nothing aloud.
 - Reloads with data on screen fade the bones in over the content. Ending the load makes the bones
-  dissolve top to bottom while the content sharpens in. A single light sweep crosses all bones; it
-  holds still at Instant.
+  dissolve from the `ruSkeletonFrom` side (top by default, or out from `center`) while the content
+  sharpens in. A single light sweep crosses all bones; it holds still at Instant.
 
 ## Gotchas
 

@@ -98,5 +98,5 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 - The host stays in the DOM after `done` with `display: none`. Remove it with `@if` if you need
   the DOM freed.
 - A bound progress that never reaches 1 keeps the screen up forever; there is no timeout.
-- `play()` replays from the top, for example on a route change. The counter restarts its count at
-  0 on replay.
+- `play()` replays from the top, for example on a route change. With no bound progress the count
+  restarts from 0; with a bound progress it starts from the current value.

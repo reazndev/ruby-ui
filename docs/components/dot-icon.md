@@ -21,7 +21,7 @@ glyph to the next.
   data from the icon set, not a dot icon.
 - A word in dots: [dot-text](dot-text.md).
 - A waiting state: [dot-loader](dot-loader.md).
-- A status colour dot, with no glyph: [status-dot](status-dot.md).
+- A status color dot, with no glyph: [status-dot](status-dot.md).
 
 ## Quick start
 

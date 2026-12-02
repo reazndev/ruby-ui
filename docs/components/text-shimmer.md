@@ -75,8 +75,8 @@ them on tokens:
   a live region yourself.
 - Motion: a 2.2 s sweep that loops. The speed scales the loop.
 - At Instant it stops and the label shows in its resting colour.
-- Unlike the text loop, it does not pause when it leaves the screen. Keep the number of
-  shimmering labels in a long list small.
+- It is a CSS animation, so the browser skips it off screen; unlike the text loop it needs no
+  observer. Still keep the number of shimmering labels in a long list small.
 
 ## Gotchas
 

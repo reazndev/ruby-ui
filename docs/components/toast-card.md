@@ -12,7 +12,8 @@ related: [inline-alert, banner, dialog-and-alert-dialog, button]
 # Toast card
 
 A +2 notification card with its status badge set in a notched corner, shown as a stack by the
-`RuToaster` service, or drawn on its own as a static card.
+`RuToaster` service, or drawn on its own as a static card. The badge can also sit inside the card
+(`badge: 'inline'`) or be left out (`badge: 'none'`), and `tint` washes the card in the status color.
 
 ## Use it when / not when
 
@@ -53,7 +54,7 @@ save(): void {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`body: string = –`<br>`icon: RuIconData = –`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
+| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`body: string = –`<br>`icon: RuIconData = –`<br>`badge: 'notch' \| 'inline' \| 'none' = 'notch'`<br>`tint: boolean = false`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
 | `ru-toast` (RuToast) | – |
 <!-- api:end -->
 
@@ -68,9 +69,11 @@ save(): void {
 | `icon` | an icon | Replaces the status icon |
 | `action` | `{ label, run }` | One action, such as Undo. Running it also dismisses the toast |
 | `placement` | `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, `bottom-end` (default) | Where the stack sits |
+| `badge` | `notch` (default), `inline`, `none` | Badge in a top-left corner notch, inside the card before the text, or no badge (text only). Set it app-wide with `provideRuToaster({ badge })` |
+| `tint` | boolean, default `false` | Washes the card in the status color (green, amber, blue, red; gray while loading). Neutral stays plain. Pairs well with `badge: 'none'`. App-wide: `provideRuToaster({ tint: true })` |
 | `duration` | ms, default 4000 | Time on screen. Loading toasts stay until updated, whatever the duration |
 
-The static `ru-toast-card` has the same `status`, `heading`, `body` and `icon`, plus `actionLabel`
+The static `ru-toast-card` has the same `status`, `heading`, `body`, `icon`, `badge` and `tint`, plus `actionLabel`
 (outputs `action`), and `closable` (outputs `dismiss`).
 
 ## Patterns
@@ -118,3 +121,6 @@ ref.update({ title: 'Deployed', status: 'success' });
   and the 24px offsets. There is no `ru-toaster` element to add; the service renders the stack.
 - A toast with an action lasts at least 10 seconds, but a `duration` you pass wins over that minimum.
 - `update()` restarts the timer, so an update late in a toast's life gives it a full duration again.
+- `badge: 'none'` drops the badge's color and the spinner while loading. Add `tint` to keep a
+  color cue, and still write titles that say the outcome ("Build failed", "Deploying…"): color
+  alone doesn't carry the status. A `danger` toast is still announced assertively.

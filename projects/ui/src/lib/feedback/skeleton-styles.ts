@@ -8,6 +8,16 @@ import {
   createComponent,
   inject,
 } from '@angular/core';
+import { RuMotion } from '../foundations/motion/motion';
+
+/** One sweep crosses and rests in this long at speed ×1; shared by block and auto skeletons. */
+export const SKELETON_SWEEP_PERIOD = 1800;
+
+/** Negative delay putting a sweep on the shared page clock, so skeletons that load together shine together. */
+export function skeletonSweepPhase(motion: RuMotion): number {
+  const period = motion.ms(SKELETON_SWEEP_PERIOD);
+  return period ? -(performance.now() % period) : 0;
+}
 
 /** Holds the global skeleton CSS, shared by the block and the auto skeleton. Never rendered. */
 @Component({
