@@ -64,6 +64,8 @@
   outline: none;
   touch-action: none;
   &[data-dragging], &[data-press] { cursor: grabbing; }
+  // Sits centred in the tiles' notch cutout, so it must not sink vertically on hover or press.
+  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) { transform: none; }
 }
 
 // Touch: the slim handle gets a 40px-wide grip.

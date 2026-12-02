@@ -149,7 +149,6 @@
 
   &:hover:not([data-selected], [data-disabled]) {
     background: var(--hover-fill);
-    transform: translateY(0.5px);
   }
   &:active:not([data-disabled]) {
     transform: translateY(1px);

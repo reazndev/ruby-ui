@@ -31,6 +31,10 @@
     position: absolute;
     inset: calc(min(0px, var(--size) - 40px) / 2);
   }
+  // Faces already answer hover (grow in tray, fan with ring-bite cuts in stack, dot in display).
+  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
+    transform: none;
+  }
 }
 
 .face {

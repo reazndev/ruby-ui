@@ -81,7 +81,6 @@
   box-shadow: 0 0 0 1px var(--row-line);
   transition: transform var(--t-press) var(--ease-out);
 
-  .ru-app-tile:hover & { transform: translateY(0.5px); }
   .ru-app-tile:active & { transform: translateY(1px); }
 }
 // A tiny window, themed by its own data-theme.

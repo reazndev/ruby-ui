@@ -92,13 +92,12 @@
   background: none;
   color: var(--fg-2);
   cursor: pointer;
-  transition:
-    color var(--t-hover) var(--ease-out),
-    transform var(--t-move) var(--ease-spring);
+  transition: color var(--t-hover) var(--ease-out);
 
   ru-icon { font-size: 14px; }
   &[data-hover]:not([data-disabled]) { color: var(--fg); }
-  &[data-press]:not([data-disabled]) { transform: translateY(1px); transition-duration: var(--t-press); }
+  // Step buttons sit inset inside the stationary well (or fused pill), so they stay centred.
+  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) { transform: none; }
   &[data-disabled] { color: var(--fg-3); opacity: var(--disabled-opacity); cursor: not-allowed; }
 }
 
@@ -157,4 +156,5 @@
   & + &::before { border-radius: 6px calc(var(--btn-h) / 2) calc(var(--btn-h) / 2) 6px; }
   &[data-hover]:not([data-disabled])::before { opacity: 1; }
   > ru-icon { position: relative; }
+  &[data-press]:not([data-disabled]) > ru-icon { translate: 0 0.5px; }
 }

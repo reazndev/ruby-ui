@@ -37,5 +37,12 @@ ru-toolbar [ruToolbarItem]:is([data-layer='1'][data-paint='control']):not([data-
   --s-inset: transparent;
   --s-drop: drop-shadow(0 0 0 transparent);
   &:is([data-hover], [data-hot]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); }
-  &[data-press] { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
+  &[data-press] {
+    --s-top: var(--hover-fill);
+    --s-bot: var(--hover-fill);
+    --s-inset: var(--n1-inset);
+    .ru-btn-body { transform: translateY(0.5px); }
+  }
+  // Fused items share one stationary surface, so they must not translate vertically out of it.
+  &:is([data-hover], [data-hot], [data-press]) { transform: none; }
 }
