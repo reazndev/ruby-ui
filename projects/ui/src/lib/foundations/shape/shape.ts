@@ -47,6 +47,8 @@ const INSET_BLUR = 2.2;
 const INSET_DROP = 1.4;
 const INSET_ROOM = 12;
 let uid = 0;
+/** Lengths measured by `RuShape.length()`, by their CSS text (vars already substituted). */
+const probed = new Map<string, number>();
 
 function svg<T extends SVGElement = SVGElement>(tag: string, attrs: Record<string, string> = {}, children: Element[] = []): T {
   const el = document.createElementNS(SVG, tag) as T;
@@ -239,10 +241,10 @@ export class RuShape implements RuDrawable {
     const outlines: readonly ShapeGeometry[] = !result ? [] : Array.isArray(result) ? result : [result as ShapeGeometry];
     const ringOffset = (parseFloat(cs.getPropertyValue('--focus-offset')) || 2) + (parseFloat(cs.getPropertyValue('--focus-width')) || 2) / 2;
     const ds = outlines.map((g) => shapePath(g, smooth));
-    const ringD = outlines.map((g) => shapePath(offsetGeometry(g, ringOffset), smooth)).join('');
     // The SVGs are sized by CSS and have no viewBox, so a redraw only writes paths.
     const key = `${ringOffset} ${ds.join('')}`;
     if (key === this.drawn) return null;
+    const ringD = outlines.map((g) => shapePath(offsetGeometry(g, ringOffset), smooth)).join('');
     const insetD = insetPath(outlines, ds);
     return () => {
       this.drawn = key;
@@ -366,16 +368,27 @@ export class RuShape implements RuDrawable {
     };
   }
 
-  /** A length custom property; plain px values are parsed, anything else (min(), calc()) is measured. */
+  /**
+   * A length custom property; plain px values are parsed, anything else (min(), calc()) is measured
+   * once per CSS text. Measuring writes to the DOM, so uncached it would cost a layout per shape
+   * per frame in the middle of a batch's reads.
+   */
   private length(cs: CSSStyleDeclaration, name: string, fallback: number): number {
     const raw = cs.getPropertyValue(name).trim();
     if (!raw) return fallback;
     if (/^-?[\d.]+px$/.test(raw)) return parseFloat(raw);
+    const known = probed.get(raw);
+    if (known !== undefined) return known;
     const probe = document.createElement('i');
     probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:0;width:var(${name}, ${fallback}px)`;
     this.host.append(probe);
     const value = probe.offsetWidth;
     probe.remove();
+    // Only texts in px mean the same on every element; em, % and viewport units are measured each time.
+    if (!/\d(?!px)[a-z%]/i.test(raw)) {
+      if (probed.size >= 256) probed.clear();
+      probed.set(raw, value);
+    }
     return value;
   }
 }
