@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RuMotion } from '../foundations/motion/motion';
 import { RuShape } from '../foundations/shape';
-import { RuSkeletonStyleLoader } from './skeleton-styles';
+import { RuSkeletonStyleLoader, skeletonSweepPhase } from './skeleton-styles';
 
 /** The radius family of the content that will replace it: text line, pill control, card, avatar. */
 export type RuSkeletonShape = 'text' | 'pill' | 'card' | 'circle';
@@ -18,7 +18,11 @@ export type RuSkeletonShape = 'text' | 'pill' | 'card' | 'circle';
  */
 @Component({
   selector: 'ru-skeleton',
-  template: '',
+  template: `
+    @if (!motion.instant()) {
+      <span class="ru-skeleton-sweep" [style.--phase.ms]="phase()"></span>
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [RuShape],
   host: {
@@ -33,6 +37,8 @@ export class RuSkeleton {
   readonly shape = input<RuSkeletonShape>('text');
 
   protected readonly motion = inject(RuMotion);
+  /** Shared clock with auto-skeleton regions, so skeletons on screen shine together. */
+  protected readonly phase = computed(() => skeletonSweepPhase(this.motion));
 
   constructor() {
     inject(RuSkeletonStyleLoader).load();
