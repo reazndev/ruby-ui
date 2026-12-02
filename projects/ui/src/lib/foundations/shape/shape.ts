@@ -13,6 +13,7 @@ import {
 import { RU_DURATION, RuMotion } from '../motion/motion';
 import { RU_BOUNCE, RuSpring } from '../motion/spring';
 import { RuDrawable, RuShapeAnimator } from './animator';
+import { layoutSize } from './box';
 import { ShapeGeometry, offsetGeometry, shapePath } from './geometry';
 import { ShapeBox, ShapeContext, ShapeKind, rectShape } from './kinds';
 
@@ -238,10 +239,9 @@ export class RuShape implements RuDrawable {
     const ring = this.ring;
     if (!surface || !ring) return null;
     this.pending = false;
-    const W = this.host.offsetWidth;
-    const H = this.host.offsetHeight;
-    if (!W || !H) return null;
     const cs = getComputedStyle(this.host);
+    const [W, H] = layoutSize(this.host, cs);
+    if (!W || !H) return null;
     const smooth = Math.min(1, Math.max(0, cssNumber(cs, '--smooth', 0)));
     const result = this.resolveKind()(this.context(W, H, cs, smooth));
     const outlines: readonly ShapeGeometry[] = !result ? [] : Array.isArray(result) ? result : [result as ShapeGeometry];
@@ -388,7 +388,8 @@ export class RuShape implements RuDrawable {
     const probe = document.createElement('i');
     probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:0;width:var(${name}, ${fallback}px)`;
     this.host.append(probe);
-    const value = probe.offsetWidth;
+    // The used width, not offsetWidth, which rounds a 3.84px shoulder to 4.
+    const value = parseFloat(getComputedStyle(probe).width) || 0;
     probe.remove();
     // Only texts in px mean the same on every element; em, % and viewport units are measured each time.
     if (!/\d(?!px)[a-z%]/i.test(raw)) {
