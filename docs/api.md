@@ -24,7 +24,7 @@ action, `raised` is the control cap used by triggers and toolbars, `ghost` has n
 
 Inputs with a `ru` alias are directive inputs: `[ruTooltip]="'Save'"` sets the tooltip's label.
 Components that can load take `loading` and forward it to the auto skeleton (`[ruSkeleton]`), so
-`ruSkeletonDelay`, `ruSkeletonMinDuration` and `ruSkeletonFrom` appear under "from primitive".
+`ruSkeletonDelay` and `ruSkeletonMinDuration` appear under "from primitive".
 
 ## Foundations
 
@@ -180,7 +180,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Inline alert | `ru-alert` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`variant: 'block' \| 'compact' = 'block'`<br>`heading: string = –`<br>`icon: RuIconData = –` | `<ru-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ru-alert>` |
 | Spinner | `ru-spinner` | `size: number = 16`<br>`label: string = 'Loading'` | `<ru-spinner />` |
 | Skeleton | `ru-skeleton` | `shape: 'text' \| 'pill' \| 'card' \| 'circle' = 'text'` | `<ru-skeleton shape="circle" />` |
-| Auto skeleton | `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: RuSkeletonFrom = 'top'` | `<section [ruSkeleton]="loading()">…</section>` |
+| Auto skeleton | `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: 'top' \| 'bottom' \| 'left' \| 'right' \| 'center' = 'top'` | `<section [ruSkeleton]="loading()">…</section>` |
 | Status dot | `ru-status-dot` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`pulse: boolean = false`<br>`label: string = –` | `<ru-status-dot status="success" /> Ready` |
 | Empty state block | `ru-empty-state` | `icon: RuIconData = required`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` | `<ru-empty-state [icon]="ruInbox" text="No issues yet">` |
 
@@ -208,6 +208,15 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Streaming text | `ru-streaming-text` | `text: string = required`<br>`streaming: boolean = false` | `<ru-streaming-text [text]="answer()" [streaming]="busy()" />` |
 | Reasoning and tool call | `ru-reasoning`<br>`ru-tool-call` | **RuReasoning**<br>`running: boolean = false`<br>`seconds: number = –`<br>`[(open)]: boolean = false`<br>**RuToolCall**<br>`status: 'running' \| 'done' \| 'error' = 'running'` | `<ru-reasoning [running]="thinking()">` |
 | Suggestions | `ru-suggestions`<br>`button[ruSuggestion]` | **RuSuggestions**<br>from primitive: step<br>**RuSuggestion**<br>from primitive: ruSuggestion | `<ru-suggestions>` |
+
+## Social
+
+| Component | Selector | Inputs, models, outputs | Example |
+|---|---|---|---|
+| Story | `button[ruStory]`<br>`ru-story-rail`<br>`ru-story-viewer` | **RuStory**<br>`name: string = ''`<br>`src: string = –`<br>`size: number = 64`<br>`total: number = 1`<br>`seen: number = 0`<br>`close: boolean = false`<br>`add: boolean = false`<br>`named: boolean = false`<br>`loading: boolean = false`<br>from primitive: disabled<br>**RuStoryRail**<br>`users: readonly RuStoryUser[] = []`<br>`size: number = 64`<br>`(seen): RuStorySeen`<br>`(opened): number`<br>`(closed): void` | `<button ruStory name="Ada Lovelace" src="/ada.jpg" [total]="3" [seen]="1" named></button>` |
+| Post | `ru-post` | `author: string = required`<br>`src: string = –`<br>`subtitle: string = –`<br>`time: RuTimeInput = –`<br>`story: 'none' \| 'unseen' \| 'seen' \| 'close' = 'none'`<br>`[(liked)]: boolean = false`<br>`[(likes)]: number = 0`<br>`[(saved)]: boolean = false`<br>`comments: number = 0`<br>`doubleTap: boolean = true`<br>`(comment): void`<br>`(share): void`<br>`(openComments): void`<br>`(openStory): RuStory` | `<ru-post author="Ada Lovelace" src="/ada.jpg" subtitle="Lisbon" [time]="p.at"` |
+| Comment | `ru-comment` | `author: string = required`<br>`src: string = –`<br>`time: RuTimeInput = –`<br>`badge: string = –`<br>`edited: boolean = false`<br>`pending: boolean = false`<br>`[(liked)]: boolean = false`<br>`[(likes)]: number \| null = 0`<br>`replies: number = 0`<br>`[(expanded)]: boolean = true`<br>`(reply): void`<br>`(loadReplies): void` | `<ru-comment author="Ada Lovelace" src="/ada.jpg" [time]="c.at" [(liked)]="c.liked" [(likes)]="c.likes"` |
+| Like toggle | `button[ruLike]` | `[(liked)]: boolean = false`<br>`[(count)]: number \| null = null`<br>`icon: RuIconData = ruHeart`<br>`label: string = 'Like'`<br>`tone: 'accent' \| 'neutral' = 'accent'`<br>`size: 'sm' \| 'md' = 'md'`<br>`compact: boolean = false`<br>from primitive: disabled | `<button ruLike [(liked)]="liked" [(count)]="likes"></button>` |
 
 ## Effects
 

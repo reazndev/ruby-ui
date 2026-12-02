@@ -1,0 +1,144 @@
+@use '../../../styles/interactions';
+
+// Story ring. The arcs are SVG strokes: fresh stories wear the ruby gradient with a top gloss,
+// seen arcs fade a gray stroke in on top, one after the other.
+.ru-story {
+  // Ring paint. Fresh: warm amber into ruby into pink. Close friends: green.
+  --story-a: var(--amber-600);
+  --story-b: var(--ruby-700);
+  --story-c: var(--pink-700);
+  --story-seen: var(--gray-600);
+  --story-name: var(--fg);
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  @include interactions.touch-target;
+
+  &[data-tone='close'] {
+    --story-a: var(--green-600);
+    --story-b: var(--green-700);
+    --story-c: var(--teal-700);
+  }
+  &[data-seen] { --story-name: var(--fg-2); }
+  &[data-disabled] { cursor: default; opacity: var(--disabled-opacity); }
+}
+
+.ru-story-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--story-size);
+  height: var(--story-size);
+  border-radius: 50%;
+}
+
+.ru-story-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: var(--story-stroke);
+  stroke-linecap: round;
+  transition: filter var(--t-hover) var(--ease-out);
+}
+.ru-story-stop-a { stop-color: var(--story-a); }
+.ru-story-stop-b { stop-color: var(--story-b); }
+.ru-story-stop-c { stop-color: var(--story-c); }
+.ru-story-hl-a { stop-color: rgb(255 255 255 / calc(0.45 * var(--hl))); }
+.ru-story-hl-b { stop-color: rgb(255 255 255 / 0); }
+
+// Lowkey 3D: the fresh ring casts a soft colored shadow.
+.ru-story-fresh {
+  filter: drop-shadow(0 1px 1.5px color-mix(in oklab, var(--story-b) calc(45% * var(--depth)), transparent));
+}
+.ru-story-gloss { stroke-width: calc(var(--story-stroke) * 0.55); }
+
+// A seen arc: the gray fades in while the gradient under it (and its glow) fades out.
+.ru-story-seen > path,
+.ru-story-fresh > path,
+.ru-story-gloss > path {
+  transition: opacity var(--t-enter) var(--ease-out) calc(var(--i, 0) * 60ms * var(--speed));
+}
+.ru-story-seen > path {
+  stroke: var(--story-seen);
+  opacity: 0;
+  &[data-on] { opacity: 1; }
+}
+:is(.ru-story-fresh, .ru-story-gloss) > path[data-off] { opacity: 0; }
+// No stories: no ring at all, only the picture.
+.ru-story[data-none] .ru-story-arcs { display: none; }
+
+.ru-story-face {
+  transition: scale var(--t-move) var(--ease-spring);
+}
+
+// Hover brightens the ring and sinks (shared .ru-interactive); press tucks the picture in a little.
+.ru-story:is([data-hover]):not([data-disabled]) .ru-story-arcs { filter: brightness(1.12) saturate(1.06); }
+.ru-story[data-press]:not([data-disabled]) .ru-story-face {
+  scale: 0.96;
+  transition-duration: var(--t-press);
+}
+
+// Keyboard focus rings the circle, not the whole button with its name.
+.ru-story:focus-visible {
+  outline: none;
+  .ru-story-ring {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+// Loading: the ring breaks into dashes and turns.
+.ru-story[data-loading] .ru-story-arcs {
+  animation: ru-story-turn calc(1.4s * var(--speed)) linear infinite;
+  path { stroke-dasharray: calc(var(--story-stroke) * 2.2) calc(var(--story-stroke) * 2); }
+}
+@keyframes ru-story-turn {
+  to { rotate: 1turn; }
+}
+
+// Your own story: a ruby plus badge on the picture's edge at 45°, in a ring the shape engine cuts
+// out of the picture (the avatar's bite).
+.ru-story-add {
+  --add: max(16px, round(calc(var(--story-size) * 0.3), 1px));
+  --face: calc(var(--story-size) - 2 * (var(--story-stroke) + var(--story-gap)));
+  position: absolute;
+  left: calc(50% + var(--face) * 0.354 - var(--add) / 2);
+  top: calc(50% + var(--face) * 0.354 - var(--add) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--add);
+  height: var(--add);
+  border-radius: 50%;
+  font-size: calc(var(--add) * 0.62);
+  --icon-stroke: 2.4;
+  color: var(--pri-fg);
+  background: linear-gradient(var(--pri-top), var(--pri-bot));
+  box-shadow: inset 0 1px 0 var(--pri-hl), 0 0 0 0.5px var(--pri-ring);
+  filter: var(--pri-drop);
+}
+
+.ru-story-name {
+  max-width: calc(var(--story-size) + 12px);
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--weight);
+  color: var(--story-name);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

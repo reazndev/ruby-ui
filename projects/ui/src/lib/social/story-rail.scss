@@ -1,0 +1,27 @@
+// Story rail: rings in a row that scrolls sideways, with faded edges where more is hidden.
+.ru-story-rail {
+  display: block;
+  min-width: 0;
+}
+.ru-story-rail-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  // Room for the focus ring and the hover sink, which the scroller would otherwise clip.
+  padding: 6px 4px 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  > * { flex: none; scroll-snap-align: start; }
+}
+.ru-story-rail-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.ru-story-rail-item {
+  display: flex;
+  scroll-snap-align: start;
+}

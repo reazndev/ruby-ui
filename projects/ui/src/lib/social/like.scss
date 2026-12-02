@@ -1,0 +1,95 @@
+@use '../../../styles/interactions';
+
+// Like and save toggles: a ghost button whose icon fills when on.
+.ru-like {
+  --like-on: var(--accent-fg);
+  --h: var(--h-md);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  box-sizing: border-box;
+  height: var(--h);
+  min-width: var(--h);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--weight);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+  @include interactions.touch-target;
+
+  ru-icon { font-size: 20px; }
+  &[data-size='sm'] {
+    --h: var(--h-sm);
+    font-size: 12px;
+    ru-icon { font-size: 16px; }
+  }
+  &[data-count] { padding: 0 calc(var(--h) * 0.32) 0 calc(var(--h) * 0.26); }
+
+  &:is([data-hover]):not([data-disabled]) {
+    --s-top: var(--hover-fill);
+    --s-bot: var(--hover-fill);
+    color: var(--fg);
+  }
+  &[data-press]:not([data-disabled]) {
+    --s-top: var(--hover-fill);
+    --s-bot: var(--hover-fill);
+    --s-inset: var(--n1-inset);
+  }
+  &:focus-visible { --s-focus: 1; }
+  &[data-disabled] { opacity: var(--disabled-opacity); cursor: default; }
+
+  &[data-tone='neutral'] { --like-on: var(--fg); }
+  &[data-liked] {
+    color: var(--like-on);
+    .ru-like-icon svg { fill: currentColor; }
+  }
+}
+
+.ru-like-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  ru-icon svg { transition: fill var(--t-hover) var(--ease-out); }
+}
+
+// Six specks thrown out from the icon when it turns on.
+.ru-like-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  > i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    margin: -1.5px;
+    border-radius: 50%;
+    background: var(--like-on);
+    opacity: 0;
+    rotate: var(--a);
+  }
+}
+.ru-like[data-burst] .ru-like-burst > i {
+  animation: ru-like-burst calc(var(--t-morph) * 1) var(--ease-out) both;
+}
+@keyframes ru-like-burst {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-15px) scale(1); }
+}
+
+.ru-like-count {
+  display: inline-flex;
+  min-width: 1ch;
+}

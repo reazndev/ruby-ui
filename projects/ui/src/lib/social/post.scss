@@ -1,0 +1,172 @@
+// Post: a raised card. The media sits inset with its own G2 corners, one padding step tighter than
+// the card's, so the two outlines run parallel.
+.ru-post {
+  --post-pad: 10px;
+  display: block;
+  min-width: 0;
+  border-radius: var(--r-card);
+}
+
+.ru-post-surface {
+  --comment-ground: var(--s1-top);
+  display: flex;
+  flex-direction: column;
+  padding: var(--post-pad);
+  border-radius: inherit;
+}
+
+.ru-post-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 2px 8px 4px;
+}
+.ru-post-who {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  line-height: 18px;
+}
+.ru-post-author {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.ru-post-who > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ru-post-sub {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+.ru-post-menu {
+  display: inline-flex;
+  &:empty { display: none; }
+}
+
+.ru-post-media {
+  position: relative;
+  border-radius: calc(var(--r-card) - var(--post-pad));
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+
+  > [ruPostMedia] {
+    display: block;
+    border-radius: inherit;
+  }
+}
+
+// Double tap: a white heart pops where the finger landed, then floats off.
+.ru-post-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ru-post-heart {
+  position: absolute;
+  display: grid;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  place-items: center;
+  font-size: 88px;
+  color: #fff;
+  --icon-stroke: 1;
+  filter: drop-shadow(0 4px 12px rgb(var(--pri-ink) / 0.45)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
+  animation: ru-post-heart calc(var(--t-morph) * 2.2) var(--ease-out) both;
+  svg { fill: currentColor; }
+}
+@keyframes ru-post-heart {
+  0% { transform: scale(0) rotate(-12deg); opacity: 0; animation-timing-function: var(--ease-bounce); }
+  30% { transform: scale(1) rotate(-6deg); opacity: 1; }
+  62% { transform: scale(0.96) rotate(-6deg); opacity: 1; animation-timing-function: var(--ease-io); }
+  100% { transform: translateY(-64px) scale(0.6) rotate(-6deg); opacity: 0; }
+}
+
+.ru-post-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 6px -2px 0;
+}
+.ru-post-actions > :is(.ru-like, .ru-btn) { color: var(--fg); }
+.ru-post-actions > .ru-btn ru-icon { font-size: 20px; }
+.ru-post-actions > .ru-like[data-liked][data-tone='accent'] { color: var(--accent-fg); }
+.ru-post-spacer { flex: 1; }
+
+.ru-post-text {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 2px 6px 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  > p { margin: 0; }
+}
+.ru-post-likes {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.ru-post-quiet {
+  font-weight: 400;
+  color: var(--fg-3);
+}
+
+.ru-post-caption-wrap {
+  justify-self: stretch;
+  &[hidden] { display: none; }
+}
+.ru-post-caption {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  &[data-open] {
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+  a { color: var(--accent-fg); font-weight: var(--weight); text-decoration: none; }
+  > .ru-post-author { margin-right: 0.3em; }
+}
+
+// Text buttons: "more" and "View all comments".
+.ru-post-more,
+.ru-post-link {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg-3);
+  cursor: pointer;
+  border-radius: 4px;
+  &:is([data-hover]) { color: var(--fg-2); }
+}
+
+.ru-post-comments {
+  display: grid;
+  gap: 12px;
+  justify-self: stretch;
+  padding: 6px 0 2px;
+}
+
+.ru-post-time {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+[ruPostFooter] {
+  margin: 6px calc(var(--post-pad) * -1 + 4px) calc(var(--post-pad) * -1 + 4px);
+}

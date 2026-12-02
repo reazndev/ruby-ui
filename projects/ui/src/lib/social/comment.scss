@@ -1,0 +1,170 @@
+// Comment: avatar beside the text, replies below with a thread line that bends into each reply.
+//
+//   side | main          the avatar column stretches over the text, so its line reaches the replies
+//   ·    | thread
+.ru-comment {
+  --c-gap: 12px;
+  --thread-gap: 14px;
+  // Opaque, so the trunk and the elbows can overlap without darker joins. Mixed against the
+  // surface the thread sits on: the page, or a raised card (the post sets it).
+  --thread-line: color-mix(in oklab, var(--fg) 14%, var(--comment-ground, var(--page)));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--c-avatar) minmax(0, 1fr);
+  grid-template-areas: 'side main' '. thread';
+  column-gap: var(--c-gap);
+  min-width: 0;
+}
+
+.ru-comment-side {
+  grid-area: side;
+  position: relative;
+  // The trunk: from under the avatar down to the end of this comment's text.
+  &::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--c-avatar) / 2 - 0.75px);
+    top: calc(var(--c-avatar) + 6px);
+    bottom: 0;
+    width: 1.5px;
+    border-radius: 1px;
+    background: var(--thread-line);
+    opacity: 0;
+    transition: opacity var(--t-hover) var(--ease-out);
+  }
+}
+.ru-comment[data-threaded] > .ru-comment-side::after { opacity: 1; }
+
+.ru-comment-main {
+  grid-area: main;
+  min-width: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+.ru-comment[data-pending] > .ru-comment-main { opacity: 0.6; }
+
+.ru-comment-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-height: 18px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.ru-comment-author {
+  font-weight: 600;
+  color: var(--fg);
+}
+.ru-comment-badge {
+  align-self: center;
+  padding: 0 7px;
+  border-radius: var(--r);
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: var(--weight);
+  color: var(--accent-fg);
+  background: var(--selected-fill);
+}
+.ru-comment-time {
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+// The menu trigger shows on hover and keyboard focus; always on touch screens.
+.ru-comment-menu {
+  display: inline-flex;
+  margin: -6px -6px -6px auto;
+  align-self: center;
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+  &:empty { display: none; }
+}
+.ru-comment-main:is(:hover, :focus-within) .ru-comment-menu { opacity: 1; }
+@media (hover: none) {
+  .ru-comment-menu { opacity: 1; }
+}
+
+.ru-comment-body {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  > p { margin: 0; }
+  > p + p { margin-top: 6px; }
+  a { color: var(--accent-fg); text-decoration: none; font-weight: var(--weight); }
+}
+
+.ru-comment-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  min-height: var(--h-sm);
+  margin: 2px 0 0 -8px;
+}
+.ru-comment-act.ru-btn {
+  --pad: 8px;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+.ru-comment-foot > .ru-like[data-count] { padding: 0 8px 0 7px; }
+.ru-comment-pending {
+  padding-left: 8px;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+// Replies.
+.ru-comment-thread {
+  grid-area: thread;
+  min-width: 0;
+}
+.ru-comment-replies {
+  // The trunk's x, from a reply's left edge. Resolved here, with the parent's avatar size.
+  --rail-x: calc(-1 * (var(--c-gap) + var(--c-avatar) / 2));
+  display: grid;
+  gap: var(--thread-gap);
+  padding-top: var(--thread-gap);
+  &:empty { display: none; }
+
+  > :is(.ru-comment, .ru-comment-more) {
+    position: relative;
+    // Each reply carries the trunk from the one above down past itself; the last stops at its elbow.
+    &::before {
+      content: '';
+      position: absolute;
+      left: calc(var(--rail-x) - 0.75px);
+      top: calc(-1 * var(--thread-gap));
+      bottom: 0;
+      width: 1.5px;
+      background: var(--thread-line);
+    }
+    &:last-child::before {
+      bottom: auto;
+      height: calc(var(--thread-gap) + var(--elbow-y) - 10px);
+    }
+  }
+  > .ru-comment { --elbow-y: calc(var(--c-avatar) / 2); }
+  > .ru-comment-more { --elbow-y: calc(var(--h-sm) / 2); }
+}
+
+.ru-comment-elbow {
+  position: absolute;
+  left: calc(var(--rail-x) - 1px);
+  top: calc(var(--elbow-y) - 12px);
+  width: calc(-1 * var(--rail-x) - 3px);
+  height: 13px;
+  overflow: hidden;
+  fill: none;
+  stroke: var(--thread-line);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.ru-comment-more {
+  display: flex;
+  margin-left: -8px;
+  > .ru-comment-elbow { left: calc(var(--rail-x) + 8px - 1px); }
+  &::before { margin-left: 8px; }
+}
