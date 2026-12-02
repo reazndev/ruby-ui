@@ -144,7 +144,6 @@ export const PAGES: ShowcasePage[] = [
   { path: 'disp-avatar', title: 'Avatar', group: 'Data display', load: () => import('./disp-avatar/disp-avatar-page').then((m) => m.DispAvatarPage) },
   { path: 'disp-stat', title: 'Stat card', group: 'Data display', load: () => import('./disp-stat/disp-stat-page').then((m) => m.DispStatPage) },
   { path: 'disp-indicator', title: 'Indicator', group: 'Data display', load: () => import('./disp-indicator/disp-indicator-page').then((m) => m.DispIndicatorPage) },
-  { path: 'disp-tag-group', title: 'Tag group', group: 'Data display', load: () => import('./disp-tag-group/disp-tag-group-page').then((m) => m.DispTagGroupPage) },
   { path: 'disp-countdown', title: 'Countdown', group: 'Data display', load: () => import('./disp-countdown/disp-countdown-page').then((m) => m.DispCountdownPage) },
   { path: 'disp-prose', title: 'Typography', group: 'Data display', load: () => import('./disp-prose/disp-prose-page').then((m) => m.DispProsePage) },
   { path: 'disp-progress', title: 'Progress', group: 'Data display', load: () => import('./disp-progress/disp-progress-page').then((m) => m.DispProgressPage) },

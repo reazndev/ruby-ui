@@ -48,7 +48,7 @@ module.exports = [
  ['Listbox', ['RuListbox'], []],
  ['Select', ['RuSelect'], []],
  ['Combobox', ['RuCombobox'], []],
- ['Autocomplete', ['RuAutocomplete'], [], '<ru-autocomplete [suggestions]="cities" [(value)]="city" aria-label="City" />'],
+ ['Autocomplete', ['RuAutocomplete'], [], '<ru-autocomplete [options]="cities" [(value)]="city" aria-label="City" />'],
  ['Multi-select', ['RuMultiSelect'], []],
  ['Calendar', ['RuCalendar', 'RuRangeCalendar'], []],
  ['Date picker', ['RuDatePicker'], []],
@@ -66,7 +66,7 @@ module.exports = [
  ['Drawer', ['RuDrawer'], []],
  ['Hover card', ['RuHoverCardTrigger', 'RuHoverCard'], []],
  ['Menubar', ['RuMenubar', 'RuMenubarItem'], []],
- ['Tour', ['RuTour'], [], '<ru-tour [steps]="steps" [(open)]="touring" />'],
+ ['Tour', ['RuTour', 'RuTourTarget', 'RuTourStepTemplate'], [], '<ru-tour [steps]="steps" [(open)]="touring" />'],
  ['Toast card', ['RuToastCard', 'RuToast'], []],
 ]],
 ['Navigation', [
@@ -92,9 +92,8 @@ module.exports = [
  ['Description list', ['RuDescriptionList'], []],
 ]],
 ['Data display', [
- ['Table', ['RuTable', 'RuCell', 'RuRowDetail', 'RuTableToolbar'], []],
+ ['Table', ['RuTable', 'RuCell'], []],
  ['Indicator', ['RuIndicatorBadge'], [], '<ru-indicator [count]="3"><ru-avatar name="Ada" /></ru-indicator>'],
- ['Tag group', ['RuTagGroup'], []],
  ['Countdown', ['RuCountdown'], []],
  ['Typography', ['RuProse', 'RuBlockquote', 'RuMark'], []],
  ['Badge', ['RuBadge'], []],

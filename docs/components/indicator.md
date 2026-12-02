@@ -4,34 +4,36 @@ group: Data display
 classes: [RuIndicatorBadge]
 selectors: [ru-indicator]
 showcase: /disp-indicator
-summary: A dot or count pinned to a corner of an avatar, icon or button, sitting in a concave pocket cut into it
-layer: solid cap over the content
-related: [badge, status-dot, avatar, sliding-number]
+summary: A corner dot, label or rolling count pinned to an avatar, button or tile with an inverted concave cut-out drawn by the shape engine
+layer: +1 raised pin with concave cut into the wrapped host
+related: [badge, avatar, status-dot, sliding-number, icon-button]
 ---
 
 # Indicator
 
-A dot, a count or a short word pinned to a corner of whatever it wraps. The content gets a concave
-pocket cut around the mark with an even gap (the shape engine's G2 outline), so the mark sits in
-its own space instead of covering the content. The mark and its pocket spring in and out together.
+Pins a dot, short label or rolling count to any corner of an avatar, icon button or tile. Where the
+indicator overlaps, the wrapped host gets a G2 inverted (concave) cut-out drawn by the shape engine,
+revealing whatever surface lies behind it.
 
 ## Use it when / not when
 
-- Unread counts on a bell, an inbox button or a person.
-- Presence or "something new" dots on an avatar or an icon.
-- A count or a status next to text: [badge](badge.md).
-- A person's own presence: [avatar](avatar.md) has a `status` built in.
+- Use it to pin an unread count, notification dot or live processing pulse to a corner of an avatar,
+  icon button or tile.
+- For a standalone status pill or inline count next to text, use [badge](badge.md).
+- For a standalone status indicator dot next to a label, use [status-dot](status-dot.md).
+- For a sliding active thumb inside tabs or menus, use the foundation `[ruIndicator]` directive
+  ([sliding-indicator](sliding-indicator.md)).
 
 ## Quick start
 
 ```ts
-import { RuIndicatorBadge, RuAvatar } from '@reazndev/ruby-ui';
+import { RuAvatar, RuIndicatorBadge } from '@reazndev/ruby-ui';
 // imports: [RuIndicatorBadge, RuAvatar]
 ```
 
 ```html
-<ru-indicator overlap="circle" [count]="unread()" label="unread messages">
-  <ru-avatar name="Grace Hopper" />
+<ru-indicator [count]="unread()" tone="accent" position="top-right">
+  <ru-avatar name="Ada Lovelace" shape="square" [size]="48" />
 </ru-indicator>
 ```
 
@@ -40,39 +42,50 @@ import { RuIndicatorBadge, RuAvatar } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-indicator` | `count: number \| undefined = undefined`<br>`max: number = 99`<br>`text: string = –`<br>`showZero: boolean = false`<br>`disabled: boolean = false`<br>`tone: 'neutral' \| 'accent' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'accent'`<br>`position: 'top-end' \| 'top-start' \| 'bottom-end' \| 'bottom-start' = 'top-end'`<br>`overlap: 'rect' \| 'circle' = 'rect'`<br>`size: 'sm' \| 'md' = 'md'`<br>`processing: boolean = false`<br>`label: string = –` |
+| `ru-indicator` | `count: number \| undefined = undefined`<br>`label: string \| undefined = undefined`<br>`max: number = 99`<br>`position: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`tone: 'neutral' \| 'accent' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'accent'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`pulse: boolean = false`<br>`showZero: boolean = false`<br>`hidden: boolean = false`<br>`hostShape: 'auto' \| 'rect' \| 'circle' = 'auto'`<br>`aria-label: string \| undefined = undefined` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 | --- | --- | --- |
-| `count` | number | A count; above `max` (99) it shows `99+`. 0 hides the mark unless `showZero` |
-| `text` | string | A short word instead ("New") |
-| (neither) | | A dot |
-| `position` | `top-end` (default), `top-start`, `bottom-end`, `bottom-start` | The corner; start and end follow the reading direction |
-| `overlap` | `rect` (default), `circle` | `circle` puts the mark on a round content's edge at 45° |
-| `tone` | badge tones, `accent` (default) | The mark's colour |
-| `processing` | boolean | A ring pulses out: something is in progress |
-| `size` | `md` (default), `sm` | `sm` for a dot on a 16px icon |
-| `disabled` | boolean | Hide the mark; its pocket closes with it |
-| `label` | string | Words for screen readers, read after the content |
+| `count` | `number \| undefined` | Rolling count pill via `ru-sliding-number`; omit for dot mode |
+| `max` | number (default `99`) | Caps the display at `max+` (e.g. `99+`) |
+| `label` | `string \| undefined` | Short text pill (e.g. `"New"`) when `count` is unset |
+| `position` | `top-right` (default), `top-left`, `bottom-right`, `bottom-left` | Corner where the pin sits and the concave cut is carved |
+| `tone` | `accent` (default), `neutral`, `success`, `warning`, `info`, `danger` | Pin color role |
+| `pulse` | boolean | Soft expanding ring for live or processing states |
+| `showZero` | boolean (default `false`) | Keeps the badge visible when `count` is `0` |
+| `hostShape` | `auto` (default), `rect`, `circle` | Auto-detects circular vs rounded-rect hosts for ring bite vs corner notch |
+
+## Patterns
+
+```html
+<!-- Presence dot with pulse on a circular avatar -->
+<ru-indicator tone="success" pulse position="bottom-right" aria-label="Online">
+  <ru-avatar name="Grace Hopper" [size]="44" />
+</ru-indicator>
+
+<!-- Unread count on a raised icon button -->
+<ru-indicator [count]="alerts()" [max]="99" tone="danger">
+  <button ruIconButton variant="raised" [icon]="ruBell" aria-label="Alerts"></button>
+</ru-indicator>
+```
 
 ## Design advice
 
-- Keep ruby (`accent`) for "needs a look". Status dots use their status tone.
-- Put the indicator on the thing it describes, not on its row.
-- `processing` is for short waits; don't leave things pulsing.
+- Use `accent` for unread counts and `success` / `warning` / `danger` for semantic states.
+- Keep `pulse` for genuinely active or in-progress states, not static unread counts.
 
 ## Accessibility and motion
 
-- The mark is hidden from screen readers. Say what it means with `label` (read after the content)
-  or in the wrapped control's own `aria-label` ("Notifications, 3 unread").
-- Motion: the mark scales in on the spring and its pocket opens with it; counts roll with the
-  sliding number. At Instant both appear at once and the pulse stops.
+- Pass `aria-label` on `ru-indicator` (or describe the count in the wrapped button's `aria-label`).
+- Count changes roll smoothly through `ru-sliding-number`, and the concave cut widens automatically
+  as the badge grows (e.g. `9` → `10` → `99+`) via the shared `ResizeObserver`.
+- The pulse animation scales with `--speed`, stops at Instant, and pauses off-screen or in hidden tabs.
 
 ## Gotchas
 
-- The class is `RuIndicatorBadge`: `RuIndicator` is the sliding indicator (`[ruIndicator]`).
-- The pocket clips the wrapped content (and its shadow) with the outline; content that must not
-  be clipped, such as an open popup, belongs outside the indicator.
+- The class is exported as `RuIndicatorBadge` (selector `ru-indicator`) so it never collides with
+  the foundation `RuIndicator` (`[ruIndicator]`) sliding-thumb directive.
+- Counts of `0` hide the pin (and remove the concave cut) unless `showZero` is set.

@@ -3,110 +3,145 @@
 @include float.keyframes;
 @include float.surface-rules;
 
-// The spotlight: the page dimmed except for a G2 hole around the target, which lets clicks through.
-.ru-tour-spot {
+.ru-tour-backdrop {
   position: fixed;
   inset: 0;
-  z-index: var(--z-modal);
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-}
-.ru-tour-scrim {
-  fill: var(--scrim);
-  pointer-events: auto;
-}
-// A soft ruby edge on the hole, so the target reads as picked even on a dark page.
-.ru-tour-ring {
-  fill: none;
-  stroke: color-mix(in oklab, var(--accent-fg) 55%, transparent);
-  stroke-width: 1.5;
-}
-// Blocks the hole when the target must not be pressed (`blockTarget`).
-.ru-tour-guard {
-  position: fixed;
-  z-index: var(--z-modal);
-}
-// The anchor for a step without a target: a point a little above the middle of the page.
-.ru-tour-centre {
-  position: fixed;
-  left: 50%;
-  top: 42%;
-  width: 0;
-  height: 0;
-  pointer-events: none;
+  z-index: calc(var(--z-popover) - 1);
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+
+  &[data-on] {
+    opacity: 1;
+  }
 }
 
-.ru-tour-card {
-  z-index: var(--z-popover);
+.ru-tour-scrim-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ru-tour-scrim-fill {
+  fill: var(--scrim);
+}
+
+.ru-tour-scrim-ring {
+  fill: none;
+  stroke: var(--accent-fg);
+  stroke-width: 1.5px;
+  stroke-opacity: 0.72;
+}
+
+.ru-tour-popover {
+  max-width: min(340px, calc(100vw - 24px));
+  width: max-content;
 }
 
 .ru-tour-surface {
-  width: min(320px, calc(100vw - 24px));
-  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 260px;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 14px 16px 14px;
   border-radius: var(--r-float);
-  overflow: visible;
+  outline: none;
+
+  &:focus-visible {
+    --s-focus: 1;
+  }
 }
 
 .ru-tour-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
-}
-.ru-tour-count {
-  color: var(--fg-3);
-  font: 600 11px var(--font);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  gap: 8px;
 }
 
-// Progress: one dot per step; the current one stretches into a ruby pill.
-.ru-tour-dots {
+.ru-tour-counter {
   display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--fg-3);
+  font: 600 12px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ru-tour-sep {
+  opacity: 0.5;
+}
+
+.ru-tour-body {
+  display: flex;
+  flex-direction: column;
   gap: 4px;
 }
-.ru-tour-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--gray-400);
-  transition:
-    width var(--t-move) var(--ease-spring),
-    background-color var(--t-hover) var(--ease-out);
 
-  &[data-done] { background: var(--gray-600); }
-  &[data-on] {
-    width: 16px;
-    background: var(--accent);
-  }
-}
-
-// The text slides in the direction of travel between steps (playSwap); it is the swap's host.
-.ru-tour-body {
-  position: relative;
-}
-.ru-tour-card .ru-swap-ghost {
-  position: absolute;
-  margin: 0;
-  pointer-events: none;
-}
 .ru-tour-title {
   margin: 0;
   color: var(--fg);
-  font: 600 15px/1.35 var(--font);
+  font: 600 15px/1.3 var(--font);
+  letter-spacing: -0.01em;
 }
-.ru-tour-text {
-  margin: 4px 0 0;
+
+.ru-tour-desc {
+  margin: 0;
   color: var(--fg-2);
   font: 400 13.5px/1.5 var(--font);
 }
 
-.ru-tour-actions {
+.ru-tour-dots {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 14px;
+  gap: 4px;
+  padding-top: 2px;
 }
-.ru-tour-gap { flex: 1; }
+
+.ru-tour-dot {
+  position: relative;
+  width: 14px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--row-line);
+  cursor: pointer;
+  transition:
+    width var(--t-move) var(--ease-spring),
+    background-color var(--t-hover) var(--ease-out);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px -2px;
+  }
+
+  &[data-state='done'] {
+    background: color-mix(in oklab, var(--accent-fg) 42%, var(--row-line));
+  }
+
+  &[data-state='current'] {
+    width: 24px;
+    background: var(--accent-fg);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.ru-tour-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.ru-tour-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

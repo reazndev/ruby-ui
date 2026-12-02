@@ -11,6 +11,5 @@ export * from './progress';
 export * from './meter';
 export * from './meta';
 export * from './countdown';
-export * from './indicator';
-export * from './tag-group';
+export * from './indicator-badge';
 export * from './prose';

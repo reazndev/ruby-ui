@@ -78,7 +78,7 @@ _To be written._
 | [Listbox](listbox.md) | `ru-listbox` | A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once |
 | [Select](select.md) | `ru-select` | A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar |
 | [Combobox](combobox.md) | `ru-combobox` | A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched |
-| [Autocomplete](autocomplete.md) | `ru-autocomplete` | A free-text field that suggests completions as you type; any text is a valid value |
+| [Autocomplete](autocomplete.md) | `ru-autocomplete` | A free-text input with ranked suggestions where any typed value is valid and kept on blur |
 | [Multi-select](multi-select.md) | `ru-multi-select` | A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees |
 | [Calendar](calendar.md) | `ru-calendar`, `ru-range-calendar` | A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover |
 | [Date picker](date-picker.md) | `ru-date-picker` | A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form |
@@ -99,7 +99,7 @@ _To be written._
 | [Drawer](drawer.md) | `ru-drawer` | A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
 | [Hover card](hover-card.md) | `[ruHoverCardTrigger]`, `ru-hover-card` | A +2 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
 | [Menubar](menubar.md) | `ru-menubar`, `[ruMenubarItem]` | A desktop-style File / Edit / View bar of menus; reach for it in editors and tools with many commands |
-| [Tour](tour.md) | `ru-tour` | A guided walkthrough that spotlights one element at a time with a card beside it; for onboarding and new features |
+| [Tour](tour.md) | `ru-tour`, `[ruTourTarget]`, `ng-template[ruTourStep]` | Step-by-step coachmarks anchored via floating-ui with a G2-smoothed spotlight cut-out drawn by the shape engine |
 | [Toast card](toast-card.md) | `ru-toast-card`, `ru-toast` | A notification card with a status badge in a notched corner, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 
 ### Navigation
@@ -134,9 +134,8 @@ _To be written._
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Table](table.md) | `ru-table`, `ng-template[ruCell]`, `ng-template[ruRowDetail]`, `[ruTableToolbar]` | A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare |
-| [Indicator](indicator.md) | `ru-indicator` | A dot or count pinned to a corner of an avatar, icon or button, sitting in a concave pocket cut into it |
-| [Tag group](tag-group.md) | `ru-tag-group` | A wrapping set of tags to filter by, pick from or remove, with one tab stop; picked neighbours fuse |
+| [Table](table.md) | `ru-table`, `ng-template[ruCell]` | A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare |
+| [Indicator](indicator.md) | `ru-indicator` | A corner dot, label or rolling count pinned to an avatar, button or tile with an inverted concave cut-out drawn by the shape engine |
 | [Countdown](countdown.md) | `ru-countdown` | Time left until a moment or through a span, each unit rolling down; for launches, offers, timers and rate-limit waits |
 | [Typography](typography.md) | `ru-prose, [ruProse]`, `ru-blockquote`, `mark[ruMark]` | Styles for long-form HTML (docs, changelogs, rendered markdown), a notched pull-quote card and a sweeping highlight |
 | [Badge](badge.md) | `ru-badge` | A small raised pill for a count or a short status word, for showing how many or what state, not a label |

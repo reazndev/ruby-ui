@@ -1,10 +1,11 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
   DestroyRef,
   Directive,
   ElementRef,
+  Injectable,
   Injector,
   TemplateRef,
   ViewContainerRef,
@@ -13,6 +14,7 @@ import {
   afterRenderEffect,
   booleanAttribute,
   computed,
+  contentChild,
   effect,
   inject,
   input,
@@ -23,499 +25,658 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { NgpOverlay, NgpPlacement, createOverlay, injectOverlay, ngpOverlayArrow } from 'ng-primitives/portal';
-import { RuButton } from '../actions/button';
-import { playSwap, snapshotSwap, SwapSnapshot } from '../effects/swap';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { motionBlur } from '../foundations/motion/effects';
-import { RuLayer, RuShape, shapePath } from '../foundations/shape';
+import { NgpFocusTrap } from 'ng-primitives/focus-trap';
+import { NgpPopover, NgpPopoverArrow } from 'ng-primitives/popover';
+import { NgpOverlay, NgpPlacement, createOverlay, injectOverlay } from 'ng-primitives/portal';
+import { RuButton, RuIconButton } from '../actions/button';
+import { RuSlidingNumber } from '../effects/sliding-number';
+import { motionBlur, originFrom } from '../foundations/motion/effects';
+import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion, RuSpring } from '../foundations/motion/motion';
+import { RuLayer, RuShape, RuShapeAnimator, ShapeGeometry, shapePath } from '../foundations/shape';
+import { ruArrowLeft, ruArrowRight, ruCheck, ruX } from '../icons/icons';
+import { RuAnnouncer } from '../services/announcer';
 import { arrowShape, redrawOnArrowMove } from './arrow';
-import { floatMotion } from './float';
 
-/** One stop of a tour. */
+/** One step in a `ru-tour`. */
 export interface RuTourStep {
-  /** What the step points at: an element, an ElementRef or a CSS selector. None centres the card on the page. */
-  readonly target?: HTMLElement | ElementRef<HTMLElement> | string | null;
+  /**
+   * The anchor for this step: a `[ruTourTarget]` id, a CSS selector (e.g. `'#search'`),
+   * an `HTMLElement`, or a function returning one.
+   */
+  readonly target: string | HTMLElement | (() => HTMLElement | null);
   readonly title: string;
-  readonly body?: string;
-  /** Where the card sits next to the target (`bottom`). */
+  readonly description?: string;
+  /** Preferred side for the popover (flips automatically when space is tight). */
   readonly placement?: NgpPlacement;
-  /** Room between the target and the spotlight's edge (8px). */
+  /** Extra breathing room around the spotlight cutout in px (overrides the tour's `padding`). */
   readonly padding?: number;
-  /** The spotlight's corner radius (14px; a pill target can pass 999). */
-  readonly radius?: number;
 }
 
-/** The ease-in-out curve the spotlight travels on between targets (motion rule 4). */
-function easeInOut(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
+/** Shared registry mapping `[ruTourTarget]` ids to their elements. */
+@Injectable({ providedIn: 'root' })
+export class RuTourRegistry {
+  private readonly targets = new Map<string, HTMLElement>();
 
-interface Box {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  r: number;
-}
+  register(id: string, el: HTMLElement): void {
+    this.targets.set(id, el);
+  }
 
-const SVG = 'http://www.w3.org/2000/svg';
-let uid = 0;
-/** Card hosts → their component, so the tour can reach the card it rendered in a portal. */
-const cardOf = new WeakMap<Element, RuTourCard>();
+  unregister(id: string, el: HTMLElement): void {
+    if (this.targets.get(id) === el) this.targets.delete(id);
+  }
 
-/**
- * Marks the arrow element inside the tour card; floating-ui slides it along the edge that faces the
- * target and the card's shape grows its bump there.
- */
-@Directive({ selector: '[ruTourArrow]' })
-export class RuTourArrow {
-  constructor() {
-    ngpOverlayArrow({ padding: signal(18) });
+  resolve(ref: RuTourStep['target'], doc: Document): HTMLElement | null {
+    if (typeof ref === 'function') return ref();
+    if (ref instanceof HTMLElement) return ref.isConnected ? ref : null;
+    const named = this.targets.get(ref);
+    if (named?.isConnected) return named;
+    try {
+      return doc.querySelector<HTMLElement>(ref);
+    } catch {
+      return null;
+    }
   }
 }
 
-/** The floating card of a tour step. Rendered by `ru-tour`; not used on its own. */
+/**
+ * Marks an element as a named target for `ru-tour`.
+ *
+ *   <button ruButton ruTourTarget="deploy">Deploy</button>
+ */
+@Directive({
+  selector: '[ruTourTarget]',
+  host: { '[attr.data-ru-tour-target]': 'id()' },
+})
+export class RuTourTarget {
+  readonly id = input.required<string>({ alias: 'ruTourTarget' });
+
+  constructor() {
+    const el: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+    const registry = inject(RuTourRegistry);
+    let current = '';
+    effect(() => {
+      const next = this.id();
+      if (current) registry.unregister(current, el);
+      current = next;
+      if (next) registry.register(next, el);
+    });
+    inject(DestroyRef).onDestroy(() => {
+      if (current) registry.unregister(current, el);
+    });
+  }
+}
+
+/**
+ * Optional custom content template for a tour step body.
+ *
+ *   <ng-template ruTourStep let-step let-index="index" let-total="total">…</ng-template>
+ */
+@Directive({ selector: 'ng-template[ruTourStep]' })
+export class RuTourStepTemplate {
+  readonly template = inject<TemplateRef<{ $implicit: RuTourStep; index: number; total: number }>>(TemplateRef);
+}
+
+interface TourController {
+  readonly steps: () => readonly RuTourStep[];
+  readonly index: () => number;
+  readonly current: () => RuTourStep | null;
+  readonly direction: () => 1 | -1;
+  readonly targetEl: () => HTMLElement | null;
+  readonly customBody: () => RuTourStepTemplate | undefined;
+  readonly showSkip: () => boolean;
+  readonly nextLabel: () => string;
+  readonly backLabel: () => string;
+  readonly skipLabel: () => string;
+  readonly finishLabel: () => string;
+  next(): void;
+  prev(): void;
+  skip(): void;
+  goTo(index: number): void;
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const svgEl = <T extends SVGElement>(tag: string, attrs: Record<string, string> = {}): T => {
+  const el = document.createElementNS(SVG_NS, tag) as T;
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  return el;
+};
+
+/**
+ * Internal floating coachmark card, portaled by ng-primitives' floating-ui overlay.
+ * Grows from the target on open, slides content in the direction of travel on step changes,
+ * and traps keyboard focus.
+ */
 @Component({
   selector: 'ru-tour-card',
-  imports: [RuShape, RuLayer, RuTourArrow],
+  imports: [NgTemplateOutlet, NgpPopoverArrow, NgpFocusTrap, RuShape, RuLayer, RuButton, RuIconButton, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  hostDirectives: [NgpPopover],
   host: {
-    class: 'ru-tour-card ru-float ru-float-arrowed',
+    class: 'ru-tour-popover ru-float ru-float-arrowed',
     role: 'dialog',
-    'aria-modal': 'false',
-    '[attr.data-placement]': 'overlay.finalPlacement() ?? null',
-    '[style.left.px]': 'overlay.position().x ?? null',
-    '[style.top.px]': 'overlay.position().y ?? null',
+    'aria-modal': 'true',
+    '[attr.aria-label]': 'ariaLabel()',
+    '(keydown)': 'onKeyDown($event)',
   },
   template: `
-    <div class="ru-float-surface ru-tour-surface" [ruShape]="arrow() ? arrowKind : ''" [ruShapeTarget]="marker()?.nativeElement" ruLayer="2">
-      @if (arrow()) {
-        <span #marker class="ru-float-arrow" ruTourArrow></span>
+    <div
+      #surface
+      class="ru-float-surface ru-tour-surface"
+      [ruShape]="arrowShape"
+      [ruShapeTarget]="arrowMarker()?.nativeElement"
+      ruLayer="2"
+      ngpFocusTrap
+      tabindex="-1"
+    >
+      <span #arrowMarkerEl class="ru-float-arrow" ngpPopoverArrow></span>
+
+      <header class="ru-tour-head">
+        <span class="ru-tour-counter">
+          <ru-sliding-number [value]="tour.index() + 1" [announce]="false" />
+          <span class="ru-tour-sep">/</span>
+          <span>{{ tour.steps().length }}</span>
+        </span>
+        <button
+          ruIconButton
+          size="sm"
+          [icon]="closeIcon"
+          aria-label="Close tour"
+          (click)="tour.skip()"
+        ></button>
+      </header>
+
+      @if (tour.current(); as s) {
+        <div #body class="ru-tour-body">
+          <h3 class="ru-tour-title">{{ s.title }}</h3>
+          @if (tour.customBody(); as tpl) {
+            <div class="ru-tour-desc">
+              <ng-container
+                *ngTemplateOutlet="tpl.template; context: { $implicit: s, index: tour.index(), total: tour.steps().length }"
+              />
+            </div>
+          } @else if (s.description) {
+            <p class="ru-tour-desc">{{ s.description }}</p>
+          }
+        </div>
       }
-      <ng-content />
+
+      <div class="ru-tour-dots" role="tablist" aria-label="Tour steps">
+        @for (s of tour.steps(); track $index) {
+          <button
+            type="button"
+            class="ru-tour-dot"
+            role="tab"
+            [attr.aria-selected]="$index === tour.index()"
+            [attr.aria-label]="'Step ' + ($index + 1) + ': ' + s.title"
+            [attr.data-state]="$index === tour.index() ? 'current' : $index < tour.index() ? 'done' : 'upcoming'"
+            (click)="tour.goTo($index)"
+          ></button>
+        }
+      </div>
+
+      <footer class="ru-tour-foot">
+        @if (tour.showSkip() && !isLast()) {
+          <button ruButton variant="ghost" size="sm" (click)="tour.skip()">{{ tour.skipLabel() }}</button>
+        } @else {
+          <span></span>
+        }
+        <div class="ru-tour-actions">
+          @if (!isFirst()) {
+            <button ruButton variant="secondary" size="sm" [icon]="backIcon" (click)="tour.prev()">
+              {{ tour.backLabel() }}
+            </button>
+          }
+          <button
+            ruButton
+            variant="primary"
+            size="sm"
+            [iconEnd]="isLast() ? checkIcon : nextIcon"
+            (click)="tour.next()"
+          >
+            {{ isLast() ? tour.finishLabel() : tour.nextLabel() }}
+          </button>
+        </div>
+      </footer>
     </div>
   `,
   styleUrl: './tour.scss',
 })
-export class RuTourCard {
-  readonly arrow = input(true);
+class RuTourCard {
+  protected readonly tour = inject(RuTour) as unknown as TourController;
+  protected readonly arrowShape = arrowShape;
+  protected readonly closeIcon = ruX;
+  protected readonly backIcon = ruArrowLeft;
+  protected readonly nextIcon = ruArrowRight;
+  protected readonly checkIcon = ruCheck;
 
-  protected readonly overlay = injectOverlay();
-  protected readonly arrowKind = arrowShape;
-  protected readonly marker = viewChild<ElementRef<HTMLElement>>('marker');
-  private readonly surface = viewChild.required(RuShape);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  protected readonly arrowMarker = viewChild<ElementRef<HTMLElement>>('arrowMarkerEl');
+  private readonly surface = viewChild.required('surface', { read: RuShape });
+  private readonly surfaceEl = viewChild.required<ElementRef<HTMLElement>>('surface');
+  private readonly bodyEl = viewChild<ElementRef<HTMLElement>>('body');
+  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly overlay = injectOverlay();
   private readonly motion = inject(RuMotion);
-  /** The card's last placed position, to glide from when the next step moves it. */
-  private placed: { x: number; y: number } | null = null;
-  private gliding = false;
+
+  protected readonly isFirst = computed(() => this.tour.index() <= 0);
+  protected readonly isLast = computed(() => this.tour.index() >= this.tour.steps().length - 1);
+  protected readonly ariaLabel = computed(() => {
+    const s = this.tour.current();
+    return s ? `Step ${this.tour.index() + 1} of ${this.tour.steps().length}: ${s.title}` : 'Tour';
+  });
+
+  private entered = false;
+  private lastStep = -1;
+  private lastPos: { x: number; y: number } | null = null;
 
   constructor() {
-    this.overlay.registerOutletElement(this.host);
-    cardOf.set(this.host, this);
-    floatMotion({ fromTrigger: false });
     redrawOnArrowMove(() => this.surface());
-    // A new step re-anchors the card; it glides from where it was instead of jumping (motion rule 2).
+
+    // Enter from target on first placement; FLIP-glide on subsequent step moves.
     afterRenderEffect(() => {
-      const { x, y } = this.overlay.position();
-      if (x === undefined || y === undefined) return;
-      const from = this.placed;
-      this.placed = { x, y };
-      if (!from || !this.gliding || this.motion.instant()) return;
-      const dx = from.x - x;
-      const dy = from.y - y;
-      if (Math.hypot(dx, dy) < 1) return;
-      const duration = this.motion.ms(RU_DURATION.morph);
-      this.host.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration, easing: RU_EASE.io, composite: 'add' });
-      const axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
-      motionBlur(this.host, duration, Math.min(1.8, Math.hypot(dx, dy) / 60), axis);
+      const positioned = this.overlay.isPositioned();
+      const pos = this.overlay.position();
+      if (!positioned) return;
+
+      untracked(() => {
+        if (!this.entered) {
+          this.entered = true;
+          this.lastStep = this.tour.index();
+          const target = this.tour.targetEl();
+          if (target) originFrom(target, this.host);
+          this.host.setAttribute('data-ru-in', '');
+          if (!this.motion.instant()) {
+            this.host.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: this.motion.ms(RU_DURATION.hover),
+              easing: RU_EASE.out,
+            });
+            this.host.animate([{ transform: 'scale(0.92)' }, { transform: 'none' }], {
+              duration: this.motion.ms(RU_DURATION.enter),
+              easing: this.motion.spring,
+            });
+          }
+          // Move initial keyboard focus into the dialog surface.
+          requestAnimationFrame(() => {
+            if (!this.host.contains(document.activeElement)) {
+              this.surfaceEl().nativeElement.focus({ preventScroll: true });
+            }
+          });
+          if (pos.x !== undefined && pos.y !== undefined) this.lastPos = { x: pos.x, y: pos.y };
+          return;
+        }
+
+        // Smooth glide when floating-ui moves the card to the next step's anchor.
+        if (pos.x !== undefined && pos.y !== undefined) {
+          const prev = this.lastPos;
+          this.lastPos = { x: pos.x, y: pos.y };
+          if (prev && !this.motion.instant()) {
+            const dx = prev.x - pos.x;
+            const dy = prev.y - pos.y;
+            if (Math.hypot(dx, dy) > 2) {
+              const dur = this.motion.ms(RU_DURATION.move);
+              this.host.animate(
+                [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }],
+                { duration: dur, easing: RU_EASE.io },
+              );
+              const axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+              motionBlur(this.surfaceEl().nativeElement, dur, Math.min(1.6, Math.hypot(dx, dy) / 60), axis);
+            }
+          }
+        }
+      });
+    });
+
+    // Content slides in the direction of travel when moving between steps (motion rules 2 & 3).
+    afterRenderEffect(() => {
+      const idx = this.tour.index();
+      const body = this.bodyEl()?.nativeElement;
+      if (!this.entered || idx === this.lastStep) return;
+      this.lastStep = idx;
+      if (!body || this.motion.instant()) return;
+      const dir = this.tour.direction();
+      const dur = this.motion.ms(RU_DURATION.move);
+      body.animate(
+        [
+          { opacity: 0, transform: `translateX(${dir * 16}px)` },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: dur, easing: RU_EASE.out },
+      );
+      motionBlur(body, dur, 1.2, 'x');
     });
   }
 
-  /** The next position change is a step change: glide to it. */
-  glideNext(): void {
-    this.gliding = true;
-    setTimeout(() => (this.gliding = false), 400);
+  protected onKeyDown(e: KeyboardEvent): void {
+    if (e.key === 'ArrowRight' && !this.isLast()) {
+      e.preventDefault();
+      this.tour.next();
+    } else if (e.key === 'ArrowLeft' && !this.isFirst()) {
+      e.preventDefault();
+      this.tour.prev();
+    }
   }
 }
 
 /**
- * A guided tour: a spotlight cut out of a dimmed page around one element at a time, and a card
- * next to it with the step's title, text, a step count and Back / Next. The spotlight is a hole
- * in the scrim with G2 corners, drawn by the shape engine; between steps it travels to the next
- * target (ease in and out) while the card glides after it and its text slides in the direction of
- * travel. Positioning is ng-primitives' floating-ui, the same stack as every other float.
+ * Step-by-step coachmarks anchored to page elements via ng-primitives' floating-ui, with a
+ * G2-smoothed spotlight cut-out drawn by the shape engine (`shapePath`). Moving between steps
+ * springs the spotlight to the new element and slides content in the direction of travel.
  *
- *   <ru-tour [steps]="steps" [(open)]="touring" (finished)="done()" />
- *
- *   steps: RuTourStep[] = [
- *     { title: 'Welcome', body: 'A quick look around.' },
- *     { target: '#search', title: 'Search', body: 'Find anything with ⌘K.', placement: 'bottom-start' },
- *   ];
- *
- * Keyboard: ← and → (or the buttons) move between steps, Escape ends the tour. Focus moves into
- * the card when it opens and returns where it was when it closes. The highlighted element stays
- * clickable unless `blockTarget` is set; the rest of the page is not.
+ *   <ru-tour [(open)]="tourOpen" [(step)]="step" [steps]="steps" (finished)="done()" />
  */
 @Component({
   selector: 'ru-tour',
-  imports: [RuTourCard, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-tour' },
-  template: `
-    <ng-template #card>
-      <ru-tour-card [arrow]="!!target()" (keydown)="key($event)">
-        <div class="ru-tour-head">
-          <span class="ru-tour-count">{{ step() + 1 }} / {{ steps().length }}</span>
-          <span class="ru-tour-dots" aria-hidden="true">
-            @for (s of steps(); track $index) {
-              <span class="ru-tour-dot" [attr.data-on]="$index === step() ? '' : null" [attr.data-done]="$index < step() ? '' : null"></span>
-            }
-          </span>
-        </div>
-        <div #body class="ru-tour-body">
-          <h2 class="ru-tour-title" [id]="titleId">{{ current()?.title }}</h2>
-          @if (current()?.body) {
-            <p class="ru-tour-text" [id]="textId">{{ current()?.body }}</p>
-          }
-        </div>
-        <div class="ru-tour-actions">
-          @if (!last()) {
-            <button ruButton variant="ghost" size="sm" (click)="skip()">{{ skipLabel() }}</button>
-          }
-          <span class="ru-tour-gap"></span>
-          @if (step() > 0) {
-            <button ruButton size="sm" (click)="back()">{{ backLabel() }}</button>
-          }
-          <button ruButton variant="primary" size="sm" (click)="next()">{{ last() ? doneLabel() : nextLabel() }}</button>
-        </div>
-      </ru-tour-card>
-    </ng-template>
-  `,
-  styleUrl: './tour.scss',
+  template: '',
 })
 export class RuTour {
+  /** The ordered steps to walk through. */
   readonly steps = input.required<readonly RuTourStep[]>();
-  /** Whether the tour shows. */
+  /** Whether the tour is currently visible. */
   readonly open = model(false);
-  /** The current step, from 0. */
+  /** Zero-based index of the active step. */
   readonly step = model(0);
-  /** Clicks on the highlighted element are blocked too (false: it stays usable). */
-  readonly blockTarget = input(false, { transform: booleanAttribute });
-  /** Pressing the dimmed page ends the tour (false). */
-  readonly dismissible = input(false, { transform: booleanAttribute });
+  /** Default breathing room around the spotlighted element (px). */
+  readonly padding = input(8, { transform: numberAttribute });
+  /** Default placement for steps that don't specify one. */
+  readonly placement = input<NgpPlacement>('bottom');
+  /** Show the Skip button on steps before the last. */
+  readonly showSkip = input(true, { transform: booleanAttribute });
+  /** Whether clicking the dimmed backdrop outside the target dismisses the tour. */
+  readonly dismissible = input(true, { transform: booleanAttribute });
   readonly nextLabel = input('Next');
   readonly backLabel = input('Back');
-  readonly doneLabel = input('Done');
   readonly skipLabel = input('Skip');
-  /** Space between the card and the spotlight (14px). */
-  readonly offset = input(14, { transform: numberAttribute });
+  readonly finishLabel = input('Done');
 
-  /** Done on the last step. */
+  /** Emits when the user completes the final step. */
   readonly finished = output<void>();
-  /** Skip, Escape or a press outside before the last step. */
+  /** Emits when the user skips, presses Escape or clicks the close button. */
   readonly skipped = output<number>();
 
-  protected readonly titleId = `ru-tour-title-${uid}`;
-  protected readonly textId = `ru-tour-text-${uid++}`;
-  protected readonly current = computed(() => this.steps()[this.step()] ?? null);
-  protected readonly last = computed(() => this.step() >= this.steps().length - 1);
-  protected readonly target = computed(() => resolve(this.current()?.target, this.doc));
+  readonly customBody = contentChild(RuTourStepTemplate);
 
-  private readonly cardTpl = viewChild.required<TemplateRef<unknown>>('card');
-  private readonly doc = inject(DOCUMENT);
+  readonly index = computed(() => {
+    const len = this.steps().length;
+    if (!len) return 0;
+    return Math.min(Math.max(0, this.step()), len - 1);
+  });
+  readonly current = computed(() => this.steps()[this.index()] ?? null);
+  readonly direction = signal<1 | -1>(1);
+  readonly targetEl = signal<HTMLElement | null>(null);
+
+  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly registry = inject(RuTourRegistry);
   private readonly injector = inject(Injector);
   private readonly vcr = inject(ViewContainerRef);
   private readonly motion = inject(RuMotion);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private overlay: NgpOverlay | null = null;
-  private spot: Spotlight | null = null;
-  /** A fixed point in the middle of the page, for steps without a target. */
-  private centre: HTMLElement | null = null;
-  private returnFocus: HTMLElement | null = null;
-  private prevStep = 0;
+  private readonly animator = inject(RuShapeAnimator);
+  private readonly announcer = inject(RuAnnouncer);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private overlay: NgpOverlay<void> | null = null;
+  private backdrop: HTMLElement | null = null;
+  private scrimPath: SVGPathElement | null = null;
+  private ringPath: SVGPathElement | null = null;
+  private stopSpring: (() => void) | null = null;
+  private springs: { x: RuSpring; y: RuSpring; w: RuSpring; h: RuSpring; r: RuSpring } | null = null;
+  private targetRect: { x: number; y: number; w: number; h: number; r: number } | null = null;
+  private focusBeforeOpen: HTMLElement | null = null;
+  private activePlacement = computed<NgpPlacement>(() => this.current()?.placement ?? this.placement());
 
   constructor() {
-    const anchor = computed(() => this.target() ?? this.centre);
-    const placement = computed<NgpPlacement>(() => (this.target() ? (this.current()?.placement ?? 'bottom') : 'top'));
-
     afterNextRender(() => {
-      this.centre = this.doc.createElement('div');
-      this.centre.className = 'ru-tour-centre';
-      this.doc.body.append(this.centre);
-      this.overlay = createOverlay({
-        content: computed(() => this.cardTpl() as TemplateRef<never>),
+      this.overlay = createOverlay<void>({
+        content: signal(RuTourCard),
         triggerElement: this.host,
-        anchorElement: anchor,
+        anchorElement: this.targetEl,
         injector: this.injector,
         viewContainerRef: this.vcr,
-        placement,
-        offset: this.offset(),
-        flip: true,
+        placement: this.activePlacement,
+        offset: 12,
+        flip: { padding: 12 },
         shift: { padding: 12 },
-        closeOnOutsideClick: () => this.dismissible(),
+        strategy: 'fixed',
+        scrollBehaviour: 'reposition',
+        closeOnOutsideClick: false,
         closeOnEscape: true,
         restoreFocus: false,
-        scrollBehaviour: 'reposition',
-        overlayType: 'tour',
         onClose: () => {
-          if (untracked(this.open)) this.end(false);
+          if (this.open()) {
+            this.open.set(false);
+            this.skipped.emit(this.index());
+            this.restoreFocus();
+          }
         },
       });
-      if (untracked(this.open)) this.show();
     });
 
-    effect(() => {
-      const open = this.open();
-      untracked(() => {
-        if (!this.overlay) return;
-        if (open && !this.overlay.isOpen()) this.show();
-        else if (!open) this.hide();
-      });
-    });
+    // Open / close lifecycle and step tracking.
+    effect((onCleanup) => {
+      const isOpen = this.open();
+      const s = this.current();
+      const idx = this.index();
 
-    // A new step: the spotlight travels to its target, the card glides, its text slides.
-    let snap: SwapSnapshot | null = null;
-    effect(() => {
-      const i = this.step();
-      untracked(() => {
-        if (!this.overlay?.isOpen() || i === this.prevStep) return;
-        const dir = Math.sign(i - this.prevStep);
-        this.prevStep = i;
-        const target = this.target();
-        target?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: this.motion.instant() ? 'instant' : 'smooth' });
-        this.spot?.moveTo(target, this.current(), true);
-        const body = this.cardBody();
-        if (body && !this.motion.instant()) snap = snapshotSwap(body.parentElement!, body);
-        this.cardComponent()?.glideNext();
-        requestAnimationFrame(() => {
-          const now = this.cardBody();
-          if (snap && now) {
-            playSwap(now.parentElement!, now, snap, { dir, axis: 'x', distance: '14px', duration: this.motion.ms(RU_DURATION.morph), easing: RU_EASE.io });
-          }
-          snap = null;
-        });
-      });
-    });
-
-    inject(DestroyRef).onDestroy(() => {
-      this.spot?.destroy();
-      this.overlay?.destroy();
-      this.centre?.remove();
-    });
-  }
-
-  next(): void {
-    if (this.last()) return this.end(true);
-    this.step.update((i) => Math.min(i + 1, this.steps().length - 1));
-  }
-
-  back(): void {
-    this.step.update((i) => Math.max(0, i - 1));
-  }
-
-  skip(): void {
-    this.end(false);
-  }
-
-  protected key(event: KeyboardEvent): void {
-    if ((event.target as Element).closest('input, textarea, [contenteditable]')) return;
-    const rtl = getComputedStyle(this.host).direction === 'rtl';
-    if (event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) {
-      event.preventDefault();
-      this.next();
-    } else if (event.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) {
-      event.preventDefault();
-      this.back();
-    }
-  }
-
-  private show(): void {
-    this.returnFocus = this.doc.activeElement instanceof HTMLElement ? this.doc.activeElement : null;
-    this.prevStep = this.step();
-    const target = this.target();
-    target?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
-    this.spot ??= new Spotlight(this.doc, this.motion, () => this.blockTarget(), () => {
-      if (this.dismissible()) this.end(false);
-    });
-    this.spot.show(target, this.current());
-    this.overlay!.show();
-    // Focus the main button once the card is in place, so Enter moves on.
-    const focus = () => {
-      const button = this.overlay?.getElements()[0]?.querySelector<HTMLElement>('.ru-tour-actions [variant="primary"], .ru-tour-actions button:last-child');
-      if (button) button.focus({ preventScroll: true });
-      else requestAnimationFrame(focus);
-    };
-    requestAnimationFrame(focus);
-  }
-
-  private hide(): void {
-    this.spot?.hide();
-    this.overlay?.hide();
-    const back = this.returnFocus;
-    this.returnFocus = null;
-    if (back?.isConnected) back.focus({ preventScroll: true });
-  }
-
-  private end(done: boolean): void {
-    if (!this.open()) return;
-    const at = this.step();
-    this.open.set(false);
-    if (done) this.finished.emit();
-    else this.skipped.emit(at);
-  }
-
-  private cardBody(): HTMLElement | null {
-    return this.overlay?.getElements()[0]?.querySelector<HTMLElement>('.ru-tour-body') ?? null;
-  }
-
-  private cardComponent(): RuTourCard | null {
-    const el = this.overlay?.getElements()[0];
-    return (el && cardOf.get(el)) ?? null;
-  }
-}
-
-
-function resolve(target: RuTourStep['target'], doc: Document): HTMLElement | null {
-  if (!target) return null;
-  if (typeof target === 'string') return doc.querySelector<HTMLElement>(target);
-  return target instanceof ElementRef ? target.nativeElement : target;
-}
-
-/**
- * The dimmed page with a G2 hole around the target. One fixed SVG over the viewport; its path is
- * the viewport with the hole cut out (even-odd), so the hole lets clicks through to the target.
- */
-class Spotlight {
-  private readonly root: SVGSVGElement;
-  private readonly scrim: SVGPathElement;
-  private readonly ring: SVGPathElement;
-  private readonly guard: HTMLElement;
-  private target: HTMLElement | null = null;
-  private step: RuTourStep | null = null;
-  private from: { target: HTMLElement | null; box: Box | null } | null = null;
-  private start = 0;
-  private frame = 0;
-  private readonly onMove = () => this.schedule();
-
-  constructor(
-    private readonly doc: Document,
-    private readonly motion: RuMotion,
-    private readonly blockTarget: () => boolean,
-    private readonly pressedOutside: () => void,
-  ) {
-    const el = <T extends SVGElement>(tag: string, cls: string) => {
-      const node = doc.createElementNS(SVG, tag) as T;
-      node.setAttribute('class', cls);
-      return node;
-    };
-    this.root = el<SVGSVGElement>('svg', 'ru-tour-spot');
-    this.root.setAttribute('aria-hidden', 'true');
-    this.scrim = el<SVGPathElement>('path', 'ru-tour-scrim');
-    this.scrim.setAttribute('fill-rule', 'evenodd');
-    this.ring = el<SVGPathElement>('path', 'ru-tour-ring');
-    this.root.append(this.scrim, this.ring);
-    this.scrim.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      this.pressedOutside();
-    });
-    // Covers the hole too when the target must not be pressed.
-    this.guard = doc.createElement('div');
-    this.guard.className = 'ru-tour-guard';
-  }
-
-  show(target: HTMLElement | null, step: RuTourStep | null): void {
-    this.target = target;
-    this.step = step;
-    this.from = null;
-    this.doc.body.append(this.root);
-    if (this.blockTarget()) this.doc.body.append(this.guard);
-    this.root.removeAttribute('data-exit');
-    this.root.getAnimations().forEach((a) => a.cancel());
-    if (!this.motion.instant()) {
-      this.root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out });
-    }
-    window.addEventListener('scroll', this.onMove, { capture: true, passive: true });
-    window.addEventListener('resize', this.onMove, { passive: true });
-    this.draw();
-  }
-
-  /** Travels from the current hole to the new target's. */
-  moveTo(target: HTMLElement | null, step: RuTourStep | null, animate: boolean): void {
-    this.from = animate && !this.motion.instant() ? { target: this.target, box: this.box(this.target, this.step) } : null;
-    this.target = target;
-    this.step = step;
-    this.start = performance.now();
-    this.schedule();
-  }
-
-  hide(): void {
-    window.removeEventListener('scroll', this.onMove, { capture: true });
-    window.removeEventListener('resize', this.onMove);
-    cancelAnimationFrame(this.frame);
-    this.frame = 0;
-    this.guard.remove();
-    if (this.motion.instant()) return this.root.remove();
-    const fade = this.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: this.motion.ms(RU_DURATION.hover), easing: RU_EASE.out, fill: 'forwards' });
-    fade.finished.then(() => this.root.remove(), () => {});
-  }
-
-  destroy(): void {
-    this.hide();
-    this.root.remove();
-  }
-
-  private schedule(): void {
-    if (this.frame) return;
-    this.frame = requestAnimationFrame(() => {
-      this.frame = 0;
-      this.draw();
-    });
-  }
-
-  private box(target: HTMLElement | null, step: RuTourStep | null): Box | null {
-    if (!target?.isConnected) return null;
-    const r = target.getBoundingClientRect();
-    const pad = step?.padding ?? 8;
-    const w = r.width + pad * 2;
-    const h = r.height + pad * 2;
-    return { x: r.left - pad, y: r.top - pad, w, h, r: Math.min(step?.radius ?? 14, w / 2, h / 2) };
-  }
-
-  private draw(): void {
-    const vw = this.doc.documentElement.clientWidth;
-    const vh = this.doc.documentElement.clientHeight;
-    let box = this.box(this.target, this.step);
-    let moving = false;
-    if (this.from) {
-      const duration = this.motion.ms(RU_DURATION.morph);
-      const t = Math.min(1, (performance.now() - this.start) / (duration || 1));
-      // Both ends are measured live, so a page that scrolls under the move keeps them on target.
-      const a = this.from.target ? this.box(this.from.target, this.step) ?? this.from.box : this.from.box;
-      const e = easeInOut(t);
-      if (a && box) {
-        box = { x: lerp(a.x, box.x, e), y: lerp(a.y, box.y, e), w: lerp(a.w, box.w, e), h: lerp(a.h, box.h, e), r: lerp(a.r, box.r, e) };
-      } else if (a || box) {
-        // To or from the middle of the page: the hole shrinks away or opens up from nothing.
-        const b = (box ?? a)!;
-        const k = box ? e : 1 - e;
-        const cx = b.x + b.w / 2;
-        const cy = b.y + b.h / 2;
-        box = { x: cx - (b.w * k) / 2, y: cy - (b.h * k) / 2, w: b.w * k, h: b.h * k, r: b.r * k };
+      if (!isOpen || !s) {
+        untracked(() => this.teardown());
+        return;
       }
-      moving = t < 1;
-      if (!moving) this.from = null;
+
+      untracked(() => {
+        const doc = this.host.ownerDocument;
+        const el = this.registry.resolve(s.target, doc);
+        if (!el) {
+          this.open.set(false);
+          return;
+        }
+        const firstOpen = !this.backdrop;
+        if (firstOpen) {
+          this.focusBeforeOpen = doc.activeElement instanceof HTMLElement ? doc.activeElement : null;
+          this.mountBackdrop(doc);
+        }
+
+        el.scrollIntoView({
+          behavior: this.motion.instant() ? 'instant' : 'smooth',
+          block: 'nearest',
+          inline: 'nearest',
+        });
+
+        this.targetEl.set(el);
+        this.updateCutout(el, s.padding ?? this.padding(), !firstOpen);
+
+        if (firstOpen) {
+          this.overlay?.show();
+        } else {
+          this.overlay?.updatePosition();
+        }
+
+        this.announcer.polite(`Step ${idx + 1} of ${this.steps().length}: ${s.title}`);
+      });
+
+      // Keep the spotlight cutout glued to the anchor on scroll and resize.
+      const onMove = () => {
+        const el = this.targetEl();
+        const cur = this.current();
+        if (el && cur) this.updateCutout(el, cur.padding ?? this.padding(), false);
+      };
+      const win = this.host.ownerDocument.defaultView;
+      win?.addEventListener('scroll', onMove, { capture: true, passive: true });
+      win?.addEventListener('resize', onMove, { passive: true });
+      onCleanup(() => {
+        win?.removeEventListener('scroll', onMove, { capture: true });
+        win?.removeEventListener('resize', onMove);
+      });
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.teardown();
+      this.overlay?.destroy();
+    });
+  }
+
+  /** Advance to the next step, or complete the tour on the last step. */
+  next(): void {
+    if (this.index() >= this.steps().length - 1) {
+      this.open.set(false);
+      this.finished.emit();
+      this.restoreFocus();
+      return;
     }
-    const smooth = parseFloat(getComputedStyle(this.doc.documentElement).getPropertyValue('--smooth')) || 0.6;
-    const hole = box && box.w > 0.5 && box.h > 0.5 ? shapePath({ points: [[box.x, box.y], [box.x + box.w, box.y], [box.x + box.w, box.y + box.h], [box.x, box.y + box.h]], radii: [box.r, box.r, box.r, box.r] }, smooth) : '';
-    this.scrim.setAttribute('d', `M0 0H${vw}V${vh}H0Z${hole}`);
-    this.ring.setAttribute('d', hole);
-    if (box) Object.assign(this.guard.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
-    if (moving) this.schedule();
+    this.direction.set(1);
+    this.step.set(this.index() + 1);
+  }
+
+  /** Return to the previous step. */
+  prev(): void {
+    if (this.index() <= 0) return;
+    this.direction.set(-1);
+    this.step.set(this.index() - 1);
+  }
+
+  /** Jump directly to a step by zero-based index. */
+  goTo(nextIndex: number): void {
+    const clamped = Math.min(Math.max(0, nextIndex), this.steps().length - 1);
+    if (clamped === this.index()) return;
+    this.direction.set(clamped > this.index() ? 1 : -1);
+    this.step.set(clamped);
+  }
+
+  /** Dismiss the tour early and emit `skipped`. */
+  skip(): void {
+    if (!this.open()) return;
+    const at = this.index();
+    this.open.set(false);
+    this.skipped.emit(at);
+    this.restoreFocus();
+  }
+
+  private mountBackdrop(doc: Document): void {
+    const wrap = doc.createElement('div');
+    wrap.className = 'ru-tour-backdrop';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    const svg = svgEl<SVGSVGElement>('svg', { class: 'ru-tour-scrim-svg' });
+    const fill = svgEl<SVGPathElement>('path', { class: 'ru-tour-scrim-fill', 'fill-rule': 'evenodd' });
+    const ring = svgEl<SVGPathElement>('path', { class: 'ru-tour-scrim-ring' });
+    svg.append(fill, ring);
+    wrap.append(svg);
+
+    wrap.addEventListener('click', (e) => {
+      if (!this.dismissible()) return;
+      const box = this.targetRect;
+      if (box && e.clientX >= box.x && e.clientX <= box.x + box.w && e.clientY >= box.y && e.clientY <= box.y + box.h) {
+        return;
+      }
+      this.skip();
+    });
+
+    doc.body.append(wrap);
+    this.backdrop = wrap;
+    this.scrimPath = fill;
+    this.ringPath = ring;
+    requestAnimationFrame(() => wrap.setAttribute('data-on', ''));
+  }
+
+  private measureTarget(el: HTMLElement, pad: number): { x: number; y: number; w: number; h: number; r: number } {
+    const rect = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    const rawR = parseFloat(cs.borderTopLeftRadius) || 0;
+    const clampedR = Math.min(rawR, Math.min(rect.width, rect.height) / 2);
+    const w = rect.width + pad * 2;
+    const h = rect.height + pad * 2;
+    const r = Math.min(clampedR + pad * 0.75, Math.min(w, h) / 2);
+    return { x: rect.left - pad, y: rect.top - pad, w, h, r };
+  }
+
+  private updateCutout(el: HTMLElement, pad: number, animate: boolean): void {
+    const next = this.measureTarget(el, pad);
+    this.targetRect = next;
+    const dur = animate && !this.motion.instant() ? this.motion.ms(RU_DURATION.move) : 0;
+    const now = performance.now();
+
+    if (!this.springs || dur === 0) {
+      this.stopSpring?.();
+      this.stopSpring = null;
+      this.springs = {
+        x: new RuSpring(next.x, RU_BOUNCE.calm),
+        y: new RuSpring(next.y, RU_BOUNCE.calm),
+        w: new RuSpring(next.w, RU_BOUNCE.calm),
+        h: new RuSpring(next.h, RU_BOUNCE.calm),
+        r: new RuSpring(next.r, RU_BOUNCE.calm),
+      };
+      this.drawCutout(next.x, next.y, next.w, next.h, next.r);
+      return;
+    }
+
+    this.springs.x.to(next.x, dur, now);
+    this.springs.y.to(next.y, dur, now);
+    this.springs.w.to(next.w, dur, now);
+    this.springs.h.to(next.h, dur, now);
+    this.springs.r.to(next.r, dur, now);
+
+    this.stopSpring?.();
+    const sp = this.springs;
+    this.stopSpring = this.animator.drive(
+      (t) => {
+        this.drawCutout(sp.x.at(t), sp.y.at(t), sp.w.at(t), sp.h.at(t), sp.r.at(t));
+        const running = !sp.x.settled(t) || !sp.y.settled(t) || !sp.w.settled(t) || !sp.h.settled(t) || !sp.r.settled(t);
+        if (!running) this.stopSpring = null;
+        return running;
+      },
+      () => [],
+    );
+  }
+
+  /** Draws the full-viewport scrim with a G2-smoothed spotlight hole via the shape engine. */
+  private drawCutout(x: number, y: number, w: number, h: number, r: number): void {
+    if (!this.scrimPath || !this.ringPath || !this.backdrop) return;
+    const win = this.host.ownerDocument.defaultView;
+    const W = win?.innerWidth ?? 1280;
+    const H = win?.innerHeight ?? 800;
+    const smooth = parseFloat(getComputedStyle(this.host.ownerDocument.documentElement).getPropertyValue('--smooth')) || 0.6;
+    const hole: ShapeGeometry = {
+      points: [
+        [x, y],
+        [x + w, y],
+        [x + w, y + h],
+        [x, y + h],
+      ],
+      radii: [r, r, r, r],
+    };
+    const inner = shapePath(hole, smooth);
+    this.scrimPath.setAttribute('d', `M0 0H${W}V${H}H0Z${inner}`);
+    this.ringPath.setAttribute('d', inner);
+  }
+
+  private teardown(): void {
+    this.stopSpring?.();
+    this.stopSpring = null;
+    this.springs = null;
+    this.targetRect = null;
+    this.targetEl.set(null);
+    if (this.overlay?.isOpen()) this.overlay.hide({ immediate: this.motion.instant() });
+    const wrap = this.backdrop;
+    if (!wrap) return;
+    this.backdrop = null;
+    this.scrimPath = null;
+    this.ringPath = null;
+    if (this.motion.instant()) {
+      wrap.remove();
+      return;
+    }
+    wrap.removeAttribute('data-on');
+    const dur = this.motion.ms(RU_DURATION.hover);
+    setTimeout(() => wrap.remove(), dur + 20);
+  }
+
+  private restoreFocus(): void {
+    const el = this.focusBeforeOpen;
+    this.focusBeforeOpen = null;
+    if (el?.isConnected) {
+      requestAnimationFrame(() => el.focus({ preventScroll: true }));
+    }
   }
 }
 
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const RU_TOUR = [RuTour, RuTourTarget, RuTourStepTemplate] as const;

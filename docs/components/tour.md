@@ -1,42 +1,44 @@
 ---
 name: Tour
 group: Overlays
-classes: [RuTour]
-selectors: [ru-tour]
+classes: [RuTour, RuTourTarget, RuTourStepTemplate]
+selectors: [ru-tour, [ruTourTarget], ng-template[ruTourStep]]
 showcase: /ovl-tour
-summary: A guided walkthrough that spotlights one element at a time with a card beside it; for onboarding and new features
-layer: scrim over the page, card +2
-related: [popover, onboarding-checklist, dialog-and-alert-dialog]
+summary: Step-by-step coachmarks anchored via floating-ui with a G2-smoothed spotlight cut-out drawn by the shape engine
+layer: +2 floating card over --scrim spotlight
+related: [popover, dialog-and-alert-dialog, onboarding-checklist, stepper]
 ---
 
 # Tour
 
-A spotlight cut out of the dimmed page around one element at a time, with a card beside it: step
-count, title, text, Back and Next. The hole has G2 corners from the shape engine; between steps it
-travels to the next target while the card glides after it and its text slides the way you are going.
+Step-by-step coachmarks anchored to page elements via ng-primitives' floating-ui, paired with a
+G2-smoothed spotlight cut-out drawn through the shape engine (`shapePath`).
 
 ## Use it when / not when
 
-- First-run onboarding of a screen with a few key places (three to six steps).
-- Announcing a new feature where it lives.
-- A list of setup tasks the user does at their own pace: [onboarding checklist](onboarding-checklist.md).
-- One hint about one control: a [popover](popover.md) or a [tooltip](tooltip.md).
+- Use it to introduce key controls in a new workspace or announce a multi-step feature.
+- For a persistent list of setup tasks the user completes at their own pace, use
+  [onboarding-checklist](onboarding-checklist.md).
+- For a single contextual hint on one control, use [popover](popover.md).
 
 ## Quick start
 
 ```ts
-import { RuTour, RuTourStep } from '@reazndev/ruby-ui';
-// imports: [RuTour]
+import { RU_TOUR, RuTourStep } from '@reazndev/ruby-ui';
+// imports: [RU_TOUR]
 
-steps: RuTourStep[] = [
-  { title: 'Welcome', body: 'A quick look around.' },                       // no target: centred
-  { target: '#search', title: 'Search', body: 'Press ⌘K from anywhere.', placement: 'bottom-start', radius: 999 },
-  { target: this.newButton, title: 'Create', body: 'Start here.', placement: 'top-end' },
+protected readonly open = signal(false);
+protected readonly step = signal(0);
+protected readonly steps: RuTourStep[] = [
+  { target: 'search', title: 'Quick search', description: 'Jump to any project or doc.', placement: 'bottom-start' },
+  { target: 'create', title: 'New project', description: 'Start from a template.', placement: 'bottom-end' },
 ];
 ```
 
 ```html
-<ru-tour [steps]="steps" [(open)]="touring" (finished)="markSeen()" (skipped)="markSeen()" />
+<input ruTourTarget="search" />
+<button ruButton ruTourTarget="create">New project</button>
+<ru-tour [(open)]="open" [(step)]="step" [steps]="steps" (finished)="done()" />
 ```
 
 ## API
@@ -44,45 +46,49 @@ steps: RuTourStep[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-tour` | `steps: readonly RuTourStep[] = required`<br>`[(open)]: boolean = false`<br>`[(step)]: number = 0`<br>`blockTarget: boolean = false`<br>`dismissible: boolean = false`<br>`nextLabel: string = 'Next'`<br>`backLabel: string = 'Back'`<br>`doneLabel: string = 'Done'`<br>`skipLabel: string = 'Skip'`<br>`offset: number = 14`<br>`(finished): void`<br>`(skipped): number` |
+| `ru-tour` (RuTour) | `steps: readonly RuTourStep[] = required`<br>`[(open)]: boolean = false`<br>`[(step)]: number = 0`<br>`padding: number = 8`<br>`placement: NgpPlacement = 'bottom'`<br>`showSkip: boolean = true`<br>`dismissible: boolean = true`<br>`nextLabel: string = 'Next'`<br>`backLabel: string = 'Back'`<br>`skipLabel: string = 'Skip'`<br>`finishLabel: string = 'Done'`<br>`(finished): void`<br>`(skipped): number` |
+| `[ruTourTarget]` (RuTourTarget) | `ruTourTarget: string = required` |
+| `ng-template[ruTourStep]` (RuTourStepTemplate) | – |
 <!-- api:end -->
 
 ## Options
 
-| Step field | Values | Use it for |
-| --- | --- | --- |
-| `target` | element, `ElementRef` or CSS selector | What to spotlight. None (or not found) centres the card on a dimmed page |
-| `placement` | floating-ui placement (`bottom`) | The card's side of the target; it flips when there is no room |
-| `padding` | px (8) | Room between the target and the hole's edge |
-| `radius` | px (14) | The hole's corners; pass 999 for a pill target |
-
 | Input | Values | Use it for |
 | --- | --- | --- |
-| `[(open)]`, `[(step)]` | boolean, index | Start, stop and jump |
-| `blockTarget` | boolean (false) | Keep the highlighted element from being pressed |
-| `dismissible` | boolean (false) | A press on the dimmed page ends the tour |
-| `nextLabel`, `backLabel`, `doneLabel`, `skipLabel` | strings | Button text |
+| `steps` | `readonly RuTourStep[]` | Ordered list of targets, titles, descriptions and optional placements |
+| `[(open)]` | boolean | Controls visibility of the spotlight and popover |
+| `[(step)]` | number | Zero-based active step index |
+| `padding` | number (default `8`) | Breathing room in pixels around the spotlight cut-out |
+| `dismissible` | boolean (default `true`) | Whether clicking the dimmed backdrop skips the tour |
+| `showSkip` | boolean (default `true`) | Shows the Skip button before the final step |
 
-Outputs: `finished` (Done on the last step), `skipped` (the step index where Skip, Escape or a
-press outside ended it).
+## Patterns
+
+```html
+<!-- Custom step body template -->
+<ru-tour [(open)]="open" [(step)]="step" [steps]="steps">
+  <ng-template ruTourStep let-s let-index="index" let-total="total">
+    <p>{{ s.description }}</p>
+  </ng-template>
+</ru-tour>
+```
 
 ## Design advice
 
-- One idea per step, one or two short sentences. Five steps is plenty.
-- Point at things that are on screen when the step shows; the tour scrolls the target into view.
-- Offer the tour, don't force it: start it from a button or once per user, and store that it ran.
+- Keep tours to 3–5 steps with short, scannable descriptions.
+- Let users dismiss at any time with Skip, Close, or Escape, and never auto-trigger a tour on every visit.
 
 ## Accessibility and motion
 
-- The card is a `role="dialog"` with focus on its main button when it opens; focus returns to where
-  it was when the tour ends. ← / → move between steps, Enter presses the focused button, Escape skips.
-- The highlighted element stays clickable unless `blockTarget` is set; the rest of the page is not.
-- Motion: the scrim fades in, the card grows from the side facing the target. Between steps the
-  hole travels with ease-in-out (both ends measured live, so a page that scrolls under it stays on
-  target), the card glides with a motion blur and its text slides in the direction of travel. At
-  Instant every change is immediate.
+- Uses `role="dialog"`, `aria-modal="true"` and `NgpFocusTrap` so Tab stays inside the coachmark.
+- Focus moves into the card on open and returns to the previously focused element on finish or skip.
+- `ArrowRight` / `ArrowLeft` step forward and back; `Escape` skips. Screen readers receive polite
+  announcements (`"Step X of Y: <title>"`).
+- Motion: the popover grows from the target on open, glides to each new target with directional
+  blur, and swaps step content in the direction of travel. The spotlight cut-out springs via
+  `RuShapeAnimator` and snaps immediately at Instant.
 
 ## Gotchas
 
-- One `ru-tour` per screen; it renders nothing in place (the card and the scrim are portaled).
-- Selectors are looked up when the step shows, so a target can render later than the tour.
+- Targets can be `[ruTourTarget]` ids, CSS selectors, `HTMLElement` instances or callback functions.
+- If a step's target is not in the DOM when the step becomes active, the tour closes cleanly.

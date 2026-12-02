@@ -4,8 +4,6 @@ import {
   RuButton,
   RuCell,
   RuColumn,
-  RuRowDetail,
-  RuTableToolbar,
   RuSegmented,
   RuSort,
   RuStatusDot,
@@ -24,7 +22,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
 
 @Component({
   selector: 'sc-data-table-page',
-  imports: [SC_KIT, RuTable, RuCell, RuRowDetail, RuTableToolbar, RuStatusDot, RuButton, RuSegmented, RuToggle, RuSwitch, DecimalPipe, NgTemplateOutlet],
+  imports: [SC_KIT, RuTable, RuCell, RuStatusDot, RuButton, RuSegmented, RuToggle, RuSwitch, DecimalPipe, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Table" lede="Sort, select, scroll.">
@@ -79,35 +77,6 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
         </ru-table>
       </sc-section>
 
-      <sc-section title="Toolbar, columns, resize, pins and details">
-        <ru-table
-          class="demo"
-          [data]="many"
-          [columns]="wideColumns"
-          selectable
-          [(selection)]="pickedE"
-          filterable
-          columnMenu
-          resizable
-          [(hiddenColumns)]="hiddenCols"
-          [(widths)]="widths"
-          [(expanded)]="expandedRows"
-          [(filter)]="query"
-          style="--table-max-h: 360px"
-        >
-          <button ruTableToolbar ruButton size="sm" [disabled]="!pickedE().length">Export</button>
-          <ng-template ruCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
-          <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
-          <ng-template ruRowDetail let-row>
-            <div class="detail">
-              <span><b>{{ row.provider }}</b> ran {{ row.sessions }} sessions on {{ row.model }}.</span>
-              <span>Average {{ row.tokens / row.sessions | number: '1.0-0' }} tokens and {{ row.cost / row.sessions | number: '1.2-2' }} per session.</span>
-            </div>
-          </ng-template>
-        </ru-table>
-        <p class="note">Provider is pinned to the start and Cost to the end; scroll sideways to see them stay. Drag a header edge (or focus it and use ← →) to resize; double-click resets.</p>
-      </sc-section>
-
       <sc-section title="Sticky header">
         <ru-table class="demo tall" look="panel" [data]="many" [columns]="columns" selectable>
           <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
@@ -144,9 +113,6 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     .demo { width: 100%; }
     .tall { --table-max-h: 300px; }
     .status { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-2); }
-    .detail { display: grid; gap: 4px; font-size: 13px; line-height: 1.5; }
-    .detail b { color: var(--fg); font-weight: 600; }
-    .note { margin: 8px 0 0; color: var(--fg-3); font-size: 12.5px; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; width: 100%; }
   `,
 })
@@ -161,20 +127,6 @@ export class DataTablePage {
     { key: 'tokens', label: 'Tokens', numeric: true, sortable: true },
     { key: 'cost', label: 'Cost', numeric: true, sortable: true, value: (r) => r.cost },
   ];
-  protected readonly wideColumns: RuColumn<Usage>[] = [
-    { key: 'provider', label: 'Provider', sortable: true, pin: 'start', hideable: false, width: 140 },
-    { key: 'model', label: 'Model', width: 160 },
-    { key: 'status', label: 'Status', sortable: true, width: 140 },
-    { key: 'sessions', label: 'Sessions', numeric: true, sortable: true, width: 130 },
-    { key: 'tokens', label: 'Tokens', numeric: true, sortable: true, width: 160 },
-    { key: 'region', label: 'Region', value: (r) => ['eu-west', 'us-east', 'ap-south'][r.id % 3], width: 150 },
-    { key: 'cost', label: 'Cost', numeric: true, sortable: true, value: (r) => r.cost, pin: 'end', width: 110 },
-  ];
-  protected readonly hiddenCols = signal<readonly string[]>([]);
-  protected readonly widths = signal<Readonly<Record<string, number>>>({});
-  protected readonly expandedRows = signal<readonly Usage[]>([]);
-  protected readonly query = signal('');
-  protected readonly pickedE = signal<readonly Usage[]>([]);
   protected readonly reloadIcon = ruRotateCw;
 
   protected readonly pickedA = signal<readonly Usage[]>([USAGE[1]]);

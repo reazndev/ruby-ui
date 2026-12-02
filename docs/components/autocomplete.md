@@ -4,32 +4,39 @@ group: Pickers
 classes: [RuAutocomplete]
 selectors: [ru-autocomplete]
 showcase: /pick-autocomplete
-summary: A free-text field that suggests completions as you type; any text is a valid value
-layer: −1 field, list +2
-related: [combobox, search-field, tag-input, field]
+summary: A free-text input with ranked suggestions where any typed value is valid and kept on blur
+layer: −1 field, +2 suggestion panel
+related: [combobox, select, search-field, tag-input]
 ---
 
 # Autocomplete
 
-A text field that suggests completions. Unlike the combobox, the value is the text itself: a
-suggestion only fills it in, and Enter keeps what was typed unless the arrows moved onto a row.
+A free-text field paired with a ranked suggestion list (`commandScore`). Unlike `ru-combobox`, any
+text the user types is a valid value and stays in the input when the dropdown closes or blurs.
 
 ## Use it when / not when
 
-- Free text with likely answers: a city, an email address, a search query, a label name.
-- The value must be one of a known list: [combobox](combobox.md) or [select](select.md).
-- Several values: [tag input](tag-input.md) or [multi-select](multi-select.md).
-- Searching a page or list as you type: [search field](search-field.md).
+- Use it when suggestions help speed up entry, but free-form text is allowed (cities, commands,
+  search queries, custom tags).
+- When the value must come from a fixed list of options, use [combobox](combobox.md) or
+  [select](select.md).
+- For entering multiple removable tags, use [tag-input](tag-input.md).
 
 ## Quick start
 
 ```ts
-import { RuAutocomplete } from '@reazndev/ruby-ui';
+import { RuAutocomplete, ruSearch } from '@reazndev/ruby-ui';
 // imports: [RuAutocomplete]
 ```
 
 ```html
-<ru-autocomplete [suggestions]="cities" [(value)]="city" placeholder="City" aria-label="City" />
+<ru-autocomplete
+  [options]="['Lisbon', 'London', 'Paris', 'Tokyo']"
+  [(value)]="city"
+  [icon]="ruSearch"
+  placeholder="City or custom destination"
+  aria-label="Destination"
+/>
 ```
 
 ## API
@@ -37,43 +44,46 @@ import { RuAutocomplete } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-autocomplete` | `suggestions: readonly RuAutocompleteSuggestion[] = required`<br>`[(value)]: string = ''`<br>`placeholder: string = ''`<br>`aria-label: string \| undefined = undefined`<br>`icon: RuIconData \| null = ruSearch`<br>`disabled: boolean = false`<br>`loading: boolean = false`<br>`clearable: boolean = false`<br>`minLength: number = 1`<br>`limit: number = 8`<br>`hideExact: boolean = true`<br>`(selected): string`<br>`(committed): string` |
+| `ru-autocomplete` | `options: readonly RuAutocompleteOption[] = []`<br>`[(value)]: string = ''`<br>`placeholder: string = 'Type to search'`<br>`aria-label: string \| undefined = undefined`<br>`icon: RuIconData \| null = null`<br>`disabled: boolean = false`<br>`loading: boolean = false`<br>`filter: boolean = true`<br>`openOnFocus: boolean = true`<br>`clearable: boolean = true`<br>`emptyText: string \| null = null`<br>`mark: 'none' \| 'check' = 'none'`<br>`(picked): RuPickOption<string>`<br>`(submitted): string` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 | --- | --- | --- |
-| `suggestions` | strings or `RuPickOption<string>` | Completions; options add an icon, a hint and extra `keywords` the ranking matches |
-| `minLength` | number (1) | Letters before suggestions show; 0 suggests on focus |
-| `limit` | number (8) | At most this many rows |
-| `hideExact` | boolean (true) | Close the list when the only match is exactly what was typed |
-| `clearable` | boolean | A clear button while there is text |
-| `icon` | icon or `null` | Leading icon (search by default) |
-| `loading` | boolean | Skeleton rows while suggestions load |
-
-Outputs: `selected` (a suggestion was picked) and `committed` (Enter on typed text, a pick, or blur).
+| `options` | `readonly (string \| RuPickOption<string>)[]` | Plain strings or rich options with icon, hint and keywords |
+| `[(value)]` | string | Free-text value; updates on every keystroke and on pick |
+| `filter` | boolean (default `true`) | Rank client-side with `commandScore`; turn off for server-side filtering |
+| `emptyText` | `string \| null` (default `null`) | Leave unset to hide the panel when nothing matches; pass text to show an empty row |
+| `loading` | boolean | Displays skeleton rows inside the dropdown while async suggestions load |
+| `clearable` | boolean (default `true`) | Shows a clear button once the field has text |
 
 ## Patterns
 
 ```html
-<!-- Server suggestions -->
-<ru-autocomplete [suggestions]="hits()" [loading]="searching()" [(value)]="q" (valueChange)="search($event)" aria-label="Search" />
+<!-- Async / server-filtered suggestions -->
+<ru-autocomplete
+  [options]="results()"
+  [filter]="false"
+  [loading]="busy()"
+  [(value)]="query"
+  (submitted)="search($event)"
+/>
 ```
 
 ## Design advice
 
-- Rank with care: the list uses the command score, so "gh" finds "Grace Hopper". Put aliases in
-  `keywords` instead of the label.
-- Keep the list short; it is a shortcut, not a browser.
+- Leave `emptyText` unset for open-ended inputs so typing a novel value doesn't show a "No results" dead end.
+- Use `mark="none"` (default) when suggestions are completions rather than a persistent selection.
 
 ## Accessibility and motion
 
-- ng-primitives combobox: `aria-activedescendant`, ↑ / ↓ move, Enter picks the active row, Escape
-  closes. With no active row Enter keeps the typed text and emits `committed`.
-- With no match the list stays closed, so screen readers never land in an empty popup.
-- Motion: the list grows from the field; the active row's highlight slides between rows.
+- Built on ng-primitives' combobox with `ArrowDown` / `ArrowUp`, `Home` / `End`, `Enter` and `Escape`.
+- Typing does not force-select the first suggestion, so pressing `Enter` submits the user's exact text
+  while `ArrowDown` + `Enter` picks a suggestion.
+- Reuses `ru-option-list`'s sliding highlight, nearest-item hover and scroll fades.
 
 ## Gotchas
 
-- `value` is the text. To store a picked option's value instead, listen to `selected`.
+- Always pass `aria-label` (or wrap inside `ru-form-field` with a label).
+- `picked` emits only when selecting a suggestion; `submitted` emits on `Enter` without an active option.

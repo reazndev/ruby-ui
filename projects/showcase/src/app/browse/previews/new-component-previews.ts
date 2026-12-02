@@ -10,9 +10,11 @@ import {
   RuIndicatorBadge,
   RuMenubar,
   RuMenubarItem,
+  RuLayer,
   RuMessageScroller,
-  RuTagGroup,
+  RuShape,
   ruBell,
+  ruSearch,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
@@ -33,57 +35,6 @@ import { previewLoop } from '../preview';
 })
 export class MenubarPreview {}
 
-/** Counts climb past the cap, then the marks fold away with their pockets and come back. */
-@Component({
-  selector: 'sc-indicator-preview',
-  imports: [RuIndicatorBadge, RuAvatar, RuIconButton],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-indicator overlap="circle" [count]="count()" [disabled]="!on()"><ru-avatar name="Grace Hopper" [size]="48" /></ru-indicator>
-    <ru-indicator overlap="circle" tone="success" [disabled]="!on()"><ru-avatar name="Ada Lovelace" [size]="48" /></ru-indicator>
-    <ru-indicator [count]="count() + 7" [disabled]="!on()">
-      <button ruIconButton variant="raised" [icon]="bell" aria-label="Notifications"></button>
-    </ru-indicator>
-  `,
-  styles: `:host { display: flex; align-items: center; gap: 18px; }`,
-})
-export class IndicatorPreview {
-  protected readonly bell = ruBell;
-  protected readonly count = signal(3);
-  protected readonly on = signal(true);
-
-  constructor() {
-    previewLoop([
-      () => (this.count.set(3), this.on.set(true)),
-      () => this.count.set(4),
-      () => this.count.set(12),
-      () => this.on.set(false),
-    ]);
-  }
-}
-
-/** Picks spread along the row; neighbours fuse and split. */
-@Component({
-  selector: 'sc-tag-group-preview',
-  imports: [RuTagGroup],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-tag-group [tags]="tags" selection="multiple" [(selected)]="picked" aria-label="Preview" />`,
-  styles: `:host { display: block; max-width: 300px; }`,
-})
-export class TagGroupPreview {
-  protected readonly tags = ['Open', 'Review', 'Blocked', 'Done', 'Mine'];
-  protected readonly picked = signal<readonly string[]>(['Review']);
-
-  constructor() {
-    previewLoop([
-      () => this.picked.set(['Review']),
-      () => this.picked.set(['Review', 'Blocked']),
-      () => this.picked.set(['Open', 'Review', 'Blocked']),
-      () => this.picked.set(['Open', 'Done']),
-    ]);
-  }
-}
-
 @Component({
   selector: 'sc-countdown-preview',
   imports: [RuCountdown],
@@ -92,21 +43,6 @@ export class TagGroupPreview {
 })
 export class CountdownPreview {
   protected readonly to = Date.now() + 2 * 3_600_000 + 14 * 60_000 + 9_000;
-}
-
-@Component({
-  selector: 'sc-autocomplete-preview',
-  imports: [RuAutocomplete],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-autocomplete [suggestions]="cities" [value]="value()" placeholder="City" aria-label="City" />`,
-})
-export class AutocompletePreview {
-  protected readonly cities = ['Berlin', 'Bern', 'Barcelona', 'Lisbon', 'Zurich'];
-  protected readonly value = signal('');
-
-  constructor() {
-    previewLoop(['', 'B', 'Be', 'Ber', 'Bern'].map((v) => () => this.value.set(v)), 500);
-  }
 }
 
 @Component({
@@ -163,5 +99,108 @@ export class ScrollerPreview {
       Array.from({ length: 4 }, () => () => this.lines.update((l) => [...l.slice(-30), `step ${++this.n} … done`])),
       700,
     );
+  }
+}
+
+@Component({
+  selector: 'sc-tour-preview',
+  imports: [RuShape, RuLayer],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="stage">
+      <div class="targets">
+        <span class="chip" [class.lit]="step() === 0">Search</span>
+        <span class="chip" [class.lit]="step() === 1">New</span>
+        <span class="chip" [class.lit]="step() === 2">Alerts</span>
+      </div>
+      <div class="card" ruShape ruLayer="2">
+        <span class="cnt">{{ step() + 1 }} / 3</span>
+        <strong>{{ titles[step()] }}</strong>
+        <div class="dots">
+          @for (t of titles; track t; let i = $index) {
+            <span class="dot" [class.on]="i === step()"></span>
+          }
+        </div>
+      </div>
+    </div>
+  `,
+  styles: `
+    .stage { display: grid; gap: 10px; justify-items: center; }
+    .targets { display: flex; gap: 8px; }
+    .chip {
+      padding: 4px 10px;
+      border-radius: var(--r);
+      background: var(--n1-top);
+      color: var(--fg-3);
+      font: 500 12px var(--font);
+      transition: box-shadow var(--t-move) var(--ease-out), color var(--t-hover) var(--ease-out);
+      &.lit { color: var(--fg); box-shadow: 0 0 0 1.5px var(--accent-fg); }
+    }
+    .card {
+      display: grid;
+      gap: 4px;
+      padding: 10px 14px;
+      min-width: 170px;
+      border-radius: var(--r-float);
+      font-size: 12.5px;
+      strong { color: var(--fg); }
+    }
+    .cnt { color: var(--fg-3); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .dots { display: flex; gap: 4px; margin-top: 2px; }
+    .dot { width: 10px; height: 3px; border-radius: var(--r); background: var(--row-line); transition: width var(--t-move) var(--ease-spring), background-color var(--t-hover) var(--ease-out); }
+    .dot.on { width: 18px; background: var(--accent-fg); }
+  `,
+})
+export class TourPreview {
+  protected readonly titles = ['Quick search', 'Create project', 'Stay notified'];
+  protected readonly step = signal(0);
+
+  constructor() {
+    previewLoop([0, 1, 2].map((i) => () => this.step.set(i)), 1600);
+  }
+}
+
+@Component({
+  selector: 'sc-autocomplete-preview',
+  imports: [RuAutocomplete],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ru-autocomplete [options]="cities" [value]="city()" [icon]="search" [openOnFocus]="false" placeholder="City" aria-label="City" />`,
+  styles: ':host { min-width: 0; width: min(100%, 220px); } ru-autocomplete { width: 100%; }',
+})
+export class AutocompletePreview {
+  protected readonly cities = ['Lisbon', 'London', 'Paris', 'Tokyo'];
+  protected readonly search = ruSearch;
+  protected readonly city = signal('Lisbon');
+
+  constructor() {
+    previewLoop(['Lisbon', 'Tokyo', 'Custom city'].map((v) => () => this.city.set(v)), 1800);
+  }
+}
+
+@Component({
+  selector: 'sc-indicator-preview',
+  imports: [RuIndicatorBadge, RuAvatar, RuIconButton],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="row">
+      <ru-indicator [count]="count()" tone="accent">
+        <ru-avatar name="Ada Lovelace" shape="square" [size]="42" />
+      </ru-indicator>
+      <ru-indicator tone="success" pulse position="bottom-right">
+        <ru-avatar name="Grace Hopper" shape="circle" [size]="42" />
+      </ru-indicator>
+      <ru-indicator [count]="count()" tone="danger">
+        <button ruIconButton variant="raised" [icon]="bell" aria-label="Alerts" tabindex="-1"></button>
+      </ru-indicator>
+    </div>
+  `,
+  styles: '.row { display: flex; align-items: center; gap: 18px; }',
+})
+export class IndicatorPreview {
+  protected readonly bell = ruBell;
+  protected readonly count = signal(3);
+
+  constructor() {
+    previewLoop([3, 12, 100].map((n) => () => this.count.set(n)), 1600);
   }
 }

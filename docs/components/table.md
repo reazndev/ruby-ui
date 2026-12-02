@@ -49,10 +49,8 @@ protected readonly sort = signal<RuSort | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-table` (RuTable) | `data: readonly T[] = required`<br>`columns: readonly RuColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RuSort \| null = null`<br>`[(hiddenColumns)]: readonly string[] = []`<br>`columnMenu: boolean = false`<br>`filterable: boolean = false`<br>`filterPlaceholder: string = 'Filter'`<br>`[(filter)]: string = ''`<br>`resizable: boolean = false`<br>`[(widths)]: Readonly<Record<string, number>> = –`<br>`[(expanded)]: readonly T[] = []`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration |
+| `ru-table` (RuTable) | `data: readonly T[] = required`<br>`columns: readonly RuColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RuSort \| null = null`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration |
 | `ng-template[ruCell]` (RuCell) | `ruCell: string = required` |
-| `ng-template[ruRowDetail]` (RuRowDetail) | – |
-| `[ruTableToolbar]` (RuTableToolbar) | – |
 <!-- api:end -->
 
 ## Options
@@ -73,17 +71,6 @@ protected readonly sort = signal<RuSort | null>(null);
 - `loading`: draws skeleton bones over the rows. The `--table-max-h` CSS variable caps the height and
   scrolls the body under a sticky header.
 
-Extras, each off by default:
-
-| Input or part | Values | Use it for |
-| --- | --- | --- |
-| `filterable`, `[(filter)]` | boolean, string | A filter field in a toolbar above the table; rows that contain the text in a visible column stay (`filterable: false` on a column skips it). No match shows "Nothing matches" |
-| `columnMenu`, `[(hiddenColumns)]` | boolean, keys | A Columns button with a checkable row per column. `hideable: false` keeps a column always shown |
-| `resizable`, `[(widths)]` | boolean, px by key | A grip on each header edge: drag, or focus it and use ← / → (Shift: ×4); double-click or Enter resets. `width` / `minWidth` on a column set the start and the floor; sized cells cut long text with an ellipsis |
-| `pin` on a column | `start`, `end` | Stays in view while the table scrolls sideways; the inner edge of a pinned group casts a soft shadow while rows pass under it. The checkbox and expand columns stay with a start pin |
-| `ng-template ruRowDetail`, `[(expanded)]` | template, rows | Makes rows expandable: a chevron column, and a −2 well under the row that unrolls. The detail stays in view while columns scroll sideways |
-| `[ruTableToolbar]` | your controls | Extra toolbar controls between the filter and the column menu (bulk actions, export) |
-
 ## Patterns
 
 ```html
@@ -102,13 +89,6 @@ Extras, each off by default:
 
 <!-- Empty: project your own state, else "No rows yet" shows -->
 <ru-table [data]="[]" [columns]="cols"><ru-empty-state text="No orders match" /></ru-table>
-
-<!-- Toolbar, column menu, resize, pins and row details -->
-<ru-table [data]="rows" [columns]="cols" filterable columnMenu resizable [(expanded)]="open">
-  <button ruTableToolbar ruButton size="sm">Export</button>
-  <ng-template ruRowDetail let-row><p>{{ row.notes }}</p></ng-template>
-</ru-table>
-<!-- cols: { key: 'name', label: 'Name', pin: 'start', hideable: false, width: 160 }, { key: 'cost', …, pin: 'end' } -->
 ```
 
 ## Design advice

@@ -8,7 +8,6 @@ import {
   computed,
   input,
   model,
-  numberAttribute,
   output,
   signal,
   untracked,
@@ -16,45 +15,43 @@ import {
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
 import { RuIconData } from '../icons/format';
-import { ruSearch, ruX } from '../icons/icons';
+import { ruX } from '../icons/icons';
 import { RU_COMBO_IMPORTS } from './combo-parts';
 import { RuPickOption, loadingOptions, rankOptions } from './option';
 
-/** A suggestion: a plain string, or an option with an icon, hint or extra keywords. */
-export type RuAutocompleteSuggestion = string | RuPickOption<string>;
+/** Either a plain suggestion string or a full option with icon, hint and keywords. */
+export type RuAutocompleteOption = string | RuPickOption<string>;
 
-const asOption = (s: RuAutocompleteSuggestion): RuPickOption<string> => (typeof s === 'string' ? { value: s, label: s } : s);
+const normalize = (items: readonly RuAutocompleteOption[]): RuPickOption<string>[] =>
+  items.map((item) => (typeof item === 'string' ? { value: item, label: item } : item));
 
 /**
- * A text field that suggests completions as you type. Unlike `ru-combobox`, the value is the text
- * itself: any text is valid, and a suggestion only fills it in. Built on ng-primitives combobox
- * (arrows, Enter, Escape, `aria-activedescendant`); suggestions are ranked with the command score
- * and the matched letters are bold.
+ * A free-text input with a ranked suggestion list, on ng-primitives combobox. Unlike `ru-combobox`,
+ * any text the user types is a valid value and stays in the field on blur or close. Suggestions
+ * are ranked with cmdk's command score (`commandScore`) and matching letters are highlighted.
  *
- *   <ru-autocomplete [suggestions]="cities" [(value)]="city" placeholder="City" aria-label="City" />
- *
- * Enter keeps what was typed unless the arrows moved onto a suggestion. With no match the list
- * stays closed, so the field never shows an empty panel.
+ *   <ru-autocomplete [options]="cities" [(value)]="city" placeholder="City or airport" aria-label="City" />
  */
 @Component({
   selector: 'ru-autocomplete',
   imports: [RU_COMBO_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-autocomplete', '[attr.data-disabled]': 'disabled() ? "" : null' },
+  host: { class: 'ru-autocomplete' },
   template: `
     <ru-field
       #field
       ngpCombobox
       #cb="ngpCombobox"
-      [ngpComboboxValue]="undefined"
+      [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="pick($event)"
+      (ngpComboboxOpenChange)="onOpenChange($event)"
       [ngpComboboxDisabled]="disabled()"
       ngpComboboxDropdownPlacement="bottom-start"
       [ngpComboboxDropdownOffset]="6"
     >
-      @if (icon(); as i) {
-        <ru-icon [icon]="i" />
+      @if (icon(); as leading) {
+        <ru-icon [icon]="leading" />
       }
       <input
         #input
@@ -64,129 +61,149 @@ const asOption = (s: RuAutocompleteSuggestion): RuPickOption<string> => (typeof 
         [value]="value()"
         [placeholder]="placeholder()"
         [attr.aria-label]="label()"
-        [disabled]="disabled()"
         (input)="typed($event, cb)"
-        (keydown)="key($event, cb)"
-        (focus)="focused()"
-        (blur)="committed.emit(value())"
+        (focus)="onFocus(cb)"
+        (click)="onFocus(cb)"
+        (keydown.enter)="onEnter($event, cb)"
       />
-      @if (clearable() && value()) {
-        <button type="button" class="ru-combo-button ru-autocomplete-clear" tabindex="-1" aria-label="Clear" (click)="clear()">
+      @if (clearable() && !disabled()) {
+        <button
+          type="button"
+          class="ru-auto-clear"
+          [class.on]="value().length > 0"
+          [attr.tabindex]="value().length > 0 ? 0 : -1"
+          [attr.aria-hidden]="value().length === 0 || null"
+          aria-label="Clear"
+          (mousedown)="$event.preventDefault()"
+          (click)="clear(cb)"
+        >
           <ru-icon [icon]="clearIcon" />
         </button>
       }
 
       <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
-        <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="2">
-          <ru-option-list
-            [ruSkeleton]="loading()"
-            [active]="cb.activeDescendantManager.id()"
-            (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
-          >
-            @for (o of rows(); track o.value) {
-              <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
-                <ru-option-content [option]="o" [query]="value()" mark="none" />
-              </div>
-            }
-          </ru-option-list>
-        </div>
+        @if (showPanel()) {
+          <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="2">
+            <ru-option-list
+              [ruSkeleton]="loading()"
+              [active]="cb.activeDescendantManager.id()"
+              (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
+            >
+              @for (o of rows(); track o.value) {
+                <div
+                  class="ru-option"
+                  ngpComboboxOption
+                  [ngpComboboxOptionValue]="o.value"
+                  [ngpComboboxOptionDisabled]="!!o.disabled"
+                >
+                  <ru-option-content [option]="o" [selected]="o.value === value()" [mark]="mark()" [query]="value()" />
+                </div>
+              } @empty {
+                @if (emptyText(); as msg) {
+                  <ru-option-empty>{{ msg }}</ru-option-empty>
+                }
+              }
+            </ru-option-list>
+          </div>
+        }
       </div>
     </ru-field>
   `,
-  styleUrls: ['./combobox.scss', './pick-panel.scss'],
+  styleUrls: ['./autocomplete.scss', './combobox.scss', './pick-panel.scss'],
 })
 export class RuAutocomplete {
-  /** Completions to offer. Strings, or options with an icon, hint or keywords. */
-  readonly suggestions = input.required<readonly RuAutocompleteSuggestion[]>();
-  /** The text in the field. */
+  /** Suggestions shown while typing: plain strings or `RuPickOption<string>` objects. */
+  readonly options = input<readonly RuAutocompleteOption[]>([]);
+  /** The current free-text value. Always reflects what the user typed or picked. */
   readonly value = model('');
-  readonly placeholder = input('');
+  readonly placeholder = input('Type to search');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
-  /** Leading icon; `null` for none. */
-  readonly icon = input<RuIconData | null>(ruSearch);
+  /** Optional leading icon inside the field. */
+  readonly icon = input<RuIconData | null>(null);
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** The suggestions are on their way: the open list shows skeleton rows. */
+  /** Shows skeleton rows while suggestions are loading. */
   readonly loading = input(false, { transform: booleanAttribute });
+  /** Rank and filter options client-side with `commandScore`. Turn off for server-side filtering. */
+  readonly filter = input(true, { transform: booleanAttribute });
+  /** Open the suggestion panel when the field is focused or clicked. */
+  readonly openOnFocus = input(true, { transform: booleanAttribute });
   /** Show a clear button while the field has text. */
-  readonly clearable = input(false, { transform: booleanAttribute });
-  /** Letters to type before suggestions appear (1). 0 suggests on focus too. */
-  readonly minLength = input(1, { transform: numberAttribute });
-  /** At most this many suggestions (8). */
-  readonly limit = input(8, { transform: numberAttribute });
-  /** Leave the typed text out of the list when a suggestion matches it exactly (true). */
-  readonly hideExact = input(true, { transform: booleanAttribute });
+  readonly clearable = input(true, { transform: booleanAttribute });
+  /**
+   * Message shown when nothing matches. Leave unset (default) to hide the panel instead, since
+   * free-text input is always valid.
+   */
+  readonly emptyText = input<string | null>(null);
+  /** Whether an exact match in the list shows a trailing check mark. */
+  readonly mark = input<'none' | 'check'>('none');
 
-  /** A suggestion was picked (click, or Enter on an active row). */
-  readonly selected = output<string>();
-  /** Enter on the typed text, or the field lost focus: the value the user settled on. */
-  readonly committed = output<string>();
+  /** Emits when the user selects a suggestion from the list. */
+  readonly picked = output<RuPickOption<string>>();
+  /** Emits when the user presses Enter without picking a highlighted suggestion. */
+  readonly submitted = output<string>();
 
   protected readonly clearIcon = ruX;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
-  private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
+  private readonly inputEl = viewChild.required<ElementRef<HTMLInputElement>>('input');
   private readonly combobox = viewChild.required(NgpCombobox);
-  /** Typed since the last pick; a picked value doesn't reopen the list. */
-  private readonly typing = signal(false);
 
-  private readonly matches = computed(() => {
-    const q = this.value();
-    if (q.trim().length < this.minLength()) return [];
-    const ranked = rankOptions(this.suggestions().map(asOption), q).slice(0, this.limit());
-    const exact = q.trim().toLowerCase();
-    return this.hideExact() && ranked.length === 1 && ranked[0].label.toLowerCase() === exact ? [] : ranked;
-  });
-  protected readonly rows = computed(() => (this.loading() ? loadingOptions<string>() : this.matches()));
+  private readonly normalized = computed(() => normalize(this.options()));
+  private readonly shown = computed(() => (this.filter() ? rankOptions(this.normalized(), this.value()) : this.normalized()));
+  protected readonly rows = computed(() => (this.loading() ? loadingOptions<string>() : this.shown()));
+  protected readonly showPanel = computed(() => this.loading() || this.rows().length > 0 || this.emptyText() !== null);
+
+  private readonly open = signal(false);
 
   constructor() {
-    // The list follows the matches: it opens while typing finds some and closes when none are left.
+    // Close the dropdown gracefully if nothing can be shown while open.
     afterRenderEffect(() => {
-      const any = this.rows().length > 0;
-      if (!this.typing()) return;
+      const canShow = this.showPanel();
+      if (!this.open()) return;
       untracked(() => {
-        const cb = this.combobox();
-        if (any && !cb.open()) cb.openDropdown();
-        else if (!any && cb.open()) cb.closeDropdown();
+        if (!canShow) this.combobox().closeDropdown();
       });
     });
   }
 
+  protected onFocus(cb: NgpCombobox): void {
+    if (this.disabled() || !this.openOnFocus()) return;
+    if (this.showPanel() && !cb.open()) cb.openDropdown();
+  }
+
+  protected onOpenChange(isOpen: boolean): void {
+    this.open.set(isOpen);
+  }
+
   protected typed(event: Event, cb: NgpCombobox): void {
-    this.value.set((event.target as HTMLInputElement).value);
-    this.typing.set(true);
-    // The arrows choose a row; typing again starts from the text.
+    const next = (event.target as HTMLInputElement).value;
+    this.value.set(next);
+    // Do not force-highlight the first item while typing free text: the user can press Enter to
+    // submit their exact text, or press ArrowDown to step into the suggestions.
     cb.activeDescendantManager.reset();
+    if (this.showPanel() && !cb.open()) cb.openDropdown();
   }
 
-  protected focused(): void {
-    if (this.minLength() === 0) this.typing.set(true);
+  protected pick(val: string | undefined): void {
+    if (val === undefined) return;
+    const match = this.normalized().find((o) => o.value === val);
+    this.value.set(val);
+    this.inputEl().nativeElement.value = val;
+    if (match) this.picked.emit(match);
   }
 
-  protected key(event: KeyboardEvent, cb: NgpCombobox): void {
-    if (event.key === 'Enter' && !cb.activeDescendantManager.id()) {
-      this.committed.emit(this.value());
-      cb.closeDropdown();
-    }
-    if (event.key === 'ArrowDown' && !cb.open() && this.rows().length) {
-      this.typing.set(true);
-      cb.openDropdown();
-    }
+  protected onEnter(event: Event, cb: NgpCombobox): void {
+    if (cb.open() && cb.activeDescendantManager.id()) return;
+    event.preventDefault();
+    cb.closeDropdown();
+    this.submitted.emit(this.value());
   }
 
-  protected pick(value: string | undefined): void {
-    if (value === undefined) return;
-    const option = this.suggestions().map(asOption).find((o) => o.value === value);
-    const text = option?.label ?? value;
-    this.typing.set(false);
-    this.value.set(text);
-    this.input().nativeElement.value = text;
-    this.selected.emit(value);
-    this.committed.emit(text);
-  }
-
-  protected clear(): void {
+  protected clear(cb: NgpCombobox): void {
     this.value.set('');
-    this.typing.set(false);
-    this.combobox().closeDropdown();
-    this.input().nativeElement.focus();
+    const el = this.inputEl().nativeElement;
+    el.value = '';
+    el.focus();
+    cb.activeDescendantManager.reset();
+    if (this.openOnFocus() && this.showPanel()) cb.openDropdown();
   }
 }
