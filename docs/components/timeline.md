@@ -41,7 +41,7 @@ import { RuTimeline, RuTimelineItem, ruCheck } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-timeline` (RuTimeline) | `look: 'badges' \| 'rail' = 'badges'`<br>from primitive: step, loading, ruSkeletonDelay, ruSkeletonMinDuration |
+| `ru-timeline` (RuTimeline) | `look: 'badges' \| 'rail' = 'badges'`<br>from primitive: step, loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom |
 | `ru-timeline-item` (RuTimelineItem) | `time: RuTimeInput = required`<br>`icon: RuIconData = –` |
 <!-- api:end -->
 

@@ -1,0 +1,65 @@
+.ru-countdown {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  transition: opacity var(--t-hover) var(--ease-out);
+
+  &[data-paused] { opacity: 0.6; }
+  &[data-ended] { color: var(--fg-3); }
+}
+
+.ru-countdown-sep {
+  padding: 0 0.08em;
+  color: var(--fg-3);
+  // Colons blink while the clock runs; they hold still when paused, ended or at Instant.
+  .ru-countdown:not([data-paused], [data-ended]) > & {
+    animation: ru-countdown-beat calc(1s) steps(1) infinite;
+  }
+  :root[data-speed='0'] & { animation: none !important; }
+}
+@keyframes ru-countdown-beat {
+  50% { opacity: 0.35; }
+}
+
+// Tiles: one raised card per unit, the unit's name under it. Separators sit level with the digits.
+.ru-countdown[data-look='tiles'] {
+  --tile: calc(56px * var(--density));
+  align-items: flex-start;
+  gap: 6px;
+  font-size: calc(var(--tile) * 0.46);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+
+  > .ru-countdown-sep {
+    display: grid;
+    place-items: center;
+    height: var(--tile);
+    padding: 0;
+    font-weight: 500;
+  }
+}
+
+.ru-countdown-tile {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.ru-countdown-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--tile);
+  height: var(--tile);
+  padding: 0 10px;
+  border-radius: 14px;
+}
+
+.ru-countdown-unit {
+  font: 500 11px var(--font);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}

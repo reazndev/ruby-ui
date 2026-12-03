@@ -1,0 +1,160 @@
+.ru-ind {
+  --notch-gap: 3px;
+  --notch-shoulder: 6px;
+  --ind-inset: 0px;
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.ru-ind-stage {
+  display: inline-flex;
+}
+
+// The shape-engine wrapper draws no paint of its own; it computes the G2 concave outline and
+// feeds it to `.ru-ind-content[ruShapeClip]`.
+.ru-ind-clip {
+  position: relative;
+  display: inline-flex;
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-ring: transparent;
+  --s-hl: transparent;
+  --s-shade: transparent;
+  --s-inset: transparent;
+  --s-drop: none;
+
+  > .ru-shape,
+  > .ru-shape-ring {
+    pointer-events: none;
+  }
+}
+
+.ru-ind-content {
+  display: inline-flex;
+}
+
+.ru-ind-pin {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r);
+  pointer-events: none;
+  background: linear-gradient(color-mix(in oklab, var(--t-solid), #fff calc(var(--grad) * 30%)), var(--t-solid));
+  color: var(--t-on);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / calc(0.32 * var(--hl))),
+    inset 0 -1px 0 rgb(0 0 0 / calc(0.16 * var(--depth))),
+    0 0 0 0.5px color-mix(in oklab, var(--t-solid), #000 28%),
+    0 1px 2px rgb(var(--ink) / calc(0.22 * var(--depth)));
+  animation: ru-ind-pop var(--t-enter) var(--ease-spring);
+}
+
+@keyframes ru-ind-pop {
+  from {
+    opacity: 0;
+    scale: 0.45;
+  }
+}
+
+// Dot mode sizing
+.ru-ind[data-mode='dot'] {
+  .ru-ind-pin {
+    width: 10px;
+    height: 10px;
+  }
+  &[data-size='sm'] .ru-ind-pin {
+    width: 8px;
+    height: 8px;
+  }
+  &[data-size='lg'] .ru-ind-pin {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+// Count and label badge sizing
+.ru-ind:is([data-mode='count'], [data-mode='label']) {
+  .ru-ind-pin {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font: 600 10.5px/1 var(--font);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  &[data-size='sm'] .ru-ind-pin {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 9.5px;
+  }
+  &[data-size='lg'] .ru-ind-pin {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    font-size: 11.5px;
+  }
+}
+
+.ru-ind-count {
+  display: inline-flex;
+  align-items: center;
+}
+
+// Corner anchoring: sits slightly proud of the corner so the concave cut hugs it cleanly.
+.ru-ind[data-position='top-right'] > .ru-ind-pin {
+  top: var(--ind-inset);
+  right: var(--ind-inset);
+  transform: translate(32%, -32%);
+}
+.ru-ind[data-position='top-left'] > .ru-ind-pin {
+  top: var(--ind-inset);
+  left: var(--ind-inset);
+  transform: translate(-32%, -32%);
+}
+.ru-ind[data-position='bottom-right'] > .ru-ind-pin {
+  bottom: var(--ind-inset);
+  right: var(--ind-inset);
+  transform: translate(32%, 32%);
+}
+.ru-ind[data-position='bottom-left'] > .ru-ind-pin {
+  bottom: var(--ind-inset);
+  left: var(--ind-inset);
+  transform: translate(-32%, 32%);
+}
+
+// On circular hosts, pull dot pins inward onto the circle's perimeter so they carve a crisp bite.
+.ru-ind[data-circular][data-mode='dot'] {
+  --ind-inset: 3px;
+
+  &[data-position='top-right'] > .ru-ind-pin { transform: translate(12%, -12%); }
+  &[data-position='top-left'] > .ru-ind-pin { transform: translate(-12%, -12%); }
+  &[data-position='bottom-right'] > .ru-ind-pin { transform: translate(12%, 12%); }
+  &[data-position='bottom-left'] > .ru-ind-pin { transform: translate(-12%, 12%); }
+}
+
+// Processing / live pulse ring; stops automatically at Instant (--speed: 0).
+.ru-ind-pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid var(--t-solid);
+  opacity: 0;
+  pointer-events: none;
+  animation: ru-ind-pulse calc(1.7s * var(--speed)) var(--ease-out) infinite;
+}
+
+@keyframes ru-ind-pulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}

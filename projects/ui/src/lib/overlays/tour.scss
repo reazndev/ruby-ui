@@ -1,0 +1,147 @@
+@use 'float';
+
+@include float.keyframes;
+@include float.surface-rules;
+
+.ru-tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-popover) - 1);
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+
+  &[data-on] {
+    opacity: 1;
+  }
+}
+
+.ru-tour-scrim-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ru-tour-scrim-fill {
+  fill: var(--scrim);
+}
+
+.ru-tour-scrim-ring {
+  fill: none;
+  stroke: var(--accent-fg);
+  stroke-width: 1.5px;
+  stroke-opacity: 0.72;
+}
+
+.ru-tour-popover {
+  max-width: min(340px, calc(100vw - 24px));
+  width: max-content;
+}
+
+.ru-tour-surface {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 260px;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 14px 16px 14px;
+  border-radius: var(--r-float);
+  outline: none;
+
+  &:focus-visible {
+    --s-focus: 1;
+  }
+}
+
+.ru-tour-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ru-tour-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--fg-3);
+  font: 600 12px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.ru-tour-sep {
+  opacity: 0.5;
+}
+
+.ru-tour-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ru-tour-title {
+  margin: 0;
+  color: var(--fg);
+  font: 600 15px/1.3 var(--font);
+  letter-spacing: -0.01em;
+}
+
+.ru-tour-desc {
+  margin: 0;
+  color: var(--fg-2);
+  font: 400 13.5px/1.5 var(--font);
+}
+
+.ru-tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.ru-tour-dot {
+  position: relative;
+  width: 14px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--row-line);
+  cursor: pointer;
+  transition:
+    width var(--t-move) var(--ease-spring),
+    background-color var(--t-hover) var(--ease-out);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px -2px;
+  }
+
+  &[data-state='done'] {
+    background: color-mix(in oklab, var(--accent-fg) 42%, var(--row-line));
+  }
+
+  &[data-state='current'] {
+    width: 24px;
+    background: var(--accent-fg);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.ru-tour-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.ru-tour-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -11,3 +11,4 @@ export * from './date-picker';
 export { type RuSegmentSpec, type RuSegmentsLook, RuSegments, segmentKey } from './segments';
 export * from './time-field';
 export * from './color-picker';
+export * from './autocomplete';

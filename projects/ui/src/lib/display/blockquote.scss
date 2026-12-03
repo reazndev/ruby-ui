@@ -1,0 +1,63 @@
+@use '../../../styles/shape';
+
+// Pull quote card: +1 surface, its top-left corner cut around a round ruby badge.
+.ru-blockquote {
+  display: block;
+}
+
+.ru-blockquote-card {
+  --notch-gap: 5px;
+  --notch-shoulder: 12px;
+  position: relative;
+  margin: 0;
+  padding: 22px 24px 20px 24px;
+  padding-top: calc(var(--badge) + 14px);
+  border-radius: var(--r-card);
+  --badge: calc(34px * var(--density));
+}
+
+.ru-blockquote-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  color: var(--pri-fg);
+  font-size: 16px;
+  @include shape.solid-cap-css(var(--accent));
+}
+
+.ru-blockquote-text {
+  margin: 0;
+  color: var(--fg);
+  font: 500 17px/1.55 var(--font);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}
+
+.ru-blockquote-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.ru-blockquote-cite {
+  color: var(--fg);
+  font-weight: 600;
+}
+.ru-blockquote-source {
+  color: var(--fg-3);
+  font-style: normal;
+  &:not(:first-child)::before {
+    content: '·';
+    margin-right: 8px;
+  }
+}
