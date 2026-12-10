@@ -144,6 +144,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Table of contents | Built `/nav-toc` | In-page section links that track scroll. | Custom (IntersectionObserver) | — | P2 | Indicator slides along the list. |
 | Dock | Built `/show-dock` | A row of app icons that magnify near the cursor. | Custom | Cult UI dock | P2 | Magnifies by pointer distance on its own. Layer +2 tray. |
 | Mobile tab bar | Built `/nav-tab-bar` | A bottom bar with 3–5 destinations. | ng-primitives tabs | X, iOS tab bar | P2 | Active pill slides. |
+| Instant navigation | Built; `provideRuInstantNav()`, on in the showcase | Prefetches route code for visible links, and code plus data on hover, focus and press, so clicks render at once. | Angular router preloader (`PreloadingStrategy`) | Next.js instant navigation and prefetching | P1 | No visuals. Pairs with `[ruSkeleton]` for the instant shell. |
 
 ## Disclosure and lists
 
