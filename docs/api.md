@@ -299,6 +299,7 @@ All are `providedIn: 'root'`; inject them.
 | `RuAnnouncer` | `polite(msg)`, `assertive(msg)`, `announce(msg, politeness)`, `clear()` | `announcer.polite('Copied')` |
 | `RuBreakpoints` | `isMobile`, `isTablet`, `hover`: signals<br>`pointer`: computed `'fine' \| 'coarse'` | `@if (bp.isMobile()) { … }` |
 | `RuScrollLock` | `lock()`: returns an unlock function, counts nested locks<br>`locked`: computed | `const unlock = scrollLock.lock()` |
+| `RuInstantNav` | `enabled`: signal<br>`prefetch(url, { data? })`: loads the lazy code of the routes `url` lands on, and runs their `ruPrefetch` hooks with `data: true` | `nav.prefetch('/users/42', { data: true })` |
 | `RuShapeAnimator` | Animates shape paths frame by frame for morphs. Used by `ru-fuse` and the showpieces. | – |
 
 ## Functions, providers and shape kinds
@@ -309,6 +310,7 @@ All are `providedIn: 'root'`; inject them.
 | `rectShape`, `notchShape`, `tabsShape`, `badgeNotchShape` | The built-in single-outline kinds. |
 | `groupShape`, `bridgeShape`, `edgeNotchShape` | Joins: one outline around several elements, a concave bridge between two, a notch at an edge. Pass the elements with `ruShapeTargets`. For a run of items that fuse and split as their state changes, use `ru-fuse` instead. |
 | `provideRuOverlays({ scrollBehavior })` | Sets what open menus, popovers, tooltips and hover cards do when the page scrolls (`'block'`, `'reposition'` or `'close'`) for the part of the app it is provided in. Unset, each float keeps its own default. |
+| `provideRuInstantNav(options?)` | Instant navigation: prefetches route code for visible links and code plus data (`data: { ruPrefetch }`) on hover, focus and press. Options `enabled`, `viewport`, `intent`, `hoverDelay`, `concurrency`; per link `data-ru-prefetch="intent" \| "off"`. See `components/instant-nav.md`. |
 | `skeletonSamples(count, sample)` | Placeholder items so a list or table can lay out rows under `[ruSkeleton]` before data arrives. |
 | `springEasing(bounce?)`, `springCurve(bounce?)` | A spring as a CSS `linear()` string, or as a JS curve. |
 | `motionBlur(el, duration, amount, axis?)` | The directional blur for travelling elements (motion rule 3). |
