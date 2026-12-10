@@ -40,10 +40,15 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
   the ruby brand.
 - Ruby 700 = `#a50f18` and 800 = `#8a0c14` (pinned). Extras: ruby bright `#dc1826`, ruby deep
   `#760810`, used in the 108° ruby gradient from rubylabs.design.
-- Neutrals follow Linear, softened: page `#fafafb` / `#141516` (Linear's dark ground is `#0f1011`;
-  ours sits one small step up so text can be softer). Gray 1000, the primary text, is `#23272f` in
-  light and `#d6d8dc` in dark, not black and white, so text never glares. Dark gray 900 sits close
-  to it (`#a7abb0`). Decided 2026-12-10.
+- Neutrals are warm off-whites (gray hue 70°): page `#eceae6` / `#161513`, raised cards `#f9f7f3`.
+  Pure white read as clinical, so no surface is `#fff`. The light ground sits a step below the
+  cards, so cards lift by tone instead of by rings. The dark ground sits one small step above
+  Linear's `#0f1011` so text can be softer. Gray 1000, the primary text, is `#2b2621` in light and
+  `#dad8d5` in dark, not black and white, so text never glares.
+- A −1 well sits a step below whatever it is cut into: darker than the ground on the ground, light
+  inside cards and popovers. Raised layers point the well tokens at `--raised-*` copies
+  (`WELLS_ON_GROUND` in `sketch/src/layers.js`). Dark gray 900 sits close
+  to it (`#aeaaa5`). Decided 2026-12-10.
 - Every 900 text step passes 4.5:1 on the page in both themes.
 - In the library the scales are SCSS maps (`projects/ui/styles/_palette.scss`, `_layers.scss`),
   generated from the sketch with `node sketch/tools/export-scss.js`. Edit the sketch, then export.
