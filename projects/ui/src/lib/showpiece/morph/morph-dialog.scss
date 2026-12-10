@@ -1,3 +1,4 @@
+@use '../../../../styles/interactions';
 // Morphing dialog. The card lives in the page; the layer (scrim + shell) is portaled to <body>.
 // The shell is placed with fixed boxes every frame (morph.ts) and the shared parts (cover, title,
 // meta) are moved inside it, so they travel from the card to the dialog on the same spring.
@@ -24,6 +25,7 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+  @include interactions.still-on-hover;
 
   .ru-md-cover {
     display: block;
