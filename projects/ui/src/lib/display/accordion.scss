@@ -25,7 +25,6 @@
     --r-item: 14px;
     --inset: 3px;
     --row-h: calc(38px * var(--density));
-    --lead-w: 22px;
     --title: 14px;
   }
 }
@@ -96,11 +95,6 @@
 .ru-accordion-lead {
   font-size: 16px;
   color: var(--fg-2);
-
-  [data-look='compact'] & {
-    font-size: 11px;
-    color: var(--fg);
-  }
 }
 
 .ru-accordion-title {
