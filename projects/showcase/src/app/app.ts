@@ -190,13 +190,6 @@ function isEditable(target: EventTarget | null): boolean {
           <ng-container [ngTemplateOutlet]="speedControl" />
           <ng-container [ngTemplateOutlet]="themeControl" />
         }
-        <button
-          ruIconButton
-          round
-          [icon]="theme.resolved() === 'dark' ? sunIcon : moonIcon"
-          [aria-label]="theme.resolved() === 'dark' ? 'Switch to light' : 'Switch to dark'"
-          (click)="flipTheme()"
-        ></button>
       </header>
       <main id="sc-main" class="content" tabindex="-1"><router-outlet /></main>
     </div>
@@ -232,8 +225,6 @@ export class App {
   protected readonly searchIcon = ruSearch;
   protected readonly chevron = ruChevronRight;
   protected readonly menuIcon = ruMenu;
-  protected readonly sunIcon = ruSun;
-  protected readonly moonIcon = ruMoon;
 
   private readonly groups = PAGE_GROUPS.map((name) => ({ name, pages: PAGES.filter((p) => p.group === name) })).filter(
     (g) => g.pages.length,
@@ -340,10 +331,6 @@ export class App {
 
   protected setMode(value: unknown): void {
     if (value) this.theme.mode.set(value as RuThemeMode);
-  }
-
-  protected flipTheme(): void {
-    this.theme.mode.set(this.theme.resolved() === 'dark' ? 'light' : 'dark');
   }
 
   /** Expands the active page's group and scrolls its link into view in the sidebar. */

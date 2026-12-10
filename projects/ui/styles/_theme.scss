@@ -16,13 +16,13 @@ $roles: (
 );
 
 // Text and boundaries tuned per theme to pass WCAG AA (docs/decisions.md, Contrast).
-// --fg-3: light gray-700 is 3.5:1 on the ground, so light uses a step between gray-800 and
-// gray-900 (4.6:1 on the field, 5.1:1 on the ground). Dark gray-700 drops to 4.4:1 on the lifted
+// --fg-3: light gray-700 is too faint on the ground, so light uses a step close to gray-900
+// (4.5:1 in a field on the ground, the darkest place placeholders sit). Dark gray-700 drops to 4.4:1 on the lifted
 // button cap and +2, so dark pulls it 15% toward gray-900 (4.7:1 there, 5.4:1 on the ground).
 // --choice-ring: the edge of unchecked checkboxes, radios and switches, 3:1 against the layers
 // around them. The edge is their only cue, so it is darker than the soft field rings.
 $contrast-light: (
-  'fg-3': 'color-mix(in oklab, var(--gray-800), var(--gray-900) 50%)',
+  'fg-3': 'color-mix(in oklab, var(--gray-800), var(--gray-900) 90%)',
   'choice-ring': 'rgb(var(--ink) / 0.62)',
   'choice-hover-ring': 'rgb(var(--ink) / 0.72)',
 );

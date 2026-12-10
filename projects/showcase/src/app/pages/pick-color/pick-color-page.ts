@@ -3,7 +3,7 @@ import { RuColorPicker, RuColorPickerLook, RuSegmented, RuSwitch, RuToggle } fro
 import { SC_KIT } from '../../kit/kit';
 
 /** A short brand set, to show the `swatches` input. */
-const BRAND = ['#a50f18', '#0f1011', '#fafafb', '#d97706'];
+const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
 
 @Component({
   selector: 'sc-pick-color-page',

@@ -46,6 +46,11 @@
   --s-top: var(--n1-top); --s-bot: var(--n1-bot); --s-ring: var(--n1-ring); --s-hl: var(--n1-hl);
   --s-shade: var(--n1-shade); --s-inset: var(--n1-inset); --s-drop: var(--n1-drop);
 }
+/* Wells inside a raised surface take the lighter --raised-* tones (WELL_TOKENS in layers.js). */
+.lp1, .notch-card, .tabs-wrap, .lp2, .menu, .toast {
+  --n1-top: var(--raised-n1-top); --n1-bot: var(--raised-n1-bot); --n1-drop: var(--raised-n1-drop);
+  --l-n1-bg: var(--raised-l-n1-bg); --l-n1: var(--raised-l-n1);
+}
 .l0, .stage, .v-tile, .layers-big {
   --s-top: var(--g0-top); --s-bot: var(--g0-bot); --s-ring: var(--g0-ring); --s-hl: var(--g0-hl);
   --s-shade: var(--g0-shade); --s-inset: var(--g0-inset); --s-drop: var(--g0-drop);
