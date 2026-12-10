@@ -179,8 +179,8 @@ corners match everywhere and work in every browser.
   gradient and edge light.
 - **Inputs:** the element's own `border-*-radius` (so radius stays a CSS rule), `--smooth`, and
   `--s-kind` for the outline kind. Built-in kinds: `rect`, `notch` (card cut around its corner
-  button: inner radius = button radius + gap), `tabs` (panel joined to the active tab). The toast's
-  `badge-notch` kind lives in `sketch/variants/toast.shape.js`.
+  button: inner radius = button radius + gap), `tabs` (panel joined to the active tab). The
+  `badge-notch` kind cuts a card around an icon badge.
 - **Paint:** an `<svg class="shape">` behind the content holds a gradient fill, an inner 1px ring,
   an edge highlight/shade stroke, an inner shadow (the area around the outline, blurred by one
   filter the whole document shares and clipped back inside) and outer `drop-shadow()`s. All colors come
@@ -259,7 +259,6 @@ const stop = animator.drive((now) => {
 | --- | --- |
 | Tabs | Active tab joins the panel with two concave corners (`tabs` kind). |
 | Card | Notch cut around the corner button with an even 6px gap (`notch` kind). |
-| Toast | Icon badge sits in a corner notch with curved shoulders (`badge-notch` kind). |
 | Accordion | Closed items fuse into one card; where widths step, the joins are concave (`groupShape`). |
 | Fused runs | Neighbouring "on" items share one shape with concave joins (`ru-fuse`). |
 | Menu | An open submenu grows out of the parent menu as one surface with a concave join. |

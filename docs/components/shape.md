@@ -17,7 +17,7 @@ inverted (concave) joins, so cards, notches and joined items look the same in ev
 ## Use it when / not when
 
 - Use it for a surface that needs smooth corners or a concave cut: a card notched around a button,
-  a tab joined to its panel, neighbouring boxes joined into one, a toast badge cut.
+  a tab joined to its panel, neighbouring boxes joined into one, a card cut around an icon badge.
 - Use it on your own surfaces. Don't stack it on a library component that already draws its own.
 - A box that needs no paint and no shape: plain CSS is enough.
 - Paint (fill, ring, shadow) comes from [layer](layer.md); this directive only draws geometry.
@@ -50,7 +50,7 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 | none (default) | Rounded rectangle with the element's own radii | nothing | `border-*-radius`, `--smooth` |
 | `notchShape` | Card cut around a corner button | `ruShapeTarget` | `--notch-gap` (6px), `--notch-shoulder` (10px) |
 | `tabsShape` | Panel joined to the active tab | `ruShapeTarget` (the tab) | `--tab-join` (10px) |
-| `badgeNotchShape` | Card cut around an icon badge (toast) | `ruShapeTarget` | `--notch-gap` (5px), `--notch-shoulder` (8px) |
+| `badgeNotchShape` | Card cut around an icon badge | `ruShapeTarget` | `--notch-gap` (5px), `--notch-shoulder` (8px) |
 | `edgeNotchShape` | Edge cut around a round button | `ruShapeTarget` | `--notch-gap` (6px), `--notch-shoulder` (10px) |
 | `groupShape` | Neighbouring boxes joined into one surface | `ruShapeTargets` | `--join-radius` (8px), `--split-gap` (10px) |
 | `bridgeShape` | Two boxes joined by a neck that can pinch off | `ruShapeTargets` | `--neck`, `--neck-radius` |

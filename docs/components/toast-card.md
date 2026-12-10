@@ -4,16 +4,16 @@ group: Overlays
 classes: [RuToastCard, RuToast]
 selectors: [ru-toast-card, ru-toast]
 showcase: /fb-toast
-summary: A notification card with a status badge in a notched corner, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer
+summary: A plain notification card, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer
 layer: +2
 related: [inline-alert, banner, dialog-and-alert-dialog, button]
 ---
 
 # Toast card
 
-A +2 notification card with its status badge set in a notched corner, shown as a stack by the
-`RuToaster` service, or drawn on its own as a static card. The badge can also sit inside the card
-(`badge: 'inline'`) or be left out (`badge: 'none'`), and `tint` washes the card in the status color.
+A plain +2 notification card with a title, an optional line and an optional action, shown as a
+stack by the `RuToaster` service, or drawn on its own as a static card. The card carries no icon;
+`tint` washes it in the status color when the status should show.
 
 ## Use it when / not when
 
@@ -54,7 +54,7 @@ save(): void {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`body: string = –`<br>`icon: RuIconData = –`<br>`badge: 'notch' \| 'inline' \| 'none' = 'notch'`<br>`tint: boolean = false`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
+| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`body: string = –`<br>`tint: boolean = false`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
 | `ru-toast` (RuToast) | – |
 <!-- api:end -->
 
@@ -66,14 +66,12 @@ save(): void {
 | --- | --- | --- |
 | `status` | `neutral` (default), `success`, `warning`, `info`, `danger`, `loading` | Green, amber, blue, red; `loading` stays until updated |
 | `body` | string | The detail, one line |
-| `icon` | an icon | Replaces the status icon |
 | `action` | `{ label, run }` | One action, such as Undo. Running it also dismisses the toast |
 | `placement` | `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, `bottom-end` (default) | Where the stack sits |
-| `badge` | `notch` (default), `inline`, `none` | Badge in a top-left corner notch, inside the card before the text, or no badge (text only). Set it app-wide with `provideRuToaster({ badge })` |
-| `tint` | boolean, default `false` | Washes the card in the status color (green, amber, blue, red; gray while loading). Neutral stays plain. Pairs well with `badge: 'none'`. App-wide: `provideRuToaster({ tint: true })` |
+| `tint` | boolean, default `false` | Washes the card in the status color (green, amber, blue, red; gray while loading). Neutral stays plain. App-wide: `provideRuToaster({ tint: true })` |
 | `duration` | ms, default 4000 | Time on screen. Loading toasts stay until updated, whatever the duration |
 
-The static `ru-toast-card` has the same `status`, `heading`, `body`, `icon`, `badge` and `tint`, plus `actionLabel`
+The static `ru-toast-card` has the same `status`, `heading`, `body` and `tint`, plus `actionLabel`
 (outputs `action`), and `closable` (outputs `dismiss`).
 
 ## Patterns
@@ -93,7 +91,7 @@ this.toaster.promise(this.save(), {
   error: 'Could not save',
 });
 
-// Update in place: the icon morphs and the timer restarts
+// Update in place: the tint fades to the new status and the timer restarts
 const ref = this.toaster.show({ title: 'Deploying', status: 'loading' });
 // later
 ref.update({ title: 'Deployed', status: 'success' });
@@ -121,6 +119,6 @@ ref.update({ title: 'Deployed', status: 'success' });
   and the 24px offsets. There is no `ru-toaster` element to add; the service renders the stack.
 - A toast with an action lasts at least 10 seconds, but a `duration` you pass wins over that minimum.
 - `update()` restarts the timer, so an update late in a toast's life gives it a full duration again.
-- `badge: 'none'` drops the badge's color and the spinner while loading. Add `tint` to keep a
-  color cue, and still write titles that say the outcome ("Build failed", "Deploying…"): color
-  alone doesn't carry the status. A `danger` toast is still announced assertively.
+- Without `tint` the status shows only in the words, and with it only as a quiet wash. Write titles
+  that say the outcome ("Build failed", "Deploying"): color alone doesn't carry the status. A loading
+  toast has no spinner. A `danger` toast is still announced assertively.

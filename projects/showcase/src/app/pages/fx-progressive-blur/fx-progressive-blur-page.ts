@@ -70,6 +70,6 @@ export class FxProgressiveBlurPage {
     ['Motion', 'One global speed'],
     ['Icons', 'Morph any icon into any other'],
     ['Effects', 'Sliding numbers and more'],
-    ['Toasts', 'Notched badge'],
+    ['Toasts', 'Swipe to dismiss'],
   ];
 }

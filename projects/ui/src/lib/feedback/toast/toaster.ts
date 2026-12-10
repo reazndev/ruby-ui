@@ -1,25 +1,20 @@
 import { DOCUMENT, Injectable, InjectionToken, Provider, inject } from '@angular/core';
 import { NgpToastConfig, NgpToastManager, NgpToastRef, provideToastConfig } from 'ng-primitives/toast';
-import { RuIconData } from '../../icons';
 import { RuAnnouncer } from '../../services/announcer';
 import { RuToast, RuToastContext } from './toast';
-import { RuToastBadge, RuToastStatus } from './toast-card';
+import { RuToastStatus } from './toast-card';
 
 /** What a toast says. */
 export interface RuToastData {
   title: string;
   body?: string;
   status?: RuToastStatus;
-  /** Replaces the status icon. */
-  icon?: RuIconData;
   /** One action; running it also dismisses the toast. */
   action?: { label: string; run: () => void };
 }
 
 export interface RuToastOptions extends RuToastData {
   placement?: RuToastPlacement;
-  /** `notch` (default) sets the badge in a top-left corner notch; `inline` sets it inside the card. */
-  badge?: RuToastBadge;
   /** Washes the card in the status color. */
   tint?: boolean;
   /** Time on screen in ms. Loading toasts stay until they are updated. */
@@ -28,7 +23,7 @@ export interface RuToastOptions extends RuToastData {
 
 export interface RuToastRef {
   dismiss(): void;
-  /** Changes the toast in place; its icon morphs to the new status and its timer restarts. */
+  /** Changes the toast in place; its tint fades to the new status and its timer restarts. */
   update(data: Partial<RuToastData>): void;
 }
 
@@ -41,7 +36,6 @@ export interface RuToastPromiseMessages<T> {
 
 export interface RuToasterDefaults {
   placement: RuToastPlacement;
-  badge: RuToastBadge;
   tint: boolean;
   duration: number;
 }
@@ -50,7 +44,7 @@ export interface RuToasterDefaults {
 export type RuToastPlacement = NgpToastConfig['placement'];
 type SwipeDirection = NgpToastConfig['swipeDirections'][number];
 
-const DEFAULTS: RuToasterDefaults = { placement: 'bottom-end', badge: 'notch', tint: false, duration: 4000 };
+const DEFAULTS: RuToasterDefaults = { placement: 'bottom-end', tint: false, duration: 4000 };
 /** A toast with an action stays at least this long, so keyboard and screen-reader users can reach it. */
 const ACTION_MIN_DURATION = 10_000;
 
@@ -95,10 +89,10 @@ export class RuToaster {
   private readonly doc = inject(DOCUMENT);
 
   show(input: string | RuToastOptions): RuToastRef {
-    const { placement = this.defaults.placement, badge = this.defaults.badge, tint = this.defaults.tint, duration: asked, ...data } = asData(input) as RuToastOptions;
+    const { placement = this.defaults.placement, tint = this.defaults.tint, duration: asked, ...data } = asData(input) as RuToastOptions;
     const duration = asked ?? (data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
     const loading = data.status === 'loading';
-    let context: RuToastContext = { data, badge, tint };
+    let context: RuToastContext = { data, tint };
     const ref: NgpToastRef<RuToastContext> = this.manager.show(RuToast, {
       context,
       placement,

@@ -342,7 +342,7 @@ const NOTES = [
   ['Motion', 'One global speed'],
   ['Icons', 'Any icon into any other'],
   ['Effects', 'Sliding numbers'],
-  ['Toasts', 'Notched badge'],
+  ['Toasts', 'Swipe to dismiss'],
   ['Charts', 'Morphing ranges'],
 ];
 

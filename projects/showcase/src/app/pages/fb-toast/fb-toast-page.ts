@@ -5,7 +5,6 @@ import {
   RuSegmented,
   RuSelect,
   RuSwitch,
-  RuToastBadge,
   RuToastCard,
   RuToastData,
   RuToastPlacement,
@@ -39,17 +38,12 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
   imports: [SC_KIT, RuToastCard, RuButton, RuSegmented, RuToggle, RuSelect, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Toast" lede="A Sonner-like stack with a notched badge: hover opens it and pauses the timers, swipe dismisses.">
+    <sc-page title="Toast" lede="A Sonner-like stack of plain cards: hover opens it and pauses the timers, swipe dismisses.">
       <sc-section title="Stack">
         <div class="controls">
           <button ruButton variant="primary" (click)="show()">Show</button>
           <button ruButton [icon]="retry" (click)="promise()">Promise</button>
           <ru-select class="place" [options]="placements" [(value)]="placement" aria-label="Placement" />
-          <ru-segmented [value]="badge()" (valueChange)="badge.set($event ?? 'notch')" aria-label="Badge">
-            <button ruToggle="notch">Notch</button>
-            <button ruToggle="inline">Inline</button>
-            <button ruToggle="none">None</button>
-          </ru-segmented>
           <ru-switch [(checked)]="tint">Tint</ru-switch>
           <ru-switch [(checked)]="withAction">Action</ru-switch>
           <ru-segmented [value]="duration()" (valueChange)="duration.set($event ?? 4000)" aria-label="Duration">
@@ -65,7 +59,7 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
         </div>
       </sc-section>
 
-      <sc-section title="Statuses">
+      <sc-section title="Plain">
         <div class="grid">
           @for (s of statuses; track s.title) {
             <ru-toast-card [status]="s.status!" [heading]="s.title" [body]="s.body" />
@@ -73,33 +67,12 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
         </div>
       </sc-section>
 
-      <sc-section title="Inline badge">
-        <div class="grid">
-          @for (s of statuses; track s.title) {
-            <ru-toast-card badge="inline" [status]="s.status!" [heading]="s.title" [body]="s.body" />
-          }
-          <ru-toast-card badge="inline" status="danger" heading="Build failed" body="2 errors in app.ts" actionLabel="Logs" closable />
-          <ru-toast-card badge="inline" status="success" heading="Saved" />
-        </div>
-      </sc-section>
-
-      <sc-section title="No badge">
-        <div class="grid">
-          @for (s of statuses; track s.title) {
-            <ru-toast-card badge="none" [status]="s.status!" [heading]="s.title" [body]="s.body" />
-          }
-          <ru-toast-card badge="none" status="neutral" heading="Invite sent" body="mara@ruby.dev can join now" actionLabel="Undo" closable />
-          <ru-toast-card badge="none" status="success" heading="Saved" />
-        </div>
-      </sc-section>
-
       <sc-section title="Tinted">
         <div class="grid">
           @for (s of statuses; track s.title) {
-            <ru-toast-card badge="none" tint [status]="s.status!" [heading]="s.title" [body]="s.body" />
+            <ru-toast-card tint [status]="s.status!" [heading]="s.title" [body]="s.body" />
           }
-          <ru-toast-card badge="none" tint status="neutral" heading="Invite sent" body="mara@ruby.dev can join now" actionLabel="Undo" closable />
-          <ru-toast-card badge="inline" tint status="success" heading="Deployed" body="main is live on production" />
+          <ru-toast-card tint status="neutral" heading="Invite sent" body="mara@ruby.dev can join now" actionLabel="Undo" closable />
           <ru-toast-card tint status="danger" heading="Build failed" body="2 errors in app.ts" actionLabel="Logs" />
         </div>
       </sc-section>
@@ -127,7 +100,6 @@ export class FbToastPage {
   protected readonly placements = PLACEMENTS;
   protected readonly placement = signal<RuToastPlacement>('bottom-end');
   protected readonly status = signal<RuToastStatus>('success');
-  protected readonly badge = signal<RuToastBadge>('notch');
   protected readonly tint = signal(false);
   protected readonly withAction = signal(false);
   protected readonly duration = signal(4000);
@@ -149,7 +121,6 @@ export class FbToastPage {
     this.toaster.show({
       ...base,
       placement: this.placement(),
-      badge: this.badge(),
       tint: this.tint(),
       duration: this.duration(),
       action: this.withAction() ? { label: pick === 'danger' ? 'Logs' : 'Undo', run: () => {} } : undefined,
@@ -167,7 +138,7 @@ export class FbToastPage {
           success: (n) => ({ title: 'Deployed', body: `Preview ready in ${n}s` }),
           error: { title: 'Deploy failed', body: 'The build timed out', action: { label: 'Retry', run: () => this.promise() } },
         },
-        { placement: this.placement(), badge: this.badge(), tint: this.tint() },
+        { placement: this.placement(), tint: this.tint() },
       )
       .catch(() => {});
   }
