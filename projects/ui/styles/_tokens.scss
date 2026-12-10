@@ -77,7 +77,7 @@ $z: (
 
 @mixin root {
   --off: 0 0 #0000;
-  --font: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font: 'Figtree Round', 'Figtree', ui-sans-serif, system-ui, sans-serif;
   @include emit($knobs);
 
   --speed: #{list.nth($speeds, 3)}; // Default, until the motion service writes data-speed

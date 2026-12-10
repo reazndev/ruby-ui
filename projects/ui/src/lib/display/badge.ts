@@ -33,7 +33,7 @@ export const RU_TONE_STYLES = `
         }
       </span>
     }
-    <ng-content />
+    <span class="ru-badge-label"><ng-content /></span>
   `,
   host: { class: 'ru-badge', '[attr.data-tone]': 'tone()' },
   styles: [
@@ -62,6 +62,10 @@ export const RU_TONE_STYLES = `
           0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
       }
       .ru-badge-count { display: inline-flex; }
+      /* Trim to cap height so the capitals sit centred in the pill whatever ascent and descent the
+         loaded font reports. Without it a fallback font (Figtree blocked) sits 1.5px high. */
+      .ru-badge-label { text-box: trim-both cap alphabetic; }
+      .ru-badge-label:empty { display: none; }
     `,
   ],
   encapsulation: ViewEncapsulation.None,

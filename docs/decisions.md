@@ -28,7 +28,8 @@
 | Reduced motion | `prefers-reduced-motion` always wins over a stored speed until the user changes speed on purpose; countdown rings hold still; timers pause on hover and focus |
 | Icon buttons | Superseded on 2026-11-20: a ghost G2 square is the default; `variant="raised" round` gives the raised circle |
 | Control labels | 500 14px for every control label (switch, checkbox, radio, settings row), not the sketch's 400 13px |
-| Monospace | Figtree everywhere except code blocks, diffs, kbd-free ASCII art and ASCII renderers, which need a monospace font to align |
+| Font | Figtree Round by default, our own rounded cut of Figtree (2026-12-10). It and plain Figtree ship with the library as woff2 files, so no page loads Google Fonts; privacy browsers such as Helium block it and the fallback font threw centring off |
+| Monospace | Figtree Round everywhere except code blocks, diffs, kbd-free ASCII art and ASCII renderers, which need a monospace font to align |
 | Versions | New components ship 2–3 versions side by side in the showcase; the user picks later (done on 2026-11-20, see below) |
 | Removed | All other directions (A–I, Carved/Studio iterations, Notch, Socket, Soft) and their component versions |
 

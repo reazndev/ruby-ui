@@ -444,10 +444,10 @@ const relayout = (scope = document) => {
 /* Theme, font and motion speed controls in the top bar */
 function initGlobalControls(onSpeed) {
   const applyTheme = (v) => { v === 'system' ? delete root.dataset.theme : root.dataset.theme = v; store.set('sk-theme', v); };
-  const applyFont = (v) => { v === 'rounded' ? root.dataset.font = 'rounded' : delete root.dataset.font; store.set('sk-font', v); document.fonts.ready.then(() => requestAnimationFrame(() => relayout())); };
+  const applyFont = (v) => { v === 'figtree' ? root.dataset.font = 'figtree' : delete root.dataset.font; store.set('sk-type', v); document.fonts.ready.then(() => requestAnimationFrame(() => relayout())); };
   const applySpeed = (v) => { root.dataset.speed = v; store.set('sk-speed', v); onSpeed?.(); };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const initial = { theme: store.get('sk-theme') || 'system', font: store.get('sk-font') || 'figtree', speed: store.get('sk-speed') || (reduced ? '0' : '2') };
+  const initial = { theme: store.get('sk-theme') || 'system', font: store.get('sk-type') || 'round', speed: store.get('sk-speed') || (reduced ? '0' : '2') };
   applyTheme(initial.theme); applyFont(initial.font); applySpeed(initial.speed);
   const controls = { theme: applyTheme, font: applyFont, speed: applySpeed };
   $$('.bar .seg').forEach((seg) => {

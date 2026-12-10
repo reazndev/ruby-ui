@@ -8,6 +8,13 @@ const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 const palette = JSON.parse(read('palette.json'));
 const layers = require('./src/layers.js');
 
+// The library's @font-face rules, with each font file inlined so the pages stay self-contained.
+const stylesDir = path.join(dir, '../projects/ui/styles');
+const fontFaces = require('sass')
+  .compileString("@use 'fonts'; @include fonts.faces;", { loadPaths: [stylesDir] }).css
+  .replace(/url\("?\.\.\/fonts\/([^")]+)"?\)/g, (_, f) =>
+    `url(data:font/woff2;base64,${fs.readFileSync(path.join(stylesDir, '../fonts', f)).toString('base64')})`);
+
 const decls = (obj) => Object.entries(obj)
   .map(([k, v]) => `  ${k}: ${Array.isArray(v) ? v.join(',\n    ') : v};`).join('\n');
 const pal = (mode) => decls(palette[mode]);
@@ -47,7 +54,7 @@ const OPTION_CSS = []
   .map((f) => `/* ${path.basename(f)} */\n${fs.readFileSync(f, 'utf8')}`).join('\n');
 const fill = (src, extraBar = '') => src
   .replace('/*@TOKENS*/', () => tokens)
-  .replace('/*@BASE*/', () => read('src/base.css') + '\n' + read('src/shape.css'))
+  .replace('/*@BASE*/', () => fontFaces + '\n' + read('src/base.css') + '\n' + read('src/shape.css'))
   .replace('/*@VARIANTS*/', () => variantCss + '\n' + OPTION_CSS)
   .replace('/*@VARIANT_META*/', () => JSON.stringify(variantMeta))
   .replace('/*@SHARED*/', () => [read('src/shape.js'), ...GROUPS.map((g) => variantFile(g, 'shape.js')).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')), read('src/shared.js')].join('\n'))

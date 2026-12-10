@@ -4,8 +4,8 @@ html, body { margin: 0; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  background: var(--page, #fafafb);
-  color: var(--fg, #111827);
-  font-family: var(--font, 'Figtree', ui-sans-serif, system-ui, sans-serif);
+  background: var(--page, #eceae6);
+  color: var(--fg, #1c1712);
+  font-family: var(--font, 'Figtree Round', 'Figtree', ui-sans-serif, system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
 }

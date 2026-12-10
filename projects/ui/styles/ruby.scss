@@ -1,11 +1,14 @@
 // Global entry of @reazndev/ruby-ui: tokens, theme, layer paint, shape engine and interaction states.
 // Apps include it once: `@use '@reazndev/ruby-ui/styles/ruby';` (the showcase uses a relative path).
 // The partials expose mixins (tokens.spring(), shape.paint()) for component styles to reuse.
+@use 'fonts';
 @use 'tokens';
 @use 'theme';
 @use 'shape';
 @use 'interactions';
 @use '@angular/cdk' as cdk;
+
+@include fonts.faces;
 
 :root {
   @include tokens.root;

@@ -1,6 +1,6 @@
 :root {
   --off: 0 0 #0000;
-  --font: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font: 'Figtree Round', 'Figtree', ui-sans-serif, system-ui, sans-serif;
   /* Direction knobs (defaults for the page chrome) */
   --depth: .45; --hl: .6; --grad: .35; --ring: 1.15; --r: 10px; --r-card: 16px;
   --density: 1; --weight: 500; --weight-content: 400; --glass: 0; --smooth: .6;
@@ -22,7 +22,7 @@
   --focus: color-mix(in oklab, var(--ruby-700), var(--ruby-900) 40%);
   --page: var(--l-0-bg);
 }
-:root[data-font='rounded'] { --font: ui-rounded, 'Nunito', 'Figtree', system-ui, sans-serif; }
+:root[data-font='figtree'] { --font: 'Figtree', ui-sans-serif, system-ui, sans-serif; }
 :root[data-speed='0'] { --speed: 0; }
 :root[data-speed='1'] { --speed: .55; }
 :root[data-speed='2'] { --speed: .875; }
