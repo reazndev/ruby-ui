@@ -1,0 +1,76 @@
+@use '../../../styles/interactions';
+
+.ru-menubar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: calc(var(--r) + 4px);
+
+  &[data-surface='none'] { padding: 0; }
+  // Popups stay on top of sibling surfaces.
+  &[data-open] { z-index: var(--z-lift); }
+}
+
+.ru-menubar-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--h-sm);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-2);
+  font: var(--weight) 13px var(--font);
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    transform var(--t-move) var(--ease-spring);
+  @include interactions.touch-target;
+
+  > ru-icon { font-size: 15px; color: var(--fg-3); }
+
+  // Hover sinks; press goes down. The highlight behind follows (it is the hover paint).
+  &:is([data-hot], [data-open], :focus-visible) { color: var(--fg); }
+  &[data-hot]:not([data-disabled]) { transform: translateY(0.5px); }
+  &:active:not([data-disabled]) { transform: translateY(1px); transition-duration: var(--t-press); }
+  // The highlight is the focus indicator; a second ring would double it.
+  &:focus-visible { outline: none; }
+  &:is(:disabled, [data-disabled]) { opacity: var(--disabled-opacity); cursor: not-allowed; }
+}
+
+// One soft pill springs between entries (ruIndicator) and blurs while it travels. On the open
+// entry it rises to the +1 control cap, so the open menu has a clear owner.
+.ru-menubar-highlight {
+  --s-top: var(--hover-fill);
+  --s-bot: var(--hover-fill);
+  z-index: 0;
+  border-radius: var(--r);
+  transition-property: transform, width, height, opacity;
+  &[data-empty] { visibility: visible; opacity: 0; }
+
+  &[data-open] {
+    --s-top: var(--p1-top);
+    --s-bot: var(--p1-bot);
+    --s-ring: var(--p1-ring);
+    --s-hl: var(--p1-hl);
+    --s-shade: var(--p1-shade);
+    --s-drop: var(--p1-drop);
+    .ru-menubar[data-surface='none'] > & {
+      --s-top: var(--hover-fill);
+      --s-bot: var(--hover-fill);
+      --s-ring: transparent;
+      --s-hl: transparent;
+      --s-shade: transparent;
+      --s-drop: drop-shadow(0 0 0 transparent);
+    }
+  }
+}

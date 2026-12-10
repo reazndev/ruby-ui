@@ -163,6 +163,7 @@ confused with.
 | [Listbox](listbox.md) | `ru-listbox` | A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once |
 | [Select](select.md) | `ru-select` | A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar |
 | [Combobox](combobox.md) | `ru-combobox` | A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched |
+| [Autocomplete](autocomplete.md) | `ru-autocomplete` | A free-text input with ranked suggestions where any typed value is valid and kept on blur |
 | [Multi-select](multi-select.md) | `ru-multi-select` | A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees |
 | [Calendar](calendar.md) | `ru-calendar`, `ru-range-calendar` | A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover |
 | [Date picker](date-picker.md) | `ru-date-picker` | A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form |
@@ -182,6 +183,8 @@ confused with.
 | [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[ruDialogTrigger]`, `ru-dialog`, `[ruDialogTitle]`, `[ruDialogDescription]`, `[ruDialogActions]`, `[ruDialogClose]` | A modal +2 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
 | [Drawer](drawer.md) | `ru-drawer` | A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
 | [Hover card](hover-card.md) | `[ruHoverCardTrigger]`, `ru-hover-card` | A +2 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
+| [Menubar](menubar.md) | `ru-menubar`, `[ruMenubarItem]` | A desktop-style File / Edit / View bar of menus; reach for it in editors and tools with many commands |
+| [Tour](tour.md) | `ru-tour`, `[ruTourTarget]`, `ng-template[ruTourStep]` | Step-by-step coachmarks anchored via floating-ui with a G2-smoothed spotlight cut-out drawn by the shape engine |
 | [Toast card](toast-card.md) | `ru-toast-card`, `ru-toast` | A notification card with a status badge in a notched corner, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 
 ### Navigation
@@ -217,6 +220,9 @@ confused with.
 | Component | Selector | Use it for |
 |---|---|---|
 | [Table](table.md) | `ru-table`, `ng-template[ruCell]` | A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare |
+| [Indicator](indicator.md) | `ru-indicator` | A corner dot, label or rolling count pinned to an avatar, button or tile with an inverted concave cut-out drawn by the shape engine |
+| [Countdown](countdown.md) | `ru-countdown` | Time left until a moment or through a span, each unit rolling down; for launches, offers, timers and rate-limit waits |
+| [Typography](typography.md) | `ru-prose, [ruProse]`, `ru-blockquote`, `mark[ruMark]` | Styles for long-form HTML (docs, changelogs, rendered markdown), a notched pull-quote card and a sweeping highlight |
 | [Badge](badge.md) | `ru-badge` | A small raised pill for a count or a short status word, for showing how many or what state, not a label |
 | [Chip](chip.md) | `ru-chip` | A compact pill label for a tag, filter or person, optionally removable; reach for it when the user adds, filters or removes labels |
 | [Avatar](avatar.md) | `ru-avatar` | A user picture or initials in a circle or square, with an optional status dot; reach for it to show who someone is |
@@ -284,6 +290,8 @@ confused with.
 | [Streaming text](streaming-text.md) | `ru-streaming-text` | Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token |
 | [Reasoning and tool call](reasoning-and-tool-call.md) | `ru-reasoning`, `ru-tool-call` | A collapsible "Thinking" block and one status row per tool call, shown above an answer while the model works; reach for them to show what the answer is doing |
 | [Suggestions](suggestions.md) | `ru-suggestions`, `button[ruSuggestion]` | Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step |
+| [Message scroller](message-scroller.md) | `ru-message-scroller` | A scroller that follows new content at the bottom and offers a jump back that counts what arrived; for logs, feeds and streams |
+| [Citation](citation.md) | `ru-citation` | An inline source marker for an AI answer that shows the source in a hover card; also a source chip |
 
 ### Effects
 

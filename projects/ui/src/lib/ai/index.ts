@@ -5,3 +5,5 @@ export * from './attachment';
 export * from './prompt-composer';
 export * from './reasoning';
 export * from './suggestions';
+export * from './message-scroller';
+export * from './citation';

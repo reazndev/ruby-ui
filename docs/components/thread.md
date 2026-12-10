@@ -5,17 +5,20 @@ classes: [RuThread]
 selectors: [ru-thread]
 showcase: /ai-message
 summary: A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view
-layer: +2 (jump-to-latest button only)
-related: [message, prompt-composer, suggestions, streaming-text]
+layer: +2 (jump pill only)
+related: [message, prompt-composer, message-scroller, suggestions, streaming-text]
 ---
 
 # Thread
 
-A chat's message list on the ng-primitives thread: it follows the stream, lets go when the reader scrolls up, and offers a jump-to-latest button.
+A chat's message list on the ng-primitives thread: it follows the stream, lets go when the reader
+scrolls up, and floats a round arrow to jump back. Messages that arrive while the reader is away
+stretch the arrow into a pill that counts them ("↓ 2 new").
 
 ## Use it when / not when
 
 - Use it as the whole chat pane. Messages go straight inside; the composer goes in the `ruThreadFooter` slot.
+- A log or a feed that isn't a chat: [message scroller](message-scroller.md), the same scroller on its own.
 - A single answer with no list: [streaming-text](streaming-text.md) alone.
 - A static list of records or rows: [list](list.md) or [table](table.md).
 - Long lists of records that need virtual scrolling: [virtual-list](virtual-list.md).
@@ -45,12 +48,15 @@ import { RuMessage, RuMessageActions, RuPromptComposer, RuThread } from '@reaznd
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-thread` as ruThread | – |
+| `ru-thread` as ruThread | `newLabel: string = 'new'` |
 <!-- api:end -->
 
 ## Options
 
-No options. The look comes from [message](message.md) and the composer.
+- `newLabel` ("new"): the word after the count on the jump pill.
+- `toLatest()`: scrolls to the newest message; the thread follows the stream again.
+
+The look comes from [message](message.md) and the composer.
 
 ## Patterns
 
@@ -86,11 +92,12 @@ No options. The look comes from [message](message.md) and the composer.
 ## Accessibility and motion
 
 - The list is a `log` region with `aria-live="off"`, so screen readers do not read every streamed token. Announce the finished answer with the streaming text's own "Reply ready" (it fires when `streaming` turns off).
-- When the reader is scrolled up, the jump button appears. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
-- Motion: the thread stays at the bottom while an answer grows. The jump button fades and rises in with the spring. Jumping scrolls smoothly, or at once at Instant.
+- When the reader is scrolled up, the jump control appears. Its label includes the count ("2 new, jump to latest"). It is out of the tab order while the thread is at the bottom, and after a jump focus moves to the log rather than the page.
+- Motion: the thread stays at the bottom while an answer grows. The pill grows out of the arrow on the spring and its count rolls. Jumping scrolls smoothly, or at once at Instant.
 
 ## Gotchas
 
 - Without a height the thread grows with its content and never scrolls. Give the thread, or a parent it fills, a height.
 - Anything that is not marked `ruThreadFooter` goes into the scrolling list. Mark the composer and suggestions as footer.
+- Only `ru-message` children count as new messages on the pill.
 - Outside a thread a `ru-message` does not keep the newest message in view; always put messages inside a thread.

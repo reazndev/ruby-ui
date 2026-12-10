@@ -1,6 +1,37 @@
 // Global CSS for the effects. Loaded once by loadEffectStyles(); every selector is prefixed `ru-`.
 // Durations read `--speed`, so `--speed: 0` (Instant) stops every looping effect.
 
+// Highlight mark (`mark[ruMark]`): a tinted band behind the text that sweeps across in reading
+// direction when it first scrolls into view. Wraps across lines (each line gets its own band).
+.ru-mark {
+  --mark: var(--accent-fg);
+  // The band reaches a little past the letters without moving them.
+  padding: 0.04em 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 0.3em;
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--mark) 16%, transparent),
+    color-mix(in oklab, var(--mark) 24%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+
+  &[data-tone='warning'] { --mark: var(--warning); }
+  &[data-tone='info'] { --mark: var(--info); }
+  &[data-tone='success'] { --mark: var(--success); }
+
+  &[data-sweep] {
+    background-size: 0% 100%;
+    transition: background-size calc(var(--t-morph) * 1.4) var(--ease-io);
+    &[data-in] { background-size: 100% 100%; }
+    &:dir(rtl) { background-position: right; }
+  }
+}
+
 .ru-sr-only {
   position: absolute;
   width: 1px;

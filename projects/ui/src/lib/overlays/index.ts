@@ -6,3 +6,5 @@ export * from './menu';
 export * from './dialog';
 export * from './drawer';
 export * from './hover-card';
+export * from './menubar';
+export * from './tour';
