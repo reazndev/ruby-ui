@@ -19,7 +19,7 @@ the strokes morph point by point into the new one.
 - Use it for any glyph: in buttons, menus, fields, chips, list rows and headings.
 - An action that shows busy, done or error: [icon-state](icon-state.md).
 - An icon-only control: [icon-button](icon-button.md), which needs a label and a tooltip.
-- To find an icon name, open the Icon library page (`/icon-library`).
+- To find an icon name, open the Icons page (`/icons`).
 
 ## Quick start
 
