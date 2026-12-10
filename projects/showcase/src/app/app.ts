@@ -1,6 +1,4 @@
-import { A11yModule } from '@angular/cdk/a11y';
 import { Location, NgTemplateOutlet } from '@angular/common';
-import { BreakpointObserver } from '@angular/cdk/layout';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,16 +6,16 @@ import {
   Injector,
   afterNextRender,
   computed,
-  effect,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import {
+  RU_SIDEBAR,
   RU_SPEEDS,
-  RuAnimateHeight,
+  RuBreakpoints,
   RuButton,
   RuField,
   RuIcon,
@@ -30,10 +28,10 @@ import {
   RuSearch,
   RuSearchClear,
   RuSegmented,
+  RuSidebar,
   RuTheme,
   RuThemeMode,
   RuToggle,
-  ruChevronRight,
   ruMenu,
   ruMonitor,
   ruMoon,
@@ -50,7 +48,6 @@ import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
 
 const COLLAPSED_KEY = 'sc-collapsed';
-const NARROW = '(max-width: 760px)';
 
 function loadCollapsed(): string[] {
   try {
@@ -64,15 +61,14 @@ function isEditable(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || !!target.closest('input, textarea, select'));
 }
 
-/** Showcase shell: a filterable sidebar of pages (a drawer on phones) and theme and motion controls. */
+/** Showcase shell: the library sidebar with a filterable list of pages (a drawer on phones), and theme and motion controls. */
 @Component({
   selector: 'ru-root',
   imports: [
     RouterOutlet,
     RouterLink,
     NgTemplateOutlet,
-    RouterLinkActive,
-    A11yModule,
+    RU_SIDEBAR,
     RuSegmented,
     RuToggle,
     RuIcon,
@@ -82,7 +78,6 @@ function isEditable(target: EventTarget | null): boolean {
     RuSearch,
     RuSearchClear,
     RuKbd,
-    RuAnimateHeight,
     RuButton,
     RuPopover,
     RuPopoverTrigger,
@@ -92,90 +87,67 @@ function isEditable(target: EventTarget | null): boolean {
   styleUrl: './app.scss',
   host: {
     '[class.narrow]': 'narrow()',
-    '[class.drawer-open]': 'drawerOpen()',
     '[class.home]': 'home()',
     '(document:keydown)': 'onKey($event)',
   },
   template: `
     <a class="skip" href="#sc-main" (click)="skipToContent($event)">Skip to content</a>
-    @if (!home()) {
-    <aside
-      #side
-      id="sc-side"
-      class="side"
-      [cdkTrapFocus]="drawerOpen()"
-      [attr.role]="narrow() ? 'dialog' : null"
-      [attr.aria-modal]="drawerOpen() || null"
-      aria-label="Pages"
-    >
-      <a class="brand" routerLink="/">ruby-ui</a>
-      <ru-field ruSearch class="filter">
-        <ru-icon [icon]="searchIcon" />
-        <input
-          #filter
-          ruInput
-          type="search"
-          placeholder="Filter"
-          aria-label="Filter pages"
-          [value]="query()"
-          (input)="query.set($any($event.target).value)"
-          (keydown.enter)="openFirstMatch()"
-        />
-        <button ruSearchClear (click)="query.set('')"></button>
-        <ru-kbd keys="/" />
-      </ru-field>
+    @if (home()) {
+      <ng-container [ngTemplateOutlet]="mainArea" />
+    } @else {
+      <ru-sidebar class="shell" label="Pages" [collapsible]="false" [(open)]="drawerOpen">
+        <a ruSidebarHeader class="brand" routerLink="/">ruby-ui</a>
+        <ru-field ruSidebarTop ruSearch class="filter">
+          <ru-icon [icon]="searchIcon" />
+          <input
+            #filter
+            ruInput
+            type="search"
+            placeholder="Filter"
+            aria-label="Filter pages"
+            [value]="query()"
+            (input)="query.set($any($event.target).value)"
+            (keydown.enter)="openFirstMatch()"
+          />
+          <button ruSearchClear (click)="query.set('')"></button>
+          <ru-kbd keys="/" />
+        </ru-field>
 
-      <div class="groups">
         @for (group of shownGroups(); track group.name) {
-          <nav class="group" [attr.aria-label]="group.name">
-            <button
-              class="group-head"
-              type="button"
-              [attr.aria-expanded]="isOpen(group.name)"
-              (click)="toggleGroup(group.name)"
-            >
-              <ru-icon class="chevron" [icon]="chevron" />
-              <span>{{ group.name }}</span>
-              @if (!isOpen(group.name)) {
-                <span class="count">{{ group.pages.length }}</span>
-              }
-            </button>
-            <div class="links" ruAnimateHeight>
-              @if (isOpen(group.name)) {
-                @for (page of group.pages; track page.path) {
-                  <a [routerLink]="'/' + page.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-                    {{ page.title }}
-                    @if (recentChanges.has(page.path)) {
-                      <span class="updated" aria-hidden="true"></span>
-                      <span class="cdk-visually-hidden">, updated recently</span>
-                    }
-                  </a>
-                }
-              }
-            </div>
-          </nav>
+          <ru-sidebar-section [label]="group.name" [open]="isOpen(group.name)" (openChange)="setGroupOpen(group.name, $event)">
+            @for (page of group.pages; track page.path) {
+              <a
+                ruSidebarItem
+                [routerLink]="'/' + page.path"
+                [label]="page.title"
+                [active]="page.path === current()"
+                [attr.data-updated]="recentChanges.has(page.path) ? '' : null"
+                [attr.aria-label]="recentChanges.has(page.path) ? page.title + ', updated recently' : null"
+              ></a>
+            }
+          </ru-sidebar-section>
         } @empty {
           <p class="none">No pages</p>
         }
-      </div>
 
-      @if (narrow()) {
-        <div class="drawer-controls">
-          <ng-container [ngTemplateOutlet]="speedControl" />
-          <ng-container [ngTemplateOutlet]="themeControl" />
+        <div ruSidebarFooter class="footer">
+          @if (narrow()) {
+            <div class="drawer-controls">
+              <ng-container [ngTemplateOutlet]="speedControl" />
+              <ng-container [ngTemplateOutlet]="themeControl" />
+            </div>
+          }
+          <div class="side-links">
+            <a href="sketch/index.html">Sketch</a>
+            <a href="https://www.npmjs.com/package/@reazndev/ruby-ui" target="_blank" rel="noopener">npm</a>
+          </div>
         </div>
-      }
-      <div class="side-links">
-        <a href="sketch/index.html">Sketch</a>
-        <a href="https://www.npmjs.com/package/@reazndev/ruby-ui" target="_blank" rel="noopener">npm</a>
-      </div>
-    </aside>
-    }
-    @if (drawerOpen()) {
-      <button class="scrim" type="button" aria-label="Close navigation" tabindex="-1" (click)="drawerOpen.set(false)"></button>
+
+        <div ruSidebarMain class="main"><ng-container [ngTemplateOutlet]="mainArea" /></div>
+      </ru-sidebar>
     }
 
-    <div class="main">
+    <ng-template #mainArea>
       <header class="bar">
         @if (home()) {
           <a class="bar-brand" routerLink="/">ruby-ui</a>
@@ -190,15 +162,7 @@ function isEditable(target: EventTarget | null): boolean {
           }
           <a ruButton size="sm" variant="primary" [routerLink]="'/' + firstComponent">Components</a>
         } @else if (narrow()) {
-          <button
-            ruIconButton
-            round
-            [icon]="menuIcon"
-            aria-label="Open navigation"
-            aria-controls="sc-side"
-            [attr.aria-expanded]="drawerOpen()"
-            (click)="openDrawer()"
-          ></button>
+          <button ruIconButton round ruSidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
           <a class="bar-brand" routerLink="/">ruby-ui</a>
         } @else {
           <ng-container [ngTemplateOutlet]="speedControl" />
@@ -214,7 +178,7 @@ function isEditable(target: EventTarget | null): boolean {
         ></button>
       </header>
       <main id="sc-main" class="content" tabindex="-1"><router-outlet /></main>
-    </div>
+    </ng-template>
 
     <ng-template #palettePanel>
       <ru-popover><sc-site-palette-form /></ru-popover>
@@ -240,6 +204,7 @@ export class App {
   protected readonly theme = inject(RuTheme);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   protected readonly speeds = RU_SPEEDS;
   protected readonly modes = [
@@ -248,7 +213,6 @@ export class App {
     { value: 'dark', label: 'Dark', icon: ruMoon },
   ] as const;
   protected readonly searchIcon = ruSearch;
-  protected readonly chevron = ruChevronRight;
   protected readonly menuIcon = ruMenu;
   protected readonly paletteIcon = ruPalette;
 
@@ -266,18 +230,18 @@ export class App {
   protected readonly query = signal('');
   private readonly collapsed = signal<string[]>(loadCollapsed());
   protected readonly drawerOpen = signal(false);
-  /** The browse page runs full width with a slim bar; every other page sits in the sidebar shell. */
-  protected readonly home = toSignal(
+  /** The current page's path, without the leading slash. */
+  protected readonly current = toSignal(
     this.router.events.pipe(
       filter((e) => e instanceof NavigationEnd),
-      map(() => this.path() === ''),
+      map(() => this.path()),
     ),
-    { initialValue: inject(Location).path().split(/[?#]/)[0] === '' },
+    { initialValue: inject(Location).path().split(/[?#]/)[0].slice(1) },
   );
+  /** The browse page runs full width with a slim bar; every other page sits in the sidebar shell. */
+  protected readonly home = computed(() => this.current() === '');
   protected readonly firstComponent = PAGES.find((p) => p.group === 'Actions')?.path ?? '';
-  protected readonly narrow = toSignal(inject(BreakpointObserver).observe(NARROW).pipe(map((s) => s.matches)), {
-    initialValue: false,
-  });
+  protected readonly narrow = inject(RuBreakpoints).isNarrowShell;
 
   /** Groups whose name or page titles match the filter, holding only the matching pages. */
   protected readonly shownGroups = computed(() => {
@@ -288,7 +252,7 @@ export class App {
       .filter((g) => g.pages.length);
   });
 
-  private readonly side = viewChild<ElementRef<HTMLElement>>('side');
+  private readonly sidebar = viewChild(RuSidebar);
   private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filter');
 
   constructor() {
@@ -302,13 +266,14 @@ export class App {
     });
   }
 
+  /** While filtering every matching group shows open. */
   protected isOpen(name: string): boolean {
     return !!this.query().trim() || !this.collapsed().includes(name);
   }
 
-  protected toggleGroup(name: string): void {
-    if (this.query().trim()) return;
-    this.setCollapsed(this.collapsed().includes(name) ? this.collapsed().filter((n) => n !== name) : [...this.collapsed(), name]);
+  protected setGroupOpen(name: string, open: boolean): void {
+    const others = this.collapsed().filter((n) => n !== name);
+    this.setCollapsed(open ? others : [...others, name]);
   }
 
   private setCollapsed(names: string[]): void {
@@ -324,21 +289,19 @@ export class App {
     const page = this.shownGroups()[0]?.pages[0];
     if (!page) return;
     this.query.set('');
+    this.drawerOpen.set(false);
     void this.router.navigateByUrl('/' + page.path);
   }
 
-  protected openDrawer(): void {
-    this.drawerOpen.set(true);
-    afterNextRender(() => this.filterInput()?.nativeElement.focus(), { injector: this.injector });
-  }
-
   protected onKey(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && this.drawerOpen()) {
-      this.drawerOpen.set(false);
-    } else if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditable(event.target)) {
-      event.preventDefault();
-      if (this.home()) return this.focusSearch();
-      if (this.narrow()) this.drawerOpen.set(true);
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)) return;
+    event.preventDefault();
+    if (this.home()) return this.focusSearch();
+    if (this.narrow()) {
+      this.sidebar()?.setOpen(true);
+      // The drawer focuses its active item once it renders; the filter takes focus after that.
+      setTimeout(() => this.filterInput()?.nativeElement.focus());
+    } else {
       this.filterInput()?.nativeElement.focus();
     }
   }
@@ -370,10 +333,9 @@ export class App {
 
   /** Expands the active page's group and scrolls its link into view in the sidebar. */
   private revealActive(): void {
-    const path = this.path();
-    const group = PAGES.find((p: ShowcasePage) => p.path === path)?.group;
-    if (group && this.collapsed().includes(group)) this.setCollapsed(this.collapsed().filter((n) => n !== group));
-    afterNextRender(() => this.side()?.nativeElement.querySelector('a.active')?.scrollIntoView({ block: 'nearest' }), {
+    const group = PAGES.find((p: ShowcasePage) => p.path === this.current())?.group;
+    if (group && this.collapsed().includes(group)) this.setGroupOpen(group, true);
+    afterNextRender(() => this.host.querySelector('.ru-side-item[data-active]')?.scrollIntoView({ block: 'nearest' }), {
       injector: this.injector,
     });
   }
