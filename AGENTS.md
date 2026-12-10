@@ -30,7 +30,7 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
 
 - **Base style:** the Linear base. Linear's cool neutrals (dark ground `#0f1011`, light `#fafafb`,
   layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
-  Figtree only. Values: `docs/design.md`.
+  Figtree Round only (self-hosted, no Google Fonts). Values: `docs/design.md`.
 - **Inverted (concave) corners are a cornerstone.** Tabs melt into their panel, cards have notches
   around corner buttons, fused runs share one shape. Always draw them with the shape engine, never
   with CSS fillers, masks or clip-path hacks.

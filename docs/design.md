@@ -117,10 +117,23 @@ is the one place danger has to stop the hand. Decided 2026-12-10.
 
 ## Type
 
-Figtree only (300–900). Two weights carry most text: 500 (`--weight`) for control labels, so
-controls read as controls, and 400 (`--weight-content`) for what you read in rows, cells and body
-copy. Headings and emphasis go heavier. An optional rounded mode uses `ui-rounded` (SF Pro Rounded) with Nunito as
-fallback; no rounded Figtree exists and Nunito's metrics are within ~1% of Figtree's.
+Figtree Round, our own cut of Figtree with rounded corners and stroke ends, is the only font
+(`--font`). Plain Figtree is the alternative; the sketch's font switch flips between them. Two
+weights carry most text: 500 (`--weight`) for control labels, so controls read as controls, and 400
+(`--weight-content`) for what you read in rows, cells and body copy. Headings and emphasis go
+heavier.
+
+- **Self-hosted.** `styles/_fonts.scss` declares both from `projects/ui/fonts/`, which ships with
+  the library, and `ruby.scss` includes it. Apps load nothing from Google Fonts. The sketch build
+  inlines the same files.
+- **Weights.** Figtree Round is static, so it has one file per weight the components set: 300–900
+  in steps of 100, plus 450, 550, 650 and 750. `sketch/tools/round-figtree.py` builds them from
+  Figtree's sources at a radius of 0.45 of the stem width (corner method).
+- **Metrics.** Both fonts use ascent 90%, descent 30%, line gap 0. The line box stays 1.2em, but
+  the text sits 0.05em higher, so a line's centre falls between lowercase and capitals and text
+  centres beside icons. Labels that must centre their capitals exactly in a pill (the badge, the
+  password toggle) also trim to cap height with `text-box: trim-both cap alphabetic`.
+- **No italics.** Figtree Round has none; the browser slants the upright where italic is set.
 
 ## Layers
 
