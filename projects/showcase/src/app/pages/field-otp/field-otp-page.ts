@@ -7,7 +7,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   imports: [FIELD_IMPORTS, RuOtp, RuSegmented, RuSwitch, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="OTP input" lede="Type or paste a code. A raised thumb slides to the next cell.">
+    <sc-page title="OTP input" lede="Type or paste a code. A full code runs a mock check that rejects it.">
       <sc-section title="Playground">
         <div class="controls">
           <ru-segmented [(value)]="length" aria-label="Length">
@@ -19,7 +19,16 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
           <ru-switch [(checked)]="invalid">Error</ru-switch>
           <ru-switch [(checked)]="disabled">Disabled</ru-switch>
         </div>
-        <ru-otp [(value)]="code" [length]="length()" [group]="grouped() ? length() / 2 : 0" [invalid]="invalid()" [disabled]="disabled()" />
+        <ru-otp
+          [(value)]="code"
+          [length]="length()"
+          [group]="grouped() ? length() / 2 : 0"
+          [invalid]="invalid()"
+          [busy]="checking()"
+          [disabled]="disabled()"
+          (valueChange)="invalid.set(false)"
+          (complete)="check()"
+        />
       </sc-section>
 
       <sc-section title="States">
@@ -27,6 +36,10 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
           <div class="state">
             <span class="cap">Rejected code</span>
             <ru-otp value="482913" [invalid]="true" aria-label="Rejected code" />
+          </div>
+          <div class="state">
+            <span class="cap">Checking</span>
+            <ru-otp value="482913" busy aria-label="Code being checked" />
           </div>
           <div class="state">
             <span class="cap">Four letters</span>
@@ -40,7 +53,12 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
       </sc-section>
     </sc-page>
   `,
-  styles: [FIELD_STYLES, `.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }`],
+  styles: [
+    FIELD_STYLES,
+    `.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }`,
+    // A column holds a full six-cell code.
+    `.states { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }`,
+  ],
 })
 export class FieldOtpPage {
   protected readonly code = signal('48');
@@ -48,4 +66,13 @@ export class FieldOtpPage {
   protected readonly grouped = signal(true);
   protected readonly invalid = signal(false);
   protected readonly disabled = signal(false);
+  protected readonly checking = signal(false);
+
+  protected check(): void {
+    this.checking.set(true);
+    setTimeout(() => {
+      this.checking.set(false);
+      this.invalid.set(true);
+    }, 1400);
+  }
 }
