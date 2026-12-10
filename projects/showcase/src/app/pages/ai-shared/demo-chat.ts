@@ -7,10 +7,10 @@ import {
   RuMessage,
   RuMessageActions,
   RuMessageActionsLook,
+  RuModelPicker,
   RuPickOption,
   RuPromptComposer,
   RuReasoning,
-  RuSelect,
   RuStreamingText,
   RuSuggestion,
   RuSuggestions,
@@ -24,8 +24,15 @@ import { DEMO_SHORT } from './ai';
 import { ChatDemo, DEMO_HISTORY, DemoMessage } from './chat-demo';
 
 export const MODELS: RuPickOption[] = [
-  { value: 'swift', label: 'Swift' },
-  { value: 'deep', label: 'Deep' },
+  { value: 'swift', label: 'Swift', hint: 'Fast' },
+  { value: 'deep', label: 'Deep', hint: 'Balanced' },
+  { value: 'max', label: 'Max', hint: 'Best' },
+];
+
+export const EFFORTS: RuPickOption[] = [
+  { value: 'low', label: 'Low' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'high', label: 'High' },
   { value: 'max', label: 'Max' },
 ];
 
@@ -43,9 +50,9 @@ export const MODELS: RuPickOption[] = [
     RuReasoning,
     RuToolCall,
     RuPromptComposer,
+    RuModelPicker,
     RuAttachment,
-    RuSelect,
-    RuSuggestions,
+      RuSuggestions,
     RuSuggestion,
     RuIcon,
     RuIconButton,
@@ -96,7 +103,7 @@ export const MODELS: RuPickOption[] = [
           }
           <button ruIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
           @if (composer.layout() === 'tray') {
-            <ru-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
+            <ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
           }
         </ru-prompt-composer>
       </div>
@@ -123,6 +130,8 @@ export class ScDemoChat {
   protected readonly chat = inject(ChatDemo);
   protected readonly models = MODELS;
   protected readonly model = signal('deep');
+  protected readonly efforts = EFFORTS;
+  protected readonly effort = signal('high');
   protected readonly icons = { clip: ruPaperclip, layers: ruLayers, code: ruCode };
 
   constructor() {
