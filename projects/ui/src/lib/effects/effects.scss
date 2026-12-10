@@ -54,6 +54,9 @@
   --ru-num-h: 1.15em;
   position: relative;
   display: inline-flex;
+  // Digits are a flex row: in a right-to-left page it would run backwards (12,480 as 084,21).
+  direction: ltr;
+  unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
   line-height: var(--ru-num-h);
 }

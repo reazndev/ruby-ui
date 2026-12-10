@@ -35,7 +35,7 @@ export type RuDescriptionSurface = 'well' | 'none';
     '[attr.data-layer]': 'surface() === "well" ? -1 : null',
   },
   styles: `
-    .ru-dl { display: block; container-type: inline-size; border-radius: var(--r-card); }
+    .ru-dl { display: block; box-sizing: border-box; container-type: inline-size; border-radius: var(--r-card); }
     .ru-dl[data-surface='well'] { padding: 4px 16px; }
     .ru-dl[data-surface='well'][data-layout='tiles'] { padding: 16px; }
     .ru-dl-pairs { position: relative; margin: 0; }

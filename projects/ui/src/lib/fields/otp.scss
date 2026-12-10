@@ -28,10 +28,10 @@
   position: relative;
   display: grid;
   place-items: center;
-  flex: 0 1 auto;
+  // The preferred width is a flex basis, not a fixed width, so a narrow column can squeeze the cells.
+  flex: 0 1 var(--cell-w);
   box-sizing: border-box;
-  width: var(--cell-w);
-  min-width: 0;
+  min-width: 24px;
   height: var(--cell-h);
   cursor: text;
 
