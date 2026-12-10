@@ -24,7 +24,7 @@
   padding: 0 14px 0 6px;
   border-radius: var(--item-r);
   color: var(--fg);
-  font: var(--weight) 14px/1.3 var(--font);
+  font: var(--weight-content) 14px/1.3 var(--font);
 }
 
 .ru-sortable-card {
@@ -120,7 +120,7 @@
   box-sizing: border-box;
   height: 100%;
   color: var(--fg);
-  font: var(--weight) 14px/1.3 var(--font);
+  font: var(--weight-content) 14px/1.3 var(--font);
   animation: ru-sortable-lift var(--t-morph) var(--ease-spring) both;
 
   .ru-sortable-grip { color: var(--fg-2); }

@@ -42,13 +42,9 @@
   --s-top: var(--p2-top); --s-bot: var(--p2-bot); --s-ring: var(--p2-ring); --s-hl: var(--p2-hl);
   --s-shade: var(--p2-shade); --s-inset: var(--p2-inset); --s-drop: var(--p2-drop);
 }
-.ln1, .seg, .switch, .field {
+.ln1, .seg, .switch, .field, .tray, .b-preview {
   --s-top: var(--n1-top); --s-bot: var(--n1-bot); --s-ring: var(--n1-ring); --s-hl: var(--n1-hl);
   --s-shade: var(--n1-shade); --s-inset: var(--n1-inset); --s-drop: var(--n1-drop);
-}
-.ln2, .tray, .b-preview {
-  --s-top: var(--n2-top); --s-bot: var(--n2-bot); --s-ring: var(--n2-ring); --s-hl: var(--n2-hl);
-  --s-shade: var(--n2-shade); --s-inset: var(--n2-inset); --s-drop: var(--n2-drop);
 }
 .l0, .stage, .v-tile, .layers-big {
   --s-top: var(--g0-top); --s-bot: var(--g0-bot); --s-ring: var(--g0-ring); --s-hl: var(--g0-hl);

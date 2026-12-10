@@ -44,7 +44,7 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
 }
 
 /**
- * Page numbers with previous and next, on ng-primitives pagination, all in one −2 tray. The current
+ * Page numbers with previous and next, on ng-primitives pagination, all in one −1 tray. The current
  * page is a raised thumb that slides between numbers; a hover pill follows the nearest item,
  * arrows included (no dead zones).
  *

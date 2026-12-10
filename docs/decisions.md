@@ -10,13 +10,13 @@
 | Style | The Linear base only: pill controls, 20px cards, Linear colors, ruby primary |
 | Corners | Own SVG shape engine with G2 smoothing 0.6; no CSS `corner-shape`, no CornerKit |
 | Inverted corners | Core shape, drawn by the engine |
-| Depth | Lowkey 3D on every component; five layers; no raised-on-raised beyond one step |
+| Depth | Lowkey 3D on every component; four layers (the well merged into the field on 2026-12-10); no raised-on-raised beyond one step |
 | Nesting | Raised cards (the flush, recessed-controls and tray-card options were dropped) |
 | Hover | Brighten and sink 0.5px; press 1px down |
 | Motion | One global speed; origin, direction, motion blur and no-dead-zone rules (see motion.md) |
 | Toast | Notched-badge version |
 | Overlay engine | ng-primitives' floating-ui positioning for every floating element; CDK only for a11y, layout, scroll lock, drag-drop, table, tree, stepper |
-| Card paint | The card fill (`--s1-*`) is the official +1 surface paint; there are exactly five layers |
+| Card paint | The card fill (`--s1-*`) is the official +1 surface paint; there are exactly four layers |
 | Icons | Our own morphable set: Lucide (ISC) and Hugeicons free (MIT) redrawn with round caps and joins, normalized to one fixed anchor count so any icon morphs into any other. Each icon pairs one drawing per set, tagged with its source; Lucide is the default set. Pixel-dot icons are a separate set on one fixed grid |
 | Pixel art | Dot-matrix components (Nothing-style): every dot the same size, animated per dot, for loaders, progress and icons |
 | Positioning exceptions | Morphing popover/dialog the navigation menu panel and the chart crosshair tooltip place their own boxes (they morph out of the trigger or live inside the bar); every other floating element uses ng-primitives' floating-ui |

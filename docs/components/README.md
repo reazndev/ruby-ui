@@ -236,7 +236,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Surface and well](surface-and-well.md) | `[ruSurface]`, `[ruWell], ru-well` | A box drawn on any of the five layers, plus the sunken well for trays and drop zones; reach for it when no component fits |
+| [Surface and well](surface-and-well.md) | `[ruSurface]`, `[ruWell], ru-well` | A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits |
 | [Card and notch card](card-and-notch-card.md) | `ru-card, [ruCard]`, `[ruCardAction]` | A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content |
 | [Stack, cluster, grid](stack-cluster-grid.md) | `ru-stack`, `ru-cluster`, `ru-grid` | Spacing-only layout for a column, a wrapping row and an auto-fitting grid on one spacing scale; reach for it instead of hand-written flex and grid CSS |
 | [Separator](separator.md) | `ru-separator` | A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate |
@@ -302,17 +302,6 @@ confused with.
 | [Tilt, spotlight, magnetic](tilt-spotlight-magnetic.md) | `[ruTilt]`, `[ruSpotlight]` | Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen |
 | [Progressive blur](progressive-blur.md) | `ru-progressive-blur` | A backdrop blur that deepens toward one edge of a scroll area or section, so content fades out under a bar or edge without a hard line |
 
-### Dot matrix
-
-| Component | Selector | Use it for |
-|---|---|---|
-| [Dot matrix](dot-matrix.md) | `ru-dot-matrix` | A grid of equal dots that morphs between frames; the base of every dot component, and the one to use for a custom dot picture or animation |
-| [Dot text](dot-text.md) | `ru-dot-text` | Short text set in a 5×7 or 3×5 dot font that animates per dot when it changes; use it for a status word, a clock or a counter that is a display, not body copy |
-| [Dot loader](dot-loader.md) | `ru-dot-loader` | A looping waiting state drawn in dots, with sweep, pulse and snake looks; use it for a wait with no known progress, where a spinner would feel generic |
-| [Dot progress](dot-progress.md) | `ru-dot-bar`, `ru-dot-ring` | A bar or a ring of dots that fills to a known value, for an upload, a download or a step count; use it where the dot style is the look, and plain progress elsewhere |
-| [Dot chart](dot-chart.md) | `ru-dot-chart` | A spark column chart in dots that fills the width of its container, with hover and keyboard reading of each column; use it for a short trend in a card, not for a full chart |
-| [Dot icon](dot-icon.md) | `ru-dot-icon` | One of 20 pixel glyphs on a shared 9×9 dot grid that morphs into the next when `name` changes; use it for a small status or state mark with a retro dot look |
-
 ### Pixel effects
 
 | Component | Selector | Use it for |
@@ -341,7 +330,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Preloaders](preloaders.md) | `ru-words-preloader`, `ru-counter-preloader`, `ru-pixel-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
+| [Preloaders](preloaders.md) | `ru-words-preloader`, `ru-counter-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
 | [Cursor](cursor.md) | `[ruCursor]`, `ru-cursor-layer`, `ru-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
 | [Motion grid](motion-grid.md) | `ru-motion-grid` | A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data |
 | [Dynamic island](dynamic-island.md) | `ru-island`, `ng-template[ruIslandState]`, `ru-waveform` | A dark pill hanging from the top edge that morphs between states (live, call, upload, expanded) to show what is happening; a showpiece for status surfaces, not navigation |

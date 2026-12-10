@@ -22,7 +22,7 @@ import { cornerNotchShape } from '../layout/kinds';
 import { ruArrowUp, ruSquare } from '../icons';
 
 /**
- * - `tray`: a raised card in a −2 tray; the send button sits in a notch cut from the card's
+ * - `tray`: a raised card in a −1 tray; the send button sits in a notch cut from the card's
  *   bottom-right corner, tools along the card's bottom.
  * - `pill`: one raised pill with tools, text and send in a row; as the text wraps it grows into a
  *   20px card.
@@ -62,7 +62,7 @@ const NOTCH = cornerNotchShape('bottom-right');
   host: {
     class: 'ru-composer',
     '[attr.data-look]': 'layout()',
-    '[attr.data-layer]': 'layout() === "tray" ? -2 : null',
+    '[attr.data-layer]': 'layout() === "tray" ? -1 : null',
     '[attr.data-streaming]': 'streaming() ? "" : null',
   },
   template: `

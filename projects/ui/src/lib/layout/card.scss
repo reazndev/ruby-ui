@@ -56,7 +56,7 @@ $on: ':is([data-hover], [data-hot]):not([data-disabled])';
   cursor: pointer;
 
   &#{$on} > [data-layer='1'] { --s-drop: var(--p1-drop-hover); --s-ring: var(--p1-hover-ring); }
-  &#{$on} > [data-layer='0'] { --s-ring: var(--n2-hover-ring); }
+  &#{$on} > [data-layer='0'] { --s-ring: var(--n1-hover-ring); }
   &[data-press] > .ru-card-surface {
     --s-drop: drop-shadow(0 0 0 transparent);
     --s-hl: transparent;

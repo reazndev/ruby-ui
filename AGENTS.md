@@ -39,7 +39,7 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
   stay round.
 - **Lowkey 3D on every component:** gradient caps with a top highlight, soft wells with an inner
   shadow, subtle drop shadows. Flat "hairline" looks were rejected.
-- **Five layers:** −2 well, −1 field, 0 ground, +1 raised, +2 float. No raised-on-raised stacking
+- **Four layers:** −1 field (also trays and wells), 0 ground, +1 raised, +2 float. No raised-on-raised stacking
   beyond one step; a recessed tray holding raised controls is fine.
 - **Tokens only.** Every color, radius, shadow and duration comes from a token. Radius (`--r`,
   `--r-card`), smoothing (`--smooth`) and depth knobs stay tokens so they can change later.

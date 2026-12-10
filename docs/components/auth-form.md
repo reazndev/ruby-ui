@@ -5,8 +5,8 @@ classes: [RuAuthForm, RuAuthBrand]
 selectors: [ru-auth-form, [ruAuthBrand]]
 showcase: /pat-auth
 summary: Sign in and sign up with an emailed one-time code, on a bare, raised or sunken surface; reach for it on a login page that uses email codes instead of passwords
-layer: 0 bare; +1 raised; −2 lowered
-related: [otp-input, form-field, button, dot-icon, segmented-control, password-field]
+layer: 0 bare; +1 raised; −1 lowered
+related: [otp-input, form-field, button, segmented-control, password-field]
 ---
 
 # Auth form
@@ -23,8 +23,8 @@ Sign in or sign up with an emailed one-time code. It has a sign-in or sign-up sw
 ## Quick start
 
 ```ts
-import { RuAuthBrand, RuAuthDetails, RuAuthForm, RuAuthStep, RuDotIcon } from '@reazndev/ruby-ui';
-// imports: [RuAuthForm, RuAuthBrand, RuDotIcon]
+import { RuAuthBrand, RuAuthDetails, RuAuthForm, RuAuthStep } from '@reazndev/ruby-ui';
+// imports: [RuAuthForm, RuAuthBrand]
 
 readonly step = signal<RuAuthStep>('details');
 readonly busy = signal(false);
@@ -33,7 +33,7 @@ readonly error = signal<string | null>(null);
 
 ```html
 <ru-auth-form surface="raised" [(step)]="step" [pending]="busy()" [error]="error()" (requestCode)="send($event)" (verify)="check($event)">
-  <ru-dot-icon ruAuthBrand name="heart" [dot]="3" />
+  <img ruAuthBrand src="logo.svg" alt="" />
 </ru-auth-form>
 ```
 
@@ -50,7 +50,7 @@ readonly error = signal<string | null>(null);
 
 | Input | Values | Meaning |
 |---|---|---|
-| `surface` | `bare` (default), `raised`, `lowered` | Bare: on the ground. Raised: on a +1 card. Lowered: in a −2 well |
+| `surface` | `bare` (default), `raised`, `lowered` | Bare: on the ground. Raised: on a +1 card. Lowered: in a −1 well |
 | `[(mode)]` | `sign-in` (default), `sign-up` | The switch on the details step. Sign-up adds the name field |
 | `[(step)]` | `details` (default), `code` | Which step shows. The parent moves it on after the code is checked |
 | `pending` | boolean | Spinner on the primary button; disables it |
@@ -85,7 +85,7 @@ async check({ email, code }: { email: string; code: string }) {
 
 ## Design advice
 
-- Use `bare` for a full sign-in page, `raised` for a card on a page background, and `lowered` only where the page already has a −2 tray.
+- Use `bare` for a full sign-in page, `raised` for a card on a page background, and `lowered` only where the page already has a −1 tray.
 - Put the brand mark in `ruAuthBrand` above the form. Keep it small; it is not a banner.
 - Leave the button labels as the component sets them ("Continue", "Verify").
 - Set `codeLength` to the length of the code your email sends.

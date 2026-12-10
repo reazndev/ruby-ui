@@ -10,8 +10,8 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 
 | Knob | Value | What it controls |
 | --- | --- | --- |
-| `--depth` | 0.6 | Shadow strength |
-| `--hl` | 0.7 | Top highlight strength |
+| `--depth` | 0.45 | Shadow strength |
+| `--hl` | 0.6 | Top highlight strength |
 | `--grad` | 0.35 | Gradient on raised fills |
 | `--ring` | 1.15 | 1px ring strength |
 | `--r` | 999px (pill) | Control radius |
@@ -19,7 +19,8 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 | `--smooth` | 0.6 | Corner smoothing: 0 = G1 arc, 0.6 = G2 (iOS-like), 1 = squircle |
 | bounce | 0.12 / 0.42 | Spring overshoot: calm (`--ease-spring`) and bouncy (`--ease-bounce`, about 10%) |
 | `--density` | 0.95 | Control height scale |
-| `--weight` | 500 | Label weight |
+| `--weight` | 500 | Control labels: buttons, tabs, nav items, choice labels |
+| `--weight-content` | 400 | Reading text: list, tree, table and menu rows, timeline, meta |
 | `--glass` | 0 | Frosted floating layers |
 | primary | ruby | Primary fill (`ruby`, `gloss` or `neutral`) |
 
@@ -39,24 +40,35 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
   the ruby brand.
 - Ruby 700 = `#a50f18` and 800 = `#8a0c14` (pinned). Extras: ruby bright `#dc1826`, ruby deep
   `#760810`, used in the 108° ruby gradient from rubylabs.design.
-- Neutrals follow Linear: page `#fafafb` / `#0f1011`, gray 1000 `#111827` in light mode.
+- Neutrals follow Linear, softened: page `#fafafb` / `#141516` (Linear's dark ground is `#0f1011`;
+  ours sits one small step up so text can be softer). Gray 1000, the primary text, is `#23272f` in
+  light and `#d6d8dc` in dark, not black and white, so text never glares. Dark gray 900 sits close
+  to it (`#a7abb0`). Decided 2026-12-10.
 - Every 900 text step passes 4.5:1 on the page in both themes.
 - In the library the scales are SCSS maps (`projects/ui/styles/_palette.scss`, `_layers.scss`),
   generated from the sketch with `node sketch/tools/export-scss.js`. Edit the sketch, then export.
 
 ### Roles
 
-`--fg --fg-2 --fg-3` (gray 1000/900/700), `--accent` (ruby 700), `--focus`, `--page`,
+**Where ruby goes.** Ruby marks the primary action, controls that are on (checkbox, radio, switch,
+slider), position indicators (tab bar, stepper, table of contents, calendar day, progress, charts),
+keyboard focus, and brand pieces (pricing, call to action, gradient and pixel art). Marks that
+repeat down a list stay neutral: checkmarks in menus and options, the active nav item, the tree
+icon, a focused date segment and selected rows use `--fg` and `--selected-fill`. A screen then
+shows a handful of ruby spots instead of one per row. Decided 2026-12-10.
+
+`--fg --fg-2 --fg-3` (gray 1000/900/700; `--fg-3` is nudged toward 900 so it passes 4.5:1 on
+every layer), `--accent` (ruby 700), `--focus`, `--page`,
 `--hover-fill`, `--row-line`. Roles are emitted with each theme, so `data-theme` on any element
 themes that subtree.
 
-`--accent-fg` is ruby for marks, icons and text on neutral surfaces: a check, a radio dot, an
-active nav label. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.4:1), so
-dark mode lifts ruby bright 15% toward white: 5.1:1 on the ground, 4.8:1 on +1, 4.3:1 on +2. Light
+`--accent-fg` is ruby for marks, icons and text on neutral surfaces: a radio dot, a switch icon,
+a chart line. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.4:1), so
+dark mode lifts ruby bright 15% toward white: 4.9:1 on the ground, 4.6:1 on +1, 4.3:1 on +2. Light
 mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
 
-`--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--accent-fg` at
-10% / 14%, so dark mode stays ruby). `--scrim` dims the page behind dialogs, drawers and the command
+`--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--fg` at 8% /
+11%, one step above `--hover-fill`). `--scrim` dims the page behind dialogs, drawers and the command
 palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter spotlight version.
 
 `--selection-bg` / `--selection-fg` paint `::selection` on the whole page: `--accent-fg` at 22%
@@ -72,7 +84,7 @@ In `_tokens.scss`. Heights multiply by `--density`.
 | `--h-row` | 32px | Rows in floats: menu items, options |
 | `--r-float` | 14px | Non-modal floats: menu, pickers, popover, hover card, rich tooltip |
 | `--r-tip` | 10px | Plain tooltip |
-| `--row-r`, `--row-font` | 10px, 13px `--weight` | Menu, option and command rows |
+| `--row-r`, `--row-font` | 10px, 13px `--weight-content` | Menu, option and command rows |
 | `--disabled-opacity` | 0.5 | Every disabled control and row, with `cursor: not-allowed` |
 | `--icon-stroke-mark` | 2.25 | Checks, dashes and dots at 12–16px |
 | `--icon-stroke-status` | 2 | Status icons in banners, alerts and toasts |
@@ -98,20 +110,31 @@ Danger is brighter and more orange than ruby (`#e03c1b` against `#a50f18`), so a
 and a primary button never look alike. This set (A, "tomato danger") was picked on 2026-11-20 and
 is the only one; the `status-roles` mixin in `_theme.scss` emits it.
 
+Every status part is mixed 40% toward the gray of the same step (`$status-mute`), so dots, tints,
+icons and error text inform without shouting; lightness stays, so contrast stays. The destructive
+button is the one exception: it fills with `--danger-solid` (red 800 at full strength), because it
+is the one place danger has to stop the hand. Decided 2026-12-10.
+
 ## Type
 
-Figtree only (300–900). An optional rounded mode uses `ui-rounded` (SF Pro Rounded) with Nunito as
+Figtree only (300–900). Two weights carry most text: 500 (`--weight`) for control labels, so
+controls read as controls, and 400 (`--weight-content`) for what you read in rows, cells and body
+copy. Headings and emphasis go heavier. An optional rounded mode uses `ui-rounded` (SF Pro Rounded) with Nunito as
 fallback; no rounded Figtree exists and Nunito's metrics are within ~1% of Figtree's.
 
 ## Layers
+
+There is one recessed layer. A separate −2 well (trays, code blocks, drop zones) was merged into the
+−1 field on 2026-12-10: in dark mode the two were a few hex steps apart, so the extra ring and inner
+shadow added noise without a hierarchy anyone could see. A field that sits inside a tray is the one
+case that needs care; see "Fields inside trays" below.
 
 | Layer | Name | Used for | Paint bundle |
 | --- | --- | --- | --- |
 | +2 | Float | Menus, popovers, dialogs, toasts | `--p2-*` |
 | +1 | Raised | Buttons (`--p1-*`), cards and panels (`--s1-*`) | `--p1-*`, `--s1-*` |
 | 0 | Ground | Page, stages | `--g0-*` |
-| −1 | Field | Inputs, tracks, selected toggles | `--n1-*` |
-| −2 | Well | Trays, toolbars, code blocks, drop zones | `--n2-*` |
+| −1 | Field | Inputs, trays, toolbars, tracks, code blocks, drop zones, selected toggles | `--n1-*` |
 
 - Each bundle has `top`, `bot` (fill gradient), `ring`, `hl` (top edge highlight), `shade` (bottom
   edge), `inset` (inner shadow for wells) and `drop` (a CSS `filter` list of `drop-shadow()`s).
@@ -122,6 +145,13 @@ fallback; no rounded Figtree exists and Nunito's metrics are within ~1% of Figtr
 - App shells (`ru-sidebar`): the chrome behind the sidebar is −1 (field tone, flat, with a ring),
   the main panel is ground (0) with a ring, so +1 cards inside it stay one step up. On phones the
   main panel is the whole screen and the sidebar is a +2 drawer.
+
+### Fields inside trays
+
+A tray and a field are both −1 now, so a field inside a tray (a search field in a toolbar, the
+auth form's `lowered` surface) shares its fill. It still reads, because the field draws its own
+ring and inner shadow. Don't give it a raised fill to separate it; if a field gets lost, take the
+tray away instead.
 
 ## Breakpoints
 

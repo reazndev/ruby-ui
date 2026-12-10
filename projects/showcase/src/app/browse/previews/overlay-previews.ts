@@ -62,7 +62,7 @@ export class MenuPreview {
   imports: [RuIconButton, RuTooltipTrigger, RuShape, RuLayer, InStage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="tray" ruShape ruLayer="-2">
+    <div class="tray" ruShape ruLayer="-1">
       @for (t of tools; track t.label) {
         <button ruIconButton scInStage [icon]="t.icon" [aria-label]="t.label" [ruTooltip]="t.label" ruTooltipPlacement="bottom"></button>
       }

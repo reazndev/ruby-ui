@@ -34,10 +34,10 @@ import { RuScrollFade } from '../../layout/scroll-fade';
 /**
  * Joined tabs, where the active tab melts into its panel with two concave corners:
  * - `raised`: the panel is a +1 surface (the sketch).
- * - `well`: the panel is a −2 well and the active tab is part of it.
+ * - `well`: the panel is a −1 well and the active tab is part of it.
  *
  * Light tabs, with the panel on the ground below the row:
- * - `pill`: a −2 tray with a raised thumb that slides between tabs.
+ * - `pill`: a −1 tray with a raised thumb that slides between tabs.
  * - `ghost`: no tray; a −1 thumb under the active tab and a hover pill that follows the pointer.
  */
 export type RuTabsVariant = 'raised' | 'well' | 'pill' | 'ghost';

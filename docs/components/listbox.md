@@ -5,7 +5,7 @@ classes: [RuListbox]
 selectors: [ru-listbox]
 showcase: /pick-listbox
 summary: A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once
-layer: −2 well with a +1 thumb (`raised`), +1 card (`pill`), none when `bare`
+layer: −1 well with a +1 thumb (`raised`), +1 card (`pill`), none when `bare`
 related: [select, combobox, multi-select, option-list, selectable-list, segmented-control]
 ---
 
@@ -54,7 +54,7 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 
 | Option | Looks like | Use it for |
 |---|---|---|
-| `look="raised"` (default) | A +1 thumb in a −2 well that springs to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
+| `look="raised"` (default) | A +1 thumb in a −1 well that springs to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
 | `look="pill"` | A soft fill that springs between rows, on a +1 card | A list on the ground or in a popover |
 | `mode="multiple"` | Each row shows a box that fills ruby when on | Several values; `value` holds all of them |
 | `bare` | No surface of its own | A listbox inside another surface |

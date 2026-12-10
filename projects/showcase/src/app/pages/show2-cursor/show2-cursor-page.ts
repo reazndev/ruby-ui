@@ -48,7 +48,7 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
         <sc-versions id="trail">
           @for (v of trails; track v.name) {
             <sc-version [name]="v.name" [label]="v.label">
-              <div class="pad" ruShape ruLayer="-2">
+              <div class="pad" ruShape ruLayer="-1">
                 <ru-icon class="hint" [icon]="move" />
                 <ru-cursor-trail [variant]="v.variant" [images]="covers" [icons]="icons" />
               </div>

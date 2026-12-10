@@ -1,6 +1,5 @@
-// Dropzone: a −2 well. While files are dragged over it, it rises to −1 and shows a dashed ring
-// that follows its shape (the shape engine's ring path, dashed and marching).
-@use '../../../styles/shape';
+// Dropzone: a −1 well. While files are dragged over it, a dashed ring follows its shape (the shape
+// engine's ring path, dashed and marching) and the icon lifts.
 
 .ru-dropzone {
   position: relative;
@@ -29,7 +28,7 @@
   }
 
   &[data-hover]:not([data-disabled]) {
-    --s-ring: var(--n2-hover-ring);
+    --s-ring: var(--n1-hover-ring);
     .ru-dropzone-icon { color: var(--fg-2); }
   }
   &[data-press]:not([data-disabled]) {
@@ -38,7 +37,6 @@
   }
 
   &[data-dragover] {
-    @include shape.paint('n1');
     --s-focus: 1;
     color: var(--fg);
     .ru-dropzone-icon {

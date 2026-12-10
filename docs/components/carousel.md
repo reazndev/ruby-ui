@@ -5,7 +5,7 @@ classes: [RuCarousel, RuSlide]
 selectors: [ru-carousel, [ruSlide]]
 showcase: /media-carousel
 summary: A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place
-layer: −2 (dot tray), +1 (buttons and thumb)
+layer: −1 (dot tray), +1 (buttons and thumb)
 related: [image, lightbox, marquee, expand-gallery, icon-button]
 ---
 
@@ -81,7 +81,7 @@ import { RuCarousel, RuImage, RuSlide } from '@reazndev/ruby-ui';
 - Use `peek` by default. Use `deck` only for a few cards where the stacking is the design.
 - Keep slides to a handful. Twenty slides is a list problem: use a grid or a table.
 - Give slides one ratio so the row does not jump in height as it moves.
-- The buttons and dots are +1 controls in a −2 tray.
+- The buttons and dots are +1 controls in a −1 tray.
 
 ## Accessibility and motion
 

@@ -4,7 +4,7 @@ import { RuSlidingNumber } from '../effects/sliding-number';
 import { rangeFraction } from './progress';
 
 /**
- * - `bar`: a −2 well track with ticks at the thresholds.
+ * - `bar`: a −1 well track with ticks at the thresholds.
  * - `gauge`: a half-circle dial with the value in the middle.
  */
 export type RuMeterVariant = 'bar' | 'gauge';

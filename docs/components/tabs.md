@@ -5,7 +5,7 @@ classes: [RuTabs, RuTabList, RuTab, RuTabPanel]
 selectors: [ru-tabs, ru-tab-list, [ruTab], [ruTabPanel]]
 showcase: /nav-tabs
 summary: Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them
-layer: "−2 (pill and well trays), +1 (raised joined panel), −1 (ghost thumb)"
+layer: "−1 (pill and well trays), +1 (raised joined panel), −1 (ghost thumb)"
 related: [navigation-menu, segmented-control, mobile-tab-bar, sidebar, toggle-group]
 ---
 
@@ -60,8 +60,8 @@ tab = 'usage';
 | `variant` | Looks like | Use it for |
 |---|---|---|
 | `raised` (default) | Joined: the active tab melts into a +1 panel with two concave corners | The main view of an object, on a page |
-| `well` | Joined: the panel is a −2 well and the active tab is part of it | Code-like or dense content that should look recessed |
-| `pill` | Light: a −2 tray with a raised thumb that slides between tabs, panel on the ground below | Sections of a page, settings-style views |
+| `well` | Joined: the panel is a −1 well and the active tab is part of it | Code-like or dense content that should look recessed |
+| `pill` | Light: a −1 tray with a raised thumb that slides between tabs, panel on the ground below | Sections of a page, settings-style views |
 | `ghost` | Light: no tray, a −1 thumb under the active tab, a hover pill that follows the pointer | Secondary tabs in dense areas |
 
 - `fill`: the frame and the active panel take the height the parent gives. Use it in a fixed-height

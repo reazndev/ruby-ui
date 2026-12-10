@@ -136,7 +136,8 @@
   transition: background-color var(--t-hover) var(--ease-out);
 
   &:is([data-hot], :focus-visible) { background: var(--hover-fill); }
-  &[data-active] { color: var(--accent-fg); }
+  &[data-active] { background: var(--selected-fill); }
+  &[data-active]:is([data-hot], :focus-visible) { background: var(--selected-fill-hot); }
 }
 
 // Morph: the panel grows out of the open trigger.

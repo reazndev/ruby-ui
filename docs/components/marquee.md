@@ -5,7 +5,7 @@ classes: [RuMarquee]
 selectors: [ru-marquee]
 showcase: /media-marquee
 summary: A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers
-layer: none (strip and rail sit on the ground); −2 for the tray look
+layer: none (strip and rail sit on the ground); −1 for the tray look
 related: [carousel, image, logos-and-quotes, scroll-fade]
 ---
 
@@ -49,7 +49,7 @@ import { RuMarquee } from '@reazndev/ruby-ui';
 |---|---|---|
 | `strip` (default) | Items spaced wide (32px gap), faded at both ends | Logo strips and short phrases |
 | `rail` | Items packed close (10px gap), faded at the ends | Card and photo rails |
-| `tray` | Items in a −2 well, faded inside it (22px gap) | Tickers of status and numbers |
+| `tray` | Items in a −1 well, faded inside it (22px gap) | Tickers of status and numbers |
 
 - `speed` is pixels per second at the default speed; the global speed scales it.
 - `reverse` travels right instead of left. It does not change the speed.

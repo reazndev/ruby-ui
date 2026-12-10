@@ -23,7 +23,7 @@ import { RuContentSwap } from '../../effects/content-swap';
 import { RuField, RuInput } from '../../fields/field';
 import { RuFormField, RuLabel } from '../../fields/form-field';
 import { RuOtp } from '../../fields/otp';
-import { RuShape } from '../../foundations/shape';
+import { RuShape, type RuLayerLevel } from '../../foundations/shape';
 import { RuIcon, ruArrowLeft, ruMail, ruUser } from '../../icons';
 
 export type RuAuthMode = 'sign-in' | 'sign-up';
@@ -32,11 +32,11 @@ export type RuAuthStep = 'details' | 'code';
 /**
  * - `bare`: on the ground, no surface of its own.
  * - `raised`: on a raised (+1) card.
- * - `lowered`: in a sunken (−2) well.
+ * - `lowered`: in a sunken (−1) well.
  */
 export type RuAuthSurface = 'bare' | 'raised' | 'lowered';
 
-const LAYER: Record<RuAuthSurface, number | null> = { bare: null, raised: 1, lowered: -2 };
+const LAYER: Record<RuAuthSurface, RuLayerLevel | null> = { bare: null, raised: 1, lowered: -1 };
 
 export interface RuAuthDetails {
   readonly mode: RuAuthMode;
@@ -44,7 +44,7 @@ export interface RuAuthDetails {
   readonly name: string;
 }
 
-/** The brand mark or art of `ru-auth-form` (a dot-matrix logo, an image). */
+/** The brand mark or art of `ru-auth-form` (a logo or an image). */
 @Directive({ selector: '[ruAuthBrand]', host: { class: 'ru-auth-brand' } })
 export class RuAuthBrand {}
 
@@ -57,7 +57,7 @@ export class RuAuthBrand {}
  *
  *   <ru-auth-form surface="raised" [(step)]="step" [pending]="busy()" [error]="error()"
  *                 (requestCode)="send($event)" (verify)="check($event)">
- *     <ru-dot-icon ruAuthBrand name="heart" />
+ *     <img ruAuthBrand src="logo.svg" alt="" />
  *   </ru-auth-form>
  */
 @Component({

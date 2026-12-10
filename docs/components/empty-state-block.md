@@ -47,7 +47,7 @@ import { RuButton, RuEmptyState, ruInbox, ruPlus } from '@reazndev/ruby-ui';
 
 | `variant` | Looks like | Use it for |
 |---|---|---|
-| `well` (default) | Icon, line and action stacked and centered in a recessed −2 well | An empty panel or drop area |
+| `well` (default) | Icon, line and action stacked and centered in a recessed −1 well | An empty panel or drop area |
 | `badge` | The same stack on the ground, with the icon in a raised disc | An empty page section without a tray |
 | `row` | Icon, line and action on one line | An empty list inside a card |
 
@@ -84,6 +84,6 @@ import { RuButton, RuEmptyState, ruInbox, ruPlus } from '@reazndev/ruby-ui';
 ## Gotchas
 
 - `icon` and `text` are required inputs. Leave either out and the component fails.
-- `well` is recessed (−2), so it reads on the ground and on cards. `badge` and `row` paint nothing,
+- `well` is recessed (−1), so it reads on the ground and on cards. `badge` and `row` paint nothing,
   so they take the color of the surface they sit on.
 - `row` puts the action on the same line as the text. Use one short action there.

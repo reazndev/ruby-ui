@@ -5,7 +5,7 @@ classes: [RuPagination]
 selectors: [ru-pagination]
 showcase: /nav-pagination
 summary: Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data
-layer: "−2 (tray), +1 (current page thumb)"
+layer: "−1 (tray), +1 (current page thumb)"
 related: [table, list, stepper, tabs]
 ---
 

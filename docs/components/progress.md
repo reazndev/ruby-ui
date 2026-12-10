@@ -5,8 +5,8 @@ classes: [RuProgress]
 selectors: [ru-progress]
 showcase: /disp-progress
 summary: A linear or ring progress indicator for a task with a known percent, or indeterminate when the length is unknown; reach for it while someone waits on work
-layer: −2 well (bar track); none for the ring
-related: [meter, spinner, skeleton, dot-progress, stat]
+layer: −1 well (bar track); none for the ring
+related: [meter, spinner, skeleton, stat]
 ---
 
 # Progress
@@ -20,7 +20,6 @@ travels the track.
 - A task with no known length: leave `value` null.
 - A known range that fills and does not finish, such as storage used: [meter](meter.md).
 - A region that loads content: [skeleton](skeleton.md). A small busy mark: [spinner](spinner.md).
-- A decorative dot-matrix bar for a hero or a showpiece: [dot-progress](dot-progress.md).
 
 ## Quick start
 

@@ -71,7 +71,7 @@ export class ColorsPreview {
   }
 }
 
-/** The five layers side by side, from the recessed well to the float; the named one is ringed. */
+/** The four layers side by side, from the recessed field to the float; the named one is ringed. */
 @Component({
   selector: 'sc-layers-preview',
   imports: [RuShape, RuLayer, RuContentSwap],
@@ -105,16 +105,15 @@ export class ColorsPreview {
 })
 export class LayersPreview {
   protected readonly tiles: { level: RuLayerLevel; sign: string; name: string }[] = [
-    { level: -2, sign: '−2', name: 'Well' },
     { level: -1, sign: '−1', name: 'Field' },
     { level: 0, sign: '0', name: 'Ground' },
     { level: 1, sign: '+1', name: 'Raised' },
     { level: 2, sign: '+2', name: 'Float' },
   ];
-  protected readonly at = signal(3);
+  protected readonly at = signal(2);
 
   constructor() {
-    previewLoop([3, 4, 0, 1, 2].map((i) => () => this.at.set(i)), 1800);
+    previewLoop([2, 3, 0, 1].map((i) => () => this.at.set(i)), 1800);
   }
 }
 

@@ -8,7 +8,7 @@ import { RuShape } from '../foundations/shape/shape';
 export type RuDescriptionLayout = 'rows' | 'tiles';
 
 /**
- * - `well`: the list sits in its own −2 well. Default.
+ * - `well`: the list sits in its own −1 well. Default.
  * - `none`: no surface, for a list inside a card, section or panel that already has one.
  */
 export type RuDescriptionSurface = 'well' | 'none';
@@ -32,7 +32,7 @@ export type RuDescriptionSurface = 'well' | 'none';
     class: 'ru-dl',
     '[attr.data-layout]': 'layout()',
     '[attr.data-surface]': 'surface()',
-    '[attr.data-layer]': 'surface() === "well" ? -2 : null',
+    '[attr.data-layer]': 'surface() === "well" ? -1 : null',
   },
   styles: `
     .ru-dl { display: block; container-type: inline-size; border-radius: var(--r-card); }

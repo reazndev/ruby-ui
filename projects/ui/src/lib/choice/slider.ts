@@ -146,7 +146,7 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
  *   <ru-slider [(value)]="volume" label="Volume" />
  *   <ru-slider min="0" max="10" formControlName="level" label="Level" />
  *
- * Track −2, ruby fill +1. Works with signal forms (`value` model), reactive and template forms.
+ * Track −1, ruby fill +1. Works with signal forms (`value` model), reactive and template forms.
  * Dragging, keys and ARIA come from ng-primitives' slider.
  */
 @Component({
@@ -156,7 +156,7 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
   providers: [provideSliderState(), provideValueAccessor(() => RuSlider)],
   host: { class: 'ru-slider', '[style.--readout-x]': 'readoutX()' },
   template: `
-    <div class="well" ruShape ruLayer="-2">
+    <div class="well" ruShape ruLayer="-1">
       <div #track class="track" ngpSliderTrack (pointerdown)="pressTrack($event)">
         <span class="readout" data-measure aria-hidden="true">
           <ru-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
@@ -226,7 +226,7 @@ export class RuSlider extends RuSliderBase<number> {
     '[style.--both-x]': 'bothX()',
   },
   template: `
-    <div class="well" ruShape ruLayer="-2">
+    <div class="well" ruShape ruLayer="-1">
       <div #track class="track" ngpRangeSliderTrack (pointerdown)="pressTrack($event)">
         <div class="fill" ruShape ruLayer="1" ruPaint="primary"></div>
         @for (end of ends; track end.index) {
