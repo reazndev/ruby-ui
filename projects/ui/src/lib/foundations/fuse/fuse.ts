@@ -426,7 +426,9 @@ export class RuFuse {
       const selectorText = `${typeof itemsInput === 'string' ? itemsInput : ''} ${typeof onInput === 'string' ? onInput : ''}`;
       mutations = new MutationObserver((records) => {
         const relevant = records.some((r) => {
-          if (this.host.contains(r.target)) return false;
+          // Shape surfaces inside the items rewrite their paths on every redraw; that never
+          // changes which items exist or are on.
+          if (this.host.contains(r.target) || r.target instanceof SVGElement) return false;
           if (r.type === 'childList') return watchChildren;
           if (r.type === 'attributes') {
             if (!watchAttrs) return false;
