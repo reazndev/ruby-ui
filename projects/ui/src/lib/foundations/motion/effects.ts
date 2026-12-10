@@ -24,10 +24,21 @@ function blurDefs(doc: Document): SVGSVGElement {
  * Keep `amount` a smear: about 1.2px on text and up to 1.8px on moving surfaces.
  */
 export function motionBlur(el: HTMLElement, duration: number, amount: number, axis: 'x' | 'y' = 'x'): void {
-  if (!duration || amount < 0.3) return;
-  const doc = el.ownerDocument;
+  const value = motionBlurFilter(el.ownerDocument, duration, amount, axis, () => {
+    // A newer blur may have replaced this one; only clear our own.
+    if (el.style.filter.replaceAll('"', '') === value) el.style.filter = '';
+  });
+  if (value) el.style.filter = value;
+}
+
+/**
+ * The filter behind `motionBlur`, for places that cannot set `style.filter` on an element, such
+ * as view transition pseudo-elements. Returns a CSS `url(#…)` that blurs for `duration` ms and
+ * then removes itself (calling `done`), or null when there is nothing to blur.
+ */
+export function motionBlurFilter(doc: Document, duration: number, amount: number, axis: 'x' | 'y', done?: () => void): string | null {
   const view = doc.defaultView;
-  if (!view) return;
+  if (!duration || amount < 0.3 || !view) return null;
   const id = `ru-mb${++blurId}`;
   const filter = doc.createElementNS(SVG, 'filter');
   Object.entries({ id, x: '-30%', y: '-30%', width: '160%', height: '160%', 'color-interpolation-filters': 'sRGB' }).forEach(
@@ -37,8 +48,6 @@ export function motionBlur(el: HTMLElement, duration: number, amount: number, ax
   blur.setAttribute('stdDeviation', '0 0');
   filter.append(blur);
   blurDefs(doc).append(filter);
-  const value = `url(#${id})`;
-  el.style.filter = value;
   const t0 = view.performance.now();
   const tick = (now: number) => {
     const t = Math.min(1, (now - t0) / duration);
@@ -48,11 +57,11 @@ export function motionBlur(el: HTMLElement, duration: number, amount: number, ax
       view.requestAnimationFrame(tick);
       return;
     }
-    // A newer blur may have replaced this one; only clear our own.
-    if (el.style.filter === value || el.style.filter === `url("#${id}")`) el.style.filter = '';
+    done?.();
     filter.remove();
   };
   view.requestAnimationFrame(tick);
+  return `url(#${id})`;
 }
 
 /**

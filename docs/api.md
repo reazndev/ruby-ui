@@ -221,6 +221,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Text scramble | `ru-text-scramble` | `text: string = required` | `<ru-text-scramble [text]="title" variant="random" />` |
 | Animate height | `[ruAnimateHeight]` | – | `<div ruAnimateHeight>@if (error()) { <p>{{ error() }}</p> }</div>` |
 | Layout transition | `[ruLayout]` | – | `<li ruLayout="spring">…</li>` |
+| View transitions | `[ruRouteTransition]`<br>`[ruTransitionName]` | **RuRouteTransition**<br>`ruRouteTransition: 'x' \| 'y' = 'x'`<br>**RuTransitionName**<br>`ruTransitionName: string = required` | `<main ruRouteTransition><router-outlet /></main>` |
 | Content swap | `ru-content-swap` | `key: unknown = required`<br>`direction: number = 1`<br>`axis: 'x' \| 'y' = 'x'`<br>`distance: string = '12px'` | `<ru-content-swap [key]="copied()" [direction]="0">` |
 | In view and stagger | `[ruInView]`<br>`[ruStagger]` | **RuStagger**<br>`ruStaggerStep: number = 50`<br>`ruStaggerTarget: string = ''` | `<section ruInView>…</section>` |
 | Tilt, spotlight, magnetic | `[ruTilt]`<br>`[ruSpotlight]` | **RuTilt**<br>`ruTilt: number = 8` | `<div ruTilt>…</div>` |
@@ -311,9 +312,11 @@ All are `providedIn: 'root'`; inject them.
 | `groupShape`, `bridgeShape`, `edgeNotchShape` | Joins: one outline around several elements, a concave bridge between two, a notch at an edge. Pass the elements with `ruShapeTargets`. For a run of items that fuse and split as their state changes, use `ru-fuse` instead. |
 | `provideRuOverlays({ scrollBehavior })` | Sets what open menus, popovers, tooltips and hover cards do when the page scrolls (`'block'`, `'reposition'` or `'close'`) for the part of the app it is provided in. Unset, each float keeps its own default. |
 | `provideRuInstantNav(options?)` | Instant navigation: prefetches route code for visible links and code plus data (`data: { ruPrefetch }`) on hover, focus and press. Options `enabled`, `viewport`, `intent`, `hoverDelay`, `concurrency`; per link `data-ru-prefetch="intent" \| "off"`. See `components/instant-nav.md`. |
+| `withRuViewTransitions()` | Router feature for `provideRouter`: Angular's view transitions with the library's motion. Pairs with `ruRouteTransition` and `ruTransitionName`. See `components/view-transitions.md`. |
 | `skeletonSamples(count, sample)` | Placeholder items so a list or table can lay out rows under `[ruSkeleton]` before data arrives. |
 | `springEasing(bounce?)`, `springCurve(bounce?)` | A spring as a CSS `linear()` string, or as a JS curve. |
 | `motionBlur(el, duration, amount, axis?)` | The directional blur for travelling elements (motion rule 3). |
+| `motionBlurFilter(doc, duration, amount, axis, done?)` | The filter behind `motionBlur`, as a CSS `url(#…)`, for places that can't set `style.filter`, such as view transition pseudo-elements. |
 | `originFrom(trigger, popup)` | Points a popup's `transform-origin` at its trigger (motion rule 1). |
 | `relativeTime(value, now?, style?, locale?)` | The string behind the `ruRelativeTime` pipe. |
 | `injectMorph(bounce?, base?)` | The FLIP helper behind the morphing popover and dialog. |

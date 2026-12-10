@@ -1,4 +1,6 @@
 import { Type } from '@angular/core';
+import { Routes } from '@angular/router';
+import { FX_VIEW_TRANSITIONS_ROUTES } from './fx-view-transitions/routes';
 
 export interface ShowcasePage {
   /** URL path, kebab-case, unique. */
@@ -7,6 +9,8 @@ export interface ShowcasePage {
   /** Sidebar group, one of PAGE_GROUPS. */
   group: (typeof PAGE_GROUPS)[number];
   load: () => Promise<Type<unknown>>;
+  /** Child routes, for pages that demo routing. */
+  children?: Routes;
 }
 
 /** Sidebar order. Groups follow docs/components-v1.md. */
@@ -58,6 +62,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'fx-text-shimmer', title: 'Text shimmer', group: 'Effects', load: () => import('./fx-text-shimmer/fx-text-shimmer-page').then((m) => m.FxTextShimmerPage) },
   { path: 'fx-in-view', title: 'In view and stagger', group: 'Effects', load: () => import('./fx-in-view/fx-in-view-page').then((m) => m.FxInViewPage) },
   { path: 'fx-layout', title: 'Layout transition', group: 'Effects', load: () => import('./fx-layout/fx-layout-page').then((m) => m.FxLayoutPage) },
+  { path: 'fx-view-transitions', title: 'View transitions', group: 'Effects', load: () => import('./fx-view-transitions/fx-view-transitions-page').then((m) => m.FxViewTransitionsPage), children: FX_VIEW_TRANSITIONS_ROUTES },
   { path: 'act-button', title: 'Button', group: 'Actions', load: () => import('./act-button/act-button-page').then((m) => m.ActButtonPage) },
   { path: 'fx-text-scramble', title: 'Text scramble and reveal', group: 'Effects', load: () => import('./fx-text-scramble/fx-text-scramble-page').then((m) => m.FxTextScramblePage) },
   { path: 'fx-pointer', title: 'Spotlight', group: 'Effects', load: () => import('./fx-pointer/fx-pointer-page').then((m) => m.FxPointerPage) },
