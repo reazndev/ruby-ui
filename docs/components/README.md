@@ -140,7 +140,7 @@ confused with.
 | [Form field](form-field.md) | `ru-form-field`, `[ruLabel]`, `[ruDescription]`, `[ruError]` | The wrapper that ties a label, a control, help text and error messages together for any form control |
 | [Field (text input, textarea)](field.md) | `ru-field`, `input[ruInput]`, `textarea[ruTextarea]` | The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors |
 | [Search field](search-field.md) | `ru-field[ruSearch]`, `button[ruSearchClear]` | A text field for finding things on the page, with a clear button and an optional keyboard shortcut |
-| [Password field](password-field.md) | `ru-field[ruPassword]`, `input[ruPasswordInput]`, `button[ruPasswordToggle]`, `ru-password-strength` | A masked password input with a show/hide toggle and an optional strength meter for new passwords |
+| [Password field](password-field.md) | `ru-field[ruPassword]`, `input[ruPasswordInput]`, `button[ruPasswordToggle]`, `ru-password-strength` | A masked password input with a Show/Hide toggle and an optional strength meter that counts down to the minimum length, then rates the password |
 | [Number field](number-field.md) | `ru-number-field` | A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices |
 | [OTP input](otp-input.md) | `ru-otp` | Separate cells for a short one-time or verification code, with paste and SMS autofill |
 | [Checkbox](checkbox.md) | `ru-checkbox` | A box for independent yes/no choices, multi-select from a short list, and select-all with partial state |
