@@ -5,7 +5,7 @@ classes: [RuCard, RuCardAction]
 selectors: [ru-card, [ruCard], [ruCardAction]]
 showcase: /lay-card
 summary: A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content
-layer: +1 raised (`layer="0"` for ground)
+layer: +1 raised (`layer="0"` for ground, `layer="-1"` for a recessed field)
 related: [surface-and-well, bento-grid, section, stack-cluster-grid]
 ---
 
@@ -47,7 +47,7 @@ import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-card, [ruCard]` (RuCard) | `layer: 0 \| 1 = 1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` |
+| `ru-card, [ruCard]` (RuCard) | `layer: -1 \| 0 \| 1 = 1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` |
 | `[ruCardAction]` (RuCardAction) | – |
 <!-- api:end -->
 
@@ -55,8 +55,8 @@ import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 
 | Input | Values, default | Use it for |
 |---|---|---|
-| `layer` | `1` (default), `0` | `1` raised on a page; `0` ground for a card inside a raised container |
-| `interactive` | `false` | The whole card is the target: hover sinks, press goes down |
+| `layer` | `1` (default), `0`, `-1` | `1` raised on a page; `0` ground for a card inside a raised container; `-1` a recessed field for secondary or not-yet-live content, such as a draft |
+| `interactive` | `false` | The whole card is the target: hover tightens the outline and shadow without moving, press goes down |
 | `notch` | `top-right` (default), `top-left`, `bottom-right`, `bottom-left` | The corner the action sits in |
 | `notchTarget` | `null` | An element outside the card to notch around, such as a hub shared by two cards |
 

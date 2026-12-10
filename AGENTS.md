@@ -53,7 +53,8 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
 4. **Easing:** item-to-item moves ease in and out; entering and reacting use ease-out or the spring.
 5. **No dead zones:** in toolbars, menus and tab bars the nearest item is always hovered.
 6. **Hover sinks, press goes down:** hover brightens and sinks 0.5px with a tighter shadow; press
-   moves 1px down. Nothing lifts on hover.
+   moves 1px down. Nothing lifts on hover. Only buttons and button-sized controls sink; cards and
+   other large surfaces keep still on hover.
 7. **Popups stay on top** of sibling surfaces.
 8. **One global speed:** Instant plus five speeds; every duration is a base value times `--speed`.
    `prefers-reduced-motion` starts at Instant.
