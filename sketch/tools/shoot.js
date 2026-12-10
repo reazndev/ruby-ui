@@ -6,7 +6,9 @@ const path = require('path');
 const { chromium } = require(path.join(__dirname, '../../node_modules/playwright-core'));
 (async () => {
   const [page, mode = 'light', width = '1280', out = 'shot.png', sel, setup] = process.argv.slice(2);
-  const browser = await chromium.launch({ executablePath: `${process.env.HOME}/.cache/ms-playwright/chromium-1194/chrome-linux/chrome` });
+  // Playwright finds the browser build that matches its version (`npx playwright-core install chromium`).
+  // CHROME overrides it with a path to any Chrome or Chromium binary.
+  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const p = await browser.newPage({ viewport: { width: +width, height: 900 }, colorScheme: mode, deviceScaleFactor: +(process.env.DPR || 1) });
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));

@@ -1,6 +1,7 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, inject, input } from '@angular/core';
 import { RU_DURATION, RuMotion } from '../motion/motion';
 import { motionBlur } from '../motion/effects';
+import { layoutSize } from '../shape/box';
 
 /**
  * A thumb that springs to the active item's box: the shared indicator of segmented controls, tabs,
@@ -68,7 +69,7 @@ export class RuIndicator {
     }
     const t = track.getBoundingClientRect();
     const r = item.getBoundingClientRect();
-    const k = t.width / track.offsetWidth || 1;
+    const k = t.width / layoutSize(track)[0] || 1;
     const x = (r.left - t.left) / k - track.clientLeft;
     const y = (r.top - t.top) / k - track.clientTop;
     const w = r.width / k;
