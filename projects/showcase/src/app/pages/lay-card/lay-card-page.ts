@@ -29,6 +29,14 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             </div>
           </ru-card>
         </sc-version>
+
+        <sc-version name="Field" label='layer="-1"'>
+          <ru-card class="demo" layer="-1">
+            <div ruCardHeader>Draft</div>
+            <span class="t">Release notes</span>
+            <span class="m">Not published yet. Last edited 20 min ago.</span>
+          </ru-card>
+        </sc-version>
       </sc-versions>
 
       <sc-section title="Try it">
@@ -42,6 +50,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             <ru-segmented [value]="layer()" (valueChange)="layer.set($event ?? 1)" aria-label="layer">
               <button [ruToggle]="1">Raised</button>
               <button [ruToggle]="0">Ground</button>
+              <button [ruToggle]="-1">Field</button>
             </ru-segmented>
             <ru-switch [(checked)]="interactive">Clickable</ru-switch>
             <ru-switch [(checked)]="loading">Loading</ru-switch>
@@ -65,7 +74,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 export class LayCardPage {
   protected readonly ruGitBranch = ruGitBranch;
   protected readonly ruArrowUpRight = ruArrowUpRight;
-  protected readonly layer = signal<0 | 1>(1);
+  protected readonly layer = signal<-1 | 0 | 1>(1);
   protected readonly interactive = signal(true);
   protected readonly loading = signal(false);
 }
