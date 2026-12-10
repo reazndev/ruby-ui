@@ -26,7 +26,6 @@ export interface RuToastContext {
     <ru-toast-card
       [status]="c.data.status ?? 'neutral'"
       [heading]="c.data.title"
-      [body]="c.data.body"
       [tint]="c.tint"
       [actionLabel]="c.data.action?.label"
       [closable]="true"

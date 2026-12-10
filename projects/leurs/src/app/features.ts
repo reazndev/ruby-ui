@@ -131,7 +131,7 @@ export class LrFeatures {
     const got = 1 + Math.floor(Math.random() * 10);
     this.coins.update((c) => c + got);
     this.begged.set(true);
-    this.toaster.show({ title: `Someone gave you ${got} coins`, body: 'You can beg again tomorrow.' });
+    this.toaster.show({ title: `Someone gave you ${got} coins` });
   }
 
   protected gamble(): void {
@@ -142,7 +142,7 @@ export class LrFeatures {
 
   protected clown(): void {
     this.votes.update((v) => v + 1);
-    if (this.posted()) this.toaster.show({ title: 'Posted to the clownboard', body: `${this.threshold} clown votes`, status: 'info' });
+    if (this.posted()) this.toaster.show({ title: `Posted to the clownboard with ${this.threshold} votes`, status: 'info' });
   }
 
   private time(): string {

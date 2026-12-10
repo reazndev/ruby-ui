@@ -94,16 +94,16 @@ export class TooltipPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (t of shown(); track t.key) {
-      <ru-toast-card ruInView [status]="t.status" [heading]="t.heading" [body]="t.body" />
+      <ru-toast-card ruInView [status]="t.status" [heading]="t.heading" />
     }
   `,
   styles: ':host { width: min(100%, 300px); }',
 })
 export class ToastPreview {
-  private readonly toasts: { status: RuToastStatus; heading: string; body: string }[] = [
-    { status: 'success', heading: 'Deployed', body: 'main is live on production' },
-    { status: 'danger', heading: 'Build failed', body: '2 errors in app.ts' },
-    { status: 'neutral', heading: 'Invite sent', body: 'mia@ruby.dev can join now' },
+  private readonly toasts: { status: RuToastStatus; heading: string }[] = [
+    { status: 'success', heading: 'Deployed to production' },
+    { status: 'danger', heading: 'Build failed with 2 errors' },
+    { status: 'neutral', heading: 'Invite sent to mia@ruby.dev' },
   ];
   protected readonly shown = signal([{ ...this.toasts[0], key: 0 }]);
 

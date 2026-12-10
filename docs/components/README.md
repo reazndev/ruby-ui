@@ -182,7 +182,7 @@ confused with.
 | [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[ruDialogTrigger]`, `ru-dialog`, `[ruDialogTitle]`, `[ruDialogDescription]`, `[ruDialogActions]`, `[ruDialogClose]` | A modal +2 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
 | [Drawer](drawer.md) | `ru-drawer` | A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
 | [Hover card](hover-card.md) | `[ruHoverCardTrigger]`, `ru-hover-card` | A +2 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
-| [Toast card](toast-card.md) | `ru-toast-card`, `ru-toast` | A plain notification card, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
+| [Toast card](toast-card.md) | `ru-toast-card`, `ru-toast` | A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 
 ### Navigation
 

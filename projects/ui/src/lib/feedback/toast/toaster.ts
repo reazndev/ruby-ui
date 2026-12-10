@@ -6,8 +6,8 @@ import { RuToastStatus } from './toast-card';
 
 /** What a toast says. */
 export interface RuToastData {
+  /** One short line, such as "Link copied". */
   title: string;
-  body?: string;
   status?: RuToastStatus;
   /** One action; running it also dismisses the toast. */
   action?: { label: string; run: () => void };
@@ -23,7 +23,7 @@ export interface RuToastOptions extends RuToastData {
 
 export interface RuToastRef {
   dismiss(): void;
-  /** Changes the toast in place; its tint fades to the new status and its timer restarts. */
+  /** Changes the toast in place; its glyph morphs to the new status and its timer restarts. */
   update(data: Partial<RuToastData>): void;
 }
 
@@ -78,7 +78,7 @@ function swipeDirections(placement: RuToastPlacement): SwipeDirection[] {
  * behind; hover opens the stack and pauses the timers; swipe dismisses; the region is a polite
  * live region, so screen readers announce each toast.
  *
- *   toaster.show({ title: 'Deployed', body: 'main is live', status: 'success' });
+ *   toaster.show({ title: 'Deployed to production', status: 'success' });
  *   toaster.promise(save(), { loading: 'Saving', success: 'Saved', error: 'Could not save' });
  */
 @Injectable({ providedIn: 'root' })
@@ -129,7 +129,7 @@ export class RuToaster {
     const ref = this.show({ ...options, status: 'loading', ...asData(messages.loading) });
     const settle = <V>(message: RuToastPromiseMessages<T>['success' | 'error'], value: V, status: RuToastStatus) => {
       const resolved = typeof message === 'function' ? (message as (v: V) => string | RuToastData)(value) : message;
-      ref.update({ body: undefined, status, ...asData(resolved) });
+      ref.update({ status, ...asData(resolved) });
     };
     task.then(
       (value) => settle(messages.success, value, 'success'),

@@ -125,7 +125,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Hover card | Built `/ovl-hover-card`; options: `arrow` true (default), false | A preview card shown on hover over a link or avatar. | ng-primitives preview-card | — | P2 | Layer +2. |
 | Morphing popover | Built `/show-morph-popover`; options: `variant` pill (default), corner | A trigger that grows into its popover. | ng-primitives popover + layout transition | Motion Primitives morphing popover | P2 | Depends on FLIP effect and shape engine animating radius. |
 | Morphing dialog | Built `/show-morph-dialog`; options: `variant` stack (default), split | A card that expands into a full dialog. | ng-primitives dialog + layout transition | Motion Primitives morphing dialog | P2 | Used by project showcase. |
-| Toaster | Built `/fb-toast` | A stack of toasts that expands on hover and dismisses by swipe. | ng-primitives toast | Sonner (MIT), sketch `toaster` | P0 | Plain card, optional status tint. Layer +2. |
+| Toaster | Built `/fb-toast` | A stack of toasts that expands on hover and dismisses by swipe. | ng-primitives toast | Sonner (MIT), sketch `toaster` | P0 | One-line pills with a status glyph. Layer +2. |
 | Dynamic island | Built `/show-island` | A pill at the top that morphs to show status or progress. | Custom | Cult UI dynamic island | P2 | Showcase piece; depends on morph and shape radius animation. |
 
 ## Navigation
@@ -197,7 +197,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Toast | Built `/fb-toast` | One notification with title, body and action. | ng-primitives toast | Sonner, sketch `.toast` | P0 | Shown by the toaster. Plain shape, no badge. |
+| Toast | Built `/fb-toast` | One notification: status glyph, one line and an action. | ng-primitives toast | Sonner, sketch `.toast` | P0 | Shown by the toaster. Pill shape. |
 | Banner | Built `/fb-banner` | A full-width message at the top of a page or panel. | Custom | — | P1 | Info, success, warning, danger. Dismiss collapses height. |
 | Inline alert | Built `/fb-alert`; options: `variant` block (default), compact | A message box inside content. | Custom | — | P1 | Layer −1 with a colored icon; no colored border. |
 | Spinner | Built `/fb-spinner` | A small loading indicator. | Custom | — | P0 | Used inside buttons and fields. Respects Instant (static dots). |

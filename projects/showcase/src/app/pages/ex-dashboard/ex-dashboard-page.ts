@@ -315,13 +315,13 @@ export class ExDashboardPage {
   protected newKey(): void {
     const id = Math.max(...this.keys().map((k) => k.id)) + 1;
     this.keys.update((all) => [{ id, name: `key-${id}`, model: 'opus 5.5', status: 'active', sessions: 0, tokens: 0, cost: 0 }, ...all]);
-    this.toaster.show({ title: 'Key created', body: `key-${id}`, status: 'success' });
+    this.toaster.show({ title: `Created key-${id}`, status: 'success' });
   }
 
   protected exportCsv(): void {
     this.toaster.promise(new Promise((r) => setTimeout(r, 1200)), {
       loading: 'Exporting',
-      success: { title: 'Exported', body: `${this.rows().length} keys` },
+      success: { title: `Exported ${this.rows().length} keys` },
       error: 'Export failed',
     });
   }

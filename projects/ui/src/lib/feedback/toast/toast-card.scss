@@ -13,24 +13,30 @@
   }
 }
 
+// One line in a pill. A long line wraps instead of being cut; the 24px radius keeps the one-line
+// card a pill and turns a wrapped one into a rounded card.
 .surface {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'title action' 'body action';
-  align-content: center;
+  display: flex;
   align-items: center;
-  row-gap: 2px;
-  min-height: 58px;
+  gap: 12px;
+  min-height: 48px;
   height: var(--ru-toast-h, auto);
   box-sizing: border-box;
-  padding: 12px 14px;
-  border-radius: min(var(--r-card), 18px);
+  padding: 6px 8px 6px 18px;
+  border-radius: 24px;
 }
 
+.glyph {
+  flex: none;
+  font-size: 16px;
+  color: var(--st-fg);
+  transition: color var(--t-morph) var(--ease-out);
+}
+:host([data-status='neutral']) .glyph { color: var(--fg-3); }
+:host([data-status='loading']) .glyph { color: var(--fg-2); }
+
 // Tint: the +2 paint with the status color mixed in, a little more at the bottom and a lot in the
-// outline. The stops transition, so a promise toast fades from gray to its result.
-// Neutral stays plain.
+// outline. The stops transition, so a promise toast fades from gray to its result. Neutral stays plain.
 :host([data-tint]:not([data-status='neutral'])) .surface {
   --s-top: color-mix(in oklab, var(--p2-top), var(--st) var(--ru-toast-tint, 9%));
   --s-bot: color-mix(in oklab, var(--p2-bot), var(--st) calc(var(--ru-toast-tint, 9%) * 1.5));
@@ -41,49 +47,29 @@
   }
 }
 
-.title {
-  grid-area: title;
+.text {
+  flex: 1;
   min-width: 0;
-  font-weight: 600;
+  padding-block: 6px;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
-.body {
-  grid-area: body;
-  min-width: 0;
-  color: var(--fg-2);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.action {
-  grid-area: action;
-  margin-left: 12px;
-}
-// Toasts tucked behind the front one hide their text; only the outline shows. The
-// action keeps the button's own transitions, so it only takes the opacity.
-.title,
-.body {
-  opacity: var(--ru-toast-content, 1);
-  transition: opacity var(--t-hover) var(--ease-out);
-}
-.action { opacity: var(--ru-toast-content, 1); }
 
-// The dismiss button rides the top-right corner and shows on hover or keyboard focus.
+// Toasts tucked behind the front one hide their content; only the outline shows. The buttons keep
+// their own transitions, so they only take the opacity.
+.glyph,
+.text {
+  opacity: var(--ru-toast-content, 1);
+  transition: opacity var(--t-hover) var(--ease-out), color var(--t-morph) var(--ease-out);
+}
+.action { flex: none; opacity: var(--ru-toast-content, 1); }
+
+// The dismiss button keeps its place at the end, so nothing moves when it shows on hover or focus.
 button.close.ru-btn {
-  --h: 22px;
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  font-size: 12px;
+  flex: none;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--t-hover) var(--ease-out), transform var(--t-move) var(--ease-spring);
-  ru-icon { font-size: 12px; }
-  // Expanded hit target (40px) while keeping the 22px visual button.
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -9px;
-  }
+  transition: opacity var(--t-hover) var(--ease-out);
 }
 :host(:hover) button.close.ru-btn,
 button.close.ru-btn:focus-visible {
