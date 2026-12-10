@@ -40,6 +40,8 @@ import {
 } from '@reazndev/ruby-ui';
 import { filter, map } from 'rxjs';
 import { BROWSE_SEARCH_ID } from './browse/search-id';
+import { isRecent } from './pages/changelog/changelog-data';
+import { LATEST_CHANGES } from './pages/changelog/latest';
 import { PAGES, PAGE_GROUPS, ShowcasePage } from './pages/registry';
 
 const COLLAPSED_KEY = 'sc-collapsed';
@@ -135,6 +137,10 @@ function isEditable(target: EventTarget | null): boolean {
                 @for (page of group.pages; track page.path) {
                   <a [routerLink]="'/' + page.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
                     {{ page.title }}
+                    @if (recentChanges.has(page.path)) {
+                      <span class="updated" aria-hidden="true"></span>
+                      <span class="cdk-visually-hidden">, updated recently</span>
+                    }
                   </a>
                 }
               }
@@ -237,6 +243,13 @@ export class App {
 
   private readonly groups = PAGE_GROUPS.map((name) => ({ name, pages: PAGES.filter((p) => p.group === name) })).filter(
     (g) => g.pages.length,
+  );
+
+  /** Pages with a changelog entry from the last two weeks get a dot in the sidebar. */
+  protected readonly recentChanges = new Set(
+    Object.entries(LATEST_CHANGES)
+      .filter(([, change]) => isRecent(change.date))
+      .map(([path]) => path),
   );
 
   protected readonly query = signal('');
