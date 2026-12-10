@@ -5,7 +5,7 @@
   --depth: .6; --hl: .7; --grad: .35; --ring: 1.15; --r: 10px; --r-card: 16px;
   --density: 1; --weight: 500; --glass: 0; --smooth: .6;
   /* Motion: one speed multiplier drives every duration */
-  --speed: 1;
+  --speed: .875;
   --t-press: calc(90ms * var(--speed));
   --t-hover: calc(150ms * var(--speed));
   --t-move: calc(260ms * var(--speed));
@@ -25,10 +25,8 @@
 :root[data-font='rounded'] { --font: ui-rounded, 'Nunito', 'Figtree', system-ui, sans-serif; }
 :root[data-speed='0'] { --speed: 0; }
 :root[data-speed='1'] { --speed: .55; }
-:root[data-speed='2'] { --speed: .75; }
-:root[data-speed='3'] { --speed: 1; }
-:root[data-speed='4'] { --speed: 1.35; }
-:root[data-speed='5'] { --speed: 1.8; }
+:root[data-speed='2'] { --speed: .875; }
+:root[data-speed='3'] { --speed: 1.35; }
 
 /* Primary action recipe, resolved per direction */
 :root, .dir {
