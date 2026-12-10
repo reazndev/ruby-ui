@@ -78,7 +78,7 @@ There are no variants. The scale is set with inputs:
   host.
 - The component has no visible label. Pass `aria-label`, or the control is unnamed.
 - Hover is a preview only. The value changes on click or on a key.
-- Motion: the fused fill stretches and springs as the value changes. On hover it sinks 0.5px and
+- Motion: the fused fill grows from the left and springs as the value changes. On hover it sinks 0.5px and
   turns lighter until a value is picked. Timings follow the global speed.
 
 ## Gotchas

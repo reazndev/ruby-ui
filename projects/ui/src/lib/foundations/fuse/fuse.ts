@@ -25,6 +25,9 @@ import { RuShape } from '../shape/shape';
 /** Paint presets for a fused surface: any +1 layer paint, `tint` (`--selected-fill`), or `none` for CSS. */
 export type RuFusePaint = RuPaint | 'tint' | 'none';
 
+/** Where a run with no neighbours on grows from: its own centre, or its leading edge like a meter. */
+export type RuFuseOrigin = 'centre' | 'start';
+
 /** Axis along which items fuse; `auto` infers row or column from the items' positions. */
 export type RuFuseOrientation = 'auto' | 'horizontal' | 'vertical';
 
@@ -154,9 +157,19 @@ interface Fold {
  * The fold point of item `k` in the run `i..j` that is turning on or off. `left` and `right` are
  * the edges of the neighbours that stay on (null when there is none). A run between two neighbours
  * splits at its centre, each side folding into its own neighbour; a run with one neighbour folds into
- * it; a lone run folds into its own centre, thinning on the cross axis too.
+ * it; a lone run folds into its own centre, thinning on the cross axis too, or with `origin` `start`
+ * into its leading edge at full thickness.
  */
-function foldPoint(k: number, i: number, j: number, left: number | null, right: number | null, run: Span, edgeInset: number): Fold {
+function foldPoint(
+  k: number,
+  i: number,
+  j: number,
+  left: number | null,
+  right: number | null,
+  run: Span,
+  edgeInset: number,
+  origin: RuFuseOrigin,
+): Fold {
   const mid = (i + j) / 2;
   if (left !== null && right !== null) {
     if (k === mid) return { a: left, b: right, inset: edgeInset };
@@ -165,6 +178,7 @@ function foldPoint(k: number, i: number, j: number, left: number | null, right: 
   }
   const edge = left ?? right;
   if (edge !== null) return { a: edge, b: edge, inset: edgeInset };
+  if (origin === 'start') return { a: run.start, b: run.start, inset: edgeInset };
   const centre = (run.start + run.end) / 2;
   return { a: centre, b: centre, inset: run.crossSize / 2 };
 }
@@ -361,6 +375,8 @@ export class RuFuse {
   readonly maxGap = input<number>(Infinity);
   /** Draws a 1px `--row-line` divider between fused neighbours. */
   readonly seam = input(false, { transform: booleanAttribute });
+  /** Where a run with no neighbours on grows from and folds back to. */
+  readonly origin = input<RuFuseOrigin>('centre');
   /** Base spring duration in ms at speed ×1 (scaled by `RuMotion`). */
   readonly duration = input<number>(RU_DURATION.move);
 
@@ -515,6 +531,7 @@ export class RuFuse {
     const rawRadius = hostCs.getPropertyValue('--fuse-radius').trim();
     const edgeInset = Math.max(0, parseFloat(hostCs.getPropertyValue('--fuse-inset')) || 0);
     const maxGap = this.maxGap();
+    const origin = this.origin();
     const showSeam = this.seam();
 
     const rawBoxes = els.map((el) => {
@@ -592,7 +609,7 @@ export class RuFuse {
         const mid = (tStart[i] + tEnd[i]) / 2;
         this.prints.set(
           s.el,
-          s.on ? new Footprint(s, tStart[i], mid, mid, tEnd[i], 0, true) : Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset)),
+          s.on ? new Footprint(s, tStart[i], mid, mid, tEnd[i], 0, true) : Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset, origin)),
         );
       }
       this.step(now);
@@ -614,7 +631,7 @@ export class RuFuse {
     }
 
     const ms = this.motion.ms(this.duration());
-    const wasOn =slots.map((s) => this.prints.get(s.el)?.wasOn ?? false);
+    const wasOn = slots.map((s) => this.prints.get(s.el)?.wasOn ?? false);
 
     // 1. Runs turning on grow out of the neighbours already on (from where they are drawn now).
     for (const [i, j] of changedRuns(slots, joinable, (k) => slots[k].on && !wasOn[k])) {
@@ -623,7 +640,7 @@ export class RuFuse {
       const run = { ...slots[i], end: slots[j].end };
       for (let k = i; k <= j; k++) {
         const s = slots[k];
-        const from = foldPoint(k, i, j, left, right, run, edgeInset);
+        const from = foldPoint(k, i, j, left, right, run, edgeInset, origin);
         let print = this.prints.get(s.el);
         if (!print) this.prints.set(s.el, (print = Footprint.folded(s, from)));
         else if (print.isInvisible(now)) print.fold(from, 0, now);
@@ -646,7 +663,7 @@ export class RuFuse {
         print.slot = slots[k];
         print.wasOn = false;
         print.leaving = false;
-        print.fold(foldPoint(k, i, j, left, right, run, edgeInset), ms, now);
+        print.fold(foldPoint(k, i, j, left, right, run, edgeInset, origin), ms, now);
       }
     }
 
@@ -668,7 +685,7 @@ export class RuFuse {
       } else if (!s.on && !wasOn[i]) {
         const print = this.prints.get(s.el);
         if (print) print.slot = s;
-        else this.prints.set(s.el, Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset)));
+        else this.prints.set(s.el, Footprint.folded(s, foldPoint(0, 0, 0, null, null, s, edgeInset, origin)));
       }
     }
 
@@ -686,7 +703,7 @@ export class RuFuse {
         print.wasOn = false;
         const left = slots.find((s) => s.on && crossOverlaps(s, old) && old.start - s.end >= -1 && old.start - s.end <= maxGap);
         const right = slots.find((s) => s.on && crossOverlaps(s, old) && s.start - old.end >= -1 && s.start - old.end <= maxGap);
-        print.fold(foldPoint(0, 0, 0, left?.end ?? null, right?.start ?? null, old, edgeInset), ms, now);
+        print.fold(foldPoint(0, 0, 0, left?.end ?? null, right?.start ?? null, old, edgeInset, origin), ms, now);
       }
     }
 

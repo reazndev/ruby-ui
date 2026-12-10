@@ -31,7 +31,7 @@ import { RuFormControl, provideValueAccessor } from './form-control';
   host: { class: 'ru-rating' },
   template: `
     <span *ngpRatingItem class="item"><span #pill class="pill"></span></span>
-    <ru-fuse [items]="pills()" [on]="filled()" paint="primary" />
+    <ru-fuse [items]="pills()" [on]="filled()" paint="primary" origin="start" />
   `,
   styleUrl: './rating.scss',
 })
