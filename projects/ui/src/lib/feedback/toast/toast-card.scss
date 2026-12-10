@@ -10,10 +10,12 @@
 }
 
 // One line in a pill. A long line wraps instead of being cut; the 24px radius keeps the one-line
-// card a pill and turns a wrapped one into a rounded card.
+// card a pill and turns a wrapped one into a rounded card. Every item centres on the first line's
+// row (--row), so the glyph and the buttons stay level with the first line when the text wraps.
 .surface {
+  --row: 36px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   min-height: 48px;
   height: var(--ru-toast-h, auto);
@@ -24,6 +26,7 @@
 
 .glyph {
   flex: none;
+  margin-top: calc((var(--row) - 1em) / 2);
   font-size: 16px;
   color: var(--st-fg);
   transition: color var(--t-morph) var(--ease-out);
@@ -34,7 +37,9 @@
 .text {
   flex: 1;
   min-width: 0;
-  padding-block: 6px;
+  box-sizing: border-box;
+  min-height: var(--row);
+  padding-block: calc((var(--row) - 1lh) / 2);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
@@ -47,6 +52,8 @@
   transition: opacity var(--t-hover) var(--ease-out), color var(--t-morph) var(--ease-out);
 }
 .action { flex: none; opacity: var(--ru-toast-content, 1); }
+.action,
+button.close.ru-btn { margin-top: calc((var(--row) - var(--h)) / 2); }
 
 // The dismiss button keeps its place at the end, so nothing moves when it shows on hover or focus.
 button.close.ru-btn {
