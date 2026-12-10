@@ -88,6 +88,7 @@ confused with.
 | Nested items | [tree](tree.md) | an [accordion](accordion.md) |
 | Thousands of rows | [virtual-list](virtual-list.md) or [table](table.md) | [list](list.md) |
 | Label and value details | [description-list](description-list.md) | [table](table.md) (many records) |
+| Route changes that render at once | [instant-nav](instant-nav.md) (`provideRuInstantNav()`) with [auto-skeleton](auto-skeleton.md) | resolvers that block the navigation |
 
 ### Surfaces and layout
 

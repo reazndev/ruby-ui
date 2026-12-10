@@ -44,6 +44,7 @@
 | Accordion | One accordion: `ru-accordion` with `look` stack (default), tray or compact, on the split-stack engine. The separate split accordion is gone. |
 | Key-value inline | One component (`ru-meta`) and one page (`/disp-meta`). |
 | Loading | The auto skeleton (`[ruSkeleton]`) is the default loading state. Components that load take `loading` and forward it; write no per-component skeleton markup. |
+| Instant navigation | `provideRuInstantNav()` is the prefetch layer: a preloading strategy that hands Angular's own route loaders to a document-wide link watcher (viewport in idle time, hover/focus/press). Optional, on by default once provided; the showcase uses it. Data prefetch is opt-in per route (`ruPrefetch` + `RuNavCache`), and pages render at once with `[ruSkeleton]` instead of blocking on resolvers. |
 | Scroll fade | One directive, `[ruScrollFade]` in `layout`, fades scroll edges everywhere (scroll area, option lists, tab rows, dialogs, drawers). |
 | Overlay settings | `provideRuOverlays({ scrollBehavior })` sets what open floats do on page scroll for its part of the app. Menus and other triggers read it instead of replacing it with their own config; unset, menus block and context menus close. Floats keep 8px from the screen edge. |
 | Week start | Calendars and date pickers start on Monday. An app-level `provideDatePickerConfig({ firstDayOfWeek })` wins, and each calendar also takes a `firstDayOfWeek` input. |
