@@ -303,7 +303,7 @@ All are `providedIn: 'root'`; inject them.
 
 | Service | Members | Example |
 |---|---|---|
-| `RuMotion` | `speed`: signal index into `RU_SPEEDS` (Instant 0, Swift .55, Brisk .75, Default 1, Calm 1.35, Slow 1.8)<br>`factor`, `instant`: computed<br>`spring`, `bouncy`: CSS `linear()` easings<br>`ms(base)`: base ms × speed | `motion.speed.set(0)` |
+| `RuMotion` | `speed`: signal index into `RU_SPEEDS` (Instant 0, Swift .55, Default .875, Calm 1.35)<br>`factor`, `instant`: computed<br>`spring`, `bouncy`: CSS `linear()` easings<br>`ms(base)`: base ms × speed | `motion.speed.set(0)` |
 | `RuTheme` | `mode`: signal `'system' \| 'light' \| 'dark'`, stored<br>`resolved`: computed `'light' \| 'dark'` | `theme.mode.set('dark')` |
 | `RuToaster` | `show(text \| RuToastOptions): RuToastRef` with `dismiss()` and `update()`<br>`promise(task, { loading, success, error }, options?)`<br>Options: `title`, `body`, `status`, `icon`, `action { label, run }`, `placement`, `duration` | `toaster.show({ title: 'Saved', status: 'success' })` |
 | `RuHotkeys` | `bind(shortcut, handler, options?)`: returns an unbind function<br>`enter(scope, { modal? })`: returns a leave function<br>`scope`, `active`: computed<br>`labels(shortcut)`, `text(shortcut)`: key labels for the platform | `hotkeys.bind('mod+k', open)` |

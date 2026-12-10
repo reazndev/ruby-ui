@@ -446,7 +446,7 @@ function initGlobalControls(onSpeed) {
   const applyFont = (v) => { v === 'rounded' ? root.dataset.font = 'rounded' : delete root.dataset.font; store.set('sk-font', v); document.fonts.ready.then(() => requestAnimationFrame(() => relayout())); };
   const applySpeed = (v) => { root.dataset.speed = v; store.set('sk-speed', v); onSpeed?.(); };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const initial = { theme: store.get('sk-theme') || 'system', font: store.get('sk-font') || 'figtree', speed: store.get('sk-speed') || (reduced ? '0' : '3') };
+  const initial = { theme: store.get('sk-theme') || 'system', font: store.get('sk-font') || 'figtree', speed: store.get('sk-speed') || (reduced ? '0' : '2') };
   applyTheme(initial.theme); applyFont(initial.font); applySpeed(initial.speed);
   const controls = { theme: applyTheme, font: applyFont, speed: applySpeed };
   $$('.bar .seg').forEach((seg) => {

@@ -26,7 +26,7 @@ export interface PixelFrame {
   readonly time: number;
   /** Real milliseconds since the previous frame (0 on the first frame after a pause). */
   readonly dt: number;
-  /** Current motion factor: 0 = Instant, 1 = default, 1.8 = slow. */
+  /** Current motion factor: 0 = Instant, 0.875 = Default, 1.35 = Calm. */
   readonly speed: number;
   readonly pointer: PixelPointer;
   /** Bumps when the theme changes, so drivers re-read their token colors. */
