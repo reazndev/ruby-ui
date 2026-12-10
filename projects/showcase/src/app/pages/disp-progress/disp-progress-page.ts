@@ -7,7 +7,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   imports: [LAY_IMPORTS, RuProgress],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Progress" lede="Track −2, ruby fill. No value means indeterminate.">
+    <sc-page title="Progress" lede="Track −1, ruby fill. No value means indeterminate.">
       <div class="controls">
         <button ruIconButton round variant="raised" [icon]="ruMinus" aria-label="Less" (click)="step(-15)"></button>
         <button ruIconButton round variant="raised" [icon]="ruPlus" aria-label="More" (click)="step(15)"></button>

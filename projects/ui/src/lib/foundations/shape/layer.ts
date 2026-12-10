@@ -1,7 +1,7 @@
 import { Directive, input, numberAttribute } from '@angular/core';
 
-/** The five layers: −2 well, −1 field, 0 ground, +1 raised, +2 float. */
-export type RuLayerLevel = -2 | -1 | 0 | 1 | 2;
+/** The four layers: −1 field (also trays and wells), 0 ground, +1 raised, +2 float. */
+export type RuLayerLevel = -1 | 0 | 1 | 2;
 
 /**
  * Which +1 paint to use: `surface` for cards and panels (`--s1-*`), `control` for raised controls
@@ -27,7 +27,7 @@ export type RuPaint = 'surface' | 'control' | 'primary';
 export class RuLayer {
   readonly layer = input.required<RuLayerLevel, unknown>({
     alias: 'ruLayer',
-    transform: (v) => Math.max(-2, Math.min(2, Math.round(numberAttribute(v, 0)))) as RuLayerLevel,
+    transform: (v) => Math.max(-1, Math.min(2, Math.round(numberAttribute(v, 0)))) as RuLayerLevel,
   });
   readonly paint = input<RuPaint>('surface', { alias: 'ruPaint' });
 }

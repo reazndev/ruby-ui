@@ -6,7 +6,7 @@ import {
   RuBlockAlign,
   RuBentoItem,
   RuButton,
-  RuDotLoader,
+  RuSpinner,
   RuFeatureCard,
   RuHero,
   RuIcon,
@@ -51,17 +51,17 @@ export class ScHeroDemo {
 }
 
 /**
- * A feature bento with four live demos (sliding number, switch, dot loader, segmented), each on
+ * A feature bento with four live demos (sliding number, switch, spinner, segmented), each on
  * a sunken stage. Shared by the bento page and the landing page.
  */
 @Component({
   selector: 'sc-bento-demo',
-  imports: [NgTemplateOutlet, RuBento, RuBentoItem, RuFeatureCard, RuIcon, RuSlidingNumber, RuSwitch, RuDotLoader, RuSegmented, RuToggle],
+  imports: [NgTemplateOutlet, RuBento, RuBentoItem, RuFeatureCard, RuIcon, RuSlidingNumber, RuSwitch, RuSpinner, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-template #number><ru-sliding-number class="big" [value]="stars()" /></ng-template>
     <ng-template #toggle><ru-switch [(checked)]="on">Auto-deploy</ru-switch></ng-template>
-    <ng-template #loader><ru-dot-loader [dot]="7" /></ng-template>
+    <ng-template #loader><ru-spinner [size]="28" /></ng-template>
     <ng-template #segmented>
       <ru-segmented value="grid" aria-label="View">
         <button ruToggle="grid" aria-label="Grid"><ru-icon [icon]="grid" /></button>
@@ -88,7 +88,7 @@ export class ScBentoDemo {
   protected readonly cards = [
     { key: 'number', heading: 'Numbers that slide', text: 'Each digit rolls on its own.', cols: 2, rows: 2 },
     { key: 'toggle', heading: 'Springs, not toggles', text: 'Thumbs land with a little give.', cols: 2, rows: 1 },
-    { key: 'loader', heading: 'Dot matrix', text: 'Loaders, dot by dot.', cols: 1, rows: 1 },
+    { key: 'loader', heading: 'Quiet loading', text: 'A spinner that waits calmly.', cols: 1, rows: 1 },
     { key: 'segmented', heading: 'Gliding thumbs', text: 'The pick follows you.', cols: 1, rows: 1 },
   ] as const;
   protected readonly grid = ruLayoutGrid;

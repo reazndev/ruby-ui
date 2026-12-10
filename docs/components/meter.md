@@ -5,7 +5,7 @@ classes: [RuMeter]
 selectors: [ru-meter]
 showcase: /disp-meter
 summary: A gauge for a known range, such as quota used, that turns warning and danger at set thresholds; reach for it when the value is a level, not work in progress
-layer: −2 well (bar track)
+layer: −1 well (bar track)
 related: [progress, stat, status-dot, badge]
 ---
 

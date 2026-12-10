@@ -15,38 +15,66 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DotIconName, RuLayer, RuShape, RuCard, RuCardAction, RuDotIcon, RuIcon, RuMotion, ruArrowUpRight } from '@reazndev/ruby-ui';
+import {
+  RuCard,
+  RuCardAction,
+  RuIcon,
+  RuIconData,
+  RuLayer,
+  RuMotion,
+  RuShape,
+  ruArrowUpRight,
+  ruBell,
+  ruChartColumn,
+  ruCheck,
+  ruCloud,
+  ruHouse,
+  ruLock,
+  ruMail,
+  ruMessageCircle,
+  ruMinus,
+  ruMoon,
+  ruMusic,
+  ruPause,
+  ruPlay,
+  ruPlus,
+  ruStar,
+  ruSun,
+  ruUser,
+  ruX,
+  ruZap,
+  ruHeart,
+} from '@reazndev/ruby-ui';
 import { ShowcasePage } from '../pages/registry';
 import { watchInView } from './in-view';
 import { PreviewEntry, PreviewState } from './preview';
 
-/** A pixel glyph per sidebar group, for cards without a live preview. */
-const GROUP_GLYPHS: Record<string, DotIconName> = {
-  Foundations: 'sun',
-  Icons: 'star',
-  Actions: 'bolt',
-  'Form controls': 'check',
-  Pickers: 'plus',
-  Overlays: 'mail',
-  Navigation: 'home',
-  'Disclosure and lists': 'minus',
-  'Data display': 'heart',
-  Layout: 'pause',
-  Feedback: 'bell',
-  'Dot matrix': 'smile',
-  'Pixel effects': 'cloud',
-  Media: 'play',
-  AI: 'chat',
-  Effects: 'moon',
-  Patterns: 'user',
-  Showpieces: 'music',
-  Examples: 'lock',
-  Blocks: 'close',
-  Charts: 'music',
+/** A line icon per sidebar group, for cards without a live preview. */
+const GROUP_GLYPHS: Record<string, RuIconData> = {
+  Foundations: ruSun,
+  Icons: ruStar,
+  Actions: ruZap,
+  'Form controls': ruCheck,
+  Pickers: ruPlus,
+  Overlays: ruMail,
+  Navigation: ruHouse,
+  'Disclosure and lists': ruMinus,
+  'Data display': ruHeart,
+  Layout: ruPause,
+  Feedback: ruBell,
+  'Pixel effects': ruCloud,
+  Media: ruPlay,
+  AI: ruMessageCircle,
+  Effects: ruMoon,
+  Patterns: ruUser,
+  Showpieces: ruMusic,
+  Examples: ruLock,
+  Blocks: ruX,
+  Charts: ruChartColumn,
 };
 
 /**
- * One page of the library in the browse grid: a live preview (or a pixel glyph) over its name.
+ * One page of the library in the browse grid: a live preview (or a group icon) over its name.
  * The whole card is one link; the preview inside is inert, so it never takes focus or clicks.
  * The preview loads the first time the card comes near the viewport, plays only while the card
  * is on screen, and is taken out of rendering (display: none) when the card is far away, which
@@ -54,7 +82,7 @@ const GROUP_GLYPHS: Record<string, DotIconName> = {
  */
 @Component({
   selector: 'sc-browse-card',
-  imports: [RouterLink, RuShape, RuLayer, RuCard, RuCardAction, RuDotIcon, RuIcon, NgComponentOutlet],
+  imports: [RouterLink, RuShape, RuLayer, RuCard, RuCardAction, RuIcon, NgComponentOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [PreviewState],
@@ -66,7 +94,7 @@ const GROUP_GLYPHS: Record<string, DotIconName> = {
           @if (preview(); as type) {
             <ng-container [ngComponentOutlet]="type" />
           } @else if (!entry() && mounted()) {
-            <ru-dot-icon [name]="glyph()" [dot]="4" />
+            <ru-icon class="glyph" [icon]="glyph()" />
           }
         </div>
       </div>
@@ -82,7 +110,7 @@ export class BrowseCard {
   readonly entry = input<PreviewEntry | undefined>(undefined);
 
   protected readonly arrow = ruArrowUpRight;
-  protected readonly glyph = computed(() => GROUP_GLYPHS[this.page().group] ?? 'plus');
+  protected readonly glyph = computed(() => GROUP_GLYPHS[this.page().group] ?? ruPlus);
   /** Within a screen of the viewport: mounted and rendered. */
   protected readonly near = signal(false);
   protected readonly mounted = signal(false);

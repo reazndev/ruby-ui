@@ -5,7 +5,7 @@ classes: [RuAccordion, RuAccordionItem]
 selectors: [ru-accordion, ru-accordion-item]
 showcase: /disp-accordion
 summary: A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
-layer: +1 (stack and compact items), −2 well with +1 items (tray)
+layer: +1 (stack and compact items), −1 well with +1 items (tray)
 related: [collapsible, list, tree, tabs, description-list]
 ---
 

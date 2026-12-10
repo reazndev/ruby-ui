@@ -5,7 +5,7 @@ import { RuPickOption } from './option';
 import { RuOptionContent, RuOptionList } from './option-list';
 
 /**
- * - `raised`: a +1 thumb in a −2 well, like a vertical segmented control.
+ * - `raised`: a +1 thumb in a −1 well, like a vertical segmented control.
  * - `pill`: a soft fill that springs between rows, on a +1 card.
  */
 export type RuListboxLook = 'raised' | 'pill';
@@ -42,7 +42,7 @@ export type RuListboxLook = 'raised' | 'pill';
   host: {
     class: 'ru-listbox',
     '[attr.data-look]': 'look()',
-    '[attr.data-layer]': 'bare() ? null : look() === "raised" ? -2 : 1',
+    '[attr.data-layer]': 'bare() ? null : look() === "raised" ? -1 : 1',
     '[attr.data-bare]': 'bare() ? "" : null',
   },
   template: `

@@ -54,7 +54,6 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     --s-focus: 0;
   }
 
-  :where([data-layer='-2']) { @include paint('n2'); }
   :where([data-layer='-1']) { @include paint('n1'); }
   :where([data-layer='0']) { @include paint('g0'); }
   :where([data-layer='1']) { @include paint('s1'); }
@@ -67,7 +66,6 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
 
   // Hover: brighter paint and a tighter shadow (the sink itself is in _interactions.scss).
   $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
-  :where(.ru-interactive[data-layer='-2']#{$hover}) { --s-ring: var(--n2-hover-ring); }
   :where(.ru-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
   :where(.ru-interactive[data-layer='1'][data-paint='surface']#{$hover}) { --s-drop: var(--p1-drop-hover); }
   @each $paint, $bundle in ('control': 'p1', 'primary': 'pri') {

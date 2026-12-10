@@ -1,130 +1,66 @@
 @use '../status';
 
 :host {
-  --b: 35px;
   display: block;
   position: relative;
   color: var(--fg);
   font-size: 14px;
   line-height: 1.35;
   @include status.vars;
-  &[data-status='loading'] {
-    --st: var(--gray-300);
-    --st-on: var(--fg);
-  }
 }
 
-// The status badge sits in the top-left corner notch with curved shoulders.
+// One line in a pill. A long line wraps instead of being cut; the 24px radius keeps the one-line
+// card a pill and turns a wrapped one into a rounded card. Every item centres on the first line's
+// row (--row), so the glyph and the buttons stay level with the first line when the text wraps.
 .surface {
-  --notch-gap: 5px;
-  --notch-shoulder: 8px;
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'title action' 'body action';
-  align-content: center;
-  align-items: center;
-  row-gap: 2px;
-  min-height: 58px;
+  --row: 36px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
   height: var(--ru-toast-h, auto);
   box-sizing: border-box;
-  padding: 12px 14px 12px calc(var(--b) + 13px);
-  border-radius: min(var(--r-card), 18px);
+  padding: 6px 8px 6px 18px;
+  border-radius: 24px;
 }
 
-.badge {
-  @include status.disc;
-  // No color transition until the first frame is on screen, so a new toast starts in its color.
-  :host(:not([data-ready])) & { transition: none; }
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: var(--b);
-  height: var(--b);
-  font-size: calc(var(--b) * 0.5);
-  --icon-stroke: var(--icon-stroke-status);
+.glyph {
+  flex: none;
+  margin-top: calc((var(--row) - 1em) / 2);
+  font-size: 16px;
+  color: var(--st-fg);
+  transition: color var(--t-morph) var(--ease-out);
 }
+:host([data-status='neutral']) .glyph { color: var(--fg-3); }
+:host([data-status='loading']) .glyph { color: var(--fg-2); }
 
-// Inline: no notch; the badge sits inside the card, centered on the text block.
-:host([data-badge='inline']) {
-  --b: 28px;
-  .surface {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'badge title action' 'badge body action';
-    column-gap: 12px;
-    padding-left: 13px;
-    // Title only: one row, so the title centers on the badge.
-    &:not(:has(.body)) { grid-template-areas: 'badge title action'; }
-  }
-  .badge {
-    grid-area: badge;
-    position: relative;
-    align-self: center;
-    font-size: calc(var(--b) * 0.55);
-  }
-}
-
-// None: text only, even padding on both sides.
-:host([data-badge='none']) .surface { padding-left: 14px; }
-
-// Tint: the +2 paint with the status color mixed in, a little more at the bottom and a lot in the
-// outline. The stops transition, so a promise toast fades from gray to its result with the badge.
-// Neutral stays plain: its ruby would read as danger.
-:host([data-tint]:not([data-status='neutral'])) .surface {
-  --s-top: color-mix(in oklab, var(--p2-top), var(--st) var(--ru-toast-tint, 9%));
-  --s-bot: color-mix(in oklab, var(--p2-bot), var(--st) calc(var(--ru-toast-tint, 9%) * 1.5));
-  --s-ring: color-mix(in oklab, var(--p2-ring), var(--st) 40%);
-  ::ng-deep .ru-shape {
-    stop,
-    .s-ring { transition-duration: var(--t-morph); }
-  }
-}
-
-.title {
-  grid-area: title;
+.text {
+  flex: 1;
   min-width: 0;
-  font-weight: 600;
+  box-sizing: border-box;
+  min-height: var(--row);
+  padding-block: calc((var(--row) - 1lh) / 2);
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
-.body {
-  grid-area: body;
-  min-width: 0;
-  color: var(--fg-2);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.action {
-  grid-area: action;
-  margin-left: 12px;
-}
-// Toasts tucked behind the front one hide their text; only the badge and the outline show. The
-// action keeps the button's own transitions, so it only takes the opacity.
-.title,
-.body {
+
+// Toasts tucked behind the front one hide their content; only the outline shows. The buttons keep
+// their own transitions, so they only take the opacity.
+.glyph,
+.text {
   opacity: var(--ru-toast-content, 1);
-  transition: opacity var(--t-hover) var(--ease-out);
+  transition: opacity var(--t-hover) var(--ease-out), color var(--t-morph) var(--ease-out);
 }
-.action { opacity: var(--ru-toast-content, 1); }
+.action { flex: none; opacity: var(--ru-toast-content, 1); }
+.action,
+button.close.ru-btn { margin-top: calc((var(--row) - var(--h)) / 2); }
 
-// The dismiss button rides the top-right corner and shows on hover or keyboard focus.
+// The dismiss button keeps its place at the end, so nothing moves when it shows on hover or focus.
 button.close.ru-btn {
-  --h: 22px;
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  font-size: 12px;
+  flex: none;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--t-hover) var(--ease-out), transform var(--t-move) var(--ease-spring);
-  ru-icon { font-size: 12px; }
-  // Expanded hit target (40px) while keeping the 22px visual badge.
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -9px;
-  }
+  transition: opacity var(--t-hover) var(--ease-out);
 }
 :host(:hover) button.close.ru-btn,
 button.close.ru-btn:focus-visible {

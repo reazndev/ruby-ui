@@ -49,7 +49,7 @@ Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `al
 
 | `look` | Surface | Use it for |
 | --- | --- | --- |
-| `ripple` (default) | Sunken band (−2) with a dot grid that ripples out from the pointer behind the copy | Most pages; the band stays quiet |
+| `ripple` (default) | Sunken band (−1) with a dot grid that ripples out from the pointer behind the copy | Most pages; the band stays quiet |
 | `ruby` | Raised ruby band (+1) with light text | The one strong closing moment of a page |
 
 - `layout="aside"`: the heading takes the left and the actions sit on the right.

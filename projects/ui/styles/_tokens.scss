@@ -5,8 +5,8 @@
 
 // Knobs. Radius, smoothing and depth stay tokens so the look can change later.
 $knobs: (
-  'depth': 0.6,
-  'hl': 0.7,
+  'depth': 0.45,
+  'hl': 0.6,
   'grad': 0.35,
   'ring': 1.15,
   'r': 999px,
@@ -14,6 +14,8 @@ $knobs: (
   'smooth': 0.6,
   'density': 0.95,
   'weight': 500,
+  // Reading text (rows, cells, body) is lighter than control labels, so controls read as controls.
+  'weight-content': 400,
   'glass': 0,
 );
 
@@ -111,7 +113,7 @@ $z: (
   // List rows in floats (menu items, options, command items).
   --h-row: calc(32px * var(--density));
   --row-r: 10px;
-  --row-font: var(--weight) 13px/1.3 var(--font);
+  --row-font: var(--weight-content) 13px/1.3 var(--font);
 
   --disabled-opacity: 0.5;
 

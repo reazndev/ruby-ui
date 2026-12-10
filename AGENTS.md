@@ -32,14 +32,14 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
   layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
   Figtree only. Values: `docs/design.md`.
 - **Inverted (concave) corners are a cornerstone.** Tabs melt into their panel, cards have notches
-  around corner buttons, toasts have a notched badge. Always draw them with the shape engine, never
+  around corner buttons, fused runs share one shape. Always draw them with the shape engine, never
   with CSS fillers, masks or clip-path hacks.
 - **G2 corners everywhere** (smoothing 0.6) through our own SVG shape engine, so they work in every
   browser. Do not use CSS `corner-shape` or third-party squircle libraries. Circles and pill ends
   stay round.
 - **Lowkey 3D on every component:** gradient caps with a top highlight, soft wells with an inner
   shadow, subtle drop shadows. Flat "hairline" looks were rejected.
-- **Five layers:** −2 well, −1 field, 0 ground, +1 raised, +2 float. No raised-on-raised stacking
+- **Four layers:** −1 field (also trays and wells), 0 ground, +1 raised, +2 float. No raised-on-raised stacking
   beyond one step; a recessed tray holding raised controls is fine.
 - **Tokens only.** Every color, radius, shadow and duration comes from a token. Radius (`--r`,
   `--r-card`), smoothing (`--smooth`) and depth knobs stay tokens so they can change later.

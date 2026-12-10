@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import {
   RuAvatar,
-  RuDotRing,
+  RuProgress,
   RuIcon,
   RuIconButton,
   RuIsland,
@@ -30,7 +30,7 @@ const STATES = [
 /** One island with every state's content, on a phone-like screen. */
 @Component({
   selector: 'sc-island-demo',
-  imports: [RuIsland, RuIslandState, RuWaveform, RuAvatar, RuIconButton, RuIcon, RuDotRing, RuShape, RuLayer],
+  imports: [RuIsland, RuIslandState, RuWaveform, RuAvatar, RuIconButton, RuIcon, RuProgress, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="screen" ruShape ruLayer="1">
@@ -54,7 +54,7 @@ const STATES = [
 
         <ng-template ruIslandState="progress">
           <span class="row upload">
-            <ru-dot-ring label="Upload" [value]="upload()" [max]="100" [size]="9" [dot]="3" text="" />
+            <ru-progress variant="ring" [value]="upload()" [size]="27" aria-label="Upload" />
             <span>Uploading</span>
             <span class="time">{{ upload() }}%</span>
           </span>

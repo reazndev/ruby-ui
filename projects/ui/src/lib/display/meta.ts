@@ -37,7 +37,7 @@ export class RuMetaItem {
       align-items: center;
       gap: 4px 14px;
       min-width: 0;
-      font: var(--weight) 12px/1.4 var(--font);
+      font: var(--weight-content) 12px/1.4 var(--font);
       color: var(--fg-2);
       font-variant-numeric: tabular-nums;
     }

@@ -83,7 +83,7 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 - Put the call to action on the trailing side (right in LTR), with the quiet button before it.
 - Use `danger` only on the button that actually destroys, usually inside a confirming dialog; the
   button that opens that dialog stays `secondary` or `ghost`.
-- The quiet `secondary` reads correctly on every layer (0, +1, −2 well, +2 dialog). Don't wrap
+- The quiet `secondary` reads correctly on every layer (0, +1, −1 well, +2 dialog). Don't wrap
   buttons in an extra raised surface just to make them stand out.
 - Labels are short verbs in sentence case ("Save changes", not "OK" or "SAVE").
 - Keep sizes consistent within a row; mix variants, not sizes.

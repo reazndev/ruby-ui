@@ -3,7 +3,7 @@ import {
   RU_SETTINGS,
   RuAvatar,
   RuCard,
-  RuDotChart,
+  RuBarChart,
   RuOption,
   RuSaveBar,
   RuSegmented,
@@ -19,10 +19,10 @@ import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
 import { MUTED } from './muted';
 
-/** The usage screen in small: the range changes and the totals and the daily dots follow. */
+/** The usage screen in small: the range changes and the totals and the daily bars follow. */
 @Component({
   selector: 'sc-dashboard-preview',
-  imports: [RuSegmented, RuToggle, RuCard, RuStat, RuDotChart],
+  imports: [RuSegmented, RuToggle, RuCard, RuStat, RuBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-segmented [value]="range()" aria-label="Range">
@@ -36,7 +36,7 @@ import { MUTED } from './muted';
         <ru-card><ru-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" /></ru-card>
       </div>
       <ru-card class="chart">
-        <ru-dot-chart [values]="days()" [rows]="6" [dot]="9" [accent]="days().length - 1" aria-label="Requests per day" />
+        <ru-bar-chart [labels]="dayLabels()" [series]="[{ name: 'Requests', values: days() }]" aria-label="Requests per day" />
       </ru-card>
     </div>
   `,
@@ -45,7 +45,6 @@ import { MUTED } from './muted';
     .row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; width: 100%; }
     .stats { display: grid; gap: 12px; }
     .chart { min-width: 0; }
-    ru-dot-chart { margin: auto; }
   `,
 })
 export class DashboardPreview {
@@ -55,6 +54,7 @@ export class DashboardPreview {
   protected readonly range = signal<ExRange>('7d');
   private readonly current = computed(() => EX_RANGES.find((r) => r.id === this.range())!);
   protected readonly days = computed(() => this.current().days);
+  protected readonly dayLabels = computed(() => this.days().map((_, i) => i + 1));
   protected readonly totals = computed(() => ({
     tokens: KEYS.reduce((n, k) => n + k.tokens, 0) * this.current().scale,
     cost: KEYS.reduce((n, k) => n + k.cost, 0) * this.current().scale,

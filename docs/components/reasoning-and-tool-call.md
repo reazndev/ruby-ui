@@ -51,7 +51,7 @@ import { RuReasoning, RuStreamingText, RuToolCall } from '@reazndev/ruby-ui';
 
 | Input | Meaning |
 |---|---|
-| `running` | On while thinking: a dot scanner and a shimmering "Thinking". Off: "Thought for Ns" |
+| `running` | On while thinking: a shimmering "Thinking". Off: "Thought for Ns" |
 | `seconds` | The duration to show. Without it, the time is measured from `running` turning on to turning off |
 | `[(open)]` | Expanded or collapsed. Starts collapsed |
 
@@ -94,8 +94,7 @@ import { RuReasoning, RuStreamingText, RuToolCall } from '@reazndev/ruby-ui';
 
 - Each tool row has `role="status"`. When it goes from running to done or error, the component announces "Done: label" or "Failed: label" politely.
 - The reasoning trigger is a real button: Enter and Space toggle it, with the focus ring.
-- The scanner is labelled "Thinking".
-- Motion: the scanner folds away when thinking ends and the label slides up to "Thought for Ns". A finished tool spinner completes its turn and morphs into the check or cross. At Instant, all of it is immediate.
+- Motion: when thinking ends the label slides up to "Thought for Ns". A finished tool spinner completes its turn and morphs into the check or cross. At Instant, all of it is immediate.
 
 ## Gotchas
 

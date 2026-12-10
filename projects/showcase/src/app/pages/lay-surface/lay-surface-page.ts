@@ -47,7 +47,6 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 })
 export class LaySurfacePage {
   protected readonly layers = [
-    { n: -2, name: 'Well' },
     { n: -1, name: 'Field' },
     { n: 0, name: 'Ground' },
     { n: 1, name: 'Raised' },

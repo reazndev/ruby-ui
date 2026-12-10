@@ -3,7 +3,7 @@
 | Doc | What it covers |
 | --- | --- |
 | [components/](components/README.md) | **Start here to use a component.** One usage guide per component (when to use, quick start, API, options, patterns, design advice, a11y, gotchas) and an index with "Which one?" tables. |
-| [design.md](design.md) | Colors, type, the five layers, the shape engine, inverted corners and the current knob values. |
+| [design.md](design.md) | Colors, type, the four layers, the shape engine, inverted corners and the current knob values. |
 | [motion.md](motion.md) | Speed setting, easing and the motion rules every component follows. |
 | [components-v1.md](components-v1.md) | The v1 component inventory with status, showcase routes, bases, references, priorities and build order. |
 | [api.md](api.md) | Selectors, inputs, models and outputs of every component, with the values and default of each option. |

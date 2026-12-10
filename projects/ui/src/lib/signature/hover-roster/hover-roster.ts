@@ -63,7 +63,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       role="group"
       [attr.aria-label]="label() || null"
       ruShape
-      [attr.data-layer]="variant() === 'tray' ? -2 : null"
+      [attr.data-layer]="variant() === 'tray' ? -1 : null"
       ngpRovingFocusGroup
       ngpRovingFocusGroupOrientation="horizontal"
       ruHoverZone=".item"

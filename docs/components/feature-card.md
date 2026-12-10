@@ -33,7 +33,7 @@ import { RuFeatureCard, RuBento, RuBentoItem, RuSwitch } from '@reazndev/ruby-ui
   <ru-feature-card ruBentoItem [cols]="2" [rows]="2" heading="Springs, not toggles" text="Thumbs land with a little give.">
     <ru-switch [(checked)]="on" />
   </ru-feature-card>
-  <ru-feature-card ruBentoItem heading="Dot matrix" text="Loaders, dot by dot." />
+  <ru-feature-card ruBentoItem heading="Quiet loading" text="A spinner that waits calmly." />
 </ru-bento>
 ```
 
@@ -64,8 +64,8 @@ The card's size in the grid comes from `ruBentoItem`: `[cols]` and `[rows]` (see
   <ru-sliding-number [value]="count()" />
 </ru-feature-card>
 
-<ru-feature-card ruBentoItem [rows]="2" heading="Dot matrix" text="Loaders, dot by dot.">
-  <ru-dot-matrix />
+<ru-feature-card ruBentoItem [rows]="2" heading="Quiet loading" text="A spinner that waits calmly.">
+  <ru-spinner [size]="28" />
 </ru-feature-card>
 ```
 

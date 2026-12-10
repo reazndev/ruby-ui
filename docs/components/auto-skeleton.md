@@ -48,7 +48,7 @@ people = computed(() => this.data() ?? skeletonSamples(4, { name: 'Placeholder n
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: RuSkeletonFrom = 'top'` |
+| `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: 'top' \| 'bottom' \| 'left' \| 'right' \| 'center' = 'top'` |
 <!-- api:end -->
 
 ## Options

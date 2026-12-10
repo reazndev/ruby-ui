@@ -11,7 +11,7 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
       <sc-versions id="grid">
         @for (v of versions; track v.pattern) {
           <sc-version [name]="v.pattern" [label]="v.label">
-            <div class="tray" ruShape ruLayer="-2">
+            <div class="tray" ruShape ruLayer="-1">
               <ru-motion-grid [pattern]="v.pattern" [cell]="v.cell" [size]="v.size" [gap]="v.gap" [class]="v.tone" />
             </div>
           </sc-version>
@@ -21,7 +21,7 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
       <sc-section title="Patterns">
         <div class="patterns">
           @for (p of patterns; track p) {
-            <div class="tray small" ruShape ruLayer="-2">
+            <div class="tray small" ruShape ruLayer="-1">
               <ru-motion-grid [pattern]="p" cell="tile" [size]="10" [gap]="4" />
             </div>
           }

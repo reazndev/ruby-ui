@@ -5,13 +5,13 @@ classes: [RuActionBar]
 selectors: [ru-action-bar]
 showcase: /act-action-bar
 summary: A tray of item actions with one tooltip that slides to the hovered or focused action, for message and item actions
-layer: −2 (the well tray)
+layer: −1 (the well tray)
 related: [toolbar, icon-button, button, tooltip, message]
 ---
 
 # Action bar
 
-A −2 well of actions. One tooltip above the bar slides to the nearest or focused action and shows
+A −1 well of actions. One tooltip above the bar slides to the nearest or focused action and shows
 its `aria-label`, plus its `aria-keyshortcuts` as a key hint.
 
 ## Use it when / not when

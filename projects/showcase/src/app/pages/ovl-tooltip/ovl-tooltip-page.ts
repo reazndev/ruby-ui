@@ -35,14 +35,14 @@ interface Tool {
     <sc-page title="Tooltip" lede="Inverted labels with a key hint. Moving between triggers is instant and the tooltip glides.">
       <sc-versions>
         <sc-version name="Label" label="ruTooltip, default">
-          <div class="tray" ruShape ruLayer="-2">
+          <div class="tray" ruShape ruLayer="-1">
             @for (t of mail; track t.label) {
               <button ruIconButton [icon]="t.icon" [aria-label]="t.label" [ruTooltip]="t.label" [ruTooltipKbd]="t.kbd"></button>
             }
           </div>
         </sc-version>
         <sc-version name="Rich" label="+ ruTooltipDescription">
-          <div class="tray" ruShape ruLayer="-2">
+          <div class="tray" ruShape ruLayer="-1">
             @for (t of rich; track t.label) {
               <button
                 ruIconButton
@@ -58,7 +58,7 @@ interface Tool {
       </sc-versions>
 
       <sc-section title="Placements and a disabled trigger">
-        <div class="tray" ruShape ruLayer="-2">
+        <div class="tray" ruShape ruLayer="-1">
           @for (t of format; track t.label; let i = $index) {
             <button
               ruIconButton
@@ -84,7 +84,7 @@ interface Tool {
           <ru-switch [(checked)]="withDescription">Description</ru-switch>
           <ru-switch [(checked)]="longText">Long text</ru-switch>
         </div>
-        <div class="tray" ruShape ruLayer="-2">
+        <div class="tray" ruShape ruLayer="-1">
           <button
             ruIconButton
             [icon]="send"

@@ -13,7 +13,7 @@ import { NgpRovingFocusItem, provideRovingFocusGroupState } from 'ng-primitives/
 import { NgpToolbar } from 'ng-primitives/toolbar';
 import { RuFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions';
-import { RuShape } from '../foundations/shape';
+import { RuShape, type RuLayerLevel } from '../foundations/shape';
 
 /** Items of a toolbar or action bar. */
 export const RU_TOOLBAR_ITEM = '[ruToolbarItem]';
@@ -77,10 +77,10 @@ export class RuToolbarItem {}
 })
 export class RuToolbarSeparator {}
 
-/** The surface under a bar: a −2 well, or nothing for a bare row. */
+/** The surface under a bar: a −1 well, or nothing for a bare row. */
 export type RuBarSurface = 'well' | 'none';
 
-const LAYER: Record<RuBarSurface, number | null> = { well: -2, none: null };
+const LAYER: Record<RuBarSurface, RuLayerLevel | null> = { well: -1, none: null };
 
 /**
  * A row of controls with arrow-key focus (ng-primitives toolbar) and nearest-item hover. Raised

@@ -1,16 +1,15 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAvatar, RuOption, RuSegmented, RuSelectableList, RuSelectableLook, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RuAvatar, RuOption, RuSelectableList, RuSelectableLook, RuSwitch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { FILES } from '../data-shared/demo-data';
 
 const VERSIONS: { name: string; label: string; look: RuSelectableLook; picked: string[] }[] = [
   { name: 'Check rows', label: 'look="check", default', look: 'check', picked: ['b', 'c', 'e'] },
-  { name: 'Raised pick', label: 'look="raised"', look: 'raised', picked: ['b', 'c', 'e'] },
 ];
 
 @Component({
   selector: 'sc-data-selectable-list-page',
-  imports: [SC_KIT, RuSelectableList, RuOption, RuAvatar, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RuSelectableList, RuOption, RuAvatar, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Selectable list" lede="Click, Shift-click, arrows.">
@@ -27,13 +26,9 @@ const VERSIONS: { name: string; label: string; look: RuSelectableLook; picked: s
       </sc-versions>
       <sc-section title="Playground">
         <div class="controls">
-          <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'check')" aria-label="Look">
-            <button ruToggle="check">Check</button>
-            <button ruToggle="raised">Raised</button>
-          </ru-segmented>
           <ru-switch [(checked)]="multiple">Multiple</ru-switch>
         </div>
-        <ru-selectable-list class="demo" [look]="look()" [multiple]="multiple()" [(value)]="played" aria-label="Playground files">
+        <ru-selectable-list class="demo" [multiple]="multiple()" [(value)]="played" aria-label="Playground files">
           @for (f of files; track f.id) {
             <div ruOption [value]="f.id">{{ f.name }}<span ruMeta>{{ f.size }}</span></div>
           }
@@ -73,7 +68,6 @@ export class DataSelectableListPage {
   ];
   protected readonly person = signal(['grace']);
   protected readonly withDisabled = signal(['a']);
-  protected readonly look = signal<RuSelectableLook>('check');
   protected readonly multiple = signal(true);
   protected readonly played = signal(['a', 'b']);
   protected readonly versions = VERSIONS.map((v) => ({ ...v, picked: signal(v.picked) }));

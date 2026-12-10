@@ -6,7 +6,7 @@ selectors: [ru-ascii-art]
 showcase: /pixel-ascii-art
 summary: A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration
 layer: none
-related: [ascii, dot-loader, spinner, preloaders, hero]
+related: [ascii, spinner, preloaders, hero]
 ---
 
 # ASCII art
@@ -19,7 +19,7 @@ until you remove it.
 - Use it for a waiting state with character, an inline wave loader, or the art of a hero or an
   empty state.
 - A picture turned into characters: [ascii](ascii.md).
-- A plain waiting state: [spinner](spinner.md). Dots instead of characters: [dot-loader](dot-loader.md).
+- A plain waiting state: [spinner](spinner.md).
 - A full-page splash: [preloaders](preloaders.md).
 - Content or data: nothing here; it has no meaning beyond its label.
 

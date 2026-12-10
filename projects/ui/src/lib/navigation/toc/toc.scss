@@ -12,7 +12,7 @@
   gap: 1px;
   padding-left: 4px;
 
-  // A −2 groove on the left; the ruby thumb rides in it.
+  // A −1 groove on the left; the ruby thumb rides in it.
   &::before {
     content: '';
     position: absolute;
@@ -21,8 +21,8 @@
     bottom: 0;
     width: 3px;
     border-radius: 3px;
-    background: linear-gradient(90deg, var(--n2-top), var(--n2-bot));
-    box-shadow: inset 1px 0 1.5px var(--n2-inset), 0 0 0 1px var(--n2-ring);
+    background: linear-gradient(90deg, var(--n1-top), var(--n1-bot));
+    box-shadow: inset 1px 0 1.5px var(--n1-inset), 0 0 0 1px var(--n1-ring);
   }
 }
 

@@ -37,7 +37,7 @@ let uid = 0;
 
 /**
  * - `cards`: each item is a raised (+1) card.
- * - `rows`: flat rows in a recessed (−2) tray.
+ * - `rows`: flat rows in a recessed (−1) tray.
  * Either way the dragged item lifts to +2 and springs into its slot.
  */
 export type RuSortableLook = 'cards' | 'rows';
@@ -70,7 +70,7 @@ export class RuSortableItem<T = unknown> {
     } @else {
       <div class="ru-sortable-list" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
         @if (look() === 'rows') {
-          <span class="ru-sortable-tray" ruShape ruLayer="-2" aria-hidden="true"></span>
+          <span class="ru-sortable-tray" ruShape ruLayer="-1" aria-hidden="true"></span>
         }
         @for (item of items(); track item; let i = $index) {
           <div

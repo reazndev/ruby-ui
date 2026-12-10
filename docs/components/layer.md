@@ -11,7 +11,7 @@ related: [shape, interactive, sliding-indicator, card-and-notch-card, button]
 
 # Layer
 
-Sets the paint for one of five layers (well, field, ground, raised, float) on an element, so depth
+Sets the paint for one of four layers (field, ground, raised, float) on an element, so depth
 comes from shared tokens instead of hand-picked colors.
 
 ## Use it when / not when
@@ -33,7 +33,7 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 ```html
 <div class="card" ruShape ruLayer="1">Card</div>
 <button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="control">Save</button>
-<div class="tray" ruShape ruLayer="-2">…</div>
+<div class="tray" ruShape ruLayer="-1">…</div>
 ```
 
 ## API
@@ -41,7 +41,7 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruLayer]` | `ruLayer: -2 \| -1 \| 0 \| 1 \| 2 = required`<br>`ruPaint: 'surface' \| 'control' \| 'primary' = 'surface'` |
+| `[ruLayer]` | `ruLayer: -1 \| 0 \| 1 \| 2 = required`<br>`ruPaint: 'surface' \| 'control' \| 'primary' = 'surface'` |
 <!-- api:end -->
 
 ## Options
@@ -66,7 +66,7 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 
 ```html
 <!-- A tray holding raised chips: a recessed tray is fine under raised controls -->
-<div class="tray" ruShape ruLayer="-2">
+<div class="tray" ruShape ruLayer="-1">
   <span class="chip" ruShape ruLayer="1" ruPaint="control">Day</span>
   <span class="chip" ruShape ruLayer="1" ruPaint="control">Week</span>
 </div>

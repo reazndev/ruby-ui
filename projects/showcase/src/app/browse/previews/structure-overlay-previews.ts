@@ -87,7 +87,7 @@ export class PopoverPreview {
   imports: [RuContextMenu, RuContextMenuTrigger, RuMenu, RuMenuItem, RuSubmenuTrigger, RuIcon, RuKbd, RuShape, RuLayer, StageFloat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="area" ruShape ruLayer="-2" scStageFloat="context" [ruContextMenuTrigger]="canvas">Right-click or long press</div>
+    <div class="area" ruShape ruLayer="-1" scStageFloat="context" [ruContextMenuTrigger]="canvas">Right-click or long press</div>
     <ng-template #canvas>
       <ru-context-menu>
         <button ruMenuItem><ru-icon [icon]="copy" />Copy<ru-kbd keys="mod+c" /></button>

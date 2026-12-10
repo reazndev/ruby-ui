@@ -5,7 +5,7 @@ classes: [RuToolbar, RuToolbarItem, RuToolbarSeparator]
 selectors: [ru-toolbar, [ruToolbarItem], ru-toolbar-separator]
 showcase: /act-toolbar
 summary: A row or column of controls with arrow-key focus, where raised neighbours fuse into one shape, for editor and format bars
-layer: −2 (well, default) or none
+layer: −1 (well, default) or none
 related: [action-bar, icon-button, toggle-button, button, button-group, toggle-group]
 ---
 
@@ -53,7 +53,7 @@ import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarItem, RuToolbarSepara
 
 | Input | Values | Use it for |
 |---|---|---|
-| `surface` | `well` (default), `none` | `well`: a −2 tray behind the row. `none`: a bare row on a surface that already has its own tray |
+| `surface` | `well` (default), `none` | `well`: a −1 tray behind the row. `none`: a bare row on a surface that already has its own tray |
 | `orientation` | `horizontal` (default), `vertical` | A vertical rail of tools |
 
 - Every control in the bar gets `ruToolbarItem`.

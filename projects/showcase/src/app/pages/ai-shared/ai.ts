@@ -5,7 +5,7 @@ import { SC_KIT } from '../../kit/kit';
 /** Imports shared by the AI pages. */
 export const AI_IMPORTS = [SC_KIT, RuIcon, RuButton, RuIconButton] as const;
 
-export const DEMO_ANSWER = `Ground the composer on a **−2 tray** and raise the card one step, so the send button can sit in the notch.
+export const DEMO_ANSWER = `Ground the composer on a **−1 tray** and raise the card one step, so the send button can sit in the notch.
 
 - The text box grows with each line, up to about ten lines.
 - Enter sends, \`Shift+Enter\` starts a new line.

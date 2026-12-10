@@ -4,8 +4,8 @@ group: Layout and surfaces
 classes: [RuSurface, RuWell]
 selectors: [[ruSurface], [ruWell], ru-well]
 showcase: /lay-surface
-summary: A box drawn on any of the five layers, plus the sunken well for trays and drop zones; reach for it when no component fits
-layer: −2 to +2 for `ruSurface` (you set it); `ruWell` is −2
+summary: A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits
+layer: −1 to +2 for `ruSurface` (you set it); `ruWell` is −1
 related: [card-and-notch-card, aspect-frame, stack-cluster-grid, scroll-area]
 ---
 
@@ -44,7 +44,7 @@ import { RuSurface, RuWell } from '@reazndev/ruby-ui';
 
 ## Options
 
-`ruSurface` takes the layer, −2 to +2. `paint` only applies on +1.
+`ruSurface` takes the layer, −1 to +2. `paint` only applies on +1.
 
 | `paint` | Looks like | Use it for |
 |---|---|---|
@@ -52,7 +52,7 @@ import { RuSurface, RuWell } from '@reazndev/ruby-ui';
 | `control` | Raised control cap | Raised controls that sit on +1 |
 | `primary` | Ruby fill | One highlighted surface; set the text to `--pri-fg` yourself |
 
-`ruWell` has no inputs. It is always −2 with 6px padding.
+`ruWell` has no inputs. It is always −1 with 6px padding.
 
 ## Patterns
 

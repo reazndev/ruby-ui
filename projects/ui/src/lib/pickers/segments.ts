@@ -33,7 +33,7 @@ export interface RuSegmentSpec {
 }
 
 /**
- * - `tint`: the focused segment gets a ruby tint.
+ * - `tint`: the focused segment gets the selected tint.
  * - `thumb`: a raised thumb springs to the focused segment (sliding indicator).
  */
 export type RuSegmentsLook = 'tint' | 'thumb';

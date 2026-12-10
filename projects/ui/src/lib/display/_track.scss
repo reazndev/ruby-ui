@@ -1,9 +1,9 @@
-// Track and fill paint shared by progress and meter: a −2 well and a raised fill in --fill.
+// Track and fill paint shared by progress and meter: a −1 well and a raised fill in --fill.
 @use '../../../styles/shape';
 
 @mixin well {
-  background: var(--l-n2-bg);
-  box-shadow: var(--l-n2);
+  background: var(--l-n1-bg);
+  box-shadow: var(--l-n1);
 }
 
 @mixin fill {

@@ -94,7 +94,7 @@
   transition: color var(--t-move) var(--ease-out);
   --icon-stroke: 1.75;
 
-  .ru-ob-step[data-done] & { color: var(--accent-fg); }
+  .ru-ob-step[data-done] & { color: var(--fg); }
   .ru-ob-step[data-fresh] & { animation: ru-ob-pop var(--t-morph) var(--ease-bounce, var(--ease-spring)); }
 }
 @keyframes ru-ob-pop {

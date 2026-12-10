@@ -27,7 +27,7 @@ export interface RuTocItem {
 
 /**
  * In-page section links that follow the scroll: the section whose heading last passed the top
- * third of the scroller is current, and a ruby thumb slides to it along a −2 rail. Clicking a link
+ * third of the scroller is current, and a ruby thumb slides to it along a −1 rail. Clicking a link
  * scrolls to its heading.
  *
  *   <ru-toc [items]="sections" [scrollRoot]="article" />

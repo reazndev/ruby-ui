@@ -105,7 +105,7 @@ export const tabsShape: SingleShapeKind = (ctx) => {
 
 /**
  * A card with its top-left corner cut around an icon badge (the target): an even gap around the
- * badge and curved shoulders where the cut meets the edges. Used by the toast.
+ * badge and curved shoulders where the cut meets the edges.
  * CSS: `--notch-gap` (5px) and `--notch-shoulder` (8px).
  */
 export const badgeNotchShape: SingleShapeKind = (ctx) => {

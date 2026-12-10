@@ -139,7 +139,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
 
         <aside class="detail" ruShape ruLayer="1" aria-live="polite">
           @if (selected(); as icon) {
-            <div class="stage" ruShape ruLayer="-2">
+            <div class="stage" ruShape ruLayer="-1">
               <ru-icon class="hero" [icon]="icon" [set]="shownSet()" morph="stagger" />
             </div>
             <ru-segmented aria-label="Drawing" [value]="shownSet()" (valueChange)="setSet($event)">

@@ -79,7 +79,7 @@
 // The check draws itself out of a dash (ru-icon morph) while it fades in.
 .ru-option-check {
   font-size: 16px;
-  color: var(--accent-fg);
+  color: var(--fg);
   --icon-stroke: var(--icon-stroke-mark);
   opacity: 0;
   transform: scale(0.6);

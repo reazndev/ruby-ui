@@ -5,13 +5,13 @@ classes: [RuSlider, RuRangeSlider]
 selectors: [ru-slider, ru-range-slider]
 showcase: /choice-slider
 summary: Pick a number or a range by dragging along a bar, with the value shown on the bar itself
-layer: −2 (well), +1 (ruby fill)
+layer: −1 (well), +1 (ruby fill)
 related: [number-field, rating, compare-slider]
 ---
 
 # Slider
 
-A tall −2 well with a ruby fill and a grip; `ru-slider` picks one number, `ru-range-slider` picks
+A tall −1 well with a ruby fill and a grip; `ru-slider` picks one number, `ru-range-slider` picks
 a low and a high.
 
 ## Use it when / not when

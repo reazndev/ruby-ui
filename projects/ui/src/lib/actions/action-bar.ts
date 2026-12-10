@@ -14,7 +14,7 @@ interface TipText {
 const center = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
 
 /**
- * A −2 tray of actions with arrow-key focus and one tooltip that slides to the hot item and swaps
+ * A −1 tray of actions with arrow-key focus and one tooltip that slides to the hot item and swaps
  * its label in the direction of travel. Items are any controls marked `ruToolbarItem`; the label comes from `aria-label` and the key
  * hint from `aria-keyshortcuts`, so the accessible name and the tooltip never drift apart.
  *
@@ -33,7 +33,7 @@ const center = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
   host: {
     class: 'ru-toolbar ru-action-bar',
     'data-surface': 'well',
-    'data-layer': '-2',
+    'data-layer': '-1',
   },
   template: `
     <ng-content />

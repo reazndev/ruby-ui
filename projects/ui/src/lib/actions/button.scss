@@ -67,6 +67,7 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     &[data-press]:not([data-disabled]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
   }
   &[data-variant='danger'] {
+    --danger: var(--danger-solid);
     --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 34%));
     --s-bot: color-mix(in oklab, var(--danger), #000 20%);
     --s-ring: color-mix(in oklab, var(--danger), #000 24%);

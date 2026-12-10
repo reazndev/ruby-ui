@@ -92,7 +92,7 @@ export class TabsDemo {
         <span class="pill" ruShape ruLayer="1" ruPaint="control">Pill</span>
         <span class="pill sm" ruShape ruLayer="1" ruPaint="control">Small</span>
         <div class="rect" ruShape ruLayer="1"></div>
-        <div class="rect wide" ruShape ruLayer="-2"></div>
+        <div class="rect wide" ruShape ruLayer="-1"></div>
       </sc-section>
 
       <sc-section title="Notch">

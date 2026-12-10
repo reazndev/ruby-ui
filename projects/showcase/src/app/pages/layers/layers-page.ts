@@ -10,7 +10,6 @@ interface Tile {
 }
 
 const TILES: Tile[] = [
-  { layer: -2, name: '−2', label: 'Well' },
   { layer: -1, name: '−1', label: 'Field' },
   { layer: 0, name: '0', label: 'Ground' },
   { layer: 1, name: '+1', label: 'Surface' },
@@ -23,7 +22,7 @@ const TILES: Tile[] = [
   imports: [SC_KIT, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Layers" lede="Five layers, from a recessed well to a floating popup.">
+    <sc-page title="Layers" lede="Four layers, from a recessed field to a floating popup.">
       @for (theme of themes; track theme) {
         <sc-section [title]="theme === 'light' ? 'Light' : 'Dark'">
           <div class="board" [attr.data-theme]="theme">
@@ -35,7 +34,7 @@ const TILES: Tile[] = [
               }
             </div>
             <div class="nest">
-              <div class="tray" ruShape ruLayer="-2">
+              <div class="tray" ruShape ruLayer="-1">
                 @for (b of ['Cut', 'Copy', 'Paste']; track b) {
                   <span class="chip" ruShape ruLayer="1" ruPaint="control">{{ b }}</span>
                 }
@@ -62,7 +61,7 @@ const TILES: Tile[] = [
       color: var(--fg);
       box-shadow: inset 0 0 0 1px var(--row-line);
     }
-    .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
     .tile {
       display: grid;
       align-content: space-between;

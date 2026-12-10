@@ -143,7 +143,7 @@ const SETTLE_MS = 1600;
 
       <sc-section title="Morph">
         <div class="play">
-          <div class="stage" ruShape ruLayer="-2">
+          <div class="stage" ruShape ruLayer="-1">
             <ru-icon class="hero" [icon]="current()" [morph]="morph()" />
             <span class="name">{{ current().name }}</span>
             <span class="sources">

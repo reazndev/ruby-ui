@@ -37,7 +37,7 @@ function streamSteps(text: string, set: (soFar: string) => void): PreviewStep[] 
 }
 
 const QUESTION = 'Where should the composer sit?';
-const ANSWER = 'Ground it on a **−2 tray** and raise the card one step, so send can sit in the notch.';
+const ANSWER = 'Ground it on a **−1 tray** and raise the card one step, so send can sit in the notch.';
 const THOUGHTS = 'Start with the layers, then the notch.';
 
 /** A question gets its answer: thinking, a tool call, then the reply streams in word by word. */

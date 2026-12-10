@@ -18,7 +18,7 @@ the pointer and taps. It is decoration: hidden from screen readers.
 
 - A hero or section backdrop that should feel alive without content.
 - A loading tray while data is fetched, where a [preloader](preloaders.md) is too heavy.
-- Not for progress or values: use [dot-progress](dot-progress.md) or [donut-chart](donut-chart.md).
+- Not for progress or values: use [progress](progress.md) or [donut-chart](donut-chart.md).
 - Not for an ambient background behind text the user must read at high contrast.
 
 ## Quick start
@@ -69,14 +69,14 @@ defaults are `fg` at 8% and `accent-fg`.
 <style>.bg { --ru-grid-lit: var(--fg-2); }</style>
 
 <!-- Loading tray -->
-<div class="tray" style="height: 120px" ruShape ruLayer="-2">
+<div class="tray" style="height: 120px" ruShape ruLayer="-1">
   <ru-motion-grid pattern="twinkle" cell="plus" [size]="16" />
 </div>
 ```
 
 ## Design advice
 
-- Put it in a well or a tray (`ruLayer="-2"`) or on the page ground. The lit colour is accent-fg,
+- Put it in a well or a tray (`ruLayer="-1"`) or on the page ground. The lit colour is accent-fg,
   so it reads in both themes without changes.
 - Use `tile` on bigger trays and `dot` on heroes; keep one cell style per view.
 - Lower the lit colour to `--fg-2` for neutral pages where ruby would compete with the call to

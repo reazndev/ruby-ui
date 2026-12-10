@@ -1,11 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   DitherAlgorithm,
-  DotIconName,
   RuAscii,
   RuDither,
-  RuDotIcon,
-  RuDotLoader,
   RuField,
   RuIcon,
   RuInput,
@@ -58,31 +55,6 @@ export class AsciiPreview {
     previewLoop(this.looks.map((l) => () => this.look.set(l)));
   }
 }
-
-/** One dot grid morphing between pictures. */
-@Component({
-  selector: 'sc-dot-matrix-preview',
-  imports: [RuDotIcon],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-dot-icon [name]="icon()" [dot]="11" />`,
-})
-export class DotMatrixPreview {
-  protected readonly icon = signal<DotIconName>('heart');
-
-  constructor() {
-    previewLoop((['heart', 'bolt', 'smile', 'star'] as const).map((n) => () => this.icon.set(n)));
-  }
-}
-
-/** The waiting state in dots, large and small. Its own loop, held still at Instant. */
-@Component({
-  selector: 'sc-dot-loader-preview',
-  imports: [RuDotLoader],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-dot-loader [dot]="8" /><ru-dot-loader [dot]="4" />`,
-  styles: ':host { display: flex; align-items: center; gap: 24px; }',
-})
-export class DotLoaderPreview {}
 
 /** A query types itself; the matching command moves to the top. */
 @Component({

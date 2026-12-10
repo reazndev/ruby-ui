@@ -10,7 +10,7 @@ import { sampleRows, sampleText } from './placeholder';
 import { RuScrollFade } from '../layout/scroll-fade';
 
 /**
- * - `well`: rows sit in one recessed (−2) well whose top and bottom edges fade while it scrolls.
+ * - `well`: rows sit in one recessed (−1) well whose top and bottom edges fade while it scrolls.
  * - `lines`: rows on the ground with row lines.
  */
 export type RuVirtualListLook = 'well' | 'lines';
@@ -42,7 +42,7 @@ export class RuVirtualItem<T = unknown> {
   host: { class: 'ru-vlist', '[attr.data-look]': 'look()', '[style.--row-h.px]': 'itemSize()' },
   template: `
     @if (look() === 'well') {
-      <span class="ru-vlist-well" ruShape ruLayer="-2" aria-hidden="true"></span>
+      <span class="ru-vlist-well" ruShape ruLayer="-1" aria-hidden="true"></span>
     }
     @if (sampling()) {
       <div class="ru-vlist-viewport">

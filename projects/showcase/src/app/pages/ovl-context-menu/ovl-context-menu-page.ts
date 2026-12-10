@@ -9,7 +9,7 @@ import { SC_KIT } from '../../kit/kit';
   template: `
     <sc-page title="Context menu" lede="Right-click or long press. The menu grows from the pointer; a submenu grows out of its row.">
       <sc-section title="Canvas">
-        <div class="area" ruShape ruLayer="-2" [ruContextMenuTrigger]="canvas">Right-click or long press</div>
+        <div class="area" ruShape ruLayer="-1" [ruContextMenuTrigger]="canvas">Right-click or long press</div>
       </sc-section>
     </sc-page>
 

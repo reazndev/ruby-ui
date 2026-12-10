@@ -11,10 +11,15 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { dotHash } from '../../dot-matrix/dot-frame';
-import { RuThemeWatch } from '../../dot-matrix/dot-matrix';
 import { RuMotion } from '../../foundations/motion/motion';
+import { RuThemeWatch } from '../../services/theme-watch';
 import { g2Box } from '../cursor/g2';
+
+/** A stable pseudo-random 0..1 per cell, so each cell keeps its own rate and phase. */
+function cellHash(x: number, y: number, seed = 0): number {
+  const s = Math.sin(x * 12.9898 + y * 78.233 + seed * 37.719) * 43758.5453;
+  return s - Math.floor(s);
+}
 
 /**
  * - `wave`: a diagonal swell sweeps across the grid.
@@ -56,8 +61,8 @@ function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, ri
       return v * v * v;
     }
     case 'twinkle': {
-      const rate = 0.7 + dotHash(x, y, 7) * 1.1;
-      const v = Math.max(0, Math.sin(t * rate * 2.2 + dotHash(x, y, 11) * Math.PI * 2));
+      const rate = 0.7 + cellHash(x, y, 7) * 1.1;
+      const v = Math.max(0, Math.sin(t * rate * 2.2 + cellHash(x, y, 11) * Math.PI * 2));
       return v ** 14;
     }
     default: {

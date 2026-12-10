@@ -5,7 +5,7 @@ classes: [RuRoster, RuLetterRoll]
 selectors: [ru-roster, ru-letter-roll]
 showcase: /sig-roster
 summary: An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter
-layer: none (the tray variant sits in a −2 well; the stack tooltip is +2)
+layer: none (the tray variant sits in a −1 well; the stack tooltip is +2)
 related: [avatar-group, hover-zone, auto-skeleton]
 ---
 
@@ -48,7 +48,7 @@ team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/
 | Variant | Looks like | Use it for |
 |---|---|---|
 | `display` (default) | A hero-sized name that rolls, with a ruby dot that springs to the hot avatar | A header or section where one name at a time is the point |
-| `tray` | Round-square avatars in a −2 well; the hot one grows and the name rolls below | Dense panels, sidebars, cards with several people |
+| `tray` | Round-square avatars in a −1 well; the hot one grows and the name rolls below | Dense panels, sidebars, cards with several people |
 | `stack` | Overlapping circles that fan apart on hover, with a tooltip that slides between them | Rows and cards where the faces should read as a group |
 
 - `max` shows that many avatars; the rest gather in a `+N` chip. The default shows all.

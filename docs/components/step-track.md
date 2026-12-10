@@ -5,7 +5,7 @@ classes: [RuStepTrack]
 selectors: [ru-step-track]
 showcase: /pat-onboarding
 summary: A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is
-layer: "−2 (grooves), ruby fill"
+layer: "−1 (grooves), ruby fill"
 related: [stepper, onboarding-checklist, progress]
 ---
 

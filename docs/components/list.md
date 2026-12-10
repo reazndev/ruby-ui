@@ -5,7 +5,7 @@ classes: [RuList, RuListItem]
 selectors: [ru-list, [ruListItem], ru-list-item]
 showcase: /disp-list
 summary: A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection
-layer: +1 (the selected row's thumb), −2 well in the tray look
+layer: +1 (the selected row's thumb), −1 well in the tray look
 related: [selectable-list, sidebar, accordion, description-list, menu]
 ---
 

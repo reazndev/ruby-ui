@@ -67,13 +67,13 @@ activate(id: string) {
 ## Options
 
 - `ru-option-list` `look`: `pill` (default) is a soft fill on a +1 card; `raised` is a +1 thumb in a
-  −2 well; `tint` is a faint ruby tint for lists with checkboxes.
+  −1 well; `tint` is a faint neutral tint for lists with checkboxes.
 - `ru-option-list` `quiet`: hides the highlight until the pointer is inside. Pass `!focused` for a
   list in the page; a popup is always engaged.
 - `ru-option-list` `rest`: the option the highlight rests on while the list is quiet.
 - `ru-option-content` `mark`: `check` (trailing check, single choice), `box` (leading box, several),
   `none`. `query` bolds the matching letters of the label.
-- `ru-segments` `look`: `tint` (focused segment gets a ruby tint) or `thumb` (a raised thumb springs
+- `ru-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a raised thumb springs
   to the focused segment). It is two-way bound through `values`.
 
 ## Patterns

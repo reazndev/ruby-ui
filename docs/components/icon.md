@@ -6,7 +6,7 @@ selectors: [ru-icon]
 showcase: /icons
 summary: A stroke icon from the ruby-ui set that morphs point by point into any other icon, for every glyph in the UI
 layer: none (badge mode draws a +1 circle)
-related: [icon-state, icon-button, button, dot-icon]
+related: [icon-state, icon-button, button]
 ---
 
 # Icon
@@ -19,7 +19,6 @@ the strokes morph point by point into the new one.
 - Use it for any glyph: in buttons, menus, fields, chips, list rows and headings.
 - An action that shows busy, done or error: [icon-state](icon-state.md).
 - An icon-only control: [icon-button](icon-button.md), which needs a label and a tooltip.
-- A pixel-style glyph: [dot-icon](dot-icon.md).
 - To find an icon name, open the Icon library page (`/icon-library`).
 
 ## Quick start
