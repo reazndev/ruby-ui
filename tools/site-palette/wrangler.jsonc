@@ -1,0 +1,14 @@
+{
+  "name": "site-palette",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "browser": { "binding": "BROWSER" },
+  "kv_namespaces": [{ "binding": "RESULTS", "id": "ba78c1fc0e0f4cdd9e619070ff394ad5" }],
+  // The free plan allows ten browser minutes a day; a render takes at most ten seconds.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 4, "period": 60 } },
+    { "name": "LIMITER_ALL", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } },
+  ],
+}

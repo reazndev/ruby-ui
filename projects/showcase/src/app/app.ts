@@ -23,6 +23,8 @@ import {
   RuInput,
   RuKbd,
   RuMotion,
+  RuPopover,
+  RuPopoverTrigger,
   RuSearch,
   RuSearchClear,
   RuSegmented,
@@ -33,6 +35,7 @@ import {
   ruMenu,
   ruMonitor,
   ruMoon,
+  ruPalette,
   ruSearch,
   ruSun,
 } from '@reazndev/ruby-ui';
@@ -41,6 +44,8 @@ import { BROWSE_SEARCH_ID } from './browse/search-id';
 import { isRecent } from './pages/changelog/changelog-data';
 import { LATEST_CHANGES } from './pages/changelog/latest';
 import { PAGES, PAGE_GROUPS, ShowcasePage } from './pages/registry';
+import { SitePalette } from './site-palette/site-palette';
+import { SitePaletteForm } from './site-palette/site-palette-form';
 
 const COLLAPSED_KEY = 'sc-collapsed';
 
@@ -74,6 +79,9 @@ function isEditable(target: EventTarget | null): boolean {
     RuSearchClear,
     RuKbd,
     RuButton,
+    RuPopover,
+    RuPopoverTrigger,
+    SitePaletteForm,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.scss',
@@ -160,10 +168,21 @@ function isEditable(target: EventTarget | null): boolean {
           <ng-container [ngTemplateOutlet]="speedControl" />
           <ng-container [ngTemplateOutlet]="themeControl" />
         }
+        <button
+          ruIconButton
+          round
+          [icon]="paletteIcon"
+          aria-label="Colors from a site"
+          [ruPopoverTrigger]="palettePanel"
+          ruPopoverTriggerPlacement="bottom-end"
+        ></button>
       </header>
       <main id="sc-main" class="content" tabindex="-1"><router-outlet /></main>
     </ng-template>
 
+    <ng-template #palettePanel>
+      <ru-popover><sc-site-palette-form /></ru-popover>
+    </ng-template>
     <ng-template #speedControl>
       <ru-segmented class="speed" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
         @for (s of speeds; track s.name; let i = $index) {
@@ -195,6 +214,7 @@ export class App {
   ] as const;
   protected readonly searchIcon = ruSearch;
   protected readonly menuIcon = ruMenu;
+  protected readonly paletteIcon = ruPalette;
 
   private readonly groups = PAGE_GROUPS.map((name) => ({ name, pages: PAGES.filter((p) => p.group === name) })).filter(
     (g) => g.pages.length,
@@ -236,7 +256,14 @@ export class App {
   private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filter');
 
   constructor() {
-    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => this.revealActive());
+    // Created at start so a palette picked on an earlier visit applies before the popover opens.
+    inject(SitePalette);
+    effect(() => !this.narrow() && this.drawerOpen.set(false));
+
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {
+      this.drawerOpen.set(false);
+      this.revealActive();
+    });
   }
 
   /** While filtering every matching group shows open. */

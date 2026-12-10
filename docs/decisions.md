@@ -28,6 +28,7 @@
 | Reduced motion | `prefers-reduced-motion` always wins over a stored speed until the user changes speed on purpose; countdown rings hold still; timers pause on hover and focus |
 | Icon buttons | Superseded on 2026-11-20: a ghost G2 square is the default; `variant="raised" round` gives the raised circle |
 | Control labels | 500 14px for every control label (switch, checkbox, radio, settings row), not the sketch's 400 13px |
+| Colors from a site (showcase) | A Cloudflare Worker (`tools/site-palette`) renders the page with Browser Rendering and picks the ground by painted area and the accent by where it is used; the showcase rebuilds the ruby scale from the accent and tints the neutrals toward the ground in a runtime stylesheet. The library's tokens stay as they are |
 | Font | Figtree Round by default, our own rounded cut of Figtree (2026-12-10). It and plain Figtree ship with the library as woff2 files, so no page loads Google Fonts; privacy browsers such as Helium block it and the fallback font threw centring off |
 | Monospace | Figtree Round everywhere except code blocks, diffs, kbd-free ASCII art and ASCII renderers, which need a monospace font to align |
 | Versions | New components ship 2–3 versions side by side in the showcase; the user picks later (done on 2026-11-20, see below) |
