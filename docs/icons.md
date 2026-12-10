@@ -83,12 +83,17 @@ Each icon is its own file (`projects/ui/src/lib/icons/set/<name>.ts`) and its ow
 only bundle the icons they import, with both drawings. `RU_ICONS` (`all.ts`) lists them all and
 pulls in the whole set, about 6 MB. Bundlers put a file in the main chunk when the main entry
 can reach it, and every icon file is reachable through the library's barrel. So `RU_ICONS` used on
-a lazy page still lands in the main bundle. The showcase's Icons and Icon library pages fetch
+a lazy page still lands in the main bundle. The showcase's Icons page fetches
 `projects/showcase/public/icons.json` (written by the build) for that reason.
 
-The showcase's **Icon library** page (`/icon-library`) shows every icon with its Lucide (L) and
-Hugeicons (H) drawings side by side, filtered by name and by set. Picking one shows its export, both
-source names and the morph between its drawings; the URL keeps it (`/icon-library?icon=bell`).
+The showcase's **Icons** page (`/icons`) shows the morph and state demos, then every icon with its
+Lucide (L) and Hugeicons (H) drawings side by side, searchable by name and filterable to icons in
+both sets. Picking one shows its export and both source names; the URL keeps it
+(`/icons?icon=bell`). The panel's set switch is the page's only one, so the preview and the demos
+morph together. Its stroke slider sets `--icon-stroke` and its morph style applies to every icon
+on the page. The usage
+snippet, a `ru-code-block`, names the morph style, set and stroke when they differ from
+`ru-icon`'s defaults. `/icon-library` redirects there.
 
 ## Normalization (build time)
 
