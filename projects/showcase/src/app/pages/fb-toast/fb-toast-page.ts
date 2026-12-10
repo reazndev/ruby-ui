@@ -66,11 +66,12 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
         </div>
       </sc-section>
 
-      <sc-section title="With action and dismiss">
+      <sc-section title="Action or dismiss">
         <div class="grid">
-          <ru-toast-card heading="Block deleted" actionLabel="Undo" closable />
-          <ru-toast-card status="danger" heading="Can’t save while offline" actionLabel="Retry" closable />
-          <ru-toast-card status="success" heading="Your CV is live" actionLabel="Open" closable />
+          <ru-toast-card heading="Block deleted" actionLabel="Undo" />
+          <ru-toast-card status="danger" heading="Can’t save while offline" actionLabel="Retry" />
+          <ru-toast-card status="success" heading="Your CV is live" actionLabel="Open" />
+          <ru-toast-card status="success" heading="Link copied" closable />
         </div>
       </sc-section>
     </sc-page>

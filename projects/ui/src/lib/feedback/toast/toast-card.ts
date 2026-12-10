@@ -14,7 +14,8 @@ export type RuToastStatus = RuStatus | 'loading';
  * preview. The glyph morphs when the status changes, and spins while loading.
  *
  *   <ru-toast-card status="success" heading="Link copied" />
- *   <ru-toast-card heading="Block deleted" actionLabel="Undo" closable />
+ *   <ru-toast-card heading="Block deleted" actionLabel="Undo" />
+ *   <ru-toast-card status="success" heading="Link copied" closable />
  */
 @Component({
   selector: 'ru-toast-card',
@@ -27,7 +28,7 @@ export type RuToastStatus = RuStatus | 'loading';
       @if (actionLabel(); as label) {
         <button ruButton size="sm" class="action" (click)="action.emit()">{{ label }}</button>
       }
-      @if (closable()) {
+      @if (closable() && !actionLabel()) {
         <button ruIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss.emit()"></button>
       }
     </div>
@@ -41,7 +42,10 @@ export class RuToastCard {
   readonly status = input<RuToastStatus>('neutral');
   readonly heading = input.required<string>();
   readonly actionLabel = input<string>();
-  /** Shows a dismiss button at the end of the pill on hover and keyboard focus. */
+  /**
+   * Shows a dismiss button at the end of the pill on hover and keyboard focus. A toast with an
+   * action leaves it out: the action already ends the toast, and an x beside it would only push it in.
+   */
   readonly closable = input(false, { transform: booleanAttribute });
 
   readonly action = output<void>();

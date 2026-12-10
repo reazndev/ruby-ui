@@ -70,7 +70,7 @@ save(): void {
 | `duration` | ms, default 4000 | Time on screen. Loading toasts stay until updated, whatever the duration |
 
 The static `ru-toast-card` has the same `status` and `heading`, plus `actionLabel`
-(outputs `action`), and `closable` (outputs `dismiss`).
+(outputs `action`), and `closable` (outputs `dismiss`; ignored when there is an action).
 
 ## Patterns
 
@@ -109,7 +109,8 @@ ref.update({ title: 'Deployed', status: 'success' });
   (WCAG 2.2.1). Hover does the same.
 - Motion: a new toast enters from its edge on the spring, with a short blur. Older toasts tuck behind
   the newest one. A toast leaves toward its edge, or along the swipe.
-- The dismiss button sits at the end of the pill, shows on hover or focus and is labelled "Dismiss". It keeps its space while hidden, so nothing shifts.
+- A toast without an action has a dismiss button at the end of the pill. It shows on hover or focus, is labelled "Dismiss" and keeps its space while hidden, so nothing shifts.
+- A toast with an action has no dismiss button: the action ends it, swipe dismisses it, and it stays at least 10 seconds before it leaves by itself.
 
 ## Gotchas
 
