@@ -77,7 +77,7 @@ sc-browse-card[data-size='compact'] {
   .stage { grid-area: stage; height: 52px; margin: 0; border-radius: calc(var(--r-card) - 8px); }
   .play { padding: 0; }
   // Quiet glyphs: the live previews carry the colour.
-  .stage { --dot-c0: var(--fg-3); --dot-glow: 0; --dot-well-ring: transparent; }
+  .glyph { font-size: 22px; color: var(--fg-3); }
   .name { grid-area: name; align-self: end; }
   .group { grid-area: group; align-self: start; }
 }

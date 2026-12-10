@@ -5,7 +5,6 @@ import {
   RuBentoItem,
   RuButton,
   RuChip,
-  RuDotText,
   RuFeatureCard,
   RuProgress,
   RuSlidingNumber,
@@ -18,7 +17,7 @@ const need = (level: number) => 100 + level * 25;
 /** The feature bento: small, playable versions of what the bot does in a server. */
 @Component({
   selector: 'lr-features',
-  imports: [RuBento, RuBentoItem, RuFeatureCard, RuSlidingNumber, RuProgress, RuAvatar, RuButton, RuChip, RuDotText],
+  imports: [RuBento, RuBentoItem, RuFeatureCard, RuSlidingNumber, RuProgress, RuAvatar, RuButton, RuChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-bento rowHeight="220px">
@@ -55,7 +54,7 @@ const need = (level: number) => 100 + level * 25;
       </ru-feature-card>
 
       <ru-feature-card ruBentoItem heading="Time zones" text="-time @friend shows their local time.">
-        <ru-dot-text class="clock" [text]="clock()" [cells]="5" align="center" [dot]="5" />
+        <span class="clock">{{ clock() }}</span>
       </ru-feature-card>
 
       <ru-feature-card ruBentoItem cols="2" heading="Clownboard" text="Enough clown votes and the message goes on the board.">
@@ -88,7 +87,7 @@ const need = (level: number) => 100 + level * 25;
     .coins small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--fg-3); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0 12px; }
-    .clock { color: var(--accent-fg); }
+    .clock { color: var(--accent-fg); font: 600 40px/1 var(--font); font-variant-numeric: tabular-nums; }
     .clown { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .clown button { font-variant-numeric: tabular-nums; }
     .note { color: var(--fg-3); font-size: 13px; }

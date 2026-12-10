@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import {
   RuAttachment,
   RuButton,
-  RuDotRing,
+  RuProgress,
   RuIcon,
   RuIconButton,
   RuIsland,
@@ -25,7 +25,7 @@ import { previewLoop } from '../preview';
 /** The island hangs from the top edge and morphs between a call, an upload and rest. */
 @Component({
   selector: 'sc-island-preview',
-  imports: [RuIsland, RuIslandState, RuIcon, RuWaveform, RuDotRing],
+  imports: [RuIsland, RuIslandState, RuIcon, RuWaveform, RuProgress],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-island [state]="state()">
@@ -34,7 +34,7 @@ import { previewLoop } from '../preview';
       </ng-template>
       <ng-template ruIslandState="progress">
         <span class="row">
-          <ru-dot-ring label="Upload" [value]="upload()" [max]="100" [size]="9" [dot]="3" text="" />
+          <ru-progress variant="ring" [value]="upload()" [size]="27" aria-label="Upload" />
           <span>Uploading</span>
           <span class="time">{{ upload() }}%</span>
         </span>

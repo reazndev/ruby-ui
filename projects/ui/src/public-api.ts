@@ -27,9 +27,6 @@ export * from './lib/overlays';
 // Effects
 export * from './lib/effects';
 
-// Dot matrix
-export * from './lib/dot-matrix';
-
 // Pixel effects
 export * from './lib/pixel/pixel';
 export * from './lib/gradient';

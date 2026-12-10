@@ -7,7 +7,7 @@ import {
   RuButton,
   RuCtaBand,
   RuCtaLook,
-  RuDotLoader,
+  RuSpinner,
   RuFaq,
   RuFeatureCard,
   RuLogoStrip,
@@ -93,10 +93,10 @@ export class LandingPreview {
   }
 }
 
-/** A feature bento whose demos play: a number slides, a switch flips, dots wait. */
+/** A feature bento whose demos play: a number slides, a switch flips, a spinner waits. */
 @Component({
   selector: 'sc-bento-preview',
-  imports: [RuBlock, RuBento, RuBentoItem, RuFeatureCard, RuSlidingNumber, RuSwitch, RuDotLoader],
+  imports: [RuBlock, RuBento, RuBentoItem, RuFeatureCard, RuSlidingNumber, RuSwitch, RuSpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-block eyebrow="Features" heading="Small parts you feel everywhere" [layout]="layout()">
@@ -107,8 +107,8 @@ export class LandingPreview {
         <ru-feature-card ruBentoItem [cols]="2" heading="Springs, not toggles" text="Thumbs land with a little give.">
           <ru-switch [checked]="on()">Auto-deploy</ru-switch>
         </ru-feature-card>
-        <ru-feature-card ruBentoItem [cols]="2" heading="Dot matrix" text="Loaders, dot by dot.">
-          <ru-dot-loader [dot]="7" />
+        <ru-feature-card ruBentoItem [cols]="2" heading="Quiet loading" text="A spinner that waits calmly.">
+          <ru-spinner [size]="28" />
         </ru-feature-card>
       </ru-bento>
     </ru-block>

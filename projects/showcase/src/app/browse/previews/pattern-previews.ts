@@ -9,7 +9,6 @@ import {
   RuAuthSurface,
   RuButton,
   RuContentSwap,
-  RuDotIcon,
   RuIcon,
   RuOnboardingChecklist,
   RuOnboardingStep,
@@ -242,12 +241,10 @@ export class OnboardingPreview {
 /** The form sends a code and slides to the next step, then shows on a raised card and in a well. */
 @Component({
   selector: 'sc-auth-preview',
-  imports: [RU_AUTH_FORM, RuDotIcon],
+  imports: [RU_AUTH_FORM],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-auth-form [surface]="surface()" [step]="step()" [pending]="pending()">
-      <ru-dot-icon ruAuthBrand name="heart" [dot]="3" />
-    </ru-auth-form>
+    <ru-auth-form [surface]="surface()" [step]="step()" [pending]="pending()"></ru-auth-form>
   `,
   styles: ':host { align-self: center; }',
 })
