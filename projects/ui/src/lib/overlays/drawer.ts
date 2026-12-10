@@ -7,13 +7,14 @@ import {
   ViewEncapsulation,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
 import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
-import { RuLayer, RuShape } from '../foundations/shape';
+import { RuLayer, RuShape, handleShape } from '../foundations/shape';
 import { RuScrollFade } from '../layout/scroll-fade';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
@@ -32,7 +33,8 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
  *   <ng-template #sheet><ru-drawer [snapPoints]="[0.5, 1]">…</ru-drawer></ng-template>
  *
  * Snap points are visible fractions of the panel, smallest first; 1 is fully open. Dragging past
- * the lowest point (or flicking down from it) closes the drawer. The handle is a −1 pill.
+ * the lowest point (or flicking down from it) closes the drawer. The handle is a −1 pill with a
+ * bump on the side it can go: down when fully open; a plain pill when it can go both ways.
  */
 @Component({
   selector: 'ru-drawer',
@@ -59,7 +61,7 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
       (pointerdown)="press($event)"
     >
       @if (side() === 'bottom') {
-        <span class="ru-drawer-handle" ruShape ruLayer="-1" aria-hidden="true"></span>
+        <span #handle class="ru-drawer-handle" [ruShape]="handleKind" ruLayer="-1" aria-hidden="true"></span>
       }
       <div class="ru-drawer-content" ruScrollFade="y"><ng-content /></div>
     </div>
@@ -84,10 +86,14 @@ export class RuDrawer {
     return travel > 0 ? Math.max(0, Math.min(1, (this.size() - this.offset()) / travel)) : 1;
   });
 
+  protected readonly handleKind = handleShape;
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
+  private readonly handle = viewChild('handle', { read: RuShape });
   private readonly ref = injectDialogRef();
   private readonly injector = inject(Injector);
-  private snapIndex = 0;
+  private readonly snapIndex = signal(0);
+  /** At the top snap point the sheet only goes down. */
+  private readonly atTop = computed(() => this.snapIndex() >= this.snapPoints().length - 1);
 
   constructor() {
     let observer: ResizeObserver | null = null;
@@ -97,6 +103,16 @@ export class RuDrawer {
       this.measure();
     });
     inject(DestroyRef).onDestroy(() => observer?.disconnect());
+    // The bump appears as the drawer opens and springs when the snap point changes.
+    let drawn = false;
+    effect(() => {
+      const handle = this.handle();
+      const vars = { '--bump-down': this.atTop() ? 1 : 0 };
+      if (!handle) return;
+      if (drawn) void handle.animateTo(vars);
+      else handle.setVars(vars);
+      drawn = true;
+    });
   }
 
   private get vertical(): boolean {
@@ -106,7 +122,7 @@ export class RuDrawer {
   private measure(): void {
     const el = this.panel().nativeElement;
     this.size.set(this.vertical ? el.offsetHeight : el.offsetWidth);
-    if (!this.dragging()) this.offset.set(this.restAt(this.snapIndex));
+    if (!this.dragging()) this.offset.set(this.restAt(this.snapIndex()));
   }
 
   /** Offset for a snap index. */
@@ -180,7 +196,7 @@ export class RuDrawer {
       afterNextRender(() => this.ref.close(), { injector: this.injector });
       return;
     }
-    this.snapIndex = offsets.indexOf(target);
+    this.snapIndex.set(offsets.indexOf(target));
     this.offset.set(target);
   }
 }

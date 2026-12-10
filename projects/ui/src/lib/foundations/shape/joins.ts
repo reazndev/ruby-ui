@@ -211,3 +211,41 @@ export const edgeNotchShape: SingleShapeKind = (ctx) => {
   ];
   return { points: local.map(([pt]) => frame.to(pt, w, h)), radii: local.map(([, r]) => r) };
 };
+
+/**
+ * Drag handle: a pill with a bump on each side it can be dragged toward. The bump's walls slope out
+ * at 45°, so its rounded tip and the concave `--join-radius` (3px) joins both fit at full size.
+ * The bumps draw outside the box, so the handle keeps its size. `--bump-up` and `--bump-down`
+ * (0–1) grow each bump to `--bump-depth` (3px); spring them with `RuShape.animateTo()` to swap
+ * direction. `--bump-width` (30% of the pill) is the tip's width, `--bump-radius` (3px) its corners.
+ */
+export const handleShape: SingleShapeKind = (ctx) => {
+  const { width: W, height: H } = ctx;
+  const depth = ctx.length('--bump-depth', 3);
+  const tip = ctx.length('--bump-width', W * 0.3) / 2;
+  const pill = H / 2;
+  const r = ctx.length('--bump-radius', 3);
+  const join = ctx.length('--join-radius', 3);
+  const cx = W / 2;
+  // One bump along an edge at y, reaching out by d (negative is up), listed in clockwise order.
+  const bump = (y: number, d: number, dir: 1 | -1): [Point, number][] => {
+    const base = tip + Math.abs(d);
+    return [
+      [[cx - dir * base, y], join],
+      [[cx - dir * tip, y + d], r],
+      [[cx + dir * tip, y + d], r],
+      [[cx + dir * base, y], join],
+    ];
+  };
+  const up = depth * ctx.length('--bump-up', 0);
+  const down = depth * ctx.length('--bump-down', 0);
+  const ring: [Point, number][] = [
+    [[0, 0], pill],
+    ...(up > JOIN ? bump(0, -up, 1) : []),
+    [[W, 0], pill],
+    [[W, H], pill],
+    ...(down > JOIN ? bump(H, down, -1) : []),
+    [[0, H], pill],
+  ];
+  return { points: ring.map(([p]) => p), radii: ring.map(([, radius]) => radius) };
+};

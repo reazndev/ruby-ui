@@ -98,6 +98,9 @@ import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
 - Motion: the panel follows the finger and pulls back like a rubber band past fully open. On
   release it snaps to the nearest point, or moves one point on a quick flick, and closes past the
   lowest point. The backdrop fades as the panel is dragged down.
+- The handle shows where the sheet can go. Fully open, it has a small bump on its lower side,
+  because the sheet can only go down. At a lower snap point it can go both ways, so the handle is
+  a plain pill. The bump grows and shrinks with a spring when the snap point changes.
 
 ## Gotchas
 
