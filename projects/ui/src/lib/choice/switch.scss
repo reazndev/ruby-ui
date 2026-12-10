@@ -63,7 +63,7 @@
   @include choice.hover-paint('p1');
 }
 
-// The glyph morphs from a cross to a check and turns ruby.
+// The glyph morphs from a cross to a check and brightens; the ruby track alone carries the state color.
 .glyph {
   --icon-stroke: var(--icon-stroke-mark);
   font-size: 12px;
@@ -71,5 +71,5 @@
   transition: color var(--t-hover) var(--ease-out);
 }
 :host([data-checked]) .glyph {
-  color: var(--accent-fg);
+  color: var(--fg-2);
 }
