@@ -19,6 +19,7 @@
             "tsConfig": "projects/ui/tsconfig.lib.json",
             "assets": [
               { "glob": "*.scss", "input": "projects/ui/styles", "output": "styles" },
+              { "glob": "**/*", "input": "projects/ui/fonts", "output": "fonts" },
               { "glob": "LICENSE", "input": ".", "output": "." }
             ]
           },
