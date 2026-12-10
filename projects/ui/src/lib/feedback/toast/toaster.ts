@@ -15,8 +15,6 @@ export interface RuToastData {
 
 export interface RuToastOptions extends RuToastData {
   placement?: RuToastPlacement;
-  /** Washes the card in the status color. */
-  tint?: boolean;
   /** Time on screen in ms. Loading toasts stay until they are updated. */
   duration?: number;
 }
@@ -36,7 +34,6 @@ export interface RuToastPromiseMessages<T> {
 
 export interface RuToasterDefaults {
   placement: RuToastPlacement;
-  tint: boolean;
   duration: number;
 }
 
@@ -44,7 +41,7 @@ export interface RuToasterDefaults {
 export type RuToastPlacement = NgpToastConfig['placement'];
 type SwipeDirection = NgpToastConfig['swipeDirections'][number];
 
-const DEFAULTS: RuToasterDefaults = { placement: 'bottom-end', tint: false, duration: 4000 };
+const DEFAULTS: RuToasterDefaults = { placement: 'bottom-end', duration: 4000 };
 /** A toast with an action stays at least this long, so keyboard and screen-reader users can reach it. */
 const ACTION_MIN_DURATION = 10_000;
 
@@ -89,10 +86,10 @@ export class RuToaster {
   private readonly doc = inject(DOCUMENT);
 
   show(input: string | RuToastOptions): RuToastRef {
-    const { placement = this.defaults.placement, tint = this.defaults.tint, duration: asked, ...data } = asData(input) as RuToastOptions;
+    const { placement = this.defaults.placement, duration: asked, ...data } = asData(input) as RuToastOptions;
     const duration = asked ?? (data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
     const loading = data.status === 'loading';
-    let context: RuToastContext = { data, tint };
+    let context: RuToastContext = { data };
     const ref: NgpToastRef<RuToastContext> = this.manager.show(RuToast, {
       context,
       placement,

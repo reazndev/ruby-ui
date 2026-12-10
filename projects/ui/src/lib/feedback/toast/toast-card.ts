@@ -35,14 +35,11 @@ export type RuToastStatus = RuStatus | 'loading';
   styleUrl: './toast-card.scss',
   host: {
     '[attr.data-status]': 'status()',
-    '[attr.data-tint]': 'tint() ? "" : null',
   },
 })
 export class RuToastCard {
   readonly status = input<RuToastStatus>('neutral');
   readonly heading = input.required<string>();
-  /** Washes the card in the status color: green, amber, blue or red, gray while loading. Neutral stays plain. */
-  readonly tint = input(false, { transform: booleanAttribute });
   readonly actionLabel = input<string>();
   /** Shows a dismiss button at the end of the pill on hover and keyboard focus. */
   readonly closable = input(false, { transform: booleanAttribute });

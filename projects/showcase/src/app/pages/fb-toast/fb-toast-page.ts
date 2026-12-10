@@ -44,7 +44,6 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
           <button ruButton variant="primary" (click)="show()">Show</button>
           <button ruButton [icon]="retry" (click)="promise()">Promise</button>
           <ru-select class="place" [options]="placements" [(value)]="placement" aria-label="Placement" />
-          <ru-switch [(checked)]="tint">Tint</ru-switch>
           <ru-switch [(checked)]="withAction">Action</ru-switch>
           <ru-segmented [value]="duration()" (valueChange)="duration.set($event ?? 4000)" aria-label="Duration">
             @for (d of durations; track d) {
@@ -59,18 +58,10 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
         </div>
       </sc-section>
 
-      <sc-section title="Plain">
+      <sc-section title="Statuses">
         <div class="grid">
           @for (s of statuses; track s.title) {
             <ru-toast-card [status]="s.status!" [heading]="s.title" />
-          }
-        </div>
-      </sc-section>
-
-      <sc-section title="Tinted">
-        <div class="grid">
-          @for (s of statuses; track s.title) {
-            <ru-toast-card tint [status]="s.status!" [heading]="s.title" />
           }
         </div>
       </sc-section>
@@ -99,7 +90,6 @@ export class FbToastPage {
   protected readonly placements = PLACEMENTS;
   protected readonly placement = signal<RuToastPlacement>('bottom-end');
   protected readonly status = signal<RuToastStatus>('success');
-  protected readonly tint = signal(false);
   protected readonly withAction = signal(false);
   protected readonly duration = signal(4000);
   protected readonly durations = [2000, 4000, 10000];
@@ -120,7 +110,6 @@ export class FbToastPage {
     this.toaster.show({
       ...base,
       placement: this.placement(),
-      tint: this.tint(),
       duration: this.duration(),
       action: this.withAction() ? { label: pick === 'danger' ? 'Retry' : 'Undo', run: () => {} } : undefined,
     });
@@ -137,7 +126,7 @@ export class FbToastPage {
           success: (n) => ({ title: `Published in ${n} s`, action: { label: 'Open', run: () => {} } }),
           error: { title: 'Publish timed out', action: { label: 'Retry', run: () => this.promise() } },
         },
-        { placement: this.placement(), tint: this.tint() },
+        { placement: this.placement() },
       )
       .catch(() => {});
   }

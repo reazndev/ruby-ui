@@ -7,10 +7,6 @@
   font-size: 14px;
   line-height: 1.35;
   @include status.vars;
-  &[data-status='loading'] {
-    --st: var(--gray-300);
-    --st-on: var(--fg);
-  }
 }
 
 // One line in a pill. A long line wraps instead of being cut; the 24px radius keeps the one-line
@@ -34,18 +30,6 @@
 }
 :host([data-status='neutral']) .glyph { color: var(--fg-3); }
 :host([data-status='loading']) .glyph { color: var(--fg-2); }
-
-// Tint: the +2 paint with the status color mixed in, a little more at the bottom and a lot in the
-// outline. The stops transition, so a promise toast fades from gray to its result. Neutral stays plain.
-:host([data-tint]:not([data-status='neutral'])) .surface {
-  --s-top: color-mix(in oklab, var(--p2-top), var(--st) var(--ru-toast-tint, 9%));
-  --s-bot: color-mix(in oklab, var(--p2-bot), var(--st) calc(var(--ru-toast-tint, 9%) * 1.5));
-  --s-ring: color-mix(in oklab, var(--p2-ring), var(--st) 40%);
-  ::ng-deep .ru-shape {
-    stop,
-    .s-ring { transition-duration: var(--t-morph); }
-  }
-}
 
 .text {
   flex: 1;

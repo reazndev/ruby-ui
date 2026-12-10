@@ -7,7 +7,6 @@ import { RuToastCard } from './toast-card';
 
 export interface RuToastContext {
   data: RuToastData;
-  tint: boolean;
 }
 
 /**
@@ -26,7 +25,6 @@ export interface RuToastContext {
     <ru-toast-card
       [status]="c.data.status ?? 'neutral'"
       [heading]="c.data.title"
-      [tint]="c.tint"
       [actionLabel]="c.data.action?.label"
       [closable]="true"
       (action)="runAction()"

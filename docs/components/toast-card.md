@@ -13,7 +13,7 @@ related: [inline-alert, banner, dialog-and-alert-dialog, button]
 
 A +2 pill with a small status glyph, one short line and an optional action, shown as a stack by
 the `RuToaster` service, or drawn on its own as a static card. The glyph morphs when the status
-changes and spins while loading. `tint` also washes the pill in the status color.
+changes and spins while loading.
 
 ## Use it when / not when
 
@@ -54,7 +54,7 @@ save(): void {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`tint: boolean = false`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
+| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
 | `ru-toast` (RuToast) | – |
 <!-- api:end -->
 
@@ -67,10 +67,9 @@ save(): void {
 | `status` | `neutral` (default), `success`, `warning`, `info`, `danger`, `loading` | The glyph: bell, check, triangle, info, alert circle, spinner. `loading` stays until updated |
 | `action` | `{ label, run }` | One action, such as Undo. Running it also dismisses the toast |
 | `placement` | `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, `bottom-end` (default) | Where the stack sits |
-| `tint` | boolean, default `false` | Washes the card in the status color (green, amber, blue, red; gray while loading). Neutral stays plain. App-wide: `provideRuToaster({ tint: true })` |
 | `duration` | ms, default 4000 | Time on screen. Loading toasts stay until updated, whatever the duration |
 
-The static `ru-toast-card` has the same `status`, `heading` and `tint`, plus `actionLabel`
+The static `ru-toast-card` has the same `status` and `heading`, plus `actionLabel`
 (outputs `action`), and `closable` (outputs `dismiss`).
 
 ## Patterns
