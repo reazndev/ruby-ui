@@ -17,7 +17,8 @@ $roles: (
 
 // Text and boundaries tuned per theme to pass WCAG AA (docs/decisions.md, Contrast).
 // --fg-3: light gray-700 is 3.5:1 on the ground, so light uses a step between gray-800 and
-// gray-900 (4.6:1 on the darkest well, 5.1:1 on the ground); dark gray-700 already passes.
+// gray-900 (4.6:1 on the field, 5.1:1 on the ground). Dark gray-700 drops to 4.4:1 on the lifted
+// button cap and +2, so dark pulls it 15% toward gray-900 (4.7:1 there, 5.4:1 on the ground).
 // --choice-ring: the edge of unchecked checkboxes, radios and switches, 3:1 against the layers
 // around them. The edge is their only cue, so it is darker than the soft field rings.
 $contrast-light: (
@@ -26,24 +27,24 @@ $contrast-light: (
   'choice-hover-ring': 'rgb(var(--ink) / 0.72)',
 );
 $contrast-dark: (
-  'fg-3': 'var(--gray-700)',
+  'fg-3': 'color-mix(in oklab, var(--gray-700), var(--gray-900) 15%)',
   'choice-ring': 'rgb(255 255 255 / 0.5)',
   'choice-hover-ring': 'rgb(255 255 255 / 0.6)',
 );
 
 // Ruby marks, icons and text on neutral surfaces (checks, radio dots, active labels). The brand
-// ruby is too dark on the dark layers, so dark lifts the bright ruby: 5.1:1 on the ground,
-// 4.8:1 on +1 and 4.3:1 on +2.
+// ruby is too dark on the dark layers, so dark lifts the bright ruby: 4.9:1 on the ground,
+// 4.6:1 on +1 and 4.3:1 on +2.
 $accent-fg-light: ('accent-fg': 'var(--ruby-700)');
 $accent-fg-dark: ('accent-fg': 'color-mix(in oklab, var(--ruby-bright), #fff 15%)');
 
-// Selected rows and pressed toggles: a tint of --accent-fg, so dark mode stays ruby instead of
-// the muddy brown the dark --accent gives. `-hot` is the selected row under the pointer.
+// Selected rows and pressed toggles: a neutral tint of --fg, one step above --hover-fill, so ruby
+// stays for the primary action and the controls. `-hot` is the selected row under the pointer.
 // Modal scrims: --scrim behind dialogs, drawers and the command palette, --scrim-soft for
 // overlays that open in place (spotlight).
 $roles-shared: (
-  'selected-fill': 'color-mix(in oklab, var(--accent-fg) 10%, transparent)',
-  'selected-fill-hot': 'color-mix(in oklab, var(--accent-fg) 14%, transparent)',
+  'selected-fill': 'color-mix(in oklab, var(--fg) 8%, transparent)',
+  'selected-fill-hot': 'color-mix(in oklab, var(--fg) 11%, transparent)',
   'selection-fg': 'var(--fg)',
 );
 $selection-light: (
@@ -72,6 +73,15 @@ $status: (
   'danger': ('red', 800),
 );
 
+// Status parts are mixed toward the gray of the same step, so dots, tints, icons and error text
+// inform without shouting. Lightness stays, so text contrast stays. The destructive button keeps
+// the full-strength fill (--danger-solid): it is the one place danger has to stop the hand.
+$status-mute: 40%;
+
+@function muted($hue, $step) {
+  @return 'color-mix(in oklab, var(--#{$hue}-#{$step}), var(--gray-#{$step}) #{$status-mute})';
+}
+
 @mixin status-roles {
   @each $role, $solid in $status {
     // A bare hue uses the -700 solid.
@@ -80,12 +90,13 @@ $status: (
     @if list.length($solid) > 1 {
       $step: list.nth($solid, 2);
     }
-    --#{$role}: var(--#{$hue}-#{$step});
-    --#{$role}-fg: var(--#{$hue}-900);
-    --#{$role}-bg: var(--#{$hue}-200);
-    --#{$role}-line: var(--#{$hue}-500);
+    --#{$role}: #{muted($hue, $step)};
+    --#{$role}-fg: #{muted($hue, 900)};
+    --#{$role}-bg: #{muted($hue, 200)};
+    --#{$role}-line: #{muted($hue, 500)};
     --#{$role}-on: var(--#{$hue}-on);
   }
+  --danger-solid: var(--red-800);
 }
 
 // Primary action paint: the ruby fill used by primary buttons, checked switches and the like.
@@ -110,13 +121,11 @@ $status: (
   --pri-press-inset: rgb(0 0 0 / calc(0.35 * var(--depth)));
 }
 
-// Hover paint for the recessed layers: a slightly stronger ring, so fields and wells answer hover.
+// Hover paint for the recessed layers: a slightly stronger ring, so fields and trays answer hover.
 $hover-light: (
-  'n2-hover-ring': 'rgb(var(--ink) / calc(0.13 * var(--ring)))',
   'n1-hover-ring': 'rgb(var(--ink) / calc(0.12 * var(--ring)))',
 );
 $hover-dark: (
-  'n2-hover-ring': 'rgb(255 255 255 / calc(0.05 * var(--ring)))',
   'n1-hover-ring': 'rgb(255 255 255 / calc(0.06 * var(--ring)))',
 );
 
@@ -125,9 +134,9 @@ $hover-dark: (
 @mixin contrast-more {
   @media (prefers-contrast: more) {
     --n1-ring: var(--choice-ring);
-    --n2-ring: var(--choice-ring);
+    --n1-ring: var(--choice-ring);
     --n1-hover-ring: var(--choice-hover-ring);
-    --n2-hover-ring: var(--choice-hover-ring);
+    --n1-hover-ring: var(--choice-hover-ring);
   }
 }
 

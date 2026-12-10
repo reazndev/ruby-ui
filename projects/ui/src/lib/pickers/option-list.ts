@@ -24,8 +24,8 @@ import { RuPickOption } from './option';
 
 /**
  * - `pill`: a soft fill that springs between rows (menus, popovers).
- * - `raised`: a +1 thumb in a −2 well, like a vertical segmented control.
- * - `tint`: a faint ruby tint, for lists that show checkboxes.
+ * - `raised`: a +1 thumb in a −1 well, like a vertical segmented control.
+ * - `tint`: a faint neutral tint, for lists that show checkboxes.
  */
 export type RuOptionLook = 'pill' | 'raised' | 'tint';
 

@@ -1,9 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   RuCounterPreloader,
   RuCounterPreloaderVariant,
-  RuPixelPreloader,
   RuPreloader,
   RuShapeClip,
   RuWordsPreloader,
@@ -11,18 +10,16 @@ import {
 } from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
-type Point = { x: number; y: number };
-
 @Component({
   selector: 'sc-show2-preloaders-page',
-  imports: [SHOW2_IMPORTS, NgTemplateOutlet, RuShapeClip, RuWordsPreloader, RuPixelPreloader, RuCounterPreloader],
+  imports: [SHOW2_IMPORTS, NgTemplateOutlet, RuShapeClip, RuWordsPreloader, RuCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-template #mock let-pre let-i="i">
       <span class="cover" ruShape><img ruShapeClip [src]="'sig/cover-' + (i + 2) + '.jpg'" alt="" /></span>
       <div class="foot">
         <b>Ruby Labs</b>
-        <button ruIconButton round size="sm" [icon]="replayIcon" aria-label="Replay" (click)="replay(pre, $event)"></button>
+        <button ruIconButton round size="sm" [icon]="replayIcon" aria-label="Replay" (click)="replay(pre)"></button>
       </div>
     </ng-template>
 
@@ -31,13 +28,6 @@ type Point = { x: number; y: number };
         <div class="page" ruShape ruLayer="1">
           <ng-container *ngTemplateOutlet="mock; context: { $implicit: words, i: 0 }" />
           <ru-words-preloader #words ruShapeClip />
-        </div>
-      </sc-section>
-
-      <sc-section title="Pixels">
-        <div class="page" ruShape ruLayer="1">
-          <ng-container *ngTemplateOutlet="mock; context: { $implicit: pixels, i: 1 }" />
-          <ru-pixel-preloader #pixels ruShapeClip [origin]="origin()" />
         </div>
       </sc-section>
 
@@ -88,7 +78,6 @@ type Point = { x: number; y: number };
 })
 export class Show2PreloadersPage {
   protected readonly replayIcon = ruRotateCcw;
-  protected readonly origin = signal<Point | null>(null);
 
   protected readonly counters: { label: string; variant: RuCounterPreloaderVariant }[] = [
     { label: 'Corner count (default)', variant: 'corner' },
@@ -96,13 +85,7 @@ export class Show2PreloadersPage {
     { label: 'Rising fill', variant: 'rise' },
   ];
 
-  /** Replays a preloader; the pixel dissolve starts from the replay button (origin rule). */
-  protected replay(pre: RuPreloader, event: Event): void {
-    if (pre instanceof RuPixelPreloader) {
-      const button = (event.currentTarget as HTMLElement).getBoundingClientRect();
-      const page = (event.currentTarget as HTMLElement).closest('.page')!.getBoundingClientRect();
-      this.origin.set({ x: button.left + button.width / 2 - page.left, y: button.top + button.height / 2 - page.top });
-    }
+  protected replay(pre: RuPreloader): void {
     pre.play();
   }
 }

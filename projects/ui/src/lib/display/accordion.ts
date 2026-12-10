@@ -35,7 +35,7 @@ import { ruChevronDown, ruMinus } from '../icons/icons';
 
 /**
  * - `stack`: +1 cards. The open item breaks away with a gap; closed runs fuse into one card. Default.
- * - `tray`: a −2 well of flat rows. The open item rises into a +1 card inside the well.
+ * - `tray`: a −1 well of flat rows. The open item rises into a +1 card inside the well.
  * - `compact`: dense settings rows with a tighter split; the chevron morphs to a minus.
  */
 export type RuAccordionLook = 'stack' | 'tray' | 'compact';
@@ -89,7 +89,7 @@ function splitShare(a: number, b: number): number {
       class="ru-accordion-stack"
       [ruShape]="look() === 'tray' ? rect : group"
       [ruShapeTargets]="parts()"
-      [ruLayer]="look() === 'tray' ? -2 : 1"
+      [ruLayer]="look() === 'tray' ? -1 : 1"
       ruHoverZone=".ru-accordion-trigger"
     >
       <ng-content />

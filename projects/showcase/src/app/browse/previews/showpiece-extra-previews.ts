@@ -15,7 +15,6 @@ import {
   RuMotionGridCell,
   RuMotionGridPattern,
   RuNumberFlow,
-  RuPixelPreloader,
   RuShape,
   RuShapeClip,
   RuWordsPreloader,
@@ -80,12 +79,12 @@ export class CursorTrailPreview {
   }
 }
 
-type PreloaderKind = 'words' | 'pixels' | 'counter';
+type PreloaderKind = 'words' | 'counter';
 
-/** A small page loads behind each preloader in turn: words, pixels, a counter. */
+/** A small page loads behind each preloader in turn: words, then a counter. */
 @Component({
   selector: 'sc-preloaders-preview',
-  imports: [RuShape, RuLayer, RuShapeClip, RuWordsPreloader, RuPixelPreloader, RuCounterPreloader],
+  imports: [RuShape, RuLayer, RuShapeClip, RuWordsPreloader, RuCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page" ruShape ruLayer="1">
@@ -95,9 +94,6 @@ type PreloaderKind = 'words' | 'pixels' | 'counter';
         @switch (k) {
           @case ('words') {
             <ru-words-preloader ruShapeClip />
-          }
-          @case ('pixels') {
-            <ru-pixel-preloader ruShapeClip />
           }
           @default {
             <ru-counter-preloader ruShapeClip />
@@ -119,7 +115,7 @@ export class PreloadersPreview {
 
   constructor() {
     previewLoop(
-      (['counter', 'words', 'pixels'] as const).map((k) => () => this.kind.set(k)),
+      (['counter', 'words'] as const).map((k) => () => this.kind.set(k)),
       4200,
     );
   }

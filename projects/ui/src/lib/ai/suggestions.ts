@@ -43,7 +43,7 @@ import { RuStagger } from '../effects/in-view';
     .ru-suggestion:has(> ru-icon) { padding-left: 11px; }
     .ru-suggestion[data-focus-visible] { --s-focus: 1; }
     .ru-suggestion > ru-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
-    .ru-suggestion:is([data-hover], [data-focus-visible]) > ru-icon { color: var(--accent-fg); }
+    .ru-suggestion:is([data-hover], [data-focus-visible]) > ru-icon { color: var(--fg); }
     .ru-suggestion-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   `,
 })

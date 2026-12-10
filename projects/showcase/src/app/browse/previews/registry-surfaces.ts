@@ -2,7 +2,6 @@ import { PreviewEntry } from '../preview';
 
 const layout = () => import('./layout-previews');
 const feedback = () => import('./feedback-previews');
-const dot = () => import('./dot-previews');
 const pixel = () => import('./pixel-art-previews');
 const media = () => import('./media-previews');
 const ai = () => import('./ai-previews');
@@ -24,10 +23,6 @@ export const SURFACES_PREVIEWS: Record<string, PreviewEntry> = {
   'fb-skeleton': { load: () => feedback().then((m) => m.SkeletonPreview) },
   'fb-status-dot': { load: () => feedback().then((m) => m.StatusDotPreview) },
   'fb-empty-state': { load: () => feedback().then((m) => m.EmptyStatePreview) },
-  'dot-text': { load: () => dot().then((m) => m.DotTextPreview) },
-  'dot-progress': { load: () => dot().then((m) => m.DotProgressPreview) },
-  'dot-chart': { load: () => dot().then((m) => m.DotChartPreview) },
-  'dot-icons': { load: () => dot().then((m) => m.DotIconsPreview) },
   'pixel-ascii-art': { load: () => pixel().then((m) => m.AsciiArtPreview) },
   'pixel-shader': { load: () => pixel().then((m) => m.ShaderPreview) },
   'sig-gallery': { load: () => media().then((m) => m.GalleryPreview), size: 'wide' },

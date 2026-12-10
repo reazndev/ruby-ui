@@ -20,14 +20,14 @@ import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon, ruCircleAlert, ruCircleCheck, ruFile, ruUpload, ruX } from '../icons';
 
 /**
- * - `well`: a large −2 well with an icon and a line of text.
- * - `row`: a field-height −2 row, for tight forms.
+ * - `well`: a large −1 well with an icon and a line of text.
+ * - `row`: a field-height −1 row, for tight forms.
  */
 export type RuDropzoneVariant = 'well' | 'row';
 
 /**
- * Where files are dropped, pasted or picked (ng-primitives file-upload). A −2 well that rises to
- * −1 with a dashed ring that follows its shape while files are dragged over it. Click, Enter or
+ * Where files are dropped, pasted or picked (ng-primitives file-upload). A −1 well that shows a
+ * dashed ring along its shape while files are dragged over it. Click, Enter or
  * Space opens the file dialog.
  *
  *   <ru-dropzone multiple accept="image/*" (selected)="add($event)" />
@@ -43,7 +43,7 @@ export type RuDropzoneVariant = 'well' | 'row';
   hostDirectives: [RuShape],
   host: {
     class: 'ru-dropzone',
-    'data-layer': '-2',
+    'data-layer': '-1',
     role: 'button',
     '[attr.tabindex]': 'disabled() ? -1 : 0',
     '[attr.aria-disabled]': 'disabled() || null',

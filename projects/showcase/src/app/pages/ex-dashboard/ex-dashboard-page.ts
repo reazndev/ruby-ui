@@ -11,7 +11,7 @@ import {
   RuCell,
   RuColumn,
   RuDonutChart,
-  RuDotChart,
+  RuBarChart,
   RuEmptyState,
   RuField,
   RuIcon,
@@ -61,7 +61,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     RuCard,
     RuCell,
     RuDonutChart,
-    RuDotChart,
+    RuBarChart,
     RuEmptyState,
     RuField,
     RuIcon,
@@ -126,7 +126,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
                 <button ruButton size="sm" ruAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
               </ru-alert>
             } @else {
-              <ru-dot-chart [values]="days()" [rows]="6" [dot]="20" [accent]="days().length - 1" [(active)]="day" aria-label="Requests per day" />
+              <ru-bar-chart [labels]="dayLabels()" [series]="[{ name: 'Requests', values: days() }]" [(active)]="day" aria-label="Requests per day" />
             }
           </ru-card>
           <!-- The donut keeps its own ring-shaped loading look; a bone would be a square. -->
@@ -238,6 +238,7 @@ export class ExDashboardPage {
 
   private readonly scale = computed(() => EX_RANGES.find((r) => r.id === this.range())!.scale);
   protected readonly days = computed(() => EX_RANGES.find((r) => r.id === this.range())!.days);
+  protected readonly dayLabels = computed(() => this.days().map((_, i) => i + 1));
   protected readonly chartValue = computed(() => {
     const d = this.days();
     return d[this.day() ?? d.length - 1] * 120;
@@ -314,13 +315,13 @@ export class ExDashboardPage {
   protected newKey(): void {
     const id = Math.max(...this.keys().map((k) => k.id)) + 1;
     this.keys.update((all) => [{ id, name: `key-${id}`, model: 'opus 5.5', status: 'active', sessions: 0, tokens: 0, cost: 0 }, ...all]);
-    this.toaster.show({ title: 'Key created', body: `key-${id}`, status: 'success' });
+    this.toaster.show({ title: `Created key-${id}`, status: 'success' });
   }
 
   protected exportCsv(): void {
     this.toaster.promise(new Promise((r) => setTimeout(r, 1200)), {
       loading: 'Exporting',
-      success: { title: 'Exported', body: `${this.rows().length} keys` },
+      success: { title: `Exported ${this.rows().length} keys` },
       error: 'Export failed',
     });
   }

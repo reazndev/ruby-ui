@@ -45,8 +45,8 @@ import { SC_KIT } from '../../kit/kit';
               <button ruButton variant="primary">Save</button>
             </div>
           </div>
-          <div class="surface" ruShape ruLayer="-2">
-            <span class="tag">Well (−2)</span>
+          <div class="surface" ruShape ruLayer="-1">
+            <span class="tag">Well (−1)</span>
             <div class="row">
               <button ruButton>Cancel</button>
               <button ruButton variant="primary">Save</button>

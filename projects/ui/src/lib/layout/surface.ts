@@ -11,7 +11,7 @@ const SHAPE_INPUTS = ['ruShape: shape', 'ruShapeTarget: shapeTarget'];
  *   <div ruSurface="1">raised</div>
  *   <div ruSurface="2" [shape]="notch" [shapeTarget]="btn">float, notched</div>
  *
- * Inputs: `ruSurface` the layer (−2 … +2), `paint` for +1 (`surface | control | primary`),
+ * Inputs: `ruSurface` the layer (−1 … +2), `paint` for +1 (`surface | control | primary`),
  * `shape` a kind (default rect) and `shapeTarget`. Radius comes from `--r-card` unless CSS sets one.
  */
 @Component({
@@ -34,7 +34,7 @@ const SHAPE_INPUTS = ['ruShape: shape', 'ruShapeTarget: shapeTarget'];
 export class RuSurface {}
 
 /**
- * A sunken area (layer −2) for grouped controls, trays and empty drop targets. Raised controls
+ * A sunken area (layer −1) for grouped controls, trays and empty drop targets. Raised controls
  * inside it are fine (down-then-up); raised cards on raised cards are not.
  *
  *   <div ruWell>…</div>
@@ -44,7 +44,7 @@ export class RuSurface {}
   selector: '[ruWell], ru-well',
   template: '<ng-content />',
   hostDirectives: [{ directive: RuShape, inputs: SHAPE_INPUTS }],
-  host: { class: 'ru-well', 'data-layer': '-2' },
+  host: { class: 'ru-well', 'data-layer': '-1' },
   styles: `
     :where(.ru-well) {
       display: block;

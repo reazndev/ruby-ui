@@ -143,7 +143,7 @@ const CURVES = [
             @for (c of curves; track c.name) {
               <div class="curve-row">
                 <span class="curve-name">{{ c.name }}</span>
-                <div class="curve-track" ruShape ruLayer="-2">
+                <div class="curve-track" ruShape ruLayer="-1">
                   <span
                     class="puck"
                     ruShape

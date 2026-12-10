@@ -24,14 +24,14 @@ action, `raised` is the control cap used by triggers and toolbars, `ghost` has n
 
 Inputs with a `ru` alias are directive inputs: `[ruTooltip]="'Save'"` sets the tooltip's label.
 Components that can load take `loading` and forward it to the auto skeleton (`[ruSkeleton]`), so
-`ruSkeletonDelay`, `ruSkeletonMinDuration` and `ruSkeletonFrom` appear under "from primitive".
+`ruSkeletonDelay` and `ruSkeletonMinDuration` appear under "from primitive".
 
 ## Foundations
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
 | Shape | `[ruShape]` as ruShape | `ruShape: ShapeKind \| string \| null \| undefined = ''`<br>`ruShapeTarget: ElementInput = null`<br>`ruShapeTargets: readonly ElementInput[] = []` | `<div ruShape ruLayer="1">…</div>` |
-| Layer | `[ruLayer]` | `ruLayer: -2 \| -1 \| 0 \| 1 \| 2 = required`<br>`ruPaint: 'surface' \| 'control' \| 'primary' = 'surface'` | `<div ruShape ruLayer="1">card</div>` |
+| Layer | `[ruLayer]` | `ruLayer: -1 \| 0 \| 1 \| 2 = required`<br>`ruPaint: 'surface' \| 'control' \| 'primary' = 'surface'` | `<div ruShape ruLayer="1">card</div>` |
 | Interactive | `[ruInteractive]` | `ruInteractiveDisabled: boolean = false` | `<div ruInteractive ruLayer="1">…</div>` |
 | Hover zone | `[ruHoverZone]` as ruHoverZone | `ruHoverZone: string = required`<br>`(ruHoverZoneChange): HTMLElement \| null` | `<div ruHoverZone="button" (ruHoverZoneChange)="tip($event)">…</div>` |
 | Sliding indicator | `[ruIndicator]` as ruIndicator | `ruIndicator: HTMLElement \| ElementRef<HTMLElement> \| null \| undefined = null` | `<span class="thumb" [ruIndicator]="active()" ruShape ruLayer="1"></span>` |
@@ -106,7 +106,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Dialog and alert dialog | `[ruDialogTrigger]` as ruDialogTrigger<br>`ru-dialog`<br>`[ruDialogTitle]`<br>`[ruDialogDescription]`<br>`[ruDialogActions]`<br>`[ruDialogClose]` | **RuDialogTrigger**<br>`ruDialogTrigger: TemplateRef<NgpDialogContext> = required`<br>`ruDialogTriggerCloseOnOutsideClick: boolean = true`<br>`(ruDialogTriggerClosed): R \| undefined`<br>**RuDialog**<br>`tone: 'neutral' \| 'danger' = 'neutral'`<br>from primitive: role<br>**RuDialogClose**<br>`ruDialogClose: unknown = undefined` | `<button [ruDialogTrigger]="confirm">Delete</button>` |
 | Drawer | `ru-drawer` | `side: 'bottom' \| 'right' = 'bottom'`<br>`snapPoints: readonly number[] = [1]`<br>`label: string = –` | `<ng-template #sheet><ru-drawer [snapPoints]="[0.5, 1]">…</ru-drawer></ng-template>` |
 | Hover card | `[ruHoverCardTrigger]`<br>`ru-hover-card` | **RuHoverCardTrigger**<br>from primitive: ruHoverCardTrigger, ruHoverCardTriggerPlacement<br>**RuHoverCard**<br>`arrow: boolean = true` | `<a href="…" [ruHoverCardTrigger]="card">@reazn</a>` |
-| Toast card | `ru-toast-card`<br>`ru-toast` | **RuToastCard**<br>`status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`body: string = –`<br>`icon: RuIconData = –`<br>`badge: 'notch' \| 'inline' \| 'none' = 'notch'`<br>`tint: boolean = false`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` | `<ru-toast-card status="success" heading="Deployed" body="main is live" />` |
+| Toast card | `ru-toast-card`<br>`ru-toast` | **RuToastCard**<br>`status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` | `<ru-toast-card status="success" heading="Link copied" />` |
 
 ## Navigation
 
@@ -180,7 +180,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Inline alert | `ru-alert` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`variant: 'block' \| 'compact' = 'block'`<br>`heading: string = –`<br>`icon: RuIconData = –` | `<ru-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ru-alert>` |
 | Spinner | `ru-spinner` | `size: number = 16`<br>`label: string = 'Loading'` | `<ru-spinner />` |
 | Skeleton | `ru-skeleton` | `shape: 'text' \| 'pill' \| 'card' \| 'circle' = 'text'` | `<ru-skeleton shape="circle" />` |
-| Auto skeleton | `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: RuSkeletonFrom = 'top'` | `<section [ruSkeleton]="loading()">…</section>` |
+| Auto skeleton | `[ruSkeleton]` as ruSkeleton | `ruSkeleton: boolean = false`<br>`ruSkeletonDelay: number = 150`<br>`ruSkeletonMinDuration: number = 400`<br>`ruSkeletonFrom: 'top' \| 'bottom' \| 'left' \| 'right' \| 'center' = 'top'` | `<section [ruSkeleton]="loading()">…</section>` |
 | Status dot | `ru-status-dot` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`pulse: boolean = false`<br>`label: string = –` | `<ru-status-dot status="success" /> Ready` |
 | Empty state block | `ru-empty-state` | `icon: RuIconData = required`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` | `<ru-empty-state [icon]="ruInbox" text="No issues yet">` |
 
@@ -226,17 +226,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Tilt, spotlight, magnetic | `[ruTilt]`<br>`[ruSpotlight]` | **RuTilt**<br>`ruTilt: number = 8` | `<div ruTilt>…</div>` |
 | Progressive blur | `ru-progressive-blur` | `side: 'top' \| 'bottom' \| 'left' \| 'right' = 'bottom'`<br>`blur: number = 12` | `<div class="scroll-area"> … <ru-progressive-blur side="bottom" /></div>` |
 
-## Dot matrix
-
-| Component | Selector | Inputs, models, outputs | Example |
-|---|---|---|---|
-| Dot matrix | `ru-dot-matrix` | `cols: number = 8`<br>`rows: number = 8`<br>`dot: number = 8`<br>`gap: number \| undefined = undefined`<br>`shape: 'round' \| 'square' = 'round'`<br>`mask: DotMask \| null = null`<br>`frame: DotFrame \| null = null`<br>`loop: DotLoop \| null = null`<br>`transition: 'auto' \| 'touch' \| 'dissolve' \| 'wave' \| 'scanline' \| 'travel' \| order function = 'auto'`<br>`duration: number = RU_DURATION.morph`<br>`stagger: number = RU_DURATION.morph` | `<ru-dot-matrix [cols]="8" [rows]="8" [frame]="frame" />` |
-| Dot text | `ru-dot-text` | `text: string = ''`<br>`font: '5x7' \| '3x5' = '5x7'`<br>`cells: number \| undefined = undefined`<br>`align: 'start' \| 'center' \| 'end' = 'start'`<br>`color: number = 0`<br>`transition: 'auto' \| 'touch' \| 'dissolve' \| 'wave' \| 'scanline' \| 'travel' \| order function = 'auto'`<br>`dot: number = 6`<br>`gap: number \| undefined = undefined`<br>`shape: 'round' \| 'square' = 'round'` | `<ru-dot-text text="12:45" [cells]="5" />` |
-| Dot loader | `ru-dot-loader` | `variant: 'sweep' \| 'pulse' \| 'snake' = 'sweep'`<br>`dot: number = 6`<br>`gap: number \| undefined = undefined`<br>`shape: 'round' \| 'square' = 'round'`<br>`label: string = 'Loading'` | `<ru-dot-loader variant="snake" />` |
-| Dot progress | `ru-dot-bar`<br>`ru-dot-ring` | **RuDotBar**<br>`cols: number = 24`<br>`rows: number = 2`<br>`dot: number = 6`<br>`shape: 'round' \| 'square' = 'round'`<br>`color: number = 0`<br>from primitive: value, min, max<br>**RuDotRing**<br>`size: number = 15`<br>`dot: number = 6`<br>`shape: 'round' \| 'square' = 'round'`<br>`color: number = 0`<br>`text: string \| undefined = undefined`<br>from primitive: value, min, max | `<ru-dot-ring [value]="60" />` |
-| Dot chart | `ru-dot-chart` | `values: readonly number[] = required`<br>`rows: number = 6`<br>`max: number \| undefined = undefined`<br>`dot: number = 12`<br>`gap: number \| undefined = undefined`<br>`aria-label: string \| undefined = undefined`<br>`shape: 'round' \| 'square' = 'round'`<br>`color: number = 1`<br>`accent: number \| null = null`<br>`[(active)]: number \| null = null` | `<ru-dot-chart [values]="week" [accent]="6" />` |
-| Dot icon | `ru-dot-icon` | `name: DotIconName = required`<br>`dot: number = 4`<br>`gap: number \| undefined = undefined`<br>`shape: 'round' \| 'square' = 'round'`<br>`color: number = 0`<br>`transition: 'auto' \| 'touch' \| 'dissolve' \| 'wave' \| 'scanline' \| 'travel' \| order function = 'auto'`<br>`label: string \| undefined = undefined` | `<ru-dot-icon name="heart" morph="fade" />` |
-
 ## Pixel effects
 
 | Component | Selector | Inputs, models, outputs | Example |
@@ -265,7 +254,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
-| Preloaders | `ru-words-preloader`<br>`ru-counter-preloader`<br>`ru-pixel-preloader` | **RuWordsPreloader**<br>`progress: number \| null = null`<br>`(done): void`<br>`words: readonly string[] = HELLO`<br>**RuCounterPreloader**<br>`progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'`<br>**RuPixelPreloader**<br>`progress: number \| null = null`<br>`(done): void`<br>`origin: { x: number; y: number } \| null = null` | `<ru-words-preloader [progress]="loaded()" (done)="ready.set(true)" />` |
+| Preloaders | `ru-words-preloader`<br>`ru-counter-preloader` | **RuWordsPreloader**<br>`progress: number \| null = null`<br>`(done): void`<br>`words: readonly string[] = HELLO`<br>**RuCounterPreloader**<br>`progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` | `<ru-words-preloader [progress]="loaded()" (done)="ready.set(true)" />` |
 | Cursor | `[ruCursor]`<br>`ru-cursor-layer`<br>`ru-cursor-trail` | **RuCursorTrail**<br>`variant: 'photo' \| 'icon' = 'photo'`<br>`images: readonly string[] = []`<br>`icons: readonly RuIconData[] = []`<br>`max: number = 8` | `<section ruCursor>` |
 | Motion grid | `ru-motion-grid` | `pattern: 'wave' \| 'ripple' \| 'twinkle' = 'ripple'`<br>`cell: 'tile' \| 'dot' \| 'plus' = 'dot'`<br>`size: number = 12`<br>`gap: number = 6` | `<ru-motion-grid style="height: 220px" />` |
 | Dynamic island | `ru-island`<br>`ng-template[ruIslandState]`<br>`ru-waveform` | **RuIsland**<br>`state: string = 'idle'`<br>**RuIslandState**<br>`ruIslandState: string = required`<br>**RuWaveform**<br>`bars: number = 5` | `<ru-island [state]="state()">` |

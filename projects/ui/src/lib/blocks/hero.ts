@@ -7,7 +7,7 @@ import { RuBlockAlign } from './block';
 
 /**
  * The first block of a site. The art (an ASCII field, a shader, a dither) fills a sunken stage
- * (−2) behind the copy, clipped to its G2 outline and fading out under the text. The copy is
+ * (−1) behind the copy, clipped to its G2 outline and fading out under the text. The copy is
  * projected by attribute and enters in order: eyebrow, title, lede, actions. `align` centres the
  * copy (the default) or lines it up on the start edge, with the art clearing behind it.
  *
@@ -27,7 +27,7 @@ import { RuBlockAlign } from './block';
   host: { class: 'ru-hero', '[attr.data-align]': 'align()' },
   template: `
     <div class="ru-hero-inner">
-      <div class="ru-hero-stage" ruShape ruLayer="-2" aria-hidden="true">
+      <div class="ru-hero-stage" ruShape ruLayer="-1" aria-hidden="true">
         <div class="ru-hero-art" ruShapeClip><ng-content select="[ruHeroArt]" /></div>
       </div>
       <div class="ru-hero-copy" ruStagger [ruStaggerStep]="80">

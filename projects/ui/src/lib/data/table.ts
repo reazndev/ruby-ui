@@ -47,7 +47,7 @@ export interface RuSort {
 
 /**
  * - `lines`: rows on the ground (0), separated by row lines; the header is plain text.
- * - `panel`: the table sits in a raised (+1) panel with its header in a recessed (−2) well.
+ * - `panel`: the table sits in a raised (+1) panel with its header in a recessed (−1) well.
  * - `pills`: no lines; hover and selection are rounded fills, so dense data stays calm. Neighbouring
  *   selected rows fuse into one fill (`ru-fuse`).
  */
@@ -117,7 +117,7 @@ const NEXT_SORT: Record<'none' | RuSort['dir'], RuSort['dir'] | null> = { none: 
       <div class="ru-table-scroll" ruScrollFade>
         <div class="ru-table-inner">
           @if (look() === 'panel') {
-            <div class="ru-table-well" ruShape ruLayer="-2" aria-hidden="true"></div>
+            <div class="ru-table-well" ruShape ruLayer="-1" aria-hidden="true"></div>
           } @else if (look() === 'pills') {
             <ru-fuse items="tr.ru-table-row" on="[data-selected]" paint="tint" />
           }

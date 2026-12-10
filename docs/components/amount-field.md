@@ -5,7 +5,7 @@ classes: [RuAmountField, RuAutoFit]
 selectors: [ru-amount-field, [ruAutoFit]]
 showcase: /sig-amount
 summary: Enter an amount in one currency and see it converted to another, with a swap button that exchanges the two
-layer: −2 (well variant), +1 (cards variant)
+layer: −1 (well variant), +1 (cards variant)
 related: [number-field, select, smooth-caret, field]
 ---
 
@@ -51,7 +51,7 @@ protected readonly amount = signal<number | null>(1280);
 
 | `variant` | Look | Use it for |
 |---|---|---|
-| `well` (default) | One −2 well: the amount on top, the converted line below, the swap button at the end | Compact entry in a form |
+| `well` (default) | One −1 well: the amount on top, the converted line below, the swap button at the end | Compact entry in a form |
 | `cards` | Two stacked +1 cards, with the swap button in a notch cut into both | A converter page, where both sides matter equally |
 
 Other inputs:

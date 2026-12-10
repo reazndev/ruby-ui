@@ -8,7 +8,7 @@ import { fileTabShape } from './kinds';
 import { RuScrollFade } from '../layout/scroll-fade';
 
 /**
- * The −2 well that code blocks and diff views sit in: the file name is a tab joined to the well
+ * The −1 well that code blocks and diff views sit in: the file name is a tab joined to the well
  * with a concave corner, a copy button sits top right and the body scrolls.
  *
  *   <ru-code-frame filename="app.ts" [copy]="source">…lines…</ru-code-frame>
@@ -20,7 +20,7 @@ import { RuScrollFade } from '../layout/scroll-fade';
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-code-frame' },
   template: `
-    <div class="ru-code-well" [ruShape]="kind()" [ruShapeTarget]="name()" ruLayer="-2">
+    <div class="ru-code-well" [ruShape]="kind()" [ruShapeTarget]="name()" ruLayer="-1">
       @if (filename()) {
         <span class="ru-code-name" #name><ru-icon [icon]="fileIcon" />{{ filename() }}</span>
       }

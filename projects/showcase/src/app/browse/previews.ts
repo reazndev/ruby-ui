@@ -38,8 +38,6 @@ export const PREVIEWS: Record<string, PreviewEntry> = {
   'disp-progress': { load: () => display().then((m) => m.ProgressPreview) },
   'fx-sliding-number': { load: () => display().then((m) => m.SlidingNumberPreview) },
   'lay-notch-card': { load: () => display().then((m) => m.NotchCardPreview) },
-  'dot-matrix': { load: () => pixel().then((m) => m.DotMatrixPreview) },
-  'dot-loaders': { load: () => pixel().then((m) => m.DotLoaderPreview) },
   'pixel-dither': { load: () => pixel().then((m) => m.DitherPreview), size: 'wide' },
   'pixel-ascii': { load: () => pixel().then((m) => m.AsciiPreview), size: 'wide' },
   'pat-command-menu': { load: () => pixel().then((m) => m.CommandMenuPreview) },

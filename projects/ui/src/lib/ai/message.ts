@@ -101,7 +101,7 @@ export type RuMessageAction = 'copy' | 'retry' | 'rate' | 'edit';
 
 /**
  * How the actions sit:
- * - `tray`: the action bar's −2 tray, with one tooltip that slides between buttons.
+ * - `tray`: the action bar's −1 tray, with one tooltip that slides between buttons.
  * - `quiet`: ghost buttons in a plain row.
  */
 export type RuMessageActionsLook = 'tray' | 'quiet';

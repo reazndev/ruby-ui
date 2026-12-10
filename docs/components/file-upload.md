@@ -5,7 +5,7 @@ classes: [RuDropzone, RuFileList, RuFileItem]
 selectors: [ru-dropzone, ru-file-list, ru-file-item]
 showcase: /field-upload
 summary: Take files by drop, paste or picker, and list each one with progress, size, errors and remove
-layer: −2 (dropzone well), +1 (file rows)
+layer: −1 (dropzone well), +1 (file rows)
 related: [progress, inline-alert, button, field]
 ---
 
@@ -55,8 +55,8 @@ the list and runs the upload.
 
 | Dropzone `variant` | Look | Use it for |
 |---|---|---|
-| `well` (default) | A −2 well with an icon and the label, at least 148px tall | The main upload area of a form or page |
-| `row` | A field-height −2 row | Dense forms, and a secondary "attach" next to other fields |
+| `well` (default) | A −1 well with an icon and the label, at least 148px tall | The main upload area of a form or page |
+| `row` | A field-height −1 row | Dense forms, and a secondary "attach" next to other fields |
 
 - `accept`: a string (`"image/*, .pdf"`) or an array of types. It filters the file dialog and drops.
 - `multiple`: allow more than one file per pick or drop.
@@ -105,8 +105,8 @@ async add(list: FileList | null) {
 - The list is a `role="list"` and each row a `listitem`. The remove button is labelled "Remove" plus
   the file name.
 - The caller provides the words for the zone. Projected content must still say what it is for.
-- Motion: while files are dragged over the well, it rises to −1 and a dashed ring follows its
-  shape. A removed row fades and folds away so rows below glide up. Progress fills the bar under
+- Motion: while files are dragged over the well, a dashed ring follows its shape and the icon
+  lifts. A removed row fades and folds away so rows below glide up. Progress fills the bar under
   the name. Timings follow the global speed.
 - The component does not announce added files. Use the announcer service if the result matters
   to users who cannot see the list.

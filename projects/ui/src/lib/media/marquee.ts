@@ -21,7 +21,7 @@ import { onScreen } from '../effects/on-screen';
 /**
  * - `strip`: items spaced wide on the ground, faded at both ends (a logo strip).
  * - `rail`: items packed close, for cards and photos.
- * - `tray`: items in a −2 well, faded inside it (a ticker).
+ * - `tray`: items in a −1 well, faded inside it (a ticker).
  */
 export type RuMarqueeLook = 'strip' | 'rail' | 'tray';
 
@@ -52,7 +52,7 @@ export type RuMarqueeLook = 'strip' | 'rail' | 'tray';
   },
   template: `
     @if (look() === 'tray') {
-      <span class="ru-marquee-well" ruShape ruLayer="-2" aria-hidden="true"></span>
+      <span class="ru-marquee-well" ruShape ruLayer="-1" aria-hidden="true"></span>
     }
     <div class="ru-marquee-viewport">
       <div #track class="ru-marquee-track">

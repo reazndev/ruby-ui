@@ -6,7 +6,7 @@ import { RuMotionGrid } from '../showpiece/grid/motion-grid';
 import { RU_BLOCK_OPTIONS, RuBlock, RuBlockOptions } from './block';
 
 /**
- * - `ripple`: a sunken band (−2) with a dot grid that ripples out from the pointer behind the copy.
+ * - `ripple`: a sunken band (−1) with a dot grid that ripples out from the pointer behind the copy.
  * - `ruby`: a raised ruby band (+1) with light text.
  */
 export type RuCtaLook = 'ripple' | 'ruby';
@@ -28,7 +28,7 @@ export type RuCtaLook = 'ripple' | 'ruby';
   hostDirectives: [RU_BLOCK_OPTIONS],
   host: { class: 'ru-cta-band', '[attr.data-look]': 'look()' },
   template: `
-    <div class="ru-cta-surface" ruShape [ruLayer]="ruby() ? 1 : -2" [ruPaint]="ruby() ? 'primary' : 'surface'" ruInView>
+    <div class="ru-cta-surface" ruShape [ruLayer]="ruby() ? 1 : -1" [ruPaint]="ruby() ? 'primary' : 'surface'" ruInView>
       @if (!ruby()) {
         <ru-motion-grid class="ru-cta-grid" pattern="ripple" cell="dot" [size]="6" [gap]="10" aria-hidden="true" />
       }

@@ -1,13 +1,13 @@
 // Maps `data-status` to local variables, so every feedback component colors itself the same way:
 // --st (solid fill), --st-fg (text on the page), --st-bg (tint), --st-line, --st-on (text on solid).
-// Neutral uses the ruby primary for fills and the secondary text color for glyphs.
+// Neutral is gray like the other roles' solids, so a plain notice never outshouts a real status.
 // Include it inside the rule that carries `data-status`, e.g. `:host { @include status.vars; }`.
 @mixin vars {
-  --st: var(--ruby-700);
+  --st: var(--gray-700);
   --st-fg: var(--fg-2);
   --st-bg: var(--gray-200);
   --st-line: var(--gray-500);
-  --st-on: var(--pri-fg);
+  --st-on: var(--gray-on);
   @each $role in ('success', 'warning', 'info', 'danger') {
     &[data-status='#{$role}'] {
       --st: var(--#{$role});

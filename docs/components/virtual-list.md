@@ -5,7 +5,7 @@ classes: [RuVirtualList, RuVirtualItem]
 selectors: [ru-virtual-list, ng-template[ruVirtualItem]]
 showcase: /data-virtual-list
 summary: A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results
-layer: −2 (well look), none (lines look)
+layer: −1 (well look), none (lines look)
 related: [list, selectable-list, table, sortable-list]
 ---
 
@@ -45,7 +45,7 @@ import { RuVirtualItem, RuVirtualList } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-virtual-list` (RuVirtualList) | `items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration |
+| `ru-virtual-list` (RuVirtualList) | `items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom |
 | `ng-template[ruVirtualItem]` (RuVirtualItem) | – |
 <!-- api:end -->
 

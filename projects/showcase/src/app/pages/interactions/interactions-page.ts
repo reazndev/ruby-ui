@@ -24,7 +24,7 @@ import { NotchDemo } from '../shape/shape-page';
       </sc-section>
 
       <sc-section title="No dead zones">
-        <div class="tray" ruShape ruLayer="-2" ruHoverZone="button">
+        <div class="tray" ruShape ruLayer="-1" ruHoverZone="button">
           @for (b of ['B', 'I', 'U', 'S']; track b) {
             <button class="ghost" ruShape ruInteractive [attr.aria-label]="b">{{ b }}</button>
           }

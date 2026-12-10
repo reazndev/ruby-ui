@@ -23,7 +23,7 @@ export class RuCodeTokens {
 }
 
 /**
- * Highlighted code in a −2 well, with a file name, a copy button and line numbers.
+ * Highlighted code in a −1 well, with a file name, a copy button and line numbers.
  *
  *   <ru-code-block lang="ts" filename="clamp.ts" [code]="source" />
  *   <ru-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />

@@ -68,7 +68,7 @@ export class UploadDemo {
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }
   `,
   template: `
-    <sc-page title="File upload" lede="Drop, paste or pick. A −2 well that rises while files hover it.">
+    <sc-page title="File upload" lede="Drop, paste or pick. A well that marches a dashed ring while files hover it.">
       <sc-section title="Playground">
         <div class="controls">
           <ru-segmented [(value)]="variant" aria-label="Look">

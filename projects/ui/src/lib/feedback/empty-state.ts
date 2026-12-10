@@ -3,7 +3,7 @@ import { RuLayer, RuShape } from '../foundations/shape';
 import { RuIcon, RuIconData } from '../icons';
 
 /**
- * - `well`: the icon, the line and the action stacked and centered inside a −2 well, for an empty
+ * - `well`: the icon, the line and the action stacked and centered inside a −1 well, for an empty
  *   panel or drop area.
  * - `badge`: the same stack on the ground, the icon in a raised disc.
  * - `row`: icon, line and action on one line, for an empty list inside a card.
@@ -22,7 +22,7 @@ export type RuEmptyStateVariant = 'badge' | 'well' | 'row';
   imports: [RuIcon, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="box" ruShape [ruLayer]="variant() === 'well' ? -2 : 0">
+    <div class="box" ruShape [ruLayer]="variant() === 'well' ? -1 : 0">
       <ru-icon class="icon" [icon]="icon()" [badge]="variant() !== 'well'" />
       <p class="text">{{ text() }}</p>
       <span class="action"><ng-content /></span>

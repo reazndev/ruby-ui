@@ -1,7 +1,7 @@
 // Hold to confirm. The fill runs linearly for the hold time (--hold-ms, already speed-scaled) and
 // drains quickly on early release. Pill ends stay round, so the fill clips to the pill radius.
 .ru-hold {
-  --hold-ink: color-mix(in oklab, var(--danger), #000 30%);
+  --hold-ink: color-mix(in oklab, var(--danger-solid), #000 30%);
   overflow: visible;
 
   .ru-hold-fill {

@@ -161,8 +161,8 @@ control and row, plus `cursor: not-allowed`. Accordion and split accordion get t
 11% menu (`overlays/menu.scss:149`), 13/18/22% toggle button (`actions/toggle-button.scss:14-23`).
 Dark mode mixes the dark `--accent`, so tints go muddy brown (`data-selectable-list-dark.png`).
 
-**Standard:** role tokens in `_theme.scss`: `--selected-fill` = `--accent-fg` at 10%, and
-`--selected-fill-hot` = 14%. Every selected row and pressed toggle uses them.
+**Standard:** role tokens in `_theme.scss`: `--selected-fill` = `--fg` at 8%, and
+`--selected-fill-hot` = 11% (neutral since 2026-12-10). Every selected row and pressed toggle uses them.
 
 ### M6. Modal scrims are hard-coded and differ
 

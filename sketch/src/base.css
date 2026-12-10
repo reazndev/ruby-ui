@@ -2,8 +2,8 @@
   --off: 0 0 #0000;
   --font: 'Figtree', ui-sans-serif, system-ui, sans-serif;
   /* Direction knobs (defaults for the page chrome) */
-  --depth: .6; --hl: .7; --grad: .35; --ring: 1.15; --r: 10px; --r-card: 16px;
-  --density: 1; --weight: 500; --glass: 0; --smooth: .6;
+  --depth: .45; --hl: .6; --grad: .35; --ring: 1.15; --r: 10px; --r-card: 16px;
+  --density: 1; --weight: 500; --weight-content: 400; --glass: 0; --smooth: .6;
   /* Motion: one speed multiplier drives every duration */
   --speed: .875;
   --t-press: calc(90ms * var(--speed));
@@ -154,7 +154,6 @@ section { padding-block: 44px 8px; }
 .lt { display: grid; align-content: space-between; gap: 18px; min-height: 120px; padding: 12px; border-radius: 12px; }
 .lt b { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .lt span { font-size: 12px; color: var(--fg-2); line-height: 1.35; }
-.ln2 { background: var(--l-n2-bg); box-shadow: var(--l-n2); }
 .ln1 { background: var(--l-n1-bg); box-shadow: var(--l-n1); }
 .l0  { background: var(--l-0-bg);  box-shadow: var(--l-0); }
 .lp1 { background: var(--l-p1-bg); box-shadow: var(--l-p1); }
@@ -261,7 +260,7 @@ section { padding-block: 44px 8px; }
 .tray {
   position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 4px;
   border-radius: calc(var(--r) + 4px);
-  background: var(--l-n2-bg); box-shadow: var(--l-n2);
+  background: var(--l-n1-bg); box-shadow: var(--l-n1);
 }
 .ibtn {
   width: calc(34px * var(--density)); height: calc(34px * var(--density)); display: inline-grid; place-items: center;
@@ -410,7 +409,7 @@ section { padding-block: 44px 8px; }
 }
 
 /* Layer strip */
-.strip7 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 6px 2px; }
+.strip7 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 6px 2px; }
 .strip7 div { height: 54px; border-radius: min(var(--r), 12px); display: grid; place-items: end start; padding: 6px 8px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg-2); }
 
 /* Toasts (+3), Sonner-style stack */

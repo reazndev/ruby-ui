@@ -5,13 +5,13 @@ classes: [RuDiffView]
 selectors: [ru-diff]
 showcase: /data-diff
 summary: Added and removed lines with line-number gutters, unified or side by side; reach for it to show a change to code
-layer: −2 (the code well it shares with the code block)
+layer: −1 (the code well it shares with the code block)
 related: [code-block, copy-button]
 ---
 
 # Diff view
 
-Added and removed lines in the code block's −2 well, with gutters and a +/− mark on each changed row.
+Added and removed lines in the code block's −1 well, with gutters and a +/− mark on each changed row.
 
 ## Use it when / not when
 
@@ -73,7 +73,7 @@ readonly patch = `
 - Do keep two or three context lines around each change, as `git diff` does, so the reader can place it.
 - Keep the `+` and `−` marks: they are always drawn and are text, so a change reads without color.
 - Don't use `split` in a narrow column; it will fall back anyway, so pick `unified` on purpose.
-- Don't stack a diff on a raised card. It sits on its own −2 well like a code block.
+- Don't stack a diff on a raised card. It sits on its own −1 well like a code block.
 - Don't show a whole file as a diff to show one line; cut the patch to its hunks.
 
 ## Accessibility and motion

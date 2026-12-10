@@ -42,10 +42,10 @@
   padding: 0 1px;
 }
 
-// Tint: the focused segment takes a ruby tint.
+// Tint: the focused segment takes the selected tint.
 .ru-segments:not([data-look='thumb']) .ru-segment[data-focused] {
-  background: color-mix(in oklab, var(--accent-fg) 16%, transparent);
-  color: var(--accent-fg);
+  background: var(--selected-fill-hot);
+  color: var(--fg);
 }
 
 // Thumb: a raised thumb springs between segments.

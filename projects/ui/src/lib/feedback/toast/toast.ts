@@ -3,12 +3,10 @@ import { NgpToast, NgpToastManager, injectToastContextSignal } from 'ng-primitiv
 import { motionBlur } from '../../foundations/motion/effects';
 import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import type { RuToastData } from './toaster';
-import { RuToastBadge, RuToastCard } from './toast-card';
+import { RuToastCard } from './toast-card';
 
 export interface RuToastContext {
   data: RuToastData;
-  badge: RuToastBadge;
-  tint: boolean;
 }
 
 /**
@@ -27,10 +25,6 @@ export interface RuToastContext {
     <ru-toast-card
       [status]="c.data.status ?? 'neutral'"
       [heading]="c.data.title"
-      [body]="c.data.body"
-      [icon]="c.data.icon"
-      [badge]="c.badge"
-      [tint]="c.tint"
       [actionLabel]="c.data.action?.label"
       [closable]="true"
       (action)="runAction()"

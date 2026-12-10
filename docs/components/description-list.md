@@ -5,7 +5,7 @@ classes: [RuDescriptionList]
 selectors: [ru-description-list]
 showcase: /disp-description-list
 summary: Label and value pairs for details, settings and summaries, drawn as a well of rows or a grid of tiles
-layer: −2 (well surface), none (surface none)
+layer: −1 (well surface), none (surface none)
 related: [accordion, table, card-and-notch-card, key-value-inline, settings]
 ---
 

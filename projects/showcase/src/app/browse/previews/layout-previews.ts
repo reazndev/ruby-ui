@@ -66,14 +66,13 @@ export class CardPreview {
 }
 
 const LAYERS = [
-  { n: -2, name: 'Well' },
   { n: -1, name: 'Field' },
   { n: 0, name: 'Ground' },
   { n: 1, name: 'Raised' },
   { n: 2, name: 'Float' },
 ];
 
-/** One box climbs the five layers; its label moves the way it travels. */
+/** One box climbs the four layers; its label moves the way it travels. */
 @Component({
   selector: 'sc-surface-preview',
   imports: [RuSurface, RuContentSwap],
@@ -92,7 +91,7 @@ const LAYERS = [
   `,
 })
 export class SurfacePreview {
-  private readonly index = signal(3);
+  private readonly index = signal(2);
   protected readonly layer = computed(() => LAYERS[this.index()]);
   /** Climbing moves the label up (new from above), descending moves it down. */
   protected readonly dir = signal(-1);
@@ -102,7 +101,7 @@ export class SurfacePreview {
       this.dir.set(i > this.index() ? -1 : 1);
       this.index.set(i);
     };
-    previewLoop([3, 4, 2, 1, 0, 2].map(go));
+    previewLoop([2, 3, 1, 0, 1].map(go));
   }
 }
 
@@ -128,7 +127,7 @@ export class SurfacePreview {
   styles: `
     :host { width: min(100%, 250px); }
     .all { display: grid; gap: calc(16px * var(--density)); }
-    .bar { display: block; height: 18px; border-radius: 7px; background: var(--l-n2-bg); box-shadow: var(--l-n2); }
+    .bar { display: block; height: 18px; border-radius: 7px; background: var(--l-n1-bg); box-shadow: var(--l-n1); }
   `,
 })
 export class StackPreview {
