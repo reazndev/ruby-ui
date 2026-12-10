@@ -51,7 +51,7 @@ import { RuMessage, RuMessageActions, RuStreamingText } from '@reazndev/ruby-ui'
 | Input | Values | Use it for |
 |---|---|---|
 | `from` | `assistant` (default), `user` | User: a +1 bubble on the right, actions beside it on hover screens. Assistant: full width on the ground |
-| `look` (actions) | `tray` (default), `quiet` | Tray: icon buttons in the −2 action bar with one tooltip that slides between them. Quiet: plain ghost row for dense views |
+| `look` (actions) | `tray` (default), `quiet` | Tray: icon buttons in the −1 action bar with one tooltip that slides between them. Quiet: plain ghost row for dense views |
 | `actions` (actions) | any of `copy`, `retry`, `rate`, `edit` | Defaults to `copy`, `retry`, `rate`. A user message usually gets `copy`, `edit` |
 
 ## Patterns

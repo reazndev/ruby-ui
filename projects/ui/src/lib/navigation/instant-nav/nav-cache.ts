@@ -1,0 +1,46 @@
+import { Injectable } from '@angular/core';
+
+interface Entry {
+  value: Promise<unknown>;
+  until: number;
+}
+
+/**
+ * A small promise cache shared by a route's `ruPrefetch` hook and the page it opens, so data asked
+ * for on hover is already there (or on its way) when the page renders. Same key, same promise:
+ * in-flight requests are shared, failed ones are dropped so the next call retries.
+ *
+ *   // route:  data: { ruPrefetch: ({ params }) => inject(Users).load(params['id']) }
+ *   // service:
+ *   load(id: string) {
+ *     return this.cache.get(`user:${id}`, () => firstValueFrom(this.http.get<User>(`/api/users/${id}`)));
+ *   }
+ */
+@Injectable({ providedIn: 'root' })
+export class RuNavCache {
+  private readonly entries = new Map<string, Entry>();
+
+  /** The cached promise for `key` while it is younger than `maxAge` ms, otherwise a fresh `load()`. */
+  get<T>(key: string, load: () => Promise<T>, maxAge = 30_000): Promise<T> {
+    const now = Date.now();
+    const hit = this.entries.get(key);
+    if (hit && now < hit.until) return hit.value as Promise<T>;
+    if (this.entries.size > 200) this.prune(now);
+    const value = load();
+    this.entries.set(key, { value, until: now + maxAge });
+    value.catch(() => {
+      if (this.entries.get(key)?.value === value) this.entries.delete(key);
+    });
+    return value;
+  }
+
+  /** Forgets one key, or everything (after a mutation that makes cached reads stale). */
+  invalidate(key?: string): void {
+    if (key === undefined) this.entries.clear();
+    else this.entries.delete(key);
+  }
+
+  private prune(now: number): void {
+    for (const [key, entry] of this.entries) if (now >= entry.until) this.entries.delete(key);
+  }
+}

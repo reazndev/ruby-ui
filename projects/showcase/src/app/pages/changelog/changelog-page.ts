@@ -1,0 +1,143 @@
+import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { RuAutoSkeleton, RuButton, RuLink, RuPickOption, RuSelect, RuStateView, skeletonSamples } from '@reazndev/ruby-ui';
+import { map } from 'rxjs';
+import { SC_KIT } from '../../kit/kit';
+import { formatDate, loadChangelog } from './changelog-data';
+import { ChangeEntry, Changelog } from './changelog-types';
+
+const ALL = 'all';
+
+const SAMPLE: ChangeEntry = {
+  id: '',
+  date: '2026-12-10',
+  type: 'Changed',
+  title: 'A change to a component',
+  body: [{ text: 'One or two lines that say what changed and what it means for you.' }],
+  components: [],
+};
+
+/** The changelog, built from the git history: dates on the left, entries on the right. */
+@Component({
+  selector: 'sc-changelog-page',
+  imports: [SC_KIT, RouterLink, RuSelect, RuLink, RuAutoSkeleton, RuStateView, RuButton],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './changelog-page.scss',
+  template: `
+    <sc-page title="Changelog" lede="What changed in ruby-ui, newest first.">
+      <ru-select
+        class="filter"
+        search
+        [options]="options()"
+        [value]="component()"
+        (valueChange)="pick($event)"
+        [loading]="!data()"
+        aria-label="Component"
+        searchPlaceholder="Find a component"
+      />
+
+      @if (failed()) {
+        <ru-state-view alert heading="Couldn’t load the changelog">
+          <button ruButton size="sm" (click)="load()">Try again</button>
+        </ru-state-view>
+      } @else {
+        <div class="days" [ruSkeleton]="!data()">
+          @for (day of days(); track day.date) {
+            <section class="day" [attr.aria-label]="day.label">
+              <time class="date" [attr.datetime]="day.date">{{ day.label }}</time>
+              <div class="entries">
+                @for (e of day.entries; track $index) {
+                  <article class="entry" [id]="e.id || null">
+                    <p class="type">{{ e.type }}</p>
+                    <h2>{{ e.title }}</h2>
+                    @for (block of e.body; track $index) {
+                      @if ('items' in block) {
+                        <ul>
+                          @for (item of block.items; track $index) {
+                            <li>{{ item }}</li>
+                          }
+                        </ul>
+                      } @else {
+                        <p>{{ block.text }}</p>
+                      }
+                    }
+                    @if (e.components.length) {
+                      <p class="components">
+                        @for (key of e.components; track key; let last = $last) {
+                          @let c = data()!.components[key];
+                          @if (c.path) {
+                            <a ruLink [routerLink]="c.path">{{ c.name }}</a>
+                          } @else {
+                            <span>{{ c.name }}</span>
+                          }
+                          @if (!last) {
+                            <span aria-hidden="true">·</span>
+                          }
+                        }
+                      </p>
+                    }
+                  </article>
+                }
+              </div>
+            </section>
+          }
+        </div>
+      }
+    </sc-page>
+  `,
+})
+export class ChangelogPage {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
+
+  protected readonly data = signal<Changelog | null>(null);
+  protected readonly failed = signal(false);
+  protected readonly component = toSignal(this.route.queryParamMap.pipe(map((q) => q.get('component') ?? ALL)), {
+    initialValue: ALL,
+  });
+
+  protected readonly options = computed<RuPickOption<string>[]>(() => [
+    { value: ALL, label: 'All components' },
+    ...Object.entries(this.data()?.components ?? {}).map(([value, c]) => ({ value, label: c.name })),
+  ]);
+
+  /** Entries grouped by date, filtered to the picked component; sample days while loading. */
+  protected readonly days = computed(() => {
+    const data = this.data();
+    if (!data) return skeletonSamples(2, (i) => ({ date: `${i}`, label: 'Dec 10, 2026', entries: skeletonSamples(2 - i, SAMPLE) }));
+    const picked = this.component();
+    const shown = picked === ALL ? data.entries : data.entries.filter((e) => e.components.includes(picked));
+    return shown
+      .reduce<ChangeEntry[][]>((days, e) => (days.at(-1)?.[0].date === e.date ? (days.at(-1)!.push(e), days) : [...days, [e]]), [])
+      .map((entries) => ({ date: entries[0].date, label: formatDate(entries[0].date), entries }));
+  });
+
+  constructor() {
+    this.load();
+  }
+
+  protected load(): void {
+    this.failed.set(false);
+    loadChangelog().then(
+      (data) => {
+        this.data.set(data);
+        this.revealFragment();
+      },
+      () => this.failed.set(true),
+    );
+  }
+
+  protected pick(value: unknown): void {
+    const component = value === ALL ? null : value;
+    void this.router.navigate([], { queryParams: { component }, replaceUrl: true });
+  }
+
+  /** The router scrolls to #id on navigation, before the entries exist, so scroll again once they render. */
+  private revealFragment(): void {
+    const id = this.route.snapshot.fragment;
+    if (!id) return;
+    afterNextRender(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), { injector: this.injector });
+  }
+}

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RU_AUTH_FORM, RuAuthStep, RuAuthSurface, RuDotIcon, RuSegmented, RuToaster, RuToggle } from '@reazndev/ruby-ui';
+import { RU_AUTH_FORM, RuAuthStep, RuAuthSurface, RuSegmented, RuToaster, RuToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Demo {
@@ -16,7 +16,7 @@ function demo(surface: RuAuthSurface, label: string): Demo {
 
 @Component({
   selector: 'sc-pat-auth-page',
-  imports: [SC_KIT, RU_AUTH_FORM, RuDotIcon, RuSegmented, RuToggle],
+  imports: [SC_KIT, RU_AUTH_FORM, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Auth form" lede="Sign in or sign up with an emailed code. All zeros fails.">
@@ -37,9 +37,7 @@ function demo(surface: RuAuthSurface, label: string): Demo {
               [error]="d.error()"
               (requestCode)="send(d)"
               (verify)="check(d, $event.code)"
-            >
-              <ru-dot-icon ruAuthBrand name="heart" [dot]="3" />
-            </ru-auth-form>
+            ></ru-auth-form>
           </sc-version>
         }
       </sc-versions>

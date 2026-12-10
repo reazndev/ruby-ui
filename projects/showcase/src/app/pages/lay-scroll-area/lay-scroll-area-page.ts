@@ -99,9 +99,9 @@ export class LayScrollAreaPage {
     { name: 'Plain', label: 'edge="none"', edge: 'none' },
   ];
   protected readonly layers = [
+    { n: -1, name: 'Field' },
     { n: 0, name: 'Ground' },
     { n: 1, name: 'Raised' },
-    { n: -2, name: 'Well' },
     { n: 2, name: 'Float' },
   ];
   protected readonly rows = ROWS;

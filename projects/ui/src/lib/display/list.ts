@@ -39,7 +39,7 @@ export class RuListItem {
 
 /**
  * - `plain`: rows on the surface around them.
- * - `tray`: rows in a −2 well; the selected row rises out of it.
+ * - `tray`: rows in a −1 well; the selected row rises out of it.
  */
 export type RuListLook = 'plain' | 'tray';
 
@@ -59,7 +59,7 @@ export type RuListLook = 'plain' | 'tray';
   imports: [RuShape, RuLayer, RuIndicator],
   template: `<span class="ru-list-thumb" ruShape ruLayer="1" [ruIndicator]="selected()"></span><ng-content />`,
   hostDirectives: [RuShape],
-  host: { class: 'ru-list', '[attr.data-look]': 'look()', '[attr.data-layer]': 'look() === "tray" ? -2 : null' },
+  host: { class: 'ru-list', '[attr.data-look]': 'look()', '[attr.data-layer]': 'look() === "tray" ? -1 : null' },
   styleUrl: './list.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

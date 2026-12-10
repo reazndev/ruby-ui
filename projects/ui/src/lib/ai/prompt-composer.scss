@@ -155,7 +155,7 @@
   --s-focus: 1;
 }
 
-// Tray: a raised card in a −2 tray; the send button sits in the card's bottom-right notch.
+// Tray: a raised card in a −1 tray; the send button sits in the card's bottom-right notch.
 .ru-composer[data-look='tray'] {
   padding: 6px;
   border-radius: calc(var(--r-card) + 6px);

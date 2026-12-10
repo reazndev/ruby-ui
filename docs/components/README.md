@@ -88,6 +88,7 @@ confused with.
 | Nested items | [tree](tree.md) | an [accordion](accordion.md) |
 | Thousands of rows | [virtual-list](virtual-list.md) or [table](table.md) | [list](list.md) |
 | Label and value details | [description-list](description-list.md) | [table](table.md) (many records) |
+| Route changes that render at once | [instant-nav](instant-nav.md) (`provideRuInstantNav()`) with [auto-skeleton](auto-skeleton.md) | resolvers that block the navigation |
 
 ### Surfaces and layout
 
@@ -140,7 +141,7 @@ confused with.
 | [Form field](form-field.md) | `ru-form-field`, `[ruLabel]`, `[ruDescription]`, `[ruError]` | The wrapper that ties a label, a control, help text and error messages together for any form control |
 | [Field (text input, textarea)](field.md) | `ru-field`, `input[ruInput]`, `textarea[ruTextarea]` | The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors |
 | [Search field](search-field.md) | `ru-field[ruSearch]`, `button[ruSearchClear]` | A text field for finding things on the page, with a clear button and an optional keyboard shortcut |
-| [Password field](password-field.md) | `ru-field[ruPassword]`, `input[ruPasswordInput]`, `button[ruPasswordToggle]`, `ru-password-strength` | A masked password input with a show/hide toggle and an optional strength meter for new passwords |
+| [Password field](password-field.md) | `ru-field[ruPassword]`, `input[ruPasswordInput]`, `button[ruPasswordToggle]`, `ru-password-strength` | A masked password input with a Show/Hide toggle and an optional strength meter that counts down to the minimum length, then rates the password |
 | [Number field](number-field.md) | `ru-number-field` | A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices |
 | [OTP input](otp-input.md) | `ru-otp` | Separate cells for a short one-time or verification code, with paste and SMS autofill |
 | [Checkbox](checkbox.md) | `ru-checkbox` | A box for independent yes/no choices, multi-select from a short list, and select-all with partial state |
@@ -182,7 +183,7 @@ confused with.
 | [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[ruDialogTrigger]`, `ru-dialog`, `[ruDialogTitle]`, `[ruDialogDescription]`, `[ruDialogActions]`, `[ruDialogClose]` | A modal +2 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
 | [Drawer](drawer.md) | `ru-drawer` | A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
 | [Hover card](hover-card.md) | `[ruHoverCardTrigger]`, `ru-hover-card` | A +2 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
-| [Toast card](toast-card.md) | `ru-toast-card`, `ru-toast` | A notification card with a status badge in a notched corner, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
+| [Toast card](toast-card.md) | `ru-toast-card`, `ru-toast` | A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 
 ### Navigation
 
@@ -236,7 +237,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Surface and well](surface-and-well.md) | `[ruSurface]`, `[ruWell], ru-well` | A box drawn on any of the five layers, plus the sunken well for trays and drop zones; reach for it when no component fits |
+| [Surface and well](surface-and-well.md) | `[ruSurface]`, `[ruWell], ru-well` | A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits |
 | [Card and notch card](card-and-notch-card.md) | `ru-card, [ruCard]`, `[ruCardAction]` | A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content |
 | [Stack, cluster, grid](stack-cluster-grid.md) | `ru-stack`, `ru-cluster`, `ru-grid` | Spacing-only layout for a column, a wrapping row and an auto-fitting grid on one spacing scale; reach for it instead of hand-written flex and grid CSS |
 | [Separator](separator.md) | `ru-separator` | A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate |
@@ -298,21 +299,11 @@ confused with.
 | [Text scramble](text-scramble.md) | `ru-text-scramble` | Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes |
 | [Animate height](animate-height.md) | `[ruAnimateHeight]` | Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content |
 | [Layout transition](layout-transition.md) | `[ruLayout]` | Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place |
+| [View transitions](view-transitions.md) | `[ruRouteTransition]`, `[ruTransitionName]` | Animates router navigations with the browser's view transitions, sliding route content the way the user travels and morphing shared elements between pages |
 | [Content swap](content-swap.md) | `ru-content-swap` | Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state |
 | [In view and stagger](in-view-and-stagger.md) | `[ruInView]`, `[ruStagger]` | Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists |
 | [Tilt, spotlight, magnetic](tilt-spotlight-magnetic.md) | `[ruTilt]`, `[ruSpotlight]` | Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen |
 | [Progressive blur](progressive-blur.md) | `ru-progressive-blur` | A backdrop blur that deepens toward one edge of a scroll area or section, so content fades out under a bar or edge without a hard line |
-
-### Dot matrix
-
-| Component | Selector | Use it for |
-|---|---|---|
-| [Dot matrix](dot-matrix.md) | `ru-dot-matrix` | A grid of equal dots that morphs between frames; the base of every dot component, and the one to use for a custom dot picture or animation |
-| [Dot text](dot-text.md) | `ru-dot-text` | Short text set in a 5×7 or 3×5 dot font that animates per dot when it changes; use it for a status word, a clock or a counter that is a display, not body copy |
-| [Dot loader](dot-loader.md) | `ru-dot-loader` | A looping waiting state drawn in dots, with sweep, pulse and snake looks; use it for a wait with no known progress, where a spinner would feel generic |
-| [Dot progress](dot-progress.md) | `ru-dot-bar`, `ru-dot-ring` | A bar or a ring of dots that fills to a known value, for an upload, a download or a step count; use it where the dot style is the look, and plain progress elsewhere |
-| [Dot chart](dot-chart.md) | `ru-dot-chart` | A spark column chart in dots that fills the width of its container, with hover and keyboard reading of each column; use it for a short trend in a card, not for a full chart |
-| [Dot icon](dot-icon.md) | `ru-dot-icon` | One of 20 pixel glyphs on a shared 9×9 dot grid that morphs into the next when `name` changes; use it for a small status or state mark with a retro dot look |
 
 ### Pixel effects
 
@@ -342,7 +333,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Preloaders](preloaders.md) | `ru-words-preloader`, `ru-counter-preloader`, `ru-pixel-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
+| [Preloaders](preloaders.md) | `ru-words-preloader`, `ru-counter-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
 | [Cursor](cursor.md) | `[ruCursor]`, `ru-cursor-layer`, `ru-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
 | [Motion grid](motion-grid.md) | `ru-motion-grid` | A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data |
 | [Dynamic island](dynamic-island.md) | `ru-island`, `ng-template[ruIslandState]`, `ru-waveform` | A dark pill hanging from the top edge that morphs between states (live, call, upload, expanded) to show what is happening; a showpiece for status surfaces, not navigation |

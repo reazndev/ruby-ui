@@ -88,4 +88,4 @@ setInstant() {
 
 - Changes apply at once and need no save step.
 - Both settings live in the browser's localStorage. They are per browser, not per account; store them yourself if they must follow the user.
-- The speed is an index into the six speeds (Instant, Swift, Brisk, Default, Calm, Slow), not a number of milliseconds. See [motion.md](../motion.md).
+- The speed is an index into the four speeds (Instant, Swift, Default, Calm), not a number of milliseconds. See [motion.md](../motion.md).

@@ -1,4 +1,6 @@
 import { Type } from '@angular/core';
+import { Routes } from '@angular/router';
+import { FX_VIEW_TRANSITIONS_ROUTES } from './fx-view-transitions/routes';
 
 export interface ShowcasePage {
   /** URL path, kebab-case, unique. */
@@ -7,6 +9,8 @@ export interface ShowcasePage {
   /** Sidebar group, one of PAGE_GROUPS. */
   group: (typeof PAGE_GROUPS)[number];
   load: () => Promise<Type<unknown>>;
+  /** Child routes, for pages that demo routing. */
+  children?: Routes;
 }
 
 /** Sidebar order. Groups follow docs/components-v1.md. */
@@ -23,7 +27,6 @@ export const PAGE_GROUPS = [
   'Data display',
   'Layout',
   'Feedback',
-  'Dot matrix',
   'Pixel effects',
   'Media',
   'AI',
@@ -43,6 +46,7 @@ export const PAGE_GROUPS = [
 export const PAGES: ShowcasePage[] = [
   { path: '', title: 'Home', group: 'Start', load: () => import('./home/home-page').then((m) => m.HomePage) },
   { path: 'review', title: 'Review', group: 'Start', load: () => import('./review/review-page').then((m) => m.ReviewPage) },
+  { path: 'changelog', title: 'Changelog', group: 'Start', load: () => import('./changelog/changelog-page').then((m) => m.ChangelogPage) },
   { path: 'colors', title: 'Colors', group: 'Foundations', load: () => import('./colors/colors-page').then((m) => m.ColorsPage) },
   { path: 'layers', title: 'Layers', group: 'Foundations', load: () => import('./layers/layers-page').then((m) => m.LayersPage) },
   { path: 'shape', title: 'Shape', group: 'Foundations', load: () => import('./shape/shape-page').then((m) => m.ShapePage) },
@@ -51,7 +55,6 @@ export const PAGES: ShowcasePage[] = [
   { path: 'fuse', title: 'Fuse', group: 'Foundations', load: () => import('./fuse/fuse-page').then((m) => m.FusePage) },
   { path: 'motion', title: 'Motion', group: 'Foundations', load: () => import('./motion/motion-page').then((m) => m.MotionPage) },
   { path: 'icons', title: 'Icons', group: 'Icons', load: () => import('./icons/icons-page').then((m) => m.IconsPage) },
-  { path: 'icon-library', title: 'Icon library', group: 'Icons', load: () => import('./icons/icon-library-page').then((m) => m.IconLibraryPage) },
   { path: 'fx-sliding-number', title: 'Sliding number', group: 'Effects', load: () => import('./fx-sliding-number/fx-sliding-number-page').then((m) => m.FxSlidingNumberPage) },
   { path: 'fx-animate-height', title: 'Animate height', group: 'Effects', load: () => import('./fx-animate-height/fx-animate-height-page').then((m) => m.FxAnimateHeightPage) },
   { path: 'fx-content-swap', title: 'Content swap', group: 'Effects', load: () => import('./fx-content-swap/fx-content-swap-page').then((m) => m.FxContentSwapPage) },
@@ -59,12 +62,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'fx-text-shimmer', title: 'Text shimmer', group: 'Effects', load: () => import('./fx-text-shimmer/fx-text-shimmer-page').then((m) => m.FxTextShimmerPage) },
   { path: 'fx-in-view', title: 'In view and stagger', group: 'Effects', load: () => import('./fx-in-view/fx-in-view-page').then((m) => m.FxInViewPage) },
   { path: 'fx-layout', title: 'Layout transition', group: 'Effects', load: () => import('./fx-layout/fx-layout-page').then((m) => m.FxLayoutPage) },
-  { path: 'dot-matrix', title: 'Dot matrix', group: 'Dot matrix', load: () => import('./dot-matrix/dot-matrix-page').then((m) => m.DotMatrixPage) },
-  { path: 'dot-text', title: 'Dot text', group: 'Dot matrix', load: () => import('./dot-text/dot-text-page').then((m) => m.DotTextPage) },
-  { path: 'dot-loaders', title: 'Loaders', group: 'Dot matrix', load: () => import('./dot-loaders/dot-loaders-page').then((m) => m.DotLoadersPage) },
-  { path: 'dot-progress', title: 'Progress', group: 'Dot matrix', load: () => import('./dot-progress/dot-progress-page').then((m) => m.DotProgressPage) },
-  { path: 'dot-chart', title: 'Dot chart', group: 'Dot matrix', load: () => import('./dot-chart/dot-chart-page').then((m) => m.DotChartPage) },
-  { path: 'dot-icons', title: 'Pixel icons', group: 'Dot matrix', load: () => import('./dot-icons/dot-icons-page').then((m) => m.DotIconsPage) },
+  { path: 'fx-view-transitions', title: 'View transitions', group: 'Effects', load: () => import('./fx-view-transitions/fx-view-transitions-page').then((m) => m.FxViewTransitionsPage), children: FX_VIEW_TRANSITIONS_ROUTES },
   { path: 'act-button', title: 'Button', group: 'Actions', load: () => import('./act-button/act-button-page').then((m) => m.ActButtonPage) },
   { path: 'fx-text-scramble', title: 'Text scramble and reveal', group: 'Effects', load: () => import('./fx-text-scramble/fx-text-scramble-page').then((m) => m.FxTextScramblePage) },
   { path: 'fx-pointer', title: 'Spotlight', group: 'Effects', load: () => import('./fx-pointer/fx-pointer-page').then((m) => m.FxPointerPage) },

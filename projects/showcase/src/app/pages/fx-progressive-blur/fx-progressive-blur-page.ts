@@ -65,11 +65,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 export class FxProgressiveBlurPage {
   protected readonly blur = signal(12);
   protected readonly items = [
-    ['Tokens', 'Five layers, two themes'],
+    ['Tokens', 'Four layers, two themes'],
     ['Shape engine', 'G2 corners, inverted notches'],
     ['Motion', 'One global speed'],
     ['Icons', 'Morph any icon into any other'],
     ['Effects', 'Sliding numbers and more'],
-    ['Toasts', 'Notched badge'],
+    ['Toasts', 'Swipe to dismiss'],
   ];
 }

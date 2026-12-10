@@ -79,33 +79,68 @@ function showNextFrame(show: () => void): void {
   dueRegions.add(show);
 }
 
-/** Highest positive z-index on `el` or its ancestors (minimum 1 = `--z-raised`), so portaled bones match dialogs and popovers. */
-function stackZIndex(el: HTMLElement): number {
-  let z = 1;
-  for (let cur: HTMLElement | null = el; cur && cur !== document.documentElement; cur = cur.parentElement) {
-    const val = parseInt(getComputedStyle(cur).zIndex, 10);
-    if (!Number.isNaN(val) && val > z) z = val;
-  }
-  return z;
+/** What the bone layer copies from the host's ancestors. Styles, so read once per measure, not per scroll. */
+interface Stacking {
+  /** Highest positive z-index on the host or its ancestors (minimum 1 = `--z-raised`), so portaled bones match dialogs and popovers. */
+  zIndex: number;
+  /** Ancestors that clip overflow; the layer is cut to where they overlap. */
+  clippers: HTMLElement[];
+  /** A nested themed section's theme. The layer inherits <html>'s, so only a nested one is copied. */
+  theme: string | null;
 }
 
-/** Intersects the viewport bounds of every overflow-clipping ancestor of `el`. */
-function ancestorClip(el: HTMLElement): { left: number; top: number; right: number; bottom: number } | null {
-  let clip: { left: number; top: number; right: number; bottom: number } | null = null;
-  for (let cur = el.parentElement; cur && cur !== document.documentElement; cur = cur.parentElement) {
+function readStacking(host: HTMLElement): Stacking {
+  const root = document.documentElement;
+  let zIndex = 1;
+  const clippers: HTMLElement[] = [];
+  for (let cur: HTMLElement | null = host; cur && cur !== root; cur = cur.parentElement) {
     const cs = getComputedStyle(cur);
-    if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
-    const r = cur.getBoundingClientRect();
-    clip = clip
-      ? {
-          left: Math.max(clip.left, r.left),
-          top: Math.max(clip.top, r.top),
-          right: Math.min(clip.right, r.right),
-          bottom: Math.min(clip.bottom, r.bottom),
-        }
-      : { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    const z = parseInt(cs.zIndex, 10);
+    if (!Number.isNaN(z) && z > zIndex) zIndex = z;
+    if (cur !== host && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible')) clippers.push(cur);
   }
-  return clip;
+  const themed = host.closest('[data-theme]');
+  const theme = themed && themed !== root ? themed.getAttribute('data-theme') : null;
+  return { zIndex, clippers, theme };
+}
+
+/** Where a layer goes: over `rect`, cut by `clipPath`; null hides it. */
+type Placement = { rect: DOMRect; clipPath: string } | null;
+
+/**
+ * One set of listeners moves the bone layers of every loading region. All hosts are read first,
+ * then every layer is written, so regions never force a layout one after another. Scroll events
+ * already come at most once per frame and before paint, so the layers move in the same frame.
+ */
+const tracked = new Set<RuAutoSkeleton>();
+let bodyObserver: ResizeObserver | undefined;
+
+function syncTracked(): void {
+  const placements = [...tracked].map((region) => [region, region.readPlacement()] as const);
+  placements.forEach(([region, placement]) => region.writePlacement(placement));
+}
+
+function remeasureTracked(): void {
+  tracked.forEach((region) => region.schedule());
+  syncTracked();
+}
+
+function track(region: RuAutoSkeleton): void {
+  if (!tracked.size) {
+    window.addEventListener('scroll', syncTracked, { capture: true, passive: true });
+    window.addEventListener('resize', remeasureTracked, { passive: true });
+    bodyObserver = new ResizeObserver(syncTracked);
+    bodyObserver.observe(document.body);
+  }
+  tracked.add(region);
+}
+
+function untrack(region: RuAutoSkeleton): void {
+  if (!tracked.delete(region) || tracked.size) return;
+  window.removeEventListener('scroll', syncTracked, { capture: true });
+  window.removeEventListener('resize', remeasureTracked);
+  bodyObserver?.disconnect();
+  bodyObserver = undefined;
 }
 
 /**
@@ -156,15 +191,13 @@ export class RuAutoSkeleton {
   private delayTimer: ReturnType<typeof setTimeout> | undefined;
   private minTimer: ReturnType<typeof setTimeout> | undefined;
   private shownAt = 0;
-  private tracking = false;
+  private stacking: Stacking | null = null;
   /** The first run hides sample data during the delay; later loads keep existing content calm until delay elapses. */
   private initial = true;
 
-  private readonly resize = new ResizeObserver(() => this.schedule());
-  private readonly layoutShift = new ResizeObserver(() => this.syncLayer());
-  private readonly mutations = new MutationObserver(() => this.schedule());
-  private readonly onScroll = () => this.syncLayer();
-  private readonly onResize = () => this.schedule();
+  // Made on first show: the directive also runs on the server, which has neither observer.
+  private resize?: ResizeObserver;
+  private mutations?: MutationObserver;
 
   constructor() {
     inject(RuSkeletonStyleLoader).load();
@@ -261,10 +294,10 @@ export class RuAutoSkeleton {
     this.setState(fade ? 'cover' : 'loading');
     this.shownAt = performance.now();
     this.bones ??= this.createBones();
-    this.startTracking();
+    track(this);
     this.measure();
-    this.resize.observe(this.host);
-    this.mutations.observe(this.host, { childList: true, subtree: true, characterData: true });
+    (this.resize ??= new ResizeObserver(() => this.schedule())).observe(this.host);
+    (this.mutations ??= new MutationObserver(() => this.schedule())).observe(this.host, { childList: true, subtree: true, characterData: true });
     document.fonts?.ready.then(() => this.schedule());
     if (fade) this.crossFade(this.bones.location.nativeElement, fade);
   }
@@ -298,65 +331,68 @@ export class RuAutoSkeleton {
     return ref;
   }
 
-  private startTracking(): void {
-    if (this.tracking) return;
-    this.tracking = true;
-    window.addEventListener('scroll', this.onScroll, { capture: true, passive: true });
-    window.addEventListener('resize', this.onResize, { passive: true });
-    this.layoutShift.observe(document.body);
+  /** @internal Where the layer goes now: the host's box, cut by clipping ancestors. Reads layout only. */
+  readPlacement(): Placement {
+    if (!this.bones || !this.host.isConnected) return null;
+    const rect = this.host.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) return null;
+    let left = rect.left;
+    let top = rect.top;
+    let right = rect.right;
+    let bottom = rect.bottom;
+    for (const clipper of this.stacking?.clippers ?? []) {
+      const r = clipper.getBoundingClientRect();
+      left = Math.max(left, r.left);
+      top = Math.max(top, r.top);
+      right = Math.min(right, r.right);
+      bottom = Math.min(bottom, r.bottom);
+    }
+    if (right <= left || bottom <= top) return null;
+    const inset = [top - rect.top, rect.right - right, rect.bottom - bottom, left - rect.left];
+    const clipPath = inset.some((v) => v > 0) ? `inset(${inset.map((v) => `${v}px`).join(' ')})` : '';
+    return { rect, clipPath };
   }
 
-  private stopTracking(): void {
-    if (!this.tracking) return;
-    this.tracking = false;
-    window.removeEventListener('scroll', this.onScroll, { capture: true });
-    window.removeEventListener('resize', this.onResize);
-    this.layoutShift.disconnect();
-  }
-
-  /** Positions the portaled bone layer over the host, clipped to scrolling ancestors, mirroring theme and stacking. */
-  private syncLayer(): void {
+  /**
+   * @internal Moves the portaled layer over the host, mirroring stacking and a nested theme. Writes
+   * only, and only what changed: while scrolling just `left` and `top` move.
+   */
+  writePlacement(placement: Placement): void {
     const layer = this.bones?.location.nativeElement as HTMLElement | undefined;
     if (!layer) return;
-    if (!this.host.isConnected) {
-      layer.style.visibility = 'hidden';
+    if (!placement) {
+      this.setLayerStyle(layer, 'visibility', 'hidden');
       return;
     }
-    const rect = this.host.getBoundingClientRect();
-    if (rect.width < 1 || rect.height < 1) {
-      layer.style.visibility = 'hidden';
-      return;
-    }
-    const clip = ancestorClip(this.host);
-    let clipPath = '';
-    if (clip) {
-      if (clip.right <= rect.left || clip.left >= rect.right || clip.bottom <= rect.top || clip.top >= rect.bottom) {
-        layer.style.visibility = 'hidden';
-        return;
-      }
-      const ct = Math.max(0, clip.top - rect.top);
-      const cr = Math.max(0, rect.right - clip.right);
-      const cb = Math.max(0, rect.bottom - clip.bottom);
-      const cl = Math.max(0, clip.left - rect.left);
-      if (ct > 0 || cr > 0 || cb > 0 || cl > 0) clipPath = `inset(${ct}px ${cr}px ${cb}px ${cl}px)`;
-    }
-    layer.style.visibility = 'visible';
-    layer.style.left = `${rect.left}px`;
-    layer.style.top = `${rect.top}px`;
-    layer.style.width = `${rect.width}px`;
-    layer.style.height = `${rect.height}px`;
-    layer.style.zIndex = `${stackZIndex(this.host)}`;
-    layer.style.clipPath = clipPath;
-    // The layer inherits the page theme from <html>; copy only a nested themed section's, so a theme
-    // switch on <html> is never pinned by a stale copy.
-    const themed = this.host.closest('[data-theme]');
-    const theme = themed && themed !== document.documentElement ? themed.getAttribute('data-theme') : null;
+    const { rect, clipPath } = placement;
+    this.setLayerStyle(layer, 'visibility', 'visible');
+    // `left`/`top`, not `translate`: a transform rasterises the bones' edges differently from the
+    // content they stand in for. The layer is fixed, so moving it lays out only itself.
+    this.setLayerStyle(layer, 'left', `${rect.left}px`);
+    this.setLayerStyle(layer, 'top', `${rect.top}px`);
+    this.setLayerStyle(layer, 'width', `${rect.width}px`);
+    this.setLayerStyle(layer, 'height', `${rect.height}px`);
+    this.setLayerStyle(layer, 'z-index', `${this.stacking?.zIndex ?? 1}`);
+    this.setLayerStyle(layer, 'clip-path', clipPath);
+    const theme = this.stacking?.theme ?? null;
+    if (layer.getAttribute('data-theme') === theme) return;
     if (theme) layer.setAttribute('data-theme', theme);
     else layer.removeAttribute('data-theme');
   }
 
-  /** Re-reads the content on the next frame; several changes in one frame cost one read. */
-  private schedule(): void {
+  private readonly layerStyle = new Map<string, string>();
+  private setLayerStyle(layer: HTMLElement, property: string, value: string): void {
+    if (this.layerStyle.get(property) === value) return;
+    this.layerStyle.set(property, value);
+    layer.style.setProperty(property, value);
+  }
+
+  private syncLayer(): void {
+    this.writePlacement(this.readPlacement());
+  }
+
+  /** @internal Re-reads the content on the next frame; several changes in one frame cost one read. */
+  schedule(): void {
     if (this.frame || this.state !== 'loading') return;
     this.frame = requestAnimationFrame(() => {
       this.frame = 0;
@@ -367,6 +403,7 @@ export class RuAutoSkeleton {
   private measure(): void {
     const bones = this.bones;
     if (!bones) return;
+    this.stacking = readStacking(this.host);
     this.syncLayer();
     // Unmark first, so blocks hidden by the last read are read as they are now.
     this.covered.forEach((el) => el.removeAttribute(COVERED_ATTR));
@@ -486,8 +523,8 @@ export class RuAutoSkeleton {
   private release(): void {
     if (this.frame) cancelAnimationFrame(this.frame);
     this.frame = 0;
-    this.resize.disconnect();
-    this.mutations.disconnect();
+    this.resize?.disconnect();
+    this.mutations?.disconnect();
     this.covered.forEach((el) => el.removeAttribute(COVERED_ATTR));
     this.covered = [];
     this.inert.forEach((el) => (el.inert = false));
@@ -504,13 +541,15 @@ export class RuAutoSkeleton {
     this.clearMinTimer();
     this.stopAnimations();
     this.release();
-    this.stopTracking();
+    untrack(this);
+    this.stacking = null;
     this.setState(null);
     if (this.bones) {
       this.appRef.detachView(this.bones.hostView);
       this.bones.destroy();
       this.bones.location.nativeElement.remove();
       this.bones = null;
+      this.layerStyle.clear();
     }
   }
 

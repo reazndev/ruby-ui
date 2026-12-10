@@ -1,34 +1,27 @@
 import { DOCUMENT, Injectable, InjectionToken, Provider, inject } from '@angular/core';
 import { NgpToastConfig, NgpToastManager, NgpToastRef, provideToastConfig } from 'ng-primitives/toast';
-import { RuIconData } from '../../icons';
 import { RuAnnouncer } from '../../services/announcer';
 import { RuToast, RuToastContext } from './toast';
-import { RuToastBadge, RuToastStatus } from './toast-card';
+import { RuToastStatus } from './toast-card';
 
 /** What a toast says. */
 export interface RuToastData {
+  /** One short line, such as "Link copied". */
   title: string;
-  body?: string;
   status?: RuToastStatus;
-  /** Replaces the status icon. */
-  icon?: RuIconData;
   /** One action; running it also dismisses the toast. */
   action?: { label: string; run: () => void };
 }
 
 export interface RuToastOptions extends RuToastData {
   placement?: RuToastPlacement;
-  /** `notch` (default) sets the badge in a top-left corner notch; `inline` sets it inside the card. */
-  badge?: RuToastBadge;
-  /** Washes the card in the status color. */
-  tint?: boolean;
   /** Time on screen in ms. Loading toasts stay until they are updated. */
   duration?: number;
 }
 
 export interface RuToastRef {
   dismiss(): void;
-  /** Changes the toast in place; its icon morphs to the new status and its timer restarts. */
+  /** Changes the toast in place; its glyph morphs to the new status and its timer restarts. */
   update(data: Partial<RuToastData>): void;
 }
 
@@ -41,8 +34,6 @@ export interface RuToastPromiseMessages<T> {
 
 export interface RuToasterDefaults {
   placement: RuToastPlacement;
-  badge: RuToastBadge;
-  tint: boolean;
   duration: number;
 }
 
@@ -50,7 +41,7 @@ export interface RuToasterDefaults {
 export type RuToastPlacement = NgpToastConfig['placement'];
 type SwipeDirection = NgpToastConfig['swipeDirections'][number];
 
-const DEFAULTS: RuToasterDefaults = { placement: 'bottom-end', badge: 'notch', tint: false, duration: 4000 };
+const DEFAULTS: RuToasterDefaults = { placement: 'bottom-end', duration: 4000 };
 /** A toast with an action stays at least this long, so keyboard and screen-reader users can reach it. */
 const ACTION_MIN_DURATION = 10_000;
 
@@ -84,7 +75,7 @@ function swipeDirections(placement: RuToastPlacement): SwipeDirection[] {
  * behind; hover opens the stack and pauses the timers; swipe dismisses; the region is a polite
  * live region, so screen readers announce each toast.
  *
- *   toaster.show({ title: 'Deployed', body: 'main is live', status: 'success' });
+ *   toaster.show({ title: 'Deployed to production', status: 'success' });
  *   toaster.promise(save(), { loading: 'Saving', success: 'Saved', error: 'Could not save' });
  */
 @Injectable({ providedIn: 'root' })
@@ -95,10 +86,10 @@ export class RuToaster {
   private readonly doc = inject(DOCUMENT);
 
   show(input: string | RuToastOptions): RuToastRef {
-    const { placement = this.defaults.placement, badge = this.defaults.badge, tint = this.defaults.tint, duration: asked, ...data } = asData(input) as RuToastOptions;
+    const { placement = this.defaults.placement, duration: asked, ...data } = asData(input) as RuToastOptions;
     const duration = asked ?? (data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
     const loading = data.status === 'loading';
-    let context: RuToastContext = { data, badge, tint };
+    let context: RuToastContext = { data };
     const ref: NgpToastRef<RuToastContext> = this.manager.show(RuToast, {
       context,
       placement,
@@ -135,7 +126,7 @@ export class RuToaster {
     const ref = this.show({ ...options, status: 'loading', ...asData(messages.loading) });
     const settle = <V>(message: RuToastPromiseMessages<T>['success' | 'error'], value: V, status: RuToastStatus) => {
       const resolved = typeof message === 'function' ? (message as (v: V) => string | RuToastData)(value) : message;
-      ref.update({ body: undefined, status, ...asData(resolved) });
+      ref.update({ status, ...asData(resolved) });
     };
     task.then(
       (value) => settle(messages.success, value, 'success'),

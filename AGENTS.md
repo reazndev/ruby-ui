@@ -28,18 +28,18 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
 
 ## Design rules
 
-- **Base style:** the Linear base. Linear's cool neutrals (dark ground `#0f1011`, light `#fafafb`,
-  layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
-  Figtree only. Values: `docs/design.md`.
+- **Base style:** the Linear base with warm off-white neutrals (dark ground `#161513`, light ground `#eceae6`
+  under `#f9f7f3` cards, layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
+  Figtree Round only (self-hosted, no Google Fonts). Values: `docs/design.md`.
 - **Inverted (concave) corners are a cornerstone.** Tabs melt into their panel, cards have notches
-  around corner buttons, toasts have a notched badge. Always draw them with the shape engine, never
+  around corner buttons, fused runs share one shape. Always draw them with the shape engine, never
   with CSS fillers, masks or clip-path hacks.
 - **G2 corners everywhere** (smoothing 0.6) through our own SVG shape engine, so they work in every
   browser. Do not use CSS `corner-shape` or third-party squircle libraries. Circles and pill ends
   stay round.
 - **Lowkey 3D on every component:** gradient caps with a top highlight, soft wells with an inner
   shadow, subtle drop shadows. Flat "hairline" looks were rejected.
-- **Five layers:** −2 well, −1 field, 0 ground, +1 raised, +2 float. No raised-on-raised stacking
+- **Four layers:** −1 field (also trays and wells), 0 ground, +1 raised, +2 float. No raised-on-raised stacking
   beyond one step; a recessed tray holding raised controls is fine.
 - **Tokens only.** Every color, radius, shadow and duration comes from a token. Radius (`--r`,
   `--r-card`), smoothing (`--smooth`) and depth knobs stay tokens so they can change later.
@@ -53,9 +53,10 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
 4. **Easing:** item-to-item moves ease in and out; entering and reacting use ease-out or the spring.
 5. **No dead zones:** in toolbars, menus and tab bars the nearest item is always hovered.
 6. **Hover sinks, press goes down:** hover brightens and sinks 0.5px with a tighter shadow; press
-   moves 1px down. Nothing lifts on hover.
+   moves 1px down. Nothing lifts on hover. Only buttons and button-sized controls sink; cards and
+   other large surfaces keep still on hover.
 7. **Popups stay on top** of sibling surfaces.
-8. **One global speed:** Instant plus five speeds; every duration is a base value times `--speed`.
+8. **One global speed:** Instant plus three speeds; every duration is a base value times `--speed`.
    `prefers-reduced-motion` starts at Instant.
 
 Details and values: `docs/motion.md`.
@@ -67,6 +68,13 @@ segmented control, switch, tabs, fields, notched card with sliding number, toast
 expected quality. Match it for every new component: check it in both themes, at Instant and at a
 slow speed, with keyboard focus, and with the pointer moving between items. Take Playwright
 screenshots to verify instead of assuming.
+
+## Commits
+
+Every commit ends with a `Changelog:` trailer (`Added`, `Changed`, `Fixed`, `Removed` or `skip`)
+and, when it changes components, a `Component:` trailer with their guide names. Subject and body
+become the changelog entry, so write them for library users. Then run
+`node tools/changelog/build.mjs` and commit its output. Details: `docs/changelog.md`.
 
 ## Code
 

@@ -54,7 +54,7 @@
 
   path { fill: none; stroke-width: 9; stroke-linecap: round; }
 }
-.ru-gauge-track { stroke: var(--n2-bot); filter: drop-shadow(0 1px 0 var(--n2-ring)); }
+.ru-gauge-track { stroke: var(--n1-bot); filter: drop-shadow(0 1px 0 var(--n1-ring)); }
 .ru-gauge-fill {
   stroke: var(--fill);
   stroke-dasharray: 100;

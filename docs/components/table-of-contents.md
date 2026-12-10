@@ -5,7 +5,7 @@ classes: [RuToc]
 selectors: [ru-toc]
 showcase: /nav-toc
 summary: In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages
-layer: "−2 (rail), ruby thumb on the rail"
+layer: "−1 (rail), ruby thumb on the rail"
 related: [sidebar, breadcrumbs, tabs]
 ---
 

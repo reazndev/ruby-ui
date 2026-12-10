@@ -5,13 +5,13 @@ classes: [RuCodeBlock, RuCodeFrame, RuCodeTokens]
 selectors: [ru-code-block, ru-code-frame, [ruCodeTokens]]
 showcase: /data-code
 summary: Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy
-layer: −2 (the well; the file name tab and copy button sit on it)
+layer: −1 (the well; the file name tab and copy button sit on it)
 related: [diff-view, copy-button, surface-and-well]
 ---
 
 # Code block
 
-Highlighted code in a −2 well, with line numbers, an optional file name tab and a copy button.
+Highlighted code in a −1 well, with line numbers, an optional file name tab and a copy button.
 
 ## Use it when / not when
 
@@ -84,7 +84,7 @@ readonly source = `
 
 - Do show the file name whenever the snippet comes from a file; the tab tells the reader where it goes.
 - Do keep snippets to the lines that matter. The block grows with its code and scrolls only sideways.
-- Don't wrap the block in another well or a raised card. It already sits on −2.
+- Don't wrap the block in another well or a raised card. It already sits on −1.
 - Don't pick `lang` by guess. The wrong language colors keywords that are not keywords.
 - Don't use it for a change between two versions; a diff shows the change, a code block hides it.
 

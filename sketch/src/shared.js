@@ -99,10 +99,10 @@ function originFrom(trigger, popup) {
 const DIRS = [{
   id: 'linear', letter: 'L', name: 'Linear', from: 'the Linear base', primary: 'ruby',
   note: 'Linear colors, lowkey 3D, pill controls, 20px cards, G2 corners and inverted corners.',
-  knobs: { depth: .6, hl: .7, grad: .35, ring: 1.15, r: 999, rCard: 20, bounce: .12, density: .95, weight: 500, glass: 0, smooth: .6 },
+  knobs: { depth: .45, hl: .6, grad: .35, ring: 1.15, r: 999, rCard: 20, bounce: .12, density: .95, weight: 500, weightContent: 400, glass: 0, smooth: .6 },
   variants: { toast: 'c' },
 }];
-const KNOB_DEFAULTS = { density: 1, weight: 500, glass: 0, smooth: .6 };
+const KNOB_DEFAULTS = { density: 1, weight: 500, weightContent: 400, glass: 0, smooth: .6 };
 
 /* A damped spring sampled into a CSS linear() easing, so CSS and JS share one motion curve. */
 function springEasing(bounce) {
@@ -123,8 +123,9 @@ setSpring(root, .15);
 
 /* Knobs live on a .dir element so the layer recipes resolve with them. */
 function applyStyle(el, { knobs, primary }) {
-  const { depth, hl, grad, ring, r, rCard, bounce, density, weight, glass, smooth } = { ...KNOB_DEFAULTS, ...knobs };
+  const { depth, hl, grad, ring, r, rCard, bounce, density, weight, weightContent, glass, smooth } = { ...KNOB_DEFAULTS, ...knobs };
   Object.entries({ depth, hl, grad, ring, density, weight, glass, smooth }).forEach(([k, v]) => el.style.setProperty(`--${k}`, v));
+  el.style.setProperty('--weight-content', weightContent);
   el.style.setProperty('--r', `${r}px`);
   el.style.setProperty('--r-card', `${rCard}px`);
   el.dataset.primary = primary;
@@ -443,10 +444,10 @@ const relayout = (scope = document) => {
 /* Theme, font and motion speed controls in the top bar */
 function initGlobalControls(onSpeed) {
   const applyTheme = (v) => { v === 'system' ? delete root.dataset.theme : root.dataset.theme = v; store.set('sk-theme', v); };
-  const applyFont = (v) => { v === 'rounded' ? root.dataset.font = 'rounded' : delete root.dataset.font; store.set('sk-font', v); document.fonts.ready.then(() => requestAnimationFrame(() => relayout())); };
+  const applyFont = (v) => { v === 'figtree' ? root.dataset.font = 'figtree' : delete root.dataset.font; store.set('sk-type', v); document.fonts.ready.then(() => requestAnimationFrame(() => relayout())); };
   const applySpeed = (v) => { root.dataset.speed = v; store.set('sk-speed', v); onSpeed?.(); };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const initial = { theme: store.get('sk-theme') || 'system', font: store.get('sk-font') || 'figtree', speed: store.get('sk-speed') || (reduced ? '0' : '3') };
+  const initial = { theme: store.get('sk-theme') || 'system', font: store.get('sk-type') || 'round', speed: store.get('sk-speed') || (reduced ? '0' : '2') };
   applyTheme(initial.theme); applyFont(initial.font); applySpeed(initial.speed);
   const controls = { theme: applyTheme, font: applyFont, speed: applySpeed };
   $$('.bar .seg').forEach((seg) => {

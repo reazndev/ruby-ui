@@ -11,7 +11,7 @@
   min-width: 0;
   container: ru-table / inline-size;
   color: var(--fg-2);
-  font: var(--weight) 13px/1.35 var(--font);
+  font: var(--weight-content) 13px/1.35 var(--font);
   font-variant-numeric: tabular-nums;
 
   &[data-density='compact'] {

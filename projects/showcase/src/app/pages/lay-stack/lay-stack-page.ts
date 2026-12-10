@@ -48,7 +48,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       .all { display: flex; flex-direction: column; gap: 32px; }
       .col { width: 140px; }
       .gap { width: 220px; }
-      .bar { height: 22px; border-radius: 8px; background: var(--l-n2-bg); box-shadow: var(--l-n2); }
+      .bar { height: 22px; border-radius: 8px; background: var(--l-n1-bg); box-shadow: var(--l-n1); }
       .cell { height: 72px; }
     `,
   ],

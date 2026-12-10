@@ -156,18 +156,11 @@ module.exports = [
  ['Text scramble', ['RuTextScramble'], [], '<ru-text-scramble [text]="title" variant="random" />'],
  ['Animate height', ['RuAnimateHeight'], []],
  ['Layout transition', ['RuLayout'], [], '<li ruLayout="spring">…</li>'],
+ ['View transitions', ['RuRouteTransition', 'RuTransitionName'], [], '<main ruRouteTransition><router-outlet /></main>'],
  ['Content swap', ['RuContentSwap'], []],
  ['In view and stagger', ['RuInView', 'RuStagger'], []],
  ['Tilt, spotlight, magnetic', ['RuTilt', 'RuSpotlight'], []],
  ['Progressive blur', ['RuProgressiveBlur'], []],
-]],
-['Dot matrix', [
- ['Dot matrix', ['RuDotMatrix'], [], '<ru-dot-matrix [cols]="8" [rows]="8" [frame]="frame" />'],
- ['Dot text', ['RuDotText'], [], '<ru-dot-text text="12:45" [cells]="5" />'],
- ['Dot loader', ['RuDotLoader'], [], '<ru-dot-loader variant="snake" />'],
- ['Dot progress', ['RuDotBar', 'RuDotRing'], [], '<ru-dot-ring [value]="60" />'],
- ['Dot chart', ['RuDotChart'], [], '<ru-dot-chart [values]="week" [accent]="6" />'],
- ['Dot icon', ['RuDotIcon'], [], '<ru-dot-icon name="heart" morph="fade" />'],
 ]],
 ['Pixel effects', [
  ['Dither', ['RuDither'], []],
@@ -188,7 +181,7 @@ module.exports = [
  ['Theme and motion settings', ['RuAppearanceSettings'], []],
 ]],
 ['Showpieces', [
- ['Preloaders', ['RuWordsPreloader', 'RuCounterPreloader', 'RuPixelPreloader'], []],
+ ['Preloaders', ['RuWordsPreloader', 'RuCounterPreloader'], []],
  ['Cursor', ['RuCursor', 'RuCursorLayer', 'RuCursorTrail'], []],
  ['Motion grid', ['RuMotionGrid'], []],
  ['Dynamic island', ['RuIsland', 'RuIslandState', 'RuWaveform'], []],

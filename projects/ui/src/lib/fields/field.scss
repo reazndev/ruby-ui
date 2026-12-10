@@ -192,4 +192,8 @@
     opacity: 0;
     pointer-events: none;
   }
+  // A shortcut hint means nothing on a phone, which has no keyboard to press it with.
+  @media (hover: none) and (pointer: coarse) {
+    > .ru-kbd { display: none; }
+  }
 }

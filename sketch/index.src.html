@@ -1,8 +1,5 @@
 <title>Library Direction Sketches</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Nunito:wght@300..900&display=swap">
 <style>
 /*@TOKENS*/
 /*@BASE*/
@@ -34,10 +31,9 @@
       <div class="brand-chip"><i style="background: linear-gradient(108deg, var(--ruby-bright), var(--ruby-700) 56%, var(--ruby-deep))"></i><div><b>Ruby gradient</b><br><span class="faint">108° · Ruby Labs button</span></div></div>
     </div>
 
-    <h3 class="sub-head">Elevation: two below the ground, two above</h3>
+    <h3 class="sub-head">Elevation: one below the ground, two above</h3>
     <div class="layers-big">
-      <div class="lt ln2"><b>−2</b><span>Well. Trays, toolbars, code blocks, drop zones</span></div>
-      <div class="lt ln1"><b>−1</b><span>Field. Inputs, tracks, selected toggles</span></div>
+      <div class="lt ln1"><b>−1</b><span>Field. Inputs, trays, tracks, code blocks, drop zones</span></div>
       <div class="lt l0"><b>0</b><span>Ground. Page and stages</span></div>
       <div class="lt lp1"><b>+1</b><span>Raised. Buttons, cards, panels, tabs</span></div>
       <div class="lt lp2"><b>+2</b><span>Float. Menus, popovers, dialogs, toasts</span></div>
@@ -64,7 +60,7 @@
 <script>
 /*@SHARED*/
 const HUES = /*@HUES*/;
-const SPEEDS = [['Instant', 0], ['Swift', .55], ['Brisk', .75], ['Default', 1], ['Calm', 1.35], ['Slow', 1.8]];
+const SPEEDS = [['Instant', 0], ['Swift', .55], ['Default', .875], ['Calm', 1.35]];
 const BASE = [['Press', 90], ['Hover', 150], ['Move', 260], ['Enter', 320], ['Morph', 480]];
 const STAGES = [
   ['buttons', 'Buttons and split button'],
@@ -87,7 +83,7 @@ DIRS.forEach((d) => {
   applyVariants(sec, d.variants);
   sec.innerHTML = `<div class="dir-head"><span class="letter">${letter}</span><h2>${d.name}</h2><span class="from">from ${d.from}</span><p>${d.note}</p></div>
     <div class="stages">${STAGES.map(([group, cap, extra = [], cls = '']) => `<div class="stage ${cls}"><p class="cap">${cap}</p><div class="center">${[group, ...extra].map((g) => COMPONENTS[g]()).join('')}</div></div>`).join('')}
-      <div class="stage"><p class="cap">The 5 layers in this direction</p><div class="center" style="justify-items:stretch"><div class="strip7"><div class="ln2">−2</div><div class="ln1">−1</div><div class="l0">0</div><div class="lp1">+1</div><div class="lp2">+2</div></div></div></div>
+      <div class="stage"><p class="cap">The 4 layers in this direction</p><div class="center" style="justify-items:stretch"><div class="strip7"><div class="ln1">−1</div><div class="l0">0</div><div class="lp1">+1</div><div class="lp2">+2</div></div></div></div>
     </div>`;
   dirsEl.append(sec);
   jump.add(new Option(`${letter} · ${d.name}`, d.id));

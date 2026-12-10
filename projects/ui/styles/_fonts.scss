@@ -1,0 +1,49 @@
+// Self-hosted type, so no page depends on Google Fonts (privacy browsers such as Helium block it
+// and fall back to a system font with different metrics). Files live in ../fonts and ship with the
+// library; the app's bundler picks them up through these url()s. Licence: ../fonts/OFL.txt.
+//
+// Figtree Round is the default --font: Figtree with rounded corners and stroke ends, built by
+// sketch/tools/round-figtree.py at a radius of 0.45. It only exists as static weights, so every
+// weight the components set has its own file, in-between ones included.
+//
+// The ascent and descent overrides keep Figtree's 1.2em line box but raise the text in it by
+// 0.05em, so the box's centre sits between the centres of lowercase letters and capitals. With the
+// font's own metrics (95% and 25%) lowercase text sat about 1px low next to icons in pills and
+// buttons. Plain Figtree gets the same overrides, so switching fonts never shifts a layout.
+
+@use 'sass:list';
+
+$round-weights: 300, 400, 450, 500, 550, 600, 650, 700, 750, 800, 900;
+
+@mixin metrics {
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 90%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@mixin faces {
+  // Each face answers for the weights up to the next file, so a weight with no file of its own
+  // (say 620) takes the nearest lighter cut instead of the browser's fallback rule.
+  @for $i from 1 through list.length($round-weights) {
+    $weight: list.nth($round-weights, $i);
+    $last: 1000;
+    @if $i < list.length($round-weights) {
+      $last: list.nth($round-weights, $i + 1) - 1;
+    }
+    @font-face {
+      font-family: 'Figtree Round';
+      font-weight: $weight $last;
+      @include metrics;
+      src: url('../fonts/figtree-round/FigtreeRound-#{$weight}.woff2') format('woff2');
+    }
+  }
+
+  @font-face {
+    font-family: 'Figtree';
+    font-weight: 300 900;
+    @include metrics;
+    src: url('../fonts/figtree/Figtree-Variable.woff2') format('woff2');
+  }
+}

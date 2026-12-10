@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, input, signal, viewChildren } from '@angular/core';
-import { RuInteractive, RuLayer, RuShape, badgeNotchShape, notchShape, tabsShape } from '@reazndev/ruby-ui';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { RuInteractive, RuLayer, RuShape, badgeNotchShape, notchShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
 
@@ -41,50 +41,9 @@ export class NotchDemo {
   protected readonly notch = notchShape;
 }
 
-/** A panel joined to its active tab. */
-@Component({
-  selector: 'sc-tabs-demo',
-  imports: [RuShape, RuLayer],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div class="wrap" [ruShape]="tabs" [ruShapeTarget]="active()" ruLayer="1">
-      <div class="bar" role="tablist">
-        @for (t of labels; track t; let i = $index) {
-          <button #tab role="tab" [attr.aria-selected]="selected() === i" (click)="selected.set(i)">{{ t }}</button>
-        }
-      </div>
-      <div class="panel" role="tabpanel">{{ labels[selected()] }}</div>
-    </div>
-  `,
-  styles: `
-    :host { display: block; }
-    .wrap { --tab-join: 10px; border-radius: 18px; }
-    .bar { display: flex; gap: 2px; padding-left: 18px; }
-    button {
-      height: 34px;
-      padding: 0 14px;
-      border: 0;
-      border-radius: 10px 10px 0 0;
-      background: none;
-      color: var(--fg-3);
-      font: 500 13px var(--font);
-      cursor: pointer;
-    }
-    button[aria-selected='true'] { color: var(--fg); }
-    .panel { min-height: var(--h, 110px); padding: 14px 18px; font-size: 13px; color: var(--fg-2); }
-  `,
-})
-export class TabsDemo {
-  protected readonly tabs = tabsShape;
-  protected readonly labels = ['Usage', 'Diff', 'Readme'];
-  protected readonly selected = signal(0);
-  private readonly buttons = viewChildren<ElementRef<HTMLElement>>('tab');
-  protected readonly active = computed(() => this.buttons()[this.selected()] ?? null);
-}
-
 @Component({
   selector: 'sc-shape-page',
-  imports: [SC_KIT, RuShape, RuLayer, NotchDemo, TabsDemo, GroupDemo, BridgeDemo, EdgeNotchDemo],
+  imports: [SC_KIT, RuShape, RuLayer, NotchDemo, GroupDemo, BridgeDemo, EdgeNotchDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Shape" lede="One path engine draws every surface: G2 corners and inverted corners.">
@@ -92,17 +51,12 @@ export class TabsDemo {
         <span class="pill" ruShape ruLayer="1" ruPaint="control">Pill</span>
         <span class="pill sm" ruShape ruLayer="1" ruPaint="control">Small</span>
         <div class="rect" ruShape ruLayer="1"></div>
-        <div class="rect wide" ruShape ruLayer="-2"></div>
+        <div class="rect wide" ruShape ruLayer="-1"></div>
       </sc-section>
 
       <sc-section title="Notch">
         <sc-notch-demo [width]="300" />
         <sc-notch-demo [width]="200" />
-      </sc-section>
-
-      <sc-section title="Tabs">
-        <sc-tabs-demo class="tabs-lg" />
-        <sc-tabs-demo class="tabs-sm" />
       </sc-section>
 
       <sc-section title="Badge notch">
@@ -142,9 +96,6 @@ export class TabsDemo {
     .pill.sm { height: 26px; padding: 0 12px; font-size: 12px; }
     .rect { width: 140px; height: 90px; border-radius: var(--r-card); }
     .rect.wide { width: 200px; height: 56px; border-radius: 16px; }
-
-    .tabs-lg { width: min(100%, 380px); }
-    .tabs-sm { width: min(100%, 260px); --h: 70px; }
 
     .toast {
       --notch-gap: 5px;

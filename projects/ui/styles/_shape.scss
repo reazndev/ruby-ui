@@ -4,6 +4,9 @@
 
 $paint-parts: ('top', 'bot', 'ring', 'hl', 'shade', 'inset', 'drop');
 
+// The well tokens that change with what the well is cut into (WELL_TOKENS in sketch/src/layers.js).
+$well-tokens: ('n1-top', 'n1-bot', 'n1-drop', 'l-n1-bg', 'l-n1');
+
 // Sets the --s-* paint from one bundle, e.g. `@include paint('p1')`.
 @mixin paint($bundle) {
   @each $part in $paint-parts {
@@ -54,7 +57,6 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     --s-focus: 0;
   }
 
-  :where([data-layer='-2']) { @include paint('n2'); }
   :where([data-layer='-1']) { @include paint('n1'); }
   :where([data-layer='0']) { @include paint('g0'); }
   :where([data-layer='1']) { @include paint('s1'); }
@@ -65,9 +67,16 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
   }
   :where([data-layer='2']) { @include paint('p2'); }
 
+  // Wells inside a raised surface take the theme's lighter --raised-* tones; wells cut into the
+  // ground keep the darker base ones (sketch/src/layers.js, WELLS_ON_GROUND).
+  :where([data-layer='1'], [data-layer='2']) {
+    @each $token in $well-tokens {
+      --#{$token}: var(--raised-#{$token});
+    }
+  }
+
   // Hover: brighter paint and a tighter shadow (the sink itself is in _interactions.scss).
   $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
-  :where(.ru-interactive[data-layer='-2']#{$hover}) { --s-ring: var(--n2-hover-ring); }
   :where(.ru-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
   :where(.ru-interactive[data-layer='1'][data-paint='surface']#{$hover}) { --s-drop: var(--p1-drop-hover); }
   @each $paint, $bundle in ('control': 'p1', 'primary': 'pri') {
@@ -122,7 +131,11 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
   }
   .ru-shape {
     filter: var(--s-drop);
-    transition: filter var(--t-hover) var(--ease-out);
+    // Visibility (see the unpainted query below) shows at once and hides only after the slowest
+    // paint fade, so fading out to no paint still plays.
+    transition:
+      filter var(--t-hover) var(--ease-out),
+      visibility var(--t-morph);
 
     .s-top { stop-color: var(--s-top); }
     .s-bot { stop-color: var(--s-bot); }
@@ -138,6 +151,22 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
       transition: stroke var(--t-hover) var(--ease-out);
     }
     .s-edge { fill: none; stroke-width: 2; }
+  }
+
+  // Skip paint that draws nothing. A blurred transparent inset and a zero transparent drop shadow
+  // look the same as none, but each still costs a filter pass per shape on every raster. The
+  // queries read the host's --s-* values; browsers without style queries paint as before.
+  @container style(--s-inset: transparent) {
+    .ru-shape .s-inset { display: none; }
+  }
+  @container style(--s-drop: drop-shadow(0 0 0 transparent)) {
+    .ru-shape { filter: none; }
+  }
+  // A surface with no paint at all (a ghost control at rest) is hidden, not removed, so its stop
+  // and stroke transitions keep running and hover fades in and out as before.
+  @container style(--s-top: transparent) and style(--s-bot: transparent) and style(--s-ring: transparent) and
+    style(--s-hl: transparent) and style(--s-shade: transparent) and style(--s-inset: transparent) {
+    .ru-shape { visibility: hidden; }
   }
 
   // Holds the inner-shadow filter every shape shares.

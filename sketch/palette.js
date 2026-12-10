@@ -21,18 +21,22 @@ for(const [name,[sL,sC,H]] of Object.entries(HUES)){
  for(const mode of ['light','dark']) STEPS.forEach((s,i)=>{
   let L=Ls[mode][i];const C=sC*Cs[mode][i];
   if(s===700)L=sL; if(s===800)L=sL-(sL>0.75?0.04:0.06);
-  if(name==='gray'){ // portfolio neutrals: cool gray in light, near-neutral in dark
+  if(name==='gray'){ // warm off-white neutrals in both themes
    const gc=mode==='light'?[.003,.004,.006,.008,.01,.012,.012,.014,.02,.032][i]:[.003,.003,.004,.004,.005,.007,.008,.008,.008,.004][i];
-   out[mode][`--${name}-${s}`]=hex(L,gc,mode==='light'?264:255);return;}
+   // Dark fills ride up with the lifted ground so the layer steps keep their size; secondary text
+   // sits closer to the softened primary text.
+   if(mode==='dark'&&s<=500)L+=.023; if(mode==='dark'&&s===900)L=.74;
+   out[mode][`--${name}-${s}`]=hex(L,gc,70);return;}
   out[mode][`--${name}-${s}`]=PINS[name]?.[s]??hex(L,C,H);
  });
  const solid=out.light[`--${name}-700`];
  meta[name]={onSolid:contrast(solid,'#ffffff')>=contrast(solid,'#111111')?'#ffffff':'#111111'};
 }
-// Portfolio anchors for the neutral end of the scale.
-out.light['--gray-1000']='#111827';
-Object.assign(out.light,{'--bg-100':'#ffffff','--bg-200':'#fafafb','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
-Object.assign(out.dark,{'--bg-100':'#141516','--bg-200':'#0f1011','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
+// Primary text is a soft deep gray in light and an off-white in dark, so text never glares.
+out.light['--gray-1000']='#2b2621';
+out.dark['--gray-1000']='#dad8d5';
+Object.assign(out.light,{'--bg-100':'#f9f7f3','--bg-200':'#eceae6','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
+Object.assign(out.dark,{'--bg-100':'#1b1a17','--bg-200':'#161513','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
 for(const n in meta){out.light[`--${n}-on`]=meta[n].onSolid;out.dark[`--${n}-on`]=meta[n].onSolid}
 const block=o=>Object.entries(o).map(([k,v])=>`  ${k}: ${v};`).join('\n');
 require('fs').writeFileSync(__dirname+'/palette.light.css',block(out.light));
@@ -40,4 +44,4 @@ require('fs').writeFileSync(__dirname+'/palette.dark.css',block(out.dark));
 require('fs').writeFileSync(__dirname+'/palette.json',JSON.stringify({hues:Object.keys(HUES),light:out.light,dark:out.dark},null,1));
 // Report contrast for text steps.
 for(const n of Object.keys(HUES)){const L=out.light,D=out.dark;
- console.log(n.padEnd(7),STEPS.map(s=>L[`--${n}-${s}`]).join(' '),'| t900 L',contrast(L[`--${n}-900`],'#ffffff').toFixed(1),'D',contrast(D[`--${n}-900`],'#171718').toFixed(1),'on',meta[n].onSolid,contrast(L[`--${n}-700`],meta[n].onSolid).toFixed(1));}
+ console.log(n.padEnd(7),STEPS.map(s=>L[`--${n}-${s}`]).join(' '),'| t900 L',contrast(L[`--${n}-900`],'#ffffff').toFixed(1),'D',contrast(D[`--${n}-900`],'#191a1b').toFixed(1),'on',meta[n].onSolid,contrast(L[`--${n}-700`],meta[n].onSolid).toFixed(1));}

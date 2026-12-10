@@ -5,7 +5,7 @@ classes: [RuTable, RuCell]
 selectors: [ru-table, ng-template[ruCell]]
 showcase: /data-table
 summary: A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare
-layer: 0 ground (lines, pills); +1 panel with a −2 header well (panel)
+layer: 0 ground (lines, pills); +1 panel with a −1 header well (panel)
 related: [description-list, sortable-list, selectable-list, list, status-dot, empty-state-block]
 ---
 
@@ -49,7 +49,7 @@ protected readonly sort = signal<RuSort | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-table` (RuTable) | `data: readonly T[] = required`<br>`columns: readonly RuColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RuSort \| null = null`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration |
+| `ru-table` (RuTable) | `data: readonly T[] = required`<br>`columns: readonly RuColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RuSort \| null = null`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom |
 | `ng-template[ruCell]` (RuCell) | `ruCell: string = required` |
 <!-- api:end -->
 

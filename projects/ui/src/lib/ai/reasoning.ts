@@ -17,14 +17,13 @@ import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuCollapsible, RuCollapsibleContent, RuCollapsibleTrigger } from '../display/collapsible';
 import { RuContentSwap } from '../effects/content-swap';
 import { RuTextShimmer } from '../effects/text-shimmer';
-import { RuDotLoader } from '../dot-matrix/dot-loader';
 import { RuIcon, ruCheck, ruChevronDown, ruLoaderCircle, ruX } from '../icons';
 import { RuAnnouncer } from '../services/announcer';
 
 /**
- * A collapsible "Thinking" section above an answer. While `running` a small dot-matrix scanner
- * runs before the breathing label; when it stops the label swaps to how long it took ("Thought
- * for 4s", measured unless `seconds` is given). The reasoning text goes inside and opens on demand.
+ * A collapsible "Thinking" section above an answer. While `running` the label breathes; when it
+ * stops the label swaps to how long it took ("Thought for 4s", measured unless `seconds` is
+ * given). The reasoning text goes inside and opens on demand.
  *
  *   <ru-reasoning [running]="thinking()">
  *     <ru-streaming-text [text]="thoughts()" [streaming]="thinking()" />
@@ -32,16 +31,13 @@ import { RuAnnouncer } from '../services/announcer';
  */
 @Component({
   selector: 'ru-reasoning',
-  imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuContentSwap, RuTextShimmer, RuDotLoader, RuIcon],
+  imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuContentSwap, RuTextShimmer, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-reasoning', '[attr.data-running]': 'running() ? "" : null' },
   template: `
     <div ruCollapsible [(open)]="open">
       <button type="button" class="ru-reasoning-trigger ru-touch" ruCollapsibleTrigger>
-        <span class="ru-reasoning-lead" [attr.aria-hidden]="running() ? null : true">
-          <ru-dot-loader class="ru-reasoning-dots" variant="sweep" [dot]="2" [gap]="1.5" label="Thinking" />
-        </span>
         <ru-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
             <span ruTextShimmer>Thinking</span>
@@ -77,24 +73,8 @@ import { RuAnnouncer } from '../services/announcer';
     .ru-reasoning-trigger:hover { background: var(--hover-fill); color: var(--fg); }
     .ru-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     .ru-reasoning-trigger > .ru-chevron { font-size: 14px; color: var(--fg-3); }
-    .ru-reasoning-dots { color: var(--fg-2); }
-    /* Beside the scanner the label's light is softer and slower, one sweep to two scanner passes,
-       so the pair keeps one calm rhythm. */
+    /* A softer, slower light keeps the label calm while it thinks. */
     .ru-reasoning-trigger .ru-shimmer { --ru-shimmer-peak: var(--fg-2); animation-duration: calc(3000ms * var(--speed, 1)); }
-    /* The scanner folds away when thinking ends, so the label slides over instead of jumping. */
-    .ru-reasoning-lead {
-      display: grid;
-      grid-template-columns: 0fr;
-      margin-right: -8px;
-      opacity: 0;
-      transition:
-        grid-template-columns var(--t-move) var(--ease-out),
-        margin-right var(--t-move) var(--ease-out),
-        opacity var(--t-hover) var(--ease-out);
-    }
-    .ru-reasoning-lead > * { min-width: 0; overflow: hidden; }
-    .ru-reasoning[data-running] .ru-reasoning-lead { grid-template-columns: 1fr; margin-right: 0; opacity: 1; }
-    .ru-reasoning:not([data-running]) .ru-reasoning-lead * { animation-play-state: paused; }
     .ru-reasoning-body {
       margin: 6px 0 4px 3px;
       padding: 2px 0 2px 14px;
@@ -162,7 +142,7 @@ const STATUS_ICONS = { running: ruLoaderCircle, done: ruCheck, error: ruX };
       min-width: 0;
       min-height: 28px;
       color: var(--fg-2);
-      font: var(--weight) 13px/1.3 var(--font);
+      font: var(--weight-content) 13px/1.3 var(--font);
     }
     .ru-tool-icon {
       display: inline-grid;

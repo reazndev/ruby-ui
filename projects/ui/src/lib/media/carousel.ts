@@ -27,7 +27,7 @@ import { PeekTrack } from './carousel-peek';
 
 /**
  * - `peek`: a swipeable row; cards narrower than the row, centred, with the neighbours peeking in,
- *   scaled down and dimmed by their distance from the centre. Dots in a −2 tray with a sliding
+ *   scaled down and dimmed by their distance from the centre. Dots in a −1 tray with a sliding
  *   +1 thumb. Stops at both ends.
  * - `deck`: a stacked deck of cards that fans out on hover; the top card is thrown to the back
  *   and the count rolls. Loops.
@@ -107,7 +107,7 @@ const ENGINES: Record<RuCarouselLook, new (host: CarouselHost) => CarouselEngine
         (click)="go(index() - 1)"
       ></button>
       @if (look() === 'peek') {
-        <div #dots class="ru-carousel-dots" ruShape ruLayer="-2">
+        <div #dots class="ru-carousel-dots" ruShape ruLayer="-1">
           <span class="ru-carousel-thumb" ruShape ruLayer="1" ruPaint="control" [ruIndicator]="activeDot()"></span>
           @for (s of slides(); track s; let i = $index) {
             <button

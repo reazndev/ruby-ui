@@ -35,8 +35,8 @@ import { ruChevronDown, ruMinus } from '../icons/icons';
 
 /**
  * - `stack`: +1 cards. The open item breaks away with a gap; closed runs fuse into one card. Default.
- * - `tray`: a −2 well of flat rows. The open item rises into a +1 card inside the well.
- * - `compact`: dense settings rows with icon chips and a tighter split; the chevron morphs to a minus.
+ * - `tray`: a −1 well of flat rows. The open item rises into a +1 card inside the well.
+ * - `compact`: dense settings rows with a tighter split; the chevron morphs to a minus.
  */
 export type RuAccordionLook = 'stack' | 'tray' | 'compact';
 
@@ -89,7 +89,7 @@ function splitShare(a: number, b: number): number {
       class="ru-accordion-stack"
       [ruShape]="look() === 'tray' ? rect : group"
       [ruShapeTargets]="parts()"
-      [ruLayer]="look() === 'tray' ? -2 : 1"
+      [ruLayer]="look() === 'tray' ? -1 : 1"
       ruHoverZone=".ru-accordion-trigger"
     >
       <ng-content />
@@ -166,7 +166,7 @@ export class RuAccordion {
     <div class="ru-accordion-head" role="heading" [attr.aria-level]="level()">
       <button class="ru-accordion-trigger" ngpAccordionTrigger ruShape>
         @if (icon(); as icon) {
-          <ru-icon class="ru-accordion-lead" [icon]="icon" [badge]="look() === 'compact'" />
+          <ru-icon class="ru-accordion-lead" [icon]="icon" />
         }
         <span class="ru-accordion-title">{{ title() }}</span>
         <ru-icon #chevron class="ru-accordion-chevron" [icon]="look() === 'compact' && open() ? minus : down" morph="spring" />

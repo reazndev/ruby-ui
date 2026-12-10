@@ -29,8 +29,14 @@ const NOTCH = {
   'bottom-left': cornerNotchShape('bottom-left'),
 } satisfies Record<RuCorner, unknown>;
 
+function toCardLayer(value: unknown): -1 | 0 | 1 {
+  const layer = numberAttribute(value, 1);
+  return layer === 0 || layer === -1 ? layer : 1;
+}
+
 /**
- * A 20px-corner panel with header, body and footer slots, on the ground (0) or raised (+1).
+ * A 20px-corner panel with header, body and footer slots: raised (+1), on the ground (0) or
+ * recessed as a field (−1).
  *
  *   <ru-card>
  *     <div ruCardHeader>Usage</div>
@@ -39,7 +45,7 @@ const NOTCH = {
  *     <button ruCardAction …>+</button>     corner action: the card notches around it
  *   </ru-card>
  *
- *   <a ruCard interactive href="…">…</a>   clickable: hover sinks with a tighter shadow, press goes down
+ *   <a ruCard interactive href="…">…</a>   clickable: hover tightens the shadow, press goes down
  *
  * `notch` picks the corner for the action (default top-right). `notchTarget` notches around an
  * element outside the card instead, e.g. a hub button shared by bento cards.
@@ -70,7 +76,7 @@ const NOTCH = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RuCard {
-  readonly layer = input<0 | 1, unknown>(1, { transform: (v) => (numberAttribute(v, 1) === 0 ? 0 : 1) });
+  readonly layer = input<-1 | 0 | 1, unknown>(1, { transform: toCardLayer });
   readonly interactive = input(false, { transform: booleanAttribute });
   readonly notch = input<RuCorner>('top-right');
   readonly notchTarget = input<HTMLElement | null>(null);

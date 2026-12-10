@@ -8,3 +8,5 @@ export * from './stepper/step-track';
 export * from './stepper/stepper';
 export * from './tab-bar/tab-bar';
 export * from './toc/toc';
+export * from './instant-nav/instant-nav';
+export * from './instant-nav/nav-cache';

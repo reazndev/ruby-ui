@@ -3,7 +3,7 @@ import { ngpProgress } from 'ng-primitives/progress';
 import { RuSlidingNumber } from '../effects/sliding-number';
 
 /**
- * - `bar`: a −2 well track with a raised ruby fill that springs to each value.
+ * - `bar`: a −1 well track with a raised ruby fill that springs to each value.
  * - `ring`: a circular track with a ruby arc; `showValue` puts the percent in the middle.
  */
 export type RuProgressVariant = 'bar' | 'ring';
