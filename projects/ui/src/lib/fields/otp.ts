@@ -6,7 +6,9 @@ import {
   booleanAttribute,
   computed,
   forwardRef,
+  inject,
   input,
+  linkedSignal,
   model,
   numberAttribute,
   output,
@@ -15,14 +17,17 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgpInputOtpInput, NgpInputOtpSlot, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
+import { RuSkeletonStyleLoader } from '../feedback/skeleton-styles';
 import { RuIndicator } from '../foundations/indicator';
+import { RuMotion } from '../foundations/motion/motion';
 import { RuLayer, RuShape } from '../foundations/shape';
 
 /**
  * A one-time code input on ng-primitives input-otp: one hidden native input (autocomplete
  * `one-time-code`, paste anywhere, SMS autofill) drawn as separate −1 cells. While focused, a raised
  * thumb slides to the cell the next character goes into. A filled cell pops in with a spring.
- * Works with `[(value)]`, reactive forms and signal forms.
+ * While `busy`, the cells slide together into one bar with a light sweeping across it; a rejected
+ * code (`invalid`) shakes once. Works with `[(value)]`, reactive forms and signal forms.
  *
  *   <ru-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
  */
@@ -36,16 +41,26 @@ import { RuLayer, RuShape } from '../foundations/shape';
     class: 'ru-otp',
     '[attr.data-complete]': 'value().length === length() ? "" : null',
     '[attr.data-invalid]': 'invalid() ? "" : null',
+    '[attr.data-busy]': 'busy() ? "" : null',
+    '[attr.aria-busy]': 'busy() || null',
+    '[style.--gaps]': 'length() - 1',
+    '[style.--seps]': 'separators()',
     '(focusout)': 'onTouched()',
+    '(transitionend)': 'onTransitionEnd($event)',
   },
   template: `
-    <input ngpInputOtpInput [attr.aria-label]="ariaLabel()" [attr.aria-invalid]="invalid() || null" />
+    <input ngpInputOtpInput [readOnly]="busy()" [attr.aria-label]="ariaLabel()" [attr.aria-invalid]="invalid() || null" />
+    <span class="ru-otp-bar" ruShape ruLayer="-1">
+      @if (busy()) {
+        <span class="ru-skeleton-sweep"></span>
+      }
+    </span>
     <span class="ru-otp-thumb" [ruIndicator]="activeCell()" ruShape ruLayer="1" ruPaint="control"></span>
     @for (i of cells(); track i) {
       @if (separatorBefore(i)) {
         <span class="ru-otp-sep" aria-hidden="true"></span>
       }
-      <div class="ru-otp-cell">
+      <div class="ru-otp-cell" [style.--pull-gaps]="(length() - 1) / 2 - i" [style.--pull-seps]="separators() / 2 - separatorsBefore(i)">
         <span class="ru-otp-well" ruShape ruLayer="-1"></span>
         <span #slot class="ru-otp-slot"></span>
         <span ngpInputOtpSlot class="ru-otp-char"></span>
@@ -65,15 +80,19 @@ export class RuOtp implements ControlValueAccessor {
   /** Shown in empty cells. */
   readonly placeholder = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Shows the cells in the danger colour, for a rejected code. */
+  /** Shows the cells in the danger colour and shakes them once, for a rejected code. */
   readonly invalid = input(false, { transform: booleanAttribute });
+  /** The code is being checked: the cells close into one bar with a sweeping light and take no input. */
+  readonly busy = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input('One-time code', { alias: 'aria-label' });
   /** Emits the code once every cell is filled. */
   readonly complete = output<string>();
 
   protected readonly cells = computed(() => Array.from({ length: this.length() }, (_, i) => i));
+  protected readonly separators = computed(() => this.separatorsBefore(this.length() - 1));
   private readonly slots = viewChildren<ElementRef<HTMLElement>>('slot');
   private readonly formDisabled = signal(false);
+  private readonly motion = inject(RuMotion);
 
   private readonly state = ngpInputOtp({
     value: this.value,
@@ -88,12 +107,26 @@ export class RuOtp implements ControlValueAccessor {
     onComplete: (value) => this.complete.emit(value),
   });
 
+  /**
+   * From the start of a check until the cells are back in place. The thumb measures a cell where
+   * it is on screen, so it waits for them to stop sliding.
+   */
+  private readonly closed = linkedSignal<boolean, boolean>({
+    source: this.busy,
+    computation: (busy, previous) => busy || (!!previous?.value && !this.motion.instant()),
+  });
+
   /** Where the thumb sits: inside the cell the next character goes into, while focused. */
   protected readonly activeCell = computed(() => {
-    if (!this.state.isFocused()) return null;
+    if (!this.state.isFocused() || this.closed()) return null;
     const index = Math.min(this.state.selectionStart(), this.length() - 1);
     return this.slots()[index]?.nativeElement ?? null;
   });
+
+  constructor() {
+    // The checking sweep is the skeleton's.
+    inject(RuSkeletonStyleLoader).load();
+  }
 
   private onChange: (value: string) => void = () => {};
   protected onTouched: () => void = () => {};
@@ -101,6 +134,15 @@ export class RuOtp implements ControlValueAccessor {
   protected separatorBefore(i: number): boolean {
     const group = this.group();
     return group > 0 && i > 0 && i % group === 0;
+  }
+
+  protected onTransitionEnd(event: TransitionEvent): void {
+    if (event.propertyName === 'translate' && !this.busy()) this.closed.set(false);
+  }
+
+  protected separatorsBefore(i: number): number {
+    const group = this.group();
+    return group > 0 ? Math.floor(i / group) : 0;
   }
 
   writeValue(value: string | null): void {

@@ -8,12 +8,34 @@
   --cell-r: 12px;
   // The thumb sits this far inside the cell's well.
   --thumb-inset: 4px;
+  --gap: 8px;
+  --sep-w: 4px;
+  // What the gaps and separators take up; `--gaps` and `--seps` are counts set by the component.
+  --spread: calc(var(--gaps) * var(--gap) + var(--seps) * (var(--sep-w) + var(--gap)));
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap);
+  // Hugs the cells, so the checking bar centred in it covers them. They shrink rather than
+  // overflow when the container is narrower than the code.
+  width: fit-content;
+  min-width: 0;
   max-width: 100%;
+
+  // Checking: every cell slides toward the middle until they touch, then one bar well replaces
+  // theirs. Transforms only, so nothing around the cells moves.
+  &[data-busy] {
+    .ru-otp-cell {
+      translate: calc(var(--pull-gaps) * var(--gap) + var(--pull-seps) * (var(--sep-w) + var(--gap))) 0;
+    }
+    .ru-otp-well { opacity: 0; }
+    .ru-otp-bar { opacity: 1; }
+    .ru-otp-sep {
+      opacity: 0;
+      scale: 0;
+    }
+  }
 
   &[data-invalid] {
     animation: ru-otp-shake var(--t-morph) var(--ease-out);
@@ -33,13 +55,28 @@
   box-sizing: border-box;
   min-width: 24px;
   height: var(--cell-h);
+  // Gives the cell an intrinsic width: its content is all absolute, and a shrinkable flex item
+  // counts its content, not its `width`, when the row sizes itself to fit.
+  grid-template-columns: minmax(0, var(--cell-w));
   cursor: text;
+  transition: translate var(--t-move) var(--ease-out);
 
   > .ru-otp-well {
     position: absolute;
     inset: 0;
     border-radius: var(--cell-r);
+    transition: opacity var(--t-move) var(--ease-out);
   }
+}
+
+// The one well the cells close into while the code is checked.
+.ru-otp-bar {
+  position: absolute;
+  inset: 0 calc(var(--spread) / 2);
+  border-radius: var(--cell-r);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-move) var(--ease-out);
 }
 
 // What the thumb measures: the cell minus the inset.
@@ -109,11 +146,14 @@
 
 .ru-otp-sep {
   flex: none;
-  width: 4px;
-  height: 4px;
+  width: var(--sep-w);
+  height: var(--sep-w);
   border-radius: 50%;
   background: var(--fg-3);
   opacity: 0.6;
+  transition:
+    opacity var(--t-move) var(--ease-out),
+    scale var(--t-move) var(--ease-out);
 }
 
 @keyframes ru-otp-pop {
