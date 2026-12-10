@@ -40,16 +40,19 @@ import { filter, map } from 'rxjs';
 import { BROWSE_SEARCH_ID } from './browse/search-id';
 import { isRecent } from './pages/changelog/changelog-data';
 import { LATEST_CHANGES } from './pages/changelog/latest';
-import { PAGES, PAGE_GROUPS, ShowcasePage } from './pages/registry';
+import { PAGES, PAGE_GROUPS, PAGE_TIERS, ShowcasePage, tierOf } from './pages/registry';
 
 const COLLAPSED_KEY = 'sc-collapsed';
 
 function loadCollapsed(): string[] {
   try {
-    return JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? '[]');
+    const stored = localStorage.getItem(COLLAPSED_KEY);
+    if (stored) return JSON.parse(stored);
   } catch {
-    return [];
+    // Storage blocked: fall through to the default.
   }
+  // A first visit shows the base parts open; crafted pieces and compositions wait one click away.
+  return [...PAGE_TIERS.crafted, ...PAGE_TIERS.compositions];
 }
 
 function isEditable(target: EventTarget | null): boolean {
@@ -106,7 +109,7 @@ function isEditable(target: EventTarget | null): boolean {
         </ru-field>
 
         @for (group of shownGroups(); track group.name) {
-          <ru-sidebar-section [label]="group.name" [open]="isOpen(group.name)" (openChange)="setGroupOpen(group.name, $event)">
+          <ru-sidebar-section [label]="group.name" [class.tier-start]="group.tierStart" [open]="isOpen(group.name)" (openChange)="setGroupOpen(group.name, $event)">
             @for (page of group.pages; track page.path) {
               <a
                 ruSidebarItem
@@ -223,13 +226,18 @@ export class App {
   protected readonly firstComponent = PAGES.find((p) => p.group === 'Actions')?.path ?? '';
   protected readonly narrow = inject(RuBreakpoints).isNarrowShell;
 
-  /** Groups whose name or page titles match the filter, holding only the matching pages. */
+  /**
+   * Groups whose name or page titles match the filter, holding only the matching pages. The first
+   * group of the crafted and composition tiers is marked, so the sidebar can open space above it.
+   */
   protected readonly shownGroups = computed(() => {
     const q = this.query().trim().toLowerCase();
-    if (!q) return this.groups;
-    return this.groups
-      .map((g) => (g.name.toLowerCase().includes(q) ? g : { ...g, pages: g.pages.filter((p) => p.title.toLowerCase().includes(q)) }))
-      .filter((g) => g.pages.length);
+    const shown = q
+      ? this.groups
+          .map((g) => (g.name.toLowerCase().includes(q) ? g : { ...g, pages: g.pages.filter((p) => p.title.toLowerCase().includes(q)) }))
+          .filter((g) => g.pages.length)
+      : this.groups;
+    return shown.map((g, i) => ({ ...g, tierStart: i > 0 && tierOf(g.name) !== tierOf(shown[i - 1].name) }));
   });
 
   private readonly sidebar = viewChild(RuSidebar);

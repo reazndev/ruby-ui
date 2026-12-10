@@ -23,6 +23,8 @@ $bar-height: 56px;
     border-radius: 50%;
     background: var(--accent);
   }
+  // Base, crafted and compositions read as three runs of groups: space alone marks where a tier starts.
+  .ru-side-section.tier-start { margin-top: var(--space-7, 32px); }
   &:not([data-mobile]) .ru-side {
     position: sticky;
     top: 0;

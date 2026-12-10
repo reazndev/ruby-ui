@@ -13,30 +13,39 @@ export interface ShowcasePage {
   children?: Routes;
 }
 
-/** Sidebar order. Groups follow docs/components-v1.md. */
-export const PAGE_GROUPS = [
-  'Start',
-  'Foundations',
-  'Icons',
-  'Actions',
-  'Form controls',
-  'Pickers',
-  'Overlays',
-  'Navigation',
-  'Disclosure and lists',
-  'Data display',
-  'Layout',
-  'Feedback',
-  'Pixel effects',
-  'Media',
-  'AI',
-  'Effects',
-  'Patterns',
-  'Showpieces',
-  'Examples',
-  'Blocks',
-  'Charts',
-] as const;
+/**
+ * Sidebar order, in three tiers. Base: the parts every screen is built from. Crafted: one strong
+ * idea built from base parts. Compositions: whole patterns, blocks and screens.
+ */
+export const PAGE_TIERS = {
+  base: [
+    'Start',
+    'Foundations',
+    'Icons',
+    'Actions',
+    'Form controls',
+    'Pickers',
+    'Overlays',
+    'Navigation',
+    'Disclosure and lists',
+    'Data display',
+    'Charts',
+    'Layout',
+    'Feedback',
+    'Media',
+    'Motion',
+  ],
+  crafted: ['Crafted', 'Effects', 'Showpieces', 'Pixel effects'],
+  compositions: ['Patterns', 'AI', 'Blocks', 'Examples'],
+} as const;
+
+export type PageTier = keyof typeof PAGE_TIERS;
+
+export const PAGE_GROUPS = [...PAGE_TIERS.base, ...PAGE_TIERS.crafted, ...PAGE_TIERS.compositions] as const;
+
+export function tierOf(group: string): PageTier {
+  return (Object.keys(PAGE_TIERS) as PageTier[]).find((t) => (PAGE_TIERS[t] as readonly string[]).includes(group)) ?? 'base';
+}
 
 /**
  * Every showcase page. Each page lives in its own folder under pages/ and exports one standalone
@@ -55,14 +64,14 @@ export const PAGES: ShowcasePage[] = [
   { path: 'fuse', title: 'Fuse', group: 'Foundations', load: () => import('./fuse/fuse-page').then((m) => m.FusePage) },
   { path: 'motion', title: 'Motion', group: 'Foundations', load: () => import('./motion/motion-page').then((m) => m.MotionPage) },
   { path: 'icons', title: 'Icons', group: 'Icons', load: () => import('./icons/icons-page').then((m) => m.IconsPage) },
-  { path: 'fx-sliding-number', title: 'Sliding number', group: 'Effects', load: () => import('./fx-sliding-number/fx-sliding-number-page').then((m) => m.FxSlidingNumberPage) },
-  { path: 'fx-animate-height', title: 'Animate height', group: 'Effects', load: () => import('./fx-animate-height/fx-animate-height-page').then((m) => m.FxAnimateHeightPage) },
-  { path: 'fx-content-swap', title: 'Content swap', group: 'Effects', load: () => import('./fx-content-swap/fx-content-swap-page').then((m) => m.FxContentSwapPage) },
+  { path: 'fx-sliding-number', title: 'Sliding number', group: 'Motion', load: () => import('./fx-sliding-number/fx-sliding-number-page').then((m) => m.FxSlidingNumberPage) },
+  { path: 'fx-animate-height', title: 'Animate height', group: 'Motion', load: () => import('./fx-animate-height/fx-animate-height-page').then((m) => m.FxAnimateHeightPage) },
+  { path: 'fx-content-swap', title: 'Content swap', group: 'Motion', load: () => import('./fx-content-swap/fx-content-swap-page').then((m) => m.FxContentSwapPage) },
   { path: 'fx-text-loop', title: 'Text loop', group: 'Effects', load: () => import('./fx-text-loop/fx-text-loop-page').then((m) => m.FxTextLoopPage) },
   { path: 'fx-text-shimmer', title: 'Text shimmer', group: 'Effects', load: () => import('./fx-text-shimmer/fx-text-shimmer-page').then((m) => m.FxTextShimmerPage) },
-  { path: 'fx-in-view', title: 'In view and stagger', group: 'Effects', load: () => import('./fx-in-view/fx-in-view-page').then((m) => m.FxInViewPage) },
-  { path: 'fx-layout', title: 'Layout transition', group: 'Effects', load: () => import('./fx-layout/fx-layout-page').then((m) => m.FxLayoutPage) },
-  { path: 'fx-view-transitions', title: 'View transitions', group: 'Effects', load: () => import('./fx-view-transitions/fx-view-transitions-page').then((m) => m.FxViewTransitionsPage), children: FX_VIEW_TRANSITIONS_ROUTES },
+  { path: 'fx-in-view', title: 'In view and stagger', group: 'Motion', load: () => import('./fx-in-view/fx-in-view-page').then((m) => m.FxInViewPage) },
+  { path: 'fx-layout', title: 'Layout transition', group: 'Motion', load: () => import('./fx-layout/fx-layout-page').then((m) => m.FxLayoutPage) },
+  { path: 'fx-view-transitions', title: 'View transitions', group: 'Motion', load: () => import('./fx-view-transitions/fx-view-transitions-page').then((m) => m.FxViewTransitionsPage), children: FX_VIEW_TRANSITIONS_ROUTES },
   { path: 'act-button', title: 'Button', group: 'Actions', load: () => import('./act-button/act-button-page').then((m) => m.ActButtonPage) },
   { path: 'fx-text-scramble', title: 'Text scramble and reveal', group: 'Effects', load: () => import('./fx-text-scramble/fx-text-scramble-page').then((m) => m.FxTextScramblePage) },
   { path: 'fx-pointer', title: 'Spotlight', group: 'Effects', load: () => import('./fx-pointer/fx-pointer-page').then((m) => m.FxPointerPage) },
@@ -72,19 +81,19 @@ export const PAGES: ShowcasePage[] = [
   { path: 'pixel-ascii-art', title: 'ASCII art', group: 'Pixel effects', load: () => import('./pixel-ascii-art/pixel-ascii-art-page').then((m) => m.PixelAsciiArtPage) },
   { path: 'pixel-shader', title: 'Shaders', group: 'Pixel effects', load: () => import('./pixel-shader/pixel-shader-page').then((m) => m.PixelShaderPage) },
   { path: 'pixel-gradient', title: 'Gradient', group: 'Pixel effects', load: () => import('./pixel-gradient/pixel-gradient-page').then((m) => m.PixelGradientPage) },
-  { path: 'sig-caret', title: 'Smooth caret', group: 'Form controls', load: () => import('./sig-caret/sig-caret-page').then((m) => m.SigCaretPage) },
+  { path: 'sig-caret', title: 'Smooth caret', group: 'Crafted', load: () => import('./sig-caret/sig-caret-page').then((m) => m.SigCaretPage) },
   { path: 'choice-checkbox', title: 'Checkbox', group: 'Form controls', load: () => import('./choice-checkbox/choice-checkbox-page').then((m) => m.ChoiceCheckboxPage) },
   { path: 'choice-switch', title: 'Switch', group: 'Form controls', load: () => import('./choice-switch/choice-switch-page').then((m) => m.ChoiceSwitchPage) },
   { path: 'choice-segmented', title: 'Segmented control', group: 'Form controls', load: () => import('./choice-segmented/choice-segmented-page').then((m) => m.ChoiceSegmentedPage) },
   { path: 'choice-toggle-group', title: 'Toggle group', group: 'Form controls', load: () => import('./choice-toggle-group/choice-toggle-group-page').then((m) => m.ChoiceToggleGroupPage) },
   { path: 'choice-radio', title: 'Radio group', group: 'Form controls', load: () => import('./choice-radio/choice-radio-page').then((m) => m.ChoiceRadioPage) },
   { path: 'choice-slider', title: 'Slider', group: 'Form controls', load: () => import('./choice-slider/choice-slider-page').then((m) => m.ChoiceSliderPage) },
-  { path: 'choice-rating', title: 'Rating', group: 'Form controls', load: () => import('./choice-rating/choice-rating-page').then((m) => m.ChoiceRatingPage) },
+  { path: 'choice-rating', title: 'Rating', group: 'Crafted', load: () => import('./choice-rating/choice-rating-page').then((m) => m.ChoiceRatingPage) },
   { path: 'nav-joined-tabs', title: 'Joined tabs', group: 'Navigation', load: () => import('./nav-joined-tabs/nav-joined-tabs-page').then((m) => m.NavJoinedTabsPage) },
   { path: 'nav-tabs', title: 'Tabs', group: 'Navigation', load: () => import('./nav-tabs/nav-tabs-page').then((m) => m.NavTabsPage) },
   { path: 'act-icon-button', title: 'Icon button', group: 'Actions', load: () => import('./act-icon-button/act-icon-button-page').then((m) => m.ActIconButtonPage) },
   { path: 'nav-menu', title: 'Navigation menu', group: 'Navigation', load: () => import('./nav-menu/nav-menu-page').then((m) => m.NavMenuPage) },
-  { path: 'sig-roster', title: 'Hover roster', group: 'Data display', load: () => import('./sig-roster/sig-roster-page').then((m) => m.SigRosterPage) },
+  { path: 'sig-roster', title: 'Hover roster', group: 'Crafted', load: () => import('./sig-roster/sig-roster-page').then((m) => m.SigRosterPage) },
   { path: 'act-button-group', title: 'Button group', group: 'Actions', load: () => import('./act-button-group/act-button-group-page').then((m) => m.ActButtonGroupPage) },
   { path: 'act-split-button', title: 'Split button', group: 'Actions', load: () => import('./act-split-button/act-split-button-page').then((m) => m.ActSplitButtonPage) },
   { path: 'act-toggle-button', title: 'Toggle button', group: 'Actions', load: () => import('./act-toggle-button/act-toggle-button-page').then((m) => m.ActToggleButtonPage) },
@@ -101,7 +110,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'act-toolbar', title: 'Toolbar', group: 'Actions', load: () => import('./act-toolbar/act-toolbar-page').then((m) => m.ActToolbarPage) },
   { path: 'act-action-bar', title: 'Action bar', group: 'Actions', load: () => import('./act-action-bar/act-action-bar-page').then((m) => m.ActActionBarPage) },
   { path: 'act-hold-button', title: 'Hold to confirm', group: 'Actions', load: () => import('./act-hold-button/act-hold-button-page').then((m) => m.ActHoldButtonPage) },
-  { path: 'act-fab', title: 'Floating action button', group: 'Actions', load: () => import('./act-fab/act-fab-page').then((m) => m.ActFabPage) },
+  { path: 'act-fab', title: 'Floating action button', group: 'Crafted', load: () => import('./act-fab/act-fab-page').then((m) => m.ActFabPage) },
   { path: 'ovl-tooltip', title: 'Tooltip', group: 'Overlays', load: () => import('./ovl-tooltip/ovl-tooltip-page').then((m) => m.OvlTooltipPage) },
   { path: 'ovl-menu', title: 'Menu', group: 'Overlays', load: () => import('./ovl-menu/ovl-menu-page').then((m) => m.OvlMenuPage) },
   { path: 'ovl-context-menu', title: 'Context menu', group: 'Overlays', load: () => import('./ovl-context-menu/ovl-context-menu-page').then((m) => m.OvlContextMenuPage) },
@@ -110,7 +119,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'ovl-drawer', title: 'Drawer', group: 'Overlays', load: () => import('./ovl-drawer/ovl-drawer-page').then((m) => m.OvlDrawerPage) },
   { path: 'ovl-hover-card', title: 'Hover card', group: 'Overlays', load: () => import('./ovl-hover-card/ovl-hover-card-page').then((m) => m.OvlHoverCardPage) },
   { path: 'nav-sidebar', title: 'Sidebar', group: 'Navigation', load: () => import('./nav-sidebar/nav-sidebar-page').then((m) => m.NavSidebarPage) },
-  { path: 'sig-gallery', title: 'Expand gallery', group: 'Media', load: () => import('./sig-gallery/sig-gallery-page').then((m) => m.SigGalleryPage) },
+  { path: 'sig-gallery', title: 'Expand gallery', group: 'Crafted', load: () => import('./sig-gallery/sig-gallery-page').then((m) => m.SigGalleryPage) },
   { path: 'field-form-field', title: 'Form field', group: 'Form controls', load: () => import('./field-form-field/field-form-field-page').then((m) => m.FieldFormFieldPage) },
   { path: 'field-input', title: 'Text input', group: 'Form controls', load: () => import('./field-input/field-input-page').then((m) => m.FieldInputPage) },
   { path: 'field-textarea', title: 'Textarea', group: 'Form controls', load: () => import('./field-textarea/field-textarea-page').then((m) => m.FieldTextareaPage) },
@@ -144,11 +153,11 @@ export const PAGES: ShowcasePage[] = [
   { path: 'disp-meta', title: 'Key-value inline', group: 'Data display', load: () => import('./disp-meta/disp-meta-page').then((m) => m.DispMetaPage) },
   { path: 'pick-listbox', title: 'Listbox', group: 'Pickers', load: () => import('./pick-listbox/pick-listbox-page').then((m) => m.PickListboxPage) },
   { path: 'pick-select', title: 'Select', group: 'Pickers', load: () => import('./pick-select/pick-select-page').then((m) => m.PickSelectPage) },
-  { path: 'sig-amount', title: 'Amount field', group: 'Form controls', load: () => import('./sig-amount/sig-amount-page').then((m) => m.SigAmountPage) },
+  { path: 'sig-amount', title: 'Amount field', group: 'Crafted', load: () => import('./sig-amount/sig-amount-page').then((m) => m.SigAmountPage) },
   { path: 'data-table', title: 'Table', group: 'Data display', load: () => import('./data-table/data-table-page').then((m) => m.DataTablePage) },
   { path: 'data-code', title: 'Code block', group: 'Data display', load: () => import('./data-code/data-code-page').then((m) => m.DataCodePage) },
   { path: 'data-diff', title: 'Diff view', group: 'Data display', load: () => import('./data-diff/data-diff-page').then((m) => m.DataDiffPage) },
-  { path: 'sig-player', title: 'Pinch-off player', group: 'Media', load: () => import('./sig-player/sig-player-page').then((m) => m.SigPlayerPage) },
+  { path: 'sig-player', title: 'Pinch-off player', group: 'Crafted', load: () => import('./sig-player/sig-player-page').then((m) => m.SigPlayerPage) },
   { path: 'pick-combobox', title: 'Combobox', group: 'Pickers', load: () => import('./pick-combobox/pick-combobox-page').then((m) => m.PickComboboxPage) },
   { path: 'pick-multi-select', title: 'Multi-select', group: 'Pickers', load: () => import('./pick-multi-select/pick-multi-select-page').then((m) => m.PickMultiSelectPage) },
   { path: 'nav-breadcrumbs', title: 'Breadcrumbs', group: 'Navigation', load: () => import('./nav-breadcrumbs/nav-breadcrumbs-page').then((m) => m.NavBreadcrumbsPage) },
@@ -177,8 +186,8 @@ export const PAGES: ShowcasePage[] = [
   { path: 'media-image', title: 'Image', group: 'Media', load: () => import('./media-image/media-image-page').then((m) => m.MediaImagePage) },
   { path: 'media-carousel', title: 'Carousel', group: 'Media', load: () => import('./media-carousel/media-carousel-page').then((m) => m.MediaCarouselPage) },
   { path: 'media-lightbox', title: 'Lightbox', group: 'Media', load: () => import('./media-lightbox/media-lightbox-page').then((m) => m.MediaLightboxPage) },
-  { path: 'media-compare', title: 'Compare slider', group: 'Media', load: () => import('./media-compare/media-compare-page').then((m) => m.MediaComparePage) },
-  { path: 'media-marquee', title: 'Marquee', group: 'Media', load: () => import('./media-marquee/media-marquee-page').then((m) => m.MediaMarqueePage) },
+  { path: 'media-compare', title: 'Compare slider', group: 'Crafted', load: () => import('./media-compare/media-compare-page').then((m) => m.MediaComparePage) },
+  { path: 'media-marquee', title: 'Marquee', group: 'Crafted', load: () => import('./media-marquee/media-marquee-page').then((m) => m.MediaMarqueePage) },
   { path: 'media-video', title: 'Video player', group: 'Media', load: () => import('./media-video/media-video-page').then((m) => m.MediaVideoPage) },
   { path: 'media-showcase-frame', title: 'Showcase frame', group: 'Media', load: () => import('./media-showcase-frame/media-showcase-frame-page').then((m) => m.MediaShowcaseFramePage) },
   { path: 'pat-settings', title: 'Settings section', group: 'Patterns', load: () => import('./pat-settings/pat-settings-page').then((m) => m.PatSettingsPage) },
