@@ -54,6 +54,7 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
   `,
   styles: `
     ru-tabs { width: 100%; }
+    sc-version ru-tabs { align-self: flex-start; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }
     .box { display: flex; width: 100%; max-width: 520px; }
     .box.tall { height: 220px; }
