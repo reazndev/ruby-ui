@@ -16,7 +16,7 @@
 
 // One −1 tray holds the arrows and the numbers; only the current page is raised.
 .ru-pages {
-  @include shape.paint('n2');
+  @include shape.paint('n1');
   position: relative;
   display: flex;
   align-items: center;
