@@ -118,12 +118,4 @@
 
   path { stroke-dashoffset: 0; }
 }
-// Single select: a bare check mark draws in, with no box around it.
-.ru-option-check[data-mark],
-.ru-option[data-selected] > .ru-option-check[data-mark] {
-  background: none;
-  box-shadow: none;
-  color: var(--fg);
-  svg { stroke-width: 2.2; }
-}
 

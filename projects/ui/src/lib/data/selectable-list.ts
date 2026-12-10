@@ -174,9 +174,10 @@ export class RuSelectableList<T = unknown> {
   // ng-primitives sets no aria-selected; some readers only say "not selected" when it is explicit.
   host: { class: 'ru-option', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
   template: `
-    @if (list.look() === 'check') {
-      <!-- Single select gets a bare check mark: a box would promise more than one pick. -->
-      <span class="ru-option-check" [attr.data-mark]="list.multiple() ? null : ''" aria-hidden="true">
+    <!-- Only multi-select gets a box. In single select the selected tint already marks the row,
+         so a check would only take width from the content. -->
+    @if (list.look() === 'check' && list.multiple()) {
+      <span class="ru-option-check" aria-hidden="true">
         <svg viewBox="0 0 16 16" focusable="false"><path pathLength="1" d="M4.6 8.4 7 10.8 11.4 5.6" /></svg>
       </span>
     }

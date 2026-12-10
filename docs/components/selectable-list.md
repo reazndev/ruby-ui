@@ -52,11 +52,11 @@ import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
 
 | Look | Looks like | Use it for |
 |---|---|---|
-| `check` (default) | A check box leads each row; selected rows share one accent tint | Multi-select lists, bulk actions, filters |
+| `check` (default) | A check box leads each row in multi-select; selected rows share one tint | Multi-select lists, bulk actions, filters |
 | `raised` | Selected rows rise onto one raised card | Single or few picks where the choice should stand out |
 
-- `multiple` (default true). `[multiple]="false"` gives single select: one row at a time, and a
-  bare check mark instead of a box, since a box would promise more than one pick.
+- `multiple` (default true). `[multiple]="false"` gives single select: one row at a time, with no
+  check at all. The selected tint marks the row, and the content gets the full width.
 - `disabled` on `ruOption` keeps the row visible but skips it for clicks, Shift-click ranges and
   select-all.
 
