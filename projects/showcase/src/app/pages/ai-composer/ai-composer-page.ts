@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAttachment, RuPromptComposer, RuSegmented, RuSelect, RuToggle, ruPaperclip } from '@reazndev/ruby-ui';
+import { RuAttachment, RuModelPicker, RuPromptComposer, RuSegmented, RuToggle, ruPaperclip } from '@reazndev/ruby-ui';
 import { AI_IMPORTS } from '../ai-shared/ai';
-import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
+import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
 
 @Component({
   selector: 'sc-ai-composer-page',
-  imports: [AI_IMPORTS, ScDemoChat, RuPromptComposer, RuAttachment, RuSelect, RuSegmented, RuToggle],
+  imports: [AI_IMPORTS, ScDemoChat, RuPromptComposer, RuAttachment, RuModelPicker, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Prompt composer" lede="Enter sends, Shift+Enter adds a line. Send morphs into stop while it streams.">
@@ -24,6 +24,18 @@ import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
         <sc-version name="pill" label="Growing pill, forced"><sc-demo-chat class="demo" look="pill" /></sc-version>
       </sc-versions>
 
+      <sc-section title="Dictating">
+        <div class="states">
+          <ru-prompt-composer look="tray" class="dictating">
+            <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file"></button>
+            <ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+          </ru-prompt-composer>
+          <ru-prompt-composer look="pill" class="dictating">
+            <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file"></button>
+          </ru-prompt-composer>
+        </div>
+      </sc-section>
+
       <sc-section title="Attached and streaming">
         <div class="states">
           <ru-prompt-composer look="tray" streaming>
@@ -31,7 +43,7 @@ import { MODELS, ScDemoChat } from '../ai-shared/demo-chat';
               <ru-attachment [name]="f" (removed)="drop(f)" />
             }
             <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file" (click)="add()"></button>
-            <ru-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
+            <ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
           </ru-prompt-composer>
           <ru-prompt-composer look="pill" streaming>
             <ru-attachment name="screenshot.png" />
@@ -52,6 +64,8 @@ export class AiComposerPage {
   protected readonly width = signal(640);
   protected readonly models = MODELS;
   protected readonly model = signal('deep');
+  protected readonly efforts = EFFORTS;
+  protected readonly effort = signal('high');
   protected readonly files = signal(['brief.pdf', 'composer.ts']);
   protected readonly ruPaperclip = ruPaperclip;
   private n = 0;

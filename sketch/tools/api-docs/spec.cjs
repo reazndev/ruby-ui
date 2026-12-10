@@ -140,6 +140,7 @@ module.exports = [
 ]],
 ['AI', [
  ['Prompt composer', ['RuPromptComposer', 'RuAttachment'], []],
+ ['Model picker', ['RuModelPicker'], []],
  ['Thread', ['RuThread'], []],
  ['Message', ['RuMessage', 'RuMessageActions', 'RuMessageButtons'], []],
  ['Streaming text', ['RuStreamingText'], []],

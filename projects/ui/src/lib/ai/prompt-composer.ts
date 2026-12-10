@@ -7,19 +7,22 @@ import {
   afterNextRender,
   booleanAttribute,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
   viewChild,
 } from '@angular/core';
-import { NgpPromptComposer, NgpPromptComposerInput, injectPromptComposerState } from 'ng-primitives/ai';
+import { NgpPromptComposer, NgpPromptComposerDictation, NgpPromptComposerInput, injectPromptComposerState } from 'ng-primitives/ai';
 import { RuShape } from '../foundations/shape';
+import { RuIcon } from '../icons';
 import { RuAnimateHeight } from '../effects/animate-height';
 import { RuIconButton } from '../actions/button';
 import { RuTextarea } from '../fields/field';
 import { cornerNotchShape } from '../layout/kinds';
-import { ruArrowUp, ruSquare } from '../icons';
+import { ruArrowUp, ruMic, ruSquare } from '../icons';
+import { watchMicLevel } from './mic-level';
 
 /**
  * - `tray`: a raised card in a −1 tray; the send button sits in a notch cut from the card's
@@ -28,6 +31,9 @@ import { ruArrowUp, ruSquare } from '../icons';
  *   20px card.
  */
 export type RuComposerLayout = 'tray' | 'pill';
+
+/** Bars in the dictation level meter. */
+const LEVEL_BARS = 5;
 
 /** Below this width (the container step in docs/design.md) the composer lays out as a pill. */
 const PILL_BELOW = 440;
@@ -40,6 +46,11 @@ const NOTCH = cornerNotchShape('bottom-right');
  * (attach button, model picker) goes in the tools slot. While `streaming`, the send button morphs
  * into a stop button and Enter does nothing. Inside `ru-thread`, suggestions fill it and sending
  * scrolls the thread to the bottom.
+ *
+ * The mic button dictates into the text (Web Speech API, through ng-primitives): words appear as
+ * they are spoken and the button grows into a level meter that moves with the voice. A second
+ * press or Escape stops. Browsers without speech recognition do not show the button. Files dropped
+ * on the composer go to `attach`, as pasted ones do.
  *
  * It picks its layout from its own width: the notched tray when there is room, the growing pill
  * below 440px. `look` forces either one; `layout()` says which one shows.
@@ -55,7 +66,7 @@ const NOTCH = cornerNotchShape('bottom-right');
 @Component({
   selector: 'ru-prompt-composer',
   exportAs: 'ruPromptComposer',
-  imports: [NgpPromptComposerInput, RuTextarea, RuShape, RuIconButton, RuAnimateHeight],
+  imports: [NgpPromptComposerInput, NgpPromptComposerDictation, RuTextarea, RuShape, RuIcon, RuIconButton, RuAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] }, RuShape],
@@ -64,6 +75,12 @@ const NOTCH = cornerNotchShape('bottom-right');
     '[attr.data-look]': 'layout()',
     '[attr.data-layer]': 'layout() === "tray" ? -1 : null',
     '[attr.data-streaming]': 'streaming() ? "" : null',
+    '[attr.data-dictating]': 'composer().isDictating() ? "" : null',
+    '[attr.data-drop]': 'dropping() ? "" : null',
+    '(dragenter)': 'onDrag($event)',
+    '(dragover)': 'onDrag($event)',
+    '(dragleave)': 'onDragLeave($event)',
+    '(drop)': 'onDrop($event)',
   },
   template: `
     <div
@@ -85,6 +102,31 @@ const NOTCH = cornerNotchShape('bottom-right');
         (paste)="onPaste($event)"
       ></textarea>
       <div class="ru-composer-tools"><ng-content /></div>
+      @if (dictation() && composer().dictationSupported) {
+        <button
+          #mic
+          class="ru-btn ru-interactive ru-btn-only-icon ru-composer-mic"
+          ngpPromptComposerDictation
+          [ngpPromptComposerDictationLanguage]="dictationLanguage()"
+          ruShape
+          data-round
+          data-size="md"
+          [attr.data-variant]="composer().isDictating() ? 'secondary' : 'ghost'"
+          [attr.data-paint]="composer().isDictating() ? 'quiet' : null"
+          [attr.data-layer]="composer().isDictating() ? 1 : null"
+          [attr.aria-label]="composer().isDictating() ? 'Stop dictation' : 'Dictate'"
+          [attr.aria-pressed]="composer().isDictating()"
+        >
+          <span class="ru-btn-body">
+            <span class="ru-composer-level" aria-hidden="true">
+              @for (bar of bars; track bar) {
+                <span></span>
+              }
+            </span>
+            <ru-icon [icon]="micIcon" />
+          </span>
+        </button>
+      }
       <button
         #send
         ruIconButton
@@ -110,7 +152,11 @@ export class RuPromptComposer {
   /** Accessible name of the text box. */
   readonly label = input('Prompt');
   readonly stop = output<void>();
-  /** Files pasted into the text box (a screenshot, say), for the app to attach. */
+  /** Show the mic button where the browser can transcribe speech. */
+  readonly dictation = input(true, { transform: booleanAttribute });
+  /** BCP 47 language dictation listens for; the page's `lang`, then the browser's, when unset. */
+  readonly dictationLanguage = input<string>();
+  /** Files pasted into or dropped on the composer (a screenshot, say), for the app to attach. */
   readonly attach = output<File[]>();
 
   private readonly width = signal<number | null>(null);
@@ -127,6 +173,11 @@ export class RuPromptComposer {
   protected readonly notch = NOTCH;
   protected readonly sendIcon = ruArrowUp;
   protected readonly stopIcon = ruSquare;
+  protected readonly micIcon = ruMic;
+  protected readonly bars = Array.from({ length: LEVEL_BARS }, (_, i) => i);
+  /** Files are dragged over the composer. */
+  protected readonly dropping = signal(false);
+  private readonly micRef = viewChild('mic', { read: ElementRef<HTMLButtonElement> });
   private readonly sendRef = viewChild.required('send', { read: ElementRef<HTMLButtonElement> });
   private readonly textRef = viewChild.required('text', { read: ElementRef<HTMLTextAreaElement> });
 
@@ -146,6 +197,13 @@ export class RuPromptComposer {
     };
     host.addEventListener('keydown', guard, { capture: true });
     destroyRef.onDestroy(() => host.removeEventListener('keydown', guard, { capture: true }));
+
+    // The level meter listens only while dictating, so the microphone is released as soon as it stops.
+    effect((onCleanup) => {
+      const mic = this.micRef()?.nativeElement;
+      if (!mic || !this.composer().isDictating()) return;
+      onCleanup(watchMicLevel(mic, LEVEL_BARS));
+    });
 
     // The first width is read in the render that creates the composer, so a phone never paints
     // the tray first.
@@ -177,6 +235,26 @@ export class RuPromptComposer {
     if (!files.length) return;
     if (!data?.types.includes('text/plain')) event.preventDefault();
     this.attach.emit(files);
+  }
+
+  protected onDrag(event: DragEvent): void {
+    if (!event.dataTransfer?.types.includes('Files')) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+    this.dropping.set(true);
+  }
+
+  protected onDragLeave(event: DragEvent): void {
+    if (!(event.currentTarget as Element).contains(event.relatedTarget as Node | null)) this.dropping.set(false);
+  }
+
+  protected onDrop(event: DragEvent): void {
+    this.dropping.set(false);
+    const files = Array.from(event.dataTransfer?.files ?? []);
+    if (!files.length) return;
+    event.preventDefault();
+    this.attach.emit(files);
+    this.focus();
   }
 
   /** A click on the frame's empty space lands in the text box, as in a field. */

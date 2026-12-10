@@ -32,7 +32,8 @@ export const RU_TOGGLE_HOST = new InjectionToken<RuToggleHost>('RU_TOGGLE_HOST')
   host: {
     class: 'ru-toggle-item ru-interactive',
     type: 'button',
-    '(focus)': 'pickOnFocus()',
+    '(pointerdown)': 'pressing = true',
+    '(focus)': 'onFocus($event)',
   },
 })
 export class RuToggle {
@@ -41,6 +42,8 @@ export class RuToggle {
   private readonly group = inject(RU_TOGGLE_HOST);
 
   readonly selected: Signal<boolean> = computed(() => this.state().selected());
+  /** A press focuses the option first; its click picks it, so focus must not redirect. */
+  protected pressing = false;
 
   constructor() {
     ngpInteractions({ hover: true, press: true, focusVisible: true });
@@ -53,7 +56,22 @@ export class RuToggle {
     });
   }
 
-  protected pickOnFocus(): void {
-    if (this.group.selectOnFocus && !this.selected()) this.state().toggle();
+  /**
+   * Arrow keys move focus within the group, and focus picks the option. Focus that arrives from
+   * outside (Tab, or a dialog or popover focusing its first control on open) lands on the picked
+   * option and picks nothing, as in a native radio group. Without this, a panel that opens with a
+   * segmented control first would silently change its value.
+   */
+  protected onFocus(event: FocusEvent): void {
+    const pressed = this.pressing;
+    this.pressing = false;
+    if (!this.group.selectOnFocus || this.selected() || pressed) return;
+    const parent = this.element.parentElement;
+    const from = (event.relatedTarget as Element | null)?.closest('.ru-toggle-item');
+    if (from?.parentElement === parent) {
+      this.state().toggle();
+      return;
+    }
+    parent?.querySelector<HTMLElement>('.ru-toggle-item[data-selected]')?.focus();
   }
 }
