@@ -39,7 +39,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Icon state | `ru-icon-state` | `icon: RuIconData = required`<br>`state: 'idle' \| 'busy' \| 'done' \| 'error' = 'idle'`<br>`morph: 'ease' \| 'spring' \| 'stagger' = 'stagger'`<br>`reaction: 'spin' \| 'ring' \| 'pop' \| 'fly' \| 'shake' = –` | `<ru-icon-state [icon]="ruCopy" [state]="copied() ? 'done' : 'idle'" />` |
 | Kbd | `ru-kbd` | `keys: string = required`<br>`platform: 'auto' \| 'apple' \| 'other' = 'auto'` | `<ru-kbd keys="mod+k" />` |
 | Hotkey | `[ruHotkey]` as ruHotkey<br>`[ruHotkeyScope]` | **RuHotkey**<br>`ruHotkey: string = required`<br>`ruHotkeyIn: string = RU_GLOBAL_SCOPE`<br>**RuHotkeyScope**<br>`ruHotkeyScope: string = required`<br>`ruHotkeyScopeModal: boolean = true` | `<button ruButton ruHotkey="mod+enter">Send</button>` |
-| Fuse | `ru-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'surface' \| 'control' \| 'primary' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`duration: number = RU_DURATION.move` | `<ru-fuse [items]="items()" [on]="picked()" />` |
+| Fuse | `ru-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'surface' \| 'control' \| 'primary' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`origin: 'centre' \| 'start' = 'centre'`<br>`duration: number = RU_DURATION.move` | `<ru-fuse [items]="items()" [on]="picked()" />` |
 
 ## Actions
 

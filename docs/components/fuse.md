@@ -49,7 +49,7 @@ The tray needs `position: relative`. Each item needs `position: relative` too.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'surface' \| 'control' \| 'primary' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`duration: number = RU_DURATION.move` |
+| `ru-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'surface' \| 'control' \| 'primary' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`origin: 'centre' \| 'start' = 'centre'`<br>`duration: number = RU_DURATION.move` |
 <!-- api:end -->
 
 ## Options
@@ -62,6 +62,7 @@ The tray needs `position: relative`. Each item needs `position: relative` too.
 | `orientation` | `auto` (default), `horizontal`, `vertical` | The axis items fuse along. `auto` reads the layout |
 | `maxGap` | `Infinity` (default), a px value | With the default, items fuse across any gap. A small value (such as `1`) fuses only touching items |
 | `seam` | `false` (default), `true` | A 1px divider between fused neighbours, for a +/- pair |
+| `origin` | `centre` (default), `start` | Where a run with no lit neighbour grows from. `start` fills from the leading edge at full height, like a meter |
 | `duration` | ms at speed 1 | Base spring duration |
 
 Items can be an element array or a CSS selector queried inside the parent (for example
@@ -74,7 +75,7 @@ Items can be an element array or a CSS selector queried inside the parent (for e
 <ru-fuse [items]="items()" [on]="picked()" />
 
 <!-- Rating pills filled in ruby -->
-<ru-fuse [items]="pills()" [on]="filled()" paint="primary" />
+<ru-fuse [items]="pills()" [on]="filled()" paint="primary" origin="start" />
 
 <!-- A +/- pair with a seam between the two buttons -->
 <ru-fuse [items]="[dec, inc]" seam />
@@ -98,7 +99,7 @@ Items can be an element array or a CSS selector queried inside the parent (for e
 - `ru-fuse` is `aria-hidden`. The items carry the state: `aria-pressed`, `aria-checked` or
   `aria-selected`.
 - Items turn on and off, and neighbours stretch and fold back on a spring. A lone item blooms from
-  its centre. At Instant it snaps.
+  its centre; with `origin="start"` a lone run fills from its leading edge instead. At Instant it snaps.
 - The items' own hover and press sinks are removed from the measurement, so the surface does not
   wobble with them.
 
