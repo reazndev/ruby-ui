@@ -56,7 +56,7 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
    moves 1px down. Nothing lifts on hover. Only buttons and button-sized controls sink; cards and
    other large surfaces keep still on hover.
 7. **Popups stay on top** of sibling surfaces.
-8. **One global speed:** Instant plus five speeds; every duration is a base value times `--speed`.
+8. **One global speed:** Instant plus three speeds; every duration is a base value times `--speed`.
    `prefers-reduced-motion` starts at Instant.
 
 Details and values: `docs/motion.md`.

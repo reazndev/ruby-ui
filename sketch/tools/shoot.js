@@ -1,6 +1,6 @@
 // Screenshot a built page. Usage:
 //   node tools/shoot.js <page.html|http url> <light|dark> <width> <out.png> [css selector] [setup js]
-// SPEED=0..5 sets the motion speed (showcase reads localStorage ru-speed).
+// SPEED=0..3 sets the motion speed (showcase reads localStorage ru-speed).
 // Prints console errors and horizontal overflow. "setup js" runs in the page before the capture.
 const path = require('path');
 const { chromium } = require(path.join(__dirname, '../../node_modules/playwright-core'));

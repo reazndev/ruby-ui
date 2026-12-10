@@ -3,15 +3,16 @@ import { RU_BOUNCE, springEasing } from './spring';
 
 export * from './spring';
 
-/** Speed steps: Instant plus five speeds. The index is the value stored in `data-speed`. */
+/** Speed steps: Instant plus three speeds. The index is the value stored in `data-speed`. */
 export const RU_SPEEDS = [
   { name: 'Instant', factor: 0 },
   { name: 'Swift', factor: 0.55 },
-  { name: 'Brisk', factor: 0.75 },
-  { name: 'Default', factor: 1 },
+  { name: 'Default', factor: 0.875 },
   { name: 'Calm', factor: 1.35 },
-  { name: 'Slow', factor: 1.8 },
 ] as const;
+
+/** Index of Default in RU_SPEEDS. */
+const DEFAULT_SPEED = 2;
 
 /** Base durations in ms at speed ×1. CSS mirrors them as `--t-*` tokens. */
 export const RU_DURATION = { press: 90, hover: 150, move: 260, enter: 320, morph: 480 } as const;
@@ -89,6 +90,6 @@ export class RuMotion {
       const stored = this.win?.localStorage.getItem(STORE_KEY);
       if (stored != null && stored !== '' && Number.isInteger(+stored) && RU_SPEEDS[+stored]) return +stored;
     } catch {}
-    return this.reduce?.matches ? 0 : 3;
+    return this.reduce?.matches ? 0 : DEFAULT_SPEED;
   }
 }
