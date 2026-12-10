@@ -21,22 +21,22 @@ for(const [name,[sL,sC,H]] of Object.entries(HUES)){
  for(const mode of ['light','dark']) STEPS.forEach((s,i)=>{
   let L=Ls[mode][i];const C=sC*Cs[mode][i];
   if(s===700)L=sL; if(s===800)L=sL-(sL>0.75?0.04:0.06);
-  if(name==='gray'){ // portfolio neutrals: cool gray in light, near-neutral in dark
+  if(name==='gray'){ // warm off-white neutrals in both themes
    const gc=mode==='light'?[.003,.004,.006,.008,.01,.012,.012,.014,.02,.032][i]:[.003,.003,.004,.004,.005,.007,.008,.008,.008,.004][i];
    // Dark fills ride up with the lifted ground so the layer steps keep their size; secondary text
    // sits closer to the softened primary text.
    if(mode==='dark'&&s<=500)L+=.023; if(mode==='dark'&&s===900)L=.74;
-   out[mode][`--${name}-${s}`]=hex(L,gc,mode==='light'?264:255);return;}
+   out[mode][`--${name}-${s}`]=hex(L,gc,70);return;}
   out[mode][`--${name}-${s}`]=PINS[name]?.[s]??hex(L,C,H);
  });
  const solid=out.light[`--${name}-700`];
  meta[name]={onSolid:contrast(solid,'#ffffff')>=contrast(solid,'#111111')?'#ffffff':'#111111'};
 }
 // Primary text is a soft deep gray in light and an off-white in dark, so text never glares.
-out.light['--gray-1000']='#23272f';
-out.dark['--gray-1000']='#d6d8dc';
-Object.assign(out.light,{'--bg-100':'#ffffff','--bg-200':'#fafafb','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
-Object.assign(out.dark,{'--bg-100':'#191a1b','--bg-200':'#141516','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
+out.light['--gray-1000']='#2b2621';
+out.dark['--gray-1000']='#dad8d5';
+Object.assign(out.light,{'--bg-100':'#f9f7f3','--bg-200':'#eceae6','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
+Object.assign(out.dark,{'--bg-100':'#1b1a17','--bg-200':'#161513','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
 for(const n in meta){out.light[`--${n}-on`]=meta[n].onSolid;out.dark[`--${n}-on`]=meta[n].onSolid}
 const block=o=>Object.entries(o).map(([k,v])=>`  ${k}: ${v};`).join('\n');
 require('fs').writeFileSync(__dirname+'/palette.light.css',block(out.light));

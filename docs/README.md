@@ -7,6 +7,7 @@
 | [motion.md](motion.md) | Speed setting, easing and the motion rules every component follows. |
 | [components-v1.md](components-v1.md) | The v1 component inventory with status, showcase routes, bases, references, priorities and build order. |
 | [api.md](api.md) | Selectors, inputs, models and outputs of every component, with the values and default of each option. |
+| [changelog.md](changelog.md) | Commit trailers that feed the showcase changelog, and how to rebuild it. |
 | [icons.md](icons.md) | The icon set: format, morphing and how to add an icon. |
 | [sketch.md](sketch.md) | How the HTML prototype is organised and how to build and screenshot it. |
 | [references.md](references.md) | Everything collected as inspiration, with licenses. |

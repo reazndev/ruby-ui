@@ -4,6 +4,9 @@
 
 $paint-parts: ('top', 'bot', 'ring', 'hl', 'shade', 'inset', 'drop');
 
+// The well tokens that change with what the well is cut into (WELL_TOKENS in sketch/src/layers.js).
+$well-tokens: ('n1-top', 'n1-bot', 'n1-drop', 'l-n1-bg', 'l-n1');
+
 // Sets the --s-* paint from one bundle, e.g. `@include paint('p1')`.
 @mixin paint($bundle) {
   @each $part in $paint-parts {
@@ -63,6 +66,14 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     color: var(--pri-fg);
   }
   :where([data-layer='2']) { @include paint('p2'); }
+
+  // Wells inside a raised surface take the theme's lighter --raised-* tones; wells cut into the
+  // ground keep the darker base ones (sketch/src/layers.js, WELLS_ON_GROUND).
+  :where([data-layer='1'], [data-layer='2']) {
+    @each $token in $well-tokens {
+      --#{$token}: var(--raised-#{$token});
+    }
+  }
 
   // Hover: brighter paint and a tighter shadow (the sink itself is in _interactions.scss).
   $hover: ':is([data-hover], [data-hot]):not([data-disabled])';

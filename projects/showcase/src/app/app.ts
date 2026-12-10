@@ -43,6 +43,8 @@ import {
 } from '@reazndev/ruby-ui';
 import { filter, map } from 'rxjs';
 import { BROWSE_SEARCH_ID } from './browse/search-id';
+import { isRecent } from './pages/changelog/changelog-data';
+import { LATEST_CHANGES } from './pages/changelog/latest';
 import { PAGES, PAGE_GROUPS, ShowcasePage } from './pages/registry';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
@@ -143,6 +145,10 @@ function isEditable(target: EventTarget | null): boolean {
                 @for (page of group.pages; track page.path) {
                   <a [routerLink]="'/' + page.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
                     {{ page.title }}
+                    @if (recentChanges.has(page.path)) {
+                      <span class="updated" aria-hidden="true"></span>
+                      <span class="cdk-visually-hidden">, updated recently</span>
+                    }
                   </a>
                 }
               }
@@ -206,13 +212,6 @@ function isEditable(target: EventTarget | null): boolean {
           [ruPopoverTrigger]="palettePanel"
           ruPopoverTriggerPlacement="bottom-end"
         ></button>
-        <button
-          ruIconButton
-          round
-          [icon]="theme.resolved() === 'dark' ? sunIcon : moonIcon"
-          [aria-label]="theme.resolved() === 'dark' ? 'Switch to light' : 'Switch to dark'"
-          (click)="flipTheme()"
-        ></button>
       </header>
       <main id="sc-main" class="content" tabindex="-1"><router-outlet /></main>
     </div>
@@ -251,12 +250,17 @@ export class App {
   protected readonly searchIcon = ruSearch;
   protected readonly chevron = ruChevronRight;
   protected readonly menuIcon = ruMenu;
-  protected readonly sunIcon = ruSun;
-  protected readonly moonIcon = ruMoon;
   protected readonly paletteIcon = ruPalette;
 
   private readonly groups = PAGE_GROUPS.map((name) => ({ name, pages: PAGES.filter((p) => p.group === name) })).filter(
     (g) => g.pages.length,
+  );
+
+  /** Pages with a changelog entry from the last two weeks get a dot in the sidebar. */
+  protected readonly recentChanges = new Set(
+    Object.entries(LATEST_CHANGES)
+      .filter(([, change]) => isRecent(change.date))
+      .map(([path]) => path),
   );
 
   protected readonly query = signal('');
@@ -362,10 +366,6 @@ export class App {
 
   protected setMode(value: unknown): void {
     if (value) this.theme.mode.set(value as RuThemeMode);
-  }
-
-  protected flipTheme(): void {
-    this.theme.mode.set(this.theme.resolved() === 'dark' ? 'light' : 'dark');
   }
 
   /** Expands the active page's group and scrolls its link into view in the sidebar. */
