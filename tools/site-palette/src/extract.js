@@ -18,11 +18,29 @@ export function extractPalette() {
   const W = window.innerWidth;
   const H = window.innerHeight;
 
+  // Chromium reports CSS Color 4 values (oklch, color(display-p3 …), color-mix) as written, so
+  // anything that is not rgb() goes through a 1×1 canvas, which converts every color to sRGB.
+  const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const parsed = new Map();
   const parse = (value) => {
-    const m = /rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+%?))?\)/.exec(value ?? '');
-    if (!m) return null;
-    const alpha = m[4] == null ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
-    return { r: +m[1], g: +m[2], b: +m[3], a: alpha };
+    if (!value || value === 'none' || value === 'transparent') return null;
+    if (parsed.has(value)) return parsed.get(value);
+    let color = null;
+    const m = /^rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+%?))?\)$/.exec(value);
+    if (m) {
+      const alpha =
+        m[4] == null ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+      color = { r: +m[1], g: +m[2], b: +m[3], a: alpha };
+    } else if (pixel) {
+      pixel.clearRect(0, 0, 1, 1);
+      pixel.fillStyle = '#00000000';
+      pixel.fillStyle = value;
+      pixel.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data;
+      color = { r, g, b, a: a / 255 };
+    }
+    parsed.set(value, color);
+    return color;
   };
 
   // sRGB → OKLab → OKLCH, used for the neutral test and to merge near-identical colors.
@@ -47,12 +65,13 @@ export function extractPalette() {
     const groups = [];
     return {
       add(rgb, weight) {
-        if (!rgb || weight <= 0) return;
+        // Faint colors (glows, hairlines, invisible borders) are not what a visitor sees as the brand.
+        if (!rgb || rgb.a < 0.5 || weight <= 0) return;
         const lab = oklab(rgb);
         const near = groups.find(
           (g) => Math.hypot(g.lab[0] - lab[0], g.lab[1] - lab[1], g.lab[2] - lab[2]) < radius,
         );
-        if (!near) return void groups.push({ rgb, lab, weight });
+        if (!near) return void groups.push({ rgb, lab, weight, top: weight });
         // The heavier member names the group, so the result is a color the page really uses.
         if (weight > near.top) Object.assign(near, { rgb, lab, top: weight });
         near.weight += weight;
@@ -66,9 +85,14 @@ export function extractPalette() {
     !!el.closest(
       'a[href], button, [role="button"], input[type="submit"], input[type="button"], summary',
     );
+  // The grid meets the same ancestors thousands of times; each is styled once.
+  const backgrounds = new Map();
   const bgOf = (el) => {
-    const c = parse(getComputedStyle(el).backgroundColor);
-    return c && c.a >= 0.6 ? c : null;
+    if (!backgrounds.has(el)) {
+      const c = parse(getComputedStyle(el).backgroundColor);
+      backgrounds.set(el, c && c.a >= 0.6 ? c : null);
+    }
+    return backgrounds.get(el);
   };
   const canvas = bgOf(document.documentElement) ??
     bgOf(document.body) ?? { r: 255, g: 255, b: 255, a: 1 };
@@ -80,7 +104,8 @@ export function extractPalette() {
   for (let screen = 0; screen < SCREENS; screen++) {
     const y0 = Math.min(screen * H, maxScroll);
     if (screen > 0 && y0 === Math.min((screen - 1) * H, maxScroll)) break;
-    window.scrollTo(0, y0);
+    // Instant, or a page with smooth scrolling would still sit at the top while the grid is read.
+    window.scrollTo({ top: y0, behavior: 'instant' });
     for (let y = STEP / 2; y < H; y += STEP) {
       for (let x = STEP / 2; x < W; x += STEP) {
         let painted = canvas;
@@ -103,7 +128,7 @@ export function extractPalette() {
       }
     }
   }
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
   const bg = ground.groups().sort((a, b) => b.weight - a.weight)[0] ?? {
     rgb: canvas,
     lab: oklab(canvas),
@@ -165,7 +190,8 @@ export function extractPalette() {
     if (!image.includes('gradient')) continue;
     const rect = el.getBoundingClientRect();
     const weight = Math.min((rect.width * rect.height) / (W * H), 1) * 8;
-    for (const stop of image.match(/rgba?\([^)]*\)/g) ?? []) accents.add(parse(stop), weight);
+    for (const stop of image.match(/(?:rgba?|oklch|oklab|lch|lab|hsla?|color)\([^()]*\)/g) ?? [])
+      accents.add(parse(stop), weight);
   }
   probe.remove();
 

@@ -28,7 +28,14 @@ const NEUTRAL = 0.03;
 const TINT_MAX = 0.045;
 /** How far the layers may move in lightness toward the site's ground. */
 const SHIFT_MAX = 0.1;
+/** Layer paint: follows the ground in lightness too. */
 const LAYER = /^--(l-|bg-|[pns][12]-|g0-)/;
+/**
+ * The source tokens of the neutrals: the gray scale and the layer paint. Roles built on them
+ * (`--fg`, `--page`, `--success-bg`) are left alone, so they resolve against the new values; the
+ * tokens read here are computed, so a role would arrive as a fixed hex and stop following.
+ */
+const SOURCE = /^--(gray-\d+$|l-|bg-|[pns][12]-|g0-)/;
 const HEX = /#[\da-f]{6}\b/gi;
 
 const toLin = (c: number) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -95,7 +102,8 @@ function accentTokens(accent: string, mode: Mode): [string, string][] {
   const onWhite = 1.05 / (luminance(accent) + 0.05) >= (luminance(accent) + 0.05) / 0.0555;
   return [
     ...scale,
-    ['--ruby-bright', toHex([Math.min(0.68, L + 0.1), C * 1.1, H])],
+    // Lighter than step 700, and light enough for dark-mode accent text, which mixes it with white.
+    ['--ruby-bright', toHex([Math.min(0.92, Math.max(0.62, L + 0.1)), C * 1.1, H])],
     ['--ruby-deep', deep],
     ['--ruby-on', onWhite ? '#ffffff' : '#111111'],
     ['--pri-fg', onWhite ? '#ffffff' : '#111111'],
@@ -112,7 +120,7 @@ function neutralTokens(tokens: Tokens, ground: string, mode: Mode): [string, str
   const shift =
     siteMode === mode && base?.startsWith('#') ? clamp(gL - toLch(base)[0], SHIFT_MAX) : 0;
   return [...tokens]
-    .filter(([name]) => !name.startsWith('--ruby-'))
+    .filter(([name]) => SOURCE.test(name))
     .map(([name, value]): [string, string] => {
       const moved = value.replace(HEX, (hex) => {
         const [l, c] = toLch(hex);

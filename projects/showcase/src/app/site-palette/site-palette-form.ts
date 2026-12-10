@@ -56,9 +56,9 @@ import { SitePalette } from './site-palette';
         }
       </ru-field>
     </form>
-    <div ruAnimateHeight>
+    <div ruAnimateHeight role="status">
       @if (message(); as m) {
-        <p class="message" [class.error]="m.kind === 'error'" role="status">{{ m.message }}</p>
+        <p class="message" [class.error]="m.kind === 'error'">{{ m.message }}</p>
       }
     </div>
   `,
@@ -75,7 +75,7 @@ import { SitePalette } from './site-palette';
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.14);
+      box-shadow: inset 0 0 0 1px var(--row-line);
     }
     .swatches i + i {
       margin-left: -4px;
@@ -96,7 +96,8 @@ export class SitePaletteForm {
   protected readonly linkIcon = ruLink;
   protected readonly resetIcon = ruRotateCcw;
   protected readonly palette = this.site.palette;
-  protected readonly draft = signal(this.site.palette()?.url ?? '');
+  /** The link being read, else the applied one: the form is rebuilt each time the popover opens. */
+  protected readonly draft = signal(this.startingDraft());
   protected readonly loading = computed(() => this.site.state().kind === 'loading');
   protected readonly message = computed(() => {
     const state = this.site.state();
@@ -111,5 +112,14 @@ export class SitePaletteForm {
   protected reset(): void {
     this.draft.set('');
     this.site.reset();
+  }
+
+  constructor() {
+    this.site.dismissMessage();
+  }
+
+  private startingDraft(): string {
+    const state = this.site.state();
+    return state.kind === 'loading' ? state.url : (this.site.palette()?.url ?? '');
   }
 }

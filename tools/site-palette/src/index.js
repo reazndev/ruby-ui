@@ -46,16 +46,21 @@ export default {
     const target = publicUrl(new URL(request.url).searchParams.get('url'));
     if (!target) return reply(400, { error: 'url' });
 
-    const kept = await env.RESULTS.get(target, 'json');
+    // KV keys hold at most 512 bytes, so the key is a hash of the URL.
+    const key = await sha256(target);
+    const kept = await env.RESULTS.get(key, 'json').catch(() => null);
     if (kept) return kept.error ? reply(502, kept) : reply(200, kept);
+    const keep = (value, ttl) =>
+      env.RESULTS.put(key, JSON.stringify(value), { expirationTtl: ttl }).catch((e) =>
+        console.error('kv', e?.message),
+      );
 
-    // One visitor, and everyone together, can only start so many renders a minute.
+    // One visitor, and everyone together, can only start so many renders a minute. A visitor over
+    // their own limit does not use up everyone's.
     const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-    const [mine, all] = await Promise.all([
-      env.LIMITER.limit({ key: ip }),
-      env.LIMITER_ALL.limit({ key: 'all' }),
-    ]);
-    if (!mine.success || !all.success) return reply(429, { error: 'rate' });
+    if (!(await env.LIMITER.limit({ key: ip })).success) return reply(429, { error: 'rate' });
+    if (!(await env.LIMITER_ALL.limit({ key: 'all' })).success)
+      return reply(429, { error: 'rate' });
 
     // No browser free (the plan's concurrency or daily time is used up) says nothing about the site.
     let browser;
@@ -65,19 +70,23 @@ export default {
       console.error('launch', e?.message);
       return reply(503, { error: 'busy' });
     }
+    let palette;
     try {
-      const palette = await render(browser, target);
-      await env.RESULTS.put(target, JSON.stringify(palette), { expirationTtl: KEEP_SECONDS });
-      return reply(200, palette);
+      palette = await render(browser, target);
     } catch (e) {
       console.error('render', target, e?.message);
-      await env.RESULTS.put(target, JSON.stringify({ error: 'load' }), {
-        expirationTtl: KEEP_FAILURE_SECONDS,
-      });
+      await keep({ error: 'load' }, KEEP_FAILURE_SECONDS);
       return reply(502, { error: 'load' });
     }
+    await keep(palette, KEEP_SECONDS);
+    return reply(200, palette);
   },
 };
+
+async function sha256(text) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 /**
  * An idle browser from an earlier request, or a new one. A browser just released can take a moment
@@ -85,8 +94,8 @@ export default {
  */
 async function acquire(env) {
   for (let attempt = 0; ; attempt++) {
-    const idle = (await puppeteer.sessions(env.BROWSER)).find((s) => !s.connectionId);
     try {
+      const idle = (await puppeteer.sessions(env.BROWSER)).find((s) => !s.connectionId);
       return idle
         ? await puppeteer.connect(env.BROWSER, idle.sessionId)
         : await puppeteer.launch(env.BROWSER, { keep_alive: KEEP_ALIVE_MS });
@@ -102,10 +111,11 @@ async function acquire(env) {
  * out of time.
  */
 async function render(browser, url) {
-  const page = await browser.newPage();
+  let page;
   let timer;
   let closed = false;
   try {
+    page = await browser.newPage();
     const deadline = new Promise(
       (_, reject) => (timer = setTimeout(() => reject(new Error('deadline')), RENDER_MS)),
     );
@@ -120,8 +130,8 @@ async function render(browser, url) {
   } finally {
     clearTimeout(timer);
     if (!closed) {
-      await page.close().catch(() => {});
-      await browser.disconnect();
+      await page?.close().catch(() => {});
+      await browser.disconnect().catch(() => {});
     }
   }
 }
@@ -134,7 +144,8 @@ async function visit(page, url) {
   page.on('request', (req) => {
     // Redirects and frames must stay on the public web, like the URL the visitor typed.
     const leaves = req.isNavigationRequest() && !publicUrl(req.url());
-    return leaves || SKIPPED.has(req.resourceType()) ? req.abort() : req.continue();
+    const handled = leaves || SKIPPED.has(req.resourceType()) ? req.abort() : req.continue();
+    handled.catch(() => {});
   });
   const response = await page
     .goto(url, { waitUntil: 'networkidle2', timeout: NAVIGATION_MS })
@@ -144,6 +155,8 @@ async function visit(page, url) {
       throw e;
     });
   if (response && !response.ok()) throw new Error(`HTTP ${response.status()}`);
+  // A host that never answered leaves the blank page, which would read as white.
+  if (!response && page.url() === 'about:blank') throw new Error('no response');
   const result = await page.evaluate(extractPalette);
   // The page runs the extraction in its own realm and can make it return anything.
   if (!HEX.test(result?.bg ?? '')) throw new Error('no palette');
