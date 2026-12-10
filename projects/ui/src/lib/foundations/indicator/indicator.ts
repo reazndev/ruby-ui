@@ -31,16 +31,19 @@ export class RuIndicator {
   private observed: HTMLElement | null = null;
   private at: { x: number; y: number; w: number; h: number } | null = null;
   private frame = 0;
+  /** When the current slide ends; a resize before then retargets the slide instead of snapping. */
+  private slidingUntil = 0;
 
   constructor() {
     afterNextRender(() => {
       // Resizes snap a frame later: writing the thumb's size inside the callback would resize a
-      // shaped thumb's own observer in the same pass ("ResizeObserver loop completed…").
+      // shaped thumb's own observer in the same pass ("ResizeObserver loop completed…"). Layout that
+      // shifts while the thumb slides (items opening or folding around it) bends the slide instead.
       this.observer = new ResizeObserver(() => {
         if (this.frame) return;
         this.frame = requestAnimationFrame(() => {
           this.frame = 0;
-          this.place(false);
+          this.place(performance.now() < this.slidingUntil);
         });
       });
       const track = this.thumb.offsetParent;
@@ -79,7 +82,9 @@ export class RuIndicator {
     const at = this.at;
     if (at && [x - at.x, y - at.y, w - at.w, h - at.h].every((d) => Math.abs(d) < 0.5)) return;
     const moving = animate && !!this.at && this.motion.factor() > 0;
-    if (moving && this.at) {
+    const retarget = performance.now() < this.slidingUntil;
+    if (moving) this.slidingUntil = performance.now() + this.motion.ms(RU_DURATION.move);
+    if (moving && this.at && !retarget) {
       const dx = x - this.at.x;
       const dy = y - this.at.y;
       const axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
