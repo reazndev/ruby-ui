@@ -1,7 +1,7 @@
 # Component inventory, v1
 The v1 list for the Angular + SCSS library. ng-primitives and the Angular CDK give behavior and
 accessibility; we write the visuals and motion. The look comes from the sketch in
-`sketch/` (see `docs/sketch.md`): Linear's cool neutrals, ruby `#a50f18`, five elevation layers, pill
+`sketch/` (see `docs/sketch.md`): warm off-white neutrals, ruby `#a50f18`, five elevation layers, pill
 controls, 20px cards, G2 corners from our SVG shape engine, inverted corners, and one global
 motion speed.
 
