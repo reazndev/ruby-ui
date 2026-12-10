@@ -50,3 +50,7 @@ Thumbs.db
 # Local Claude Code settings
 /.claude/settings.local.json
 /.scratch/
+
+# Site palette Worker
+/tools/site-palette/node_modules
+/tools/site-palette/.wrangler
