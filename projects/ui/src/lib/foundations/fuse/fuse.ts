@@ -16,6 +16,7 @@ import {
 } from '@angular/core';
 import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../motion/motion';
 import { RuShapeAnimator } from '../shape/animator';
+import { layoutSize } from '../shape/box';
 import { groupShape } from '../shape/joins';
 import { ShapeBox, ShapeKind } from '../shape/kinds';
 import { RuPaint } from '../shape/layer';
@@ -425,7 +426,9 @@ export class RuFuse {
       const selectorText = `${typeof itemsInput === 'string' ? itemsInput : ''} ${typeof onInput === 'string' ? onInput : ''}`;
       mutations = new MutationObserver((records) => {
         const relevant = records.some((r) => {
-          if (this.host.contains(r.target)) return false;
+          // Shape surfaces inside the items rewrite their paths on every redraw; that never
+          // changes which items exist or are on.
+          if (this.host.contains(r.target) || r.target instanceof SVGElement) return false;
           if (r.type === 'childList') return watchChildren;
           if (r.type === 'attributes') {
             if (!watchAttrs) return false;
@@ -500,13 +503,12 @@ export class RuFuse {
     const els = this.resolveElements();
     onElements?.(els);
 
-    const W = this.host.offsetWidth;
-    const H = this.host.offsetHeight;
+    const hostCs = getComputedStyle(this.host);
+    const [W, H] = layoutSize(this.host, hostCs);
     if (!W || !H) return;
 
     const frame = this.host.getBoundingClientRect();
     const k = frame.width / W || 1;
-    const hostCs = getComputedStyle(this.host);
     const [hx, hy] = ownOffset(hostCs, W, H);
     const frameLeft = frame.left - hx * k;
     const frameTop = frame.top - hy * k;
