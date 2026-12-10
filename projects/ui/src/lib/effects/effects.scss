@@ -248,3 +248,99 @@
   inset: 0;
   border-radius: inherit;
 }
+
+// ── View transitions ─────────────────────────────────────────────────────
+// withRuViewTransitions() sets data-ru-vt (forward, back or none) and data-ru-vt-axis on <html> for
+// the length of a route transition, so these rules touch no other view transition on the page.
+
+:root[data-ru-vt] {
+  --ru-vt-shift: 24px;
+}
+
+// The live page under the snapshots keeps taking clicks and scrolls.
+:root[data-ru-vt]::view-transition {
+  pointer-events: none;
+}
+
+// Shared elements (ruTransitionName) spring from their old box to the new one.
+:root[data-ru-vt]::view-transition-group(*) {
+  animation-duration: var(--t-morph);
+  animation-timing-function: var(--ease-spring);
+}
+
+// Blur goes on the images, not on the image pair: Chrome stops showing the images' fade when
+// their pair has an SVG filter.
+:root[data-ru-vt]::view-transition-old(*),
+:root[data-ru-vt]::view-transition-new(*) {
+  animation-timing-function: var(--ease-out);
+  filter: var(--ru-vt-morph-blur, none);
+}
+
+// The old image is stretched to the new box, so it hands over early.
+:root[data-ru-vt]::view-transition-old(*) {
+  animation-duration: calc(var(--t-morph) * 0.4);
+}
+
+// The route region (ruRouteTransition): the old content leaves and the new arrives in the
+// direction of travel, item to item, like a tab panel swap.
+:root[data-ru-vt]::view-transition-group(ru-route) {
+  animation-duration: var(--t-move);
+  animation-timing-function: var(--ease-io);
+}
+
+:root[data-ru-vt]::view-transition-old(ru-route) {
+  animation: ru-vt-leave calc(var(--t-move) * 0.75) var(--ease-io) both;
+  filter: var(--ru-vt-route-blur, none);
+}
+
+:root[data-ru-vt]::view-transition-new(ru-route) {
+  animation: ru-vt-arrive var(--t-move) var(--ease-io) both;
+  filter: var(--ru-vt-route-blur, none);
+}
+
+@each $dir, $sign in (forward: 1, back: -1, none: 0) {
+  :root[data-ru-vt='#{$dir}'][data-ru-vt-axis='x'] {
+    --ru-vt-from: calc(var(--ru-vt-shift) * #{$sign}) 0;
+    --ru-vt-to: calc(var(--ru-vt-shift) * #{-$sign}) 0;
+  }
+
+  :root[data-ru-vt='#{$dir}'][data-ru-vt-axis='y'] {
+    --ru-vt-from: 0 calc(var(--ru-vt-shift) * #{$sign});
+    --ru-vt-to: 0 calc(var(--ru-vt-shift) * #{-$sign});
+  }
+}
+
+@keyframes ru-vt-leave {
+  to {
+    opacity: 0;
+    translate: var(--ru-vt-to);
+  }
+}
+
+@keyframes ru-vt-arrive {
+  from {
+    opacity: 0;
+    translate: var(--ru-vt-from);
+  }
+}
+
+// The page itself never travels, so it never blurs.
+:root[data-ru-vt]::view-transition-old(root),
+:root[data-ru-vt]::view-transition-new(root) {
+  filter: none;
+}
+
+// With a region, the rest of the page swaps at once; the new page stays live underneath.
+:root[data-ru-vt][data-ru-vt-region]::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+
+:root[data-ru-vt][data-ru-vt-region]::view-transition-new(root) {
+  animation: none;
+}
+
+// Without a region the whole page cross-fades, over the move duration.
+:root[data-ru-vt]::view-transition-group(root) {
+  animation-duration: var(--t-move);
+}

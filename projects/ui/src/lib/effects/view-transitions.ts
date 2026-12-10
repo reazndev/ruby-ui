@@ -1,0 +1,299 @@
+import { DOCUMENT, DestroyRef, Directive, ElementRef, Injectable, OnInit, inject, input } from '@angular/core';
+import {
+  ActivatedRoute,
+  ActivatedRouteSnapshot,
+  NavigationEnd,
+  NavigationStart,
+  PRIMARY_OUTLET,
+  Route,
+  Router,
+  ViewTransitionInfo,
+  ViewTransitionsFeature,
+  withViewTransitions,
+} from '@angular/router';
+import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { motionBlurFilter } from '../foundations/motion/effects';
+import { loadEffectStyles } from './styles';
+
+/** Which way swapped route content travels (motion rule 2). `none` cross-fades in place. */
+export type RuRouteDirection = 'forward' | 'back' | 'none';
+
+/** The `view-transition-name` of the region whose route content swaps. */
+const ROUTE_NAME = 'ru-route';
+/** A click counts as the origin of a navigation that starts within this many ms. */
+const ARM_MS = 1000;
+
+interface Region {
+  el: HTMLElement;
+  /** Router level its outlet renders: 1 for an outlet in the root component. */
+  level: number;
+  axis: () => 'x' | 'y';
+}
+
+interface Holder {
+  el: HTMLElement;
+  key: () => string;
+}
+
+/** One running transition: the shared keys it morphs and where their old boxes were. */
+interface Run {
+  keys: Set<string>;
+  named: Set<HTMLElement>;
+  from: Map<string, DOMRect>;
+}
+
+/** The primary-outlet chain of a router state, root first. */
+function chain(root: ActivatedRouteSnapshot): ActivatedRouteSnapshot[] {
+  const out: ActivatedRouteSnapshot[] = [];
+  for (let r: ActivatedRouteSnapshot | undefined = root; r; r = r.children.find((c) => c.outlet === PRIMARY_OUTLET)) out.push(r);
+  return out;
+}
+
+const segments = (routes: ActivatedRouteSnapshot[]) => routes.flatMap((r) => r.url.map((s) => s.path));
+const pathOf = (routes: ActivatedRouteSnapshot[]) => segments(routes).join('/');
+const sameLevel = (a?: ActivatedRouteSnapshot, b?: ActivatedRouteSnapshot) =>
+  !!a && !!b && a.routeConfig === b.routeConfig && a.url.join('/') === b.url.join('/');
+
+/** Router-config children, including lazy children the router already loaded. */
+function childrenOf(route: Route | null | undefined, root: Route[]): Route[] | undefined {
+  if (!route) return root;
+  // `_loadedRoutes` is router-internal; without it lazy siblings simply have no order.
+  return route.children ?? (route as { _loadedRoutes?: Route[] })._loadedRoutes;
+}
+
+const nameOf = (key: string) => `ru-vt-${key.replace(/[^\w-]/g, '_')}`;
+
+/**
+ * Runs the library's view transitions for router navigations (`withRuViewTransitions()`): picks
+ * the direction, names the swapping region and the shared elements, and starts the motion blur.
+ * Components talk to it through `ruRouteTransition` and `ruTransitionName`.
+ */
+@Injectable({ providedIn: 'root' })
+export class RuViewTransitions {
+  private readonly doc = inject(DOCUMENT);
+  private readonly router = inject(Router);
+  private readonly motion = inject(RuMotion);
+  private readonly regions = new Set<Region>();
+  private readonly holders = new Set<Holder>();
+  /** The shared element the user clicked, until the navigation it starts picks it up. */
+  private armed?: { holder: Holder; at: number };
+  private origin?: Holder;
+  /** The last morph, so going back from where it landed morphs the same pair in reverse. */
+  private last?: { key: string; from: string; to: string };
+  private run?: Run;
+  /** History entry index of the current page (Navigation API), to tell back from forward. */
+  private entry = this.historyIndex();
+
+  constructor() {
+    loadEffectStyles();
+    this.router.events.subscribe((e) => {
+      if (e instanceof NavigationStart) {
+        const fresh = this.armed && performance.now() - this.armed.at < ARM_MS;
+        this.origin = fresh ? this.armed!.holder : undefined;
+        this.armed = undefined;
+      } else if (e instanceof NavigationEnd) {
+        this.entry = this.historyIndex();
+      }
+    });
+  }
+
+  /** @internal */
+  addRegion(region: Region): () => void {
+    this.regions.add(region);
+    return () => this.regions.delete(region);
+  }
+
+  /** @internal Registers a shared element; a new one joins a running morph at once. */
+  addHolder(holder: Holder): () => void {
+    this.holders.add(holder);
+    const run = this.run;
+    if (run?.keys.has(holder.key())) {
+      // The new page's twin: it takes the name from the old element if that one is still here.
+      run.named.forEach((el) => {
+        if (el.style.viewTransitionName === nameOf(holder.key())) el.style.viewTransitionName = '';
+      });
+      this.name(holder.el, nameOf(holder.key()), run);
+    }
+    return () => {
+      this.holders.delete(holder);
+      if (this.armed?.holder === holder) this.armed = undefined;
+    };
+  }
+
+  /** @internal The user acted inside a shared element: it is the origin of the next navigation. */
+  arm(holder: Holder): void {
+    this.armed = { holder, at: performance.now() };
+  }
+
+  /** @internal Called by the router feature for every view transition it starts. */
+  start({ transition, from, to }: ViewTransitionInfo): void {
+    if (this.motion.instant()) {
+      transition.skipTransition();
+      return;
+    }
+    const html = this.doc.documentElement;
+    const before = chain(from);
+    const after = chain(to);
+    let level = 1;
+    while (level < Math.max(before.length, after.length) && sameLevel(before[level], after[level])) level++;
+    const direction = this.direction(before, after, level);
+
+    const region = [...this.regions].filter((r) => r.level <= level).sort((a, b) => b.level - a.level)[0];
+    const run: Run = { keys: new Set(), named: new Set(), from: new Map() };
+    this.run = run;
+    if (region) this.name(region.el, ROUTE_NAME, run);
+
+    // Shared elements on the old page: the one the user clicked, or the twin of the last morph
+    // when going back to where it started.
+    const fromPath = pathOf(before);
+    const toPath = pathOf(after);
+    const back = this.last && this.last.to === fromPath && this.last.from === toPath ? this.last.key : undefined;
+    const old = this.origin?.el.isConnected ? this.origin : [...this.holders].find((h) => h.key() === back && h.el.isConnected);
+    this.origin = undefined;
+    if (old) {
+      const key = old.key();
+      run.keys.add(key);
+      run.from.set(key, old.el.getBoundingClientRect());
+      this.name(old.el, nameOf(key), run);
+      this.last = { key, from: fromPath, to: toPath };
+    }
+
+    html.dataset['ruVt'] = direction;
+    html.dataset['ruVtAxis'] = region?.axis() ?? 'x';
+    if (region) html.dataset['ruVtRegion'] = '';
+
+    transition.ready
+      .then(() => this.run === run && this.blur(run, region))
+      .catch(() => {});
+    transition.finished.finally(() => this.end(run));
+  }
+
+  /**
+   * Direction of travel: deeper or shallower URLs first, then the order of sibling routes in the
+   * router config (tabs declared left to right), then history (back and forward buttons).
+   */
+  private direction(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[], level: number): RuRouteDirection {
+    const a = segments(before);
+    const b = segments(after);
+    const prefix = (short: string[], long: string[]) => short.length < long.length && short.every((s, i) => s === long[i]);
+    if (prefix(a, b)) return 'forward';
+    if (prefix(b, a)) return 'back';
+
+    const siblings = childrenOf(after[level - 1]?.routeConfig, this.router.config);
+    const i = siblings?.indexOf(before[level]?.routeConfig as Route) ?? -1;
+    const j = siblings?.indexOf(after[level]?.routeConfig as Route) ?? -1;
+    if (i >= 0 && j >= 0 && i !== j) return j > i ? 'forward' : 'back';
+
+    if (this.router.currentNavigation()?.trigger === 'popstate') {
+      const now = this.historyIndex();
+      return now == null || this.entry == null || now < this.entry ? 'back' : 'forward';
+    }
+    return 'none';
+  }
+
+  /** Motion rule 3: the route region smears along its axis, a morph along its longer path. */
+  private blur(run: Run, region?: Region): void {
+    const html = this.doc.documentElement;
+    const set = (prop: string, duration: number, axis: 'x' | 'y') => {
+      const url = motionBlurFilter(this.doc, duration, 1.2, axis, () => {
+        if (html.style.getPropertyValue(prop) === url) html.style.removeProperty(prop);
+      });
+      if (url) html.style.setProperty(prop, url);
+    };
+    if (region && html.dataset['ruVt'] !== 'none') set('--ru-vt-route-blur', this.motion.ms(RU_DURATION.move), region.axis());
+
+    const [key, a] = [...run.from][0] ?? [];
+    const twin = key && [...this.holders].find((h) => h.key() === key && h.el.style.viewTransitionName === nameOf(key));
+    if (!a || !twin) return;
+    const b = twin.el.getBoundingClientRect();
+    const dx = Math.abs(b.x + b.width / 2 - (a.x + a.width / 2));
+    const dy = Math.abs(b.y + b.height / 2 - (a.y + a.height / 2));
+    if (dx + dy > 1) set('--ru-vt-morph-blur', this.motion.ms(RU_DURATION.morph), dx > dy ? 'x' : 'y');
+  }
+
+  private name(el: HTMLElement, name: string, run: Run): void {
+    el.style.viewTransitionName = name;
+    run.named.add(el);
+  }
+
+  private end(run: Run): void {
+    // A newer transition may have named the same element (the region) already; leave those.
+    run.named.forEach((el) => {
+      if (this.run === run || !this.run?.named.has(el)) el.style.viewTransitionName = '';
+    });
+    if (this.run !== run) return;
+    this.run = undefined;
+    const html = this.doc.documentElement;
+    delete html.dataset['ruVt'];
+    delete html.dataset['ruVtAxis'];
+    delete html.dataset['ruVtRegion'];
+  }
+
+  private historyIndex(): number | undefined {
+    const nav = (this.doc.defaultView as { navigation?: { currentEntry?: { index: number } } } | null)?.navigation;
+    return nav?.currentEntry?.index;
+  }
+}
+
+/**
+ * Router feature: Angular's `withViewTransitions()` with the library's motion. Route content slides
+ * in the direction of travel inside the `ruRouteTransition` region, `ruTransitionName` elements
+ * morph between pages, durations follow the global speed, and Instant (or reduced motion) skips
+ * the transition. Browsers without view transitions swap as before.
+ *
+ *   provideRouter(routes, withRuViewTransitions())
+ */
+export function withRuViewTransitions(): ViewTransitionsFeature {
+  return withViewTransitions({
+    skipInitialTransition: true,
+    onViewTransitionCreated: (info) => inject(RuViewTransitions).start(info),
+  });
+}
+
+/**
+ * Marks the element around a `<router-outlet>` whose content swaps on navigation. Its content
+ * slides in the direction of travel along `axis`; the rest of the page swaps at once. With nested
+ * outlets, the region nearest the route that changed is the one that moves.
+ *
+ *   <main ruRouteTransition><router-outlet /></main>
+ */
+@Directive({ selector: '[ruRouteTransition]' })
+export class RuRouteTransition {
+  /** Axis of travel: `x` for tab-like siblings, `y` for a vertical list of pages. */
+  readonly axis = input<'x' | 'y', 'x' | 'y' | ''>('x', { alias: 'ruRouteTransition', transform: (v) => v || 'x' });
+
+  constructor() {
+    const el: HTMLElement = inject(ElementRef).nativeElement;
+    const level = inject(ActivatedRoute).pathFromRoot.length;
+    inject(DestroyRef).onDestroy(inject(RuViewTransitions).addRegion({ el, level, axis: this.axis }));
+  }
+}
+
+/**
+ * A shared element: elements with the same key on the old and the new page morph into each other
+ * (a card into its detail page, a list row into its page). The name is set only during the
+ * transition, so keys may repeat across pages. The element the user clicked is the one that
+ * morphs, and going back morphs the pair in reverse.
+ *
+ *   <a ruTransitionName="project-{{ p.id }}" [routerLink]="p.id">…</a>
+ */
+@Directive({ selector: '[ruTransitionName]' })
+export class RuTransitionName implements OnInit {
+  /** Key shared by the matching elements on both pages. */
+  readonly key = input.required<string>({ alias: 'ruTransitionName' });
+  private readonly transitions = inject(RuViewTransitions);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly holder: Holder = { el: inject(ElementRef).nativeElement, key: this.key };
+
+  constructor() {
+    // Capture phase: a routerLink inside starts navigating before the click bubbles up here.
+    const arm = () => this.transitions.arm(this.holder);
+    this.holder.el.addEventListener('click', arm, { capture: true });
+    this.destroyRef.onDestroy(() => this.holder.el.removeEventListener('click', arm, { capture: true }));
+  }
+
+  ngOnInit(): void {
+    // Here, not in the constructor: joining a running morph needs the key input.
+    this.destroyRef.onDestroy(this.transitions.addHolder(this.holder));
+  }
+}
