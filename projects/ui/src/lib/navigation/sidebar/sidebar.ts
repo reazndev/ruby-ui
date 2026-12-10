@@ -32,6 +32,7 @@ import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RuBreakpoints } from '../../services/breakpoints';
 import { RuScrollLock } from '../../services/scroll-lock';
+import { RuScrollFade } from '../../layout/scroll-fade';
 
 /** A titled group of items that folds away (ng-primitives collapsible). */
 @Component({
@@ -135,9 +136,11 @@ export type RuSidebarMobile = 'drawer' | 'rail';
  *
  *   <ru-sidebar [(collapsed)]="collapsed">
  *     <span ruSidebarHeader>Acme</span>
+ *     <ru-field ruSidebarTop>…</ru-field>
  *     <ru-sidebar-section label="Workspace">
  *       <a ruSidebarItem label="Inbox" [icon]="ruInbox" badge="4" active></a>
  *     </ru-sidebar-section>
+ *     <div ruSidebarFooter>…</div>
  *     <div ruSidebarMain>
  *       <button ruIconButton ruSidebarTrigger [icon]="ruMenu" aria-label="Open navigation"></button>
  *       …
@@ -146,7 +149,7 @@ export type RuSidebarMobile = 'drawer' | 'rail';
  */
 @Component({
   selector: 'ru-sidebar',
-  imports: [RuIndicator, RuShape, RuIconButton],
+  imports: [RuIndicator, RuShape, RuIconButton, RuScrollFade],
   providers: [provideRovingFocusGroupState()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -170,14 +173,16 @@ export type RuSidebarMobile = 'drawer' | 'rail';
           <ng-content select="[ruSidebarHeader]" />
           @if (drawer()) {
             <button ruIconButton round size="lg" class="ru-side-toggle" [icon]="close" aria-label="Close navigation" (click)="setOpen(false)"></button>
-          } @else if (!forcedRail()) {
+          } @else if (collapsible() && !forcedRail()) {
             <button ruIconButton round size="sm" class="ru-side-toggle" [icon]="panel" [aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())"></button>
           }
         </div>
-        <nav #nav class="ru-side-nav" [attr.aria-label]="label()" (click)="picked($event)">
+        <ng-content select="[ruSidebarTop]" />
+        <nav #nav class="ru-side-nav" ruScrollFade="y" [attr.aria-label]="label()" (click)="picked($event)">
           <span class="ru-side-thumb" ruShape [ruIndicator]="activeEl()"></span>
           <ng-content />
         </nav>
+        <ng-content select="[ruSidebarFooter]" />
       </aside>
       <div class="ru-side-main" ruShape><ng-content select="[ruSidebarMain]" /></div>
     </div>
@@ -192,6 +197,8 @@ export type RuSidebarMobile = 'drawer' | 'rail';
 })
 export class RuSidebar {
   readonly collapsed = model(false);
+  /** Shows the collapse toggle on wide screens. Turn it off when the items have no icons, so the rail would be empty. */
+  readonly collapsible = input(true, { transform: booleanAttribute });
   readonly label = input('Sidebar');
   readonly mobile = input<RuSidebarMobile>('drawer');
   /** Whether the phone drawer is open. */
@@ -211,7 +218,7 @@ export class RuSidebar {
   protected readonly drawerOpen = computed(() => this.drawer() && this.open());
   protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
-  protected readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsed()));
+  protected readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsible() && this.collapsed()));
   /** The active item, unless its section is folded away. */
   protected readonly activeEl = computed(
     () => this.items().find((i) => i.active() && i.section?.open() !== false)?.el ?? null,
@@ -262,6 +269,8 @@ export class RuSidebar {
 
   protected openFrom(event: Event): void {
     if (!this.drawer()) return;
+    // A sidebar nested in another one's main panel opens alone.
+    event.stopPropagation();
     this.opener = event.target as HTMLElement;
     this.openedByKeyboard = (event as CustomEvent<RuSidebarOpen>).detail.keyboard;
     this.setOpen(true);

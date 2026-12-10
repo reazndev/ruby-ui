@@ -38,6 +38,7 @@
 
 .ru-side-top {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -61,11 +62,29 @@
   transition: margin-right var(--t-morph) var(--ease-io);
 }
 
+// Outside the nav, so its hover zone only reaches the items.
+.ru-side > [ruSidebarTop],
+.ru-side > [ruSidebarFooter] {
+  flex: none;
+  min-width: 0;
+  transition: opacity var(--t-hover) var(--ease-out), visibility 0s;
+}
+.ru-side > [ruSidebarFooter] { margin-top: auto; }
+
+// The nav scrolls on its own, so the header, top and footer stay put and the shape paint behind
+// the column never scrolls away. The inline padding keeps the raised thumb's shadow inside the clip.
 .ru-side-nav {
   position: relative;
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   gap: 2px;
+  min-height: 0;
+  margin-inline: -4px;
+  padding: 2px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 .ru-side-section {
@@ -136,6 +155,8 @@
   overflow: clip;
   cursor: pointer;
   outline-offset: -2px;
+  // Scrolled into view clear of the nav's edge fade (RU_SCROLL_FADE).
+  scroll-margin-block: 28px;
   -webkit-tap-highlight-color: transparent;
   transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
 
@@ -190,6 +211,12 @@
   .ru-side-badge,
   .ru-side-heading > span { opacity: 0; }
   .ru-side-heading { height: 10px; pointer-events: none; ru-icon { display: none; } }
+  .ru-side > :is([ruSidebarTop], [ruSidebarFooter]) {
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transition: opacity var(--t-hover) var(--ease-out), visibility 0s linear var(--t-hover);
+  }
 }
 
 // The drawer trigger only shows while there is a drawer to open.
@@ -225,7 +252,6 @@
     width: min(288px, calc(100vw - 56px));
     padding: max(12px, env(safe-area-inset-top)) 10px 12px;
     border-radius: 0 var(--r-card) var(--r-card) 0;
-    overflow-y: auto;
     outline: none;
     translate: -100% 0;
     visibility: hidden;

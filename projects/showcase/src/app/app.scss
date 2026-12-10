@@ -1,89 +1,20 @@
 $bar-height: 56px;
 
-:host {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+:host { display: block; min-height: 100dvh; }
+
+// The page scrolls the window, so the sidebar column sticks to the viewport; its nav scrolls on its own.
+.shell {
+  --side-w: 240px;
+  --ru-panel-pad-y: 0;
+  --ru-panel-pad-x: 0;
   min-height: 100dvh;
+  border-radius: 0;
 }
-
-.side {
-  position: sticky;
-  top: 0;
-  height: 100dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 16px 12px 20px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 13px;
-  scrollbar-width: thin;
-}
-
-.brand {
-  font-weight: 700;
-  font-size: 15px;
-  padding: 4px 10px 0;
-  color: var(--fg);
-  text-decoration: none;
-}
-
-.filter { flex: none; }
-
-.groups {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.group-head {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  padding: 6px 10px 6px 4px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--fg-3);
-  text-align: start;
-  cursor: pointer;
-
-  &:hover { color: var(--fg-2); }
-  &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
-
-  .chevron {
-    font-size: 12px;
-    transition: rotate var(--t-move) var(--ease-out);
-  }
-  &[aria-expanded='true'] .chevron { rotate: 90deg; }
-
-  .count { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
-}
-
-.links {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-
-  a {
-    padding: 5px 10px 5px 22px;
-    border-radius: 8px;
-    color: var(--fg-2);
-    text-decoration: none;
-    transition: background-color var(--t-hover) var(--ease-out);
-
-    &:hover { background: var(--hover-fill); }
-    &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
-    &.active { color: var(--fg); font-weight: 600; background: var(--hover-fill); }
-  }
-
+:host ::ng-deep .shell {
+  > .ru-side-frame { min-height: 100dvh; }
   // Recently changed: a small ruby dot after the title, like an unread mark.
-  .updated {
+  .ru-side-item[data-updated] .ru-side-label::after {
+    content: '';
     display: inline-block;
     width: 6px;
     height: 6px;
@@ -92,22 +23,37 @@ $bar-height: 56px;
     border-radius: 50%;
     background: var(--accent);
   }
+  &:not([data-mobile]) .ru-side {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100dvh;
+  }
 }
 
-.none { margin: 0; padding: 6px 10px; color: var(--fg-3); }
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--fg);
+  text-decoration: none;
+}
 
-.side-links { display: flex; gap: 16px; margin-top: auto; padding: 8px 10px 0; }
+.none { margin: 0; padding: 6px 10px; color: var(--fg-3); font-size: 13px; }
+
+.footer { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; font-size: 13px; }
+.side-links { display: flex; gap: 16px; padding: 0 10px; }
 .side-links a { color: var(--fg-3); }
 
 .drawer-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding-top: 8px;
 
   .speed { display: flex; width: 100%; box-sizing: border-box; }
   .speed button { flex: 1 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; }
 }
+
+.main { min-height: 100%; }
 
 .bar {
   position: sticky;
@@ -120,6 +66,7 @@ $bar-height: 56px;
   height: $bar-height;
   padding: 0 24px;
   box-sizing: border-box;
+  border-radius: var(--r-card) var(--r-card) 0 0;
   background: var(--page);
 }
 
@@ -133,45 +80,9 @@ $bar-height: 56px;
 
 .content { padding: 16px 40px 80px; }
 
-.scrim {
-  position: fixed;
-  inset: 0;
-  z-index: calc(var(--z-modal) - 1);
-  border: 0;
-  padding: 0;
-  background: color-mix(in oklab, var(--gray-1000) 18%, transparent);
-  animation: scrim-in var(--t-enter) var(--ease-out);
-}
-
-@keyframes scrim-in { from { opacity: 0; } }
-
 :host(.narrow) {
-  grid-template-columns: minmax(0, 1fr);
-
-  .side {
-    position: fixed;
-    inset: 0 auto 0 0;
-    z-index: var(--z-modal);
-    width: min(300px, 86vw);
-    background: linear-gradient(var(--p2-top), var(--p2-bot));
-    box-shadow: inset -1px 0 0 var(--p2-ring);
-    filter: var(--p2-drop);
-    border-radius: 0 var(--r-card) var(--r-card) 0;
-    translate: -105% 0;
-    visibility: hidden;
-    transition:
-      translate var(--t-enter) var(--ease-out),
-      visibility 0s linear var(--t-enter);
-  }
-
-  .bar { padding: 0 16px; gap: 6px; }
+  .bar { padding: 0 16px; gap: 6px; border-radius: 0; }
   .content { padding: 8px 16px 64px; }
-}
-
-:host(.narrow.drawer-open) .side {
-  translate: 0 0;
-  visibility: visible;
-  transition: translate var(--t-enter) var(--ease-out);
 }
 
 // Skip link: invisible until focused, then shown in the top-left corner.
@@ -196,8 +107,6 @@ $bar-height: 56px;
 
 // Browse page: full width under a slim bar that floats over the hero.
 :host(.home) {
-  grid-template-columns: minmax(0, 1fr);
-
   .bar {
     position: fixed;
     inset: 0 0 auto;
