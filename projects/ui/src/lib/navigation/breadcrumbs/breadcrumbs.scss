@@ -10,13 +10,12 @@
   }
 }
 
-// A −1 tray; the current page is raised.
+// The pill tabs' tray: a −1 well with a raised thumb on the current page.
 .ru-crumbs {
-  @include shape.paint('n2');
+  @include shape.paint('n1');
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
@@ -26,9 +25,17 @@
   list-style: none;
 }
 
+// Each crumb carries the chevron before it, so a crumb and its chevron open and fold as one.
 .ru-crumb {
   display: flex;
+  align-items: center;
   min-width: 0;
+
+  // While its width opens or folds, the crumb clips its label instead of squeezing it.
+  &[data-sliding] {
+    overflow: clip;
+    > * { flex-shrink: 0; }
+  }
 }
 
 .ru-crumb-link {
@@ -36,10 +43,10 @@
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
   height: var(--crumb-h);
-  padding: 0 8px;
+  padding: 0 10px;
   border: 0;
   border-radius: var(--r);
   background: none;
@@ -48,52 +55,35 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  outline-offset: -2px;
+  -webkit-tap-highlight-color: transparent;
   transition: color var(--t-hover) var(--ease-out);
 
   > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   ru-icon { flex: none; font-size: 14px; }
-  &[data-hot] { color: var(--fg); }
+  &[data-hot] { color: var(--fg-2); }
 }
 
 .ru-crumb-page {
-  padding: 0 12px;
   color: var(--fg);
   cursor: default;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.ru-crumb-more { padding: 0 6px; }
+.ru-crumb-more { padding: 0 8px; }
 
 .ru-crumb-sep {
   display: flex;
   flex: none;
+  padding: 0 1px;
   color: var(--fg-3);
   font-size: 11px;
   opacity: 0.5;
 }
 
-.ru-crumbs-hover {
-  z-index: 0;
-  border-radius: var(--r);
-  background: var(--hover-fill);
-  transition-property: transform, width, height, opacity;
-  &[data-empty] { visibility: visible; opacity: 0; }
-}
-
-// A pill: round ends need no shape engine, and items resize while the trail folds.
 .ru-crumbs-thumb {
+  @include shape.paint('p1');
   z-index: 0;
   border-radius: var(--r);
-  background: linear-gradient(var(--p1-top), var(--p1-bot));
-  box-shadow: inset 0 1px 0 var(--p1-hl), inset 0 -1px 0 var(--p1-shade), 0 0 0 1px var(--p1-ring);
-  filter: var(--p1-drop);
-}
-
-// New crumbs arrive from the right: you went deeper.
-.ru-crumb-in { animation: ru-crumb-in var(--t-enter) var(--ease-out); }
-@keyframes ru-crumb-in {
-  from { opacity: 0; transform: translateX(10px); filter: blur(1.2px); }
 }
 
 .ru-crumb-menu-item { text-decoration: none; }

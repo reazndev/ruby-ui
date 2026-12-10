@@ -81,8 +81,9 @@ readonly crumbs: RuCrumb[] = [
 - The current page is marked as the current page by ng-primitives, so it is not announced as a link.
 - The overflow button is labelled with how many crumbs it hides ("Show 2 more") and opens a menu,
   which the keyboard can use.
-- Motion: new crumbs slide in from the right as the user goes deeper; the raised current pill slides
-  to the new page; the hover pill follows the nearest crumb.
+- Motion: a crumb that stays keeps its place. Going deeper, new crumbs open from the right and the
+  raised current pill slides after them; going up, the crumbs left behind fold away to the right.
+  The tray grows and shrinks with them. The nearest crumb is hovered (brighter text), as in pill tabs.
 
 ## Gotchas
 
