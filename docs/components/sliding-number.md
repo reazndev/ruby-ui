@@ -4,21 +4,20 @@ group: Effects
 classes: [RuSlidingNumber]
 selectors: [ru-sliding-number]
 showcase: /fx-sliding-number
-summary: A number whose digits roll column by column to each new value, for stats, counters, badges and readouts that change while the user watches
+summary: A formatted number whose digits roll to each new value while signs and symbols cross-fade in place, for stats, counters, prices and readouts that change while the user watches
 layer: none
-related: [number-flow, stat, badge, number-field, meter]
+related: [stat, badge, number-field, meter]
 ---
 # Sliding number
 
-A number whose digits roll column by column to each new value, with tabular figures and the formatted text read by screen readers.
+A formatted number whose digits roll to each new value, with tabular figures and the formatted text read by screen readers. Signs and symbols (+ to −, K to M) cross-fade in place.
 
 ## Use it when / not when
 
 - Use it for a figure that changes while the user is looking: stat values, badge counts, quantity
   fields, meter and progress percentages.
-- Use it for formatted numbers: currency, percent and compact notation through `format`.
+- Use it for formatted numbers: currency, percent, compact notation, units and sign display through `format`.
 - A number that changes rarely or only on load: plain text is enough.
-- A roll where symbols change too (+ to −, K to M): [number-flow](number-flow.md).
 - Text that is not a number: [text-scramble](text-scramble.md) or [content-swap](content-swap.md).
 
 ## Quick start
@@ -60,6 +59,9 @@ import { RuSlidingNumber } from '@reazndev/ruby-ui';
 <!-- Clock minutes that wrap from 59 to 00 -->
 <ru-sliding-number [value]="minutes()" [max]="59" [format]="{ minimumIntegerDigits: 2 }" />
 
+<!-- A change that crosses zero: the sign cross-fades from + to − -->
+<ru-sliding-number [value]="delta()" [format]="{ style: 'percent', signDisplay: 'exceptZero' }" />
+
 <!-- A readout next to a control that already announces its value -->
 <ru-sliding-number [value]="fraction()" [format]="{ style: 'percent' }" [announce]="false" />
 ```
@@ -82,7 +84,8 @@ import { RuSlidingNumber } from '@reazndev/ruby-ui';
   a split pane divider.
 - Motion: each changed digit rolls on the calm spring over the morph duration, in the direction of
   the change. Moving columns get a short vertical blur. Digits that appear or disappear grow and
-  shrink in width. At Instant the new value shows at once.
+  shrink in width. Symbols that change in place (sign, K to M, currency) swap through a short blur
+  while the width eases. At Instant the new value shows at once.
 
 ## Gotchas
 
@@ -90,4 +93,6 @@ import { RuSlidingNumber } from '@reazndev/ruby-ui';
 - A wrap such as 59 to 00 looks like a fall to the value alone, so the digits roll the long way
   down. Pass `direction` or `max`.
 - `direction="0"` jumps with no animation.
-- Non-digit characters (group separators, units, signs) appear and leave instead of rolling.
+- Digits are matched by their place around the decimal point, so 9.5 to 10.25 rolls the ones
+  digit and adds a tens and a second fraction digit. Group separators, units and signs never roll:
+  they appear, leave or cross-fade.
