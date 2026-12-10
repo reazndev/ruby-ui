@@ -7,7 +7,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   imports: [FIELD_IMPORTS, RuPassword, RuPasswordInput, RuPasswordToggle, RuPasswordStrength, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Password field" lede="The eye morphs into the crossed eye and back.">
+    <sc-page title="Password field" lede="The eye morphs into the crossed eye and back. The meter counts down to the minimum, then rates the password.">
       <sc-section>
         <div class="controls">
           <ru-switch [(checked)]="meter">Strength meter</ru-switch>
@@ -51,5 +51,5 @@ export class FieldPasswordPage {
   protected readonly pw = signal('Ruby2026');
   protected readonly meter = signal(true);
   protected readonly disabled = signal(false);
-  protected readonly samples = ['abc', 'rubyrose', 'Ruby2026', 'Ruby-2026-night!'];
+  protected readonly samples = ['rubyrose', 'rubyrosegarden', 'Ruby-2026-ab', 'Ruby-2026-night!'];
 }

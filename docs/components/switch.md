@@ -75,7 +75,7 @@ import { RuSwitch } from '@reazndev/ruby-ui';
 - The switch role, Space and Enter, and the checked state come from ng-primitives.
 - The text is the accessible name. Without text, set `aria-label`.
 - The knob's icon morphs from cross to check with a spring. The knob stretches while pressed.
-- The track turns ruby when on.
+- The track turns ruby when on. The icon stays gray and only brightens, so the track alone carries the color.
 
 ## Gotchas
 
