@@ -1,0 +1,208 @@
+{
+  "build": {
+    "until": "2026-11-20",
+    "title": "First build of the library",
+    "body": "ruby-ui was ported from the sketch in two days: the shape engine with G2 and inverted corners, the four layers, one global motion speed, and the first set of components in light and dark.\n\nEvery component in the sidebar dates from this build unless a later entry says otherwise."
+  },
+  "commits": {
+    "4efdefc": {
+      "type": "Changed",
+      "title": "The package is now @reazndev/ruby-ui",
+      "body": "The @ruby scope on npm belongs to the Ruby language team, so the package moved. Update your imports from the old name.",
+      "components": []
+    },
+    "809ccb6": { "skip": true },
+    "ef6368a": {
+      "type": "Changed",
+      "title": "Licensed under AGPL-3.0-or-later",
+      "body": "The license ships with the package and is set in package.json.",
+      "components": []
+    },
+    "04f978b": {
+      "type": "Added",
+      "title": "Published on npm",
+      "body": "Each GitHub release publishes the package through trusted publishing, so no npm token is stored anywhere.",
+      "components": []
+    },
+    "2c5f20e": {
+      "type": "Fixed",
+      "title": "Toggle labels stay put on hover and press",
+      "body": "Labels over the segmented thumb or a fused toggle-group pill slid inside their surface on hover. They now stay still while the surface reacts.",
+      "components": ["segmented-control", "toggle-group", "fuse"]
+    },
+    "953a986": {
+      "type": "Added",
+      "title": "4,901 icons from Lucide and Hugeicons",
+      "body": "Every icon is a concept with up to one Lucide and one Hugeicons drawing. Switch sets with provideRuIconSet() or the set input; any icon still morphs into any other, across sets too.\n\nEach icon is its own file, so unused icons stay out of your bundle.",
+      "components": ["icon"]
+    },
+    "a81e1c2": { "skip": true },
+    "4e35f90": { "skip": true },
+    "256b231": {
+      "type": "Added",
+      "title": "A usage guide for every component",
+      "body": "Each guide covers when to use the component, a quick start, the API, options, patterns, accessibility and gotchas. They live in docs/components.",
+      "components": []
+    },
+    "1c7c4e2": {
+      "type": "Fixed",
+      "title": "Popups no longer jump half a pixel after opening",
+      "body": "A popup opened by a click was placed against the pressed trigger, then shifted when the press eased back into hover. Popups now place against the trigger at rest.",
+      "components": ["popover", "menu", "context-menu", "tooltip", "hover-card", "select"]
+    },
+    "69dd6c4": {
+      "type": "Added",
+      "title": "Toasts without a badge, and a status tint",
+      "body": "Later replaced by the one-line pill toast.",
+      "components": ["toast-card"]
+    },
+    "9d13b36": {
+      "type": "Added",
+      "title": "Choose where the auto skeleton reveals from",
+      "body": "ruSkeletonFrom sets the direction the content reveals in. Every skeleton on a page now sweeps on one shared clock, so the shimmer lines up.",
+      "components": ["auto-skeleton"]
+    },
+    "c1ce012": {
+      "type": "Changed",
+      "title": "Controls inside tracks and rows no longer sink on hover",
+      "body": "A control seated in a track, well, notch or fused surface stays centred on hover instead of moving down 0.5px. This covers switches, toolbar items, number field steppers, calendar days, color swatches, the dock and the avatar group.",
+      "components": ["switch", "toolbar", "number-field", "compare-slider", "rating", "calendar", "color-picker", "dock", "avatar-group", "hover-roster", "expand-gallery"]
+    },
+    "4213a11": {
+      "type": "Changed",
+      "title": "The showcase moved to ui.rubylabs.design",
+      "body": "",
+      "components": []
+    },
+    "cf25beb": {
+      "type": "Fixed",
+      "title": "Scrolling past loading skeletons stays smooth",
+      "body": "The auto skeleton re-measured every region on each scroll event. It now reads once and writes only what changed, which cut 880 forced layouts on the skeleton page to 80.",
+      "components": ["auto-skeleton"]
+    },
+    "04fae39": {
+      "type": "Fixed",
+      "title": "Fixes from the responsive audit",
+      "body": "- Sliding numbers keep their digits left to right on RTL pages.\n- The OTP field squeezes in a narrow column instead of overlapping its neighbour.\n- Pill tabs and the description list no longer overflow their column.\n- Search fields hide the shortcut hint on touch screens.",
+      "components": ["sliding-number", "otp-input", "tabs", "description-list", "search-field"]
+    },
+    "ba8dcde": {
+      "type": "Changed",
+      "title": "Faster shape painting",
+      "body": "Shapes skip blur and shadow passes that draw nothing, and cache measured lengths instead of forcing a layout per shape. Scrolling and hovering paint 11 to 44% faster on busy pages, with the same pixels.",
+      "components": ["shape"]
+    },
+    "d4813f0": { "skip": true },
+    "c89b9f6": {
+      "type": "Fixed",
+      "title": "A focus offset of 0 is respected",
+      "body": "Setting --focus-offset: 0 fell back to 2px, so selection rings were drawn outside their tile instead of on it.",
+      "components": ["shape"]
+    },
+    "92b0215": {
+      "type": "Fixed",
+      "title": "Shapes match their box exactly",
+      "body": "Outlines were sized from whole pixels, so a 32.3px control was drawn 32px tall. Shapes, fused items and sliding thumbs now use the exact layout size.",
+      "components": ["shape", "fuse", "sliding-indicator"]
+    },
+    "d302e86": {
+      "type": "Added",
+      "title": "The drawer handle shows which way it drags",
+      "body": "When the bottom drawer can only move one way, its handle grows a small bump on that side. At a middle snap point it stays a plain pill.",
+      "components": ["drawer"]
+    },
+    "303ce37": {
+      "type": "Changed",
+      "title": "A calmer visual language",
+      "body": "Fewer things compete for attention, without redesigning any component.\n\n- The -2 well layer merged into the -1 field. RuLayerLevel is now -1, 0, 1 or 2.\n- Ruby marks choices only: checkboxes, radios, switches, indicators and the primary button. Checkmarks in lists and the active nav item use the text color.\n- Text contrast is softer and the status colors are muted, still passing 4.5:1.\n- Body and row text use the new --weight-content (400).",
+      "components": []
+    },
+    "ef28d50": {
+      "type": "Removed",
+      "title": "The dot-matrix family is gone",
+      "body": "ru-dot-matrix, ru-dot-text, ru-dot-loader, ru-dot-bar, ru-dot-ring, ru-dot-chart, ru-dot-icon and the pixel preloader were removed. RuThemeWatch moved to the services.",
+      "components": ["reasoning-and-tool-call", "dynamic-island", "preloaders"]
+    },
+    "00ce727": {
+      "type": "Changed",
+      "title": "Four motion speeds: Instant, Swift, Default and Calm",
+      "body": "Brisk and Slow are gone. Default now runs at 0.875x, so motion is a little faster out of the box.",
+      "components": ["theme-and-motion-settings"]
+    },
+    "45f60f9": {
+      "type": "Removed",
+      "title": "Toasts lose their status badge",
+      "body": "The notch and inline badge looks, the badge and icon options and the loading spinner were removed.",
+      "components": ["toast-card"]
+    },
+    "c4edc38": { "skip": true },
+    "f02987b": {
+      "type": "Changed",
+      "title": "Toasts are one-line pills",
+      "body": "A toast is now a 48px pill with a small status glyph, one line and an optional action. The glyph morphs between statuses and spins while loading. The dismiss button shows on hover or focus.",
+      "components": ["toast-card"]
+    },
+    "f18caf2": {
+      "type": "Changed",
+      "title": "Cards keep still on hover",
+      "body": "Only buttons and button-sized controls sink on hover now. Clickable cards change their paint instead, and still move down 1px on press. ru-card also takes layer=\"-1\" for a recessed card.",
+      "components": ["card-and-notch-card", "morphing-dialog"]
+    },
+    "a547775": {
+      "type": "Removed",
+      "title": "The compact accordion drops its icon chip",
+      "body": "The raised circle sat on a raised row. Compact rows now show a plain icon.",
+      "components": ["accordion"]
+    },
+    "8308ebb": {
+      "type": "Removed",
+      "title": "Toasts lose the status tint",
+      "body": "The glyph already says what happened, so every toast is the same neutral pill.",
+      "components": ["toast-card"]
+    },
+    "3c42cbb": {
+      "type": "Fixed",
+      "title": "Toast glyph and buttons stay on the first line",
+      "body": "When a toast wraps, its glyph and action line up with the first line instead of the middle of the card.",
+      "components": ["toast-card"]
+    },
+    "db8ba3b": {
+      "type": "Changed",
+      "title": "A clearer password strength meter",
+      "body": "The first of three bars counts up to minLength (default 12) while the hint counts down the missing characters. After that the bars turn ruby and fill with extra strength. The Show/Hide toggle now has a word next to the eye and keeps its space while the field is empty.",
+      "components": ["password-field", "switch"]
+    },
+    "cad110a": { "skip": true },
+    "7b1993e": {
+      "type": "Added",
+      "title": "Instant navigation",
+      "body": "provideRuInstantNav() loads a route's code while its link is on screen, and at once on hover, focus or press. A ruPrefetch hook can start the page's data request at the same moment.",
+      "components": ["instant-nav"]
+    },
+    "68588a4": {
+      "type": "Fixed",
+      "title": "The rating fills from the left",
+      "body": "Hovering an empty rating grew the fill from the middle. It now sweeps in from the first star. Fuse has a new origin input for this.",
+      "components": ["rating", "fuse"]
+    },
+    "f336c86": { "skip": true },
+    "c287cd5": {
+      "type": "Changed",
+      "title": "Figtree Round ships with the library",
+      "body": "The font no longer loads from Google Fonts, which privacy browsers block. Text and badge labels now centre beside icons whatever font loads.",
+      "components": ["badge"]
+    },
+    "a8334e8": {
+      "type": "Added",
+      "title": "View transitions between pages",
+      "body": "withRuViewTransitions() animates router navigations with the library's motion. Content slides in the direction of travel, named elements morph between pages, and Instant or reduced motion skips it.",
+      "components": ["view-transitions"]
+    },
+    "8dd6eab": {
+      "type": "Changed",
+      "title": "One Icons page for demos and the full set",
+      "body": "The Icon library merged into Icons. The detail panel's set switch, stroke and morph style now apply to every icon on the page.",
+      "components": ["icon"]
+    }
+  }
+}

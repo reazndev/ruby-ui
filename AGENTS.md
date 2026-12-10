@@ -69,6 +69,13 @@ expected quality. Match it for every new component: check it in both themes, at 
 slow speed, with keyboard focus, and with the pointer moving between items. Take Playwright
 screenshots to verify instead of assuming.
 
+## Commits
+
+Every commit ends with a `Changelog:` trailer (`Added`, `Changed`, `Fixed`, `Removed` or `skip`)
+and, when it changes components, a `Component:` trailer with their guide names. Subject and body
+become the changelog entry, so write them for library users. Then run
+`node tools/changelog/build.mjs` and commit its output. Details: `docs/changelog.md`.
+
 ## Code
 
 - Angular standalone components, signals, `ChangeDetectionStrategy.OnPush`, inputs via `input()`.

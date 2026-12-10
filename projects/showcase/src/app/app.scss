@@ -81,6 +81,17 @@ $bar-height: 56px;
     &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
     &.active { color: var(--fg); font-weight: 600; background: var(--hover-fill); }
   }
+
+  // Recently changed: a small ruby dot after the title, like an unread mark.
+  .updated {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--accent);
+  }
 }
 
 .none { margin: 0; padding: 6px 10px; color: var(--fg-3); }
