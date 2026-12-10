@@ -1,6 +1,7 @@
 // Shared interaction motion (motion rule 6): hover sinks 0.5px, press moves 1px down.
 // Nothing lifts on hover. States come from `ruInteractive` (data-hover, data-press) and from
-// hover zones (data-hot, the nearest item in a group).
+// hover zones (data-hot, the nearest item in a group). Large surfaces opt out of the hover sink
+// with `still-on-hover`.
 
 @mixin interactions {
   :focus-visible {
@@ -25,6 +26,14 @@
   // include the touch-target mixin. The element must be positioned and leave ::after free.
   .ru-touch {
     @include touch-target;
+  }
+}
+
+// Cards and other large surfaces keep still on hover: a whole surface shifting under the pointer
+// reads as a jolt, not as feedback. Hover keeps its paint change; press still goes down.
+@mixin still-on-hover {
+  &.ru-interactive:is([data-hover], [data-hot]):not([data-press]) {
+    transform: none;
   }
 }
 

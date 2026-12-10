@@ -2,7 +2,7 @@
 
 ## Speed
 
-One global setting: Instant plus five speeds. Every duration is a base value times `--speed`, so
+One global setting: Instant plus three speeds. Every duration is a base value times `--speed`, so
 all components keep the same feel at every speed. `prefers-reduced-motion` starts at Instant and
 beats a stored speed until the user picks one with `RuMotion.setSpeed()` in the current session.
 
@@ -10,10 +10,8 @@ beats a stored speed until the user picks one with `RuMotion.setSpeed()` in the 
 | --- | --- | --- | --- | --- | --- | --- |
 | Instant | ×0 | 0 | 0 | 0 | 0 | 0 |
 | Swift | ×0.55 | 50 ms | 83 ms | 143 ms | 176 ms | 264 ms |
-| Brisk | ×0.75 | 68 ms | 113 ms | 195 ms | 240 ms | 360 ms |
-| Default | ×1 | 90 ms | 150 ms | 260 ms | 320 ms | 480 ms |
+| Default | ×0.875 | 79 ms | 131 ms | 228 ms | 280 ms | 420 ms |
 | Calm | ×1.35 | 122 ms | 203 ms | 351 ms | 432 ms | 648 ms |
-| Slow | ×1.8 | 162 ms | 270 ms | 468 ms | 576 ms | 864 ms |
 
 Tokens: `--t-press --t-hover --t-move --t-enter --t-morph`. JavaScript uses `ms(base)`.
 
@@ -51,7 +49,8 @@ spring, so CSS and JS move together. Scaling a spring's duration keeps its shape
 5. **No dead zones.** In toolbars, menus and tab bars the nearest item is always hovered
    (`hoverZone`). Gaps stay visible; only hit detection changes.
 6. **Hover sinks, press goes down.** Hover brightens and sinks 0.5px with a tighter shadow; press
-   moves 1px down. Nothing lifts on hover.
+   moves 1px down. Nothing lifts on hover. Only buttons and button-sized controls sink on hover;
+   cards and other large surfaces stay put and only change their paint (`still-on-hover`).
 7. **Popups stay on top.** A surface holding an open popup rises above its siblings.
 8. **Instant works.** At speed 0 every state change is immediate and nothing breaks.
 9. **Off screen stops.** Canvases, marquees, text loops and other script-driven loops pause when they

@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 // Card: the host lays out and takes interaction states; the inner surface carries the shape and paint.
 .ru-card {
   --card-pad: 16px 18px 18px;
@@ -50,13 +51,17 @@
 .ru-card[data-notch='bottom-right'] > .ru-card-action { bottom: 0; right: 0; }
 .ru-card[data-notch='bottom-left'] > .ru-card-action { bottom: 0; left: 0; }
 
-// Clickable: the shared sink comes from .ru-interactive; the paint changes on the inner surface.
+// Clickable: hover changes the paint on the inner surface without moving; press goes down.
 $on: ':is([data-hover], [data-hot]):not([data-disabled])';
+.ru-card {
+  @include interactions.still-on-hover;
+}
 .ru-card.ru-interactive {
   cursor: pointer;
 
   &#{$on} > [data-layer='1'] { --s-drop: var(--p1-drop-hover); --s-ring: var(--p1-hover-ring); }
   &#{$on} > [data-layer='0'] { --s-ring: var(--n1-hover-ring); }
+  &#{$on} > [data-layer='-1'] { --s-ring: var(--n1-hover-ring); }
   &[data-press] > .ru-card-surface {
     --s-drop: drop-shadow(0 0 0 transparent);
     --s-hl: transparent;

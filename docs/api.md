@@ -161,7 +161,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
 | Surface and well | `[ruSurface]`<br>`[ruWell], ru-well` | **RuSurface**<br>from primitive: ruSurface, paint, shape, shapeTarget<br>**RuWell**<br>from primitive: shape, shapeTarget | `<div ruSurface="1">raised</div>` |
-| Card and notch card | `ru-card, [ruCard]`<br>`[ruCardAction]` | **RuCard**<br>`layer: 0 \| 1 = 1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` | `<ru-card>` |
+| Card and notch card | `ru-card, [ruCard]`<br>`[ruCardAction]` | **RuCard**<br>`layer: -1 \| 0 \| 1 = 1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` | `<ru-card>` |
 | Stack, cluster, grid | `ru-stack`<br>`ru-cluster`<br>`ru-grid` | **RuStack**<br>`gap: 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 = 4`<br>`align: 'stretch' \| 'start' \| 'center' \| 'end' = 'stretch'`<br>**RuCluster**<br>`gap: 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 = 3`<br>`align: 'start' \| 'center' \| 'end' \| 'baseline' = 'center'`<br>`justify: 'start' \| 'center' \| 'end' \| 'space-between' = 'start'`<br>**RuGrid**<br>`gap: 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 = 4`<br>`min: string = '240px'` | `<ru-stack gap="5">…</ru-stack>` |
 | Separator | `ru-separator` | from primitive: orientation | `<ru-separator />` |
 | Scroll area | `ru-scroll-area` | `orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`edge: 'none' \| 'fade' \| 'blur' = 'fade'`<br>`focusable: boolean = true` | `<ru-scroll-area style="height: 240px">…long content…</ru-scroll-area>` |
@@ -292,7 +292,7 @@ All are `providedIn: 'root'`; inject them.
 
 | Service | Members | Example |
 |---|---|---|
-| `RuMotion` | `speed`: signal index into `RU_SPEEDS` (Instant 0, Swift .55, Brisk .75, Default 1, Calm 1.35, Slow 1.8)<br>`factor`, `instant`: computed<br>`spring`, `bouncy`: CSS `linear()` easings<br>`ms(base)`: base ms × speed | `motion.speed.set(0)` |
+| `RuMotion` | `speed`: signal index into `RU_SPEEDS` (Instant 0, Swift .55, Default .875, Calm 1.35)<br>`factor`, `instant`: computed<br>`spring`, `bouncy`: CSS `linear()` easings<br>`ms(base)`: base ms × speed | `motion.speed.set(0)` |
 | `RuTheme` | `mode`: signal `'system' \| 'light' \| 'dark'`, stored<br>`resolved`: computed `'light' \| 'dark'` | `theme.mode.set('dark')` |
 | `RuToaster` | `show(text \| RuToastOptions): RuToastRef` with `dismiss()` and `update()`<br>`promise(task, { loading, success, error }, options?)`<br>Options: `title`, `body`, `status`, `icon`, `action { label, run }`, `placement`, `duration` | `toaster.show({ title: 'Saved', status: 'success' })` |
 | `RuHotkeys` | `bind(shortcut, handler, options?)`: returns an unbind function<br>`enter(scope, { modal? })`: returns a leave function<br>`scope`, `active`: computed<br>`labels(shortcut)`, `text(shortcut)`: key labels for the platform | `hotkeys.bind('mod+k', open)` |
