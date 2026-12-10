@@ -298,6 +298,7 @@ confused with.
 | [Text scramble](text-scramble.md) | `ru-text-scramble` | Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes |
 | [Animate height](animate-height.md) | `[ruAnimateHeight]` | Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content |
 | [Layout transition](layout-transition.md) | `[ruLayout]` | Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place |
+| [View transitions](view-transitions.md) | `[ruRouteTransition]`, `[ruTransitionName]` | Animates router navigations with the browser's view transitions, sliding route content the way the user travels and morphing shared elements between pages |
 | [Content swap](content-swap.md) | `ru-content-swap` | Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state |
 | [In view and stagger](in-view-and-stagger.md) | `[ruInView]`, `[ruStagger]` | Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists |
 | [Tilt, spotlight, magnetic](tilt-spotlight-magnetic.md) | `[ruTilt]`, `[ruSpotlight]` | Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen |

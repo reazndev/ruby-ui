@@ -155,6 +155,7 @@ module.exports = [
  ['Text scramble', ['RuTextScramble'], [], '<ru-text-scramble [text]="title" variant="random" />'],
  ['Animate height', ['RuAnimateHeight'], []],
  ['Layout transition', ['RuLayout'], [], '<li ruLayout="spring">…</li>'],
+ ['View transitions', ['RuRouteTransition', 'RuTransitionName'], [], '<main ruRouteTransition><router-outlet /></main>'],
  ['Content swap', ['RuContentSwap'], []],
  ['In view and stagger', ['RuInView', 'RuStagger'], []],
  ['Tilt, spotlight, magnetic', ['RuTilt', 'RuSpotlight'], []],
