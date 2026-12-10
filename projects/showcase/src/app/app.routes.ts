@@ -9,5 +9,7 @@ export const routes: Routes = [
     loadComponent: page.load,
     children: page.children,
   })),
+  // The library merged into Icons; the redirect keeps old ?icon= links working.
+  { path: 'icon-library', redirectTo: 'icons' },
   { path: '**', redirectTo: '' },
 ];

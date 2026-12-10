@@ -54,7 +54,6 @@ export const PAGES: ShowcasePage[] = [
   { path: 'fuse', title: 'Fuse', group: 'Foundations', load: () => import('./fuse/fuse-page').then((m) => m.FusePage) },
   { path: 'motion', title: 'Motion', group: 'Foundations', load: () => import('./motion/motion-page').then((m) => m.MotionPage) },
   { path: 'icons', title: 'Icons', group: 'Icons', load: () => import('./icons/icons-page').then((m) => m.IconsPage) },
-  { path: 'icon-library', title: 'Icon library', group: 'Icons', load: () => import('./icons/icon-library-page').then((m) => m.IconLibraryPage) },
   { path: 'fx-sliding-number', title: 'Sliding number', group: 'Effects', load: () => import('./fx-sliding-number/fx-sliding-number-page').then((m) => m.FxSlidingNumberPage) },
   { path: 'fx-animate-height', title: 'Animate height', group: 'Effects', load: () => import('./fx-animate-height/fx-animate-height-page').then((m) => m.FxAnimateHeightPage) },
   { path: 'fx-content-swap', title: 'Content swap', group: 'Effects', load: () => import('./fx-content-swap/fx-content-swap-page').then((m) => m.FxContentSwapPage) },
