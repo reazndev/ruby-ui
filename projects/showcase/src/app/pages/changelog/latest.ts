@@ -3,17 +3,17 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "field-kbd": {
+    "id": "db7b445",
+    "date": "2026-12-11",
+    "title": "Draw the backspace key with the icon set"
+  },
   "ovl-menu": {
     "id": "1d32315",
     "date": "2026-12-11",
     "title": "Show menu shortcuts as quiet text"
   },
   "ovl-context-menu": {
-    "id": "1d32315",
-    "date": "2026-12-11",
-    "title": "Show menu shortcuts as quiet text"
-  },
-  "field-kbd": {
     "id": "1d32315",
     "date": "2026-12-11",
     "title": "Show menu shortcuts as quiet text"
