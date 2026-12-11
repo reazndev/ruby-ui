@@ -27,7 +27,7 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
   template: `
     <sc-page title="Cursor" lede="A follower that reacts to what it is over, and trails that follow the pointer. Mouse only.">
       <sc-section title="Follower">
-              <div class="region" ruShape ruLayer="1" ruCursor>
+              <div class="region" ruShape ruLayer="-1" ruCursor>
                 <a class="work" href="#" data-cursor-label="View" (click)="$event.preventDefault()">
                   <span class="cover" ruShape><img ruShapeClip src="sig/cover-3.jpg" alt="Project cover" /></span>
                   <span>Ruby Labs <ru-icon [icon]="arrow" /></span>

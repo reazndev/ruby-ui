@@ -7,7 +7,7 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RuBanner, RuButton, RuSegmented, RuToggle, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Banner" lede="A raised card across a page or panel. Dismiss collapses its height.">
+    <sc-page title="Banner" lede="A card across a page or panel. Dismiss collapses its height.">
       <sc-section title="Dismiss">
         <div class="controls">
           <ru-segmented [value]="status()" (valueChange)="status.set($event ?? 'warning')" aria-label="Banner status">

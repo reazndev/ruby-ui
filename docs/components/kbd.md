@@ -11,7 +11,7 @@ related: [hotkey, menu, command-menu, button]
 
 # Kbd
 
-A keyboard shortcut hint drawn as one raised keycap per key. `mod` shows ⌘ on Apple platforms and
+A keyboard shortcut hint drawn as one raised keycap per key. Inside a menu row it drops the caps and reads as quiet text. Backspace draws the icon set's delete icon instead of the ⌫ glyph. `mod` shows ⌘ on Apple platforms and
 Ctrl elsewhere, and a key goes down while the user holds it.
 
 ## Use it when / not when

@@ -21,7 +21,7 @@ const METRICS: Metric[] = [
   template: `
     <sc-page title="Stat card" lede="A metric with its trend. Values roll.">
       <sc-versions>
-        <sc-version name="raised" label="Raised card · default">
+        <sc-version name="card" label="Card · default">
           <ru-card class="demo">
             <ru-stat label="Revenue" [value]="revenue()" [format]="eur" [trend]="trend()" [goodWhen]="goodWhen()" />
           </ru-card>

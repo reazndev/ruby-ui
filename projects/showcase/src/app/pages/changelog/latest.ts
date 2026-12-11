@@ -3,6 +3,431 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "field-kbd": {
+    "id": "5c84bed",
+    "date": "2026-12-11",
+    "title": "Centre key letters by their caps"
+  },
+  "ovl-menu": {
+    "id": "1d32315",
+    "date": "2026-12-11",
+    "title": "Show menu shortcuts as quiet text"
+  },
+  "ovl-context-menu": {
+    "id": "1d32315",
+    "date": "2026-12-11",
+    "title": "Show menu shortcuts as quiet text"
+  },
+  "pat-command-menu": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "ovl-popover": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "ovl-hover-card": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "ovl-tooltip": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "ovl-dialog": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "ovl-drawer": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "fb-toast": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "pick-select": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "pick-combobox": {
+    "id": "026c068",
+    "date": "2026-12-11",
+    "title": "Drop the wide shadow under popups"
+  },
+  "disp-accordion": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "act-action-bar": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "sig-amount": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pixel-ascii": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "lay-aspect-frame": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pat-auth": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "fb-banner": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "lay-bento": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "nav-breadcrumbs": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "act-button-group": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "act-button": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pick-calendar": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "blk-cta": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "lay-card": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "disp-chip": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "data-code": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "disp-collapsible": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pick-color": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "fx-content-swap": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "act-copy-button": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pick-date-picker": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pick-date-range": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "data-diff": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pixel-dither": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "show-dock": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "show-island": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "fb-empty-state": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "sig-gallery": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "blk-bento": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "field-input": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "field-upload": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "act-fab": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "fuse": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "blk-hero": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "sig-roster": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "act-icon-button": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "layers": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "media-lightbox": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "disp-list": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pick-listbox": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "blk-social": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "ai-message": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "nav-tab-bar": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "ai-composer": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "show-morph-dialog": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "show-morph-popover": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pick-multi-select": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "nav-menu": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pat-onboarding": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "fb-skeleton": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "nav-pagination": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "blk-pricing": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "blk-projects": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pat-save-bar": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "choice-segmented": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "data-selectable-list": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pat-settings": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "show2-cursor": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "media-showcase-frame": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "nav-sidebar": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "data-sortable-list": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "act-split-button": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "disp-stat": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "nav-stepper": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "ai-suggestions": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "lay-surface": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "data-table": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "nav-tabs": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "pat-appearance": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "act-toolbar": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "nav-top-bar": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "media-video": {
+    "id": "e18c47b",
+    "date": "2026-12-11",
+    "title": "Sink cards and panels, raise only what floats"
+  },
+  "field-otp": {
+    "id": "f894dbc",
+    "date": "2026-12-10",
+    "title": "Close OTP cells into a bar while a code is checked, and fix narrow cells"
+  },
   "icons": {
     "id": "8dd6eab",
     "date": "2026-12-10",
@@ -23,11 +448,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-10",
     "title": "The rating fills from the left"
   },
-  "fuse": {
-    "id": "68588a4",
-    "date": "2026-12-10",
-    "title": "The rating fills from the left"
-  },
   "field-password": {
     "id": "db8ba3b",
     "date": "2026-12-10",
@@ -38,37 +458,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-10",
     "title": "A clearer password strength meter"
   },
-  "fb-toast": {
-    "id": "3c42cbb",
-    "date": "2026-12-10",
-    "title": "Toast glyph and buttons stay on the first line"
-  },
-  "disp-accordion": {
-    "id": "a547775",
-    "date": "2026-12-10",
-    "title": "The compact accordion drops its icon chip"
-  },
-  "lay-card": {
-    "id": "f18caf2",
-    "date": "2026-12-10",
-    "title": "Cards keep still on hover"
-  },
-  "show-morph-dialog": {
-    "id": "f18caf2",
-    "date": "2026-12-10",
-    "title": "Cards keep still on hover"
-  },
-  "pat-appearance": {
-    "id": "00ce727",
-    "date": "2026-12-10",
-    "title": "Four motion speeds: Instant, Swift, Default and Calm"
-  },
   "ai-reasoning": {
-    "id": "ef28d50",
-    "date": "2026-12-10",
-    "title": "The dot-matrix family is gone"
-  },
-  "show-island": {
     "id": "ef28d50",
     "date": "2026-12-10",
     "title": "The dot-matrix family is gone"
@@ -77,11 +467,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "ef28d50",
     "date": "2026-12-10",
     "title": "The dot-matrix family is gone"
-  },
-  "ovl-drawer": {
-    "id": "d302e86",
-    "date": "2026-12-06",
-    "title": "The drawer handle shows which way it drags"
   },
   "shape": {
     "id": "92b0215",
@@ -98,16 +483,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-02",
     "title": "Fixes from the responsive audit"
   },
-  "field-otp": {
-    "id": "04fae39",
-    "date": "2026-12-02",
-    "title": "Fixes from the responsive audit"
-  },
-  "nav-tabs": {
-    "id": "04fae39",
-    "date": "2026-12-02",
-    "title": "Fixes from the responsive audit"
-  },
   "disp-description-list": {
     "id": "04fae39",
     "date": "2026-12-02",
@@ -118,15 +493,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-02",
     "title": "Fixes from the responsive audit"
   },
-  "fb-skeleton": {
-    "id": "cf25beb",
+  "choice-toggle-group": {
+    "id": "27fb520",
     "date": "2026-12-02",
-    "title": "Scrolling past loading skeletons stays smooth"
-  },
-  "act-toolbar": {
-    "id": "c1ce012",
-    "date": "2026-12-01",
-    "title": "Controls inside tracks and rows no longer sink on hover"
+    "title": "Segmented: focus from outside lands on the picked option"
   },
   "field-number": {
     "id": "c1ce012",
@@ -138,74 +508,9 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-01",
     "title": "Controls inside tracks and rows no longer sink on hover"
   },
-  "pick-calendar": {
-    "id": "c1ce012",
-    "date": "2026-12-01",
-    "title": "Controls inside tracks and rows no longer sink on hover"
-  },
-  "pick-color": {
-    "id": "c1ce012",
-    "date": "2026-12-01",
-    "title": "Controls inside tracks and rows no longer sink on hover"
-  },
-  "show-dock": {
-    "id": "c1ce012",
-    "date": "2026-12-01",
-    "title": "Controls inside tracks and rows no longer sink on hover"
-  },
   "disp-avatar": {
     "id": "c1ce012",
     "date": "2026-12-01",
     "title": "Controls inside tracks and rows no longer sink on hover"
-  },
-  "sig-roster": {
-    "id": "c1ce012",
-    "date": "2026-12-01",
-    "title": "Controls inside tracks and rows no longer sink on hover"
-  },
-  "sig-gallery": {
-    "id": "c1ce012",
-    "date": "2026-12-01",
-    "title": "Controls inside tracks and rows no longer sink on hover"
-  },
-  "ovl-popover": {
-    "id": "1c7c4e2",
-    "date": "2026-12-01",
-    "title": "Popups no longer jump half a pixel after opening"
-  },
-  "ovl-menu": {
-    "id": "1c7c4e2",
-    "date": "2026-12-01",
-    "title": "Popups no longer jump half a pixel after opening"
-  },
-  "ovl-context-menu": {
-    "id": "1c7c4e2",
-    "date": "2026-12-01",
-    "title": "Popups no longer jump half a pixel after opening"
-  },
-  "ovl-tooltip": {
-    "id": "1c7c4e2",
-    "date": "2026-12-01",
-    "title": "Popups no longer jump half a pixel after opening"
-  },
-  "ovl-hover-card": {
-    "id": "1c7c4e2",
-    "date": "2026-12-01",
-    "title": "Popups no longer jump half a pixel after opening"
-  },
-  "pick-select": {
-    "id": "1c7c4e2",
-    "date": "2026-12-01",
-    "title": "Popups no longer jump half a pixel after opening"
-  },
-  "choice-segmented": {
-    "id": "2c5f20e",
-    "date": "2026-12-01",
-    "title": "Toggle labels stay put on hover and press"
-  },
-  "choice-toggle-group": {
-    "id": "2c5f20e",
-    "date": "2026-12-01",
-    "title": "Toggle labels stay put on hover and press"
   }
 };

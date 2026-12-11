@@ -38,7 +38,7 @@ let uid = 0;
 /**
  * - `cards`: each item is a raised (+1) card.
  * - `rows`: flat rows in a recessed (−1) tray.
- * Either way the dragged item lifts to +2 and springs into its slot.
+ * Either way the dragged item lifts to +1 and springs into its slot.
  */
 export type RuSortableLook = 'cards' | 'rows';
 
@@ -83,7 +83,7 @@ export class RuSortableItem<T = unknown> {
             (cdkDragEnded)="pickup = null"
           >
             @if (look() === 'cards') {
-              <span class="ru-sortable-card" ruShape ruLayer="1" aria-hidden="true"></span>
+              <span class="ru-sortable-card" ruShape ruLayer="1" ruPaint="control" aria-hidden="true"></span>
             }
             <button
               type="button"
@@ -101,7 +101,7 @@ export class RuSortableItem<T = unknown> {
             <div *cdkDragPlaceholder class="ru-sortable-slot" ruShape ruLayer="-1"></div>
             <ng-template cdkDragPreview [matchSize]="true">
               <div class="ru-sortable-preview">
-                <div class="ru-sortable-item ru-sortable-lifted" ruShape ruLayer="2">
+                <div class="ru-sortable-item ru-sortable-lifted" ruShape ruLayer="1">
                   <span class="ru-sortable-grip"><ru-icon [icon]="grip" /></span>
                   <div class="ru-sortable-body">
                     <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />

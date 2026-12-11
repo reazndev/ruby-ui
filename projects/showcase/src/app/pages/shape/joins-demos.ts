@@ -23,7 +23,7 @@ import {
   imports: [RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="stack" [ruShape]="group" [ruShapeTargets]="[a, b, c]" ruLayer="1">
+    <div class="stack" [ruShape]="group" [ruShapeTargets]="[a, b, c]" ruLayer="-1">
       <div #a class="part">Wide</div>
       <div #b class="part narrow">Step</div>
       <div #c class="part split">Apart</div>
@@ -54,7 +54,7 @@ export class GroupDemo {
   imports: [RuShape, RuLayer, RuInteractive, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="pair" [ruShape]="bridge" [ruShapeTargets]="[top, bottom]" ruLayer="1" #shape="ruShape">
+    <div class="pair" [ruShape]="bridge" [ruShapeTargets]="[top, bottom]" ruLayer="-1" #shape="ruShape">
       <div #top class="card"><span>From</span><b>1,250</b></div>
       <div #bottom class="card"><span>To</span><b>0.42</b></div>
     </div>
@@ -99,14 +99,14 @@ export class BridgeDemo {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="swap">
-      <div class="card" [ruShape]="notch" [ruShapeTarget]="swap" ruLayer="1"><span>Pay</span><b>1,250</b></div>
-      <div class="card" [ruShape]="notch" [ruShapeTarget]="swap" ruLayer="1"><span>Get</span><b>0.42</b></div>
+      <div class="card" [ruShape]="notch" [ruShapeTarget]="swap" ruLayer="-1"><span>Pay</span><b>1,250</b></div>
+      <div class="card" [ruShape]="notch" [ruShapeTarget]="swap" ruLayer="-1"><span>Get</span><b>0.42</b></div>
       <button #swap class="swap-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Swap">
         <ru-icon [icon]="arrows" />
       </button>
     </div>
     <div class="dock">
-      <nav class="bar" [ruShape]="notch" [ruShapeTarget]="add" ruLayer="1">
+      <nav class="bar" [ruShape]="notch" [ruShapeTarget]="add" ruLayer="-1">
         <ru-icon [icon]="home" /><ru-icon [icon]="search" /><span></span><ru-icon [icon]="bell" /><ru-icon [icon]="user" />
       </nav>
       <button #add class="add" ruShape ruInteractive ruLayer="1" ruPaint="primary" aria-label="New">

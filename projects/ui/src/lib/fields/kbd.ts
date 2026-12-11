@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, signal } from '@angular/core';
 import { RuLayer, RuShape } from '../foundations/shape';
+import { RuIcon, RuIconData, ruDelete } from '../icons';
 import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSpoken } from './shortcut';
 
 /**
@@ -9,9 +10,12 @@ import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSp
  *   <ru-kbd keys="mod+k" />
  *   <ru-kbd keys="mod+k" platform="apple" />          always ⌘
  */
+/** Keys whose font glyph reads poorly; they draw from the icon set instead. */
+const KEY_ICONS: Record<string, RuIconData> = { backspace: ruDelete };
+
 @Component({
   selector: 'ru-kbd',
-  imports: [RuShape, RuLayer],
+  imports: [RuShape, RuLayer, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -23,9 +27,13 @@ import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSp
   template: `
     <span class="ru-kbd-spoken">{{ spoken() }}</span>
     @for (key of keys(); track $index) {
-      <kbd class="ru-kbd-key" ruShape ruLayer="1" ruPaint="control" aria-hidden="true" [attr.data-press]="held().includes(key.name) ? '' : null">{{
-        key.label
-      }}</kbd>
+      <kbd class="ru-kbd-key" ruShape ruLayer="1" ruPaint="control" aria-hidden="true" [attr.data-press]="held().includes(key.name) ? '' : null">
+        @if (key.icon; as icon) {
+          <ru-icon [icon]="icon" />
+        } @else {
+          <span class="ru-kbd-label">{{ key.label }}</span>
+        }
+      </kbd>
     }
   `,
   styleUrl: './kbd.scss',
@@ -39,7 +47,7 @@ export class RuKbd {
   private readonly apple = computed(() => (this.platform() === 'auto' ? isApplePlatform() : this.platform() === 'apple'));
   protected readonly keys = computed(() => {
     const labels = shortcutLabels(this.shortcut(), this.apple());
-    return shortcutKeys(this.shortcut()).map((name, i) => ({ name, label: labels[i] }));
+    return shortcutKeys(this.shortcut()).map((name, i) => ({ name, label: labels[i], icon: KEY_ICONS[name] }));
   });
   /** Keys of this shortcut the user is holding right now. */
   protected readonly held = signal<string[]>([]);

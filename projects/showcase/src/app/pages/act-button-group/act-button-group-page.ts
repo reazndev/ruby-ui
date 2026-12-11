@@ -23,12 +23,7 @@ import { SC_KIT } from '../../kit/kit';
   template: `
     <sc-page title="Button group" lede="One outline for joined buttons with hairline seams.">
       <sc-section title="Variants">
-        <ru-button-group aria-label="Align raised">
-          <button ruButton [icon]="left">Left</button>
-          <button ruButton [icon]="center">Center</button>
-          <button ruButton [icon]="right">Right</button>
-        </ru-button-group>
-        <ru-button-group variant="secondary" aria-label="Align secondary">
+        <ru-button-group aria-label="Align">
           <button ruButton [icon]="left">Left</button>
           <button ruButton [icon]="center">Center</button>
           <button ruButton [icon]="right">Right</button>
@@ -41,9 +36,9 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Icons only, small and disabled">
         <ru-button-group aria-label="Align icons">
-          <button ruIconButton variant="raised" [icon]="left" aria-label="Left"></button>
-          <button ruIconButton variant="raised" [icon]="center" aria-label="Center"></button>
-          <button ruIconButton variant="raised" [icon]="right" aria-label="Right"></button>
+          <button ruIconButton variant="secondary" [icon]="left" aria-label="Left"></button>
+          <button ruIconButton variant="secondary" [icon]="center" aria-label="Center"></button>
+          <button ruIconButton variant="secondary" [icon]="right" aria-label="Right"></button>
         </ru-button-group>
         <ru-button-group aria-label="Partial disabled">
           <button ruButton size="sm" [icon]="prev">Back</button>
@@ -65,8 +60,7 @@ import { SC_KIT } from '../../kit/kit';
             </ru-button-group>
           </div>
           <div class="controls">
-            <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'raised')" aria-label="Variant">
-              <button ruToggle="raised">Raised</button>
+            <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant">
               <button ruToggle="secondary">Secondary</button>
               <button ruToggle="primary">Primary</button>
             </ru-segmented>
@@ -94,7 +88,7 @@ export class ActButtonGroupPage {
   protected readonly prev = ruChevronLeft;
   protected readonly next = ruChevronRight;
 
-  protected readonly variant = signal<RuButtonGroupVariant>('raised');
+  protected readonly variant = signal<RuButtonGroupVariant>('secondary');
   protected readonly size = signal<RuButtonSize>('md');
   protected readonly disabled = signal(false);
 }

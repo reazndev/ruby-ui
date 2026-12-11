@@ -9,8 +9,8 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   template: `
     <sc-page title="Meter" lede="A known range. The fill turns at 75% and 90%.">
       <div class="controls">
-        <button ruIconButton round variant="raised" [icon]="ruMinus" aria-label="Less" (click)="step(-1.5)"></button>
-        <button ruIconButton round variant="raised" [icon]="ruPlus" aria-label="More" (click)="step(1.5)"></button>
+        <button ruIconButton round variant="secondary" [icon]="ruMinus" aria-label="Less" (click)="step(-1.5)"></button>
+        <button ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="More" (click)="step(1.5)"></button>
       </div>
       <sc-versions>
         <sc-version name="bar" label="Bar with ticks · default">

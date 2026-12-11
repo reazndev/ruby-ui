@@ -76,7 +76,7 @@ export class RuDialogTrigger<R = unknown> {
 }
 
 /**
- * A modal panel on layer +2 with 20px corners over a blurred backdrop. Content taller than the screen
+ * A modal panel on layer +1 with 20px corners over a blurred backdrop. Content taller than the screen
  * scrolls inside it while the actions stay in view. It grows out of the
  * trigger's box on the spring and its content fades in once it has room; it shrinks back toward
  * the trigger as it closes.
@@ -104,7 +104,7 @@ export class RuDialogTrigger<R = unknown> {
     '[attr.data-tone]': 'tone()',
   },
   template: `
-    <div class="ru-dialog-surface" ruShape ruLayer="2">
+    <div class="ru-dialog-surface" ruShape ruLayer="1">
       <div class="ru-dialog-body" ruScrollFade="y"><ng-content /></div>
       <ng-content select="[ruDialogActions]" />
     </div>

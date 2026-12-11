@@ -5,7 +5,7 @@ classes: [RuThread]
 selectors: [ru-thread]
 showcase: /ai-message
 summary: A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view
-layer: +2 (jump-to-latest button only)
+layer: +1 (jump-to-latest button only)
 related: [message, prompt-composer, suggestions, streaming-text]
 ---
 
@@ -80,7 +80,7 @@ No options. The look comes from [message](message.md) and the composer.
 
 - One thread per view. Its height is the view's height; let the messages scroll inside it, not the page.
 - Put the composer in `ruThreadFooter` so it stays under the list while messages scroll.
-- Do not wrap messages in extra cards. The assistant answer sits on the ground at full width; the user bubble is the only raised shape.
+- Do not wrap messages in extra cards. The assistant answer sits on the ground at full width; the user bubble is the only shape.
 - Keep the spacing between messages to the thread's own gap. Do not add dividers between turns.
 
 ## Accessibility and motion

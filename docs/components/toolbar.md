@@ -4,15 +4,15 @@ group: Actions
 classes: [RuToolbar, RuToolbarItem, RuToolbarSeparator]
 selectors: [ru-toolbar, [ruToolbarItem], ru-toolbar-separator]
 showcase: /act-toolbar
-summary: A row or column of controls with arrow-key focus, where raised neighbours fuse into one shape, for editor and format bars
+summary: A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars
 layer: −1 (well, default) or none
 related: [action-bar, icon-button, toggle-button, button, button-group, toggle-group]
 ---
 
 # Toolbar
 
-A well of controls with one tab stop and arrow-key movement. Adjacent raised items (raised icon
-buttons, selected toggles) fuse into one shape. A separator or a gap ends the run.
+A well of controls with one tab stop and arrow-key movement. Adjacent selected toggles fuse into
+one shape. A separator or a gap ends the run.
 
 ## Use it when / not when
 
@@ -77,17 +77,17 @@ import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarItem, RuToolbarSepara
   <button ruToggleButton ruToolbarItem iconOnly size="sm" [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
 </ru-toolbar>
 
-<!-- Raised tools that fuse into one shape -->
-<ru-toolbar aria-label="Insert">
-  <button ruIconButton ruToolbarItem variant="raised" [icon]="link" aria-label="Link"></button>
-  <button ruIconButton ruToolbarItem variant="raised" [icon]="code" aria-label="Code"></button>
+<!-- Selected toggles side by side fuse into one shape -->
+<ru-toolbar aria-label="Style">
+  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
+  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="isItalic" [icon]="italic" aria-label="Italic"></button>
 </ru-toolbar>
 ```
 
 ## Design advice
 
 - One toolbar per editor or section. Group related items with separators.
-- Use ghost and toggles for most items. Raised only for a run of related raised controls, which fuse.
+- Use ghost buttons and toggles. Selected toggles side by side fuse into one shape.
 - Keep one size inside a toolbar.
 - Mark every item. An unmarked button is outside the hover zone and the focus ring.
 
@@ -102,5 +102,5 @@ import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarItem, RuToolbarSepara
 ## Gotchas
 
 - The bar sets `gap: 0` so items touch. A CSS gap between items ends every fused run.
-- Two raised items with a separator between them do not fuse.
+- Two selected toggles with a separator between them do not fuse.
 - The toolbar has no tooltips. Use [action-bar](action-bar.md) when items need them.

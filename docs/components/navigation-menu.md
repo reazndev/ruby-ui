@@ -5,7 +5,7 @@ classes: [RuNavMenu, RuNavItem, RuNavContent, RuNavLink, RuNavScope]
 selectors: [ru-nav-menu, ru-nav-item, ng-template[ruNavContent], [ruNavLink], [ruNavScope]]
 showcase: /nav-menu
 summary: Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links
-layer: +2 (the shared panel)
+layer: +1 (the shared panel)
 related: [sidebar, top-bar, breadcrumbs, tabs, menu]
 ---
 
@@ -58,7 +58,7 @@ import { RU_NAV_MENU } from '@reazndev/ruby-ui';
 
 | `variant` | Looks like | Use it for |
 |---|---|---|
-| `slide` (default) | One floating +2 panel under the bar; it slides and resizes between triggers | Most bars |
+| `slide` (default) | One floating +1 panel under the bar; it slides and resizes between triggers | Most bars |
 | `morph` | The panel grows out of the open trigger, joined to it by concave corners; the join travels with the panel | When the trigger that opened the panel should read as its source |
 
 - `value` / `valueChange` opens an item from code. The value matches an item's `value`, or its

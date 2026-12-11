@@ -5,14 +5,14 @@ classes: [RuTabs, RuTabList, RuTab, RuTabPanel]
 selectors: [ru-tabs, ru-tab-list, [ruTab], [ruTabPanel]]
 showcase: /nav-tabs
 summary: Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them
-layer: "−1 (pill and well trays), +1 (raised joined panel), −1 (ghost thumb)"
+layer: "−1 (pill tray and joined well panel), +1 (pill thumb), −1 (ghost thumb)"
 related: [navigation-menu, segmented-control, mobile-tab-bar, sidebar, toggle-group]
 ---
 
 # Tabs (joined, pill)
 
-A row of tabs on ng-primitives tabs that switches between panels on the same page, in four looks:
-two joined to their panel, two light.
+A row of tabs on ng-primitives tabs that switches between panels on the same page, in three looks:
+one joined to its panel, two light.
 
 ## Use it when / not when
 
@@ -20,7 +20,7 @@ two joined to their panel, two light.
 - Going to another route or page: [navigation-menu](navigation-menu.md) or [sidebar](sidebar.md).
 - Picking a mode that changes a setting, with no panels behind it: [segmented-control](segmented-control.md).
 - Top-level places on a phone: [mobile-tab-bar](mobile-tab-bar.md).
-- The joined look is for the main view of an object. Use `pill` or `ghost` for secondary switching.
+- The joined `well` look is for the main view of an object. Use `pill` or `ghost` for secondary switching.
 
 ## Quick start
 
@@ -49,7 +49,7 @@ tab = 'usage';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-tabs` (RuTabs) | `variant: 'raised' \| 'well' \| 'pill' \| 'ghost' = 'raised'`<br>`fill: boolean = false`<br>from primitive: value, activateOnFocus<br>outputs from primitive: (valueChange) |
+| `ru-tabs` (RuTabs) | `variant: 'well' \| 'pill' \| 'ghost' = 'well'`<br>`fill: boolean = false`<br>from primitive: value, activateOnFocus<br>outputs from primitive: (valueChange) |
 | `ru-tab-list` (RuTabList) | – |
 | `[ruTab]` (RuTab) | from primitive: value, disabled |
 | `[ruTabPanel]` (RuTabPanel) | from primitive: value |
@@ -59,8 +59,7 @@ tab = 'usage';
 
 | `variant` | Looks like | Use it for |
 |---|---|---|
-| `raised` (default) | Joined: the active tab melts into a +1 panel with two concave corners | The main view of an object, on a page |
-| `well` | Joined: the panel is a −1 well and the active tab is part of it | Code-like or dense content that should look recessed |
+| `well` (default) | Joined: the panel is a −1 well and the active tab melts into it with two concave corners | The main view of an object, on a page |
 | `pill` | Light: a −1 tray with a raised thumb that slides between tabs, panel on the ground below | Sections of a page, settings-style views |
 | `ghost` | Light: no tray, a −1 thumb under the active tab, a hover pill that follows the pointer | Secondary tabs in dense areas |
 
@@ -94,10 +93,10 @@ tab = 'usage';
 
 ## Design advice
 
-- One look per tab set. Use the joined looks for the main view, `pill` or `ghost` for switching
+- One look per tab set. Use the joined look for the main view, `pill` or `ghost` for switching
   inside a section.
 - Panels go inside `ru-tabs`. The joined frame is the surface, so don't wrap a joined panel in
-  another raised card.
+  another card.
 - Keep labels to a word or two. File names are fine.
 - Give the tab list a clear name of what the tabs switch (Project, Workspace files), not "Tabs".
 - Don't stack two tab rows on one screen; use one row and a segmented control for the second choice.

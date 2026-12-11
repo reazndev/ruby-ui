@@ -66,7 +66,7 @@ interface Flight {
       type="button"
       class="ru-md-card"
       ruShape
-      ruLayer="1"
+      ruLayer="-1"
       ruInteractive
       aria-haspopup="dialog"
       [attr.aria-expanded]="open()"
@@ -89,7 +89,7 @@ interface Flight {
           #shell="ruShape"
           class="ru-md-shell"
           ruShape
-          ruLayer="2"
+          ruLayer="1"
           role="dialog"
           aria-modal="true"
           tabindex="-1"
@@ -109,7 +109,7 @@ interface Flight {
               </div>
             </div>
           </div>
-          <button ruIconButton round variant="raised" class="ru-md-close" [icon]="ruX" aria-label="Close" (click)="open.set(false)"></button>
+          <button ruIconButton round variant="float" class="ru-md-close" [icon]="ruX" aria-label="Close" (click)="open.set(false)"></button>
         </div>
       </div>
     </ng-template>

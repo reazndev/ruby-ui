@@ -32,7 +32,7 @@ protected readonly ruCopy = ruCopy;
 ```
 
 ```html
-<button ruButton variant="raised" (click)="copy()">
+<button ruButton variant="secondary" (click)="copy()">
   <ru-content-swap [key]="copied()" [direction]="copied() ? 1 : -1">
     @if (copied()) {
       <ru-icon [icon]="ruCheck" /> Copied
@@ -64,9 +64,9 @@ protected readonly ruCopy = ruCopy;
 
 ```html
 <!-- Pager: the direction follows the button the user pressed -->
-<button ruIconButton variant="raised" round [icon]="ruChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
+<button ruIconButton variant="secondary" round [icon]="ruChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
 <ru-content-swap class="month" [key]="month()" [direction]="dir()">{{ months[month()] }}</ru-content-swap>
-<button ruIconButton variant="raised" round [icon]="ruChevronRight" aria-label="Next month" (click)="step(1)"></button>
+<button ruIconButton variant="secondary" round [icon]="ruChevronRight" aria-label="Next month" (click)="step(1)"></button>
 
 <!-- Vertical title on a card -->
 <ru-content-swap [key]="project.title" axis="y" [direction]="1">{{ project.title }}</ru-content-swap>

@@ -5,12 +5,42 @@
 $paint-parts: ('top', 'bot', 'ring', 'hl', 'shade', 'inset', 'drop');
 
 // The well tokens that change with what the well is cut into (WELL_TOKENS in sketch/src/layers.js).
-$well-tokens: ('n1-top', 'n1-bot', 'n1-drop', 'l-n1-bg', 'l-n1');
+$well-tokens: ('n1-top', 'n1-bot', 'n1-inset', 'n1-drop', 'l-n1-bg', 'l-n1');
 
-// Sets the --s-* paint from one bundle, e.g. `@include paint('p1')`.
+// Points the well tokens at one context's copies, and sets what a −1 inside hands its children.
+@mixin well-context($wells, $deeper) {
+  @each $token in $well-tokens {
+    --#{$token}: var(--#{$wells}-#{$token});
+    --deeper-#{$token}: var(--#{$deeper}-#{$token});
+  }
+}
+
+// Wells one step down from here: a −1 surface hands this to its children, so a well inside it is −2.
+@mixin deepen {
+  @each $token in $well-tokens {
+    --#{$token}: var(--deeper-#{$token});
+  }
+}
+
+// Sets the --s-* paint from one bundle, e.g. `@include paint('p1')`, and the well context the
+// surface gives what sits on it: a −1 deepens the wells inside it, the ground resets them, and
+// anything raised gives them the light raised tones. `--surface` is the fill, for children that
+// need to match what they sit on (chart cutouts, avatar rings).
 @mixin paint($bundle) {
   @each $part in $paint-parts {
     --s-#{$part}: var(--#{$bundle}-#{$part});
+  }
+  --surface: var(--s-top);
+  @if $bundle == 'n1' {
+    // Children that set their own context (ground, raised) are left out, so the rule cannot win
+    // over theirs whatever order or encapsulation the stylesheets end up in.
+    @at-root :where(:where(#{&}) > :not([data-layer='0'], [data-layer='1'])) {
+      @include deepen;
+    }
+  } @else if $bundle == 'g0' {
+    @include well-context('ground', 'deep');
+  } @else {
+    @include well-context('raised', 'raised-deep');
   }
 }
 
@@ -45,6 +75,9 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
 }
 
 @mixin layers {
+  // What sits on the page sits on the ground.
+  :where(:root) { --surface: var(--g0-top); }
+
   // Paint does not inherit: every shaped or layered element starts blank.
   :where([data-shape], [data-layer]) {
     --s-top: transparent;
@@ -57,28 +90,24 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     --s-focus: 0;
   }
 
+  // Order matters: a surface inside a −1 matches the −1's child rule too, so its own context
+  // (ground, raised) comes later and wins.
   :where([data-layer='-1']) { @include paint('n1'); }
+  :where([data-layer='-2']) {
+    @include deepen;
+    @include paint('n1');
+  }
   :where([data-layer='0']) { @include paint('g0'); }
-  :where([data-layer='1']) { @include paint('s1'); }
+  :where([data-layer='1']) { @include paint('f1'); }
   :where([data-layer='1'][data-paint='control']) { @include paint('p1'); }
   :where([data-layer='1'][data-paint='primary']) {
     @include paint('pri');
     color: var(--pri-fg);
   }
-  :where([data-layer='2']) { @include paint('p2'); }
-
-  // Wells inside a raised surface take the theme's lighter --raised-* tones; wells cut into the
-  // ground keep the darker base ones (sketch/src/layers.js, WELLS_ON_GROUND).
-  :where([data-layer='1'], [data-layer='2']) {
-    @each $token in $well-tokens {
-      --#{$token}: var(--raised-#{$token});
-    }
-  }
 
   // Hover: brighter paint and a tighter shadow (the sink itself is in _interactions.scss).
   $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   :where(.ru-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
-  :where(.ru-interactive[data-layer='1'][data-paint='surface']#{$hover}) { --s-drop: var(--p1-drop-hover); }
   @each $paint, $bundle in ('control': 'p1', 'primary': 'pri') {
     :where(.ru-interactive[data-layer='1'][data-paint='#{$paint}']#{$hover}) {
       --s-top: var(--#{$bundle}-hover-top);
@@ -88,6 +117,12 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
       --s-shade: var(--#{$bundle}-hover-shade);
       --s-drop: var(--#{$bundle}-drop-hover);
     }
+  }
+
+  // Float controls (buttons over media) take the tighter control shadow and ring on hover.
+  :where(.ru-interactive[data-layer='1'][data-paint='float']#{$hover}) {
+    --s-ring: var(--p1-hover-ring);
+    --s-drop: var(--p1-drop-hover);
   }
 
   // Press: the surface goes down, so its drop shadow goes and an inner shadow appears.

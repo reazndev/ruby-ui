@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input 
 import { RuShape } from '../foundations/shape';
 import { RuButtonVariant, buttonPaint } from './button';
 
-export type RuButtonGroupVariant = Extract<RuButtonVariant, 'primary' | 'secondary' | 'raised'>;
+export type RuButtonGroupVariant = Extract<RuButtonVariant, 'primary' | 'secondary'>;
 
 /**
  * Buttons joined into one pill: the group draws a single shaped surface and its buttons become
  * segments with a hover fill and their own focus ring, split by hairline seams. The variant paints
- * the surface the way it paints a button: raised (default), primary or secondary (quiet).
+ * the surface the way it paints a button: secondary (quiet, the default) or primary.
  *
  *   <ru-button-group aria-label="Alignment">
  *     <button ruButton [icon]="ruAlignLeft">Left</button>
@@ -32,6 +32,6 @@ export type RuButtonGroupVariant = Extract<RuButtonVariant, 'primary' | 'seconda
   styleUrls: ['./button.scss', './button-group.scss'],
 })
 export class RuButtonGroup {
-  readonly variant = input<RuButtonGroupVariant>('raised');
+  readonly variant = input<RuButtonGroupVariant>('secondary');
   protected readonly paint = computed(() => buttonPaint(this.variant()));
 }

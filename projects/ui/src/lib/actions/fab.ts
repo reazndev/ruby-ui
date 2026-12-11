@@ -17,7 +17,7 @@ import { RuIcon, RuIconData } from '../icons';
 const SCROLL_SLOP = 6;
 
 /**
- * A floating primary button on layer +2, fixed to the bottom right by default (position it with
+ * A floating primary button on layer +1, fixed to the bottom right by default (position it with
  * CSS). On scroll down its label folds away and it becomes a round icon button; scrolling up
  * unfolds it. Bind `[(tucked)]` to read or drive the folded state. Give it an `aria-label` when
  * it has no text.

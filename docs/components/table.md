@@ -5,7 +5,7 @@ classes: [RuTable, RuCell]
 selectors: [ru-table, ng-template[ruCell]]
 showcase: /data-table
 summary: A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare
-layer: 0 ground (lines, pills); +1 panel with a −1 header well (panel)
+layer: 0 ground (lines, pills); −1 panel with a −2 header well (panel)
 related: [description-list, sortable-list, selectable-list, list, status-dot, empty-state-block]
 ---
 
@@ -58,7 +58,7 @@ protected readonly sort = signal<RuSort | null>(null);
 | Look | Looks like | Use it for |
 |---|---|---|
 | `lines` (default) | Rows on the ground, separated by lines; plain header | Most tables, in a page or a card's body |
-| `panel` | Raised panel; the header sits in a recessed well that stays while rows scroll | A table that stands alone as a block |
+| `panel` | Recessed panel; the header sits one step deeper that stays while rows scroll | A table that stands alone as a block |
 | `pills` | No lines; hover and selection are rounded fills, neighbouring selected rows fuse | Dense data where selection is the main state |
 
 - `density="compact"`: 32px rows and 12px text, against 44px regular. Use it for dense panels.

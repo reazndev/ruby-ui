@@ -4,8 +4,8 @@ group: Page-level patterns
 classes: [RuOnboardingChecklist]
 selectors: [ru-onboarding-checklist]
 showcase: /pat-onboarding
-summary: A first-use checklist with progress on a raised card, showing the next step and its action; reach for it on a home screen for a new account with setup steps
-layer: +1 card
+summary: A first-use checklist with progress on a card, showing the next step and its action; reach for it on a home screen for a new account with setup steps
+layer: −1 card
 related: [progress, step-track, stepper, banner, toast-card]
 ---
 

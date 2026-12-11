@@ -127,11 +127,11 @@ interface RuSidebarOpen {
 export type RuSidebarMobile = 'drawer' | 'rail';
 
 /**
- * An app sidebar with sections, a raised active item that slides between items and a collapse toggle, next to the main
+ * An app sidebar with sections, a sunken active item that slides between items and a collapse toggle, next to the main
  * content. Arrow keys, Home and End move between items (ng-primitives roving focus).
  *
  * The app chrome behind the sidebar is one step down (field tone) and the main panel is ground,
- * so +1 cards inside it stay one step up. On phones the sidebar becomes a drawer: focus stays
+ * so −1 cards inside it sink one step again. On phones the sidebar becomes a drawer: focus stays
  * inside while it is open, and Escape, the scrim or picking an item closes it.
  *
  *   <ru-sidebar [(collapsed)]="collapsed">

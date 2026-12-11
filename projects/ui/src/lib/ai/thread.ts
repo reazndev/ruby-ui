@@ -45,7 +45,7 @@ import { RuIcon, ruArrowDown } from '../icons';
         class="ru-thread-jump ru-touch"
         ruShape
         ruInteractive
-        [ruLayer]="2"
+        [ruLayer]="1"
         [class.on]="!viewport.isAtBottom()"
         [attr.aria-hidden]="viewport.isAtBottom() || null"
         [attr.tabindex]="viewport.isAtBottom() ? -1 : null"

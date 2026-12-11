@@ -63,7 +63,7 @@ import { RuDither } from '@reazndev/ruby-ui';
 <figure ruDither="bayer4" trigger="view" pixel="3" [palette]="threeTone" #dither="ruDither" class="fill">
   <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
 </figure>
-<button ruIconButton round variant="raised" [icon]="replayIcon" aria-label="Replay" (click)="dither.replay()"></button>
+<button ruIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="dither.replay()"></button>
 
 <!-- Backdrop: a gradient as the source, dithered to the theme -->
 <div class="fx fill" ruDither [palette]="ditherPalette">

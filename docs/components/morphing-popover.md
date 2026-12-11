@@ -5,7 +5,7 @@ classes: [RuMorphPopover]
 selectors: [ru-morph-popover]
 showcase: /show-morph-popover
 summary: A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list
-layer: trigger as its button, card +2
+layer: trigger as its button, card +1
 related: [morphing-dialog, popover, dynamic-island]
 ---
 
@@ -83,7 +83,7 @@ import { RuMorphPopover, ruShare } from '@reazndev/ruby-ui';
   second page.
 - Use `corner` only where the trigger sits in a corner with room for a card hanging down and to
   the side. The card always hangs down and left from it.
-- Put raised icon buttons (`variant="raised"`) inside the card for icon targets; use ghost buttons
+- Put secondary icon buttons (`variant="secondary"`) inside the card for icon targets; use ghost buttons
   for text rows.
 - Use one morph popover per corner or toolbar, not a stack of them.
 

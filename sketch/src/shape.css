@@ -29,27 +29,30 @@
 .shape .s-ring { fill: none; stroke: var(--s-ring, transparent); stroke-width: 2; transition: stroke var(--t-hover) var(--ease-out); }
 .shape .s-edge { fill: none; stroke-width: 2; }
 
-/* Layers */
-.lp1, .btn-secondary, .seg-thumb, .letter, .chip[aria-pressed='true'] {
+/* Layers: −1 is the default surface, +1 is for floats and knobs (layers.js). */
+.lp1, .seg-thumb, .letter, .chip[aria-pressed='true'] {
   --s-top: var(--p1-top); --s-bot: var(--p1-bot); --s-ring: var(--p1-ring); --s-hl: var(--p1-hl);
   --s-shade: var(--p1-shade); --s-inset: var(--p1-inset); --s-drop: var(--p1-drop);
 }
-.notch-card, .tabs-wrap, .brand-chip {
-  --s-top: var(--s1-top); --s-bot: var(--s1-bot); --s-ring: var(--s1-ring); --s-hl: var(--s1-hl);
-  --s-shade: var(--s1-shade); --s-inset: var(--s1-inset); --s-drop: var(--s1-drop);
+.lf1, .menu, .toast {
+  --s-top: var(--f1-top); --s-bot: var(--f1-bot); --s-ring: var(--f1-ring); --s-hl: var(--f1-hl);
+  --s-shade: var(--f1-shade); --s-inset: var(--f1-inset); --s-drop: var(--f1-drop);
 }
-.lp2, .menu, .toast {
-  --s-top: var(--p2-top); --s-bot: var(--p2-bot); --s-ring: var(--p2-ring); --s-hl: var(--p2-hl);
-  --s-shade: var(--p2-shade); --s-inset: var(--p2-inset); --s-drop: var(--p2-drop);
-}
-.ln1, .seg, .switch, .field, .tray, .b-preview {
+.ln1, .ln2, .seg, .switch, .field, .tray, .b-preview, .notch-card, .tabs-wrap, .brand-chip {
   --s-top: var(--n1-top); --s-bot: var(--n1-bot); --s-ring: var(--n1-ring); --s-hl: var(--n1-hl);
   --s-shade: var(--n1-shade); --s-inset: var(--n1-inset); --s-drop: var(--n1-drop);
 }
-/* Wells inside a raised surface take the lighter --raised-* tones (WELL_TOKENS in layers.js). */
-.lp1, .notch-card, .tabs-wrap, .lp2, .menu, .toast {
-  --n1-top: var(--raised-n1-top); --n1-bot: var(--raised-n1-bot); --n1-drop: var(--raised-n1-drop);
+/* A well sits a step below what it is cut into (WELL_TOKENS in layers.js): wells inside a −1 sink
+   to −2, wells inside a float take the lighter --raised-* tones. */
+.ln2, :is(.ln1, .seg, .tray, .b-preview, .notch-card, .tabpanel, .brand-chip) > * {
+  --n1-top: var(--deeper-n1-top); --n1-bot: var(--deeper-n1-bot); --n1-inset: var(--deeper-n1-inset); --n1-drop: var(--deeper-n1-drop);
+  --l-n1-bg: var(--deeper-l-n1-bg); --l-n1: var(--deeper-l-n1);
+}
+.lp1, .lf1, .menu, .toast {
+  --n1-top: var(--raised-n1-top); --n1-bot: var(--raised-n1-bot); --n1-inset: var(--raised-n1-inset); --n1-drop: var(--raised-n1-drop);
   --l-n1-bg: var(--raised-l-n1-bg); --l-n1: var(--raised-l-n1);
+  --deeper-n1-top: var(--raised-deep-n1-top); --deeper-n1-bot: var(--raised-deep-n1-bot); --deeper-n1-inset: var(--raised-deep-n1-inset);
+  --deeper-n1-drop: var(--raised-deep-n1-drop); --deeper-l-n1-bg: var(--raised-deep-l-n1-bg); --deeper-l-n1: var(--raised-deep-l-n1);
 }
 .l0, .stage, .v-tile, .layers-big {
   --s-top: var(--g0-top); --s-bot: var(--g0-bot); --s-ring: var(--g0-ring); --s-hl: var(--g0-hl);
@@ -64,10 +67,9 @@
 /* Hover sinks a touch toward the surface and brightens; press goes all the way down. */
 .btn:is(:hover, [data-hot]):not(:disabled) { transform: translateY(.5px); }
 .btn:active:not(:disabled) { transform: translateY(1px) scale(.985); transition-duration: var(--t-press); }
-.btn-secondary:is(:hover, [data-hot]):not(:disabled) {
-  --s-top: var(--p1-hover-top); --s-bot: var(--p1-hover-bot); --s-ring: var(--p1-hover-ring);
-  --s-hl: var(--p1-hover-hl); --s-shade: var(--p1-hover-shade); --s-drop: var(--p1-drop-hover);
-}
+/* Secondary: a quiet flat fill, the same as the library's. */
+.btn-secondary { --s-top: color-mix(in oklab, var(--fg) 7%, transparent); --s-bot: color-mix(in oklab, var(--fg) 7%, transparent); }
+.btn-secondary:is(:hover, [data-hot]):not(:disabled) { --s-top: color-mix(in oklab, var(--fg) 11%, transparent); --s-bot: color-mix(in oklab, var(--fg) 11%, transparent); }
 .btn-secondary:active:not(:disabled) { --s-drop: var(--g0-drop); --s-inset: var(--n1-inset); --s-hl: transparent; }
 .btn-ghost, .ibtn, .mi, .chip { --s-top: transparent; --s-bot: transparent; }
 .btn-ghost:is(:hover, [data-hot]), .ibtn:is(:hover, [data-hot]), .mi:is(:hover, [data-hot]), .mi:focus-visible, .chip:not([aria-pressed='true']):hover { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); }

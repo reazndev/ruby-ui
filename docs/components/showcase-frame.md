@@ -5,7 +5,7 @@ classes: [RuShowcaseFrame]
 selectors: [ru-showcase-frame]
 showcase: /media-showcase-frame
 summary: A stage that shows a live component with its source a tab or a button away; use it for docs pages and examples
-layer: +1 (the stage in the drawer and split looks; the tabs melt into the stage)
+layer: −1 (the stage in the drawer and split looks; the tabs melt into the stage)
 related: [code-block, tabs, button, card-and-notch-card]
 ---
 

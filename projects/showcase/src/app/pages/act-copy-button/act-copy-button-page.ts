@@ -10,7 +10,7 @@ import {
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
-type CopyVariant = 'auto' | 'ghost' | 'secondary' | 'raised';
+type CopyVariant = 'auto' | 'ghost' | 'secondary';
 
 @Component({
   selector: 'sc-act-copy-button-page',
@@ -35,9 +35,8 @@ type CopyVariant = 'auto' | 'ghost' | 'secondary' | 'raised';
       </sc-section>
 
       <sc-section title="Variants and disabled">
-        <button ruCopyButton variant="raised" value="raised" aria-label="Copy raised"></button>
         <button ruCopyButton variant="secondary" value="secondary" aria-label="Copy quiet"></button>
-        <button ruCopyButton variant="raised" value="raised-text">Copy token</button>
+        <button ruCopyButton variant="secondary" value="token">Copy token</button>
         <button ruCopyButton value="off" aria-label="Copy" disabled></button>
         <button ruCopyButton value="off" disabled>Copy link</button>
       </sc-section>
@@ -71,7 +70,6 @@ type CopyVariant = 'auto' | 'ghost' | 'secondary' | 'raised';
               <button ruToggle="auto">Auto</button>
               <button ruToggle="ghost">Ghost</button>
               <button ruToggle="secondary">Secondary</button>
-              <button ruToggle="raised">Raised</button>
             </ru-segmented>
             <ru-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
               <button ruToggle="sm">Sm</button>

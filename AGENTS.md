@@ -29,7 +29,7 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
 ## Design rules
 
 - **Base style:** the Linear base with warm off-white neutrals (dark ground `#161513`, light ground `#eceae6`
-  under `#f9f7f3` cards, layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
+  under `#f4f2ee` floats, layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
   Figtree Round only (self-hosted, no Google Fonts). Values: `docs/design.md`.
 - **Inverted (concave) corners are a cornerstone.** Tabs melt into their panel, cards have notches
   around corner buttons, fused runs share one shape. Always draw them with the shape engine, never
@@ -39,8 +39,9 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
   stay round.
 - **Lowkey 3D on every component:** gradient caps with a top highlight, soft wells with an inner
   shadow, subtle drop shadows. Flat "hairline" looks were rejected.
-- **Four layers:** −1 field (also trays and wells), 0 ground, +1 raised, +2 float. No raised-on-raised stacking
-  beyond one step; a recessed tray holding raised controls is fine.
+- **Lowered first, four layers:** −1 field is the default surface (cards, panels, fields, triggers,
+  trays), −2 is automatic for a well inside a −1, 0 is the ground, +1 is only for floats, knobs and
+  primary buttons. Selection markers in lists and nav sink, they never rise.
 - **Tokens only.** Every color, radius, shadow and duration comes from a token. Radius (`--r`,
   `--r-card`), smoothing (`--smooth`) and depth knobs stay tokens so they can change later.
 - **Light and dark** are both required for every state (hover, active, focus, disabled, loading).

@@ -32,7 +32,7 @@ const COPIED_MS = 1600;
  *   <button ruCopyButton [value]="url" aria-label="Copy link"></button>
  *   <button ruCopyButton [value]="url">Copy link</button>
  *
- * `variant` overrides the paint the content picks, e.g. a raised icon button in a card's notch.
+ * `variant` overrides the paint the content picks, e.g. a quiet icon button in a card's notch.
  */
 @Component({
   selector: 'button[ruCopyButton]',
@@ -68,7 +68,7 @@ const COPIED_MS = 1600;
 export class RuCopyButton {
   readonly value = input.required<string>();
   /** Overrides the paint the content picks: ghost when icon-only, secondary (quiet) with text. */
-  readonly variant = input<Extract<RuButtonVariant, 'ghost' | 'secondary' | 'raised'> | null>(null);
+  readonly variant = input<Extract<RuButtonVariant, 'ghost' | 'secondary'> | null>(null);
   readonly size = input<RuButtonSize>('md');
   /** Announced to screen readers after copying. */
   readonly announce = input('Copied');

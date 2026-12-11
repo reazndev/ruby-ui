@@ -9,11 +9,11 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
   imports: [SC_KIT, RU_DIALOG, RuButton, RuIconButton, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Dialog" lede="A modal +2 panel with 20px corners over a blurred page. It grows out of its trigger and shrinks back into it.">
+    <sc-page title="Dialog" lede="A modal +1 panel with 20px corners over a blurred page. It grows out of its trigger and shrinks back into it.">
       <sc-section title="Dialog">
         <div class="row spread">
           <button ruButton [icon]="pencil" [ruDialogTrigger]="dialog" [ruDialogTriggerCloseOnOutsideClick]="outsideCloses()">Rename</button>
-          <button ruIconButton variant="raised" [icon]="settings" aria-label="Rename" [ruDialogTrigger]="dialog"></button>
+          <button ruIconButton variant="secondary" [icon]="settings" aria-label="Rename" [ruDialogTrigger]="dialog"></button>
           <button ruButton variant="ghost" [ruDialogTrigger]="dialog">Rename from here</button>
         </div>
       </sc-section>

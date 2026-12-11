@@ -25,7 +25,7 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
     <sc-page title="Preloaders" lede="Cover a page while it loads, then reveal it. Each takes progress and emits done; Instant skips them.">
       <sc-section title="Words">
-        <div class="page" ruShape ruLayer="1">
+        <div class="page" ruShape ruLayer="-1">
           <ng-container *ngTemplateOutlet="mock; context: { $implicit: words, i: 0 }" />
           <ru-words-preloader #words ruShapeClip />
         </div>
@@ -35,7 +35,7 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
         <sc-versions id="counter">
           @for (v of counters; track v.variant; let i = $index) {
             <sc-version [name]="v.variant" [label]="v.label">
-              <div class="page" ruShape ruLayer="1">
+              <div class="page" ruShape ruLayer="-1">
                 <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i }" />
                 <ru-counter-preloader #pre ruShapeClip [variant]="v.variant" />
               </div>

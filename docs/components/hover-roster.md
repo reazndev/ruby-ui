@@ -5,7 +5,7 @@ classes: [RuRoster, RuLetterRoll]
 selectors: [ru-roster, ru-letter-roll]
 showcase: /sig-roster
 summary: An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter
-layer: none (the tray variant sits in a −1 well; the stack tooltip is +2)
+layer: none (the tray variant sits in a −1 well; the stack tooltip is +1)
 related: [avatar-group, hover-zone, auto-skeleton]
 ---
 

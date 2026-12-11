@@ -5,7 +5,7 @@ classes: [RuCommandMenu, RuCommandTrigger, RuCommandOption]
 selectors: [ru-command-menu, [ruCommandTrigger], [ruCommandOption]]
 showcase: /pat-command-menu
 summary: A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything
-layer: +2 palette
+layer: +1 palette
 related: [hotkey, kbd, menu, combobox, button]
 ---
 

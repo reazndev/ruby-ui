@@ -9,7 +9,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   template: `
     <sc-page title="In view and stagger" lede="Entrances run once, when scrolled into view.">
       <div class="fx-controls">
-        <button ruButton variant="raised" [icon]="ruRotateCcw" (click)="run.set(run() + 1)">Replay</button>
+        <button ruButton variant="secondary" [icon]="ruRotateCcw" (click)="run.set(run() + 1)">Replay</button>
         <ru-segmented aria-label="Stagger step" [value]="'' + step()" (valueChange)="$event && setStep(+$event)">
           <button ruToggle="25">25 ms</button>
           <button ruToggle="50">50 ms</button>
@@ -21,13 +21,13 @@ import { FX_IMPORTS } from '../fx-shared/fx';
         @for (r of [run()]; track 'run:' + r) {
           <div class="scroller" tabindex="0" aria-label="Entrance demo">
             <p class="hint fx-muted">Scroll</p>
-            <div class="fx-card hero" ruShape ruLayer="1" ruInView>
+            <div class="fx-card hero" ruShape ruLayer="-1" ruInView>
               <b>Release 0.4</b>
               <span class="fx-muted">Shape engine, tokens and motion.</span>
             </div>
             <ul class="list" ruStagger [ruStaggerStep]="step()">
               @for (item of items; track item) {
-                <li class="fx-card" ruShape ruLayer="1">{{ item }}</li>
+                <li class="fx-card" ruShape ruLayer="-1">{{ item }}</li>
               }
             </ul>
           </div>

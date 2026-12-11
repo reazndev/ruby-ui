@@ -5,9 +5,9 @@
   min-width: 0;
 }
 
-// A raised bar; a −1 pill slides behind the active icon.
+// A floating (+1) bar; a −1 pill slides behind the active icon.
 .ru-tb-list {
-  @include shape.paint('s1');
+  @include shape.paint('f1');
   position: relative;
   display: flex;
   justify-content: space-around;
@@ -60,7 +60,7 @@
   box-sizing: border-box;
   border-radius: var(--r);
   background: linear-gradient(var(--pri-top), var(--pri-bot));
-  box-shadow: 0 0 0 2px var(--s1-top);
+  box-shadow: 0 0 0 2px var(--surface);
   color: var(--pri-fg);
   font-size: 10px;
   font-weight: 600;

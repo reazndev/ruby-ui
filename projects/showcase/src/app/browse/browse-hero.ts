@@ -167,7 +167,7 @@ function store(key: string, value: string): void {
             <button [ruToggle]="h.value">{{ h.label }}</button>
           }
         </ru-segmented>
-        <button ruIconButton round variant="raised" [icon]="replayIcon" aria-label="Replay headline" (click)="replay()"></button>
+        <button ruIconButton round variant="secondary" [icon]="replayIcon" aria-label="Replay headline" (click)="replay()"></button>
       </div>
     </div>
   `,

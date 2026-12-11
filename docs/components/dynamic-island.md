@@ -5,7 +5,7 @@ classes: [RuIsland, RuIslandState, RuWaveform]
 selectors: [ru-island, ng-template[ruIslandState], ru-waveform]
 showcase: /show-island
 summary: A dark pill hanging from the top edge that morphs between states (live, call, upload, expanded) to show what is happening; a showpiece for status surfaces, not navigation
-layer: +2 (ink pill, sticky above the page)
+layer: +1 (ink pill, sticky above the page)
 related: [morphing-popover, morphing-dialog, preloaders]
 ---
 

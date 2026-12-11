@@ -106,12 +106,11 @@
 
 // Joined: the frame is one surface with the active tab.
 // Both ends get room for the panel corner plus the concave join, so the first and last tabs melt smoothly.
-.ru-tabs:is([data-variant='raised'], [data-variant='well']) {
+.ru-tabs[data-variant='well'] {
   .ru-tab-track { padding-inline: clamp(var(--r-tabs), 5%, calc(var(--r-tabs) + var(--inv))); }
   .ru-tabs-panels { padding: 6px 10px 10px; }
 }
-.ru-tabs[data-variant='raised'] .ru-tabs-frame { @include shape.paint('s1'); }
-.ru-tabs[data-variant='well'] .ru-tabs-frame { @include shape.paint('n2'); }
+.ru-tabs[data-variant='well'] .ru-tabs-frame { @include shape.paint('n1'); }
 
 // Light tabs: the panel sits on the ground below the row.
 .ru-tabs:is([data-variant='pill'], [data-variant='ghost']) {
@@ -123,7 +122,7 @@
   // The tray (3px padding) is one control height, like the segmented control.
   --tab-h: calc(var(--h-md) - 6px);
   @media (max-width: 639.98px) { --tab-h: calc(var(--h-lg) - 6px); }
-  .ru-tab-list { @include shape.paint('n2'); display: inline-flex; box-sizing: border-box; max-width: 100%; padding: 3px; border-radius: var(--r); }
+  .ru-tab-list { @include shape.paint('n1'); display: inline-flex; box-sizing: border-box; max-width: 100%; padding: 3px; border-radius: var(--r); }
   .ru-tab-scroll { border-radius: inherit; }
   .ru-tab-track { min-width: 0; }
   .ru-tabs-thumb { @include shape.paint('p1'); }

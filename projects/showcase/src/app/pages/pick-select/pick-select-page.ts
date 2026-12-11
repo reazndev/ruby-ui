@@ -24,8 +24,8 @@ import { PEOPLE, STATUSES } from '../pick-shared/data';
             />
           </div>
           <div class="controls">
-            <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'raised')" aria-label="Look">
-              <button ruToggle="raised">Raised</button>
+            <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'field')" aria-label="Look">
+              <button ruToggle="field">Field</button>
               <button ruToggle="quiet">Quiet</button>
             </ru-segmented>
             <ru-switch [(checked)]="search">Search</ru-switch>
@@ -54,7 +54,7 @@ import { PEOPLE, STATUSES } from '../pick-shared/data';
         <ru-select [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
       </sc-section>
 
-      <sc-section title="Quiet, for toolbars on a raised surface">
+      <sc-section title="Quiet, for toolbars and dense rows">
         <ru-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
       </sc-section>
 
@@ -77,7 +77,7 @@ export class PickSelectPage {
   protected readonly owner = signal<string | undefined>(undefined);
 
   protected readonly tweaked = signal<string | undefined>(undefined);
-  protected readonly look = signal<RuSelectLook>('raised');
+  protected readonly look = signal<RuSelectLook>('field');
   protected readonly search = signal(false);
   protected readonly long = signal(false);
   protected readonly loading = signal(false);

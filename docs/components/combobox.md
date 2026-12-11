@@ -5,7 +5,7 @@ classes: [RuCombobox]
 selectors: [ru-combobox]
 showcase: /pick-combobox
 summary: A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched
-layer: −1 field, +2 suggestion panel
+layer: −1 field, +1 suggestion panel
 related: [select, multi-select, listbox, chip]
 ---
 
@@ -73,7 +73,7 @@ There is one look. Behaviour is set by inputs:
 - Add `keywords` for aliases and old names the label does not contain ("gh" for Grace Hopper).
 - Keep the picked label as the field's text: after a pick the field shows it, so the user sees the
   value without opening the list.
-- The field is a −1 well. It reads on the ground and on a raised card.
+- The field is a −1 well. It reads on the ground and in a card.
 
 ## Accessibility and motion
 

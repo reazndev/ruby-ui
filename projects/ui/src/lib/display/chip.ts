@@ -33,10 +33,9 @@ export function foldChip(chip: HTMLElement, duration: number): Animation {
 
 /**
  * - `sunken`: a −1 field pill, quiet; the default.
- * - `raised`: a +1 control pill.
  * - `tint`: a tinted pill in a tone, with an optional leading dot or avatar.
  */
-export type RuChipVariant = 'sunken' | 'raised' | 'tint';
+export type RuChipVariant = 'sunken' | 'tint';
 
 /**
  * A compact pill label. `removable` adds a remove button; pressing it plays the chip out
@@ -62,8 +61,7 @@ export type RuChipVariant = 'sunken' | 'raised' | 'tint';
     class: 'ru-chip',
     '[attr.data-variant]': 'variant()',
     '[attr.data-tone]': 'tone()',
-    '[attr.data-layer]': 'variant() === "raised" ? 1 : variant() === "sunken" ? -1 : null',
-    '[attr.data-paint]': 'variant() === "raised" ? "control" : null',
+    '[attr.data-layer]': 'variant() === "sunken" ? -1 : null',
     '[attr.data-removable]': 'removable() ? "" : null',
   },
   styles: [

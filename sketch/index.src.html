@@ -31,12 +31,12 @@
       <div class="brand-chip"><i style="background: linear-gradient(108deg, var(--ruby-bright), var(--ruby-700) 56%, var(--ruby-deep))"></i><div><b>Ruby gradient</b><br><span class="faint">108° · Ruby Labs button</span></div></div>
     </div>
 
-    <h3 class="sub-head">Elevation: one below the ground, two above</h3>
+    <h3 class="sub-head">Layers: most surfaces sink, only floats and knobs rise</h3>
     <div class="layers-big">
-      <div class="lt ln1"><b>−1</b><span>Field. Inputs, trays, tracks, code blocks, drop zones</span></div>
+      <div class="lt ln2"><b>−2</b><span>Deep. A well inside a −1, on its own</span></div>
+      <div class="lt ln1"><b>−1</b><span>Field. Cards, panels, tabs, inputs, trays</span></div>
       <div class="lt l0"><b>0</b><span>Ground. Page and stages</span></div>
-      <div class="lt lp1"><b>+1</b><span>Raised. Buttons, cards, panels, tabs</span></div>
-      <div class="lt lp2"><b>+2</b><span>Float. Menus, popovers, dialogs, toasts</span></div>
+      <div class="lt lf1"><b>+1 <i class="lt-knob lp1"></i></b><span>Raised. Menus, dialogs, toasts, knobs</span></div>
     </div>
 
     <h3 class="sub-head">Type: Figtree only</h3>
@@ -83,7 +83,7 @@ DIRS.forEach((d) => {
   applyVariants(sec, d.variants);
   sec.innerHTML = `<div class="dir-head"><span class="letter">${letter}</span><h2>${d.name}</h2><span class="from">from ${d.from}</span><p>${d.note}</p></div>
     <div class="stages">${STAGES.map(([group, cap, extra = [], cls = '']) => `<div class="stage ${cls}"><p class="cap">${cap}</p><div class="center">${[group, ...extra].map((g) => COMPONENTS[g]()).join('')}</div></div>`).join('')}
-      <div class="stage"><p class="cap">The 4 layers in this direction</p><div class="center" style="justify-items:stretch"><div class="strip7"><div class="ln1">−1</div><div class="l0">0</div><div class="lp1">+1</div><div class="lp2">+2</div></div></div></div>
+      <div class="stage"><p class="cap">The 4 layers in this direction</p><div class="center" style="justify-items:stretch"><div class="strip7"><div class="ln2">−2</div><div class="ln1">−1</div><div class="l0">0</div><div class="lf1">+1</div></div></div></div>
     </div>`;
   dirsEl.append(sec);
   jump.add(new Option(`${letter} · ${d.name}`, d.id));

@@ -84,7 +84,7 @@ const LAYER: Record<RuBarSurface, RuLayerLevel | null> = { well: -1, none: null 
 
 /**
  * A row of controls with arrow-key focus (ng-primitives toolbar) and nearest-item hover. Raised
- * items that sit side by side (selected toggles, raised icon buttons) fuse into one surface; a
+ * items that sit side by side (selected toggles) fuse into one surface; a
  * separator or a gap between them ends the run.
  *
  *   <ru-toolbar aria-label="Format">

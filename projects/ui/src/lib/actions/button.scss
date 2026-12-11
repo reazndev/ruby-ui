@@ -159,5 +159,5 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   &[data-size='lg'] ru-icon { font-size: 20px; }
   &[data-round] { border-radius: 50%; }
   &[data-variant='ghost'] { color: var(--fg-3); }
-  &:is([data-variant='secondary'], [data-variant='raised']) { color: var(--fg-2); }
+  &:is([data-variant='secondary'], [data-variant='selected'], [data-variant='float']) { color: var(--fg-2); }
 }

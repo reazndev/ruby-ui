@@ -31,12 +31,11 @@ export type RuAuthStep = 'details' | 'code';
 
 /**
  * - `bare`: on the ground, no surface of its own.
- * - `raised`: on a raised (+1) card.
  * - `lowered`: in a sunken (−1) well.
  */
-export type RuAuthSurface = 'bare' | 'raised' | 'lowered';
+export type RuAuthSurface = 'bare' | 'lowered';
 
-const LAYER: Record<RuAuthSurface, RuLayerLevel | null> = { bare: null, raised: 1, lowered: -1 };
+const LAYER: Record<RuAuthSurface, RuLayerLevel | null> = { bare: null, lowered: -1 };
 
 export interface RuAuthDetails {
   readonly mode: RuAuthMode;
@@ -52,10 +51,10 @@ export class RuAuthBrand {}
  * Sign in and sign up with an emailed one-time code. A segmented control picks sign in or sign up;
  * step one asks for the email (and a name to sign up); step two takes the code. Steps slide in the
  * direction of travel and the form's height follows. The parent sends the code and checks it, then
- * moves `step` on; "Resend code" emits `requestCode` again. `surface` puts the form on a raised
- * card or in a sunken well.
+ * moves `step` on; "Resend code" emits `requestCode` again. `surface="lowered"` puts the form in
+ * a sunken well.
  *
- *   <ru-auth-form surface="raised" [(step)]="step" [pending]="busy()" [error]="error()"
+ *   <ru-auth-form surface="lowered" [(step)]="step" [pending]="busy()" [error]="error()"
  *                 (requestCode)="send($event)" (verify)="check($event)">
  *     <img ruAuthBrand src="logo.svg" alt="" />
  *   </ru-auth-form>

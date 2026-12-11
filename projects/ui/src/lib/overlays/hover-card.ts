@@ -32,7 +32,7 @@ import { floatConfig, floatMotion } from './float';
 export class RuHoverCardTrigger {}
 
 /**
- * The preview card: a +2 surface that grows from the link. By default a bump on its edge points at
+ * The preview card: a +1 surface that grows from the link. By default a bump on its edge points at
  * the link; `[arrow]="false"` drops it for a plain card, such as a link preview with a thumbnail.
  */
 @Component({
@@ -43,7 +43,7 @@ export class RuHoverCardTrigger {}
   hostDirectives: [NgpPreviewCard],
   host: { class: 'ru-hover-card ru-float', '[class.ru-float-arrowed]': 'arrow()' },
   template: `
-    <div class="ru-float-surface" [ruShape]="arrow() ? arrowShape : ''" [ruShapeTarget]="marker()?.nativeElement" ruLayer="2">
+    <div class="ru-float-surface" [ruShape]="arrow() ? arrowShape : ''" [ruShapeTarget]="marker()?.nativeElement" ruLayer="1">
       @if (arrow()) {
         <span #marker class="ru-float-arrow" ngpPreviewCardArrow></span>
       }

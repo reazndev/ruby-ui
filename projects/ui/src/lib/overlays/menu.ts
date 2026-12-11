@@ -383,7 +383,7 @@ abstract class RuMenuPanel {
 }
 
 const PANEL_TEMPLATE = `
-  <div #surface class="ru-float-surface ru-menu-surface" [ruShape]="surfaceShape" ruLayer="2">
+  <div #surface class="ru-float-surface ru-menu-surface" [ruShape]="surfaceShape" ruLayer="1">
     @if (active(); as item) {
       <span class="ru-menu-highlight" [ruIndicator]="item" ruShape></span>
     }
@@ -392,7 +392,7 @@ const PANEL_TEMPLATE = `
 `;
 
 /**
- * A dropdown menu on layer +2: icons, shortcuts, submenus, checkable items and one sliding
+ * A dropdown menu on layer +1: icons, shortcuts, submenus, checkable items and one sliding
  * highlight pill instead of a fill per item.
  *
  * An open submenu is part of the same surface: it grows out of the row that opened it, and the two

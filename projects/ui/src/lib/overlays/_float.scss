@@ -28,7 +28,7 @@
 }
 
 
-// Rules shared by every float with a shaped +2 surface and an optional bump arrow. The host is
+// Rules shared by every float with a shaped +1 surface and an optional bump arrow. The host is
 // what floating-ui positions; the surface inside it is what the shape engine paints.
 @mixin surface-rules {
   .ru-float {

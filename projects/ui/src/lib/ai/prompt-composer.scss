@@ -1,5 +1,5 @@
 // Prompt composer: the host is the tray (tray layout) or a plain wrapper; the frame carries the
-// raised surface, the text, the tools and the send button.
+// −1 surface, the text, the tools and the send button.
 .ru-composer {
   position: relative;
   display: block;
@@ -155,7 +155,7 @@
   --s-focus: 1;
 }
 
-// Tray: a raised card in a −1 tray; the send button sits in the card's bottom-right notch.
+// Tray: a −1 card that sinks one step deeper in the −1 tray; the send button sits in the card's bottom-right notch.
 .ru-composer[data-look='tray'] {
   padding: 6px;
   border-radius: calc(var(--r-card) + 6px);

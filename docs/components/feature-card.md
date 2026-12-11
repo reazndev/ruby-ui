@@ -5,7 +5,7 @@ classes: [RuFeatureCard]
 selectors: [ru-feature-card]
 showcase: /blk-bento
 summary: A bento card that sells one feature with a live demo on a sunken stage and a short title and line; reach for it inside a feature bento on a landing page
-layer: +1 card, -2 demo well
+layer: −1 card, −2 demo well
 related: [bento-grid, block-frame, hero]
 ---
 
@@ -74,7 +74,7 @@ The card's size in the grid comes from `ruBentoItem`: `[cols]` and `[rows]` (see
 - Make every demo work on its own: no props, no data the page has to supply.
 - Keep titles to one to three words and copy to one line.
 - Vary the sizes across the bento so it reads as a grid, not a list of equal boxes.
-- Keep the demo in the sunken well; do not add a second raised surface inside it.
+- Keep the demo in the sunken well; do not add a second surface inside it.
 
 ## Accessibility and motion
 

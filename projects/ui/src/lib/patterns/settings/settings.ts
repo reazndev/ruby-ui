@@ -11,7 +11,7 @@ import { RuSurface } from '../../layout/surface';
 export type RuSettingsLayout = 'stacked' | 'aside';
 
 /**
- * A titled group of settings rows: a page section (`ru-section`) whose rows share one raised (+1)
+ * A titled group of settings rows: a page section (`ru-section`) whose rows share one −1
  * card with hairlines between them. `loading` turns the controls into skeleton bones.
  *
  *   <ru-settings-section heading="Notifications" description="Where we reach you.">
@@ -26,7 +26,7 @@ export type RuSettingsLayout = 'stacked' | 'aside';
   host: { class: 'ru-settings' },
   template: `
     <ru-section size="sm" [heading]="heading()" [description]="description()" [layout]="layout()">
-      <div class="ru-settings-card" ruSurface="1" [ruSkeleton]="loading()"><ng-content /></div>
+      <div class="ru-settings-card" ruSurface="-1" [ruSkeleton]="loading()"><ng-content /></div>
     </ru-section>
   `,
   styleUrl: './settings.scss',

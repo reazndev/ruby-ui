@@ -27,7 +27,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             <div ruCardHeader>{{ long() ? 'Credits left on the shared workspace plan' : 'Credits' }}</div>
             <ru-sliding-number class="num" [value]="credits()" />
             <span class="s">Resets in 9 days</span>
-            <button ruCardAction ruIconButton round variant="raised" size="lg" [icon]="ruPlus" aria-label="Add 250 credits" (click)="add(250)"></button>
+            <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="ruPlus" aria-label="Add 250 credits" (click)="add(250)"></button>
           </ru-card>
           <div class="controls">
             <ru-segmented [value]="corner()" (valueChange)="corner.set($event ?? 'top-right')" aria-label="notch">
@@ -45,7 +45,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
         @for (s of sizes; track s.w) {
           <ru-card [style.width.px]="s.w" [style.height.px]="s.h">
             <div ruCardHeader>{{ s.w }} × {{ s.h }}</div>
-            <button ruCardAction ruIconButton round variant="raised" [size]="s.btn" [icon]="ruPlus" aria-label="Add"></button>
+            <button ruCardAction ruIconButton round variant="secondary" [size]="s.btn" [icon]="ruPlus" aria-label="Add"></button>
           </ru-card>
         }
       </sc-section>
@@ -55,20 +55,20 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ru-card ruBentoItem cols="2" rows="2">
             <div ruCardHeader>Projects</div>
             <span class="num">Ruby UI</span>
-            <button ruCardAction ruIconButton round variant="raised" size="lg" [icon]="ruArrowUpRight" aria-label="Open projects"></button>
+            <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="ruArrowUpRight" aria-label="Open projects"></button>
           </ru-card>
           <ru-card ruBentoItem cols="2" notch="bottom-right">
             <div ruCardHeader>Credits</div>
             <ru-sliding-number class="num" [value]="credits()" />
-            <button ruCardAction ruIconButton round variant="raised" [icon]="ruPlus" aria-label="Add 1 credit" (click)="add(1)"></button>
+            <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="Add 1 credit" (click)="add(1)"></button>
           </ru-card>
           <ru-card ruBentoItem notch="top-left">
             <div ruCardHeader>Issues</div>
-            <button ruCardAction ruIconButton round variant="raised" [icon]="ruPlus" aria-label="New issue"></button>
+            <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="New issue"></button>
           </ru-card>
           <ru-card ruBentoItem notch="bottom-left">
             <div ruCardHeader>PRs</div>
-            <button ruCardAction ruIconButton round variant="raised" [icon]="ruPlus" aria-label="New pull request"></button>
+            <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="New pull request"></button>
           </ru-card>
         </ru-bento>
       </sc-section>

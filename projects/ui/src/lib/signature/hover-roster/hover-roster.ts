@@ -103,7 +103,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       }
       @if (variant() === 'stack') {
         <span #tip class="tip-anchor" aria-hidden="true" [attr.data-on]="active() !== null ? '' : null" [style.--at]="tipAt()">
-          <span class="tip" ruShape data-layer="2">
+          <span class="tip" ruShape data-layer="1">
             <ru-content-swap [key]="tipKey()" [direction]="direction()">{{ nameAt(tipAt()) }}</ru-content-swap>
           </span>
         </span>

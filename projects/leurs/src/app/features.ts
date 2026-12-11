@@ -39,17 +39,17 @@ const need = (level: number) => 100 + level * 25;
           <span class="coins"><ru-sliding-number [value]="coins()" /><small>coins</small></span>
           <div class="row">
             <button ruButton size="sm" [disabled]="begged()" (click)="beg()">{{ begged() ? 'Come back tomorrow' : '-beg' }}</button>
-            <button ruButton size="sm" variant="raised" [disabled]="coins() < 50" (click)="gamble()">-gamble 50</button>
+            <button ruButton size="sm" variant="secondary" [disabled]="coins() < 50" (click)="gamble()">-gamble 50</button>
           </div>
         </div>
       </ru-feature-card>
 
       <ru-feature-card ruBentoItem heading="Moderation" text="Warnings, timeouts, jail and a full mod log.">
         <div class="chips">
-          <ru-chip variant="raised">-warn</ru-chip>
-          <ru-chip variant="raised">-mute</ru-chip>
-          <ru-chip variant="raised">-jail</ru-chip>
-          <ru-chip variant="raised" tone="danger">-ban</ru-chip>
+          <ru-chip>-warn</ru-chip>
+          <ru-chip>-mute</ru-chip>
+          <ru-chip>-jail</ru-chip>
+          <ru-chip variant="tint" tone="danger">-ban</ru-chip>
         </div>
       </ru-feature-card>
 
@@ -59,7 +59,7 @@ const need = (level: number) => 100 + level * 25;
 
       <ru-feature-card ruBentoItem cols="2" heading="Clownboard" text="Enough clown votes and the message goes on the board.">
         <div class="clown">
-          <button ruButton variant="raised" (click)="clown()" [disabled]="posted()">🤡 <ru-sliding-number [value]="votes()" /> / {{ threshold }}</button>
+          <button ruButton variant="secondary" (click)="clown()" [disabled]="posted()">🤡 <ru-sliding-number [value]="votes()" /> / {{ threshold }}</button>
           <span class="note">{{ posted() ? 'Posted to #clownboard' : 'Vote on “i can totally finish this tonight”' }}</span>
         </div>
       </ru-feature-card>

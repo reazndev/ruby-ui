@@ -5,7 +5,7 @@ classes: [RuColorPicker]
 selectors: [ru-color-picker]
 showcase: /pick-color
 summary: A saturation area, hue slider, swatches and hex field for picking any color; reach for it when the user chooses a color, not a named option
-layer: +1 trigger or card, +2 popover
+layer: −1 trigger or card, +1 popover
 related: [select, field, button]
 ---
 

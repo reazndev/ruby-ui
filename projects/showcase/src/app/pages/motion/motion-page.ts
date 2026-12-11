@@ -194,7 +194,7 @@ const CURVES = [
                 {{ stackOpen() ? 'Close' : 'Open menu' }}
               </button>
               @if (stackOpen()) {
-                <div class="inline-pop" ruShape ruLayer="2">Rises above Card B</div>
+                <div class="inline-pop" ruShape ruLayer="1">Rises above Card B</div>
               }
             </div>
             <div class="stack-card sibling" ruCard>

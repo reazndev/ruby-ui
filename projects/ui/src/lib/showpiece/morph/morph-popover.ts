@@ -74,7 +74,7 @@ const cornerKind: ShapeKind = (ctx) => {
         [attr.data-variant]="variant()"
         [ruShape]="variant() === 'corner' ? cornerKind : ''"
         [ruShapeTarget]="closeButton()"
-        ruLayer="2"
+        ruLayer="1"
         role="dialog"
         [attr.aria-label]="label()"
         (keydown.escape)="open.set(false)"

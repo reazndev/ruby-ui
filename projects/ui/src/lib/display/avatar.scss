@@ -15,9 +15,9 @@
   --notch-gap: max(2px, calc(var(--size) * 0.06));
   --s-top: var(--av-hue-bg);
   --s-bot: color-mix(in oklab, var(--av-hue-bg), var(--av-hue-fg) 9%);
-  --s-ring: var(--s1-ring);
-  --s-hl: var(--s1-hl);
-  --s-shade: var(--s1-shade);
+  --s-ring: var(--p1-ring);
+  --s-hl: var(--p1-hl);
+  --s-shade: var(--p1-shade);
   position: absolute;
   inset: 0;
   display: grid;

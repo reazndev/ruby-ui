@@ -5,7 +5,7 @@ classes: [RuOptionList, RuOptionContent, RuOptionEmpty, RuSegments, RuRangeBand,
 selectors: [ru-option-list, ru-option-content, ru-option-empty, ru-segments, ru-range-band, [ruPickFloat], ru-calendar-month, [ruCalendarRow]]
 showcase: /fb-skeleton
 summary: The shared list body, option row and segment parts behind the pickers; reach for them only when building a new picker on an ng-primitives primitive
-layer: none (the highlight is +1 with `look="raised"`, the host sets the rest)
+layer: none (the highlight is a sunken pill with `look="thumb"`, the host sets the rest)
 related: [listbox, select, combobox, time-field, calendar]
 ---
 
@@ -54,7 +54,7 @@ activate(id: string) {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-option-list` (RuOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'raised' \| 'tint' = 'pill'`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
+| `ru-option-list` (RuOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' \| 'tint' = 'pill'`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
 | `ru-option-content` (RuOptionContent) | `option: RuPickOption<unknown> = required`<br>`selected: boolean = false`<br>`mark: 'check' \| 'box' \| 'none' = 'check'`<br>`query: string = ''` |
 | `ru-option-empty` (RuOptionEmpty) | – |
 | `ru-segments` (RuSegments) | `specs: readonly RuSegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
@@ -66,8 +66,8 @@ activate(id: string) {
 
 ## Options
 
-- `ru-option-list` `look`: `pill` (default) is a soft fill on a +1 card; `raised` is a +1 thumb in a
-  −1 well; `tint` is a faint neutral tint for lists with checkboxes.
+- `ru-option-list` `look`: `pill` (default) is a soft fill, for menus and popovers; `thumb` is a sunken
+  pill; `tint` is a faint neutral tint for lists with checkboxes.
 - `ru-option-list` `quiet`: hides the highlight until the pointer is inside. Pass `!focused` for a
   list in the page; a popup is always engaged.
 - `ru-option-list` `rest`: the option the highlight rests on while the list is quiet.

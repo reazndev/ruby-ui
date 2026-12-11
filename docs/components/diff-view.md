@@ -73,7 +73,7 @@ readonly patch = `
 - Do keep two or three context lines around each change, as `git diff` does, so the reader can place it.
 - Keep the `+` and `−` marks: they are always drawn and are text, so a change reads without color.
 - Don't use `split` in a narrow column; it will fall back anyway, so pick `unified` on purpose.
-- Don't stack a diff on a raised card. It sits on its own −1 well like a code block.
+- Don't put a diff in a card. It sits on its own −1 well like a code block.
 - Don't show a whole file as a diff to show one line; cut the patch to its hunks.
 
 ## Accessibility and motion

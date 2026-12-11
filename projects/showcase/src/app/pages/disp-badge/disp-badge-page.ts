@@ -9,8 +9,8 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   template: `
     <sc-page title="Badge" lede="A raised pill for a count or a status. Counts roll.">
       <div class="controls">
-        <button ruIconButton round variant="raised" [icon]="ruMinus" aria-label="Fewer" (click)="count.set(count() > 0 ? count() - 1 : 0)"></button>
-        <button ruIconButton round variant="raised" [icon]="ruPlus" aria-label="More" (click)="count.set(count() + 1)"></button>
+        <button ruIconButton round variant="secondary" [icon]="ruMinus" aria-label="Fewer" (click)="count.set(count() > 0 ? count() - 1 : 0)"></button>
+        <button ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="More" (click)="count.set(count() + 1)"></button>
         <button ruButton (click)="count.set(count() + 40)">+40</button>
       </div>
 

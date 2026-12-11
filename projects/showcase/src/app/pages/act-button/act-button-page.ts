@@ -20,11 +20,10 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RuButton, RuShape, RuLayer, RuSegmented, RuToggle, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Button" lede="Primary and danger wear the pillow cap; secondary is a quiet neutral fill; raised is the +1 control cap.">
+    <sc-page title="Button" lede="Primary and danger wear the pillow cap; secondary is a quiet neutral fill.">
       <sc-section title="Variants">
         <button ruButton variant="primary" [icon]="plus">New</button>
         <button ruButton variant="secondary">Cancel</button>
-        <button ruButton variant="raised">Duplicate</button>
         <button ruButton variant="ghost">Skip</button>
         <button ruButton variant="danger" [icon]="trash">Delete</button>
       </sc-section>
@@ -38,22 +37,22 @@ import { SC_KIT } from '../../kit/kit';
               <button ruButton variant="primary">Save</button>
             </div>
           </div>
-          <div class="surface" ruShape ruLayer="1">
-            <span class="tag">Raised card (+1)</span>
-            <div class="row">
-              <button ruButton>Cancel</button>
-              <button ruButton variant="primary">Save</button>
-            </div>
-          </div>
           <div class="surface" ruShape ruLayer="-1">
-            <span class="tag">Well (−1)</span>
+            <span class="tag">Card (−1)</span>
             <div class="row">
               <button ruButton>Cancel</button>
               <button ruButton variant="primary">Save</button>
             </div>
           </div>
-          <div class="surface" ruShape ruLayer="2">
-            <span class="tag">Dialog (+2)</span>
+          <div class="surface" ruShape ruLayer="-2">
+            <span class="tag">Well (−2)</span>
+            <div class="row">
+              <button ruButton>Cancel</button>
+              <button ruButton variant="primary">Save</button>
+            </div>
+          </div>
+          <div class="surface" ruShape ruLayer="1">
+            <span class="tag">Dialog (+1)</span>
             <div class="row">
               <button ruButton>Cancel</button>
               <button ruButton variant="primary">Save</button>
@@ -86,7 +85,6 @@ import { SC_KIT } from '../../kit/kit';
       <sc-section title="Disabled">
         <button ruButton variant="primary" disabled>New</button>
         <button ruButton disabled>Cancel</button>
-        <button ruButton variant="raised" disabled>Duplicate</button>
         <button ruButton variant="ghost" disabled>Skip</button>
         <button ruButton variant="danger" disabled="soft">Delete</button>
       </sc-section>
@@ -109,7 +107,6 @@ import { SC_KIT } from '../../kit/kit';
             <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant">
               <button ruToggle="primary">Primary</button>
               <button ruToggle="secondary">Secondary</button>
-              <button ruToggle="raised">Raised</button>
               <button ruToggle="ghost">Ghost</button>
               <button ruToggle="danger">Danger</button>
             </ru-segmented>

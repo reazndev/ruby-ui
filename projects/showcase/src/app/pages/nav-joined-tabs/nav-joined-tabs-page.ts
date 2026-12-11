@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_TABS, RuIcon, RuSegmented, RuSwitch, RuTabsVariant, RuToggle, ruFileText, ruGitBranch, ruTable } from '@reazndev/ruby-ui';
+import { RU_TABS, RuIcon, RuSwitch, RuTabsVariant, ruFileText, ruGitBranch, ruTable } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { NAV_DEMO } from '../nav-shared/nav-demo';
 
 @Component({
   selector: 'sc-nav-joined-tabs-page',
-  imports: [SC_KIT, RU_TABS, RuIcon, RuSegmented, RuSwitch, RuToggle, NAV_DEMO],
+  imports: [SC_KIT, RU_TABS, RuIcon, RuSwitch, NAV_DEMO],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Joined tabs" lede="The active tab melts into its panel.">
@@ -28,15 +28,11 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
 
       <sc-section title="Scrollable & varying widths">
         <div class="controls">
-          <ru-segmented [value]="scrollVariant()" (valueChange)="pickVariant($event)" aria-label="Variant">
-            <button ruToggle="raised">Raised</button>
-            <button ruToggle="well">Well</button>
-          </ru-segmented>
           <ru-switch [(checked)]="fill">Fill height</ru-switch>
           <ru-switch [(checked)]="activateOnFocus">Activate on focus</ru-switch>
         </div>
         <div class="box" [class.tall]="fill()">
-          <ru-tabs id="scroll-tabs" [variant]="scrollVariant()" [fill]="fill()" [activateOnFocus]="activateOnFocus()" [(value)]="scrollTab">
+          <ru-tabs id="scroll-tabs" [fill]="fill()" [activateOnFocus]="activateOnFocus()" [(value)]="scrollTab">
             <ru-tab-list aria-label="Workspace files">
               @for (t of manyTabs; track t.value) {
                 <button ruTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
@@ -65,13 +61,11 @@ export class NavJoinedTabsPage {
   protected readonly ruGitBranch = ruGitBranch;
   protected readonly ruFileText = ruFileText;
   protected readonly ruTable = ruTable;
-  protected readonly scrollVariant = signal<'raised' | 'well'>('raised');
   protected readonly fill = signal(false);
   protected readonly activateOnFocus = signal(true);
   protected scrollTab = 'readme';
   protected readonly versions: { name: string; label: string; variant: RuTabsVariant; tab: string }[] = [
-    { name: 'raised', label: 'Raised panel (default)', variant: 'raised', tab: 'csv' },
-    { name: 'well', label: 'Well panel', variant: 'well', tab: 'csv' },
+    { name: 'well', label: 'Well panel (default)', variant: 'well', tab: 'csv' },
   ];
   protected readonly manyTabs = [
     { value: 'a', label: 'A', note: 'Single-letter tab at the left edge.', disabled: false },
@@ -82,8 +76,4 @@ export class NavJoinedTabsPage {
     { value: 'cfg', label: 'Configuration', note: 'Scrolled into view on narrow widths.', disabled: false },
     { value: 'log', label: 'Changelog', note: 'Last tab in the scrollable row.', disabled: false },
   ];
-
-  protected pickVariant(v: string | null): void {
-    if (v === 'raised' || v === 'well') this.scrollVariant.set(v);
-  }
 }

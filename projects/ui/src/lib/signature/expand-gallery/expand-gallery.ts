@@ -51,7 +51,7 @@ export type RuGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
           ruInteractive
           [ruShape]="notch"
           [ruShapeTarget]="badge"
-          ruLayer="1"
+          ruLayer="-1"
           [attr.data-i]="i"
           [attr.data-active]="active() === i ? '' : null"
           [attr.aria-label]="item.alt"

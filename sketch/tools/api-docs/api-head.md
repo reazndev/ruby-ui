@@ -20,7 +20,7 @@ import { RuButton, RuIcon, ruCheck } from '@reazndev/ruby-ui';
 Inputs named `look` choose between the named options a component kept after the picks (for
 example `ru-accordion look="tray"`); the default is the picked default. Button `variant` sets the
 kind of button: `secondary` is the quiet everyday button, `primary` and `danger` are the call to
-action, `raised` is the control cap used by triggers and toolbars, `ghost` has no fill.
+action, `float` is the popup paint for controls over photos and video, `ghost` has no fill.
 
 Inputs with a `ru` alias are directive inputs: `[ruTooltip]="'Save'"` sets the tooltip's label.
 Components that can load take `loading` and forward it to the auto skeleton (`[ruSkeleton]`), so

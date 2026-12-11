@@ -27,7 +27,7 @@ const SCENARIOS: Scenario[] = [
       </div>
 
       <sc-section title="Formats">
-        <article class="stat" ruShape ruLayer="1">
+        <article class="stat" ruShape ruLayer="-1">
           <ru-number-flow class="price" [value]="s().price" [format]="formats.price" />
           <span class="change" [class.down]="s().change < 0">
             <ru-number-flow [value]="s().change" [format]="formats.change" />

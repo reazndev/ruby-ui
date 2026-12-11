@@ -203,7 +203,7 @@
   }
 }
 
-// The popover trigger: a raised pill with the color and its code.
+// The popover trigger: a −1 field with the color and its code.
 .ru-color-trigger {
   position: relative;
   @include interactions.touch-target;

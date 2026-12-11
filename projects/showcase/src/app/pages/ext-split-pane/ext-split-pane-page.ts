@@ -45,7 +45,7 @@ const STOPS = [25, 50, 75];
 
       <sc-section title="Hairline">
         <div class="tweak">
-          <div class="frame" [class.tall]="orientation() === 'vertical'" ruShape data-layer="1">
+          <div class="frame" [class.tall]="orientation() === 'vertical'" ruShape data-layer="-1">
             <ru-split-pane [(size)]="size" [orientation]="orientation()" [min]="min()" [snaps]="snaps() ? stops : []" [ticks]="ticks()">
               <div ruStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
               <div ruEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
@@ -69,7 +69,7 @@ const STOPS = [25, 50, 75];
       </sc-section>
 
       <sc-section title="Nested">
-        <div class="frame tall" ruShape data-layer="1">
+        <div class="frame tall" ruShape data-layer="-1">
           <ru-split-pane [(size)]="outer" [min]="96" [snaps]="stops">
             <div ruStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
             <ru-split-pane ruEnd orientation="vertical" [(size)]="inner" [min]="72" [snaps]="[30, 50, 70]">

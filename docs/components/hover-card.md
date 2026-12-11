@@ -4,14 +4,14 @@ group: Overlays
 classes: [RuHoverCardTrigger, RuHoverCard]
 selectors: [[ruHoverCardTrigger], ru-hover-card]
 showcase: /ovl-hover-card
-summary: A +2 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text
-layer: +2
+summary: A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text
+layer: +1
 related: [popover, tooltip, avatar, link, avatar-group]
 ---
 
 # Hover card
 
-A +2 preview card that grows from a link or avatar after the pointer rests on it, with a bump
+A +1 preview card that grows from a link or avatar after the pointer rests on it, with a bump
 pointing at the trigger unless turned off.
 
 ## Use it when / not when

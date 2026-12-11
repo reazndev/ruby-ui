@@ -120,13 +120,13 @@
   }
 }
 
-// The one highlight (ruIndicator). Paint per look; `raised` takes the +1 control paint.
+// The one highlight (ruIndicator). Paint per look; `thumb` sinks into a −1 pill.
 .ru-option-highlight {
   z-index: 0;
   border-radius: var(--opt-r);
   animation: ru-option-highlight-in var(--t-hover) var(--ease-out);
 }
-.ru-option-list:not([data-look='raised']) .ru-option-highlight {
+.ru-option-list:not([data-look='thumb']) .ru-option-highlight {
   --s-top: var(--hover-fill);
   --s-bot: var(--hover-fill);
 }

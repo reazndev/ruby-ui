@@ -37,7 +37,7 @@ const SCREEN_STYLES = `
   template: `
     <div class="grid">
       @for (p of projects; track p.id) {
-        <a class="card" ruShape ruLayer="1" [ruTransitionName]="p.id" [routerLink]="base + '/projects/' + p.id">
+        <a class="card" ruShape ruLayer="-1" [ruTransitionName]="p.id" [routerLink]="base + '/projects/' + p.id">
           <span class="swatch" [style.background]="p.tone"></span>
           <span class="text">
             <b>{{ p.name }}</b>
@@ -73,7 +73,7 @@ export class VtProjects {
   template: `
     <a ruButton variant="ghost" size="sm" [icon]="back" [routerLink]="base">All projects</a>
     @if (project(); as p) {
-      <div class="hero" ruShape ruLayer="1" [ruTransitionName]="p.id">
+      <div class="hero" ruShape ruLayer="-1" [ruTransitionName]="p.id">
         <span class="swatch" [style.background]="p.tone"></span>
         <div>
           <h3>{{ p.name }}</h3>

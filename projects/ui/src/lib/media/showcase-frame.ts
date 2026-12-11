@@ -46,7 +46,7 @@ const notch = cornerNotchShape('bottom-right');
         </ru-tabs>
       }
       @case ('drawer') {
-        <div class="ru-sf-stage" [ruShape]="notch" [ruShapeTarget]="toggle" ruLayer="1">
+        <div class="ru-sf-stage" [ruShape]="notch" [ruShapeTarget]="toggle" ruLayer="-1">
           <ng-container [ngTemplateOutlet]="preview" />
           <span #toggle class="ru-sf-toggle">
             <button ruButton size="sm" [icon]="codeIcon" [attr.aria-expanded]="open()" (click)="open.set(!open())">Code</button>
@@ -60,7 +60,7 @@ const notch = cornerNotchShape('bottom-right');
       }
       @case ('split') {
         <div class="ru-sf-split">
-          <div class="ru-sf-stage" ruShape ruLayer="1"><ng-container [ngTemplateOutlet]="preview" /></div>
+          <div class="ru-sf-stage" ruShape ruLayer="-1"><ng-container [ngTemplateOutlet]="preview" /></div>
           <ng-container [ngTemplateOutlet]="source" />
         </div>
       }

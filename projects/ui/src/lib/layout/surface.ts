@@ -8,10 +8,10 @@ const SHAPE_INPUTS = ['ruShape: shape', 'ruShapeTarget: shapeTarget'];
  * The generic layered box: a layer's paint drawn through the shape engine with card corners.
  * Most surfaces compose it; reach for `ru-card` when you want slots and padding.
  *
- *   <div ruSurface="1">raised</div>
- *   <div ruSurface="2" [shape]="notch" [shapeTarget]="btn">float, notched</div>
+ *   <div ruSurface="-1">panel</div>
+ *   <div ruSurface="1" [shape]="notch" [shapeTarget]="btn">float, notched</div>
  *
- * Inputs: `ruSurface` the layer (−1 … +2), `paint` for +1 (`surface | control | primary`),
+ * Inputs: `ruSurface` the layer (−2 … +1), `paint` for +1 (`float | control | primary`),
  * `shape` a kind (default rect) and `shapeTarget`. Radius comes from `--r-card` unless CSS sets one.
  */
 @Component({
@@ -34,8 +34,8 @@ const SHAPE_INPUTS = ['ruShape: shape', 'ruShapeTarget: shapeTarget'];
 export class RuSurface {}
 
 /**
- * A sunken area (layer −1) for grouped controls, trays and empty drop targets. Raised controls
- * inside it are fine (down-then-up); raised cards on raised cards are not.
+ * A sunken area (layer −1) for panels, grouped controls, trays and empty drop targets. A well
+ * inside another well sits one step deeper (−2) on its own. Raised knobs inside it are fine.
  *
  *   <div ruWell>…</div>
  *   <div ruWell class="tray">…pill buttons…</div>   (set border-radius in CSS for a pill tray)

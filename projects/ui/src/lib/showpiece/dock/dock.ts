@@ -50,7 +50,7 @@ interface Metrics {
 const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
 
 /**
- * A row of app icons on a +2 tray that magnify near the pointer, like a dock. Icons grow out of the
+ * A row of app icons on a +1 tray that magnify near the pointer, like a dock. Icons grow out of the
  * tray, neighbours swell with the icon under the pointer and the tray widens smoothly around them,
  * so nothing jumps. One tooltip slides
  * between icons; a click bounces the icon. Arrow keys move focus (ng-primitives toolbar) and the
@@ -74,7 +74,7 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
     '(pointerleave)': 'track(null)',
   },
   template: `
-    <div #tray class="ru-dock-tray" ruShape ruLayer="2">
+    <div #tray class="ru-dock-tray" ruShape ruLayer="1">
       @for (item of items(); track item.id) {
         <button
           type="button"

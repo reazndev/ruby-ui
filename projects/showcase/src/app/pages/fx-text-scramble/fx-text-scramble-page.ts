@@ -12,7 +12,7 @@ const QUOTE = 'Components that feel tactile, quick and quiet, in both themes and
   template: `
     <sc-page title="Text scramble and reveal" lede="Text that arrives instead of appearing.">
       <div class="fx-controls">
-        <button ruButton variant="raised" [icon]="ruRotateCcw" (click)="next()">Next</button>
+        <button ruButton variant="secondary" [icon]="ruRotateCcw" (click)="next()">Next</button>
         <ru-segmented aria-label="Reveal step" [value]="'' + step()" (valueChange)="$event && setStep(+$event)">
           <button ruToggle="30">30 ms</button>
           <button ruToggle="60">60 ms</button>

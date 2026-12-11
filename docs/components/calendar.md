@@ -5,7 +5,7 @@ classes: [RuCalendar, RuRangeCalendar]
 selectors: [ru-calendar, ru-range-calendar]
 showcase: /pick-calendar
 summary: A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover
-layer: +1 card (none when `bare`)
+layer: −1 card (none when `bare`)
 related: [date-picker, date-range-picker, time-field, segmented-control]
 ---
 
@@ -79,7 +79,7 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 - Use the month view by default. Use the week strip only where a month would not fit.
 - The picked day is a ruby disc; today is marked with a dot. Do not add a second highlight.
-- Inside a popover, use `bare`: the popover already provides the +2 surface.
+- Inside a popover, use `bare`: the popover already provides the +1 surface.
 - Set `firstDayOfWeek` only when the audience needs it; the default is Monday.
 
 ## Accessibility and motion
@@ -98,5 +98,5 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 - `firstDayOfWeek` is a number, not a weekday name. `7` is Sunday.
 - `ru-range-calendar` takes `startDate` and `endDate`. The date range picker uses `start` and `end`.
 - `ru-range-calendar` has no `view` input; the week strip is for the single-date calendar only.
-- The calendar is a card. Put it on the ground or in a dialog, not on another raised card.
+- The calendar is a card. Put it on the ground or in a dialog, not on another card.
 

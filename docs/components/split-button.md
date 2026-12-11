@@ -5,7 +5,7 @@ classes: [RuSplitButton]
 selectors: [ru-split-button]
 showcase: /act-split-button
 summary: A main action joined to a menu toggle, for one primary action with a few related variants
-layer: +1 (one group surface; the two halves share it)
+layer: one group surface the two halves share, the +1 ruby cap (primary) or a quiet fill (secondary)
 related: [button, button-group, menu, icon-button]
 ---
 
@@ -48,7 +48,7 @@ import { RuMenu, RuMenuItem, RuSplitButton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-split-button` | `variant: 'primary' \| 'secondary' \| 'raised' = 'primary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`disabled: boolean = false`<br>`menu: NgpOverlayContent<unknown> = required`<br>`menuLabel: string = 'More options'`<br>`(action): void` |
+| `ru-split-button` | `variant: 'primary' \| 'secondary' = 'primary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`disabled: boolean = false`<br>`menu: NgpOverlayContent<unknown> = required`<br>`menuLabel: string = 'More options'`<br>`(action): void` |
 <!-- api:end -->
 
 ## Options
@@ -56,7 +56,6 @@ import { RuMenu, RuMenuItem, RuSplitButton } from '@reazndev/ruby-ui';
 | Variant | Use it for |
 |---|---|
 | `primary` (default) | The one main action of a view or dialog |
-| `raised` | Toolbars and rows next to other controls |
 | `secondary` | Quiet, in dense forms or dialogs that already have a primary action |
 
 - `size`: `sm`, `md` (default), `lg`. Same as Button.
@@ -87,7 +86,7 @@ import { RuMenu, RuMenuItem, RuSplitButton } from '@reazndev/ruby-ui';
 
 - The toggle is a real button named by `menuLabel`. Its keyboard, focus and dismissal come from the
   ng-primitives menu trigger.
-- The menu uses the shared overlay stack (6px offset, float layer), so it sits above sibling surfaces.
+- The menu uses the shared overlay stack (6px offset, +1 float paint), so it sits above sibling surfaces.
 - The chevron turns 180° on the spring while the menu is open.
 - Only the main half emits `(action)`. The toggle does not.
 - Motion follows the global speed; nothing to configure.

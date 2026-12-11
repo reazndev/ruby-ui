@@ -9,11 +9,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   template: `
     <sc-page title="Sliding number" lede="Digits roll in the direction of the change.">
       <div class="fx-controls">
-        <button ruIconButton variant="raised" round [icon]="ruMinus" aria-label="Subtract 1" (click)="add(-1)"></button>
-        <button ruIconButton variant="raised" round [icon]="ruPlus" aria-label="Add 1" (click)="add(1)"></button>
-        <button ruButton variant="raised" (click)="add(25)">+25</button>
-        <button ruButton variant="raised" (click)="add(-480)">−480</button>
-        <button ruButton variant="raised" [icon]="ruShuffle" (click)="shuffle()">Shuffle</button>
+        <button ruIconButton variant="secondary" round [icon]="ruMinus" aria-label="Subtract 1" (click)="add(-1)"></button>
+        <button ruIconButton variant="secondary" round [icon]="ruPlus" aria-label="Add 1" (click)="add(1)"></button>
+        <button ruButton variant="secondary" (click)="add(25)">+25</button>
+        <button ruButton variant="secondary" (click)="add(-480)">−480</button>
+        <button ruButton variant="secondary" [icon]="ruShuffle" (click)="shuffle()">Shuffle</button>
         <ru-switch [(checked)]="announce">Announce</ru-switch>
       </div>
 
@@ -22,7 +22,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       </sc-section>
 
       <sc-section title="Formats">
-        <div class="fx-card formats" ruShape ruLayer="1">
+        <div class="fx-card formats" ruShape ruLayer="-1">
           <ru-sliding-number [value]="value() * 1.5" [format]="currency" [announce]="false" />
           <ru-sliding-number [value]="(value() % 100) / 100" [format]="percent" [announce]="false" />
           <ru-sliding-number [value]="value() * 1234" [format]="compact" [announce]="false" />

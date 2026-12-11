@@ -47,7 +47,7 @@ function point(els: readonly ElementRef<HTMLElement>[], i: number | null, down =
   });
 }
 
-/** The ghost squares light up under a passing pointer; the raised circle loads. */
+/** The ghost squares light up under a passing pointer; the secondary circle loads. */
 @Component({
   selector: 'sc-icon-button-preview',
   imports: [RuIconButton],
@@ -59,7 +59,7 @@ function point(els: readonly ElementRef<HTMLElement>[], i: number | null, down =
       }
     </div>
     <div class="row">
-      <button ruIconButton variant="raised" round [icon]="share" aria-label="Share" [loading]="loading()"></button>
+      <button ruIconButton variant="secondary" round [icon]="share" aria-label="Share" [loading]="loading()"></button>
       <button ruIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
     </div>
   `,

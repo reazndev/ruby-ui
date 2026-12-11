@@ -51,7 +51,7 @@ export class CollapsiblePreview {
   }
 }
 
-/** The raised selection slides from row to row. */
+/** The sunken selection slides from row to row. */
 @Component({
   selector: 'sc-list-preview',
   imports: [RuList, RuListItem, RuIcon],

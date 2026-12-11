@@ -18,9 +18,9 @@
   }
 }
 
-// A +2 pill inset from the edges.
+// A +1 pill inset from the edges.
 .ru-top-bar-row {
-  @include shape.paint('p2');
+  @include shape.paint('f1');
   position: relative;
   display: flex;
   align-items: center;

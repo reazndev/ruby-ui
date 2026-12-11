@@ -11,10 +11,11 @@
   display: block;
   min-width: 0;
   border-radius: var(--r-card);
-  // The app chrome: one step down (field tone), flat, so the ground panel reads as the page.
-  --s-top: var(--n1-top);
-  --s-bot: var(--n1-bot);
-  --s-ring: var(--n1-ring);
+  // The app chrome: one step down (field tone), flat, so the ground panel reads as the page. The
+  // paint mixin also sinks wells inside it (the active item, a search field) to −2.
+  @include shape.paint('n1');
+  --s-inset: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
 
   &[data-collapsed] { --side-w: var(--side-rail); }
 }
@@ -72,7 +73,7 @@
 .ru-side > [ruSidebarFooter] { margin-top: auto; }
 
 // The nav scrolls on its own, so the header, top and footer stay put and the shape paint behind
-// the column never scrolls away. The inline padding keeps the raised thumb's shadow inside the clip.
+// the column never scrolls away. The inline padding keeps the thumb's edge inside the clip.
 .ru-side-nav {
   position: relative;
   display: flex;
@@ -188,8 +189,8 @@
   transition: opacity var(--t-hover) var(--ease-out);
 }
 
-// The active item is a +1 pill on the chrome; the content is a ground panel.
-.ru-side-thumb { @include shape.paint('p1'); z-index: 0; border-radius: var(--item-r); }
+// The active item sinks into a pill on the chrome (selection is never raised); the content is a ground panel.
+.ru-side-thumb { @include shape.paint('n1'); z-index: 0; border-radius: var(--item-r); }
 
 .ru-side-main {
   @include shape.paint('g0');
@@ -225,7 +226,7 @@
 // Rail on phones: no expand toggle, so the header has nothing to hold.
 .ru-sidebar[data-mobile='rail'] .ru-side-top { padding-left: 0; }
 
-// Drawer (phones): the main panel is the whole screen; the sidebar is a +2 sheet from the left.
+// Drawer (phones): the main panel is the whole screen; the sidebar is a +1 sheet from the left.
 .ru-sidebar[data-mobile='drawer'] {
   --item-h: var(--h-lg);
   --s-top: transparent;
@@ -243,7 +244,7 @@
   }
 
   .ru-side {
-    @include shape.paint('p2');
+    @include shape.paint('f1');
     position: fixed;
     z-index: var(--z-modal);
     top: 0;
@@ -267,8 +268,6 @@
       visibility 0s;
   }
 
-  // On the +2 sheet a raised pill would vanish; the active item sinks into a field instead.
-  .ru-side-thumb { @include shape.paint('n1'); }
 }
 
 .ru-side-scrim {

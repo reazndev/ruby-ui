@@ -18,7 +18,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ru-aspect-frame class="demo" ratio="7/5" [shape]="notch" [shapeTarget]="open">
             <img src="demo/pixel-orbs.jpg" alt="Orbs" />
             <span #open ruFrameAction class="act">
-              <button ruIconButton round variant="raised" [icon]="ruExpand" aria-label="Open"></button>
+              <button ruIconButton round variant="float" [icon]="ruExpand" aria-label="Open"></button>
             </span>
           </ru-aspect-frame>
         </sc-version>

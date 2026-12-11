@@ -100,7 +100,7 @@ const ENGINES: Record<RuCarouselLook, new (host: CarouselHost) => CarouselEngine
         ruIconButton
         round
         size="sm"
-        variant="raised"
+        variant="float"
         [icon]="prevIcon"
         aria-label="Previous slide"
         [disabled]="!loops() && index() <= 0"
@@ -128,7 +128,7 @@ const ENGINES: Record<RuCarouselLook, new (host: CarouselHost) => CarouselEngine
         ruIconButton
         round
         size="sm"
-        variant="raised"
+        variant="float"
         [icon]="nextIcon"
         aria-label="Next slide"
         [disabled]="!loops() && index() >= slides().length - 1"

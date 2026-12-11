@@ -5,7 +5,7 @@ classes: [RuIconButton]
 selectors: [button[ruIconButton], a[ruIconButton]]
 showcase: /act-icon-button
 summary: A button with only an icon and a required accessible name, for familiar tools in headers, cards and toolbars
-layer: +1 for every variant except ghost, which has no layer
+layer: +1 for primary, danger and float; secondary is a flat fill, ghost has no layer
 related: [button, toolbar, action-bar, copy-button, toggle-button, tooltip]
 ---
 
@@ -42,7 +42,7 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruIconButton], a[ruIconButton]` as ruIconButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`variant: 'primary' \| 'secondary' \| 'raised' \| 'ghost' \| 'danger' = 'ghost'`<br>`icon: RuIconData = required`<br>`aria-label: string = required`<br>`round: boolean = false`<br>from primitive: disabled, loading |
+| `button[ruIconButton], a[ruIconButton]` as ruIconButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'ghost'`<br>`icon: RuIconData = required`<br>`aria-label: string = required`<br>`round: boolean = false`<br>from primitive: disabled, loading |
 <!-- api:end -->
 
 ## Options
@@ -51,7 +51,7 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 |---|---|---|
 | `ghost` (default) | No fill until hover | Headers, dense rows, tools inside cards and lists |
 | `secondary` | Quiet neutral fill | A control that must read as a button on a busy surface |
-| `raised` | +1 control cap | Tools in a toolbar or a card corner; pairs well with `round` |
+| `float` | +1 popup paint | Controls over photos and video, so they stay readable |
 | `primary` | Ruby pillow cap | The one icon action of a view, such as compose or add |
 | `danger` | Red pillow cap | A destructive icon inside a confirming dialog |
 
@@ -69,7 +69,7 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 <button ruIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
 
 <!-- Busy while saving: the spinner takes the icon's place, clicks are ignored -->
-<button ruIconButton variant="raised" [icon]="copy" aria-label="Copy" [loading]="busy()"></button>
+<button ruIconButton variant="secondary" [icon]="copy" aria-label="Copy" [loading]="busy()"></button>
 ```
 
 `ruTooltip` needs `RuTooltipTrigger` in the component's imports.
@@ -78,7 +78,7 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 
 - Pick glyphs readers already know. If a glyph needs a word to make sense, use a button with text.
 - Pair it with a tooltip, and keep the tooltip text the same as `aria-label`.
-- Use ghost in dense UI. Use raised or primary only when the icon is the main action of its area.
+- Use ghost in dense UI. Use primary only when the icon is the main action of its area.
 - One `primary` icon per view.
 - Keep one size per row.
 

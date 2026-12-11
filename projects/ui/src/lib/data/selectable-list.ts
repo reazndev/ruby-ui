@@ -21,9 +21,9 @@ import { hoverZone } from '../foundations/interactions/hover-zone';
  * Either way, neighbouring selected rows fuse into one shape and split again when a row between
  * them is deselected.
  * - `check`: a small check box leads each row; selected rows share one accent tint.
- * - `raised`: selected rows rise onto one raised (+1) card.
+ * - `thumb`: selected rows share one sunken pill.
  */
-export type RuSelectableLook = 'check' | 'raised';
+export type RuSelectableLook = 'check' | 'thumb';
 
 /**
  * A list with keyboard selection and multi-select, on ng-primitives' listbox.
@@ -48,7 +48,7 @@ export type RuSelectableLook = 'check' | 'raised';
     '(keydown)': 'onKeydown($event)',
   },
   template: `
-    <ru-fuse [items]="rows()" [on]="selected()" [paint]="look() === 'raised' ? 'surface' : 'tint'" />
+    <ru-fuse [items]="rows()" [on]="selected()" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
     <ng-content />
   `,
   styleUrl: './selectable-list.scss',

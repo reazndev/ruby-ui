@@ -11,7 +11,7 @@ related: [table, list, stepper, tabs]
 
 # Pagination
 
-Page numbers with previous and next, all in one tray. The current page is a raised thumb that slides
+Page numbers with previous and next, all in one tray. The current page is a sunken pill that slides
 between numbers, and gaps mark skipped pages.
 
 ## Use it when / not when
@@ -72,7 +72,7 @@ readonly pageCount = computed(() => Math.ceil(this.total() / this.perPage));
 ## Design advice
 
 - Put it under the content it pages, aligned to the end. The tray is the surface; don't wrap it in a
-  raised card.
+  card.
 - Show the range next to it ("1–20 of 240") in text. The pagination has no count of its own.
 - When a filter changes the total, go back to page 1 and let the pager follow.
 - Keep the default `size` for wide tables and the smaller size for narrow panels.

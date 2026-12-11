@@ -1,6 +1,6 @@
 <ng-template #panelTpl>
   <div class="ru-cmd-backdrop" ngpDialogOverlay>
-    <div #panel class="ru-cmd" ngpDialog aria-label="Command menu" ruShape ruLayer="2" [ruHotkeyScope]="scope">
+    <div #panel class="ru-cmd" ngpDialog aria-label="Command menu" ruShape ruLayer="1" [ruHotkeyScope]="scope">
       <div class="ru-cmd-head">
         @if (page(); as p) {
           <button ruButton variant="ghost" size="sm" class="ru-cmd-crumb" [icon]="icons.back" (click)="back()" [attr.aria-label]="'Back from ' + p.label">

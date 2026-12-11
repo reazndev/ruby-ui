@@ -78,9 +78,9 @@ export class IslandPreview {
     <ru-morph-popover label="Share" [icon]="share" [open]="open()">
       <div class="share">
         <div class="targets">
-          <button ruIconButton round variant="raised" [icon]="mail" aria-label="Email"></button>
-          <button ruIconButton round variant="raised" [icon]="message" aria-label="Message"></button>
-          <button ruIconButton round variant="raised" [icon]="link" aria-label="Link"></button>
+          <button ruIconButton round variant="secondary" [icon]="mail" aria-label="Email"></button>
+          <button ruIconButton round variant="secondary" [icon]="message" aria-label="Message"></button>
+          <button ruIconButton round variant="secondary" [icon]="link" aria-label="Link"></button>
         </div>
         <button ruButton size="sm" variant="primary" [icon]="copy">Copy link</button>
       </div>

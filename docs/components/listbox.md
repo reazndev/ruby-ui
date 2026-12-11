@@ -5,7 +5,7 @@ classes: [RuListbox]
 selectors: [ru-listbox]
 showcase: /pick-listbox
 summary: A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once
-layer: −1 well with a +1 thumb (`raised`), +1 card (`pill`), none when `bare`
+layer: −1 well with a sunken thumb (`thumb`) or a soft fill (`pill`), none when `bare`
 related: [select, combobox, multi-select, option-list, selectable-list, segmented-control]
 ---
 
@@ -47,15 +47,15 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-listbox` | `options: readonly RuPickOption<T>[] = required`<br>`look: 'raised' \| 'pill' = 'raised'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>outputs from primitive: (valueChange) |
+| `ru-listbox` | `options: readonly RuPickOption<T>[] = required`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>outputs from primitive: (valueChange) |
 <!-- api:end -->
 
 ## Options
 
 | Option | Looks like | Use it for |
 |---|---|---|
-| `look="raised"` (default) | A +1 thumb in a −1 well that springs to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
-| `look="pill"` | A soft fill that springs between rows, on a +1 card | A list on the ground or in a popover |
+| `look="thumb"` (default) | A sunken pill in a −1 well that springs to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
+| `look="pill"` | A soft fill that springs between rows, in a −1 well | A list on the ground or in a popover |
 | `mode="multiple"` | Each row shows a box that fills ruby when on | Several values; `value` holds all of them |
 | `bare` | No surface of its own | A listbox inside another surface |
 
@@ -76,18 +76,17 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 
 ## Design advice
 
-- Use `raised` on the ground or in a dialog. Use `pill` on the ground too; on a raised card a pill
-  would stack a second +1 step, so prefer `raised` there (its well steps back).
+- Use `thumb` on the ground, in a card or in a dialog. Use `pill` on the ground too.
 - Keep labels short. Put quiet trailing text (a count, a shortcut) in `hint`, not in the label.
 - Give the list one job per view. Two listboxes side by side compete; use one with clear groups.
-- Pick one look per page. Do not mix `raised` and `pill` lists in the same section.
+- Pick one look per page. Do not mix `thumb` and `pill` lists in the same section.
 
 ## Accessibility and motion
 
 - Arrows, Home/End, type-ahead, Enter and Space come from ng-primitives; nothing to add.
 - Name the list yourself with `aria-label` (or `aria-labelledby`). It has no default name.
 - The highlight follows the pointer to the nearest row, so gaps between rows are never dead.
-- Motion: the highlight springs from row to row; the raised thumb moves with the picked value.
+- Motion: the highlight springs from row to row; the sunken thumb moves with the picked value.
   Durations follow the global speed; nothing to configure.
 
 ## Gotchas
@@ -95,5 +94,5 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 - `value` is always an array, even for a single choice. Use `signal<string[]>`, not a string.
 - A listbox is not a form control: there is no `formControl` or `ngModel`. Bind `[(value)]`.
 - `aria-label` is not an input; pass it as a plain attribute, as the showcase does.
-- With `raised`, the thumb is drawn from the picked row when idle. A value that matches no option
+- With `thumb`, the thumb is drawn from the picked row when idle. A value that matches no option
   shows no thumb.

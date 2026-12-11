@@ -5,7 +5,7 @@ classes: [RuEmptyState]
 selectors: [ru-empty-state]
 showcase: /fb-empty-state
 summary: An icon, one line and one optional action for an empty list, table or panel; use it inside a component, and state view for a whole page
-layer: -2 (well) or none (badge and row)
+layer: −1 (well) or none (badge and row)
 related: [state-view, line-chart, list, table, card-and-notch-card, surface-and-well, button]
 ---
 

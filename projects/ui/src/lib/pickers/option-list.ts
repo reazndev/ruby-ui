@@ -24,10 +24,10 @@ import { RuPickOption } from './option';
 
 /**
  * - `pill`: a soft fill that springs between rows (menus, popovers).
- * - `raised`: a +1 thumb in a −1 well, like a vertical segmented control.
+ * - `thumb`: a sunken pill that springs between rows.
  * - `tint`: a faint neutral tint, for lists that show checkboxes.
  */
-export type RuOptionLook = 'pill' | 'raised' | 'tint';
+export type RuOptionLook = 'pill' | 'thumb' | 'tint';
 
 const OPTION = '[role="option"]';
 
@@ -60,8 +60,7 @@ const OPTION = '[role="option"]';
           class="ru-option-highlight"
           [ruIndicator]="highlight()"
           ruShape
-          [attr.data-layer]="look() === 'raised' ? 1 : null"
-          [attr.data-paint]="look() === 'raised' ? 'control' : null"
+          [attr.data-layer]="look() === 'thumb' ? -1 : null"
         ></span>
         <ng-content />
       </div>

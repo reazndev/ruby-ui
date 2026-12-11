@@ -23,7 +23,6 @@ import { SC_KIT } from '../../kit/kit';
     <sc-page title="Split button" lede="An action joined to its menu by a hairline seam.">
       <sc-section title="Variants">
         <ru-split-button [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ru-split-button>
-        <ru-split-button variant="raised" [menu]="menu" (action)="last.set('Share')">Share</ru-split-button>
         <ru-split-button variant="secondary" [menu]="menu" (action)="last.set('Export')">Export</ru-split-button>
       </sc-section>
 
@@ -31,7 +30,7 @@ import { SC_KIT } from '../../kit/kit';
         <ru-split-button size="sm" [menu]="menu" (action)="last.set('Save')">Save</ru-split-button>
         <ru-split-button size="lg" [menu]="menu" (action)="last.set('Publish')">Publish</ru-split-button>
         <ru-split-button disabled [menu]="menu">Deploy</ru-split-button>
-        <ru-split-button variant="raised" disabled [menu]="menu">Share</ru-split-button>
+        <ru-split-button variant="secondary" disabled [menu]="menu">Share</ru-split-button>
       </sc-section>
 
       <sc-section title="Tweak">
@@ -44,7 +43,6 @@ import { SC_KIT } from '../../kit/kit';
           <div class="controls">
             <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'primary')" aria-label="Variant">
               <button ruToggle="primary">Primary</button>
-              <button ruToggle="raised">Raised</button>
               <button ruToggle="secondary">Secondary</button>
             </ru-segmented>
             <ru-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">

@@ -54,7 +54,7 @@ The bar has no inputs. Each item is a control with `ruToolbarItem`.
 | `ruButton ruToolbarItem` (text) | Shows its `aria-label` only; without one, no tooltip |
 | `aria-keyshortcuts="E"` | Adds the key hint after the label |
 
-- Items keep their own variant: ghost (default) or raised on the well.
+- Items keep their own variant: ghost (default) or secondary on the well.
 - `ruToolbarItemDisabled` takes a disabled item out of the arrow-key ring. Also set `disabled`.
 
 ## Patterns

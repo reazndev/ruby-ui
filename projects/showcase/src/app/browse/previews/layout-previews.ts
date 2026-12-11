@@ -35,7 +35,7 @@ import {
 import { previewLoop } from '../preview';
 import { FIT } from './fit';
 
-/** The card moves between its two layers: raised (+1) and on the ground (0). */
+/** The card moves between its two layers: recessed (−1) and on the ground (0). */
 @Component({
   selector: 'sc-card-preview',
   imports: [RuCard, RuIcon, RuMeta],
@@ -58,18 +58,18 @@ import { FIT } from './fit';
 })
 export class CardPreview {
   protected readonly branch = ruGitBranch;
-  protected readonly layer = signal<0 | 1>(1);
+  protected readonly layer = signal<-1 | 0>(-1);
 
   constructor() {
-    previewLoop([() => this.layer.set(1), () => this.layer.set(0)]);
+    previewLoop([() => this.layer.set(-1), () => this.layer.set(0)]);
   }
 }
 
 const LAYERS = [
-  { n: -1, name: 'Field' },
+  { n: -2, name: 'Well' },
+  { n: -1, name: 'Card' },
   { n: 0, name: 'Ground' },
-  { n: 1, name: 'Raised' },
-  { n: 2, name: 'Float' },
+  { n: 1, name: 'Float' },
 ];
 
 /** One box climbs the four layers; its label moves the way it travels. */
@@ -297,7 +297,7 @@ const PHOTOS = ['demo/pixel-dunes.jpg', 'demo/pixel-orbs.jpg', 'demo/pixel-ring.
     <ru-aspect-frame ruLayout [ratio]="ratio()" [shape]="notched() ? notch : undefined" [shapeTarget]="notched() ? open : null">
       <img [src]="photo()" alt="" />
       <span #open ruFrameAction class="act" [class.on]="notched()">
-        <button ruIconButton round variant="raised" [icon]="expand" aria-label="Open"></button>
+        <button ruIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
       </span>
     </ru-aspect-frame>
   `,
@@ -376,7 +376,7 @@ const FILES = ['button.ts', 'chip.ts', 'field.scss', 'shape.ts', 'motion.ts'];
   imports: [RuSplitPane, RuShape, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="frame" ruShape data-layer="1">
+    <div class="frame" ruShape data-layer="-1">
       <ru-split-pane [size]="size()" [min]="72" [snaps]="snaps">
         <div ruStart class="pane">
           <ul class="files">

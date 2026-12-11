@@ -95,7 +95,7 @@ confused with.
 | Need | Use | Not |
 |---|---|---|
 | Group content in a panel | [card-and-notch-card](card-and-notch-card.md) | a hand-written box with a border |
-| A box on a chosen layer, or a sunken tray | [surface-and-well](surface-and-well.md) | nesting raised on raised |
+| A box on a chosen layer, or a sunken tray | [surface-and-well](surface-and-well.md) | raising a card to +1 |
 | Spacing between items | [stack-cluster-grid](stack-cluster-grid.md) | [separator](separator.md) (only when spacing fails) |
 | A custom shaped element | [shape](shape.md) + [layer](layer.md) | CSS `border-radius`, `clip-path` or masks |
 | A number that changes while watched | [sliding-number](sliding-number.md), [number-flow](number-flow.md) for formatted values | plain text |
@@ -108,7 +108,7 @@ confused with.
 | Component | Selector | Use it for |
 |---|---|---|
 | [Shape](shape.md) | `[ruShape]` | The shape engine that draws a surface with G2 and inverted corners, for notched cards, joined items and any custom shaped element |
-| [Layer](layer.md) | `[ruLayer]` | Sets the five-layer paint (well, field, ground, raised, float) on a shaped element, so depth comes from one token set |
+| [Layer](layer.md) | `[ruLayer]` | Sets the layer paint (deep, field, ground, raised) on a shaped element, so depth comes from one token set |
 | [Interactive](interactive.md) | `[ruInteractive]` | Hover, press and keyboard focus states for any custom element, so it sinks, presses and rings like a built-in control |
 | [Hover zone](hover-zone.md) | `[ruHoverZone]` | Nearest-item hover for toolbars, menus and tab bars, so the gaps between items never leave nothing hovered |
 | [Sliding indicator](sliding-indicator.md) | `[ruIndicator]` | A thumb that springs to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights |
@@ -129,7 +129,7 @@ confused with.
 | [Toggle button](toggle-button.md) | `button[ruToggleButton]` | A button that stays pressed, for persistent on/off state such as Bold or Mute |
 | [Copy button](copy-button.md) | `button[ruCopyButton]` | A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens |
 | [Action bar](action-bar.md) | `ru-action-bar` | A tray of item actions with one tooltip that slides to the hovered or focused action, for message and item actions |
-| [Toolbar](toolbar.md) | `ru-toolbar`, `[ruToolbarItem]`, `ru-toolbar-separator` | A row or column of controls with arrow-key focus, where raised neighbours fuse into one shape, for editor and format bars |
+| [Toolbar](toolbar.md) | `ru-toolbar`, `[ruToolbarItem]`, `ru-toolbar-separator` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars |
 | [Link](link.md) | `a[ruLink]` | An inline text link with a faint underline that darkens on hover, for navigation inside running text |
 | [Hold-to-confirm button](hold-to-confirm-button.md) | `button[ruHoldButton]` | A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog |
 | [Floating action button](floating-action-button.md) | `button[ruFab]` | A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed |
@@ -180,9 +180,9 @@ confused with.
 | [Tooltip](tooltip.md) | `[ruTooltip]` | A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click |
 | [Menu](menu.md) | `[ruMenuTrigger]`, `[ruSubmenuTrigger]`, `ru-menu`, `[ruMenuItem]`, `[ruMenuItemCheckbox]`, `[ruMenuItemRadioGroup]`, `[ruMenuItemRadio]` | A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions |
 | [Context menu](context-menu.md) | `[ruContextMenuTrigger]`, `ru-context-menu` | A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere |
-| [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[ruDialogTrigger]`, `ru-dialog`, `[ruDialogTitle]`, `[ruDialogDescription]`, `[ruDialogActions]`, `[ruDialogClose]` | A modal +2 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
+| [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[ruDialogTrigger]`, `ru-dialog`, `[ruDialogTitle]`, `[ruDialogDescription]`, `[ruDialogActions]`, `[ruDialogClose]` | A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
 | [Drawer](drawer.md) | `ru-drawer` | A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
-| [Hover card](hover-card.md) | `[ruHoverCardTrigger]`, `ru-hover-card` | A +2 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
+| [Hover card](hover-card.md) | `[ruHoverCardTrigger]`, `ru-hover-card` | A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
 | [Toast card](toast-card.md) | `ru-toast-card`, `ru-toast` | A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 
 ### Navigation
@@ -321,11 +321,11 @@ confused with.
 | Component | Selector | Use it for |
 |---|---|---|
 | [Command menu](command-menu.md) | `ru-command-menu`, `[ruCommandTrigger]`, `[ruCommandOption]` | A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything |
-| [Settings](settings.md) | `ru-settings-section`, `ru-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one raised card; reach for it for any preferences page |
+| [Settings](settings.md) | `ru-settings-section`, `ru-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page |
 | [Page header](page-header.md) | `ru-page-header`, `[ruPageAction]` | The title, an optional description, one primary action and an overflow menu at the top of a page; reach for it on every page that has a heading |
 | [State view (empty, error, not found)](state-view.md) | `ru-state-view` | A one-line empty, error or not-found view with one optional action, for a panel or a whole page; reach for it when a view has nothing to show |
-| [Onboarding checklist](onboarding-checklist.md) | `ru-onboarding-checklist` | A first-use checklist with progress on a raised card, showing the next step and its action; reach for it on a home screen for a new account with setup steps |
-| [Auth form](auth-form.md) | `ru-auth-form`, `[ruAuthBrand]` | Sign in and sign up with an emailed one-time code, on a bare, raised or sunken surface; reach for it on a login page that uses email codes instead of passwords |
+| [Onboarding checklist](onboarding-checklist.md) | `ru-onboarding-checklist` | A first-use checklist with progress on a card, showing the next step and its action; reach for it on a home screen for a new account with setup steps |
+| [Auth form](auth-form.md) | `ru-auth-form`, `[ruAuthBrand]` | Sign in and sign up with an emailed one-time code, on a bare or sunken surface; reach for it on a login page that uses email codes instead of passwords |
 | [Save bar](save-bar.md) | `ru-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
 | [Theme and motion settings](theme-and-motion-settings.md) | `ru-appearance-settings` | Theme (system, light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
 
@@ -339,7 +339,7 @@ confused with.
 | [Dynamic island](dynamic-island.md) | `ru-island`, `ng-template[ruIslandState]`, `ru-waveform` | A dark pill hanging from the top edge that morphs between states (live, call, upload, expanded) to show what is happening; a showpiece for status surfaces, not navigation |
 | [Morphing popover](morphing-popover.md) | `ru-morph-popover` | A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list |
 | [Morphing dialog](morphing-dialog.md) | `ru-morph-dialog` | A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations |
-| [Dock](dock.md) | `ru-dock` | A row of app icons on a raised tray that magnify under the pointer and bounce when launched; for an app launcher or a showcase, not for primary navigation |
+| [Dock](dock.md) | `ru-dock` | A row of app icons on a floating tray that magnify under the pointer and bounce when launched; for an app launcher or a showcase, not for primary navigation |
 
 ### Page blocks
 

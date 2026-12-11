@@ -79,7 +79,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 
       <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
         @if (shown().length) {
-          <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="2">
+          <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
             <ru-option-list
               [active]="cb.activeDescendantManager.id()"
               (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"

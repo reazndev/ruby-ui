@@ -20,7 +20,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
         <div class="frame">
           <div class="scroll" tabindex="0" aria-label="Changelog">
             @for (item of items; track $index) {
-              <div class="fx-card row" ruShape ruLayer="1">
+              <div class="fx-card row" ruShape ruLayer="-1">
                 <b>{{ item[0] }}</b>
                 <span class="fx-muted">{{ item[1] }}</span>
               </div>
@@ -35,7 +35,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
         <div class="frame-h">
           <div class="scroll-h" tabindex="0" aria-label="Features">
             @for (item of items; track $index) {
-              <div class="fx-card tile" ruShape ruLayer="1">
+              <div class="fx-card tile" ruShape ruLayer="-1">
                 <b>{{ item[0] }}</b>
                 <span class="fx-muted">{{ item[1] }}</span>
               </div>

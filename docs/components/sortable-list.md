@@ -5,7 +5,7 @@ classes: [RuSortableList, RuSortableItem]
 selectors: [ru-sortable-list, ng-template[ruSortableItem]]
 showcase: /data-sortable-list
 summary: A list whose items the user reorders by dragging a grip or with the arrow keys, for priorities, queues and task order
-layer: +1 (cards look), −1 tray (rows look), +2 for the item being dragged
+layer: +1 (cards look), −1 tray (rows look), +1 float for the item being dragged
 related: [list, selectable-list, virtual-list, accordion]
 ---
 

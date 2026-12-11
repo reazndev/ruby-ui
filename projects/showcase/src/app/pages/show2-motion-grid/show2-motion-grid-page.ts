@@ -29,7 +29,7 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
       </sc-section>
 
       <sc-section title="Hero">
-        <div class="hero" ruShape ruLayer="1">
+        <div class="hero" ruShape ruLayer="-1">
           <ru-motion-grid class="bg neutral" [gap]="8" />
           <div class="copy">
             <h2>Quiet motion</h2>

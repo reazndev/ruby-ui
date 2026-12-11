@@ -56,8 +56,8 @@ const PRESETS: readonly Preset[] = [
 const OVERLAY_IMPORTS = [NgTemplateOutlet, RuPopover, RuPopoverTrigger, RuDialogTrigger, RuDrawer, RuIcon, RuList, RuListItem] as const;
 
 /**
- * - `presets`: a +1 button that opens quick presets next to the calendar.
- * - `field`: a raised trigger that opens the calendar.
+ * - `presets`: a button that opens quick presets next to the calendar.
+ * - `field`: a −1 field that opens the calendar.
  * - `segments`: day, month and year typed in place; the calendar button sits at the end.
  */
 export type RuDatePickerLook = 'presets' | 'field' | 'segments';
@@ -105,9 +105,9 @@ export type RuDatePickerLook = 'presets' | 'field' | 'segments';
       }
     } @else {
       @if (narrow()) {
-        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="1" ruPaint="control" [ruInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="-1" [ruInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="1" ruPaint="control" [ruInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="-1" [ruInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 
@@ -222,8 +222,8 @@ const RANGE_PRESETS: readonly RangePreset[] = [
 ];
 
 /**
- * - `presets`: a +1 button; the popover adds common ranges next to the calendar.
- * - `field`: a raised trigger showing the range; the popover holds the range calendar.
+ * - `presets`: a button; the popover adds common ranges next to the calendar.
+ * - `field`: a −1 field showing the range; the popover holds the range calendar.
  */
 export type RuDateRangePickerLook = 'presets' | 'field';
 
@@ -253,9 +253,9 @@ export type RuDateRangePickerLook = 'presets' | 'field';
       }
     } @else {
       @if (narrow()) {
-        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="1" ruPaint="control" [attr.aria-label]="label()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="-1" [attr.aria-label]="label()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="1" ruPaint="control" [attr.aria-label]="label()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="-1" [attr.aria-label]="label()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 

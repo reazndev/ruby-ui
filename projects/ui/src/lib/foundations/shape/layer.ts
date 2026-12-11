@@ -1,21 +1,27 @@
 import { Directive, input, numberAttribute } from '@angular/core';
 
-/** The four layers: −1 field (also trays and wells), 0 ground, +1 raised, +2 float. */
-export type RuLayerLevel = -1 | 0 | 1 | 2;
+/**
+ * The four layers: −1 field (cards, panels, trays, fields), 0 ground, +1 raised (floats, knobs,
+ * primary buttons), and −2 for a well inside a −1. A −1 inside a −1 already paints as −2 on its own,
+ * so `-2` is only for the rare well that has to sit deeper than its context says.
+ */
+export type RuLayerLevel = -2 | -1 | 0 | 1;
 
 /**
- * Which +1 paint to use: `surface` for cards and panels (`--s1-*`), `control` for raised controls
- * (`--p1-*`), `primary` for the ruby primary fill (`--pri-*`). Ignored on other layers.
+ * Which +1 paint to use: `float` for popups, toasts and other floating surfaces, `control` for
+ * knobs, thumbs and keys (`--p1-*`), `primary` for the ruby primary fill (`--pri-*`). Ignored on
+ * other layers.
  */
-export type RuPaint = 'surface' | 'control' | 'primary';
+export type RuPaint = 'float' | 'control' | 'primary';
 
 /**
  * Sets the `--s-*` paint variables for a layer, including hover and pressed paint (applied when the
  * element also has `ruInteractive`). Pair it with `ruShape`; without it the paint falls back to a
  * plain CSS background, ring and shadow.
  *
- *   <div ruShape ruLayer="1">card</div>
- *   <button ruShape ruInteractive ruLayer="1" ruPaint="control">Save</button>
+ *   <div ruShape ruLayer="-1">card</div>
+ *   <div ruShape ruLayer="1">menu</div>
+ *   <span ruShape ruLayer="1" ruPaint="control">knob</span>
  */
 @Directive({
   selector: '[ruLayer]',
@@ -27,7 +33,7 @@ export type RuPaint = 'surface' | 'control' | 'primary';
 export class RuLayer {
   readonly layer = input.required<RuLayerLevel, unknown>({
     alias: 'ruLayer',
-    transform: (v) => Math.max(-1, Math.min(2, Math.round(numberAttribute(v, 0)))) as RuLayerLevel,
+    transform: (v) => Math.max(-2, Math.min(1, Math.round(numberAttribute(v, 0)))) as RuLayerLevel,
   });
-  readonly paint = input<RuPaint>('surface', { alias: 'ruPaint' });
+  readonly paint = input<RuPaint>('float', { alias: 'ruPaint' });
 }

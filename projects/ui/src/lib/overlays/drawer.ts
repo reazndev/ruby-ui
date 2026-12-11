@@ -54,7 +54,7 @@ const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
       class="ru-drawer"
       ngpDialog
       ruShape
-      ruLayer="2"
+      ruLayer="1"
       [attr.aria-label]="label() ?? null"
       [style.--drawer-offset.px]="offset()"
       [attr.data-expanded]="offset() < 1 ? '' : null"

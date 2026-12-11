@@ -29,14 +29,13 @@ const NOTCH = {
   'bottom-left': cornerNotchShape('bottom-left'),
 } satisfies Record<RuCorner, unknown>;
 
-function toCardLayer(value: unknown): -1 | 0 | 1 {
-  const layer = numberAttribute(value, 1);
-  return layer === 0 || layer === -1 ? layer : 1;
+function toCardLayer(value: unknown): -1 | 0 {
+  return numberAttribute(value, -1) === 0 ? 0 : -1;
 }
 
 /**
- * A 20px-corner panel with header, body and footer slots: raised (+1), on the ground (0) or
- * recessed as a field (−1).
+ * A 20px-corner panel with header, body and footer slots: recessed (−1, the default) or flat on
+ * the ground (0). Wells inside a card sit one step deeper on their own.
  *
  *   <ru-card>
  *     <div ruCardHeader>Usage</div>
@@ -76,7 +75,7 @@ function toCardLayer(value: unknown): -1 | 0 | 1 {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RuCard {
-  readonly layer = input<-1 | 0 | 1, unknown>(1, { transform: toCardLayer });
+  readonly layer = input<-1 | 0, unknown>(-1, { transform: toCardLayer });
   readonly interactive = input(false, { transform: booleanAttribute });
   readonly notch = input<RuCorner>('top-right');
   readonly notchTarget = input<HTMLElement | null>(null);

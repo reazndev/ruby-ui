@@ -5,10 +5,10 @@ import { RuPickOption } from './option';
 import { RuOptionContent, RuOptionList } from './option-list';
 
 /**
- * - `raised`: a +1 thumb in a −1 well, like a vertical segmented control.
- * - `pill`: a soft fill that springs between rows, on a +1 card.
+ * - `thumb`: a sunken pill in a −1 well; inside the well it sits one step deeper.
+ * - `pill`: a soft fill that springs between rows, in a −1 well.
  */
-export type RuListboxLook = 'raised' | 'pill';
+export type RuListboxLook = 'thumb' | 'pill';
 
 /**
  * A list to pick one or several options from, on ng-primitives listbox (arrows, Home/End,
@@ -42,7 +42,7 @@ export type RuListboxLook = 'raised' | 'pill';
   host: {
     class: 'ru-listbox',
     '[attr.data-look]': 'look()',
-    '[attr.data-layer]': 'bare() ? null : look() === "raised" ? -1 : 1',
+    '[attr.data-layer]': 'bare() ? null : -1',
     '[attr.data-bare]': 'bare() ? "" : null',
   },
   template: `
@@ -58,7 +58,7 @@ export type RuListboxLook = 'raised' | 'pill';
 })
 export class RuListbox<T> {
   readonly options = input.required<readonly RuPickOption<T>[]>();
-  readonly look = input<RuListboxLook>('raised');
+  readonly look = input<RuListboxLook>('thumb');
   /** No surface of its own, for a listbox inside another surface. */
   readonly bare = input(false, { transform: booleanAttribute });
 
@@ -66,9 +66,9 @@ export class RuListbox<T> {
   private readonly listbox = inject<NgpListbox<T>>(NgpListbox);
   protected readonly multiple = computed(() => this.listbox.mode() === 'multiple');
   private readonly rows = viewChildren(NgpListboxOption);
-  /** The raised thumb marks the picked row while the list is idle, like a vertical segmented control. */
+  /** The sunken pill marks the picked row while the list is idle. */
   protected readonly rest = computed(() =>
-    this.look() === 'raised' && !this.multiple() ? (this.rows().find((o) => o.selected())?.id() ?? null) : null,
+    this.look() === 'thumb' && !this.multiple() ? (this.rows().find((o) => o.selected())?.id() ?? null) : null,
   );
 
   protected activate(id: string): void {

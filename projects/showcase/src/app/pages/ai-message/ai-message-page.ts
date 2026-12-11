@@ -14,7 +14,7 @@ const LONG = [
   imports: [AI_IMPORTS, ScDemoChat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Message and thread" lede="User bubbles are raised, answers sit on the ground. Actions show on hover or focus.">
+    <sc-page title="Message and thread" lede="User bubbles sit in a card, answers sit on the ground. Actions show on hover or focus.">
       <sc-versions>
         <sc-version name="tray" label="Tip tray (default)"><sc-demo-chat class="demo" actions="tray" /></sc-version>
         <sc-version name="quiet" label="Quiet row"><sc-demo-chat class="demo" actions="quiet" /></sc-version>

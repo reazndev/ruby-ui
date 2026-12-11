@@ -5,13 +5,13 @@ classes: [RuDrawer]
 selectors: [ru-drawer]
 showcase: /ovl-drawer
 summary: A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
-layer: +2 (handle is −1)
+layer: +1 (handle is −1)
 related: [dialog-and-alert-dialog, popover, morphing-dialog, sidebar]
 ---
 
 # Drawer
 
-A +2 sheet that slides in from the bottom or right, follows the finger with a rubber band and
+A +1 sheet that slides in from the bottom or right, follows the finger with a rubber band and
 snaps to fractions of its size, or closes when dragged past the lowest point.
 
 ## Use it when / not when
