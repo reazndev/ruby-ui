@@ -291,6 +291,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | Dither | Built `/pixel-dither`; algorithm `'atkinson'` with hover by default | Dithers an image or video to a token palette. | `[ruDither]` | Six algorithms; trigger on view, hover or scroll. |
 | ASCII | Built `/pixel-ascii`; colour ripple by default | Renders an image or video as ASCII. | `[ruAscii]` | Optional pointer ripple. |
 | ASCII art | Built `/pixel-ascii-art`; options: `pattern` noise (default), torus, wave | Generated ASCII patterns: torus, noise, wave. | `ru-ascii-art` | |
+| Living ASCII | Built `/pixel-living-ascii`; modes: ascii (default), strands | A still picture as swaying strands drawn as turning stroke glyphs. Port of living-ascii (MIT). | `[ruLivingAscii]` | Optional pointer brush. |
 | Shaders | Built `/pixel-shader`; mode `'halftone'` with the pointer lens by default | Pixelate, halftone and CRT in WebGL. | `[ruPixelFx]` | |
 | Gradient | Built `/pixel-gradient` | An animated melt gradient in OKLab on its own canvas, so a pixel effect can sit on top. | `canvas[ruGradient]` | Pauses off screen and at Instant. Used by the Browse hero. |
 | Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ru-pixel-playback` (internal, not exported; put a plain `<video>` in a pixel host) | |
