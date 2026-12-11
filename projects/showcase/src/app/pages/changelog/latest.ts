@@ -4,59 +4,59 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "ovl-menu": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "ovl-context-menu": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "pat-command-menu": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "ovl-popover": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "ovl-hover-card": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "ovl-tooltip": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "ovl-dialog": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "ovl-drawer": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "fb-toast": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "pick-select": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "pick-combobox": {
-    "id": "69cfd4a",
+    "id": "026c068",
     "date": "2026-12-11",
-    "title": "Soften popups and floats"
+    "title": "Drop the wide shadow under popups"
   },
   "disp-accordion": {
     "id": "e18c47b",
