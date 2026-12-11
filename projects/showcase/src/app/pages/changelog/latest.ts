@@ -4,14 +4,19 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "ovl-menu": {
-    "id": "026c068",
+    "id": "1d32315",
     "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
+    "title": "Show menu shortcuts as quiet text"
   },
   "ovl-context-menu": {
-    "id": "026c068",
+    "id": "1d32315",
     "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
+    "title": "Show menu shortcuts as quiet text"
+  },
+  "field-kbd": {
+    "id": "1d32315",
+    "date": "2026-12-11",
+    "title": "Show menu shortcuts as quiet text"
   },
   "pat-command-menu": {
     "id": "026c068",
