@@ -3,6 +3,61 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "ovl-menu": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "ovl-context-menu": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "pat-command-menu": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "ovl-popover": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "ovl-hover-card": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "ovl-tooltip": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "ovl-dialog": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "ovl-drawer": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "fb-toast": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "pick-select": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
+  "pick-combobox": {
+    "id": "69cfd4a",
+    "date": "2026-12-11",
+    "title": "Soften popups and floats"
+  },
   "disp-accordion": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -93,22 +148,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "pick-combobox": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pat-command-menu": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "fx-content-swap": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "ovl-context-menu": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -128,11 +168,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "ovl-dialog": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "data-diff": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -144,11 +179,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Sink cards and panels, raise only what floats"
   },
   "show-dock": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "ovl-drawer": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -198,11 +228,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "ovl-hover-card": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "sig-roster": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -234,11 +259,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Sink cards and panels, raise only what floats"
   },
   "blk-social": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "ovl-menu": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -293,11 +313,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "ovl-popover": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "blk-pricing": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -314,11 +329,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Sink cards and panels, raise only what floats"
   },
   "choice-segmented": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pick-select": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -389,11 +399,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Sink cards and panels, raise only what floats"
   },
   "pat-appearance": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "fb-toast": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -502,10 +507,5 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "c1ce012",
     "date": "2026-12-01",
     "title": "Controls inside tracks and rows no longer sink on hover"
-  },
-  "ovl-tooltip": {
-    "id": "1c7c4e2",
-    "date": "2026-12-01",
-    "title": "Popups no longer jump half a pixel after opening"
   }
 };
