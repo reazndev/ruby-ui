@@ -31,7 +31,7 @@ const KEY_ICONS: Record<string, RuIconData> = { backspace: ruDelete };
         @if (key.icon; as icon) {
           <ru-icon [icon]="icon" />
         } @else {
-          {{ key.label }}
+          <span class="ru-kbd-label">{{ key.label }}</span>
         }
       </kbd>
     }
