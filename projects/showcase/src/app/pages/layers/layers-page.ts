@@ -1,20 +1,20 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuLayer, RuLayerLevel, RuPaint, RuShape } from '@reazndev/ruby-ui';
+import { RuLayer, RuLayerLevel, RuShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Tile {
   layer: RuLayerLevel;
-  paint?: RuPaint;
   name: string;
   label: string;
+  /** Shows the cap paint that knobs use on the same layer. */
+  knob?: boolean;
 }
 
 const TILES: Tile[] = [
   { layer: -2, name: '−2', label: 'Well in a card' },
   { layer: -1, name: '−1', label: 'Card, panel, field' },
   { layer: 0, name: '0', label: 'Ground' },
-  { layer: 1, name: '+1', label: 'Popup, toast' },
-  { layer: 1, paint: 'control', name: '+1', label: 'Knob' },
+  { layer: 1, name: '+1', label: 'Popup, toast, knob', knob: true },
 ];
 
 @Component({
@@ -28,8 +28,14 @@ const TILES: Tile[] = [
           <div class="board" [attr.data-theme]="theme">
             <div class="tiles">
               @for (t of tiles; track $index) {
-                <div class="tile" ruShape [ruLayer]="t.layer" [ruPaint]="t.paint ?? 'float'">
-                  <b>{{ t.name }}</b><span>{{ t.label }}</span>
+                <div class="tile" ruShape [ruLayer]="t.layer">
+                  <b>
+                    {{ t.name }}
+                    @if (t.knob) {
+                      <i class="knob" ruShape ruLayer="1" ruPaint="control"></i>
+                    }
+                  </b>
+                  <span>{{ t.label }}</span>
                 </div>
               }
             </div>
@@ -61,7 +67,7 @@ const TILES: Tile[] = [
       color: var(--fg);
       box-shadow: inset 0 0 0 1px var(--row-line);
     }
-    .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .tile {
       display: grid;
       align-content: space-between;
@@ -69,8 +75,9 @@ const TILES: Tile[] = [
       padding: 12px;
       border-radius: 14px;
     }
-    .tile b { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .tile b { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
     .tile span { font-size: 12px; color: var(--fg-2); }
+    .knob { width: 30px; height: 18px; border-radius: 999px; }
     .nest { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     .tray { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r); }
     .chip {
@@ -95,7 +102,7 @@ const TILES: Tile[] = [
     }
     @media (max-width: 760px) {
       .board { padding: 14px; }
-      .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .field { width: 120px; }
     }
   `,

@@ -150,10 +150,12 @@ section { padding-block: 44px 8px; }
 .brand-chip i { width: 28px; height: 28px; border-radius: 8px; display: block; }
 
 /* Elevation */
-.layers-big { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 24px; border-radius: 20px; background: var(--l-0-bg); box-shadow: var(--l-0); }
+.layers-big { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 24px; border-radius: 20px; background: var(--l-0-bg); box-shadow: var(--l-0); }
 .lt { display: grid; align-content: space-between; gap: 18px; min-height: 120px; padding: 12px; border-radius: 12px; }
 .lt b { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .lt span { font-size: 12px; color: var(--fg-2); line-height: 1.35; }
+.lt b { display: flex; align-items: center; gap: 10px; }
+.lt-knob { width: 30px; height: 18px; border-radius: 999px; }
 .ln1 { background: var(--l-n1-bg); box-shadow: var(--l-n1); }
 .l0  { background: var(--l-0-bg);  box-shadow: var(--l-0); }
 .ln2 { background: var(--l-n1-bg); box-shadow: var(--l-n1); }
@@ -411,7 +413,7 @@ section { padding-block: 44px 8px; }
 }
 
 /* Layer strip */
-.strip7 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 6px 2px; }
+.strip7 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 6px 2px; }
 .strip7 div { height: 54px; border-radius: min(var(--r), 12px); display: grid; place-items: end start; padding: 6px 8px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg-2); }
 
 /* Toasts (+3), Sonner-style stack */
@@ -439,7 +441,7 @@ section { padding-block: 44px 8px; }
 @media (max-width: 960px) {
   .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage.span2 { grid-column: span 2; }
-  .layers-big { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .layers-big { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .bar .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
