@@ -134,8 +134,6 @@ $hover-dark: (
 @mixin contrast-more {
   @media (prefers-contrast: more) {
     --n1-ring: var(--choice-ring);
-    --n1-ring: var(--choice-ring);
-    --n1-hover-ring: var(--choice-hover-ring);
     --n1-hover-ring: var(--choice-hover-ring);
   }
 }

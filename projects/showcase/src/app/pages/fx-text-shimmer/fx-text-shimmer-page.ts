@@ -11,7 +11,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       <sc-section>
         <div class="demo">
           <span class="status"><ru-icon class="fx-muted" [icon]="ruSparkles" /><span ruTextShimmer>Thinking</span></span>
-          <div class="fx-card" ruShape ruLayer="1">
+          <div class="fx-card" ruShape ruLayer="-1">
             <span ruTextShimmer>Searching 14 files for "useShape"…</span>
           </div>
         </div>

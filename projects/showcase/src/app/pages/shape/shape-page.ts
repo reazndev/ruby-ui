@@ -9,7 +9,7 @@ import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
   imports: [RuShape, RuLayer, RuInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="card" [ruShape]="notch" [ruShapeTarget]="btn" ruLayer="1">
+    <div class="card" [ruShape]="notch" [ruShapeTarget]="btn" ruLayer="-1">
       <span class="label">Credits</span>
       <b>{{ width() > 220 ? '12,480' : '96' }}</b>
     </div>
@@ -50,7 +50,7 @@ export class NotchDemo {
       <sc-section title="Rect">
         <span class="pill" ruShape ruLayer="1" ruPaint="control">Pill</span>
         <span class="pill sm" ruShape ruLayer="1" ruPaint="control">Small</span>
-        <div class="rect" ruShape ruLayer="1"></div>
+        <div class="rect" ruShape ruLayer="-1"></div>
         <div class="rect wide" ruShape ruLayer="-1"></div>
       </sc-section>
 
@@ -61,7 +61,7 @@ export class NotchDemo {
 
       <sc-section title="Badge notch">
         @for (size of [40, 32]; track size) {
-          <div class="toast" [style.--s.px]="size" [ruShape]="badge" [ruShapeTarget]="ic" ruLayer="2">
+          <div class="toast" [style.--s.px]="size" [ruShape]="badge" [ruShapeTarget]="ic" ruLayer="1">
             <span #ic class="badge" ruShape ruLayer="1" ruPaint="primary">!</span>
             <b>Low credits</b>
             <span class="body">96 left this month</span>

@@ -5,7 +5,7 @@ classes: [RuPromptComposer, RuAttachment]
 selectors: [ru-prompt-composer, ru-attachment]
 showcase: /ai-composer
 summary: The chat prompt box with attachments, a tools slot, voice dictation and a send button that turns into stop while streaming; reach for it as the input of any AI chat
-layer: −1 tray holding a +1 card (tray look); +1 pill (pill look)
+layer: −1 tray holding a −2 card (tray look); −1 pill (pill look)
 related: [thread, message, suggestions, streaming-text, model-picker]
 ---
 
@@ -50,8 +50,8 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 | `look` | Looks like | Use it for |
 |---|---|---|
 | `auto` (default) | Tray at 440px and wider, pill below | Most places: the composer follows its own width |
-| `tray` | Raised card in a −1 tray, send button notched into its corner, tools along the bottom | Desktop, and when a model picker should sit beside the text |
-| `pill` | One raised pill with tools, text and send in a row; grows into a 20px card as text wraps | Phones and narrow side panels |
+| `tray` | A card one step deeper in a −1 tray, send button notched into its corner, tools along the bottom | Desktop, and when a model picker should sit beside the text |
+| `pill` | One −1 pill with tools, text and send in a row; grows into a 20px card as text wraps | Phones and narrow side panels |
 
 - `streaming`: send becomes stop and Enter does nothing until the answer ends.
 - `placeholder` and `label`: the empty-text hint, and the accessible name of the text box.
@@ -84,7 +84,7 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 - Keep attach and pickers in the tools slot; the send button is built in, so do not add another submit button.
 - Leave `look` on `auto` unless a parent is always narrow or always wide.
 - Name the context in `placeholder` only when it helps ("Ask about this issue").
-- Use one composer per chat. Two raised composers on one screen compete for focus.
+- Use one composer per chat. Two composers on one screen compete for focus.
 
 ## Accessibility and motion
 

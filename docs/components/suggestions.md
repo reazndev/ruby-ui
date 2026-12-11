@@ -5,7 +5,7 @@ classes: [RuSuggestions, RuSuggestion]
 selectors: [ru-suggestions, button[ruSuggestion]]
 showcase: /ai-suggestions
 summary: Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step
-layer: +1 pills
+layer: −1 pills
 related: [prompt-composer, thread, button, chip]
 ---
 
@@ -45,7 +45,7 @@ import { RuIcon, RuSuggestion, RuSuggestions, ruCode, ruPaperclip } from '@reazn
 
 ## Options
 
-There are no look options; the pills are always raised (+1).
+There are no look options; the pills are always −1.
 
 - The label is what the user sees (`<button>` content). Keep it to a word or two.
 - `ruSuggestion="…"` is the full prompt that goes into the composer.

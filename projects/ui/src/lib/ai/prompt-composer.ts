@@ -25,9 +25,9 @@ import { ruArrowUp, ruMic, ruSquare } from '../icons';
 import { watchMicLevel } from './mic-level';
 
 /**
- * - `tray`: a raised card in a −1 tray; the send button sits in a notch cut from the card's
- *   bottom-right corner, tools along the card's bottom.
- * - `pill`: one raised pill with tools, text and send in a row; as the text wraps it grows into a
+ * - `tray`: a −1 card that sinks one step deeper in a −1 tray; the send button sits in a notch
+ *   cut from the card's bottom-right corner, tools along the card's bottom.
+ * - `pill`: one −1 pill with tools, text and send in a row; as the text wraps it grows into a
  *   20px card.
  */
 export type RuComposerLayout = 'tray' | 'pill';
@@ -87,8 +87,7 @@ const NOTCH = cornerNotchShape('bottom-right');
       class="ru-composer-frame"
       [ruShape]="layout() === 'tray' ? notch : ''"
       [ruShapeTarget]="layout() === 'tray' ? sendButton() : null"
-      data-layer="1"
-      data-paint="surface"
+      data-layer="-1"
       (click)="focusText($event)"
     >
       <div class="ru-composer-files" ruAnimateHeight><ng-content select="ru-attachment" /></div>

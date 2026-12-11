@@ -4,18 +4,18 @@ import { RuShape } from '../foundations/shape';
 import { RuIcon, RuIconData } from '../icons';
 import { RuSpinner } from '../feedback/spinner';
 
-export type RuButtonVariant = 'primary' | 'secondary' | 'raised' | 'ghost' | 'danger';
+export type RuButtonVariant = 'primary' | 'secondary' | 'float' | 'ghost' | 'danger';
 export type RuButtonSize = 'sm' | 'md' | 'lg';
 
 /**
  * Paint per variant, shared by every button-like component: primary and danger wear the pillow
- * cap, secondary is the quiet neutral fill, raised is the +1 control cap, ghost has no layer and
- * only fills on hover.
+ * cap, secondary is the quiet neutral fill, float is the +1 popup paint for controls over photos and
+ * video, ghost has no layer and only fills on hover.
  */
 const PAINT: Record<RuButtonVariant, string | null> = {
   primary: 'primary',
   secondary: 'quiet',
-  raised: 'control',
+  float: 'float',
   ghost: null,
   danger: 'danger',
 };
@@ -39,7 +39,7 @@ export const RU_BUTTON_HOST = {
 /** Inputs shared by RuButton and RuIconButton. */
 @Directive()
 export abstract class RuButtonBase {
-  /** primary = ruby pillow cap, secondary = quiet fill, raised = control cap, ghost = hover fill only, danger = red pillow cap. */
+  /** primary = ruby pillow cap, secondary = quiet fill, float = popup paint over media, ghost = hover fill only, danger = red pillow cap. */
   readonly variant = input<RuButtonVariant>('secondary');
   readonly size = input<RuButtonSize>('md');
   /** `type` on a <button>; ignored on links. */
@@ -104,7 +104,7 @@ export class RuButton extends RuButtonBase {
  *   <button ruIconButton [icon]="ruCopy" aria-label="Copy link"></button>
  *   <button ruIconButton [icon]="ruPlus" aria-label="New" variant="primary" round></button>
  *
- * Two looks: a ghost G2 square (the default) and a raised circle (`variant="raised" round`).
+ * A ghost G2 square by default; `round` makes it a circle, and `variant` paints it like any button.
  */
 @Component({
   selector: 'button[ruIconButton], a[ruIconButton]',

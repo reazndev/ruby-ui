@@ -9,8 +9,8 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   template: `
     <sc-page title="Progress" lede="Track −1, ruby fill. No value means indeterminate.">
       <div class="controls">
-        <button ruIconButton round variant="raised" [icon]="ruMinus" aria-label="Less" (click)="step(-15)"></button>
-        <button ruIconButton round variant="raised" [icon]="ruPlus" aria-label="More" (click)="step(15)"></button>
+        <button ruIconButton round variant="secondary" [icon]="ruMinus" aria-label="Less" (click)="step(-15)"></button>
+        <button ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="More" (click)="step(15)"></button>
         <button ruButton [icon]="ruLoader" [attr.aria-pressed]="value() === null" (click)="toggle()">Indeterminate</button>
       </div>
       <sc-versions>

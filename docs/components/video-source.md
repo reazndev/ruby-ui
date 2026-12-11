@@ -5,7 +5,7 @@ classes: [RuPixelPlayback]
 selectors: [ru-pixel-playback]
 showcase: /pixel-dither
 summary: How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component
-layer: +1 (the pause button, a raised icon button)
+layer: +1 (the pause button, a `float` icon button)
 related: [dither, ascii, shaders, video-player, image]
 ---
 
@@ -86,7 +86,7 @@ readonly twoTone = ['--page', '--fg'];
 
 ## Accessibility and motion
 
-- The pause button is a raised icon button with the label "Pause video" or "Play video". It is in
+- The pause button is a `float` icon button with the label "Pause video" or "Play video". It is in
   the tab order and reflects the video's real state.
 - A moving video that runs more than five seconds needs a way to pause (WCAG 2.2.2). The button is
   that way, so keep it on every looping video in a pixel effect.

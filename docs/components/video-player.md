@@ -5,13 +5,13 @@ classes: [RuVideo]
 selectors: [ru-video]
 showcase: /media-video
 summary: A video with a poster and minimal controls on a floating pill; use it for product tours, demos and short loops on a page
-layer: +2 (the controls pill)
+layer: +1 (the controls pill)
 related: [image, lightbox, dither, aspect-frame, slider]
 ---
 
 # Video player
 
-A `<video>` with a poster, a +2 control pill (play, scrubber, time, sound, full screen) that fades while the video plays and the pointer rests.
+A `<video>` with a poster, a +1 control pill (play, scrubber, time, sound, full screen) that fades while the video plays and the pointer rests.
 
 ## Use it when / not when
 
@@ -69,7 +69,7 @@ The clip starts paused and muted. The sound button turns the sound on.
 - Use a poster from a clear frame of the clip. Users see it before they press play.
 - Match `ratio` to the file. The video fills the frame and is not letterboxed, so a mismatch stretches it.
 - The frame clips the video to its corners (`--r-card`). Put it straight on the page or in a card; do not add a second pill over it.
-- The controls are the component's own +2 pill. Do not restyle them per page.
+- The controls are the component's own +1 pill. Do not restyle them per page.
 
 ## Accessibility and motion
 

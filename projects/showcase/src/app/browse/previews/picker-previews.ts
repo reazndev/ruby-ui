@@ -43,7 +43,7 @@ function fromToday(days: number): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
 }
 
-/** The raised thumb springs from status to status inside the well. */
+/** The sunken pill springs from status to status inside the well. */
 @Component({
   selector: 'sc-listbox-preview',
   imports: [RuListbox],
@@ -73,7 +73,7 @@ export class ListboxPreview {
       <ru-icon [icon]="search" />
       <input ruInput [value]="query()" placeholder="Assign to" aria-label="Owner" tabindex="-1" />
     </ru-field>
-    <div class="panel" ruShape ruLayer="2">
+    <div class="panel" ruShape ruLayer="1">
       <ru-option-list [active]="active()">
         @for (o of shown(); track o.value) {
           <div class="ru-option" role="option" [id]="'sc-combo-preview-' + o.value">
@@ -139,7 +139,7 @@ export class MultiSelectPreview {
   template: `
     <div class="row">
       <ru-date-picker class="trigger" [date]="date()" aria-label="Due date" />
-      <div class="panel" ruShape ruLayer="2">
+      <div class="panel" ruShape ruLayer="1">
         <div class="ru-date-panel">
           <ru-list class="ru-date-presets">
             @for (p of presets; track p.label; let i = $index) {
@@ -190,7 +190,7 @@ export class DatePickerPreview {
   template: `
     <div class="row">
       <ru-date-range-picker class="trigger" [start]="range()[0]" [end]="range()[1]" aria-label="Dates" />
-      <div class="panel" ruShape ruLayer="2">
+      <div class="panel" ruShape ruLayer="1">
         <div class="ru-date-panel">
           <ru-list class="ru-date-presets">
             @for (p of presets; track p.label; let i = $index) {

@@ -5,7 +5,7 @@ import { RuShape } from '../foundations/shape';
 import { RuStagger } from '../effects/in-view';
 
 /**
- * Starter prompts, usually above the composer of an empty chat: a wrapping row of raised pills
+ * Starter prompts, usually above the composer of an empty chat: a wrapping row of −1 pills
  * that stagger in when the group first comes into view.
  *
  *   <ru-suggestions>
@@ -57,7 +57,7 @@ export class RuSuggestions {}
   selector: 'button[ruSuggestion]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: NgpThreadSuggestion, inputs: ['ngpThreadSuggestion: ruSuggestion'] }, RuShape, RuInteractive],
-  host: { class: 'ru-suggestion ru-touch', type: 'button', 'data-layer': '1', 'data-paint': 'control' },
+  host: { class: 'ru-suggestion ru-touch', type: 'button', 'data-layer': '-1' },
   template: `
     <ng-content select="ru-icon" />
     <span class="ru-suggestion-text"><ng-content /></span>

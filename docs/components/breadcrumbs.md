@@ -11,7 +11,7 @@ related: [navigation-menu, sidebar, tabs, top-bar, menu]
 
 # Breadcrumbs
 
-The trail from the top of the app to the current page, in a tray with the current page as a raised
+The trail from the top of the app to the current page, in a tray with the current page as a sunken
 pill. Long trails fold their middle into a menu.
 
 ## Use it when / not when

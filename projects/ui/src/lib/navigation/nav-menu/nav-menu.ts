@@ -91,7 +91,7 @@ export class RuNavScope {
  * A top navigation bar whose triggers open one shared panel, Stripe and Radix style: moving between
  * triggers slides and resizes the panel instead of closing one and opening another, and the
  * content swaps in the direction of travel. State, delays, keyboard and ARIA come from
- * ng-primitives' navigation menu; the panel is a +2 surface drawn by the shape engine.
+ * ng-primitives' navigation menu; the panel is a +1 surface drawn by the shape engine.
  *
  *   <ru-nav-menu aria-label="Main">
  *     <ru-nav-item label="Products"><ng-template ruNavContent>

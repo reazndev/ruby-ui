@@ -5,7 +5,7 @@ classes: [RuCard, RuCardAction]
 selectors: [ru-card, [ruCard], [ruCardAction]]
 showcase: /lay-card
 summary: A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content
-layer: +1 raised (`layer="0"` for ground, `layer="-1"` for a recessed field)
+layer: −1 (default; `layer="0"` for ground)
 related: [surface-and-well, bento-grid, section, stack-cluster-grid]
 ---
 
@@ -19,7 +19,7 @@ A 20px panel with header, body and footer slots. Put a `ruCardAction` button in 
 - A card whose main verb sits in a corner (add, open): `ruCardAction`, which notches the card.
 - Mixed-size tiles on one grid: [bento-grid](bento-grid.md).
 - A box with no header, footer or corner action (a custom tile, a tray): [surface-and-well](surface-and-well.md).
-- A floating panel such as a menu or dialog is not a card. It sits on +2.
+- A floating panel such as a menu or dialog is not a card. It sits on +1.
 
 ## Quick start
 
@@ -38,7 +38,7 @@ import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 <ru-card>
   <div ruCardHeader>Credits</div>
   <span>12,480</span>
-  <button ruCardAction ruIconButton round variant="raised" [icon]="ruPlus" aria-label="Add credits"></button>
+  <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="Add credits"></button>
 </ru-card>
 ```
 
@@ -47,7 +47,7 @@ import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-card, [ruCard]` (RuCard) | `layer: -1 \| 0 \| 1 = 1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` |
+| `ru-card, [ruCard]` (RuCard) | `layer: -1 \| 0 = -1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` |
 | `[ruCardAction]` (RuCardAction) | – |
 <!-- api:end -->
 
@@ -55,7 +55,7 @@ import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 
 | Input | Values, default | Use it for |
 |---|---|---|
-| `layer` | `1` (default), `0`, `-1` | `1` raised on a page; `0` ground for a card inside a raised container; `-1` a recessed field for secondary or not-yet-live content, such as a draft |
+| `layer` | `-1` (default), `0` | `-1` a recessed panel on the page; `0` flat on the ground, for a card that should not sink |
 | `interactive` | `false` | The whole card is the target: hover tightens the outline and shadow without moving, press goes down |
 | `notch` | `top-right` (default), `top-left`, `bottom-right`, `bottom-left` | The corner the action sits in |
 | `notchTarget` | `null` | An element outside the card to notch around, such as a hub shared by two cards |
@@ -79,14 +79,14 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
 </ru-card>
 
 <!-- Notch around a hub button that you place over the corner yourself -->
-<button #hub ruIconButton round variant="raised" [icon]="ruPlus" aria-label="New"></button>
+<button #hub ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="New"></button>
 <ru-card notch="bottom-right" [notchTarget]="hub">…</ru-card>
 ```
 
 ## Design advice
 
-- Cards sit on the page at +1 by default. Use `layer="0"` for secondary cards in a raised container.
-- Don't put a raised card on a raised card. Inset content goes in a [well](surface-and-well.md).
+- Cards sink to −1 by default. A card or well inside a card steps down to −2 on its own.
+- Inset content goes in a [well](surface-and-well.md), not a second card.
 - Use a corner action only for the card's main verb. Other actions go in the footer.
 - Keep the header to one line. A top corner action takes room from it.
 - Use `interactive` only when the whole card is the target. With several targets inside, leave it off.
@@ -102,7 +102,7 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
 
 ## Gotchas
 
-- `layer` takes only 0 or 1; any other value becomes +1. For +2 use `[ruSurface]="2"` from
+- `layer` takes only -1 or 0; any other value becomes -1. For +1 use `[ruSurface]="1"` from
   [surface-and-well](surface-and-well.md).
 - No notch without a target. The corner stays plain unless there is a `ruCardAction` child or a
   `notchTarget`.

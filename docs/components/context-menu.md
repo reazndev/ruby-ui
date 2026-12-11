@@ -5,13 +5,13 @@ classes: [RuContextMenuTrigger, RuContextMenu]
 selectors: [[ruContextMenuTrigger], ru-context-menu]
 showcase: /ovl-context-menu
 summary: A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere
-layer: +2
+layer: +1
 related: [menu, command-menu, dialog-and-alert-dialog, popover]
 ---
 
 # Context menu
 
-A +2 menu that opens at the pointer on right-click or long press, sharing the row, shortcut and
+A +1 menu that opens at the pointer on right-click or long press, sharing the row, shortcut and
 submenu rules of [menu](menu.md).
 
 ## Use it when / not when

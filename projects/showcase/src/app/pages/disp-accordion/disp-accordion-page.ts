@@ -102,7 +102,7 @@ export class DispAccordionPage {
   protected readonly lock = ruLock;
   protected readonly looks: { look: RuAccordionLook; label: string; open: string }[] = [
     { look: 'stack', label: 'Split stack · default', open: 'payments' },
-    { look: 'tray', label: 'Raised tray', open: 'alerts' },
+    { look: 'tray', label: 'Tray', open: 'alerts' },
     { look: 'compact', label: 'Compact morph', open: 'schedule' },
   ];
   protected readonly look = signal<RuAccordionLook>('stack');

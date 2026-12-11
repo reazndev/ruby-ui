@@ -9,7 +9,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   template: `
     <sc-page title="Card" lede="A 20px panel with header, body and footer.">
       <sc-versions>
-        <sc-version name="Raised" label="default">
+        <sc-version name="Recessed" label="default">
           <ru-card class="demo">
             <div ruCardHeader><ru-icon [icon]="ruGitBranch" /> Deploy</div>
             <span class="t">main → production</span>
@@ -30,13 +30,6 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           </ru-card>
         </sc-version>
 
-        <sc-version name="Field" label='layer="-1"'>
-          <ru-card class="demo" layer="-1">
-            <div ruCardHeader>Draft</div>
-            <span class="t">Release notes</span>
-            <span class="m">Not published yet. Last edited 20 min ago.</span>
-          </ru-card>
-        </sc-version>
       </sc-versions>
 
       <sc-section title="Try it">
@@ -47,10 +40,9 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             <span class="m">Build passed in 48s. 3 checks green.</span>
           </a>
           <div class="controls">
-            <ru-segmented [value]="layer()" (valueChange)="layer.set($event ?? 1)" aria-label="layer">
-              <button [ruToggle]="1">Raised</button>
+            <ru-segmented [value]="layer()" (valueChange)="layer.set($event ?? -1)" aria-label="layer">
+              <button [ruToggle]="-1">Recessed</button>
               <button [ruToggle]="0">Ground</button>
-              <button [ruToggle]="-1">Field</button>
             </ru-segmented>
             <ru-switch [(checked)]="interactive">Clickable</ru-switch>
             <ru-switch [(checked)]="loading">Loading</ru-switch>
@@ -74,7 +66,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 export class LayCardPage {
   protected readonly ruGitBranch = ruGitBranch;
   protected readonly ruArrowUpRight = ruArrowUpRight;
-  protected readonly layer = signal<-1 | 0 | 1>(1);
+  protected readonly layer = signal<-1 | 0>(-1);
   protected readonly interactive = signal(true);
   protected readonly loading = signal(false);
 }

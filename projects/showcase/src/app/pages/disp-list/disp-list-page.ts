@@ -71,7 +71,7 @@ const NAV: Row[] = [
 })
 export class DispListPage {
   protected readonly looks: { look: RuListLook; label: string }[] = [
-    { look: 'plain', label: 'Raised selection · default' },
+    { look: 'plain', label: 'Sunken selection · default' },
     { look: 'tray', label: 'Tray rows' },
   ];
   protected readonly nav = NAV;

@@ -5,7 +5,7 @@ classes: [RuSaveBar]
 selectors: [ru-save-bar]
 showcase: /pat-save-bar
 summary: A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step
-layer: +2 pill
+layer: +1 pill
 related: [settings, button, hotkey, page-header]
 ---
 

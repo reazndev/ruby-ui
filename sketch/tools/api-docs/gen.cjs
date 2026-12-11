@@ -19,7 +19,7 @@ for (const c of out) {
 }
 Object.assign(aliases, { DotLoaderVariant: "'sweep' | 'pulse' | 'snake'", AsciiPatternName: "'torus' | 'noise' | 'wave'" });
 Object.assign(aliases, {
-  RuButtonGroupVariant: "'primary' | 'secondary' | 'raised'",
+  RuButtonGroupVariant: "'primary' | 'secondary'",
   DotTransition: "'auto' | 'touch' | 'dissolve' | 'wave' | 'scanline' | 'travel' | order function",
 });
 const expand = (t, depth = 0) => depth > 4 ? t : t.split('|').map(x => x.trim()).map(x => aliases[x] && !/[<(]|undefined/.test(aliases[x]) ? expand(aliases[x], depth + 1) : x).join(' | ');

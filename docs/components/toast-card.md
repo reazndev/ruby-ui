@@ -5,13 +5,13 @@ classes: [RuToastCard, RuToast]
 selectors: [ru-toast-card, ru-toast]
 showcase: /fb-toast
 summary: A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer
-layer: +2
+layer: +1
 related: [inline-alert, banner, dialog-and-alert-dialog, button]
 ---
 
 # Toast card
 
-A +2 pill with a small status glyph, one short line and an optional action, shown as a stack by
+A +1 pill with a small status glyph, one short line and an optional action, shown as a stack by
 the `RuToaster` service, or drawn on its own as a static card. The glyph morphs when the status
 changes and spins while loading.
 

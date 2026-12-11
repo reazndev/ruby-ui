@@ -5,7 +5,7 @@ classes: [RuLightbox, RuLightboxGroup, RuLightboxView]
 selectors: [[ruLightbox], [ruLightboxGroup], ru-lightbox-view]
 showcase: /media-lightbox
 summary: Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through
-layer: none on the page; +2 for the viewer's pager (the close button is +1)
+layer: none on the page; +1 for the viewer's pager and its `float` close button
 related: [image, carousel, morphing-dialog, dialog-and-alert-dialog, layout-transition]
 ---
 

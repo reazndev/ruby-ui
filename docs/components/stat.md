@@ -5,7 +5,7 @@ classes: [RuStat]
 selectors: [ru-stat]
 showcase: /disp-stat
 summary: A metric with a label, a rolling value, a trend arrow and an optional goal bar; reach for it for one number people check at a glance
-layer: none (sits in a card: +1 raised, or 0 ground with a goal)
+layer: none (sits in a card: −1 recessed, or 0 ground with a goal)
 related: [card-and-notch-card, progress, sparkline, sliding-number]
 ---
 
@@ -51,7 +51,7 @@ protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency
 - `goal`: adds a bar from zero to the goal and a "Goal 500" line in the value's format.
 - `format`: `Intl.NumberFormatOptions`, such as currency, percent or decimal places. Without it the
   value prints as a plain number.
-- Card: `ru-card` is raised (+1) by default. The showcase puts a goal stat on the ground with
+- Card: `ru-card` is recessed (−1) by default. The showcase puts a goal stat on the ground with
   `<ru-card layer="0">`.
 
 ## Patterns

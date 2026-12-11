@@ -4,14 +4,14 @@ group: Showpieces
 classes: [RuDock]
 selectors: [ru-dock]
 showcase: /show-dock
-summary: A row of app icons on a raised tray that magnify under the pointer and bounce when launched; for an app launcher or a showcase, not for primary navigation
-layer: +2 (tray)
+summary: A row of app icons on a floating tray that magnify under the pointer and bounce when launched; for an app launcher or a showcase, not for primary navigation
+layer: +1 (tray)
 related: [floating-action-button, toolbar, tooltip]
 ---
 
 # Dock
 
-A toolbar of app icons on a +2 tray: the icons nearest the pointer swell, a single tooltip slides
+A toolbar of app icons on a +1 tray: the icons nearest the pointer swell, a single tooltip slides
 between them, and a click bounces the icon.
 
 ## Use it when / not when

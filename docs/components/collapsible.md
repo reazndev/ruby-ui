@@ -75,7 +75,7 @@ import { RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon, ruCh
 ## Design advice
 
 - The trigger is a quiet inline row: its padding hangs into the margin, so the label lines up
-  with the content below. Don't put it inside a button or give it a raised surface.
+  with the content below. Don't put it inside a button or give it a surface.
 - Put a chevron at the end of the label so the trigger reads as something that opens.
 - Label it with what is hidden ("Advanced settings"), not with an action ("Click to expand").
 - Keep important or required fields out of it; hidden content gets skipped.

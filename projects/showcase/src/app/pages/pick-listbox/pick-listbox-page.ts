@@ -10,7 +10,7 @@ import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
   template: `
     <sc-page title="Listbox" lede="One highlight slides between rows and follows the pointer.">
       <sc-versions>
-        <sc-version name="raised" label="Raised thumb, default">
+        <sc-version name="thumb" label="Sunken pill, default">
           <div class="col">
             <ru-listbox class="wide" [options]="statuses" [(value)]="status" aria-label="Status" />
             <p class="note">{{ status() }}</p>
@@ -34,8 +34,8 @@ import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
             }
           </div>
           <div class="controls">
-            <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'raised')" aria-label="Look">
-              <button ruToggle="raised">Raised</button>
+            <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'thumb')" aria-label="Look">
+              <button ruToggle="thumb">Thumb</button>
               <button ruToggle="pill">Pill</button>
             </ru-segmented>
             <ru-switch [(checked)]="multiple">Several</ru-switch>
@@ -74,7 +74,7 @@ export class PickListboxPage {
 
   protected readonly tweakedOne = signal<string[]>([]);
   protected readonly tweakedMany = signal<string[]>([]);
-  protected readonly look = signal<RuListboxLook>('raised');
+  protected readonly look = signal<RuListboxLook>('thumb');
   protected readonly multiple = signal(false);
   protected readonly long = signal(false);
   protected readonly disabled = signal(false);

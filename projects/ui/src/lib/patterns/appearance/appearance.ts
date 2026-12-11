@@ -13,7 +13,7 @@ import { RuSurface } from '../../layout/surface';
 
 /**
  * - `tiles`: theme previews drawn in their own theme, and a speed switch.
- * - `compact`: a small raised panel for a menu or popover: an icon theme switch and a speed slider.
+ * - `compact`: a small −1 panel for a menu or popover: an icon theme switch and a speed slider.
  */
 export type RuAppearanceLook = 'tiles' | 'compact';
 

@@ -37,7 +37,7 @@
 // ---------------------------------------------------------------------------------------------
 .ru-chart {
   // Rings around dots and gaps between segments use the surface the chart sits on.
-  --chart-surface: var(--s1-top);
+  --chart-surface: var(--surface);
   display: block;
   min-width: 0;
 }

@@ -27,9 +27,9 @@ import { SC_KIT } from '../../kit/kit';
             <ru-morph-popover label="Share" [icon]="ruShare">
               <div class="share">
                 <div class="targets">
-                  <button ruIconButton round variant="raised" [icon]="ruMail" aria-label="Email"></button>
-                  <button ruIconButton round variant="raised" [icon]="ruMessageCircle" aria-label="Message"></button>
-                  <button ruIconButton round variant="raised" [icon]="ruLink" aria-label="Link"></button>
+                  <button ruIconButton round variant="secondary" [icon]="ruMail" aria-label="Email"></button>
+                  <button ruIconButton round variant="secondary" [icon]="ruMessageCircle" aria-label="Message"></button>
+                  <button ruIconButton round variant="secondary" [icon]="ruLink" aria-label="Link"></button>
                 </div>
                 <div class="link">
                   <span>ruby.dev/p/dunes</span>

@@ -67,7 +67,7 @@
   > [ruOptionHint] { color: var(--fg-3); font-size: 12px; }
 }
 
-// Over the tint, a hovered selected row deepens it; the raised card already reads as the top state.
+// Over the tint, a hovered selected row deepens it; the sunken pill already reads as the selected state.
 .ru-selectable[data-look='check'] .ru-option[data-selected]:is([data-hot], [data-active]) {
   background-color: var(--hover-fill);
 }

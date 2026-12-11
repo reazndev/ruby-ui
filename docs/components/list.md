@@ -11,7 +11,7 @@ related: [selectable-list, sidebar, accordion, description-list, menu]
 
 # List
 
-A column of rows with a hover fill that follows the pointer and a selected row on a raised thumb
+A column of rows with a hover fill that follows the pointer and a selected row on a sunken thumb
 that slides from row to row.
 
 ## Use it when / not when
@@ -55,7 +55,7 @@ import { RuIcon, RuList, RuListItem, ruInbox, ruStar } from '@reazndev/ruby-ui';
 
 | Look | Looks like | Use it for |
 |---|---|---|
-| `plain` (default) | Rows on the surrounding surface; the selected row is a raised thumb | Sidebars, navigation columns, anything on a card or ground |
+| `plain` (default) | Rows on the surrounding surface; the selected row is a sunken thumb | Sidebars, navigation columns, anything on a card or ground |
 | `tray` | Rows in a recessed well; the selected row rises out of it | Lists inside a panel, or where the list needs its own edge |
 
 - Slots on each row: `ruLead` (icon or avatar before the title), the default slot (title),

@@ -28,6 +28,15 @@
   font: 500 11px/1 var(--font);
   transition: transform var(--t-press) var(--ease-out);
 
+  // Centre letters by their caps, so they sit level with icon keys.
+  > .ru-kbd-label {
+    text-box: trim-both cap alphabetic;
+  }
+  > ru-icon {
+    display: block;
+    font-size: 1.25em;
+  }
+
   // Held keys go down, as a press does everywhere else.
   &[data-press] {
     transform: translateY(1px);

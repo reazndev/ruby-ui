@@ -25,7 +25,7 @@ import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
 import { MUTED } from './muted';
 
-/** Rows of switches flip on their shared raised card. */
+/** Rows of switches flip on their shared card. */
 @Component({
   selector: 'sc-settings-preview',
   imports: [RU_SETTINGS, RuSwitch],
@@ -238,7 +238,7 @@ export class OnboardingPreview {
   }
 }
 
-/** The form sends a code and slides to the next step, then shows on a raised card and in a well. */
+/** The form sends a code and slides to the next step, then shows in a well. */
 @Component({
   selector: 'sc-auth-preview',
   imports: [RU_AUTH_FORM],
@@ -260,7 +260,7 @@ export class AuthPreview {
       this.step.set(step);
       this.pending.set(pending);
     };
-    previewLoop([show('bare', 'details'), show('bare', 'details', true), show('bare', 'code'), show('raised', 'details'), show('lowered', 'details')]);
+    previewLoop([show('bare', 'details'), show('bare', 'details', true), show('bare', 'code'), show('lowered', 'details')]);
   }
 }
 

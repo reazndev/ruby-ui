@@ -120,7 +120,7 @@ const parse = (hex: string) => {
     </ng-template>
 
     @if (look() === 'popover') {
-      <button type="button" class="ru-color-trigger" ruShape ruInteractive ruLayer="1" ruPaint="control" [attr.aria-label]="'Color ' + code().join('')" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start">
+      <button type="button" class="ru-color-trigger" ruShape ruInteractive ruLayer="-1" [attr.aria-label]="'Color ' + code().join('')" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start">
         <span class="ru-color-dot" aria-hidden="true"></span>
         <span class="ru-color-code" aria-hidden="true">@for (ch of code(); track $index) {<span>{{ ch }}</span>}</span>
       </button>
@@ -128,7 +128,7 @@ const parse = (hex: string) => {
         <ru-popover class="ru-color-pop"><ng-container [ngTemplateOutlet]="panel" /></ru-popover>
       </ng-template>
     } @else {
-      <div class="ru-color-card" ruShape ruLayer="1"><ng-container [ngTemplateOutlet]="panel" /></div>
+      <div class="ru-color-card" ruShape ruLayer="-1"><ng-container [ngTemplateOutlet]="panel" /></div>
     }
   `,
   styleUrl: './color-picker.scss',

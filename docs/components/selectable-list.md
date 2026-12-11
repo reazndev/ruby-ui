@@ -5,7 +5,7 @@ classes: [RuSelectableList, RuOption]
 selectors: [ru-selectable-list, [ruOption]]
 showcase: /data-selectable-list
 summary: A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline
-layer: none (check look, a selected tint), +1 selected rows (raised look)
+layer: none (check look, a selected tint), −1 selected rows (thumb look)
 related: [list, listbox, multi-select, table, tree]
 ---
 
@@ -44,7 +44,7 @@ import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-selectable-list` (RuSelectableList) | `[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'check' \| 'raised' = 'check'` |
+| `ru-selectable-list` (RuSelectableList) | `[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'check' \| 'thumb' = 'check'` |
 | `[ruOption]` (RuOption) | `value: T = required`<br>`disabled: boolean = false` |
 <!-- api:end -->
 
@@ -53,7 +53,7 @@ import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
 | Look | Looks like | Use it for |
 |---|---|---|
 | `check` (default) | A check box leads each row; selected rows share one accent tint | Multi-select lists, bulk actions, filters |
-| `raised` | Selected rows rise onto one raised card | Single or few picks where the choice should stand out |
+| `thumb` | Selected rows share one sunken pill | Single or few picks where the choice should stand out |
 
 - `multiple` (default true). `[multiple]="false"` gives single select: one row at a time, and a
   bare check mark instead of a box, since a box would promise more than one pick.
@@ -74,8 +74,8 @@ import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
   }
 </ru-selectable-list>
 
-<!-- Raised look, with a locked row -->
-<ru-selectable-list look="raised" [(value)]="picked" aria-label="Files">
+<!-- Thumb look, with a locked row -->
+<ru-selectable-list look="thumb" [(value)]="picked" aria-label="Files">
   @for (f of files; track f.id) {
     <div ruOption [value]="f.id" [disabled]="f.locked">{{ f.name }}</div>
   }
@@ -87,7 +87,7 @@ the selection is whatever it holds, so seed it to preselect.
 
 ## Design advice
 
-- Use `check` for bulk work and `raised` when the picked row should be read at a glance.
+- Use `check` for bulk work and `thumb` when the picked row should be read at a glance.
 - Put the selection's consequence next to the list (a count, a button "Delete 3"), not only
   inside it.
 - Keep row labels to one line; use `ruOptionHint` for the second line instead of wrapping.

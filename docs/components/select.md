@@ -5,13 +5,13 @@ classes: [RuSelect]
 selectors: [ru-select]
 showcase: /pick-select
 summary: A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar
-layer: +1 trigger (`raised`), +2 list panel
+layer: −1 trigger (`field`), +1 list panel
 related: [listbox, combobox, multi-select, date-picker, segmented-control]
 ---
 
 # Select
 
-A +1 pill that opens a +2 list to pick one value, on the ng-primitives select, with an optional
+A −1 field with a chevron that opens a +1 list to pick one value, on the ng-primitives select, with an optional
 search field and skeleton rows while options load.
 
 ## Use it when / not when
@@ -45,15 +45,15 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-select` | `options: readonly RuPickOption<T>[] = required`<br>`look: 'raised' \| 'quiet' = 'raised'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false`<br>from primitive: value, disabled, compareWith, placement<br>outputs from primitive: (valueChange), (openChange) |
+| `ru-select` | `options: readonly RuPickOption<T>[] = required`<br>`look: 'field' \| 'quiet' = 'field'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false`<br>from primitive: value, disabled, compareWith, placement<br>outputs from primitive: (valueChange), (openChange) |
 <!-- api:end -->
 
 ## Options
 
 | Option | Looks like | Use it for |
 |---|---|---|
-| `look="raised"` (default) | A +1 control pill; the panel is +2 | Forms, dialogs, and controls on the ground |
-| `look="quiet"` | No paint until hovered or open | A toolbar that already sits on a raised surface |
+| `look="field"` (default) | A −1 field with a chevron, like a text field; the panel is +1 | Forms, dialogs, and controls on the ground |
+| `look="quiet"` | No paint until hovered or open | Toolbars and other dense rows |
 | `search` | A search field on top of the list; results ranked like the combobox | Lists longer than one screen |
 | `loading` | Skeleton rows in the open list; the trigger keeps its width | Options still being fetched |
 
@@ -75,8 +75,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 
 ## Design advice
 
-- Use `raised` in forms and dialogs. Use `quiet` only in toolbars; on a raised surface a raised
-  pill would stack a second step.
+- Use `field` in forms and dialogs. Use `quiet` only in toolbars and other dense rows.
 - Set `placeholder` to the field's name ("Status", "Owner"), so an empty trigger still reads.
 - Keep option labels short. Use `hint` for quiet trailing text instead of longer labels.
 - Turn on `search` when the list outgrows one screen, not by default.

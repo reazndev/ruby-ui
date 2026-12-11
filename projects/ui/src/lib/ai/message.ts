@@ -12,7 +12,7 @@ import { RuBreakpoints } from '../services/breakpoints';
 export type RuMessageFrom = 'user' | 'assistant';
 
 /**
- * One chat message. A user message is a raised (+1) bubble on the right; an assistant message
+ * One chat message. A user message is a −1 bubble on the right; an assistant message
  * sits on the ground (0) at full width. Put `ru-message-actions` inside: it shows on hover or
  * keyboard focus (always on touch screens) and stays hidden while the message streams. Must sit
  * inside `ru-thread`, which keeps the newest message in view as it grows.
@@ -35,7 +35,7 @@ export type RuMessageFrom = 'user' | 'assistant';
     '[attr.aria-busy]': 'streaming() || null',
   },
   template: `
-    <div class="ru-message-body" ruShape [attr.data-layer]="from() === 'user' ? 1 : null" [attr.data-paint]="from() === 'user' ? 'surface' : null">
+    <div class="ru-message-body" ruShape [attr.data-layer]="from() === 'user' ? -1 : null">
       <ng-content />
     </div>
     <ng-content select="ru-message-actions" />

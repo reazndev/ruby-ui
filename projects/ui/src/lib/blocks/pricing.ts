@@ -32,14 +32,14 @@ export interface RuPriceTier {
   readonly features: readonly string[];
   /** Button label, starting with a verb. */
   readonly cta: string;
-  /** A badge label such as "Popular". The tier with a badge is raised, and its top edge is cut around the badge. */
+  /** A badge label such as "Popular". The tier with a badge is a −1 card, and its top edge is cut around the badge. */
   readonly badge?: string;
 }
 
 export type RuPricingPeriod = 'month' | 'year';
 
 /**
- * One pricing tier: on the ground, or raised (+1) with its badge on the middle of the top edge,
+ * One pricing tier: on the ground, or a −1 card with its badge on the middle of the top edge,
  * half outside, and the edge cut around it with flared walls.
  */
 @Component({
@@ -49,7 +49,7 @@ export type RuPricingPeriod = 'month' | 'year';
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-price-tier' },
   template: `
-    <div class="ru-price-surface" [ruShape]="edge" [ruShapeTarget]="badge()?.nativeElement" [ruLayer]="tier().badge ? 1 : 0">
+    <div class="ru-price-surface" [ruShape]="edge" [ruShapeTarget]="badge()?.nativeElement" [ruLayer]="tier().badge ? -1 : 0">
       <div class="ru-price-head">
         <h3 class="ru-price-name">{{ tier().name }}</h3>
         @if (tier().blurb) {
@@ -93,7 +93,7 @@ export class RuPriceTierCard {
 
 /**
  * Pricing tiers with a monthly/yearly switch; prices flow to their new value. The tier with a
- * `badge` is raised (+1) and cut around it, the others stay on the ground (0). Takes the shared
+ * `badge` is a −1 card cut around it, the others stay on the ground (0). Takes the shared
  * block heading (`heading`, `eyebrow`, `lede`, `layout`, `align`).
  *
  *   <ru-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period" yearlyNote="−20%" (choose)="start($event)" />

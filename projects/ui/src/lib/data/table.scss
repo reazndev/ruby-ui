@@ -137,12 +137,13 @@
   .ru-table-row + .ru-table-row > td { box-shadow: inset 0 1px 0 var(--row-line); }
 }
 
-// Panel: a raised panel; the header sits in a recessed well that stays put while rows scroll under it.
+// Panel: a −1 panel; the header sits in a recessed well that stays put while rows scroll under it.
 .ru-table[data-look='panel'] {
   --table-bg: transparent;
-  --table-row-bg: color-mix(in oklab, var(--s1-top), var(--s1-bot));
 
   .ru-table-panel {
+    // Read here, so it is the panel's own fill.
+    --table-row-bg: var(--surface);
     padding: 6px;
     border-radius: var(--r-card);
   }

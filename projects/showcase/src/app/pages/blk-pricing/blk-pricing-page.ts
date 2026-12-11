@@ -9,7 +9,7 @@ import { ScBlockSettings } from '../blk-shared/blk-settings';
   imports: [SC_KIT, RuPricing, ScBlockSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Pricing" lede="Tiers with a monthly or yearly switch; the picked tier is raised and cut around its badge.">
+    <sc-page title="Pricing" lede="Tiers with a monthly or yearly switch; the picked tier sits in a card cut around its badge.">
       <sc-block-settings [(layout)]="layout" [(align)]="align" />
       <sc-section title="Edge badge">
         <ru-pricing

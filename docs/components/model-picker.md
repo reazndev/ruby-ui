@@ -5,7 +5,7 @@ classes: [RuModelPicker]
 selectors: [ru-model-picker]
 showcase: /ai-composer
 summary: One quiet trigger that picks a chat's model and its effort level; reach for it in the prompt composer's tools
-layer: ghost trigger; +2 popover holding the model list and an effort segmented control
+layer: ghost trigger; +1 popover holding the model list and an effort segmented control
 related: [prompt-composer, listbox, segmented-control, popover]
 ---
 

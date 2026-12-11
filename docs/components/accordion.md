@@ -5,7 +5,7 @@ classes: [RuAccordion, RuAccordionItem]
 selectors: [ru-accordion, ru-accordion-item]
 showcase: /disp-accordion
 summary: A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
-layer: +1 (stack and compact items), −1 well with +1 items (tray)
+layer: −1 (stack and compact items), −1 well with a sunken open card (tray)
 related: [collapsible, list, tree, tabs, description-list]
 ---
 
@@ -56,7 +56,7 @@ import { RU_ACCORDION } from '@reazndev/ruby-ui';
 | Look | Looks like | Use it for |
 |---|---|---|
 | `stack` (default) | Split cards: the open item breaks away, closed runs fuse into one card | Most cases: FAQs, grouped settings |
-| `tray` | Flat rows in a recessed well; the open item rises into a raised card | Sections that belong to one panel or settings group |
+| `tray` | Flat rows in a recessed well; the open item sinks into a recessed card | Sections that belong to one panel or settings group |
 | `compact` | Dense rows; the chevron morphs into a minus | Long settings lists where space is tight |
 
 - `type="single"` (default) opens one item at a time. `type="multiple"` lets several stay open.

@@ -15,7 +15,7 @@ import { RuShape } from '../../foundations/shape/shape';
 const SLACK = 6;
 
 /**
- * A sticky +2 pill that floats inset from the edges. It hides while you scroll down and comes
+ * A sticky +1 pill that floats inset from the edges. It hides while you scroll down and comes
  * back as soon as you scroll up, so content gets the full screen. Keyboard focus inside it always shows it.
  *
  *   <ru-top-bar [scrollTarget]="scroller">

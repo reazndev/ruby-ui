@@ -11,7 +11,7 @@
   }
 }
 
-// The field trigger: a raised +1 control, like the select (click to pick; typed segments stay −1).
+// The field trigger: a −1 field with a chevron, like the select.
 .ru-date-field {
   display: inline-flex;
   align-items: center;
@@ -108,7 +108,7 @@
 }
 
 // Presets are list rows: the nearest row takes the hover fill, the matching one sits on the
-// raised thumb, and keyboard focus draws the rows' inset ring.
+// sunken thumb, and keyboard focus draws the rows' inset ring.
 .ru-date-presets {
   --row-r: 10px;
   flex: none;

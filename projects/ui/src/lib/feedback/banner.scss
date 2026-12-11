@@ -8,7 +8,7 @@
 }
 :host([hidden]) { display: none; }
 
-// A +1 card inset from the edges; the status sits in a small raised disc.
+// A −1 card inset from the edges; the status sits in a small raised disc.
 .bar {
   display: flex;
   align-items: center;

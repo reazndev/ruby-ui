@@ -5,7 +5,7 @@ classes: [RuButtonGroup]
 selectors: [ru-button-group]
 showcase: /act-button-group
 summary: Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together
-layer: +1 (one surface; the buttons inside paint nothing)
+layer: one surface, a quiet fill (secondary) or the +1 ruby cap (primary); the buttons inside paint nothing
 related: [button, icon-button, split-button, toolbar, segmented-control]
 ---
 
@@ -43,19 +43,18 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-button-group` | `variant: 'primary' \| 'secondary' \| 'raised' = 'raised'` |
+| `ru-button-group` | `variant: 'primary' \| 'secondary' = 'secondary'` |
 <!-- api:end -->
 
 ## Options
 
 | Variant | Surface | Use it for |
 |---|---|---|
-| `raised` (default) | +1 control cap | Toolbars and forms, next to other controls |
-| `secondary` | Quiet neutral fill | Dialogs and dense rows |
+| `secondary` (default) | Quiet neutral fill | Toolbars, forms, dialogs and dense rows |
 | `primary` | Ruby pillow cap | A pager or pair where one button is the main action |
 
 - The group has only `variant`. Set `size` and `disabled` on each child button.
-- Icon-only children work: `<button ruIconButton variant="raised" ...>` inside the group.
+- Icon-only children work: `<button ruIconButton ...>` inside the group.
 
 ## Patterns
 
@@ -66,10 +65,10 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
   <button ruButton [iconEnd]="next">Next</button>
 </ru-button-group>
 
-<!-- Icon-only alignment tools on the raised default -->
+<!-- Icon-only alignment tools on the quiet default -->
 <ru-button-group aria-label="Align">
-  <button ruIconButton variant="raised" [icon]="left" aria-label="Left"></button>
-  <button ruIconButton variant="raised" [icon]="center" aria-label="Center"></button>
+  <button ruIconButton [icon]="left" aria-label="Left"></button>
+  <button ruIconButton [icon]="center" aria-label="Center"></button>
 </ru-button-group>
 
 <!-- Size on each child, not on the group -->
@@ -83,7 +82,7 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 
 - Keep every segment the same size and height as its neighbours in the row.
 - Group only actions that answer one question together. Unrelated actions get their own buttons.
-- Use the raised default in toolbars and forms. Use `primary` only when one segment is the main
+- Use the quiet default in toolbars and forms. Use `primary` only when one segment is the main
   action of the pair.
 - Disable one segment and the rest stay live. If every segment is disabled, the group dims as one
   unit.
@@ -102,4 +101,3 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 - `size` and `disabled` on the group do nothing. Set them on each button.
 - Children must be `ruButton` or `ruIconButton` directly inside the group. The seams and outer
   radii select `.ru-btn` children, so a wrapper element between them breaks the joined shape.
-- The group's `variant` defaults to `raised`, unlike a button (`secondary`).

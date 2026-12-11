@@ -56,6 +56,8 @@
 
 .ru-dialog-surface {
   box-sizing: border-box;
+  // Modal: the deeper float shadow, so a menu opened from it still separates.
+  --s-drop: var(--f1-drop-lift);
   max-height: inherit;
   padding: 22px;
   border-radius: var(--r-card);

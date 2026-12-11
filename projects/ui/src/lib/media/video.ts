@@ -26,7 +26,7 @@ const clock = (s: number) => {
 };
 
 /**
- * A video with a poster and minimal controls: play, a scrubber, time, sound and full screen on a +2
+ * A video with a poster and minimal controls: play, a scrubber, time, sound and full screen on a +1
  * pill that floats over the bottom and fades away while the video plays and the pointer rests. The
  * play button morphs between play and pause. Clicking the picture plays and pauses; the scrubber is
  * an ng-primitives slider (arrow keys seek).
@@ -64,7 +64,7 @@ const clock = (s: number) => {
         (loadedmetadata)="duration.set(video.duration)"
         (volumechange)="muted.set(video.muted)"
       ></video>
-      <div class="ru-video-pill" ruShape ruLayer="2">
+      <div class="ru-video-pill" ruShape ruLayer="1">
         <button ruIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"></button>
         <div
           class="ru-video-scrub"

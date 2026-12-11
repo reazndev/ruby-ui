@@ -1,6 +1,6 @@
 <div #layer class="layer">
   @if (variant() === 'cards') {
-    <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapEl()" ruLayer="1">
+    <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapEl()" ruLayer="-1">
       <div #entry class="slot">
         <div class="meta">
           <span class="coin" data-cross="coin" ruShape [style.--coin]="hueVar(from())" [style.--coin-on]="hueOn(from())">{{ from().symbol }}</span>
@@ -31,9 +31,9 @@
       </div>
     </section>
 
-    <button #swapButton ruIconButton round variant="raised" size="lg" class="swap" [icon]="ruArrowUpDown" aria-label="Swap currencies" [style.--turns]="turns()" (click)="swap()"></button>
+    <button #swapButton ruIconButton round variant="secondary" size="lg" class="swap" [icon]="ruArrowUpDown" aria-label="Swap currencies" [style.--turns]="turns()" (click)="swap()"></button>
 
-    <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapEl()" ruLayer="1">
+    <section class="card" [ruShape]="edgeNotch" [ruShapeTarget]="swapEl()" ruLayer="-1">
       <div #result class="slot">
         <div class="meta">
           <span class="coin" data-cross="coin" ruShape [style.--coin]="hueVar(to())" [style.--coin-on]="hueOn(to())">{{ to().symbol }}</span>
@@ -79,7 +79,7 @@
             </span>
           }
         </ru-content-swap>
-        <button ruIconButton round variant="raised" class="swap" [icon]="ruArrowUpDown" aria-label="Swap currencies" [style.--turns]="turns()" (click)="swap()"></button>
+        <button ruIconButton round variant="secondary" class="swap" [icon]="ruArrowUpDown" aria-label="Swap currencies" [style.--turns]="turns()" (click)="swap()"></button>
       </div>
     </div>
   }

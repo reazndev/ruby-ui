@@ -5,7 +5,7 @@ classes: [RuFuse]
 selectors: [ru-fuse]
 showcase: /fuse
 summary: One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece
-layer: +1 (control paint by default; tint and none paint no layer)
+layer: +1 (control paint by default), −1 (well); tint and none paint no layer
 related: [toggle-group, toolbar, rating, selectable-list, sliding-indicator, shape]
 ---
 
@@ -49,14 +49,15 @@ The tray needs `position: relative`. Each item needs `position: relative` too.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'surface' \| 'control' \| 'primary' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`origin: 'centre' \| 'start' = 'centre'`<br>`duration: number = RU_DURATION.move` |
+| `ru-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'float' \| 'control' \| 'primary' \| 'well' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`origin: 'centre' \| 'start' = 'centre'`<br>`duration: number = RU_DURATION.move` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | What it does |
 |---|---|---|
-| `paint` | `control` (default), `surface`, `primary` | A +1 raised paint: a cap, a card, or the ruby cap |
+| `paint` | `control` (default), `float`, `primary` | A +1 paint: a control cap, the float fill, or the ruby cap |
+| `paint` | `well` | A −1 sunken fill, such as selected rows in a list |
 | `paint` | `tint` | A soft selected fill (`--selected-fill`), no layer |
 | `paint` | `none` | No paint; style the surface with CSS |
 | `orientation` | `auto` (default), `horizontal`, `vertical` | The axis items fuse along. `auto` reads the layout |

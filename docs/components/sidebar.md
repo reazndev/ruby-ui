@@ -11,7 +11,7 @@ related: [top-bar, navigation-menu, tabs, breadcrumbs, mobile-tab-bar]
 
 # Sidebar
 
-A collapsible app sidebar with sections, a raised active item that slides between items, and a
+A collapsible app sidebar with sections, a sunken active item that slides between items, and a
 drawer on phones, next to the main content.
 
 ## Use it when / not when
@@ -112,8 +112,8 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 - One active item at a time. Set `active` from the current route, not from a click handler alone.
 - Two or three sections. Fold the secondary ones with `[(open)]` instead of adding a fourth.
 - Badges carry a count only (a number or a short string such as "4" or "9+").
-- Put the page's +1 cards inside `ruSidebarMain`. The chrome behind the sidebar is one step down and
-  the main panel is ground, so cards stay one step up. Don't restyle those layers.
+- Put the page's cards inside `ruSidebarMain`. The chrome behind the sidebar is −1 and the main
+  panel is ground, so −1 cards sink one step again. Don't restyle those layers.
 - Give every item the same icon style. The rail is icons only when collapsed.
 
 ## Accessibility and motion

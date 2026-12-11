@@ -10,23 +10,25 @@
 | Style | The Linear base only: pill controls, 20px cards, Linear colors, ruby primary |
 | Corners | Own SVG shape engine with G2 smoothing 0.6; no CSS `corner-shape`, no CornerKit |
 | Inverted corners | Core shape, drawn by the engine |
-| Depth | Lowkey 3D on every component; four layers (the well merged into the field on 2026-12-10); no raised-on-raised beyond one step |
-| Nesting | Raised cards (the flush, recessed-controls and tray-card options were dropped) |
+| Depth | Lowkey 3D on every component. Superseded on 2026-12-11: lowered first, four layers −2, −1, 0, +1. −1 is the default surface, −2 is automatic for a well inside a −1, and +1 is only for floats, knobs and primary buttons (float and raised merged) |
+| Nesting | Superseded on 2026-12-11: cards are −1 wells, and wells inside them sink to −2 on their own |
 | Hover | Brighten and sink 0.5px; press 1px down |
 | Motion | One global speed; origin, direction, motion blur and no-dead-zone rules (see motion.md) |
 | Toast | Notched-badge version |
 | Overlay engine | ng-primitives' floating-ui positioning for every floating element; CDK only for a11y, layout, scroll lock, drag-drop, table, tree, stepper |
-| Card paint | The card fill (`--s1-*`) is the official +1 surface paint; there are exactly four layers |
+| Card paint | Superseded on 2026-12-11: `--s1-*` is gone; cards use the −1 field paint |
 | Icons | Our own morphable set: Lucide (ISC) and Hugeicons free (MIT) redrawn with round caps and joins, normalized to one fixed anchor count so any icon morphs into any other. Each icon pairs one drawing per set, tagged with its source; Lucide is the default set. Pixel-dot icons are a separate set on one fixed grid |
 | Pixel art | Dot-matrix components (Nothing-style): every dot the same size, animated per dot, for loaders, progress and icons |
 | Positioning exceptions | Morphing popover/dialog the navigation menu panel and the chart crosshair tooltip place their own boxes (they morph out of the trigger or live inside the bar); every other floating element uses ng-primitives' floating-ui |
 | Control heights | One scale for every control: `--h-sm` 28px, `--h-md` 34px, `--h-lg` 40px, each × `--density` |
-| Trigger vs field | Click-to-pick triggers (select, date/time/color triggers, menus) are raised (+1); fields you type into are sunk (−1) |
+| Trigger vs field | Superseded on 2026-12-11: triggers (select, combobox, date, time, color) are −1 fields with a chevron, like the fields you type into |
 | Ruby on gray | `--accent-fg` for every ruby text, icon and mark on a neutral surface; `--accent` only for ruby fills |
-| Layer stacking in apps | App chrome behind a sidebar is one step down, the main panel is ground (0), so +1 cards inside it stay one step up |
+| Layer stacking in apps | App chrome behind a sidebar is −1, the main panel is ground (0), cards inside it are −1 |
 | Contrast | Text roles pass 4.5:1 in both themes (`--fg-3` darkened in light); checkbox, radio and switch outlines reach 3:1 everywhere (the edge is their only cue); soft field wells stay soft by default and get 3:1 edges under `prefers-contrast: more` |
 | Reduced motion | `prefers-reduced-motion` always wins over a stored speed until the user changes speed on purpose; countdown rings hold still; timers pause on hover and focus |
-| Icon buttons | Superseded on 2026-11-20: a ghost G2 square is the default; `variant="raised" round` gives the raised circle |
+| Icon buttons | A ghost G2 square is the default; `round` gives a circle. Superseded on 2026-12-11: the `raised` variant is gone; over photos and video use `variant="float"` |
+| Buttons | 2026-12-11: only primary and danger are raised; secondary is a quiet flat fill; the `raised` variants of button, button group, copy button, chip, tabs and auth form are removed, and `raised` looks of select, listbox, option list and selectable list are renamed (`field`, `thumb`) |
+| Selection | 2026-12-11: the marker on the current item in lists and nav (sidebar, breadcrumbs, pagination, listbox, option list, selectable list, list, accordion tray) is a sunken −1 pill, never raised. Knobs and thumbs of switches, sliders, segmented controls, pill tabs and toolbar toggles stay raised |
 | Control labels | 500 14px for every control label (switch, checkbox, radio, settings row), not the sketch's 400 13px |
 | Colors from a site (showcase) | A Cloudflare Worker (`tools/site-palette`) renders the page with Browser Rendering and picks the ground by painted area and the accent by where it is used; the showcase rebuilds the ruby scale from the accent and tints the neutrals toward the ground in a runtime stylesheet. The library's tokens stay as they are |
 | Font | Figtree Round by default, our own rounded cut of Figtree (2026-12-10). It and plain Figtree ship with the library as woff2 files, so no page loads Google Fonts; privacy browsers such as Helium block it and the fallback font threw centring off |

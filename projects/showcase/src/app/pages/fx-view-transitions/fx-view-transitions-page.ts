@@ -25,7 +25,7 @@ const TABS = [
               <a
                 ruButton
                 size="sm"
-                [variant]="tab === activeTab() ? 'raised' : 'ghost'"
+                [variant]="tab === activeTab() ? 'secondary' : 'ghost'"
                 [routerLink]="tab.path"
                 [attr.aria-current]="tab === activeTab() ? 'page' : null"
                 >{{ tab.label }}</a

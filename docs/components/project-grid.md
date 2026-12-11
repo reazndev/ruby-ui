@@ -5,7 +5,7 @@ classes: [RuProjectGrid]
 selectors: [ru-project-grid]
 showcase: /blk-projects
 summary: A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page
-layer: +1 cards; the open dialog is +2
+layer: −1 cards; the open dialog is +1
 related: [block-frame, bento-grid, morphing-dialog, expand-gallery]
 ---
 

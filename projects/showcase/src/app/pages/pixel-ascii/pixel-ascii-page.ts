@@ -24,7 +24,7 @@ const BLOCKS = ' .·:░▒▓█';
               <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
             </figure>
             <span #replayButton ruFrameAction class="px-replay">
-              <button ruIconButton round variant="raised" [icon]="replayIcon" aria-label="Replay" (click)="scramble.replay()"></button>
+              <button ruIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="scramble.replay()"></button>
             </span>
           </ru-aspect-frame>
         </sc-version>

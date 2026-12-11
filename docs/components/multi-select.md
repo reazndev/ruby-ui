@@ -5,7 +5,7 @@ classes: [RuMultiSelect]
 selectors: [ru-multi-select]
 showcase: /pick-multi-select
 summary: A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees
-layer: −1 field with sunken chips, +2 suggestion panel
+layer: −1 field with sunken chips, +1 suggestion panel
 related: [combobox, listbox, chip, select]
 ---
 

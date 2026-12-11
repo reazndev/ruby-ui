@@ -21,7 +21,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
             <div ruCardHeader><ru-icon [icon]="ruSparkles" /> Projects</div>
             <span class="hero">Ruby UI</span>
             <span class="m">Angular components with G2 corners.</span>
-            <button ruCardAction ruIconButton round variant="raised" size="lg" [icon]="ruArrowUpRight" aria-label="Open"></button>
+            <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="ruArrowUpRight" aria-label="Open"></button>
           </ru-card>
           <ru-card ruBentoItem cols="2">
             <div ruCardHeader>Stars</div>

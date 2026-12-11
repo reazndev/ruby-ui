@@ -5,7 +5,7 @@ classes: [RuDropzone, RuFileList, RuFileItem]
 selectors: [ru-dropzone, ru-file-list, ru-file-item]
 showcase: /field-upload
 summary: Take files by drop, paste or picker, and list each one with progress, size, errors and remove
-layer: −1 (dropzone well), +1 (file rows)
+layer: −1 (dropzone well and file rows)
 related: [progress, inline-alert, button, field]
 ---
 

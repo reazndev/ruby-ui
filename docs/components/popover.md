@@ -5,13 +5,13 @@ classes: [RuPopoverTrigger, RuPopover]
 selectors: [[ruPopoverTrigger], ru-popover]
 showcase: /ovl-popover
 summary: A floating panel anchored to a trigger for content that is more than a list of actions; reach for it for a share link, a small form or a picker
-layer: +2
+layer: +1
 related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialog]
 ---
 
 # Popover
 
-A +2 panel that opens from any trigger element and holds any content, placed by ng-primitives and
+A +1 panel that opens from any trigger element and holds any content, placed by ng-primitives and
 springing out of the trigger.
 
 ## Use it when / not when
@@ -65,14 +65,14 @@ import { RuButton, RuPopover, RuPopoverTrigger, ruShare } from '@reazndev/ruby-u
 
 ```html
 <!-- Icon trigger with an accessible name, and a copy field inside -->
-<button ruIconButton variant="raised" [icon]="share" aria-label="Share" [ruPopoverTrigger]="sharePanel"></button>
+<button ruIconButton variant="secondary" [icon]="share" aria-label="Share" [ruPopoverTrigger]="sharePanel"></button>
 
 <ng-template #sharePanel>
   <ru-popover>
     <p class="title">Share project</p>
     <div class="row">
       <span>ruby.design/p/aurora</span>
-      <button ruIconButton variant="raised" [icon]="copy" aria-label="Copy link"></button>
+      <button ruIconButton variant="secondary" [icon]="copy" aria-label="Copy link"></button>
     </div>
   </ru-popover>
 </ng-template>
@@ -85,7 +85,7 @@ import { RuButton, RuPopover, RuPopoverTrigger, ruShare } from '@reazndev/ruby-u
 
 - Keep it to a title, one line of text and at most one action. A longer form belongs in a dialog.
 - One `primary` button per popover, last, on the right.
-- The panel already is the surface. Don't wrap its content in another raised card.
+- The panel already is the surface. Don't wrap its content in a card.
 - Pick the side of the trigger that has room on screen.
 - Don't open a popover from inside another popover. Use a dialog for the second step.
 

@@ -5,14 +5,14 @@ classes: [RuMenuTrigger, RuSubmenuTrigger, RuMenu, RuMenuItem, RuMenuItemCheckbo
 selectors: [[ruMenuTrigger], [ruSubmenuTrigger], ru-menu, [ruMenuItem], [ruMenuItemCheckbox], [ruMenuItemRadioGroup], [ruMenuItemRadio]]
 showcase: /ovl-menu
 summary: A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions
-layer: +2
+layer: +1
 related: [context-menu, popover, split-button, select, command-menu, button, icon-button]
 ---
 
 # Menu
 
-A +2 dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
-submenus that grow out of the same surface.
+A +1 dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
+submenus that grow out of the same surface. An `ru-kbd` in a row shows as quiet text, not keycaps.
 
 ## Use it when / not when
 
