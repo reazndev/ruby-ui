@@ -4,20 +4,21 @@ group: Foundations
 classes: [RuLayer]
 selectors: [[ruLayer]]
 showcase: /layers
-summary: Sets the five-layer paint (well, field, ground, raised, float) on a shaped element, so depth comes from one token set
+summary: Sets the layer paint (deep, field, ground, raised) on a shaped element, so depth comes from one token set
 layer: none (sets the paint of the layer it is given)
 related: [shape, interactive, sliding-indicator, card-and-notch-card, button]
 ---
 
 # Layer
 
-Sets the paint for one of four layers (field, ground, raised, float) on an element, so depth
+Sets the paint for one of four layers (deep, field, ground, raised) on an element, so depth
 comes from shared tokens instead of hand-picked colors.
 
 ## Use it when / not when
 
-- Use it on every surface to say how deep it sits: a tray is -2, an input is -1, a card or control
-  is +1, a menu, popover, dialog or toast is +2.
+- Use it on every surface to say how deep it sits: a card, panel, tray or input is -1, the page is
+  0, a menu, popover, dialog, toast, knob or primary button is +1. A -1 inside a -1 paints as -2 on
+  its own.
 - Pair it with [shape](shape.md) (`ruShape`) on the same element. On its own it gives a plain CSS
   background, ring and shadow with square corners.
 - Hover and press paint for a clickable element come from [interactive](interactive.md) on the same
@@ -31,9 +32,9 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 ```
 
 ```html
-<div class="card" ruShape ruLayer="1">Card</div>
-<button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="control">Save</button>
-<div class="tray" ruShape ruLayer="-1">…</div>
+<div class="card" ruShape ruLayer="-1">Card</div>
+<div class="menu" ruShape ruLayer="1">Menu</div>
+<span class="knob" ruShape ruLayer="1" ruPaint="control"></span>
 ```
 
 ## API
@@ -41,53 +42,51 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruLayer]` | `ruLayer: -1 \| 0 \| 1 \| 2 = required`<br>`ruPaint: 'surface' \| 'control' \| 'primary' = 'surface'` |
+| `[ruLayer]` | `ruLayer: -2 \| -1 \| 0 \| 1 = required`<br>`ruPaint: 'float' \| 'control' \| 'primary' = 'float'` |
 <!-- api:end -->
 
 ## Options
 
 | `ruLayer` | Name | Use it for |
 |---|---|---|
-| `-2` | Well | Trays, toolbars, code blocks, drop zones |
-| `-1` | Field | Inputs, tracks, selected toggles |
+| `-2` | Deep | A well that must sit deeper than its context. A -1 inside a -1 gets this on its own |
+| `-1` | Field | Cards, panels, trays, inputs, tracks, code blocks, drop zones |
 | `0` | Ground | The page and stages |
-| `1` | Raised | Cards, panels and controls (see `ruPaint`) |
-| `2` | Float | Menus, popovers, dialogs, toasts |
+| `1` | Raised | Floats, knobs and primary buttons (see `ruPaint`) |
 
 `ruPaint` only applies at `+1`:
 
 | `ruPaint` | Looks like | Use it for |
 |---|---|---|
-| `surface` (default) | Card fill | Cards and panels |
-| `control` | Raised control cap | Chips, raised toggles, thumbs and buttons |
+| `float` (default) | Float fill | Menus, popovers, dialogs, toasts |
+| `control` | Raised control cap | Knobs, thumbs, keys and selected toolbar toggles |
 | `primary` | Ruby cap | The one brand-filled element, such as a Go chip |
 
 ## Patterns
 
 ```html
-<!-- A tray holding raised chips: a recessed tray is fine under raised controls -->
-<div class="tray" ruShape ruLayer="-1">
-  <span class="chip" ruShape ruLayer="1" ruPaint="control">Day</span>
-  <span class="chip" ruShape ruLayer="1" ruPaint="control">Week</span>
+<!-- A track holding a raised knob: a recessed track is fine under a raised control -->
+<div class="track" ruShape ruLayer="-1">
+  <span class="knob" ruShape ruLayer="1" ruPaint="control"></span>
 </div>
 
-<!-- A card with a field and one brand action -->
-<div class="card" ruShape ruLayer="1">
+<!-- A card with a field and one brand action: the field paints as -2 on its own -->
+<div class="card" ruShape ruLayer="-1">
   <div class="field" ruShape ruLayer="-1">Search</div>
   <span class="chip" ruShape ruLayer="1" ruPaint="primary">Go</span>
 </div>
 
 <!-- Layer from data -->
-<div ruShape [ruLayer]="item.layer" [ruPaint]="item.paint ?? 'surface'">…</div>
+<div ruShape [ruLayer]="item.layer" [ruPaint]="item.paint ?? 'float'">…</div>
 ```
 
 ## Design advice
 
-- Step one layer at a time. A +1 card may hold -1 fields, -2 trays and +1 controls. Don't put +1 on
-  +1 without a step between.
+- Most of the screen sinks. Cards, panels and fields are -1; only floats and what you grab rise to
+  +1. Nothing stacks beyond +1.
 - Keep `primary` rare, one per view, like the button's primary.
 - Show depth with the layer, not with extra borders or shadows.
-- Use `surface` for a card and `control` for anything clickable inside it.
+- Use `float` for popups and `control` for knobs and thumbs.
 
 ## Accessibility and motion
 
@@ -97,6 +96,6 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 
 ## Gotchas
 
-- `ruLayer` is required. The value is rounded and clamped to -2 to 2, so `3` becomes `2`.
+- `ruLayer` is required. The value is rounded and clamped to -2 to 1, so `2` becomes `1`.
 - `ruPaint` does nothing off `+1`; `data-paint` is only set there.
 - Without `ruShape` the element has square corners unless you set `border-radius` yourself.

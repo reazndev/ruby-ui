@@ -126,9 +126,9 @@ host: { class: 'ru-lightbox', 'data-theme': 'dark' },
       (keydown)="onKey($event)"
     >
       <img #img class="ru-lightbox-img" [src]="current().fullSrc()" [alt]="alt()" draggable="false" />
-      <button ruIconButton round variant="raised" class="ru-lightbox-close" [icon]="closeIcon" aria-label="Close" (click)="close()"></button>
+      <button ruIconButton round variant="float" class="ru-lightbox-close" [icon]="closeIcon" aria-label="Close" (click)="close()"></button>
       @if (data.items.length > 1) {
-        <div class="ru-lightbox-pager" ruShape ruLayer="2">
+        <div class="ru-lightbox-pager" ruShape ruLayer="1">
           <button ruIconButton round size="sm" [icon]="prevIcon" aria-label="Previous image" (click)="page(-1)"></button>
           <span class="ru-lightbox-count"><ru-sliding-number [value]="data.index() + 1" /><span>/ {{ data.items.length }}</span></span>
           <button ruIconButton round size="sm" [icon]="nextIcon" aria-label="Next image" (click)="page(1)"></button>

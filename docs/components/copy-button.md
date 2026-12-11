@@ -5,7 +5,7 @@ classes: [RuCopyButton]
 selectors: [button[ruCopyButton]]
 showcase: /act-copy-button
 summary: A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens
-layer: +1 with text (secondary); none as an icon-only ghost; `variant` overrides
+layer: quiet fill with text (secondary); none as an icon-only ghost; `variant` overrides
 related: [icon-button, button, code-block, toast-card]
 ---
 
@@ -40,7 +40,7 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruCopyButton]` as ruCopyButton | `value: string = required`<br>`variant: 'ghost' \| 'secondary' \| 'raised' \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled |
+| `button[ruCopyButton]` as ruCopyButton | `value: string = required`<br>`variant: 'ghost' \| 'secondary' \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled |
 <!-- api:end -->
 
 ## Options
@@ -49,7 +49,6 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 |---|---|
 | Icon only, no `variant` | Ghost square; the morphing icon is the whole feedback |
 | Text, no `variant` | Quiet secondary; the label swaps to `copiedLabel` |
-| `variant="raised"` | Raised control cap, e.g. in a card corner or a raised toolbar |
 | `variant="ghost"` or `"secondary"` | Forces the paint, whatever the content |
 
 - `size`: `sm`, `md` (default), `lg`.
@@ -61,10 +60,10 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 ## Patterns
 
 ```html
-<!-- Command in a snippet box: a small raised copy control at the end -->
+<!-- Command in a snippet box: a small quiet copy control at the end -->
 <div class="snippet">
   <code>npm i @reazndev/ruby-ui</code>
-  <button ruCopyButton variant="raised" size="sm" [value]="command" aria-label="Copy command"></button>
+  <button ruCopyButton variant="secondary" size="sm" [value]="command" aria-label="Copy command"></button>
 </div>
 
 <!-- Labelled, with its own confirmation text -->

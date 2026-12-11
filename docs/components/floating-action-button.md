@@ -5,7 +5,7 @@ classes: [RuFab]
 selectors: [button[ruFab]]
 showcase: /act-fab
 summary: A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
-layer: +1 ruby cap with the +2 float shadow
+layer: +1 ruby cap with the float shadow
 related: [button, icon-button, mobile-tab-bar, dock]
 ---
 

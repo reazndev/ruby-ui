@@ -69,7 +69,7 @@ columns span 2. Below 300px it is one column.
   <ru-card ruBentoItem cols="2" rows="2">
     <div ruCardHeader>Projects</div>
     <span class="hero">Ruby UI</span>
-    <button ruCardAction ruIconButton round variant="raised" [icon]="arrowUpRight" aria-label="Open"></button>
+    <button ruCardAction ruIconButton round variant="secondary" [icon]="arrowUpRight" aria-label="Open"></button>
   </ru-card>
   <ru-card ruBentoItem layer="0">…</ru-card>
 </ru-bento>
@@ -77,7 +77,7 @@ columns span 2. Below 300px it is one column.
 <!-- A cell notched into its neighbour: the corner action sits at the bottom right -->
 <ru-card ruBentoItem notch="bottom-right">
   <div ruCardHeader>Credits</div>
-  <button ruCardAction ruIconButton round variant="raised" [icon]="plus" aria-label="Add"></button>
+  <button ruCardAction ruIconButton round variant="secondary" [icon]="plus" aria-label="Add"></button>
 </ru-card>
 
 <!-- A two-column grid that never folds -->
@@ -89,7 +89,7 @@ columns span 2. Below 300px it is one column.
 - Use two or three sizes, not one size per tile. Put the largest span where the eye starts.
 - Give every tile a header or a clear label. Equal borders make tiles read by their size alone.
 - Use one `rowHeight` for the whole grid. Per-tile heights break the rhythm.
-- Use `layer="0"` for secondary tiles and the raised layer for the main ones.
+- Use `layer="0"` for secondary tiles and the default −1 for the main ones.
 
 ## Accessibility and motion
 

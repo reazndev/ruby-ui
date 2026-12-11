@@ -5,7 +5,7 @@ classes: [RuCtaBand]
 selectors: [ru-cta-band]
 showcase: /blk-cta
 summary: A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page
-layer: -2 (ripple well) or +1 (ruby band)
+layer: −1 (ripple well) or +1 (ruby band)
 related: [block-frame, hero, footer]
 ---
 
@@ -89,5 +89,5 @@ Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `al
 ## Gotchas
 
 - The `ripple` field only draws with the `ripple` look; on `ruby` there is no grid.
-- The band paints its own surface, so do not put it inside another raised card; it would sit two
+- The band paints its own surface, so do not put it inside a card; it would sit two
   layers deep.

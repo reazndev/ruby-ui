@@ -34,7 +34,7 @@ import { floatConfig, floatMotion } from './float';
 export class RuPopoverTrigger {}
 
 /**
- * A floating panel on layer +2. Once floating-ui has placed it, it springs in from a slight scale
+ * A floating panel on layer +1. Once floating-ui has placed it, it springs in from a slight scale
  * with its transform origin on the trigger, so it grows out of what opened it.
  */
 @Component({
@@ -44,7 +44,7 @@ export class RuPopoverTrigger {}
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpPopover],
   host: { class: 'ru-popover ru-float' },
-  template: `<div class="ru-float-surface" ruShape ruLayer="2"><ng-content /></div>`,
+  template: `<div class="ru-float-surface" ruShape ruLayer="1"><ng-content /></div>`,
   styleUrl: './popover.scss',
 })
 export class RuPopover {

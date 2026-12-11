@@ -40,15 +40,13 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
   the ruby brand.
 - Ruby 700 = `#a50f18` and 800 = `#8a0c14` (pinned). Extras: ruby bright `#dc1826`, ruby deep
   `#760810`, used in the 108° ruby gradient from rubylabs.design.
-- Neutrals are warm off-whites (gray hue 70°): page `#eceae6` / `#161513`, raised cards `#f9f7f3`.
-  Pure white read as clinical, so no surface is `#fff`. The light ground sits a step below the
-  cards, so cards lift by tone instead of by rings. The dark ground sits one small step above
+- Neutrals are warm off-whites (gray hue 70°): page `#eceae6` / `#161513`, floats `#f9f7f3`.
+  Pure white read as clinical, so no surface is `#fff`. Cards sink a step below the ground, and
+  floats lift above it by tone. The dark ground sits one small step above
   Linear's `#0f1011` so text can be softer. Gray 1000, the primary text, is `#2b2621` in light and
   `#dad8d5` in dark, not black and white, so text never glares.
-- A −1 well sits a step below whatever it is cut into: darker than the ground on the ground, light
-  inside cards and popovers. Raised layers point the well tokens at `--raised-*` copies
-  (`WELLS_ON_GROUND` in `sketch/src/layers.js`). Dark gray 900 sits close
-  to it (`#aeaaa5`). Decided 2026-12-10.
+- A well sits a step below whatever it is cut into: darker than the ground on the ground, deeper
+  again inside a card, light inside popovers (`CONTEXTS` in `sketch/src/layers.js`, see Layers).
 - Every 900 text step passes 4.5:1 on the page in both themes.
 - In the library the scales are SCSS maps (`projects/ui/styles/_palette.scss`, `_layers.scss`),
   generated from the sketch with `node sketch/tools/export-scss.js`. Edit the sketch, then export.
@@ -69,7 +67,7 @@ themes that subtree.
 
 `--accent-fg` is ruby for marks, icons and text on neutral surfaces: a radio dot, a switch icon,
 a chart line. `--accent` (ruby 700) is a fill and reads too dark on the dark layers (2.4:1), so
-dark mode lifts ruby bright 15% toward white: 4.9:1 on the ground, 4.6:1 on +1, 4.3:1 on +2. Light
+dark mode lifts ruby bright 15% toward white: 4.9:1 on the ground, 4.3:1 on +1 floats, more on the darker wells. Light
 mode uses ruby 700 (7.5:1). Use `--accent` for ruby fills and `--accent-fg` for ruby on gray.
 
 `--selected-fill` / `--selected-fill-hot` tint selected rows and pressed toggles (`--fg` at 8% /
@@ -142,34 +140,40 @@ heavier.
 
 ## Layers
 
-There is one recessed layer. A separate −2 well (trays, code blocks, drop zones) was merged into the
-−1 field on 2026-12-10: in dark mode the two were a few hex steps apart, so the extra ring and inner
-shadow added noise without a hierarchy anyone could see. A field that sits inside a tray is the one
-case that needs care; see "Fields inside trays" below.
+Lowered first (decided 2026-12-11). Most of the screen sinks: cards, panels, fields, triggers and
+trays are −1. Only what floats or what you grab rises to +1. Fewer raised surfaces means fewer
+shadows, highlights and rings on one screen.
 
 | Layer | Name | Used for | Paint bundle |
 | --- | --- | --- | --- |
-| +2 | Float | Menus, popovers, dialogs, toasts | `--p2-*` |
-| +1 | Raised | Buttons (`--p1-*`), cards and panels (`--s1-*`) | `--p1-*`, `--s1-*` |
-| 0 | Ground | Page, stages | `--g0-*` |
-| −1 | Field | Inputs, trays, toolbars, tracks, code blocks, drop zones, selected toggles | `--n1-*` |
+| +1 | Raised | Floats: menus, popovers, dialogs, drawers, toasts, dragged items (`ruPaint="float"`, the default). Knobs: switch knob, slider thumb, segmented and pill-tab thumbs, selected toolbar toggles, number-field steppers, kbd keys (`control`). Primary and danger buttons (`primary`) | `--f1-*`, `--p1-*`, `--pri-*` |
+| 0 | Ground | Page, main panel | `--g0-*` |
+| −1 | Field | Cards, panels, tables, tab panels, inputs, select/date/color triggers, trays, toolbars, tracks, code blocks, drop zones | `--n1-*` |
+| −2 | Deep | A −1 cut into a −1: a field in a card, a track in a panel. Automatic | `--n1-*` (deep copies) |
 
 - Each bundle has `top`, `bot` (fill gradient), `ring`, `hl` (top edge highlight), `shade` (bottom
   edge), `inset` (inner shadow for wells) and `drop` (a CSS `filter` list of `drop-shadow()`s).
   `--p1-*` also has hover values (`hover-top`, `hover-bot`, `hover-ring`, `hover-hl`,
   `hover-shade`, `drop-hover`).
-- Buttons and cards share +1 but use different fills, so a button on a card still stands out.
-- No raised-on-raised beyond one step. Down-then-up (tray holding raised buttons) is fine.
-- App shells (`ru-sidebar`): the chrome behind the sidebar is −1 (field tone, flat, with a ring),
-  the main panel is ground (0) with a ring, so +1 cards inside it stay one step up. On phones the
-  main panel is the whole screen and the sidebar is a +2 drawer.
-
-### Fields inside trays
-
-A tray and a field are both −1 now, so a field inside a tray (a search field in a toolbar, the
-auth form's `lowered` surface) shares its fill. It still reads, because the field draws its own
-ring and inner shadow. Don't give it a raised fill to separate it; if a field gets lost, take the
-tray away instead.
+- **Wells follow what they are cut into.** The well tokens (`--n1-top`, `--n1-bot`, `--n1-inset`,
+  `--n1-drop`, `--l-n1-bg`, `--l-n1`) have four copies in `sketch/src/layers.js`: on the ground,
+  inside a −1 (`--deep-*`, the −2 step), inside a +1 (`--raised-*`) and inside a −1 in a +1
+  (`--raised-deep-*`). `shape.paint()` repoints them: a −1 surface hands `--deeper-*` to its
+  children, the ground resets them, a +1 surface hands down the raised copies. So nobody writes
+  `ruLayer="-2"` except for the rare well that must sit deeper than its context says, and a −1
+  inside a −2 stays −2.
+- **Selection is never raised.** The marker on the current item in a list or nav (sidebar, breadcrumbs, pagination,
+  listbox, option list, selectable list, list, accordion tray) is a sunken −1 pill. Knobs and
+  thumbs you drag or that switch a control stay raised.
+- **Buttons:** only primary and danger rise. Secondary is a quiet flat fill. Controls that sit on
+  photos or video use `variant="float"`, so they stay readable.
+- **Modal floats** (dialogs, drawers) use `--f1-drop-lift`, a deeper shadow, so a menu opened from
+  them still separates.
+- `--surface` is the fill of the nearest painted surface, for children that must match what they
+  sit on (chart cutouts, badge rings, table rows).
+- App shells (`ru-sidebar`): the chrome behind the sidebar is −1, the main panel is ground (0), and
+  cards inside it are −1 again. On phones the sidebar is a +1 drawer.
+- Floats sit on the same +1 fill as knobs; nothing stacks beyond +1.
 
 ## Breakpoints
 
@@ -215,13 +219,13 @@ corners match everywhere and work in every browser.
   redraw only writes paths. Kind settings are CSS lengths (`--notch-gap`, `--notch-shoulder`,
   `--tab-join`, `--split-gap`, `--join-radius`, `--neck`, `--neck-radius`); `setVars()` and
   `animateTo()` override them from JS.
-- **Layers:** `ruLayer="-2|-1|0|1|2"` sets the `--s-*` paint from the bundle, with hover and pressed
-  paint when the element also has `ruInteractive`. On +1, `ruPaint` picks `surface` (cards, `--s1-*`,
-  the default), `control` (raised controls, `--p1-*`) or `primary` (ruby fill, `--pri-*`).
+- **Layers:** `ruLayer="-2|-1|0|1"` sets the `--s-*` paint from the bundle, with hover and pressed
+  paint when the element also has `ruInteractive`. On +1, `ruPaint` picks `float` (popups,
+  `--f1-*`, the default), `control` (knobs, `--p1-*`) or `primary` (ruby fill, `--pri-*`).
 - **Buttons:** `primary` and `danger` wear the pillow cap (the call to action). `secondary`, the
   default, is a quiet neutral fill (`data-paint="quiet"`, tweak with `--btn-quiet` and
-  `--btn-quiet-hover`) that does not stand out. `raised` is the +1 control cap used by triggers,
-  toolbars and icon buttons on a tray. `ghost` has no layer until hovered.
+  `--btn-quiet-hover`) that does not stand out. `float` is the +1 popup paint for controls over
+  photos and video. `ghost` has no layer until hovered.
 - **Fallback:** until the engine draws (SSR, no JS), a `[data-layer]` element paints a plain CSS
   gradient and 1px ring with its own G1 corners. The engine sets `data-shaped` once drawn.
 

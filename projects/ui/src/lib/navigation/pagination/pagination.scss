@@ -14,9 +14,9 @@
   }
 }
 
-// One −1 tray holds the arrows and the numbers; only the current page is raised.
+// One −1 tray holds the arrows and the numbers; the current page sinks one step deeper.
 .ru-pages {
-  @include shape.paint('n2');
+  @include shape.paint('n1');
   position: relative;
   display: flex;
   align-items: center;
@@ -79,7 +79,7 @@
 }
 
 .ru-pages-thumb {
-  @include shape.paint('p1');
+  @include shape.paint('n1');
   z-index: 0;
   border-radius: var(--r);
 

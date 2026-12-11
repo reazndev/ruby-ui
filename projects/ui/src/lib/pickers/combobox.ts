@@ -60,7 +60,7 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
       </button>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
-        <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="2">
+        <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
           <ru-option-list
             [ruSkeleton]="loading()"
             [active]="cb.activeDescendantManager.id()"

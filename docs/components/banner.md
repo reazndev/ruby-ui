@@ -5,13 +5,13 @@ classes: [RuBanner]
 selectors: [ru-banner]
 showcase: /fb-banner
 summary: A full-width notice across the top of a page or panel that applies to the whole view, with a status icon and optional action and dismiss
-layer: +1 (the bar is a raised card)
+layer: −1 (the bar is a recessed card)
 related: [inline-alert, toast-card, status-dot, empty-state-block]
 ---
 
 # Banner
 
-A raised card across a page or panel that carries one status notice, with a status icon, an
+A recessed card across a page or panel that carries one status notice, with a status icon, an
 optional action and an optional dismiss that collapses its height.
 
 ## Use it when / not when
@@ -84,7 +84,7 @@ import { RuBanner, RuButton } from '@reazndev/ruby-ui';
 - Use `danger` only for something broken now, and `warning` for something that will break soon.
 - Make a banner dismissible only when the user can safely ignore it. A failing payment is not.
 - Keep the text to one or two sentences. The action goes in the banner, not in a second line of text.
-- Place it outside cards. It is a +1 surface, so inside a +1 card it would be raised on raised, which the layer rules do not allow.
+- Place it outside cards. It is a card itself, so inside another card it would sink a second step.
 
 ## Accessibility and motion
 

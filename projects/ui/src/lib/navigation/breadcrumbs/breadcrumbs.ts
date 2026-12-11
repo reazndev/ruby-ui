@@ -37,7 +37,7 @@ export interface RuCrumb {
 }
 
 /**
- * The path to the current page (the last item), in a −1 tray with the current page as a raised
+ * The path to the current page (the last item), in a −1 tray with the current page as a sunken
  * pill and a hover pill on the nearest crumb. When the trail is longer than `max`, the middle
  * folds into a menu. New crumbs slide in from the right as you go deeper.
  *

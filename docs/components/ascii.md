@@ -63,7 +63,7 @@ import { RuAscii } from '@reazndev/ruby-ui';
 <figure ruAscii trigger="view" color="--fg" cell="10" [pointer]="false" #ascii="ruAscii" class="fill">
   <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
 </figure>
-<button ruIconButton round variant="raised" [icon]="replayIcon" aria-label="Replay" (click)="ascii.replay()"></button>
+<button ruIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="ascii.replay()"></button>
 
 <!-- A ruby video loop with the block ramp, scrambled on hover -->
 <figure [ruAscii]="blocks" trigger="hover" color="--ruby-900" cell="8" [pointer]="false" class="fill">

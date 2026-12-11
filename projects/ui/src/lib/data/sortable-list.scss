@@ -1,4 +1,4 @@
-// Sortable list. The dragged item lifts to +2 on the spring; the others make room on ease-in-out.
+// Sortable list. The dragged item lifts to +1 on the spring; the others make room on ease-in-out.
 
 .ru-sortable {
   --item-h: calc(48px * var(--density));
@@ -106,7 +106,7 @@
 }
 
 // The lifted copy. CDK moves the wrapper with a transform; the item inside it scales, so the
-// scale never multiplies that translation. Float layer, a little larger on the spring, and it
+// scale never multiplies that translation. Float paint, a little larger on the spring, and it
 // settles back as it drops into the slot.
 .ru-sortable-preview {
   inset: 0 auto auto 0;

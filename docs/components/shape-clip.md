@@ -28,7 +28,7 @@ import { RuLayer, RuShape, RuShapeClip } from '@reazndev/ruby-ui';
 ```
 
 ```html
-<figure ruShape ruLayer="1" class="cover">
+<figure ruShape ruLayer="-1" class="cover">
   <img ruShapeClip src="cover.jpg" alt="Project cover" />
 </figure>
 ```
@@ -55,9 +55,9 @@ notches with `ruShape` (its `kind` and `target`), and the paint with `ruLayer`.
 
 ```html
 <!-- Notched cover: the action sits in the cut, outside the clip -->
-<figure ruShape [ruShape]="notch" [ruShapeTarget]="open" ruLayer="1" class="cover">
+<figure ruShape [ruShape]="notch" [ruShapeTarget]="open" ruLayer="-1" class="cover">
   <img ruShapeClip src="cover.jpg" alt="Project cover" />
-  <button #open ruIconButton round variant="raised" [icon]="expand" aria-label="Open"></button>
+  <button #open ruIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
 </figure>
 ```
 

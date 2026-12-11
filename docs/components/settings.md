@@ -4,14 +4,14 @@ group: Page-level patterns
 classes: [RuSettingsSection, RuSettingsRow]
 selectors: [ru-settings-section, ru-settings-row]
 showcase: /pat-settings
-summary: A titled group of settings rows, each a label, an optional description and one control, on one raised card; reach for it for any preferences page
-layer: +1 card
+summary: A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page
+layer: −1 card
 related: [switch, segmented-control, select, save-bar, theme-and-motion-settings]
 ---
 
 # Settings
 
-A settings group: a heading and description above one raised card of rows, each row a label, an optional description and one control on the right.
+A settings group: a heading and description above one card of rows, each row a label, an optional description and one control on the right.
 
 ## Use it when / not when
 
@@ -86,7 +86,7 @@ import { RuSettingsRow, RuSettingsSection, RuSegmented, RuSwitch, RuToggle } fro
 - One topic per section. Name it in sentence case with a noun ("Notifications").
 - One control per row. Use a switch for on or off, a segmented control for two to four options, a select for more.
 - Keep descriptions to a line. Say the effect ("A daily digest"), not the feature.
-- Do not put a card inside a section or a row. The section's card is the one raised layer.
+- Do not put a card inside a section or a row. The section's card is the one surface.
 - Use `aside` only where the container is wide; in a narrow container it stacks anyway.
 
 ## Accessibility and motion
@@ -100,4 +100,4 @@ import { RuSettingsRow, RuSettingsSection, RuSegmented, RuSwitch, RuToggle } fro
 
 - `label` is required on every row. Without it the control has no name.
 - Put `loading` on the section, not on each row. The row labels are exempt from the skeleton on purpose.
-- The card is +1. A second raised wrapper inside it stacks a layer, which the one-step rule in [design.md](../design.md) forbids.
+- The card is −1. A second wrapper inside it sinks another step to −2 and reads as a nested well.

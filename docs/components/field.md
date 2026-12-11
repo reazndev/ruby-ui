@@ -83,7 +83,7 @@ import { RuField, RuInput } from '@reazndev/ruby-ui';
 
 - Default to `well`. Use `floating` only where a single field needs its label inside.
 - Use a visible label, not a placeholder alone. The placeholder shows an example value.
-- Keep the field full width of its column; it is a −1 well, so it reads on ground and on raised cards.
+- Keep the field full width of its column; it is a −1 well, so it reads on ground and in cards.
 - Put one icon at the start and at most one trailing control at the end.
 
 ## Accessibility and motion

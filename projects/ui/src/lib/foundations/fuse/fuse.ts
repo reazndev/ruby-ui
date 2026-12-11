@@ -22,8 +22,8 @@ import { ShapeBox, ShapeKind } from '../shape/kinds';
 import { RuPaint } from '../shape/layer';
 import { RuShape } from '../shape/shape';
 
-/** Paint presets for a fused surface: any +1 layer paint, `tint` (`--selected-fill`), or `none` for CSS. */
-export type RuFusePaint = RuPaint | 'tint' | 'none';
+/** Paint presets for a fused surface: any +1 layer paint, `well` (−1), `tint` (`--selected-fill`), or `none` for CSS. */
+export type RuFusePaint = RuPaint | 'well' | 'tint' | 'none';
 
 /** Where a run with no neighbours on grows from: its own centre, or its leading edge like a meter. */
 export type RuFuseOrigin = 'centre' | 'start';
@@ -285,7 +285,7 @@ function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
  *   <ru-fuse [items]="items()" [on]="picked()" />
  *   <ru-fuse [items]="pills()" [on]="filled()" paint="primary" />
  *   <ru-fuse items="[ruToolbarItem]" on="[data-layer='1'][data-paint='control']:not([data-disabled])" [maxGap]="1" />
- *   <ru-fuse [items]="rows()" [on]="selected()" [paint]="look() === 'raised' ? 'surface' : 'tint'" />
+ *   <ru-fuse [items]="rows()" [on]="selected()" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
  *   <ru-fuse [items]="[dec, inc]" seam />
  *
  * CSS knobs (all optional, inherited): `--fuse-radius` (default: each item's `border-radius`),
@@ -367,7 +367,7 @@ export class RuFuse {
   readonly items = input<readonly ElementInput[] | string>([]);
   /** Which items are on: boolean array, CSS selector matched per item, or null for all on. */
   readonly on = input<readonly boolean[] | string | null>(null);
-  /** Surface paint: `+1` layer paint (`control`, `surface`, `primary`), `tint`, or `none`. */
+  /** Surface paint: `+1` layer paint (`control`, `float`, `primary`), `well`, `tint`, or `none`. */
   readonly paint = input<RuFusePaint>('control');
   /** Stacking axis; `auto` detects horizontal vs vertical from the items' layout. */
   readonly orientation = input<RuFuseOrientation>('auto');
@@ -382,11 +382,11 @@ export class RuFuse {
 
   protected readonly layer = computed(() => {
     const p = this.paint();
-    return p === 'tint' || p === 'none' ? null : 1;
+    return p === 'tint' || p === 'none' ? null : p === 'well' ? -1 : 1;
   });
   protected readonly paintAttr = computed(() => {
     const p = this.paint();
-    return p === 'tint' || p === 'none' ? null : p;
+    return p === 'tint' || p === 'none' || p === 'well' ? null : p;
   });
 
   private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;

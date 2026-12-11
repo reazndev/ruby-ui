@@ -5,7 +5,7 @@ classes: [RuMorphDialog]
 selectors: [ru-morph-dialog]
 showcase: /show-morph-dialog
 summary: A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations
-layer: +1 card, +2 dialog
+layer: −1 card, +1 dialog
 related: [morphing-popover, dialog-and-alert-dialog, lightbox]
 ---
 

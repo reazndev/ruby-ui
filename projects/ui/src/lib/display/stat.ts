@@ -8,7 +8,7 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
 
 /**
  * A metric: label, value (rolls with the sliding number), an optional trend and an optional goal
- * bar. Put it in a `ru-card` for a stat card: raised by default, or on the ground with a goal.
+ * bar. Put it in a `ru-card` for a stat card: −1 by default, or on the ground with a goal.
  *
  *   <ru-card><ru-stat label="Revenue" [value]="12480" [format]="eur" [trend]="0.124" /></ru-card>
  *   <ru-card layer="0"><ru-stat label="Signups" [value]="312" [goal]="500" /></ru-card>

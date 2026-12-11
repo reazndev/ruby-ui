@@ -5,7 +5,7 @@ classes: [RuButton]
 selectors: [button[ruButton], a[ruButton]]
 showcase: /act-button
 summary: A pill button with a label that runs an action; `primary` marks the one call to action in a view
-layer: +1 (primary and danger use the ruby pillow cap, ghost has no layer)
+layer: +1 for primary, danger and float; secondary is a flat fill, ghost has no layer
 related: [icon-button, split-button, button-group, toggle-button, hold-to-confirm-button, copy-button, link]
 ---
 
@@ -41,7 +41,7 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruButton], a[ruButton]` as ruButton | `variant: 'primary' \| 'secondary' \| 'raised' \| 'ghost' \| 'danger' = 'secondary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`icon: RuIconData \| null = null`<br>`iconEnd: RuIconData \| null = null`<br>from primitive: disabled, loading |
+| `button[ruButton], a[ruButton]` as ruButton | `variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'secondary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`icon: RuIconData \| null = null`<br>`iconEnd: RuIconData \| null = null`<br>from primitive: disabled, loading |
 <!-- api:end -->
 
 ## Options
@@ -51,7 +51,7 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 | `secondary` (default) | Quiet neutral fill, does not stand out | Most buttons: Cancel, Duplicate, Export |
 | `primary` | Ruby pillow cap | The one call to action of a view or dialog |
 | `danger` | Red pillow cap | The confirming step of a destructive action |
-| `raised` | +1 control cap | Triggers and controls in toolbars, next to selects and pickers |
+| `float` | +1 popup paint | Controls over photos and video, so they stay readable |
 | `ghost` | No fill until hover | Dense rows, tertiary actions, inside cards and lists |
 
 - `size`: `md` for forms and dialogs, `sm` for table rows, toolbars and dense panels, `lg` for
@@ -83,8 +83,8 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 - Put the call to action on the trailing side (right in LTR), with the quiet button before it.
 - Use `danger` only on the button that actually destroys, usually inside a confirming dialog; the
   button that opens that dialog stays `secondary` or `ghost`.
-- The quiet `secondary` reads correctly on every layer (0, +1, −1 well, +2 dialog). Don't wrap
-  buttons in an extra raised surface just to make them stand out.
+- The quiet `secondary` reads correctly on every layer (−2, −1, 0, +1 dialog). Don't wrap
+  buttons in an extra surface just to make them stand out.
 - Labels are short verbs in sentence case ("Save changes", not "OK" or "SAVE").
 - Keep sizes consistent within a row; mix variants, not sizes.
 

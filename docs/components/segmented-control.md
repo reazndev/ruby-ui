@@ -91,7 +91,7 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 - Use it where the choice changes what is shown right away (range, view mode). For a choice that
   waits for a submit, a radio group reads better.
 - Put it on ground or on a card. The tray sits one layer down, so it reads on both.
-- Don't wrap a segmented control in a raised surface to make it stand out. It already has its own
+- Don't wrap a segmented control in a surface to make it stand out. It already has its own
   thumb.
 - Pick one look per row: a segmented control next to buttons of other sizes looks broken.
 

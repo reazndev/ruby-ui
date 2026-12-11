@@ -5,7 +5,7 @@ classes: [RuTopBar]
 selectors: [ru-top-bar]
 showcase: /nav-top-bar
 summary: Sticky floating header that hides while the user scrolls down and returns on scroll up; reach for it over long scrolling content
-layer: +2 (floating pill)
+layer: +1 (floating pill)
 related: [sidebar, navigation-menu, tabs, breadcrumbs]
 ---
 

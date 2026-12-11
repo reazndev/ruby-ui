@@ -5,7 +5,7 @@ classes: [RuTabBar]
 selectors: [ru-tab-bar]
 showcase: /nav-tab-bar
 summary: Bottom bar of three to five top-level places for a phone app; reach for it when the app has a few main screens and no sidebar
-layer: "+1 (raised bar), −1 (pill behind the active icon)"
+layer: "+1 (float bar), −1 (pill behind the active icon)"
 related: [tabs, sidebar, top-bar, navigation-menu]
 ---
 

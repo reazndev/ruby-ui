@@ -35,21 +35,20 @@ import { RuPickFloat } from './pick-float';
 import { restingOffset } from '../overlays/float';
 
 /**
- * - `raised`: a +1 control pill.
- * - `quiet`: no paint until hovered or open, for a toolbar that already sits on a raised surface
- *   (a raised pill there would stack two steps).
+ * - `field`: a −1 well with a chevron, like a text field.
+ * - `quiet`: no paint until hovered or open, for toolbars and other dense rows.
  */
-export type RuSelectLook = 'raised' | 'quiet';
+export type RuSelectLook = 'field' | 'quiet';
 
 /**
- * A +1 pill that opens a +2 list to pick one value, on ng-primitives select (arrows, Home/End,
+ * A −1 field that opens a +1 list to pick one value, on ng-primitives select (arrows, Home/End,
  * Enter, Escape, focus return). The panel springs out of the trigger; one highlight slides
  * between rows; the check draws itself on the picked row. Type letters on the closed or open
  * select to jump to an option.
  *
  *   <ru-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
  *   <ru-select search [options]="people" [(value)]="owner" placeholder="Owner" />
- *   <ru-select look="quiet" …/>   a flat label until hovered, for toolbars on a raised surface
+ *   <ru-select look="quiet" …/>   a flat label until hovered, for toolbars
  *
  * `search` puts the library search field on top of the list. It takes focus on open, arrows still
  * move through the options, and results are ranked like the combobox's (cmdk's command score).
@@ -95,8 +94,7 @@ export type RuSelectLook = 'raised' | 'quiet';
   ],
   host: {
     class: 'ru-select ru-interactive',
-    'data-layer': '1',
-    'data-paint': 'control',
+    'data-layer': '-1',
     '[attr.data-look]': 'look()',
     '[attr.data-ru-open]': 'state().open() ? "" : null',
     '(keydown)': 'type($event)',
@@ -113,7 +111,7 @@ export type RuSelectLook = 'raised' | 'quiet';
     <ru-icon class="ru-select-chevron" [icon]="chevrons" />
 
     <div *ngpSelectPortal ngpSelectDropdown [ruPickFloat]="host" [class.ru-pick-float-search]="search()" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
-      <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="2">
+      <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
         <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
              the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
         @if (search()) {
@@ -146,7 +144,7 @@ export type RuSelectLook = 'raised' | 'quiet';
 })
 export class RuSelect<T> {
   readonly options = input.required<readonly RuPickOption<T>[]>();
-  readonly look = input<RuSelectLook>('raised');
+  readonly look = input<RuSelectLook>('field');
   readonly placeholder = input('Select');
   /** A filter field on top of the list. */
   readonly search = input(false, { transform: booleanAttribute });

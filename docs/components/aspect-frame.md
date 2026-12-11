@@ -59,7 +59,7 @@ a `ruFrameAction` element.
 <ru-aspect-frame ratio="7/5" [shape]="notch" [shapeTarget]="open">
   <img src="orbs.jpg" alt="Orbs" />
   <span #open ruFrameAction>
-    <button ruIconButton round variant="raised" [icon]="expand" aria-label="Open"></button>
+    <button ruIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
   </span>
 </ru-aspect-frame>
 
@@ -74,7 +74,7 @@ In the component: `protected readonly notch = notchShape;` (imported from `@reaz
 ## Design advice
 
 - Use 7/5 for covers in a grid, 16/9 for video, and `1` for square media.
-- Put the action in the notch with a `round`, `raised` icon button, as the showcase does.
+- Put the action in the notch with a `round`, `float` icon button, as the showcase does.
 - Keep important content off the cut corner.
 - The frame fills its parent's width and sets its height from the ratio.
 

@@ -5,7 +5,7 @@ classes: [RuSurface, RuWell]
 selectors: [[ruSurface], [ruWell], ru-well]
 showcase: /lay-surface
 summary: A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits
-layer: −1 to +2 for `ruSurface` (you set it); `ruWell` is −1
+layer: −2 to +1 for `ruSurface` (you set it); `ruWell` is −1
 related: [card-and-notch-card, aspect-frame, stack-cluster-grid, scroll-area]
 ---
 
@@ -29,7 +29,7 @@ import { RuSurface, RuWell } from '@reazndev/ruby-ui';
 ```
 
 ```html
-<div [ruSurface]="1" class="panel">Raised panel</div>
+<div [ruSurface]="-1" class="panel">Panel</div>
 <div ruWell class="drop">Drop files here</div>
 ```
 
@@ -44,23 +44,23 @@ import { RuSurface, RuWell } from '@reazndev/ruby-ui';
 
 ## Options
 
-`ruSurface` takes the layer, −1 to +2. `paint` only applies on +1.
+`ruSurface` takes the layer, −2 to +1. `paint` only applies on +1.
 
 | `paint` | Looks like | Use it for |
 |---|---|---|
-| `surface` (default) | Card and panel cap | Panels and cards |
-| `control` | Raised control cap | Raised controls that sit on +1 |
+| `float` (default) | Float fill | Popovers and other floating panels |
+| `control` | Raised control cap | Knobs and thumbs |
 | `primary` | Ruby fill | One highlighted surface; set the text to `--pri-fg` yourself |
 
-`ruWell` has no inputs. It is always −1 with 6px padding.
+`ruWell` has no inputs. It is −1 with 6px padding, and −2 inside another −1.
 
 ## Patterns
 
 ```html
-<!-- Tray of raised controls: the tray is -2, the buttons sit on +1 -->
+<!-- Tray of controls: the tray is -1, the ghost buttons paint on hover -->
 <div ruWell class="tray">
-  <button ruButton variant="raised">Bold</button>
-  <button ruButton variant="raised">Italic</button>
+  <button ruButton variant="ghost">Bold</button>
+  <button ruButton variant="ghost">Italic</button>
 </div>
 
 <!-- Drop target: a well with an icon and a label -->
@@ -69,17 +69,17 @@ import { RuSurface, RuWell } from '@reazndev/ruby-ui';
   <span>Drop files</span>
 </div>
 
-<!-- Custom popover panel on the float layer -->
-<div [ruSurface]="2" class="popover">…</div>
+<!-- Custom popover panel on +1 -->
+<div [ruSurface]="1" class="popover">…</div>
 ```
 
 Set your own layout in CSS: `.tray { display: flex; gap: 4px; border-radius: var(--r); }`.
 
 ## Design advice
 
-- Pick the layer by meaning: well for what holds controls, ground for the page, raised for cards,
-  float for popovers and dialogs.
-- A raised control inside a well is the intended pairing. A raised card on a raised card is not.
+- Pick the layer by meaning: −1 for cards, panels and what holds controls, ground for the page,
+  +1 for popovers and dialogs.
+- A raised knob inside a well is the intended pairing. A −1 inside a −1 steps down to −2 on its own.
 - Paint comes from the layer tokens. Don't override a surface's background or shadow in CSS; change
   the token in [design.md](../design.md).
 - The surface only sets `display: block` and its radius. Give it your own flex or grid class.

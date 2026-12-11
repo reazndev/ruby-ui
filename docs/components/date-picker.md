@@ -5,7 +5,7 @@ classes: [RuDatePicker]
 selectors: [ru-date-picker]
 showcase: /pick-date-picker
 summary: A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
-layer: +1 trigger (`presets` button, `field`, `segments`), +2 popover
+layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover
 related: [calendar, date-range-picker, time-field, select]
 ---
 
@@ -47,8 +47,8 @@ due = signal<Date | undefined>(undefined);
 
 | `look` | Looks like | Use it for |
 |---|---|---|
-| `presets` (default) | A +1 button with the date text; the popover adds Today, Tomorrow, Next week and No date | Due dates and other common picks |
-| `field` | A raised field showing the date as text | A date that should read like a value in a row of inputs |
+| `presets` (default) | A button with the date text; the popover adds Today, Tomorrow, Next week and No date | Due dates and other common picks |
+| `field` | A −1 field with a chevron, showing the date as text | A date that should read like a value in a row of inputs |
 | `segments` | Day, month and year typed in place, with a calendar button at the end | Users who type dates, or dates far from today |
 
 - `placeholder` defaults to "Pick a date". `aria-label` names the trigger.

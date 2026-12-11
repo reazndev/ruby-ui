@@ -121,7 +121,7 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
     '(animate.leave)': 'leave($event)',
   },
   template: `
-    <div class="ru-file" ruShape ruLayer="1">
+    <div class="ru-file" ruShape ruLayer="-1">
       <ru-icon class="ru-file-icon" [icon]="icon()" morph="spring" />
       <span class="ru-file-main">
         <span class="ru-file-line">

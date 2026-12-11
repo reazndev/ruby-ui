@@ -5,13 +5,13 @@ classes: [RuMessage, RuMessageActions, RuMessageButtons]
 selectors: [ru-message, ru-message-actions, ru-message-buttons]
 showcase: /ai-message
 summary: One chat turn, a user bubble or a full-width answer, with copy, retry, edit and rate actions that show on hover or focus; reach for it for each turn inside a thread
-layer: +1 user bubble, 0 assistant answer
+layer: −1 user bubble, 0 assistant answer
 related: [thread, streaming-text, reasoning-and-tool-call, prompt-composer]
 ---
 
 # Message
 
-One chat turn: a raised bubble for the user, a full-width answer on the ground for the assistant, and an action row that appears on hover or focus.
+One chat turn: a recessed bubble for the user, a full-width answer on the ground for the assistant, and an action row that appears on hover or focus.
 
 ## Use it when / not when
 
@@ -50,7 +50,7 @@ import { RuMessage, RuMessageActions, RuStreamingText } from '@reazndev/ruby-ui'
 
 | Input | Values | Use it for |
 |---|---|---|
-| `from` | `assistant` (default), `user` | User: a +1 bubble on the right, actions beside it on hover screens. Assistant: full width on the ground |
+| `from` | `assistant` (default), `user` | User: a −1 bubble on the right, actions beside it on hover screens. Assistant: full width on the ground |
 | `look` (actions) | `tray` (default), `quiet` | Tray: icon buttons in the −1 action bar with one tooltip that slides between them. Quiet: plain ghost row for dense views |
 | `actions` (actions) | any of `copy`, `retry`, `rate`, `edit` | Defaults to `copy`, `retry`, `rate`. A user message usually gets `copy`, `edit` |
 
@@ -78,7 +78,7 @@ import { RuMessage, RuMessageActions, RuStreamingText } from '@reazndev/ruby-ui'
 - Use the `tray` look for answers. Use `quiet` for user messages or dense views.
 - Pass the full answer to `text`; Copy copies exactly that value.
 - Keep `rating` in your own message data so it survives a re-render.
-- Do not turn answers into bubbles. Only the user's message is raised.
+- Do not turn answers into bubbles. Only the user's message sits in one.
 
 ## Accessibility and motion
 

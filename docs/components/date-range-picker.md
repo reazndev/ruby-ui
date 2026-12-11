@@ -5,7 +5,7 @@ classes: [RuDateRangePicker]
 selectors: [ru-date-range-picker]
 showcase: /pick-date-range
 summary: A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
-layer: +1 trigger (`presets` button or `field`), +2 popover
+layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover
 related: [date-picker, calendar, select]
 ---
 
@@ -47,8 +47,8 @@ to = signal<Date | undefined>(undefined);
 
 | `look` | Looks like | Use it for |
 |---|---|---|
-| `presets` (default) | A +1 button; the popover adds quick ranges beside the calendar | Reports and filters with common periods |
-| `field` | A raised field showing the range as text, in the locale's short format | A range that should read like a value in a form |
+| `presets` (default) | A button; the popover adds quick ranges beside the calendar | Reports and filters with common periods |
+| `field` | A −1 field with a chevron, showing the range as text, in the locale's short format | A range that should read like a value in a form |
 
 - Quick ranges: Last 7 days, Last 30 days, This month, Next 2 weeks. A preset sets both ends and closes.
 - `placeholder` defaults to "Pick dates". `firstDayOfWeek` works as on the date picker.

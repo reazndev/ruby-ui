@@ -95,7 +95,7 @@
 }
 
 .ru-nav-surface {
-  @include shape.paint('p2');
+  @include shape.paint('f1');
   position: absolute;
   inset: 0;
   border-radius: var(--r-card);

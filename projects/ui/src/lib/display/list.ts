@@ -39,13 +39,13 @@ export class RuListItem {
 
 /**
  * - `plain`: rows on the surface around them.
- * - `tray`: rows in a −1 well; the selected row rises out of it.
+ * - `tray`: rows in a −1 well; the selected row sinks into a pill.
  */
 export type RuListLook = 'plain' | 'tray';
 
 /**
  * A vertical list of rows. The row nearest the pointer gets the hover fill (no dead zones between
- * rows), and the selected row sits on a raised (+1) thumb that springs from row to row.
+ * rows), and the selected row sits in a sunken pill that springs from row to row.
  *
  *   <ru-list look="tray">
  *     <a ruListItem href="…" [selected]="…"><ru-icon ruLead … /> Title <span ruMeta>2h</span></a>
@@ -57,7 +57,7 @@ export type RuListLook = 'plain' | 'tray';
 @Component({
   selector: 'ru-list',
   imports: [RuShape, RuLayer, RuIndicator],
-  template: `<span class="ru-list-thumb" ruShape ruLayer="1" [ruIndicator]="selected()"></span><ng-content />`,
+  template: `<span class="ru-list-thumb" ruShape ruLayer="-1" [ruIndicator]="selected()"></span><ng-content />`,
   hostDirectives: [RuShape],
   host: { class: 'ru-list', '[attr.data-look]': 'look()', '[attr.data-layer]': 'look() === "tray" ? -1 : null' },
   styleUrl: './list.scss',

@@ -59,7 +59,6 @@ $on: ':is([data-hover], [data-hot]):not([data-disabled])';
 .ru-card.ru-interactive {
   cursor: pointer;
 
-  &#{$on} > [data-layer='1'] { --s-drop: var(--p1-drop-hover); --s-ring: var(--p1-hover-ring); }
   &#{$on} > [data-layer='0'] { --s-ring: var(--n1-hover-ring); }
   &#{$on} > [data-layer='-1'] { --s-ring: var(--n1-hover-ring); }
   &[data-press] > .ru-card-surface {

@@ -10,9 +10,9 @@
   }
 }
 
-// A −1 tray; the current page is raised.
+// A −1 tray; the current page sinks one step deeper (selection is never raised).
 .ru-crumbs {
-  @include shape.paint('n2');
+  @include shape.paint('n1');
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -85,9 +85,8 @@
 .ru-crumbs-thumb {
   z-index: 0;
   border-radius: var(--r);
-  background: linear-gradient(var(--p1-top), var(--p1-bot));
-  box-shadow: inset 0 1px 0 var(--p1-hl), inset 0 -1px 0 var(--p1-shade), 0 0 0 1px var(--p1-ring);
-  filter: var(--p1-drop);
+  background: var(--l-n1-bg);
+  box-shadow: var(--l-n1);
 }
 
 // New crumbs arrive from the right: you went deeper.

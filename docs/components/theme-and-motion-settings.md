@@ -5,7 +5,7 @@ classes: [RuAppearanceSettings]
 selectors: [ru-appearance-settings]
 showcase: /pat-appearance
 summary: Theme (system, light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
-layer: +1 panel (compact look); tiles sit on the ground
+layer: −1 panel (compact look); tiles sit on the ground
 related: [settings, segmented-control, slider, toggle-button, popover]
 ---
 
@@ -45,7 +45,7 @@ import { RuAppearanceSettings } from '@reazndev/ruby-ui';
 | `look` | Looks like | Use it for |
 |---|---|---|
 | `tiles` (default) | Three theme previews, each drawn in its own theme, a sliding ring on the picked one, and a motion segmented control with a slider | Preferences pages |
-| `compact` | A small raised panel: an icon theme switch and a speed slider | Menus and popovers |
+| `compact` | A small −1 panel: an icon theme switch and a speed slider | Menus and popovers |
 
 Under the hood: `RuTheme` holds the theme mode (`system`, `light`, `dark`) and stores it under `ru-theme`. `RuMotion` holds the speed index and stores it under `ru-speed`.
 
@@ -75,7 +75,7 @@ setInstant() {
 - Use `tiles` on a settings page and `compact` in a menu. Do not show both on one screen.
 - Keep one source of truth: do not add a second theme switch that writes elsewhere.
 - Keep Instant as a choice. It is the default under reduced-motion preferences.
-- Do not put the compact panel on a raised card; it is already +1, and the one-step rule applies.
+- Do not put the compact panel on a card; it is already a −1 panel.
 
 ## Accessibility and motion
 

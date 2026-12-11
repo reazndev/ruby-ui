@@ -34,8 +34,8 @@ import { RuIcon } from '../icons/icon';
 import { ruChevronDown, ruMinus } from '../icons/icons';
 
 /**
- * - `stack`: +1 cards. The open item breaks away with a gap; closed runs fuse into one card. Default.
- * - `tray`: a −1 well of flat rows. The open item rises into a +1 card inside the well.
+ * - `stack`: −1 cards. The open item breaks away with a gap; closed runs fuse into one card. Default.
+ * - `tray`: a −1 well of flat rows. The open item sinks into a deeper card inside the well.
  * - `compact`: dense settings rows with a tighter split; the chevron morphs to a minus.
  */
 export type RuAccordionLook = 'stack' | 'tray' | 'compact';
@@ -89,7 +89,7 @@ function splitShare(a: number, b: number): number {
       class="ru-accordion-stack"
       [ruShape]="look() === 'tray' ? rect : group"
       [ruShapeTargets]="parts()"
-      [ruLayer]="look() === 'tray' ? -1 : 1"
+      ruLayer="-1"
       ruHoverZone=".ru-accordion-trigger"
     >
       <ng-content />
@@ -161,7 +161,7 @@ export class RuAccordion {
   host: { class: 'ru-accordion-item' },
   template: `
     @if (look() === 'tray') {
-      <div #card class="ru-accordion-card" ruShape ruLayer="1"></div>
+      <div #card class="ru-accordion-card" ruShape ruLayer="-1"></div>
     }
     <div class="ru-accordion-head" role="heading" [attr.aria-level]="level()">
       <button class="ru-accordion-trigger" ngpAccordionTrigger ruShape>
@@ -189,7 +189,7 @@ export class RuAccordionItem {
   readonly open = computed(() => this.state().open());
   /** 0 closed, 1 open; overshoots on the bouncy spring. */
   readonly spring = new RuSpring(0, RU_BOUNCE.bouncy);
-  /** The raised card behind the open item in the tray look. */
+  /** The sunken card behind the open item in the tray look (selection is never raised). */
   readonly card = viewChild('card', { read: RuShape });
   private readonly cardEl = viewChild('card', { read: ElementRef<HTMLElement> });
 

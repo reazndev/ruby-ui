@@ -1,5 +1,5 @@
 @use '../../../styles/interactions';
-// The select trigger: a +1 control pill.
+// The select trigger: a −1 field with a chevron, like a text field.
 .ru-select {
   @include interactions.touch-target;
   position: relative;
@@ -54,6 +54,7 @@
   --s-ring: transparent;
   --s-hl: transparent;
   --s-shade: transparent;
+  --s-inset: transparent;
   --s-drop: drop-shadow(0 0 0 transparent);
   color: var(--fg-2);
 

@@ -41,7 +41,7 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
 }
 
 /**
- * A message across the top of a page or panel: a +1 card with the status in a small disc.
+ * A message across the top of a page or panel: a −1 card with the status in a small disc.
  * Dismissing collapses its height, so the content below moves up instead of jumping. `open` is two-way; setting it back to true opens it again.
  *
  *   <ru-banner status="warning" dismissible>
@@ -54,7 +54,7 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
   imports: [RuIcon, RuIconButton, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="bar" ruShape ruLayer="1">
+    <div class="bar" ruShape ruLayer="-1">
       <span class="icon"><ru-icon [icon]="shownIcon()" /></span>
       <div class="text"><ng-content /></div>
       <span class="action"><ng-content select="[ruBannerAction]" /></span>

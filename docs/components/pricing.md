@@ -5,7 +5,7 @@ classes: [RuPricing, RuPriceTierCard]
 selectors: [ru-pricing, ru-price-tier]
 showcase: /blk-pricing
 summary: A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans
-layer: 0 (tiers on the ground); the badged tier is +1
+layer: 0 (tiers on the ground); the badged tier is −1
 related: [block-frame, faq, call-to-action]
 ---
 
@@ -63,7 +63,7 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
   `monthly` or `yearly` value.
 - `yearlyNote`: a short label on the yearly switch, such as "−20%".
 - `currency`: ISO code for the price format (default `EUR`).
-- `badge` on a tier: raises that tier (+1) with the badge on its top edge, cut into the card. The
+- `badge` on a tier: sets that tier on a −1 card with the badge on its top edge, cut into the card. The
   badged tier's button becomes a primary (ruby) button; the others are secondary.
 - `(choose)` on `ru-pricing` emits the tier; on `ru-price-tier` it emits with no payload.
 
@@ -98,11 +98,11 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 - Each tier's button is a normal button; `(choose)` is the only action the block adds.
 - The badge is visible text on the tier. Do not rely on its colour to mark the recommendation.
 - Motion: prices roll to the new value (number flow), tiers stagger in (70 ms at ×1), the badged
-  tier is raised. All scale with the global speed; at Instant the change is immediate.
+  tier sits on its own card. All scale with the global speed; at Instant the change is immediate.
 
 ## Gotchas
 
 - `tiers` is required, and every tier needs both `monthly` and `yearly` numbers.
-- `ru-price-tier` raises a tier only when it has a `badge`; the card's surface is +1 only then.
+- `ru-price-tier` draws a card only when the tier has a `badge`; the surface is −1 only then.
 - The currency is formatted with no decimals (`maximumFractionDigits: 0`); enter prices in whole
   units or format them yourself.

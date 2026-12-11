@@ -21,7 +21,7 @@ export type RuToastStatus = RuStatus | 'loading';
   imports: [RuShape, RuLayer, RuIcon, RuButton, RuIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="surface" ruShape ruLayer="2">
+    <div class="surface" ruShape ruLayer="1">
       <ru-icon #glyph class="glyph" [icon]="glyphIcon()" aria-hidden="true" />
       <span class="text">{{ heading() }}</span>
       @if (actionLabel(); as label) {

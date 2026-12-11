@@ -5,7 +5,7 @@ classes: [RuHero]
 selectors: [ru-hero]
 showcase: /blk-hero
 summary: The opening block of a site: eyebrow, title, lede and actions over a sunken art field; reach for it for the first screen of a landing page
-layer: -2 (art stage); the copy sits on the page ground
+layer: −1 (art stage); the copy sits on the page ground
 related: [block-frame, ascii-art, text-loop, call-to-action]
 ---
 

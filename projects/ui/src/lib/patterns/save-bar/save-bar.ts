@@ -27,7 +27,7 @@ import { RuHotkeys } from '../hotkeys';
 const ARM_MS = 4000;
 
 /**
- * Save or discard pending changes: a floating +2 pill with a note, Discard and Save. Put it after
+ * Save or discard pending changes: a floating +1 pill with a note, Discard and Save. Put it after
  * the form: it rises from the bottom while `dirty` is true and sticks to the bottom of the scroll
  * container, floating over long content. While it shows, ⌘S / Ctrl+S saves and Escape discards.
  * With `confirmDiscard` (the default) the first Escape only asks, and a second one within a few
@@ -44,7 +44,7 @@ const ARM_MS = 4000;
   host: { class: 'ru-save-bar' },
   template: `
     @if (dirty()) {
-      <div #body class="ru-save-bar-body" ruShape ruLayer="2" role="region" aria-label="Unsaved changes" animate.enter="ru-save-bar-in" animate.leave="ru-save-bar-out">
+      <div #body class="ru-save-bar-body" ruShape ruLayer="1" role="region" aria-label="Unsaved changes" animate.enter="ru-save-bar-in" animate.leave="ru-save-bar-out">
         <span class="ru-save-bar-note" [attr.data-armed]="armed() ? '' : null">{{ armed() ? 'Discard changes?' : note() }}</span>
         <button ruButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">Discard</button>
         <button ruButton variant="primary" [loading]="saving()" (click)="save.emit()">Save</button>

@@ -33,16 +33,14 @@ import { RuScrollFade } from '../../layout/scroll-fade';
 
 /**
  * Joined tabs, where the active tab melts into its panel with two concave corners:
- * - `raised`: the panel is a +1 surface (the sketch).
  * - `well`: the panel is a −1 well and the active tab is part of it.
  *
  * Light tabs, with the panel on the ground below the row:
  * - `pill`: a −1 tray with a raised thumb that slides between tabs.
  * - `ghost`: no tray; a −1 thumb under the active tab and a hover pill that follows the pointer.
  */
-export type RuTabsVariant = 'raised' | 'well' | 'pill' | 'ghost';
+export type RuTabsVariant = 'well' | 'pill' | 'ghost';
 
-const JOINED: readonly RuTabsVariant[] = ['raised', 'well'];
 const noSurface: ShapeKind = () => null;
 
 /**
@@ -218,7 +216,7 @@ export class RuTabList {
  *     <div ruTabPanel value="readme">…</div>
  *   </ru-tabs>
  *
- * In the joined variants (raised, well) the join slides from tab to tab with the thumb's spring.
+ * In the joined `well` variant the join slides from tab to tab with the thumb's spring.
  */
 @Component({
   selector: 'ru-tabs',
@@ -242,7 +240,7 @@ export class RuTabList {
   host: { class: 'ru-tabs', '[attr.data-variant]': 'variant()', '[attr.data-fill]': 'fill() ? "" : null' },
 })
 export class RuTabs {
-  readonly variant = input<RuTabsVariant>('raised');
+  readonly variant = input<RuTabsVariant>('well');
   /** Stretch the frame and the active panel to the height the parent gives the tabs (a flex column). */
   readonly fill = input(false, { transform: booleanAttribute });
 
@@ -258,7 +256,7 @@ export class RuTabs {
   private readonly follow = shapeFollower(this.frame, () => [this.join(), this.panels().nativeElement]);
 
   readonly activeTab = computed(() => this.tabs().find((t) => t.active())?.el ?? null);
-  protected readonly joined = computed(() => JOINED.includes(this.variant()));
+  protected readonly joined = computed(() => this.variant() === 'well');
   protected readonly frameKind = computed<ShapeKind>(() => (this.joined() ? joinedTabsShape : noSurface));
   protected readonly join = computed(() => (this.joined() ? (this.list()?.thumb().nativeElement ?? null) : null));
 

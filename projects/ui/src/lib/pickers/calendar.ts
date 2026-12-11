@@ -247,7 +247,7 @@ export class RuCalendarMonth {
     },
     RuShape,
   ],
-  host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : 1' },
+  host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : -1' },
   template: `<ru-calendar-month [view]="view()" [autofocus]="autofocus()" />`,
   styleUrl: './calendar.scss',
 })
@@ -292,7 +292,7 @@ export class RuCalendar {
     },
     RuShape,
   ],
-  host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : 1' },
+  host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : -1' },
   template: `<ru-calendar-month [autofocus]="autofocus()" />`,
   styleUrl: './calendar.scss',
 })
