@@ -40,7 +40,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
   the ruby brand.
 - Ruby 700 = `#a50f18` and 800 = `#8a0c14` (pinned). Extras: ruby bright `#dc1826`, ruby deep
   `#760810`, used in the 108° ruby gradient from rubylabs.design.
-- Neutrals are warm off-whites (gray hue 70°): page `#eceae6` / `#161513`, floats `#f9f7f3`.
+- Neutrals are warm off-whites (gray hue 70°): page `#eceae6` / `#161513`, floats `#f4f2ee`, knob caps `#f9f7f3`.
   Pure white read as clinical, so no surface is `#fff`. Cards sink a step below the ground, and
   floats lift above it by tone. The dark ground sits one small step above
   Linear's `#0f1011` so text can be softer. Gray 1000, the primary text, is `#2b2621` in light and

@@ -29,7 +29,7 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
 ## Design rules
 
 - **Base style:** the Linear base with warm off-white neutrals (dark ground `#161513`, light ground `#eceae6`
-  under `#f9f7f3` cards, layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
+  under `#f4f2ee` floats, layers pulled close together), ruby `#a50f18` as the brand color, pill controls, 20px cards,
   Figtree Round only (self-hosted, no Google Fonts). Values: `docs/design.md`.
 - **Inverted (concave) corners are a cornerstone.** Tabs melt into their panel, cards have notches
   around corner buttons, fused runs share one shape. Always draw them with the shape engine, never
