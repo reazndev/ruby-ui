@@ -4,9 +4,9 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "field-kbd": {
-    "id": "db7b445",
+    "id": "5c84bed",
     "date": "2026-12-11",
-    "title": "Draw the backspace key with the icon set"
+    "title": "Centre key letters by their caps"
   },
   "ovl-menu": {
     "id": "1d32315",
