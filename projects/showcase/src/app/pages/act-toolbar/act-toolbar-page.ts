@@ -26,7 +26,7 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RuToolbar, RuToolbarItem, RuToolbarSeparator, RuIconButton, RuToggleButton, RuButton, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Raised neighbours fuse into one shape.">
+    <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Selected toggles side by side fuse into one shape.">
       <sc-section title="Format: toggle neighbours to fuse and split them">
         <div class="controls">
           <ru-segmented [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface">
@@ -49,16 +49,6 @@ import { SC_KIT } from '../../kit/kit';
           <ru-toolbar-separator />
           <button ruIconButton ruToolbarItem [icon]="link" aria-label="Link"></button>
           <button ruIconButton ruToolbarItem [icon]="code" aria-label="Code"></button>
-        </ru-toolbar>
-      </sc-section>
-
-      <sc-section title="Raised buttons side by side">
-        <ru-toolbar aria-label="Insert">
-          <button ruIconButton ruToolbarItem variant="raised" [icon]="link" aria-label="Link"></button>
-          <button ruIconButton ruToolbarItem variant="raised" [icon]="code" aria-label="Code"></button>
-          <button ruIconButton ruToolbarItem variant="raised" [icon]="list" aria-label="List"></button>
-          <ru-toolbar-separator />
-          <button ruIconButton ruToolbarItem [icon]="bold" aria-label="Bold"></button>
         </ru-toolbar>
       </sc-section>
 
@@ -111,5 +101,4 @@ export class ActToolbarPage {
   protected readonly underline = ruUnderline;
   protected readonly link = ruLink;
   protected readonly code = ruCode;
-  protected readonly list = ruList;
 }

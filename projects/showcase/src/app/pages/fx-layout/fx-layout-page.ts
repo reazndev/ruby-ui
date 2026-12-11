@@ -11,8 +11,8 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
   template: `
     <sc-page title="Layout transition" lede="Elements glide to their new place and size.">
       <div class="fx-controls">
-        <button ruButton variant="raised" [icon]="ruShuffle" (click)="shuffle()">Shuffle</button>
-        <button ruButton variant="raised" [icon]="ruBell" (click)="open.set(!open())">Expand</button>
+        <button ruButton variant="secondary" [icon]="ruShuffle" (click)="shuffle()">Shuffle</button>
+        <button ruButton variant="secondary" [icon]="ruBell" (click)="open.set(!open())">Expand</button>
       </div>
 
       <sc-section>
@@ -23,7 +23,7 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
             }
           </div>
           <div class="dock" [class.open]="open()">
-            <div class="note" ruShape ruLayer="1" ruLayout>
+            <div class="note" ruShape ruLayer="-1" ruLayout>
               <ru-icon [icon]="ruBell" />
               @if (open()) {
                 <span><b>3 new</b> · Linear mentioned you in Shape engine docs</span>

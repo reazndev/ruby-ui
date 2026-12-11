@@ -216,7 +216,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
           }
         </div>
 
-        <aside class="detail" ruShape ruLayer="1" aria-live="polite">
+        <aside class="detail" ruShape ruLayer="-1" aria-live="polite">
           @if (selected(); as icon) {
             <div class="stage" ruShape ruLayer="-1">
               <ru-icon class="hero" [icon]="icon" [set]="shownSet()" [morph]="morph()" />

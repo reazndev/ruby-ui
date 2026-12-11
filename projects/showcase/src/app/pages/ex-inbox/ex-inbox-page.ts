@@ -83,7 +83,7 @@ const NOW = Date.now();
               <button ruIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="!loaded()" (click)="load()"></button>
             </header>
             <ru-selectable-list
-              look="raised"
+              look="thumb"
               [multiple]="false"
               [value]="picked()"
               (valueChange)="open($event[0])"

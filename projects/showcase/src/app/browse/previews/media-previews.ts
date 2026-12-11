@@ -162,8 +162,8 @@ export class CarouselPreview {
       <ru-content-swap class="photo" [key]="index()" distance="40px">
         <img [src]="covers[index()].src" alt="" />
       </ru-content-swap>
-      <button class="close" ruIconButton round variant="raised" size="sm" [icon]="icons.close" aria-label="Close"></button>
-      <div class="pager" ruShape ruLayer="2">
+      <button class="close" ruIconButton round variant="float" size="sm" [icon]="icons.close" aria-label="Close"></button>
+      <div class="pager" ruShape ruLayer="1">
         <button ruIconButton round size="sm" [icon]="icons.prev" aria-label="Previous image"></button>
         <span class="count"><ru-sliding-number [value]="index() + 1" /><span>/ {{ covers.length }}</span></span>
         <button ruIconButton round size="sm" [icon]="icons.next" aria-label="Next image"></button>

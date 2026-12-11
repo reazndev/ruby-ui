@@ -29,7 +29,7 @@ interface BoxItem {
         <div class="controls">
           <ru-segmented [(value)]="paint" aria-label="Paint">
             <button ruToggle="control">Control</button>
-            <button ruToggle="surface">Surface</button>
+            <button ruToggle="float">Float</button>
             <button ruToggle="primary">Primary</button>
             <button ruToggle="tint">Tint</button>
           </ru-segmented>

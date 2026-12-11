@@ -43,7 +43,7 @@ import { LeursCommand, PREFIX, commandId, usage } from './model';
         </ru-meta>
       }
       @if (!command().menu) {
-        <button ruCardAction ruCopyButton variant="raised" [value]="text()" [attr.aria-label]="'Copy ' + text()"></button>
+        <button ruCardAction ruCopyButton variant="secondary" [value]="text()" [attr.aria-label]="'Copy ' + text()"></button>
       }
     </ru-card>
   `,

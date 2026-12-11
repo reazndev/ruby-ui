@@ -105,7 +105,7 @@ export class NavMenuPreview {
   }
 }
 
-/** The raised item slides down the list, then the sidebar folds to its icon rail and back. */
+/** The sunken active item slides down the list, then the sidebar folds to its icon rail and back. */
 @Component({
   selector: 'sc-sidebar-preview',
   imports: [RuSidebar, RuSidebarSection, RuSidebarItem],

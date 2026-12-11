@@ -47,7 +47,7 @@ function demo(surface: RuAuthSurface, label: string): Demo {
 export class PatAuthPage {
   private readonly toaster = inject(RuToaster);
   protected readonly codeLength = signal(6);
-  protected readonly demos = [demo('bare', 'Bare, default'), demo('raised', 'Raised card'), demo('lowered', 'Lowered well')];
+  protected readonly demos = [demo('bare', 'Bare, default'), demo('lowered', 'Lowered well')];
 
   protected send(d: Demo): void {
     const resent = d.step() === 'code';

@@ -30,7 +30,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
         <sc-version name="Lines on ground" label='look="lines", default'>
           <ng-container *ngTemplateOutlet="demo; context: { look: 'lines', density: 'regular', narrow: 'scroll', sel: pickedA, sort: sortA }" />
         </sc-version>
-        <sc-version name="Raised panel" label='look="panel"'>
+        <sc-version name="Panel" label='look="panel"'>
           <ng-container *ngTemplateOutlet="demo; context: { look: 'panel', density: 'regular', narrow: 'stack', sel: pickedB, sort: sortB }" />
         </sc-version>
         <sc-version name="Dense pills" label='look="pills"'>

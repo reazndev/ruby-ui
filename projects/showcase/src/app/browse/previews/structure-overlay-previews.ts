@@ -40,13 +40,13 @@ import { StageFloat } from './stage-float';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button ruButton scStageFloat="popover" [icon]="share" [ruPopoverTrigger]="sharePanel">Share</button>
-    <button ruIconButton scStageFloat="popover" variant="raised" [icon]="settings" aria-label="Invite settings" [ruPopoverTrigger]="invitePanel"></button>
+    <button ruIconButton scStageFloat="popover" variant="secondary" [icon]="settings" aria-label="Invite settings" [ruPopoverTrigger]="invitePanel"></button>
     <ng-template #sharePanel>
       <ru-popover>
         <div class="stack">
           <p class="title">Share project</p>
           <p class="muted">Anyone with the link can view.</p>
-          <div class="link"><span>ruby.design/p/aurora</span><button ruIconButton variant="raised" [icon]="copy" aria-label="Copy link"></button></div>
+          <div class="link"><span>ruby.design/p/aurora</span><button ruIconButton variant="secondary" [icon]="copy" aria-label="Copy link"></button></div>
         </div>
       </ru-popover>
     </ng-template>
@@ -188,7 +188,7 @@ export class HoverCardPreview {
   template: `
     <div><ng-content select="[scTrigger]" /></div>
     <div class="scrim"></div>
-    <div class="panel" ruShape ruLayer="2" role="presentation">
+    <div class="panel" ruShape ruLayer="1" role="presentation">
       <div class="body"><ng-content /></div>
     </div>
   `,
@@ -312,7 +312,7 @@ type DrawerState = 'snap' | 'full' | 'closed' | 'side';
       <span class="line" [style.width.%]="w"></span>
     }
     <div class="scrim"></div>
-    <div class="sheet bottom" ruShape ruLayer="2">
+    <div class="sheet bottom" ruShape ruLayer="1">
       <span class="handle" ruShape ruLayer="-1"></span>
       <p class="title">Studio Aurora</p>
       <p class="muted">Drag up for the full sheet.</p>
@@ -320,7 +320,7 @@ type DrawerState = 'snap' | 'full' | 'closed' | 'side';
         <p class="row"><ru-icon [icon]="r.icon" />{{ r.label }}</p>
       }
     </div>
-    <div class="sheet side" ruShape ruLayer="2">
+    <div class="sheet side" ruShape ruLayer="1">
       <p class="title">Filters</p>
       @for (r of rows; track r.label) {
         <p class="row"><ru-icon [icon]="r.icon" />{{ r.label }}</p>

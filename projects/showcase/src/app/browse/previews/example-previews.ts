@@ -73,7 +73,7 @@ export class DashboardPreview {
   imports: [RuSelectableList, RuOption, RuAvatar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-selectable-list look="raised" [multiple]="false" [value]="[picked()]" aria-label="Conversations">
+    <ru-selectable-list look="thumb" [multiple]="false" [value]="[picked()]" aria-label="Conversations">
       @for (c of conversations; track c.id) {
         <div ruOption [value]="c.id">
           <ru-avatar ruOptionLead [name]="c.name" [size]="28" [status]="c.status" />

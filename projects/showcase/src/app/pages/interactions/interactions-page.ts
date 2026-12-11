@@ -13,7 +13,7 @@ import { NotchDemo } from '../shape/shape-page';
         <button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="control">Save</button>
         <button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="primary">Publish</button>
         <button class="pill" ruShape ruInteractive ruLayer="-1">Field</button>
-        <div class="card" tabindex="0" ruShape ruInteractive ruLayer="1">Card</div>
+        <div class="card" tabindex="0" ruShape ruInteractive ruLayer="-1">Card</div>
         <button class="pill" ruShape ruInteractive ruInteractiveDisabled ruLayer="1" ruPaint="control" disabled>Off</button>
       </sc-section>
 

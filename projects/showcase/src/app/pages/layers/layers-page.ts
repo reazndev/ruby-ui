@@ -10,11 +10,11 @@ interface Tile {
 }
 
 const TILES: Tile[] = [
-  { layer: -1, name: '−1', label: 'Field' },
+  { layer: -2, name: '−2', label: 'Well in a card' },
+  { layer: -1, name: '−1', label: 'Card, panel, field' },
   { layer: 0, name: '0', label: 'Ground' },
-  { layer: 1, name: '+1', label: 'Surface' },
-  { layer: 1, paint: 'control', name: '+1', label: 'Control' },
-  { layer: 2, name: '+2', label: 'Float' },
+  { layer: 1, name: '+1', label: 'Popup, toast' },
+  { layer: 1, paint: 'control', name: '+1', label: 'Knob' },
 ];
 
 @Component({
@@ -22,13 +22,13 @@ const TILES: Tile[] = [
   imports: [SC_KIT, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Layers" lede="Four layers, from a recessed field to a floating popup.">
+    <sc-page title="Layers" lede="Four layers, from a well inside a card to a floating popup. A −1 inside a −1 sinks to −2 on its own.">
       @for (theme of themes; track theme) {
         <sc-section [title]="theme === 'light' ? 'Light' : 'Dark'">
           <div class="board" [attr.data-theme]="theme">
             <div class="tiles">
               @for (t of tiles; track $index) {
-                <div class="tile" ruShape [ruLayer]="t.layer" [ruPaint]="t.paint ?? 'surface'">
+                <div class="tile" ruShape [ruLayer]="t.layer" [ruPaint]="t.paint ?? 'float'">
                   <b>{{ t.name }}</b><span>{{ t.label }}</span>
                 </div>
               }
@@ -39,7 +39,7 @@ const TILES: Tile[] = [
                   <span class="chip" ruShape ruLayer="1" ruPaint="control">{{ b }}</span>
                 }
               </div>
-              <div class="card" ruShape ruLayer="1">
+              <div class="card" ruShape ruLayer="-1">
                 <div class="field" ruShape ruLayer="-1">Search</div>
                 <span class="chip primary" ruShape ruLayer="1" ruPaint="primary">Go</span>
               </div>

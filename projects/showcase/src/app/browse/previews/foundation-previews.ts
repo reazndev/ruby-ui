@@ -71,7 +71,7 @@ export class ColorsPreview {
   }
 }
 
-/** The four layers side by side, from the recessed field to the float; the named one is ringed. */
+/** The four layers side by side, from the well to the float; the named one is ringed. */
 @Component({
   selector: 'sc-layers-preview',
   imports: [RuShape, RuLayer, RuContentSwap],
@@ -105,10 +105,10 @@ export class ColorsPreview {
 })
 export class LayersPreview {
   protected readonly tiles: { level: RuLayerLevel; sign: string; name: string }[] = [
-    { level: -1, sign: '−1', name: 'Field' },
+    { level: -2, sign: '−2', name: 'Well in a card' },
+    { level: -1, sign: '−1', name: 'Card and field' },
     { level: 0, sign: '0', name: 'Ground' },
-    { level: 1, sign: '+1', name: 'Raised' },
-    { level: 2, sign: '+2', name: 'Float' },
+    { level: 1, sign: '+1', name: 'Float' },
   ];
   protected readonly at = signal(2);
 
@@ -124,7 +124,7 @@ export class LayersPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.wide]': 'wide()' },
   template: `
-    <div class="card" [ruShape]="notch" [ruShapeTarget]="corner" ruLayer="1">
+    <div class="card" [ruShape]="notch" [ruShapeTarget]="corner" ruLayer="-1">
       <span class="label">Credits</span>
       <ru-sliding-number class="num" [value]="wide() ? 12480 : 96" />
     </div>

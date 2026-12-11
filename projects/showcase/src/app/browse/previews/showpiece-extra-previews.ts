@@ -87,7 +87,7 @@ type PreloaderKind = 'words' | 'counter';
   imports: [RuShape, RuLayer, RuShapeClip, RuWordsPreloader, RuCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page" ruShape ruLayer="1">
+    <div class="page" ruShape ruLayer="-1">
       <span class="cover" ruShape><img ruShapeClip src="sig/cover-3.jpg" alt="" /></span>
       <b>Ruby Labs</b>
       @for (k of [kind()]; track 'run:' + k) {

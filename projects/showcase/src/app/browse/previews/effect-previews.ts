@@ -32,7 +32,7 @@ import { PreviewState, previewLoop } from '../preview';
   imports: [RuShape, RuLayer, RuAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="fx-card" ruShape ruLayer="1" ruAnimateHeight>
+    <div class="fx-card" ruShape ruLayer="-1" ruAnimateHeight>
       @for (row of rows.slice(0, count()); track row) {
         <div class="row">{{ row }}</div>
       }
@@ -143,7 +143,7 @@ export class TextLoopPreview {
       <ru-icon class="fx-muted" [icon]="sparkles" />
       <ru-content-swap axis="y" [key]="label()"><span ruTextShimmer>{{ label() }}</span></ru-content-swap>
     </span>
-    <div class="fx-card" ruShape ruLayer="1"><span ruTextShimmer>Searching 14 files…</span></div>
+    <div class="fx-card" ruShape ruLayer="-1"><span ruTextShimmer>Searching 14 files…</span></div>
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
@@ -170,7 +170,7 @@ export class TextShimmerPreview {
     @for (r of [run()]; track 'run:' + r) {
       <ul ruStagger [ruStaggerStep]="step()">
         @for (item of items; track item) {
-          <li class="fx-card" ruShape ruLayer="1">{{ item }}</li>
+          <li class="fx-card" ruShape ruLayer="-1">{{ item }}</li>
         }
       </ul>
     }
@@ -216,7 +216,7 @@ const ORDERS = [
       }
     </div>
     <div class="dock" [class.open]="open()">
-      <div class="note" ruShape ruLayer="1" ruLayout>
+      <div class="note" ruShape ruLayer="-1" ruLayout>
         <ru-icon [icon]="bell" />
         @if (open()) {
           <span><b>3 new</b> · Mia mentioned you</span>
@@ -296,7 +296,7 @@ export class TextScramblePreview {
     <article
       class="fx-card"
       ruShape
-      ruLayer="1"
+      ruLayer="-1"
       ruSpotlight
       [style.--ru-spot-x]="spot()?.x"
       [style.--ru-spot-y]="spot()?.y"
@@ -354,7 +354,7 @@ const NOTES = [
   template: `
     <div class="list" [style.translate]="'0 ' + offset() + 'px'">
       @for (n of notes; track n[0]) {
-        <div class="fx-card" ruShape ruLayer="1">
+        <div class="fx-card" ruShape ruLayer="-1">
           <b>{{ n[0] }}</b>
           <span class="fx-muted">{{ n[1] }}</span>
         </div>
