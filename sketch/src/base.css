@@ -256,7 +256,9 @@ section { padding-block: 44px 8px; }
   transition: background-color var(--t-hover) var(--ease-out);
 }
 .mi:is(:hover, [data-hot]), .mi:focus-visible { background-color: var(--hover-fill); outline: none; }
-.mi kbd { margin-left: auto; }
+.mi kbd { min-width: 0; padding: 0; background: none; box-shadow: none; color: var(--fg-3); font-size: 12px; }
+.mi kbd:first-of-type { margin-left: auto; }
+.mi:is(:hover, [data-hot]) kbd { color: var(--fg-2); }
 .mi .ic { color: var(--fg-3); }
 .menu hr { border: 0; height: 1px; background: var(--row-line); margin: 4px 6px; }
 

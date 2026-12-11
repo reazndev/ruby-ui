@@ -96,6 +96,28 @@
   > ru-icon:last-child:not(:first-child) {
     margin-left: auto;
   }
+  // Shortcuts read as quiet text, not keycaps: a menu row is already the thing you press.
+  > .ru-kbd {
+    gap: 4px;
+    color: var(--fg-3);
+    transition: color var(--t-hover) var(--ease-out);
+  }
+  > .ru-kbd .ru-kbd-key {
+    --s-top: transparent;
+    --s-bot: transparent;
+    --s-ring: transparent;
+    --s-hl: transparent;
+    --s-inset: transparent;
+    --s-drop: drop-shadow(0 0 0 transparent);
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    color: inherit;
+    font-size: 12px;
+  }
+  &:is([data-hot], :focus) > .ru-kbd {
+    color: var(--fg-2);
+  }
   // Touch screens have no keys to press, and the row needs the room.
   @media (pointer: coarse) {
     > .ru-kbd {

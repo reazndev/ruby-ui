@@ -12,7 +12,7 @@ related: [context-menu, popover, split-button, select, command-menu, button, ico
 # Menu
 
 A +1 dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
-submenus that grow out of the same surface.
+submenus that grow out of the same surface. An `ru-kbd` in a row shows as quiet text, not keycaps.
 
 ## Use it when / not when
 
