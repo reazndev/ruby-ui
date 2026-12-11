@@ -28,6 +28,13 @@
   font: 500 11px/1 var(--font);
   transition: transform var(--t-press) var(--ease-out);
 
+  > ru-icon {
+    display: block;
+    font-size: 1.25em;
+    // Line up with the cap height of the letters beside it, not the line box.
+    translate: 0 -0.06em;
+  }
+
   // Held keys go down, as a press does everywhere else.
   &[data-press] {
     transform: translateY(1px);
