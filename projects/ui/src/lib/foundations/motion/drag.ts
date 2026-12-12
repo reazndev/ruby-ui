@@ -2,17 +2,22 @@
 
 import type { Easing } from './easing';
 
+/** Targets a press never drags from, so text in them can still be selected. */
+export const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
+
 /**
  * A drag past the end of its range, damped like a rubber band: it follows the pointer less the
  * further it goes and never travels more than `limit` px. `over` is the undamped distance past the end.
  */
 export function rubberBand(over: number, limit: number): number {
+  if (limit <= 0) return 0;
   const reach = (1 - 1 / ((Math.abs(over) * 0.55) / limit + 1)) * limit;
   return Math.sign(over) * reach;
 }
 
 /** Speed (px/ms) along one axis over the recent `[time, position]` samples of a drag. */
 export function dragVelocity(samples: readonly (readonly [number, number])[]): number {
+  if (samples.length < 2) return 0;
   const [t0, p0] = samples[0];
   const [t1, p1] = samples[samples.length - 1];
   return t1 > t0 ? (p1 - p0) / (t1 - t0) : 0;
@@ -23,16 +28,19 @@ export function dragVelocity(samples: readonly (readonly [number, number])[]): n
  * At Instant (`duration` 0) it applies the end at once.
  */
 export function tween(duration: number, ease: Easing, apply: (p: number) => void, done?: () => void): () => void {
-  if (!duration) {
+  if (duration <= 0) {
     apply(1);
     done?.();
     return () => undefined;
   }
   const t0 = performance.now();
   let raf = 0;
+  let stopped = false;
   const step = (now: number) => {
     const t = Math.min(1, (now - t0) / duration);
     apply(ease(t));
+    // apply() may have cancelled the tween.
+    if (stopped) return;
     if (t < 1) raf = requestAnimationFrame(step);
     else {
       raf = 0;
@@ -40,5 +48,8 @@ export function tween(duration: number, ease: Easing, apply: (p: number) => void
     }
   };
   raf = requestAnimationFrame(step);
-  return () => cancelAnimationFrame(raf);
+  return () => {
+    stopped = true;
+    cancelAnimationFrame(raf);
+  };
 }

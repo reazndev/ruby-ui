@@ -1,7 +1,7 @@
 import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterRenderEffect, inject } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { originFrom } from '../foundations/motion/effects';
+import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { easeOut } from '../foundations/motion/easing';
 
 /** App-wide settings for every floating element (menus, popovers, tooltips, hover cards). */
@@ -142,7 +142,7 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
   afterRenderEffect(() => {
     if (overlay.isClosing()) {
       // A close during the entrance hands over to the CSS exit from wherever the entrance got to.
-      running.forEach((a) => a.commitStyles?.());
+      running.forEach(commitRunning);
       running.forEach((a) => a.cancel());
       running = [];
       closingSince = performance.now();
@@ -150,7 +150,10 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     }
     if (closingSince === null) return;
     // Reopened during the exit: ng-primitives cancels the exit, which would jump the float back to
-    // full size. It rises again from where the exit had got to.
+    // full size. It rises again from where the exit had got to. The styles a cut-short entrance
+    // committed go first, or the float would land on them once the rise ends.
+    host.style.opacity = '';
+    host.style.transform = '';
     const exit = motion.ms(RU_DURATION.hover);
     const p = exit ? easeOut(Math.min(1, (performance.now() - closingSince) / exit)) : 0;
     closingSince = null;

@@ -114,26 +114,29 @@ export class RuToc {
     if (!heading) return;
     event.preventDefault();
     this.current.set(id);
-    this.hold();
-    heading.scrollIntoView({ behavior: this.motion.instant() ? 'auto' : 'smooth', block: 'start' });
+    // An instant jump passes no sections on the way, so it needs no hold.
+    const instant = this.motion.instant();
+    if (!instant) this.hold();
+    heading.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
   }
 
   /**
    * Keeps the clicked section current until the scroll it started ends, so the thumb goes straight
-   * to it instead of stepping through every section on the way.
+   * to it instead of stepping through every section on the way. Scrolling by hand lets go at once.
    */
   private hold(): void {
     this.release?.();
     const target: HTMLElement | Window | null = this.scrollRoot() ?? this.doc.defaultView;
     if (!target) return;
+    const events = ['scrollend', 'wheel', 'touchstart', 'keydown'];
     const release = () => {
       clearTimeout(timer);
-      target.removeEventListener('scrollend', release);
+      events.forEach((type) => target.removeEventListener(type, release));
       this.release = undefined;
     };
     // Browsers without scrollend, and clicks that scroll nowhere, let go after a while.
     const timer = setTimeout(release, 1500);
-    target.addEventListener('scrollend', release);
+    events.forEach((type) => target.addEventListener(type, release, { passive: true }));
     this.release = release;
   }
 }

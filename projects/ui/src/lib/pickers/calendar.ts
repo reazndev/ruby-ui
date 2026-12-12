@@ -5,6 +5,7 @@ import {
   ElementRef,
   LOCALE_ID,
   ViewEncapsulation,
+  afterNextRender,
   afterRenderEffect,
   booleanAttribute,
   computed,
@@ -164,6 +165,17 @@ export class RuCalendarMonth {
   private readonly grid = viewChild.required('grid', { read: ElementRef<HTMLElement> });
 
   constructor() {
+    // ng-primitives' day button handles Enter and Space itself and stops them, so they are caught
+    // on the way down to mark the day the keyboard picked.
+    afterNextRender(() =>
+      this.grid().nativeElement.addEventListener(
+        'keydown',
+        (e: KeyboardEvent) => {
+          if ((e.key === 'Enter' || e.key === ' ') && !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)) this.mark(e.target);
+        },
+        { capture: true },
+      ),
+    );
     // The picked day (or the range start), not today, is the grid's tab stop (ARIA date grid).
     // Only the uncontrolled default: a bound `focusedDate` still wins.
     effect(() => {
@@ -208,9 +220,13 @@ export class RuCalendarMonth {
     return sameDay(date, this.focused());
   }
 
-  /** Marks a day the user picked (click, Enter or Space), so only that day plays the pick. */
   protected pick(event: MouseEvent): void {
-    const day = (event.target as HTMLElement).closest('.ru-cal-day');
+    this.mark(event.target);
+  }
+
+  /** Marks a day the user picked (click, Enter or Space), so only that day plays the pick. */
+  private mark(target: EventTarget | null): void {
+    const day = target instanceof Element ? target.closest('.ru-cal-day:not([data-disabled])') : null;
     if (!day) return;
     this.grid().nativeElement.querySelectorAll('[data-picked]').forEach((d: Element) => d.removeAttribute('data-picked'));
     day.setAttribute('data-picked', '');

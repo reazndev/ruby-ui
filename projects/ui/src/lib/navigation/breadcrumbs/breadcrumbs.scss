@@ -59,7 +59,10 @@
   &[data-hot] { color: var(--fg); }
 }
 
+// A block, not the link's flex box: Firefox only puts its "…" fallback on block text.
 .ru-crumb-page {
+  display: block;
+  line-height: var(--crumb-h);
   padding: 0 12px;
   color: var(--fg);
   cursor: default;

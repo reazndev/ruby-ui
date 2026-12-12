@@ -58,7 +58,7 @@ const clock = (s: number) => {
         preload="metadata"
         [attr.aria-label]="label()"
         (pointerdown)="tapWakes = $event.pointerType !== 'mouse' && playing() && idle()"
-        (click)="tapWakes ? wake() : toggle()"
+        (click)="onVideoClick()"
         (play)="playing.set(true); wake()"
         (pause)="playing.set(false); idle.set(false)"
         (timeupdate)="time.set(video.currentTime)"
@@ -126,6 +126,14 @@ export class RuVideo {
    * on a playing, idle video shows them instead of pausing it.
    */
   protected tapWakes = false;
+
+  /** A tap on a quiet player only brings the controls back; a click plays or pauses. */
+  protected onVideoClick(): void {
+    const wakes = this.tapWakes;
+    this.tapWakes = false;
+    if (wakes) this.wake();
+    else this.toggle();
+  }
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));

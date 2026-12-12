@@ -90,12 +90,7 @@ export class RuField {
   hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }, RuScrollFade],
   host: { class: 'ru-input' },
 })
-export class RuInput {
-  constructor() {
-    const fade = inject(RuScrollFade, { self: true });
-    afterEveryRender(() => fade.refresh());
-  }
-}
+export class RuInput {}
 
 /**
  * A native textarea inside `ru-field` that grows with its content. `rows` sets the minimum height;

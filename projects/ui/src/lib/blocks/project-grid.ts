@@ -6,6 +6,7 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterEveryRender,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   inject,
@@ -195,14 +196,21 @@ export class RuProjectGrid {
   private readonly boxes = new WeakMap<Element, { left: number; top: number; width: number; height: number }>();
 
   constructor() {
-    afterEveryRender({
-      read: () => {
-        for (const card of this.grid()?.nativeElement.children ?? []) {
-          if (card instanceof HTMLElement && card.style.position !== 'absolute') {
-            this.boxes.set(card, { left: card.offsetLeft, top: card.offsetTop, width: card.offsetWidth, height: card.offsetHeight });
-          }
+    const record = () => {
+      for (const card of this.grid()?.nativeElement.children ?? []) {
+        if (card instanceof HTMLElement && card.style.position !== 'absolute') {
+          this.boxes.set(card, { left: card.offsetLeft, top: card.offsetTop, width: card.offsetWidth, height: card.offsetHeight });
         }
-      },
+      }
+    };
+    afterEveryRender({ read: record });
+    // A resize reflows the columns without a render, so the boxes are read again then too.
+    afterRenderEffect((onCleanup) => {
+      const grid = this.grid()?.nativeElement;
+      if (!grid) return;
+      const resize = new ResizeObserver(record);
+      resize.observe(grid);
+      onCleanup(() => resize.disconnect());
     });
   }
 
@@ -224,6 +232,8 @@ export class RuProjectGrid {
       margin: '0',
       pointerEvents: 'none',
     });
+    card.inert = true;
+    card.setAttribute('aria-hidden', 'true');
     card
       .animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.96 }], { duration, easing: RU_EASE.out, fill: 'forwards' })
       .finished.then(event.animationComplete, event.animationComplete);

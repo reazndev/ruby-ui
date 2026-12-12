@@ -144,7 +144,8 @@ export class RuMorphDialog {
   private drop = 0;
   /** The scrim's share left by the drag, held while a dismissed sheet folds back. */
   private dropFade = 1;
-  private dragging = false;
+  /** Ends a drag in progress; null when nothing is dragging. */
+  private stopDrag: (() => void) | null = null;
   private stopDrop: (() => void) | null = null;
 
   protected readonly layer = injectMorphLayer({
@@ -169,13 +170,20 @@ export class RuMorphDialog {
       this.shell()?.style.removeProperty('translate');
     },
     opened: () => this.root?.setAttribute('data-settled', ''),
+    // Closed mid-drag or mid-rebound: the fold-back takes over from where the sheet is.
     closing: (root) => {
+      this.stopDrag?.();
+      this.stopDrop?.();
+      this.stopDrop = null;
+      if (this.drop) this.dropFade = this.scrimLeft(this.drop, this.shell()?.offsetHeight || 1);
       root.removeAttribute('data-settled');
       root.querySelector('.ru-md-inner')?.scrollTo({ top: 0 });
     },
     detached: () => {
       this.scroll.disable();
+      this.stopDrag?.();
       this.stopDrop?.();
+      this.stopDrop = null;
       this.root = null;
       this.flights = [];
       this.drop = 0;
@@ -240,13 +248,13 @@ export class RuMorphDialog {
     const root = this.root;
     const shell = event.currentTarget as HTMLElement;
     const onCover = (event.target as Element).closest('.ru-md-cover');
-    if (event.button !== 0 || this.dragging || !onCover || !root?.matches('[data-sheet][data-settled]')) return;
+    if (event.button !== 0 || !event.isPrimary || this.stopDrag || !onCover || !root?.matches('[data-sheet][data-settled]')) return;
     const id = event.pointerId;
     const y0 = event.clientY;
     const height = shell.offsetHeight;
     let samples: [number, number][] = [[event.timeStamp, y0]];
-    this.dragging = true;
     this.stopDrop?.();
+    this.stopDrop = null;
     shell.setPointerCapture(id);
     const move = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
@@ -256,26 +264,33 @@ export class RuMorphDialog {
     };
     const up = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
-      shell.removeEventListener('pointermove', move);
-      shell.removeEventListener('pointerup', up);
-      shell.removeEventListener('pointercancel', up);
-      this.dragging = false;
+      end();
       if (e.type === 'pointerup' && this.drop > 0 && (this.drop > height * DISMISS_AT || dragVelocity(samples) > FLICK)) {
         this.dropFade = this.scrimLeft(this.drop, height);
         this.open.set(false);
         return;
       }
       const from = this.drop;
+      if (!from) return;
       this.stopDrop = tween(this.motion.ms(RU_DURATION.enter), easeOut, (p) => this.setDrop(from * (1 - p)), () => (this.stopDrop = null));
+    };
+    const end = () => {
+      shell.removeEventListener('pointermove', move);
+      shell.removeEventListener('pointerup', up);
+      shell.removeEventListener('pointercancel', up);
+      shell.removeEventListener('lostpointercapture', end);
+      this.stopDrag = null;
     };
     shell.addEventListener('pointermove', move);
     shell.addEventListener('pointerup', up);
     shell.addEventListener('pointercancel', up);
+    shell.addEventListener('lostpointercapture', end);
+    this.stopDrag = end;
   }
 
   /** The scrim fades as the sheet goes down, reaching 0 a sheet's height away. */
   private scrimLeft(drop: number, height: number): number {
-    return 1 - Math.min(1, Math.max(0, drop) / height);
+    return 1 - Math.min(1, Math.max(0, drop) / (height || 1));
   }
 
   private setDrop(px: number): void {

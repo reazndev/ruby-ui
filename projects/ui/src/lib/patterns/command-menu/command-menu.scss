@@ -106,8 +106,10 @@
   margin-left: -8px;
   animation: ru-cmd-crumb-in var(--t-enter) var(--ease-spring);
 
+  // `safe` keeps a long name start-aligned, so the back icon is never cut on the left.
   .ru-btn-body {
     min-width: 0;
+    justify-content: safe center;
     @include text.truncate;
   }
 }

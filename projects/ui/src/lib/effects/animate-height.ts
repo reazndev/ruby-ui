@@ -165,7 +165,7 @@ export class RuAnimateHeight {
 
   /**
    * Removed children are gone from the DOM, so a clone takes their last place and fades out. It
-   * is absolutely placed in the same containing block, so it never takes space itself.
+   * is absolutely placed, so it never takes space itself; a positioned host also clips it.
    */
   private fadeOut(nodes: Node[]): void {
     if (this.motion.instant()) return;
@@ -176,8 +176,11 @@ export class RuAnimateHeight {
       ghost.classList.add(GHOST);
       ghost.setAttribute('aria-hidden', 'true');
       ghost.inert = true;
+      // The original may come back while its copy fades: ids must stay unique.
+      [ghost, ...ghost.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
       Object.assign(ghost.style, {
         position: 'absolute',
+        boxSizing: 'border-box',
         left: `${box.left}px`,
         top: `${box.top}px`,
         width: `${box.width}px`,

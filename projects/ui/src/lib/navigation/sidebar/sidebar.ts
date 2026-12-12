@@ -32,7 +32,7 @@ import { ruChevronDown, ruPanelLeft, ruX } from '../../icons/icons';
 import { RuIconButton } from '../../actions/button';
 import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
-import { dragVelocity, rubberBand } from '../../foundations/motion/drag';
+import { NO_DRAG, dragVelocity, rubberBand } from '../../foundations/motion/drag';
 import { RuBreakpoints } from '../../services/breakpoints';
 import { RuScrollLock } from '../../services/scroll-lock';
 import { RuScrollFade } from '../../layout/scroll-fade';
@@ -284,6 +284,9 @@ export class RuSidebar {
         { injector: this.injector },
       );
       onCleanup(() => {
+        // Closed mid-swipe (Escape, or the window widened): drop the swipe so it doesn't hold the drawer.
+        this.endPress?.();
+        this.swipe.set(null);
         release();
         trap.destroy();
         if (this.opener?.isConnected) this.opener.focus();
@@ -305,7 +308,8 @@ export class RuSidebar {
    * edge. Otherwise it eases back. A second finger is ignored.
    */
   protected press(down: PointerEvent): void {
-    if (!this.drawerOpen() || this.endPress || down.button !== 0) return;
+    if (!this.drawerOpen() || this.endPress || !down.isPrimary || down.button !== 0) return;
+    if ((down.target as Element).closest(NO_DRAG)) return;
     const aside = this.aside().nativeElement;
     const win = aside.ownerDocument.defaultView;
     if (!win) return;
@@ -321,7 +325,7 @@ export class RuSidebar {
         // A mostly vertical drag scrolls the nav instead.
         if (Math.abs(e.clientY - y0) > Math.abs(dx)) return end();
         // Captured, the release lands on the drawer, so it never clicks the item under the finger.
-        aside.setPointerCapture(pointerId);
+        if (aside.isConnected) aside.setPointerCapture(pointerId);
       }
       // Past fully open the drawer resists, like pulling a rubber band.
       this.swipe.set({ x: dx < 0 ? dx : rubberBand(dx, OVERPULL), width });

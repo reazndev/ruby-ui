@@ -85,10 +85,13 @@ No inputs. What the directive does for each change:
   the host, as the form field does.
 - The clip during the tween keeps a focused field's ring inside the box while it grows.
 - Motion: the height eases out over the move duration. New children fade and rise. A removed
-  child leaves a copy in its place that fades out at hover speed while the space closes over it. At Instant
-  every change applies at once.
+  child leaves a copy in its place that fades out at hover speed while the space closes over it.
+  At Instant every change applies at once.
 
 ## Gotchas
+
+- Give the host `position: relative` when children can be removed. The fading copy is absolutely
+  placed, and an unpositioned host does not clip it, so it paints over what slides up below.
 
 - Only direct children are watched for resizing. Deeper changes still reach it through DOM
   mutations and the child's own size.

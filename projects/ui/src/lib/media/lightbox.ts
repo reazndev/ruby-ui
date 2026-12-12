@@ -5,6 +5,7 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  Injector,
   ViewContainerRef,
   ViewEncapsulation,
   WritableSignal,
@@ -152,7 +153,10 @@ export class RuLightboxView {
   private readonly backdrop = viewChild.required<ElementRef<HTMLElement>>('backdrop');
   private readonly motion = inject(RuMotion);
   private smooth = 0.6;
+  private readonly injector = inject(Injector);
   private stop: (() => void) | null = null;
+  /** Cancels the wait for a paged-to photo's size, so a late load can't override a close. */
+  private cancelFit: (() => void) | null = null;
   private dragged = false;
   /** The pointer that owns the current drag; other fingers are left to the browser's pinch zoom. */
   private pointer: number | null = null;
@@ -168,6 +172,7 @@ export class RuLightboxView {
     window.addEventListener('resize', onResize);
     inject(DestroyRef).onDestroy(() => {
       window.removeEventListener('resize', onResize);
+      this.cancelFit?.();
       this.stop?.();
       // The spring's tail can outlast the dialog's exit, so the landing callback may never run.
       this.data.items.forEach((item) => this.hideThumb(item, false));
@@ -213,13 +218,28 @@ export class RuLightboxView {
     el.style.transform = '';
     // The new photo may have another aspect; once its size is known, the frame eases to it with
     // the slide instead of snapping.
+    this.cancelFit?.();
     const fit = () => {
+      this.cancelFit = null;
       const [from, to] = [this.placedBox(), this.fitBox(this.current())];
       if (Math.abs(from.w - to.w) < 1 && Math.abs(from.h - to.h) < 1) this.place(to, 1);
       else this.morph(from, to, [1, 1]);
     };
-    if (el.complete) requestAnimationFrame(fit);
-    el.addEventListener('load', fit, { once: true });
+    // Checked after render: until then the img still holds the previous, already loaded photo.
+    let raf = 0;
+    const rendered = afterNextRender(
+      () => {
+        if (el.complete) raf = requestAnimationFrame(fit);
+        else el.addEventListener('load', fit, { once: true });
+      },
+      { injector: this.injector },
+    );
+    this.cancelFit = () => {
+      rendered.destroy();
+      cancelAnimationFrame(raf);
+      el.removeEventListener('load', fit);
+      this.cancelFit = null;
+    };
   }
 
   protected onKey(event: KeyboardEvent): void {
@@ -304,6 +324,7 @@ export class RuLightboxView {
 
   /** Back into the thumbnail the viewer shows now. Holds the dialog open until it lands. */
   private morphBack(): void {
+    this.cancelFit?.();
     const el = this.img().nativeElement;
     const r = el.getBoundingClientRect();
     el.style.transform = '';

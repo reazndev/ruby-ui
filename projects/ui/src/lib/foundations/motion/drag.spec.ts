@@ -9,9 +9,11 @@ describe('Drag helpers', () => {
     expect(reach.every((r, i) => r > 0 && r < 100 && (i === 0 || r > reach[i - 1]))).toBe(true);
     expect(reach[0]).toBeLessThan(10);
     expect(rubberBand(-50, 100)).toBe(-rubberBand(50, 100));
+    expect(rubberBand(0, 0)).toBe(0);
   });
 
   it('reads the speed from the first and last sample', () => {
+    expect(dragVelocity([])).toBe(0);
     expect(dragVelocity([[0, 0]])).toBe(0);
     expect(dragVelocity([[0, 10], [40, 30], [80, 50]])).toBe(0.5);
     expect(dragVelocity([[0, 50], [50, 0]])).toBe(-1);

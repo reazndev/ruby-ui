@@ -24,7 +24,7 @@ import {
   injectDialogRef,
 } from 'ng-primitives/dialog';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { originFrom } from '../foundations/motion/effects';
+import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuScrollFade } from '../layout/scroll-fade';
 
@@ -198,7 +198,7 @@ export class RuDialog {
     }
     // Content keeps the opacity it reached; the panel fades it out with itself.
     live.forEach((a) => {
-      if ((a.effect as KeyframeEffect | null)?.target !== panel) a.commitStyles();
+      if ((a.effect as KeyframeEffect | null)?.target !== panel) commitRunning(a);
       a.cancel();
     });
   }

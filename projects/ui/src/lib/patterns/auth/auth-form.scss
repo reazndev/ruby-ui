@@ -65,8 +65,10 @@
   > .ru-btn { width: 100%; }
 }
 
-// The name field brings its own gap, so the empty slot takes no space at all.
+// The name field brings its own gap, so the empty slot takes no space at all. Positioned, so the
+// closing slot clips the field fading out of it.
 .ru-auth-name {
+  position: relative;
   display: flex;
   flex-direction: column;
   margin-bottom: calc(var(--auth-gap) * -1);
