@@ -24,7 +24,7 @@ interface BoxItem {
   imports: [SC_KIT, RuFuse, RuShape, RuLayer, RuInteractive, RuSegmented, RuToggle, RuSwitch, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Fuse" lede="Neighbours that are on merge into one shaped surface, stretching and splitting on the spring.">
+    <sc-page title="Fuse" lede="Adjacent selections join into one shape.">
       <sc-section title="Playground">
         <div class="controls">
           <ru-segmented [(value)]="paint" aria-label="Paint">

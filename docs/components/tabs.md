@@ -106,7 +106,7 @@ tab = 'usage';
 - Roles, arrow keys, Home and End, and the tab to panel links come from ng-primitives tabs. Nothing
   to add.
 - Give `ru-tab-list` an `aria-label`. The showcase sets one on every list.
-- The thumb springs to the active tab. Panel content swaps in the direction of travel with a
+- The thumb slides to the active tab. Panel content swaps in the direction of travel with a
   motion blur, and the panel height animates to the new content unless `fill` is set.
 - In a scrolling row the active tab is brought into view with a 24px margin. The row scrolls
   smoothly, or instantly at Instant speed.

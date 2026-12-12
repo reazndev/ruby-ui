@@ -45,7 +45,7 @@ import { RuProgress } from '@reazndev/ruby-ui';
 
 | Variant | Looks like | Use it for |
 |---|---|---|
-| `bar` (default) | Well track with a ruby fill that springs to each value | Most progress: uploads, tasks, inside cards |
+| `bar` (default) | Well track with a ruby fill that slides to each value | Most progress: uploads, tasks, inside cards |
 | `ring` | Circular track with a ruby arc | Tight spots, such as a card header, with the percent in the middle |
 
 - `value`: a number in the `min`..`max` range (default 0 to 100), not a fraction. `null` is indeterminate.
@@ -80,7 +80,7 @@ import { RuProgress } from '@reazndev/ruby-ui';
   state is handled there too.
 - Give every instance an accessible name with `aria-label`. The showcase and `ru-stat` always do.
 - The ring's percent text is hidden from screen readers; the progressbar still exposes the value.
-- Motion: the fill springs to each new value, the ring arc sweeps, and indeterminate shimmer loops.
+- Motion: the fill slides to each new value, the ring arc sweeps, and indeterminate shimmer loops.
   At Instant the value jumps and the indeterminate state rests in the middle.
 
 ## Gotchas

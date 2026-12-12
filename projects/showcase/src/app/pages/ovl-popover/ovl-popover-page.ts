@@ -8,7 +8,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
   imports: [SC_KIT, RuButton, RuIconButton, RuPopover, RuPopoverTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Popover" lede="A floating +1 panel that springs out of its trigger.">
+    <sc-page title="Popover" lede="The panel opens from its trigger.">
       <sc-section title="Popover">
         <div class="row">
           <button ruButton [icon]="share" [ruPopoverTrigger]="sharePanel">Share</button>

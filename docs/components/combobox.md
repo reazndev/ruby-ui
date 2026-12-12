@@ -82,7 +82,7 @@ There is one look. Behaviour is set by inputs:
 - While typing, the best match is active, so Enter picks it. With no match, Enter does nothing.
 - Focusing the field selects its text, so typing replaces the picked label.
 - No match shows "No results" as a status message.
-- Motion: the list opens from the field; the highlight springs between suggestions; matching
+- Motion: the list opens from the field; the highlight slides between suggestions; matching
   letters are bold. Durations follow the global speed.
 
 ## Gotchas

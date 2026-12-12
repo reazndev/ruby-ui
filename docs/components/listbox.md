@@ -12,7 +12,7 @@ related: [select, combobox, multi-select, option-list, selectable-list, segmente
 # Listbox
 
 A vertical list on the ng-primitives listbox that picks one value or several, with one highlight
-that springs between rows and follows the pointer.
+that slides between rows and follows the pointer.
 
 ## Use it when / not when
 
@@ -54,8 +54,8 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 
 | Option | Looks like | Use it for |
 |---|---|---|
-| `look="thumb"` (default) | A sunken pill in a −1 well that springs to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
-| `look="pill"` | A soft fill that springs between rows, in a −1 well | A list on the ground or in a popover |
+| `look="thumb"` (default) | A sunken pill in a −1 well that slides to the picked row; while idle the thumb marks the pick | A short choice in a panel or dialog, like a vertical segmented control |
+| `look="pill"` | A soft fill that slides between rows, in a −1 well | A list on the ground or in a popover |
 | `mode="multiple"` | Each row shows a box that fills ruby when on | Several values; `value` holds all of them |
 | `bare` | No surface of its own | A listbox inside another surface |
 
@@ -86,7 +86,7 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 - Arrows, Home/End, type-ahead, Enter and Space come from ng-primitives; nothing to add.
 - Name the list yourself with `aria-label` (or `aria-labelledby`). It has no default name.
 - The highlight follows the pointer to the nearest row, so gaps between rows are never dead.
-- Motion: the highlight springs from row to row; the sunken thumb moves with the picked value.
+- Motion: the highlight slides from row to row; the sunken thumb moves with the picked value.
   Durations follow the global speed; nothing to configure.
 
 ## Gotchas

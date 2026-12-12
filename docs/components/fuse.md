@@ -12,7 +12,7 @@ related: [toggle-group, toolbar, rating, selectable-list, sliding-indicator, sha
 # Fuse
 
 Draws one shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar
-buttons reads as one piece that stretches and splits on a spring.
+buttons reads as one piece that stretches and splits with ease-out.
 
 ## Use it when / not when
 
@@ -64,7 +64,7 @@ The tray needs `position: relative`. Each item needs `position: relative` too.
 | `maxGap` | `Infinity` (default), a px value | With the default, items fuse across any gap. A small value (such as `1`) fuses only touching items |
 | `seam` | `false` (default), `true` | A 1px divider between fused neighbours, for a +/- pair |
 | `origin` | `centre` (default), `start` | Where a run with no lit neighbour grows from. `start` fills from the leading edge at full height, like a meter |
-| `duration` | ms at speed 1 | Base spring duration |
+| `duration` | ms at speed 1 | Base animation duration |
 
 Items can be an element array or a CSS selector queried inside the parent (for example
 `items="tr.ru-table-row"` with `on="[data-selected]"`).
@@ -99,7 +99,7 @@ Items can be an element array or a CSS selector queried inside the parent (for e
 
 - `ru-fuse` is `aria-hidden`. The items carry the state: `aria-pressed`, `aria-checked` or
   `aria-selected`.
-- Items turn on and off, and neighbours stretch and fold back on a spring. A lone item blooms from
+- Items turn on and off, and neighbours stretch and fold back with ease-out. A lone item blooms from
   its centre; with `origin="start"` a lone run fills from its leading edge instead. At Instant it snaps.
 - The items' own hover and press push (their `scale`) is removed from the measurement, so the
   surface does not wobble with them.

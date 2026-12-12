@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, effect, forwardRef, input, signal, untracked } from '@angular/core';
-import { RU_BOUNCE, RU_DURATION, springCurve } from '../foundations/motion/motion';
+import { RU_DURATION } from '../foundations/motion/motion';
 import { RuSlidingNumber } from '../effects/sliding-number';
 import { ChartDot, ChartLegendItem, ChartRect, ChartTable, ChartTip, RuChartBase, chartColor } from './chart';
 import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuChartFrame } from './frame';
 import { ChartPoint, arcPath } from './paths';
 import { ChartTick, percentFormat } from './scale';
-import { MatrixTween, easeOut } from './tween';
+import { MatrixTween } from './tween';
+import { easeOut } from '../foundations/motion/easing';
 
 export interface RuChartSlice {
   readonly name: string;
@@ -19,7 +20,6 @@ export interface RuChartSlice {
 const THICKNESS = 8;
 const GAP = 6;
 const TAU = Math.PI * 2;
-const spring = springCurve(RU_BOUNCE.calm);
 
 /**
  * A donut for a whole split into a few parts (six at most reads well): a thin ring with round
@@ -86,7 +86,7 @@ export class RuDonutChart extends RuChartBase {
   });
   private readonly total = computed(() => this.target().reduce((n, v) => n + v, 0));
 
-  private readonly values = new MatrixTween(spring);
+  private readonly values = new MatrixTween(easeOut);
   private readonly reveal = new MatrixTween(easeOut);
   private started = false;
 

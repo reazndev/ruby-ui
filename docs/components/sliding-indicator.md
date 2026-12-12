@@ -4,14 +4,14 @@ group: Foundations
 classes: [RuIndicator]
 selectors: [[ruIndicator]]
 showcase: /sliding-indicator
-summary: A thumb that springs to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights
+summary: A thumb that slides to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights
 layer: none (the thumb takes the layer you give it, usually +1)
 related: [hover-zone, segmented-control, tabs, toggle-group, fuse]
 ---
 
 # Sliding indicator
 
-A thumb that springs to the active item's box and blurs as it travels, for segmented controls,
+A thumb that slides to the active item's box and blurs as it travels, for segmented controls,
 tabs, nav rows and hover highlights.
 
 ## Use it when / not when
@@ -96,7 +96,7 @@ Thumb paint is set on the thumb with `ruLayer` and `ruPaint`:
   `aria-current`).
 - The directive handles no keys. Use a roving focus group (as toggle group and tabs do) so arrow
   keys move the selection.
-- Motion: the thumb springs to the new box and blurs along the travel axis. It snaps on first layout
+- Motion: the thumb slides to the new box and blurs along the travel axis. It snaps on first layout
   and on resize. At Instant it snaps.
 
 ## Gotchas

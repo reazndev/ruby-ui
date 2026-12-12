@@ -12,7 +12,7 @@ related: [checkbox, switch, segmented-control, select, fieldset]
 # Radio group
 
 A group of `ru-radio` options with roving focus: one pick at a time, arrow keys move the pick, and
-the picked well turns ruby with a dot that springs in.
+the picked well turns ruby with a dot that grows into place.
 
 ## Use it when / not when
 
@@ -87,7 +87,7 @@ import { RuRadioGroup, RuRadio } from '@reazndev/ruby-ui';
   are mapped to the group's direction.
 - Give the group an `aria-label`, or wrap it in a fieldset with a legend.
 - The nearest option is hovered as the pointer moves between options (no dead zones).
-- The well turns ruby and the dot springs in on pick.
+- The well turns ruby and the dot grows into place on pick.
 
 ## Gotchas
 

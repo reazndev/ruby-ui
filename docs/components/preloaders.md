@@ -6,7 +6,7 @@ selectors: [ru-words-preloader, ru-counter-preloader]
 showcase: /show2-preloaders
 summary: Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners
 layer: 0 (covers the page in the page colour)
-related: [motion-grid, dynamic-island, cursor]
+related: [motion-grid, cursor]
 ---
 
 # Preloaders

@@ -1,5 +1,7 @@
 import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
-import { RU_BOUNCE, springEasing } from './spring';
+import { RU_EASE } from './easing';
+
+export { RU_EASE } from './easing';
 
 export * from './spring';
 
@@ -16,11 +18,6 @@ const DEFAULT_SPEED = 2;
 
 /** Base durations in ms at speed ×1. CSS mirrors them as `--t-*` tokens. */
 export const RU_DURATION = { press: 90, hover: 150, move: 260, enter: 320, morph: 480 } as const;
-
-export const RU_EASE = {
-  out: 'cubic-bezier(.23, 1, .32, 1)',
-  io: 'cubic-bezier(.65, 0, .35, 1)',
-} as const;
 
 const STORE_KEY = 'ru-speed';
 /** Session flag: the user picked a speed in this session, so it beats prefers-reduced-motion. */
@@ -46,10 +43,9 @@ export class RuMotion {
   readonly speed = this.current.asReadonly();
   readonly factor = computed(() => RU_SPEEDS[this.speed()].factor);
   readonly instant = computed(() => this.factor() === 0);
-  /** The calm spring (`--ease-spring`) as a CSS `linear()` easing string. */
-  readonly spring = springEasing(RU_BOUNCE.calm);
-  /** The bouncy spring (`--ease-bounce`, ~10% overshoot) for toggles, accordions and playful moves. */
-  readonly bouncy = springEasing(RU_BOUNCE.bouncy);
+  /** Legacy names for consumers that read the motion presets directly. */
+  readonly spring = RU_EASE.out;
+  readonly bouncy = RU_EASE.out;
 
   constructor() {
     effect(() => {

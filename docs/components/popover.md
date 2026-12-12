@@ -12,7 +12,7 @@ related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialo
 # Popover
 
 A +1 panel that opens from any trigger element and holds any content, placed by ng-primitives and
-springing out of the trigger.
+opening from the trigger.
 
 ## Use it when / not when
 
@@ -93,7 +93,7 @@ import { RuButton, RuPopover, RuPopoverTrigger, ruShare } from '@reazndev/ruby-u
 
 - Placement, focus, Escape and outside clicks come from ng-primitives (floating-ui).
 - An icon-only trigger needs `aria-label`, as in the patterns above.
-- Motion: once placed, the panel springs in from a 0.92 scale with its origin at the trigger's
+- Motion: once placed, the panel grows from a 0.92 scale with its origin at the trigger's
   centre. Nothing comes from the page centre.
 
 ## Gotchas

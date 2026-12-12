@@ -48,7 +48,7 @@ export class GroupDemo {
   protected readonly group = groupShape;
 }
 
-/** Bridge: two cards joined by a concave waist that pinches off with a bounce. */
+/** Bridge: two cards joined by a concave waist that pinches off. */
 @Component({
   selector: 'sc-bridge-demo',
   imports: [RuShape, RuLayer, RuInteractive, RuIcon],
@@ -87,8 +87,7 @@ export class BridgeDemo {
 
   protected toggle(shape: RuShape): void {
     this.joined.update((j) => !j);
-    // Past zero, so the spring's bounce can't rejoin the halves once they snap.
-    shape.animateTo({ '--neck': this.joined() ? 72 : -12 });
+    shape.animateTo({ '--neck': this.joined() ? 72 : 0 });
   }
 }
 

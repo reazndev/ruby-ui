@@ -82,7 +82,7 @@ due = signal<Date | undefined>(undefined);
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
 - Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
-- Motion: the popover springs out of the trigger; the calendar month slides in the direction of
+- Motion: the popover opens from the trigger; the calendar month slides in the direction of
   travel.
 
 ## Gotchas

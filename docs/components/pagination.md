@@ -82,7 +82,7 @@ readonly pageCount = computed(() => Math.ceil(this.total() / this.perPage));
 - The host is a navigation landmark named by `label` ("Pagination" by default).
 - Previous and Next are labelled "Previous page" and "Next page"; each number is labelled "Page N".
 - The arrow at the first or last page is disabled, and it stops being hovered there.
-- Motion: the current thumb springs from one number to the next; the hover pill follows the pointer
+- Motion: the current thumb slides from one number to the next; the hover pill follows the pointer
   across numbers and arrows alike, with no dead zones.
 
 ## Gotchas

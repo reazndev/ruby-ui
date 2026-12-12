@@ -82,7 +82,7 @@ import { RuMeter } from '@reazndev/ruby-ui';
 - Colour is not the only cue: tick marks show the thresholds and the text says the value. Add a
   word when the level is at danger.
 - The gauge's percent text is hidden from screen readers; the meter still exposes its value.
-- Motion: the fill springs to the new value and the colour eases between the levels. The global speed
+- Motion: the fill slides to the new value and the colour eases between the levels. The global speed
   applies.
 
 ## Gotchas

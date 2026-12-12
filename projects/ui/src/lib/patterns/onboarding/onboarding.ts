@@ -39,7 +39,7 @@ const NONE = '';
 
 /**
  * A first-use checklist with progress on a −1 card. When a step turns done, its mark pops
- * with a spring, the progress moves and the next step comes up.
+ * into place, the progress moves and the next step comes up.
  *
  *   <ru-onboarding-checklist heading="Get started" [steps]="steps()" (start)="run($event)" />
  */

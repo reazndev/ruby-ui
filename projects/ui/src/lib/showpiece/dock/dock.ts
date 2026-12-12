@@ -52,10 +52,7 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
 /**
  * A row of app icons on a +1 tray that magnify near the pointer, like a dock. Icons grow out of the
  * tray, neighbours swell with the icon under the pointer and the tray widens smoothly around them,
- * so nothing jumps. One tooltip slides
- * between icons; a click bounces the icon. Arrow keys move focus (ng-primitives toolbar) and the
- * focused icon swells too. On touch there is no swell, a tap only bounces; at Instant nothing
- * swells or bounces.
+ * so nothing jumps. One tooltip follows pointer and keyboard focus. Touch and Instant skip magnification.
  *
  *   <ru-dock [items]="apps" aria-label="Apps" (activate)="open($event)" />
  *
@@ -83,7 +80,7 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
           ruInteractive
           [attr.aria-label]="item.label"
           [attr.data-running]="item.running ? '' : null"
-          (click)="press($event, item)"
+          (click)="activate.emit(item)"
         >
           <span class="ru-dock-icon" ruShape ruLayer="1" ruPaint="control"><ru-icon [icon]="item.icon" /></span>
         </button>
@@ -155,25 +152,6 @@ export class RuDock {
       this.pointer = null;
     }
     this.kick();
-  }
-
-  protected press(e: MouseEvent, item: RuDockItem): void {
-    this.activate.emit(item);
-    if (this.motion.instant()) return;
-    const icon = (e.currentTarget as HTMLElement).querySelector<HTMLElement>('.ru-dock-icon');
-    // A launch hop: up, down, a smaller hop, settle. Gravity-like: out of the ground fast, back slowly.
-    const up = 'cubic-bezier(.2, .7, .3, 1)';
-    const down = 'cubic-bezier(.6, 0, .85, .45)';
-    icon?.animate(
-      [
-        { translate: '0 0', easing: up },
-        { translate: '0 -20%', easing: down, offset: 0.34 },
-        { translate: '0 0', easing: up, offset: 0.62 },
-        { translate: '0 -7%', easing: down, offset: 0.8 },
-        { translate: '0 0' },
-      ],
-      { duration: this.motion.ms(RU_DURATION.morph * 1.6) },
-    );
   }
 
   private onHot(el: HTMLElement | null): void {

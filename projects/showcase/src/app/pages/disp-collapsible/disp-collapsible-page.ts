@@ -28,7 +28,7 @@ import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
           <button ruCollapsibleTrigger>Release notes <ru-icon class="ru-chevron" [icon]="ruChevronDown" /></button>
           <ru-collapsible-content>
             <p class="m body">
-              The shape engine now draws every corner in one pass. Accordions share a single spring per item, avatar
+              The shape engine now draws every corner in one pass. Accordions share one easing curve per item, avatar
               stacks fan without dead zones, and skeletons take the size of the content they stand in for.
             </p>
           </ru-collapsible-content>

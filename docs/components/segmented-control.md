@@ -4,7 +4,7 @@ group: Form controls
 classes: [RuSegmented]
 selectors: [ru-segmented]
 showcase: /choice-segmented
-summary: Pick one of a few short options shown side by side, with a thumb that springs to the pick
+summary: Pick one of a few short options shown side by side, with a thumb that slides to the pick
 layer: −1 (tray), +1 (thumb)
 related: [toggle-group, toggle-button, tabs, radio-group, select]
 ---
@@ -103,7 +103,7 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
   picked option.
 - The caller names the group with `aria-label` (or `aria-labelledby`) and names icon-only options.
 - The nearest option is always hovered, so there are no dead zones between options.
-- Motion: the thumb springs to the picked option (the shared sliding indicator). It snaps without
+- Motion: the thumb slides to the picked option (the shared sliding indicator). It snaps without
   animation on first layout and on resize. All timings follow the global speed.
 
 ## Gotchas

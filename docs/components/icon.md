@@ -47,8 +47,8 @@ import { RuIcon, ruBell, ruCheck, ruMenu, ruX } from '@reazndev/ruby-ui';
 | `morph` | Movement | Used for in the library |
 |---|---|---|
 | `ease` (default) | Ease-in-out between points | Plain swaps; the default for any change |
-| `spring` | Overshoots a little, then settles | Chevrons, switch glyphs, copy, file upload |
-| `stagger` | Bouncy spring; strokes start one after another and new strokes draw on | Onboarding checks, a menu turning into a close icon |
+| `spring` | Eases out | Chevrons, switch glyphs, copy, file upload |
+| `stagger` | Strokes start one after another and new strokes draw on | Onboarding checks, a menu turning into a close icon |
 
 | Input | Default | What it does |
 |---|---|---|

@@ -86,7 +86,7 @@
   padding: 0 0 14px 30px;
 }
 
-// List: a circle that morphs into a check and pops when the step turns done.
+// List: a circle that morphs into a check when the step turns done.
 .ru-ob-check {
   flex: none;
   font-size: 20px;
@@ -95,12 +95,10 @@
   --icon-stroke: 1.75;
 
   .ru-ob-step[data-done] & { color: var(--fg); }
-  .ru-ob-step[data-fresh] & { animation: ru-ob-pop var(--t-morph) var(--ease-bounce, var(--ease-spring)); }
+  .ru-ob-step[data-fresh] & { animation: ru-ob-pop var(--t-enter) var(--ease-out); }
 }
 @keyframes ru-ob-pop {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.28); }
-  100% { transform: scale(1); }
+  from { transform: scale(0.85); }
 }
 .ru-ob-step + .ru-ob-step {
   border-top: 1px solid var(--row-line);

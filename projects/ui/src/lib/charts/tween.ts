@@ -57,19 +57,3 @@ export class MatrixTween {
     );
   }
 }
-
-/** Ease-out for reveals, the same curve as `--ease-out` (cubic-bezier(.23, 1, .32, 1)), solved numerically. */
-export function easeOut(t: number): number {
-  if (t <= 0) return 0;
-  if (t >= 1) return 1;
-  const [x1, y1, x2, y2] = [0.23, 1, 0.32, 1];
-  const bez = (a: number, b: number, s: number) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3;
-  let lo = 0;
-  let hi = 1;
-  for (let i = 0; i < 24; i++) {
-    const mid = (lo + hi) / 2;
-    if (bez(x1, x2, mid) < t) lo = mid;
-    else hi = mid;
-  }
-  return bez(y1, y2, (lo + hi) / 2);
-}

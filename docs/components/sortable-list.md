@@ -57,7 +57,7 @@ taskName = (task: Task) => task.title;
 | `cards` (default) | Each item is a raised card with space between them | Tasks, steps and anything with a card-like row |
 | `rows` | Flat rows in one recessed tray | A compact ordered list inside a panel |
 
-Either way, the dragged item lifts to the top layer and springs into its slot.
+Either way, the dragged item lifts to the top layer and slides into its slot.
 
 ## Patterns
 

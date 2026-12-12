@@ -88,7 +88,7 @@ export class RuPinchPlayer {
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly motion = inject(RuMotion);
   private readonly animator = inject(RuShapeAnimator);
-  /** How open the player is: 0 is the button alone, 1 the full bar. Bouncy, so it overshoots. */
+  /** How open the player is: 0 is the button alone, 1 the full bar. */
   private readonly open = new RuSpring(0, RU_BOUNCE.bouncy);
   private stop: (() => void) | null = null;
   private closing?: ReturnType<typeof setTimeout>;

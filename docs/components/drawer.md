@@ -100,7 +100,7 @@ import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
   lowest point. The backdrop fades as the panel is dragged down.
 - The handle shows where the sheet can go. Fully open, it has a small bump on its lower side,
   because the sheet can only go down. At a lower snap point it can go both ways, so the handle is
-  a plain pill. The bump grows and shrinks with a spring when the snap point changes.
+  a plain pill. The bump grows and shrinks with ease-out when the snap point changes.
 
 ## Gotchas
 

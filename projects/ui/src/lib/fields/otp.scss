@@ -1,6 +1,5 @@
 // One-time code cells. The real input is visually hidden by ng-primitives; the cells draw it.
 // Paint order inside the host: the −1 wells, then the raised thumb, then the characters.
-@use '../../../styles/tokens';
 
 .ru-otp {
   --cell-w: calc(42px * var(--density));
@@ -38,7 +37,6 @@
   }
 
   &[data-invalid] {
-    animation: ru-otp-shake var(--t-morph) var(--ease-out);
     --focus: var(--danger);
     color: var(--danger-fg);
     .ru-otp-well { --s-ring: var(--danger-line); }
@@ -127,8 +125,7 @@
   font: 600 20px/1 var(--font);
   font-variant-numeric: tabular-nums;
 
-  // A new character pops in with a springy overshoot.
-  &[data-filled] { animation: ru-otp-pop var(--t-morph) tokens.spring(0.4); }
+  &[data-filled] { animation: ru-otp-pop var(--t-enter) var(--ease-out); }
   &[data-placeholder] { color: var(--fg-3); }
   &[data-caret]::after {
     content: '';
@@ -166,11 +163,4 @@
 
 @keyframes ru-otp-blink {
   50% { opacity: 0; }
-}
-
-@keyframes ru-otp-shake {
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(5px); }
-  60% { transform: translateX(-3px); }
-  80% { transform: translateX(1px); }
 }

@@ -89,7 +89,7 @@ There are no variants. Inputs and what the user can do:
 - The input needs `aria-label`. Without it, the input has no name.
 - Adding and removing are announced politely ("Added design", "Removed motion").
 - Motion: a new chip scales in and removed chips play out. Other chips glide to their new places.
-  A tag that already exists makes its chip shake sideways instead of being added twice. Timings
+  A tag that already exists briefly dims its chip instead of being added twice. Timings
   follow the global speed.
 
 ## Gotchas
