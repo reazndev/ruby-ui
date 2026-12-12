@@ -136,7 +136,9 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
             }
           </span>
         </span>
-        <span class="ru-file-bar" [style.--p]="progress() ?? 1" aria-hidden="true"></span>
+        <span class="ru-file-fold">
+          <span class="ru-file-bar" [style.--p]="progress() ?? 1" aria-hidden="true"></span>
+        </span>
       </span>
       <button
         ruIconButton

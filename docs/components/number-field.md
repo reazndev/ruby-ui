@@ -95,6 +95,10 @@ import { RuNumberField } from '@reazndev/ruby-ui';
 - Pass `aria-label` when there is no `ruLabel`. Translate `decreaseLabel` and `increaseLabel`.
 - When the user is not typing, the digits roll to each new value (sliding number). At Instant they change at once.
 - While typing, the plain value shows; once it commits, the digits roll to the formatted value.
+- A held step button or arrow key repeats fast. The digits then change at once instead of rolling,
+  so they never trail the value.
+- With `buttons="start"` or `"end"`, pressing a step button sinks the shared pill; the buttons
+  themselves do not move.
 
 ## Gotchas
 

@@ -97,7 +97,8 @@ import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarItem, RuToolbarSepara
 - Icon-only items need an `aria-label`.
 - The item nearest the pointer is hot, and keyboard focus moves the hot item too.
 - Motion: fused runs change shape as items turn on, off, reorder or leave. Each item follows the Button
-  and Toggle rules.
+  and Toggle rules, except that a fused item does not push on hover or press: it tints its segment,
+  since the shared surface stays still.
 
 ## Gotchas
 

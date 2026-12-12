@@ -1,3 +1,4 @@
+import { RuScrollFade } from '../layout/scroll-fade';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -80,13 +81,21 @@ export class RuField {
   }
 }
 
-/** A native text input inside `ru-field`, on ng-primitives input (form control, ids, states). */
+/**
+ * A native text input inside `ru-field`, on ng-primitives input (form control, ids, states). A
+ * value longer than the field fades out at the edge where it is cut.
+ */
 @Directive({
   selector: 'input[ruInput]',
-  hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }],
+  hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }, RuScrollFade],
   host: { class: 'ru-input' },
 })
-export class RuInput {}
+export class RuInput {
+  constructor() {
+    const fade = inject(RuScrollFade, { self: true });
+    afterEveryRender(() => fade.refresh());
+  }
+}
 
 /**
  * A native textarea inside `ru-field` that grows with its content. `rows` sets the minimum height;
@@ -136,6 +145,9 @@ export class RuTextarea {
     const el = this.el;
     this.measured = this.key();
     const from = el.offsetHeight;
+    // A running height animation overrides the inline height, so the measure below would read
+    // the animated box instead of the text.
+    el.getAnimations().forEach((a) => a.cancel());
     el.style.height = 'auto';
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;
