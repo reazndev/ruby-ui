@@ -3,6 +3,146 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "act-button": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "choice-checkbox": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "disp-chip": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "pick-color": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "pick-combobox": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "pat-command-menu": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "act-copy-button": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "pick-date-picker": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "pick-date-range": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "ovl-dialog": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "ovl-drawer": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "field-input": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "act-fab": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "act-hold-button": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "act-icon-button": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "pick-listbox": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "disp-meter": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "pick-multi-select": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "field-number": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "fb-skeleton": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "field-password": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "disp-progress": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "ai-composer": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "field-search": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "pick-select": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "data-selectable-list": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "ext-tag-input": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
+  "act-toggle-button": {
+    "id": "bdd0c2e",
+    "date": "2026-12-12",
+    "title": "Align button icons and keep selections visible in disabled fields"
+  },
   "disp-accordion": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -48,11 +188,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "fb-skeleton": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "disp-avatar": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -93,11 +228,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "act-button": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "pick-calendar": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -123,37 +253,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "choice-checkbox": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "disp-chip": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "data-code": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "disp-collapsible": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pick-color": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pick-combobox": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pat-command-menu": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -173,32 +278,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "act-copy-button": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "show2-cursor": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "pick-date-picker": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pick-date-range": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "disp-description-list": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "ovl-dialog": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -223,11 +308,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "ovl-drawer": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "fb-empty-state": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -243,22 +323,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "field-input": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "field-fieldset": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "field-upload": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "act-fab": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -288,11 +358,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "act-hold-button": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "ovl-hover-card": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -304,11 +369,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "sliding-indicator": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "act-icon-button": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -378,11 +438,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "pick-listbox": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "pixel-living-ascii": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -403,17 +458,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "disp-meter": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "nav-tab-bar": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "ai-composer": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -433,17 +478,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "pick-multi-select": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "nav-menu": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "field-number": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -468,11 +503,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "field-password": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "sig-player": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -489,11 +519,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "blk-pricing": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "disp-progress": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -533,27 +558,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "field-search": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "lay-section": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "choice-segmented": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pick-select": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "data-selectable-list": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -688,11 +698,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "ext-tag-input": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "fx-text-loop": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -729,11 +734,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "fb-toast": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "act-toggle-button": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
