@@ -82,9 +82,11 @@
     --s-top: var(--hover-fill);
     --s-bot: var(--hover-fill);
   }
-  // Press goes down.
-  &:active:not([data-disabled]) > * {
-    translate: 0 1px;
+  // A wide row: it pushes in only when pressed, and less than a button (motion rule 6).
+  transition: scale var(--t-move) var(--ease-out);
+  &:active:not([data-disabled]) {
+    scale: var(--push-surface);
+    transition-duration: var(--t-hover);
   }
   &[data-disabled] {
     opacity: var(--disabled-opacity);

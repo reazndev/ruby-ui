@@ -94,7 +94,7 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. Announce the result yourself (for
   example with a toast or the live announcer) if it is not visible.
 - An `<a ruButton>` keeps link semantics; use it for navigation, `<button>` for actions.
-- Motion: hover brightens and sinks 0.5px, press moves 1px down, the spinner crossfades with the
+- Motion: hover brightens and pushes the button back a little, press pushes it further, the spinner crossfades with the
   label. All durations follow the global speed; nothing to configure.
 
 ## Gotchas

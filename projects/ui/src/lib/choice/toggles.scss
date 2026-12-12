@@ -45,9 +45,9 @@
     color: var(--fg);
   }
   // The label sits over a separate thumb (segmented) or fused pill (toggle group) that does not
-  // move, so the shared hover sink and press shift would slide the text inside its surface.
+  // push, so pushing the label alone would shrink the text inside its surface.
   &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
-    transform: none;
+    scale: none;
   }
   // A disabled tray dims as a whole; a disabled option dims on its own.
   .ru-toggles:not([data-disabled]) &[data-disabled] {

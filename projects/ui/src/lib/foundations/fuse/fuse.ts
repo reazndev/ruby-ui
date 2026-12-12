@@ -188,6 +188,13 @@ const unwrap = (t: ElementInput): HTMLElement | null => (t instanceof ElementRef
 const resolvePx = (value: string | undefined, size: number): number =>
   !value ? 0 : value.endsWith('%') ? (parseFloat(value) / 100) * size : parseFloat(value) || 0;
 
+/** An element's own `scale` per axis: the push-in of motion rule 6, or 1 at rest. */
+function ownScale(cs: CSSStyleDeclaration): [number, number] {
+  if (!cs.scale || cs.scale === 'none') return [1, 1];
+  const [sx, sy = sx] = cs.scale.split(' ').map((v) => parseFloat(v) || 1);
+  return [sx, sy];
+}
+
 /** Extracts an element's own CSS translation (from `transform` and `translate`), in layout px. */
 function ownOffset(cs: CSSStyleDeclaration, w: number, h: number): [number, number] {
   let x = 0;
@@ -278,7 +285,7 @@ function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
  * Fuses neighbouring items that are on into one shaped surface (`groupShape`). Runs stretch out of
  * their neighbours and fold back into them; a run losing its middle item splits symmetrically from
  * the centre; a lone item blooms from its own centre. Sub-pixel measurements strip each item's own
- * transform (hover sink, press) so interactions never drag the surface.
+ * translate and push-in scale so hover and press never drag the surface.
  *
  * Put `<ru-fuse>` inside the positioned container that holds the items:
  *
@@ -537,11 +544,13 @@ export class RuFuse {
     const rawBoxes = els.map((el) => {
       const cs = getComputedStyle(el);
       const r = el.getBoundingClientRect();
-      const w = r.width / k;
-      const h = r.height / k;
+      // A pushed item is scaled about its centre: measure it at rest, around the same centre.
+      const [sx, sy] = ownScale(cs);
+      const w = r.width / k / sx;
+      const h = r.height / k / sy;
       const [ex, ey] = ownOffset(cs, w, h);
-      const x = (r.left - frameLeft) / k - this.host.clientLeft - ex;
-      const y = (r.top - frameTop) / k - this.host.clientTop - ey;
+      const x = (r.left + r.width / 2 - frameLeft) / k - w / 2 - this.host.clientLeft - ex;
+      const y = (r.top + r.height / 2 - frameTop) / k - h / 2 - this.host.clientTop - ey;
       const radius = rawRadius
         ? resolvePx(rawRadius, Math.min(w, h))
         : resolvePx(cs.borderTopLeftRadius.split(' ')[0], Math.min(w, h));

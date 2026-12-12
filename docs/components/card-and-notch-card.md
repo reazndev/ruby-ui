@@ -56,7 +56,7 @@ import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 | Input | Values, default | Use it for |
 |---|---|---|
 | `layer` | `-1` (default), `0` | `-1` a recessed panel on the page; `0` flat on the ground, for a card that should not sink |
-| `interactive` | `false` | The whole card is the target: hover tightens the outline and shadow without moving, press goes down |
+| `interactive` | `false` | The whole card is the target: hover tightens the outline and shadow without moving, press pushes in a little |
 | `notch` | `top-right` (default), `top-left`, `bottom-right`, `bottom-left` | The corner the action sits in |
 | `notchTarget` | `null` | An element outside the card to notch around, such as a hub shared by two cards |
 
@@ -97,8 +97,8 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
   keeps link semantics; `interactive` on a `div` gives hover and press but no role or key action.
 - Icon-only corner actions need an `aria-label` (the icon button requires it).
 - Keyboard focus draws the card's G2 ring on the surface.
-- On an `interactive` card, hover brightens and sinks 0.5px with a tighter shadow, and press moves
-  1px down. Nothing lifts.
+- On an `interactive` card, hover brightens with a tighter shadow without moving, and press pushes
+  the card in a little. Nothing moves up or down.
 
 ## Gotchas
 

@@ -115,7 +115,7 @@ export const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
     text: `Three things carry most of it:
 
 1. **Depth.** A gradient cap with a top highlight, and a soft drop shadow.
-2. **Response.** Hover sinks half a pixel; press goes down a full pixel.
+2. **Response.** Hover pushes the control back a little; press pushes it further.
 3. **Motion.** Every move eases out or springs, at one global speed.
 
 Keep borders for when spacing and type can't do the job.`,

@@ -22,6 +22,29 @@ $well-tokens: ('n1-top', 'n1-bot', 'n1-inset', 'n1-drop', 'l-n1-bg', 'l-n1');
   }
 }
 
+// The middle of the fill. Unset, it is the even midpoint of top and bottom, so a two-color fill
+// draws as before; a paint sets --s-body to bend the gradient (the primary pillow keeps pure ruby
+// in the middle and puts the light in the top half).
+$s-body-even: color-mix(in srgb, var(--s-top), var(--s-bot));
+
+// The pillow cap of the call to action (primary, danger): light in the top half, the pure color
+// in the middle (--s-body), a deep bottom. $deep is the color the bottom sinks toward, $bright the
+// color the middle lifts toward on hover.
+@function pillow-top($color, $hover: false) {
+  $lift: 0%;
+  @if $hover { $lift: 8%; }
+  @return color-mix(in oklab, #{$color}, #fff calc(var(--grad) * 100% + #{$lift}));
+}
+@function pillow-body($color, $bright, $hover: false) {
+  @if $hover { @return color-mix(in oklab, #{$color}, #{$bright} 25%); }
+  @return $color;
+}
+@function pillow-bot($color, $deep, $hover: false) {
+  $sink: 85%;
+  @if $hover { $sink: 60%; }
+  @return color-mix(in oklab, #{$color}, #{$deep} $sink);
+}
+
 // Sets the --s-* paint from one bundle, e.g. `@include paint('p1')`, and the well context the
 // surface gives what sits on it: a −1 deepens the wells inside it, the ground resets them, and
 // anything raised gives them the light raised tones. `--surface` is the fill, for children that
@@ -81,6 +104,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
   // Paint does not inherit: every shaped or layered element starts blank.
   :where([data-shape], [data-layer]) {
     --s-top: transparent;
+    --s-body: initial;
     --s-bot: transparent;
     --s-ring: transparent;
     --s-hl: transparent;
@@ -102,15 +126,17 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
   :where([data-layer='1'][data-paint='control']) { @include paint('p1'); }
   :where([data-layer='1'][data-paint='primary']) {
     @include paint('pri');
+    --s-body: var(--pri-body);
     color: var(--pri-fg);
   }
 
-  // Hover: brighter paint and a tighter shadow (the sink itself is in _interactions.scss).
+  // Hover: brighter paint and a tighter shadow (the push itself is in _interactions.scss).
   $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   :where(.ru-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
   @each $paint, $bundle in ('control': 'p1', 'primary': 'pri') {
     :where(.ru-interactive[data-layer='1'][data-paint='#{$paint}']#{$hover}) {
       --s-top: var(--#{$bundle}-hover-top);
+      --s-body: var(--#{$bundle}-hover-body);
       --s-bot: var(--#{$bundle}-hover-bot);
       --s-ring: var(--#{$bundle}-hover-ring);
       --s-hl: var(--#{$bundle}-hover-hl);
@@ -125,7 +151,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     --s-drop: var(--p1-drop-hover);
   }
 
-  // Press: the surface goes down, so its drop shadow goes and an inner shadow appears.
+  // Press: the surface is pushed in, so its drop shadow goes and an inner shadow appears.
   :where(.ru-interactive[data-layer][data-press]:not([data-disabled])) {
     --s-drop: drop-shadow(0 0 0 transparent);
     --s-hl: transparent;
@@ -137,7 +163,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
 
   // Fallback before the engine draws (SSR, no JS): plain CSS paint with the element's own corners.
   :where([data-layer]:not([data-shaped])) {
-    background: linear-gradient(var(--s-top), var(--s-bot));
+    background: linear-gradient(var(--s-top), var(--s-body, $s-body-even), var(--s-bot));
     box-shadow: inset 0 0 0 1px var(--s-ring);
   }
 }
@@ -173,6 +199,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
       visibility var(--t-morph);
 
     .s-top { stop-color: var(--s-top); }
+    .s-body { stop-color: var(--s-body, $s-body-even); }
     .s-bot { stop-color: var(--s-bot); }
     .s-hl { stop-color: var(--s-hl); }
     .s-mid { stop-color: transparent; }

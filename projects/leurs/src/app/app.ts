@@ -137,8 +137,7 @@ const REPO = 'https://github.com/IM23d/leurs';
     [id] { scroll-margin-top: 80px; }
     .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
     .person { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 112px; text-decoration: none; }
-    .person ru-avatar { margin-bottom: 6px; transition: translate var(--t-hover) var(--ease-out); }
-    .person:hover ru-avatar { translate: 0 0.5px; }
+    .person ru-avatar { margin-bottom: 6px; }
     .pn { color: var(--fg); font-weight: 600; font-size: 14px; }
     .pr { color: var(--fg-3); font-size: 13px; }
     @media (max-width: 760px) {

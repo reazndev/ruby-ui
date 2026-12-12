@@ -43,18 +43,12 @@ $press: ':host([data-press]:not([data-disabled]))';
   }
 }
 
-// Motion rule 6 on a part: hover sinks 0.5px, press goes 1px down. Also eases `scale`, which
-// parts use to squish on press and pop back.
-@mixin sink {
-  transition:
-    translate var(--t-move) var(--ease-spring),
-    scale var(--t-move) var(--ease-bounce);
+// Motion rule 6 on a part: hover pushes it in a little; the part's own press squish pushes it
+// further and pops back on the bouncy spring.
+@mixin push {
+  transition: scale var(--t-move) var(--ease-bounce);
   #{$hover} & {
-    translate: 0 0.5px;
-  }
-  #{$press} & {
-    translate: 0 1px;
-    transition-duration: var(--t-press);
+    scale: var(--push-hover);
   }
 }
 

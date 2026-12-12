@@ -17,7 +17,7 @@
   height: var(--mark);
   border-radius: var(--r);
   color: var(--pri-fg);
-  @include choice.sink;
+  @include choice.push;
   @include choice.edge;
 }
 #{choice.$press} .mark {

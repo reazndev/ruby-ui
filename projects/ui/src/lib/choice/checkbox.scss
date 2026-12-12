@@ -16,7 +16,7 @@
   height: var(--box);
   border-radius: min(var(--r), calc(var(--box) / 3));
   color: var(--pri-fg);
-  @include choice.sink;
+  @include choice.push;
   @include choice.edge;
 }
 #{choice.$press} .box {

@@ -1,7 +1,24 @@
-// Shared interaction motion (motion rule 6): hover sinks 0.5px, press moves 1px down.
-// Nothing lifts on hover. States come from `ruInteractive` (data-hover, data-press) and from
-// hover zones (data-hot, the nearest item in a group). Large surfaces opt out of the hover sink
-// with `still-on-hover`.
+// Shared interaction motion (motion rule 6): hover and press push the whole control back, eased,
+// like a finger pushing a physical button. Nothing moves up or down. The push is the `scale`
+// property, so it never fights a component's own `transform`. States come from `ruInteractive`
+// (data-hover, data-press) and from hover zones (data-hot, the nearest item in a group).
+
+$hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+$press: '[data-press]:not([data-disabled])';
+
+// Add this to a control's own `transition` list, or its push snaps instead of easing.
+$push-transition: scale var(--t-move) var(--ease-out);
+
+// The push on any element. Pass other selectors for parts or native states (`:hover`, `:active`).
+// Pressing eases in at hover speed; letting go eases back out at move speed.
+// Pass `$on-hover: null` for large surfaces, which push only when pressed.
+@mixin push($on-hover: $hover, $on-press: $press, $depth: var(--push)) {
+  @if $on-hover { &#{$on-hover} { scale: var(--push-hover); } }
+  &#{$on-press} {
+    scale: $depth;
+    transition-duration: var(--t-hover);
+  }
+}
 
 @mixin interactions {
   :focus-visible {
@@ -11,15 +28,8 @@
 
   .ru-interactive {
     -webkit-tap-highlight-color: transparent;
-    transition: transform var(--t-move) var(--ease-spring);
-
-    &:is([data-hover], [data-hot]):not([data-disabled]) {
-      transform: translateY(0.5px);
-    }
-    &[data-press]:not([data-disabled]) {
-      transform: translateY(1px);
-      transition-duration: var(--t-press);
-    }
+    transition: $push-transition;
+    @include push;
   }
 
   // For component styles written in plain CSS (inline `styles` in a .ts file), which cannot
@@ -29,12 +39,17 @@
   }
 }
 
-// Cards and other large surfaces keep still on hover: a whole surface shifting under the pointer
-// reads as a jolt, not as feedback. Hover keeps its paint change; press still goes down.
+// Cards and other large surfaces keep still on hover: a whole surface shrinking under the pointer
+// reads as a jolt, not as feedback. Hover keeps its paint change; press pushes in a little.
 @mixin still-on-hover {
-  &.ru-interactive:is([data-hover], [data-hot]):not([data-press]) {
-    transform: none;
-  }
+  &.ru-interactive#{$hover}:not([data-press]) { scale: none; }
+  &.ru-interactive#{$press} { scale: var(--push-surface); }
+}
+
+// Controls that never push: a label over a separate thumb, dock icons that magnify, strips that
+// share an edge. They answer hover and press with paint only.
+@mixin still {
+  &.ru-interactive:is(#{$hover}, #{$press}) { scale: none; }
 }
 
 // The smallest pointer target on touch screens (WCAG 2.5.5).

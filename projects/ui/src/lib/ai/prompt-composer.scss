@@ -1,3 +1,5 @@
+@use '../../../styles/interactions';
+
 // Prompt composer: the host is the tray (tray layout) or a plain wrapper; the frame carries the
 // −1 surface, the text, the tools and the send button.
 .ru-composer {
@@ -101,7 +103,7 @@
   &[data-round] { border-radius: calc(var(--h) / 2); }
   width: auto;
   min-width: var(--h);
-  transition: color var(--t-hover) var(--ease-out);
+  transition: color var(--t-hover) var(--ease-out), interactions.$push-transition;
 
   .ru-btn-body {
     display: inline-flex;

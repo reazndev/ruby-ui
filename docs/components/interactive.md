@@ -82,7 +82,8 @@ import { RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
 - Hover, press and focus come from ng-primitives interactions (touch-safe hover and press). Focus
   shows only for keyboard use.
 - The element keeps its own role and name. Give icon-only elements an `aria-label`.
-- Motion: hover sinks 0.5px and press moves 1px, both at the global speed. Instant turns them off.
+- Motion: hover pushes the element back a little and press pushes it further (an eased `scale`), at
+  the global speed. Instant turns the easing off.
 
 ## Gotchas
 

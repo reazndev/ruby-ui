@@ -1,3 +1,5 @@
+@use '../../../styles/interactions';
+
 // Kbd: one raised +1 keycap per key, drawn by the shape engine.
 .ru-kbd {
   display: inline-flex;
@@ -26,7 +28,7 @@
   border-radius: 7px;
   color: var(--fg);
   font: 500 11px/1 var(--font);
-  transition: transform var(--t-press) var(--ease-out);
+  transition: interactions.$push-transition;
 
   // Centre letters by their caps, so they sit level with icon keys.
   > .ru-kbd-label {
@@ -37,9 +39,9 @@
     font-size: 1.25em;
   }
 
-  // Held keys go down, as a press does everywhere else.
+  // Held keys push in, as a press does everywhere else.
+  @include interactions.push($on-hover: null, $on-press: '[data-press]');
   &[data-press] {
-    transform: translateY(1px);
     --s-inset: var(--n1-inset);
     --s-drop: drop-shadow(0 0 0 transparent);
     --s-hl: transparent;

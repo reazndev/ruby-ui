@@ -1,5 +1,6 @@
 // Dropzone: a −1 well. While files are dragged over it, a dashed ring follows its shape (the shape
-// engine's ring path, dashed and marching) and the icon lifts.
+// engine's ring path, dashed and marching).
+@use '../../../styles/interactions';
 
 .ru-dropzone {
   position: relative;
@@ -17,32 +18,23 @@
   cursor: pointer;
   user-select: none;
   outline: none;
-  transition: transform var(--t-move) var(--ease-spring);
+  transition: interactions.$push-transition;
+  @include interactions.push($on-hover: null, $depth: var(--push-surface));
 
   .ru-dropzone-icon {
     font-size: 22px;
     color: var(--fg-3);
-    transition:
-      transform var(--t-move) var(--ease-spring),
-      color var(--t-hover) var(--ease-out);
+    transition: color var(--t-hover) var(--ease-out);
   }
 
   &[data-hover]:not([data-disabled]) {
     --s-ring: var(--n1-hover-ring);
     .ru-dropzone-icon { color: var(--fg-2); }
   }
-  &[data-press]:not([data-disabled]) {
-    transform: translateY(1px);
-    transition-duration: var(--t-press);
-  }
-
   &[data-dragover] {
     --s-focus: 1;
     color: var(--fg);
-    .ru-dropzone-icon {
-      color: var(--accent-fg);
-      transform: translateY(-3px);
-    }
+    .ru-dropzone-icon { color: var(--accent-fg); }
     .ru-shape-ring {
       stroke-dasharray: 6 5;
       animation: ru-dropzone-march calc(700ms * var(--speed)) linear infinite;
