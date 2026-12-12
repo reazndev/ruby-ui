@@ -148,8 +148,31 @@ $bar-height: 56px;
   &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 }
 
+// The palette trigger reads as a field: a −1 well with a hint, so it says what it does.
+.palette-field {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: var(--h-sm);
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-3);
+  font: 500 13px/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out);
+
+  ru-icon { font-size: 16px; }
+  &[data-hover] { color: var(--fg-2); --s-ring: var(--n1-hover-ring); }
+  &[aria-expanded='true'] { color: var(--fg); }
+}
+
 :host(.home.narrow) {
   .bar { padding: 0 12px; gap: 6px; }
-  .search-hint span, .search-hint ru-kbd { display: none; }
-  .search-hint { width: var(--h-sm); padding: 0; justify-content: center; }
+  .search-hint span, .search-hint ru-kbd, .palette-field span { display: none; }
+  .search-hint, .palette-field { width: var(--h-sm); padding: 0; justify-content: center; }
 }
