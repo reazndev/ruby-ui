@@ -57,7 +57,7 @@
   &[data-disabled] {
     cursor: not-allowed;
   }
-  &:has(> ru-icon:only-child) {
+  &:has(> .ru-toggle-label:empty) {
     padding: 0;
   }
   ru-icon {
@@ -74,10 +74,18 @@
   @include interactions.touch-target(before);
 }
 
+.ru-toggle-label {
+  min-width: 0;
+  &:empty { display: none; }
+}
+
 // In a segmented control that outgrows its container, options shrink and their labels fade out at
 // the end. `safe` keeps a long label start-aligned, so it is cut on one side only, the faded one.
+// The fade sits on the label: on the button, its mask would also clip the focus ring.
 .ru-segmented .ru-toggle-item {
   flex-shrink: 1;
   justify-content: safe center;
+}
+.ru-segmented .ru-toggle-label {
   @include text.truncate;
 }
