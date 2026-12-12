@@ -18,13 +18,11 @@
         <label #tile class="ruby-app-tile" rubyInteractive [attr.data-mode]="t.mode">
           <input type="radio" [name]="name" [value]="t.mode" [checked]="theme.mode() === t.mode" (change)="theme.mode.set(t.mode)" />
           <span class="ruby-app-preview" aria-hidden="true">
-            @for (half of t.mode === 'system' ? ['light', 'dark'] : [t.mode]; track half) {
-              <span class="ruby-app-win" [attr.data-theme]="half">
-                <span class="ruby-app-bar"></span>
-                <span class="ruby-app-card" rubyShape data-layer="-1"><i></i><i></i></span>
-                <span class="ruby-app-btn"></span>
-              </span>
-            }
+            <span class="ruby-app-win" [attr.data-theme]="t.mode">
+              <span class="ruby-app-bar"></span>
+              <span class="ruby-app-card" rubyShape data-layer="-1"><i></i><i></i></span>
+              <span class="ruby-app-btn"></span>
+            </span>
           </span>
           <span class="ruby-app-name"><ruby-icon [icon]="t.icon" />{{ t.label }}</span>
         </label>

@@ -14,7 +14,6 @@ import {
   rubyInbox,
   rubyLink,
   rubyListChecks,
-  rubyMonitor,
   rubyMoon,
   rubyPalette,
   rubySettings,
@@ -36,7 +35,6 @@ export function demoCommands(theme: RubyTheme, motion: RubyMotion, say: (text: s
   ];
   const project = (id: string, label: string): RubyCommand => ({ id, label, icon: rubyFolder, actions: linkActions(label), run: () => say(label) });
   const themes: [RubyThemeMode, string, typeof rubySun][] = [
-    ['system', 'System', rubyMonitor],
     ['light', 'Light', rubySun],
     ['dark', 'Dark', rubyMoon],
   ];

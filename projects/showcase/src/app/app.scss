@@ -53,9 +53,31 @@ $bar-height: 56px;
   flex-wrap: wrap;
   gap: 8px;
 
-  > button { margin-left: auto; }
-  .speed { display: flex; width: 100%; box-sizing: border-box; }
-  .speed button { flex: 1 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; }
+  ruby-segmented { display: flex; width: 100%; box-sizing: border-box; }
+  ruby-segmented button { flex: 1 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; }
+}
+
+.palette-field {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  height: var(--h-sm);
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--fg-3);
+  font: 500 13px/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out);
+
+  ruby-icon { font-size: 16px; }
+  &[data-hover] { color: var(--fg-2); --s-ring: var(--n1-hover-ring); }
+  &[aria-expanded='true'] { color: var(--fg); }
 }
 
 .main {

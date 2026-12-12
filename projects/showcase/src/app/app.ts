@@ -20,6 +20,8 @@ import {
   RubySearchImports,
   RubyIcon,
   RubyIconButton,
+  RubyInteractive,
+  RubyShape,
   RubyKbd,
   RubyMotion,
   RubyPopoverImports,
@@ -29,7 +31,6 @@ import {
   RubyTheme,
   RubyThemeMode,
   rubyMenu,
-  rubyMonitor,
   rubyMoon,
   rubyPalette,
   rubySearch,
@@ -74,6 +75,8 @@ function isEditable(target: EventTarget | null): boolean {
     RubyIcon,
     RubyIconButton,
     RubySearchImports,
+    RubyInteractive,
+    RubyShape,
     RubyKbd,
     RubyPopoverImports,
     SitePaletteForm,
@@ -114,7 +117,7 @@ function isEditable(target: EventTarget | null): boolean {
 
       <div rubySidebarFooter class="footer">
         <div class="side-controls">
-          <ruby-segmented class="speed" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
+          <ruby-segmented [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
             @for (s of speeds; track s.name; let i = $index) {
               <button [rubyToggle]="i">{{ s.name }}</button>
             }
@@ -125,13 +128,17 @@ function isEditable(target: EventTarget | null): boolean {
             }
           </ruby-segmented>
           <button
-            rubyIconButton
-            round
-            [icon]="paletteIcon"
-            aria-label="Colors from a site"
+            class="palette-field"
+            type="button"
+            rubyShape
+            data-layer="-1"
+            rubyInteractive
             [rubyPopoverTrigger]="palettePanel"
             rubyPopoverTriggerPlacement="top-start"
-          ></button>
+          >
+            <ruby-icon [icon]="paletteIcon" />
+            <span>Try your site's colors</span>
+          </button>
         </div>
         <div class="side-links">
           <a href="sketch/index.html">Sketch</a>
@@ -221,7 +228,6 @@ export class App {
 
   protected readonly speeds = RUBY_SPEEDS;
   protected readonly modes = [
-    { value: 'system', label: 'System', icon: rubyMonitor },
     { value: 'light', label: 'Light', icon: rubySun },
     { value: 'dark', label: 'Dark', icon: rubyMoon },
   ] as const;

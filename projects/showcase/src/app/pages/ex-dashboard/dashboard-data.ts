@@ -8,7 +8,6 @@ import {
   rubyDownload,
   rubyInbox,
   rubyKey,
-  rubyMonitor,
   rubyMoon,
   rubyPalette,
   rubySettings,
@@ -63,7 +62,6 @@ export function exCommands(
   run: { newKey: () => void; exportCsv: () => void; range: (r: ExRange) => void; go: (path: string) => void },
 ): RubyCommand[] {
   const themes: [RubyThemeMode, string, typeof rubySun][] = [
-    ['system', 'System', rubyMonitor],
     ['light', 'Light', rubySun],
     ['dark', 'Dark', rubyMoon],
   ];

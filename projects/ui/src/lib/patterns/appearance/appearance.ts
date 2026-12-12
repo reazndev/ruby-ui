@@ -9,7 +9,7 @@ import { RubyInteractive } from '../../foundations/interactions';
 import { RUBY_SPEEDS, RubyMotion } from '../../foundations/motion/motion';
 import { RubyShape } from '../../foundations/shape';
 import { RubyTheme, RubyThemeMode } from '../../foundations/theme/theme';
-import { RubyIcon, RubyIconData, rubyMonitor, rubyMoon, rubySun } from '../../icons';
+import { RubyIcon, RubyIconData, rubyMoon, rubySun } from '../../icons';
 import { RubySurface } from '../../layout/surface';
 
 /**
@@ -27,7 +27,6 @@ interface ThemeOption {
 let nextId = 0;
 
 const THEMES: readonly ThemeOption[] = [
-  { mode: 'system', label: 'System', icon: rubyMonitor },
   { mode: 'light', label: 'Light', icon: rubySun },
   { mode: 'dark', label: 'Dark', icon: rubyMoon },
 ];
