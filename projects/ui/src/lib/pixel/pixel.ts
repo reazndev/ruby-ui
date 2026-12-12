@@ -10,6 +10,7 @@ export { AsciiEffect, AsciiArt, ASCII_RAMP, ASCII_PATTERNS, ASCII_DEFAULTS, ASCI
 export type { AsciiOptions, AsciiArtOptions, AsciiPattern, AsciiPatternName } from './core/ascii';
 export { PixelFx, PIXEL_FX_DEFAULTS } from './core/fx';
 export type { PixelFxMode, PixelFxOptions } from './core/fx';
+export { PIXEL_FX_MODES } from './core/fx-modes';
 export { LivingAscii, LIVING_ASCII_DEFAULTS } from './core/living';
 export type { LivingAsciiMode, LivingAsciiOptions } from './core/living';
 export { bayer, blueNoise } from './core/noise';
