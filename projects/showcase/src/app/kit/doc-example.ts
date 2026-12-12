@@ -33,8 +33,8 @@ export interface DocSource extends ExampleFiles {
         <div class="source" rubyShape rubyLayer="-1">
           <div class="tools">
             <ruby-segmented [value]="lang()" (valueChange)="select($event)" aria-label="Example code">
-              <button rubyToggle="html"><img src="logos/html5.svg" alt="" width="16" height="16" />Template</button>
-              <button rubyToggle="ts"><img src="logos/typescript.svg" alt="" width="14" height="14" />TypeScript</button>
+              <button rubyToggle="html"><img ngProjectAs="ruby-icon" src="logos/html5.svg" alt="" width="16" height="16" />Template</button>
+              <button rubyToggle="ts"><img ngProjectAs="ruby-icon" src="logos/typescript.svg" alt="" width="14" height="14" />TypeScript</button>
             </ruby-segmented>
             <button rubyCopyButton size="sm" [value]="code()" aria-label="Copy code"></button>
           </div>
