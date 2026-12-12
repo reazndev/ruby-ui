@@ -20,7 +20,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgpCollapsibleContent, NgpCollapsibleTrigger, ngpCollapsible, provideCollapsibleState } from 'ng-primitives/collapsible';
-import { NgpRovingFocusItem, ngpRovingFocusGroup, provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
+import {
+  NgpRovingFocusGroupStateToken,
+  injectRovingFocusGroupState,
+  ngpRovingFocusGroup,
+  ngpRovingFocusItem,
+  provideRovingFocusGroupState,
+  provideRovingFocusItemState,
+} from 'ng-primitives/roving-focus';
 import { RuShape } from '../../foundations/shape/shape';
 import { RuIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
@@ -66,7 +73,10 @@ export class RuSidebarSection {
   selector: 'a[ruSidebarItem], button[ruSidebarItem]',
   imports: [RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NgpRovingFocusItem],
+  providers: [
+    provideRovingFocusItemState(),
+    { provide: NgpRovingFocusGroupStateToken, useFactory: () => inject(RuSidebar).focusGroup },
+  ],
   template: `
     @if (icon(); as icon) {
       <ru-icon [icon]="icon" />
@@ -90,6 +100,10 @@ export class RuSidebarItem {
   readonly active = input(false, { transform: booleanAttribute });
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
   readonly section = inject(RuSidebarSection, { optional: true });
+  /** @internal */
+  readonly focusItem: ReturnType<typeof ngpRovingFocusItem> = ngpRovingFocusItem({
+    disabled: computed(() => this.section?.open() === false),
+  });
 }
 
 /** Bubbles from a `ruSidebarTrigger` up to its sidebar. */
@@ -135,7 +149,7 @@ export type RuSidebarMobile = 'drawer' | 'rail';
  * inside while it is open, and Escape, the scrim or picking an item closes it.
  *
  *   <ru-sidebar [(collapsed)]="collapsed">
- *     <span ruSidebarHeader>Acme</span>
+ *     <span ruSidebarHeader>Ruby Labs</span>
  *     <ru-field ruSidebarTop>…</ru-field>
  *     <ru-sidebar-section label="Workspace">
  *       <a ruSidebarItem label="Inbox" [icon]="ruInbox" badge="4" active></a>
@@ -150,7 +164,8 @@ export type RuSidebarMobile = 'drawer' | 'rail';
 @Component({
   selector: 'ru-sidebar',
   imports: [RuIndicator, RuShape, RuIconButton, RuScrollFade],
-  providers: [provideRovingFocusGroupState()],
+  // Only sidebar items join this group. Projected controls in the main panel keep their own.
+  viewProviders: [provideRovingFocusGroupState({ inherit: false })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './sidebar.scss',
@@ -179,8 +194,12 @@ export type RuSidebarMobile = 'drawer' | 'rail';
         </div>
         <ng-content select="[ruSidebarTop]" />
         <nav #nav class="ru-side-nav" ruScrollFade="y" [attr.aria-label]="label()" (click)="picked($event)">
-          <span class="ru-side-thumb" ruShape [ruIndicator]="activeEl()"></span>
-          <ng-content />
+          <div class="ru-side-track">
+            @if (activeEl(); as active) {
+              <span class="ru-side-thumb" ruShape [ruIndicator]="active"></span>
+            }
+            <ng-content />
+          </div>
         </nav>
         <ng-content select="[ruSidebarFooter]" />
       </aside>
@@ -196,6 +215,8 @@ export type RuSidebarMobile = 'drawer' | 'rail';
   },
 })
 export class RuSidebar {
+  /** @internal */
+  readonly focusGroup: ReturnType<typeof injectRovingFocusGroupState> = injectRovingFocusGroupState();
   readonly collapsed = model(false);
   /** Shows the collapse toggle on wide screens. Turn it off when the items have no icons, so the rail would be empty. */
   readonly collapsible = input(true, { transform: booleanAttribute });
@@ -219,20 +240,25 @@ export class RuSidebar {
   protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
   protected readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsible() && this.collapsed()));
-  /** The active item, unless its section is folded away. */
-  protected readonly activeEl = computed(
-    () => this.items().find((i) => i.active() && i.section?.open() !== false)?.el ?? null,
-  );
+  private readonly visibleItems = computed(() => this.items().filter((item) => !item.focusItem.disabled()));
+  protected readonly activeEl = computed(() => this.visibleItems().find((item) => item.active())?.el ?? null);
   /** Where focus goes back to when the drawer closes. */
   private opener: HTMLElement | null = null;
   private openedByKeyboard = true;
 
   constructor() {
-    // On the host, so the projected items (declared in the parent template) find the group.
-    ngpRovingFocusGroup({ orientation: signal('vertical') });
+    const group = ngpRovingFocusGroup({ orientation: signal('vertical'), inherit: false });
+    // Folding the current tab stop must leave a visible link reachable without stealing focus.
+    effect(() => {
+      const items = this.visibleItems();
+      const current = group.activeItem();
+      if (items.length && !items.some((item) => item.focusItem.id() === current)) {
+        group.setTabStop(items[0].focusItem.id());
+      }
+    });
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const zone = hoverZone(this.nav().nativeElement, '.ru-side-item');
+      const zone = hoverZone(this.nav().nativeElement, '.ru-side-heading, .ru-side-item:not(.ru-side-body[data-closed] *)');
       destroyRef.onDestroy(() => zone.destroy());
     });
     // Leaving the phone layout closes the drawer, so it doesn't pop open when the window narrows again.
@@ -248,7 +274,7 @@ export class RuSidebar {
       // Opened with the pointer, focus moves in quietly; from the keyboard, the ring shows where it went.
       const focusVisible = this.openedByKeyboard;
       afterNextRender(
-        () => (untracked(this.activeEl) ?? aside.querySelector<HTMLElement>('.ru-side-item'))?.focus({ focusVisible } as FocusOptions),
+        () => (untracked(this.activeEl) ?? untracked(this.visibleItems)[0]?.el)?.focus({ focusVisible } as FocusOptions),
         { injector: this.injector },
       );
       onCleanup(() => {

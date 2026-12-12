@@ -35,7 +35,7 @@ readonly collapsed = signal(false);
 
 ```html
 <ru-sidebar [(collapsed)]="collapsed" label="Workspace">
-  <span ruSidebarHeader>Acme</span>
+  <span ruSidebarHeader>Ruby Labs</span>
   <ru-sidebar-section>
     <a ruSidebarItem href="/inbox" label="Inbox" [icon]="ruInbox" badge="4" active></a>
   </ru-sidebar-section>
@@ -118,17 +118,18 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 
 ## Accessibility and motion
 
-- The navigation is `nav` with the `label`. Items are a roving focus group: arrow keys, Home and End
-  move between them.
+- Arrow keys, Home and End move between visible links in the labelled `nav`. If you fold the
+  section that holds the current tab stop, Tab can still reach the first visible link.
 - When the drawer opens on a phone it becomes a modal dialog (`role="dialog"`, `aria-modal`, named by
   `label`) and focus stays inside it. Escape, a tap on the scrim or picking an item closes it, and
   focus returns to the trigger.
 - The collapse toggle announces its state (`aria-expanded`) and its label (Collapse or Expand).
 - The nav scrolls on its own and fades its edges while more items hide there. The header, top and
   footer slots stay in place.
-- Motion: the active thumb slides to the new item, the drawer slides in from the left with a
-  horizontal motion blur, and sections fold with an animated height. All durations follow the
-  global speed.
+- The selection marker slides between links and follows the selected row when sections above it
+  fold. Closing its own section hides the marker until the section finishes opening again.
+- The drawer slides in from the left with a horizontal motion blur. Sections animate their height.
+  Both follow the global speed.
 
 ## Gotchas
 

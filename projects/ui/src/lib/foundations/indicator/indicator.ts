@@ -34,10 +34,14 @@ export class RuIndicator {
 
   constructor() {
     afterNextRender(() => {
-      // Resizes snap a frame later: writing the thumb's size inside the callback would resize a
-      // shaped thumb's own observer in the same pass ("ResizeObserver loop completed…").
-      this.observer = new ResizeObserver(() => {
+      this.observer = new ResizeObserver((entries) => {
         if (this.frame) return;
+        // A folding section moves later rows on every frame. Follow them before paint when
+        // only the track changed. Defer size changes to avoid a loop with ruShape's observer.
+        if (entries.every((entry) => entry.target !== this.observed)) {
+          this.place(false);
+          return;
+        }
         this.frame = requestAnimationFrame(() => {
           this.frame = 0;
           this.place(false);

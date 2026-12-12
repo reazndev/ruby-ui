@@ -96,3 +96,4 @@ protected readonly hot = signal<HTMLElement | null>(null);
 - It listens to pointer moves and leaves only. If items move under a still pointer (scroll, an
   animation), the hot item updates on the next move.
 - Touch pointers are ignored, so tapping does not mark an item hot.
+- Removing a hovered group clears its marker without emitting another `ruHoverZoneChange`.

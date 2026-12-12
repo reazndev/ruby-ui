@@ -96,8 +96,8 @@ Thumb paint is set on the thumb with `ruLayer` and `ruPaint`:
   `aria-current`).
 - The directive handles no keys. Use a roving focus group (as toggle group and tabs do) so arrow
   keys move the selection.
-- Motion: the thumb slides to the new box and blurs along the travel axis. It snaps on first layout
-  and on resize. At Instant it snaps.
+- The thumb slides to a new selection and blurs along the travel axis. It snaps on first layout,
+  on resize and at Instant. When only the track changes size, it follows the item in the same frame.
 
 ## Gotchas
 

@@ -75,17 +75,21 @@
 // The nav scrolls on its own, so the header, top and footer stay put and the shape paint behind
 // the column never scrolls away. The inline padding keeps the thumb's edge inside the clip.
 .ru-side-nav {
-  position: relative;
-  display: flex;
   flex: 1 1 0;
-  flex-direction: column;
-  gap: 2px;
   min-height: 0;
   margin-inline: -4px;
   padding: 2px 4px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+}
+
+// The indicator observes its offset parent. Its height changes whenever a section folds.
+.ru-side-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .ru-side-section {
@@ -110,7 +114,7 @@
   overflow: hidden;
   transition: color var(--t-hover) var(--ease-out);
 
-  &:hover { color: var(--fg-2); }
+  &:is(:hover, [data-hot]) { color: var(--fg-2); }
   ru-icon { font-size: 12px; transition: transform var(--t-move) var(--ease-spring); }
   &[data-closed] ru-icon { transform: rotate(-90deg); }
 }
@@ -122,6 +126,7 @@
   overflow: clip;
   overflow-clip-margin: 4px;
   &[data-closed] { height: 0; }
+  &[data-closed]:not([data-exit]) { visibility: hidden; }
   &[data-enter] { animation: ru-side-open var(--t-move) var(--ease-out); }
   &[data-exit] { animation: ru-side-close var(--t-move) var(--ease-io); }
 }
@@ -139,6 +144,7 @@
   position: relative;
   z-index: 1;
   display: flex;
+  flex: none;
   align-items: center;
   gap: 10px;
   box-sizing: border-box;
@@ -191,6 +197,11 @@
 
 // The active item sinks into a pill on the chrome (selection is never raised); the content is a ground panel.
 .ru-side-thumb { @include shape.paint('n1'); z-index: 0; border-radius: var(--item-r); }
+
+// The thumb sits outside the folding body, so wait until its row is fully visible.
+.ru-side-track:has(.ru-side-body[data-enter] .ru-side-item[data-active]) > .ru-side-thumb {
+  opacity: 0;
+}
 
 .ru-side-main {
   @include shape.paint('g0');
