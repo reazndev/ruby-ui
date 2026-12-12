@@ -161,8 +161,6 @@ export class RuDock {
     const sliding = wasOn && index >= 0 && this.hot >= 0;
     this.tipDir.set(sliding ? Math.sign(index - this.hot) : 0);
     if (sliding && this.hot !== index) {
-      // Clear any earlier ghost so rapid sweeps across icons never stack labels.
-      this.tipEl().nativeElement.querySelectorAll('.ru-swap-ghost').forEach((g) => g.remove());
       motionBlur(this.tipEl().nativeElement, this.motion.ms(RU_DURATION.move), 1.2, 'x');
     }
     if (index >= 0 && !wasOn) {

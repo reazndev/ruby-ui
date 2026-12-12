@@ -11,6 +11,9 @@ export const RU_SCROLL_FADE = 28;
  *
  *   <div class="scroller" ruScrollFade>…</div>        sideways
  *   <div class="scroller" ruScrollFade="y">…</div>    up and down
+ *
+ * On a text input it fades a long value at the edge where it is cut, instead of an ellipsis.
+ * Values written from code fire no event: call `refresh()` after they change.
  */
 @Directive({
   selector: '[ruScrollFade]',
@@ -32,11 +35,18 @@ export class RuScrollFade {
       : null,
   );
 
+  private update = () => {};
+
+  /** Measures again, for changes no event reports (an input's value set from code). */
+  refresh(): void {
+    this.update();
+  }
+
   constructor() {
     const el: HTMLElement = inject(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     // Written straight to the element: a scroll must not run change detection.
-    const update = () => {
+    const update = (this.update = () => {
       const x = this.axis() === 'x';
       const pos = x ? el.scrollLeft : el.scrollTop;
       const max = Math.max(0, (x ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight));
@@ -48,7 +58,9 @@ export class RuScrollFade {
       el.toggleAttribute('data-fade-end', end > 1);
       this.start.set(start);
       this.end.set(end);
-    };
+    });
+    // Typing and leaving a field scroll its text without a scroll event in every browser.
+    const later = () => requestAnimationFrame(update);
     afterNextRender(() => {
       const resize = new ResizeObserver(update);
       const observe = () => [el, ...el.children].forEach((c) => resize.observe(c));
@@ -59,11 +71,13 @@ export class RuScrollFade {
       });
       mutations.observe(el, { childList: true });
       el.addEventListener('scroll', update, { passive: true });
+      for (const type of ['input', 'focus', 'blur']) el.addEventListener(type, later);
       update();
       destroyRef.onDestroy(() => {
         resize.disconnect();
         mutations.disconnect();
         el.removeEventListener('scroll', update);
+        for (const type of ['input', 'focus', 'blur']) el.removeEventListener(type, later);
       });
     });
   }

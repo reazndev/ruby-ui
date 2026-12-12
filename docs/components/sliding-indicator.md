@@ -56,7 +56,7 @@ above the thumb.
 | `[ruIndicator]` value | Result |
 |---|---|
 | An element or `ElementRef` | The thumb moves to its box and takes its width and height |
-| `null` or `undefined` | The thumb hides (`data-empty`) |
+| `null` or `undefined` | The thumb fades out (`data-empty`). When an item comes back, the thumb appears on it instead of sliding over from the old one |
 
 Thumb paint is set on the thumb with `ruLayer` and `ruPaint`:
 
@@ -96,8 +96,9 @@ Thumb paint is set on the thumb with `ruLayer` and `ruPaint`:
   `aria-current`).
 - The directive handles no keys. Use a roving focus group (as toggle group and tabs do) so arrow
   keys move the selection.
-- Motion: the thumb slides to the new box and blurs along the travel axis. It snaps on first layout
-  and on resize. At Instant it snaps.
+- Motion: the thumb slides to the new box and blurs along the travel axis. It snaps on first layout,
+  on resize, after being empty, and when the keyboard moved it, so a held arrow key never trails.
+  At Instant it snaps.
 
 ## Gotchas
 

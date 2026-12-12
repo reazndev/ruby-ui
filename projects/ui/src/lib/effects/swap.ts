@@ -8,6 +8,9 @@ export interface SwapSnapshot {
   top: number;
   width: number;
   hostWidth: number;
+  /** Where the old content was in its own entrance, when a swap interrupts it. */
+  opacity: number;
+  transform: string;
 }
 
 export interface SwapMotion {
@@ -23,6 +26,7 @@ export interface SwapMotion {
 /** Clones `body` (the element that holds the slot's content) before its content changes. */
 export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot {
   const ghost = body.cloneNode(true) as HTMLElement;
+  const style = getComputedStyle(body);
   ghost.classList.add('ru-swap-ghost');
   ghost.setAttribute('aria-hidden', 'true');
   ghost.inert = true;
@@ -32,6 +36,8 @@ export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot
     top: body.offsetTop,
     width: body.getBoundingClientRect().width,
     hostWidth: host.getBoundingClientRect().width,
+    opacity: parseFloat(style.opacity),
+    transform: style.transform,
   };
 }
 
@@ -44,10 +50,13 @@ export function playSwap(host: HTMLElement, body: HTMLElement, snap: SwapSnapsho
   const { ghost } = snap;
   const { dir, axis, distance, duration, easing } = motion;
   Object.assign(ghost.style, { left: `${snap.left}px`, top: `${snap.top}px`, width: `${snap.width}px` });
+  // Only the newest old content leaves: earlier ghosts of a fast sweep would stack labels.
+  host.querySelectorAll(':scope > .ru-swap-ghost').forEach((g) => g.remove());
   host.append(ghost);
 
-  const hostWidth = host.getBoundingClientRect().width;
+  // Measure the new width with the running tween gone, or it reads the tween's current width.
   host.getAnimations().forEach((a) => a.cancel());
+  const hostWidth = host.getBoundingClientRect().width;
   if (Math.abs(hostWidth - snap.hostWidth) > 0.5) {
     host.animate([{ width: `${snap.hostWidth}px` }, { width: `${hostWidth}px` }], { duration, easing: RU_EASE.io });
   }
@@ -58,9 +67,11 @@ export function playSwap(host: HTMLElement, body: HTMLElement, snap: SwapSnapsho
     ? [{ transform: offset(-dir), opacity: 0 }, { transform: offset(dir), opacity: 0 }]
     : [{ opacity: 0, filter: 'blur(3px)' }, { opacity: 0, filter: 'blur(3px)' }];
   const shown = dir ? { transform: 'none', opacity: 1 } : { opacity: 1, filter: 'blur(0)' };
+  // The ghost leaves from where the old content was, even if it was still arriving.
+  const leaving = { ...shown, opacity: snap.opacity, ...(dir && snap.transform !== 'none' ? { transform: snap.transform } : {}) };
 
   ghost
-    .animate([shown, away], { duration: duration * 0.75, easing, fill: 'forwards' })
+    .animate([leaving, away], { duration: duration * 0.75, easing, fill: 'forwards' })
     .finished.then(() => ghost.remove(), () => ghost.remove());
   body.getAnimations().forEach((a) => a.cancel());
   body.animate([hidden, shown], { duration, easing });
