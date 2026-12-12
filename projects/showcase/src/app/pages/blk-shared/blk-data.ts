@@ -22,7 +22,7 @@ export const PROJECTS: readonly RuProject[] = [
   { title: 'Dunes', meta: 'Pixel study · 2026', cover: 'demo/pixel-dunes.jpg', tags: ['Motion', 'Web'], text: 'A dithered dusk that reacts to scroll. Built to test the pixel renderer at full screen.', href: '#' },
   { title: 'Ruby line', meta: 'Brand · 2026', cover: 'sig/cover-8.jpg', tags: ['Brand'], text: 'One stroke, one colour: the identity behind this library.', href: '#' },
   { title: 'Orbs', meta: 'Product site · 2025', cover: 'demo/pixel-orbs.jpg', tags: ['Web'], text: 'A launch page for a small audio tool, with three orbs that follow the pointer.', href: '#' },
-  { title: 'Rings', meta: 'iOS app · 2025', cover: 'sig/cover-6.jpg', tags: ['App', 'Motion'], text: 'A habit tracker whose rings close with a spring.', href: '#' },
+  { title: 'Rings', meta: 'iOS app · 2025', cover: 'sig/cover-6.jpg', tags: ['App', 'Motion'], text: 'A habit tracker whose rings fill as you make progress.', href: '#' },
   { title: 'Glass ring', meta: 'Render · 2025', cover: 'demo/pixel-ring.jpg', tags: ['Motion'], text: 'A study in refraction for a product reveal.', href: '#' },
   { title: 'Sunset disc', meta: 'Album art · 2024', cover: 'sig/cover-3.jpg', tags: ['Brand'], text: 'Cover art and a matching visualiser.', href: '#' },
 ];
@@ -45,7 +45,7 @@ export const LOGOS: readonly RuLogo[] = [
 
 export const QUOTES: readonly RuQuote[] = [
   { name: 'Mara Lind', role: 'Design lead, Stackline', text: 'The corners alone sold it. Our app finally feels like one thing.' },
-  { name: 'Theo Park', role: 'Founder, Orbit', text: 'We shipped the landing page in an afternoon and spent the rest tweaking springs.' },
+  { name: 'Theo Park', role: 'Founder, Orbit', text: 'We shipped the landing page in an afternoon and spent the rest tweaking the timing.' },
   { name: 'Ines Duarte', role: 'Engineer, Voltage', text: 'Keyboard and screen readers just work. I stopped writing ARIA by hand.' },
   { name: 'Sam Okafor', role: 'Designer, Hue', text: 'Slow motion mode is how I review every animation now.' },
   { name: 'Lea Brandt', role: 'Studio owner', text: 'Clients point at the dot loaders before anything else.' },

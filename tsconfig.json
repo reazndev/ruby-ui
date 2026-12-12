@@ -37,9 +37,6 @@
     },
     {
       "path": "./projects/showcase/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/leurs/tsconfig.app.json"
     }
   ]
 }

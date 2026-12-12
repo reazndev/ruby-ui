@@ -78,6 +78,15 @@ $bar-height: 56px;
   text-decoration: none;
 }
 
+.variants {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  margin: -4px -4px 20px;
+
+  ru-segmented { min-width: max-content; }
+}
+
 .content { padding: 16px 40px 80px; }
 
 :host(.narrow) {

@@ -11,7 +11,6 @@ import {
   RuIcon,
   RuIconButton,
   RuLayout,
-  RuMeta,
   RuScrollArea,
   RuScrollEdge,
   RuSection,
@@ -26,7 +25,6 @@ import {
   ruExpand,
   ruFileText,
   ruFolder,
-  ruGitBranch,
   ruItalic,
   ruLink,
   ruSparkles,
@@ -34,36 +32,6 @@ import {
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { FIT } from './fit';
-
-/** The card moves between its two layers: recessed (−1) and on the ground (0). */
-@Component({
-  selector: 'sc-card-preview',
-  imports: [RuCard, RuIcon, RuMeta],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-card [layer]="layer()">
-      <div ruCardHeader><ru-icon [icon]="branch" /> Deploy</div>
-      <span class="t">main → production</span>
-      <span class="m">Build passed in 48s.</span>
-      <div ruCardFooter>
-        <ru-meta><span>2h ago</span><span>a1f9c2e</span></ru-meta>
-      </div>
-    </ru-card>
-  `,
-  styles: `
-    :host { width: min(100%, 240px); }
-    .t { font-size: 15px; font-weight: 600; color: var(--fg); }
-    .m { font-size: 13px; color: var(--fg-2); }
-  `,
-})
-export class CardPreview {
-  protected readonly branch = ruGitBranch;
-  protected readonly layer = signal<-1 | 0>(-1);
-
-  constructor() {
-    previewLoop([() => this.layer.set(-1), () => this.layer.set(0)]);
-  }
-}
 
 const LAYERS = [
   { n: -2, name: 'Well' },

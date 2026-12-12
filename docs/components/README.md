@@ -111,7 +111,7 @@ confused with.
 | [Layer](layer.md) | `[ruLayer]` | Sets the layer paint (deep, field, ground, raised) on a shaped element, so depth comes from one token set |
 | [Interactive](interactive.md) | `[ruInteractive]` | Hover, press and keyboard focus states for any custom element, so it sinks, presses and rings like a built-in control |
 | [Hover zone](hover-zone.md) | `[ruHoverZone]` | Nearest-item hover for toolbars, menus and tab bars, so the gaps between items never leave nothing hovered |
-| [Sliding indicator](sliding-indicator.md) | `[ruIndicator]` | A thumb that springs to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights |
+| [Sliding indicator](sliding-indicator.md) | `[ruIndicator]` | A thumb that slides to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights |
 | [Icon](icon.md) | `ru-icon` | A stroke icon from the ruby-ui set that morphs point by point into any other icon, for every glyph in the UI |
 | [Icon state](icon-state.md) | `ru-icon-state` | An icon that shows what its action is doing (busy, done, error) and runs one-off reactions like a bell ring or a send fly |
 | [Kbd](kbd.md) | `ru-kbd` | A keyboard shortcut hint of raised keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held |
@@ -147,7 +147,7 @@ confused with.
 | [Checkbox](checkbox.md) | `ru-checkbox` | A box for independent yes/no choices, multi-select from a short list, and select-all with partial state |
 | [Radio group](radio-group.md) | `ru-radio-group`, `ru-radio` | A set of options where exactly one can be picked, with arrow-key focus, for choices the user should see all at once |
 | [Switch](switch.md) | `ru-switch` | An on/off toggle for a setting that takes effect as soon as it is flipped |
-| [Segmented control](segmented-control.md) | `ru-segmented` | Pick one of a few short options shown side by side, with a thumb that springs to the pick |
+| [Segmented control](segmented-control.md) | `ru-segmented` | Pick one of a few short options shown side by side, with a thumb that slides to the pick |
 | [Toggle group](toggle-group.md) | `ru-toggle-group`, `[ruToggle]` | Turn several options on and off in one row of toggles, where picked neighbours fuse into one pill |
 | [Slider](slider.md) | `ru-slider`, `ru-range-slider` | Pick a number or a range by dragging along a bar, with the value shown on the bar itself |
 | [Rating](rating.md) | `ru-rating` | Score something on a short scale drawn as a row of pills that fuse into one fill as the value grows |
@@ -336,10 +336,9 @@ confused with.
 | [Preloaders](preloaders.md) | `ru-words-preloader`, `ru-counter-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
 | [Cursor](cursor.md) | `[ruCursor]`, `ru-cursor-layer`, `ru-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
 | [Motion grid](motion-grid.md) | `ru-motion-grid` | A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data |
-| [Dynamic island](dynamic-island.md) | `ru-island`, `ng-template[ruIslandState]`, `ru-waveform` | A dark pill hanging from the top edge that morphs between states (live, call, upload, expanded) to show what is happening; a showpiece for status surfaces, not navigation |
 | [Morphing popover](morphing-popover.md) | `ru-morph-popover` | A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list |
 | [Morphing dialog](morphing-dialog.md) | `ru-morph-dialog` | A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations |
-| [Dock](dock.md) | `ru-dock` | A row of app icons on a floating tray that magnify under the pointer and bounce when launched; for an app launcher or a showcase, not for primary navigation |
+| [Dock](dock.md) | `ru-dock` | A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation |
 
 ### Page blocks
 
@@ -347,7 +346,6 @@ confused with.
 |---|---|---|
 | [Block frame](block-frame.md) | `ru-block` | The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section |
 | [Hero](hero.md) | `ru-hero` | The opening block of a site: eyebrow, title, lede and actions over a sunken art field; reach for it for the first screen of a landing page |
-| [Feature card](feature-card.md) | `ru-feature-card` | A bento card that sells one feature with a live demo on a sunken stage and a short title and line; reach for it inside a feature bento on a landing page |
 | [Project grid](project-grid.md) | `ru-project-grid` | A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page |
 | [Pricing](pricing.md) | `ru-pricing`, `ru-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
 | [Logos and quotes](logos-and-quotes.md) | `ru-logo-strip`, `ru-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
