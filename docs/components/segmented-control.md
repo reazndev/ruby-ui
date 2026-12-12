@@ -111,5 +111,5 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 - `ruToggle` only works inside `ru-segmented` (or `ru-toggle-group`). Anywhere else it throws, since
   it needs the group to inject.
 - `value` is `null` when no option matches, so nothing shows as picked. Give it a default.
-- When the row is too narrow, options give up their padding first and then clip. Shorten the
+- When the row is too narrow, options shrink and long labels fade out at the end. Shorten the
   labels rather than relying on that.

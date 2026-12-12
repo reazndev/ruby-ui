@@ -86,12 +86,14 @@ ru-sparkline.down { color: var(--fg-3); }
 
 - The host has `role="img"`; the SVG inside is hidden from screen readers. Pass an `aria-label` that
   states the trend and its direction, because the image has no name without one.
-- Motion: the line draws in from left to right on first render and again when `values` changes. The
-  draw takes twice the morph duration and scales with the global speed. At Instant the chart shows
-  finished at once.
+- Motion: the line draws in from left to right on first render. When `values` changes, the line
+  eases into its new shape and the end dot moves with it. Safari, and a change in the number of
+  values, show the new shape at once. The draw takes twice the morph duration and scales with the
+  global speed. At Instant the chart shows finished at once.
 
 ## Gotchas
 
 - `values` is required. A single value draws only the end dot; an empty array draws nothing.
-- Changing the numbers redraws the line; identical numbers do not. Keep the array stable when nothing changed.
+- Changing the numbers morphs the line; it never draws in again. Keep the same number of values
+  between updates (a rolling window) so the shape can morph.
 - The fill and dot use the same color as the line; there is no separate fill color input.

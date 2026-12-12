@@ -54,7 +54,7 @@ const notch = cornerNotchShape('bottom-right');
         </div>
         <div class="ru-sf-drawer" ruAnimateHeight>
           @if (open()) {
-            <ng-container [ngTemplateOutlet]="source" />
+            <div class="ru-sf-drawer-code"><ng-container [ngTemplateOutlet]="source" /></div>
           }
         </div>
       }

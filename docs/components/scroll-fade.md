@@ -17,6 +17,9 @@ A directive that fades the edges of a scroll container. The fade grows with the 
 
 - A scroller you built (a tab row, an option list, a dialog body) that needs the fade but not the
   thumb and focus: `ruScrollFade`.
+- A text input: `ruInput` and `ruPasswordInput` already carry it, so a long value fades at the
+  edge where it is cut. It measures again when the value changes, including values set by forms and
+  bindings.
 - A panel that also needs the thumb, drag and a focusable viewport: [scroll-area](scroll-area.md).
   It uses this directive internally.
 - Content that fits its box: nothing to fade, no directive needed.

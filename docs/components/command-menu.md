@@ -89,10 +89,11 @@ A command's `hint` is short text on the right ("Page", a count). Its `shortcut` 
 - Focus stays in the search field. The list is an active-descendant listbox: arrow keys move the highlight (wrapping), Enter runs the highlighted command.
 - Escape clears the query, goes back a page, or closes the palette.
 - The dialog traps focus and returns it to the trigger on close. While open, its keys take priority over the page's hotkeys.
-- Motion: the palette grows from its trigger. The highlight slides between rows, and changing page animates the height. Below 640px it is a full-height sheet that rises from the bottom. At Instant, it all snaps.
+- Motion: the palette grows from its trigger. Opened by its shortcut, or by `show()` without a trigger, it appears in place with a quick fade. The highlight slides between rows with the pointer and snaps with the arrow keys. Changing page animates the height, and the page name in the head slides in the direction of travel. Below 640px it is a full-height sheet that rises from the bottom. Drag its head down to close it: past 30% of its height or with a quick flick it closes, otherwise it eases back. At Instant, it all snaps.
 
 ## Gotchas
 
 - A `shortcut` on a command only shows its key chip. The key works outside the open palette only if you bind it with `RuHotkeys` (see [hotkey](hotkey.md)).
 - Recent picks live in the browser's localStorage under `storageKey`. They are per browser, not per account.
 - `ruCommandTrigger` takes the menu's template reference (`#menu`), so the trigger and the menu must be in the same template.
+- To open the menu from code and still grow it from a button, pass the button: `menu.show(button)`.

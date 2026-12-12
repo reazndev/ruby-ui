@@ -3,6 +3,10 @@
 .ru-hold {
   --hold-ink: color-mix(in oklab, var(--danger-solid), #000 30%);
   overflow: visible;
+  // The hold owns the pointer: a drift would start a scroll and cancel it, and iOS would open its
+  // long-press menu.
+  touch-action: none;
+  -webkit-touch-callout: none;
 
   .ru-hold-fill {
     position: absolute;

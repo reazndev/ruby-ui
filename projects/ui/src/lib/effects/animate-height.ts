@@ -28,9 +28,23 @@ const isUndone = (r: MutationRecord, batch: MutationRecord[]) =>
   batch.find((o) => o.target === r.target && o.attributeName === r.attributeName)!.oldValue ===
     (r.target as Element).getAttribute(r.attributeName!);
 
+/** A removed child, cloned so it can fade out where it was while the space closes. */
+const GHOST = 'ru-leave-ghost';
+const isGhost = (n: Node) => n instanceof Element && n.classList.contains(GHOST);
+const onlyGhosts = (r: MutationRecord) =>
+  r.type === 'childList' && [...r.addedNodes, ...r.removedNodes].every((n) => isGhost(n));
+
+interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
 /**
  * Animates the host's height whenever its content changes size: children added, removed or
- * resized. The height eases out to the new size, and new children fade and rise in. Width changes
+ * resized. The height eases out to the new size, new children fade and rise in, and removed
+ * children fade out in place while the space closes over them. Width changes
  * (a window resize) apply at once. At Instant nothing animates.
  *
  *   <div ruAnimateHeight>@if (error()) { <p>{{ error() }}</p> }</div>
@@ -42,6 +56,8 @@ export class RuAnimateHeight {
   private height = 0;
   private width = 0;
   private anim?: Animation;
+  /** The last layout box of each direct child, for the ghost of a child that gets removed. */
+  private boxes = new WeakMap<Element, Box>();
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -56,9 +72,11 @@ export class RuAnimateHeight {
       // moves smoothly, so the host just follows it. Tweening over it would put the host back to
       // its old height inside this callback, resizing ancestors that other observers (the shape
       // engine) just measured: the browser reports that as a ResizeObserver loop.
-      const resize = new ResizeObserver((entries) =>
-        !this.running() && entries.some((e) => e.target.getAnimations({ subtree: true }).length) ? this.follow() : this.update(),
-      );
+      const resize = new ResizeObserver((entries) => {
+        if (!this.running() && entries.some((e) => e.target.getAnimations({ subtree: true }).length)) this.follow();
+        else this.update();
+        this.record();
+      });
       const watch = (nodes: Iterable<Node>) => {
         for (const n of nodes) {
           if (!(n instanceof Element) || n.matches('.ru-shape, .ru-shape-ring')) continue;
@@ -68,9 +86,10 @@ export class RuAnimateHeight {
       };
       watch(this.host.children);
       const mutations = new MutationObserver((records) => {
-        if (records.every((r) => isShapeAttr(r) || isUndone(r, records))) return;
-        const added = records.flatMap((r) => [...r.addedNodes]);
-        const removed = records.flatMap((r) => [...r.removedNodes]);
+        if (records.every((r) => isShapeAttr(r) || isUndone(r, records) || onlyGhosts(r))) return;
+        const added = records.flatMap((r) => [...r.addedNodes]).filter((n) => !isGhost(n));
+        const removed = records.flatMap((r) => [...r.removedNodes]).filter((n) => !isGhost(n));
+        this.fadeOut(records.filter((r) => r.target === this.host).flatMap((r) => [...r.removedNodes]));
         removed.forEach((n) => n instanceof Element && resize.unobserve(n));
         watch(
           added.filter(
@@ -81,8 +100,10 @@ export class RuAnimateHeight {
         );
         this.fadeIn(added);
         this.update();
+        this.record();
       });
       mutations.observe(this.host, { childList: true, characterData: true, attributes: true, attributeOldValue: true, subtree: true });
+      this.record();
       destroyRef.onDestroy(() => {
         this.anim?.cancel();
         resize.disconnect();
@@ -132,6 +153,50 @@ export class RuAnimateHeight {
 
   private running(): Animation | undefined {
     return this.anim?.playState === 'running' ? this.anim : undefined;
+  }
+
+  private record(): void {
+    for (const el of this.host.children) {
+      if (el instanceof HTMLElement && !isGhost(el)) {
+        this.boxes.set(el, { left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight });
+      }
+    }
+  }
+
+  /**
+   * Removed children are gone from the DOM, so a clone takes their last place and fades out. It
+   * is absolutely placed, so it never takes space itself; a positioned host also clips it.
+   */
+  private fadeOut(nodes: Node[]): void {
+    if (this.motion.instant()) return;
+    for (const node of nodes) {
+      const box = node instanceof HTMLElement && !isGhost(node) ? this.boxes.get(node) : undefined;
+      if (!box || !box.height) continue;
+      const ghost = (node as HTMLElement).cloneNode(true) as HTMLElement;
+      ghost.classList.add(GHOST);
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.inert = true;
+      // The original may come back while its copy fades: ids must stay unique.
+      [ghost, ...ghost.querySelectorAll('[id]')].forEach((el) => el.removeAttribute('id'));
+      Object.assign(ghost.style, {
+        position: 'absolute',
+        boxSizing: 'border-box',
+        left: `${box.left}px`,
+        top: `${box.top}px`,
+        width: `${box.width}px`,
+        height: `${box.height}px`,
+        margin: '0',
+        pointerEvents: 'none',
+      });
+      this.host.append(ghost);
+      ghost
+        .animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(2px)' }], {
+          duration: this.motion.ms(RU_DURATION.hover),
+          easing: RU_EASE.out,
+          fill: 'forwards',
+        })
+        .finished.then(() => ghost.remove(), () => ghost.remove());
+    }
   }
 
   private fadeIn(nodes: Node[]): void {

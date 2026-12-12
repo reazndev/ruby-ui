@@ -93,6 +93,9 @@ The bar has no inputs. Each item is a control with `ruToolbarItem`.
   too, so hover and focus show the same tooltip.
 - Motion: the tooltip slides between items on the move easing with a short motion blur, and its
   label swaps in the direction of travel. It appears in place, without sliding, the first time.
+- The tooltip waits a moment before it first opens, so a pointer passing over the bar does not pop
+  it. Keyboard focus, or a new item right after the tooltip hides, shows it at once. It fades out
+  faster than it fades in.
 
 ## Gotchas
 

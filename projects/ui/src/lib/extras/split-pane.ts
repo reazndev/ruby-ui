@@ -53,6 +53,7 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
     class: 'ru-split',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-dragging]': 'dragging() ? "" : null',
+    '[attr.data-keyed]': 'keyed() ? "" : null',
     '[style.--split]': 'size()',
     '[style.--split-min]': 'min() + "px"',
   },
@@ -75,7 +76,8 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
       (lostpointercapture)="dragging.set(false)"
       (dblclick)="reset()"
       (keydown)="key($event)"
-      (focus)="gripAt.set('50%')"
+      (focus)="$any($event.target).matches(':focus-visible') && gripAt.set('50%')"
+      (blur)="keyed.set(false)"
     >
       <span class="ru-split-grip" ruShape data-layer="-1">
         <span class="ru-split-readout" aria-hidden="true"><ru-sliding-number [value]="rounded()" [format]="percent" [announce]="false" /></span>
@@ -106,6 +108,8 @@ export class RuSplitPane {
 
   protected readonly percent = PERCENT;
   protected readonly dragging = signal(false);
+  /** The last change came from an arrow, Home or End key: the pane follows with a short ease. */
+  protected readonly keyed = signal(false);
   /** Where the grip sits along the divider: it follows the pointer. */
   protected readonly gripAt = signal('50%');
   protected readonly horizontal = computed(() => this.orientation() === 'horizontal');
@@ -129,11 +133,13 @@ export class RuSplitPane {
   }
 
   reset(): void {
+    this.keyed.set(false);
     this.size.set(this.initial);
   }
 
   protected grab(event: PointerEvent): void {
     if (event.button !== 0) return;
+    this.keyed.set(false);
     const handle = event.currentTarget as HTMLElement;
     // No preventDefault: the press focuses the handle (for the arrow keys) without a focus ring.
     handle.setPointerCapture(event.pointerId);
@@ -181,6 +187,7 @@ export class RuSplitPane {
     const target = this.keyTarget(event);
     if (target === undefined) return;
     event.preventDefault();
+    this.keyed.set(event.key !== 'Enter');
     this.size.set(this.clamp(target));
   }
 

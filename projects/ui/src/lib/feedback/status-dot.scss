@@ -30,15 +30,21 @@
   transition: background-color var(--t-morph) var(--ease-out);
 }
 
-// In progress: an arc runs around the ring.
-:host([data-pulse])::after {
+// In progress: an arc runs around the ring. When the work ends, the arc stops and fades out.
+:host::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background: conic-gradient(var(--st) 0 28%, transparent 28%);
   mask: radial-gradient(closest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1.5px));
-  animation: ring-run calc(0.9s * var(--speed)) linear infinite;
+  opacity: 0;
+  animation: ring-run calc(0.9s * var(--speed)) linear infinite paused;
+  transition: opacity var(--t-hover) var(--ease-out);
+}
+:host([data-pulse])::after {
+  opacity: 1;
+  animation-play-state: running;
 }
 @keyframes ring-run {
   to { rotate: 1turn; }

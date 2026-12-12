@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RuIcon, RuIconData, ruChevronRight, ruFile, ruFolder, ruFolderOpen } from '../icons';
+import { RuInteractive } from '../foundations/interactions/interactive';
 
 export interface RuTreeNode {
   readonly label: string;
@@ -33,7 +34,7 @@ const hasChildren = (node: RuTreeNode) => !!node.children?.length;
  */
 @Component({
   selector: 'ru-tree',
-  imports: [CdkTreeModule, RuIcon],
+  imports: [CdkTreeModule, RuIcon, RuInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-tree', '[attr.aria-label]': 'null' },
@@ -49,7 +50,7 @@ const hasChildren = (node: RuTreeNode) => !!node.children?.length;
         (activation)="pick(node)"
         (click)="$event.stopPropagation()"
       >
-        <div class="ru-tree-row" (click)="pick(node)">
+        <div class="ru-tree-row" ruInteractive (click)="pick(node)">
           <span class="ru-tree-chevron" aria-hidden="true">
             @if (expandable(node)) {
               <ru-icon [icon]="chevron" />

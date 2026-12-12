@@ -80,7 +80,7 @@ import { RuSaveBar, RuSettingsRow, RuSettingsSection } from '@reazndev/ruby-ui';
 - The bar is a region labelled "Unsaved changes". When it appears, the note is announced politely.
 - Escape with confirmation asks "Discard changes?" in the note and turns Discard into the danger style. It disarms after four seconds.
 - The shortcuts are active while the bar shows: ⌘S or Ctrl+S saves, Escape discards (or asks first).
-- Motion: the pill rises from the bottom edge with ease-out and sinks out when it is clean. It has a short motion blur on entry. At Instant, it appears at once.
+- Motion: the pill rises from the bottom edge with ease-out and sinks out when it is clean. It has a short motion blur on entry. Undoing a change while it rises turns it around where it is. "Discard changes?" cross-fades with the note, and a note too long for the pill fades out at the edge. At Instant, it appears at once.
 
 ## Gotchas
 

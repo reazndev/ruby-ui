@@ -106,7 +106,8 @@ import { RuIcon, RuList, RuListItem, ruInbox, ruStar } from '@reazndev/ruby-ui';
   the rows are not links or buttons).
 - `selected` only paints the row. Set `aria-current` on the active link yourself.
 - Motion: the hover fill goes to the nearest row with no gaps between rows. The selected thumb
-  slides to the new row, and everything follows the global speed.
+  slides to the new row, and link and button rows push in a little when pressed. Long titles fade
+  out at the edge instead of ending in "…". Everything follows the global speed.
 
 ## Gotchas
 

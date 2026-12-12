@@ -108,8 +108,9 @@ ref.update({ title: 'Deployed', status: 'success' });
 - Keyboard focus inside a toast opens the stack and pauses the timers, so every message can be read
   (WCAG 2.2.1). Hover does the same.
 - Motion: a new toast enters from its edge with ease-out, with a short blur. Older toasts tuck behind
-  the newest one. A toast leaves toward its edge, or along the swipe.
-- The dismiss button sits at the end of the pill, shows on hover or focus and is labelled "Dismiss". It keeps its space while hidden, so nothing shifts.
+  the newest one, and their outline shrinks to its height as they go; on hover they fan out and grow
+  back. A toast leaves toward its edge, or along the swipe.
+- The dismiss button sits at the end of the pill, shows on hover or focus and is labelled "Dismiss". It keeps its space while hidden, so nothing shifts. On touch screens, which cannot hover, it always shows.
 
 ## Gotchas
 

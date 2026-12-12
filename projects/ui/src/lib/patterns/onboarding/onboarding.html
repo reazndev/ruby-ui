@@ -37,7 +37,7 @@
           [attr.data-done]="step.done ? '' : null"
           [attr.data-fresh]="fresh().has(step.id) ? '' : null"
         >
-          <button type="button" class="ru-ob-row" ruCollapsibleTrigger>
+          <button type="button" class="ru-ob-row" ruCollapsibleTrigger ruInteractive>
             <ru-icon class="ru-ob-check" [icon]="step.done ? icons.done : icons.todo" morph="stagger" />
             <span class="ru-ob-title">{{ step.title }}</span>
           </button>

@@ -104,7 +104,8 @@ import { RU_NAV_MENU } from '@reazndev/ruby-ui';
   your own handlers for this.
 - Timing: a panel opens 90ms after the pointer reaches a trigger and closes 220ms after it leaves.
 - The panel grows out of the trigger that opened it. Content swapped between triggers slides in the
-  direction of travel.
+  direction of travel. Coming back to a trigger while its panel is still fading out turns the fade
+  around instead of growing the panel again.
 
 ## Gotchas
 

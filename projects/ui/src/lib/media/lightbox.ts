@@ -5,6 +5,7 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
+  Injector,
   ViewContainerRef,
   ViewEncapsulation,
   WritableSignal,
@@ -152,8 +153,13 @@ export class RuLightboxView {
   private readonly backdrop = viewChild.required<ElementRef<HTMLElement>>('backdrop');
   private readonly motion = inject(RuMotion);
   private smooth = 0.6;
+  private readonly injector = inject(Injector);
   private stop: (() => void) | null = null;
+  /** Cancels the wait for a paged-to photo's size, so a late load can't override a close. */
+  private cancelFit: (() => void) | null = null;
   private dragged = false;
+  /** The pointer that owns the current drag; other fingers are left to the browser's pinch zoom. */
+  private pointer: number | null = null;
 
   constructor() {
     afterNextRender(() => {
@@ -166,6 +172,7 @@ export class RuLightboxView {
     window.addEventListener('resize', onResize);
     inject(DestroyRef).onDestroy(() => {
       window.removeEventListener('resize', onResize);
+      this.cancelFit?.();
       this.stop?.();
       // The spring's tail can outlast the dialog's exit, so the landing callback may never run.
       this.data.items.forEach((item) => this.hideThumb(item, false));
@@ -209,10 +216,30 @@ export class RuLightboxView {
     this.data.index.set((this.data.index() + dir + n) % n);
     this.hideThumb(this.current(), true);
     el.style.transform = '';
-    // The new photo may have another aspect; place it once its size is known.
-    const fit = () => this.place(this.fitBox(this.current()), 1);
-    if (el.complete) requestAnimationFrame(fit);
-    el.addEventListener('load', fit, { once: true });
+    // The new photo may have another aspect; once its size is known, the frame eases to it with
+    // the slide instead of snapping.
+    this.cancelFit?.();
+    const fit = () => {
+      this.cancelFit = null;
+      const [from, to] = [this.placedBox(), this.fitBox(this.current())];
+      if (Math.abs(from.w - to.w) < 1 && Math.abs(from.h - to.h) < 1) this.place(to, 1);
+      else this.morph(from, to, [1, 1]);
+    };
+    // Checked after render: until then the img still holds the previous, already loaded photo.
+    let raf = 0;
+    const rendered = afterNextRender(
+      () => {
+        if (el.complete) raf = requestAnimationFrame(fit);
+        else el.addEventListener('load', fit, { once: true });
+      },
+      { injector: this.injector },
+    );
+    this.cancelFit = () => {
+      rendered.destroy();
+      cancelAnimationFrame(raf);
+      el.removeEventListener('load', fit);
+      this.cancelFit = null;
+    };
   }
 
   protected onKey(event: KeyboardEvent): void {
@@ -231,7 +258,8 @@ export class RuLightboxView {
 
   /** A vertical swipe dismisses; a sideways swipe pages through a group. */
   protected onPointerDown(event: PointerEvent): void {
-    if (event.button !== 0 || (event.target as HTMLElement).closest('button, .ru-lightbox-pager')) return;
+    if (event.button !== 0 || this.pointer !== null || (event.target as HTMLElement).closest('button, .ru-lightbox-pager')) return;
+    const id = (this.pointer = event.pointerId);
     const stage = event.currentTarget as HTMLElement;
     const el = this.img().nativeElement;
     const backdrop = this.backdrop().nativeElement;
@@ -241,6 +269,7 @@ export class RuLightboxView {
     let [dx, dy] = [0, 0];
     this.dragged = false;
     const move = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
       [dx, dy] = [e.clientX - x0, e.clientY - y0];
       if (!axis) {
         if (Math.hypot(dx, dy) < 6) return;
@@ -257,7 +286,9 @@ export class RuLightboxView {
       el.style.transform = `translate(${dx * 0.6}px, ${dy}px) scale(${s})`;
       backdrop.style.opacity = `${1 - Math.min(1, Math.abs(dy) / (window.innerHeight * 0.45))}`;
     };
-    const up = () => {
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      this.pointer = null;
       stage.removeEventListener('pointermove', move);
       stage.removeEventListener('pointerup', up);
       stage.removeEventListener('pointercancel', up);
@@ -276,12 +307,15 @@ export class RuLightboxView {
         this.page(dx < 0 ? 1 : -1, dx);
         return;
       }
-      // Not far enough: spring back.
+      // Not far enough: the photo and the backdrop ease back together.
       const duration = this.motion.ms(RU_DURATION.enter);
       const from = el.style.transform;
+      const fade = backdrop.style.opacity || '1';
       el.style.transform = '';
       backdrop.style.opacity = '1';
-      if (duration) el.animate([{ transform: from }, { transform: 'none' }], { duration, easing: this.motion.spring });
+      if (!duration) return;
+      el.animate([{ transform: from }, { transform: 'none' }], { duration, easing: this.motion.spring });
+      backdrop.animate([{ opacity: fade }, { opacity: 1 }], { duration, easing: this.motion.spring });
     };
     stage.addEventListener('pointermove', move);
     stage.addEventListener('pointerup', up);
@@ -290,6 +324,7 @@ export class RuLightboxView {
 
   /** Back into the thumbnail the viewer shows now. Holds the dialog open until it lands. */
   private morphBack(): void {
+    this.cancelFit?.();
     const el = this.img().nativeElement;
     const r = el.getBoundingClientRect();
     el.style.transform = '';
@@ -344,6 +379,12 @@ export class RuLightboxView {
     Object.assign(el.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
     el.style.clipPath = box.r > 0.5 ? roundedClip(box.w, box.h, box.r, this.smooth) : '';
     this.backdrop().nativeElement.style.opacity = `${Math.max(0, Math.min(1, fade))}`;
+  }
+
+  /** Where the photo is placed now, before any drag or slide transform. */
+  private placedBox(): Box {
+    const el = this.img().nativeElement;
+    return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, r: 0 };
   }
 
   private thumbBox(item: RuLightbox): Box {

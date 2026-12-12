@@ -28,14 +28,17 @@ const NEUTRAL = 0.03;
 const TINT_MAX = 0.045;
 /** How far the layers may move in lightness toward the site's ground. */
 const SHIFT_MAX = 0.1;
-/** Layer paint: follows the ground in lightness too. */
-const LAYER = /^--(l-|bg-|[pns][12]-|g0-)/;
+/**
+ * Layer paint: follows the ground in lightness too. The lowered wells come in context variants
+ * (`--deep-n1-top`, `--raised-l-n1-bg`), so the prefix is optional.
+ */
+const LAYER = /^--((ground|deep|raised|raised-deep)-)?(l-|bg-|[pnsf][12]-|g0-)/;
 /**
  * The source tokens of the neutrals: the gray scale and the layer paint. Roles built on them
  * (`--fg`, `--page`, `--success-bg`) are left alone, so they resolve against the new values; the
  * tokens read here are computed, so a role would arrive as a fixed hex and stop following.
  */
-const SOURCE = /^--(gray-\d+$|l-|bg-|[pns][12]-|g0-)/;
+const SOURCE = /^--(gray-\d+$|((ground|deep|raised|raised-deep)-)?(l-|bg-|[pnsf][12]-|g0-))/;
 const HEX = /#[\da-f]{6}\b/gi;
 
 const toLin = (c: number) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);

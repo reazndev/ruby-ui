@@ -95,7 +95,7 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 - Pasted and dropped files go to `(attach)`; pasted text still pastes. While files are dragged over it the card shows its focus ring.
 - The mic is a toggle button ("Dictate", then "Stop dictation", with `aria-pressed`). A second press or Escape stops. Words appear in the text as they are spoken; typing during dictation wins over the transcript.
 - The level meter asks for the microphone a second time through `getUserMedia` (the browser keeps one permission per site). If that is refused, dictation still works and the bars rest at their low height.
-- Motion: an attachment grows in from nothing when added and shrinks away when removed; `(removed)` fires after the shrink. The send button morphs into stop. Dictating, the mic grows into a pill with five bars; their heights follow the voice every frame through CSS variables, without change detection. The layout switches tray and pill by width.
+- Motion: an attachment grows in from nothing when added and shrinks away when removed; `(removed)` fires after the shrink. An attachment you drop from your list (after sending, for example) shrinks away too. The send button morphs into stop. Dictating, the mic grows into a pill with five bars in one move; their heights follow the voice every frame through CSS variables, without change detection. The layout switches tray and pill by width.
 
 ## Gotchas
 

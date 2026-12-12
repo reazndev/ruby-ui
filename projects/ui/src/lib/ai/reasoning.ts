@@ -13,11 +13,12 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RuMotion } from '../foundations/motion/motion';
 import { RuCollapsible, RuCollapsibleContent, RuCollapsibleTrigger } from '../display/collapsible';
 import { RuContentSwap } from '../effects/content-swap';
 import { RuTextShimmer } from '../effects/text-shimmer';
-import { RuIcon, ruCheck, ruChevronDown, ruLoaderCircle, ruX } from '../icons';
+import { RuInteractive } from '../foundations/interactions';
+import { RuIcon, ruCheck, ruChevronDown, ruLoader, ruLoaderCircle, ruX } from '../icons';
 import { RuAnnouncer } from '../services/announcer';
 
 /**
@@ -31,13 +32,13 @@ import { RuAnnouncer } from '../services/announcer';
  */
 @Component({
   selector: 'ru-reasoning',
-  imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuContentSwap, RuTextShimmer, RuIcon],
+  imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuContentSwap, RuTextShimmer, RuIcon, RuInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-reasoning', '[attr.data-running]': 'running() ? "" : null' },
   template: `
     <div ruCollapsible [(open)]="open">
-      <button type="button" class="ru-reasoning-trigger ru-touch" ruCollapsibleTrigger>
+      <button type="button" class="ru-reasoning-trigger ru-touch" ruCollapsibleTrigger ruInteractive>
         <ru-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
             <span ruTextShimmer>Thinking</span>
@@ -68,9 +69,12 @@ import { RuAnnouncer } from '../services/announcer';
       color: var(--fg-2);
       font: var(--weight) 13px/20px var(--font);
       cursor: pointer;
-      transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
+      transition:
+        background-color var(--t-hover) var(--ease-out),
+        color var(--t-hover) var(--ease-out),
+        scale var(--t-move) var(--ease-out);
     }
-    .ru-reasoning-trigger:hover { background: var(--hover-fill); color: var(--fg); }
+    .ru-reasoning-trigger:is([data-hover], [data-press]) { background: var(--hover-fill); color: var(--fg); }
     .ru-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     .ru-reasoning-trigger > .ru-chevron { font-size: 14px; color: var(--fg-3); }
     /* A softer, slower light keeps the label calm while it thinks. */
@@ -110,6 +114,10 @@ export class RuReasoning {
 export type RuToolStatus = 'running' | 'done' | 'error';
 
 const STATUS_ICONS = { running: ruLoaderCircle, done: ruCheck, error: ruX };
+/** One turn of the running spinner, in ms at speed ×1. The stylesheet's spin uses the same value. */
+const SPIN_PERIOD = 900;
+/** Quadratic ease-out: its starting speed is exactly twice its average, unlike the token curves. */
+const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
 
 /**
  * One tool call in an answer: a status icon, a label and quiet trailing details (`ruToolMeta`).
@@ -130,7 +138,8 @@ const STATUS_ICONS = { running: ruLoaderCircle, done: ruCheck, error: ruX };
   },
   template: `
     <span class="ru-tool-icon" #spin><ru-icon [icon]="icon()" morph="spring" /></span>
-    <span class="ru-tool-label" ruTextShimmer [class.ru-tool-still]="status() !== 'running'"><ng-content /></span>
+    <!-- Two spans: the shimmer and the edge fade are both animations. -->
+    <span class="ru-tool-label ru-truncate"><span ruTextShimmer [class.ru-tool-still]="status() !== 'running'"><ng-content /></span></span>
     <span class="ru-tool-meta"><ng-content select="[ruToolMeta]" /></span>
   `,
   styles: `
@@ -157,8 +166,8 @@ const STATUS_ICONS = { running: ruLoaderCircle, done: ruCheck, error: ruX };
     .ru-tool-call[data-status='done'] .ru-tool-icon { color: var(--success-fg); }
     .ru-tool-call[data-status='error'] .ru-tool-icon { color: var(--danger-fg); }
     .ru-tool-call[data-status='running'] .ru-tool-icon { animation: ru-tool-spin calc(900ms * var(--speed)) linear infinite; }
-    .ru-tool-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ru-tool-label.ru-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
+    .ru-tool-label { min-width: 0; }
+    .ru-tool-label .ru-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
     .ru-tool-meta { margin-left: auto; flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
     .ru-tool-meta:empty { display: none; }
 
@@ -173,7 +182,11 @@ export class RuToolCall {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly spin = viewChild.required('spin', { read: ElementRef<HTMLElement> });
 
-  protected readonly icon = computed(() => STATUS_ICONS[this.status()]);
+  /** At Instant nothing spins, so a running call shows the spoked loader, which reads as busy standing still. */
+  protected readonly icon = computed(() => {
+    const status = this.status();
+    return status === 'running' && this.motion.instant() ? ruLoader : STATUS_ICONS[status];
+  });
 
   constructor() {
     // When the spinner stops, it finishes its turn instead of snapping back to upright.
@@ -192,10 +205,15 @@ export class RuToolCall {
     });
   }
 
+  /**
+   * Eases out over the rest of the turn, starting at the spin's own speed: the ease-out starts at
+   * twice its average speed, so it takes twice as long as the spin would for the same angle.
+   */
   private settle(): void {
     const el = this.spin().nativeElement;
     const from = parseFloat(getComputedStyle(el).rotate) || 0;
     if (this.motion.instant() || !from) return;
-    el.animate([{ rotate: `${from}deg` }, { rotate: '360deg' }], { duration: this.motion.ms(RU_DURATION.morph), easing: RU_EASE.out });
+    const duration = 2 * ((360 - from) / 360) * this.motion.ms(SPIN_PERIOD);
+    el.animate([{ rotate: `${from}deg` }, { rotate: '360deg' }], { duration, easing: SETTLE_EASE });
   }
 }

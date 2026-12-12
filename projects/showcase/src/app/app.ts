@@ -101,7 +101,7 @@ function isEditable(target: EventTarget | null): boolean {
       <ng-container [ngTemplateOutlet]="mainArea" />
     } @else {
       <ru-sidebar class="shell" label="Pages" [collapsible]="false" [(open)]="drawerOpen">
-        <a ruSidebarHeader class="brand" routerLink="/">ruby-ui</a>
+        <a ruSidebarHeader class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
         <ru-field ruSidebarTop ruSearch class="filter">
           <ru-icon [icon]="searchIcon" />
           <input
@@ -152,10 +152,14 @@ function isEditable(target: EventTarget | null): boolean {
       </ru-sidebar>
     }
 
+    <ng-template #wordmark>
+      <img src="favicon.png" width="20" height="20" alt="" />
+      ruby-ui
+    </ng-template>
     <ng-template #mainArea>
       <header class="bar">
         @if (home()) {
-          <a class="bar-brand" routerLink="/">ruby-ui</a>
+          <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
           <button class="search-hint" type="button" (click)="focusSearch()">
             <ru-icon [icon]="searchIcon" />
             <span>Search</span>
@@ -168,7 +172,7 @@ function isEditable(target: EventTarget | null): boolean {
           <a ruButton size="sm" variant="primary" [routerLink]="'/' + firstComponent">Components</a>
         } @else if (narrow()) {
           <button ruIconButton round ruSidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
-          <a class="bar-brand" routerLink="/">ruby-ui</a>
+          <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
         } @else {
           <ng-container [ngTemplateOutlet]="speedControl" />
           <ng-container [ngTemplateOutlet]="themeControl" />

@@ -89,7 +89,8 @@ The tree has one look. The node data sets each row:
 - Pass `aria-label` so the tree has a name; it is an input and is applied to the inner tree.
 - Selecting a folder also toggles it, so a click on a folder both selects and expands.
 - Motion: opening animates the height at the global speed, and an indent guide runs down each
-  open folder. Instant drops both.
+  open folder. Instant drops both. Rows push in a little when pressed, and long labels fade out at
+  the edge instead of ending in "…".
 
 ## Gotchas
 

@@ -81,7 +81,7 @@ setInstant() {
 
 - The theme tiles are radio buttons in a group labelled "Theme", each named by its theme.
 - In the tiles look, the speed is a segmented control labelled "Motion speed", and a slider labelled "Motion speed" shows the speed name as its value text.
-- Motion: the ring slides between the theme tiles, and the speed name cross-fades when it changes. At Instant nothing moves.
+- Motion: the ring slides between the theme tiles. A tile brightens on hover and pushes in a little when pressed. The speed name cross-fades when it changes. At Instant nothing moves.
 - Reduced motion starts at Instant until the user picks a speed in the session.
 
 ## Gotchas

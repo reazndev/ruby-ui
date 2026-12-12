@@ -2,6 +2,9 @@
 // engine's ring path, dashed and marching).
 @use '../../../styles/interactions';
 
+// One lap of the marching dashes at speed ×1. A loop, not a state change, so it has no motion token.
+$march-lap: 700ms;
+
 .ru-dropzone {
   position: relative;
   display: grid;
@@ -37,7 +40,7 @@
     .ru-dropzone-icon { color: var(--accent-fg); }
     .ru-shape-ring {
       stroke-dasharray: 6 5;
-      animation: ru-dropzone-march calc(700ms * var(--speed)) linear infinite;
+      animation: ru-dropzone-march calc(#{$march-lap} * var(--speed)) linear infinite;
     }
   }
 

@@ -1,4 +1,6 @@
 @use '../../../../styles/shape';
+@use '../../../../styles/interactions';
+@use '../../../../styles/text';
 
 .ru-sidebar {
   --side-w: 224px;
@@ -8,6 +10,8 @@
   // The main panel's padding.
   --ru-panel-pad-y: 18px;
   --ru-panel-pad-x: 20px;
+  // Labels fade back in only once the column has opened halfway, so they never show cut mid-morph.
+  --side-reveal: calc(var(--t-morph) * 0.5);
   display: block;
   min-width: 0;
   border-radius: var(--r-card);
@@ -17,7 +21,10 @@
   --s-inset: transparent;
   --s-drop: drop-shadow(0 0 0 transparent);
 
-  &[data-collapsed] { --side-w: var(--side-rail); }
+  &[data-collapsed] {
+    --side-w: var(--side-rail);
+    --side-reveal: 0s;
+  }
 }
 
 .ru-side-frame {
@@ -46,13 +53,17 @@
   min-width: 0;
   height: var(--item-h);
   padding-left: 10px;
-  transition: padding-left var(--t-morph) var(--ease-io), gap var(--t-morph) var(--ease-io);
+  transition:
+    padding-left var(--t-morph) var(--ease-io),
+    padding-right var(--t-morph) var(--ease-io),
+    gap var(--t-morph) var(--ease-io);
 
+  // Keeps its width: the column's clip hides it as the rail closes, so the fade shows.
   > [ruSidebarHeader] {
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
-    transition: opacity var(--t-hover) var(--ease-out);
+    transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
   }
 }
 
@@ -60,7 +71,6 @@
   flex: none;
   margin-left: auto;
   color: var(--fg-3);
-  transition: margin-right var(--t-morph) var(--ease-io);
 }
 
 // Outside the nav, so its hover zone only reaches the items.
@@ -68,7 +78,7 @@
 .ru-side > [ruSidebarFooter] {
   flex: none;
   min-width: 0;
-  transition: opacity var(--t-hover) var(--ease-out), visibility 0s;
+  transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal), visibility 0s;
 }
 .ru-side > [ruSidebarFooter] { margin-top: auto; }
 
@@ -108,31 +118,29 @@
   white-space: nowrap;
   cursor: pointer;
   overflow: hidden;
-  transition: color var(--t-hover) var(--ease-out);
+  transition:
+    color var(--t-hover) var(--ease-out),
+    height var(--t-morph) var(--ease-io);
 
-  &:hover { color: var(--fg-2); }
-  ru-icon { font-size: 12px; transition: transform var(--t-move) var(--ease-spring); }
+  @include interactions.hover { &:hover { color: var(--fg-2); } }
+  > span { transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal); }
+  ru-icon {
+    font-size: 12px;
+    transition:
+      transform var(--t-move) var(--ease-spring),
+      opacity var(--t-hover) var(--ease-out) var(--side-reveal);
+  }
   &[data-closed] ru-icon { transform: rotate(-90deg); }
 }
 
+// The height comes from ruCollapsibleContent, so a fast double click turns the fold around midway.
 .ru-side-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  overflow: clip;
   overflow-clip-margin: 4px;
-  &[data-closed] { height: 0; }
-  &[data-enter] { animation: ru-side-open var(--t-move) var(--ease-out); }
-  &[data-exit] { animation: ru-side-close var(--t-move) var(--ease-io); }
-}
-
-@keyframes ru-side-open {
-  from { height: 0; opacity: 0; }
-  to { height: var(--ngp-collapsible-content-height); opacity: 1; }
-}
-@keyframes ru-side-close {
-  from { height: var(--ngp-collapsible-content-height); opacity: 1; }
-  to { height: 0; opacity: 0; }
+  > .ru-disclosure-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
 }
 
 .ru-side-item {
@@ -159,7 +167,11 @@
   // Scrolled into view clear of the nav's edge fade (RU_SCROLL_FADE).
   scroll-margin-block: 28px;
   -webkit-tap-highlight-color: transparent;
-  transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
+  transition:
+    color var(--t-hover) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
+  @include interactions.still-on-hover;
 
   ru-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
   &[data-hot] { color: var(--fg); }
@@ -170,9 +182,8 @@
 .ru-side-label {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: opacity var(--t-hover) var(--ease-out);
+  transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
+  @include text.truncate;
 }
 
 .ru-side-badge {
@@ -186,7 +197,7 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   text-align: center;
-  transition: opacity var(--t-hover) var(--ease-out);
+  transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
 }
 
 // The active item sinks into a pill on the chrome (selection is never raised); the content is a ground panel.
@@ -204,14 +215,20 @@
 
 // Collapsed to an icon rail: labels, counts and headings fade out; toggle and icons align on center.
 .ru-sidebar[data-collapsed] {
-  .ru-side-top { padding-left: 0; gap: 0; }
-  .ru-side-top > [ruSidebarHeader] { width: 0; opacity: 0; }
-  .ru-side-toggle { margin-inline: auto; }
+  // The toggle keeps to the right; the padding slides it to the rail's centre (16px is the
+  // column's side padding).
+  .ru-side-top {
+    padding-left: 0;
+    padding-right: calc((var(--side-rail) - 16px - var(--h-sm)) / 2);
+    gap: 0;
+  }
+  .ru-side-top > [ruSidebarHeader] { opacity: 0; }
   .ru-side-item { padding: 0 13px; }
   .ru-side-label,
   .ru-side-badge,
-  .ru-side-heading > span { opacity: 0; }
-  .ru-side-heading { height: 10px; pointer-events: none; ru-icon { display: none; } }
+  .ru-side-heading > span,
+  .ru-side-heading ru-icon { opacity: 0; }
+  .ru-side-heading { height: 10px; pointer-events: none; }
   .ru-side > :is([ruSidebarTop], [ruSidebarFooter]) {
     opacity: 0;
     visibility: hidden;
@@ -256,6 +273,8 @@
     outline: none;
     translate: -100% 0;
     visibility: hidden;
+    // Vertical drags scroll the nav; sideways ones swipe the drawer shut.
+    touch-action: pan-y;
     transition:
       translate var(--t-enter) var(--ease-io),
       visibility 0s linear var(--t-enter);
@@ -286,6 +305,12 @@
     visibility: visible;
     transition: opacity var(--t-enter) var(--ease-out), visibility 0s;
   }
+}
+
+// While a swipe runs, the drawer and the scrim follow the finger without easing.
+.ru-sidebar[data-mobile='drawer'][data-swiping] :is(.ru-side, .ru-side-scrim) {
+  transition: none;
+  user-select: none;
 }
 
 // While the drawer is open the sidebar rises above the rest of the page.

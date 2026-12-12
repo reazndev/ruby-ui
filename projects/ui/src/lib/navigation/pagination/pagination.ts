@@ -26,6 +26,9 @@ import { RuIndicator } from '../../foundations/indicator/indicator';
 import { HoverZone, hoverZone } from '../../foundations/interactions/hover-zone';
 import { RuIcon } from '../../icons/icon';
 import { ruChevronLeft, ruChevronRight } from '../../icons/icons';
+import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
+import { motionBlur } from '../../foundations/motion/effects';
+import { lastModality, trackModality } from '../../foundations/interactions/modality';
 
 /** A page slot: a page number, or a gap (null) where pages are skipped. */
 type Slot = number | null;
@@ -46,7 +49,8 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
 /**
  * Page numbers with previous and next, on ng-primitives pagination, all in one −1 tray. The current
  * page is a sunken pill that slides between numbers; a hover pill follows the nearest item,
- * arrows included (no dead zones).
+ * arrows included (no dead zones). When the window of pages moves, the numbers glide to their new
+ * slots and the pages coming into view slide in from the side they come from.
  *
  *   <ru-pagination [(page)]="page" [pageCount]="12" />
  */
@@ -68,11 +72,13 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
       <span class="ru-pages-hover" [ruIndicator]="hot()"></span>
       <span class="ru-pages-thumb" ruShape [ruIndicator]="currentEl()"></span>
       <button class="ru-page ru-page-step" ngpPaginationPrevious aria-label="Previous page"><ru-icon [icon]="prev" /></button>
-      @for (slot of slots(); track $index) {
+      @for (slot of slots(); track slot ?? 'gap' + $index) {
         @if (slot === null) {
           <span class="ru-page-gap" aria-hidden="true">…</span>
         } @else {
-          <button #num class="ru-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">{{ slot }}</button>
+          <button #num class="ru-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">
+            <span class="ru-page-num">{{ slot }}</span>
+          </button>
         }
       }
       <button class="ru-page ru-page-step" ngpPaginationNext aria-label="Next page"><ru-icon [icon]="next" /></button>
@@ -107,8 +113,13 @@ export class RuPagination {
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly pages = viewChild.required<ElementRef<HTMLElement>>('pages');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly motion = inject(RuMotion);
+  /** Each number's slot at the last render, to glide from when the window moves. */
+  private readonly slotOf = new WeakMap<HTMLElement, number>();
+  private shownPage = 0;
 
   constructor() {
+    trackModality();
     const destroyRef = inject(DestroyRef);
     let zone: HoverZone | null = null;
     afterNextRender(() => {
@@ -141,5 +152,41 @@ export class RuPagination {
       this.page();
       if (untracked(this.hot)?.matches('[data-disabled]')) zone?.set(null);
     });
+    afterRenderEffect(() => {
+      this.slots();
+      untracked(() => this.glide());
+    });
+  }
+
+  /**
+   * FLIP when the page changes: each number starts where it was drawn (mid-glide included) and
+   * glides to its new slot, blurred along the way. Pages coming into view slide in from the side
+   * they come from. Only the label moves, so the pills measure the buttons at rest. Keyboard moves
+   * and other changes (a resize, a new page count) land at once.
+   */
+  private glide(): void {
+    const page = this.page();
+    const dir = Math.sign(page - this.shownPage);
+    const animate = this.shownPage > 0 && dir !== 0 && !this.motion.instant() && lastModality() === 'pointer';
+    this.shownPage = page;
+    const duration = this.motion.ms(RU_DURATION.move);
+    for (const { nativeElement: button } of this.nums()) {
+      const label = button.firstElementChild as HTMLElement;
+      const was = this.slotOf.get(button);
+      const now = button.offsetLeft;
+      this.slotOf.set(button, now);
+      const drawn = was === undefined ? 0 : new DOMMatrix(getComputedStyle(label).transform).m41;
+      label.getAnimations().forEach((a) => a.cancel());
+      if (!animate) continue;
+      if (was === undefined) {
+        const from = dir * (button.offsetWidth + (parseFloat(getComputedStyle(button.parentElement!).columnGap) || 0));
+        label.animate([{ transform: `translateX(${from}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration, easing: RU_EASE.io });
+      } else {
+        const from = was + drawn - now;
+        if (Math.abs(from) < 1) continue;
+        label.animate([{ transform: `translateX(${from}px)` }, { transform: 'none' }], { duration, easing: RU_EASE.io });
+      }
+      motionBlur(label, duration, 1.2, 'x');
+    }
   }
 }

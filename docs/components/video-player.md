@@ -75,7 +75,7 @@ The clip starts paused and muted. The sound button turns the sound on.
 
 - `label` becomes the video's accessible name. Required, so it cannot be left empty.
 - Keyboard: play, sound and full screen are buttons. The scrubber is a slider; arrow keys seek. Focus inside keeps the controls visible.
-- A click on the picture plays or pauses it (mouse and touch only; keyboard uses the play button).
+- A click on the picture plays or pauses it (mouse and touch only; keyboard uses the play button). On touch, when the controls have faded, the first tap brings them back instead of pausing.
 - Motion: the play button morphs into pause. While playing, controls fade after about 1.8 seconds of rest and come back when the pointer moves or focus enters. Fade and morph follow the global speed; at Instant they switch at once.
 - There is no captions input. The `<video>` element is internal, so captions cannot be added through the component.
 

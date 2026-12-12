@@ -100,7 +100,7 @@ Trail variants:
 - The layer and the trail are `aria-hidden`. Keyboard focus is unchanged: focus rings come from
   the controls.
 - It is mouse and pen only. Touch, devices without hover and Instant keep the native cursor.
-- Motion: the dot and highlight ease into place; labels fade in after half a hover; trail items
+- Motion: the dot tracks the pointer 1:1, with no lag; the highlight, label and caret ease into place; labels fade in after half a hover; trail items
   pop, hold and shrink over 2.4 morph durations. All scale with the global speed. At Instant
   the cursor never appears.
 

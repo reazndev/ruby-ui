@@ -1,30 +1,40 @@
 @use 'track';
 
+// Registered so the fill eases from one level's colour to the next; gradients cannot.
+@property --ru-meter-fill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 .ru-meter {
   --track-h: 8px;
-  --fill: var(--ruby-700);
+  --ru-meter-fill: var(--ruby-700);
+  --fill: var(--ru-meter-fill);
   position: relative;
   display: block;
   min-width: 48px;
   height: var(--track-h);
   border-radius: var(--r);
 
-  &[data-level='warning'] { --fill: var(--warning); }
-  &[data-level='danger'] { --fill: var(--danger); }
+  transition: --ru-meter-fill var(--t-hover) var(--ease-out);
+
+  &[data-level='warning'] { --ru-meter-fill: var(--warning); }
+  &[data-level='danger'] { --ru-meter-fill: var(--danger); }
 }
 
 .ru-meter[data-variant='bar'] {
   @include track.well;
 }
-.ru-meter-fill {
-  @include track.fill;
+// Clips the sliding fill to the well's round ends; the ticks sit outside it.
+.ru-meter-clip {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: max(var(--track-h), calc(var(--p) * 100%));
+  inset: 0;
+  overflow: hidden;
   border-radius: inherit;
-  transition:
-    width var(--t-morph) var(--ease-spring),
-    background var(--t-hover) var(--ease-out);
+}
+.ru-meter-fill {
+  @include track.slide;
 }
 // Threshold ticks sit just above the track.
 .ru-meter-tick {
@@ -60,9 +70,7 @@
   stroke-dasharray: 100;
   stroke-dashoffset: calc(100 - var(--p) * 100);
   filter: drop-shadow(0 1px 1px rgb(var(--ink) / calc(0.25 * var(--depth))));
-  transition:
-    stroke-dashoffset var(--t-morph) var(--ease-spring),
-    stroke var(--t-hover) var(--ease-out);
+  transition: stroke-dashoffset var(--t-morph) var(--ease-spring);
 }
 .ru-meter-value {
   grid-area: 1 / 1;

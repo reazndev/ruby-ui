@@ -110,7 +110,8 @@ this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
   locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
 - `ruDialogTitle` and `ruDialogDescription` name and describe the dialog. Always give it a title.
 - Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
-  fades in once there is room. At Instant it appears in place.
+  fades in once there is room. Closed while it is still growing, it shrinks back from where it got
+  to. At Instant it appears in place.
 
 ## Gotchas
 

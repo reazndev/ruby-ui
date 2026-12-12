@@ -1,3 +1,6 @@
+@use '../../../styles/interactions';
+@use '../../../styles/text';
+
 .ru-list {
   --row-r: 12px;
   position: relative;
@@ -38,10 +41,15 @@
   text-decoration: none;
   transition:
     background-color var(--t-hover) var(--ease-out),
-    color var(--t-hover) var(--ease-out);
+    color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
 
   &:not(:has(> [ruLead])) { grid-template-columns: minmax(0, 1fr) auto auto; }
-  &:is(a, button) { cursor: pointer; }
+  // Rows that act push in a little when pressed, like other wide rows (motion rule 6).
+  &:is(a, button) {
+    cursor: pointer;
+    @include interactions.push($on-hover: null, $on-press: ':active', $depth: var(--push-surface));
+  }
   &[data-hot]:not([data-selected]) { background-color: var(--hover-fill); }
   &:is([data-hot], [data-selected]) { color: var(--fg); }
   &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); }
@@ -49,9 +57,7 @@
 
 .ru-list-title {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 
 .ru-list-item > [ruLead] {

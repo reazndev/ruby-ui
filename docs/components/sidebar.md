@@ -121,13 +121,17 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 - The navigation is `nav` with the `label`. Items are a roving focus group: arrow keys, Home and End
   move between them.
 - When the drawer opens on a phone it becomes a modal dialog (`role="dialog"`, `aria-modal`, named by
-  `label`) and focus stays inside it. Escape, a tap on the scrim or picking an item closes it, and
-  focus returns to the trigger.
+  `label`) and focus stays inside it. Escape, a tap on the scrim, picking an item or swiping it
+  towards the edge closes it, and focus returns to the trigger. A swipe closes the drawer past 30%
+  of its width or on a quick flick; a shorter one lets it ease back.
 - The collapse toggle announces its state (`aria-expanded`) and its label (Collapse or Expand).
 - The nav scrolls on its own and fades its edges while more items hide there. The header, top and
   footer slots stay in place.
 - Motion: the active thumb slides to the new item, the drawer slides in from the left with a
-  horizontal motion blur, and sections fold with an animated height. All durations follow the
+  horizontal motion blur and follows the finger while swiped, and sections fold with an animated
+  height that turns around midway on a quick second click. Collapsing to the rail slides the toggle
+  to the centre; expanding fades the labels in once the column is half open. Items push in a little
+  when pressed. Long labels fade out at the edge instead of ending in "…". All durations follow the
   global speed.
 
 ## Gotchas

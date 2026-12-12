@@ -1,0 +1,98 @@
+import { DestroyRef, Directive, ElementRef, inject, input, output } from '@angular/core';
+import { NO_DRAG, dragVelocity, rubberBand } from '../../foundations/motion/drag';
+
+/** Below this width the command menu is a full-height sheet that rises from the bottom. */
+export const SHEET = '(max-width: 640px)';
+
+/** Pointer travel before a press becomes a drag, so taps on the head's buttons still work. */
+const DRAG_SLOP = 6;
+/** A drag released past this share of the sheet's height closes it. */
+const CLOSE_AT = 0.3;
+/** A downward flick faster than this (px/ms) closes the sheet from anywhere. */
+const FLICK = 0.5;
+/** The most the sheet gives when pulled above its resting place, in px. */
+const STRETCH = 24;
+/** Moves older than this (ms) no longer count toward the release velocity. */
+const SAMPLE_WINDOW = 90;
+
+/**
+ * Drags a bottom sheet down by its head: the sheet follows the finger, closes when released past
+ * 30% of its height or on a fast flick down, and otherwise eases back. Only one pointer drags, and
+ * never from the search field, so its text can still be selected.
+ * Works only while the menu is a sheet (`SHEET`).
+ */
+@Directive({
+  selector: '[ruSheetDrag]',
+  host: { '(pointerdown)': 'press($event)' },
+})
+export class RuSheetDrag {
+  readonly sheet = input.required<HTMLElement>({ alias: 'ruSheetDrag' });
+  /** The sheet was dragged away; it is already on its way out. */
+  readonly dismissed = output<void>();
+
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  /** Stops following the pointer of a press in progress. */
+  private endPress?: () => void;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.endPress?.());
+  }
+
+  protected press(down: PointerEvent): void {
+    const win = this.host.ownerDocument.defaultView;
+    if (this.endPress || !down.isPrimary || down.button !== 0 || !win?.matchMedia(SHEET).matches) return;
+    if ((down.target as Element).closest(NO_DRAG)) return;
+    const { pointerId, clientX: x0, clientY: y0 } = down;
+    let dragging = false;
+    let offset = 0;
+    let samples: (readonly [number, number])[] = [[down.timeStamp, y0]];
+
+    // Followed on the window: the finger leaves the head as soon as it drags, and a press that
+    // slips off before it drags must still end.
+    const move = (e: PointerEvent) => {
+      if (e.pointerId !== pointerId) return;
+      const dy = e.clientY - y0;
+      if (!dragging) {
+        if (Math.hypot(e.clientX - x0, dy) < DRAG_SLOP) return;
+        // A mostly sideways drag is not a sheet drag.
+        if (Math.abs(e.clientX - x0) > Math.abs(dy)) return end();
+        dragging = true;
+        // Captured only once it drags: capturing on press would retarget a tap's click to the head.
+        if (this.host.isConnected) this.host.setPointerCapture(pointerId);
+        this.sheet().style.transition = 'none';
+      }
+      // Above its resting place the sheet resists, never past STRETCH.
+      offset = dy >= 0 ? dy : rubberBand(dy, STRETCH);
+      samples = [...samples.filter(([t]) => e.timeStamp - t < SAMPLE_WINDOW), [e.timeStamp, e.clientY]];
+      this.sheet().style.transform = `translateY(${offset}px)`;
+    };
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== pointerId) return;
+      end();
+      if (!dragging) return;
+      if (e.type === 'pointerup' && (offset > this.sheet().offsetHeight * CLOSE_AT || dragVelocity(samples) > FLICK)) this.dismiss();
+      else this.settle();
+    };
+    const end = () => {
+      win.removeEventListener('pointermove', move);
+      win.removeEventListener('pointerup', up);
+      win.removeEventListener('pointercancel', up);
+      this.endPress = undefined;
+    };
+    win.addEventListener('pointermove', move);
+    win.addEventListener('pointerup', up);
+    win.addEventListener('pointercancel', up);
+    this.endPress = end;
+  }
+
+  /** Back to the stylesheet, which eases the sheet home from where it was let go. */
+  private settle(): void {
+    Object.assign(this.sheet().style, { transition: '', transform: '' });
+  }
+
+  /** Slides out from where it was let go. The dialog waits for this transition before it closes. */
+  private dismiss(): void {
+    Object.assign(this.sheet().style, { transition: 'transform var(--t-move) var(--ease-out)', transform: 'translateY(100%)' });
+    this.dismissed.emit();
+  }
+}

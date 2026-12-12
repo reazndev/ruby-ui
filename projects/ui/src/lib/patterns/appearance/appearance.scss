@@ -1,3 +1,5 @@
+@use '../../../../styles/interactions';
+
 // Theme and motion settings.
 .ru-appearance {
   display: block;
@@ -62,6 +64,11 @@
   padding: 6px 6px 8px;
   border-radius: 18px;
   cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out), interactions.$push-transition;
+  @include interactions.still-on-hover;
+
+  &#{interactions.$hover},
+  &#{interactions.$press} { background-color: var(--hover-fill); }
 
   input {
     position: absolute;
@@ -79,13 +86,6 @@
   height: 74px;
   border-radius: 12px;
   box-shadow: 0 0 0 1px var(--row-line);
-  transition: scale var(--t-move) var(--ease-out);
-
-  // The preview pushes in under the press (motion rule 6), easing in at hover speed.
-  .ru-app-tile:active & {
-    scale: var(--push);
-    transition-duration: var(--t-hover);
-  }
 }
 // A tiny window, themed by its own data-theme.
 .ru-app-win {

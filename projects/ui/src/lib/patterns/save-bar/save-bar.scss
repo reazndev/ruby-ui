@@ -1,20 +1,32 @@
-// Save bar. The host sits after the content and sticks to the bottom of the scroll container. It is
-// empty while nothing is dirty; while the bar shows it adds its height below the content, so the
-// bar never covers the last row and nothing above it moves.
+@use '../../../../styles/text';
+
+// Save bar. The host sits after the content and sticks to the bottom of the scroll container. It
+// takes no space while nothing is dirty; while the bar shows it adds its height below the content,
+// so the bar never covers the last row and nothing above it moves. The space goes only once the bar
+// has sunk out.
 .ru-save-bar {
   position: sticky;
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: var(--z-sticky);
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: 0fr;
+  justify-items: center;
   pointer-events: none;
+  transition:
+    grid-template-rows 0s var(--t-move),
+    margin-top 0s var(--t-move);
 
-  &:has(> .ru-save-bar-body) { margin-top: 16px; }
+  &:has(> [data-shown]) {
+    grid-template-rows: 1fr;
+    margin-top: 16px;
+    transition-delay: 0s;
+  }
 }
 
+// Hidden, the body is display: none, so it adds no scrollable space below the content.
 .ru-save-bar-body {
   box-sizing: border-box;
-  display: flex;
+  display: none;
   align-items: center;
   gap: 6px;
   max-width: 100%;
@@ -22,35 +34,39 @@
   border-radius: var(--r);
   color: var(--fg);
   font: 400 13px/1.3 var(--font);
-  pointer-events: auto;
+  // Sinks back out to the bottom edge, then leaves the layout.
+  opacity: 0;
+  transform: translateY(calc(100% + 16px)) scale(0.96);
+  transition:
+    opacity var(--t-move) var(--ease-io),
+    transform var(--t-move) var(--ease-io),
+    display 0s var(--t-move) allow-discrete;
+
+  // Rises from the bottom edge, where it lives.
+  &[data-shown] {
+    display: flex;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity var(--t-enter) var(--ease-out),
+      transform var(--t-enter) var(--ease-spring),
+      display 0s allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(calc(100% + 16px)) scale(0.96);
+    }
+  }
 }
 
 .ru-save-bar-note {
   flex: 1;
   min-width: 0;
   margin-right: 8px;
-  overflow: hidden;
   color: var(--fg-2);
-  text-overflow: ellipsis;
-  white-space: nowrap;
   transition: color var(--t-hover) var(--ease-out);
+  @include text.truncate;
 
   &[data-armed] { color: var(--danger-fg); }
-}
-
-// Rises from the bottom edge (where it lives) with the spring; sinks back out.
-.ru-save-bar-in { animation: ru-save-bar-in var(--t-enter) var(--ease-spring) backwards; }
-.ru-save-bar-out { animation: ru-save-bar-out var(--t-move) var(--ease-io) forwards; pointer-events: none; }
-
-@keyframes ru-save-bar-in {
-  from {
-    opacity: 0;
-    transform: translateY(calc(100% + 16px)) scale(0.96);
-  }
-}
-@keyframes ru-save-bar-out {
-  to {
-    opacity: 0;
-    transform: translateY(calc(100% + 16px)) scale(0.96);
-  }
 }

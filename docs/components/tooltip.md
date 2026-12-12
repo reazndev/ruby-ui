@@ -91,7 +91,8 @@ import { RuIconButton, RuTooltipTrigger, ruArchive } from '@reazndev/ruby-ui';
   and a plain tap shows nothing. Put anything a touch user needs in the UI itself.
 - Motion: it grows from 0.94 at the trigger. Inside a delay group, the label glides from the
   previous trigger in the direction the pointer travelled, and the label swaps in the same
-  motion. At Instant it is immediate and does not glide.
+  motion. Hovered again while it fades out, it grows back from where the exit got to. At Instant it
+  is immediate and does not glide.
 
 ## Gotchas
 

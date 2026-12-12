@@ -27,10 +27,13 @@
   // The line runs left to right, so a clip sweeping right draws it in. A dash offset would not:
   // with a non-scaling stroke Chrome lays the dashes out in screen space and a tail shows early.
   animation: ru-spark-draw var(--draw) var(--ease-out) both;
+  // Only the first render draws in; new values morph the shape. Point counts must match to morph.
+  transition: d var(--t-morph) var(--ease-io);
 }
 
 .ru-spark-area {
   animation: ru-spark-fade var(--draw) var(--ease-out) both;
+  transition: d var(--t-morph) var(--ease-io);
 }
 
 .ru-spark-dot {
@@ -42,6 +45,9 @@
   background: currentColor;
   box-shadow: 0 0 0 2px var(--spark-bg, var(--page));
   animation: ru-spark-pop var(--t-enter) var(--ease-spring) var(--draw) both;
+  transition:
+    left var(--t-morph) var(--ease-io),
+    top var(--t-morph) var(--ease-io);
 }
 
 // The negative insets leave room for the stroke and its round caps outside the drawing box.
@@ -54,6 +60,5 @@
   to { opacity: 1; }
 }
 @keyframes ru-spark-pop {
-  from { scale: 0; }
-  to { scale: 1; }
+  from { scale: 0.4; opacity: 0; }
 }

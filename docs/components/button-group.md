@@ -93,8 +93,8 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 - Each segment is a normal button with its own focus ring and disabled state.
 - Tab moves through the buttons. The group adds no arrow-key handling; use a [toolbar](toolbar.md)
   for that.
-- Motion: hover fills only the hovered segment, press nudges its label 0.5px, and the group
-  surface does not move.
+- Motion: hover fills only the hovered segment and press sinks it. Neither the group surface nor
+  the segments move.
 
 ## Gotchas
 

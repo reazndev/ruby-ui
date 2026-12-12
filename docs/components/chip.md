@@ -77,7 +77,7 @@ import { RuChip } from '@reazndev/ruby-ui';
 
 - Put chips in a wrapping flex row with a gap (the showcase uses 8px).
 - Use `tint` for categories and statuses, and `sunken` for tags and filters.
-- Keep labels short. A long label truncates with an ellipsis when its container is narrow.
+- Keep labels short. A long label fades out at its end when its container is narrow.
 - Make `removable` true only when the data really can drop the item.
 
 ## Accessibility and motion

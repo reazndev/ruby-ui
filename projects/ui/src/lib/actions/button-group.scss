@@ -1,4 +1,6 @@
 // Button group: one shaped surface; the buttons inside are paintless segments.
+@use '../../../styles/interactions';
+
 $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
 
 .ru-btn-group {
@@ -30,6 +32,9 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     --s-drop: drop-shadow(0 0 0 transparent);
     color: inherit;
     border-radius: 6px;
+    // The shared pill stays put, so a pushed segment would shrink its label and seam inside it.
+    // Press answers with the sunk fill below instead.
+    @include interactions.still;
 
     // `of .ru-btn`: the shape engine prepends its <svg>, so plain :first-child never matches.
     // The end radius stops at half the height: a 999px pill radius next to the seam radius would

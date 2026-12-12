@@ -79,7 +79,7 @@ onInvited() {
 
 - The count reads "x of y done". The ring is labelled "Setup progress"; the step track is labelled "Steps" and names each step, with ", done" when finished.
 - In the list look each step is a collapsible button: Enter and Space open it. Finished steps cannot be collapsed.
-- Motion: only steps that turn done during the session play the check. The mark pops into place, the progress and count move, and the next step comes up with a content swap. Steps done at first render do not animate.
+- Motion: in the list look, an open step's row brightens on hover and pushes in a little when pressed. Only steps that turn done during the session play the check. The mark pops into place, the progress and count move, and the next step comes up with a content swap. Steps done at first render do not animate.
 
 ## Gotchas
 

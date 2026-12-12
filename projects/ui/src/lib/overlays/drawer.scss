@@ -30,7 +30,6 @@
 }
 
 .ru-drawer {
-  --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
   // Modal: the deeper float shadow, so a menu opened from it still separates.
   --s-drop: var(--f1-drop-lift);
   box-sizing: border-box;
@@ -46,7 +45,7 @@
   touch-action: none;
   user-select: none;
   transform: translateY(100%);
-  transition: transform var(--t-morph) var(--drawer-ease);
+  transition: transform var(--t-morph) var(--ease-drawer);
 
   &[data-enter] {
     transform: translateY(var(--drawer-offset, 0px));

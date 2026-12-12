@@ -28,7 +28,7 @@ export interface RuTocItem {
 /**
  * In-page section links that follow the scroll: the section whose heading last passed the top
  * third of the scroller is current, and a ruby thumb slides to it along a −1 rail. Clicking a link
- * scrolls to its heading.
+ * moves the thumb straight to it and scrolls to its heading.
  *
  *   <ru-toc [items]="sections" [scrollRoot]="article" />
  */
@@ -49,7 +49,7 @@ export interface RuTocItem {
           [attr.data-level]="item.level ?? 1"
           [attr.aria-current]="current() === item.id ? 'location' : null"
           (click)="go($event, item.id)"
-          >{{ item.label }}</a
+          ><span class="ru-toc-label">{{ item.label }}</span></a
         >
       }
     </nav>
@@ -71,6 +71,8 @@ export class RuToc {
   });
   private readonly motion = inject(RuMotion);
   private readonly doc = inject(ElementRef).nativeElement.ownerDocument as Document;
+  /** Set while a clicked link holds the thumb; ends the hold. */
+  private release?: () => void;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -78,6 +80,7 @@ export class RuToc {
       const zone = hoverZone(this.list().nativeElement, '.ru-toc-link');
       destroyRef.onDestroy(() => zone.destroy());
     });
+    destroyRef.onDestroy(() => this.release?.());
     effect((onCleanup) => {
       const root = this.scrollRoot();
       const items = this.items();
@@ -85,6 +88,7 @@ export class RuToc {
       if (!win) return;
       const target: HTMLElement | Window = root ?? win;
       const update = () => {
+        if (this.release) return;
         const top = root ? root.getBoundingClientRect().top : 0;
         const height = root ? root.clientHeight : win.innerHeight;
         const scrollable = root
@@ -109,6 +113,30 @@ export class RuToc {
     const heading = this.doc.getElementById(id);
     if (!heading) return;
     event.preventDefault();
-    heading.scrollIntoView({ behavior: this.motion.instant() ? 'auto' : 'smooth', block: 'start' });
+    this.current.set(id);
+    // An instant jump passes no sections on the way, so it needs no hold.
+    const instant = this.motion.instant();
+    if (!instant) this.hold();
+    heading.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /**
+   * Keeps the clicked section current until the scroll it started ends, so the thumb goes straight
+   * to it instead of stepping through every section on the way. Scrolling by hand lets go at once.
+   */
+  private hold(): void {
+    this.release?.();
+    const target: HTMLElement | Window | null = this.scrollRoot() ?? this.doc.defaultView;
+    if (!target) return;
+    const events = ['scrollend', 'wheel', 'touchstart', 'keydown'];
+    const release = () => {
+      clearTimeout(timer);
+      events.forEach((type) => target.removeEventListener(type, release));
+      this.release = undefined;
+    };
+    // Browsers without scrollend, and clicks that scroll nowhere, let go after a while.
+    const timer = setTimeout(release, 1500);
+    events.forEach((type) => target.addEventListener(type, release, { passive: true }));
+    this.release = release;
   }
 }

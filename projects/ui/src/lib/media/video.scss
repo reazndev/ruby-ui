@@ -78,13 +78,23 @@
   border-radius: 50%;
   background: linear-gradient(var(--p1-top), var(--p1-bot));
   box-shadow: 0 0 0 1px var(--p1-ring), 0 1px 2px var(--p1-shade);
-  scale: 0;
+  // Grows from half size while it fades in, so it appears without a pop.
+  scale: 0.5;
+  opacity: 0;
   outline: none;
-  transition: scale var(--t-hover) var(--ease-out);
+  transition:
+    scale var(--t-hover) var(--ease-out),
+    opacity var(--t-hover) var(--ease-out);
 }
-.ru-video-scrub:hover .ru-video-thumb,
 .ru-video-thumb:is([data-focus-visible], [data-keyed], [data-dragging]) {
   scale: 1;
+  opacity: 1;
+}
+@include interactions.hover {
+  .ru-video-scrub:hover .ru-video-thumb {
+    scale: 1;
+    opacity: 1;
+  }
 }
 // The slider focuses the thumb from code on a click, which the browser counts as :focus-visible.
 .ru-video-thumb:is([data-focus-visible], [data-keyed]) {

@@ -18,6 +18,7 @@ import { RuSlidingNumber } from '../effects/sliding-number';
 import { RuShape } from '../foundations/shape';
 import { RuIcon, ruEye, ruEyeOff } from '../icons';
 import { RuDescription } from './form-field';
+import { RuScrollFade } from '../layout/scroll-fade';
 
 /**
  * Turns a `ru-field` into a password field (ng-primitives password). Visibility resets to hidden
@@ -47,7 +48,7 @@ export class RuPassword {
 /** The password input. Keep `type="password"` in the markup so it renders masked from the start. */
 @Directive({
   selector: 'input[ruPasswordInput]',
-  hostDirectives: [{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }],
+  hostDirectives: [{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }, RuScrollFade],
   host: { class: 'ru-input', '(input)': 'sync()' },
 })
 export class RuPasswordInput implements DoCheck {

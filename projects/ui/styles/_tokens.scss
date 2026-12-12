@@ -70,6 +70,8 @@ $z: (
   }
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  // Sheets: Vaul's curve, a long soft landing for a large surface.
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   // Compatibility aliases for existing component and application styles.
   --ease-spring: var(--ease-out);
   --ease-bounce: var(--ease-out);

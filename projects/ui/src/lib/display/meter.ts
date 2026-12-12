@@ -28,7 +28,7 @@ export type RuMeterVariant = 'bar' | 'gauge';
         <ru-sliding-number class="ru-meter-value" [value]="fraction()" [format]="percent" aria-hidden="true" />
       }
     } @else {
-      <span class="ru-meter-fill"></span>
+      <span class="ru-meter-clip"><span class="ru-meter-fill"></span></span>
       @for (t of ticks(); track $index) {
         <span class="ru-meter-tick" [style.left.%]="t * 100"></span>
       }
