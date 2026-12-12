@@ -18,8 +18,8 @@ export interface GlProgram {
   readonly loc: Record<string, WebGLUniformLocation | null>;
 }
 
-/** Compiles a fragment shader over the full-screen triangle. Null when it does not link. */
-export function glProgram(gl: WebGL2RenderingContext, frag: string, uniforms: readonly string[], tag: string): GlProgram | null {
+/** Compiles a fragment shader, over the full-screen triangle unless another vertex shader is given. Null when it does not link. */
+export function glProgram(gl: WebGL2RenderingContext, frag: string, uniforms: readonly string[], tag: string, vert = FULLSCREEN_VERT): GlProgram | null {
   const shader = (type: number, src: string) => {
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src);
@@ -28,7 +28,7 @@ export function glProgram(gl: WebGL2RenderingContext, frag: string, uniforms: re
     return s;
   };
   const program = gl.createProgram()!;
-  gl.attachShader(program, shader(gl.VERTEX_SHADER, FULLSCREEN_VERT));
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, vert));
   gl.attachShader(program, shader(gl.FRAGMENT_SHADER, frag));
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
