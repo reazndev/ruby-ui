@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "lay-surface": {
+    "id": "9897adb",
+    "date": "2026-12-12",
+    "title": "Remove nine components that existing controls can replace"
+  },
+  "act-toolbar": {
+    "id": "9897adb",
+    "date": "2026-12-12",
+    "title": "Remove nine components that existing controls can replace"
+  },
   "act-button": {
     "id": "bdd0c2e",
     "date": "2026-12-12",
@@ -208,11 +218,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "lay-bento": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "blk-landing": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -318,11 +323,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "blk-faq": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "field-fieldset": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -399,11 +399,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "field-kbd": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "disp-meta": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -493,11 +488,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "pat-page-header": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "nav-pagination": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -548,6 +538,11 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
+  "ex-inbox": {
+    "id": "012022b",
+    "date": "2026-12-12",
+    "title": "Switch to the ruby prefix and import component families together"
+  },
   "pat-save-bar": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -584,11 +579,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "shape": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "media-showcase-frame": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -648,11 +638,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "pat-empty-state": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "fb-status-dot": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -669,11 +654,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "ai-suggestions": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "lay-surface": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -743,17 +723,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "act-toolbar": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "ovl-tooltip": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "nav-top-bar": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
