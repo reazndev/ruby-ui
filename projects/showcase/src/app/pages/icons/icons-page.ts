@@ -319,7 +319,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       transition:
         background-color var(--t-hover) var(--ease-out),
         color var(--t-hover) var(--ease-out),
-        transform var(--t-move) var(--ease-spring);
+        scale var(--t-move) var(--ease-out);
     }
     .demo:is([data-hover], [data-hot]) {
       background: var(--hover-fill);
@@ -356,7 +356,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       transition:
         background-color var(--t-hover) var(--ease-out),
         color var(--t-hover) var(--ease-out),
-        transform var(--t-move) var(--ease-spring);
+        scale var(--t-move) var(--ease-out);
     }
     .tile:is([data-hover], [data-hot]),
     .tile.on {

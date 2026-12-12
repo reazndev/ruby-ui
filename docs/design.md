@@ -207,7 +207,9 @@ corners match everywhere and work in every browser.
   an edge highlight/shade stroke, an inner shadow (the area around the outline, blurred by one
   filter the whole document shares and clipped back inside) and outer `drop-shadow()`s. All colors come
   from `--s-top --s-bot --s-ring --s-hl --s-shade --s-inset --s-drop`, so states and themes are CSS
-  only. Paint does not inherit: every shaped element starts blank.
+  only. Paint does not inherit: every shaped element starts blank. `--s-body` is an optional middle
+  stop: unset, the fill runs evenly from top to bottom; the primary pillow sets it to pure ruby so
+  the light sits in the top half and the middle never turns brown.
 - **Redraw:** on resize (ResizeObserver), when a tab is selected, and when a notch's button
   resizes. Never on hover. While something moves without resizing, see Animated redraws below.
 - **In Angular:** `[ruShape]` takes a kind function (`rectShape`, `notchShape`, `tabsShape`,
@@ -289,8 +291,8 @@ const stop = animator.drive((now) => {
 
 ## Interaction states
 
-- **Buttons:** hover brightens (lighter top, stronger highlight) and sinks 0.5px with a tighter
-  shadow; press moves 1px down and drops the shadow.
+- **Buttons:** hover brightens (lighter top, stronger highlight) and pushes back a little with a
+  tighter shadow; press pushes further and drops the shadow. Nothing moves up or down.
 - **Toolbars, menus, tab bars:** nearest-item hover, so gaps never leave nothing hovered
   (`hoverZone` in `sketch/src/shared.js`).
 - **States:** `ruInteractive` uses ng-primitives interactions, which set `data-hover`, `data-press`

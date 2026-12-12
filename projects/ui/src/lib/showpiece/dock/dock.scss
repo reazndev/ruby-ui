@@ -53,9 +53,9 @@
   &:focus-visible {
     outline: none;
   }
-  // Icons magnify upward out of the tray; sinking the item would pull the icon and running dot down.
+  // Icons magnify upward out of the tray; pushing the item in would fight the magnification.
   &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
-    transform: none;
+    scale: none;
   }
 }
 

@@ -48,9 +48,16 @@ spring, so CSS and JS move together. Scaling a spring's duration keeps its shape
    spring.
 5. **No dead zones.** In toolbars, menus and tab bars the nearest item is always hovered
    (`hoverZone`). Gaps stay visible; only hit detection changes.
-6. **Hover sinks, press goes down.** Hover brightens and sinks 0.5px with a tighter shadow; press
-   moves 1px down. Nothing lifts on hover. Only buttons and button-sized controls sink on hover;
-   cards and other large surfaces stay put and only change their paint (`still-on-hover`).
+6. **Push in, never move.** Nothing moves up or down on hover or press. Hover brightens, tightens
+   the shadow and pushes the whole control back a little (`scale: var(--push-hover)`, 0.985);
+   press pushes it further (`--push`, 0.955), drops the shadow and adds an inner shadow. Pushing
+   eases in at hover speed and eases back out at move speed. The push is the `scale` property, so
+   it never fights a component's own `transform`; a control with its own `transition` list adds
+   `interactions.$push-transition` to it. Cards, rows and dropzones push only on press, and less
+   (`--push-surface`, 0.99, via `still-on-hover`). Controls whose label sits over a separate
+   surface (segmented options, dock icons, gallery strips, roster faces) do not push at all
+   (`still`). Floats and fused surfaces measure their trigger or items at rest, so a push never
+   drags them.
 7. **Popups stay on top.** A surface holding an open popup rises above its siblings.
 8. **Instant works.** At speed 0 every state change is immediate and nothing breaks.
 9. **Off screen stops.** Canvases, marquees, text loops and other script-driven loops pause when they

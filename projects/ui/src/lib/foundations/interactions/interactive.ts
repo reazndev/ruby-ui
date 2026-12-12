@@ -4,8 +4,9 @@ import { setupInteractions } from 'ng-primitives/interactions';
 /**
  * Hover, press and keyboard focus states for any element, from ng-primitives interactions
  * (touch-safe hover and press). Sets `data-hover`, `data-press` and `data-focus-visible`, which the
- * global styles turn into the shared motion: hover sinks 0.5px, press moves 1px down, and on shaped
- * elements the layer's hover and pressed paint plus a focus ring that follows the outline.
+ * global styles turn into the shared motion: hover and press push the element back (an eased
+ * `scale`), and on shaped elements the layer's hover and pressed paint plus a focus ring that
+ * follows the outline. Nothing moves up or down.
  *
  * If the element already has ng-primitives interactions (NgpButton and friends), those are reused.
  */

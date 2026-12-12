@@ -68,13 +68,11 @@
   cursor: pointer;
   transition:
     background-color var(--t-hover) var(--ease-out),
-    transform var(--t-press) var(--ease-out);
+    interactions.$push-transition;
+  @include interactions.push(':hover', ':active');
 
   &:hover {
     background: var(--hover-fill);
-  }
-  &:active {
-    transform: translateY(1px);
   }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);
@@ -145,13 +143,11 @@
   transition:
     background-color var(--t-hover) var(--ease-out),
     color var(--t-hover) var(--ease-out),
-    transform var(--t-press) var(--ease-out);
+    interactions.$push-transition;
+  @include interactions.push(':hover:not([data-disabled])', ':active:not([data-disabled])');
 
   &:hover:not([data-selected], [data-disabled]) {
     background: var(--hover-fill);
-  }
-  &:active:not([data-disabled]) {
-    transform: translateY(1px);
   }
   &:focus-visible {
     box-shadow: 0 0 0 var(--focus-width) var(--page), 0 0 0 calc(var(--focus-width) * 2) var(--focus);

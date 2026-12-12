@@ -51,7 +51,7 @@
 .ru-card[data-notch='bottom-right'] > .ru-card-action { bottom: 0; right: 0; }
 .ru-card[data-notch='bottom-left'] > .ru-card-action { bottom: 0; left: 0; }
 
-// Clickable: hover changes the paint on the inner surface without moving; press goes down.
+// Clickable: hover changes the paint on the inner surface without moving; press pushes in a little.
 $on: ':is([data-hover], [data-hot]):not([data-disabled])';
 .ru-card {
   @include interactions.still-on-hover;

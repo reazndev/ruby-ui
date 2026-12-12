@@ -5,7 +5,7 @@ import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSp
 
 /**
  * A keyboard shortcut hint: one raised keycap per key. `mod` shows ⌘ on Apple platforms and Ctrl
- * elsewhere. Each key goes down while the user holds it, so the hint answers the keyboard.
+ * elsewhere. Each key pushes in while the user holds it, so the hint answers the keyboard.
  *
  *   <ru-kbd keys="mod+k" />
  *   <ru-kbd keys="mod+k" platform="apple" />          always ⌘

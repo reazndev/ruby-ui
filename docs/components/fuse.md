@@ -101,8 +101,8 @@ Items can be an element array or a CSS selector queried inside the parent (for e
   `aria-selected`.
 - Items turn on and off, and neighbours stretch and fold back on a spring. A lone item blooms from
   its centre; with `origin="start"` a lone run fills from its leading edge instead. At Instant it snaps.
-- The items' own hover and press sinks are removed from the measurement, so the surface does not
-  wobble with them.
+- The items' own hover and press push (their `scale`) is removed from the measurement, so the
+  surface does not wobble with them.
 
 ## Gotchas
 
