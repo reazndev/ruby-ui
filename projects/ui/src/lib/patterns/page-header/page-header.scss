@@ -51,6 +51,7 @@
   .ru-page-action.ru-btn[data-icon] {
     width: var(--h);
     padding: 0;
-    .ru-btn-body { gap: 0; font-size: 0; }
+    .ru-btn-body { gap: 0; }
+    .ru-btn-label { font-size: 0; }
   }
 }

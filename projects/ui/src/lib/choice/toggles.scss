@@ -46,9 +46,7 @@
   }
   // The label sits over a separate thumb (segmented) or fused pill (toggle group) that does not
   // push, so pushing the label alone would shrink the text inside its surface.
-  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
-    scale: none;
-  }
+  @include interactions.still;
   // A disabled tray dims as a whole; a disabled option dims on its own.
   .ru-toggles:not([data-disabled]) &[data-disabled] {
     opacity: var(--disabled-opacity);

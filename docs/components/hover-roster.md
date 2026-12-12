@@ -82,8 +82,9 @@ team: RuRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '
 - Arrow keys move between avatars (roving focus). Focus shows the name the same way hover does.
 - The rolling name is decorative. The group's `label` names the group for screen readers.
 - The `+N` chip is an image labelled "N more"; it is not a button.
-- Motion: the name rolls in the direction of travel. The display dot slides to the hot avatar. The
-  stack fans out, and the tooltip slides between avatars with a light blur. The tray's hot avatar grows.
+- The name rolls in the direction of travel. The display dot slides to the hovered avatar.
+  The stack fans out and the tooltip slides between avatars. In the tray, the hovered avatar
+  grows and stays enlarged during a press.
 
 ## Gotchas
 

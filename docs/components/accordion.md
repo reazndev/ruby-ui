@@ -97,7 +97,8 @@ import { RU_ACCORDION } from '@reazndev/ruby-ui';
 - The title row is a button from ng-primitives with `aria-expanded` and `aria-controls`, and its
   keyboard comes from ng-primitives too. Nothing to add.
 - Each title sits in a heading. `level` (default 3) sets its heading level; match the page outline.
-- Motion: the body eases open at the morph speed, the chevron rotates, the body blurs in as it
+- Pressing the heading scales the title and chevron together. Hover only changes the background.
+- The body eases open at the morph speed, the chevron rotates, the body blurs in as it
   opens, and the neighbouring cards split apart. Instant turns all of it off.
 
 ## Gotchas

@@ -86,8 +86,8 @@ launch(item: RuDockItem) {
   between icons. The focused icon swells too, so keyboard users see the same feedback.
 - Each item is a button named by its `label`.
 - Pointer swell is for mouse and pen only. On touch the icons stay at their usual size.
-- Motion: neighbours swell and the tray widens smoothly with the pointer; the tooltip slides between
-  icons and changes text with a content swap. At Instant the icons stay at their usual size.
+- Icons grow with the pointer and keep their size when pressed. The tray widens to fit them.
+  The tooltip slides between icons. At Instant the icons stay at their usual size.
 
 ## Gotchas
 

@@ -56,9 +56,9 @@ const COPIED_MS = 1600;
     <span class="ru-btn-body">
       <ru-icon [icon]="copied() ? check : copyIcon" morph="spring" />
       <ru-content-swap class="ru-copy-label" [key]="copied()" axis="y" [direction]="copied() ? 1 : -1">
-        <span #text [hidden]="copied()"><ng-content /></span>
+        <span #text class="ru-btn-label" [hidden]="copied()"><ng-content /></span>
         @if (copied()) {
-          <span>{{ copiedLabel() }}</span>
+          <span class="ru-btn-label">{{ copiedLabel() }}</span>
         }
       </ru-content-swap>
     </span>

@@ -84,7 +84,8 @@ There are no look options; the pills are always −1.
 - Each pill is a real button. Tab reaches it, and Enter or Space picks it, with a focus ring.
 - `ru-suggestions` is a group with no name by default. Give it an `aria-label` such as "Starter prompts".
 - Picking a suggestion moves focus to the composer's text box, so typing continues the prompt.
-- Motion: the pills stagger in the first time the group comes into view. At Instant they appear at once.
+- The pills appear in sequence the first time the group comes into view. At Instant they appear
+  together. The icon and label scale with the pill on hover and press.
 
 ## Gotchas
 

@@ -105,8 +105,8 @@ There are no variants. The behaviour is fixed:
   in multiple mode. Nothing to add.
 - The caller names the group with `aria-label` and names icon-only options.
 - The nearest option is always hovered, so there are no dead zones between options.
-- Motion: when an option turns on, it joins its picked neighbours in one fused pill that eases
-  into shape. Turning it off splits the pill. Timings follow the global speed.
+- Labels stay still as adjacent selected options join into one pill. Turning an option off
+  splits the pill. Timings follow the global speed.
 
 ## Gotchas
 

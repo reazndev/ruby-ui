@@ -103,8 +103,8 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
   picked option.
 - The caller names the group with `aria-label` (or `aria-labelledby`) and names icon-only options.
 - The nearest option is always hovered, so there are no dead zones between options.
-- Motion: the thumb slides to the picked option (the shared sliding indicator). It snaps without
-  animation on first layout and on resize. All timings follow the global speed.
+- Labels stay still as the thumb slides to the selected option. On first layout and resize,
+  the thumb moves into place immediately.
 
 ## Gotchas
 

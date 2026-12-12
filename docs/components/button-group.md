@@ -12,7 +12,7 @@ related: [button, icon-button, split-button, toolbar, segmented-control]
 # Button group
 
 Buttons joined into one pill. The group draws a single shaped surface, and its buttons become
-segments with their own hover fill, focus ring and seams.
+segments with their own focus rings and seams.
 
 ## Use it when / not when
 
@@ -51,7 +51,7 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 | Variant | Surface | Use it for |
 |---|---|---|
 | `secondary` (default) | Quiet neutral fill | Toolbars, forms, dialogs and dense rows |
-| `primary` | Ruby pillow cap | A pager or pair where one button is the main action |
+| `primary` | One ruby cap with a single highlight across the group | A pager or pair where one button is the main action |
 
 - The group has only `variant`. Set `size` and `disabled` on each child button.
 - Icon-only children work: `<button ruIconButton ...>` inside the group.
@@ -93,8 +93,8 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 - Each segment is a normal button with its own focus ring and disabled state.
 - Tab moves through the buttons. The group adds no arrow-key handling; use a [toolbar](toolbar.md)
   for that.
-- Motion: hover fills only the hovered segment, press nudges its label 0.5px, and the group
-  surface does not move.
+- Hover highlights one segment in a secondary group. In a primary group, the reflection expands
+  across the shared face. The label and fill scale together on hover and press. The seams stay fixed.
 
 ## Gotchas
 

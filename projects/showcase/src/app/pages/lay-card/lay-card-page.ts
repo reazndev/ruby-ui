@@ -84,6 +84,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
     LAY_STYLES,
     `
       .push { margin-left: auto; }
+      .t { line-height: 1.2; }
       .well { display: grid; gap: 2px; padding: 14px 16px; }
       .big { font-size: 28px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
       .tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }

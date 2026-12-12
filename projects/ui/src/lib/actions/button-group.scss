@@ -1,5 +1,5 @@
 // Button group: one shaped surface; the buttons inside are paintless segments.
-$hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+@use '../../../styles/interactions';
 
 .ru-btn-group {
   display: inline-flex;
@@ -9,7 +9,8 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   --seg-line-hl: transparent;
 
   &[data-variant='primary'] {
-    --seg-hover: color-mix(in oklab, var(--pri-fg) 12%, transparent);
+    --seg-hover: transparent;
+    --seg-press: color-mix(in oklab, var(--pri-fg) 12%, transparent);
     --seg-line: rgb(0 0 0 / calc(0.36 * var(--depth)));
     --seg-line-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
     color: var(--pri-fg);
@@ -37,10 +38,10 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     --end-r: min(var(--r), var(--h) / 2);
     &:nth-child(1 of .ru-btn) { border-top-left-radius: var(--end-r); border-bottom-left-radius: var(--end-r); }
     &:nth-last-child(1 of .ru-btn) { border-top-right-radius: var(--end-r); border-bottom-right-radius: var(--end-r); }
-    &#{$hover} { --s-top: var(--seg-hover); --s-bot: var(--seg-hover); }
-    &[data-press]:not([data-disabled]) {
-      --s-top: var(--seg-hover);
-      --s-bot: var(--seg-hover);
+    &#{interactions.$hover} { --s-top: var(--seg-hover); --s-bot: var(--seg-hover); }
+    &#{interactions.$press} {
+      --s-top: var(--seg-press, var(--seg-hover));
+      --s-bot: var(--seg-press, var(--seg-hover));
       --s-inset: var(--n1-inset);
     }
     &:is(:focus-visible, [data-focus-visible]) { z-index: 1; }

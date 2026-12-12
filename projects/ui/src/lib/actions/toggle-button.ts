@@ -40,7 +40,7 @@ import { RuButtonSize } from './button';
       @if (icon(); as i) {
         <ru-icon [icon]="toggle().selected() ? (iconOn() ?? i) : i" morph="spring" />
       }
-      <ng-content />
+      <span class="ru-btn-label"><ng-content /></span>
     </span>
   `,
   styleUrls: ['./button.scss', './toggle-button.scss'],

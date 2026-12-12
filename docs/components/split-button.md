@@ -89,7 +89,7 @@ import { RuMenu, RuMenuItem, RuSplitButton } from '@reazndev/ruby-ui';
 - The menu uses the shared overlay stack (6px offset, +1 float paint), so it sits above sibling surfaces.
 - The chevron turns 180° with ease-out while the menu is open.
 - Only the main half emits `(action)`. The toggle does not.
-- Motion follows the global speed; nothing to configure.
+- On primary buttons, hovering either half expands the shared highlight.
 
 ## Gotchas
 

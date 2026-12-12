@@ -90,7 +90,8 @@ import { RuMorphDialog } from '@reazndev/ruby-ui';
 - Page scroll is locked while it is open.
 - `src` images are decorative (`alt=""`), so the title carries the meaning. If the cover adds
   information, put it in the body text.
-- Motion: the card surface, cover, title and meta travel to their places in the dialog (the body
+- Pressing scales the cover and text with the card.
+- The card surface, cover, title and meta travel to their places in the dialog (the body
   and close button fade in once there is room), the page scrim fades in, and the close runs back
   along the same path. Everything scales with the global speed; at Instant it opens at once.
 

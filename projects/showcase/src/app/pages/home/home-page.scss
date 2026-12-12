@@ -36,8 +36,9 @@ ru-segmented button { font-size: 13px; }
   pointer-events: auto;
   --s-drop: var(--f1-drop-lift);
 
+  [ruCopyButton] { font-size: var(--command-size, 14px); }
   code, [ruCopyButton]::before {
-    font: 500 var(--command-size, 14px)/1 var(--font-mono, ui-monospace, monospace);
+    font: 500 1em/1 var(--font-mono, ui-monospace, monospace);
   }
 
   // Keep the command's width, including the icon and gap, while the label reads "Copied".
@@ -45,7 +46,7 @@ ru-segmented button { font-size: 13px; }
     content: attr(aria-description);
     visibility: hidden;
     grid-area: 1 / 1;
-    padding-inline-start: 26px;
+    padding-inline-start: calc(1em + var(--btn-gap));
   }
 }
 

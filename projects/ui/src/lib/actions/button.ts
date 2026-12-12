@@ -1,55 +1,98 @@
-import { ChangeDetectionStrategy, Component, Directive, HOST_TAG_NAME, ViewEncapsulation, booleanAttribute, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  HOST_TAG_NAME,
+  ViewEncapsulation,
+  afterRenderEffect,
+  booleanAttribute,
+  inject,
+  input,
+} from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
+import { motionBlur } from '../foundations/motion/effects';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuShape } from '../foundations/shape';
 import { RuIcon, RuIconData } from '../icons';
 import { RuSpinner } from '../feedback/spinner';
+import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RuButtonSize, RuButtonSurface, RuButtonVariant } from './button-surface';
 
-export type RuButtonVariant = 'primary' | 'secondary' | 'float' | 'ghost' | 'danger';
-export type RuButtonSize = 'sm' | 'md' | 'lg';
-
-/**
- * Paint per variant, shared by every button-like component: primary and danger wear the pillow
- * cap, secondary is the quiet neutral fill, float is the +1 popup paint for controls over photos and
- * video, ghost has no layer and only fills on hover.
- */
-const PAINT: Record<RuButtonVariant, string | null> = {
-  primary: 'primary',
-  secondary: 'quiet',
-  float: 'float',
-  ghost: null,
-  danger: 'danger',
-};
-
-export const buttonPaint = (variant: RuButtonVariant): string | null => PAINT[variant];
+export { buttonPaint } from './button-surface';
+export type { RuButtonSize, RuButtonVariant } from './button-surface';
 
 /** Spinner size per button size: the icon size, so loading never changes the width. */
 const SPINNER_SIZE: Record<RuButtonSize, number> = { sm: 14, md: 16, lg: 18 };
 
-/** Host bindings shared by every button-like component in this folder. */
-export const RU_BUTTON_HOST = {
-  class: 'ru-btn ru-interactive',
-  '[attr.data-variant]': 'variant()',
-  '[attr.data-size]': 'size()',
-  '[attr.data-layer]': 'paint() ? 1 : null',
-  '[attr.data-paint]': 'paint()',
+const LOADING_BUTTON_HOST = {
   '[attr.type]': 'isButton ? type() : null',
   '[attr.aria-busy]': 'ngp.pending() || null',
 };
 
+/** All host bindings for consumers that compose their own loading buttons. */
+export const RU_BUTTON_HOST = { ...BUTTON_SURFACE_HOST, ...LOADING_BUTTON_HOST };
+
+// Both slots stay in the grid so the label keeps the button's width and accessible name.
+function swapLoading(host: HTMLElement, pending: boolean, duration: number): Animation[] {
+  const body = host.querySelector<HTMLElement>(':scope > .ru-btn-body')!;
+  const spinner = host.querySelector<HTMLElement>(':scope > .ru-btn-spinner')!;
+  const [outgoing, incoming] = pending ? [body, spinner] : [spinner, body];
+  const center = { opacity: 1, transform: 'none' };
+  const timing = { duration, easing: RU_EASE.io };
+  motionBlur(outgoing, duration, 1.2, 'y');
+  motionBlur(incoming, duration, 1.2, 'y');
+  return [
+    outgoing.animate([center, { opacity: 0, transform: 'translateY(-6px) scale(0.92)' }], timing),
+    incoming.animate([{ opacity: 0, transform: 'translateY(6px) scale(0.92)' }, center], timing),
+  ];
+}
+
 /** Inputs shared by RuButton and RuIconButton. */
-@Directive()
-export abstract class RuButtonBase {
+@Directive({ host: LOADING_BUTTON_HOST })
+export abstract class RuButtonBase extends RuButtonSurface {
   /** primary = ruby pillow cap, secondary = quiet fill, float = popup paint over media, ghost = hover fill only, danger = red pillow cap. */
   readonly variant = input<RuButtonVariant>('secondary');
-  readonly size = input<RuButtonSize>('md');
   /** `type` on a <button>; ignored on links. */
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
-  protected readonly ngp = inject(NgpButton);
   protected readonly isButton = inject(HOST_TAG_NAME) === 'button';
-  protected paint(): string | null {
-    return buttonPaint(this.variant());
+
+  constructor() {
+    super();
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const motion = inject(RuMotion);
+    let shown: boolean | undefined;
+    let running: Animation[] | undefined;
+
+    const cancel = () => {
+      running?.forEach((animation) => animation.cancel());
+      running = undefined;
+    };
+
+    // Finish the upward pass if a fast request ends while the spinner is entering.
+    const sync = () => {
+      const pending = this.ngp.pending();
+      if (shown === undefined || motion.instant()) {
+        cancel();
+        shown = pending;
+        return;
+      }
+      if (running || shown === pending) return;
+
+      shown = pending;
+      const swap = swapLoading(host, pending, motion.ms(RU_DURATION.move));
+      running = swap;
+      Promise.allSettled(swap.map((animation) => animation.finished)).then(() => {
+        if (running !== swap) return;
+        running = undefined;
+        sync();
+      });
+    };
+    afterRenderEffect({ write: sync });
+    inject(DestroyRef).onDestroy(cancel);
   }
+
   protected spinnerSize(): number {
     return SPINNER_SIZE[this.size()];
   }
@@ -73,8 +116,7 @@ export abstract class RuButtonBase {
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RuShape],
   host: {
-    ...RU_BUTTON_HOST,
-    '[attr.data-icon]': 'icon() ? "" : null',
+    ...LEADING_ICON_HOST,
     '[attr.data-icon-end]': 'iconEnd() ? "" : null',
   },
   template: `
@@ -82,7 +124,7 @@ export abstract class RuButtonBase {
       @if (icon(); as i) {
         <ru-icon [icon]="i" />
       }
-      <ng-content />
+      <span class="ru-btn-label"><ng-content /></span>
       @if (iconEnd(); as i) {
         <ru-icon [icon]="i" />
       }
@@ -114,8 +156,7 @@ export class RuButton extends RuButtonBase {
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RuShape],
   host: {
-    ...RU_BUTTON_HOST,
-    class: 'ru-btn ru-interactive ru-btn-only-icon',
+    class: 'ru-btn-only-icon',
     '[attr.data-round]': 'round() ? "" : null',
     '[attr.aria-label]': 'label()',
   },

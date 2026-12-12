@@ -97,8 +97,8 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
   keeps link semantics; `interactive` on a `div` gives hover and press but no role or key action.
 - Icon-only corner actions need an `aria-label` (the icon button requires it).
 - Keyboard focus draws the card's G2 ring on the surface.
-- On an `interactive` card, hover brightens with a tighter shadow without moving, and press pushes
-  the card in a little. Nothing moves up or down.
+- Hover brightens an `interactive` card. Pressing scales the card and its contents together.
+  The text keeps its alignment on release.
 
 ## Gotchas
 

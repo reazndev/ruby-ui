@@ -105,7 +105,8 @@ async add(list: FileList | null) {
 - The list is a `role="list"` and each row a `listitem`. The remove button is labelled "Remove" plus
   the file name.
 - The caller provides the words for the zone. Projected content must still say what it is for.
-- Motion: while files are dragged over the well, a dashed ring follows its shape and the icon
+- Pressing the dropzone scales the label and icon with the well.
+- While files are dragged over the well, a dashed ring follows its shape and the icon
   lifts. A removed row fades and folds away so rows below glide up. Progress fills the bar under
   the name. Timings follow the global speed.
 - The component does not announce added files. Use the announcer service if the result matters

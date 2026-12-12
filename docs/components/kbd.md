@@ -78,7 +78,7 @@ Key tokens in `keys`, joined with `+`:
 
 - The keycaps are `aria-hidden`. A visually hidden span reads the shortcut as words: "Command K" on
   Apple, "Control K" elsewhere.
-- A held key takes the pressed look. It is visual only.
+- Holding a key shrinks its keycap and label together. Releasing the key restores both.
 - Keys react to any key press on the page, so the hint answers the keyboard even when focus is
   elsewhere.
 

@@ -42,7 +42,7 @@ const SCROLL_SLOP = 6;
   template: `
     <span class="ru-btn-body">
       <ru-icon [icon]="icon()" />
-      <span class="ru-fab-slot"><span class="ru-fab-label"><ng-content /></span></span>
+      <span class="ru-fab-slot"><span class="ru-fab-label ru-btn-label"><ng-content /></span></span>
     </span>
   `,
   styleUrls: ['./button.scss', './fab.scss'],

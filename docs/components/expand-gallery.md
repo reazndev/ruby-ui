@@ -81,7 +81,8 @@ protected readonly covers: RuGalleryItem[] = [
 - Keyboard: arrow keys move focus between strips (up and down in the vertical orientation) through ng-primitives' roving focus. Focus widens the strip, and Enter or Space opens it.
 - Pointer: entering a strip widens it; the wide strip is the one under the pointer. A click on a narrow strip widens it; a click on the wide one opens it.
 - Touch: the first tap widens a strip, the second opens it.
-- Motion: strips ease to their new widths and the others make room. Nothing moves when the pointer leaves the row; the last strip stays wide. At Instant widths jump.
+- Strips change width while their shared edges stay aligned, even during a press. The last strip
+  stays wide when the pointer leaves. At Instant the widths change immediately.
 
 ## Gotchas
 

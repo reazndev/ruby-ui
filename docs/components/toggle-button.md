@@ -55,6 +55,7 @@ Bind with `[(selected)]` so clicks update your state.
 | Off: ghost, no fill | Default. The control sits in the flow of the content |
 | On: raised +1 control cap, full ink | The state is set. Adjacent on toggles in a toolbar fuse into one shape |
 
+- With a label, the icon follows the text size and sits level with the capitals.
 - `iconOnly`: a square icon button. Give it an `aria-label`.
 - `icon` with `iconOn`: while selected the icon morphs with ease-out to `iconOn`. Without `iconOn`
   it keeps `icon`.

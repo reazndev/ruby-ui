@@ -15,8 +15,7 @@
   transition:
     transform var(--t-enter) var(--ease-spring),
     opacity var(--t-hover) var(--ease-out),
-    padding var(--t-move) var(--ease-io),
-    interactions.$push-transition;
+    padding var(--t-move) var(--ease-io);
 
   // Grid column 1fr -> 0fr collapses from the exact label width on frame 1 (no max-width dead zone).
   .ru-fab-slot {
@@ -25,7 +24,7 @@
     transition: grid-template-columns var(--t-move) var(--ease-io), opacity var(--t-move) var(--ease-out);
   }
   .ru-fab-label {
-    overflow: hidden;
+    overflow-x: clip;
     min-width: 0;
   }
   &:has(.ru-fab-label:empty) {
@@ -40,5 +39,5 @@
     .ru-fab-slot { grid-template-columns: 0fr; opacity: 0; }
     .ru-btn-body { gap: 0; }
   }
-  .ru-btn-body { transition: gap var(--t-move) var(--ease-io); }
+  .ru-btn-body { transition: gap var(--t-move) var(--ease-io), interactions.$push-transition; }
 }

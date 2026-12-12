@@ -1,3 +1,5 @@
+@use '../../../../styles/interactions';
+
 // Dock. Widths and icon sizes are written every frame by dock.ts; the tray is centred in the host,
 // so it widens evenly on both sides and the page never moves.
 
@@ -54,9 +56,7 @@
     outline: none;
   }
   // Icons magnify upward out of the tray; pushing the item in would fight the magnification.
-  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
-    scale: none;
-  }
+  @include interactions.still;
 }
 
 // The tile grows from the bottom, out of the tray. Its glyph scales with it.

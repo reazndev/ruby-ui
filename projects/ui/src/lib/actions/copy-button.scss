@@ -6,3 +6,5 @@
   color: var(--success-fg);
 }
 .ru-copy.ru-btn-only-icon .ru-copy-label { display: none; }
+// Keep descenders out of the fade at the bottom of the swapping label.
+.ru-copy-label .ru-swap-body { min-height: 1.5em; }

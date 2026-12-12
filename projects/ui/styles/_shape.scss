@@ -112,6 +112,9 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
 }
 
+// Both button paints use the same raised surface. The variant supplies its colors.
+$pillow: ":is([data-paint='primary'], [data-paint='danger'])";
+
 @mixin layers {
   // What sits on the page sits on the ground.
   :where(:root) { --surface: var(--g0-top); }
@@ -140,7 +143,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
   :where([data-layer='1']) { @include paint('f1'); }
   :where([data-layer='1'][data-paint='control']) { @include paint('p1'); }
   :where([data-layer='1'][data-paint='quiet']) { @include quiet-paint; }
-  :where([data-layer='1'][data-paint='primary']) {
+  :where([data-layer='1']#{$pillow}) {
     @include paint('pri');
     --s-body: var(--pri-body);
     color: var(--pri-fg);
@@ -149,8 +152,8 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
   // Hover: brighter paint and a tighter shadow (the push itself is in _interactions.scss).
   $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   :where(.ru-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
-  @each $paint, $bundle in ('control': 'p1', 'primary': 'pri') {
-    :where(.ru-interactive[data-layer='1'][data-paint='#{$paint}']#{$hover}) {
+  @each $selector, $bundle in ("[data-paint='control']": 'p1', $pillow: 'pri') {
+    :where(.ru-interactive[data-layer='1']#{$selector}#{$hover}) {
       --s-top: var(--#{$bundle}-hover-top);
       --s-body: var(--#{$bundle}-hover-body);
       --s-bot: var(--#{$bundle}-hover-bot);
@@ -173,7 +176,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     --s-hl: transparent;
     --s-inset: var(--n1-inset);
   }
-  :where(.ru-interactive[data-layer='1'][data-paint='primary'][data-press]:not([data-disabled])) {
+  :where(.ru-interactive[data-layer='1']#{$pillow}[data-press]:not([data-disabled])) {
     --s-inset: var(--pri-press-inset);
   }
   // Quiet surfaces only deepen their tint on hover and press.
@@ -188,6 +191,8 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     box-shadow: inset 0 0 0 1px var(--s-ring);
   }
 }
+
+$surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-morph);
 
 @mixin engine {
   :where([data-shaped]) {
@@ -215,9 +220,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     filter: var(--s-drop);
     // Visibility (see the unpainted query below) shows at once and hides only after the slowest
     // paint fade, so fading out to no paint still plays.
-    transition:
-      filter var(--t-hover) var(--ease-out),
-      visibility var(--t-morph);
+    transition: $surface-transition;
 
     .s-top { stop-color: var(--s-top); }
     .s-body { stop-color: var(--s-body, $s-body-even); }
@@ -252,10 +255,11 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
     .ru-shape { visibility: hidden; }
   }
 
-  // Holds the inner-shadow filter every shape shares.
+  // Shared paint definitions stay outside the layout.
   .ru-shape-defs {
     position: absolute;
     pointer-events: none;
+    radialGradient stop { stop-color: #fff; }
   }
 
   // Focus ring that follows the outline. Shown on keyboard focus, or when a component sets

@@ -1,3 +1,5 @@
+@use '../../../../styles/interactions';
+
 // The notch around the open button grows with it. These two are registered so they can
 // transition; the shape engine reads them through --notch-gap and --notch-shoulder.
 @property --ru-gallery-gap {
@@ -52,9 +54,7 @@
     --ru-gallery-shoulder var(--t-move) var(--ease-io);
 
   // Strips sit flush in a row; pushing the hovered strip in breaks the shared top/bottom edge.
-  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
-    scale: none;
-  }
+  @include interactions.still;
 }
 
 img,

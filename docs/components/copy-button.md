@@ -90,7 +90,8 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 - `announce` is spoken through the live announcer (polite). The check icon is not read.
 - An icon-only copy button needs an `aria-label`. It has no default name.
 - `disabled` comes from ng-primitives.
-- Motion: the icon morphs with ease-out to a check and back. With text, the label slides up and
+- With text, the icon follows the label’s font size. Both scale with the face on hover and press.
+- After a copy, the icon morphs into a check and back. With text, the label slides up and
   back. The 1.6 s hold is feedback time, so it does not scale with the global speed.
 
 ## Gotchas

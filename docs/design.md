@@ -89,7 +89,7 @@ In `_tokens.scss`. Heights multiply by `--density`.
 | `--r-tip` | 10px | Plain tooltip |
 | `--row-r`, `--row-font` | 10px, 13px `--weight-content` | Menu, option and command rows |
 | `--disabled-opacity` | 0.5 | Every disabled control and row, with `cursor: not-allowed` |
-| `--icon-stroke-mark` | 2.25 | Checks, dashes and dots at 12–16px |
+| `--icon-stroke-mark` | 2.25 | Button icons beside labels, checks, dashes and dots at 12–16px |
 | `--icon-stroke-status` | 2 | Status icons in banners, alerts and toasts |
 
 `shape.solid-cap($color)` (`_shape.scss`) turns one solid color into raised cap paint (`--s-*`);
@@ -134,8 +134,8 @@ heavier.
   Figtree's sources at a radius of 0.45 of the stem width (corner method).
 - **Metrics.** Both fonts use ascent 90%, descent 30%, line gap 0. The line box stays 1.2em, but
   the text sits 0.05em higher, so a line's centre falls between lowercase and capitals and text
-  centres beside icons. Labels that must centre their capitals exactly in a pill (the badge, the
-  password toggle) also trim to cap height with `text-box: trim-both cap alphabetic`.
+  centres beside icons. Buttons, badges and the password toggle centre their labels on the
+  capitals with `text-box: trim-both cap alphabetic`.
 - **No italics.** Figtree Round has none; the browser slants the upright where italic is set.
 
 ## Layers
@@ -208,8 +208,10 @@ corners match everywhere and work in every browser.
   filter the whole document shares and clipped back inside) and outer `drop-shadow()`s. All colors come
   from `--s-top --s-bot --s-ring --s-hl --s-shade --s-inset --s-drop`, so states and themes are CSS
   only. Paint does not inherit: every shaped element starts blank. `--s-body` is an optional middle
-  stop: unset, the fill runs evenly from top to bottom; the primary pillow sets it to pure ruby so
-  the light sits in the top half and the middle never turns brown.
+  stop. Without it the fill runs evenly from top to bottom. The primary cap keeps pure ruby in
+  the middle. Primary buttons, danger buttons and primary groups share a radial highlight.
+  On hover the reflection grows from the top center inside the outline. Pressing a primary or
+  danger button compresses the reflection. The top rim darkens and the lower rim catches the light.
 - **Redraw:** on resize (ResizeObserver), when a tab is selected, and when a notch's button
   resizes. Never on hover. While something moves without resizing, see Animated redraws below.
 - **In Angular:** `[ruShape]` takes a kind function (`rectShape`, `notchShape`, `tabsShape`,

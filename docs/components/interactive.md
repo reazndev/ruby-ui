@@ -47,8 +47,8 @@ import { RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
 
 | State | Attribute | Motion | Look on a shaped +1 element |
 |---|---|---|---|
-| Hover | `data-hover` (or `data-hot` from a hover zone) | Sinks 0.5px | Hover paint, tighter shadow |
-| Press | `data-press` | Moves 1px down | Drop shadow goes, inner shadow appears |
+| Hover | `data-hover` (or `data-hot` from a hover zone) | Scales to `--push-hover` | Hover paint, tighter shadow |
+| Press | `data-press` | Scales to `--push` | Drop shadow goes, inner shadow appears |
 | Keyboard focus | `data-focus-visible` | None | Focus ring that follows the outline |
 
 - `ruInteractiveDisabled`: boolean. Sets `data-disabled`, which turns hover and press off.
@@ -82,8 +82,8 @@ import { RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
 - Hover, press and focus come from ng-primitives interactions (touch-safe hover and press). Focus
   shows only for keyboard use.
 - The element keeps its own role and name. Give icon-only elements an `aria-label`.
-- Motion: hover pushes the element back a little and press pushes it further (an eased `scale`), at
-  the global speed. Instant turns the easing off.
+- Hover scales the control down slightly. Pressing scales it down further. The label scales with
+  the control and keeps its alignment on release. Instant turns the easing off.
 
 ## Gotchas
 

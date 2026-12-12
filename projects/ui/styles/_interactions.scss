@@ -13,6 +13,8 @@ $push-transition: scale var(--t-move) var(--ease-out);
 // Pressing eases in at hover speed; letting go eases back out at move speed.
 // Pass `$on-hover: null` for large surfaces, which push only when pressed.
 @mixin push($on-hover: $hover, $on-press: $press, $depth: var(--push)) {
+  // Keep text on the same layer at rest so it doesn't snap to a new pixel after scaling.
+  will-change: scale;
   @if $on-hover { &#{$on-hover} { scale: var(--push-hover); } }
   &#{$on-press} {
     scale: $depth;
@@ -49,6 +51,7 @@ $push-transition: scale var(--t-move) var(--ease-out);
 // Controls that never push: a label over a separate thumb, dock icons that magnify, strips that
 // share an edge. They answer hover and press with paint only.
 @mixin still {
+  &.ru-interactive { will-change: auto; }
   &.ru-interactive:is(#{$hover}, #{$press}) { scale: none; }
 }
 

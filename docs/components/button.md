@@ -49,13 +49,14 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 | Variant | Looks like | Use it for |
 |---|---|---|
 | `secondary` (default) | Quiet neutral fill, does not stand out | Most buttons: Cancel, Duplicate, Export |
-| `primary` | Ruby pillow cap | The one call to action of a view or dialog |
-| `danger` | Red pillow cap | The confirming step of a destructive action |
+| `primary` | Ruby cap with a soft highlight at the top center | The one call to action of a view or dialog |
+| `danger` | Red cap with the same soft highlight | The confirming step of a destructive action |
 | `float` | +1 popup paint | Controls over photos and video, so they stay readable |
 | `ghost` | No fill until hover | Dense rows, tertiary actions, inside cards and lists |
 
 - `size`: `md` for forms and dialogs, `sm` for table rows, toolbars and dense panels, `lg` for
   hero and marketing sections.
+- Leading and trailing icons use the label’s font size. The capital letters sit level with the icon.
 - `disabled="soft"`: looks disabled but stays focusable (ng-primitives soft disable), so a tooltip
   can explain why. Plain `disabled` removes it from the tab order.
 
@@ -94,8 +95,11 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. Announce the result yourself (for
   example with a toast or the live announcer) if it is not visible.
 - An `<a ruButton>` keeps link semantics; use it for navigation, `<button>` for actions.
-- Motion: hover brightens and pushes the button back a little, press pushes it further, the spinner crossfades with the
-  label. All durations follow the global speed; nothing to configure.
+- The face, label and icon scale together on hover and press. The label keeps its position
+  relative to the icon when the button returns to rest. The hit area and focus ring stay fixed.
+  On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
+  and shifts the light to the lower rim.
+  The label and spinner both enter from below and exit through the top. At Instant they swap in place.
 
 ## Gotchas
 

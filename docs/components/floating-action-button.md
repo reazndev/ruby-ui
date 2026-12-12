@@ -81,8 +81,8 @@ import { RuFab, ruPencil } from '@reazndev/ruby-ui';
 
 - Give it an `aria-label` when it has no text.
 - Folding only hides the label visually. The text stays in the accessible name.
-- Motion: the label collapses and the pill becomes a circle with ease-out. It unfolds on scroll up.
-  Speed follows the global setting.
+- The label sits level with the center of the icon. It folds away on scroll down and returns on scroll up.
+- The face, icon and label scale together on hover and press. The highlight expands on hover.
 
 ## Gotchas
 

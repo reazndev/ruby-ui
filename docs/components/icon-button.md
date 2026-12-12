@@ -52,8 +52,8 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 | `ghost` (default) | No fill until hover | Headers, dense rows, tools inside cards and lists |
 | `secondary` | Quiet neutral fill | A control that must read as a button on a busy surface |
 | `float` | +1 popup paint | Controls over photos and video, so they stay readable |
-| `primary` | Ruby pillow cap | The one icon action of a view, such as compose or add |
-| `danger` | Red pillow cap | A destructive icon inside a confirming dialog |
+| `primary` | Ruby cap lit from the top center | The one icon action of a view, such as compose or add |
+| `danger` | Red cap with the same highlight | A destructive icon inside a confirming dialog |
 
 - `round`: a circle instead of the G2 square. Use it for a single standalone action; keep squares
   in a row.
@@ -90,8 +90,10 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
   ng-primitives.
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. The spinner is the icon size, so the
   button keeps its width.
-- Motion: hover brightens and pushes the button back a little, press pushes it further, the spinner crossfades with the
-  icon. All durations follow the global speed.
+- The face and icon scale together on hover and press. The hit area and focus ring stay fixed.
+  On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
+  and shifts the light to the lower rim.
+  The icon and spinner both enter from below and exit through the top. At Instant they swap in place.
 
 ## Gotchas
 
