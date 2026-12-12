@@ -9,8 +9,8 @@ const RELEASE = 0.18;
 
 /**
  * Listens to the microphone and writes how loud each band of speech is onto `target` as CSS
- * variables, every frame: `--ru-level` (0 to 1, the loudest band) and `--ru-level-0` …
- * `--ru-level-{bands-1}`. Styles turn them into bar heights or a glow, so a voice moves the UI
+ * variables, every frame: `--ruby-level` (0 to 1, the loudest band) and `--ruby-level-0` …
+ * `--ruby-level-{bands-1}`. Styles turn them into bar heights or a glow, so a voice moves the UI
  * without change detection. Returns a function that stops listening and frees the microphone.
  *
  * Asking for the microphone may fail (denied, no device, insecure page). Then nothing is written
@@ -24,8 +24,8 @@ export function watchMicLevel(target: HTMLElement, bands = 5): () => void {
   const levels = new Array<number>(bands).fill(0);
 
   const write = () => {
-    levels.forEach((v, i) => target.style.setProperty(`--ru-level-${i}`, v.toFixed(3)));
-    target.style.setProperty('--ru-level', Math.max(...levels).toFixed(3));
+    levels.forEach((v, i) => target.style.setProperty(`--ruby-level-${i}`, v.toFixed(3)));
+    target.style.setProperty('--ruby-level', Math.max(...levels).toFixed(3));
   };
 
   const start = async () => {

@@ -55,7 +55,7 @@
 }
 // The range fill runs from --low to --high (percent), kept inside the track when its minimum
 // width would push it past the end.
-:host(.ru-range-slider) .fill {
+:host(.ruby-range-slider) .fill {
   --start: min(var(--low) * 1%, 100% - var(--rail-h));
   left: var(--start);
   width: calc(var(--high) * 1% - var(--start));
@@ -67,7 +67,7 @@
   }
 }
 .fill::after,
-:host(.ru-range-slider) .fill::before {
+:host(.ruby-range-slider) .fill::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -79,7 +79,7 @@
   translate: 0 -50%;
   transition: scale var(--t-move) var(--ease-bounce);
 }
-:host(.ru-range-slider) .fill::before {
+:host(.ruby-range-slider) .fill::before {
   right: auto;
   left: var(--grip-inset);
 }

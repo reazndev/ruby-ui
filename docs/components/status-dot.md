@@ -1,8 +1,8 @@
 ---
 name: Status dot
 group: Feedback and status
-classes: [RuStatusDot]
-selectors: [ru-status-dot]
+classes: [RubyStatusDot]
+selectors: [ruby-status-dot]
 showcase: /fb-status-dot
 summary: A small colored dot in a tinted ring for a state such as online, building or failed, shown next to a text label
 layer: none
@@ -24,13 +24,13 @@ and it can run an arc around the ring while work is in progress.
 ## Quick start
 
 ```ts
-import { RuStatusDot } from '@reazndev/ruby-ui';
-// imports: [RuStatusDot]
+import { RubyStatusDot } from '@reazndev/ruby-ui';
+// imports: [RubyStatusDot]
 ```
 
 ```html
-<ru-status-dot status="success" /> Ready
-<ru-status-dot status="warning" pulse label="Building" />
+<ruby-status-dot status="success" /> Ready
+<ruby-status-dot status="warning" pulse label="Building" />
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuStatusDot } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-status-dot` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`pulse: boolean = false`<br>`label: string = –` |
+| `ruby-status-dot` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`pulse: boolean = false`<br>`label: string = –` |
 <!-- api:end -->
 
 ## Options
@@ -58,13 +58,13 @@ import { RuStatusDot } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Decorative: the text carries the state -->
-<span class="row"><ru-status-dot status="success" /> api is up</span>
+<span class="row"><ruby-status-dot status="success" /> api is up</span>
 
 <!-- Standing alone: give it a label -->
-<ru-status-dot status="danger" label="Offline" />
+<ruby-status-dot status="danger" label="Offline" />
 
 <!-- In progress -->
-<ru-status-dot status="info" pulse label="Syncing" />
+<ruby-status-dot status="info" pulse label="Syncing" />
 ```
 
 ## Design advice

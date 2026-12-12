@@ -15,20 +15,20 @@ import {
 } from '@angular/core';
 import { transformToFirstDayOfWeekNumber } from 'ng-primitives/date-picker';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
-import { RuButton } from '../actions/button';
-import { RuList, RuListItem } from '../display/list';
-import { RuFormControl, provideValueAccessor } from '../choice/form-control';
-import { RuField } from '../fields/field';
-import { RuInteractive } from '../foundations/interactions/interactive';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon } from '../icons/icon';
-import { ruCalendar } from '../icons/icons';
-import { RuDialogTrigger } from '../overlays/dialog';
-import { RuDrawer } from '../overlays/drawer';
-import { RuPopover, RuPopoverTrigger } from '../overlays/popover';
-import { RuCalendar, RuRangeCalendar } from './calendar';
+import { RubyButton } from '../actions/button';
+import { RubyList, RubyListItem } from '../display/list';
+import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
+import { RubyField } from '../fields/field';
+import { RubyInteractive } from '../foundations/interactions/interactive';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyIcon } from '../icons/icon';
+import { rubyCalendar } from '../icons/icons';
+import { RubyDialogTrigger } from '../overlays/dialog';
+import { RubyDrawer } from '../overlays/drawer';
+import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
+import { RubyCalendar, RubyRangeCalendar } from './calendar';
 import { addDays, appFirstDayOfWeek, dayKey, sameDay, startOfDay } from './dates';
-import { RuSegmentSpec, RuSegments } from './segments';
+import { RubySegmentSpec, RubySegments } from './segments';
 
 /** True below `px` wide, where pickers open a bottom sheet instead of a popover. */
 function narrowScreen(px = 560) {
@@ -53,95 +53,95 @@ const PRESETS: readonly Preset[] = [
   { label: 'No date', date: () => undefined },
 ];
 
-const OVERLAY_IMPORTS = [NgTemplateOutlet, RuPopover, RuPopoverTrigger, RuDialogTrigger, RuDrawer, RuIcon, RuList, RuListItem] as const;
+const OVERLAY_IMPORTS = [NgTemplateOutlet, RubyPopover, RubyPopoverTrigger, RubyDialogTrigger, RubyDrawer, RubyIcon, RubyList, RubyListItem] as const;
 
 /**
  * - `presets`: a button that opens quick presets next to the calendar.
  * - `field`: a −1 field that opens the calendar.
  * - `segments`: day, month and year typed in place; the calendar button sits at the end.
  */
-export type RuDatePickerLook = 'presets' | 'field' | 'segments';
+export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
 
 /**
  * A field that opens a calendar in a popover, or in a bottom sheet on narrow screens. Picking a
  * day closes it and returns focus to the trigger.
  *
- *   <ru-date-picker [(date)]="due" aria-label="Due date" />   presets: today, tomorrow, next week
- *   <ru-date-picker look="field" [(date)]="due" />
- *   <ru-date-picker look="segments" [(date)]="due" />      type the date or pick it
- *   <ru-date-picker formControlName="due" />                 reactive and template forms
+ *   <ruby-date-picker [(date)]="due" aria-label="Due date" />   presets: today, tomorrow, next week
+ *   <ruby-date-picker look="field" [(date)]="due" />
+ *   <ruby-date-picker look="segments" [(date)]="due" />      type the date or pick it
+ *   <ruby-date-picker formControlName="due" />                 reactive and template forms
  */
 @Component({
-  selector: 'ru-date-picker',
-  imports: [OVERLAY_IMPORTS, RuButton, RuField, RuShape, RuLayer, RuInteractive, RuCalendar, RuSegments],
+  selector: 'ruby-date-picker',
+  imports: [OVERLAY_IMPORTS, RubyButton, RubyField, RubyShape, RubyLayer, RubyInteractive, RubyCalendar, RubySegments],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideValueAccessor(() => RuDatePicker)],
-  host: { class: 'ru-date-picker', '[attr.data-look]': 'look()' },
+  providers: [provideValueAccessor(() => RubyDatePicker)],
+  host: { class: 'ruby-date-picker', '[attr.data-look]': 'look()' },
   template: `
     <ng-template #face>
       @if (look() !== 'segments') {
-        <ru-icon [icon]="calendarIcon" />
-        <span class="ru-date-text" [class.ru-date-placeholder]="!date()">{{ text() || placeholder() }}</span>
+        <ruby-icon [icon]="calendarIcon" />
+        <span class="ruby-date-text" [class.ruby-date-placeholder]="!date()">{{ text() || placeholder() }}</span>
       } @else {
-        <ru-icon [icon]="calendarIcon" />
+        <ruby-icon [icon]="calendarIcon" />
       }
     </ng-template>
 
     @if (look() === 'segments') {
-      <ru-field class="ru-date-segments">
-        <ru-segments [specs]="specs()" [values]="parts()" (valuesChange)="typed($event)" [disabled]="isDisabled()" />
+      <ruby-field class="ruby-date-segments">
+        <ruby-segments [specs]="specs()" [values]="parts()" (valuesChange)="typed($event)" [disabled]="isDisabled()" />
         @if (narrow()) {
-          <button type="button" class="ru-date-open" ruInteractive [ruInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ruby-date-open" rubyInteractive [rubyInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
         } @else {
-          <button type="button" class="ru-date-open" ruInteractive [ruInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ruby-date-open" rubyInteractive [rubyInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
         }
-      </ru-field>
+      </ruby-field>
     } @else if (look() === 'presets') {
       @if (narrow()) {
-        <button ruButton [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button rubyButton [attr.aria-label]="label()" [disabled]="isDisabled()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button ruButton [attr.aria-label]="label()" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button rubyButton [attr.aria-label]="label()" [disabled]="isDisabled()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     } @else {
       @if (narrow()) {
-        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="-1" [ruInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ruby-date-field" rubyShape rubyInteractive rubyLayer="-1" [rubyInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="-1" [ruInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ruby-date-field" rubyShape rubyInteractive rubyLayer="-1" [rubyInteractiveDisabled]="isDisabled()" [attr.aria-label]="label()" [disabled]="isDisabled()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 
     <ng-template #body let-done="done">
-      <div class="ru-date-panel">
+      <div class="ruby-date-panel">
         @if (look() === 'presets') {
-          <ru-list class="ru-date-presets" role="group" aria-label="Quick picks">
+          <ruby-list class="ruby-date-presets" role="group" aria-label="Quick picks">
             @for (p of presets; track p.label) {
-              <button type="button" ruListItem [selected]="isPicked(p)" (click)="pick(p.date()); done()">{{ p.label }}</button>
+              <button type="button" rubyListItem [selected]="isPicked(p)" (click)="pick(p.date()); done()">{{ p.label }}</button>
             }
-          </ru-list>
+          </ruby-list>
         }
-        <ru-calendar bare autofocus [firstDayOfWeek]="firstDayOfWeek()" [date]="date()" [focusedDate]="date() ?? today" (dateChange)="pick($event); done()" />
+        <ruby-calendar bare autofocus [firstDayOfWeek]="firstDayOfWeek()" [date]="date()" [focusedDate]="date() ?? today" (dateChange)="pick($event); done()" />
       </div>
     </ng-template>
     <ng-template #pop>
-      <ru-popover class="ru-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ru-popover>
+      <ruby-popover class="ruby-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ruby-popover>
     </ng-template>
     <ng-template #sheet let-close="close">
-      <ru-drawer class="ru-date-sheet" [label]="label() || 'Pick a date'"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ru-drawer>
+      <ruby-drawer class="ruby-date-sheet" [label]="label() || 'Pick a date'"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ruby-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',
 })
-export class RuDatePicker extends RuFormControl<Date | undefined> {
+export class RubyDatePicker extends RubyFormControl<Date | undefined> {
   readonly date = model<Date | undefined>(undefined);
-  readonly look = input<RuDatePickerLook>('presets');
+  readonly look = input<RubyDatePickerLook>('presets');
   readonly placeholder = input('Pick a date');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
   readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
 
   protected readonly narrow = narrowScreen();
-  protected readonly calendarIcon = ruCalendar;
+  protected readonly calendarIcon = rubyCalendar;
   protected readonly presets = PRESETS;
   protected readonly today = startOfDay(new Date());
   private readonly locale = inject(LOCALE_ID);
@@ -190,11 +190,11 @@ function partOf(d: Date, key: string): number {
   return key === 'd' ? d.getDate() : key === 'm' ? d.getMonth() + 1 : d.getFullYear();
 }
 
-function dateSpecs(locale: string): RuSegmentSpec[] {
+function dateSpecs(locale: string): RubySegmentSpec[] {
   const parts = new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(new Date(2026, 10, 19));
   const order = parts.filter((p) => p.type === 'day' || p.type === 'month' || p.type === 'year').map((p) => p.type);
   const sep = parts.find((p) => p.type === 'literal')?.value.trim() || '/';
-  const spec: Record<string, RuSegmentSpec> = {
+  const spec: Record<string, RubySegmentSpec> = {
     day: { key: 'd', label: 'Day', min: 1, max: 31, digits: 2, placeholder: 'dd' },
     month: { key: 'm', label: 'Month', min: 1, max: 12, digits: 2, placeholder: 'mm' },
     year: { key: 'y', label: 'Year', min: 1, max: 9999, digits: 4, placeholder: 'yyyy' },
@@ -225,50 +225,50 @@ const RANGE_PRESETS: readonly RangePreset[] = [
  * - `presets`: a button; the popover adds common ranges next to the calendar.
  * - `field`: a −1 field showing the range; the popover holds the range calendar.
  */
-export type RuDateRangePickerLook = 'presets' | 'field';
+export type RubyDateRangePickerLook = 'presets' | 'field';
 
 /**
  * A field that opens a range calendar: pick the start, then the end. The band previews the range
  * under the pointer. Closes once both ends are picked. A bottom sheet on narrow screens.
  *
- *   <ru-date-range-picker [(start)]="from" [(end)]="to" aria-label="Dates" />
+ *   <ruby-date-range-picker [(start)]="from" [(end)]="to" aria-label="Dates" />
  */
 @Component({
-  selector: 'ru-date-range-picker',
-  imports: [OVERLAY_IMPORTS, RuButton, RuShape, RuLayer, RuInteractive, RuRangeCalendar],
+  selector: 'ruby-date-range-picker',
+  imports: [OVERLAY_IMPORTS, RubyButton, RubyShape, RubyLayer, RubyInteractive, RubyRangeCalendar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-date-picker ru-date-range-picker', '[attr.data-look]': 'look()' },
+  host: { class: 'ruby-date-picker ruby-date-range-picker', '[attr.data-look]': 'look()' },
   template: `
     <ng-template #face>
-      <ru-icon [icon]="calendarIcon" />
-      <span class="ru-date-text" [class.ru-date-placeholder]="!start()">{{ text() || placeholder() }}</span>
+      <ruby-icon [icon]="calendarIcon" />
+      <span class="ruby-date-text" [class.ruby-date-placeholder]="!start()">{{ text() || placeholder() }}</span>
     </ng-template>
 
     @if (look() === 'presets') {
       @if (narrow()) {
-        <button ruButton [attr.aria-label]="label()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button rubyButton [attr.aria-label]="label()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button ruButton [attr.aria-label]="label()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button rubyButton [attr.aria-label]="label()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     } @else {
       @if (narrow()) {
-        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="-1" [attr.aria-label]="label()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ruby-date-field" rubyShape rubyInteractive rubyLayer="-1" [attr.aria-label]="label()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
       } @else {
-        <button type="button" class="ru-date-field" ruShape ruInteractive ruLayer="-1" [attr.aria-label]="label()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+        <button type="button" class="ruby-date-field" rubyShape rubyInteractive rubyLayer="-1" [attr.aria-label]="label()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 
     <ng-template #body let-done="done">
-      <div class="ru-date-panel">
+      <div class="ruby-date-panel">
         @if (look() === 'presets') {
-          <ru-list class="ru-date-presets" role="group" aria-label="Quick ranges">
+          <ruby-list class="ruby-date-presets" role="group" aria-label="Quick ranges">
             @for (p of rangePresets; track p.label) {
-              <button type="button" ruListItem [selected]="isPicked(p)" (click)="preset(p); done()">{{ p.label }}</button>
+              <button type="button" rubyListItem [selected]="isPicked(p)" (click)="preset(p); done()">{{ p.label }}</button>
             }
-          </ru-list>
+          </ruby-list>
         }
-        <ru-range-calendar
+        <ruby-range-calendar
           bare
           autofocus
           [firstDayOfWeek]="firstDayOfWeek()"
@@ -281,25 +281,25 @@ export type RuDateRangePickerLook = 'presets' | 'field';
       </div>
     </ng-template>
     <ng-template #pop>
-      <ru-popover class="ru-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ru-popover>
+      <ruby-popover class="ruby-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ruby-popover>
     </ng-template>
     <ng-template #sheet let-close="close">
-      <ru-drawer class="ru-date-sheet" [label]="label() || 'Pick a date'"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ru-drawer>
+      <ruby-drawer class="ruby-date-sheet" [label]="label() || 'Pick a date'"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ruby-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',
 })
-export class RuDateRangePicker {
+export class RubyDateRangePicker {
   readonly start = model<Date | undefined>(undefined);
   readonly end = model<Date | undefined>(undefined);
-  readonly look = input<RuDateRangePickerLook>('presets');
+  readonly look = input<RubyDateRangePickerLook>('presets');
   readonly placeholder = input('Pick dates');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
   readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
 
   protected readonly narrow = narrowScreen();
-  protected readonly calendarIcon = ruCalendar;
+  protected readonly calendarIcon = rubyCalendar;
   protected readonly rangePresets = RANGE_PRESETS;
   protected readonly today = startOfDay(new Date());
   private readonly locale = inject(LOCALE_ID);

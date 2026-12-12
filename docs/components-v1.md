@@ -21,8 +21,8 @@ Build the P0 pieces in this order. Each step unblocks the rows listed after it.
 2. **Motion speed + spring.** Port `--speed`, the `--t-*` durations and `springEasing()` into a
    service and SCSS. Every animated component depends on it, and Instant (speed 0) must work from
    day one.
-3. **Shape directive + layer directive.** Port `shape.js` to a `[ruShape]` directive with a kind
-   registry, and `shape.css` paint bundles to `[ruLayer]`. Buttons, fields, cards, menus, toasts and
+3. **Shape directive + layer directive.** Port `shape.js` to a `[rubyShape]` directive with a kind
+   registry, and `shape.css` paint bundles to `[rubyLayer]`. Buttons, fields, cards, menus, toasts and
    tabs all draw through it.
 4. **Inverted-corner kinds** (`notch`, `tabs`, `badge-notch`). Unblocks joined tabs, notch card,
    toast, and every later concave shape.
@@ -42,17 +42,17 @@ After step 7, P1 rows in different areas can be built in parallel.
 |---|---|---|---|---|---|---|
 | Design tokens | Built `/colors`; one status set (tomato danger) | SCSS maps that emit color, type, radius, spacing and layer CSS variables. | Custom | sketch `base.css`, `palette.*.css`, `layers.js` | P0 | Gray, ruby and status scales; radius `--r` (pill) and `--r-card` (20px). Needs status colors (see open questions). |
 | Theme service | Built `/pat-appearance` | Sets light, dark or system on `<html data-theme>` and stores the choice. | Custom | sketch `initGlobalControls` | P0 | Signal for current theme. No layout shift between themes. |
-| Elevation layer directive | Built `/layers` | `[ruLayer]` sets the `--s-*` paint bundle for a layer from −1 to +2. | Custom | sketch `shape.css` layer rules | P0 | Also exposes hover and pressed paint. Sketch has an extra card paint `s1`; decide if it is layer +1 or its own. |
-| Shape directive | Built `/shape` | `[ruShape]` draws the element's surface as an SVG path with G2 corners. | Custom | sketch `shape.js` (figma-squircle algorithm, MIT) | P0 | Reads `border-radius` and `--smooth`; one shared ResizeObserver, redraws batched per frame. All paint stays in CSS. |
+| Elevation layer directive | Built `/layers` | `[rubyLayer]` sets the `--s-*` paint bundle for a layer from −1 to +2. | Custom | sketch `shape.css` layer rules | P0 | Also exposes hover and pressed paint. Sketch has an extra card paint `s1`; decide if it is layer +1 or its own. |
+| Shape directive | Built `/shape` | `[rubyShape]` draws the element's surface as an SVG path with G2 corners. | Custom | sketch `shape.js` (figma-squircle algorithm, MIT) | P0 | Reads `border-radius` and `--smooth`; one shared ResizeObserver, redraws batched per frame. All paint stays in CSS. |
 | Shape kind registry | Built `/shape` | Lets a component register a geometry kind (points + radii) for the shape engine. | Custom | sketch `Shape.kinds` | P0 | Kinds ship as tree-shakable functions, not globals. |
 | Inverted corner kinds | Built `/shape` | Built-in kinds: `notch` (card cut around a corner button), `tabs` (panel joined to tab), `badge-notch` (cut around an icon badge). | Custom | sketch `shape.js`, `variants/toast.shape.js` | P0 | The signature shape. Later kinds: edge tab, inner cutout, speech tail. |
 | Motion service | Built `/motion` | Holds the global speed (Instant + 5 speeds), maps reduced motion to Instant, and exposes `ms()` and the spring easing. | Custom | sketch `--speed`, `springEasing()` | P0 | CSS `linear()` spring with a fallback ease. One signal, read by every effect. |
 | Interaction states | Built `/interactions` | Hover, press and focus-visible attributes on any element. | ng-primitives interactions | sketch button lift/press | P0 | Drives `:hover` lift and press sink on shaped elements; touch-safe press. |
 | Focus ring | Built `/interactions` | A shared focus outline that follows the shaped outline. | ng-primitives interactions (focus) | sketch `:focus-visible` | P0 | Pills and notches need the ring drawn by the shape engine, not `outline`. |
 | Icon | Built `/icons`; options: `morph` ease (default), spring, stagger | 16px stroke icon from a sprite, sized by font. | Custom | sketch `.ic`, `sprite.html` | P0 | Stroke 1.5, `currentColor`. Lucide and Hugeicons redrawn so any icon morphs into any other, one drawing per set (`icons.md`). |
-| Overlay host | Built `/ovl-popover` | One portal and positioning layer for all floating UI, with a z-index scale. | ng-primitives portal + CDK overlay | — | P0 | ng-primitives' floating-ui for every float (`decisions.md`). `provideRuOverlays({ scrollBehavior })` sets scroll behaviour app-wide. |
+| Overlay host | Built `/ovl-popover` | One portal and positioning layer for all floating UI, with a z-index scale. | ng-primitives portal + CDK overlay | — | P0 | ng-primitives' floating-ui for every float (`decisions.md`). `provideRubyOverlays({ scrollBehavior })` sets scroll behaviour app-wide. |
 | Sliding indicator | Built `/sliding-indicator` | A thumb that springs to the active item's box; shared by segmented control, tabs, nav, toggle group, action bar tooltip. | Custom | sketch `placeThumb`, `placeTabIndicator` | P0 | Snaps without animation on first layout and resize. |
-| Fuse | Built `/fuse` | One shape for neighbouring items that are "on", with concave joins; runs spring as items turn on, off, reorder or leave. | Custom (`foundations/fuse`) | Toggle group B "Fused runs" | P0 | `ru-fuse`. Used by toggle group, rating, toolbar, selectable list, number field and table pills. Paint `control`, `surface`, `primary`, `tint` or `none`. |
+| Fuse | Built `/fuse` | One shape for neighbouring items that are "on", with concave joins; runs spring as items turn on, off, reorder or leave. | Custom (`foundations/fuse`) | Toggle group B "Fused runs" | P0 | `ruby-fuse`. Used by toggle group, rating, toolbar, selectable list, number field and table pills. Paint `control`, `surface`, `primary`, `tint` or `none`. |
 | Kbd | Built `/field-kbd` | A key hint chip, for shortcuts in menus, tooltips and fields. | Custom | sketch `kbd` | P1 | Layer +1 (raised keycaps). Shows ⌘ or Ctrl by platform. |
 | Hotkey service | Built `/pat-command-menu` | Registers keyboard shortcuts with scopes so overlays can take priority. | Custom | Linear, Raycast | P1 | Feeds Kbd labels, command menu and action bar. |
 | Live announcer | Built `/ext-services` | Polite and assertive screen reader announcements. | CDK a11y (LiveAnnouncer) | — | P1 | Used by toasts, sliding number, async buttons. |
@@ -70,7 +70,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Toggle button | Built `/act-toggle-button` | A button that stays pressed. | ng-primitives toggle | sketch `.chip[aria-pressed]` | P1 | Off = ghost, on = +1. |
 | Copy button | Built `/act-copy-button`; icon morph when icon-only, label swap when it has text (picked from its content) | Copies text and morphs its icon to a check. | CDK clipboard | Animate UI copy button (reimplement) | P1 | Uses icon cross-fade effect. |
 | Action bar | Built `/act-action-bar` | A tray of actions with one tooltip that slides between buttons. | ng-primitives toolbar + tooltip | sketch `.actionbar`, `initTip` | P1 | Tray on −1, buttons on +1 or ghost. Roving focus. |
-| Toolbar | Built `/act-toolbar`; neighbouring buttons fuse (`ru-fuse`) | A row of grouped controls with arrow-key focus. | ng-primitives toolbar | Figma toolbar | P1 | Base for action bar and editor bars. |
+| Toolbar | Built `/act-toolbar`; neighbouring buttons fuse (`ruby-fuse`) | A row of grouped controls with arrow-key focus. | ng-primitives toolbar | Figma toolbar | P1 | Base for action bar and editor bars. |
 | Link | Built `/act-link` | An inline or standalone text link with an underline on hover. | Custom | Linear | P1 | External-link icon option. |
 | Hold-to-confirm button | Built `/act-hold-button` | A destructive button that fills while held and fires on release. | ng-primitives button (press) | Emil Kowalski hold-to-delete | P2 | Fill duration scales with motion speed; at Instant the first press arms a confirm label and the second press fires. |
 | Floating action button | Built `/act-fab` | A floating primary button for compose on mobile. | ng-primitives button | X compose button | P2 | Layer +2; hides on scroll down. |
@@ -90,9 +90,9 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Radio group | Built `/choice-radio` | A set of radios with roving focus. | ng-primitives radio | — | P1 | Dot springs in. Card variant uses +1 cards. |
 | Switch | Built `/choice-switch` | An on/off toggle with a sliding knob. | ng-primitives switch | sketch `.switch` | P0 | Track −1, knob +1, on = ruby. Knob stretches on press. |
 | Segmented control | Built `/choice-segmented` | Pick one of a few options with a sliding thumb. | ng-primitives toggle-group (single) | sketch `.seg` | P0 | Track −1, thumb +1. Uses the sliding indicator. |
-| Toggle group | Built `/choice-toggle-group`; fused runs (`ru-fuse`) | Pick several options from a row of toggles. | ng-primitives toggle-group | — | P1 | Shares segmented control styles. |
+| Toggle group | Built `/choice-toggle-group`; fused runs (`ruby-fuse`) | Pick several options from a row of toggles. | ng-primitives toggle-group | — | P1 | Shares segmented control styles. |
 | Slider | Built `/choice-slider`; value bar with a rolling number; range slider shows tips while dragging | A single or range slider with a value tooltip. | ng-primitives slider | — | P1 | Track −1, fill ruby, thumb +1. Thumb grows on press. |
-| Rating | Built `/choice-rating`; filled pills fuse (`ru-fuse`) | A star or custom-icon rating input. | ng-primitives rating | — | P2 | Hover preview, pop on select. |
+| Rating | Built `/choice-rating`; filled pills fuse (`ruby-fuse`) | A star or custom-icon rating input. | ng-primitives rating | — | P2 | Hover preview, pop on select. |
 | File upload | Built `/field-upload`; options: `variant` well (default), row | A dropzone and file list with progress. | ng-primitives file-upload | — | P1 | Dropzone is a −1 well; drag-over shows a dashed shaped ring. |
 | Fieldset | Built `/field-fieldset` | Groups related fields under a legend with spacing rules. | Custom | — | P1 | No border; spacing and type only. |
 | Tag input | Built `/ext-tag-input` | A field that turns entries into removable chips. | ng-primitives combobox | Linear labels | P2 | Chips animate in and out with layout transition. |
@@ -116,7 +116,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
 | Popover | Built `/ovl-popover` | A floating panel anchored to a trigger. | ng-primitives popover | — | P0 | Layer +2. Scales from the anchor side with spring. Optional arrow drawn as a convex bump by the shape engine. |
-| Tooltip | Built `/ovl-tooltip`; rich option with `ruTooltipDescription` | A short dark label on hover or focus, with shortcut hint. | ng-primitives tooltip | sketch `.tip` | P0 | Inverted paint (gray-1000). Delay group so moving between triggers is instant. |
+| Tooltip | Built `/ovl-tooltip`; rich option with `rubyTooltipDescription` | A short dark label on hover or focus, with shortcut hint. | ng-primitives tooltip | sketch `.tip` | P0 | Inverted paint (gray-1000). Delay group so moving between triggers is instant. |
 | Menu | Built `/ovl-menu`; submenus fuse into the parent surface | A dropdown list of actions with submenus, icons and shortcuts. | ng-primitives menu | sketch `.menu` | P0 | Layer +2. Sliding highlight. Submenu opens on hover intent. |
 | Context menu | Built `/ovl-context-menu` | A menu opened by right-click or long press. | ng-primitives context-menu | — | P1 | Shares menu styles. |
 | Dialog | Built `/ovl-dialog`; morphs from its trigger | A modal panel with focus trap and backdrop. | ng-primitives dialog | — | P1 | Layer +2, 20px corners. Enters with scale + fade; backdrop blur. |
@@ -138,12 +138,12 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Top bar | Built `/nav-top-bar` | A sticky header with blur that hides on scroll down. | Custom | sketch `.bar`, X top bar | P1 | Uses scroll direction signal. |
 | Breadcrumbs | Built `/nav-breadcrumbs` | The path to the current page with overflow menu. | ng-primitives breadcrumbs | — | P1 | Collapsed middle goes into a menu. |
 | Pagination | Built `/nav-pagination`; previous and next sit inside the tray | Page numbers with previous and next. | ng-primitives pagination | — | P1 | Active page uses sliding indicator. |
-| Stepper | Built `/nav-stepper`; segment bars (`ru-step-track`) | Steps of a multi-step flow with progress. | CDK stepper | — | P1 | Connector line fills with spring. |
-| Step track | Built `/nav-stepper` | The row of segment bars that shows done, current and next steps. | Custom | — | P1 | `ru-step-track`, used by the stepper and the onboarding checklist. |
+| Stepper | Built `/nav-stepper`; segment bars (`ruby-step-track`) | Steps of a multi-step flow with progress. | CDK stepper | — | P1 | Connector line fills with spring. |
+| Step track | Built `/nav-stepper` | The row of segment bars that shows done, current and next steps. | Custom | — | P1 | `ruby-step-track`, used by the stepper and the onboarding checklist. |
 | Table of contents | Built `/nav-toc` | In-page section links that track scroll. | Custom (IntersectionObserver) | — | P2 | Indicator slides along the list. |
 | Dock | Built `/show-dock` | A row of app icons that magnify near the cursor. | Custom | Cult UI dock | P2 | Magnifies by pointer distance on its own. Layer +2 tray. |
 | Mobile tab bar | Built `/nav-tab-bar` | A bottom bar with 3–5 destinations. | ng-primitives tabs | X, iOS tab bar | P2 | Active pill slides. |
-| Instant navigation | Built; `provideRuInstantNav()`, on in the showcase | Prefetches route code for visible links, and code plus data on hover, focus and press, so clicks render at once. | Angular router preloader (`PreloadingStrategy`) | Next.js instant navigation and prefetching | P1 | No visuals. Pairs with `[ruSkeleton]` for the instant shell. |
+| Instant navigation | Built; `provideRubyInstantNav()`, on in the showcase | Prefetches route code for visible links, and code plus data on hover, focus and press, so clicks render at once. | Angular router preloader (`PreloadingStrategy`) | Next.js instant navigation and prefetching | P1 | No visuals. Pairs with `[rubySkeleton]` for the instant shell. |
 
 ## Disclosure and lists
 
@@ -156,7 +156,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Tree | Built `/data-tree` | Nested expandable items. | CDK tree | VS Code explorer | P2 | Indent guides; expand uses collapsible. |
 | Virtual list | Built `/data-virtual-list`; options: `look` well (default), lines | A list that renders only visible rows. | CDK scrolling | — | P1 | Needed for command menu and long tables. Shape engine must skip or batch here. |
 | Sortable list | Built `/data-sortable-list`; options: `look` cards (default), rows | Reorder items by dragging, with keyboard support. | CDK drag-drop | — | P2 | Dragged item lifts to +2 with a spring settle. |
-| Description list | Built `/disp-description-list`; options: `layout` rows (default), tiles, `surface` well (default), none | Label and value pairs in a grid. | Custom | — | P1 | `ru-description-list` element: pairs go in `div`s and are projected into an inner `<dl>`, so the well's SVG never lands inside the list. Used in settings and details panels. |
+| Description list | Built `/disp-description-list`; options: `layout` rows (default), tiles, `surface` well (default), none | Label and value pairs in a grid. | Custom | — | P1 | `ruby-description-list` element: pairs go in `div`s and are projected into an inner `<dl>`, so the well's SVG never lands inside the list. Used in settings and details panels. |
 
 ## Data display
 
@@ -173,7 +173,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Code block | Built `/data-code` | Highlighted code with copy button and file name tab. | Custom (Shiki or existing highlighter) | sketch diff panel | P1 | File name tab joins the block with an inverted corner. Layer −1. |
 | Diff view | Built `/data-diff` | Added and removed lines with gutters. | Custom | sketch `.diff` | P2 | Shares code block styles. |
 | Timeline | Built `/data-timeline`; options: `look` badges (default), rail | A vertical list of dated events. | Custom | Linear activity | P2 | Connector line, entrance stagger. |
-| Key-value inline | Built `/disp-meta`; one component (`ru-meta`) | Inline metadata like "Updated 2h ago · main". | Custom | — | P1 | Relative time pipe. |
+| Key-value inline | Built `/disp-meta`; one component (`ruby-meta`) | Inline metadata like "Updated 2h ago · main". | Custom | — | P1 | Relative time pipe. |
 | Sparkline | Built `/data-sparkline` | A tiny inline trend chart. | Custom (SVG) | — | P2 | Draw-in path scales with speed. |
 
 ## Layout and surfaces
@@ -186,7 +186,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Well | Built `/lay-surface` | A sunken area for grouped controls or empty drop targets. | Custom | sketch `.tray` | P1 | Layer −1. |
 | Stack, cluster, grid | Built `/lay-stack` | Layout primitives for vertical, wrapping and grid spacing. | Custom | — | P0 | Spacing from tokens; density knob scales gaps. |
 | Separator | Built `/lay-separator` | A horizontal or vertical divider. | ng-primitives separator | — | P1 | Use rarely; spacing first. |
-| Scroll fade | Built `/lay-scroll-area` | Fades a scroller's edges where more content hides; each fade grows with the distance left, up to 28px. | Custom (`layout/scroll-fade.ts`) | — | P1 | `[ruScrollFade]` (`"x"` or `"y"`). The scroll area, option lists, tab rows and dialogs use it. |
+| Scroll fade | Built `/lay-scroll-area` | Fades a scroller's edges where more content hides; each fade grows with the distance left, up to 28px. | Custom (`layout/scroll-fade.ts`) | — | P1 | `[rubyScrollFade]` (`"x"` or `"y"`). The scroll area, option lists, tab rows and dialogs use it. |
 | Scroll area | Built `/lay-scroll-area`; options: `edge` fade (default), blur, none | A scroll container with subtle scrollbars that show while scrolling. | Custom | repo commit `ab34397` | P1 | Reuse the portfolio's current scrollbar behavior. Edge fade with progressive blur option. |
 | Bento grid | Built `/lay-bento` | A grid of cards with mixed spans. | Custom | — | P1 | Portfolio project grid. Cards can notch into neighbors. |
 | Aspect frame | Built `/lay-aspect-frame`; plain G2 frame (default) or a shape with a corner action | Holds media at a fixed ratio with corner shape. | Custom | `cover:` 7:5 covers | P1 | Clips media to the G2 path. |
@@ -201,8 +201,8 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Banner | Built `/fb-banner` | A full-width message at the top of a page or panel. | Custom | — | P1 | Info, success, warning, danger. Dismiss collapses height. |
 | Inline alert | Built `/fb-alert`; options: `variant` block (default), compact | A message box inside content. | Custom | — | P1 | Layer −1 with a colored icon; no colored border. |
 | Spinner | Built `/fb-spinner` | A small loading indicator. | Custom | — | P0 | Used inside buttons and fields. Respects Instant (static dots). |
-| Skeleton | Built `/fb-skeleton`; the auto skeleton `[ruSkeleton]` is the default loading state | Placeholder shapes while content loads. | Custom | — | P1 | Shimmer slows to static at Instant. Matches final shape radii. |
-| Auto skeleton | Built `/fb-skeleton` | Measures a region's real content and draws bones over it while loading, then cross-fades to the content. | Custom (`feedback/auto-skeleton`) | skullet.lochie.me (approach only) | P1 | `[ruSkeleton]="loading()"` with `ruSkeletonDelay` (150ms) and `ruSkeletonMinDuration` (400ms). The default loading state: table, lists, timeline, charts, pickers and settings forward `loading` to it. `skeletonSamples()` lays out rows before data arrives. |
+| Skeleton | Built `/fb-skeleton`; the auto skeleton `[rubySkeleton]` is the default loading state | Placeholder shapes while content loads. | Custom | — | P1 | Shimmer slows to static at Instant. Matches final shape radii. |
+| Auto skeleton | Built `/fb-skeleton` | Measures a region's real content and draws bones over it while loading, then cross-fades to the content. | Custom (`feedback/auto-skeleton`) | skullet.lochie.me (approach only) | P1 | `[rubySkeleton]="loading()"` with `rubySkeletonDelay` (150ms) and `rubySkeletonMinDuration` (400ms). The default loading state: table, lists, timeline, charts, pickers and settings forward `loading` to it. `skeletonSamples()` lays out rows before data arrives. |
 | Status dot | Built `/fb-status-dot` | A colored dot for online, building, failed and similar states. | Custom | Vercel deploy status | P1 | Pulse for "in progress". |
 | Empty state block | Built `/fb-empty-state`; options: `variant` well (default), badge, row | Icon, one line and one action for an empty list. | Custom | Linear empty views | P1 | See page-level empty state for full pages. |
 
@@ -266,7 +266,7 @@ Directives that add motion to any element. All read the motion service and do no
 | Onboarding checklist | Built `/pat-onboarding`; options: `look` ring (default), list | A list of first-use steps with progress. | Custom | Linear onboarding | P2 | Ties into the Powerbar first-use flags. |
 | Auth form | Built `/pat-auth`; options: `surface` bare (default), raised, lowered | Sign-in and sign-up layouts with OTP step. | Custom | — | P2 | Composes form field, OTP input, button. |
 | Theme and motion settings | Built `/pat-appearance`; options: `look` tiles (default), compact | Controls for theme, font and motion speed. | Custom | sketch control bar | P1 | Dogfoods segmented control and the motion service. |
-| Save bar | Built `/pat-save-bar` | A floating pill that appears when a form is dirty, with save and discard. | Custom | — | P1 | `ru-save-bar`. |
+| Save bar | Built `/pat-save-bar` | A floating pill that appears when a form is dirty, with save and discard. | Custom | — | P1 | `ruby-save-bar`. |
 
 ## Added during the night run and the picks
 
@@ -276,44 +276,44 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Smooth caret | Built `/sig-caret` | A text caret that glides between positions. | `input[ruSmoothCaret]` | Smear: the caret stretches toward its new place and keeps up with fast typing. |
-| Hover roster | Built `/sig-roster`; options: `variant` display (default), tray, stack | An avatar row that shows the hot person's name with a letter roll. | `ru-roster`, `ru-letter-roll` | Uses the hover zone, so there is no dead zone between avatars. |
-| Expand gallery | Built `/sig-gallery` | A row of image strips; the one under the pointer widens. | `ru-expand-gallery` | The open strip carries a notched action button. |
-| Amount field | Built `/sig-amount`; options: `variant` well (default), cards | A currency converter with a swap button. | `ru-amount-field`, `[ruAutoFit]` | `ruAutoFit` shrinks the amount's font to fit. |
-| Pinch-off player | Built `/sig-player`; optional call-to-action paint | A play button that pinches off into a progress bar. | `ru-pinch-player` | The neck is a concave join from the shape engine. |
-| Shape clip | Built, no own page | Clips an element to its G2 shape path. | `[ruShapeClip]` | Used by the pixel and showpiece pages. |
+| Smooth caret | Built `/sig-caret` | A text caret that glides between positions. | `input[rubySmoothCaret]` | Smear: the caret stretches toward its new place and keeps up with fast typing. |
+| Hover roster | Built `/sig-roster`; options: `variant` display (default), tray, stack | An avatar row that shows the hot person's name with a letter roll. | `ruby-roster`, `ruby-letter-roll` | Uses the hover zone, so there is no dead zone between avatars. |
+| Expand gallery | Built `/sig-gallery` | A row of image strips; the one under the pointer widens. | `ruby-expand-gallery` | The open strip carries a notched action button. |
+| Amount field | Built `/sig-amount`; options: `variant` well (default), cards | A currency converter with a swap button. | `ruby-amount-field`, `[rubyAutoFit]` | `rubyAutoFit` shrinks the amount's font to fit. |
+| Pinch-off player | Built `/sig-player`; optional call-to-action paint | A play button that pinches off into a progress bar. | `ruby-pinch-player` | The neck is a concave join from the shape engine. |
+| Shape clip | Built, no own page | Clips an element to its G2 shape path. | `[rubyShapeClip]` | Used by the pixel and showpiece pages. |
 
 ### Pixel effects
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Dither | Built `/pixel-dither`; algorithm `'atkinson'` with hover by default | Dithers an image or video to a token palette. | `[ruDither]` | Six algorithms; trigger on view, hover or scroll. |
-| ASCII | Built `/pixel-ascii`; colour ripple by default | Renders an image or video as ASCII. | `[ruAscii]` | Optional pointer ripple. |
-| ASCII art | Built `/pixel-ascii-art`; options: `pattern` noise (default), torus, wave | Generated ASCII patterns: torus, noise, wave. | `ru-ascii-art` | |
-| Living ASCII | Built `/pixel-living-ascii`; modes: ascii (default), strands | A still picture as swaying strands drawn as turning stroke glyphs. Port of living-ascii (MIT). | `[ruLivingAscii]` | Optional pointer brush. |
-| Shaders | Built `/pixel-shader`; mode `'halftone'` with the pointer lens by default | Pixelate, halftone and CRT in WebGL. | `[ruPixelFx]` | |
-| Gradient | Built `/pixel-gradient` | An animated melt gradient in OKLab on its own canvas, so a pixel effect can sit on top. | `canvas[ruGradient]` | Pauses off screen and at Instant. Used by the Browse hero. |
-| Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ru-pixel-playback` (internal, not exported; put a plain `<video>` in a pixel host) | |
+| Dither | Built `/pixel-dither`; algorithm `'atkinson'` with hover by default | Dithers an image or video to a token palette. | `[rubyDither]` | Six algorithms; trigger on view, hover or scroll. |
+| ASCII | Built `/pixel-ascii`; colour ripple by default | Renders an image or video as ASCII. | `[rubyAscii]` | Optional pointer ripple. |
+| ASCII art | Built `/pixel-ascii-art`; options: `pattern` noise (default), torus, wave | Generated ASCII patterns: torus, noise, wave. | `ruby-ascii-art` | |
+| Living ASCII | Built `/pixel-living-ascii`; modes: ascii (default), strands | A still picture as swaying strands drawn as turning stroke glyphs. Port of living-ascii (MIT). | `[rubyLivingAscii]` | Optional pointer brush. |
+| Shaders | Built `/pixel-shader`; mode `'halftone'` with the pointer lens by default | Pixelate, halftone and CRT in WebGL. | `[rubyPixelFx]` | |
+| Gradient | Built `/pixel-gradient` | An animated melt gradient in OKLab on its own canvas, so a pixel effect can sit on top. | `canvas[rubyGradient]` | Pauses off screen and at Instant. Used by the Browse hero. |
+| Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ruby-pixel-playback` (internal, not exported; put a plain `<video>` in a pixel host) | |
 
 ### Experimental
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Preloaders | Built `/show2-preloaders`; words (lifting curtain), counter `variant` corner (default), ring, rise | Intro screens: words and counter. | `ru-words-preloader`, `ru-counter-preloader`, `ru-pixel-preloader` | |
-| Cursor trail | Built `/show2-cursor`; options: `variant` photo (default), icon | Photos, icon chips or stamps that trail the pointer. | `ru-cursor-trail` | |
+| Preloaders | Built `/show2-preloaders`; words (lifting curtain), counter `variant` corner (default), ring, rise | Intro screens: words and counter. | `ruby-words-preloader`, `ruby-counter-preloader`, `ruby-pixel-preloader` | |
+| Cursor trail | Built `/show2-cursor`; options: `variant` photo (default), icon | Photos, icon chips or stamps that trail the pointer. | `ruby-cursor-trail` | |
 
 ### Smaller pieces
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Icon state | Built `/icons` | An icon that morphs between idle, busy, done and error, with reactions. | `ru-icon-state` | |
-| Range slider | Built `/choice-slider` | A two-thumb slider. | `ru-range-slider` | |
-| Tool call | Built `/ai-reasoning` | A tool-call row with running, done and error states. | `ru-tool-call` | |
-| Attachment | Built `/ai-composer` | A removable file chip in the composer. | `ru-attachment` | |
-| Code frame | Built, used by code block | The tab or notch frame around code. | `ru-code-frame` | |
-| Segments | Built, used by time and date fields | Segmented numeric input. | `ru-segments` | |
-| Relative time pipe | Built `/disp-meta` | "2h ago" that ticks. | `ruRelativeTime` | |
-| Hover zone | Built `/interactions` | Keeps the nearest item hot in a group. | `[ruHoverZone]` | Motion rule 5. |
+| Icon state | Built `/icons` | An icon that morphs between idle, busy, done and error, with reactions. | `ruby-icon-state` | |
+| Range slider | Built `/choice-slider` | A two-thumb slider. | `ruby-range-slider` | |
+| Tool call | Built `/ai-reasoning` | A tool-call row with running, done and error states. | `ruby-tool-call` | |
+| Attachment | Built `/ai-composer` | A removable file chip in the composer. | `ruby-attachment` | |
+| Code frame | Built, used by code block | The tab or notch frame around code. | `ruby-code-frame` | |
+| Segments | Built, used by time and date fields | Segmented numeric input. | `ruby-segments` | |
+| Relative time pipe | Built `/disp-meta` | "2h ago" that ticks. | `rubyRelativeTime` | |
+| Hover zone | Built `/interactions` | Keeps the nearest item hot in a group. | `[rubyHoverZone]` | Motion rule 5. |
 
 ### Page blocks
 
@@ -321,23 +321,23 @@ Built from library pieces; every block with a heading takes `layout` stacked or 
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Hero | Built `/blk-hero` | Headline, lede and actions over an ASCII backdrop. | `ru-hero` | |
-| Project grid | Built `/blk-projects`; options: `look` gallery (default), covers, index | Filterable project cards. | `ru-project-grid` | Kept thin, on purpose. |
-| Pricing | Built `/blk-pricing` | Price tiers with an edge badge. | `ru-pricing`, `ru-price-tier` | |
-| Logos and quotes | Built `/media-marquee` | A logo strip and a quote rail. | `ru-logo-strip`, `ru-quotes` | |
-| FAQ | Built `/blk-faq` | A centred accordion of questions; two-way `value` for the open one. | `ru-faq` | |
-| Call to action | Built `/blk-cta`; options: `look` ripple (default), ruby | A closing band with one action. | `ru-cta-band` | |
-| Footer | Built `/blk-footer` | Link columns. | `ru-site-footer` | |
+| Hero | Built `/blk-hero` | Headline, lede and actions over an ASCII backdrop. | `ruby-hero` | |
+| Project grid | Built `/blk-projects`; options: `look` gallery (default), covers, index | Filterable project cards. | `ruby-project-grid` | Kept thin, on purpose. |
+| Pricing | Built `/blk-pricing` | Price tiers with an edge badge. | `ruby-pricing`, `ruby-price-tier` | |
+| Logos and quotes | Built `/media-marquee` | A logo strip and a quote rail. | `ruby-logo-strip`, `ruby-quotes` | |
+| FAQ | Built `/blk-faq` | A centred accordion of questions; two-way `value` for the open one. | `ruby-faq` | |
+| Call to action | Built `/blk-cta`; options: `look` ripple (default), ruby | A closing band with one action. | `ruby-cta-band` | |
+| Footer | Built `/blk-footer` | Link columns. | `ruby-site-footer` | |
 
 ### Charts
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Line chart | Built `/chart-line` | Lines with a slight fill, no glow; time axis morphs on range change. | `ru-line-chart` | |
-| Area chart | Built `/chart-area` | Soft stacked washes. | `ru-area-chart` | |
-| Bar chart | Built `/chart-bar`; options: `layout` grouped (default), stacked | Columns or ranked bars; focus dims the others. | `ru-bar-chart` | |
-| Donut chart | Built `/chart-donut` | A thin ring with gaps. | `ru-donut-chart` | |
-| Chart frame | Built `/chart-states` | Title, legend, tooltip, loading and empty states around a chart. | `ru-chart-frame` | |
+| Line chart | Built `/chart-line` | Lines with a slight fill, no glow; time axis morphs on range change. | `ruby-line-chart` | |
+| Area chart | Built `/chart-area` | Soft stacked washes. | `ruby-area-chart` | |
+| Bar chart | Built `/chart-bar`; options: `layout` grouped (default), stacked | Columns or ranked bars; focus dims the others. | `ruby-bar-chart` | |
+| Donut chart | Built `/chart-donut` | A thin ring with gaps. | `ruby-donut-chart` | |
+| Chart frame | Built `/chart-states` | Title, legend, tooltip, loading and empty states around a chart. | `ruby-chart-frame` | |
 
 ## Open questions
 

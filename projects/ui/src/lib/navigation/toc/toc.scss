@@ -2,12 +2,12 @@
 @use '../../../../styles/interactions';
 @use '../../../../styles/text';
 
-.ru-toc {
+.ruby-toc {
   display: block;
   min-width: 0;
 }
 
-.ru-toc-list {
+.ruby-toc-list {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -28,7 +28,7 @@
   }
 }
 
-.ru-toc-link {
+.ruby-toc-link {
   position: relative;
   z-index: 1;
   display: block;
@@ -51,12 +51,12 @@
 }
 
 // On an inner span, so the fade never eats into the link's focus ring.
-.ru-toc-label {
+.ruby-toc-label {
   display: block;
   @include text.truncate;
 }
 
-.ru-toc-thumb {
+.ruby-toc-thumb {
   z-index: 0;
   overflow: visible;
   border-radius: 10px;

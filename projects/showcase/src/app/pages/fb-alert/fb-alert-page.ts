@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAlert, RuAlertVariant, RuButton, RuSegmented, RuStatus, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RubyAlert, RubyAlertVariant, RubyButton, RubySegmented, RubyStatus, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-fb-alert-page',
-  imports: [SC_KIT, RuAlert, RuButton, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubyAlert, RubyButton, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Inline alert" lede="A message inside content, in a recessed field with the status icon.">
@@ -13,12 +13,12 @@ import { SC_KIT } from '../../kit/kit';
           <sc-version [name]="v.variant" [label]="v.label">
             <div class="stack">
               @for (s of statuses; track s.status) {
-                <ru-alert [variant]="v.variant" [status]="s.status" [heading]="s.heading">
+                <ruby-alert [variant]="v.variant" [status]="s.status" [heading]="s.heading">
                   {{ s.text }}
                   @if (v.variant === 'compact' && s.status === 'warning') {
-                    <button ruButton size="sm" variant="ghost" ruAlertAction>Review</button>
+                    <button rubyButton size="sm" variant="ghost" rubyAlertAction>Review</button>
                   }
-                </ru-alert>
+                </ruby-alert>
               }
             </div>
           </sc-version>
@@ -27,47 +27,47 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Live">
         <div class="controls">
-          <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'block')" aria-label="Variant">
-            <button ruToggle="block">block</button>
-            <button ruToggle="compact">compact</button>
-          </ru-segmented>
-          <ru-segmented [value]="status()" (valueChange)="status.set($event ?? 'warning')" aria-label="Status">
+          <ruby-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'block')" aria-label="Variant">
+            <button rubyToggle="block">block</button>
+            <button rubyToggle="compact">compact</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="status()" (valueChange)="status.set($event ?? 'warning')" aria-label="Status">
             @for (s of statuses; track s.status) {
-              <button [ruToggle]="s.status">{{ s.status }}</button>
+              <button [rubyToggle]="s.status">{{ s.status }}</button>
             }
-          </ru-segmented>
-          <ru-switch [(checked)]="showHeading">Heading</ru-switch>
-          <ru-switch [(checked)]="showAction">Action</ru-switch>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="showHeading">Heading</ruby-switch>
+          <ruby-switch [(checked)]="showAction">Action</ruby-switch>
         </div>
         <div class="live-box">
-          <ru-alert [variant]="variant()" [status]="status()" [heading]="showHeading() ? 'Unsaved changes' : undefined">
+          <ruby-alert [variant]="variant()" [status]="status()" [heading]="showHeading() ? 'Unsaved changes' : undefined">
             Leaving now discards edits made since the last publish.
             @if (showAction()) {
-              <button ruButton size="sm" variant="ghost" ruAlertAction>Review</button>
+              <button rubyButton size="sm" variant="ghost" rubyAlertAction>Review</button>
             }
-          </ru-alert>
+          </ruby-alert>
         </div>
       </sc-section>
     </sc-page>
   `,
   styles: `
     .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
-    .stack ru-alert:not([data-variant='compact']) { width: 100%; }
+    .stack ruby-alert:not([data-variant='compact']) { width: 100%; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; width: 100%; }
     .live-box { width: 100%; max-width: 560px; }
   `,
 })
 export class FbAlertPage {
-  protected readonly variant = signal<RuAlertVariant>('block');
-  protected readonly status = signal<RuStatus>('warning');
+  protected readonly variant = signal<RubyAlertVariant>('block');
+  protected readonly status = signal<RubyStatus>('warning');
   protected readonly showHeading = signal(true);
   protected readonly showAction = signal(true);
 
-  protected readonly variants: { variant: RuAlertVariant; label: string }[] = [
+  protected readonly variants: { variant: RubyAlertVariant; label: string }[] = [
     { variant: 'block', label: 'Raised icon, default' },
     { variant: 'compact', label: 'One line' },
   ];
-  protected readonly statuses: { status: RuStatus; heading: string; text: string }[] = [
+  protected readonly statuses: { status: RubyStatus; heading: string; text: string }[] = [
     { status: 'info', heading: 'Read only', text: 'Ask an owner for edit access.' },
     { status: 'warning', heading: 'Unsaved changes', text: 'Leaving now discards them.' },
     { status: 'danger', heading: 'Key revoked', text: 'Requests with it now fail.' },

@@ -1,21 +1,21 @@
 // Image: the photo sits in the aspect frame's clipped −1 field. Until it loads, a skeleton fills
 // the frame; then the photo fades in over it and settles from 104%.
-.ru-image {
+.ruby-image {
   display: block;
   border-radius: var(--r-card);
 
-  > .ru-aspect-frame {
+  > .ruby-aspect-frame {
     border-radius: inherit;
   }
   // Beats the skeleton's own card height, so it fills the frame.
-  .ru-skeleton.ru-image-skeleton {
+  .ruby-skeleton.ruby-image-skeleton {
     position: absolute;
     inset: 0;
     width: auto;
     height: auto;
     border-radius: inherit;
   }
-  .ru-image-photo {
+  .ruby-image-photo {
     position: absolute;
     inset: 0;
     opacity: 0;
@@ -24,7 +24,7 @@
       opacity var(--t-enter) var(--ease-out),
       transform var(--t-enter) var(--ease-out);
   }
-  &[data-loaded] .ru-image-photo {
+  &[data-loaded] .ruby-image-photo {
     opacity: 1;
     transform: none;
   }
@@ -32,9 +32,9 @@
 
 // The skeleton stays under the photo until the photo has faded all the way in, so the shimmer never
 // pops off over a bare field.
-.ru-image-skeleton-out {
-  animation: ru-image-skeleton-hold var(--t-enter) linear forwards;
+.ruby-image-skeleton-out {
+  animation: ruby-image-skeleton-hold var(--t-enter) linear forwards;
 }
-@keyframes ru-image-skeleton-hold {
+@keyframes ruby-image-skeleton-hold {
   to { opacity: 1; }
 }

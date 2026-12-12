@@ -11,43 +11,43 @@ import {
   signal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RuCodeFrame } from './code-frame';
-import { RuCodeTokens, dedent } from './code-block';
-import { RuCodeLang, RuToken, highlightLines } from './highlight';
+import { RubyCodeFrame } from './code-frame';
+import { RubyCodeTokens, dedent } from './code-block';
+import { RubyCodeLang, RubyToken, highlightLines } from './highlight';
 
-export type RuDiffKind = 'add' | 'del' | 'ctx' | 'hunk';
+export type RubyDiffKind = 'add' | 'del' | 'ctx' | 'hunk';
 
-export interface RuDiffLine {
-  readonly kind: RuDiffKind;
+export interface RubyDiffLine {
+  readonly kind: RubyDiffKind;
   /** Line number in the old file (removed and context lines). */
   readonly old?: number;
   /** Line number in the new file (added and context lines). */
   readonly new?: number;
-  readonly tokens: readonly RuToken[];
+  readonly tokens: readonly RubyToken[];
 }
 
 /** One row of the split view: the old side and the new side, either may be empty. */
-export interface RuDiffPair {
-  readonly left?: RuDiffLine;
-  readonly right?: RuDiffLine;
-  readonly hunk?: RuDiffLine;
+export interface RubyDiffPair {
+  readonly left?: RubyDiffLine;
+  readonly right?: RubyDiffLine;
+  readonly hunk?: RubyDiffLine;
 }
 
 /**
  * - `unified`: one column, removed lines above added lines.
  * - `split`: old and new side by side; falls back to unified below 560px.
  */
-export type RuDiffLayout = 'unified' | 'split';
+export type RubyDiffLayout = 'unified' | 'split';
 
-const MARK: Record<string, RuDiffKind> = { '+': 'add', '-': 'del', ' ': 'ctx' };
+const MARK: Record<string, RubyDiffKind> = { '+': 'add', '-': 'del', ' ': 'ctx' };
 
 /** Parses a unified diff body: `+`, `-` and space prefixes, `@@ -a,b +c,d @@` hunk headers. */
-export function parseDiff(diff: string, lang: RuCodeLang): RuDiffLine[] {
+export function parseDiff(diff: string, lang: RubyCodeLang): RubyDiffLine[] {
   let oldNo = 1;
   let newNo = 1;
   return dedent(diff)
     .split('\n')
-    .map((raw): RuDiffLine => {
+    .map((raw): RubyDiffLine => {
       const hunk = /^@@ -(\d+)(?:,\d+)? \+(\d+)/.exec(raw);
       if (hunk) {
         [oldNo, newNo] = [+hunk[1], +hunk[2]];
@@ -63,10 +63,10 @@ export function parseDiff(diff: string, lang: RuCodeLang): RuDiffLine[] {
 }
 
 /** Pairs removed and added runs side by side; context lines sit on both sides. */
-export function pairDiff(lines: readonly RuDiffLine[]): RuDiffPair[] {
-  const pairs: RuDiffPair[] = [];
-  let dels: RuDiffLine[] = [];
-  let adds: RuDiffLine[] = [];
+export function pairDiff(lines: readonly RubyDiffLine[]): RubyDiffPair[] {
+  const pairs: RubyDiffPair[] = [];
+  let dels: RubyDiffLine[] = [];
+  let adds: RubyDiffLine[] = [];
   const flush = () => {
     Array.from({ length: Math.max(dels.length, adds.length) }, (_, i) => pairs.push({ left: dels[i], right: adds[i] }));
     dels = [];
@@ -87,31 +87,31 @@ export function pairDiff(lines: readonly RuDiffLine[]): RuDiffPair[] {
 }
 
 const SPLIT_MIN = 560;
-const MARKS: Record<RuDiffKind, string> = { add: '+', del: '−', ctx: '', hunk: '' };
+const MARKS: Record<RubyDiffKind, string> = { add: '+', del: '−', ctx: '', hunk: '' };
 
 /**
  * Added and removed lines with line-number gutters, in the code block's well. Changed rows get a
  * tinted fill and a + or − mark, so a change reads without color too.
  *
- *   <ru-diff lang="ts" filename="clamp.ts" [diff]="patch" view="split" />
+ *   <ruby-diff lang="ts" filename="clamp.ts" [diff]="patch" view="split" />
  *
  * `diff` is a unified diff body (`+`/`-`/space prefixes, optional `@@` hunk headers).
  */
 @Component({
-  selector: 'ru-diff',
-  imports: [RuCodeFrame, RuCodeTokens, NgTemplateOutlet],
+  selector: 'ruby-diff',
+  imports: [RubyCodeFrame, RubyCodeTokens, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-diff' },
+  host: { class: 'ruby-diff' },
   template: `
-    <ru-code-frame [filename]="filename()">
+    <ruby-code-frame [filename]="filename()">
       @if (split()) {
-        <div class="ru-diff-split" role="table" aria-label="Changes, side by side">
+        <div class="ruby-diff-split" role="table" aria-label="Changes, side by side">
           @for (pair of pairs(); track $index) {
             @if (pair.hunk; as h) {
-              <div class="ru-diff-hunk" role="row"><span class="ru-code-text" role="cell" [ruCodeTokens]="h.tokens"></span></div>
+              <div class="ruby-diff-hunk" role="row"><span class="ruby-code-text" role="cell" [rubyCodeTokens]="h.tokens"></span></div>
             } @else {
-              <div class="ru-diff-pair" role="row">
+              <div class="ruby-diff-pair" role="row">
                 <ng-container *ngTemplateOutlet="side; context: { $implicit: pair.left, no: pair.left?.old }" />
                 <ng-container *ngTemplateOutlet="side; context: { $implicit: pair.right, no: pair.right?.new }" />
               </div>
@@ -119,23 +119,23 @@ const MARKS: Record<RuDiffKind, string> = { add: '+', del: '−', ctx: '', hunk:
           }
         </div>
       } @else {
-        <pre class="ru-code ru-diff-unified"><code>@for (line of lines(); track $index) {@if (line.kind === 'hunk') {<span class="ru-diff-hunk"><span class="ru-code-text" [ruCodeTokens]="line.tokens"></span></span>} @else {<span class="ru-code-line" [attr.data-kind]="line.kind"><span class="ru-code-no" aria-hidden="true">{{ line.old }}</span><span class="ru-code-no" aria-hidden="true">{{ line.new }}</span><span class="ru-diff-mark">{{ mark(line) }}</span><span class="ru-code-text" [ruCodeTokens]="line.tokens"></span></span>}}</code></pre>
+        <pre class="ruby-code ruby-diff-unified"><code>@for (line of lines(); track $index) {@if (line.kind === 'hunk') {<span class="ruby-diff-hunk"><span class="ruby-code-text" [rubyCodeTokens]="line.tokens"></span></span>} @else {<span class="ruby-code-line" [attr.data-kind]="line.kind"><span class="ruby-code-no" aria-hidden="true">{{ line.old }}</span><span class="ruby-code-no" aria-hidden="true">{{ line.new }}</span><span class="ruby-diff-mark">{{ mark(line) }}</span><span class="ruby-code-text" [rubyCodeTokens]="line.tokens"></span></span>}}</code></pre>
       }
-    </ru-code-frame>
+    </ruby-code-frame>
     <ng-template #side let-line let-no="no">
-      <span class="ru-code-line" role="cell" [attr.data-kind]="line?.kind ?? 'empty'">
-        <span class="ru-code-no" aria-hidden="true">{{ no }}</span>
-        <span class="ru-diff-mark">{{ mark(line) }}</span>
-        <span class="ru-code-text" [ruCodeTokens]="line?.tokens ?? []"></span>
+      <span class="ruby-code-line" role="cell" [attr.data-kind]="line?.kind ?? 'empty'">
+        <span class="ruby-code-no" aria-hidden="true">{{ no }}</span>
+        <span class="ruby-diff-mark">{{ mark(line) }}</span>
+        <span class="ruby-code-text" [rubyCodeTokens]="line?.tokens ?? []"></span>
       </span>
     </ng-template>
   `,
 })
-export class RuDiffView {
+export class RubyDiffView {
   readonly diff = input.required<string>();
-  readonly lang = input<RuCodeLang>('ts');
+  readonly lang = input<RubyCodeLang>('ts');
   readonly filename = input<string>();
-  readonly view = input<RuDiffLayout>('unified');
+  readonly view = input<RubyDiffLayout>('unified');
 
   protected readonly lines = computed(() => parseDiff(this.diff(), this.lang()));
   protected readonly pairs = computed(() => pairDiff(this.lines()));
@@ -143,7 +143,7 @@ export class RuDiffView {
   protected readonly split = computed(() => this.view() === 'split' && this.wide());
 
   /** The gutter marker, so a change reads without color too. */
-  protected mark(line: RuDiffLine | undefined): string {
+  protected mark(line: RubyDiffLine | undefined): string {
     return line ? MARKS[line.kind] : '';
   }
 

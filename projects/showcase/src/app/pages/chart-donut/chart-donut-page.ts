@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuButton, RuCard, RuChartSlice, RuDonutChart, RuSegmented, RuToggle, ruShuffle } from '@reazndev/ruby-ui';
+import { RubyButton, RubyCard, RubyChartSlice, RubyDonutChart, RubySegmented, RubyToggle, rubyShuffle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { jitter } from '../chart-data/chart-data';
 
@@ -9,23 +9,23 @@ const COUNTS = [1, 2, 4, 6];
 
 @Component({
   selector: 'sc-chart-donut-page',
-  imports: [SC_KIT, RuButton, RuCard, RuDonutChart, RuSegmented, RuToggle],
+  imports: [SC_KIT, RubyButton, RubyCard, RubyDonutChart, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Donut chart" lede="One whole in a few parts. Hover a slice to read it in the middle.">
       <div class="controls">
-        <button ruButton variant="secondary" [icon]="shuffleIcon" (click)="seed.set(seed() + 1)">Shuffle data</button>
-        <ru-segmented [value]="count()" (valueChange)="count.set($event ?? 4)" aria-label="Slices">
+        <button rubyButton variant="secondary" [icon]="shuffleIcon" (click)="seed.set(seed() + 1)">Shuffle data</button>
+        <ruby-segmented [value]="count()" (valueChange)="count.set($event ?? 4)" aria-label="Slices">
           @for (n of counts; track n) {
-            <button [ruToggle]="n">{{ n === 1 ? '1 slice' : n + ' slices' }}</button>
+            <button [rubyToggle]="n">{{ n === 1 ? '1 slice' : n + ' slices' }}</button>
           }
-        </ru-segmented>
+        </ruby-segmented>
       </div>
       <sc-section title="Ring">
-        <ru-card class="card">
+        <ruby-card class="card">
           <span class="title">Tokens by model</span>
-          <ru-donut-chart [slices]="slices()" [format]="compact" label="Tokens" aria-label="Tokens by model" />
-        </ru-card>
+          <ruby-donut-chart [slices]="slices()" [format]="compact" label="Tokens" aria-label="Tokens by model" />
+        </ruby-card>
       </sc-section>
     </sc-page>
   `,
@@ -36,12 +36,12 @@ const COUNTS = [1, 2, 4, 6];
   `,
 })
 export class ChartDonutPage {
-  protected readonly shuffleIcon = ruShuffle;
+  protected readonly shuffleIcon = rubyShuffle;
   protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
   protected readonly counts = COUNTS;
   protected readonly count = signal(4);
   protected readonly seed = signal(0);
-  protected readonly slices = computed<RuChartSlice[]>(() => {
+  protected readonly slices = computed<RubyChartSlice[]>(() => {
     const values = this.seed() ? jitter(TOKENS, this.seed() * 13) : TOKENS;
     return NAMES.slice(0, this.count()).map((name, i) => ({ name, value: values[i] }));
   });

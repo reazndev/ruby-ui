@@ -1,5 +1,5 @@
 // State view: empty, error and not found share one layout.
-.ru-state {
+.ruby-state {
   display: block;
   padding: 20px 4px;
   color: var(--fg);
@@ -7,7 +7,7 @@
 }
 
 // One left-aligned line and the action on the same row when it fits.
-.ru-state-stack {
+.ruby-state-stack {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -15,19 +15,19 @@
 
   // The parts rise in one after another; at Instant the durations are 0.
   > * {
-    animation: ru-state-in var(--t-enter) var(--ease-out) backwards;
+    animation: ruby-state-in var(--t-enter) var(--ease-out) backwards;
   }
   > :nth-child(2) { animation-delay: calc(var(--t-hover) * 0.4); }
   > :nth-child(3) { animation-delay: calc(var(--t-hover) * 0.8); }
 }
-@keyframes ru-state-in {
+@keyframes ruby-state-in {
   from {
     opacity: 0;
     transform: translateY(6px);
   }
 }
 
-.ru-state-line {
+.ruby-state-line {
   margin: 0;
   color: var(--fg-2);
   font-size: 14px;
@@ -35,7 +35,7 @@
   text-wrap: balance;
 }
 
-.ru-state-action {
+.ruby-state-action {
   display: flex;
   gap: 8px;
 
@@ -43,22 +43,22 @@
 }
 
 // A whole page: the code in large type, everything centred in the space.
-.ru-state[data-page] {
+.ruby-state[data-page] {
   display: grid;
   place-items: center;
   min-height: 320px;
   padding: 32px 16px;
 
-  .ru-state-stack {
+  .ruby-state-stack {
     flex-direction: column;
     gap: 14px;
     max-width: 360px;
     text-align: center;
   }
-  .ru-state-line { font-size: 15px; }
+  .ruby-state-line { font-size: 15px; }
 }
 
-.ru-state-code {
+.ruby-state-code {
   margin-bottom: 6px;
   color: var(--fg);
   font: 750 88px/0.9 var(--font);

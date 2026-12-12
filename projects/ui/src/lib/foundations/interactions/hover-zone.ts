@@ -54,26 +54,30 @@ export function hoverZone(group: HTMLElement, itemSelector: string | (() => stri
 /**
  * Nearest-item hover for a toolbar, menu or tab bar:
  *
- *   <div ruHoverZone="button" (ruHoverZoneChange)="tip($event)">…</div>
+ *   <div rubyHoverZone="button" (rubyHoverZoneChange)="tip($event)">…</div>
  *
  * Items matching the selector get `data-hot`; the shared interaction styles treat it like hover.
  */
-@Directive({ selector: '[ruHoverZone]', exportAs: 'ruHoverZone' })
-export class RuHoverZone {
+@Directive({ selector: '[rubyHoverZone]', exportAs: 'rubyHoverZone' })
+export class RubyHoverZone {
   /** CSS selector for the items inside the group. */
-  readonly items = input.required<string>({ alias: 'ruHoverZone' });
+  readonly items = input.required<string>({ alias: 'rubyHoverZone' });
   /** The hot item, or null when the pointer leaves the group. */
-  readonly hotChange = output<HTMLElement | null>({ alias: 'ruHoverZoneChange' });
+  readonly hotChange = output<HTMLElement | null>({ alias: 'rubyHoverZoneChange' });
 
   private zone: HoverZone | null = null;
 
   constructor() {
     const host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+    const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       // The selector is read at event time, so a changed input applies without rebinding.
-      this.zone = hoverZone(host, () => this.items(), (item) => this.hotChange.emit(item));
+      this.zone = hoverZone(host, () => this.items(), (item) => {
+        // Destroying a hovered zone clears the marker after Angular closes its outputs.
+        if (!destroyRef.destroyed) this.hotChange.emit(item);
+      });
     });
-    inject(DestroyRef).onDestroy(() => this.zone?.destroy());
+    destroyRef.onDestroy(() => this.zone?.destroy());
   }
 
   /** Sets the hot item by hand, e.g. to follow keyboard focus. */

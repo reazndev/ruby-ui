@@ -1,6 +1,6 @@
 // Sparkline. Durations scale with --speed, so Instant shows the finished chart at once.
 
-.ru-sparkline {
+.ruby-sparkline {
   --draw: calc(var(--t-morph) * 2);
   position: relative;
   display: inline-block;
@@ -17,7 +17,7 @@
   }
 }
 
-.ru-spark-line {
+.ruby-spark-line {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -26,17 +26,17 @@
   vector-effect: non-scaling-stroke;
   // The line runs left to right, so a clip sweeping right draws it in. A dash offset would not:
   // with a non-scaling stroke Chrome lays the dashes out in screen space and a tail shows early.
-  animation: ru-spark-draw var(--draw) var(--ease-out) both;
+  animation: ruby-spark-draw var(--draw) var(--ease-out) both;
   // Only the first render draws in; new values morph the shape. Point counts must match to morph.
   transition: d var(--t-morph) var(--ease-io);
 }
 
-.ru-spark-area {
-  animation: ru-spark-fade var(--draw) var(--ease-out) both;
+.ruby-spark-area {
+  animation: ruby-spark-fade var(--draw) var(--ease-out) both;
   transition: d var(--t-morph) var(--ease-io);
 }
 
-.ru-spark-dot {
+.ruby-spark-dot {
   position: absolute;
   width: 6px;
   height: 6px;
@@ -44,21 +44,21 @@
   border-radius: 50%;
   background: currentColor;
   box-shadow: 0 0 0 2px var(--spark-bg, var(--page));
-  animation: ru-spark-pop var(--t-enter) var(--ease-spring) var(--draw) both;
+  animation: ruby-spark-pop var(--t-enter) var(--ease-spring) var(--draw) both;
   transition:
     left var(--t-morph) var(--ease-io),
     top var(--t-morph) var(--ease-io);
 }
 
 // The negative insets leave room for the stroke and its round caps outside the drawing box.
-@keyframes ru-spark-draw {
+@keyframes ruby-spark-draw {
   from { clip-path: inset(-4px 100% -4px -4px); }
   to { clip-path: inset(-4px -4px -4px -4px); }
 }
-@keyframes ru-spark-fade {
+@keyframes ruby-spark-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes ru-spark-pop {
+@keyframes ruby-spark-pop {
   from { scale: 0.4; opacity: 0; }
 }

@@ -4,20 +4,20 @@
 }
 
 // Look defaults at zero specificity, so a class on the instance can set its own gap and fade.
-:where(.ru-marquee) {
+:where(.ruby-marquee) {
   --marquee-gap: 32px;
   --marquee-fade: 48px;
 }
-:where(.ru-marquee[data-look='rail']) {
+:where(.ruby-marquee[data-look='rail']) {
   --marquee-gap: 10px;
   --marquee-fade: 32px;
 }
-:where(.ru-marquee[data-look='tray']) {
+:where(.ruby-marquee[data-look='tray']) {
   --marquee-gap: 22px;
   --marquee-fade: 28px;
 }
 
-.ru-marquee {
+.ruby-marquee {
   position: relative;
   display: block;
   min-width: 0;
@@ -26,31 +26,31 @@
 }
 
 // Tray: the well stays whole; the items fade out inside it.
-.ru-marquee[data-look='tray'] {
+.ruby-marquee[data-look='tray'] {
   padding: 8px 0;
   border-radius: var(--r);
   -webkit-mask-image: none;
   mask-image: none;
 
-  .ru-marquee-viewport {
+  .ruby-marquee-viewport {
     position: relative;
     overflow: hidden;
     @include fade;
   }
 }
-.ru-marquee-well {
+.ruby-marquee-well {
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
 
-.ru-marquee-track {
+.ruby-marquee-track {
   display: flex;
   gap: var(--marquee-gap);
   width: max-content;
 }
 
-.ru-marquee-group {
+.ruby-marquee-group {
   display: flex;
   flex: none;
   align-items: center;

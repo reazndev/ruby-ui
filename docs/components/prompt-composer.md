@@ -1,8 +1,8 @@
 ---
 name: Prompt composer
 group: AI
-classes: [RuPromptComposer, RuAttachment]
-selectors: [ru-prompt-composer, ru-attachment]
+classes: [RubyPromptComposer, RubyAttachment]
+selectors: [ruby-prompt-composer, ruby-attachment]
 showcase: /ai-composer
 summary: The chat prompt box with attachments, a tools slot, voice dictation and a send button that turns into stop while streaming; reach for it as the input of any AI chat
 layer: −1 tray holding a −2 card (tray look); −1 pill (pill look)
@@ -15,7 +15,7 @@ A growing prompt box on the ng-primitives prompt composer: a text area, a row of
 
 ## Use it when / not when
 
-- Use it as the input of a chat, usually as the `ruThreadFooter` of a [thread](thread.md).
+- Use it as the input of a chat, usually as the `rubyThreadFooter` of a [thread](thread.md).
 - Answers and replies are [message](message.md) and [streaming-text](streaming-text.md), not this.
 - A one-line search box: [search-field](search-field.md).
 - A form field with a label and help text: [form-field](form-field.md) with [field](field.md).
@@ -23,17 +23,17 @@ A growing prompt box on the ng-primitives prompt composer: a text area, a row of
 ## Quick start
 
 ```ts
-import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reazndev/ruby-ui';
-// imports: [RuPromptComposer, RuAttachment, RuIconButton]
+import { RubyPromptComposerImports, RubyButtonImports, rubyPaperclip } from '@reazndev/ruby-ui';
+// imports: [RubyPromptComposerImports, RubyButtonImports]
 ```
 
 ```html
-<ru-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()">
+<ruby-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()">
   @for (f of files(); track f) {
-    <ru-attachment [name]="f" (removed)="drop(f)" />
+    <ruby-attachment [name]="f" (removed)="drop(f)" />
   }
-  <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file" (click)="pick()"></button>
-</ru-prompt-composer>
+  <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file" (click)="pick()"></button>
+</ruby-prompt-composer>
 ```
 
 ## API
@@ -41,8 +41,8 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-prompt-composer` as ruPromptComposer (RuPromptComposer) | `look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`dictation: boolean = true`<br>`dictationLanguage: string = –`<br>`(attach): File[]`<br>outputs from primitive: (send) |
-| `ru-attachment` (RuAttachment) | `name: string = required`<br>`(removed): void` |
+| `ruby-prompt-composer` as rubyPromptComposer (RubyPromptComposer) | `look: 'tray' \| 'pill' \| 'auto' = 'auto'`<br>`streaming: boolean = false`<br>`placeholder: string = 'Ask anything'`<br>`label: string = 'Prompt'`<br>`(stop): void`<br>`dictation: boolean = true`<br>`dictationLanguage: string = –`<br>`(attach): File[]`<br>outputs from primitive: (send) |
+| `ruby-attachment` (RubyAttachment) | `name: string = required`<br>`(removed): void` |
 <!-- api:end -->
 
 ## Options
@@ -56,31 +56,31 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 - `streaming`: send becomes stop and Enter does nothing until the answer ends.
 - `placeholder` and `label`: the empty-text hint, and the accessible name of the text box.
 - `dictation` (default on): a mic button that types what you say into the text, through the browser's speech recognition (ng-primitives dictation). It grows into a level meter that moves with your voice. Browsers without speech recognition (Firefox) do not show it. `dictationLanguage` sets the BCP 47 language; the page's `lang` is used when unset.
-- `ru-attachment` (`name` required): a removable file chip. Its icon comes from the file extension.
+- `ruby-attachment` (`name` required): a removable file chip. Its icon comes from the file extension.
 
 ## Patterns
 
 ```html
 <!-- Model and effort picker beside the text: only in the tray, the pill has no room for it -->
-<ru-prompt-composer #composer [look]="look()" [streaming]="chat.busy()" (send)="send($event)" (stop)="chat.stop()" (attach)="chat.attach(names($event))">
+<ruby-prompt-composer #composer [look]="look()" [streaming]="chat.busy()" (send)="send($event)" (stop)="chat.stop()" (attach)="chat.attach(names($event))">
   @for (f of chat.files(); track f.id) {
-    <ru-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
+    <ruby-attachment [name]="f.name" (removed)="chat.detach(f.id)" />
   }
-  <button ruIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
+  <button rubyIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
   @if (composer.layout() === 'tray') {
-    <ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+    <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
   }
-</ru-prompt-composer>
+</ruby-prompt-composer>
 ```
 
 ```html
 <!-- Focus the text box from outside; `composer` is the #composer ref on the same template -->
-<button ruIconButton aria-label="Edit" (click)="composer.focus()"></button>
+<button rubyIconButton aria-label="Edit" (click)="composer.focus()"></button>
 ```
 
 ## Design advice
 
-- Put the composer at the bottom of the thread (`ruThreadFooter`), never above the messages.
+- Put the composer at the bottom of the thread (`rubyThreadFooter`), never above the messages.
 - Keep attach and pickers in the tools slot; the send button is built in, so do not add another submit button.
 - Leave `look` on `auto` unless a parent is always narrow or always wide.
 - Name the context in `placeholder` only when it helps ("Ask about this issue").
@@ -88,6 +88,7 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 
 ## Accessibility and motion
 
+- The microphone uses a ghost button at rest. While dictating, the level bars appear beside the icon on a quiet background.
 - The text box is labelled by `label` (default "Prompt"). Set it when a page has more than one composer.
 - Send is a labelled button, disabled while the text is empty. While streaming it becomes "Stop".
 - Enter sends, Shift+Enter adds a line. Enter does nothing while streaming and during IME composition.
@@ -99,7 +100,7 @@ import { RuAttachment, RuIconButton, RuPromptComposer, ruPaperclip } from '@reaz
 
 ## Gotchas
 
-- The component keeps no file list. Render one `ru-attachment` per file yourself; `(attach)` only reports pasted and dropped files, so the attach button needs its own file picker.
+- The component keeps no file list. Render one `ruby-attachment` per file yourself; `(attach)` only reports pasted and dropped files, so the attach button needs its own file picker.
 - Chrome's speech recognition sends audio to a server, so it needs a network connection; turn `dictation` off where audio must stay on the device.
 - A model picker in the pill layout is cramped. Hide it with `@if (composer.layout() === 'tray')`, as the showcase does.
 - Sending clears the text box (`submitPrompt` empties it), so keep the text from `(send)` if you need it.

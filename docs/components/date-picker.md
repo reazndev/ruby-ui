@@ -1,8 +1,8 @@
 ---
 name: Date picker
 group: Pickers
-classes: [RuDatePicker]
-selectors: [ru-date-picker]
+classes: [RubyDatePicker]
+selectors: [ruby-date-picker]
 showcase: /pick-date-picker
 summary: A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
 layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover
@@ -24,15 +24,15 @@ date. It works in reactive and template forms.
 ## Quick start
 
 ```ts
-import { RuDatePicker } from '@reazndev/ruby-ui';
-// imports: [RuDatePicker]
+import { RubyDatePicker } from '@reazndev/ruby-ui';
+// imports: [RubyDatePicker]
 
 due = signal<Date | undefined>(undefined);
 ```
 
 ```html
-<ru-date-picker [(date)]="due" placeholder="Due date" aria-label="Due date" />
-<ru-date-picker look="segments" [(date)]="due" aria-label="Due date" />
+<ruby-date-picker [(date)]="due" placeholder="Due date" aria-label="Due date" />
+<ruby-date-picker look="segments" [(date)]="due" aria-label="Due date" />
 ```
 
 ## API
@@ -40,7 +40,7 @@ due = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-date-picker` | `disabled: boolean = false`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideDatePickerConfig)` |
+| `ruby-date-picker` | `disabled: boolean = false`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideDatePickerConfig)` |
 <!-- api:end -->
 
 ## Options
@@ -58,13 +58,13 @@ due = signal<Date | undefined>(undefined);
 
 ```html
 <!-- Reactive form -->
-<ru-date-picker formControlName="due" aria-label="Due date" />
+<ruby-date-picker formControlName="due" aria-label="Due date" />
 
 <!-- Week starts on Sunday -->
-<ru-date-picker [firstDayOfWeek]="7" [(date)]="start" aria-label="Start date" />
+<ruby-date-picker [firstDayOfWeek]="7" [(date)]="start" aria-label="Start date" />
 
 <!-- Read-only -->
-<ru-date-picker [disabled]="true" [(date)]="signedOn" aria-label="Signed on" />
+<ruby-date-picker [disabled]="true" [(date)]="signedOn" aria-label="Signed on" />
 ```
 
 ## Design advice
@@ -76,14 +76,15 @@ due = signal<Date | undefined>(undefined);
 
 ## Accessibility and motion
 
+- The field trigger has a minimum touch target height of 40px, including when it opens a sheet.
 - The popover is the calendar: arrows, PageUp/PageDown and Enter pick a day, as on the calendar.
 - The calendar opens focused on the picked day. Picking a day or a preset closes the popover and
   returns focus to the trigger.
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
 - Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
-- Motion: the popover opens from the trigger; the calendar month slides in the direction of
-  travel.
+- In the `field` look, the date and icon scale together on hover and press. The popover opens
+  from the trigger. The month slides in the direction of travel.
 
 ## Gotchas
 

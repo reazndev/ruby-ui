@@ -1,8 +1,8 @@
 import { isPlatformBrowser } from '@angular/common';
 import { DestroyRef, Injectable, LOCALE_ID, PLATFORM_ID, Pipe, PipeTransform, inject, signal } from '@angular/core';
 
-export type RuTimeInput = Date | string | number;
-export type RuRelativeStyle = 'long' | 'short' | 'narrow';
+export type RubyTimeInput = Date | string | number;
+export type RubyRelativeStyle = 'long' | 'short' | 'narrow';
 
 const UNITS: readonly (readonly [Intl.RelativeTimeFormatUnit, number])[] = [
   ['year', 365 * 86400],
@@ -15,7 +15,7 @@ const UNITS: readonly (readonly [Intl.RelativeTimeFormatUnit, number])[] = [
 ];
 
 /** "2h ago", "yesterday", "in 3 days": the largest unit that fits, rounded. */
-export function relativeTime(value: RuTimeInput, now = Date.now(), style: RuRelativeStyle = 'narrow', locale = 'en'): string {
+export function relativeTime(value: RubyTimeInput, now = Date.now(), style: RubyRelativeStyle = 'narrow', locale = 'en'): string {
   const seconds = (new Date(value).getTime() - now) / 1000;
   const [unit, size] = UNITS.find(([, s]) => Math.abs(seconds) >= s) ?? UNITS[UNITS.length - 1];
   const amount = Math.abs(seconds) < 45 ? 0 : Math.round(seconds / size);
@@ -31,7 +31,7 @@ const TICK_MS = 30_000;
  * reads it, and each tick re-renders only the views that read it.
  */
 @Injectable({ providedIn: 'root' })
-export class RuRelativeClock {
+export class RubyRelativeClock {
   private readonly tick = signal(0);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private timer?: ReturnType<typeof setInterval>;
@@ -51,15 +51,15 @@ export class RuRelativeClock {
  * Formats a date relative to now. Values within a day of now refresh every 30 seconds on a shared
  * timer, so "now" turns into "1m ago" without a new value.
  *
- *   {{ pushedAt | ruRelativeTime }}            2h ago
- *   {{ pushedAt | ruRelativeTime: 'long' }}    2 hours ago
+ *   {{ pushedAt | rubyRelativeTime }}            2h ago
+ *   {{ pushedAt | rubyRelativeTime: 'long' }}    2 hours ago
  */
-@Pipe({ name: 'ruRelativeTime', pure: false })
-export class RuRelativeTimePipe implements PipeTransform {
+@Pipe({ name: 'rubyRelativeTime', pure: false })
+export class RubyRelativeTimePipe implements PipeTransform {
   private readonly locale = inject(LOCALE_ID);
-  private readonly clock = inject(RuRelativeClock);
+  private readonly clock = inject(RubyRelativeClock);
 
-  transform(value: RuTimeInput | null | undefined, style: RuRelativeStyle = 'narrow'): string {
+  transform(value: RubyTimeInput | null | undefined, style: RubyRelativeStyle = 'narrow'): string {
     if (value == null) return '';
     const now = Date.now();
     // Impure, so the template reads the clock on every run and keeps the dependency.

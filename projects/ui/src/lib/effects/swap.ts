@@ -1,4 +1,4 @@
-import { RU_EASE } from '../foundations/motion/motion';
+import { RUBY_EASE } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 
 /** The old content of a slot, cloned and measured right before the slot changes. */
@@ -27,7 +27,7 @@ export interface SwapMotion {
 export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot {
   const ghost = body.cloneNode(true) as HTMLElement;
   const style = getComputedStyle(body);
-  ghost.classList.add('ru-swap-ghost');
+  ghost.classList.add('ruby-swap-ghost');
   ghost.setAttribute('aria-hidden', 'true');
   ghost.inert = true;
   return {
@@ -51,14 +51,14 @@ export function playSwap(host: HTMLElement, body: HTMLElement, snap: SwapSnapsho
   const { dir, axis, distance, duration, easing } = motion;
   Object.assign(ghost.style, { left: `${snap.left}px`, top: `${snap.top}px`, width: `${snap.width}px` });
   // Only the newest old content leaves: earlier ghosts of a fast sweep would stack labels.
-  host.querySelectorAll(':scope > .ru-swap-ghost').forEach((g) => g.remove());
+  host.querySelectorAll(':scope > .ruby-swap-ghost').forEach((g) => g.remove());
   host.append(ghost);
 
   // Measure the new width with the running tween gone, or it reads the tween's current width.
   host.getAnimations().forEach((a) => a.cancel());
   const hostWidth = host.getBoundingClientRect().width;
   if (Math.abs(hostWidth - snap.hostWidth) > 0.5) {
-    host.animate([{ width: `${snap.hostWidth}px` }, { width: `${hostWidth}px` }], { duration, easing: RU_EASE.io });
+    host.animate([{ width: `${snap.hostWidth}px` }, { width: `${hostWidth}px` }], { duration, easing: RUBY_EASE.io });
   }
 
   const translate = axis === 'x' ? 'translateX' : 'translateY';

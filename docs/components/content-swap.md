@@ -1,8 +1,8 @@
 ---
 name: Content swap
 group: Effects
-classes: [RuContentSwap]
-selectors: [ru-content-swap]
+classes: [RubyContentSwap]
+selectors: [ruby-content-swap]
 showcase: /fx-content-swap
 summary: Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state
 layer: none
@@ -26,21 +26,21 @@ latest old content on screen, and it leaves from wherever it was in its own entr
 ## Quick start
 
 ```ts
-import { RuButton, RuContentSwap, RuIcon, ruCheck, ruCopy } from '@reazndev/ruby-ui';
-// imports: [RuButton, RuContentSwap, RuIcon]
-protected readonly ruCheck = ruCheck;
-protected readonly ruCopy = ruCopy;
+import { RubyButtonImports, RubyContentSwap, RubyIcon, rubyCheck, rubyCopy } from '@reazndev/ruby-ui';
+// imports: [RubyButtonImports, RubyContentSwap, RubyIcon]
+protected readonly rubyCheck = rubyCheck;
+protected readonly rubyCopy = rubyCopy;
 ```
 
 ```html
-<button ruButton variant="secondary" (click)="copy()">
-  <ru-content-swap [key]="copied()" [direction]="copied() ? 1 : -1">
+<button rubyButton variant="secondary" (click)="copy()">
+  <ruby-content-swap [key]="copied()" [direction]="copied() ? 1 : -1">
     @if (copied()) {
-      <ru-icon [icon]="ruCheck" /> Copied
+      <ruby-icon [icon]="rubyCheck" /> Copied
     } @else {
-      <ru-icon [icon]="ruCopy" /> Copy link
+      <ruby-icon [icon]="rubyCopy" /> Copy link
     }
-  </ru-content-swap>
+  </ruby-content-swap>
 </button>
 ```
 
@@ -49,7 +49,7 @@ protected readonly ruCopy = ruCopy;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-content-swap` | `key: unknown = required`<br>`direction: number = 1`<br>`axis: 'x' \| 'y' = 'x'`<br>`distance: string = '12px'` |
+| `ruby-content-swap` | `key: unknown = required`<br>`direction: number = 1`<br>`axis: 'x' \| 'y' = 'x'`<br>`distance: string = '12px'` |
 <!-- api:end -->
 
 ## Options
@@ -65,12 +65,12 @@ protected readonly ruCopy = ruCopy;
 
 ```html
 <!-- Pager: the direction follows the button the user pressed -->
-<button ruIconButton variant="secondary" round [icon]="ruChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
-<ru-content-swap class="month" [key]="month()" [direction]="dir()">{{ months[month()] }}</ru-content-swap>
-<button ruIconButton variant="secondary" round [icon]="ruChevronRight" aria-label="Next month" (click)="step(1)"></button>
+<button rubyIconButton variant="secondary" round [icon]="rubyChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
+<ruby-content-swap class="month" [key]="month()" [direction]="dir()">{{ months[month()] }}</ruby-content-swap>
+<button rubyIconButton variant="secondary" round [icon]="rubyChevronRight" aria-label="Next month" (click)="step(1)"></button>
 
 <!-- Vertical title on a card -->
-<ru-content-swap [key]="project.title" axis="y" [direction]="1">{{ project.title }}</ru-content-swap>
+<ruby-content-swap [key]="project.title" axis="y" [direction]="1">{{ project.title }}</ruby-content-swap>
 ```
 
 ## Design advice

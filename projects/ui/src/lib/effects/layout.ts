@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, inject } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { easeOut } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
 
@@ -23,12 +23,12 @@ const resizes = (a: Box, b: Box) => Math.abs(a.w - b.w) >= 1 || Math.abs(a.h - b
  * once. At Instant nothing animates. Layout that moves without a render (a neighbour folding
  * itself away) is followed too: steps along the line track it, a wrap to another line glides.
  *
- *   @for (chip of chips(); track chip.id) { <span ruLayout>{{ chip.label }}</span> }
+ *   @for (chip of chips(); track chip.id) { <span rubyLayout>{{ chip.label }}</span> }
  */
-@Directive({ selector: '[ruLayout]' })
-export class RuLayout {
+@Directive({ selector: '[rubyLayout]' })
+export class RubyLayout {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   /** The last resting box, relative to the offset parent; transforms do not affect it. */
   private box?: Box;
   private parent: Element | null = null;
@@ -197,7 +197,7 @@ export class RuLayout {
       Object.assign(el.style, saved);
     }
 
-    const duration = this.motion.ms(RU_DURATION.morph);
+    const duration = this.motion.ms(RUBY_DURATION.morph);
     const hold: Keyframe = resizing
       ? {
           boxSizing: 'border-box',
@@ -231,12 +231,12 @@ export class RuLayout {
   /** Content that arrived with this layout change fades in, so it is not shown squeezed into the old box. */
   private fadeIn(nodes: Element[], duration: number): void {
     nodes.forEach((n) =>
-      n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.5, delay: duration * 0.1, easing: RU_EASE.out, fill: 'backwards' }),
+      n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.5, delay: duration * 0.1, easing: RUBY_EASE.out, fill: 'backwards' }),
     );
   }
 
   /** Element children other than the shape engine's own layers. */
   private content(): Element[] {
-    return [...this.host.children].filter((c) => !c.matches('.ru-shape, .ru-shape-ring'));
+    return [...this.host.children].filter((c) => !c.matches('.ruby-shape, .ruby-shape-ring'));
   }
 }

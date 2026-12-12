@@ -1,8 +1,8 @@
 ---
 name: Pagination
 group: Navigation
-classes: [RuPagination]
-selectors: [ru-pagination]
+classes: [RubyPagination]
+selectors: [ruby-pagination]
 showcase: /nav-pagination
 summary: Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data
 layer: "−1 (tray), +1 (current page thumb)"
@@ -25,14 +25,14 @@ between numbers, and gaps mark skipped pages.
 ## Quick start
 
 ```ts
-import { RuPagination } from '@reazndev/ruby-ui';
-// imports: [RuPagination]
+import { RubyPagination } from '@reazndev/ruby-ui';
+// imports: [RubyPagination]
 
 readonly page = signal(1);
 ```
 
 ```html
-<ru-pagination [(page)]="page" [pageCount]="12" />
+<ruby-pagination [(page)]="page" [pageCount]="12" />
 ```
 
 ## API
@@ -40,7 +40,7 @@ readonly page = signal(1);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-pagination` | `size: number = 7`<br>`label: string = 'Pagination'`<br>from primitive: page, pageCount, disabled<br>outputs from primitive: (pageChange) |
+| `ruby-pagination` | `size: number = 7`<br>`label: string = 'Pagination'`<br>from primitive: page, pageCount, disabled<br>outputs from primitive: (pageChange) |
 <!-- api:end -->
 
 ## Options
@@ -56,13 +56,13 @@ readonly page = signal(1);
 
 ```html
 <!-- A table pager: count from the data, five slots on a small screen -->
-<ru-pagination [(page)]="page" [pageCount]="pageCount()" [size]="5" label="Results pages" />
+<ruby-pagination [(page)]="page" [pageCount]="pageCount()" [size]="5" label="Results pages" />
 
 <!-- Disable while the next page loads -->
-<ru-pagination [(page)]="page" [pageCount]="pageCount()" [disabled]="loading()" />
+<ruby-pagination [(page)]="page" [pageCount]="pageCount()" [disabled]="loading()" />
 
 <!-- Reload when the page changes, without two-way binding -->
-<ru-pagination [page]="page()" [pageCount]="pageCount()" (pageChange)="load($event)" />
+<ruby-pagination [page]="page()" [pageCount]="pageCount()" (pageChange)="load($event)" />
 ```
 
 ```ts

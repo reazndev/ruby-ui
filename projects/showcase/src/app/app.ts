@@ -1,4 +1,4 @@
-import { Location, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,42 +11,37 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import {
-  RU_SIDEBAR,
-  RU_SPEEDS,
-  RuBreakpoints,
-  RuButton,
-  RuField,
-  RuIcon,
-  RuIconButton,
-  RuInput,
-  RuInteractive,
-  RuKbd,
-  RuMotion,
-  RuPopover,
-  RuPopoverTrigger,
-  RuSearch,
-  RuSearchClear,
-  RuScrollFade,
-  RuSegmented,
-  RuShape,
-  RuSidebar,
-  RuTheme,
-  RuThemeMode,
-  RuToggle,
-  ruMenu,
-  ruMoon,
-  ruPalette,
-  ruSearch,
-  ruSun,
+  RubySidebarImports,
+  RUBY_SPEEDS,
+  RubyBreakpoints,
+  RubyCopyButton,
+  RubySearchImports,
+  RubyIcon,
+  RubyIconButton,
+  RubyInteractive,
+  RubyShape,
+  RubyKbd,
+  RubyMotion,
+  RubyPopoverImports,
+  RubyScrollFade,
+  RubySegmentedImports,
+  RubySidebar,
+  RubyTheme,
+  RubyThemeMode,
+  rubyMenu,
+  rubyMoon,
+  rubyPalette,
+  rubySearch,
+  rubySun,
 } from '@reazndev/ruby-ui';
-import { filter, map } from 'rxjs';
-import { BROWSE_SEARCH_ID } from './browse/search-id';
+import { filter } from 'rxjs';
+import { BrowseState } from './browse/browse-state';
+import { DocContent } from './kit/doc-content';
 import { isRecent } from './pages/changelog/changelog-data';
 import { LATEST_CHANGES } from './pages/changelog/latest';
-import { COLLECTIONS, FAMILY_BY_PATH, catalogPages } from './pages/catalog';
+import { COLLECTIONS, FAMILY_BY_PATH } from './pages/catalog';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
 
@@ -59,7 +54,7 @@ function loadCollapsed(): string[] {
   } catch {
     // Storage can be unavailable in private browsing.
   }
-  return [...COLLECTIONS, 'Foundations'];
+  return [...COLLECTIONS.filter((name) => name !== 'Core'), 'Foundations'];
 }
 
 function isEditable(target: EventTarget | null): boolean {
@@ -68,27 +63,22 @@ function isEditable(target: EventTarget | null): boolean {
 
 /** Showcase shell: the library sidebar with a filterable list of pages (a drawer on phones), and theme and motion controls. */
 @Component({
-  selector: 'ru-root',
+  selector: 'ruby-root',
   imports: [
     RouterOutlet,
     RouterLink,
     NgTemplateOutlet,
-    RU_SIDEBAR,
-    RuScrollFade,
-    RuSegmented,
-    RuToggle,
-    RuIcon,
-    RuIconButton,
-    RuField,
-    RuInput,
-    RuSearch,
-    RuSearchClear,
-    RuKbd,
-    RuButton,
-    RuPopover,
-    RuPopoverTrigger,
-    RuShape,
-    RuInteractive,
+    RubySidebarImports,
+    RubyCopyButton,
+    RubyScrollFade,
+    RubySegmentedImports,
+    RubyIcon,
+    RubyIconButton,
+    RubySearchImports,
+    RubyInteractive,
+    RubyShape,
+    RubyKbd,
+    RubyPopoverImports,
     SitePaletteForm,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -100,155 +90,150 @@ function isEditable(target: EventTarget | null): boolean {
   },
   template: `
     <a class="skip" href="#sc-main" (click)="skipToContent($event)">Skip to content</a>
-    @if (home()) {
-      <ng-container [ngTemplateOutlet]="mainArea" />
-    } @else {
-      <ru-sidebar class="shell" label="Pages" [collapsible]="false" [(open)]="drawerOpen">
-        <a ruSidebarHeader class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
-        <ru-field ruSidebarTop ruSearch class="filter">
-          <ru-icon [icon]="searchIcon" />
-          <input
-            #filter
-            ruInput
-            type="search"
-            placeholder="Filter"
-            aria-label="Filter pages"
-            [value]="query()"
-            (input)="query.set($any($event.target).value)"
-            (keydown.enter)="openFirstMatch()"
-          />
-          <button ruSearchClear (click)="query.set('')"></button>
-          <ru-kbd keys="/" />
-        </ru-field>
-
-        @for (group of shownGroups(); track group.name) {
-          <ru-sidebar-section [label]="group.name" [open]="isOpen(group.name)" (openChange)="setGroupOpen(group.name, $event)">
-            @for (page of group.pages; track page.path) {
-              <a
-                ruSidebarItem
-                [routerLink]="'/' + page.path"
-                [label]="page.title"
-                [active]="page.path === (query().trim() ? current() : family()?.page?.path)"
-                [attr.data-updated]="recentChanges.has(page.path) ? '' : null"
-                [attr.aria-label]="recentChanges.has(page.path) ? page.title + ', updated recently' : null"
-              ></a>
-            }
-          </ru-sidebar-section>
-        } @empty {
-          <p class="none">No pages</p>
+    <ruby-sidebar class="shell" label="Pages" [collapsible]="false" [(open)]="drawerOpen">
+      <a rubySidebarHeader class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
+      <ng-container rubySidebarTop>
+        @if (!home() || !narrow()) {
+          <ng-container [ngTemplateOutlet]="search" />
         }
+      </ng-container>
 
-        <div ruSidebarFooter class="footer">
-          @if (narrow()) {
-            <div class="drawer-controls">
-              <ng-container [ngTemplateOutlet]="speedControl" />
-              <ng-container [ngTemplateOutlet]="themeControl" />
-            </div>
+      @for (group of shownGroups(); track group.name) {
+        <ruby-sidebar-section [label]="group.name" [open]="isOpen(group.name)" (openChange)="setGroupOpen(group.name, $event)">
+          @for (page of group.pages; track page.path) {
+            <a
+              rubySidebarItem
+              [routerLink]="'/' + page.path"
+              [label]="page.title"
+              [active]="page.path === (query().trim() ? current() : family()?.page?.path)"
+              [attr.data-updated]="recentChanges.has(page.path) ? '' : null"
+              [attr.aria-label]="recentChanges.has(page.path) ? page.title + ', updated recently' : null"
+            ></a>
           }
-          <div class="side-links">
-            <a href="sketch/index.html">Sketch</a>
-            <a href="https://www.npmjs.com/package/@reazndev/ruby-ui" target="_blank" rel="noopener">npm</a>
-          </div>
-        </div>
+        </ruby-sidebar-section>
+      } @empty {
+        <p class="none">No pages</p>
+      }
 
-        <div ruSidebarMain class="main"><ng-container [ngTemplateOutlet]="mainArea" /></div>
-      </ru-sidebar>
-    }
+      <div rubySidebarFooter class="footer">
+        <div class="side-controls">
+          <ruby-segmented [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
+            @for (s of speeds; track s.name; let i = $index) {
+              <button [rubyToggle]="i">{{ s.name }}</button>
+            }
+          </ruby-segmented>
+          <ruby-segmented [value]="theme.mode()" (valueChange)="setMode($event)" aria-label="Theme">
+            @for (m of modes; track m.value) {
+              <button [rubyToggle]="m.value" [attr.aria-label]="m.label" [title]="m.label"><ruby-icon [icon]="m.icon" /></button>
+            }
+          </ruby-segmented>
+          <button
+            class="palette-field"
+            type="button"
+            rubyShape
+            data-layer="-1"
+            rubyInteractive
+            [rubyPopoverTrigger]="palettePanel"
+            rubyPopoverTriggerPlacement="top-start"
+          >
+            <ruby-icon [icon]="paletteIcon" />
+            <span>Try your site's colors</span>
+          </button>
+        </div>
+        <div class="side-links">
+          <a href="sketch/index.html">Sketch</a>
+          <a href="https://www.npmjs.com/package/@reazndev/ruby-ui" target="_blank" rel="noopener">npm</a>
+        </div>
+      </div>
+
+      <div rubySidebarMain class="main">
+        @if (showBar()) {
+          <header class="bar">
+            <div class="bar-inner">
+              @if (narrow()) {
+                <button rubyIconButton round rubySidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
+                <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
+                @if (home()) {
+                  <ng-container [ngTemplateOutlet]="search" />
+                }
+              } @else {
+                <ng-container [ngTemplateOutlet]="variants" />
+              }
+              @if (docs.canCopy()) {
+                <!-- Reset the copied state when switching components. -->
+                @for (page of [docs.page()]; track page?.path) {
+                  <button rubyCopyButton class="copy-ai" [value]="docs.forAI()" [disabled]="!docs.forAI()" announce="Copied documentation for AI">Copy for AI</button>
+                }
+              }
+            </div>
+          </header>
+        }
+        <main id="sc-main" class="content" tabindex="-1">
+          @if (narrow()) {
+            <ng-container [ngTemplateOutlet]="variants" />
+          }
+          <router-outlet />
+        </main>
+      </div>
+    </ruby-sidebar>
 
     <ng-template #wordmark>
       <img src="favicon.png" width="20" height="20" alt="" />
       ruby-ui
     </ng-template>
-    <ng-template #mainArea>
-      <header class="bar">
-        @if (home()) {
-          <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
-          <button class="search-hint" type="button" (click)="focusSearch()">
-            <ru-icon [icon]="searchIcon" />
-            <span>Search</span>
-            <ru-kbd keys="/" />
-          </button>
-          @if (!narrow()) {
-            <ng-container [ngTemplateOutlet]="speedControl" />
-            <ng-container [ngTemplateOutlet]="themeControl" />
-          }
-          <ng-container [ngTemplateOutlet]="paletteTrigger" />
-          <a ruButton size="sm" variant="primary" [routerLink]="'/' + firstComponent">Components</a>
-        } @else if (narrow()) {
-          <button ruIconButton round ruSidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
-          <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
-          <ng-container [ngTemplateOutlet]="paletteTrigger" />
-        } @else {
-          <ng-container [ngTemplateOutlet]="speedControl" />
-          <ng-container [ngTemplateOutlet]="themeControl" />
-          <ng-container [ngTemplateOutlet]="paletteTrigger" />
-        }
-      </header>
-      <main id="sc-main" class="content" tabindex="-1">
-        @if (family(); as active) {
-          @if (active.demos.length > 1) {
-            <div class="variants" ruScrollFade>
-              <ru-segmented [value]="current()" (valueChange)="openDemo($event)" aria-label="Related demos">
-                @for (demo of active.demos; track demo.path) {
-                  <button [ruToggle]="demo.path">{{ demo.title }}</button>
-                }
-              </ru-segmented>
-            </div>
-          }
-        }
-        <router-outlet />
-      </main>
+
+    <ng-template #search>
+      <ruby-field rubySearch class="filter">
+        <ruby-icon [icon]="searchIcon" />
+        <input
+          #filter
+          rubyInput
+          type="search"
+          placeholder="Search"
+          aria-label="Search pages"
+          [value]="query()"
+          (input)="filterPages($any($event.target).value)"
+          (keydown.enter)="openFirstMatch()"
+        />
+        <button rubySearchClear (click)="filterPages('')"></button>
+        <ruby-kbd keys="/" />
+      </ruby-field>
     </ng-template>
 
-    <ng-template #paletteTrigger>
-      <button
-        class="palette-field"
-        type="button"
-        ruShape
-        data-layer="-1"
-        ruInteractive
-        aria-label="Try your site's colors"
-        [ruPopoverTrigger]="palettePanel"
-        ruPopoverTriggerPlacement="bottom-end"
-      >
-        <ru-icon [icon]="paletteIcon" />
-        <span>Try your site's colors</span>
-      </button>
-    </ng-template>
     <ng-template #palettePanel>
-      <ru-popover><sc-site-palette-form /></ru-popover>
+      <ruby-popover><sc-site-palette-form /></ruby-popover>
     </ng-template>
-    <ng-template #speedControl>
-      <ru-segmented class="speed" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
-        @for (s of speeds; track s.name; let i = $index) {
-          <button [ruToggle]="i">{{ s.name }}</button>
+
+    <ng-template #variants>
+      @if (family(); as active) {
+        @if (active.demos.length > 1) {
+          <div class="variants" rubyScrollFade>
+            <ruby-segmented [value]="current()" (valueChange)="openDemo($event)" aria-label="Related demos">
+              @for (demo of active.demos; track demo.path) {
+                <button [rubyToggle]="demo.path">{{ demo.title }}</button>
+              }
+            </ruby-segmented>
+          </div>
         }
-      </ru-segmented>
-    </ng-template>
-    <ng-template #themeControl>
-      <ru-segmented [value]="theme.mode()" (valueChange)="setMode($event)" aria-label="Theme">
-        @for (m of modes; track m.value) {
-          <button [ruToggle]="m.value" [attr.aria-label]="m.label" [title]="m.label"><ru-icon [icon]="m.icon" /></button>
-        }
-      </ru-segmented>
+      }
     </ng-template>
   `,
 })
 export class App {
-  protected readonly motion = inject(RuMotion);
-  protected readonly theme = inject(RuTheme);
+  protected readonly motion = inject(RubyMotion);
+  protected readonly theme = inject(RubyTheme);
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
-  protected readonly speeds = RU_SPEEDS;
+  protected readonly speeds = RUBY_SPEEDS;
   protected readonly modes = [
-    { value: 'light', label: 'Light', icon: ruSun },
-    { value: 'dark', label: 'Dark', icon: ruMoon },
+    { value: 'light', label: 'Light', icon: rubySun },
+    { value: 'dark', label: 'Dark', icon: rubyMoon },
   ] as const;
-  protected readonly searchIcon = ruSearch;
-  protected readonly menuIcon = ruMenu;
-  protected readonly paletteIcon = ruPalette;
+  protected readonly searchIcon = rubySearch;
+  protected readonly menuIcon = rubyMenu;
+  protected readonly paletteIcon = rubyPalette;
 
   /** Pages with a changelog entry from the last two weeks get a dot in the sidebar. */
   protected readonly recentChanges = new Set(
@@ -257,25 +242,21 @@ export class App {
       .map(([path]) => path),
   );
 
-  protected readonly query = signal('');
+  private readonly browse = inject(BrowseState);
+  protected readonly query = this.browse.query;
   private readonly collapsed = signal<string[]>(loadCollapsed());
   protected readonly drawerOpen = signal(false);
-  /** The current page's path, without the leading slash. */
-  protected readonly current = toSignal(
-    this.router.events.pipe(
-      filter((e) => e instanceof NavigationEnd),
-      map(() => this.path()),
-    ),
-    { initialValue: inject(Location).path().split(/[?#]/)[0].slice(1) },
-  );
-  /** The browse page runs full width with a slim bar; every other page sits in the sidebar shell. */
+  protected readonly docs = inject(DocContent);
+  protected readonly current = this.docs.current;
   protected readonly home = computed(() => this.current() === '');
-  protected readonly firstComponent = catalogPages('').find((item) => item.collection === 'Core')!.page.path;
   protected readonly family = computed(() => FAMILY_BY_PATH.get(this.current().split('/')[0]));
-  protected readonly narrow = inject(RuBreakpoints).isNarrowShell;
+  protected readonly showBar = computed(() =>
+    this.narrow() || this.docs.canCopy() || this.docs.reference.isLoading() || (this.family()?.demos.length ?? 0) > 1,
+  );
+  protected readonly narrow = inject(RubyBreakpoints).isNarrowShell;
 
   protected readonly shownGroups = computed(() => {
-    const items = catalogPages(this.query());
+    const items = this.browse.matches();
     return ['Start', ...COLLECTIONS, 'Foundations'].map((name) => ({
       name,
       pages: items.filter((item) => item.collection === name).map((item) => item.page)
@@ -287,7 +268,7 @@ export class App {
     if (path) void this.router.navigateByUrl('/' + path);
   }
 
-  private readonly sidebar = viewChild(RuSidebar);
+  private readonly sidebar = viewChild(RubySidebar);
   private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filter');
 
   constructor() {
@@ -321,9 +302,9 @@ export class App {
   }
 
   protected openFirstMatch(): void {
-    const page = this.shownGroups()[0]?.pages[0];
+    const page = this.home() ? this.browse.pages()[0] : this.shownGroups()[0]?.pages[0];
     if (!page) return;
-    this.query.set('');
+    if (!this.home()) this.query.set('');
     this.drawerOpen.set(false);
     void this.router.navigateByUrl('/' + page.path);
   }
@@ -331,14 +312,11 @@ export class App {
   protected onKey(event: KeyboardEvent): void {
     if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)) return;
     event.preventDefault();
-    if (this.home()) return this.focusSearch();
-    if (this.narrow()) {
-      this.sidebar()?.setOpen(true);
-      // The drawer focuses its active item once it renders; the filter takes focus after that.
-      setTimeout(() => this.filterInput()?.nativeElement.focus());
-    } else {
-      this.filterInput()?.nativeElement.focus();
-    }
+    const focus = () => this.filterInput()?.nativeElement.focus();
+    if (!this.narrow()) return focus();
+    // Home keeps search in the bar. Wait for the drawer to restore focus before moving it.
+    this.sidebar()?.setOpen(!this.home());
+    setTimeout(focus);
   }
 
   /** The router owns the URL, so the skip link moves focus itself instead of changing the hash. */
@@ -347,15 +325,9 @@ export class App {
     document.getElementById('sc-main')?.focus();
   }
 
-  /** Focuses the browse page's search field (it owns the id). */
-  protected focusSearch(): void {
-    const search = document.getElementById(BROWSE_SEARCH_ID);
-    search?.scrollIntoView({ block: 'center', behavior: this.motion.instant() ? 'auto' : 'smooth' });
-    search?.focus({ preventScroll: true });
-  }
-
-  private path(): string {
-    return this.router.url.split(/[?#]/)[0].slice(1);
+  protected filterPages(query: string): void {
+    this.query.set(query);
+    if (this.home()) window.scrollTo({ top: 0 });
   }
 
   protected setSpeed(value: unknown): void {
@@ -363,7 +335,7 @@ export class App {
   }
 
   protected setMode(value: unknown): void {
-    if (value) this.theme.mode.set(value as RuThemeMode);
+    if (value) this.theme.mode.set(value as RubyThemeMode);
   }
 
   /** Expands the active page's group and scrolls its link into view in the sidebar. */
@@ -371,7 +343,7 @@ export class App {
     const group = this.family()?.collection;
     if (group && this.collapsed().includes(group)) this.setGroupOpen(group, true);
     afterNextRender(() => {
-      this.host.querySelector('.ru-side-item[data-active]')?.scrollIntoView({ block: 'nearest' });
+      this.host.querySelector('.ruby-side-item[data-active]')?.scrollIntoView({ block: 'nearest' });
       const strip = this.host.querySelector<HTMLElement>('.variants');
       const selected = strip?.querySelector<HTMLElement>('[data-selected]');
       if (strip && selected) {

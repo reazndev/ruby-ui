@@ -15,13 +15,13 @@ let uid = 0;
  * into its new shape and the dot moves with it, at the global motion speed. Browsers that cannot
  * animate a path (Safari) show the new shape at once.
  *
- *   <ru-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />
+ *   <ruby-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />
  */
 @Component({
-  selector: 'ru-sparkline',
+  selector: 'ruby-sparkline',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-sparkline', role: 'img' },
+  host: { class: 'ruby-sparkline', role: 'img' },
   template: `
     <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
@@ -30,21 +30,21 @@ let uid = 0;
           <stop offset="1" stop-color="currentColor" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <path class="ru-spark-area" [attr.d]="area()" [style.d]="cssPath(area())" [attr.fill]="'url(#' + fillId + ')'" />
-      <path class="ru-spark-line" [attr.d]="line()" [style.d]="cssPath(line())" />
+      <path class="ruby-spark-area" [attr.d]="area()" [style.d]="cssPath(area())" [attr.fill]="'url(#' + fillId + ')'" />
+      <path class="ruby-spark-line" [attr.d]="line()" [style.d]="cssPath(line())" />
     </svg>
     @if (end(); as e) {
-      <span class="ru-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
+      <span class="ruby-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
     }
   `,
   styleUrl: './sparkline.scss',
 })
-export class RuSparkline {
+export class RubySparkline {
   readonly values = input.required<readonly number[]>();
 
   protected readonly w = W;
   protected readonly h = H;
-  protected readonly fillId = `ru-spark-${++uid}`;
+  protected readonly fillId = `ruby-spark-${++uid}`;
 
   private readonly points = computed(() => {
     const v = this.values();

@@ -1,8 +1,8 @@
 ---
 name: Breadcrumbs
 group: Navigation
-classes: [RuBreadcrumbs]
-selectors: [ru-breadcrumbs]
+classes: [RubyBreadcrumbs]
+selectors: [ruby-breadcrumbs]
 showcase: /nav-breadcrumbs
 summary: The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies
 layer: "−1 (tray), +1 (current page pill)"
@@ -25,18 +25,18 @@ pill. Long trails fold their middle into a menu.
 ## Quick start
 
 ```ts
-import { RuBreadcrumbs, RuCrumb, ruHouse } from '@reazndev/ruby-ui';
-// imports: [RuBreadcrumbs]
+import { RubyBreadcrumbs, RubyCrumb, rubyHouse } from '@reazndev/ruby-ui';
+// imports: [RubyBreadcrumbs]
 
-readonly crumbs: RuCrumb[] = [
-  { label: 'Home', href: '/', icon: ruHouse },
+readonly crumbs: RubyCrumb[] = [
+  { label: 'Home', href: '/', icon: rubyHouse },
   { label: 'Projects', href: '/projects' },
   { label: 'Ruby' },
 ];
 ```
 
 ```html
-<ru-breadcrumbs [items]="crumbs" />
+<ruby-breadcrumbs [items]="crumbs" />
 ```
 
 ## API
@@ -44,7 +44,7 @@ readonly crumbs: RuCrumb[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-breadcrumbs` | `items: readonly RuCrumb[] = required`<br>`max: number = 4`<br>`label: string = 'Breadcrumb'`<br>`(navigate): RuCrumb` |
+| `ruby-breadcrumbs` | `items: readonly RubyCrumb[] = required`<br>`max: number = 4`<br>`label: string = 'Breadcrumb'`<br>`(navigate): RubyCrumb` |
 <!-- api:end -->
 
 ## Options
@@ -53,8 +53,8 @@ readonly crumbs: RuCrumb[] = [
   first crumb and the last few stay visible, and the rest go into a `…` menu. The component also
   folds further by itself when a label is cut off.
 - `label` (default `Breadcrumb`): names the navigation landmark.
-- `RuCrumb` `href`: a link. Without it the crumb is a button, for an in-app action.
-- `RuCrumb` `icon`: an icon before the label; the showcase uses it on Home.
+- `RubyCrumb` `href`: a link. Without it the crumb is a button, for an in-app action.
+- `RubyCrumb` `icon`: an icon before the label; the showcase uses it on Home.
 - `(navigate)`: emits the crumb that was clicked. Links with `href` still navigate natively, so use
   this output for your router or analytics, not to route.
 
@@ -62,10 +62,10 @@ readonly crumbs: RuCrumb[] = [
 
 ```html
 <!-- Narrow page header: fold early -->
-<ru-breadcrumbs [items]="crumbs" [max]="3" />
+<ruby-breadcrumbs [items]="crumbs" [max]="3" />
 
 <!-- Tell the router or analytics which crumb was clicked -->
-<ru-breadcrumbs [items]="crumbs" (navigate)="goTo($event)" />
+<ruby-breadcrumbs [items]="crumbs" (navigate)="goTo($event)" />
 ```
 
 ## Design advice

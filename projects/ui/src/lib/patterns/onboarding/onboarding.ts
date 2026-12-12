@@ -9,18 +9,18 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { RuButton } from '../../actions/button';
-import { RuCollapsible, RuCollapsibleContent, RuCollapsibleTrigger } from '../../display/collapsible';
-import { RuProgress } from '../../display/progress';
-import { RuContentSwap } from '../../effects/content-swap';
-import { RuSlidingNumber } from '../../effects/sliding-number';
-import { RuInteractive } from '../../foundations/interactions';
-import { RuIcon, ruCircle, ruCircleCheck } from '../../icons';
-import { RuSurface } from '../../layout/surface';
-import { RuStepTrack, RuStepTrackStep } from '../../navigation/stepper/step-track';
+import { RubyButton } from '../../actions/button';
+import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger } from '../../display/collapsible';
+import { RubyProgress } from '../../display/progress';
+import { RubyContentSwap } from '../../effects/content-swap';
+import { RubySlidingNumber } from '../../effects/sliding-number';
+import { RubyInteractive } from '../../foundations/interactions';
+import { RubyIcon, rubyCircle, rubyCircleCheck } from '../../icons';
+import { RubySurface } from '../../layout/surface';
+import { RubyStepTrack, RubyStepTrackStep } from '../../navigation/stepper/step-track';
 
 /** One first-use step. */
-export interface RuOnboardingStep {
+export interface RubyOnboardingStep {
   readonly id: string;
   readonly title: string;
   readonly description?: string;
@@ -33,7 +33,7 @@ export interface RuOnboardingStep {
  * - `ring`: compact: a progress ring, only the next step, and one bar per step.
  * - `list`: a progress bar and every step; the next step opens to show its description and action.
  */
-export type RuOnboardingLook = 'ring' | 'list';
+export type RubyOnboardingLook = 'ring' | 'list';
 
 /** The user closed every step by hand. */
 const NONE = '';
@@ -42,32 +42,32 @@ const NONE = '';
  * A first-use checklist with progress on a −1 card. When a step turns done, its mark pops
  * into place, the progress moves and the next step comes up.
  *
- *   <ru-onboarding-checklist heading="Get started" [steps]="steps()" (start)="run($event)" />
+ *   <ruby-onboarding-checklist heading="Get started" [steps]="steps()" (start)="run($event)" />
  */
 @Component({
-  selector: 'ru-onboarding-checklist',
-  imports: [RuSurface, RuStepTrack, RuIcon, RuButton, RuProgress, RuSlidingNumber, RuContentSwap, RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuInteractive],
+  selector: 'ruby-onboarding-checklist',
+  imports: [RubySurface, RubyStepTrack, RubyIcon, RubyButton, RubyProgress, RubySlidingNumber, RubyContentSwap, RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-onboarding', '[attr.data-look]': 'look()' },
+  host: { class: 'ruby-onboarding', '[attr.data-look]': 'look()' },
   templateUrl: './onboarding.html',
   styleUrl: './onboarding.scss',
 })
-export class RuOnboardingChecklist {
+export class RubyOnboardingChecklist {
   readonly heading = input('Get started');
-  readonly steps = input.required<readonly RuOnboardingStep[]>();
-  readonly look = input<RuOnboardingLook>('ring');
+  readonly steps = input.required<readonly RubyOnboardingStep[]>();
+  readonly look = input<RubyOnboardingLook>('ring');
   /** The user pressed a step's action. */
-  readonly start = output<RuOnboardingStep>();
+  readonly start = output<RubyOnboardingStep>();
 
-  protected readonly icons = { todo: ruCircle, done: ruCircleCheck };
+  protected readonly icons = { todo: rubyCircle, done: rubyCircleCheck };
   protected readonly total = computed(() => this.steps().length);
   protected readonly doneCount = computed(() => this.steps().filter((s) => s.done).length);
   /** The first step not done yet. */
   protected readonly next = computed(() => this.steps().find((s) => !s.done) ?? null);
   /** One groove per step, filled once the step is done. */
   protected readonly track = computed(() =>
-    this.steps().map((s): RuStepTrackStep => ({
+    this.steps().map((s): RubyStepTrackStep => ({
       state: s.done ? 'done' : 'next',
       label: s.title + (s.done ? ', done' : ''),
     })),
@@ -98,7 +98,7 @@ export class RuOnboardingChecklist {
     });
   }
 
-  protected openChange(step: RuOnboardingStep, open: boolean): void {
+  protected openChange(step: RubyOnboardingStep, open: boolean): void {
     this.picked.set(open ? step.id : NONE);
   }
 }

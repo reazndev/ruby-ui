@@ -1,8 +1,8 @@
 ---
 name: Hover card
 group: Overlays
-classes: [RuHoverCardTrigger, RuHoverCard]
-selectors: [[ruHoverCardTrigger], ru-hover-card]
+classes: [RubyHoverCardTrigger, RubyHoverCard]
+selectors: [[rubyHoverCardTrigger], ruby-hover-card]
 showcase: /ovl-hover-card
 summary: A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text
 layer: +1
@@ -26,18 +26,18 @@ pointing at the trigger unless turned off.
 ## Quick start
 
 ```ts
-import { RuHoverCard, RuHoverCardTrigger } from '@reazndev/ruby-ui';
-// imports: [RuHoverCard, RuHoverCardTrigger]
+import { RubyHoverCardImports } from '@reazndev/ruby-ui';
+// imports: [RubyHoverCardImports]
 ```
 
 ```html
-<a href="/people/mira" [ruHoverCardTrigger]="profile">&#64;mira</a>
+<a href="/people/deniz" [rubyHoverCardTrigger]="profile">&#64;deniz</a>
 
 <ng-template #profile>
-  <ru-hover-card>
-    <p class="title">Mira Holt</p>
+  <ruby-hover-card>
+    <p class="title">Deniz Wiker</p>
     <p class="muted">Design engineer</p>
-  </ru-hover-card>
+  </ruby-hover-card>
 </ng-template>
 ```
 
@@ -46,16 +46,16 @@ import { RuHoverCard, RuHoverCardTrigger } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruHoverCardTrigger]` (RuHoverCardTrigger) | from primitive: ruHoverCardTrigger, ruHoverCardTriggerPlacement |
-| `ru-hover-card` (RuHoverCard) | `arrow: boolean = true` |
+| `[rubyHoverCardTrigger]` (RubyHoverCardTrigger) | from primitive: rubyHoverCardTrigger, rubyHoverCardTriggerPlacement |
+| `ruby-hover-card` (RubyHoverCard) | `arrow: boolean = true` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 | --- | --- | --- |
-| `arrow` on `ru-hover-card` | boolean, default true | Keep the bump for a mention in running text. `[arrow]="false"` for a plain card |
-| `ruHoverCardTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side the card opens on |
+| `arrow` on `ruby-hover-card` | boolean, default true | Keep the bump for a mention in running text. `[arrow]="false"` for a plain card |
+| `rubyHoverCardTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side the card opens on |
 
 - Timing is fixed: the card opens after 500ms and closes after 200ms. The trigger has no input for it.
 
@@ -63,18 +63,18 @@ import { RuHoverCard, RuHoverCardTrigger } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Mention with the arrow -->
-<p>Reviewed by <a href="/people/mira" [ruHoverCardTrigger]="profile">&#64;mira</a> today.</p>
+<p>Reviewed by <a href="/people/deniz" [rubyHoverCardTrigger]="profile">&#64;deniz</a> today.</p>
 
 <!-- Avatar: an icon-free trigger needs a name for screen readers -->
-<button class="avatar" [attr.aria-label]="'Mira Holt, bottom'" [ruHoverCardTrigger]="profile" ruHoverCardTriggerPlacement="bottom">MH</button>
+<button class="avatar" [attr.aria-label]="'Deniz Wiker, bottom'" [rubyHoverCardTrigger]="profile" rubyHoverCardTriggerPlacement="bottom">DW</button>
 
 <!-- Link preview, no arrow -->
-<a href="/motion" [ruHoverCardTrigger]="preview">Motion rules</a>
+<a href="/motion" [rubyHoverCardTrigger]="preview">Motion rules</a>
 <ng-template #preview>
-  <ru-hover-card [arrow]="false">
+  <ruby-hover-card [arrow]="false">
     <p class="title">Motion rules</p>
     <p class="muted">Origin, direction, blur and one global speed.</p>
-  </ru-hover-card>
+  </ruby-hover-card>
 </ng-template>
 ```
 
@@ -94,4 +94,4 @@ import { RuHoverCard, RuHoverCardTrigger } from '@reazndev/ruby-ui';
 ## Gotchas
 
 - The delays are 500ms to open and 200ms to close. The trigger has no input for them.
-- Set `[ruHoverCardTrigger]` on the element that is hovered, not on a wrapper around it.
+- Set `[rubyHoverCardTrigger]` on the element that is hovered, not on a wrapper around it.

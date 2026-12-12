@@ -5,7 +5,7 @@
 // Calendar: a month grid. Day cells use plain CSS circles and rounded squares (there are 42 of
 // them and circles stay round anyway); the card and the range band are drawn by the shape engine.
 
-.ru-calendar {
+.ruby-calendar {
   display: inline-block;
   box-sizing: border-box;
   max-width: 100%;
@@ -20,17 +20,17 @@
 }
 
 // A disabled calendar fades as one; its days and arrows do not fade a second time.
-.ru-calendar[data-disabled] {
-  .ru-cal {
+.ruby-calendar[data-disabled] {
+  .ruby-cal {
     opacity: var(--disabled-opacity);
   }
-  .ru-cal-day[data-disabled],
-  .ru-cal-nav[data-disabled] {
+  .ruby-cal-day[data-disabled],
+  .ruby-cal-nav[data-disabled] {
     opacity: 1;
   }
 }
 
-.ru-cal {
+.ruby-cal {
   --day: calc(34px * var(--density));
   display: block;
   width: calc(var(--day) * 7 + 12px);
@@ -39,14 +39,14 @@
   font: 400 13px var(--font);
 }
 
-.ru-cal-head {
+.ruby-cal-head {
   display: flex;
   align-items: center;
   gap: 2px;
   margin: 0 0 6px;
   padding-left: 6px;
 }
-.ru-cal-title {
+.ruby-cal-title {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -54,7 +54,7 @@
   letter-spacing: -0.005em;
   @include text.truncate;
 }
-.ru-cal-nav {
+.ruby-cal-nav {
   display: inline-grid;
   place-items: center;
   width: 28px;
@@ -84,12 +84,12 @@
   }
 }
 
-.ru-cal-weekdays,
-.ru-cal-row {
+.ruby-cal-weekdays,
+.ruby-cal-row {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
 }
-.ru-cal-weekdays {
+.ruby-cal-weekdays {
   margin-bottom: 2px;
   color: var(--fg-3);
   font: 600 11px/24px var(--font);
@@ -97,33 +97,33 @@
 }
 
 // Clips the leaving month; the padding keeps focus rings and disc shadows at the edges visible.
-.ru-cal-viewport {
+.ruby-cal-viewport {
   position: relative;
   margin: -6px;
   padding: 6px;
   overflow: hidden;
 }
-.ru-cal-grid {
+.ruby-cal-grid {
   display: flex;
   flex-direction: column;
   gap: 2px;
   outline: none;
 }
 // Months span five or six weeks; room for six keeps the card (and a popover around it) still.
-.ru-cal[data-view='month'] .ru-cal-grid {
+.ruby-cal[data-view='month'] .ruby-cal-grid {
   min-height: calc(var(--day) * 6 + 2px * 5);
 }
-.ru-cal-row {
+.ruby-cal-row {
   position: relative;
 }
-.ru-cal-cell {
+.ruby-cal-cell {
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
 }
 
-.ru-cal-day {
+.ruby-cal-day {
   @include interactions.touch-target(before);
   position: relative;
   display: grid;
@@ -190,7 +190,7 @@
   font-weight: 600;
 
   &[data-picked] {
-    animation: ru-cal-pick var(--t-enter) var(--ease-spring);
+    animation: ruby-cal-pick var(--t-enter) var(--ease-spring);
   }
 
   &::after {
@@ -203,39 +203,39 @@
       0 0 0 calc(var(--focus-width) * 2) var(--focus);
   }
 }
-@keyframes ru-cal-pick {
+@keyframes ruby-cal-pick {
   from {
     transform: scale(0.8);
   }
 }
 
-.ru-cal-day:is([data-selected], [data-range-start], [data-range-end]) {
+.ruby-cal-day:is([data-selected], [data-range-start], [data-range-end]) {
   @include ruby-disc;
 }
 
 // The leaving copy of a month swap is a clone; it never replays the pick.
-.ru-swap-ghost .ru-cal-day {
+.ruby-swap-ghost .ruby-cal-day {
   animation: none;
 }
 
 // Week strip: only the row that holds the focused day.
-.ru-cal[data-view='week'] {
-  .ru-cal-row:not([data-current]) {
+.ruby-cal[data-view='week'] {
+  .ruby-cal-row:not([data-current]) {
     display: none;
   }
-  .ru-cal-head {
+  .ruby-cal-head {
     margin-bottom: 2px;
   }
 }
 
 // Range band: one per week row, behind the days.
-.ru-cal-band-host {
+.ruby-cal-band-host {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
 }
-.ru-cal-band {
+.ruby-cal-band {
   position: absolute;
   inset: 0;
   // --accent-fg brightens in dark, where the deep ruby accent at this strength would vanish.
@@ -244,6 +244,6 @@
   --s-ring: color-mix(in oklab, var(--accent-fg) 16%, transparent);
 }
 // Range days between the ends: plain text over the band.
-.ru-cal-day[data-range-between] {
+.ruby-cal-day[data-range-between] {
   background: none;
 }

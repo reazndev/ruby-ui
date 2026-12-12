@@ -10,26 +10,26 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuIconData } from './format';
-import { RuIcon } from './icon';
-import { ruCheck, ruLoaderCircle, ruX } from './icons';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyIconData } from './format';
+import { RubyIcon } from './icon';
+import { rubyCheck, rubyLoaderCircle, rubyX } from './icons';
 import { MorphStyle } from './morph';
 
 /** What the action behind the icon is doing. */
-export type RuIconStatus = 'idle' | 'busy' | 'done' | 'error';
+export type RubyIconStatus = 'idle' | 'busy' | 'done' | 'error';
 
 /** A one-off animation of the whole icon. */
-export type RuIconReaction = 'spin' | 'ring' | 'pop' | 'fly' | 'shake';
+export type RubyIconReaction = 'spin' | 'ring' | 'pop' | 'fly' | 'shake';
 
-const STATUS_ICON: Record<Exclude<RuIconStatus, 'idle'>, RuIconData> = {
-  busy: ruLoaderCircle,
-  done: ruCheck,
-  error: ruX,
+const STATUS_ICON: Record<Exclude<RubyIconStatus, 'idle'>, RubyIconData> = {
+  busy: rubyLoaderCircle,
+  done: rubyCheck,
+  error: rubyX,
 };
 
 /** The reaction `play()` uses for an icon when none is set. Anything else pops. */
-const REACTION_FOR: Readonly<Record<string, RuIconReaction>> = {
+const REACTION_FOR: Readonly<Record<string, RubyIconReaction>> = {
   bell: 'ring',
   send: 'fly',
   'refresh-cw': 'spin',
@@ -42,28 +42,28 @@ const SPIN = 800;
 type Keyframes = Keyframe[];
 
 /** Reactions as keyframes, a base duration (ms at speed ×1) and a curve. */
-const REACTIONS: Record<RuIconReaction, { frames: Keyframes; ms: number; easing: string }> = {
+const REACTIONS: Record<RubyIconReaction, { frames: Keyframes; ms: number; easing: string }> = {
   spin: {
     frames: [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }],
     ms: 640,
-    easing: RU_EASE.io,
+    easing: RUBY_EASE.io,
   },
   ring: {
     frames: [{ transform: 'rotate(12deg)', transformOrigin: '50% 12%' }, { transform: 'rotate(0)', transformOrigin: '50% 12%' }],
-    ms: RU_DURATION.enter,
-    easing: RU_EASE.out,
+    ms: RUBY_DURATION.enter,
+    easing: RUBY_EASE.out,
   },
   pop: {
     frames: [{ transform: 'scale(0.85)' }, { transform: 'scale(1)' }],
-    ms: RU_DURATION.enter,
-    easing: RU_EASE.out,
+    ms: RUBY_DURATION.enter,
+    easing: RUBY_EASE.out,
   },
   // Out to the top right, back in from the bottom left.
   fly: {
     frames: [
       { transform: 'none', opacity: 1, easing: 'cubic-bezier(.5, 0, .9, .5)' },
       { transform: 'translate(0.6em, -0.6em)', opacity: 0, offset: 0.4 },
-      { transform: 'translate(-0.6em, 0.6em)', opacity: 0, offset: 0.42, easing: RU_EASE.out },
+      { transform: 'translate(-0.6em, 0.6em)', opacity: 0, offset: 0.42, easing: RUBY_EASE.out },
       { transform: 'none', opacity: 1 },
     ],
     ms: 680,
@@ -71,8 +71,8 @@ const REACTIONS: Record<RuIconReaction, { frames: Keyframes; ms: number; easing:
   },
   shake: {
     frames: [{ transform: 'rotate(-8deg)' }, { transform: 'rotate(0)' }],
-    ms: RU_DURATION.enter,
-    easing: RU_EASE.out,
+    ms: RUBY_DURATION.enter,
+    easing: RUBY_EASE.out,
   },
 };
 
@@ -82,16 +82,16 @@ const REACTIONS: Record<RuIconReaction, { frames: Keyframes; ms: number; easing:
  * from what is on screen. `play()` runs a one-off reaction: the bell rings, send flies off and
  * back, refresh spins, anything else pops.
  *
- *   <ru-icon-state [icon]="ruCopy" [state]="copied() ? 'done' : 'idle'" />
- *   <ru-icon-state #bell [icon]="ruBell" />  …  (click)="bell.play()"
+ *   <ruby-icon-state [icon]="rubyCopy" [state]="copied() ? 'done' : 'idle'" />
+ *   <ruby-icon-state #bell [icon]="rubyBell" />  …  (click)="bell.play()"
  *
  * Everything runs at the global motion speed and does nothing at Instant.
  */
 @Component({
-  selector: 'ru-icon-state',
-  imports: [RuIcon],
+  selector: 'ruby-icon-state',
+  imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-icon #glyph [icon]="shown()" [morph]="morph()" />`,
+  template: `<ruby-icon #glyph [icon]="shown()" [morph]="morph()" />`,
   styles: `
     :host {
       display: inline-block;
@@ -100,20 +100,20 @@ const REACTIONS: Record<RuIconReaction, { frames: Keyframes; ms: number; easing:
       height: 1em;
       vertical-align: -0.125em;
     }
-    ru-icon {
+    ruby-icon {
       display: block;
       vertical-align: 0;
     }
   `,
   host: { 'aria-hidden': 'true' },
 })
-export class RuIconState {
-  readonly icon = input.required<RuIconData>();
-  readonly state = input<RuIconStatus>('idle');
-  /** How the icon morphs between states (see `ru-icon`). */
+export class RubyIconState {
+  readonly icon = input.required<RubyIconData>();
+  readonly state = input<RubyIconStatus>('idle');
+  /** How the icon morphs between states (see `ruby-icon`). */
   readonly morph = input<MorphStyle>('stagger');
   /** The reaction `play()` runs. By default it follows the icon. */
-  readonly reaction = input<RuIconReaction>();
+  readonly reaction = input<RubyIconReaction>();
 
   protected readonly shown = computed(() => {
     const state = this.state();
@@ -122,12 +122,12 @@ export class RuIconState {
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly glyph = viewChild.required('glyph', { read: ElementRef<HTMLElement> });
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private spinning?: Animation;
   private reacting?: Animation;
 
   constructor() {
-    let previous: RuIconStatus | undefined;
+    let previous: RubyIconStatus | undefined;
     effect(() => {
       const state = this.state();
       untracked(() => {
@@ -147,16 +147,16 @@ export class RuIconState {
     this.react(reaction, 0);
   }
 
-  private enter(state: RuIconStatus, from: RuIconStatus): void {
+  private enter(state: RubyIconStatus, from: RubyIconStatus): void {
     if (from === 'busy') this.stopSpin();
     // The reaction lands as the new icon finishes drawing on.
-    const landing = this.motion.ms(RU_DURATION.morph) * 0.5;
+    const landing = this.motion.ms(RUBY_DURATION.morph) * 0.5;
     if (state === 'busy') this.startSpin();
     else if (state === 'done') this.react('pop', landing);
     else if (state === 'error') this.react('shake', landing);
   }
 
-  private react(reaction: RuIconReaction, delay: number): void {
+  private react(reaction: RubyIconReaction, delay: number): void {
     const { frames, ms, easing } = REACTIONS[reaction];
     const duration = this.motion.ms(ms);
     this.reacting?.cancel();
@@ -186,7 +186,7 @@ export class RuIconState {
     const period = Number(spin.effect?.getTiming().duration) || 1;
     const angle = ((Number(spin.currentTime) % period) / period) * 360;
     spin.cancel();
-    const duration = this.motion.ms(RU_DURATION.morph);
+    const duration = this.motion.ms(RUBY_DURATION.morph);
     if (!duration) return;
     const end = angle < 180 ? 360 : 720;
     // Initial slope of the curve = spin speed × duration / distance, so the speed carries over.

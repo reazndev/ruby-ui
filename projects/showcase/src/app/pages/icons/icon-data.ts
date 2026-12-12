@@ -1,30 +1,30 @@
-import { RU_ICON_POINTS, RuIconData, RuIconDrawing } from '@reazndev/ruby-ui';
+import { RUBY_ICON_POINTS, RubyIconData, RubyIconDrawing } from '@reazndev/ruby-ui';
 
-let all: Promise<RuIconData[]> | undefined;
+let all: Promise<RubyIconData[]> | undefined;
 
 /**
- * Every icon, fetched as data (tools/icons/build.mjs writes icons.json). Importing RU_ICONS would
+ * Every icon, fetched as data (tools/icons/build.mjs writes icons.json). Importing RUBY_ICONS would
  * put the whole set, several MB, in the showcase's main bundle.
  */
-export function loadIcons(): Promise<RuIconData[]> {
+export function loadIcons(): Promise<RubyIconData[]> {
   return (all ??= fetch(new URL('icons.json', document.baseURI)).then((r) => r.json()));
 }
 
-/** The export name of an icon: `ruChevronDown` for `chevron-down`. */
+/** The export name of an icon: `rubyChevronDown` for `chevron-down`. */
 export const exportName = (name: string) =>
-  'ru' + name.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
+  'ruby' + name.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
 
 // The packed format (projects/ui/src/lib/icons/format.ts): two characters per coordinate.
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-const PER_STROKE = RU_ICON_POINTS * 4;
-const paths = new WeakMap<RuIconDrawing, string[]>();
+const PER_STROKE = RUBY_ICON_POINTS * 4;
+const paths = new WeakMap<RubyIconDrawing, string[]>();
 const r = (v: number) => Math.round(v * 100) / 100;
 
 /**
  * SVG path data for each stroke of a drawing, for static previews: a grid of thousands of icons
- * draws plain paths instead of a morphing `ru-icon` each.
+ * draws plain paths instead of a morphing `ruby-icon` each.
  */
-export function drawingPaths(drawing: RuIconDrawing): string[] {
+export function drawingPaths(drawing: RubyIconDrawing): string[] {
   let out = paths.get(drawing);
   if (!out) {
     const { data } = drawing;

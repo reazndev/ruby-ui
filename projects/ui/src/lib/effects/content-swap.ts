@@ -10,7 +10,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { loadEffectStyles } from './styles';
 import { playSwap, snapshotSwap } from './swap';
 
@@ -19,17 +19,17 @@ import { playSwap, snapshotSwap } from './swap';
  * in `direction` (1 forward, -1 back, 0 cross-fade), and the slot's width follows. Use it for
  * button labels, icon swaps (copy → check) and panels.
  *
- *   <ru-content-swap [key]="copied()" [direction]="0">
+ *   <ruby-content-swap [key]="copied()" [direction]="0">
  *     @if (copied()) { Copied } @else { Copy }
- *   </ru-content-swap>
+ *   </ruby-content-swap>
  */
 @Component({
-  selector: 'ru-content-swap',
+  selector: 'ruby-content-swap',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span #body class="ru-swap-body"><ng-content /></span>`,
-  host: { class: 'ru-content-swap', '[attr.data-axis]': 'axis()' },
+  template: `<span #body class="ruby-swap-body"><ng-content /></span>`,
+  host: { class: 'ruby-content-swap', '[attr.data-axis]': 'axis()' },
 })
-export class RuContentSwap implements OnChanges {
+export class RubyContentSwap implements OnChanges {
   readonly key = input.required<unknown>();
   readonly direction = input(1);
   readonly axis = input<'x' | 'y'>('x');
@@ -39,7 +39,7 @@ export class RuContentSwap implements OnChanges {
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
 
   constructor() {
     loadEffectStyles();
@@ -58,8 +58,8 @@ export class RuContentSwap implements OnChanges {
             dir,
             axis: this.axis(),
             distance: this.distance(),
-            duration: this.motion.ms(dir ? RU_DURATION.move : RU_DURATION.enter),
-            easing: dir ? RU_EASE.io : RU_EASE.out,
+            duration: this.motion.ms(dir ? RUBY_DURATION.move : RUBY_DURATION.enter),
+            easing: dir ? RUBY_EASE.io : RUBY_EASE.out,
           });
         },
       },

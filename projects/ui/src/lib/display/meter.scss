@@ -1,43 +1,38 @@
 @use 'track';
 
 // Registered so the fill eases from one level's colour to the next; gradients cannot.
-@property --ru-meter-fill {
+@property --ruby-meter-fill {
   syntax: '<color>';
   inherits: true;
   initial-value: transparent;
 }
 
-.ru-meter {
-  --track-h: 8px;
-  --ru-meter-fill: var(--ruby-700);
-  --fill: var(--ru-meter-fill);
-  position: relative;
-  display: block;
-  min-width: 48px;
-  height: var(--track-h);
-  border-radius: var(--r);
+.ruby-meter {
+  @include track.frame;
+  --ruby-meter-fill: var(--ruby-700);
+  --fill: var(--ruby-meter-fill);
 
-  transition: --ru-meter-fill var(--t-hover) var(--ease-out);
+  transition: --ruby-meter-fill var(--t-hover) var(--ease-out);
 
-  &[data-level='warning'] { --ru-meter-fill: var(--warning); }
-  &[data-level='danger'] { --ru-meter-fill: var(--danger); }
+  &[data-level='warning'] { --ruby-meter-fill: var(--warning); }
+  &[data-level='danger'] { --ruby-meter-fill: var(--danger); }
 }
 
-.ru-meter[data-variant='bar'] {
+.ruby-meter[data-variant='bar'] {
   @include track.well;
 }
 // Clips the sliding fill to the well's round ends; the ticks sit outside it.
-.ru-meter-clip {
+.ruby-meter-clip {
   position: absolute;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
 }
-.ru-meter-fill {
+.ruby-meter-fill {
   @include track.slide;
 }
 // Threshold ticks sit just above the track.
-.ru-meter-tick {
+.ruby-meter-tick {
   position: absolute;
   top: -5px;
   width: 2px;
@@ -48,7 +43,7 @@
   opacity: 0.7;
 }
 
-.ru-meter[data-variant='gauge'] {
+.ruby-meter[data-variant='gauge'] {
   display: inline-grid;
   place-items: end center;
   width: var(--gauge-w, 120px);
@@ -56,7 +51,7 @@
   min-width: 0;
   aspect-ratio: 100 / 56;
 }
-.ru-gauge {
+.ruby-gauge {
   grid-area: 1 / 1;
   width: 100%;
   height: 100%;
@@ -64,15 +59,11 @@
 
   path { fill: none; stroke-width: 9; stroke-linecap: round; }
 }
-.ru-gauge-track { stroke: var(--n1-bot); filter: drop-shadow(0 1px 0 var(--n1-ring)); }
-.ru-gauge-fill {
-  stroke: var(--fill);
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--p) * 100);
-  filter: drop-shadow(0 1px 1px rgb(var(--ink) / calc(0.25 * var(--depth))));
-  transition: stroke-dashoffset var(--t-morph) var(--ease-spring);
+.ruby-gauge-track { stroke: var(--n1-bot); filter: drop-shadow(0 1px 0 var(--n1-ring)); }
+.ruby-gauge-fill {
+  @include track.arc;
 }
-.ru-meter-value {
+.ruby-meter-value {
   grid-area: 1 / 1;
   margin-bottom: -2px;
   font-size: calc(var(--gauge-w, 120px) * 0.2);
@@ -80,3 +71,5 @@
   letter-spacing: -0.03em;
   color: var(--fg);
 }
+
+.ruby-meter[data-empty] :is(.ruby-meter-fill, .ruby-gauge-fill) { opacity: 0; }

@@ -13,21 +13,21 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyLayer } from '../../foundations/shape/layer';
 import { ShapeKind, notchShape, rectShape } from '../../foundations/shape/kinds';
-import { RuButton, RuIconButton } from '../../actions/button';
-import { RuIcon } from '../../icons/icon';
-import { RuIconData } from '../../icons/format';
-import { ruX } from '../../icons/icons';
-import { RuBox, injectMorphLayer } from './morph';
+import { RubyButton, RubyIconButton } from '../../actions/button';
+import { RubyIcon } from '../../icons/icon';
+import { RubyIconData } from '../../icons/format';
+import { rubyX } from '../../icons/icons';
+import { RubyBox, injectMorphLayer } from './morph';
 
 /**
  * - `pill`: a labelled pill grows into a card; its face stays on as the card's heading.
  * - `corner`: a round button grows a card out of its corner and stays docked in a notch cut
  *   around it, turning into the close button.
  */
-export type RuMorphPopoverVariant = 'pill' | 'corner';
+export type RubyMorphPopoverVariant = 'pill' | 'corner';
 
 const EDGE = 12;
 /** Share of the way open at which the content shows. */
@@ -47,73 +47,73 @@ const cornerKind: ShapeKind = (ctx) => {
  * outside click or the close button fold it back along the same path, content first.
  * Focus moves into the card and is trapped (CDK); it returns to the trigger on close.
  *
- *   <ru-morph-popover label="Share" [icon]="ruShare">…card content…</ru-morph-popover>
- *   <ru-morph-popover variant="corner" label="New" [icon]="ruPlus" [(open)]="open">…</ru-morph-popover>
+ *   <ruby-morph-popover label="Share" [icon]="rubyShare">…card content…</ruby-morph-popover>
+ *   <ruby-morph-popover variant="corner" label="New" [icon]="rubyPlus" [(open)]="open">…</ruby-morph-popover>
  *
  * The card grows toward the roomier side of the viewport. `--mp-width` sets its width (300px).
  */
 @Component({
-  selector: 'ru-morph-popover',
-  imports: [RuShape, RuLayer, RuButton, RuIconButton, RuIcon],
+  selector: 'ruby-morph-popover',
+  imports: [RubyShape, RubyLayer, RubyButton, RubyIconButton, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-morph-popover', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ruby-morph-popover', '[attr.data-variant]': 'variant()' },
   template: `
     @if (variant() === 'pill') {
-      <button #trigger ruButton class="ru-mp-trigger" [icon]="icon()" aria-haspopup="dialog" [attr.aria-expanded]="open()" [class.ru-mp-away]="layer.shown()" (click)="open.set(true)">
+      <button #trigger rubyButton class="ruby-mp-trigger" [icon]="icon()" aria-haspopup="dialog" [attr.aria-expanded]="open()" [class.ruby-mp-away]="layer.shown()" (click)="open.set(true)">
         {{ label() }}
       </button>
     } @else {
-      <button #trigger ruIconButton round variant="primary" class="ru-mp-trigger" [icon]="icon()" [aria-label]="label()" aria-haspopup="dialog" [attr.aria-expanded]="open()" [class.ru-mp-away]="layer.shown()" (click)="open.set(true)"></button>
+      <button #trigger rubyIconButton round variant="primary" class="ruby-mp-trigger" [icon]="icon()" [aria-label]="label()" aria-haspopup="dialog" [attr.aria-expanded]="open()" [class.ruby-mp-away]="layer.shown()" (click)="open.set(true)"></button>
     }
 
     <ng-template #card>
       <div
-        #shell="ruShape"
-        class="ru-mp-shell"
+        #shell="rubyShape"
+        class="ruby-mp-shell"
         [attr.data-variant]="variant()"
-        [ruShape]="variant() === 'corner' ? cornerKind : ''"
-        [ruShapeTarget]="closeButton()"
-        ruLayer="1"
+        [rubyShape]="variant() === 'corner' ? cornerKind : ''"
+        [rubyShapeTarget]="closeButton()"
+        rubyLayer="1"
         role="dialog"
         [attr.aria-label]="label()"
         (keydown.escape)="open.set(false)"
       >
-        <div class="ru-mp-clip">
-          <div class="ru-mp-inner">
-            <div class="ru-mp-head">
+        <div class="ruby-mp-clip">
+          <div class="ruby-mp-inner">
+            <div class="ruby-mp-head">
               @if (variant() === 'pill') {
-                <ru-icon [icon]="icon()" />
+                <ruby-icon [icon]="icon()" />
               }
               <span>{{ label() }}</span>
             </div>
-            <div class="ru-mp-body"><ng-content /></div>
+            <div class="ruby-mp-body"><ng-content /></div>
           </div>
         </div>
         @if (variant() === 'corner') {
-          <button ruIconButton round variant="primary" class="ru-mp-close" [icon]="closeIcon()" aria-label="Close" (click)="open.set(false)"></button>
+          <button rubyIconButton round variant="primary" class="ruby-mp-close" [icon]="closeIcon()" aria-label="Close" (click)="open.set(false)"></button>
         }
       </div>
     </ng-template>
   `,
   styleUrl: './morph-popover.scss',
 })
-export class RuMorphPopover {
-  readonly variant = input<RuMorphPopoverVariant>('pill');
+export class RubyMorphPopover {
+  readonly variant = input<RubyMorphPopoverVariant>('pill');
   /** The trigger's text (pill) or accessible name (corner), and the card's heading. */
   readonly label = input.required<string>();
-  readonly icon = input.required<RuIconData>();
+  readonly icon = input.required<RubyIconData>();
   readonly open = model(false);
 
   protected readonly cornerKind = cornerKind;
   protected readonly closeButton = signal<HTMLElement | null>(null);
   /** The corner button keeps the trigger's icon until the card's content shows, then a close mark. */
   private readonly contentOn = signal(false);
-  protected readonly closeIcon = computed(() => (this.contentOn() ? ruX : this.icon()));
+  protected readonly closeIcon = computed(() => (this.contentOn() ? rubyX : this.icon()));
 
   private readonly trigger = viewChild.required<string, ElementRef<HTMLElement>>('trigger', { read: ElementRef });
   private readonly card = viewChild.required('card', { read: TemplateRef });
-  private readonly shape = viewChild('shell', { read: RuShape });
+  private readonly shape = viewChild('shell', { read: RubyShape });
   private readonly doc = inject(DOCUMENT);
   private shell: HTMLElement | null = null;
 
@@ -133,7 +133,7 @@ export class RuMorphPopover {
     },
     attached: (shell) => (this.shell = shell),
     opening: (shell) => {
-      this.closeButton.set(shell.querySelector<HTMLElement>('.ru-mp-close'));
+      this.closeButton.set(shell.querySelector<HTMLElement>('.ruby-mp-close'));
       this.doc.addEventListener('pointerdown', this.outside, true);
     },
     closing: () => {
@@ -152,8 +152,8 @@ export class RuMorphPopover {
   }
 
   /** The card's box: the trigger's corner stays put and the card grows toward the roomier side. */
-  private target(shell: HTMLElement, from: RuBox): RuBox {
-    const inner = shell.querySelector<HTMLElement>('.ru-mp-inner')!;
+  private target(shell: HTMLElement, from: RubyBox): RubyBox {
+    const inner = shell.querySelector<HTMLElement>('.ruby-mp-inner')!;
     const vw = this.doc.documentElement.clientWidth;
     const vh = this.doc.documentElement.clientHeight;
     const width = inner.offsetWidth;
@@ -170,7 +170,7 @@ export class RuMorphPopover {
     return { x, y, width, height, radii: [r, r, r, r] };
   }
 
-  private shapes(): RuShape[] {
+  private shapes(): RubyShape[] {
     const shape = this.shape();
     return shape ? [shape] : [];
   }

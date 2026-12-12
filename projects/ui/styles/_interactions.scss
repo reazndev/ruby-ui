@@ -1,6 +1,6 @@
 // Shared interaction motion (motion rule 6): hover and press push the whole control back, eased,
 // like a finger pushing a physical button. Nothing moves up or down. The push is the `scale`
-// property, so it never fights a component's own `transform`. States come from `ruInteractive`
+// property, so it never fights a component's own `transform`. States come from `rubyInteractive`
 // (data-hover, data-press) and from hover zones (data-hot, the nearest item in a group).
 
 $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
@@ -13,6 +13,8 @@ $push-transition: scale var(--t-move) var(--ease-out);
 // Pressing eases in at hover speed; letting go eases back out at move speed.
 // Pass `$on-hover: null` for large surfaces, which push only when pressed.
 @mixin push($on-hover: $hover, $on-press: $press, $depth: var(--push)) {
+  // Keep text on the same layer at rest so it doesn't snap to a new pixel after scaling.
+  will-change: scale;
   @if $on-hover { &#{$on-hover} { scale: var(--push-hover); } }
   &#{$on-press} {
     scale: $depth;
@@ -26,7 +28,7 @@ $push-transition: scale var(--t-move) var(--ease-out);
     outline-offset: var(--focus-offset);
   }
 
-  .ru-interactive {
+  .ruby-interactive {
     -webkit-tap-highlight-color: transparent;
     transition: $push-transition;
     @include push;
@@ -34,7 +36,7 @@ $push-transition: scale var(--t-move) var(--ease-out);
 
   // For component styles written in plain CSS (inline `styles` in a .ts file), which cannot
   // include the touch-target mixin. The element must be positioned and leave ::after free.
-  .ru-touch {
+  .ruby-touch {
     @include touch-target;
   }
 }
@@ -42,18 +44,19 @@ $push-transition: scale var(--t-move) var(--ease-out);
 // Cards and other large surfaces keep still on hover: a whole surface shrinking under the pointer
 // reads as a jolt, not as feedback. Hover keeps its paint change; press pushes in a little.
 @mixin still-on-hover {
-  &.ru-interactive#{$hover}:not([data-press]) { scale: none; }
-  &.ru-interactive#{$press} { scale: var(--push-surface); }
+  &.ruby-interactive#{$hover}:not([data-press]) { scale: none; }
+  &.ruby-interactive#{$press} { scale: var(--push-surface); }
 }
 
 // Controls that never push: a label over a separate thumb, dock icons that magnify, strips that
 // share an edge. They answer hover and press with paint only.
 @mixin still {
-  &.ru-interactive:is(#{$hover}, #{$press}) { scale: none; }
+  &.ruby-interactive { will-change: auto; }
+  &.ruby-interactive:is(#{$hover}, #{$press}) { scale: none; }
 }
 
 // Hover paint for raw `:hover` rules. Touch screens fire a sticky hover on tap, so the paint only
-// applies to a fine pointer that can hover. `data-hover` from `ruInteractive` is touch-safe already.
+// applies to a fine pointer that can hover. `data-hover` from `rubyInteractive` is touch-safe already.
 @mixin hover {
   @media (hover: hover) and (pointer: fine) {
     @content;
@@ -87,9 +90,9 @@ $touch-size: 40px;
   }
 }
 
-// Sliding indicator (`ruIndicator`): springs between items, snaps while `data-still`.
+// Sliding indicator (`rubyIndicator`): springs between items, snaps while `data-still`.
 @mixin indicator {
-  .ru-indicator {
+  .ruby-indicator {
     position: absolute;
     left: 0;
     top: 0;

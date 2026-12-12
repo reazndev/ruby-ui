@@ -14,9 +14,9 @@ import {
 import { isApplePlatform, matchesShortcut, shortcutKeys, shortcutLabels } from '../fields/shortcut';
 
 /** The scope every binding lives in unless it names another one. */
-export const RU_GLOBAL_SCOPE = 'global';
+export const RUBY_GLOBAL_SCOPE = 'global';
 
-export interface RuHotkeyOptions {
+export interface RubyHotkeyOptions {
   /** The scope the binding belongs to. It fires only while that scope is reachable. */
   scope?: string;
   /**
@@ -29,13 +29,13 @@ export interface RuHotkeyOptions {
 }
 
 /** A registered shortcut, as shortcut lists and the command menu read it. */
-export interface RuHotkeyBinding {
+export interface RubyHotkeyBinding {
   readonly shortcut: string;
   readonly scope: string;
   readonly label?: string;
 }
 
-interface Entry extends RuHotkeyBinding {
+interface Entry extends RubyHotkeyBinding {
   readonly id: number;
   readonly inInputs: boolean;
   readonly handler: (event: KeyboardEvent) => void;
@@ -67,17 +67,17 @@ function isEditable(target: EventTarget | null): boolean {
  * The newest binding in a scope wins. Handlers that already called `preventDefault()` win over
  * every binding, so a focused component's own keys come first.
  *
- *   const hotkeys = inject(RuHotkeys);
+ *   const hotkeys = inject(RubyHotkeys);
  *   const off = hotkeys.bind('mod+k', () => menu.show());
  *   const leave = hotkeys.enter('command-menu');      // while the overlay is open
  */
 @Injectable({ providedIn: 'root' })
-export class RuHotkeys {
+export class RubyHotkeys {
   /** True where `mod` is ⌘. */
   readonly apple = isApplePlatform();
 
   private readonly entries = signal<readonly Entry[]>([]);
-  private readonly scopes = signal<readonly Scope[]>([{ id: 0, name: RU_GLOBAL_SCOPE, modal: false }]);
+  private readonly scopes = signal<readonly Scope[]>([{ id: 0, name: RUBY_GLOBAL_SCOPE, modal: false }]);
   private nextId = 1;
 
   /** The top scope's name. */
@@ -94,7 +94,7 @@ export class RuHotkeys {
   });
 
   /** Bindings that can fire right now, top scope first, one per shortcut. For shortcut lists. */
-  readonly active = computed<RuHotkeyBinding[]>(() => {
+  readonly active = computed<RubyHotkeyBinding[]>(() => {
     const entries = this.entries();
     const seen = new Set<string>();
     return this.reachable()
@@ -111,12 +111,12 @@ export class RuHotkeys {
   }
 
   /** Binds one shortcut or several to a handler. Returns the function that unbinds it. */
-  bind(shortcut: string | readonly string[], handler: (event: KeyboardEvent) => void, options: RuHotkeyOptions = {}): () => void {
+  bind(shortcut: string | readonly string[], handler: (event: KeyboardEvent) => void, options: RubyHotkeyOptions = {}): () => void {
     const added = (typeof shortcut === 'string' ? [shortcut] : shortcut).map(
       (s): Entry => ({
         id: this.nextId++,
         shortcut: s,
-        scope: options.scope ?? RU_GLOBAL_SCOPE,
+        scope: options.scope ?? RUBY_GLOBAL_SCOPE,
         label: options.label,
         inInputs: options.inInputs ?? (s === 'esc' || shortcutKeys(s).some((k) => MODIFIED.includes(k))),
         handler,
@@ -163,23 +163,23 @@ export class RuHotkeys {
 }
 
 /** Binds a shortcut for the lifetime of the calling component or service. */
-export function injectHotkey(shortcut: string | readonly string[], handler: (event: KeyboardEvent) => void, options?: RuHotkeyOptions): void {
-  const off = inject(RuHotkeys).bind(shortcut, handler, options);
+export function injectHotkey(shortcut: string | readonly string[], handler: (event: KeyboardEvent) => void, options?: RubyHotkeyOptions): void {
+  const off = inject(RubyHotkeys).bind(shortcut, handler, options);
   inject(DestroyRef).onDestroy(off);
 }
 
 /**
  * Clicks the host when its shortcut is pressed, so a button and its shortcut do the same thing.
  *
- *   <button ruButton ruHotkey="mod+enter">Send</button>
+ *   <button rubyButton rubyHotkey="mod+enter">Send</button>
  */
-@Directive({ selector: '[ruHotkey]', exportAs: 'ruHotkey', host: { '[attr.aria-keyshortcuts]': 'aria()' } })
-export class RuHotkey {
-  readonly shortcut = input.required<string>({ alias: 'ruHotkey' });
-  readonly scope = input<string>(RU_GLOBAL_SCOPE, { alias: 'ruHotkeyIn' });
+@Directive({ selector: '[rubyHotkey]', exportAs: 'rubyHotkey', host: { '[attr.aria-keyshortcuts]': 'aria()' } })
+export class RubyHotkey {
+  readonly shortcut = input.required<string>({ alias: 'rubyHotkey' });
+  readonly scope = input<string>(RUBY_GLOBAL_SCOPE, { alias: 'rubyHotkeyIn' });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly hotkeys = inject(RuHotkeys);
+  private readonly hotkeys = inject(RubyHotkeys);
   /** `aria-keyshortcuts` wants modifier names, with Meta for ⌘. */
   protected readonly aria = computed(() =>
     shortcutKeys(this.shortcut())
@@ -197,17 +197,19 @@ export class RuHotkey {
 
 /**
  * Pushes a hotkey scope while the host is in the page. Put it on an overlay's panel so its keys
- * win over the page's. Modal by default; `ruHotkeyScopeModal="false"` lets other keys fall through.
+ * win over the page's. Modal by default; `rubyHotkeyScopeModal="false"` lets other keys fall through.
  *
- *   <div ruDialog ruHotkeyScope="rename">…</div>
+ *   <div rubyDialog rubyHotkeyScope="rename">…</div>
  */
-@Directive({ selector: '[ruHotkeyScope]' })
-export class RuHotkeyScope {
-  readonly name = input.required<string>({ alias: 'ruHotkeyScope' });
-  readonly modal = input(true, { alias: 'ruHotkeyScopeModal', transform: booleanAttribute });
+@Directive({ selector: '[rubyHotkeyScope]' })
+export class RubyHotkeyScope {
+  readonly name = input.required<string>({ alias: 'rubyHotkeyScope' });
+  readonly modal = input(true, { alias: 'rubyHotkeyScopeModal', transform: booleanAttribute });
 
   constructor() {
-    const hotkeys = inject(RuHotkeys);
+    const hotkeys = inject(RubyHotkeys);
     effect((onCleanup) => onCleanup(hotkeys.enter(this.name(), { modal: this.modal() })));
   }
 }
+
+export const RubyHotkeyImports = [RubyHotkey, RubyHotkeyScope] as const;

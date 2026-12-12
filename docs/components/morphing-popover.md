@@ -1,8 +1,8 @@
 ---
 name: Morphing popover
 group: Showpieces
-classes: [RuMorphPopover]
-selectors: [ru-morph-popover]
+classes: [RubyMorphPopover]
+selectors: [ruby-morph-popover]
 showcase: /show-morph-popover
 summary: A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list
 layer: trigger as its button, card +1
@@ -24,18 +24,18 @@ fading in after the shape has grown.
 ## Quick start
 
 ```ts
-import { RuMorphPopover, ruShare } from '@reazndev/ruby-ui';
-// imports: [RuMorphPopover]
+import { RubyMorphPopover, rubyShare } from '@reazndev/ruby-ui';
+// imports: [RubyMorphPopover]
 ```
 
 ```html
-<ru-morph-popover label="Share" [icon]="ruShare">
+<ruby-morph-popover label="Share" [icon]="rubyShare">
   <div class="share">…share targets…</div>
-</ru-morph-popover>
+</ruby-morph-popover>
 
-<ru-morph-popover variant="corner" label="New" [icon]="ruPlus" [(open)]="open">
+<ruby-morph-popover variant="corner" label="New" [icon]="rubyPlus" [(open)]="open">
   <div class="menu">…items…</div>
-</ru-morph-popover>
+</ruby-morph-popover>
 ```
 
 ## API
@@ -43,7 +43,7 @@ import { RuMorphPopover, ruShare } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-morph-popover` | `variant: 'pill' \| 'corner' = 'pill'`<br>`label: string = required`<br>`icon: RuIconData = required`<br>`[(open)]: boolean = false` |
+| `ruby-morph-popover` | `variant: 'pill' \| 'corner' = 'pill'`<br>`label: string = required`<br>`icon: RubyIconData = required`<br>`[(open)]: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -64,16 +64,16 @@ import { RuMorphPopover, ruShare } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Parent controls the open state, for example to close after an action -->
-<ru-morph-popover variant="corner" label="New" [icon]="ruPlus" [(open)]="newOpen">
+<ruby-morph-popover variant="corner" label="New" [icon]="rubyPlus" [(open)]="newOpen">
   <div class="menu">
-    <button ruButton variant="ghost" [icon]="ruListChecks" (click)="newIssue(); newOpen.set(false)">Issue</button>
-    <button ruButton variant="ghost" [icon]="ruFolder">Project</button>
+    <button rubyButton variant="ghost" [icon]="rubyListChecks" (click)="newIssue(); newOpen.set(false)">Issue</button>
+    <button rubyButton variant="ghost" [icon]="rubyFolder">Project</button>
   </div>
-</ru-morph-popover>
+</ruby-morph-popover>
 
 <!-- A pill at the end of a toolbar: the card opens toward the roomier side of the viewport -->
 <div class="stage-row end">
-  <ru-morph-popover label="Share" [icon]="ruShare">…</ru-morph-popover>
+  <ruby-morph-popover label="Share" [icon]="rubyShare">…</ruby-morph-popover>
 </div>
 ```
 

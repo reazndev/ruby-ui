@@ -1,11 +1,11 @@
 import { Injectable, OnDestroy, computed, signal } from '@angular/core';
-import { RuToolStatus } from '@reazndev/ruby-ui';
+import { RubyToolStatus } from '@reazndev/ruby-ui';
 import { DEMO_ANSWER, DEMO_THOUGHTS, FakeStream, fakeStream, wait } from './ai';
 
 export interface DemoTool {
   readonly label: string;
   readonly meta: string;
-  readonly status: RuToolStatus;
+  readonly status: RubyToolStatus;
 }
 
 export interface DemoMessage {

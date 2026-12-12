@@ -1,6 +1,6 @@
 @use '../../../../styles/shape';
 
-.ru-top-bar {
+.ruby-top-bar {
   --bar-h: calc(48px * var(--density));
   position: sticky;
   top: 0;
@@ -8,7 +8,7 @@
   display: block;
   // Inside a sidebar main panel, bleed into its padding so the pill sits inset from the panel
   // edges once instead of double-padded, with balanced breathing room below it.
-  margin: calc(-1 * var(--ru-panel-pad-y, 0px)) calc(-1 * var(--ru-panel-pad-x, 0px)) calc(var(--ru-panel-pad-y, 20px) * 0.5);
+  margin: calc(-1 * var(--ruby-panel-pad-y, 0px)) calc(-1 * var(--ruby-panel-pad-x, 0px)) calc(var(--ruby-panel-pad-y, 20px) * 0.5);
   padding: 10px 10px 0;
   transition: transform var(--t-enter) var(--ease-out);
 
@@ -19,7 +19,7 @@
 }
 
 // A +1 pill inset from the edges.
-.ru-top-bar-row {
+.ruby-top-bar-row {
   @include shape.paint('f1');
   position: relative;
   display: flex;
@@ -30,8 +30,8 @@
   border-radius: var(--r);
 
   // When a button leads the bar, match the right edge's 8px inset instead of doubling its padding.
-  &:has(> .ru-shape-ring + :is(.ru-btn, .ru-side-trigger)),
-  &:not([data-shaped]):has(> :first-child:is(.ru-btn, .ru-side-trigger)) {
+  &:has(> .ruby-shape-ring + :is(.ruby-btn, .ruby-side-trigger)),
+  &:not([data-shaped]):has(> :first-child:is(.ruby-btn, .ruby-side-trigger)) {
     padding-left: 8px;
   }
 }

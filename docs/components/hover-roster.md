@@ -1,8 +1,8 @@
 ---
 name: Hover roster
 group: Data display
-classes: [RuRoster, RuLetterRoll]
-selectors: [ru-roster, ru-letter-roll]
+classes: [RubyRoster, RubyLetterRoll]
+selectors: [ruby-roster, ruby-letter-roll]
 showcase: /sig-roster
 summary: An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter
 layer: none (the tray variant sits in a −1 well; the stack tooltip is +1)
@@ -24,14 +24,14 @@ of travel. Three looks: a display name, a tray and a fanning stack.
 ## Quick start
 
 ```ts
-import { RuAutoSkeleton, RuRoster, RuRosterPerson } from '@reazndev/ruby-ui';
-// imports: [RuRoster] (add RuAutoSkeleton for [ruSkeleton])
+import { RubyAutoSkeleton, RubyRoster, RubyRosterPerson } from '@reazndev/ruby-ui';
+// imports: [RubyRoster] (add RubyAutoSkeleton for [rubySkeleton])
 
-team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/people/theo.jpg' }];
+team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '/people/deniz.jpg' }];
 ```
 
 ```html
-<ru-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
+<ruby-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
 ```
 
 ## API
@@ -39,8 +39,8 @@ team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-roster` (RuRoster) | `people: readonly RuRosterPerson[] = required`<br>`variant: 'display' \| 'tray' \| 'stack' = 'display'`<br>`label: string = ''`<br>`max: number = Infinity`<br>`(picked): RuRosterPerson` |
-| `ru-letter-roll` (RuLetterRoll) | `text: string = required`<br>`direction: number = 1` |
+| `ruby-roster` (RubyRoster) | `people: readonly RubyRosterPerson[] = required`<br>`variant: 'display' \| 'tray' \| 'stack' = 'display'`<br>`label: string = ''`<br>`max: number = Infinity`<br>`(picked): RubyRosterPerson` |
+| `ruby-letter-roll` (RubyLetterRoll) | `text: string = required`<br>`direction: number = 1` |
 <!-- api:end -->
 
 ## Options
@@ -53,19 +53,19 @@ team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/
 
 - `max` shows that many avatars; the rest gather in a `+N` chip. The default shows all.
 - `label` is the group's name. In `display` and `tray` it is the rolling name while no avatar is hot.
-- `RuRosterPerson.hue` takes a palette name (`ruby`, `teal`, `amber`…). Unset, the hues cycle.
+- `RubyRosterPerson.hue` takes a palette name (`ruby`, `teal`, `amber`…). Unset, the hues cycle.
 
 ## Patterns
 
 ```html
 <!-- Header: one name at a time -->
-<ru-roster [people]="team" label="Team" />
+<ruby-roster [people]="team" label="Team" />
 
 <!-- Dense panel with overflow -->
-<ru-roster [people]="team" variant="tray" [max]="5" label="Design" />
+<ruby-roster [people]="team" variant="tray" [max]="5" label="Design" />
 
 <!-- Loading: avatars become bones, the label stays -->
-<ru-roster [people]="team" variant="stack" [ruSkeleton]="loading()" label="Design" />
+<ruby-roster [people]="team" variant="stack" [rubySkeleton]="loading()" label="Design" />
 ```
 
 ## Design advice
@@ -82,13 +82,14 @@ team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/
 - Arrow keys move between avatars (roving focus). Focus shows the name the same way hover does.
 - The rolling name is decorative. The group's `label` names the group for screen readers.
 - The `+N` chip is an image labelled "N more"; it is not a button.
-- Motion: the name rolls in the direction of travel. The display dot slides to the hot avatar. The
-  stack fans out, and the tooltip slides between avatars with a light blur. The tray's hot avatar grows.
+- The name rolls in the direction of travel. The display dot slides to the hovered avatar.
+  The stack fans out and the tooltip slides between avatars. In the tray, the hovered avatar
+  grows and stays enlarged during a press.
 
 ## Gotchas
 
 - `people` is tracked by `name`. Names must be unique or rows can be reused for the wrong person.
 - Photos get `alt=""`: the avatar's button carries the name, so the photo is decoration.
 - `picked` emits the person object, not an index.
-- Loading needs `RuAutoSkeleton` in `imports`; `[ruSkeleton]` is its input, not the roster's.
-- `ru-letter-roll` is the rolling text on its own. It is decorative (`aria-hidden`); put the accessible text on the control that drives it.
+- Loading needs `RubyAutoSkeleton` in `imports`; `[rubySkeleton]` is its input, not the roster's.
+- `ruby-letter-roll` is the rolling text on its own. It is decorative (`aria-hidden`); put the accessible text on the control that drives it.

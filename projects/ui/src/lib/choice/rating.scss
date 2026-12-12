@@ -46,7 +46,7 @@
 
 // A preview shows lighter until picked. The lighter paint is mixed, not faded: wells fading back
 // in under a shrinking translucent fill would show through it.
-:host([data-hovered]) ru-fuse ::ng-deep .ru-fuse-surface {
+:host([data-hovered]) ruby-fuse ::ng-deep .ruby-fuse-surface {
   --s-top: color-mix(in oklab, var(--pri-top) 60%, var(--page));
   --s-bot: color-mix(in oklab, var(--pri-bot) 60%, var(--page));
   --s-ring: color-mix(in oklab, var(--pri-ring) 60%, var(--page));

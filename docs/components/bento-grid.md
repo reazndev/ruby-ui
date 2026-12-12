@@ -1,8 +1,8 @@
 ---
 name: Bento grid
 group: Layout and surfaces
-classes: [RuBento, RuBentoItem]
-selectors: [ru-bento, [ruBentoItem]]
+classes: [RubyBento, RubyBentoItem]
+selectors: [ruby-bento, [rubyBentoItem]]
 showcase: /lay-bento
 summary: A grid of cards with column and row spans that folds to two and then one column as the container narrows; reach for it for dashboard or project tiles of different sizes
 layer: none
@@ -16,28 +16,28 @@ A 4-column grid of cells that span several columns and rows, so a few large tile
 ## Use it when / not when
 
 - Tiles of different sizes: a headline metric, a project hero and small counters.
-- Equal-sized cards in a grid: [stack-cluster-grid](stack-cluster-grid.md) `ru-grid`.
+- Equal-sized cards in a grid: [stack-cluster-grid](stack-cluster-grid.md) `ruby-grid`.
 - A photo or video in one cell: [aspect-frame](aspect-frame.md).
 - A list of rows: not a bento.
 
 ## Quick start
 
 ```ts
-import { RuBento, RuBentoItem, RuCard } from '@reazndev/ruby-ui';
-// imports: [RuBento, RuBentoItem, RuCard]
+import { RubyBentoImports, RubyCardImports } from '@reazndev/ruby-ui';
+// imports: [RubyBentoImports, RubyCardImports]
 ```
 
 ```html
-<ru-bento>
-  <ru-card ruBentoItem cols="2" rows="2">
-    <div ruCardHeader>Projects</div>
+<ruby-bento>
+  <ruby-card rubyBentoItem cols="2" rows="2">
+    <div rubyCardHeader>Projects</div>
     <span>Ruby UI</span>
-  </ru-card>
-  <ru-card ruBentoItem layer="0">
-    <div ruCardHeader>Issues</div>
+  </ruby-card>
+  <ruby-card rubyBentoItem layer="0">
+    <div rubyCardHeader>Issues</div>
     <span>14</span>
-  </ru-card>
-</ru-bento>
+  </ruby-card>
+</ruby-bento>
 ```
 
 ## API
@@ -45,18 +45,18 @@ import { RuBento, RuBentoItem, RuCard } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-bento` (RuBento) | `columns: number = 4`<br>`rowHeight: string = '136px'` |
-| `[ruBentoItem]` (RuBentoItem) | `cols: number = 1`<br>`rows: number = 1` |
+| `ruby-bento` (RubyBento) | `columns: number = 4`<br>`rowHeight: string = '136px'` |
+| `[rubyBentoItem]` (RubyBentoItem) | `cols: number = 1`<br>`rows: number = 1` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Default | Meaning |
 |---|---|---|
-| `columns` (`ru-bento`) | `4` (1 to 4) | Track count. `1` and `2` never fold |
-| `rowHeight` (`ru-bento`) | `136px` | Height of one row track. A span of two rows is two tracks plus one gap |
-| `cols` (`ruBentoItem`) | `1` (1 to 4) | Column span |
-| `rows` (`ruBentoItem`) | `1` (1 to 4) | Row span |
+| `columns` (`ruby-bento`) | `4` (1 to 4) | Track count. `1` and `2` never fold |
+| `rowHeight` (`ruby-bento`) | `136px` | Height of one row track. A span of two rows is two tracks plus one gap |
+| `cols` (`rubyBentoItem`) | `1` (1 to 4) | Column span |
+| `rows` (`rubyBentoItem`) | `1` (1 to 4) | Row span |
 
 Folding, for `columns="4"`: below 640px of container width the grid is 2 columns and cells of 3 or 4
 columns span 2. Below 300px it is one column.
@@ -65,23 +65,23 @@ columns span 2. Below 300px it is one column.
 
 ```html
 <!-- Hero tile with a corner action -->
-<ru-bento rowHeight="150px">
-  <ru-card ruBentoItem cols="2" rows="2">
-    <div ruCardHeader>Projects</div>
+<ruby-bento rowHeight="150px">
+  <ruby-card rubyBentoItem cols="2" rows="2">
+    <div rubyCardHeader>Projects</div>
     <span class="hero">Ruby UI</span>
-    <button ruCardAction ruIconButton round variant="secondary" [icon]="arrowUpRight" aria-label="Open"></button>
-  </ru-card>
-  <ru-card ruBentoItem layer="0">…</ru-card>
-</ru-bento>
+    <button rubyCardAction rubyIconButton round variant="secondary" [icon]="arrowUpRight" aria-label="Open"></button>
+  </ruby-card>
+  <ruby-card rubyBentoItem layer="0">…</ruby-card>
+</ruby-bento>
 
 <!-- A cell notched into its neighbour: the corner action sits at the bottom right -->
-<ru-card ruBentoItem notch="bottom-right">
-  <div ruCardHeader>Credits</div>
-  <button ruCardAction ruIconButton round variant="secondary" [icon]="plus" aria-label="Add"></button>
-</ru-card>
+<ruby-card rubyBentoItem notch="bottom-right">
+  <div rubyCardHeader>Credits</div>
+  <button rubyCardAction rubyIconButton round variant="secondary" [icon]="plus" aria-label="Add"></button>
+</ruby-card>
 
 <!-- A two-column grid that never folds -->
-<ru-bento [columns]="2">…</ru-bento>
+<ruby-bento [columns]="2">…</ruby-bento>
 ```
 
 ## Design advice
@@ -101,7 +101,7 @@ columns span 2. Below 300px it is one column.
 ## Gotchas
 
 - `cols` and `rows` are clamped to 1 to 4 without an error.
-- Apply `ruBentoItem` to the direct child of `ru-bento`. Don't set grid placement on that cell
+- Apply `rubyBentoItem` to the direct child of `ruby-bento`. Don't set grid placement on that cell
   yourself.
-- `ru-bento` is an inline-size container, so it takes its width from its parent. Inside a
+- `ruby-bento` is an inline-size container, so it takes its width from its parent. Inside a
   shrink-to-fit parent it collapses.

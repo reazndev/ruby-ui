@@ -1,0 +1,34 @@
+@mixin frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--h-md);
+  border-radius: var(--r);
+  color: var(--fg);
+  cursor: text;
+
+  > ruby-icon {
+    flex: none;
+    font-size: 16px;
+    color: var(--fg-3);
+    transition: color var(--t-hover) var(--ease-out);
+  }
+  &:focus-within > ruby-icon:first-of-type { color: var(--fg-2); }
+  &:focus-within { --s-focus: 1; }
+  $disabled: ':has(:is(.ruby-input, .ruby-textarea, .ruby-nf-input):disabled)';
+  &#{$disabled} {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+  @media (hover: hover) {
+    &:is([data-hover], :hover):where(:not(#{$disabled})) {
+      --s-ring: var(--n1-hover-ring);
+    }
+  }
+  &:has([aria-invalid='true']) {
+    --s-ring: var(--danger-line);
+    --focus: var(--danger);
+  }
+}

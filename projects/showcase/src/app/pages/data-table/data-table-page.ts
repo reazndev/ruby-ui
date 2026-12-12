@@ -1,18 +1,18 @@
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuButton,
-  RuCell,
-  RuColumn,
-  RuSegmented,
-  RuSort,
-  RuStatusDot,
-  RuSwitch,
-  RuTable,
-  RuTableLook,
-  RuTableNarrow,
-  RuToggle,
-  ruRotateCw,
+  RubyButton,
+  RubyCell,
+  RubyColumn,
+  RubySegmented,
+  RubySort,
+  RubyStatusDot,
+  RubySwitch,
+  RubyTable,
+  RubyTableLook,
+  RubyTableNarrow,
+  RubyToggle,
+  rubyRotateCw,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { USAGE, Usage } from '../data-shared/demo-data';
@@ -22,7 +22,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
 
 @Component({
   selector: 'sc-data-table-page',
-  imports: [SC_KIT, RuTable, RuCell, RuStatusDot, RuButton, RuSegmented, RuToggle, RuSwitch, DecimalPipe, NgTemplateOutlet],
+  imports: [SC_KIT, RubyTable, RubyCell, RubyStatusDot, RubyButton, RubySegmented, RubyToggle, RubySwitch, DecimalPipe, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Table" lede="Sort, select, scroll.">
@@ -40,27 +40,27 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
 
       <sc-section title="Try it">
         <div class="controls">
-          <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'lines')" aria-label="Look">
-            <button ruToggle="lines">Lines</button>
-            <button ruToggle="panel">Panel</button>
-            <button ruToggle="pills">Pills</button>
-          </ru-segmented>
-          <ru-segmented [value]="density()" (valueChange)="density.set($event ?? 'regular')" aria-label="Density">
-            <button ruToggle="regular">Regular</button>
-            <button ruToggle="compact">Compact</button>
-          </ru-segmented>
-          <ru-segmented [value]="narrow()" (valueChange)="narrow.set($event ?? 'scroll')" aria-label="Below 520px">
-            <button ruToggle="scroll">Scroll</button>
-            <button ruToggle="stack">Stack</button>
-          </ru-segmented>
-          <ru-segmented [value]="load.rows()" (valueChange)="load.rows.set($event ?? 'data')" aria-label="Rows">
-            <button ruToggle="data">Rows</button>
-            <button ruToggle="empty">Empty</button>
-          </ru-segmented>
-          <ru-switch [checked]="selectable()" (checkedChange)="selectable.set($event)">Selectable</ru-switch>
-          <button ruButton [icon]="reloadIcon" [disabled]="load.loading()" (click)="load.reload()">Reload</button>
+          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'lines')" aria-label="Look">
+            <button rubyToggle="lines">Lines</button>
+            <button rubyToggle="panel">Panel</button>
+            <button rubyToggle="pills">Pills</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="density()" (valueChange)="density.set($event ?? 'regular')" aria-label="Density">
+            <button rubyToggle="regular">Regular</button>
+            <button rubyToggle="compact">Compact</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="narrow()" (valueChange)="narrow.set($event ?? 'scroll')" aria-label="Below 520px">
+            <button rubyToggle="scroll">Scroll</button>
+            <button rubyToggle="stack">Stack</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="load.rows()" (valueChange)="load.rows.set($event ?? 'data')" aria-label="Rows">
+            <button rubyToggle="data">Rows</button>
+            <button rubyToggle="empty">Empty</button>
+          </ruby-segmented>
+          <ruby-switch [checked]="selectable()" (checkedChange)="selectable.set($event)">Selectable</ruby-switch>
+          <button rubyButton [icon]="reloadIcon" [disabled]="load.loading()" (click)="load.reload()">Reload</button>
         </div>
-        <ru-table
+        <ruby-table
           class="demo"
           [look]="look()"
           [density]="density()"
@@ -72,20 +72,20 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
           [(selection)]="pickedD"
           [(sort)]="sortD"
         >
-          <ng-template ruCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
-          <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
-        </ru-table>
+          <ng-template rubyCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
+          <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
+        </ruby-table>
       </sc-section>
 
       <sc-section title="Sticky header">
-        <ru-table class="demo tall" look="panel" [data]="many" [columns]="columns" selectable>
-          <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
-        </ru-table>
+        <ruby-table class="demo tall" look="panel" [data]="many" [columns]="columns" selectable>
+          <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
+        </ruby-table>
       </sc-section>
     </sc-page>
 
     <ng-template #demo let-look="look" let-density="density" let-narrow="narrow" let-sel="sel" let-sort="sort">
-      <ru-table
+      <ruby-table
         class="demo"
         [look]="look"
         [density]="density"
@@ -99,13 +99,13 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
         (sortChange)="sort.set($event)"
       >
         @if (look !== 'pills') {
-          <ng-template ruCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
+          <ng-template rubyCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
         }
-        <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
-      </ru-table>
+        <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
+      </ruby-table>
     </ng-template>
     <ng-template #status let-row>
-      <span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span>
+      <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
     </ng-template>
   `,
   styles: `
@@ -119,7 +119,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
 export class DataTablePage {
   protected readonly rows = USAGE;
   protected readonly many = Array.from({ length: 5 }, (_, i) => USAGE.map((u) => ({ ...u, id: u.id + i * 10 }))).flat();
-  protected readonly columns: RuColumn<Usage>[] = [
+  protected readonly columns: RubyColumn<Usage>[] = [
     { key: 'provider', label: 'Provider', sortable: true },
     { key: 'model', label: 'Model' },
     { key: 'status', label: 'Status', sortable: true },
@@ -127,20 +127,20 @@ export class DataTablePage {
     { key: 'tokens', label: 'Tokens', numeric: true, sortable: true },
     { key: 'cost', label: 'Cost', numeric: true, sortable: true, value: (r) => r.cost },
   ];
-  protected readonly reloadIcon = ruRotateCw;
+  protected readonly reloadIcon = rubyRotateCw;
 
   protected readonly pickedA = signal<readonly Usage[]>([USAGE[1]]);
   protected readonly pickedB = signal<readonly Usage[]>([]);
   protected readonly pickedC = signal<readonly Usage[]>([USAGE[2], USAGE[3]]);
   protected readonly pickedD = signal<readonly Usage[]>([]);
-  protected readonly sortA = signal<RuSort | null>({ key: 'tokens', dir: 'desc' });
-  protected readonly sortB = signal<RuSort | null>(null);
-  protected readonly sortC = signal<RuSort | null>(null);
-  protected readonly sortD = signal<RuSort | null>(null);
+  protected readonly sortA = signal<RubySort | null>({ key: 'tokens', dir: 'desc' });
+  protected readonly sortB = signal<RubySort | null>(null);
+  protected readonly sortC = signal<RubySort | null>(null);
+  protected readonly sortD = signal<RubySort | null>(null);
 
-  protected readonly look = signal<RuTableLook>('lines');
+  protected readonly look = signal<RubyTableLook>('lines');
   protected readonly density = signal<'regular' | 'compact'>('regular');
-  protected readonly narrow = signal<RuTableNarrow>('scroll');
+  protected readonly narrow = signal<RubyTableNarrow>('scroll');
   protected readonly selectable = signal(true);
   protected readonly load = demoLoad(USAGE);
 

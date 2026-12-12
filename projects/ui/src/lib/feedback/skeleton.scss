@@ -3,8 +3,8 @@
 // The light sweep: a soft band that crosses left to right, then rests a moment. Translates a full
 // width off-screen at both ends so the loop reset never shows at the edges. Holds still at Instant
 // (and so under reduced motion).
-.ru-skeleton-sweep,
-.ru-bones-sweep {
+.ruby-skeleton-sweep,
+.ruby-bones-sweep {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -15,19 +15,19 @@
     inset: 0;
     background: linear-gradient(100deg, transparent 35%, var(--p1-hl) 50%, transparent 65%) no-repeat;
     opacity: 0.8;
-    animation: ru-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) var(--phase, 0ms) infinite;
+    animation: ruby-skeleton-sweep calc(1.8s * var(--speed)) var(--ease-io) var(--phase, 0ms) infinite;
   }
 }
-.ru-skeleton-sweep {
+.ruby-skeleton-sweep {
   border-radius: inherit;
 }
-@keyframes ru-skeleton-sweep {
+@keyframes ruby-skeleton-sweep {
   0% { translate: -100% 0; }
   75%, 100% { translate: 100% 0; }
 }
 
 // A block placed by hand.
-.ru-skeleton {
+.ruby-skeleton {
   display: block;
   position: relative;
   width: 100%;
@@ -48,7 +48,7 @@
     height: 40px;
     border-radius: 50%;
   }
-  &[data-still] > .ru-skeleton-sweep { display: none; }
+  &[data-still] > .ruby-skeleton-sweep { display: none; }
 }
 
 // Initial mount delay: hides placeholder sample data before bones appear, so fake text never flashes
@@ -68,11 +68,11 @@
   }
 }
 
-[data-ru-skeleton='pending'] {
+[data-ruby-skeleton='pending'] {
   pointer-events: none;
   user-select: none;
   @include clear-text;
-  & :is(img, video, canvas, iframe, ru-icon, ru-avatar, ru-status-dot, button, input, textarea, select, progress, meter, svg:not(.ru-shape, .ru-shape-ring), [rubone]):not([ruskeletonskip], [ruskeletonskip] *) {
+  & :is(img, video, canvas, iframe, ruby-icon, ruby-avatar, ruby-status-dot, button, input, textarea, select, progress, meter, svg:not(.ruby-shape, .ruby-shape-ring), [rubone]):not([ruskeletonskip], [ruskeletonskip] *) {
     visibility: hidden !important;
   }
   & [ruskeletonskip],
@@ -84,9 +84,9 @@
 }
 
 // Auto skeleton, loading: the content keeps its layout but goes invisible; blocks hide their own
-// paint and text goes clear, while painted containers (cards, tiles) stay. `ruSkeletonSkip` keeps
+// paint and text goes clear, while painted containers (cards, tiles) stay. `rubySkeletonSkip` keeps
 // an element as it is.
-[data-ru-skeleton='loading'] {
+[data-ruby-skeleton='loading'] {
   pointer-events: none;
   user-select: none;
   @include clear-text;
@@ -99,21 +99,21 @@
     -webkit-text-fill-color: currentColor !important;
     pointer-events: auto;
   }
-  &[data-ru-bone],
-  & [data-ru-bone] {
+  &[data-ruby-bone],
+  & [data-ruby-bone] {
     visibility: hidden !important;
   }
 }
 
 // Synchronous color-read frame at the start of reveal: suppress CSS transitions so `getComputedStyle`
 // reads final colors instead of mid-transition transparent.
-[data-ru-skeleton='reveal-measure'],
-[data-ru-skeleton='reveal-measure'] * {
+[data-ruby-skeleton='reveal-measure'],
+[data-ruby-skeleton='reveal-measure'] * {
   transition: none !important;
 }
 
 // The bones of one region, portaled on document.body so the host's child list and stacking stay intact.
-ru-bones {
+ruby-bones {
   position: fixed;
   left: 0;
   top: 0;

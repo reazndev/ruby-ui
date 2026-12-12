@@ -1,8 +1,8 @@
 ---
 name: Button
 group: Actions
-classes: [RuButton]
-selectors: [button[ruButton], a[ruButton]]
+classes: [RubyButton]
+selectors: [button[rubyButton], a[rubyButton]]
 showcase: /act-button
 summary: A pill button with a label that runs an action; `primary` marks the one call to action in a view
 layer: +1 for primary, danger and float; secondary is a flat fill, ghost has no layer
@@ -21,19 +21,18 @@ either side and a loading state.
 - A main action plus related ones in a menu: [split-button](split-button.md).
 - On/off state (Bold, Mute): [toggle-button](toggle-button.md).
 - A destructive action that needs friction instead of a dialog: [hold-to-confirm-button](hold-to-confirm-button.md).
-- Going to another page inside running text: [link](link.md). A button-styled `<a ruButton>` is fine
+- Going to another page inside running text: [link](link.md). A button-styled `<a rubyButton>` is fine
   for navigation that should look like an action (Get started →).
 
 ## Quick start
 
 ```ts
-import { RuButton, ruPlus } from '@reazndev/ruby-ui';
-// imports: [RuButton]
+import { RubyButtonImports } from '@reazndev/ruby-ui';
+// imports: [RubyButtonImports]
 ```
 
 ```html
-<button ruButton variant="primary" [icon]="plus">New issue</button>
-<button ruButton>Cancel</button>
+<button rubyButton variant="primary">Save</button>
 ```
 
 ## API
@@ -41,7 +40,7 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruButton], a[ruButton]` as ruButton | `variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'secondary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`icon: RuIconData \| null = null`<br>`iconEnd: RuIconData \| null = null`<br>from primitive: disabled, loading |
+| `button[rubyButton], a[rubyButton]` as rubyButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'secondary'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`icon: RubyIconData \| null = null`<br>`iconEnd: RubyIconData \| null = null`<br>from primitive: disabled, loading |
 <!-- api:end -->
 
 ## Options
@@ -49,13 +48,14 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 | Variant | Looks like | Use it for |
 |---|---|---|
 | `secondary` (default) | Quiet neutral fill, does not stand out | Most buttons: Cancel, Duplicate, Export |
-| `primary` | Ruby pillow cap | The one call to action of a view or dialog |
-| `danger` | Red pillow cap | The confirming step of a destructive action |
+| `primary` | Ruby cap with a soft highlight at the top center | The one call to action of a view or dialog |
+| `danger` | Red cap with the same soft highlight | The confirming step of a destructive action |
 | `float` | +1 popup paint | Controls over photos and video, so they stay readable |
 | `ghost` | No fill until hover | Dense rows, tertiary actions, inside cards and lists |
 
 - `size`: `md` for forms and dialogs, `sm` for table rows, toolbars and dense panels, `lg` for
   hero and marketing sections.
+- Leading and trailing icons use the label’s font size. The capital letters sit level with the icon.
 - `disabled="soft"`: looks disabled but stays focusable (ng-primitives soft disable), so a tooltip
   can explain why. Plain `disabled` removes it from the tab order.
 
@@ -64,16 +64,16 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 ```html
 <!-- Dialog or form footer: quiet first, call to action last -->
 <div class="actions">
-  <button ruButton (click)="close()">Cancel</button>
-  <button ruButton variant="primary" type="submit" [loading]="saving()">Save changes</button>
+  <button rubyButton (click)="close()">Cancel</button>
+  <button rubyButton variant="primary" type="submit" [loading]="saving()">Save changes</button>
 </div>
 
 <!-- Icons: leading glyph for the verb, trailing arrow for direction -->
-<button ruButton variant="primary" [icon]="upload">Upload</button>
-<a ruButton variant="ghost" href="/docs" [iconEnd]="arrowRight">Docs</a>
+<button rubyButton variant="primary" [icon]="upload">Upload</button>
+<a rubyButton variant="ghost" href="/docs" [iconEnd]="arrowRight">Docs</a>
 
 <!-- Explain a blocked action -->
-<button ruButton variant="primary" disabled="soft" ruTooltip="Fill in a name first">Create</button>
+<button rubyButton variant="primary" disabled="soft" rubyTooltip="Fill in a name first">Create</button>
 ```
 
 ## Design advice
@@ -90,16 +90,20 @@ import { RuButton, ruPlus } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- Copy, toggle and hold buttons use the same spacing between the leading icon and the label.
 - Keyboard, focus ring and pressed state come from ng-primitives; nothing to add.
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. Announce the result yourself (for
   example with a toast or the live announcer) if it is not visible.
-- An `<a ruButton>` keeps link semantics; use it for navigation, `<button>` for actions.
-- Motion: hover brightens and pushes the button back a little, press pushes it further, the spinner crossfades with the
-  label. All durations follow the global speed; nothing to configure.
+- An `<a rubyButton>` keeps link semantics; use it for navigation, `<button>` for actions.
+- The face, label and icon scale together on hover and press. The label keeps its position
+  relative to the icon when the button returns to rest. The hit area and focus ring stay fixed.
+  On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
+  and shifts the light to the lower rim.
+  The label and spinner both enter from below and exit through the top. At Instant they swap in place.
 
 ## Gotchas
 
 - `type` defaults to `button`, not `submit`. Set `type="submit"` on the form's submit button.
 - Don't swap the label to "Saving…" yourself; `loading` swaps in a spinner at the same width.
-- Pass icons as data (`[icon]="ruPlus"`), not as a nested `<ru-icon>` in the content, so spacing and
+- Pass icons as data (`[icon]="rubyPlus"`), not as a nested `<ruby-icon>` in the content, so spacing and
   the loading swap work.

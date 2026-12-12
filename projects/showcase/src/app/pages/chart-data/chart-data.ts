@@ -1,4 +1,4 @@
-import { RuChartSeries } from '@reazndev/ruby-ui';
+import { RubyChartSeries } from '@reazndev/ruby-ui';
 
 /** Demo data for the chart pages: seeded, so screenshots stay the same between runs. */
 function seeded(seed: number): () => number {
@@ -31,7 +31,7 @@ export function dayLabels(n: number): Date[] {
 }
 
 /** Requests this period and the period before. */
-export function requests(n: number): RuChartSeries[] {
+export function requests(n: number): RubyChartSeries[] {
   return [
     { name: 'This period', values: daily(n, 4200, 0.35, 7) },
     { name: 'Last period', values: daily(n, 3600, 0.1, 19), slot: 2 },
@@ -39,7 +39,7 @@ export function requests(n: number): RuChartSeries[] {
 }
 
 /** Tokens per model, for stacks. */
-export function tokensByModel(n: number): RuChartSeries[] {
+export function tokensByModel(n: number): RubyChartSeries[] {
   return [
     { name: 'Opus', values: daily(n, 52000, 0.4, 3) },
     { name: 'Sonnet', values: daily(n, 38000, 0.15, 11) },

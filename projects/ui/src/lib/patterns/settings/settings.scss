@@ -1,17 +1,17 @@
-// Settings section and rows. The section is a small `ru-section` (`size="sm"`).
-.ru-settings {
+// Settings section and rows. The section is a small `ruby-section` (`size="sm"`).
+.ruby-settings {
   display: block;
   color: var(--fg);
   font: 400 14px/1.45 var(--font);
 }
 
-.ru-settings-card {
+.ruby-settings-card {
   position: relative;
   display: flex;
   flex-direction: column;
 }
 
-.ru-settings-row {
+.ruby-settings-row {
   position: relative;
   display: flex;
   flex-wrap: wrap;
@@ -26,7 +26,7 @@
   }
 }
 
-.ru-settings-text {
+.ruby-settings-text {
   display: flex;
   flex: 1 1 200px;
   flex-direction: column;
@@ -34,16 +34,16 @@
   min-width: 0;
 }
 // Its own color, not inherited: the label stays readable while the card is a skeleton.
-.ru-settings-label {
+.ruby-settings-label {
   color: var(--fg);
   font-weight: 550;
 }
-.ru-settings-desc {
+.ruby-settings-desc {
   color: var(--fg-2);
   font-size: 13px;
   text-wrap: pretty;
 }
-.ru-settings-control {
+.ruby-settings-control {
   display: flex;
   flex: none;
   align-items: center;
@@ -55,7 +55,7 @@
 
 // Short controls (a switch, a checkbox, a button) stay beside the label on narrow rows; only wide
 // controls such as fields, selects and sliders drop below it.
-.ru-settings-row:has(> .ru-settings-control > :is(.ru-switch, .ru-checkbox, .ru-btn):only-child) {
+.ruby-settings-row:has(> .ruby-settings-control > :is(.ruby-switch, .ruby-checkbox, .ruby-btn):only-child) {
   flex-wrap: nowrap;
-  .ru-settings-text { flex-basis: 0; }
+  .ruby-settings-text { flex-basis: 0; }
 }

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { RuButton, RuLayer, RuShape, RuTransitionName, ruArrowLeft } from '@reazndev/ruby-ui';
+import { RubyButton, RubyLayer, RubyShape, RubyTransitionName, rubyArrowLeft } from '@reazndev/ruby-ui';
 
 export const BASE = '/fx-view-transitions';
 
@@ -32,12 +32,12 @@ const SCREEN_STYLES = `
 /** Projects tab: cards that morph into their detail page. */
 @Component({
   selector: 'sc-vt-projects',
-  imports: [RouterLink, RuShape, RuLayer, RuTransitionName],
+  imports: [RouterLink, RubyShape, RubyLayer, RubyTransitionName],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="grid">
       @for (p of projects; track p.id) {
-        <a class="card" ruShape ruLayer="-1" [ruTransitionName]="p.id" [routerLink]="base + '/projects/' + p.id">
+        <a class="card" rubyShape rubyLayer="-1" [rubyTransitionName]="p.id" [routerLink]="base + '/projects/' + p.id">
           <span class="swatch" [style.background]="p.tone"></span>
           <span class="text">
             <b>{{ p.name }}</b>
@@ -68,12 +68,12 @@ export class VtProjects {
 /** A project's page. Its header shares the card's key, so the card morphs into it. */
 @Component({
   selector: 'sc-vt-project',
-  imports: [RouterLink, RuShape, RuLayer, RuButton, RuTransitionName],
+  imports: [RouterLink, RubyShape, RubyLayer, RubyButton, RubyTransitionName],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a ruButton variant="ghost" size="sm" [icon]="back" [routerLink]="base">All projects</a>
+    <a rubyButton variant="ghost" size="sm" [icon]="back" [routerLink]="base">All projects</a>
     @if (project(); as p) {
-      <div class="hero" ruShape ruLayer="-1" [ruTransitionName]="p.id">
+      <div class="hero" rubyShape rubyLayer="-1" [rubyTransitionName]="p.id">
         <span class="swatch" [style.background]="p.tone"></span>
         <div>
           <h3>{{ p.name }}</h3>
@@ -98,7 +98,7 @@ export class VtProject {
   private readonly id = toSignal(inject(ActivatedRoute).paramMap.pipe(map((p) => p.get('id'))));
   protected readonly project = computed(() => PROJECTS.find((p) => p.id === this.id()));
   protected readonly base = BASE;
-  protected readonly back = ruArrowLeft;
+  protected readonly back = rubyArrowLeft;
 }
 
 /** Activity tab. */

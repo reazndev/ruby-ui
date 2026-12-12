@@ -1,18 +1,18 @@
 import {
-  RU_SPEEDS,
-  RuCommand,
-  RuMotion,
-  RuTheme,
-  RuThemeMode,
-  ruCalendar,
-  ruDownload,
-  ruInbox,
-  ruKey,
-  ruMoon,
-  ruPalette,
-  ruSettings,
-  ruSun,
-  ruTimer,
+  RUBY_SPEEDS,
+  RubyCommand,
+  RubyMotion,
+  RubyTheme,
+  RubyThemeMode,
+  rubyCalendar,
+  rubyDownload,
+  rubyInbox,
+  rubyKey,
+  rubyMoon,
+  rubyPalette,
+  rubySettings,
+  rubySun,
+  rubyTimer,
 } from '@reazndev/ruby-ui';
 
 export interface Key {
@@ -57,31 +57,31 @@ export const EX_RANGES: readonly { id: ExRange; label: string; scale: number; tr
 
 /** The dashboard's commands: its actions, the demo app's pages and the appearance settings. */
 export function exCommands(
-  theme: RuTheme,
-  motion: RuMotion,
+  theme: RubyTheme,
+  motion: RubyMotion,
   run: { newKey: () => void; exportCsv: () => void; range: (r: ExRange) => void; go: (path: string) => void },
-): RuCommand[] {
-  const themes: [RuThemeMode, string, typeof ruSun][] = [
-    ['light', 'Light', ruSun],
-    ['dark', 'Dark', ruMoon],
+): RubyCommand[] {
+  const themes: [RubyThemeMode, string, typeof rubySun][] = [
+    ['light', 'Light', rubySun],
+    ['dark', 'Dark', rubyMoon],
   ];
   return [
-    { id: 'new-key', label: 'New key', icon: ruKey, group: 'Actions', keywords: ['create', 'api'], run: run.newKey },
-    { id: 'export', label: 'Export CSV', icon: ruDownload, group: 'Actions', run: run.exportCsv },
+    { id: 'new-key', label: 'New key', icon: rubyKey, group: 'Actions', keywords: ['create', 'api'], run: run.newKey },
+    { id: 'export', label: 'Export CSV', icon: rubyDownload, group: 'Actions', run: run.exportCsv },
     {
       id: 'range',
       label: 'Change range',
-      icon: ruCalendar,
+      icon: rubyCalendar,
       group: 'Actions',
       placeholder: 'Pick a range',
       children: EX_RANGES.map((r) => ({ id: `range-${r.id}`, label: r.label, run: () => run.range(r.id) })),
     },
-    { id: 'go-inbox', label: 'Inbox', icon: ruInbox, group: 'Go to', hint: '3', run: () => run.go('/ex-inbox') },
-    { id: 'go-settings', label: 'Settings', icon: ruSettings, group: 'Go to', run: () => run.go('/ex-settings') },
+    { id: 'go-inbox', label: 'Inbox', icon: rubyInbox, group: 'Go to', hint: '3', run: () => run.go('/ex-inbox') },
+    { id: 'go-settings', label: 'Settings', icon: rubySettings, group: 'Go to', run: () => run.go('/ex-settings') },
     {
       id: 'theme',
       label: 'Change theme',
-      icon: ruPalette,
+      icon: rubyPalette,
       group: 'Preferences',
       keywords: ['dark', 'light', 'appearance'],
       placeholder: 'Pick a theme',
@@ -90,11 +90,11 @@ export function exCommands(
     {
       id: 'speed',
       label: 'Motion speed',
-      icon: ruTimer,
+      icon: rubyTimer,
       group: 'Preferences',
       keywords: ['animation', 'reduce'],
       placeholder: 'Pick a speed',
-      children: RU_SPEEDS.map((s, i) => ({ id: `speed-${i}`, label: s.name, hint: `×${s.factor}`, run: () => motion.setSpeed(i) })),
+      children: RUBY_SPEEDS.map((s, i) => ({ id: `speed-${i}`, label: s.name, hint: `×${s.factor}`, run: () => motion.setSpeed(i) })),
     },
   ];
 }

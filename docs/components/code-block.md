@@ -1,8 +1,8 @@
 ---
 name: Code block
 group: Data display
-classes: [RuCodeBlock, RuCodeFrame, RuCodeTokens]
-selectors: [ru-code-block, ru-code-frame, [ruCodeTokens]]
+classes: [RubyCodeBlock, RubyCodeFrame, RubyCodeTokens]
+selectors: [ruby-code-block, ruby-code-frame, [rubyCodeTokens]]
 showcase: /data-code
 summary: Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy
 layer: −1 (the well; the file name tab and copy button sit on it)
@@ -12,6 +12,8 @@ related: [diff-view, copy-button, surface-and-well]
 # Code block
 
 Highlighted code in a −1 well, with line numbers, an optional file name tab and a copy button.
+
+The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--font-mono` to use your own typeface.
 
 ## Use it when / not when
 
@@ -23,13 +25,13 @@ Highlighted code in a −1 well, with line numbers, an optional file name tab an
 ## Quick start
 
 ```ts
-import { RuCodeBlock } from '@reazndev/ruby-ui';
-// imports: [RuCodeBlock]
+import { RubyCodeBlock } from '@reazndev/ruby-ui';
+// imports: [RubyCodeBlock]
 ```
 
 ```html
-<ru-code-block lang="ts" filename="clamp.ts" [code]="source" />
-<ru-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
+<ruby-code-block lang="ts" filename="clamp.ts" [code]="source" />
+<ruby-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
 ```
 
 ## API
@@ -37,9 +39,9 @@ import { RuCodeBlock } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-code-block` (RuCodeBlock) | `code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true` |
-| `ru-code-frame` (RuCodeFrame) | `filename: string = –`<br>`copy: string = –` |
-| `[ruCodeTokens]` (RuCodeTokens) | `ruCodeTokens: readonly RuToken[] = required` |
+| `ruby-code-block` (RubyCodeBlock) | `code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true` |
+| `ruby-code-frame` (RubyCodeFrame) | `filename: string = –`<br>`copy: string = –` |
+| `[rubyCodeTokens]` (RubyCodeTokens) | `rubyCodeTokens: readonly RubyToken[] = required` |
 <!-- api:end -->
 
 ## Options
@@ -55,15 +57,15 @@ import { RuCodeBlock } from '@reazndev/ruby-ui';
 
 ```html
 <!-- A command with no chrome -->
-<ru-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
+<ruby-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
 
 <!-- A source file, with its name in the tab -->
-<ru-code-block filename="approach.ts" [code]="source" />
+<ruby-code-block filename="approach.ts" [code]="source" />
 
 <!-- Several snippets in a responsive grid -->
 <div class="grid">
-  <ru-code-block filename="card.html" lang="html" [code]="html" />
-  <ru-code-block filename="card.scss" lang="scss" [code]="scss" />
+  <ruby-code-block filename="card.html" lang="html" [code]="html" />
+  <ruby-code-block filename="card.scss" lang="scss" [code]="scss" />
 </div>
 ```
 

@@ -1,14 +1,14 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, signal } from '@angular/core';
-import { RuButton } from '../actions/button';
-import { RuCodeBlock } from '../data/code-block';
-import { RuCodeLang } from '../data/highlight';
-import { RuAnimateHeight } from '../effects/animate-height';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { ruCode } from '../icons/icons';
+import { RubyButton } from '../actions/button';
+import { RubyCodeBlock } from '../data/code-block';
+import { RubyCodeLang } from '../data/highlight';
+import { RubyAnimateHeight } from '../effects/animate-height';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { rubyCode } from '../icons/icons';
 import { cornerNotchShape } from '../layout/kinds';
-import { RU_TABS } from '../navigation/tabs/tabs';
+import { RubyTabsImports } from '../navigation/tabs/tabs';
 
 /**
  * - `tabs`: Preview and Code tabs; the active one melts into the stage with inverted corners.
@@ -16,51 +16,51 @@ import { RU_TABS } from '../navigation/tabs/tabs';
  *   opens below, the stage's height animating.
  * - `split`: preview and code side by side, stacked on narrow screens.
  */
-export type RuShowcaseLook = 'tabs' | 'drawer' | 'split';
+export type RubyShowcaseLook = 'tabs' | 'drawer' | 'split';
 
 const notch = cornerNotchShape('bottom-right');
 
 /**
  * A stage that shows a live component, with its source a tab or a button away. Used by the docs.
  *
- *   <ru-showcase-frame [code]="source" lang="html"><button ruButton>Save</button></ru-showcase-frame>
+ *   <ruby-showcase-frame [code]="source" lang="html"><button rubyButton>Save</button></ruby-showcase-frame>
  */
 @Component({
-  selector: 'ru-showcase-frame',
-  imports: [NgTemplateOutlet, RU_TABS, RuCodeBlock, RuButton, RuShape, RuLayer, RuAnimateHeight],
+  selector: 'ruby-showcase-frame',
+  imports: [NgTemplateOutlet, RubyTabsImports, RubyCodeBlock, RubyButton, RubyShape, RubyLayer, RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-showcase-frame', '[attr.data-look]': 'look()' },
+  host: { class: 'ruby-showcase-frame', '[attr.data-look]': 'look()' },
   template: `
     <ng-template #preview><ng-content /></ng-template>
-    <ng-template #source><ru-code-block [code]="code()" [lang]="lang()" [filename]="filename()" /></ng-template>
+    <ng-template #source><ruby-code-block [code]="code()" [lang]="lang()" [filename]="filename()" /></ng-template>
     @switch (look()) {
       @case ('tabs') {
-        <ru-tabs [(value)]="tab">
-          <ru-tab-list aria-label="View">
-            <button ruTab value="preview">Preview</button>
-            <button ruTab value="code">Code</button>
-          </ru-tab-list>
-          <div ruTabPanel value="preview" class="ru-sf-stage"><ng-container [ngTemplateOutlet]="preview" /></div>
-          <div ruTabPanel value="code" class="ru-sf-code"><ng-container [ngTemplateOutlet]="source" /></div>
-        </ru-tabs>
+        <ruby-tabs [(value)]="tab">
+          <ruby-tab-list aria-label="View">
+            <button rubyTab value="preview">Preview</button>
+            <button rubyTab value="code">Code</button>
+          </ruby-tab-list>
+          <div rubyTabPanel value="preview" class="ruby-sf-stage"><ng-container [ngTemplateOutlet]="preview" /></div>
+          <div rubyTabPanel value="code" class="ruby-sf-code"><ng-container [ngTemplateOutlet]="source" /></div>
+        </ruby-tabs>
       }
       @case ('drawer') {
-        <div class="ru-sf-stage" [ruShape]="notch" [ruShapeTarget]="toggle" ruLayer="-1">
+        <div class="ruby-sf-stage" [rubyShape]="notch" [rubyShapeTarget]="toggle" rubyLayer="-1">
           <ng-container [ngTemplateOutlet]="preview" />
-          <span #toggle class="ru-sf-toggle">
-            <button ruButton size="sm" [icon]="codeIcon" [attr.aria-expanded]="open()" (click)="open.set(!open())">Code</button>
+          <span #toggle class="ruby-sf-toggle">
+            <button rubyButton size="sm" [icon]="codeIcon" [attr.aria-expanded]="open()" (click)="open.set(!open())">Code</button>
           </span>
         </div>
-        <div class="ru-sf-drawer" ruAnimateHeight>
+        <div class="ruby-sf-drawer" rubyAnimateHeight>
           @if (open()) {
-            <div class="ru-sf-drawer-code"><ng-container [ngTemplateOutlet]="source" /></div>
+            <div class="ruby-sf-drawer-code"><ng-container [ngTemplateOutlet]="source" /></div>
           }
         </div>
       }
       @case ('split') {
-        <div class="ru-sf-split">
-          <div class="ru-sf-stage" ruShape ruLayer="-1"><ng-container [ngTemplateOutlet]="preview" /></div>
+        <div class="ruby-sf-split">
+          <div class="ruby-sf-stage" rubyShape rubyLayer="-1"><ng-container [ngTemplateOutlet]="preview" /></div>
           <ng-container [ngTemplateOutlet]="source" />
         </div>
       }
@@ -68,15 +68,15 @@ const notch = cornerNotchShape('bottom-right');
   `,
   styleUrl: './showcase-frame.scss',
 })
-export class RuShowcaseFrame {
-  readonly look = input<RuShowcaseLook>('tabs');
+export class RubyShowcaseFrame {
+  readonly look = input<RubyShowcaseLook>('tabs');
   /** The source shown in the code view. */
   readonly code = input.required<string>();
-  readonly lang = input<RuCodeLang>('html');
+  readonly lang = input<RubyCodeLang>('html');
   readonly filename = input<string>();
 
   protected readonly tab = signal('preview');
   protected readonly open = signal(false);
   protected readonly notch = notch;
-  protected readonly codeIcon = ruCode;
+  protected readonly codeIcon = rubyCode;
 }

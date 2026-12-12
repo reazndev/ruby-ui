@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, effect, forwardRef, input, signal, untracked } from '@angular/core';
-import { RU_DURATION } from '../foundations/motion/motion';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { ChartDot, ChartLegendItem, ChartRect, ChartTable, ChartTip, RuChartBase, chartColor } from './chart';
-import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
-import { RuChartFrame } from './frame';
+import { RUBY_DURATION } from '../foundations/motion/motion';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { ChartDot, ChartLegendItem, ChartRect, ChartTable, ChartTip, RubyChartBase, chartColor } from './chart';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RubyChartFrame } from './frame';
 import { ChartPoint, arcPath } from './paths';
 import { ChartTick, percentFormat } from './scale';
 import { MatrixTween } from './tween';
 import { easeOut } from '../foundations/motion/easing';
 
-export interface RuChartSlice {
+export interface RubyChartSlice {
   readonly name: string;
   readonly value: number;
   /** Palette slot 1–8; defaults to the slice's position. */
@@ -26,21 +26,21 @@ const TAU = Math.PI * 2;
  * ends and air between slices. The centre shows the total, or the hovered slice while the others
  * fade back; the legend beside it lists each share and toggles slices.
  *
- *   <ru-donut-chart [slices]="byModel" label="Tokens" aria-label="Tokens by model" />
+ *   <ruby-donut-chart [slices]="byModel" label="Tokens" aria-label="Tokens by model" />
  */
 @Component({
-  selector: 'ru-donut-chart',
-  imports: [RuChartFrame, RuAutoSkeleton, RuSlidingNumber],
+  selector: 'ruby-donut-chart',
+  imports: [RubyChartFrame, RubyAutoSkeleton, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [{ provide: RuChartBase, useExisting: forwardRef(() => RuDonutChart) }],
-  host: { class: 'ru-chart ru-donut', '[attr.data-mini]': 'mini() || null' },
+  providers: [{ provide: RubyChartBase, useExisting: forwardRef(() => RubyDonutChart) }],
+  host: { class: 'ruby-chart ruby-donut', '[attr.data-mini]': 'mini() || null' },
   template: `
-    <ru-chart-frame [ruSkeleton]="bones()">
-      <svg:g ruChartMarks class="ru-chart-marks" [attr.data-hot]="active() !== null || null">
+    <ruby-chart-frame [rubySkeleton]="bones()">
+      <svg:g rubyChartMarks class="ruby-chart-marks" [attr.data-hot]="active() !== null || null">
         @for (a of arcs(); track a.name) {
           <svg:path
-            class="ru-donut-arc"
+            class="ruby-donut-arc"
             [attr.d]="a.d"
             [attr.stroke-width]="ring().thickness"
             [attr.data-active]="a.active || null"
@@ -49,20 +49,20 @@ const TAU = Math.PI * 2;
         }
       </svg:g>
       @if (bones()) {
-        <span ruChartOverlay class="ru-donut-bone" ruBone="50%" [style.left.px]="ring().cx" [style.top.px]="ring().cy" [style.width.px]="ring().r * 2 + ring().thickness"></span>
+        <span rubyChartOverlay class="ruby-donut-bone" rubyBone="50%" [style.left.px]="ring().cx" [style.top.px]="ring().cy" [style.width.px]="ring().r * 2 + ring().thickness"></span>
       }
       @if (!mini() && !empty()) {
-        <div ruChartOverlay class="ru-donut-center" [style.left.px]="ring().cx" [style.top.px]="ring().cy" aria-hidden="true">
-          <ru-sliding-number class="ru-donut-value" [value]="center().value" [format]="format()" />
-          <span class="ru-donut-label">{{ center().label }}</span>
+        <div rubyChartOverlay class="ruby-donut-center" [style.left.px]="ring().cx" [style.top.px]="ring().cy" aria-hidden="true">
+          <ruby-sliding-number class="ruby-donut-value" [value]="center().value" [format]="format()" />
+          <span class="ruby-donut-label">{{ center().label }}</span>
         </div>
       }
       <ng-content />
-    </ru-chart-frame>
+    </ruby-chart-frame>
   `,
 })
-export class RuDonutChart extends RuChartBase {
-  readonly slices = input.required<readonly RuChartSlice[]>();
+export class RubyDonutChart extends RubyChartBase {
+  readonly slices = input.required<readonly RubyChartSlice[]>();
   /** What the total counts, under the centre value. */
   readonly label = input('Total');
 
@@ -100,9 +100,9 @@ export class RuDonutChart extends RuChartBase {
         if (!this.started) {
           this.started = true;
           this.values.set([to], now, 0);
-          this.reveal.set([[1]], now, this.motion.ms(RU_DURATION.morph * 2), { from: [[0]] });
+          this.reveal.set([[1]], now, this.motion.ms(RUBY_DURATION.morph * 2), { from: [[0]] });
         } else {
-          this.values.set([to], now, this.motion.ms(RU_DURATION.morph));
+          this.values.set([to], now, this.motion.ms(RUBY_DURATION.morph));
         }
         this.play(Math.max(this.values.end, this.reveal.end));
       });

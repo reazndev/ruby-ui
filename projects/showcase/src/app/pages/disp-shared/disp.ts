@@ -1,9 +1,9 @@
 import { DestroyRef, Signal, WritableSignal, computed, inject, signal } from '@angular/core';
-import { RuSegmented, RuSwitch, RuToggle, skeletonSamples } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle, skeletonSamples } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 /** Imports shared by the disclosure and data display pages: the demo kit plus the live controls. */
-export const DISP_IMPORTS = [LAY_IMPORTS, RuSegmented, RuToggle, RuSwitch] as const;
+export const DISP_IMPORTS = [LAY_IMPORTS, RubySegmented, RubyToggle, RubySwitch] as const;
 
 /** Labelled controls in the settings row, on top of LAY_STYLES. */
 const CONTROL_STYLES = `

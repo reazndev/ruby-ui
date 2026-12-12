@@ -10,7 +10,7 @@ import {
   untracked,
   viewChildren,
 } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { loadEffectStyles } from './styles';
 
 /** Mid-width glyphs only, so a scrambled character stays close to the width it reserves. */
@@ -22,24 +22,24 @@ const GLYPHS = 'abcdeghknopqrsuvxyz0123456789';
  * the final text. At Instant the text shows at once.
  */
 @Component({
-  selector: 'ru-text-scramble',
+  selector: 'ruby-text-scramble',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="ru-sr-only">{{ text() }}</span>
+    <span class="ruby-sr-only">{{ text() }}</span>
     <span aria-hidden="true">
       @for (char of chars(); track $index) {
-        <span #char class="ru-scr-ch">{{ char }}</span>
+        <span #char class="ruby-scr-ch">{{ char }}</span>
       }
     </span>
   `,
-  host: { class: 'ru-text-scramble' },
+  host: { class: 'ruby-text-scramble' },
 })
-export class RuTextScramble {
+export class RubyTextScramble {
   readonly text = input.required<string>();
 
   protected readonly chars = computed(() => [...this.text()]);
   private readonly cells = viewChildren<ElementRef<HTMLElement>>('char');
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private frame = 0;
 
   constructor() {
@@ -56,7 +56,7 @@ export class RuTextScramble {
 
   private play(cells: HTMLElement[]): void {
     cancelAnimationFrame(this.frame);
-    const duration = this.motion.ms(RU_DURATION.morph * 1.8);
+    const duration = this.motion.ms(RUBY_DURATION.morph * 1.8);
     const active = cells.filter((c) => c.textContent?.trim());
     if (!duration || !active.length) {
       cells.forEach((c) => c.removeAttribute('data-glyph'));

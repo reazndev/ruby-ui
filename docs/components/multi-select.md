@@ -1,8 +1,8 @@
 ---
 name: Multi-select
 group: Pickers
-classes: [RuMultiSelect]
-selectors: [ru-multi-select]
+classes: [RubyMultiSelect]
+selectors: [ruby-multi-select]
 showcase: /pick-multi-select
 summary: A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees
 layer: −1 field with sunken chips, +1 suggestion panel
@@ -25,10 +25,10 @@ chips (the field grows to fit them), or as a rolling count.
 ## Quick start
 
 ```ts
-import { RuMultiSelect, RuPickOption } from '@reazndev/ruby-ui';
-// imports: [RuMultiSelect]
+import { RubyMultiSelect, RubyPickOption } from '@reazndev/ruby-ui';
+// imports: [RubyMultiSelect]
 
-labels: RuPickOption<string>[] = [
+labels: RubyPickOption<string>[] = [
   { value: 'bug', label: 'Bug' },
   { value: 'design', label: 'Design' },
 ];
@@ -36,7 +36,7 @@ picked = signal<string[]>(['bug']);
 ```
 
 ```html
-<ru-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+<ruby-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
 ```
 
 ## API
@@ -44,7 +44,7 @@ picked = signal<string[]>(['bug']);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-multi-select` | `options: readonly RuPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`loading: boolean = false` |
+| `ruby-multi-select` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -61,10 +61,10 @@ picked = signal<string[]>(['bug']);
 
 ```html
 <!-- Chips -->
-<ru-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+<ruby-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
 
 <!-- Count in a narrow filter bar -->
-<ru-multi-select look="count" [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+<ruby-multi-select look="count" [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
 ```
 
 ## Design advice
@@ -76,6 +76,7 @@ picked = signal<string[]>(['bug']);
 
 ## Accessibility and motion
 
+- Disabling the field hides the chip removal buttons and blocks Backspace. The current selection stays visible.
 - Combobox keys come from ng-primitives. Backspace in an empty field removes the last chip.
 - Each chip's remove button is named "Remove <label>".
 - Name the field with `aria-label`.

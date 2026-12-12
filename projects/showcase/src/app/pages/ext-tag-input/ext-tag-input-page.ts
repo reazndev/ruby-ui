@@ -1,32 +1,33 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSwitch, RuTagInput } from '@reazndev/ruby-ui';
+import { RubySwitch, RubyTagInput } from '@reazndev/ruby-ui';
+import { TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 
 const KNOWN = ['angular', 'design', 'motion', 'tokens', 'a11y', 'icons', 'shape', 'docs', 'release', 'bug', 'perf'];
 
 @Component({
   selector: 'sc-ext-tag-input-page',
-  imports: [SC_KIT, RuTagInput, RuSwitch],
+  imports: [SC_KIT, RubyTagInput, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Tag input" lede="Type, then Enter or comma. Paste a list to split it.">
       <sc-section title="With suggestions">
+        <div class="controls">
+          <ruby-switch [(checked)]="suggest">Suggestions</ruby-switch>
+          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
+        </div>
         <div class="tweak">
-          <ru-tag-input [(value)]="tags" [suggestions]="suggest() ? known : []" [disabled]="off()" aria-label="Tags" />
-          <div class="controls">
-            <ru-switch [(checked)]="suggest">Suggestions</ru-switch>
-            <ru-switch [(checked)]="off">Disabled</ru-switch>
-          </div>
+          <ruby-tag-input [(value)]="tags" [suggestions]="suggest() ? known : []" [disabled]="off()" aria-label="Tags" />
         </div>
       </sc-section>
       <sc-section title="Many tags">
-        <ru-tag-input [(value)]="many" placeholder="Add email" aria-label="Recipients" />
+        <ruby-tag-input [(value)]="many" placeholder="Add email" aria-label="Recipients" />
       </sc-section>
       <sc-section title="Empty">
-        <ru-tag-input [(value)]="empty" aria-label="Tags" />
+        <ruby-tag-input [(value)]="empty" aria-label="Tags" />
       </sc-section>
       <sc-section title="Disabled">
-        <ru-tag-input [value]="tags()" disabled aria-label="Tags" />
+        <ruby-tag-input [value]="tags()" disabled aria-label="Tags" />
       </sc-section>
     </sc-page>
   `,
@@ -40,6 +41,6 @@ export class ExtTagInputPage {
   protected readonly tags = signal(['design', 'motion']);
   protected readonly suggest = signal(true);
   protected readonly off = signal(false);
-  protected readonly many = signal(['ada@ruby.dev', 'grace@ruby.dev', 'linus@ruby.dev', 'margaret@ruby.dev']);
+  protected readonly many = signal(TEAM.slice(0, 4).map((p) => p.email));
   protected readonly empty = signal<string[]>([]);
 }

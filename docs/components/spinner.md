@@ -1,8 +1,8 @@
 ---
 name: Spinner
 group: Feedback and status
-classes: [RuSpinner]
-selectors: [ru-spinner]
+classes: [RubySpinner]
+selectors: [ruby-spinner]
 showcase: /fb-spinner
 summary: A small running arc for a short wait on one element, such as inside a field, chip or toast; use loading on buttons and a skeleton for regions
 layer: none
@@ -25,13 +25,13 @@ becomes still dots.
 ## Quick start
 
 ```ts
-import { RuSpinner } from '@reazndev/ruby-ui';
-// imports: [RuSpinner]
+import { RubySpinner } from '@reazndev/ruby-ui';
+// imports: [RubySpinner]
 ```
 
 ```html
-<ru-spinner />
-<ru-spinner [size]="20" label="Saving" />
+<ruby-spinner />
+<ruby-spinner [size]="20" label="Saving" />
 ```
 
 ## API
@@ -39,7 +39,7 @@ import { RuSpinner } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-spinner` | `size: number = 16`<br>`label: string = 'Loading'` |
+| `ruby-spinner` | `size: number = 16`<br>`label: string = 'Loading'` |
 <!-- api:end -->
 
 ## Options
@@ -60,13 +60,13 @@ There are no variants. Set the look with `size` and `color`.
 
 ```html
 <!-- Inline status in a chip -->
-<span class="chip"><ru-spinner [size]="14" />Saving</span>
+<span class="chip"><ruby-spinner [size]="14" />Saving</span>
 
 <!-- Buttons: use loading, not a spinner -->
-<button ruButton variant="primary" [loading]="saving()">Deploy</button>
+<button rubyButton variant="primary" [loading]="saving()">Deploy</button>
 
 <!-- Standalone wait with its own name -->
-<ru-spinner [size]="20" label="Checking availability" />
+<ruby-spinner [size]="20" label="Checking availability" />
 ```
 
 ## Design advice
@@ -88,4 +88,4 @@ There are no variants. Set the look with `size` and `color`.
 
 - `size` is a number of pixels, not a CSS string: `[size]="20"`.
 - It has no layer and paints nothing behind itself.
-- Inside a `ruButton` with `loading` the spinner is already sized to the button. Don't size it again.
+- Inside a `rubyButton` with `loading` the spinner is already sized to the button. Don't size it again.

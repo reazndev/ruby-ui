@@ -1,37 +1,39 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
-  RuAlert,
-  RuAlertVariant,
-  RuAutoSkeleton,
-  RuAvatar,
-  RuBanner,
-  RuButton,
-  RuCard,
-  RuContentSwap,
-  RuEmptyState,
-  RuEmptyStateVariant,
-  RuInView,
-  RuSpinner,
-  RuStatus,
-  RuStatusDot,
-  ruInbox,
-  ruPlus,
+  RubyAlert,
+  RubyAlertVariant,
+  RubyAutoSkeleton,
+  RubyAvatar,
+  RubyBanner,
+  RubyButton,
+  RubyCard,
+  RubyContentSwap,
+  RubyEmptyState,
+  RubyEmptyStateVariant,
+  RubyInView,
+  RubySpinner,
+  RubyStatus,
+  RubyStatusDot,
+  rubyInbox,
+  rubyPlus,
 } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../../pages/demo-people';
 import { previewLoop } from '../preview';
+import { DeployButton } from './button-preview';
 import { FIT } from './fit';
 
 /** The arc runs at three sizes; a button swaps its label for the spinner while it saves. */
 @Component({
   selector: 'sc-spinner-preview',
-  imports: [RuSpinner, RuButton],
+  imports: [RubySpinner, DeployButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="sizes">
-      <ru-spinner [size]="16" />
-      <ru-spinner [size]="24" />
-      <ru-spinner [size]="36" class="accent" />
+      <ruby-spinner [size]="16" />
+      <ruby-spinner [size]="24" />
+      <ruby-spinner [size]="36" class="accent" />
     </div>
-    <button ruButton variant="primary" [loading]="saving()">Deploy</button>
+    <sc-deploy-button />
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 22px; }
@@ -39,15 +41,9 @@ import { FIT } from './fit';
     .accent { color: var(--accent-fg); }
   `,
 })
-export class SpinnerPreview {
-  protected readonly saving = signal(false);
+export class SpinnerPreview {}
 
-  constructor() {
-    previewLoop([() => this.saving.set(false), () => this.saving.set(true)]);
-  }
-}
-
-const BANNERS: { status: RuStatus; text: string }[] = [
+const BANNERS: { status: RubyStatus; text: string }[] = [
   { status: 'warning', text: 'Billing fails Friday.' },
   { status: 'info', text: 'Maintenance on Sunday.' },
   { status: 'success', text: 'Domain verified.' },
@@ -56,10 +52,10 @@ const BANNERS: { status: RuStatus; text: string }[] = [
 /** A banner is dismissed and its height folds away; the next one arrives with another status. */
 @Component({
   selector: 'sc-banner-preview',
-  imports: [RuBanner],
+  imports: [RubyBanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-banner [status]="banner().status" dismissible [open]="open()">{{ banner().text }}</ru-banner>
+    <ruby-banner [status]="banner().status" dismissible [open]="open()">{{ banner().text }}</ruby-banner>
     <div class="lines"><i></i><i></i><i></i></div>
   `,
   styles: `
@@ -93,7 +89,7 @@ export class BannerPreview {
   }
 }
 
-const ALERTS: { status: RuStatus; variant: RuAlertVariant; heading: string; text: string }[] = [
+const ALERTS: { status: RubyStatus; variant: RubyAlertVariant; heading: string; text: string }[] = [
   { status: 'warning', variant: 'block', heading: 'Unsaved changes', text: 'Leaving now discards them.' },
   { status: 'danger', variant: 'block', heading: 'Key revoked', text: 'Requests with it now fail.' },
   { status: 'success', variant: 'compact', heading: 'Connected', text: 'GitHub syncs every push.' },
@@ -103,14 +99,14 @@ const ALERTS: { status: RuStatus; variant: RuAlertVariant; heading: string; text
 /** The alert cycles its statuses, first as a block with a heading, then as one compact line. */
 @Component({
   selector: 'sc-alert-preview',
-  imports: [RuAlert, RuInView],
+  imports: [RubyAlert, RubyInView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (a of shown(); track a.key) {
-      <ru-alert ruInView [status]="a.status" [variant]="a.variant" [heading]="a.variant === 'block' ? a.heading : undefined">{{ a.text }}</ru-alert>
+      <ruby-alert rubyInView [status]="a.status" [variant]="a.variant" [heading]="a.variant === 'block' ? a.heading : undefined">{{ a.text }}</ruby-alert>
     }
   `,
-  styles: ":host { display: grid; justify-items: center; width: min(100%, 280px); } ru-alert:not([data-variant='compact']) { width: 100%; }",
+  styles: ":host { display: grid; justify-items: center; width: min(100%, 280px); } ruby-alert:not([data-variant='compact']) { width: 100%; }",
 })
 export class AlertPreview {
   protected readonly shown = signal([{ ...ALERTS[0], key: 0 }]);
@@ -124,28 +120,28 @@ export class AlertPreview {
 /** A profile card loads: its own content draws as bones, then the data lands without a shift. */
 @Component({
   selector: 'sc-skeleton-preview',
-  imports: [RuCard, RuAutoSkeleton, RuAvatar, RuButton],
+  imports: [RubyCard, RubyAutoSkeleton, RubyAvatar, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-card class="fit" [ruSkeleton]="loading()">
+    <ruby-card class="fit" [rubySkeleton]="loading()">
       <div class="head">
-        <ru-avatar name="Mara Ruiz" [size]="40" />
+        <ruby-avatar [name]="reviewer.name" [size]="40" />
         <div class="who">
-          <b>Mara Ruiz</b>
+          <b>{{ reviewer.name }}</b>
           <small>Design engineer</small>
         </div>
       </div>
       <p>Ships the shape engine and keeps the motion honest.</p>
       <div class="actions">
-        <button ruButton size="sm" variant="primary">Follow</button>
-        <button ruButton size="sm">Message</button>
+        <button rubyButton size="sm" variant="primary">Follow</button>
+        <button rubyButton size="sm">Message</button>
       </div>
-    </ru-card>
+    </ruby-card>
   `,
   styles: [
     FIT,
     `
-    ru-card { width: min(100% - 32px, 250px); --card-gap: 12px; }
+    ruby-card { width: min(100% - 32px, 250px); --card-gap: 12px; }
     .head { display: flex; align-items: center; gap: 10px; }
     .who { display: grid; gap: 2px; }
     b { font-size: 14px; font-weight: 600; color: var(--fg); }
@@ -156,6 +152,7 @@ export class AlertPreview {
   ],
 })
 export class SkeletonPreview {
+  protected readonly reviewer = REVIEWER;
   protected readonly loading = signal(false);
 
   constructor() {
@@ -165,7 +162,7 @@ export class SkeletonPreview {
 
 interface Service {
   name: string;
-  status: RuStatus;
+  status: RubyStatus;
   pulse: boolean;
   text: string;
 }
@@ -180,15 +177,15 @@ const STAGES: Pick<Service, 'status' | 'pulse' | 'text'>[] = [
 /** Three deploys move through their stages; work in progress runs an arc around the dot. */
 @Component({
   selector: 'sc-status-dot-preview',
-  imports: [RuStatusDot, RuContentSwap],
+  imports: [RubyStatusDot, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ul>
       @for (s of services(); track s.name) {
         <li>
-          <ru-status-dot [status]="s.status" [pulse]="s.pulse" />
+          <ruby-status-dot [status]="s.status" [pulse]="s.pulse" />
           <span class="name">{{ s.name }}</span>
-          <ru-content-swap class="state" [key]="s.text" axis="y">{{ s.text }}</ru-content-swap>
+          <ruby-content-swap class="state" [key]="s.text" axis="y">{{ s.text }}</ruby-content-swap>
         </li>
       }
     </ul>
@@ -216,21 +213,21 @@ export class StatusDotPreview {
 /** One icon, one line, one action, in each of its three forms. */
 @Component({
   selector: 'sc-empty-state-preview',
-  imports: [RuEmptyState, RuButton, RuInView],
+  imports: [RubyEmptyState, RubyButton, RubyInView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (v of shown(); track v.key) {
-      <ru-empty-state ruInView [variant]="v.variant" [icon]="inbox" text="No issues yet">
-        <button ruButton size="sm" [variant]="v.variant === 'row' ? 'secondary' : 'primary'" [icon]="plus">{{ v.variant === 'row' ? 'Add' : 'New issue' }}</button>
-      </ru-empty-state>
+      <ruby-empty-state rubyInView [variant]="v.variant" [icon]="inbox" text="No issues yet">
+        <button rubyButton size="sm" [variant]="v.variant === 'row' ? 'secondary' : 'primary'" [icon]="plus">{{ v.variant === 'row' ? 'Add' : 'New issue' }}</button>
+      </ruby-empty-state>
     }
   `,
   styles: ':host { display: grid; width: min(100%, 280px); }',
 })
 export class EmptyStatePreview {
-  protected readonly inbox = ruInbox;
-  protected readonly plus = ruPlus;
-  protected readonly shown = signal<{ variant: RuEmptyStateVariant; key: number }[]>([{ variant: 'well', key: 0 }]);
+  protected readonly inbox = rubyInbox;
+  protected readonly plus = rubyPlus;
+  protected readonly shown = signal<{ variant: RubyEmptyStateVariant; key: number }[]>([{ variant: 'well', key: 0 }]);
 
   constructor() {
     let key = 0;

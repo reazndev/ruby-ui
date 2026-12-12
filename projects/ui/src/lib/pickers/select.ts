@@ -23,22 +23,22 @@ import {
   provideSelectConfig,
 } from 'ng-primitives/select';
 import { uniqueId } from 'ng-primitives/utils';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuField, RuInput } from '../fields/field';
-import { RuSearch, RuSearchClear } from '../fields/search';
-import { RuIcon } from '../icons/icon';
-import { ruChevronsUpDown, ruSearch } from '../icons/icons';
-import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
-import { RuPickOption, isTypingKey, loadingOptions, rankOptions, typeahead } from './option';
-import { RuOptionContent, RuOptionEmpty, RuOptionList } from './option-list';
-import { RuPickFloat } from './pick-float';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyField, RubyInput } from '../fields/field';
+import { RubySearch, RubySearchClear } from '../fields/search';
+import { RubyIcon } from '../icons/icon';
+import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RubyPickOption, isTypingKey, optionRows, typeahead } from './option';
+import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
+import { RubyPickFloat } from './pick-float';
 import { restingOffset } from '../overlays/float';
 
 /**
  * - `field`: a −1 well with a chevron, like a text field.
  * - `quiet`: no paint until hovered or open, for toolbars and other dense rows.
  */
-export type RuSelectLook = 'field' | 'quiet';
+export type RubySelectLook = 'field' | 'quiet';
 
 /**
  * A −1 field that opens a +1 list to pick one value, on ng-primitives select (arrows, Home/End,
@@ -46,34 +46,34 @@ export type RuSelectLook = 'field' | 'quiet';
  * between rows; the check draws itself on the picked row. Type letters on the closed or open
  * select to jump to an option.
  *
- *   <ru-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
- *   <ru-select search [options]="people" [(value)]="owner" placeholder="Owner" />
- *   <ru-select look="quiet" …/>   a flat label until hovered, for toolbars
+ *   <ruby-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
+ *   <ruby-select search [options]="people" [(value)]="owner" placeholder="Owner" />
+ *   <ruby-select look="quiet" …/>   a flat label until hovered, for toolbars
  *
  * `search` puts the library search field on top of the list. It takes focus on open, arrows still
  * move through the options, and results are ranked like the combobox's (cmdk's command score).
  * Typing on the closed trigger opens it with those letters.
  */
 @Component({
-  selector: 'ru-select',
+  selector: 'ruby-select',
   imports: [
     NgpSelectPortal,
     NgpSelectDropdown,
     NgpSelectOption,
     NgpSelectInput,
     NgpSelectList,
-    RuIcon,
-    RuShape,
-    RuLayer,
-    RuField,
-    RuInput,
-    RuSearch,
-    RuSearchClear,
-    RuOptionList,
-    RuOptionContent,
-    RuOptionEmpty,
-    RuPickFloat,
-    RuAutoSkeleton,
+    RubyIcon,
+    RubyShape,
+    RubyLayer,
+    RubyField,
+    RubyInput,
+    RubySearch,
+    RubySearchClear,
+    RubyOptionList,
+    RubyOptionContent,
+    RubyOptionEmpty,
+    RubyPickFloat,
+    RubyAutoSkeleton,
     NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -90,51 +90,51 @@ export type RuSelectLook = 'field' | 'quiet';
       ],
       outputs: ['ngpSelectValueChange: valueChange', 'ngpSelectOpenChange: openChange'],
     },
-    RuShape,
+    RubyShape,
   ],
   host: {
-    class: 'ru-select ru-interactive',
+    class: 'ruby-select ruby-interactive',
     'data-layer': '-1',
     '[attr.data-look]': 'look()',
-    '[attr.data-ru-open]': 'state().open() ? "" : null',
+    '[attr.data-ruby-open]': 'state().open() ? "" : null',
     '(keydown)': 'type($event)',
   },
   template: `
     @if (selected(); as o) {
       @if (o.icon; as icon) {
-        <ru-icon class="ru-select-icon" [icon]="icon" />
+        <ruby-icon class="ruby-select-icon" [icon]="icon" />
       }
-      <span class="ru-select-value">{{ o.label }}</span>
+      <span class="ruby-select-value">{{ o.label }}</span>
     } @else {
-      <span class="ru-select-value ru-select-placeholder">{{ placeholder() }}</span>
+      <span class="ruby-select-value ruby-select-placeholder">{{ placeholder() }}</span>
     }
-    <ru-icon class="ru-select-chevron" [icon]="chevrons" />
+    <ruby-icon class="ruby-select-chevron" [icon]="chevrons" />
 
-    <div *ngpSelectPortal ngpSelectDropdown [ruPickFloat]="host" [class.ru-pick-float-search]="search()" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
-      <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
+    <div *ngpSelectPortal ngpSelectDropdown [rubyPickFloat]="host" [class.ruby-pick-float-search]="search()" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
+      <div class="ruby-float-surface ruby-pick-surface" rubyShape rubyLayer="1">
         <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
              the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
         @if (search()) {
-          <ru-field class="ru-pick-search" ruSearch>
-            <ru-icon [icon]="searchIcon" />
-            <input ruInput ngpSelectInput [id]="searchId" [placeholder]="searchPlaceholder()" [value]="query()" (input)="filter($event)" />
-            <button ruSearchClear></button>
-          </ru-field>
-          <ru-option-list ngpSelectList [ruSkeleton]="loading()" [attr.aria-label]="host.getAttribute('aria-label')" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+          <ruby-field class="ruby-pick-search" rubySearch>
+            <ruby-icon [icon]="searchIcon" />
+            <input rubyInput ngpSelectInput [id]="searchId" [placeholder]="searchPlaceholder()" [value]="query()" (input)="filter($event)" />
+            <button rubySearchClear></button>
+          </ruby-field>
+          <ruby-option-list ngpSelectList [rubySkeleton]="loading()" [attr.aria-label]="host.getAttribute('aria-label')" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />
-          </ru-option-list>
+          </ruby-option-list>
         } @else {
-          <ru-option-list [ruSkeleton]="loading()" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+          <ruby-option-list [rubySkeleton]="loading()" [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
             <ng-container [ngTemplateOutlet]="optionRows" />
-          </ru-option-list>
+          </ruby-option-list>
         }
         <ng-template #optionRows>
           @for (o of rows(); track o.value) {
-            <div class="ru-option" ngpSelectOption [ngpSelectOptionValue]="o.value" [ngpSelectOptionDisabled]="!!o.disabled">
-              <ru-option-content [option]="o" [selected]="isSelected(o.value)" [query]="query()" />
+            <div class="ruby-option" ngpSelectOption [ngpSelectOptionValue]="o.value" [ngpSelectOptionDisabled]="!!o.disabled">
+              <ruby-option-content [option]="o" [selected]="isSelected(o.value)" [query]="query()" />
             </div>
           } @empty {
-            <ru-option-empty />
+            <ruby-option-empty />
           }
         </ng-template>
       </div>
@@ -142,9 +142,9 @@ export type RuSelectLook = 'field' | 'quiet';
   `,
   styleUrls: ['./select.scss', './pick-panel.scss'],
 })
-export class RuSelect<T> {
-  readonly options = input.required<readonly RuPickOption<T>[]>();
-  readonly look = input<RuSelectLook>('field');
+export class RubySelect<T> {
+  readonly options = input.required<readonly RubyPickOption<T>[]>();
+  readonly look = input<RubySelectLook>('field');
   readonly placeholder = input('Select');
   /** A filter field on top of the list. */
   readonly search = input(false, { transform: booleanAttribute });
@@ -154,19 +154,18 @@ export class RuSelect<T> {
 
   protected readonly state: ReturnType<typeof injectSelectState<T>> = injectSelectState<T>();
   protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  protected readonly chevrons = ruChevronsUpDown;
-  protected readonly searchIcon = ruSearch;
+  protected readonly chevrons = rubyChevronsUpDown;
+  protected readonly searchIcon = rubySearch;
   protected readonly query = signal('');
   /** One id for both directives on the search input (ng-primitives input and select input). */
-  protected readonly searchId = uniqueId('ru-select-search');
+  protected readonly searchId = uniqueId('ruby-select-search');
 
   protected readonly selected = computed(() => {
     const value = this.state().value();
     const same = this.state().compareWith();
     return value === undefined || value === null ? null : (this.options().find((o) => same(o.value, value)) ?? null);
   });
-  protected readonly shown = computed(() => (this.search() ? rankOptions(this.options(), this.query()) : this.options()));
-  protected readonly rows = computed(() => (this.loading() ? loadingOptions<T>() : this.shown()));
+  protected readonly rows = computed(() => optionRows(this.options(), this.search() ? this.query() : '', this.loading()));
 
   constructor() {
     // A closed search list starts empty next time.

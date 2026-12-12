@@ -55,10 +55,10 @@ Then work through the component sections.
 - **Where:** `projects/ui/styles/_theme.scss:12` (`'fg-3': 'var(--gray-700)'`, light gray-700 `#82868e`).
 - **Effect:** 1,900+ text hits on 150 pages, all light theme. 3.50:1 on the ground (`#fafafb`),
   3.65:1 on +1 white, 3.24–3.32:1 on −1 wells (table sort headers, pagination, tab labels,
-  segments). Used for descriptions (`ru-form-field .ru-description`), placeholders (`.ru-input`,
-  prompt composer), meta (`ru-meta`, `ru-meta-line`, `ru-tree-meta`, `ru-file-meta`, `ru-tl-rel`),
+  segments). Used for descriptions (`ruby-form-field .ruby-description`), placeholders (`.ruby-input`,
+  prompt composer), meta (`ruby-meta`, `ruby-meta-line`, `ruby-tree-meta`, `ruby-file-meta`, `ruby-tl-rel`),
   outside-month calendar days, table headers, tab bar labels, TOC links, shimmer status text and
-  `ru-option-hint`. Dark passes (fg-3 is about 5:1 there).
+  `ruby-option-hint`. Dark passes (fg-3 is about 5:1 there).
 - **Reproduce:** `/field-form-field` in light; "Lowercase letters, numbers and dashes." measures 3.5:1.
 - **Fix:** darken light `--fg-3` to about `#6b6f78` (4.6:1 on `#fafafb`, 4.5:1 on `#f1f1f3`). The
   safest lever is one new step between gray-700 and gray-800 in `_palette.scss`, pointed to by
@@ -97,7 +97,7 @@ Then work through the component sections.
 
 ### S2 · Serious · Ruby `--accent` used as text color in dark is 2.4:1 (1.4.3)
 
-- **Where:** `projects/ui/src/lib/data/selectable-list.scss:115` (`.ru-option-check` mark uses
+- **Where:** `projects/ui/src/lib/data/selectable-list.scss:115` (`.ruby-option-check` mark uses
   `var(--accent)`). Showcase uses it in the same way: `ovl-hover-card-page.ts:50` (`.mention`),
   `motion-page.ts:35`, `ext-services-page.ts:72`, `picks-page.ts:73`, `dot-glyphs-page.ts:33`,
   `nav-menu-page.ts:58`.
@@ -121,7 +121,7 @@ Then work through the component sections.
 
 - **Where:** −1 paint as above; `fields/field.scss`, `pickers/select.scss`, `fields/number-field.scss`,
   `ai/prompt-composer.scss`, `signature/amount-field`.
-- **Effect:** `ru-field` and `ru-select` boundaries measure 1.08–1.55:1 in dark and 1.3–1.55:1 in
+- **Effect:** `ruby-field` and `ruby-select` boundaries measure 1.08–1.55:1 in dark and 1.3–1.55:1 in
   light. Labels identify most fields, so this is Moderate, not Critical. Search and composer fields
   have no visible label, though, and rely on the well alone.
 - **Fix:** the C2 ring token on fields as well, or a 3:1 inset bottom edge for wells. Linear-style
@@ -143,22 +143,22 @@ Then work through the component sections.
 
 ### S4 · Serious · Toggle buttons collapse to 16px tall (2.5.8, visual bug)
 
-- **Where:** class collision. `actions/toggle-button.ts:31` adds `ru-toggle`, and
-  `choice/toggles.scss:23-32` styles `.ru-toggle { height: var(--item-h) }`. `--item-h` is only
-  defined inside `.ru-toggle-group`, so outside a group `height` is invalid and falls back to `auto`.
-- **Effect:** once any toggle-group style has loaded, every `ruToggleButton` is 16px tall: the Bold,
+- **Where:** class collision. `actions/toggle-button.ts:31` adds `ruby-toggle`, and
+  `choice/toggles.scss:23-32` styles `.ruby-toggle { height: var(--item-h) }`. `--item-h` is only
+  defined inside `.ruby-toggle-group`, so outside a group `height` is invalid and falls back to `auto`.
+- **Effect:** once any toggle-group style has loaded, every `rubyToggleButton` is 16px tall: the Bold,
   Italic, Underline and Mute buttons on `/act-toggle-button` and the toolbar items on `/act-toolbar`.
   AI message feedback buttons on `/ai-message` and `/ai-chat` are 27×16 at load. The pill also looks
   squashed (`.scratch/a11y/toggle.png`).
 - **Reproduce:** `/act-toggle-button`, inspect "Bold": computed height 16px.
-- **Fix:** rename one class (for example `ru-toggle-item` for the group item in `choice/toggle.ts:36`
-  and `toggles.scss`), or scope the group rule as `.ru-toggle-group .ru-toggle`.
+- **Fix:** rename one class (for example `ruby-toggle-item` for the group item in `choice/toggle.ts:36`
+  and `toggles.scss`), or scope the group rule as `.ruby-toggle-group .ruby-toggle`.
 
 ### Mo1 · Moderate · Small targets in actions (2.5.8)
 
-- Search clear: `fields/search.ts:56` (`.ru-search-clear`), 16×16 on `/field-search` and
+- Search clear: `fields/search.ts:56` (`.ruby-search-clear`), 16×16 on `/field-search` and
   `/ex-dashboard`.
-- Chip remove: `display/chip.ts:89-90` (`.ru-chip-x`, 20px × density = 19px), on `/disp-chip`,
+- Chip remove: `display/chip.ts:89-90` (`.ruby-chip-x`, 20px × density = 19px), on `/disp-chip`,
   `/pick-multi-select`, `/ext-tag-input` and `/ai-composer`.
 - Toast action "Open": 52×14 on `/fb-toast` (it inherits the collapsed pill height; see S5).
 - **Fix:** keep the visual size, and grow the hit area to 24px with a transparent `::before`
@@ -179,7 +179,7 @@ Then work through the component sections.
   or put it below the fill with `z-index`. Mark both readouts `aria-hidden="true"`, since the thumb
   already exposes `aria-valuenow`.
 
-### Mo2 · Moderate · `ru-select` popup is an unlabeled `role=dialog` (4.1.2)
+### Mo2 · Moderate · `ruby-select` popup is an unlabeled `role=dialog` (4.1.2)
 
 - **Where:** `pickers/select.ts:103-111`. The dropdown always contains `ngpSelectList`, so
   ng-primitives makes the dropdown `role="dialog"` (ng-primitives-select `NgpSelectDropdown`) around
@@ -189,18 +189,18 @@ Then work through the component sections.
 - **Fix:** use `ngpSelectList` only when `search()` is on, so the dropdown itself is the listbox.
   With search, add `[attr.aria-label]` (the select's label) to the dropdown.
 
-### Mo3 · Moderate · `ru-switch` inside a `<label>` has no name (4.1.2, 1.3.1)
+### Mo3 · Moderate · `ruby-switch` inside a `<label>` has no name (4.1.2, 1.3.1)
 
 - **Where:** `choice/switch.ts:45` takes its name only from projected text or `aria-label`. A
-  `<label>` wrapping the custom element doesn't name it, because `ru-switch` isn't a labelable element.
+  `<label>` wrapping the custom element doesn't name it, because `ruby-switch` isn't a labelable element.
 - **Effect:** both switches on `/ext-services` are announced as "switch, off" with no name.
 - **Fix:** document that a wrapping `<label>` doesn't work, and add an `aria-labelledby` input.
   Better: when the host's closest `label` has text, set `aria-labelledby` to it automatically.
-  The same applies to `ru-checkbox` and `ru-radio`.
+  The same applies to `ruby-checkbox` and `ruby-radio`.
 
 ### Mo4 · Moderate · Password strength words below 4.5:1 (1.4.3)
 
-- **Where:** `fields/password.scss:40` (`.ru-strength-word` uses the status line colors).
+- **Where:** `fields/password.scss:40` (`.ruby-strength-word` uses the status line colors).
 - **Effect:** "Strong" is 3.27:1 (green), "Weak" 4.17:1 and "Good" 4.32:1 in light (`/field-password`).
 - **Fix:** use `--{status}-fg` (the `-900` step) for the word, and keep `-700` for the bar segments.
 
@@ -235,7 +235,7 @@ Then work through the component sections.
 ### S5 · Serious · Toast action is focusable while collapsed or gone (2.4.7, 2.2.1)
 
 - **Where:** `feedback/toast/toast-card.ts:60-72` (`.more` holds the body and action) and
-  `toast-card.scss:48-51` (`.more` fades with `opacity: var(--ru-toast-content)`). Timers come from
+  `toast-card.scss:48-51` (`.more` fades with `opacity: var(--ruby-toast-content)`). Timers come from
   `toaster.ts` (ng-primitives `NgpToastManager`, 4000ms default).
 - **Effect:**
   1. On the island and notch previews (`/fb-toast`), Tab lands on the "Open" action while the card
@@ -252,16 +252,16 @@ Then work through the component sections.
 
 - **Where:** the ng-primitives toast config. All six regions are `aria-live=polite role=status`.
 - **Effect:** "Build failed" and "Deploy failed" wait behind whatever the reader is saying.
-- **Fix:** for `status: 'danger'`, also call `RuAnnouncer.assertive(title)`, or render error toasts
+- **Fix:** for `status: 'danger'`, also call `RubyAnnouncer.assertive(title)`, or render error toasts
   in an assertive region. Add `aria-label="Notifications (F6)"` to the regions so F6 lands somewhere
   with a name.
 
 ### Mo7 · Moderate · Drawer has no accessible name (4.1.2)
 
 - **Where:** `overlays/drawer.ts:51` (the `ngpDialog` element has no `aria-label` or labelledby
-  unless the content uses `ruDialogTitle`).
+  unless the content uses `rubyDialogTitle`).
 - **Effect:** all three drawers on `/ovl-drawer` open as an unnamed modal dialog.
-- **Fix:** add a `label` input bound to `aria-label`, and use it when no `ruDialogTitle` is
+- **Fix:** add a `label` input bound to `aria-label`, and use it when no `rubyDialogTitle` is
   projected. Document that one of the two is required.
 
 ### Mi4 · Minor · Spinner SVG exposes an unnamed image
@@ -270,13 +270,13 @@ Then work through the component sections.
 - **Effect:** 8 unnamed `image` nodes inside `role=status` on `/fb-spinner`. Some readers say
   "image" after "Loading".
 - **Fix:** `aria-hidden="true"` on each `<svg>`. `role=status` with only `aria-label` is also read
-  inconsistently, so a visually hidden `<span class="ru-sr-only">{{ label() }}</span>` is more robust.
-  The same applies to `ru-dot-loader` (`dot-matrix/dot-loader.ts:103`).
+  inconsistently, so a visually hidden `<span class="ruby-sr-only">{{ label() }}</span>` is more robust.
+  The same applies to `ruby-dot-loader` (`dot-matrix/dot-loader.ts:103`).
 
 ### Mi5 · Minor · Tooltip text repeats the shortcut
 
-- **Where:** `overlays/tooltip.ts:106-107` renders `ru-kbd`, which prints the key and also a spoken
-  copy (`ru-kbd-spoken`).
+- **Where:** `overlays/tooltip.ts:106-107` renders `ruby-kbd`, which prints the key and also a spoken
+  copy (`ruby-kbd-spoken`).
 - **Effect:** the tooltip's accessible description reads "Forward F F" on `/ovl-tooltip`.
 - **Fix:** mark the visual keycaps `aria-hidden` inside the tooltip and keep the spoken text only,
   or the reverse.
@@ -321,23 +321,23 @@ Then work through the component sections.
 
 ### Mo8 · Moderate · Code-frame scroll region focus is clipped
 
-- **Where:** `data/code-frame.ts:44` (`.ru-code-body` with `ruScrollFade`), `data/code.scss:25`.
+- **Where:** `data/code-frame.ts:44` (`.ruby-code-body` with `rubyScrollFade`), `data/code.scss:25`.
   Chrome makes the overflowing body focusable. Its outline is clipped by the scroll-fade
   `mask-image`.
 - **Effect:** Tab stops on the code body with no visible focus (`/data-code`, `/data-diff`,
   `/ai-message`). The virtual list viewport on `/data-virtual-list` and the FAB demo feed on
   `/act-fab` behave the same way.
-- **Fix:** draw focus on the frame: `.ru-code:has(.ru-code-body:focus-visible) { --s-focus: 1 }`. Give
+- **Fix:** draw focus on the frame: `.ruby-code:has(.ruby-code-body:focus-visible) { --s-focus: 1 }`. Give
   the body `tabindex="0"` and `aria-label` (the file name) so the stop has a name.
 
 ### Mo9 · Moderate · Dot progress bars have no name (4.1.2)
 
-- **Where:** `dot-matrix/dot-progress.ts:37`, `:70` and `:120` (`ru-dot-bar`, `ru-dot-ring`,
-  `ru-dot-percent` host `role=progressbar` through `NgpProgress`, with no label input).
+- **Where:** `dot-matrix/dot-progress.ts:37`, `:70` and `:120` (`ruby-dot-bar`, `ruby-dot-ring`,
+  `ruby-dot-percent` host `role=progressbar` through `NgpProgress`, with no label input).
 - **Effect:** unnamed progressbars on `/dot-progress`. The carousel progress on `/media-carousel`
-  also uses `ru-dot-bar`.
-- **Fix:** add `label = input<string>()` bound to `aria-label`, the same as `ru-progress`.
-  `ru-dot-battery` (`role=meter`, `/dot-glyphs`) needs the same.
+  also uses `ruby-dot-bar`.
+- **Fix:** add `label = input<string>()` bound to `aria-label`, the same as `ruby-progress`.
+  `ruby-dot-battery` (`role=meter`, `/dot-glyphs`) needs the same.
 
 ### Mi9 · Minor · Diff syntax colors on tinted rows are 4.3–4.4:1
 
@@ -354,20 +354,20 @@ Then work through the component sections.
 - **Effect:** on `/ai-composer`, `/ai-chat`, `/ai-message` and `/ai-suggestions`, tabbing into
   "Ask anything" changes 25 pixels by at most 1.1:1. Only the caret shows
   (`.scratch/a11y/focus-composer-light.png`).
-- **Fix:** set `--s-focus: 1` on `.ru-composer-frame` while the composer matches
-  `:has(:focus-visible)`, the same as `ru-field` does.
+- **Fix:** set `--s-focus: 1` on `.ruby-composer-frame` while the composer matches
+  `:has(:focus-visible)`, the same as `ruby-field` does.
 
 ### Mo10 · Moderate · Assistant replies aren't announced (4.1.3)
 
 - **Where:** `ai/thread.ts:38` (`role="log" aria-live="off"`). Nothing in `ai/` calls the announcer.
 - **Effect:** a screen-reader user who sends a prompt hears nothing when the reply arrives.
 - **Fix:** keep the log silent while streaming (`aria-live=off` is right for token streams), then
-  call `RuAnnouncer.polite('Reply ready')` when `ru-streaming-text` stops (`streaming()` goes false),
+  call `RubyAnnouncer.polite('Reply ready')` when `ruby-streaming-text` stops (`streaming()` goes false),
   or announce the first sentence. Do the same for tool-call status changes in `ai/reasoning.ts`.
 
 ### Mi10 · Minor · Message action buttons are 27×16 at load
 
-- Same root cause as S4 (`ru-message-buttons` uses `ruToggleButton`). Fixed by S4.
+- Same root cause as S4 (`ruby-message-buttons` uses `rubyToggleButton`). Fixed by S4.
 
 ---
 
@@ -379,7 +379,7 @@ Then work through the component sections.
   `<video autoplay loop>` feeding the pixel effect). The effects in `pixel/` follow the source.
 - **Effect:** the video keeps playing under reduced motion (pixel changes every frame, about 60 rAF
   calls per second), with no pause control. 2.2.2 requires one for motion that lasts over 5s.
-- **Fix:** in `pixel/effect.ts`, pause a video source when `RuMotion.instant()` is true and show the
+- **Fix:** in `pixel/effect.ts`, pause a video source when `RubyMotion.instant()` is true and show the
   first frame. Give the effect a pause button (or pause on click and on Space when focused). The
   showcase can drop `autoplay` when reduced motion is set.
 
@@ -399,7 +399,7 @@ Then work through the component sections.
 ### Mi12 · Minor · Videos have no captions track
 
 - `media/video.ts` (`/media-video`) and the pixel videos. The demos have no speech, so this is fine
-  today. When `ru-video` gets real content, it needs a `<track kind="captions">` slot.
+  today. When `ruby-video` gets real content, it needs a `<track kind="captions">` slot.
 
 ---
 
@@ -411,9 +411,9 @@ These live in `projects/showcase` and don't ship, but they show up in every audi
   `app.ts`.
 - `/shape` demo: `role=tablist` and `tabpanel` without names, and three Tab stops instead of roving
   focus. `/sliding-indicator`: an unlabeled `radiogroup` whose 5 buttons are all Tab stops and ignore
-  arrows. Both are hand-written demos, not `ru-tabs` or `ru-segmented`.
+  arrows. Both are hand-written demos, not `ruby-tabs` or `ruby-segmented`.
 - `/icons`: the search input has no label and is 19px tall.
-- `/dot-matrix`: five `ru-dot-matrix` demos have `cursor:pointer` but aren't focusable.
+- `/dot-matrix`: five `ruby-dot-matrix` demos have `cursor:pointer` but aren't focusable.
 - `/fb-skeleton`: placeholder text sits under the skeleton at 1:1. Make sure the real content is
   `aria-hidden` (or absent) while `aria-busy` is set.
 - `/picks`: about 70 rAF calls per second and moving pixels under reduced motion. It's a showcase

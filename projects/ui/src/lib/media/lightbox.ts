@@ -18,13 +18,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgpDialog, NgpDialogManager, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
-import { RuIconButton } from '../actions/button';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion, RuSpring } from '../foundations/motion/motion';
+import { RubyIconButton } from '../actions/button';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RUBY_BOUNCE, RUBY_DURATION, RUBY_EASE, RubyMotion, RubySpring } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { ruChevronLeft, ruChevronRight, ruX } from '../icons/icons';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { rubyChevronLeft, rubyChevronRight, rubyX } from '../icons/icons';
 import { roundedClip } from './kinds';
 
 interface Box {
@@ -36,7 +36,7 @@ interface Box {
 }
 
 interface LightboxData {
-  readonly items: readonly RuLightbox[];
+  readonly items: readonly RubyLightbox[];
   readonly index: WritableSignal<number>;
 }
 
@@ -46,35 +46,35 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
  * Opens the image inside this element full screen. The photo morphs out of its thumbnail (FLIP),
  * its corners easing from the card radius to square, and morphs back into the thumbnail it belongs
  * to on close. Escape, a click beside the photo, the close button or a vertical swipe close it;
- * focus returns to the thumbnail. Inside `ruLightboxGroup` the viewer pages through the group with
+ * focus returns to the thumbnail. Inside `rubyLightboxGroup` the viewer pages through the group with
  * arrow keys, buttons or a sideways swipe.
  *
- *   <button ruLightbox="full.jpg" aria-label="Open dunes"><ru-image src="thumb.jpg" alt="Dunes" /></button>
+ *   <button rubyLightbox="full.jpg" aria-label="Open dunes"><ruby-image src="thumb.jpg" alt="Dunes" /></button>
  */
 @Directive({
-  selector: '[ruLightbox]',
-  exportAs: 'ruLightbox',
+  selector: '[rubyLightbox]',
+  exportAs: 'rubyLightbox',
   host: {
     'aria-haspopup': 'dialog',
-    '[attr.data-ru-open]': 'open() ? "" : null',
+    '[attr.data-ruby-open]': 'open() ? "" : null',
     '(click)': 'show()',
   },
 })
-export class RuLightbox {
+export class RubyLightbox {
   /** The full-size source; empty uses the thumbnail's. */
-  readonly src = input<string>('', { alias: 'ruLightbox' });
+  readonly src = input<string>('', { alias: 'rubyLightbox' });
 
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly open = signal(false);
-  private readonly group = inject(RuLightboxGroup, { optional: true });
+  private readonly group = inject(RubyLightboxGroup, { optional: true });
   private readonly manager = inject(NgpDialogManager);
   private readonly scroll = inject(ScrollStrategyOptions);
   private readonly vcr = inject(ViewContainerRef);
 
-  /** The thumbnail image: a `ru-image` photo, any img inside, or the host itself. */
+  /** The thumbnail image: a `ruby-image` photo, any img inside, or the host itself. */
   image(): HTMLImageElement | null {
     if (this.el instanceof HTMLImageElement) return this.el;
-    return this.el.querySelector<HTMLImageElement>('.ru-image-photo') ?? this.el.querySelector('img');
+    return this.el.querySelector<HTMLImageElement>('.ruby-image-photo') ?? this.el.querySelector('img');
   }
 
   fullSrc(): string {
@@ -85,7 +85,7 @@ export class RuLightbox {
     if (this.open()) return;
     const items = this.group?.items() ?? [this];
     const data: LightboxData = { items, index: signal(Math.max(0, items.indexOf(this))) };
-    const ref = this.manager.open(RuLightboxView, {
+    const ref = this.manager.open(RubyLightboxView, {
       data,
       viewContainerRef: this.vcr,
       triggerElement: this.el,
@@ -102,56 +102,56 @@ export class RuLightbox {
   }
 }
 
-/** Groups `ruLightbox` thumbnails so the viewer pages between them. */
-@Directive({ selector: '[ruLightboxGroup]' })
-export class RuLightboxGroup {
-  readonly items = contentChildren(RuLightbox, { descendants: true });
+/** Groups `rubyLightbox` thumbnails so the viewer pages between them. */
+@Directive({ selector: '[rubyLightboxGroup]' })
+export class RubyLightboxGroup {
+  readonly items = contentChildren(RubyLightbox, { descendants: true });
 }
 
-/** The full-screen viewer. Opened by `ruLightbox`; not used directly. */
+/** The full-screen viewer. Opened by `rubyLightbox`; not used directly. */
 @Component({
-  selector: 'ru-lightbox-view',
-  imports: [NgpDialog, RuIconButton, RuSlidingNumber, RuShape, RuLayer],
+  selector: 'ruby-lightbox-view',
+  imports: [NgpDialog, RubyIconButton, RubySlidingNumber, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpDialogOverlay],
-host: { class: 'ru-lightbox', 'data-theme': 'dark' },
+host: { class: 'ruby-lightbox', 'data-theme': 'dark' },
   template: `
-    <div #backdrop class="ru-lightbox-backdrop"></div>
+    <div #backdrop class="ruby-lightbox-backdrop"></div>
     <div
-      class="ru-lightbox-stage"
+      class="ruby-lightbox-stage"
       ngpDialog
       [attr.aria-label]="alt() || 'Image'"
       (pointerdown)="onPointerDown($event)"
       (click)="onStageClick($event)"
       (keydown)="onKey($event)"
     >
-      <img #img class="ru-lightbox-img" [src]="current().fullSrc()" [alt]="alt()" draggable="false" />
-      <button ruIconButton round variant="float" class="ru-lightbox-close" [icon]="closeIcon" aria-label="Close" (click)="close()"></button>
+      <img #img class="ruby-lightbox-img" [src]="current().fullSrc()" [alt]="alt()" draggable="false" />
+      <button rubyIconButton round variant="float" class="ruby-lightbox-close" [icon]="closeIcon" aria-label="Close" (click)="close()"></button>
       @if (data.items.length > 1) {
-        <div class="ru-lightbox-pager" ruShape ruLayer="1">
-          <button ruIconButton round size="sm" [icon]="prevIcon" aria-label="Previous image" (click)="page(-1)"></button>
-          <span class="ru-lightbox-count"><ru-sliding-number [value]="data.index() + 1" /><span>/ {{ data.items.length }}</span></span>
-          <button ruIconButton round size="sm" [icon]="nextIcon" aria-label="Next image" (click)="page(1)"></button>
+        <div class="ruby-lightbox-pager" rubyShape rubyLayer="1">
+          <button rubyIconButton round size="sm" [icon]="prevIcon" aria-label="Previous image" (click)="page(-1)"></button>
+          <span class="ruby-lightbox-count"><ruby-sliding-number [value]="data.index() + 1" /><span>/ {{ data.items.length }}</span></span>
+          <button rubyIconButton round size="sm" [icon]="nextIcon" aria-label="Next image" (click)="page(1)"></button>
         </div>
       }
     </div>
   `,
   styleUrl: './lightbox.scss',
 })
-export class RuLightboxView {
+export class RubyLightboxView {
   protected readonly ref = injectDialogRef<LightboxData>();
   protected readonly data = this.ref.config.data!;
   protected readonly current = computed(() => this.data.items[this.data.index()]);
   protected readonly alt = computed(() => this.current().image()?.alt ?? '');
-  protected readonly closeIcon = ruX;
-  protected readonly prevIcon = ruChevronLeft;
-  protected readonly nextIcon = ruChevronRight;
+  protected readonly closeIcon = rubyX;
+  protected readonly prevIcon = rubyChevronLeft;
+  protected readonly nextIcon = rubyChevronRight;
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly img = viewChild.required<ElementRef<HTMLImageElement>>('img');
   private readonly backdrop = viewChild.required<ElementRef<HTMLElement>>('backdrop');
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private smooth = 0.6;
   private readonly injector = inject(Injector);
   private stop: (() => void) | null = null;
@@ -189,7 +189,7 @@ export class RuLightboxView {
     if (n < 2) return;
     const old = this.current();
     const el = this.img().nativeElement;
-    const duration = this.motion.ms(RU_DURATION.morph);
+    const duration = this.motion.ms(RUBY_DURATION.morph);
     if (duration) {
       const ghost = el.cloneNode() as HTMLImageElement;
       ghost.removeAttribute('alt');
@@ -202,7 +202,7 @@ export class RuLightboxView {
             { transform: `translateX(${fromOffset}px)`, opacity: 1 },
             { transform: `translateX(${-dir * shift + fromOffset}px)`, opacity: 0 },
           ],
-          { duration: duration * 0.8, easing: RU_EASE.io, fill: 'forwards' },
+          { duration: duration * 0.8, easing: RUBY_EASE.io, fill: 'forwards' },
         )
         .finished.finally(() => ghost.remove());
       motionBlur(ghost, duration * 0.6, 1.8, 'x');
@@ -252,13 +252,13 @@ export class RuLightboxView {
   protected onStageClick(event: MouseEvent): void {
     if (this.dragged) return;
     const target = event.target as HTMLElement;
-    if (target.closest('button, .ru-lightbox-pager') || target === this.img().nativeElement) return;
+    if (target.closest('button, .ruby-lightbox-pager') || target === this.img().nativeElement) return;
     this.close();
   }
 
   /** A vertical swipe dismisses; a sideways swipe pages through a group. */
   protected onPointerDown(event: PointerEvent): void {
-    if (event.button !== 0 || this.pointer !== null || (event.target as HTMLElement).closest('button, .ru-lightbox-pager')) return;
+    if (event.button !== 0 || this.pointer !== null || (event.target as HTMLElement).closest('button, .ruby-lightbox-pager')) return;
     const id = (this.pointer = event.pointerId);
     const stage = event.currentTarget as HTMLElement;
     const el = this.img().nativeElement;
@@ -308,7 +308,7 @@ export class RuLightboxView {
         return;
       }
       // Not far enough: the photo and the backdrop ease back together.
-      const duration = this.motion.ms(RU_DURATION.enter);
+      const duration = this.motion.ms(RUBY_DURATION.enter);
       const from = el.style.transform;
       const fade = backdrop.style.opacity || '1';
       el.style.transform = '';
@@ -343,13 +343,13 @@ export class RuLightboxView {
    */
   private morph(from: Box, to: Box, [fadeFrom, fadeTo]: [number, number], done?: () => void): number {
     this.stop?.();
-    const duration = this.motion.ms(RU_DURATION.morph * 1.1);
+    const duration = this.motion.ms(RUBY_DURATION.morph * 1.1);
     if (!duration) {
       this.place(to, fadeTo);
       done?.();
       return 0;
     }
-    const spring = new RuSpring(0, RU_BOUNCE.calm);
+    const spring = new RubySpring(0, RUBY_BOUNCE.calm);
     spring.to(1, duration, performance.now());
     let raf = 0;
     const frame = (now: number) => {
@@ -387,7 +387,7 @@ export class RuLightboxView {
     return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, r: 0 };
   }
 
-  private thumbBox(item: RuLightbox): Box {
+  private thumbBox(item: RubyLightbox): Box {
     const img = item.image();
     const r = (img ?? item.el).getBoundingClientRect();
     const shaped = (img ?? item.el).closest<HTMLElement>('[data-shape]') ?? item.el;
@@ -396,7 +396,7 @@ export class RuLightboxView {
   }
 
   /** The photo fitted into the screen, edge to edge. */
-  private fitBox(item: RuLightbox): Box {
+  private fitBox(item: RubyLightbox): Box {
     const thumb = item.image();
     const full = this.img().nativeElement;
     const [nw, nh] = full.naturalWidth ? [full.naturalWidth, full.naturalHeight] : [thumb?.naturalWidth || 4, thumb?.naturalHeight || 3];
@@ -405,8 +405,10 @@ export class RuLightboxView {
     return { x: (vw - nw * s) / 2, y: (vh - nh * s) / 2, w: nw * s, h: nh * s, r: 0 };
   }
 
-  private hideThumb(item: RuLightbox, hidden: boolean): void {
+  private hideThumb(item: RubyLightbox, hidden: boolean): void {
     const img = item.image();
     if (img) img.style.visibility = hidden ? 'hidden' : '';
   }
 }
+
+export const RubyLightboxImports = [RubyLightbox, RubyLightboxGroup] as const;

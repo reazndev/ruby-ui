@@ -1,8 +1,8 @@
 ---
 name: Showcase frame
 group: Media
-classes: [RuShowcaseFrame]
-selectors: [ru-showcase-frame]
+classes: [RubyShowcaseFrame]
+selectors: [ruby-showcase-frame]
 showcase: /media-showcase-frame
 summary: A stage that shows a live component with its source a tab or a button away; use it for docs pages and examples
 layer: −1 (the stage in the drawer and split looks; the tabs melt into the stage)
@@ -23,17 +23,17 @@ A stage that shows a live example, with its markup one tab or one button away.
 ## Quick start
 
 ```ts
-import { RuButton, RuShowcaseFrame } from '@reazndev/ruby-ui';
-// imports: [RuShowcaseFrame, RuButton]
-protected readonly source = `<button ruButton variant="primary">New issue</button>
-<button ruButton>Cancel</button>`;
+import { RubyButtonImports, RubyShowcaseFrame } from '@reazndev/ruby-ui';
+// imports: [RubyShowcaseFrame, RubyButtonImports]
+protected readonly source = `<button rubyButton variant="primary">New issue</button>
+<button rubyButton>Cancel</button>`;
 ```
 
 ```html
-<ru-showcase-frame [code]="source" lang="html" filename="toolbar.html">
-  <button ruButton variant="primary">New issue</button>
-  <button ruButton>Cancel</button>
-</ru-showcase-frame>
+<ruby-showcase-frame [code]="source" lang="html" filename="toolbar.html">
+  <button rubyButton variant="primary">New issue</button>
+  <button rubyButton>Cancel</button>
+</ruby-showcase-frame>
 ```
 
 ## API
@@ -41,7 +41,7 @@ protected readonly source = `<button ruButton variant="primary">New issue</butto
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-showcase-frame` | `look: 'tabs' \| 'drawer' \| 'split' = 'tabs'`<br>`code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'html'`<br>`filename: string = –` |
+| `ruby-showcase-frame` | `look: 'tabs' \| 'drawer' \| 'split' = 'tabs'`<br>`code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'html'`<br>`filename: string = –` |
 <!-- api:end -->
 
 ## Options
@@ -56,14 +56,14 @@ protected readonly source = `<button ruButton variant="primary">New issue</butto
 
 ```html
 <!-- Split: a switch and its markup -->
-<ru-showcase-frame look="split" [code]="switchSource" filename="settings.html">
-  <ru-switch [(checked)]="on">Sync</ru-switch>
-</ru-showcase-frame>
+<ruby-showcase-frame look="split" [code]="switchSource" filename="settings.html">
+  <ruby-switch [(checked)]="on">Sync</ruby-switch>
+</ruby-showcase-frame>
 
 <!-- Drawer: a longer TypeScript example -->
-<ru-showcase-frame look="drawer" lang="ts" [code]="tsSource">
-  <button ruButton variant="primary">Save</button>
-</ru-showcase-frame>
+<ruby-showcase-frame look="drawer" lang="ts" [code]="tsSource">
+  <button rubyButton variant="primary">Save</button>
+</ruby-showcase-frame>
 ```
 
 `switchSource` and `tsSource` are plain strings holding the markup or code shown in the Code view; `on` is a `signal(true)`.

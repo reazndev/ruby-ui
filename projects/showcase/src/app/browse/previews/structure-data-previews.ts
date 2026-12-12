@@ -1,45 +1,45 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChildren } from '@angular/core';
 import {
-  RuBadge,
-  RuCard,
-  RuCell,
-  RuChip,
-  RuCodeBlock,
-  RuColumn,
-  RuDiffLayout,
-  RuDiffView,
-  RuIcon,
-  RuMeta,
-  RuMetaItem,
-  RuMeter,
-  RuRoster,
-  RuRosterPerson,
-  RuSort,
-  RuSparkline,
-  RuStat,
-  RuStatusDot,
-  RuTable,
-  RuTimeline,
-  RuTimelineItem,
-  RuTone,
-  ruBell,
-  ruClock,
-  ruGitBranch,
-  ruMessageSquare,
-  ruZap,
-  ruUser,
+  RubyBadge,
+  RubyCard,
+  RubyCell,
+  RubyChip,
+  RubyCodeBlock,
+  RubyColumn,
+  RubyDiffLayout,
+  RubyDiffView,
+  RubyIcon,
+  RubyMeta,
+  RubyMetaItem,
+  RubyMeter,
+  RubyRoster,
+  RubySort,
+  RubySparkline,
+  RubyStat,
+  RubyStatusDot,
+  RubyTable,
+  RubyTimeline,
+  RubyTimelineItem,
+  RubyTone,
+  rubyBell,
+  rubyClock,
+  rubyGitBranch,
+  rubyMessageSquare,
+  rubyZap,
+  rubyUser,
 } from '@reazndev/ruby-ui';
+import { GUEST, REVIEWER, TEAM } from '../../pages/demo-people';
 import { previewLoop, typing } from '../preview';
 
 /** The pointer moves along the team: the ruby dot springs to each face and the name rolls. */
 @Component({
   selector: 'sc-roster-preview',
-  imports: [RuRoster],
+  imports: [RubyRoster],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-roster [people]="team" label="Team" />`,
+  template: `<ruby-roster [people]="team" label="Team" />`,
 })
 export class RosterPreview {
-  protected readonly team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind' }, { name: 'Ines Okafor' }, { name: 'Jun Park' }];
+  protected readonly team = TEAM.slice(0, 4);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   constructor() {
@@ -63,18 +63,18 @@ export class RosterPreview {
 /** Counts roll up past the cap; the status badges stay put beside them. */
 @Component({
   selector: 'sc-badge-preview',
-  imports: [RuBadge, RuIcon],
+  imports: [RubyBadge, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="bell"><ru-icon [icon]="bell" /><ru-badge class="on-icon" tone="accent" [count]="count()" /></span>
+    <span class="bell"><ruby-icon [icon]="bell" /><ruby-badge class="on-icon" tone="accent" [count]="count()" /></span>
     <div class="row">
       @for (t of tones; track t.tone) {
-        <ru-badge [tone]="t.tone" [count]="count()" />
+        <ruby-badge [tone]="t.tone" [count]="count()" />
       }
     </div>
     <div class="row">
       @for (t of tones; track t.tone) {
-        <ru-badge [tone]="t.tone">{{ t.label }}</ru-badge>
+        <ruby-badge [tone]="t.tone">{{ t.label }}</ruby-badge>
       }
     </div>
   `,
@@ -86,8 +86,8 @@ export class RosterPreview {
   `,
 })
 export class BadgePreview {
-  protected readonly bell = ruBell;
-  protected readonly tones: { tone: RuTone; label: string }[] = [
+  protected readonly bell = rubyBell;
+  protected readonly tones: { tone: RubyTone; label: string }[] = [
     { tone: 'neutral', label: 'Draft' },
     { tone: 'success', label: 'Live' },
     { tone: 'danger', label: 'Failed' },
@@ -102,17 +102,17 @@ export class BadgePreview {
 /** Removable chips play out one by one before they leave, then the set comes back. */
 @Component({
   selector: 'sc-chip-preview',
-  imports: [RuChip],
+  imports: [RubyChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (t of tags(); track t.label) {
-      <ru-chip [tone]="t.tone" removable [removeLabel]="'Remove ' + t.label" (removed)="drop(t.label)">{{ t.label }}</ru-chip>
+      <ruby-chip [tone]="t.tone" removable [removeLabel]="'Remove ' + t.label" (removed)="drop(t.label)">{{ t.label }}</ruby-chip>
     }
   `,
   styles: ':host { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; width: min(100%, 230px); min-height: 72px; }',
 })
 export class ChipPreview {
-  private readonly all: { label: string; tone: RuTone }[] = [
+  private readonly all: { label: string; tone: RubyTone }[] = [
     { label: 'Design', tone: 'neutral' },
     { label: 'Motion', tone: 'accent' },
     { label: 'Shipped', tone: 'success' },
@@ -120,7 +120,7 @@ export class ChipPreview {
     { label: 'Docs', tone: 'info' },
   ];
   protected readonly tags = signal(this.all);
-  private readonly chips = viewChildren(RuChip);
+  private readonly chips = viewChildren(RubyChip);
 
   constructor() {
     const remove = (label: string) => () => this.chips()[this.tags().findIndex((t) => t.label === label)]?.remove();
@@ -135,12 +135,12 @@ export class ChipPreview {
 /** Revenue rolls to each new total and the trend flips between up and down. */
 @Component({
   selector: 'sc-stat-preview',
-  imports: [RuCard, RuStat],
+  imports: [RubyCard, RubyStat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-card>
-      <ru-stat label="Revenue" [value]="now().value" [format]="eur" [trend]="now().trend" />
-    </ru-card>
+    <ruby-card>
+      <ruby-stat label="Revenue" [value]="now().value" [format]="eur" [trend]="now().trend" />
+    </ruby-card>
   `,
   styles: ':host { width: min(100%, 230px); }',
 })
@@ -161,14 +161,14 @@ export class StatPreview {
 /** Storage fills up; the bar and the half gauge turn amber at 75% and red at 90%. */
 @Component({
   selector: 'sc-meter-preview',
-  imports: [RuMeter],
+  imports: [RubyMeter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="quota">
       <div class="head"><span>Storage</span><span class="s">{{ used() }} of 20 GB</span></div>
-      <ru-meter [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
+      <ruby-meter [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
     </div>
-    <ru-meter variant="gauge" [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage gauge" />
+    <ruby-meter variant="gauge" [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage gauge" />
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 16px; width: min(100%, 230px); font-size: 13px; }
@@ -188,27 +188,27 @@ export class MeterPreview {
 /** Inline metadata led by icons, for one issue and then the next. */
 @Component({
   selector: 'sc-meta-preview',
-  imports: [RuMeta, RuMetaItem],
+  imports: [RubyMeta, RubyMetaItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="t">{{ issue().title }}</span>
-    <ru-meta>
-      <span ruMetaItem [icon]="clock">{{ issue().when }}</span>
-      <span ruMetaItem [icon]="branch">{{ issue().branch }}</span>
-      <span ruMetaItem [icon]="user">{{ issue().who }}</span>
-      <span ruMetaItem [icon]="message">{{ issue().comments }}</span>
-    </ru-meta>
+    <ruby-meta>
+      <span rubyMetaItem [icon]="clock">{{ issue().when }}</span>
+      <span rubyMetaItem [icon]="branch">{{ issue().branch }}</span>
+      <span rubyMetaItem [icon]="user">{{ issue().who }}</span>
+      <span rubyMetaItem [icon]="message">{{ issue().comments }}</span>
+    </ruby-meta>
   `,
   styles: ':host { display: grid; gap: 6px; width: min(100%, 230px); font-size: 13px; } .t { font-weight: 600; }',
 })
 export class MetaPreview {
-  protected readonly clock = ruClock;
-  protected readonly branch = ruGitBranch;
-  protected readonly user = ruUser;
-  protected readonly message = ruMessageSquare;
+  protected readonly clock = rubyClock;
+  protected readonly branch = rubyGitBranch;
+  protected readonly user = rubyUser;
+  protected readonly message = rubyMessageSquare;
   private readonly issues = [
-    { title: 'Ship the notch card', when: '2h ago', branch: 'main', who: 'Mira', comments: 4 },
-    { title: 'Table sorting', when: 'Yesterday', branch: 'sort', who: 'Theo', comments: 11 },
+    { title: 'Ship the notch card', when: '2h ago', branch: 'main', who: REVIEWER.first, comments: 4 },
+    { title: 'Table sorting', when: 'Yesterday', branch: 'sort', who: GUEST.first, comments: 11 },
   ];
   protected readonly issue = signal(this.issues[0]);
 
@@ -226,14 +226,20 @@ interface Job {
 /** The table sorts by cost, then by name, then back to its own order; a row gets selected on the way. */
 @Component({
   selector: 'sc-table-preview',
-  imports: [RuTable, RuCell, RuStatusDot],
+  imports: [RubyTable, RubyCell, RubyStatusDot],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-table [data]="rows" [columns]="columns" density="compact" selectable [selection]="picked()" [sort]="sort()">
-      <ng-template ruCell="status" let-row><span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
-    </ru-table>
+    <ruby-table [data]="rows" [columns]="columns" density="compact" selectable [(selection)]="picked" [(sort)]="sort">
+      <ng-template rubyCell="status" let-row><span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
+    </ruby-table>
   `,
-  styles: ':host { width: min(100%, 520px); font-size: 13px; } .status { display: inline-flex; align-items: center; gap: 6px; }',
+  styles: `
+    :host { width: min(100%, 520px); container-type: inline-size; }
+    .status { display: inline-flex; align-items: center; gap: 6px; }
+    @container (max-width: 270px) {
+      ruby-table.ruby-table[data-density] { --cell-x: 4px; }
+    }
+  `,
 })
 export class TablePreview {
   protected readonly rows: Job[] = [
@@ -242,13 +248,13 @@ export class TablePreview {
     { name: 'cron', status: 'Live', cost: 3.4 },
     { name: 'web', status: 'Building', cost: 18.6 },
   ];
-  protected readonly columns: RuColumn<Job>[] = [
+  protected readonly columns: RubyColumn<Job>[] = [
     { key: 'name', label: 'Service', sortable: true },
     { key: 'status', label: 'Status' },
     { key: 'cost', label: 'Cost', numeric: true, sortable: true },
   ];
-  protected readonly sort = signal<RuSort | null>(null);
-  protected readonly picked = signal<Job[]>([]);
+  protected readonly sort = signal<RubySort | null>(null);
+  protected readonly picked = signal<readonly Job[]>([]);
 
   constructor() {
     previewLoop([
@@ -273,12 +279,12 @@ const CLAMP_BODY = 'return Math.min(Math.max(n, lo), hi);';
 /** A line types itself into the joined-tab code block, highlighted as it goes. */
 @Component({
   selector: 'sc-code-preview',
-  imports: [RuCodeBlock],
+  imports: [RubyCodeBlock],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-code-block filename="clamp.ts" [code]="code()" />`,
+  template: `<ruby-code-block filename="clamp.ts" [code]="code()" />`,
   styles: `
     :host { width: min(100%, 520px); container-type: inline-size; }
-    @container (max-width: 440px) { ru-code-block { zoom: 0.6; } }
+    @container (max-width: 440px) { ruby-code-block { zoom: 0.6; } }
   `,
 })
 export class CodePreview {
@@ -304,18 +310,18 @@ const PATCH = `@@ -1,5 +1,6 @@
  */
 @Component({
   selector: 'sc-diff-preview',
-  imports: [RuDiffView],
+  imports: [RubyDiffView],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-diff filename="clamp.ts" [view]="view()" [diff]="patch" />`,
+  template: `<ruby-diff filename="clamp.ts" [view]="view()" [diff]="patch" />`,
   styles: `
     :host { width: 100%; container-type: inline-size; }
-    ru-diff { width: 600px; zoom: 0.8; }
-    @container (max-width: 480px) { ru-diff { zoom: 0.52; } }
+    ruby-diff { width: 600px; zoom: 0.8; }
+    @container (max-width: 480px) { ruby-diff { zoom: 0.52; } }
   `,
 })
 export class DiffPreview {
   protected readonly patch = PATCH;
-  protected readonly view = signal<RuDiffLayout>('unified');
+  protected readonly view = signal<RubyDiffLayout>('unified');
 
   constructor() {
     previewLoop((['unified', 'split'] as const).map((v) => () => this.view.set(v)));
@@ -327,24 +333,24 @@ const MINUTE = 60_000;
 /** Events arrive at the top, newest first, each with its icon badge. */
 @Component({
   selector: 'sc-timeline-preview',
-  imports: [RuTimeline, RuTimelineItem],
+  imports: [RubyTimeline, RubyTimelineItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-timeline>
+    <ruby-timeline>
       @for (e of shown(); track e.text) {
-        <ru-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ru-timeline-item>
+        <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
       }
-    </ru-timeline>
+    </ruby-timeline>
   `,
   styles: ':host { width: min(100%, 240px); align-self: start; font-size: 13px; }',
 })
 export class TimelinePreview {
   private readonly now = Date.now();
   private readonly events = [
-    { text: 'Deployed to production', icon: ruZap, at: this.now - 2 * MINUTE },
-    { text: 'Mira approved', icon: ruUser, at: this.now - 40 * MINUTE },
-    { text: 'Branch sort pushed', icon: ruGitBranch, at: this.now - 3 * 60 * MINUTE },
-    { text: 'Theo commented', icon: ruMessageSquare, at: this.now - 26 * 60 * MINUTE },
+    { text: 'Deployed to production', icon: rubyZap, at: this.now - 2 * MINUTE },
+    { text: `${REVIEWER.first} approved`, icon: rubyUser, at: this.now - 40 * MINUTE },
+    { text: 'Branch sort pushed', icon: rubyGitBranch, at: this.now - 3 * 60 * MINUTE },
+    { text: `${GUEST.first} commented`, icon: rubyMessageSquare, at: this.now - 26 * 60 * MINUTE },
   ];
   /** How many of the newest events have arrived; the list shows the three latest. */
   private readonly arrived = signal(1);
@@ -365,21 +371,21 @@ const SERIES = [
 /** Each trend redraws its soft area as new numbers come in. */
 @Component({
   selector: 'sc-sparkline-preview',
-  imports: [RuSparkline],
+  imports: [RubySparkline],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (s of stats(); track s.label) {
       <span class="label">{{ s.label }}</span>
       <span class="value">{{ s.value }}</span>
-      <ru-sparkline [values]="s.values" [class.down]="s.down" [attr.aria-label]="s.label + ' trend'" />
+      <ruby-sparkline [values]="s.values" [class.down]="s.down" [attr.aria-label]="s.label + ' trend'" />
     }
   `,
   styles: `
     :host { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px 12px; width: min(100%, 240px); }
     .label { color: var(--fg-2); font-size: 13px; }
     .value { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    ru-sparkline { width: 72px; height: 24px; }
-    ru-sparkline.down { color: var(--fg-3); }
+    ruby-sparkline { width: 72px; height: 24px; }
+    ruby-sparkline.down { color: var(--fg-3); }
   `,
 })
 export class SparklinePreview {

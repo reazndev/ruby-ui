@@ -1,8 +1,8 @@
 ---
 name: Card and notch card
 group: Layout and surfaces
-classes: [RuCard, RuCardAction]
-selectors: [ru-card, [ruCard], [ruCardAction]]
+classes: [RubyCard, RubyCardAction]
+selectors: [ruby-card, [rubyCard], [rubyCardAction]]
 showcase: /lay-card
 summary: A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content
 layer: −1 (default; `layer="0"` for ground)
@@ -11,12 +11,12 @@ related: [surface-and-well, bento-grid, section, stack-cluster-grid]
 
 # Card and notch card
 
-A 20px panel with header, body and footer slots. Put a `ruCardAction` button in a corner and the card cuts its outline around it.
+A 20px panel with header, body and footer slots. Put a `rubyCardAction` button in a corner and the card cuts its outline around it.
 
 ## Use it when / not when
 
 - A group of related content: a usage meter, a deploy status, a settings group.
-- A card whose main verb sits in a corner (add, open): `ruCardAction`, which notches the card.
+- A card whose main verb sits in a corner (add, open): `rubyCardAction`, which notches the card.
 - Mixed-size tiles on one grid: [bento-grid](bento-grid.md).
 - A box with no header, footer or corner action (a custom tile, a tray): [surface-and-well](surface-and-well.md).
 - A floating panel such as a menu or dialog is not a card. It sits on +1.
@@ -24,22 +24,34 @@ A 20px panel with header, body and footer slots. Put a `ruCardAction` button in 
 ## Quick start
 
 ```ts
-import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
-// imports: [RuCard, RuCardAction, RuIconButton]
+import { RubyCardImports } from '@reazndev/ruby-ui';
+// imports: [RubyCardImports]
 ```
 
 ```html
-<ru-card>
-  <div ruCardHeader>Usage</div>
+<ruby-card>
+  <div rubyCardHeader>Usage</div>
   <span>12,480 of 20,000 credits</span>
-  <div ruCardFooter>Resets in 9 days</div>
-</ru-card>
+  <div rubyCardFooter>Resets in 9 days</div>
+</ruby-card>
+```
 
-<ru-card>
-  <div ruCardHeader>Credits</div>
+For a corner action, add `RubyButtonImports` to the component imports and expose the icon on the component.
+
+```ts
+import { RubyButtonImports, RubyCardImports, rubyPlus } from '@reazndev/ruby-ui';
+// imports: [RubyCardImports, RubyButtonImports]
+
+// Inside the component
+readonly rubyPlus = rubyPlus;
+```
+
+```html
+<ruby-card>
+  <div rubyCardHeader>Credits</div>
   <span>12,480</span>
-  <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="Add credits"></button>
-</ru-card>
+  <button rubyCardAction rubyIconButton round variant="secondary" [icon]="rubyPlus" aria-label="Add credits"></button>
+</ruby-card>
 ```
 
 ## API
@@ -47,8 +59,8 @@ import { RuCard, RuCardAction, RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-card, [ruCard]` (RuCard) | `layer: -1 \| 0 = -1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` |
-| `[ruCardAction]` (RuCardAction) | – |
+| `ruby-card, [rubyCard]` (RubyCard) | `layer: -1 \| 0 = -1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` |
+| `[rubyCardAction]` (RubyCardAction) | – |
 <!-- api:end -->
 
 ## Options
@@ -67,20 +79,20 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
 
 ```html
 <!-- Clickable card: the whole card is the link -->
-<a ruCard interactive href="/projects/ruby-ui">
-  <div ruCardHeader>Ruby UI</div>
+<a rubyCard interactive href="/projects/ruby-ui">
+  <div rubyCardHeader>Ruby UI</div>
   <span>Angular components with G2 corners.</span>
 </a>
 
 <!-- Inset content inside a card uses a well, not another card -->
-<ru-card>
-  <div ruCardHeader>Usage</div>
-  <div ruWell>…meter…</div>
-</ru-card>
+<ruby-card>
+  <div rubyCardHeader>Usage</div>
+  <div rubyWell>…meter…</div>
+</ruby-card>
 
 <!-- Notch around a hub button that you place over the corner yourself -->
-<button #hub ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="New"></button>
-<ru-card notch="bottom-right" [notchTarget]="hub">…</ru-card>
+<button #hub rubyIconButton round variant="secondary" [icon]="rubyPlus" aria-label="New"></button>
+<ruby-card notch="bottom-right" [notchTarget]="hub">…</ruby-card>
 ```
 
 ## Design advice
@@ -93,20 +105,20 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
 
 ## Accessibility and motion
 
-- A card is a `div` with no role. Make the target a real link or button: `<a ruCard interactive>`
+- A card is a `div` with no role. Make the target a real link or button: `<a rubyCard interactive>`
   keeps link semantics; `interactive` on a `div` gives hover and press but no role or key action.
 - Icon-only corner actions need an `aria-label` (the icon button requires it).
 - Keyboard focus draws the card's G2 ring on the surface.
-- On an `interactive` card, hover brightens with a tighter shadow without moving, and press pushes
-  the card in a little. Nothing moves up or down.
+- Hover brightens an `interactive` card. Pressing scales the card and its contents together.
+  The text keeps its alignment on release.
 
 ## Gotchas
 
-- `layer` takes only -1 or 0; any other value becomes -1. For +1 use `[ruSurface]="1"` from
+- `layer` takes only -1 or 0; any other value becomes -1. For +1 use `[rubySurface]="1"` from
   [surface-and-well](surface-and-well.md).
-- No notch without a target. The corner stays plain unless there is a `ruCardAction` child or a
+- No notch without a target. The corner stays plain unless there is a `rubyCardAction` child or a
   `notchTarget`.
-- `ruCardAction` must be a direct child of `<ru-card>`. A button nested in a `div` is not projected
+- `rubyCardAction` must be a direct child of `<ruby-card>`. A button nested in a `div` is not projected
   and does not notch the card.
 - The header keeps `--card-action` (38px by default) of room on a top corner, so long header text
   stops early. Shorten it.

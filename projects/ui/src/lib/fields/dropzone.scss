@@ -5,7 +5,7 @@
 // One lap of the marching dashes at speed ×1. A loop, not a state change, so it has no motion token.
 $march-lap: 700ms;
 
-.ru-dropzone {
+.ruby-dropzone {
   position: relative;
   display: grid;
   place-items: center;
@@ -24,7 +24,7 @@ $march-lap: 700ms;
   transition: interactions.$push-transition;
   @include interactions.push($on-hover: null, $depth: var(--push-surface));
 
-  .ru-dropzone-icon {
+  .ruby-dropzone-icon {
     font-size: 22px;
     color: var(--fg-3);
     transition: color var(--t-hover) var(--ease-out);
@@ -32,15 +32,15 @@ $march-lap: 700ms;
 
   &[data-hover]:not([data-disabled]) {
     --s-ring: var(--n1-hover-ring);
-    .ru-dropzone-icon { color: var(--fg-2); }
+    .ruby-dropzone-icon { color: var(--fg-2); }
   }
   &[data-dragover] {
     --s-focus: 1;
     color: var(--fg);
-    .ru-dropzone-icon { color: var(--accent-fg); }
-    .ru-shape-ring {
+    .ruby-dropzone-icon { color: var(--accent-fg); }
+    .ruby-shape-ring {
       stroke-dasharray: 6 5;
-      animation: ru-dropzone-march calc(#{$march-lap} * var(--speed)) linear infinite;
+      animation: ruby-dropzone-march calc(#{$march-lap} * var(--speed)) linear infinite;
     }
   }
 
@@ -50,7 +50,7 @@ $march-lap: 700ms;
   }
 }
 
-.ru-dropzone[data-variant='row'] {
+.ruby-dropzone[data-variant='row'] {
   grid-auto-flow: column;
   justify-content: start;
   gap: 10px;
@@ -59,9 +59,9 @@ $march-lap: 700ms;
   border-radius: var(--r);
   text-align: left;
 
-  .ru-dropzone-icon { font-size: 18px; }
+  .ruby-dropzone-icon { font-size: 18px; }
 }
 
-@keyframes ru-dropzone-march {
+@keyframes ruby-dropzone-march {
   to { stroke-dashoffset: -11; }
 }

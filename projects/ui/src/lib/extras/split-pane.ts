@@ -11,17 +11,17 @@ import {
   numberAttribute,
   signal,
 } from '@angular/core';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { RuShape } from '../foundations/shape';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RubyShape } from '../foundations/shape';
 
 /** `horizontal` puts the panes side by side; `vertical` stacks them. */
-export type RuSplitPaneOrientation = 'horizontal' | 'vertical';
+export type RubySplitPaneOrientation = 'horizontal' | 'vertical';
 
 /**
  * Which edge draws the snap ticks. Across side-by-side panes `start` is the top edge and `end` the
  * bottom; across stacked panes `start` is the left edge and `end` the right.
  */
-export type RuSplitPaneTicks = 'start' | 'end' | 'none';
+export type RubySplitPaneTicks = 'start' | 'end' | 'none';
 
 /** Keyboard step in percent; Shift takes a big step. */
 const STEP = 2;
@@ -29,7 +29,7 @@ const BIG_STEP = 10;
 const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maximumFractionDigits: 0 };
 
 /**
- * Two panes with a hairline divider. Mark the panes `ruStart` and `ruEnd`. `size` is the start
+ * Two panes with a hairline divider. Mark the panes `rubyStart` and `rubyEnd`. `size` is the start
  * pane's share in percent (two-way). Hover shows a grip at the pointer; drag it and the grip shows
  * the split in percent. Focus the divider for the arrow keys (Shift for big steps, Home and End for
  * the limits); double-click or Enter returns to the size it started at. Neither pane gets smaller
@@ -39,18 +39,18 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
  * arrows hop between them, and Home and End go to the first and last. Each stop is drawn as a small
  * tick on the `ticks` edge, and the tick the divider will land on lights up while dragging.
  *
- *   <ru-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]">
- *     <nav ruStart>…</nav>
- *     <main ruEnd>…</main>
- *   </ru-split-pane>
+ *   <ruby-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]">
+ *     <nav rubyStart>…</nav>
+ *     <main rubyEnd>…</main>
+ *   </ruby-split-pane>
  */
 @Component({
-  selector: 'ru-split-pane',
-  imports: [RuShape, RuSlidingNumber],
+  selector: 'ruby-split-pane',
+  imports: [RubyShape, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-split',
+    class: 'ruby-split',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-dragging]': 'dragging() ? "" : null',
     '[attr.data-keyed]': 'keyed() ? "" : null',
@@ -58,9 +58,9 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
     '[style.--split-min]': 'min() + "px"',
   },
   template: `
-    <ng-content select="[ruStart]" />
+    <ng-content select="[rubyStart]" />
     <div
-      class="ru-split-handle"
+      class="ruby-split-handle"
       role="separator"
       tabindex="0"
       [attr.aria-label]="label()"
@@ -79,13 +79,13 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
       (focus)="$any($event.target).matches(':focus-visible') && gripAt.set('50%')"
       (blur)="keyed.set(false)"
     >
-      <span class="ru-split-grip" ruShape data-layer="-1">
-        <span class="ru-split-readout" aria-hidden="true"><ru-sliding-number [value]="rounded()" [format]="percent" [announce]="false" /></span>
+      <span class="ruby-split-grip" rubyShape data-layer="-1">
+        <span class="ruby-split-readout" aria-hidden="true"><ruby-sliding-number [value]="rounded()" [format]="percent" [announce]="false" /></span>
       </span>
     </div>
-    <ng-content select="[ruEnd]" />
+    <ng-content select="[rubyEnd]" />
     @if (snaps().length && ticks() !== 'none') {
-      <div class="ru-split-ticks" [attr.data-edge]="ticks()" aria-hidden="true">
+      <div class="ruby-split-ticks" [attr.data-edge]="ticks()" aria-hidden="true">
         @for (stop of snaps(); track stop) {
           <i [style.--at]="stop" [attr.data-on]="stop === landing() ? '' : null"></i>
         }
@@ -94,16 +94,16 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
   `,
   styleUrl: './split-pane.scss',
 })
-export class RuSplitPane {
+export class RubySplitPane {
   /** The start pane's share of the space, in percent. */
   readonly size = model(50);
-  readonly orientation = input<RuSplitPaneOrientation>('horizontal');
+  readonly orientation = input<RubySplitPaneOrientation>('horizontal');
   /** The smallest either pane may get, in pixels. */
   readonly min = input(120, { transform: numberAttribute });
   /** Stops in percent that the divider snaps to, e.g. [25, 50, 75]. */
   readonly snaps = input<readonly number[]>([]);
   /** The edge that shows a tick for each snap stop, or `none`. */
-  readonly ticks = input<RuSplitPaneTicks>('end');
+  readonly ticks = input<RubySplitPaneTicks>('end');
   readonly label = input('Resize panes', { alias: 'aria-label' });
 
   protected readonly percent = PERCENT;
@@ -215,7 +215,7 @@ export class RuSplitPane {
 
   /** Keeps both panes at least `min` pixels. */
   private clamp(pct: number): number {
-    const handle = this.host.querySelector<HTMLElement>(':scope > .ru-split-handle');
+    const handle = this.host.querySelector<HTMLElement>(':scope > .ruby-split-handle');
     const area = this.horizontal() ? this.host.clientWidth - (handle?.offsetWidth ?? 0) : this.host.clientHeight - (handle?.offsetHeight ?? 0);
     const floor = area > 0 ? Math.min(50, (this.min() / area) * 100) : 0;
     return Math.min(100 - floor, Math.max(floor, pct));

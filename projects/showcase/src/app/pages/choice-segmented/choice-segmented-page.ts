@@ -1,74 +1,74 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RuIcon, RuSegmented, RuSwitch, RuToggle, ruColumns2, ruLayoutGrid, ruLayoutList, ruTable } from '@reazndev/ruby-ui';
+import { RubyIcon, RubySegmented, RubySwitch, RubyToggle, rubyColumns2, rubyLayoutGrid, rubyLayoutList, rubyTable } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-segmented-page',
-  imports: [SC_KIT, RuSegmented, RuToggle, RuSwitch, RuIcon, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RubySegmented, RubyToggle, RubySwitch, RubyIcon, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Segmented control" lede="The thumb slides to the selected option.">
       <sc-section title="Text">
-        <ru-segmented value="week" aria-label="Range">
+        <ruby-segmented value="week" aria-label="Range">
           @for (r of ranges; track r) {
-            <button [ruToggle]="r.toLowerCase()">{{ r }}</button>
+            <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
           }
-        </ru-segmented>
+        </ruby-segmented>
       </sc-section>
 
       <sc-section title="Icons">
-        <ru-segmented value="list" aria-label="View">
+        <ruby-segmented value="list" aria-label="View">
           @for (v of views; track v.value) {
-            <button [ruToggle]="v.value" [attr.aria-label]="v.label"><ru-icon [icon]="v.icon" /></button>
+            <button [rubyToggle]="v.value" [attr.aria-label]="v.label"><ruby-icon [icon]="v.icon" /></button>
           }
-        </ru-segmented>
+        </ruby-segmented>
       </sc-section>
 
       <sc-section title="Tweak">
+        <div class="controls">
+          <ruby-segmented [value]="count()" (valueChange)="count.set($event ?? 3)" aria-label="Number of options">
+            @for (n of counts; track n) {
+              <button [rubyToggle]="n">{{ n }}</button>
+            }
+          </ruby-segmented>
+          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
-            <ru-segmented value="1" [disabled]="off()" aria-label="Options">
+            <ruby-segmented value="1" [disabled]="off()" aria-label="Options">
               @for (o of options.slice(0, count()); track o) {
-                <button [ruToggle]="o">Option {{ o }}</button>
+                <button [rubyToggle]="o">Option {{ o }}</button>
               }
-            </ru-segmented>
-          </div>
-          <div class="controls">
-            <ru-segmented [value]="count()" (valueChange)="count.set($event ?? 3)" aria-label="Number of options">
-              @for (n of counts; track n) {
-                <button [ruToggle]="n">{{ n }}</button>
-              }
-            </ru-segmented>
-            <ru-switch [(checked)]="off">Disabled</ru-switch>
+            </ruby-segmented>
           </div>
         </div>
       </sc-section>
 
       <sc-section title="Disabled">
         <div class="col">
-          <ru-segmented value="day" aria-label="Range">
-            <button ruToggle="day">Day</button>
-            <button ruToggle="week" disabled>Week</button>
-            <button ruToggle="month">Month</button>
-          </ru-segmented>
-          <ru-segmented value="month" disabled aria-label="Range">
+          <ruby-segmented value="day" aria-label="Range">
+            <button rubyToggle="day">Day</button>
+            <button rubyToggle="week" disabled>Week</button>
+            <button rubyToggle="month">Month</button>
+          </ruby-segmented>
+          <ruby-segmented value="month" disabled aria-label="Range">
             @for (r of ranges; track r) {
-              <button [ruToggle]="r.toLowerCase()">{{ r }}</button>
+              <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
             }
-          </ru-segmented>
+          </ruby-segmented>
         </div>
       </sc-section>
 
       <sc-section title="Form control">
         <div class="col">
-          <ru-segmented [formControl]="range" aria-label="Range">
+          <ruby-segmented [formControl]="range" aria-label="Range">
             @for (r of ranges; track r) {
-              <button [ruToggle]="r.toLowerCase()">{{ r }}</button>
+              <button [rubyToggle]="r.toLowerCase()">{{ r }}</button>
             }
-          </ru-segmented>
+          </ruby-segmented>
           <sc-readout [value]="value()" />
         </div>
       </sc-section>
@@ -79,10 +79,10 @@ import { ScReadout } from '../choice-shared/readout';
 export class ChoiceSegmentedPage {
   protected readonly ranges = ['Day', 'Week', 'Month', 'Year'];
   protected readonly views = [
-    { value: 'list', label: 'List', icon: ruLayoutList },
-    { value: 'board', label: 'Board', icon: ruColumns2 },
-    { value: 'grid', label: 'Grid', icon: ruLayoutGrid },
-    { value: 'table', label: 'Table', icon: ruTable },
+    { value: 'list', label: 'List', icon: rubyLayoutList },
+    { value: 'board', label: 'Board', icon: rubyColumns2 },
+    { value: 'grid', label: 'Grid', icon: rubyLayoutGrid },
+    { value: 'table', label: 'Table', icon: rubyTable },
   ];
 
   protected readonly counts = [2, 3, 5];

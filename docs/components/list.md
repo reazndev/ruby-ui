@@ -1,8 +1,8 @@
 ---
 name: List
 group: Disclosure and lists
-classes: [RuList, RuListItem]
-selectors: [ru-list, [ruListItem], ru-list-item]
+classes: [RubyList, RubyListItem]
+selectors: [ruby-list, [rubyListItem], ruby-list-item]
 showcase: /disp-list
 summary: A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection
 layer: +1 (the selected row's thumb), −1 well in the tray look
@@ -27,19 +27,19 @@ that slides from row to row.
 ## Quick start
 
 ```ts
-import { RuIcon, RuList, RuListItem, ruInbox, ruStar } from '@reazndev/ruby-ui';
-// imports: [RuList, RuListItem, RuIcon]
+import { RubyIcon, RubyListImports, rubyInbox, rubyStar } from '@reazndev/ruby-ui';
+// imports: [RubyListImports, RubyIcon]
 ```
 
 ```html
-<ru-list>
-  <button ruListItem [selected]="view() === 'inbox'" (click)="view.set('inbox')">
-    <ru-icon ruLead [icon]="ruInbox" />Inbox<span ruMeta>12</span>
+<ruby-list>
+  <button rubyListItem [selected]="view() === 'inbox'" (click)="view.set('inbox')">
+    <ruby-icon rubyLead [icon]="rubyInbox" />Inbox<span rubyMeta>12</span>
   </button>
-  <button ruListItem [selected]="view() === 'starred'" (click)="view.set('starred')">
-    <ru-icon ruLead [icon]="ruStar" />Starred<span ruMeta>7</span>
+  <button rubyListItem [selected]="view() === 'starred'" (click)="view.set('starred')">
+    <ruby-icon rubyLead [icon]="rubyStar" />Starred<span rubyMeta>7</span>
   </button>
-</ru-list>
+</ruby-list>
 ```
 
 ## API
@@ -47,8 +47,8 @@ import { RuIcon, RuList, RuListItem, ruInbox, ruStar } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-list` (RuList) | `look: 'plain' \| 'tray' = 'plain'` |
-| `[ruListItem], ru-list-item` (RuListItem) | `selected: boolean = false` |
+| `ruby-list` (RubyList) | `look: 'plain' \| 'tray' = 'plain'` |
+| `[rubyListItem], ruby-list-item` (RubyListItem) | `selected: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -58,44 +58,44 @@ import { RuIcon, RuList, RuListItem, ruInbox, ruStar } from '@reazndev/ruby-ui';
 | `plain` (default) | Rows on the surrounding surface; the selected row is a sunken thumb | Sidebars, navigation columns, anything on a card or ground |
 | `tray` | Rows in a recessed well; the selected row rises out of it | Lists inside a panel, or where the list needs its own edge |
 
-- Slots on each row: `ruLead` (icon or avatar before the title), the default slot (title),
-  `ruMeta` (a quiet value such as a count) and `ruTrail` (an action or chevron at the end).
-- `[ruSkeleton]="loading"` on `ru-list` draws the rows as bones while data loads.
+- Slots on each row: `rubyLead` (icon or avatar before the title), the default slot (title),
+  `rubyMeta` (a quiet value such as a count) and `rubyTrail` (an action or chevron at the end).
+- `[rubySkeleton]="loading"` on `ruby-list` draws the rows as bones while data loads.
 
 ## Patterns
 
 ```html
 <!-- Navigation: links, so the browser handles routing -->
-<ru-list look="tray">
-  <a ruListItem href="/inbox" [selected]="active === 'inbox'">
-    <ru-icon ruLead [icon]="ruInbox" />Inbox<span ruMeta>12</span>
+<ruby-list look="tray">
+  <a rubyListItem href="/inbox" [selected]="active === 'inbox'">
+    <ruby-icon rubyLead [icon]="rubyInbox" />Inbox<span rubyMeta>12</span>
   </a>
-</ru-list>
+</ruby-list>
 
 <!-- Row with a trailing action -->
-<ru-list>
+<ruby-list>
   @for (f of recent; track f.id) {
-    <button ruListItem (click)="open(f)">
-      <ru-icon ruLead [icon]="ruFile" />{{ f.name }}
-      <ru-icon ruTrail [icon]="ruChevronRight" />
+    <button rubyListItem (click)="open(f)">
+      <ruby-icon rubyLead [icon]="rubyFile" />{{ f.name }}
+      <ruby-icon rubyTrail [icon]="rubyChevronRight" />
     </button>
   }
-</ru-list>
+</ruby-list>
 
 <!-- Loading placeholder rows -->
-<ru-list [ruSkeleton]="loading()">
+<ruby-list [rubySkeleton]="loading()">
   @for (n of items(); track n.id) {
-    <button ruListItem>{{ n.title }}<span ruMeta>{{ n.count }}</span></button>
+    <button rubyListItem>{{ n.title }}<span rubyMeta>{{ n.count }}</span></button>
   }
-</ru-list>
+</ruby-list>
 ```
 
 ## Design advice
 
-- Use one `ru-list` per group. Put a small label above each group rather than one long list.
+- Use one `ruby-list` per group. Put a small label above each group rather than one long list.
 - Keep row titles short; long titles push the meta out of view.
-- Use `ruMeta` for counts and timestamps, not for a second line of text.
-- Don't nest buttons inside a row. One row is one element; put the action in `ruTrail` or make
+- Use `rubyMeta` for counts and timestamps, not for a second line of text.
+- Don't nest buttons inside a row. One row is one element; put the action in `rubyTrail` or make
   the row itself the action.
 - Pick `plain` unless the list sits in a panel with its own surface; then `tray` keeps it readable.
 
@@ -111,7 +111,7 @@ import { RuIcon, RuList, RuListItem, ruInbox, ruStar } from '@reazndev/ruby-ui';
 
 ## Gotchas
 
-- `selected` is an input on each row, not on `ru-list`. Keep exactly one row true for a single
+- `selected` is an input on each row, not on `ruby-list`. Keep exactly one row true for a single
   selection.
 - If several rows are `selected`, only the first one gets the thumb.
 - Keyboard selection is not built in. For arrow-key selection or multi-select, use the

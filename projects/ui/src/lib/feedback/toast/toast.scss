@@ -46,13 +46,13 @@
 :host([data-enter]) {
   opacity: 1;
   animation:
-    ru-toast-in var(--t-enter) var(--ease-spring) backwards,
-    ru-toast-fade var(--t-enter) var(--ease-out) backwards;
+    ruby-toast-in var(--t-enter) var(--ease-spring) backwards,
+    ruby-toast-fade var(--t-enter) var(--ease-out) backwards;
 }
-@keyframes ru-toast-in {
+@keyframes ruby-toast-in {
   from { translate: 0 var(--from); }
 }
-@keyframes ru-toast-fade {
+@keyframes ruby-toast-fade {
   from { opacity: 0; }
 }
 
@@ -61,8 +61,8 @@
 :host([data-enter][data-expanded='false'][data-front='false']) {
   --y: calc(var(--lift) * var(--i) * 10px);
   --s: calc(1 - var(--i) * 0.05);
-  --ru-toast-h: var(--ngp-toast-front-height);
-  --ru-toast-content: 0;
+  --ruby-toast-h: var(--ngp-toast-front-height);
+  --ruby-toast-content: 0;
 }
 // Expanded (hover): every toast at its own offset; a bridge fills the gap so hover holds.
 :host([data-enter][data-expanded='true']) {

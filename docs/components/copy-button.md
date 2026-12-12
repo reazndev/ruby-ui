@@ -1,8 +1,8 @@
 ---
 name: Copy button
 group: Actions
-classes: [RuCopyButton]
-selectors: [button[ruCopyButton]]
+classes: [RubyCopyButton]
+selectors: [button[rubyCopyButton]]
 showcase: /act-copy-button
 summary: A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens
 layer: quiet fill with text (secondary); none as an icon-only ghost; `variant` overrides
@@ -26,13 +26,13 @@ content: an icon alone is a ghost square; with text it is a quiet button whose l
 ## Quick start
 
 ```ts
-import { RuCopyButton } from '@reazndev/ruby-ui';
-// imports: [RuCopyButton]
+import { RubyCopyButton } from '@reazndev/ruby-ui';
+// imports: [RubyCopyButton]
 ```
 
 ```html
-<button ruCopyButton [value]="installCommand" aria-label="Copy command"></button>
-<button ruCopyButton [value]="link">Copy link</button>
+<button rubyCopyButton [value]="installCommand" aria-label="Copy command"></button>
+<button rubyCopyButton [value]="link">Copy link</button>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruCopyButton]` as ruCopyButton | `value: string = required`<br>`variant: 'ghost' \| 'secondary' \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled |
+| `button[rubyCopyButton]` as rubyCopyButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`value: string = required`<br>`variant: 'ghost' \| 'secondary' \| null = null`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled |
 <!-- api:end -->
 
 ## Options
@@ -63,16 +63,16 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 <!-- Command in a snippet box: a small quiet copy control at the end -->
 <div class="snippet">
   <code>npm i @reazndev/ruby-ui</code>
-  <button ruCopyButton variant="secondary" size="sm" [value]="command" aria-label="Copy command"></button>
+  <button rubyCopyButton variant="secondary" size="sm" [value]="command" aria-label="Copy command"></button>
 </div>
 
 <!-- Labelled, with its own confirmation text -->
-<button ruCopyButton [value]="inviteUrl" copiedLabel="Link copied" announce="Invite link copied">
+<button rubyCopyButton [value]="inviteUrl" copiedLabel="Link copied" announce="Invite link copied">
   Copy invite link
 </button>
 
 <!-- Track the copied state -->
-<button ruCopyButton [value]="token" (copiedChange)="justCopied.set($event)">Copy token</button>
+<button rubyCopyButton [value]="token" (copiedChange)="justCopied.set($event)">Copy token</button>
 ```
 
 ## Design advice
@@ -85,12 +85,14 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- With a label, the copy icon uses the same size and left padding as a regular [button](button.md). An icon alone stays centered.
 - The copy goes through the CDK `Clipboard`. If it fails, the button shows no feedback, so do not
   assume the value reached the clipboard.
 - `announce` is spoken through the live announcer (polite). The check icon is not read.
 - An icon-only copy button needs an `aria-label`. It has no default name.
 - `disabled` comes from ng-primitives.
-- Motion: the icon morphs with ease-out to a check and back. With text, the label slides up and
+- With text, the icon follows the label’s font size. Both scale with the face on hover and press.
+- After a copy, the icon morphs into a check and back. With text, the label slides up and
   back. The 1.6 s hold is feedback time, so it does not scale with the global speed.
 
 ## Gotchas

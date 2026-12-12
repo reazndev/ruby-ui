@@ -1,9 +1,9 @@
-// Table. Unencapsulated (CDK renders the cells), every rule under .ru-table.
+// Table. Unencapsulated (CDK renders the cells), every rule under .ruby-table.
 // Cells and rows use plain CSS corners; the panel and the header well go through the shape engine.
 
 @use '../../../styles/interactions';
 
-.ru-table {
+.ruby-table {
   --row-h: calc(44px * var(--density));
   --head-h: calc(36px * var(--density));
   --cell-x: 12px;
@@ -11,7 +11,7 @@
   --table-bg: var(--page);
   display: block;
   min-width: 0;
-  container: ru-table / inline-size;
+  container: ruby-table / inline-size;
   color: var(--fg-2);
   font: var(--weight-content) 13px/1.35 var(--font);
   font-variant-numeric: tabular-nums;
@@ -32,26 +32,26 @@
   }
 }
 
-.ru-table-scroll {
+.ruby-table-scroll {
   max-height: var(--table-max-h, none);
   overflow: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
 }
 
-.ru-table-inner {
+.ruby-table-inner {
   position: relative;
   min-width: 100%;
   width: max-content;
 }
 
-.ru-table table {
+.ruby-table table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
 }
 
-.ru-table th {
+.ruby-table th {
   height: var(--head-h);
   padding: 0 var(--cell-x);
   background: var(--table-bg);
@@ -62,7 +62,7 @@
   white-space: nowrap;
 }
 
-.ru-table td {
+.ruby-table td {
   height: var(--row-h);
   padding: 0 var(--cell-x);
   color: var(--fg);
@@ -70,17 +70,17 @@
   transition: background-color var(--t-hover) var(--ease-out);
 }
 
-.ru-table :is(th, td)[data-numeric] {
+.ruby-table :is(th, td)[data-numeric] {
   text-align: right;
 }
 
-.ru-table :is(th, td).ru-table-select {
+.ruby-table :is(th, td).ruby-table-select {
   width: 1%;
   padding-right: 0;
 }
 
 // Sort button: the label plus an icon that morphs between unsorted, ascending and descending.
-.ru-table-sort {
+.ruby-table-sort {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -106,22 +106,22 @@
     inset: calc((24px - var(--head-h)) / 2) 0;
   }
 
-  ru-icon {
+  ruby-icon {
     font-size: 13px;
     opacity: 0;
     transition: opacity var(--t-hover) var(--ease-out);
   }
   &:is(:focus-visible, [data-active]) { color: var(--fg); }
-  &:focus-visible ru-icon { opacity: 0.6; }
+  &:focus-visible ruby-icon { opacity: 0.6; }
   @include interactions.hover {
     &:hover { color: var(--fg); background: var(--hover-fill); }
-    &:hover ru-icon { opacity: 0.6; }
+    &:hover ruby-icon { opacity: 0.6; }
   }
-  &[data-active] ru-icon { opacity: 1; }
+  &[data-active] ruby-icon { opacity: 1; }
 }
 
 // Rows: hover follows the nearest row (no dead zones), selection tints with the accent.
-.ru-table-row {
+.ruby-table-row {
   &[data-hot] > td { background: var(--hover-fill); }
   &[data-selected] > td { background: var(--selected-fill); }
   &[data-selected][data-hot] > td { background: var(--selected-fill-hot); }
@@ -130,33 +130,33 @@
 }
 
 // No rows: the empty state spans the table.
-.ru-table-empty > td {
+.ruby-table-empty > td {
   height: auto;
   padding: 4px 0;
   white-space: normal;
 }
 
 // Lines: rows on the ground.
-.ru-table[data-look='lines'] {
+.ruby-table[data-look='lines'] {
   th { box-shadow: inset 0 -1px 0 var(--row-line); }
-  .ru-table-row + .ru-table-row > td { box-shadow: inset 0 1px 0 var(--row-line); }
+  .ruby-table-row + .ruby-table-row > td { box-shadow: inset 0 1px 0 var(--row-line); }
 }
 
 // Panel: a −1 panel; the header sits in a recessed well that stays put while rows scroll under it.
-.ru-table[data-look='panel'] {
+.ruby-table[data-look='panel'] {
   --table-bg: transparent;
 
-  .ru-table-panel {
+  .ruby-table-panel {
     // Read here, so it is the panel's own fill.
     --table-row-bg: var(--surface);
     padding: 6px;
     border-radius: var(--r-card);
   }
-  .ru-table-scroll {
+  .ruby-table-scroll {
     max-height: var(--table-max-h, none);
     border-radius: calc(var(--r-card) - 6px);
   }
-  .ru-table-well {
+  .ruby-table-well {
     position: sticky;
     top: 0;
     z-index: var(--z-raised);
@@ -164,39 +164,39 @@
     margin-bottom: calc(-1 * var(--head-h));
     border-radius: calc(var(--r-card) - 6px);
   }
-  .ru-table-row > td { box-shadow: inset 0 -1px 0 var(--row-line); }
-  .ru-table-row:last-child > td { box-shadow: none; }
-  .ru-table-row > td:first-child { border-radius: var(--row-r) 0 0 var(--row-r); }
-  .ru-table-row > td:last-child { border-radius: 0 var(--row-r) var(--row-r) 0; }
+  .ruby-table-row > td { box-shadow: inset 0 -1px 0 var(--row-line); }
+  .ruby-table-row:last-child > td { box-shadow: none; }
+  .ruby-table-row > td:first-child { border-radius: var(--row-r) 0 0 var(--row-r); }
+  .ruby-table-row > td:last-child { border-radius: 0 var(--row-r) var(--row-r) 0; }
   tr:first-child > td { border-top: 4px solid transparent; background-clip: padding-box; }
 }
 
 // Pills: no lines; rows are rounded fills on hover and selection. The selection is one shaped tint
-// behind the rows (`ru-fuse`), so neighbouring selected rows fuse and split on the spring. Hover
+// behind the rows (`ruby-fuse`), so neighbouring selected rows fuse and split on the spring. Hover
 // stays a rounded cell fill on top of it.
-.ru-table[data-look='pills'] {
+.ruby-table[data-look='pills'] {
   --fuse-radius: var(--row-r);
   --fuse-inset: 8px;
   th { color: var(--fg-3); }
   table { position: relative; border-spacing: 0 1px; }
-  .ru-table-row > td:first-child { border-radius: var(--row-r) 0 0 var(--row-r); }
-  .ru-table-row > td:last-child { border-radius: 0 var(--row-r) var(--row-r) 0; }
+  .ruby-table-row > td:first-child { border-radius: var(--row-r) 0 0 var(--row-r); }
+  .ruby-table-row > td:last-child { border-radius: 0 var(--row-r) var(--row-r) 0; }
   td { color: var(--fg-2); }
-  .ru-table-row:is([data-hot], [data-selected]) > td { color: var(--fg); }
-  .ru-table-row[data-selected] > td { background: none; }
-  .ru-table-row[data-selected][data-hot] > td { background: var(--hover-fill); }
+  .ruby-table-row:is([data-hot], [data-selected]) > td { color: var(--fg); }
+  .ruby-table-row[data-selected] > td { background: none; }
+  .ruby-table-row[data-selected][data-hot] > td { background: var(--hover-fill); }
 }
 
 // Narrow, stack: each row becomes a block of label and value pairs; the first column is its title.
-@container ru-table (max-width: 520px) {
-  .ru-table[data-narrow='stack'] {
-    .ru-table-scroll { mask-image: none !important; }
-    .ru-table-inner { width: auto; }
+@container ruby-table (max-width: 520px) {
+  .ruby-table[data-narrow='stack'] {
+    .ruby-table-scroll { mask-image: none !important; }
+    .ruby-table-inner { width: auto; }
     // Stacked rows are separate blocks that tint themselves, so the fused selection steps aside.
-    .ru-table-well, ru-fuse { display: none; }
+    .ruby-table-well, ruby-fuse { display: none; }
     table, tbody, tr, td { display: block; }
     thead { display: none; }
-    .ru-table-row {
+    .ruby-table-row {
       position: relative;
       padding: 10px 12px;
       border-radius: var(--row-r);
@@ -222,7 +222,7 @@
         color: var(--fg-3);
         text-align: left;
       }
-      > td.ru-table-select {
+      > td.ruby-table-select {
         position: absolute;
         top: 10px;
         right: 12px;
@@ -237,8 +237,8 @@
         &::before { content: none; }
       }
     }
-    .ru-table-row + .ru-table-row { box-shadow: inset 0 1px 0 var(--row-line); }
-    .ru-table-row[data-hot] + .ru-table-row,
-    .ru-table-row + .ru-table-row[data-hot] { box-shadow: none; }
+    .ruby-table-row + .ruby-table-row { box-shadow: inset 0 1px 0 var(--row-line); }
+    .ruby-table-row[data-hot] + .ruby-table-row,
+    .ruby-table-row + .ruby-table-row[data-hot] { box-shadow: none; }
   }
 }

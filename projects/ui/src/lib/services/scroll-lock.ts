@@ -11,7 +11,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
  *   release();
  */
 @Injectable({ providedIn: 'root' })
-export class RuScrollLock {
+export class RubyScrollLock {
   private readonly root = inject(DOCUMENT).documentElement;
   private readonly count = signal(0);
   private saved = { overflow: '', gutter: '' };

@@ -14,7 +14,7 @@ export interface LiveBlur {
 
 export function liveBlur(el: HTMLElement, axis: 'x' | 'y' = 'x'): LiveBlur {
   const doc = el.ownerDocument;
-  const id = `ru-lb${++uid}`;
+  const id = `ruby-lb${++uid}`;
   const host = doc.createElementNS(SVG, 'svg');
   host.setAttribute('aria-hidden', 'true');
   host.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';

@@ -1,8 +1,8 @@
 ---
 name: Table
 group: Data display
-classes: [RuTable, RuCell]
-selectors: [ru-table, ng-template[ruCell]]
+classes: [RubyTable, RubyCell]
+selectors: [ruby-table, ng-template[rubyCell]]
 showcase: /data-table
 summary: A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare
 layer: 0 ground (lines, pills); −1 panel with a −2 header well (panel)
@@ -27,21 +27,21 @@ and a loading state.
 ## Quick start
 
 ```ts
-import { RuCell, RuColumn, RuSort, RuTable } from '@reazndev/ruby-ui';
-// imports: [RuTable, RuCell]
+import { RubyTableImports, RubyColumn, RubySort } from '@reazndev/ruby-ui';
+// imports: [RubyTableImports]
 
-protected readonly columns: RuColumn<Usage>[] = [
+protected readonly columns: RubyColumn<Usage>[] = [
   { key: 'provider', label: 'Provider', sortable: true },
   { key: 'tokens', label: 'Tokens', numeric: true, sortable: true },
   { key: 'cost', label: 'Cost', numeric: true, sortable: true, value: (r) => r.cost },
 ];
-protected readonly sort = signal<RuSort | null>(null);
+protected readonly sort = signal<RubySort | null>(null);
 ```
 
 ```html
-<ru-table [data]="rows" [columns]="columns" selectable [(selection)]="picked" [(sort)]="sort">
-  <ng-template ruCell="cost" let-row>{{ row.cost | currency }}</ng-template>
-</ru-table>
+<ruby-table [data]="rows" [columns]="columns" selectable [(selection)]="picked" [(sort)]="sort">
+  <ng-template rubyCell="cost" let-row>{{ row.cost | currency }}</ng-template>
+</ruby-table>
 ```
 
 ## API
@@ -49,8 +49,8 @@ protected readonly sort = signal<RuSort | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-table` (RuTable) | `data: readonly T[] = required`<br>`columns: readonly RuColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RuSort \| null = null`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom |
-| `ng-template[ruCell]` (RuCell) | `ruCell: string = required` |
+| `ruby-table` (RubyTable) | `data: readonly T[] = required`<br>`columns: readonly RubyColumn<T>[] = required`<br>`look: 'lines' \| 'panel' \| 'pills' = 'lines'`<br>`density: 'regular' \| 'compact' = 'regular'`<br>`narrow: 'scroll' \| 'stack' = 'scroll'`<br>`selectable: boolean = false`<br>`trackBy: (index: number, row: T) => unknown = (_, row) => row`<br>`[(selection)]: readonly T[] = []`<br>`[(sort)]: RubySort \| null = null`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ng-template[rubyCell]` (RubyCell) | `rubyCell: string = required` |
 <!-- api:end -->
 
 ## Options
@@ -75,20 +75,20 @@ protected readonly sort = signal<RuSort | null>(null);
 
 ```html
 <!-- Selection with a bulk action: the model holds the row objects -->
-<ru-table [data]="rows" [columns]="cols" selectable [(selection)]="picked" />
-<button ruButton variant="danger" [disabled]="!picked().length">Delete {{ picked().length }}</button>
+<ruby-table [data]="rows" [columns]="cols" selectable [(selection)]="picked" />
+<button rubyButton variant="danger" [disabled]="!picked().length">Delete {{ picked().length }}</button>
 
 <!-- Custom cells: a status dot and a formatted number -->
-<ru-table [data]="rows" [columns]="cols">
-  <ng-template ruCell="status" let-row><ru-status-dot [status]="tone(row)" />{{ row.status }}</ng-template>
-  <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
-</ru-table>
+<ruby-table [data]="rows" [columns]="cols">
+  <ng-template rubyCell="status" let-row><ruby-status-dot [status]="tone(row)" />{{ row.status }}</ng-template>
+  <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
+</ruby-table>
 
 <!-- Loading: bones until the data lands -->
-<ru-table [data]="rows()" [columns]="cols" [loading]="loading()" />
+<ruby-table [data]="rows()" [columns]="cols" [loading]="loading()" />
 
 <!-- Empty: project your own state, else "No rows yet" shows -->
-<ru-table [data]="[]" [columns]="cols"><ru-empty-state text="No orders match" /></ru-table>
+<ruby-table [data]="[]" [columns]="cols"><ruby-empty-state text="No orders match" /></ruby-table>
 ```
 
 ## Design advice
@@ -97,7 +97,7 @@ protected readonly sort = signal<RuSort | null>(null);
   and selection must read as fills in dense data.
 - Mark numbers with `numeric: true` so they right-align with tabular figures.
 - Keep cells on one line (cells do not wrap). Past six or so columns, let the table scroll sideways.
-- Show status as a dot and a word through `ruCell`, not as coloured text.
+- Show status as a dot and a word through `rubyCell`, not as coloured text.
 - Make sortable only the columns people compare. One sort key at a time.
 
 ## Accessibility and motion
@@ -116,6 +116,6 @@ protected readonly sort = signal<RuSort | null>(null);
   not selection.
 - Sorting always runs in the table, on the data it receives. The `sort` model reports the order; it
   does not ask a server to sort.
-- Without a `ruCell`, numbers print with `toLocaleString()` and dates with `toLocaleDateString()`. Use
-  a `ruCell` for currency or other formats.
-- A `ruCell` only applies to a column whose `key` matches its `ruCell` name; other names are ignored.
+- Without a `rubyCell`, numbers print with `toLocaleString()` and dates with `toLocaleDateString()`. Use
+  a `rubyCell` for currency or other formats.
+- A `rubyCell` only applies to a column whose `key` matches its `rubyCell` name; other names are ignored.

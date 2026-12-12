@@ -1,26 +1,26 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuField, RuInput, RuKbd, RuSegmented, RuToggle } from '@reazndev/ruby-ui';
+import { RubyField, RubyInput, RubyKbd, RubySegmented, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-field-kbd-page',
-  imports: [SC_KIT, RuKbd, RuField, RuInput, RuSegmented, RuToggle],
+  imports: [SC_KIT, RubyKbd, RubyField, RubyInput, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Kbd" lede="⌘ on Apple, Ctrl elsewhere. Keys go down while you hold them.">
       <sc-section title="Playground">
         <div class="controls">
-          <ru-field class="keys-field">
-            <input ruInput aria-label="Shortcut" [value]="keys()" (input)="keys.set($any($event.target).value)" />
-          </ru-field>
-          <ru-segmented [(value)]="platform" aria-label="Platform">
-            <button ruToggle="auto">This device</button>
-            <button ruToggle="apple">Apple</button>
-            <button ruToggle="other">Other</button>
-          </ru-segmented>
+          <ruby-field class="keys-field">
+            <input rubyInput aria-label="Shortcut" [value]="keys()" (input)="keys.set($any($event.target).value)" />
+          </ruby-field>
+          <ruby-segmented [(value)]="platform" aria-label="Platform">
+            <button rubyToggle="auto">This device</button>
+            <button rubyToggle="apple">Apple</button>
+            <button rubyToggle="other">Other</button>
+          </ruby-segmented>
         </div>
         @if (keys().trim()) {
-          <ru-kbd [keys]="keys()" [platform]="platform()" />
+          <ruby-kbd [keys]="keys()" [platform]="platform()" />
         }
       </sc-section>
 
@@ -28,14 +28,14 @@ import { SC_KIT } from '../../kit/kit';
         <sc-section [title]="p.title">
           <div class="keys">
             @for (k of shortcuts; track k) {
-              <ru-kbd [keys]="k" [platform]="p.platform" />
+              <ruby-kbd [keys]="k" [platform]="p.platform" />
             }
           </div>
         </sc-section>
       }
 
       <sc-section title="Inline in text">
-        <p class="prose">Press <ru-kbd keys="mod+k" /> to search, or <ru-kbd keys="shift+enter" /> for a new line without sending.</p>
+        <p class="prose">Press <ruby-kbd keys="mod+k" /> to search, or <ruby-kbd keys="shift+enter" /> for a new line without sending.</p>
       </sc-section>
     </sc-page>
   `,

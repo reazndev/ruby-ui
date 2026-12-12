@@ -15,7 +15,7 @@ export function provideValueAccessor(type: () => Type<unknown>): Provider {
  * set the model only.
  */
 @Directive({ host: { '(focusout)': 'markTouched()' } })
-export abstract class RuFormControl<T> implements ControlValueAccessor {
+export abstract class RubyFormControl<T> implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   private readonly formDisabled = signal(false);

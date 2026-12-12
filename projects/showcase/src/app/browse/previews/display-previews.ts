@@ -1,47 +1,46 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuAccordion,
-  RuAccordionItem,
-  RuAvatarGroup,
-  RuCard,
-  RuCardAction,
-  RuIconButton,
-  RuProgress,
-  RuSlidingNumber,
-  RuTab,
-  RuTabList,
-  RuTabPanel,
-  RuTabs,
-  ruPlus,
+  RubyAccordion,
+  RubyAccordionItem,
+  RubyAvatarGroup,
+  RubyCard,
+  RubyCardAction,
+  RubyIconButton,
+  RubyProgress,
+  RubySlidingNumber,
+  RubyTab,
+  RubyTabList,
+  RubyTabPanel,
+  RubyTabs,
+  rubyPlus,
 } from '@reazndev/ruby-ui';
+import { TEAM } from '../../pages/demo-people';
 import { previewLoop } from '../preview';
-
-const PEOPLE = ['Mia Chen', 'Ada Lovelace', 'Sam Ortiz', 'Noor Haddad', 'Lea Brandt'].map((name) => ({ name }));
 
 /** The active tab melts into its panel through two concave corners and moves along. */
 @Component({
   selector: 'sc-joined-tabs-preview',
-  imports: [RuTabs, RuTabList, RuTab, RuTabPanel],
+  imports: [RubyTabs, RubyTabList, RubyTab, RubyTabPanel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-tabs [value]="tab()">
-      <ru-tab-list aria-label="Files">
+    <ruby-tabs [(value)]="tab">
+      <ruby-tab-list aria-label="Files">
         @for (t of tabs; track t.name) {
-          <button ruTab [value]="t.name">{{ t.name }}</button>
+          <button rubyTab [value]="t.name">{{ t.name }}</button>
         }
-      </ru-tab-list>
+      </ruby-tab-list>
       @for (t of tabs; track t.name) {
-        <div ruTabPanel [value]="t.name">
+        <div rubyTabPanel [value]="t.name">
           @for (line of t.lines; track $index) {
             <span class="line" [style.width.%]="line"></span>
           }
         </div>
       }
-    </ru-tabs>
+    </ruby-tabs>
   `,
   styles: `
     :host { width: min(100%, 280px); }
-    [ruTabPanel] { display: grid; gap: 8px; padding: 14px; }
+    [rubyTabPanel] { display: grid; gap: 8px; padding: 14px; }
     .line { height: 6px; border-radius: 3px; background: var(--fg-3); opacity: 0.35; }
   `,
 })
@@ -61,14 +60,14 @@ export class JoinedTabsPreview {
 /** Items open one after another. */
 @Component({
   selector: 'sc-accordion-preview',
-  imports: [RuAccordion, RuAccordionItem],
+  imports: [RubyAccordion, RubyAccordionItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-accordion [value]="open()">
+    <ruby-accordion [value]="open()">
       @for (item of items; track item.id) {
-        <ru-accordion-item [value]="item.id" [title]="item.title">{{ item.body }}</ru-accordion-item>
+        <ruby-accordion-item [value]="item.id" [title]="item.title">{{ item.body }}</ruby-accordion-item>
       }
-    </ru-accordion>
+    </ruby-accordion>
   `,
   styles: ':host { width: min(100%, 280px); font-size: 13px; }',
 })
@@ -88,14 +87,14 @@ export class AccordionPreview {
 /** People join the stack one by one. */
 @Component({
   selector: 'sc-avatar-preview',
-  imports: [RuAvatarGroup],
+  imports: [RubyAvatarGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-avatar-group [people]="people.slice(0, count())" [total]="count() + 4" [size]="44" />
+    <ruby-avatar-group [people]="people.slice(0, count())" [total]="count() + 4" [size]="44" />
   `,
 })
 export class AvatarPreview {
-  protected readonly people = PEOPLE;
+  protected readonly people = TEAM.slice(0, 5);
   protected readonly count = signal(3);
 
   constructor() {
@@ -106,13 +105,13 @@ export class AvatarPreview {
 /** An upload fills, finishes, and starts again. */
 @Component({
   selector: 'sc-progress-preview',
-  imports: [RuProgress],
+  imports: [RubyProgress],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-progress [value]="value()" aria-label="Upload" />
-    <ru-progress variant="ring" [value]="value()" [size]="56" showValue aria-label="Upload" />
+    <ruby-progress [value]="value()" aria-label="Upload" />
+    <ruby-progress variant="ring" [value]="value()" [size]="56" showValue aria-label="Upload" />
   `,
-  styles: ':host { display: grid; justify-items: center; gap: 18px; width: min(100%, 240px); } ru-progress:first-child { width: 100%; }',
+  styles: ':host { display: grid; justify-items: center; gap: 18px; width: min(100%, 240px); } ruby-progress:first-child { width: 100%; }',
 })
 export class ProgressPreview {
   protected readonly value = signal(12);
@@ -125,9 +124,9 @@ export class ProgressPreview {
 /** Digits roll to each new total. */
 @Component({
   selector: 'sc-sliding-number-preview',
-  imports: [RuSlidingNumber],
+  imports: [RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-sliding-number [value]="value()" />`,
+  template: `<ruby-sliding-number [value]="value()" />`,
   styles: ':host { font-size: 44px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }',
 })
 export class SlidingNumberPreview {
@@ -141,20 +140,21 @@ export class SlidingNumberPreview {
 /** The corner button the card notches around adds credits. */
 @Component({
   selector: 'sc-notch-card-preview',
-  imports: [RuCard, RuCardAction, RuIconButton, RuSlidingNumber],
+  imports: [RubyCard, RubyCardAction, RubyIconButton, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-card>
-      <div ruCardHeader>Credits</div>
-      <ru-sliding-number class="num" [value]="credits()" />
-      <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="plus" aria-label="Add credits"></button>
-    </ru-card>
+    <ruby-card>
+      <div rubyCardHeader>Credits</div>
+      <ruby-sliding-number class="num" [value]="credits()" />
+      <button rubyCardAction rubyIconButton round variant="secondary" size="lg" [icon]="plus" aria-label="Add credits" (click)="credits.update(addCredits)"></button>
+    </ruby-card>
   `,
   styles: ':host { width: min(100%, 220px); } .num { font-size: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }',
 })
 export class NotchCardPreview {
-  protected readonly plus = ruPlus;
+  protected readonly plus = rubyPlus;
   protected readonly credits = signal(1250);
+  protected readonly addCredits = (value: number) => value + 250;
 
   constructor() {
     previewLoop([1250, 1500, 1750, 2000].map((v) => () => this.credits.set(v)));

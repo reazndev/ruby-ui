@@ -274,11 +274,11 @@ export class MeltGradient {
     canvas.setAttribute(PIXEL_PUSH_ATTR, '');
     // Kept, so effects reading this canvas from their own frame never see a cleared buffer.
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true });
-    this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'ruGradient') : null;
+    this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'rubyGradient') : null;
     if (!gl) this.ctx2d = canvas.getContext('2d');
     canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
     canvas.addEventListener('webglcontextrestored', () => {
-      this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'ruGradient') : null;
+      this.gl = gl ? glProgram(gl, FRAG, UNIFORMS, 'rubyGradient') : null;
       this.surface.invalidate();
     });
   }
@@ -361,7 +361,7 @@ export class MeltGradient {
 
   private draw(f: PixelFrame): boolean {
     if (!f.width || !f.height) return false;
-    this.surfaceOptions.maxFps = this.canvas.parentElement?.querySelector(':scope > .ru-pixel-canvas') ? STACKED_FPS : undefined;
+    this.surfaceOptions.maxFps = this.canvas.parentElement?.querySelector(':scope > .ruby-pixel-canvas') ? STACKED_FPS : undefined;
     this.adaptPerformance(f);
     const size = this.syncBackingSize(f);
     if (!size.width || !size.height) return false;

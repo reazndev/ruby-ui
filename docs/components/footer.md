@@ -1,8 +1,8 @@
 ---
 name: Footer
 group: Page blocks
-classes: [RuSiteFooter]
-selectors: [ru-site-footer]
+classes: [RubySiteFooter]
+selectors: [ruby-site-footer]
 showcase: /blk-footer
 summary: The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site
 layer: 0 (on the ground)
@@ -24,19 +24,19 @@ the appearance controls (theme and motion speed), which apply to the whole site 
 ## Quick start
 
 ```ts
-import { RuSiteFooter, RuFooterColumn } from '@reazndev/ruby-ui';
-// imports: [RuSiteFooter]
+import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui';
+// imports: [RubySiteFooter]
 
-columns: RuFooterColumn[] = [
+columns: RubyFooterColumn[] = [
   { heading: 'Product', links: [{ label: 'Pricing', href: '/pricing' }, { label: 'Docs', href: '/docs' }] },
   { heading: 'Company', links: [{ label: 'About', href: '/about' }] },
 ];
 ```
 
 ```html
-<ru-site-footer [columns]="columns" note="© 2026 Ruby Labs">
-  <a ruFooterBrand href="/">Ruby</a>
-</ru-site-footer>
+<ruby-site-footer [columns]="columns" note="© 2026 Ruby Labs">
+  <a rubyFooterBrand href="/">Ruby</a>
+</ruby-site-footer>
 ```
 
 ## API
@@ -44,10 +44,10 @@ columns: RuFooterColumn[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-site-footer` | `columns: readonly RuFooterColumn[] = []`<br>`note: string = ''`<br>`layout: 'stacked' \| 'aside' = 'aside'` |
+| `ruby-site-footer` | `columns: readonly RubyFooterColumn[] = []`<br>`note: string = ''`<br>`layout: 'stacked' \| 'aside' = 'aside'` |
 <!-- api:end -->
 
-`RuFooterColumn`: `heading` and `links`. `RuFooterLink`: `label` and `href`.
+`RubyFooterColumn`: `heading` and `links`. `RubyFooterLink`: `label` and `href`.
 
 ## Options
 
@@ -55,16 +55,16 @@ columns: RuFooterColumn[] = [
   above them.
 - `layout` `stacked`: the brand sits above the columns at every width.
 - `note`: the bottom line text, such as a copyright.
-- The brand goes in the `[ruFooterBrand]` slot; the appearance controls are built in and are not
+- The brand goes in the `[rubyFooterBrand]` slot; the appearance controls are built in and are not
   configurable here.
 
 ## Patterns
 
 ```html
 <!-- Brand with a mark, stacked layout (the mark is styled by the page) -->
-<ru-site-footer layout="stacked" [columns]="columns" note="© 2026 Ruby Labs">
-  <span ruFooterBrand class="brand"><i></i>Ruby</span>
-</ru-site-footer>
+<ruby-site-footer layout="stacked" [columns]="columns" note="© 2026 Ruby Labs">
+  <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+</ruby-site-footer>
 ```
 
 ## Design advice
@@ -84,5 +84,5 @@ columns: RuFooterColumn[] = [
 
 ## Gotchas
 
-- Without `ruFooterBrand` the brand area is empty; the footer still renders the columns.
+- Without `rubyFooterBrand` the brand area is empty; the footer still renders the columns.
 - `columns` defaults to an empty list, so a footer with no links shows only the note and controls.

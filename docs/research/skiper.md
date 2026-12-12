@@ -98,7 +98,7 @@ How to adapt it to our rules:
 - **Spring.** Our 0.12 bounce gives 0.3% overshoot. The 10% squash is the whole point of this
   component, so it needs `springEasing(0.42)` (see Needs a decision). Duration = `--t-morph`, so it
   scales with `--speed`. At Instant, items snap and nothing breaks.
-- **Body text.** Use the existing `ruAnimateHeight` for the height, and blur-in text (≤1.2px blur
+- **Body text.** Use the existing `rubyAnimateHeight` for the height, and blur-in text (≤1.2px blur
   per motion.md, rather than Skiper's 2px).
 - **Icons.** Round line icons from our set. Optionally add a "glass" icon treatment (see Version C).
 - **Copy.** Title only, with the body as one line. No subtitle row.
@@ -153,7 +153,7 @@ principle as "same number of anchor points", applied to whole pieces instead of 
 
 Upgrades **Icon** (P0), **Copy button** (P1) and **Content swap** (P1). We already have the
 general form of this trick: `projects/ui/src/lib/icons` stores every icon as exactly
-`RU_ICON_STROKES = 10` strokes × `RU_ICON_SEGMENTS = 16` cubic segments
+`RUBY_ICON_STROKES = 10` strokes × `RUBY_ICON_SEGMENTS = 16` cubic segments
 (`icons/format.ts`), and `planMorph`/`morphFrame` in `icons/morph.ts` interpolate point for
 point. So any icon can morph into any other, which Skiper's approach cannot do. What we take
 from Skiper is the choreography, not the technique.
@@ -303,7 +303,7 @@ spring.
 ### Our version
 
 Upgrades **Text input** (P0), **Textarea** (P1, harder because of line wrapping) and **Search
-field** (P1). Make it an opt-in directive (`ruSmoothCaret`) so every field can use it.
+field** (P1). Make it an opt-in directive (`rubySmoothCaret`) so every field can use it.
 
 - The caret is a 2px pill in `--accent` (ruby) with round ends.
 - Glide = `--ease-spring` over `--t-move`. Blink only after about 500 ms without moving, never
@@ -441,7 +441,7 @@ Version ideas:
 
 - **A · Icon confetti trail.** Drop +1 round chips holding our icons. They pop with the spring
   from the pointer (origin rule) and shrink in order at the tail.
-- **B · Dot-matrix trail.** Use the existing `RuDotMatrix` (`lib/dot-matrix`). Cells light up
+- **B · Dot-matrix trail.** Use the existing `RubyDotMatrix` (`lib/dot-matrix`). Cells light up
   behind the pointer and fade with a tail (`dot-loader.ts` already has a `trail()` helper). This
   fits the pixel-art dither style named for empty states.
 - **C · Ripple stamps.** Each drop stamps a small G2 ring that expands and fades. It is quieter,
@@ -574,7 +574,7 @@ In priority order. "Upgrades" names the existing rows in `docs/components-v1.md`
 | --- | --- | --- | --- | --- |
 | 1 | **Split stack accordion** (versions A, B, C) | 103 | Accordion (P1), Collapsible (P0) | `stack` shape kind, per-frame shape redraw while a spring runs, a bouncier spring (decision below) |
 | 2 | **Spring icon morphs** (spring easing, per-stroke delay, wobble, trim hover) | 99 | Icon (P0), Copy button (P1), Content swap (P1) | Extends `icons/morph.ts`; no new foundation |
-| 3 | **Smooth caret** (`ruSmoothCaret`, glide / smear / caret-to-selection) | 106 | Text input (P0), Search field (P1) | `motionBlur()` from foundations |
+| 3 | **Smooth caret** (`rubySmoothCaret`, glide / smear / caret-to-selection) | 106 | Text input (P0), Search field (P1) | `motionBlur()` from foundations |
 | 4 | **Amount field** (auto-fit with smooth shrink, digit roll, conversion line, notched swap) | 22 + 105 | New row "Amount field" (Form controls, P1); Number field (P1), Sliding number (P0) | Edge-notch variant of the `notch` kind |
 | 5 | **Pinch-off player** (pinch-off / notched / grow) | 3 | Dynamic island (P2), Morphing popover (P2) | `bridge` shape kind (shared with accordion B) |
 | 6 | **Expand gallery** (horizontal / vertical / focus-blur) | 52 + 53 | New row "Expand gallery" (Media, P1); Aspect frame, Bento grid | `hoverZone`, breakpoint signal |

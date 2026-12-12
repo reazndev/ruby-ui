@@ -1,7 +1,7 @@
 @use '../../../styles/interactions';
 // Compare: two tiles over the same frame with a gap between them; --pos (0–100) is where the
 // before tile ends. Each tile is notched around the handle that sits in the gap.
-.ru-compare {
+.ruby-compare {
   --gap: 8px;
   --handle-w: 24px;
   --notch-gap: 5px;
@@ -13,7 +13,7 @@
   container-type: inline-size;
 }
 
-.ru-compare-track {
+.ruby-compare-track {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -22,17 +22,17 @@
   user-select: none;
 }
 
-.ru-compare-layer,
-.ru-compare-media {
+.ruby-compare-layer,
+.ruby-compare-media {
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
-.ru-compare-media { overflow: hidden; }
-.ru-compare-before { right: calc(100% - var(--pos) * 1% + var(--gap) / 2); }
-.ru-compare-after { left: calc(var(--pos) * 1% + var(--gap) / 2); }
+.ruby-compare-media { overflow: hidden; }
+.ruby-compare-before { right: calc(100% - var(--pos) * 1% + var(--gap) / 2); }
+.ruby-compare-after { left: calc(var(--pos) * 1% + var(--gap) / 2); }
 
-.ru-compare-img {
+.ruby-compare-img {
   position: absolute;
   top: 0;
   left: 0;
@@ -42,9 +42,9 @@
   pointer-events: none;
   -webkit-user-drag: none;
 }
-.ru-compare-after .ru-compare-img { left: calc(-1 * (var(--pos) * 1cqw + var(--gap) / 2)); }
+.ruby-compare-after .ruby-compare-img { left: calc(-1 * (var(--pos) * 1cqw + var(--gap) / 2)); }
 
-.ru-compare-handle {
+.ruby-compare-handle {
   position: absolute;
   top: 50%;
   // ng-primitives places the thumb at the value with an inline inset; the handle follows the
@@ -67,8 +67,8 @@
 }
 
 // Touch: the slim handle gets a 40px-wide grip.
-.ru-compare-handle { @include interactions.touch-target; }
+.ruby-compare-handle { @include interactions.touch-target; }
 
 // The slider focuses the handle from code on pointerdown, which the browser counts as
 // :focus-visible; only real keyboard focus (data-focus-visible) shows the ring.
-.ru-compare-handle:focus-visible:not([data-focus-visible]) { --s-focus: 0; }
+.ruby-compare-handle:focus-visible:not([data-focus-visible]) { --s-focus: 0; }

@@ -1,19 +1,19 @@
 // The viewer is themed dark in both themes: photos read best on a near-black page.
-.ru-lightbox {
+.ruby-lightbox {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
   color: var(--fg);
 }
 
-.ru-lightbox-backdrop {
+.ruby-lightbox-backdrop {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: color-mix(in oklab, var(--page) 96%, transparent);
   opacity: 0;
 }
-.ru-lightbox-stage {
+.ruby-lightbox-stage {
   position: absolute;
   inset: 0;
   outline: none;
@@ -22,20 +22,20 @@
   user-select: none;
 }
 
-.ru-lightbox-img {
+.ruby-lightbox-img {
   position: absolute;
   object-fit: cover;
   -webkit-user-drag: none;
   cursor: grab;
 }
 
-.ru-lightbox-close {
+.ruby-lightbox-close {
   position: absolute;
   top: 16px;
   right: 16px;
 }
 
-.ru-lightbox-pager {
+.ruby-lightbox-pager {
   position: absolute;
   left: 50%;
   bottom: 20px;
@@ -46,7 +46,7 @@
   padding: 4px;
   border-radius: var(--r);
 }
-.ru-lightbox-count {
+.ruby-lightbox-count {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
@@ -59,12 +59,12 @@
 }
 
 // The controls arrive after the photo has started to move, and leave first.
-.ru-lightbox :is(.ru-lightbox-close, .ru-lightbox-pager) {
-  animation: ru-lightbox-in var(--t-enter) var(--ease-out) var(--t-hover) backwards;
+.ruby-lightbox :is(.ruby-lightbox-close, .ruby-lightbox-pager) {
+  animation: ruby-lightbox-in var(--t-enter) var(--ease-out) var(--t-hover) backwards;
   transition: opacity var(--t-hover) var(--ease-out);
 }
-.ru-lightbox[data-exit] :is(.ru-lightbox-close, .ru-lightbox-pager) { opacity: 0; }
-@keyframes ru-lightbox-in {
+.ruby-lightbox[data-exit] :is(.ruby-lightbox-close, .ruby-lightbox-pager) { opacity: 0; }
+@keyframes ruby-lightbox-in {
   from { opacity: 0; }
 }
 

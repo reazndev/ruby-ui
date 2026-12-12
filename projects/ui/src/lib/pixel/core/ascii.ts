@@ -5,7 +5,7 @@
  * Glyphs come from an atlas (one white glyph per ramp step), are blitted per cell, then tinted in
  * one pass with `source-in`: a flat ink color, or a cols×rows color grid scaled up without smoothing.
  */
-import { RU_DURATION } from '../../foundations/motion/motion';
+import { RUBY_DURATION } from '../../foundations/motion/motion';
 import { blueNoise, hash3, thresholdAt, valueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
 import { PixelTrigger, easeOut } from './reveal';
@@ -283,7 +283,7 @@ export class AsciiEffect extends AsciiBase {
   /** Eases the ripple strength toward the pointer state. Returns true while it is visible. */
   private stepRipple(f: PixelFrame): boolean {
     const target = this.aim.on ? 1 : 0;
-    const span = f.speed * RU_DURATION.enter;
+    const span = f.speed * RUBY_DURATION.enter;
     this.ripple = span > 0 ? this.ripple + (target - this.ripple) * Math.min(1, f.dt / span) : target;
     return this.ripple > 0.001;
   }
@@ -310,7 +310,7 @@ export class AsciiEffect extends AsciiBase {
   /** Scramble-in and hover wave. Returns per-cell alpha, or null when settled. */
   private scramble(f: PixelFrame, top: number): Float32Array | null {
     const { cols, rows, glyphs } = this;
-    const duration = f.speed * RU_DURATION.morph * 2.4;
+    const duration = f.speed * RUBY_DURATION.morph * 2.4;
     const noise = blueNoise();
     if (this.options.trigger === 'view' && this.introStart < 0) this.introStart = f.time;
     if (this.wave && this.wave.start < 0) this.wave.start = f.time;

@@ -5,35 +5,35 @@ import { Directive, input, numberAttribute } from '@angular/core';
  * primary buttons), and −2 for a well inside a −1. A −1 inside a −1 already paints as −2 on its own,
  * so `-2` is only for the rare well that has to sit deeper than its context says.
  */
-export type RuLayerLevel = -2 | -1 | 0 | 1;
+export type RubyLayerLevel = -2 | -1 | 0 | 1;
 
 /**
  * Which +1 paint to use: `float` for popups, toasts and other floating surfaces, `control` for
  * knobs you drag (`--p1-*`), `quiet` for a flat tint (secondary buttons, selection thumbs, keys),
  * `primary` for the ruby primary fill (`--pri-*`). Ignored on other layers.
  */
-export type RuPaint = 'float' | 'control' | 'quiet' | 'primary';
+export type RubyPaint = 'float' | 'control' | 'quiet' | 'primary';
 
 /**
  * Sets the `--s-*` paint variables for a layer, including hover and pressed paint (applied when the
- * element also has `ruInteractive`). Pair it with `ruShape`; without it the paint falls back to a
+ * element also has `rubyInteractive`). Pair it with `rubyShape`; without it the paint falls back to a
  * plain CSS background, ring and shadow.
  *
- *   <div ruShape ruLayer="-1">card</div>
- *   <div ruShape ruLayer="1">menu</div>
- *   <span ruShape ruLayer="1" ruPaint="control">knob</span>
+ *   <div rubyShape rubyLayer="-1">card</div>
+ *   <div rubyShape rubyLayer="1">menu</div>
+ *   <span rubyShape rubyLayer="1" rubyPaint="control">knob</span>
  */
 @Directive({
-  selector: '[ruLayer]',
+  selector: '[rubyLayer]',
   host: {
     '[attr.data-layer]': 'layer()',
     '[attr.data-paint]': 'layer() === 1 ? paint() : null',
   },
 })
-export class RuLayer {
-  readonly layer = input.required<RuLayerLevel, unknown>({
-    alias: 'ruLayer',
-    transform: (v) => Math.max(-2, Math.min(1, Math.round(numberAttribute(v, 0)))) as RuLayerLevel,
+export class RubyLayer {
+  readonly layer = input.required<RubyLayerLevel, unknown>({
+    alias: 'rubyLayer',
+    transform: (v) => Math.max(-2, Math.min(1, Math.round(numberAttribute(v, 0)))) as RubyLayerLevel,
   });
-  readonly paint = input<RuPaint>('float', { alias: 'ruPaint' });
+  readonly paint = input<RubyPaint>('float', { alias: 'rubyPaint' });
 }

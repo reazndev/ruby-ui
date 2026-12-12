@@ -1,19 +1,19 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuSwitch, RuToc, RuTocItem } from '@reazndev/ruby-ui';
+import { RubySwitch, RubyToc, RubyTocItem } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-toc-page',
-  imports: [SC_KIT, RuToc, RuSwitch],
+  imports: [SC_KIT, RubyToc, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Table of contents" lede="Section links that follow the scroll.">
       <sc-section title="Follows the scroll">
         <div class="controls">
-          <ru-switch [(checked)]="nested">Subsections</ru-switch>
+          <ruby-switch [(checked)]="nested">Subsections</ruby-switch>
         </div>
         <div class="doc">
-          <ru-toc [items]="shown()" [scrollRoot]="article" />
+          <ruby-toc [items]="shown()" [scrollRoot]="article" />
           <article #article>
             @for (s of shown(); track s.id) {
               <section>
@@ -31,7 +31,7 @@ import { SC_KIT } from '../../kit/kit';
     sc-section { max-width: 640px; }
     .controls { display: flex; align-items: center; gap: 14px; width: 100%; }
     .doc { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 16px; width: 100%; height: 280px; }
-    ru-toc { align-self: start; }
+    ruby-toc { align-self: start; }
     article { overflow: auto; padding-right: 8px; overscroll-behavior: contain; }
     h3 { margin: 0 0 6px; font-size: 15px; }
     h3.sub { font-size: 13.5px; }
@@ -42,7 +42,7 @@ import { SC_KIT } from '../../kit/kit';
 })
 export class NavTocPage {
   protected readonly nested = signal(true);
-  private readonly sections: RuTocItem[] = [
+  private readonly sections: RubyTocItem[] = [
     { id: 'toc-intro', label: 'Introduction' },
     { id: 'toc-layers', label: 'Layers' },
     { id: 'toc-paint', label: 'Paint', level: 2 },

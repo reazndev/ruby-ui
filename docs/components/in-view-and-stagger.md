@@ -1,8 +1,8 @@
 ---
 name: In view and stagger
 group: Effects
-classes: [RuInView, RuStagger]
-selectors: [[ruInView], [ruStagger]]
+classes: [RubyInView, RubyStagger]
+selectors: [[rubyInView], [rubyStagger]]
 showcase: /fx-in-view
 summary: Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists
 layer: none
@@ -24,16 +24,16 @@ enter one after another.
 ## Quick start
 
 ```ts
-import { RuInView, RuStagger } from '@reazndev/ruby-ui';
-// imports: [RuInView, RuStagger]
+import { RubyInViewImports } from '@reazndev/ruby-ui';
+// imports: [RubyInViewImports]
 ```
 
 ```html
-<section ruInView>…</section>
+<section rubyInView>…</section>
 
-<ul ruStagger [ruStaggerStep]="70">
+<ul rubyStagger [rubyStaggerStep]="70">
   @for (item of items; track item.id) {
-    <li class="fx-card" ruShape ruLayer="1">{{ item.name }}</li>
+    <li class="fx-card" rubyShape rubyLayer="1">{{ item.name }}</li>
   }
 </ul>
 ```
@@ -43,24 +43,24 @@ import { RuInView, RuStagger } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruInView]` (RuInView) | – |
-| `[ruStagger]` (RuStagger) | `ruStaggerStep: number = 50`<br>`ruStaggerTarget: string = ''` |
+| `[rubyInView]` (RubyInView) | – |
+| `[rubyStagger]` (RubyStagger) | `rubyStaggerStep: number = 50`<br>`rubyStaggerTarget: string = ''` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Use it for |
 |---|---|
-| `ruInView` | Attribute only. One entrance for the host. |
-| `ruStagger` | Attribute. The items are the host's element children. SVG shape layers are skipped. |
-| `ruStaggerStep` | Milliseconds between items at the default speed. Default 50. The block and pricing use 70, the project grid 60. |
-| `ruStaggerTarget` | A selector for the items when they sit deeper, for example `.card`. |
+| `rubyInView` | Attribute only. One entrance for the host. |
+| `rubyStagger` | Attribute. The items are the host's element children. SVG shape layers are skipped. |
+| `rubyStaggerStep` | Milliseconds between items at the default speed. Default 50. The block and pricing use 70, the project grid 60. |
+| `rubyStaggerTarget` | A selector for the items when they sit deeper, for example `.card`. |
 
 ## Patterns
 
 ```html
 <!-- Items nested in rows: name the items with a selector -->
-<div ruStagger ruStaggerTarget=".card" [ruStaggerStep]="60">
+<div rubyStagger rubyStaggerTarget=".card" [rubyStaggerStep]="60">
   <div class="row">
     <article class="card">…</article>
     <article class="card">…</article>
@@ -68,10 +68,10 @@ import { RuInView, RuStagger } from '@reazndev/ruby-ui';
 </div>
 
 <!-- A section header, then its list -->
-<header ruInView>
+<header rubyInView>
   <h2>Features</h2>
 </header>
-<ul ruStagger [ruStaggerStep]="50">…</ul>
+<ul rubyStagger [rubyStaggerStep]="50">…</ul>
 ```
 
 ## Design advice
@@ -94,4 +94,4 @@ import { RuInView, RuStagger } from '@reazndev/ruby-ui';
 
 - Items are collected once, after the first render. Items added later do not animate.
 - To replay the entrance, re-create the element. The showcase re-keys its block with `@for`.
-- `ruStaggerTarget` takes a selector, not a template reference.
+- `rubyStaggerTarget` takes a selector, not a template reference.

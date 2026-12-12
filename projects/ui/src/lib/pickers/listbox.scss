@@ -1,4 +1,4 @@
-.ru-listbox {
+.ruby-listbox {
   display: block;
   box-sizing: border-box;
   min-width: 200px;
@@ -13,21 +13,21 @@
   &[aria-disabled='true'] {
     opacity: var(--disabled-opacity);
   }
-  > .ru-option-list {
+  > .ruby-option-list {
     max-height: 296px;
   }
 }
 
-.ru-listbox[data-look='thumb'] {
+.ruby-listbox[data-look='thumb'] {
   padding: 3px;
   border-radius: calc(var(--r-float) - 1px);
 }
 
-.ru-listbox[data-bare] {
+.ruby-listbox[data-bare] {
   padding: 0;
 }
 
 // Inside another surface the highlight shows focus; the outer surface draws the ring.
-.ru-listbox[data-bare][data-shaped]:is(:focus-visible, [data-focus-visible]) {
+.ruby-listbox[data-bare][data-shaped]:is(:focus-visible, [data-focus-visible]) {
   --s-focus: 0;
 }

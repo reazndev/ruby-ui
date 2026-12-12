@@ -1,8 +1,8 @@
 ---
 name: Sparkline
 group: Data display
-classes: [RuSparkline]
-selectors: [ru-sparkline]
+classes: [RubySparkline]
+selectors: [ruby-sparkline]
 showcase: /data-sparkline
 summary: A tiny smooth trend line with a soft fill and an end dot; reach for it next to a number to show its direction over time
 layer: none
@@ -24,12 +24,12 @@ itself in and takes its size and color from CSS.
 ## Quick start
 
 ```ts
-import { RuSparkline } from '@reazndev/ruby-ui';
-// imports: [RuSparkline]
+import { RubySparkline } from '@reazndev/ruby-ui';
+// imports: [RubySparkline]
 ```
 
 ```html
-<ru-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />
+<ruby-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />
 ```
 
 ## API
@@ -37,7 +37,7 @@ import { RuSparkline } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-sparkline` | `values: readonly number[] = required` |
+| `ruby-sparkline` | `values: readonly number[] = required` |
 <!-- api:end -->
 
 ## Options
@@ -46,8 +46,8 @@ There are no variants. Size and color are set in CSS on the host:
 
 | Setting | Default | How |
 |---|---|---|
-| Size | 96 × 28px | `width` and `height` on `ru-sparkline` |
-| Color | The accent text color | `color` on `ru-sparkline`; a dimmer color for a bad trend |
+| Size | 96 × 28px | `width` and `height` on `ruby-sparkline` |
+| Color | The accent text color | `color` on `ruby-sparkline`; a dimmer color for a bad trend |
 
 The line is `currentColor`; the fill fades from the same color to transparent.
 
@@ -58,19 +58,19 @@ The line is `currentColor`; the fill fades from the same color to transparent.
 <div class="stat">
   <span class="label">Tokens</span>
   <span class="value">1.4M</span>
-  <ru-sparkline [values]="tokens" aria-label="Tokens trend, up 12%" />
+  <ruby-sparkline [values]="tokens" aria-label="Tokens trend, up 12%" />
 </div>
 
 <!-- A small trend next to text -->
-<ru-sparkline class="small" [values]="latency" aria-label="Latency, small" />
+<ruby-sparkline class="small" [values]="latency" aria-label="Latency, small" />
 
 <!-- A worse direction dimmed -->
-<ru-sparkline [class.down]="latencyDown" [values]="latency" aria-label="Latency trend, down" />
+<ruby-sparkline [class.down]="latencyDown" [values]="latency" aria-label="Latency trend, down" />
 ```
 
 ```css
-ru-sparkline.small { width: 64px; height: 18px; }
-ru-sparkline.down { color: var(--fg-3); }
+ruby-sparkline.small { width: 64px; height: 18px; }
+ruby-sparkline.down { color: var(--fg-3); }
 ```
 
 ## Design advice

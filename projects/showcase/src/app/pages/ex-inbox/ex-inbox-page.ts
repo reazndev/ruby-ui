@@ -1,32 +1,33 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import {
-  RU_TABS,
-  RuAvatar,
-  RuBreakpoints,
-  RuBadge,
-  RuEmptyState,
-  RuFileItem,
-  RuFileList,
-  RuIcon,
-  RuIconButton,
-  RuMessage,
-  RuMessageActions,
-  RuOption,
-  RuPromptComposer,
-  RuRelativeTimePipe,
-  RuSelectableList,
-  RuSidebarTrigger,
-  RuStreamingText,
-  RuThread,
-  RuAutoSkeleton,
+  RubyTabsImports,
+  RubyAvatar,
+  RubyBreakpoints,
+  RubyBadge,
+  RubyEmptyState,
+  RubyFileItem,
+  RubyFileList,
+  RubyIcon,
+  RubyIconButton,
+  RubyMessage,
+  RubyMessageActions,
+  RubyOption,
+  RubyPromptComposer,
+  RubyRelativeTimePipe,
+  RubySelectableList,
+  RubySidebarTrigger,
+  RubyStreamingText,
+  RubyThread,
+  RubyAutoSkeleton,
   skeletonSamples,
-  ruRefreshCw,
-  ruArrowLeft,
-  ruFile,
-  ruMenu,
-  ruMessageSquare,
-  ruPaperclip,
+  rubyRefreshCw,
+  rubyArrowLeft,
+  rubyFile,
+  rubyMenu,
+  rubyMessageSquare,
+  rubyPaperclip,
 } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../demo-people';
 import { DEMO_SHORT } from '../ai-shared/ai';
 import { ChatDemo } from '../ai-shared/chat-demo';
 import { ScExShell } from '../ex-shared/ex-shell';
@@ -35,7 +36,7 @@ import { CONVERSATIONS, Conversation } from './inbox-data';
 /** Rows the list lays out while it loads; their text sets the bone lengths. */
 const SAMPLES = skeletonSamples(5, (i): Conversation => ({
   id: `sample-${i}`,
-  name: 'Mara Ruiz',
+  name: REVIEWER.name,
   preview: 'A short line from the last message',
   ago: 5,
   unread: 0,
@@ -51,24 +52,24 @@ const NOW = Date.now();
   selector: 'sc-ex-inbox-page',
   imports: [
     ScExShell,
-    RU_TABS,
-    RuAvatar,
-    RuBadge,
-    RuEmptyState,
-    RuFileItem,
-    RuFileList,
-    RuIcon,
-    RuIconButton,
-    RuMessage,
-    RuMessageActions,
-    RuOption,
-    RuPromptComposer,
-    RuRelativeTimePipe,
-    RuSelectableList,
-    RuSidebarTrigger,
-    RuStreamingText,
-    RuThread,
-    RuAutoSkeleton,
+    RubyTabsImports,
+    RubyAvatar,
+    RubyBadge,
+    RubyEmptyState,
+    RubyFileItem,
+    RubyFileList,
+    RubyIcon,
+    RubyIconButton,
+    RubyMessage,
+    RubyMessageActions,
+    RubyOption,
+    RubyPromptComposer,
+    RubyRelativeTimePipe,
+    RubySelectableList,
+    RubySidebarTrigger,
+    RubyStreamingText,
+    RubyThread,
+    RubyAutoSkeleton,
   ],
   providers: [ChatDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -78,32 +79,32 @@ const NOW = Date.now();
         @if (view() !== 'thread') {
           <section class="list" aria-label="Conversations">
             <header class="head">
-              <button ruIconButton ruSidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
+              <button rubyIconButton rubySidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
               <h1>Inbox</h1>
-              <button ruIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="!loaded()" (click)="load()"></button>
+              <button rubyIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="!loaded()" (click)="load()"></button>
             </header>
-            <ru-selectable-list
+            <ruby-selectable-list
               look="thumb"
               [multiple]="false"
               [value]="picked()"
               (valueChange)="open($event[0])"
               aria-label="Conversations"
-              [ruSkeleton]="!loaded()"
+              [rubySkeleton]="!loaded()"
             >
               @for (c of listed(); track c.id) {
-                <div ruOption [value]="c.id">
-                  <ru-avatar ruOptionLead [name]="c.name" [size]="32" [status]="c.status" />
-                  <span ruOptionLabel [class.unread]="c.unread">{{ c.name }}</span>
-                  <span ruOptionHint>{{ c.preview }}</span>
-                  <span ruMeta class="meta">
-                    <time>{{ at(c) | ruRelativeTime }}</time>
+                <div rubyOption [value]="c.id">
+                  <ruby-avatar rubyOptionLead [name]="c.name" [size]="32" [status]="c.status" />
+                  <span rubyOptionLabel [class.unread]="c.unread">{{ c.name }}</span>
+                  <span rubyOptionHint>{{ c.preview }}</span>
+                  <span rubyMeta class="meta">
+                    <time>{{ at(c) | rubyRelativeTime }}</time>
                     @if (c.unread) {
-                      <ru-badge [count]="c.unread" tone="accent" />
+                      <ruby-badge [count]="c.unread" tone="accent" />
                     }
                   </span>
                 </div>
               }
-            </ru-selectable-list>
+            </ruby-selectable-list>
           </section>
         }
 
@@ -112,47 +113,47 @@ const NOW = Date.now();
             @if (current(); as c) {
               <header class="head">
                 @if (narrow()) {
-                  <button ruIconButton round [icon]="icons.back" aria-label="Back to inbox" (click)="close()"></button>
+                  <button rubyIconButton round [icon]="icons.back" aria-label="Back to inbox" (click)="close()"></button>
                 }
-                <ru-avatar [name]="c.name" [size]="28" [status]="c.status" />
+                <ruby-avatar [name]="c.name" [size]="28" [status]="c.status" />
                 <h2>{{ c.name }}</h2>
               </header>
-              <ru-tabs fill [(value)]="tab">
-                <ru-tab-list aria-label="Conversation">
-                  <button ruTab value="messages"><ru-icon [icon]="icons.messages" />Messages</button>
-                  <button ruTab value="files"><ru-icon [icon]="icons.file" />Files</button>
-                </ru-tab-list>
-                <div ruTabPanel value="messages">
-                  <ru-thread class="thread">
+              <ruby-tabs fill [(value)]="tab">
+                <ruby-tab-list aria-label="Conversation">
+                  <button rubyTab value="messages"><ruby-icon [icon]="icons.messages" />Messages</button>
+                  <button rubyTab value="files"><ruby-icon [icon]="icons.file" />Files</button>
+                </ruby-tab-list>
+                <div rubyTabPanel value="messages">
+                  <ruby-thread class="thread">
                     @for (m of chat.messages(); track m.id) {
-                      <ru-message [from]="m.from" [streaming]="!!m.streaming">
+                      <ruby-message [from]="m.from" [streaming]="!!m.streaming">
                         @if (m.from === 'user') {
                           {{ m.text }}
                         } @else {
-                          <ru-streaming-text [text]="m.text" [streaming]="!!m.streaming" />
+                          <ruby-streaming-text [text]="m.text" [streaming]="!!m.streaming" />
                         }
-                        <ru-message-actions [text]="m.text" [actions]="m.from === 'user' ? ['copy'] : ['copy', 'retry', 'rate']" (retry)="chat.retry(m.id)" />
-                      </ru-message>
+                        <ruby-message-actions [text]="m.text" [actions]="m.from === 'user' ? ['copy'] : ['copy', 'retry', 'rate']" (retry)="chat.retry(m.id)" />
+                      </ruby-message>
                     }
-                    <ru-prompt-composer ruThreadFooter [streaming]="chat.busy()" placeholder="Reply" (send)="send($event)" (stop)="chat.stop()">
-                      <button ruIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
-                    </ru-prompt-composer>
-                  </ru-thread>
+                    <ruby-prompt-composer rubyThreadFooter [streaming]="chat.busy()" placeholder="Reply" (send)="send($event)" (stop)="chat.stop()">
+                      <button rubyIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
+                    </ruby-prompt-composer>
+                  </ruby-thread>
                 </div>
-                <div ruTabPanel value="files">
+                <div rubyTabPanel value="files">
                   @if (c.files.length) {
-                    <ru-file-list>
+                    <ruby-file-list>
                       @for (f of c.files; track f.name) {
-                        <ru-file-item [name]="f.name" [size]="f.size" />
+                        <ruby-file-item [name]="f.name" [size]="f.size" />
                       }
-                    </ru-file-list>
+                    </ruby-file-list>
                   } @else {
-                    <ru-empty-state [icon]="icons.file" text="No files yet" />
+                    <ruby-empty-state [icon]="icons.file" text="No files yet" />
                   }
                 </div>
-              </ru-tabs>
+              </ruby-tabs>
             } @else {
-              <ru-empty-state class="none" [icon]="icons.messages" text="Pick a conversation" />
+              <ruby-empty-state class="none" [icon]="icons.messages" text="Pick a conversation" />
             }
           </section>
         }
@@ -183,8 +184,8 @@ const NOW = Date.now();
 })
 export class ExInboxPage {
   protected readonly chat = inject(ChatDemo);
-  protected readonly narrow = inject(RuBreakpoints).isNarrowShell;
-  protected readonly icons = { back: ruArrowLeft, menu: ruMenu, messages: ruMessageSquare, file: ruFile, clip: ruPaperclip, reload: ruRefreshCw };
+  protected readonly narrow = inject(RubyBreakpoints).isNarrowShell;
+  protected readonly icons = { back: rubyArrowLeft, menu: rubyMenu, messages: rubyMessageSquare, file: rubyFile, clip: rubyPaperclip, reload: rubyRefreshCw };
   /** Null while the list loads. */
   private readonly conversations = signal<readonly Conversation[] | null>(null);
   protected readonly loaded = computed(() => this.conversations() !== null);

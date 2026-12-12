@@ -1,47 +1,47 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBlockAlign, RuBlockLayout, RuImage, RuLogoStrip, RuMarquee, RuQuotes, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RubyBlockAlign, RubyBlockLayout, RubyImage, RubyLogoStrip, RubyMarquee, RubyQuotes, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
 import { LOGOS, QUOTES } from '../blk-shared/blk-data';
 import { ScBlockSettings } from '../blk-shared/blk-settings';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({
   selector: 'sc-media-marquee-page',
-  imports: [MEDIA_IMPORTS, RuLogoStrip, RuQuotes, ScBlockSettings, RuMarquee, RuImage, RuSegmented, RuToggle, RuSwitch],
+  imports: [MEDIA_IMPORTS, RubyLogoStrip, RubyQuotes, ScBlockSettings, RubyMarquee, RubyImage, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Marquee" lede="A looping row. Point at it to ease it to a stop; at Instant it holds still.">
       <div class="controls">
-        <ru-segmented [value]="pace()" (valueChange)="pace.set($event ?? 1)" aria-label="Speed">
-          <button [ruToggle]="0.5">Slow</button>
-          <button [ruToggle]="1">Normal</button>
-          <button [ruToggle]="2">Fast</button>
-        </ru-segmented>
+        <ruby-segmented [value]="pace()" (valueChange)="pace.set($event ?? 1)" aria-label="Speed">
+          <button [rubyToggle]="0.5">Slow</button>
+          <button [rubyToggle]="1">Normal</button>
+          <button [rubyToggle]="2">Fast</button>
+        </ruby-segmented>
       </div>
       <sc-block-settings [(layout)]="layout" [(align)]="align" />
-      <ru-logo-strip eyebrow="Trusted by teams at" [layout]="layout()" [align]="align()" [speed]="36 * pace()" [logos]="logos" />
-      <ru-quotes heading="Teams ship with it" [layout]="layout()" [align]="align()" [speed]="28 * pace()" [quotes]="quotes" />
-      <ru-switch class="reverse" [(checked)]="reverse">Reverse rails and ticker</ru-switch>
+      <ruby-logo-strip eyebrow="Trusted by teams at" [layout]="layout()" [align]="align()" [speed]="36 * pace()" [logos]="logos" />
+      <ruby-quotes heading="Teams ship with it" [layout]="layout()" [align]="align()" [speed]="28 * pace()" [quotes]="quotes" />
+      <ruby-switch class="reverse" [(checked)]="reverse">Reverse rails and ticker</ruby-switch>
       <sc-versions>
         <sc-version name="rail" label="Card rail">
           <div class="rows">
-            <ru-marquee class="wide" look="rail" [speed]="28 * pace()" [reverse]="reverse()">
+            <ruby-marquee class="wide" look="rail" [speed]="28 * pace()" [reverse]="reverse()">
               @for (c of covers; track c.src) {
-                <ru-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
+                <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
               }
-            </ru-marquee>
-            <ru-marquee class="wide" look="rail" [speed]="28 * pace()" [reverse]="!reverse()">
+            </ruby-marquee>
+            <ruby-marquee class="wide" look="rail" [speed]="28 * pace()" [reverse]="!reverse()">
               @for (c of covers.slice().reverse(); track c.src) {
-                <ru-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
+                <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
               }
-            </ru-marquee>
+            </ruby-marquee>
           </div>
         </sc-version>
         <sc-version name="tray" label="Ticker tray">
-          <ru-marquee class="wide" look="tray" [speed]="44 * pace()" [reverse]="reverse()">
+          <ruby-marquee class="wide" look="tray" [speed]="44 * pace()" [reverse]="reverse()">
             @for (t of ticks; track t.label) {
               <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
             }
-          </ru-marquee>
+          </ruby-marquee>
         </sc-version>
       </sc-versions>
     </sc-page>
@@ -65,8 +65,8 @@ export class MediaMarqueePage {
   protected readonly covers = COVERS;
   protected readonly logos = LOGOS;
   protected readonly quotes = QUOTES;
-  protected readonly layout = signal<RuBlockLayout>('stacked');
-  protected readonly align = signal<RuBlockAlign>('center');
+  protected readonly layout = signal<RubyBlockLayout>('stacked');
+  protected readonly align = signal<RubyBlockAlign>('center');
   protected readonly ticks = [
     { label: 'Build', value: '1.2s', color: 'var(--success)' },
     { label: 'Bundle', value: '48 kB', color: 'var(--info)' },

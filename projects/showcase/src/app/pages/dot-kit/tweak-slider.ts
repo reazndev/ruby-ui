@@ -1,19 +1,19 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { RuSlider } from '@reazndev/ruby-ui';
+import { RubySlider } from '@reazndev/ruby-ui';
 
-/** A Tweak section slider with its name shown beside it; `ru-slider` alone names it for screen readers only. */
+/** A Tweak section slider with its name shown beside it; `ruby-slider` alone names it for screen readers only. */
 @Component({
   selector: 'sc-tweak-slider',
-  imports: [RuSlider],
+  imports: [RubySlider],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="name" aria-hidden="true">{{ label() }}</span>
-    <ru-slider [label]="label()" [min]="min()" [max]="max()" [step]="step()" [(value)]="value" />
+    <ruby-slider [label]="label()" [min]="min()" [max]="max()" [step]="step()" [(value)]="value" />
   `,
   styles: `
     :host { display: inline-flex; align-items: center; gap: 10px; width: min(260px, 100%); }
     .name { flex: none; font-size: 13px; color: var(--fg-2); }
-    ru-slider { flex: 1; min-width: 0; }
+    ruby-slider { flex: 1; min-width: 0; }
   `,
 })
 export class TweakSlider {

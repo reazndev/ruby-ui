@@ -1,8 +1,8 @@
 ---
 name: Video source
 group: Pixel effects
-classes: [RuPixelPlayback]
-selectors: [ru-pixel-playback]
+classes: [RubyPixelPlayback]
+selectors: [ruby-pixel-playback]
 showcase: /pixel-dither
 summary: How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component
 layer: +1 (the pause button, a `float` icon button)
@@ -24,13 +24,13 @@ the effect adds a pause button for it.
 ## Quick start
 
 ```ts
-import { RuDither } from '@reazndev/ruby-ui';
-// imports: [RuDither]
+import { RubyDither } from '@reazndev/ruby-ui';
+// imports: [RubyDither]
 ```
 
 ```html
 <!-- The video is a direct child of the effect's host -->
-<figure ruDither trigger="view" class="fill">
+<figure rubyDither trigger="view" class="fill">
   <video src="loop.webm" autoplay muted loop playsinline aria-label="Drifting light blobs"></video>
 </figure>
 ```
@@ -40,10 +40,10 @@ import { RuDither } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-pixel-playback` | `video: HTMLVideoElement = required` |
+| `ruby-pixel-playback` | `video: HTMLVideoElement = required` |
 <!-- api:end -->
 
-`ru-pixel-playback` is internal: it is not exported from the public API and you do not use it in
+`ruby-pixel-playback` is internal: it is not exported from the public API and you do not use it in
 templates. The effect creates it when the host holds a direct `<video>` child.
 
 ## Options
@@ -62,12 +62,12 @@ Nothing to configure on the video source. Set these on the video itself:
 
 ```html
 <!-- Dither on a loop, with the pause button added by the effect -->
-<figure ruDither="blue-noise" trigger="none" [palette]="twoTone" class="fill">
+<figure rubyDither="blue-noise" trigger="none" [palette]="twoTone" class="fill">
   <video src="loop.webm" autoplay muted loop playsinline aria-label="Drifting light blobs"></video>
 </figure>
 
 <!-- ASCII on a ruby video, scrambled on hover -->
-<figure ruAscii trigger="hover" color="--ruby-900" cell="8" [pointer]="false" class="fill">
+<figure rubyAscii trigger="hover" color="--ruby-900" cell="8" [pointer]="false" class="fill">
   <video src="loop.webm" autoplay muted loop playsinline aria-label="Drifting light blobs"></video>
 </figure>
 ```

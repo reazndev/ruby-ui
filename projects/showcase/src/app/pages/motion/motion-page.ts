@@ -1,30 +1,30 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
-  RU_DURATION,
-  RU_SPEEDS,
-  RuButton,
-  RuCard,
-  RuContentSwap,
-  RuIconButton,
-  RuLayer,
-  RuMotion,
-  RuPopover,
-  RuPopoverTrigger,
-  RuSegmented,
-  RuShape,
-  RuSlidingNumber,
-  RuToggle,
-  RuToolbar,
-  RuToolbarItem,
-  ruAlignCenter,
-  ruAlignLeft,
-  ruAlignRight,
-  ruBold,
-  ruChevronLeft,
-  ruChevronRight,
-  ruItalic,
-  ruRotateCcw,
-  ruUnderline,
+  RUBY_DURATION,
+  RUBY_SPEEDS,
+  RubyButton,
+  RubyCard,
+  RubyContentSwap,
+  RubyIconButton,
+  RubyLayer,
+  RubyMotion,
+  RubyPopover,
+  RubyPopoverTrigger,
+  RubySegmented,
+  RubyShape,
+  RubySlidingNumber,
+  RubyToggle,
+  RubyToolbar,
+  RubyToolbarItem,
+  rubyAlignCenter,
+  rubyAlignLeft,
+  rubyAlignRight,
+  rubyBold,
+  rubyChevronLeft,
+  rubyChevronRight,
+  rubyItalic,
+  rubyRotateCcw,
+  rubyUnderline,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 const STEPS = ['Origin', 'Direction', 'Blur', 'Easing', 'Speed'] as const;
@@ -36,35 +36,35 @@ const CURVES = [
   selector: 'sc-motion-page',
   imports: [
     SC_KIT,
-    RuButton,
-    RuCard,
-    RuContentSwap,
-    RuIconButton,
-    RuLayer,
-    RuPopover,
-    RuPopoverTrigger,
-    RuSegmented,
-    RuShape,
-    RuSlidingNumber,
-    RuToggle,
-    RuToolbar,
-    RuToolbarItem,
+    RubyButton,
+    RubyCard,
+    RubyContentSwap,
+    RubyIconButton,
+    RubyLayer,
+    RubyPopover,
+    RubyPopoverTrigger,
+    RubySegmented,
+    RubyShape,
+    RubySlidingNumber,
+    RubyToggle,
+    RubyToolbar,
+    RubyToolbarItem,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Motion" lede="One speed controls every animation. Each move stops at its target.">
       <sc-section title="Speed">
         <div class="speed-block">
-          <ru-segmented
+          <ruby-segmented
             class="speed-pick"
             aria-label="Motion speed"
             [value]="'' + motion.speed()"
             (valueChange)="setSpeed($event)"
           >
             @for (s of speeds; track s.name; let i = $index) {
-              <button [ruToggle]="'' + i">{{ s.name }}</button>
+              <button [rubyToggle]="'' + i">{{ s.name }}</button>
             }
-          </ru-segmented>
+          </ruby-segmented>
           <div class="table-wrap">
             <table>
               <thead>
@@ -93,13 +93,13 @@ const CURVES = [
       <sc-section title="1 · Origin">
         <div class="rule-demo">
           <div class="row">
-            <button ruButton [ruPopoverTrigger]="originPop" ruPopoverTriggerPlacement="bottom-start">From left</button>
-            <button ruButton [ruPopoverTrigger]="originPop" ruPopoverTriggerPlacement="bottom-end">From right</button>
+            <button rubyButton [rubyPopoverTrigger]="originPop" rubyPopoverTriggerPlacement="bottom-start">From left</button>
+            <button rubyButton [rubyPopoverTrigger]="originPop" rubyPopoverTriggerPlacement="bottom-end">From right</button>
           </div>
           <ng-template #originPop>
-            <ru-popover>
+            <ruby-popover>
               <div class="pop-body">Grows from its trigger.</div>
-            </ru-popover>
+            </ruby-popover>
           </ng-template>
         </div>
       </sc-section>
@@ -107,43 +107,43 @@ const CURVES = [
       <sc-section title="2 · Direction">
         <div class="rule-demo">
           <div class="row">
-            <button ruIconButton [icon]="prevIcon" aria-label="Previous" (click)="step(-1)"></button>
+            <button rubyIconButton [icon]="prevIcon" aria-label="Previous" (click)="step(-1)"></button>
             <span class="step-read">
-              <ru-sliding-number [value]="stepIndex() + 1" [direction]="stepDir()" />
-              <ru-content-swap class="step-label" [key]="stepIndex()" [direction]="stepDir()">
+              <ruby-sliding-number [value]="stepIndex() + 1" [direction]="stepDir()" />
+              <ruby-content-swap class="step-label" [key]="stepIndex()" [direction]="stepDir()">
                 {{ steps[stepIndex()] }}
-              </ru-content-swap>
+              </ruby-content-swap>
             </span>
-            <button ruIconButton [icon]="nextIcon" aria-label="Next" (click)="step(1)"></button>
+            <button rubyIconButton [icon]="nextIcon" aria-label="Next" (click)="step(1)"></button>
           </div>
         </div>
       </sc-section>
 
       <sc-section title="3 · Motion blur">
         <div class="rule-demo">
-          <ru-segmented [(value)]="range" aria-label="Range">
+          <ruby-segmented [(value)]="range" aria-label="Range">
             @for (opt of ranges; track opt) {
-              <button [ruToggle]="opt">{{ opt }}</button>
+              <button [rubyToggle]="opt">{{ opt }}</button>
             }
-          </ru-segmented>
+          </ruby-segmented>
         </div>
       </sc-section>
 
       <sc-section title="4 · Easing">
         <div class="rule-demo ease-demo">
           <div class="ease-head">
-            <button ruButton size="sm" [icon]="replayIcon" (click)="raced.set(!raced())">Play</button>
+            <button rubyButton size="sm" [icon]="replayIcon" (click)="raced.set(!raced())">Play</button>
           </div>
           <div class="tracks" [class.end]="raced()">
             @for (c of curves; track c.name) {
               <div class="curve-row">
                 <span class="curve-name">{{ c.name }}</span>
-                <div class="curve-track" ruShape ruLayer="-1">
+                <div class="curve-track" rubyShape rubyLayer="-1">
                   <span
                     class="puck"
-                    ruShape
-                    ruLayer="1"
-                    ruPaint="primary"
+                    rubyShape
+                    rubyLayer="1"
+                    rubyPaint="primary"
                     [style.transition-timing-function]="'var(' + c.token + ')'"
                   ></span>
                 </div>
@@ -156,21 +156,21 @@ const CURVES = [
 
       <sc-section title="5 · No dead zones">
         <div class="rule-demo">
-          <ru-toolbar aria-label="Format">
+          <ruby-toolbar aria-label="Format">
             @for (tool of tools; track tool.label) {
-              <button ruIconButton ruToolbarItem [icon]="tool.icon" [aria-label]="tool.label"></button>
+              <button rubyIconButton rubyToolbarItem [icon]="tool.icon" [aria-label]="tool.label"></button>
             }
-          </ru-toolbar>
+          </ruby-toolbar>
         </div>
       </sc-section>
 
       <sc-section title="6 · Push in, never move">
         <div class="rule-demo">
           <div class="row">
-            <button ruButton variant="primary">Primary</button>
-            <button ruButton>Secondary</button>
-            <button ruButton variant="danger">Danger</button>
-            <button ruButton disabled>Disabled</button>
+            <button rubyButton variant="primary">Primary</button>
+            <button rubyButton>Secondary</button>
+            <button rubyButton variant="danger">Danger</button>
+            <button rubyButton disabled>Disabled</button>
           </div>
         </div>
       </sc-section>
@@ -178,21 +178,21 @@ const CURVES = [
       <sc-section title="7 · Popups stay on top">
         <div class="rule-demo">
           <div class="stack-cards">
-            <div class="stack-card" ruCard>
+            <div class="stack-card" rubyCard>
               <span class="stack-title">Card A</span>
               <button
-                ruButton
+                rubyButton
                 size="sm"
-                [attr.data-ru-open]="stackOpen() ? '' : null"
+                [attr.data-ruby-open]="stackOpen() ? '' : null"
                 (click)="stackOpen.set(!stackOpen())"
               >
                 {{ stackOpen() ? 'Close' : 'Open menu' }}
               </button>
               @if (stackOpen()) {
-                <div class="inline-pop" ruShape ruLayer="1">Rises above Card B</div>
+                <div class="inline-pop" rubyShape rubyLayer="1">Rises above Card B</div>
               }
             </div>
-            <div class="stack-card sibling" ruCard>
+            <div class="stack-card sibling" rubyCard>
               <span class="stack-title">Card B</span>
               <span class="stack-sub">Later sibling in DOM</span>
             </div>
@@ -308,24 +308,24 @@ const CURVES = [
   `,
 })
 export class MotionPage {
-  protected readonly motion = inject(RuMotion);
-  protected readonly speeds = RU_SPEEDS;
-  protected readonly durations = Object.entries(RU_DURATION);
+  protected readonly motion = inject(RubyMotion);
+  protected readonly speeds = RUBY_SPEEDS;
+  protected readonly durations = Object.entries(RUBY_DURATION);
   protected readonly steps = STEPS;
   protected readonly curves = CURVES;
   protected readonly ranges = ['Day', 'Week', 'Month', 'Year'] as const;
   protected readonly tools = [
-    { icon: ruBold, label: 'Bold' },
-    { icon: ruItalic, label: 'Italic' },
-    { icon: ruUnderline, label: 'Underline' },
-    { icon: ruAlignLeft, label: 'Align left' },
-    { icon: ruAlignCenter, label: 'Align center' },
-    { icon: ruAlignRight, label: 'Align right' },
+    { icon: rubyBold, label: 'Bold' },
+    { icon: rubyItalic, label: 'Italic' },
+    { icon: rubyUnderline, label: 'Underline' },
+    { icon: rubyAlignLeft, label: 'Align left' },
+    { icon: rubyAlignCenter, label: 'Align center' },
+    { icon: rubyAlignRight, label: 'Align right' },
   ];
 
-  protected readonly prevIcon = ruChevronLeft;
-  protected readonly nextIcon = ruChevronRight;
-  protected readonly replayIcon = ruRotateCcw;
+  protected readonly prevIcon = rubyChevronLeft;
+  protected readonly nextIcon = rubyChevronRight;
+  protected readonly replayIcon = rubyRotateCcw;
 
   protected readonly stepIndex = signal(0);
   protected readonly stepDir = signal(1);

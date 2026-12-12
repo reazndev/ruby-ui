@@ -10,32 +10,32 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpRatingItem, ngpRating, provideRatingState } from 'ng-primitives/rating';
-import { RuFuse } from '../foundations/fuse';
-import { RuFormControl, provideValueAccessor } from './form-control';
+import { RubyFuse } from '../foundations/fuse';
+import { RubyFormControl, provideValueAccessor } from './form-control';
 
 /**
  * A rating input drawn as a meter: a row of sunken pills, and the filled ones fuse into one ruby
  * pill that stretches as the value grows. Hovering previews the value the same way:
  *
- *   <ru-rating [(value)]="score" aria-label="Rating" />
- *   <ru-rating count="6" formControlName="effort" aria-label="Effort" />
+ *   <ruby-rating [(value)]="score" aria-label="Rating" />
+ *   <ruby-rating count="6" formControlName="effort" aria-label="Effort" />
  *
  * Works with signal forms (`value` model), reactive and template forms. Pointer preview, keys
  * and ARIA (a slider) come from ng-primitives' rating.
  */
 @Component({
-  selector: 'ru-rating',
-  imports: [NgpRatingItem, RuFuse],
+  selector: 'ruby-rating',
+  imports: [NgpRatingItem, RubyFuse],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideRatingState(), provideValueAccessor(() => RuRating)],
-  host: { class: 'ru-rating' },
+  providers: [provideRatingState(), provideValueAccessor(() => RubyRating)],
+  host: { class: 'ruby-rating' },
   template: `
     <span *ngpRatingItem class="item"><span #pill class="pill"></span></span>
-    <ru-fuse [items]="pills()" [on]="filled()" paint="primary" origin="start" />
+    <ruby-fuse [items]="pills()" [on]="filled()" paint="primary" origin="start" />
   `,
   styleUrl: './rating.scss',
 })
-export class RuRating extends RuFormControl<number> {
+export class RubyRating extends RubyFormControl<number> {
   readonly value = model(0);
   readonly count = input(5, { transform: numberAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });

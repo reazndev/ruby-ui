@@ -8,18 +8,18 @@ import { DOCUMENT, DestroyRef, Directive, ElementRef, afterNextRender, afterRend
  * the transition can be turned off on `snap`. Inputs fit their own box; other elements fit their
  * parent's content box.
  *
- *   <input [ruAutoFit]="text()" [ruAutoFitMax]="44" [ruAutoFitMin]="20" />
+ *   <input [rubyAutoFit]="text()" [rubyAutoFitMax]="44" [rubyAutoFitMin]="20" />
  *
  * The text is passed in rather than read from the DOM, so animated content (rolling digits) never
  * feeds its in-between widths back into the size.
  */
 @Directive({
-  selector: '[ruAutoFit]',
+  selector: '[rubyAutoFit]',
 })
-export class RuAutoFit {
-  readonly text = input.required<string>({ alias: 'ruAutoFit' });
-  readonly max = input(44, { alias: 'ruAutoFitMax', transform: numberAttribute });
-  readonly min = input(18, { alias: 'ruAutoFitMin', transform: numberAttribute });
+export class RubyAutoFit {
+  readonly text = input.required<string>({ alias: 'rubyAutoFit' });
+  readonly max = input(44, { alias: 'rubyAutoFitMax', transform: numberAttribute });
+  readonly min = input(18, { alias: 'rubyAutoFitMin', transform: numberAttribute });
 
   private readonly el: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
   private readonly doc = inject(DOCUMENT);

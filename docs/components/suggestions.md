@@ -1,8 +1,8 @@
 ---
 name: Suggestions
 group: AI
-classes: [RuSuggestions, RuSuggestion]
-selectors: [ru-suggestions, button[ruSuggestion]]
+classes: [RubySuggestions, RubySuggestion]
+selectors: [ruby-suggestions, button[rubySuggestion]]
 showcase: /ai-suggestions
 summary: Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step
 layer: −1 pills
@@ -23,15 +23,15 @@ A wrapping row of starter-prompt pills that stagger in. Picking one fills the th
 ## Quick start
 
 ```ts
-import { RuIcon, RuSuggestion, RuSuggestions, ruCode, ruPaperclip } from '@reazndev/ruby-ui';
-// imports: [RuSuggestions, RuSuggestion, RuIcon]
+import { RubyIcon, RubySuggestionsImports, rubyCode, rubyPaperclip } from '@reazndev/ruby-ui';
+// imports: [RubySuggestionsImports, RubyIcon]
 ```
 
 ```html
-<ru-suggestions aria-label="Starter prompts">
-  <button ruSuggestion="How should the composer handle attachments?"><ru-icon [icon]="ruPaperclip" />Attachments</button>
-  <button ruSuggestion="Show the composer API in Angular."><ru-icon [icon]="ruCode" />API</button>
-</ru-suggestions>
+<ruby-suggestions aria-label="Starter prompts">
+  <button rubySuggestion="How should the composer handle attachments?"><ruby-icon [icon]="rubyPaperclip" />Attachments</button>
+  <button rubySuggestion="Show the composer API in Angular."><ruby-icon [icon]="rubyCode" />API</button>
+</ruby-suggestions>
 ```
 
 ## API
@@ -39,8 +39,8 @@ import { RuIcon, RuSuggestion, RuSuggestions, ruCode, ruPaperclip } from '@reazn
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-suggestions` (RuSuggestions) | from primitive: step |
-| `button[ruSuggestion]` (RuSuggestion) | from primitive: ruSuggestion |
+| `ruby-suggestions` (RubySuggestions) | from primitive: step |
+| `button[rubySuggestion]` (RubySuggestion) | from primitive: rubySuggestion |
 <!-- api:end -->
 
 ## Options
@@ -48,27 +48,27 @@ import { RuIcon, RuSuggestion, RuSuggestions, ruCode, ruPaperclip } from '@reazn
 There are no look options; the pills are always −1.
 
 - The label is what the user sees (`<button>` content). Keep it to a word or two.
-- `ruSuggestion="…"` is the full prompt that goes into the composer.
-- A leading `<ru-icon>` is optional; it takes the accent colour on hover and focus.
+- `rubySuggestion="…"` is the full prompt that goes into the composer.
+- A leading `<ruby-icon>` is optional; it takes the accent colour on hover and focus.
 
 ## Patterns
 
 ```html
 <!-- Empty chat: starters above the composer, gone once the chat has started -->
-<ru-thread>
+<ruby-thread>
   @for (m of messages(); track m.id) {
-    <ru-message [from]="m.from">{{ m.text }}</ru-message>
+    <ruby-message [from]="m.from">{{ m.text }}</ruby-message>
   }
-  <div ruThreadFooter class="foot">
+  <div rubyThreadFooter class="foot">
     @if (!messages().length) {
-      <ru-suggestions aria-label="Starter prompts">
-        <button ruSuggestion="Summarize this thread in five bullets">Summarize</button>
-        <button ruSuggestion="Draft a reply to the last message">Reply</button>
-      </ru-suggestions>
+      <ruby-suggestions aria-label="Starter prompts">
+        <button rubySuggestion="Summarize this thread in five bullets">Summarize</button>
+        <button rubySuggestion="Draft a reply to the last message">Reply</button>
+      </ruby-suggestions>
     }
-    <ru-prompt-composer (send)="ask($event)" />
+    <ruby-prompt-composer (send)="ask($event)" />
   </div>
-</ru-thread>
+</ruby-thread>
 ```
 
 ## Design advice
@@ -82,12 +82,13 @@ There are no look options; the pills are always −1.
 ## Accessibility and motion
 
 - Each pill is a real button. Tab reaches it, and Enter or Space picks it, with a focus ring.
-- `ru-suggestions` is a group with no name by default. Give it an `aria-label` such as "Starter prompts".
+- `ruby-suggestions` is a group with no name by default. Give it an `aria-label` such as "Starter prompts".
 - Picking a suggestion moves focus to the composer's text box, so typing continues the prompt.
-- Motion: the pills stagger in the first time the group comes into view. At Instant they appear at once.
+- The pills appear in sequence the first time the group comes into view. At Instant they appear
+  together. The icon and label scale with the pill on hover and press.
 - A label too long for its pill fades out at the edge.
 
 ## Gotchas
 
-- A pick fills the composer of the `ru-thread` it sits in. Put suggestions inside a thread with a composer, or they have nothing to fill.
+- A pick fills the composer of the `ruby-thread` it sits in. Put suggestions inside a thread with a composer, or they have nothing to fill.
 - Do not wrap the pills in a button group. The group already spaces them 8px apart.

@@ -1,22 +1,22 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, input } from '@angular/core';
 import { NgpToggle, injectToggleState } from 'ng-primitives/toggle';
-import { RuShape } from '../foundations/shape';
-import { RuIcon, RuIconData } from '../icons';
-import { RuButtonSize } from './button';
+import { RubyShape } from '../foundations/shape';
+import { RubyIconData } from '../icons';
+import { RubyButtonBody, RubyButtonSurface } from './button-surface';
 
 /**
  * A button that stays pressed (ng-primitives toggle: `aria-pressed`, `data-selected`).
  * Off is a ghost button, on is a raised +1 control. Bind `[(selected)]`.
  *
- *   <button ruToggleButton [(selected)]="bold" [icon]="ruBold" aria-label="Bold"></button>
- *   <button ruToggleButton [icon]="ruBell" [iconOn]="ruBellOff">Mute</button>
+ *   <button rubyToggleButton [(selected)]="bold" [icon]="rubyBold" aria-label="Bold"></button>
+ *   <button rubyToggleButton [icon]="rubyBell" [iconOn]="rubyBellOff">Mute</button>
  *
  * `iconOn` morphs the icon while selected.
  */
 @Component({
-  selector: 'button[ruToggleButton]',
-  exportAs: 'ruToggleButton',
-  imports: [RuIcon],
+  selector: 'button[rubyToggleButton]',
+  exportAs: 'rubyToggleButton',
+  imports: [RubyButtonBody],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
@@ -25,33 +25,26 @@ import { RuButtonSize } from './button';
       inputs: ['ngpToggleSelected: selected', 'ngpToggleDisabled: disabled'],
       outputs: ['ngpToggleSelectedChange: selectedChange'],
     },
-    RuShape,
+    RubyShape,
   ],
   host: {
-    class: 'ru-btn ru-interactive ru-toggle',
-    '[class.ru-btn-only-icon]': 'iconOnly()',
-    '[attr.data-size]': 'size()',
-    '[attr.data-variant]': 'toggle().selected() ? "selected" : "ghost"',
-    '[attr.data-layer]': 'toggle().selected() ? 1 : null',
-    '[attr.data-paint]': 'toggle().selected() ? "control" : null',
+    class: 'ruby-toggle',
+    '[class.ruby-btn-only-icon]': 'iconOnly()',
   },
   template: `
-    <span class="ru-btn-body">
-      @if (icon(); as i) {
-        <ru-icon [icon]="toggle().selected() ? (iconOn() ?? i) : i" morph="spring" />
-      }
+    <span rubyButtonBody [icon]="toggle().selected() ? (iconOn() ?? icon()) : icon()" morph="spring">
       <ng-content />
     </span>
   `,
-  styleUrls: ['./button.scss', './toggle-button.scss'],
+  styleUrl: './toggle-button.scss',
 })
-export class RuToggleButton {
-  readonly icon = input<RuIconData | null>(null);
+export class RubyToggleButton extends RubyButtonSurface {
+  readonly icon = input<RubyIconData | null>(null);
   /** Icon while selected; morphs from `icon`. */
-  readonly iconOn = input<RuIconData | null>(null);
-  readonly size = input<RuButtonSize>('md');
+  readonly iconOn = input<RubyIconData | null>(null);
   /** Square icon-only button; give it an `aria-label`. */
   readonly iconOnly = input(false, { transform: booleanAttribute });
 
   protected readonly toggle = injectToggleState();
+  protected readonly faceVariant = (): 'selected' | 'ghost' => this.toggle().selected() ? 'selected' : 'ghost';
 }

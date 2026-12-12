@@ -1,28 +1,28 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuCard, RuSeparator, ruBold, ruItalic, ruLink, ruUnderline } from '@reazndev/ruby-ui';
+import { RubyCard, RubySeparator, rubyBold, rubyItalic, rubyLink, rubyUnderline } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-separator-page',
-  imports: [LAY_IMPORTS, RuSeparator, RuCard],
+  imports: [LAY_IMPORTS, RubySeparator, RubyCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Separator" lede="A hairline. Use rarely; spacing separates first.">
       <sc-section title="Horizontal">
-        <ru-card class="demo">
+        <ruby-card class="demo">
           <span class="t">Notifications</span>
-          <ru-separator />
+          <ruby-separator />
           <span class="m">Mentions and replies</span>
-        </ru-card>
+        </ruby-card>
       </sc-section>
 
       <sc-section title="Vertical">
         <div class="tools">
-          <button ruIconButton [icon]="ruBold" aria-label="Bold"></button>
-          <button ruIconButton [icon]="ruItalic" aria-label="Italic"></button>
-          <ru-separator orientation="vertical" />
-          <button ruIconButton [icon]="ruUnderline" aria-label="Underline"></button>
-          <button ruIconButton [icon]="ruLink" aria-label="Link"></button>
+          <button rubyIconButton [icon]="rubyBold" aria-label="Bold"></button>
+          <button rubyIconButton [icon]="rubyItalic" aria-label="Italic"></button>
+          <ruby-separator orientation="vertical" />
+          <button rubyIconButton [icon]="rubyUnderline" aria-label="Underline"></button>
+          <button rubyIconButton [icon]="rubyLink" aria-label="Link"></button>
         </div>
       </sc-section>
     </sc-page>
@@ -31,13 +31,13 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
     LAY_STYLES,
     `
       .tools { display: flex; align-items: center; gap: 2px; height: 34px; }
-      .tools ru-separator { margin: 6px 6px; }
+      .tools ruby-separator { margin: 6px 6px; }
     `,
   ],
 })
 export class LaySeparatorPage {
-  protected readonly ruBold = ruBold;
-  protected readonly ruItalic = ruItalic;
-  protected readonly ruUnderline = ruUnderline;
-  protected readonly ruLink = ruLink;
+  protected readonly rubyBold = rubyBold;
+  protected readonly rubyItalic = rubyItalic;
+  protected readonly rubyUnderline = rubyUnderline;
+  protected readonly rubyLink = rubyLink;
 }

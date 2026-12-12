@@ -1,8 +1,8 @@
 ---
 name: Cursor
 group: Showpieces
-classes: [RuCursor, RuCursorLayer, RuCursorTrail]
-selectors: [[ruCursor], ru-cursor-layer, ru-cursor-trail]
+classes: [RubyCursor, RubyCursorLayer, RubyCursorTrail]
+selectors: [[rubyCursor], ruby-cursor-layer, ruby-cursor-trail]
 showcase: /show2-cursor
 summary: A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI
 layer: none
@@ -11,51 +11,51 @@ related: [motion-grid, preloaders, dock]
 
 # Cursor
 
-A region-scoped custom cursor (`[ruCursor]`) that snaps to controls, shows labels and carets, and a
-trail (`ru-cursor-trail`) of photos or icon chips that drops behind the pointer.
+A region-scoped custom cursor (`[rubyCursor]`) that snaps to controls, shows labels and carets, and a
+trail (`ruby-cursor-trail`) of photos or icon chips that drops behind the pointer.
 
 ## Use it when / not when
 
 - A portfolio or showpiece page where the pointer itself is part of the look.
 - Not in product UI: the native cursor is what users expect in forms, editors and tables.
 - Not on touch screens: the directive turns itself off for touch and devices without hover.
-- A decorative trail behind a hero with no cursor effect: use `ru-cursor-trail` alone.
+- A decorative trail behind a hero with no cursor effect: use `ruby-cursor-trail` alone.
 - A hover preview of a link target: [hover-card](hover-card.md) is the readable choice.
 
 ## Quick start
 
 ```ts
-import { RuCursor, RuCursorTrail } from '@reazndev/ruby-ui';
-// imports: [RuCursor, RuCursorTrail]
+import { RubyCursor, RubyCursorTrail } from '@reazndev/ruby-ui';
+// imports: [RubyCursor, RubyCursorTrail]
 ```
 
 ```html
-<section ruCursor>
+<section rubyCursor>
   <a href="/work" data-cursor-label="View">Ruby Labs</a>
-  <button ruButton variant="primary">Add</button>
+  <button rubyButton variant="primary">Add</button>
 </section>
 
 <section class="hero" style="position: relative">
-  <ru-cursor-trail [images]="covers" />
+  <ruby-cursor-trail [images]="covers" />
 </section>
 ```
 
-`[ruCursor]` renders nothing on the page itself. It creates one `ru-cursor-layer` and appends it to
-`<body>`. Do not place `<ru-cursor-layer>` yourself.
+`[rubyCursor]` renders nothing on the page itself. It creates one `ruby-cursor-layer` and appends it to
+`<body>`. Do not place `<ruby-cursor-layer>` yourself.
 
 ## API
 
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruCursor]` (RuCursor) | – |
-| `ru-cursor-layer` (RuCursorLayer) | – |
-| `ru-cursor-trail` (RuCursorTrail) | `variant: 'photo' \| 'icon' = 'photo'`<br>`images: readonly string[] = []`<br>`icons: readonly RuIconData[] = []`<br>`max: number = 8` |
+| `[rubyCursor]` (RubyCursor) | – |
+| `ruby-cursor-layer` (RubyCursorLayer) | – |
+| `ruby-cursor-trail` (RubyCursorTrail) | `variant: 'photo' \| 'icon' = 'photo'`<br>`images: readonly string[] = []`<br>`icons: readonly RubyIconData[] = []`<br>`max: number = 8` |
 <!-- api:end -->
 
 ## Options
 
-Cursor states inside a `[ruCursor]` region, chosen by what the pointer is over:
+Cursor states inside a `[rubyCursor]` region, chosen by what the pointer is over:
 
 | State | Trigger | Look |
 | --- | --- | --- |
@@ -75,16 +75,16 @@ Trail variants:
 
 ```html
 <!-- Portfolio: the cursor reads the link and labels it -->
-<section ruCursor>
+<section rubyCursor>
   <a class="work" href="/ruby-labs" data-cursor-label="View">Ruby Labs</a>
 </section>
 
 <!-- Opt in a non-control element to the highlight state -->
-<div class="card" data-cursor ruCursor>Card you can open</div>
+<div class="card" data-cursor rubyCursor>Card you can open</div>
 
 <!-- Icon trail: the parent must be positioned -->
 <div class="pad" style="position: relative">
-  <ru-cursor-trail variant="icon" [icons]="icons" [max]="6" />
+  <ruby-cursor-trail variant="icon" [icons]="icons" [max]="6" />
 </div>
 ```
 
@@ -106,8 +106,8 @@ Trail variants:
 
 ## Gotchas
 
-- The region needs `ruCursor` on the element that contains the targets, not on each target.
-- `ru-cursor-trail` needs a positioned parent (`position: relative`); its items are absolutely
+- The region needs `rubyCursor` on the element that contains the targets, not on each target.
+- `ruby-cursor-trail` needs a positioned parent (`position: relative`); its items are absolutely
   placed in it.
 - `images` is a list of URLs for `photo`; without them the trail has empty tiles. `icons` is for
   `icon` only.

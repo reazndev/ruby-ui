@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCodeBlock, RuSwitch } from '@reazndev/ruby-ui';
+import { RubyCodeBlock, RubySwitch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const TS = `
@@ -13,16 +13,16 @@ const TS = `
 `;
 
 const HTML = `
-  <ru-card notch>
-    <button ruButton variant="primary" (click)="save()">Save</button>
+  <ruby-card notch>
+    <button rubyButton variant="primary" (click)="save()">Save</button>
     @if (dirty()) {
       <span class="hint">{{ count() }} changes</span>
     }
-  </ru-card>
+  </ruby-card>
 `;
 
 const SCSS = `
-  .ru-card {
+  .ruby-card {
     --notch-gap: 6px;
     padding: 16px 20px;
     border-radius: var(--r-card);
@@ -47,30 +47,30 @@ const BASH = `
 
 @Component({
   selector: 'sc-data-code-page',
-  imports: [SC_KIT, RuCodeBlock, RuSwitch],
+  imports: [SC_KIT, RubyCodeBlock, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Code block" lede="Highlighted, numbered, one tap to copy.">
       <sc-section title="Joined tab">
         <div class="controls">
-          <ru-switch [checked]="named()" (checkedChange)="named.set($event)">File name</ru-switch>
-          <ru-switch [checked]="numbers()" (checkedChange)="numbers.set($event)">Line numbers</ru-switch>
-          <ru-switch [checked]="copyable()" (checkedChange)="copyable.set($event)">Copy button</ru-switch>
+          <ruby-switch [checked]="named()" (checkedChange)="named.set($event)">File name</ruby-switch>
+          <ruby-switch [checked]="numbers()" (checkedChange)="numbers.set($event)">Line numbers</ruby-switch>
+          <ruby-switch [checked]="copyable()" (checkedChange)="copyable.set($event)">Copy button</ruby-switch>
         </div>
-        <ru-code-block class="demo" [filename]="named() ? 'approach.ts' : undefined" [lineNumbers]="numbers()" [copyable]="copyable()" [code]="ts" />
+        <ruby-code-block class="demo" [filename]="named() ? 'approach.ts' : undefined" [lineNumbers]="numbers()" [copyable]="copyable()" [code]="ts" />
       </sc-section>
       <sc-section title="No file name, no copy">
         <div class="grid">
-          <ru-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
-          <ru-code-block lang="bash" [lineNumbers]="false" [copyable]="false" code="npx ng build ui" />
+          <ruby-code-block lang="bash" [lineNumbers]="false" code="npm i @reazndev/ruby-ui" />
+          <ruby-code-block lang="bash" [lineNumbers]="false" [copyable]="false" code="npx ng build ui" />
         </div>
       </sc-section>
       <sc-section title="Languages">
         <div class="grid">
-          <ru-code-block filename="card.html" lang="html" [code]="html" />
-          <ru-code-block filename="card.scss" lang="scss" [code]="scss" />
-          <ru-code-block filename="package.json" lang="json" [code]="json" />
-          <ru-code-block lang="bash" [lineNumbers]="false" [code]="bash" />
+          <ruby-code-block filename="card.html" lang="html" [code]="html" />
+          <ruby-code-block filename="card.scss" lang="scss" [code]="scss" />
+          <ruby-code-block filename="package.json" lang="json" [code]="json" />
+          <ruby-code-block lang="bash" [lineNumbers]="false" [code]="bash" />
         </div>
       </sc-section>
     </sc-page>

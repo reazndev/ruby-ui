@@ -1,8 +1,8 @@
 ---
 name: Search field
 group: Form controls
-classes: [RuSearch, RuSearchClear]
-selectors: [ru-field[ruSearch], button[ruSearchClear]]
+classes: [RubySearch, RubySearchClear]
+selectors: [ruby-field[rubySearch], button[rubySearchClear]]
 showcase: /field-search
 summary: A text field for finding things on the page, with a clear button and an optional keyboard shortcut
 layer: −1
@@ -11,7 +11,7 @@ related: [field, form-field, kbd, combobox, command-menu, icon-button]
 
 # Search field
 
-A `ru-field` turned into an ng-primitives search: Escape and a clear button empty it, and an
+A `ruby-field` turned into an ng-primitives search: Escape and a clear button empty it, and an
 optional shortcut focuses it from anywhere.
 
 ## Use it when / not when
@@ -24,17 +24,15 @@ optional shortcut focuses it from anywhere.
 ## Quick start
 
 ```ts
-import { RuSearch, RuSearchClear, RuKbd, RuIcon, ruSearch } from '@reazndev/ruby-ui';
-// imports: [RuSearch, RuSearchClear, RuKbd, RuIcon]
+import { RubySearchImports } from '@reazndev/ruby-ui';
+// imports: [RubySearchImports]
 ```
 
 ```html
-<ru-field ruSearch="mod+k">
-  <ru-icon [icon]="ruSearch" />
-  <input ruInput type="search" placeholder="Search" aria-label="Search" />
-  <button ruSearchClear></button>
-  <ru-kbd keys="mod+k" />
-</ru-field>
+<ruby-field rubySearch="mod+k">
+  <input rubyInput type="search" placeholder="Search" aria-label="Search" />
+  <button rubySearchClear></button>
+</ruby-field>
 ```
 
 ## API
@@ -42,46 +40,44 @@ import { RuSearch, RuSearchClear, RuKbd, RuIcon, ruSearch } from '@reazndev/ruby
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-field[ruSearch]` (RuSearch) | `ruSearch: string = ''` |
-| `button[ruSearchClear]` (RuSearchClear) | `aria-label: string = 'Clear search'` |
+| `ruby-field[rubySearch]` (RubySearch) | `rubySearch: string = ''` |
+| `button[rubySearchClear]` (RubySearchClear) | `aria-label: string = 'Clear search'` |
 <!-- api:end -->
 
 ## Options
 
 | Piece | What it does |
 |---|---|
-| `ruSearch` value on `ru-field` | A shortcut such as `mod+k` that focuses and selects the input from anywhere. Bare `ruSearch` or `""`: no shortcut. |
-| `<button ruSearchClear>` | The clear button. Fades in while there is text. Its `aria-label` defaults to "Clear search". |
-| `<ru-kbd keys>` | The shortcut hint. Fades out once there is text, as the clear button fades in. |
+| `rubySearch` value on `ruby-field` | A shortcut such as `mod+k` that focuses and selects the input from anywhere. Bare `rubySearch` or `""`: no shortcut. |
+| `<button rubySearchClear>` | The clear button. Fades in while there is text. Its `aria-label` defaults to "Clear search". |
+| `<ruby-kbd keys>` | The shortcut hint. Fades out once there is text, as the clear button fades in. |
 
 ## Patterns
 
 ```html
 <!-- Filter a list live, bound to a FormControl -->
-<ru-field ruSearch="mod+k">
-  <ru-icon [icon]="ruSearch" />
-  <input ruInput type="search" placeholder="Find a component" aria-label="Find a component" [formControl]="query" />
-  <button ruSearchClear></button>
-  <ru-kbd keys="mod+k" />
-</ru-field>
+<ruby-field rubySearch="mod+k">
+  <input rubyInput type="search" placeholder="Find a component" aria-label="Find a component" [formControl]="query" />
+  <button rubySearchClear></button>
+</ruby-field>
 
 <!-- Shortcut on or off from a setting -->
-<ru-field [ruSearch]="useShortcut() ? 'mod+k' : ''">
-  <ru-icon [icon]="ruSearch" />
-  <input ruInput type="search" aria-label="Search" />
-  <button ruSearchClear></button>
-</ru-field>
+<ruby-field [rubySearch]="useShortcut() ? 'mod+k' : ''">
+  <input rubyInput type="search" aria-label="Search" />
+  <button rubySearchClear></button>
+</ruby-field>
 ```
 
 ## Design advice
 
 - Put the search at the top of the list it filters, the full width of that list.
-- Show the `ru-kbd` hint only where the shortcut really works; hint and shortcut go together.
+- Show the `ruby-kbd` hint only where the shortcut really works; hint and shortcut go together.
 - Keep the built-in clear button. Don't add a second reset control.
 - Use one shortcut per page. Each search field listens on the whole document.
 
 ## Accessibility and motion
 
+- The clear button uses the same centered icon and touch target as a small round [icon button](icon-button.md).
 - Escape clears the text (ng-primitives). While there is text, Escape is claimed by the field, so it
   does not also close a dialog around it.
 - The clear button never takes focus: pressing it keeps the caret in the input for the next query.
@@ -92,5 +88,5 @@ import { RuSearch, RuSearchClear, RuKbd, RuIcon, ruSearch } from '@reazndev/ruby
 
 - The shortcut calls `preventDefault`, so the key no longer does its browser action.
 - Two search fields with the same shortcut both listen; the last one to handle the key wins.
-- `ruSearch` on `ru-field` is the shortcut, not a boolean: `ruSearch="mod+k"` and bare `ruSearch`
+- `rubySearch` on `ruby-field` is the shortcut, not a boolean: `rubySearch="mod+k"` and bare `rubySearch`
   differ.

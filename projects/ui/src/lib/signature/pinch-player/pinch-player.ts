@@ -10,20 +10,20 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
-import { RuInteractive } from '../../foundations/interactions/interactive';
-import { RuShapeAnimator } from '../../foundations/shape/animator';
-import { RuLayer } from '../../foundations/shape/layer';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuIcon } from '../../icons/icon';
-import { ruPause, ruPlay } from '../../icons/icons';
+import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
+import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { RubyShapeAnimator } from '../../foundations/shape/animator';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyIcon } from '../../icons/icon';
+import { rubyPause, rubyPlay } from '../../icons/icons';
 import { pinchShape } from './player-kinds';
 
 /**
  * How the play button is painted: `primary` is the call-to-action ruby on its own raised cap,
  * `control` leaves it the same neutral material as the bar, the droplet the bar pinches off from.
  */
-export type RuPinchPlayerPaint = 'primary' | 'control';
+export type RubyPinchPlayerPaint = 'primary' | 'control';
 
 /** The pinch neck holds until the gap reaches this share of the resting gap, then snaps. */
 const SNAP_AT = 0.8;
@@ -34,14 +34,14 @@ const SNAP_AT = 0.8;
  * and snaps, like a droplet leaving; play morphs into pause. Pausing hides the content first, then
  * folds the bar back in.
  *
- *   <ru-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />
+ *   <ruby-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />
  */
 @Component({
-  selector: 'ru-pinch-player',
-  imports: [RuShape, RuLayer, RuInteractive, RuIcon],
+  selector: 'ruby-pinch-player',
+  imports: [RubyShape, RubyLayer, RubyInteractive, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="surface" #surface="ruShape" [ruShape]="kind" [ruShapeTargets]="[track, button]" ruLayer="1" ruPaint="control">
+    <div class="surface" #surface="rubyShape" [rubyShape]="kind" [rubyShapeTargets]="[track, button]" rubyLayer="1" rubyPaint="control">
       <div #track class="track" aria-hidden="true">
         <div class="content">
           <span class="bar"><span class="fill" [style.--p]="progress()"></span></span>
@@ -54,42 +54,42 @@ const SNAP_AT = 0.8;
         #button
         type="button"
         class="button"
-        ruShape
-        ruInteractive
+        rubyShape
+        rubyInteractive
         [attr.data-layer]="buttonPaint() === 'primary' ? 1 : null"
         data-paint="primary"
         [attr.aria-label]="playing() ? 'Pause' : 'Play'"
         [attr.aria-pressed]="playing()"
         (click)="playing.set(!playing())"
       >
-        <ru-icon [icon]="playing() ? ruPause : ruPlay" morph="spring" />
+        <ruby-icon [icon]="playing() ? rubyPause : rubyPlay" morph="spring" />
       </button>
     </div>
   `,
   styleUrl: './pinch-player.scss',
-  host: { class: 'ru-pinch-player', '[attr.data-button-paint]': 'buttonPaint()' },
+  host: { class: 'ruby-pinch-player', '[attr.data-button-paint]': 'buttonPaint()' },
 })
-export class RuPinchPlayer {
+export class RubyPinchPlayer {
   readonly playing = model(false);
-  readonly buttonPaint = input<RuPinchPlayerPaint>('primary');
+  readonly buttonPaint = input<RubyPinchPlayerPaint>('primary');
   /** Playback position, 0 to 1. */
   readonly progress = input(0);
   /** Elapsed time label, e.g. `1:24`. */
   readonly time = input('');
 
-  protected readonly ruPlay = ruPlay;
-  protected readonly ruPause = ruPause;
+  protected readonly rubyPlay = rubyPlay;
+  protected readonly rubyPause = rubyPause;
   /** One pill around bar and button while they touch, then a waist that thins and snaps. */
   protected readonly kind = pinchShape;
   private contentOn = false;
 
   private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
-  private readonly surface = viewChild.required<RuShape>('surface');
+  private readonly surface = viewChild.required<RubyShape>('surface');
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
-  private readonly motion = inject(RuMotion);
-  private readonly animator = inject(RuShapeAnimator);
+  private readonly motion = inject(RubyMotion);
+  private readonly animator = inject(RubyShapeAnimator);
   /** How open the player is: 0 is the button alone, 1 the full bar. */
-  private readonly open = new RuSpring(0, RU_BOUNCE.bouncy);
+  private readonly open = new RubySpring(0, RUBY_BOUNCE.bouncy);
   private stop: (() => void) | null = null;
   private closing?: ReturnType<typeof setTimeout>;
 
@@ -111,7 +111,7 @@ export class RuPinchPlayer {
     }
     // Closing reverses opening: the content leaves first, then the bar folds in.
     this.showContent(false);
-    this.closing = setTimeout(() => this.run(0), this.motion.ms(RU_DURATION.hover));
+    this.closing = setTimeout(() => this.run(0), this.motion.ms(RUBY_DURATION.hover));
   }
 
   private run(target: number): void {
@@ -120,7 +120,7 @@ export class RuPinchPlayer {
       this.layout(target);
       return;
     }
-    this.open.to(target, this.motion.ms(RU_DURATION.morph), now);
+    this.open.to(target, this.motion.ms(RUBY_DURATION.morph), now);
     // A drive already running follows the retargeted spring.
     if (this.stop) return;
     let running = true;

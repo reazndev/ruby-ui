@@ -1,8 +1,8 @@
 ---
 name: Badge
 group: Data display
-classes: [RuBadge]
-selectors: [ru-badge]
+classes: [RubyBadge]
+selectors: [ruby-badge]
 showcase: /disp-badge
 summary: A small raised pill for a count or a short status word, for showing how many or what state, not a label
 layer: +1 (raised gradient cap)
@@ -25,13 +25,13 @@ roll to their new value.
 ## Quick start
 
 ```ts
-import { RuBadge } from '@reazndev/ruby-ui';
-// imports: [RuBadge]
+import { RubyBadge } from '@reazndev/ruby-ui';
+// imports: [RubyBadge]
 ```
 
 ```html
-<ru-badge [count]="unread()" tone="accent" />
-<ru-badge tone="success">Live</ru-badge>
+<ruby-badge [count]="unread()" tone="accent" />
+<ruby-badge tone="success">Live</ruby-badge>
 ```
 
 ## API
@@ -39,7 +39,7 @@ import { RuBadge } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-badge` | `count: number \| undefined = undefined`<br>`max: number = 99`<br>`tone: 'neutral' \| 'accent' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'` |
+| `ruby-badge` | `count: number \| undefined = undefined`<br>`max: number = 99`<br>`tone: 'neutral' \| 'accent' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'` |
 <!-- api:end -->
 
 ## Options
@@ -61,15 +61,15 @@ import { RuBadge } from '@reazndev/ruby-ui';
 ```html
 <!-- On an icon: the caller positions the badge (absolute, top right of the icon) -->
 <span class="bell">
-  <ru-icon [icon]="ruBell" />
-  <ru-badge class="on-icon" tone="accent" [count]="count()" />
+  <ruby-icon [icon]="rubyBell" />
+  <ruby-badge class="on-icon" tone="accent" [count]="count()" />
 </span>
 
 <!-- Hide at zero: an undefined count shows no number -->
-<ru-badge [count]="unread() || undefined" tone="accent" />
+<ruby-badge [count]="unread() || undefined" tone="accent" />
 
 <!-- A status word beside a title -->
-<h3>Deploy <ru-badge tone="warning">Building</ru-badge></h3>
+<h3>Deploy <ruby-badge tone="warning">Building</ruby-badge></h3>
 ```
 
 ## Design advice

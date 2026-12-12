@@ -1,47 +1,45 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
-  RuAttachment,
-  RuButton,
-  RuIconButton,
-  RuLineChart,
-  RuMorphPopover,
-  RuPromptComposer,
-  ruCopy,
-  ruLink,
-  ruMail,
-  ruMessageCircle,
-  ruPaperclip,
-  ruShare,
+  RubyAttachment,
+  RubyCopyButton,
+  RubyIconButton,
+  RubyLineChart,
+  RubyMorphPopover,
+  RubyPromptComposer,
+  rubyLink,
+  rubyMail,
+  rubyMessageCircle,
+  rubyPaperclip,
+  rubyShare,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** The Share button grows into its popover and folds back. */
 @Component({
   selector: 'sc-morph-popover-preview',
-  imports: [RuMorphPopover, RuButton, RuIconButton],
+  imports: [RubyMorphPopover, RubyCopyButton, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-morph-popover label="Share" [icon]="share" [open]="open()">
+    <ruby-morph-popover label="Share" [icon]="share" [open]="open()">
       <div class="share">
         <div class="targets">
-          <button ruIconButton round variant="secondary" [icon]="mail" aria-label="Email"></button>
-          <button ruIconButton round variant="secondary" [icon]="message" aria-label="Message"></button>
-          <button ruIconButton round variant="secondary" [icon]="link" aria-label="Link"></button>
+          <button rubyIconButton round variant="secondary" [icon]="mail" aria-label="Email"></button>
+          <button rubyIconButton round variant="secondary" [icon]="message" aria-label="Message"></button>
+          <button rubyIconButton round variant="secondary" [icon]="link" aria-label="Link"></button>
         </div>
-        <button ruButton size="sm" variant="primary" [icon]="copy">Copy link</button>
+        <button rubyCopyButton size="sm" value="https://ruby.design/p/pesto">Copy link</button>
       </div>
-    </ru-morph-popover>
+    </ruby-morph-popover>
   `,
   // The card opens from the trigger's left edge and grows right: start the trigger at the left of a
   // box as wide as the open card, so the open card stays inside the preview stage.
-  styles: ':host { width: 300px; display: flex; } .share { display: grid; gap: 12px; padding: 4px; } .targets { display: flex; gap: 8px; }',
+  styles: ':host { width: min(100%, 300px); display: flex; } .share { display: grid; gap: 12px; padding: 4px; } .targets { display: flex; gap: 8px; }',
 })
 export class MorphPopoverPreview {
-  protected readonly share = ruShare;
-  protected readonly mail = ruMail;
-  protected readonly message = ruMessageCircle;
-  protected readonly link = ruLink;
-  protected readonly copy = ruCopy;
+  protected readonly share = rubyShare;
+  protected readonly mail = rubyMail;
+  protected readonly message = rubyMessageCircle;
+  protected readonly link = rubyLink;
   protected readonly open = signal(false);
 
   constructor() {
@@ -52,20 +50,20 @@ export class MorphPopoverPreview {
 /** A file attaches, the answer streams, and the send button turns into stop and back. */
 @Component({
   selector: 'sc-composer-preview',
-  imports: [RuPromptComposer, RuAttachment, RuIconButton],
+  imports: [RubyPromptComposer, RubyAttachment, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-prompt-composer [streaming]="streaming()">
+    <ruby-prompt-composer [streaming]="streaming()" (send)="streaming.set(true)" (stop)="streaming.set(false)">
       @if (attached()) {
-        <ru-attachment name="brief.pdf" />
+        <ruby-attachment name="brief.pdf" (removed)="attached.set(false)" />
       }
-      <button ruIconButton round [icon]="clip" aria-label="Attach a file"></button>
-    </ru-prompt-composer>
+      <button rubyIconButton round [icon]="clip" aria-label="Attach a file" (click)="attached.set(true)"></button>
+    </ruby-prompt-composer>
   `,
   styles: ':host { width: min(100%, 340px); }',
 })
 export class ComposerPreview {
-  protected readonly clip = ruPaperclip;
+  protected readonly clip = rubyPaperclip;
   protected readonly attached = signal(false);
   protected readonly streaming = signal(false);
 
@@ -92,10 +90,10 @@ const WEEKS = [
 /** The line morphs from one week's data to the next. */
 @Component({
   selector: 'sc-line-chart-preview',
-  imports: [RuLineChart],
+  imports: [RubyLineChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-line-chart [labels]="days" [series]="series()" aria-label="Requests per day" />`,
-  styles: ':host { position: absolute; inset: 12px 12px 8px; display: block; container-type: size; } ru-line-chart { height: 100%; --chart-h: 100cqh; }',
+  template: `<ruby-line-chart [labels]="days" [series]="series()" aria-label="Requests per day" />`,
+  styles: ':host { position: absolute; inset: 12px 12px 8px; display: block; container-type: size; } ruby-line-chart { height: 100%; --chart-h: 100cqh; }',
 })
 export class LineChartPreview {
   protected readonly days = DAYS;

@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuSpotlight, ruArrowUpRight } from '@reazndev/ruby-ui';
+import { RubySpotlight, rubyArrowUpRight } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-pointer-page',
-  imports: [FX_IMPORTS, RuSpotlight],
+  imports: [FX_IMPORTS, RubySpotlight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Spotlight" lede="A soft light follows the pointer over a surface. Off on touch.">
       <sc-section>
-        <article class="fx-card project" ruShape ruLayer="-1" ruSpotlight>
+        <article class="fx-card project" rubyShape rubyLayer="-1" rubySpotlight>
           <b>Ruby Labs</b>
           <span class="fx-muted">Design system and motion for a tactile product.</span>
-          <span class="link">Open <ru-icon [icon]="ruArrowUpRight" /></span>
+          <span class="link">Open <ruby-icon [icon]="rubyArrowUpRight" /></span>
         </article>
       </sc-section>
     </sc-page>
@@ -26,5 +26,5 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   ],
 })
 export class FxPointerPage {
-  protected readonly ruArrowUpRight = ruArrowUpRight;
+  protected readonly rubyArrowUpRight = rubyArrowUpRight;
 }

@@ -2,14 +2,14 @@
 
 // Sortable list. The dragged item lifts to +1 on the spring; the others make room on ease-in-out.
 
-.ru-sortable {
+.ruby-sortable {
   --item-h: calc(48px * var(--density));
   --item-r: 14px;
   display: block;
   min-width: 0;
 }
 
-.ru-sortable-list {
+.ruby-sortable-list {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -17,7 +17,7 @@
   gap: 8px;
 }
 
-.ru-sortable-item {
+.ruby-sortable-item {
   position: relative;
   display: flex;
   align-items: center;
@@ -29,20 +29,20 @@
   font: var(--weight-content) 14px/1.3 var(--font);
 }
 
-.ru-sortable-card {
+.ruby-sortable-card {
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
 }
 
-.ru-sortable-body {
+.ruby-sortable-body {
   position: relative;
   flex: 1;
   min-width: 0;
 }
 
-.ru-sortable-grip {
+.ruby-sortable-grip {
   position: relative;
   display: grid;
   place-items: center;
@@ -73,23 +73,23 @@
 }
 
 // During a drag the pointer sits on the lifted copy; the items under it must not show hover.
-.ru-sortable-list.cdk-drop-list-dragging .ru-sortable-item {
+.ruby-sortable-list.cdk-drop-list-dragging .ruby-sortable-item {
   pointer-events: none;
 }
 
 // Rows: flat rows inside a recessed tray; hover fills the row.
-.ru-sortable[data-look='rows'] {
+.ruby-sortable[data-look='rows'] {
   --item-h: calc(42px * var(--density));
   --item-r: 10px;
 
-  .ru-sortable-list { gap: 2px; padding: 6px; }
-  .ru-sortable-tray {
+  .ruby-sortable-list { gap: 2px; padding: 6px; }
+  .ruby-sortable-tray {
     position: absolute;
     inset: 0;
     z-index: -1;
     border-radius: calc(var(--item-r) + 6px);
   }
-  .ru-sortable-list > .ru-sortable-item {
+  .ruby-sortable-list > .ruby-sortable-item {
     color: var(--fg-2);
     transition: background-color var(--t-hover) var(--ease-out);
     @include interactions.hover { &:hover { background: var(--hover-fill); color: var(--fg); } }
@@ -97,20 +97,20 @@
 }
 
 // The slot left behind: a soft field-level recess.
-.ru-sortable-slot {
+.ruby-sortable-slot {
   min-height: var(--item-h);
   border-radius: var(--item-r);
 }
 
 // While dragging, the others make room smoothly.
-.ru-sortable-list.cdk-drop-list-dragging > .ru-sortable-item:not(.cdk-drag-placeholder) {
+.ruby-sortable-list.cdk-drop-list-dragging > .ruby-sortable-item:not(.cdk-drag-placeholder) {
   transition: transform var(--t-move) var(--ease-io);
 }
 
 // The lifted copy. CDK moves the wrapper with a transform; the item inside it scales, so the
 // scale never multiplies that translation. Float paint, a little larger on the spring, and it
 // settles back as it drops into the slot.
-.ru-sortable-preview {
+.ruby-sortable-preview {
   inset: 0 auto auto 0;
   margin: 0;
   cursor: grabbing;
@@ -118,7 +118,7 @@
   &.cdk-drag-animating { transition: transform var(--t-morph) var(--ease-spring); }
 }
 
-.ru-sortable-lifted {
+.ruby-sortable-lifted {
   box-sizing: border-box;
   height: 100%;
   color: var(--fg);
@@ -128,6 +128,6 @@
   transition: scale var(--t-morph) var(--ease-spring);
   @starting-style { scale: 1; }
 
-  .ru-sortable-grip { color: var(--fg-2); }
+  .ruby-sortable-grip { color: var(--fg-2); }
   .cdk-drag-animating > & { scale: 1; }
 }

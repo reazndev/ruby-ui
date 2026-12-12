@@ -1,8 +1,8 @@
 ---
 name: FAQ
 group: Page blocks
-classes: [RuFaq]
-selectors: [ru-faq]
+classes: [RubyFaq]
+selectors: [ruby-faq]
 showcase: /blk-faq
 summary: A centred accordion of questions and answers with one open at a time; reach for it on a landing or support page where visitors need short answers
 layer: 0 (items on the ground; open item splits off its neighbours)
@@ -25,10 +25,10 @@ and the open one splits away from its neighbours. Takes the shared block heading
 ## Quick start
 
 ```ts
-import { RuFaq, RuFaqItem } from '@reazndev/ruby-ui';
-// imports: [RuFaq]
+import { RubyFaq, RubyFaqItem } from '@reazndev/ruby-ui';
+// imports: [RubyFaq]
 
-faq: RuFaqItem[] = [
+faq: RubyFaqItem[] = [
   { question: 'Can I cancel any time?', answer: 'Yes. Cancel in settings and keep access until the period ends.' },
   { question: 'Is there a free plan?', answer: 'The starter plan is free for five projects.' },
 ];
@@ -36,7 +36,7 @@ open = signal<number | null>(0);
 ```
 
 ```html
-<ru-faq heading="Questions" [items]="faq" [(value)]="open" />
+<ruby-faq heading="Questions" [items]="faq" [(value)]="open" />
 ```
 
 ## API
@@ -44,16 +44,16 @@ open = signal<number | null>(0);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-faq` | `items: readonly RuFaqItem[] = required`<br>`[(value)]: number \| null = null` |
+| `ruby-faq` | `items: readonly RubyFaqItem[] = required`<br>`[(value)]: number \| null = null` |
 <!-- api:end -->
 
-`RuFaqItem`: `question` (the title) and `answer` (the text shown when open).
+`RubyFaqItem`: `question` (the title) and `answer` (the text shown when open).
 
 ## Options
 
 - `[(value)]`: the open question's index, or `null` when all are closed (the default). Set it to
   `0` to start with the first question open.
-- Block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) and the `ruBlockHead`
+- Block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) and the `rubyBlockHead`
   slot for a link or button beside the heading.
 - The list is at most 640px wide (`--faq-width`) and lines up with the heading's alignment.
 
@@ -61,9 +61,9 @@ open = signal<number | null>(0);
 
 ```html
 <!-- Heading with an action, first answer open -->
-<ru-faq heading="Questions" lede="Short answers to what people ask first." [items]="faq" [(value)]="open">
-  <a ruBlockHead ruButton variant="secondary" href="/contact">Ask us</a>
-</ru-faq>
+<ruby-faq heading="Questions" lede="Short answers to what people ask first." [items]="faq" [(value)]="open">
+  <a rubyBlockHead rubyButton variant="secondary" href="/contact">Ask us</a>
+</ruby-faq>
 
 <!-- Open a question from outside, for example from a link in the hero -->
 <a href="#pricing-faq" (click)="open.set(2)">Pricing questions</a>

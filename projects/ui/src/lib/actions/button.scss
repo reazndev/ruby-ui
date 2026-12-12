@@ -1,45 +1,70 @@
 @use '../../../styles/interactions';
 @use '../../../styles/shape';
 
-// Buttons (`ruButton`, `ruIconButton`, and every button-like action built on them).
+// Buttons (`rubyButton`, `rubyIconButton`, and every button-like action built on them).
 // Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
-// The call to action (primary, danger) wears the pillow cap: a deep gradient, a wide top highlight
-// and a soft low shadow. The regular button (secondary) is a quiet neutral fill that does not
-// compete with it.
 
-$hover: ':is([data-hover], [data-hot]):not([data-disabled])';
-// Danger has no deep or bright extras like ruby, so its pillow mixes toward black and the red scale.
-$danger-deep: color-mix(in oklab, var(--red-800), #000 45%);
-$danger-bright: var(--red-700);
+$hover: interactions.$hover;
 
-// Pillow cap: redefines the primary bundle, so a primary button group's surface wears it too.
-.ru-btn[data-variant='primary'],
-.ru-btn-group[data-variant='primary'] {
-  --pri-top: #{shape.pillow-top(var(--ruby-700))};
-  --pri-body: #{shape.pillow-body(var(--ruby-700), var(--ruby-bright))};
-  --pri-bot: #{shape.pillow-bot(var(--ruby-700), var(--ruby-deep))};
-  --pri-hl: rgb(255 255 255 / calc(0.6 * var(--hl)));
-  // The pillow keeps the edge light on top only; a dark inner edge at the bottom reads as a rim.
+// Primary and destructive actions share the same light and shadow at every depth.
+@mixin pillow($base, $deep, $ink) {
+  --pri-top: #{shape.cap-top($base)};
+  --pri-body: #{$base};
+  --pri-bot: #{shape.pillow-bot($base, $deep)};
+  --pri-hl: rgb(255 255 255 / calc(0.38 * var(--hl)));
   --pri-shade: transparent;
-  --pri-hover-shade: transparent;
-  --pri-hover-top: #{shape.pillow-top(var(--ruby-700), $hover: true)};
-  --pri-hover-body: #{shape.pillow-body(var(--ruby-700), var(--ruby-bright), $hover: true)};
-  --pri-hover-bot: #{shape.pillow-bot(var(--ruby-700), var(--ruby-deep), $hover: true)};
-  --pri-hover-hl: rgb(255 255 255 / calc(0.75 * var(--hl)));
-  --pri-drop: drop-shadow(0 2px 2px rgb(var(--pri-ink) / calc(0.22 * var(--depth))))
-    drop-shadow(0 8px 14px rgb(var(--pri-ink) / calc(0.26 * var(--depth))));
-  --pri-drop-hover: drop-shadow(0 1px 2px rgb(var(--pri-ink) / calc(0.26 * var(--depth))))
-    drop-shadow(0 5px 10px rgb(var(--pri-ink) / calc(0.26 * var(--depth))));
-}
-// The wide highlight of the pillow: a thicker edge stroke under the top light.
-.ru-btn:is([data-variant='primary'], [data-variant='danger']) > .ru-shape .s-edge,
-.ru-btn-group[data-variant='primary'] > .ru-btn-group-surface > .ru-shape .s-edge {
-  stroke-width: 5;
+  // Only the reflection grows on hover. Keep the underlying colors fixed.
+  @each $part in top, body, bot, hl, shade {
+    --pri-hover-#{$part}: var(--pri-#{$part});
+  }
+  --pri-drop: drop-shadow(0 2px 2px color-mix(in srgb, #{$ink} calc(18% * var(--depth)), transparent));
+  --pri-drop-hover: drop-shadow(0 1px 1px color-mix(in srgb, #{$ink} calc(16% * var(--depth)), transparent));
 }
 
-.ru-btn {
+.ruby-btn[data-variant='primary'],
+.ruby-btn-group[data-variant='primary'] {
+  @include pillow(var(--ruby-700), var(--ruby-deep), rgb(var(--pri-ink)));
+}
+.ruby-btn[data-variant='danger'] {
+  $deep: color-mix(in oklab, var(--red-800), #000 45%);
+  @include pillow(var(--danger-solid), $deep, var(--danger-solid));
+  --pri-fg: var(--danger-on);
+  --pri-ring: #{shape.cap-ring(var(--danger-solid))};
+  --pri-hover-ring: var(--pri-ring);
+}
+
+:is(.ruby-btn, .ruby-btn-group-surface)#{shape.$pillow} > .ruby-shape {
+  .s-shine {
+    display: block;
+    fill: url(#ruby-shape-shine);
+    fill-opacity: calc(0.68 * var(--hl));
+    transform-origin: top center;
+    transition: interactions.$push-transition;
+  }
+  .s-edge { stroke-width: 5; }
+}
+
+.ruby-btn#{shape.$pillow}#{$hover},
+.ruby-btn-group-surface#{shape.$pillow}:has(> .ruby-btn#{$hover}) {
+  > .ruby-shape .s-shine { scale: 1.18 1.34; }
+}
+
+// When the face sinks, the upper rim casts a shadow and the lower rim catches the light.
+.ruby-btn#{shape.$pillow}#{interactions.$press} {
+  --s-top: var(--pri-body);
+  --s-hl: var(--pri-press-inset);
+  --s-shade: color-mix(in srgb, var(--pri-hl) 50%, transparent);
+
+  > .ruby-shape .s-shine {
+    scale: 1.05 0.85;
+    transition-duration: var(--t-hover);
+  }
+}
+
+.ruby-btn {
   --h: var(--h-md);
   --pad: 14px;
+  --btn-gap: 8px;
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -57,45 +82,35 @@ $danger-bright: var(--red-700);
   user-select: none;
   transition:
     color var(--t-hover) var(--ease-out),
-    opacity var(--t-hover) var(--ease-out),
-    interactions.$push-transition;
+    opacity var(--t-hover) var(--ease-out);
 
-  ru-icon { font-size: 16px; }
+  // Scale the face and its contents together. The hit area and focus ring stay at full size
+  // so a pointer on the edge cannot repeatedly enter and leave the button.
+  $visuals: ':is(.ruby-shape, .ruby-btn-body, .ruby-btn-spinner)';
+  @include interactions.still;
+  @include interactions.push(
+    $on-hover: '#{$hover} > #{$visuals}',
+    $on-press: '#{interactions.$press} > #{$visuals}'
+  );
+  > .ruby-shape { transition: shape.$surface-transition, interactions.$push-transition; }
+
+  // In a labelled button the icon's 1em box follows the text, including custom font sizes.
+  &[data-size]:not(.ruby-btn-only-icon) { --icon-stroke: var(--icon-stroke-mark); }
   &:not([data-layer]) { background: none; }
 
-  &[data-size='sm'] { --h: var(--h-sm); --pad: 10px; font-size: 13px; ru-icon { font-size: 14px; } }
-  &[data-size='lg'] { --h: var(--h-lg); --pad: 18px; font-size: 15px; ru-icon { font-size: 18px; } }
-  &[data-icon] { padding-left: calc(var(--pad) - 2px); }
-  &[data-icon-end] { padding-right: calc(var(--pad) - 2px); }
+  &[data-size='sm'] { --h: var(--h-sm); --pad: 10px; --btn-gap: 6px; font-size: 13px; }
+  &[data-size='lg'] { --h: var(--h-lg); --pad: 18px; font-size: 15px; }
+  // Use the icons actually rendered, including those supplied by specialized actions.
+  &:where([data-size]:not(.ruby-btn-only-icon)) {
+    &:has(> :where(.ruby-btn-body)[data-leading]) { padding-left: calc(var(--pad) - 2px); }
+    &:has(> :where(.ruby-btn-body)[data-trailing]) { padding-right: calc(var(--pad) - 2px); }
+  }
 
-  &[data-variant='primary'] { color: var(--pri-fg); }
+  &#{shape.$pillow} { color: var(--pri-fg); }
   &[data-variant='ghost'] {
     color: var(--fg-2);
     &#{$hover} { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); color: var(--fg); }
     &[data-press]:not([data-disabled]) { --s-top: var(--hover-fill); --s-bot: var(--hover-fill); --s-inset: var(--n1-inset); }
-  }
-  &[data-variant='danger'] {
-    --danger: var(--danger-solid);
-    --s-top: #{shape.pillow-top(var(--danger))};
-    --s-body: #{shape.pillow-body(var(--danger), $danger-bright)};
-    --s-bot: #{shape.pillow-bot(var(--danger), $danger-deep)};
-    --s-ring: color-mix(in oklab, var(--danger), #000 24%);
-    --s-hl: rgb(255 255 255 / calc(0.6 * var(--hl)));
-    --s-shade: transparent;
-    --s-drop: drop-shadow(0 1px 1px color-mix(in oklab, var(--danger) calc(36% * var(--depth)), transparent))
-      drop-shadow(0 3px 6px color-mix(in oklab, var(--danger) calc(30% * var(--depth)), transparent));
-    color: var(--danger-on);
-    &#{$hover} {
-      --s-top: #{shape.pillow-top(var(--danger), $hover: true)};
-      --s-body: #{shape.pillow-body(var(--danger), $danger-bright, $hover: true)};
-      --s-bot: #{shape.pillow-bot(var(--danger), $danger-deep, $hover: true)};
-      --s-hl: rgb(255 255 255 / calc(0.75 * var(--hl)));
-    }
-    &[data-press]:not([data-disabled]) {
-      --s-drop: drop-shadow(0 0 0 transparent);
-      --s-hl: transparent;
-      --s-inset: rgb(0 0 0 / calc(0.35 * var(--depth)));
-    }
   }
 
   @include interactions.touch-target;
@@ -106,45 +121,53 @@ $danger-bright: var(--red-700);
     cursor: not-allowed;
   }
 
+  // Centre the visible capitals. Keep projected controls in the original flex row.
+  .ruby-btn-label { text-box: trim-both cap alphabetic; }
+  .ruby-btn-body > .ruby-btn-label {
+    &:empty { display: none; }
+    &:has(> *) { display: contents; }
+  }
+
+  // Use the face's vertical center and keep the text on its own layer at rest.
+  // Otherwise the browser can snap the glyphs to a different pixel after scaling.
+  &:not(.ruby-btn-only-icon) > .ruby-btn-body {
+    align-self: stretch;
+    will-change: scale;
+  }
+
   // Content and spinner share one grid cell, so loading never changes the width.
-  .ru-btn-body,
-  .ru-btn-spinner {
+  .ruby-btn-body,
+  .ruby-btn-spinner {
     grid-area: 1 / 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    transition:
-      opacity var(--t-hover) var(--ease-out),
-      transform var(--t-enter) var(--ease-spring),
-      filter var(--t-hover) var(--ease-out);
+    gap: var(--btn-gap);
+    transition: interactions.$push-transition;
   }
-  &[data-size='sm'] .ru-btn-body { gap: 6px; }
-  .ru-btn-spinner {
+  .ruby-btn-spinner {
     opacity: 0;
-    transform: translateY(6px) scale(0.8);
     pointer-events: none;
   }
   // The spinner's loops rest while the button is idle.
-  &:not([data-pending]) .ru-btn-spinner * { animation-play-state: paused; }
-  // Swap moves upward: the label leaves up with a little vertical blur, the spinner rises in.
+  &:not([data-pending]) > .ruby-btn-spinner * { animation-play-state: paused; }
   &[data-pending] {
     cursor: progress;
-    .ru-btn-body { opacity: 0; transform: translateY(-6px) scale(0.92); filter: blur(1.5px); }
-    .ru-btn-spinner { opacity: 1; transform: none; }
+    > .ruby-btn-body { opacity: 0; }
+    > .ruby-btn-spinner { opacity: 1; }
   }
 }
 
 // Icon-only: square with G2 corners, or a circle.
-.ru-btn-only-icon {
+.ruby-btn-only-icon {
   --r-btn: min(var(--r), 10px);
   padding: 0;
   width: var(--h);
   border-radius: var(--r-btn);
   color: var(--fg-3);
-  ru-icon { font-size: 18px; }
-  &[data-size='sm'] ru-icon { font-size: 16px; }
-  &[data-size='lg'] ru-icon { font-size: 20px; }
+  ruby-icon { font-size: 18px; }
+  &[data-size='sm'] ruby-icon { font-size: 16px; }
+  &[data-size='lg'] ruby-icon { font-size: 20px; }
   &[data-round] { border-radius: 50%; }
   &[data-variant='ghost'] { color: var(--fg-3); }
   &:is([data-variant='secondary'], [data-variant='selected'], [data-variant='float']) { color: var(--fg-2); }

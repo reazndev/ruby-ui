@@ -1,8 +1,8 @@
 ---
 name: Fuse
 group: Foundations
-classes: [RuFuse]
-selectors: [ru-fuse]
+classes: [RubyFuse]
+selectors: [ruby-fuse]
 showcase: /fuse
 summary: One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece
 layer: +1 (control paint by default), −1 (well); tint and none paint no layer
@@ -26,16 +26,16 @@ buttons reads as one piece that stretches and splits with ease-out.
 ## Quick start
 
 ```ts
-import { RuFuse, RuLayer, RuShape } from '@reazndev/ruby-ui';
-// imports: [RuFuse, RuShape, RuLayer]
+import { RubyFuse, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+// imports: [RubyFuse, RubyShape, RubyLayer]
 // boxEls = viewChildren<ElementRef<HTMLElement>>('box') mapped to elements; boxOn = boolean[]
 ```
 
 ```html
-<div class="tray" ruShape ruLayer="-1">
-  <ru-fuse [items]="boxEls()" [on]="boxOn()" />
+<div class="tray" rubyShape rubyLayer="-1">
+  <ruby-fuse [items]="boxEls()" [on]="boxOn()" />
   @for (item of boxes(); track item.id) {
-    <button #box class="box" ruInteractive [attr.aria-pressed]="item.on" (click)="toggle(item.id)">
+    <button #box class="box" rubyInteractive [attr.aria-pressed]="item.on" (click)="toggle(item.id)">
       {{ item.label }}
     </button>
   }
@@ -49,7 +49,7 @@ The tray needs `position: relative`. Each item needs `position: relative` too.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'float' \| 'control' \| 'primary' \| 'well' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`origin: 'centre' \| 'start' = 'centre'`<br>`duration: number = RU_DURATION.move` |
+| `ruby-fuse` | `items: readonly ElementInput[] \| string = []`<br>`on: readonly boolean[] \| string \| null = null`<br>`paint: 'float' \| 'control' \| 'quiet' \| 'primary' \| 'well' \| 'tint' \| 'none' = 'control'`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`maxGap: number = Infinity`<br>`seam: boolean = false`<br>`origin: 'centre' \| 'start' = 'centre'`<br>`duration: number = RUBY_DURATION.move` |
 <!-- api:end -->
 
 ## Options
@@ -67,37 +67,37 @@ The tray needs `position: relative`. Each item needs `position: relative` too.
 | `duration` | ms at speed 1 | Base animation duration |
 
 Items can be an element array or a CSS selector queried inside the parent (for example
-`items="tr.ru-table-row"` with `on="[data-selected]"`).
+`items="tr.ruby-table-row"` with `on="[data-selected]"`).
 
 ## Patterns
 
 ```html
 <!-- Toggle run, as the library toggle group uses it -->
-<ru-fuse [items]="items()" [on]="picked()" />
+<ruby-fuse [items]="items()" [on]="picked()" />
 
 <!-- Rating pills filled in ruby -->
-<ru-fuse [items]="pills()" [on]="filled()" paint="primary" origin="start" />
+<ruby-fuse [items]="pills()" [on]="filled()" paint="primary" origin="start" />
 
 <!-- A +/- pair with a seam between the two buttons -->
-<ru-fuse [items]="[dec, inc]" seam />
+<ruby-fuse [items]="[dec, inc]" seam />
 <button #dec>−</button><button #inc>+</button>
 
 <!-- Selected table rows as one tint -->
-<ru-fuse items="tr.ru-table-row" on="[data-selected]" paint="tint" />
+<ruby-fuse items="tr.ruby-table-row" on="[data-selected]" paint="tint" />
 ```
 
 ## Design advice
 
 - `control` for toggles, `tint` for quiet selection lists, `primary` where "on" should carry weight
   (ratings).
-- One `ru-fuse` per row. It draws one surface for the whole row.
+- One `ruby-fuse` per row. It draws one surface for the whole row.
 - Keep the items the same height, so the surface reads as one piece.
 - With the default `maxGap`, items fuse across any gap. Set `maxGap` to a few pixels when a gap is
   meant to split the run.
 
 ## Accessibility and motion
 
-- `ru-fuse` is `aria-hidden`. The items carry the state: `aria-pressed`, `aria-checked` or
+- `ruby-fuse` is `aria-hidden`. The items carry the state: `aria-pressed`, `aria-checked` or
   `aria-selected`.
 - Items turn on and off, and neighbours stretch and fold back with ease-out. A lone item blooms from
   its centre; with `origin="start"` a lone run fills from its leading edge instead. At Instant it snaps.

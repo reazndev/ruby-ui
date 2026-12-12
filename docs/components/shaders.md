@@ -1,8 +1,8 @@
 ---
 name: Shaders
 group: Pixel effects
-classes: [RuPixelFx]
-selectors: [[ruPixelFx]]
+classes: [RubyPixelFx]
+selectors: [[rubyPixelFx]]
 showcase: /pixel-shader
 summary: A directive that runs one of eighteen WebGL looks (pixel art, tape and film, colour maps, distortions) over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear
 layer: none
@@ -26,13 +26,13 @@ film, glitch, duotone, thermal, X-ray, sketch, oil paint, bloom, zoom blur, liqu
 ## Quick start
 
 ```ts
-import { RuPixelFx } from '@reazndev/ruby-ui';
-// imports: [RuPixelFx]
+import { RubyPixelFx } from '@reazndev/ruby-ui';
+// imports: [RubyPixelFx]
 ```
 
 ```html
 <!-- Give the figure a size, and let the media fill it (see Dither, Patterns) -->
-<figure ruPixelFx class="fill">
+<figure rubyPixelFx class="fill">
   <img src="ring.jpg" alt="A ring around a red sphere" width="800" height="800" />
 </figure>
 ```
@@ -42,14 +42,14 @@ import { RuPixelFx } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruPixelFx]` | `ruPixelFx:  \| 'pixelate' \| 'halftone' \| 'crt' \| 'glitch' \| 'vhs' \| 'film' \| 'chromatic' \| 'bloom' \| 'duotone' \| 'thermal' \| 'xray' \| 'sketch' \| 'paint' \| 'led' \| 'hex' \| 'zoom' \| 'liquid' \| 'kaleidoscope' = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` |
+| `[rubyPixelFx]` | `rubyPixelFx:  \| 'pixelate' \| 'halftone' \| 'crt' \| 'glitch' \| 'vhs' \| 'film' \| 'chromatic' \| 'bloom' \| 'duotone' \| 'thermal' \| 'xray' \| 'sketch' \| 'paint' \| 'led' \| 'hex' \| 'zoom' \| 'liquid' \| 'kaleidoscope' = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 |---|---|---|
-| `ruPixelFx` (the look, as the attribute value) | One of the looks below. Default `halftone` | See [Looks](#looks) |
+| `rubyPixelFx` (the look, as the attribute value) | One of the looks below. Default `halftone` | See [Looks](#looks) |
 | `cell` | The look's scale in CSS px, default 7. What it scales differs per look (see the table below) | Start from the suggested value in the Looks table |
 | `color` | A token, a CSS color, or `sampled` (the picture's own colors). Used by halftone, duotone and sketch; the other looks keep their own colors | `--fg` for ink, a ruby token for a brand look, `sampled` for a photo |
 | `pointer` | `true` (default): the look reacts to the pointer (see the Looks table) | `[pointer]="false"` for a still effect |
@@ -85,27 +85,27 @@ still at Instant.
 
 ```html
 <!-- Pixelate on hover, no lens -->
-<figure ruPixelFx="pixelate" cell="14" trigger="hover" [pointer]="false" class="fill">
+<figure rubyPixelFx="pixelate" cell="14" trigger="hover" [pointer]="false" class="fill">
   <img src="orbs.jpg" alt="Three spheres on a floor" width="960" height="640" />
 </figure>
 
 <!-- CRT over a video loop -->
-<figure ruPixelFx="crt" cell="4" class="fill">
+<figure rubyPixelFx="crt" cell="4" class="fill">
   <video src="loop.webm" autoplay muted loop playsinline aria-label="Drifting light blobs"></video>
 </figure>
 
 <!-- VHS on a video loop -->
-<figure ruPixelFx="vhs" cell="4" class="fill">
+<figure rubyPixelFx="vhs" cell="4" class="fill">
   <video src="loop.webm" autoplay muted loop playsinline aria-label="Drifting light blobs"></video>
 </figure>
 
 <!-- Ruby duotone hero; the pointer shows the real picture -->
-<figure ruPixelFx="duotone" color="--ruby-700" class="fill">
+<figure rubyPixelFx="duotone" color="--ruby-700" class="fill">
   <img src="portrait.jpg" alt="" width="960" height="640" />
 </figure>
 
 <!-- Halftone in the picture's own colors, cleared on scroll -->
-<figure ruPixelFx color="sampled" cell="8" trigger="scroll" [pointer]="false" class="fill">
+<figure rubyPixelFx color="sampled" cell="8" trigger="scroll" [pointer]="false" class="fill">
   <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
 </figure>
 ```
@@ -144,7 +144,7 @@ still at Instant.
 - Thermal, X-ray and LED have fixed palettes: they ignore `color` and do not change with the theme.
 - Each look compiles its own shader the first time it is shown, so the first frame after switching
   looks can take a few milliseconds.
-- Each `ruPixelFx` host is one WebGL context. Browsers keep about 16, so don't put a whole grid of
+- Each `rubyPixelFx` host is one WebGL context. Browsers keep about 16, so don't put a whole grid of
   them on one page.
 - `cell` means a different thing per mode: a pixel, a dot or a scanline. Tune it per mode.
 - `trigger` takes `none`, `hover` or `scroll`; there is no `view` for shaders.

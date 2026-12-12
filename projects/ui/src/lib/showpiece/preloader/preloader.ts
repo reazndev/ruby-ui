@@ -1,8 +1,8 @@
 import { DestroyRef, Directive, afterNextRender, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
-import { RuMotion } from '../../foundations/motion/motion';
+import { RubyMotion } from '../../foundations/motion/motion';
 
 /** `intro` plays whatever the progress; `wait` holds until progress reaches 1; `exit` reveals the page. */
-export type RuPreloaderPhase = 'intro' | 'wait' | 'exit' | 'done';
+export type RubyPreloaderPhase = 'intro' | 'wait' | 'exit' | 'done';
 
 /** Without a bound `progress`, it steps through these values over the intro, like a real load. */
 const SIMULATED = [
@@ -32,16 +32,16 @@ const SIMULATED = [
     '[attr.data-phase]': 'phase()',
   },
 })
-export abstract class RuPreloader {
+export abstract class RubyPreloader {
   /** Load progress 0..1. Leave unset to simulate a load over the intro. */
   readonly progress = input<number | null>(null);
   readonly done = output<void>();
 
-  readonly phase = signal<RuPreloaderPhase>('intro');
+  readonly phase = signal<RubyPreloaderPhase>('intro');
   /** Progress on show, 0..1. */
   protected readonly value = signal(0);
   protected readonly percent = computed(() => Math.round(this.value() * 100));
-  protected readonly motion = inject(RuMotion);
+  protected readonly motion = inject(RubyMotion);
 
   /** Base ms at speed ×1. */
   protected abstract readonly introBase: number;

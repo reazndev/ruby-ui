@@ -1,21 +1,21 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
-  RuButton,
-  RuPickOption,
-  RuSegmented,
-  RuSelect,
-  RuSwitch,
-  RuToastCard,
-  RuToastData,
-  RuToastPlacement,
-  RuToastStatus,
-  RuToaster,
-  RuToggle,
-  ruRotateCw,
+  RubyButton,
+  RubyPickOption,
+  RubySegmented,
+  RubySelect,
+  RubySwitch,
+  RubyToastCard,
+  RubyToastData,
+  RubyToastPlacement,
+  RubyToastStatus,
+  RubyToaster,
+  RubyToggle,
+  rubyRotateCw,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
-const SAMPLES: Record<RuToastStatus, RuToastData> = {
+const SAMPLES: Record<RubyToastStatus, RubyToastData> = {
   success: { title: 'Link copied', status: 'success' },
   warning: { title: 'Credits are running low', status: 'warning' },
   info: { title: 'Pulled 3 changes from origin', status: 'info' },
@@ -24,7 +24,7 @@ const SAMPLES: Record<RuToastStatus, RuToastData> = {
   neutral: { title: 'Block deleted', status: 'neutral' },
 };
 
-const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
+const PLACEMENTS: RubyPickOption<RubyToastPlacement>[] = [
   { value: 'bottom-end', label: 'Bottom end' },
   { value: 'bottom-center', label: 'Bottom center' },
   { value: 'bottom-start', label: 'Bottom start' },
@@ -35,42 +35,42 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
 
 @Component({
   selector: 'sc-fb-toast-page',
-  imports: [SC_KIT, RuToastCard, RuButton, RuSegmented, RuToggle, RuSelect, RuSwitch],
+  imports: [SC_KIT, RubyToastCard, RubyButton, RubySegmented, RubyToggle, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Toast" lede="One-line pills in a Sonner-like stack: hover fans it out and pauses the timers, swipe dismisses.">
       <sc-section title="Stack">
         <div class="controls">
-          <button ruButton variant="primary" (click)="show()">Show</button>
-          <button ruButton [icon]="retry" (click)="promise()">Promise</button>
-          <ru-select class="place" [options]="placements" [(value)]="placement" aria-label="Placement" />
-          <ru-switch [(checked)]="withAction">Action</ru-switch>
-          <ru-segmented [value]="duration()" (valueChange)="duration.set($event ?? 4000)" aria-label="Duration">
+          <ruby-select class="place" [options]="placements" [(value)]="placement" aria-label="Placement" />
+          <ruby-switch [(checked)]="withAction">Action</ruby-switch>
+          <ruby-segmented [value]="duration()" (valueChange)="duration.set($event ?? 4000)" aria-label="Duration">
             @for (d of durations; track d) {
-              <button [ruToggle]="d">{{ d / 1000 }} s</button>
+              <button [rubyToggle]="d">{{ d / 1000 }} s</button>
             }
-          </ru-segmented>
-          <ru-segmented [value]="status()" (valueChange)="status.set($event ?? 'success')" aria-label="Status">
+          </ruby-segmented>
+          <ruby-segmented [value]="status()" (valueChange)="status.set($event ?? 'success')" aria-label="Status">
             @for (s of statusOrder; track s) {
-              <button [ruToggle]="s">{{ s }}</button>
+              <button [rubyToggle]="s">{{ s }}</button>
             }
-          </ru-segmented>
+          </ruby-segmented>
         </div>
+        <button rubyButton variant="primary" (click)="show()">Show</button>
+        <button rubyButton [icon]="retry" (click)="promise()">Promise</button>
       </sc-section>
 
       <sc-section title="Statuses">
         <div class="grid">
           @for (s of statuses; track s.title) {
-            <ru-toast-card [status]="s.status!" [heading]="s.title" />
+            <ruby-toast-card [status]="s.status!" [heading]="s.title" />
           }
         </div>
       </sc-section>
 
       <sc-section title="With action and dismiss">
         <div class="grid">
-          <ru-toast-card heading="Block deleted" actionLabel="Undo" closable />
-          <ru-toast-card status="danger" heading="Can’t save while offline" actionLabel="Retry" closable />
-          <ru-toast-card status="success" heading="Your CV is live" actionLabel="Open" closable />
+          <ruby-toast-card heading="Block deleted" actionLabel="Undo" closable />
+          <ruby-toast-card status="danger" heading="Can’t save while offline" actionLabel="Retry" closable />
+          <ruby-toast-card status="success" heading="Your CV is live" actionLabel="Open" closable />
         </div>
       </sc-section>
     </sc-page>
@@ -82,19 +82,19 @@ const PLACEMENTS: RuPickOption<RuToastPlacement>[] = [
   `,
 })
 export class FbToastPage {
-  private readonly toaster = inject(RuToaster);
+  private readonly toaster = inject(RubyToaster);
   private count = 0;
   private wins = 0;
 
-  protected readonly retry = ruRotateCw;
+  protected readonly retry = rubyRotateCw;
   protected readonly placements = PLACEMENTS;
-  protected readonly placement = signal<RuToastPlacement>('bottom-end');
-  protected readonly status = signal<RuToastStatus>('success');
+  protected readonly placement = signal<RubyToastPlacement>('bottom-end');
+  protected readonly status = signal<RubyToastStatus>('success');
   protected readonly withAction = signal(false);
   protected readonly duration = signal(4000);
   protected readonly durations = [2000, 4000, 10000];
-  protected readonly statusOrder: RuToastStatus[] = ['success', 'warning', 'info', 'danger', 'neutral'];
-  protected readonly statuses: RuToastData[] = [
+  protected readonly statusOrder: RubyToastStatus[] = ['success', 'warning', 'info', 'danger', 'neutral'];
+  protected readonly statuses: RubyToastData[] = [
     SAMPLES.success,
     SAMPLES.warning,
     SAMPLES.info,

@@ -1,23 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
-  RU_AUTH_FORM,
-  RU_MENU,
-  RU_PAGE_HEADER,
-  RU_SETTINGS,
-  RuAppearanceSettings,
-  RuAuthStep,
-  RuAuthSurface,
-  RuButton,
-  RuContentSwap,
-  RuIcon,
-  RuOnboardingChecklist,
-  RuOnboardingStep,
-  RuSaveBar,
-  RuStateView,
-  RuSwitch,
-  ruCopy,
-  ruDownload,
-  ruPlus,
+  RubyAuthFormImports,
+  RubyMenuImports,
+  RubyPageHeaderImports,
+  RubySettingsImports,
+  RubyAppearanceSettings,
+  RubyAuthStep,
+  RubyButton,
+  RubyContentSwap,
+  RubyIcon,
+  RubyOnboardingChecklist,
+  RubyOnboardingStep,
+  RubySaveBar,
+  RubyStateView,
+  RubySwitch,
+  rubyCopy,
+  rubyDownload,
+  rubyPlus,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
@@ -26,17 +25,17 @@ import { MUTED } from './muted';
 /** Rows of switches flip on their shared card. */
 @Component({
   selector: 'sc-settings-preview',
-  imports: [RU_SETTINGS, RuSwitch],
+  imports: [RubySettingsImports, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-settings-section heading="Notifications">
-      <ru-settings-row label="Email" description="A daily digest.">
-        <ru-switch [checked]="email()" />
-      </ru-settings-row>
-      <ru-settings-row label="Desktop" description="Mentions only.">
-        <ru-switch [checked]="desktop()" />
-      </ru-settings-row>
-    </ru-settings-section>
+    <ruby-settings-section heading="Notifications">
+      <ruby-settings-row label="Email" description="A daily digest.">
+        <ruby-switch [(checked)]="email" />
+      </ruby-settings-row>
+      <ruby-settings-row label="Desktop" description="Mentions only.">
+        <ruby-switch [(checked)]="desktop" />
+      </ruby-settings-row>
+    </ruby-settings-section>
   `,
   styles: ':host { width: min(100%, 300px); zoom: 0.82; }',
 })
@@ -66,27 +65,27 @@ const HEADERS = [
 /** The header swaps pages; its one primary action and the overflow button stay in place. */
 @Component({
   selector: 'sc-page-header-preview',
-  imports: [RU_PAGE_HEADER, RU_MENU, RuButton, RuIcon, RuContentSwap],
+  imports: [RubyPageHeaderImports, RubyMenuImports, RubyButton, RubyIcon, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-template #more>
-      <ru-menu>
-        <button ruMenuItem><ru-icon [icon]="copy" />Copy link</button>
-        <button ruMenuItem><ru-icon [icon]="download" />Export</button>
-      </ru-menu>
+      <ruby-menu>
+        <button rubyMenuItem><ruby-icon [icon]="copy" />Copy link</button>
+        <button rubyMenuItem><ruby-icon [icon]="download" />Export</button>
+      </ruby-menu>
     </ng-template>
-    <ru-content-swap [key]="index()">
-      <ru-page-header [heading]="page().heading" [description]="page().description" [menu]="more">
-        <button ruButton variant="primary" ruPageAction [icon]="plus">{{ page().action }}</button>
-      </ru-page-header>
-    </ru-content-swap>
+    <ruby-content-swap [key]="index()">
+      <ruby-page-header [heading]="page().heading" [description]="page().description" [menu]="more">
+        <button rubyButton variant="primary" rubyPageAction [icon]="plus">{{ page().action }}</button>
+      </ruby-page-header>
+    </ruby-content-swap>
   `,
-  styles: 'ru-page-header { width: 300px; }',
+  styles: 'ruby-page-header { width: 300px; }',
 })
 export class PageHeaderPreview {
-  protected readonly plus = ruPlus;
-  protected readonly copy = ruCopy;
-  protected readonly download = ruDownload;
+  protected readonly plus = rubyPlus;
+  protected readonly copy = rubyCopy;
+  protected readonly download = rubyDownload;
   protected readonly index = signal(0);
   protected readonly page = computed(() => HEADERS[this.index()]);
 
@@ -96,48 +95,29 @@ export class PageHeaderPreview {
   }
 }
 
-/** A setting changes, the save bar rises, saves, and sinks away. */
+/** Save and discard only affect this preview. */
 @Component({
   selector: 'sc-save-bar-preview',
-  imports: [RU_SETTINGS, RuSwitch, RuSaveBar],
+  imports: [RubySettingsImports, RubySwitch, RubySaveBar],
   providers: MUTED,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-settings-section heading="Workspace">
-      <ru-settings-row label="Daily digest">
-        <ru-switch aria-label="Daily digest" [checked]="digest()" />
-      </ru-settings-row>
-    </ru-settings-section>
-    <ru-save-bar [dirty]="dirty()" [saving]="saving()" />
+    <ruby-settings-section heading="Workspace">
+      <ruby-settings-row label="Daily digest">
+        <ruby-switch aria-label="Daily digest" [(checked)]="digest" />
+      </ruby-settings-row>
+    </ruby-settings-section>
+    <ruby-save-bar [dirty]="digest() !== saved()" (save)="saved.set(digest())" (discard)="digest.set(saved())" />
   `,
   styles: ':host { display: grid; align-content: start; gap: 12px; width: min(100%, 320px); min-height: 150px; zoom: 0.82; }',
 })
 export class SaveBarPreview {
   protected readonly digest = signal(false);
-  protected readonly dirty = signal(false);
-  protected readonly saving = signal(false);
-
-  constructor() {
-    previewLoop([
-      () => {
-        this.saving.set(false);
-        this.dirty.set(false);
-      },
-      () => {
-        this.digest.set(!this.digest());
-        this.dirty.set(true);
-        return 2600;
-      },
-      () => {
-        this.saving.set(true);
-        return 1100;
-      },
-    ]);
-  }
+  protected readonly saved = signal(false);
 }
 
 const EMPTY = [
-  { heading: 'No issues yet', action: 'New issue', icon: ruPlus },
+  { heading: 'No issues yet', action: 'New issue', icon: rubyPlus },
   { heading: 'Nothing archived', action: '', icon: null },
   { heading: 'No issues match', action: 'Clear filters', icon: null },
 ];
@@ -145,18 +125,18 @@ const EMPTY = [
 /** One quiet line and one action, for each kind of empty panel. */
 @Component({
   selector: 'sc-empty-state-preview',
-  imports: [RuStateView, RuButton, RuContentSwap],
+  imports: [RubyStateView, RubyButton, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-content-swap axis="y" [key]="index()">
-      <ru-state-view [heading]="state().heading">
+    <ruby-content-swap axis="y" [key]="index()">
+      <ruby-state-view [heading]="state().heading">
         @if (state().action) {
-          <button ruButton size="sm" [icon]="state().icon">{{ state().action }}</button>
+          <button rubyButton size="sm" [icon]="state().icon">{{ state().action }}</button>
         }
-      </ru-state-view>
-    </ru-content-swap>
+      </ruby-state-view>
+    </ruby-content-swap>
   `,
-  styles: ':host { width: min(100%, 260px); } ru-content-swap { display: grid; }',
+  styles: ':host { width: min(100%, 260px); } ruby-content-swap { display: grid; }',
 })
 export class EmptyStatePreview {
   protected readonly index = signal(0);
@@ -167,7 +147,7 @@ export class EmptyStatePreview {
   }
 }
 
-const STEPS: RuOnboardingStep[] = [
+const STEPS: RubyOnboardingStep[] = [
   { id: 'project', title: 'Create a project', description: 'A home for the team’s issues.', action: 'Create project', done: true },
   { id: 'invite', title: 'Invite your team', description: 'Work moves faster together.', action: 'Invite people', done: false },
   { id: 'github', title: 'Connect GitHub', description: 'Link pull requests to issues.', action: 'Connect', done: false },
@@ -177,44 +157,37 @@ const STEPS: RuOnboardingStep[] = [
 /** Steps finish one by one: the mark pops, the ring fills and the next step comes up. */
 @Component({
   selector: 'sc-onboarding-preview',
-  imports: [RuOnboardingChecklist],
+  imports: [RubyOnboardingChecklist],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-onboarding-checklist [steps]="steps()" />`,
+  template: `<ruby-onboarding-checklist [steps]="steps()" (start)="complete($event)" />`,
   styles: ':host { align-self: center; }',
 })
 export class OnboardingPreview {
-  private readonly done = signal(1);
-  protected readonly steps = computed(() => STEPS.map((s, i) => ({ ...s, done: i < this.done() })));
+  protected readonly steps = signal(STEPS);
 
   constructor() {
     fitWidth(360, 0.66);
-    previewLoop([1, 2, 3, 4].map((n) => () => this.done.set(n)));
+    previewLoop([1, 2, 3, 4].map((n) => () => this.steps.set(STEPS.map((step, i) => ({ ...step, done: i < n })))));
+  }
+
+  protected complete(selected: RubyOnboardingStep): void {
+    this.steps.update((steps) => steps.map((step) => step === selected ? { ...step, done: true } : step));
   }
 }
 
-/** The form sends a code and slides to the next step, then shows in a well. */
 @Component({
   selector: 'sc-auth-preview',
-  imports: [RU_AUTH_FORM],
+  imports: [RubyAuthFormImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-auth-form [surface]="surface()" [step]="step()" [pending]="pending()"></ru-auth-form>
+    <ruby-auth-form surface="bare" [(step)]="step" (requestCode)="step.set('code')" (verify)="step.set('details')" />
   `,
-  styles: ':host { align-self: center; }',
 })
 export class AuthPreview {
-  protected readonly surface = signal<RuAuthSurface>('bare');
-  protected readonly step = signal<RuAuthStep>('details');
-  protected readonly pending = signal(false);
+  protected readonly step = signal<RubyAuthStep>('details');
 
   constructor() {
     fitWidth(340, 0.64);
-    const show = (surface: RuAuthSurface, step: RuAuthStep, pending = false) => () => {
-      this.surface.set(surface);
-      this.step.set(step);
-      this.pending.set(pending);
-    };
-    previewLoop([show('bare', 'details'), show('bare', 'details', true), show('bare', 'code'), show('lowered', 'details')]);
   }
 }
 
@@ -224,9 +197,9 @@ export class AuthPreview {
  */
 @Component({
   selector: 'sc-appearance-preview',
-  imports: [RuAppearanceSettings],
+  imports: [RubyAppearanceSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-appearance-settings />`,
+  template: `<ruby-appearance-settings />`,
   styles: ':host { align-self: center; }',
 })
 export class AppearancePreview {

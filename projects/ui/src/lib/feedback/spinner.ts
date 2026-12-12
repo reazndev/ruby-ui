@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input, numberAttribute } from '@angular/core';
-import { RuMotion } from '../foundations/motion/motion';
+import { RubyMotion } from '../foundations/motion/motion';
 
 /** Eight dots on a circle with falling opacity: the still form it takes at Instant. */
 const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
@@ -11,11 +11,11 @@ const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
  * A small loading indicator for buttons, fields and toasts, drawn in `currentColor`: a quarter arc
  * that runs around a faint track and stretches as it goes. At Instant it shows still dots instead.
  *
- *   <ru-spinner />
- *   <ru-spinner [size]="20" label="Saving" />
+ *   <ruby-spinner />
+ *   <ruby-spinner [size]="20" label="Saving" />
  */
 @Component({
-  selector: 'ru-spinner',
+  selector: 'ruby-spinner',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (motion.instant()) {
@@ -60,11 +60,11 @@ const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
     '[style.--size.px]': 'size()',
   },
 })
-export class RuSpinner {
+export class RubySpinner {
   /** Width and height in px. */
   readonly size = input(16, { transform: numberAttribute });
   readonly label = input('Loading');
 
-  protected readonly motion = inject(RuMotion);
+  protected readonly motion = inject(RubyMotion);
   protected readonly still = STILL_DOTS;
 }

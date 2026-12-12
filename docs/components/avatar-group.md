@@ -1,8 +1,8 @@
 ---
 name: Avatar group
 group: Data display
-classes: [RuAvatarGroup]
-selectors: [ru-avatar-group]
+classes: [RubyAvatarGroup]
+selectors: [ruby-avatar-group]
 showcase: /disp-avatar
 summary: Overlapping avatars that fan out on hover or focus, with a "+n" count; reach for it for a team, assignees or viewers in a compact row
 layer: none
@@ -24,17 +24,17 @@ show a "+n" count for the rest.
 ## Quick start
 
 ```ts
-import { RuAvatarGroup, RuAvatarPerson } from '@reazndev/ruby-ui';
-// imports: [RuAvatarGroup]
+import { RubyAvatarGroup, RubyAvatarPerson } from '@reazndev/ruby-ui';
+// imports: [RubyAvatarGroup]
 
-protected readonly team: RuAvatarPerson[] = [
-  { name: 'Ada Lovelace' },
-  { name: 'Linus Park', src: '/linus.jpg', status: 'away' },
+protected readonly team: RubyAvatarPerson[] = [
+  { name: 'Tess Ruby' },
+  { name: 'Deniz Wiker', src: '/deniz.jpg', status: 'away' },
 ];
 ```
 
 ```html
-<ru-avatar-group [people]="team.slice(0, 4)" [total]="team.length" [size]="32" aria-label="Team" />
+<ruby-avatar-group [people]="team.slice(0, 4)" [total]="team.length" [size]="32" aria-label="Team" />
 ```
 
 ## API
@@ -42,7 +42,7 @@ protected readonly team: RuAvatarPerson[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-avatar-group` | `people: readonly RuAvatarPerson[] = []`<br>`total: number = 0`<br>`size: number = 36` |
+| `ruby-avatar-group` | `people: readonly RubyAvatarPerson[] = []`<br>`total: number = 0`<br>`size: number = 36` |
 <!-- api:end -->
 
 ## Options
@@ -57,15 +57,15 @@ protected readonly team: RuAvatarPerson[] = [
 
 ```html
 <!-- Show a few, count the rest -->
-<ru-avatar-group [people]="team.slice(0, 4)" [total]="team.length" />
+<ruby-avatar-group [people]="team.slice(0, 4)" [total]="team.length" />
 
 <!-- Everyone fits: no count -->
-<ru-avatar-group [people]="assignees" [size]="24" />
+<ruby-avatar-group [people]="assignees" [size]="24" />
 
 <!-- In a row with a label -->
 <div class="row">
   <span>Assigned</span>
-  <ru-avatar-group [people]="assignees" [size]="28" aria-label="Assignees" />
+  <ruby-avatar-group [people]="assignees" [size]="28" aria-label="Assignees" />
 </div>
 ```
 

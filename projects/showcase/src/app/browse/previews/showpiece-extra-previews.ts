@@ -1,32 +1,32 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild } from '@angular/core';
 import {
-  RuButton,
-  RuContentSwap,
-  RuCounterPreloader,
-  RuCursorTrail,
-  RuCursorTrailVariant,
-  RuDock,
-  RuDockItem,
-  RuIcon,
-  RuLayer,
-  RuMorphDialog,
-  RuMorphDialogVariant,
-  RuMotionGrid,
-  RuMotionGridCell,
-  RuMotionGridPattern,
-  RuShape,
-  RuShapeClip,
-  RuWordsPreloader,
-  ruHeart,
-  ruHouse,
-  ruImage,
-  ruMail,
-  ruMessageCircle,
-  ruMove,
-  ruMusic,
-  ruSparkles,
-  ruStar,
-  ruZap,
+  RubyButton,
+  RubyContentSwap,
+  RubyCounterPreloader,
+  RubyCursorTrail,
+  RubyCursorTrailVariant,
+  RubyDock,
+  RubyDockItem,
+  RubyIcon,
+  RubyLayer,
+  RubyMorphDialog,
+  RubyMorphDialogVariant,
+  RubyMotionGrid,
+  RubyMotionGridCell,
+  RubyMotionGridPattern,
+  RubyShape,
+  RubyShapeClip,
+  RubyWordsPreloader,
+  rubyHeart,
+  rubyHouse,
+  rubyImage,
+  rubyMail,
+  rubyMessageCircle,
+  rubyMove,
+  rubyMusic,
+  rubySparkles,
+  rubyStar,
+  rubyZap,
 } from '@reazndev/ruby-ui';
 import { PreviewStep, previewLoop } from '../preview';
 
@@ -39,12 +39,12 @@ function pointAt(el: HTMLElement, fx: number, fy: number): void {
 /** A pointer sweeps across the pad leaving photos, then sweeps back leaving icon chips. */
 @Component({
   selector: 'sc-cursor-trail-preview',
-  imports: [RuCursorTrail, RuIcon],
+  imports: [RubyCursorTrail, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div #pad class="pad">
-      <ru-icon class="hint" [icon]="move" />
-      <ru-cursor-trail [variant]="variant()" [images]="covers" [icons]="icons" [max]="6" />
+      <ruby-icon class="hint" [icon]="move" />
+      <ruby-cursor-trail [variant]="variant()" [images]="covers" [icons]="icons" [max]="6" />
     </div>
   `,
   styles: `
@@ -54,15 +54,15 @@ function pointAt(el: HTMLElement, fx: number, fy: number): void {
   `,
 })
 export class CursorTrailPreview {
-  protected readonly move = ruMove;
+  protected readonly move = rubyMove;
   protected readonly covers = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
-  protected readonly icons = [ruHeart, ruStar, ruSparkles, ruZap, ruMusic];
-  protected readonly variant = signal<RuCursorTrailVariant>('photo');
+  protected readonly icons = [rubyHeart, rubyStar, rubySparkles, rubyZap, rubyMusic];
+  protected readonly variant = signal<RubyCursorTrailVariant>('photo');
   private readonly pad = viewChild.required<ElementRef<HTMLElement>>('pad');
 
   constructor() {
     const points = 16;
-    const sweep = (variant: RuCursorTrailVariant, from: number, to: number): PreviewStep[] => [
+    const sweep = (variant: RubyCursorTrailVariant, from: number, to: number): PreviewStep[] => [
       () => {
         this.variant.set(variant);
         this.pad().nativeElement.dispatchEvent(new PointerEvent('pointerleave'));
@@ -83,19 +83,19 @@ type PreloaderKind = 'words' | 'counter';
 /** A small page loads behind each preloader in turn: words, then a counter. */
 @Component({
   selector: 'sc-preloaders-preview',
-  imports: [RuShape, RuLayer, RuShapeClip, RuWordsPreloader, RuCounterPreloader],
+  imports: [RubyShape, RubyLayer, RubyShapeClip, RubyWordsPreloader, RubyCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page" ruShape ruLayer="-1">
-      <span class="cover" ruShape><img ruShapeClip src="sig/cover-3.jpg" alt="" /></span>
+    <div class="page" rubyShape rubyLayer="-1">
+      <span class="cover" rubyShape><img rubyShapeClip src="sig/cover-3.jpg" alt="" /></span>
       <b>Ruby Labs</b>
       @for (k of [kind()]; track 'run:' + k) {
         @switch (k) {
           @case ('words') {
-            <ru-words-preloader ruShapeClip />
+            <ruby-words-preloader rubyShapeClip />
           }
           @default {
-            <ru-counter-preloader ruShapeClip />
+            <ruby-counter-preloader rubyShapeClip />
           }
         }
       }
@@ -120,7 +120,7 @@ export class PreloadersPreview {
   }
 }
 
-const GRIDS: { pattern: RuMotionGridPattern; cell: RuMotionGridCell; size: number }[] = [
+const GRIDS: { pattern: RubyMotionGridPattern; cell: RubyMotionGridCell; size: number }[] = [
   { pattern: 'ripple', cell: 'dot', size: 12 },
   { pattern: 'wave', cell: 'tile', size: 14 },
   { pattern: 'twinkle', cell: 'plus', size: 16 },
@@ -129,12 +129,12 @@ const GRIDS: { pattern: RuMotionGridPattern; cell: RuMotionGridCell; size: numbe
 /** The grid's options in turn: rippling dots, swelling tiles, twinkling marks. */
 @Component({
   selector: 'sc-motion-grid-preview',
-  imports: [RuMotionGrid],
+  imports: [RubyMotionGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-motion-grid [pattern]="grid().pattern" [cell]="grid().cell" [size]="grid().size" [gap]="6" />
+    <ruby-motion-grid [pattern]="grid().pattern" [cell]="grid().cell" [size]="grid().size" [gap]="6" />
   `,
-  styles: ':host { position: absolute; inset: 14px; } ru-motion-grid { height: 100%; }',
+  styles: ':host { position: absolute; inset: 14px; } ruby-motion-grid { height: 100%; }',
 })
 export class MotionGridPreview {
   protected readonly index = signal(0);
@@ -145,24 +145,24 @@ export class MotionGridPreview {
   }
 }
 
-const APPS: RuDockItem[] = [
-  { id: 'home', label: 'Home', icon: ruHouse },
-  { id: 'mail', label: 'Mail', icon: ruMail, running: true },
-  { id: 'messages', label: 'Messages', icon: ruMessageCircle },
-  { id: 'photos', label: 'Photos', icon: ruImage, running: true },
+const APPS: RubyDockItem[] = [
+  { id: 'home', label: 'Home', icon: rubyHouse },
+  { id: 'mail', label: 'Mail', icon: rubyMail, running: true },
+  { id: 'messages', label: 'Messages', icon: rubyMessageCircle },
+  { id: 'photos', label: 'Photos', icon: rubyImage, running: true },
 ];
 
 /** A pointer glides along the dock: icons swell around it and the label follows. */
 @Component({
   selector: 'sc-dock-preview',
-  imports: [RuDock],
+  imports: [RubyDock],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-dock [items]="apps" aria-label="Apps" />`,
-  styles: ':host { width: 100%; } ru-dock { --dock-max: 32px; }',
+  template: `<ruby-dock [items]="apps" aria-label="Apps" />`,
+  styles: ':host { width: 100%; } ruby-dock { --dock-max: 32px; }',
 })
 export class DockPreview {
   protected readonly apps = APPS;
-  private readonly dock = viewChild.required(RuDock, { read: ElementRef<HTMLElement> });
+  private readonly dock = viewChild.required(RubyDock, { read: ElementRef<HTMLElement> });
 
   constructor() {
     const at = (fx: number) => () => {
@@ -181,27 +181,23 @@ export class DockPreview {
   }
 }
 
-/**
- * A miniature of the closed card in both options. Opening it is a real modal with a page scroll
- * lock, which a preview must not start.
- */
 @Component({
   selector: 'sc-morph-dialog-preview',
-  imports: [RuMorphDialog, RuButton, RuContentSwap],
+  imports: [RubyMorphDialog, RubyButton, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-content-swap [key]="variant()" [direction]="0">
+    <ruby-content-swap [key]="variant()" [direction]="0">
       @if (variant() === 'stack') {
-        <ru-morph-dialog src="sig/cover-2.jpg" title="Dunes" meta="Pixel study · 2026"><button ruButton>Open</button></ru-morph-dialog>
+        <ruby-morph-dialog src="sig/cover-2.jpg" title="Dunes" meta="Pixel study · 2026"><button rubyButton>Open</button></ruby-morph-dialog>
       } @else {
-        <ru-morph-dialog variant="split" src="sig/cover-5.jpg" title="Night drive" meta="Album · 12 tracks"><button ruButton>Listen</button></ru-morph-dialog>
+        <ruby-morph-dialog variant="split" src="sig/cover-5.jpg" title="Night drive" meta="Album · 12 tracks"><button rubyButton>Listen</button></ruby-morph-dialog>
       }
-    </ru-content-swap>
+    </ruby-content-swap>
   `,
-  styles: ':host { zoom: 0.8; } ru-morph-dialog { display: block; width: 170px; }',
+  styles: ':host { zoom: 0.8; } ruby-morph-dialog { display: block; width: 170px; }',
 })
 export class MorphDialogPreview {
-  protected readonly variant = signal<RuMorphDialogVariant>('stack');
+  protected readonly variant = signal<RubyMorphDialogVariant>('stack');
 
   constructor() {
     previewLoop((['stack', 'split'] as const).map((v) => () => this.variant.set(v)), 3200);

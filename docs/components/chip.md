@@ -1,8 +1,8 @@
 ---
 name: Chip
 group: Data display
-classes: [RuChip]
-selectors: [ru-chip]
+classes: [RubyChip]
+selectors: [ruby-chip]
 showcase: /disp-chip
 summary: A compact pill label for a tag, filter or person, optionally removable; reach for it when the user adds, filters or removes labels
 layer: −1 field (sunken, default), none (tint)
@@ -25,14 +25,14 @@ drops it.
 ## Quick start
 
 ```ts
-import { RuChip } from '@reazndev/ruby-ui';
-// imports: [RuChip]
+import { RubyChip } from '@reazndev/ruby-ui';
+// imports: [RubyChip]
 // drop(tag) removes the tag from your list
 ```
 
 ```html
-<ru-chip variant="tint" tone="info" removable (removed)="drop(tag)">{{ tag }}</ru-chip>
-<ru-chip>Draft</ru-chip>
+<ruby-chip variant="tint" tone="info" removable (removed)="drop(tag)">{{ tag }}</ruby-chip>
+<ruby-chip>Draft</ruby-chip>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuChip } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-chip` | `variant: 'sunken' \| 'tint' = 'sunken'`<br>`tone: 'neutral' \| 'accent' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`removable: boolean = false`<br>`removeLabel: string = 'Remove'`<br>`(removed): void` |
+| `ruby-chip` | `variant: 'sunken' \| 'tint' = 'sunken'`<br>`tone: 'neutral' \| 'accent' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`removable: boolean = false`<br>`removeLabel: string = 'Remove'`<br>`(removed): void` |
 <!-- api:end -->
 
 ## Options
@@ -54,23 +54,23 @@ import { RuChip } from '@reazndev/ruby-ui';
 - `removable`: adds the remove button. `removeLabel` sets its accessible name (default "Remove");
   set it per chip, such as "Remove Bug".
 - `removed`: fires after the chip has played out. Drop the item from your list here.
-- A leading avatar or icon: project it with the `ruLead` attribute, such as `<ru-avatar ruLead ... />`.
+- A leading avatar or icon: project it with the `rubyLead` attribute, such as `<ruby-avatar rubyLead ... />`.
 
 ## Patterns
 
 ```html
 <!-- Removable tags: track by a stable key, name each remove button -->
 @for (t of tags(); track t.label) {
-  <ru-chip variant="tint" [tone]="t.tone" removable [removeLabel]="'Remove ' + t.label" (removed)="drop(t.label)">
+  <ruby-chip variant="tint" [tone]="t.tone" removable [removeLabel]="'Remove ' + t.label" (removed)="drop(t.label)">
     {{ t.label }}
-  </ru-chip>
+  </ruby-chip>
 }
 
 <!-- A person as the leading mark -->
-<ru-chip><ru-avatar ruLead name="Ada Lovelace" [size]="20" />Ada</ru-chip>
+<ruby-chip><ruby-avatar rubyLead name="Tess Ruby" [size]="20" />Tess</ruby-chip>
 
 <!-- Read-only status: tint, not removable -->
-<ru-chip variant="tint" tone="success">Ready</ru-chip>
+<ruby-chip variant="tint" tone="success">Ready</ruby-chip>
 ```
 
 ## Design advice
@@ -82,6 +82,7 @@ import { RuChip } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- Setting `removable` to false during removal cancels the animation and keeps the chip in place.
 - The remove control is a real button with the `removeLabel` name. Keyboard removal moves focus to the
   next chip's remove button, else the previous one. With no neighbour, focus is not moved.
 - A non-removable chip is plain text: no role, no focus.

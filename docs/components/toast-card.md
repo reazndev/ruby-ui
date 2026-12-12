@@ -1,8 +1,8 @@
 ---
 name: Toast card
 group: Overlays
-classes: [RuToastCard, RuToast]
-selectors: [ru-toast-card, ru-toast]
+classes: [RubyToastCard, RubyToast]
+selectors: [ruby-toast-card, ruby-toast]
 showcase: /fb-toast
 summary: A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer
 layer: +1
@@ -12,14 +12,14 @@ related: [inline-alert, banner, dialog-and-alert-dialog, button]
 # Toast card
 
 A +1 pill with a small status glyph, one short line and an optional action, shown as a stack by
-the `RuToaster` service, or drawn on its own as a static card. The glyph morphs when the status
+the `RubyToaster` service, or drawn on its own as a static card. The glyph morphs when the status
 changes and spins while loading.
 
 ## Use it when / not when
 
 - Confirm a finished action without interrupting: "Link copied", "Saved".
 - Show a task that is running and then succeeds or fails: a loading toast, or `toaster.promise()`.
-- A status inside a layout that stays put: `<ru-toast-card>` used directly.
+- A status inside a layout that stays put: `<ruby-toast-card>` used directly.
 - A message the user must read and answer: [dialog-and-alert-dialog](dialog-and-alert-dialog.md).
 - A problem that stays on the page until fixed: [inline-alert](inline-alert.md) or
   [banner](banner.md).
@@ -28,16 +28,16 @@ changes and spins while loading.
 
 ```ts
 // app config: add once, next to provideRouter
-import { provideRuToaster } from '@reazndev/ruby-ui';
+import { provideRubyToaster } from '@reazndev/ruby-ui';
 
-providers: [provideRuToaster()]
+providers: [provideRubyToaster()]
 ```
 
 ```ts
 // in a component
-import { RuToaster } from '@reazndev/ruby-ui';
+import { RubyToaster } from '@reazndev/ruby-ui';
 
-private readonly toaster = inject(RuToaster);
+private readonly toaster = inject(RubyToaster);
 
 save(): void {
   this.toaster.show({ title: 'Link copied', status: 'success' });
@@ -46,7 +46,7 @@ save(): void {
 
 ```html
 <!-- static card, no stack -->
-<ru-toast-card status="success" heading="Link copied" />
+<ruby-toast-card status="success" heading="Link copied" />
 ```
 
 ## API
@@ -54,8 +54,8 @@ save(): void {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-toast-card` (RuToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
-| `ru-toast` (RuToast) | – |
+| `ruby-toast-card` (RubyToastCard) | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' \| 'loading' = 'neutral'`<br>`heading: string = required`<br>`actionLabel: string = –`<br>`closable: boolean = false`<br>`(action): void`<br>`(dismiss): void` |
+| `ruby-toast` (RubyToast) | – |
 <!-- api:end -->
 
 ## Options
@@ -69,7 +69,7 @@ save(): void {
 | `placement` | `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, `bottom-end` (default) | Where the stack sits |
 | `duration` | ms, default 4000 | Time on screen. Loading toasts stay until updated, whatever the duration |
 
-The static `ru-toast-card` has the same `status` and `heading`, plus `actionLabel`
+The static `ruby-toast-card` has the same `status` and `heading`, plus `actionLabel`
 (outputs `action`), and `closable` (outputs `dismiss`).
 
 ## Patterns
@@ -114,8 +114,8 @@ ref.update({ title: 'Deployed', status: 'success' });
 
 ## Gotchas
 
-- Add `provideRuToaster()` once in the app config. It sets the stack's gap, its three-toast limit
-  and the 24px offsets. There is no `ru-toaster` element to add; the service renders the stack.
+- Add `provideRubyToaster()` once in the app config. It sets the stack's gap, its three-toast limit
+  and the 24px offsets. There is no `ruby-toaster` element to add; the service renders the stack.
 - A toast with an action lasts at least 10 seconds, but a `duration` you pass wins over that minimum.
 - `update()` restarts the timer, so an update late in a toast's life gives it a full duration again.
 - The glyph is decorative (`aria-hidden`), so the line has to say the outcome ("Can't save while

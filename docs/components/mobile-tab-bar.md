@@ -1,8 +1,8 @@
 ---
 name: Mobile tab bar
 group: Navigation
-classes: [RuTabBar]
-selectors: [ru-tab-bar]
+classes: [RubyTabBar]
+selectors: [ruby-tab-bar]
 showcase: /nav-tab-bar
 summary: Bottom bar of three to five top-level places for a phone app; reach for it when the app has a few main screens and no sidebar
 layer: "+1 (float bar), −1 (pill behind the active icon)"
@@ -25,19 +25,19 @@ a sliding pill, and each item has a label.
 ## Quick start
 
 ```ts
-import { RuTabBar, RuTabBarItem, ruBell, ruHouse, ruSearch } from '@reazndev/ruby-ui';
-// imports: [RuTabBar]
+import { RubyTabBar, RubyTabBarItem, rubyBell, rubyHouse, rubySearch } from '@reazndev/ruby-ui';
+// imports: [RubyTabBar]
 
 readonly tab = signal('home');
-readonly destinations: RuTabBarItem[] = [
-  { value: 'home', label: 'Home', icon: ruHouse },
-  { value: 'search', label: 'Search', icon: ruSearch },
-  { value: 'alerts', label: 'Alerts', icon: ruBell, badge: 3 },
+readonly destinations: RubyTabBarItem[] = [
+  { value: 'home', label: 'Home', icon: rubyHouse },
+  { value: 'search', label: 'Search', icon: rubySearch },
+  { value: 'alerts', label: 'Alerts', icon: rubyBell, badge: 3 },
 ];
 ```
 
 ```html
-<ru-tab-bar [items]="destinations" [(value)]="tab" />
+<ruby-tab-bar [items]="destinations" [(value)]="tab" />
 ```
 
 ## API
@@ -45,7 +45,7 @@ readonly destinations: RuTabBarItem[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-tab-bar` | `items: readonly RuTabBarItem[] = required`<br>`label: string = 'Main'`<br>from primitive: value<br>outputs from primitive: (valueChange) |
+| `ruby-tab-bar` | `items: readonly RubyTabBarItem[] = required`<br>`label: string = 'Main'`<br>from primitive: value<br>outputs from primitive: (valueChange) |
 <!-- api:end -->
 
 ## Options
@@ -67,7 +67,7 @@ readonly destinations: RuTabBarItem[] = [
       @default { <app-alerts /> }
     }
   </main>
-  <ru-tab-bar [items]="destinations" [(value)]="tab" label="Main" />
+  <ruby-tab-bar [items]="destinations" [(value)]="tab" label="Main" />
 </div>
 ```
 

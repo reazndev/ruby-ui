@@ -1,8 +1,8 @@
 ---
 name: Checkbox
 group: Form controls
-classes: [RuCheckbox]
-selectors: [ru-checkbox]
+classes: [RubyCheckbox]
+selectors: [ruby-checkbox]
 showcase: /choice-checkbox
 summary: A box for independent yes/no choices, multi-select from a short list, and select-all with partial state
 layer: −1
@@ -24,12 +24,12 @@ control, and its text is the label.
 ## Quick start
 
 ```ts
-import { RuCheckbox } from '@reazndev/ruby-ui';
-// imports: [RuCheckbox]
+import { RubyCheckbox } from '@reazndev/ruby-ui';
+// imports: [RubyCheckbox]
 ```
 
 ```html
-<ru-checkbox [(checked)]="terms">Accept terms</ru-checkbox>
+<ruby-checkbox [(checked)]="terms">Accept terms</ruby-checkbox>
 ```
 
 ## API
@@ -37,7 +37,7 @@ import { RuCheckbox } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-checkbox` | `disabled: boolean = false`<br>`[(checked)]: boolean = false`<br>`[(indeterminate)]: boolean = false`<br>`required: boolean = false` |
+| `ruby-checkbox` | `disabled: boolean = false`<br>`[(checked)]: boolean = false`<br>`[(indeterminate)]: boolean = false`<br>`required: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -53,13 +53,13 @@ import { RuCheckbox } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Select all with partial state -->
-<ru-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ru-checkbox>
+<ruby-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ruby-checkbox>
 @for (f of files; track f; let i = $index) {
-  <ru-checkbox [checked]="picked()[i]" (checkedChange)="pick(i, $event)">{{ f }}</ru-checkbox>
+  <ruby-checkbox [checked]="picked()[i]" (checkedChange)="pick(i, $event)">{{ f }}</ruby-checkbox>
 }
 
 <!-- Reactive form -->
-<ru-checkbox formControlName="news">Newsletter</ru-checkbox>
+<ruby-checkbox formControlName="news">Newsletter</ruby-checkbox>
 ```
 
 ## Design advice
@@ -71,8 +71,9 @@ import { RuCheckbox } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- The mark also appears in selectable rows. Only the standalone checkbox owns a separate focus target.
 - Keyboard (Space), checked state and the mixed state for indeterminate come from ng-primitives.
-- The text content is the accessible name. Don't add a `ruLabel`; there is no label element to link.
+- The text content is the accessible name. Don't add a `rubyLabel`; there is no label element to link.
 - The whole element is the hit target, not just the box.
 - The tick (and the dash) draws in as the box turns ruby. The draw scales with the global speed.
 

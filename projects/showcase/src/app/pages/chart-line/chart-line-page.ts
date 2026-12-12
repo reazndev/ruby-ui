@@ -1,30 +1,30 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuCard, RuLineChart, RuSegmented, RuToggle } from '@reazndev/ruby-ui';
+import { RubyCard, RubyLineChart, RubySegmented, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { CHART_RANGES, ChartRange, dayLabels, requests } from '../chart-data/chart-data';
 
 @Component({
   selector: 'sc-chart-line-page',
-  imports: [SC_KIT, RuCard, RuLineChart, RuSegmented, RuToggle],
+  imports: [SC_KIT, RubyCard, RubyLineChart, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Line chart" lede="Trends over time. Hover or arrow through the points.">
-      <ru-segmented class="range" [value]="range()" (valueChange)="range.set($event ?? '30d')" aria-label="Range">
+      <ruby-segmented class="range" [value]="range()" (valueChange)="range.set($event ?? '30d')" aria-label="Range">
         @for (r of ranges; track r.id) {
-          <button [ruToggle]="r.id">{{ r.label }}</button>
+          <button [rubyToggle]="r.id">{{ r.label }}</button>
         }
-      </ru-segmented>
+      </ruby-segmented>
       <sc-section title="Two series">
-        <ru-card class="card wide">
+        <ruby-card class="card wide">
           <span class="title">Requests</span>
-          <ru-line-chart [labels]="labels()" [series]="series()" aria-label="Requests per day" />
-        </ru-card>
+          <ruby-line-chart [labels]="labels()" [series]="series()" aria-label="Requests per day" />
+        </ruby-card>
       </sc-section>
       <sc-section title="One series">
-        <ru-card class="card wide">
+        <ruby-card class="card wide">
           <span class="title">Requests</span>
-          <ru-line-chart [labels]="labels()" [series]="single()" aria-label="Requests per day" />
-        </ru-card>
+          <ruby-line-chart [labels]="labels()" [series]="single()" aria-label="Requests per day" />
+        </ruby-card>
       </sc-section>
     </sc-page>
   `,

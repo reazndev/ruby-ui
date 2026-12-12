@@ -1,8 +1,8 @@
 ---
 name: Onboarding checklist
 group: Page-level patterns
-classes: [RuOnboardingChecklist]
-selectors: [ru-onboarding-checklist]
+classes: [RubyOnboardingChecklist]
+selectors: [ruby-onboarding-checklist]
 showcase: /pat-onboarding
 summary: A first-use checklist with progress on a card, showing the next step and its action; reach for it on a home screen for a new account with setup steps
 layer: −1 card
@@ -23,17 +23,17 @@ A first-use card: a heading, a done count and a list of setup steps. The next st
 ## Quick start
 
 ```ts
-import { RuOnboardingChecklist, RuOnboardingStep } from '@reazndev/ruby-ui';
-// imports: [RuOnboardingChecklist]
+import { RubyOnboardingChecklist, RubyOnboardingStep } from '@reazndev/ruby-ui';
+// imports: [RubyOnboardingChecklist]
 
-readonly steps = signal<RuOnboardingStep[]>([
+readonly steps = signal<RubyOnboardingStep[]>([
   { id: 'project', title: 'Create a project', description: 'A home for the team’s issues.', action: 'Create project', done: true },
   { id: 'invite', title: 'Invite your team', description: 'Work moves faster together.', action: 'Invite people', done: false },
 ]);
 ```
 
 ```html
-<ru-onboarding-checklist heading="Get started" [steps]="steps()" (start)="run($event)" />
+<ruby-onboarding-checklist heading="Get started" [steps]="steps()" (start)="run($event)" />
 ```
 
 ## API
@@ -41,7 +41,7 @@ readonly steps = signal<RuOnboardingStep[]>([
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-onboarding-checklist` | `heading: string = 'Get started'`<br>`steps: readonly RuOnboardingStep[] = required`<br>`look: 'ring' \| 'list' = 'ring'`<br>`(start): RuOnboardingStep` |
+| `ruby-onboarding-checklist` | `heading: string = 'Get started'`<br>`steps: readonly RubyOnboardingStep[] = required`<br>`look: 'ring' \| 'list' = 'ring'`<br>`(start): RubyOnboardingStep` |
 <!-- api:end -->
 
 ## Options
@@ -50,7 +50,7 @@ readonly steps = signal<RuOnboardingStep[]>([
 |---|---|---|
 | `look` | `ring` (default), `list` | Ring: a progress ring, the next step with its action, and one bar per step. List: a progress bar and every step; the next one opens to show its description and action |
 | `heading` | text, default "Get started" | The card title |
-| `steps` (required) | `RuOnboardingStep[]` | Each step: `id`, `title`, `done`, and optional `description` and `action` (the button label) |
+| `steps` (required) | `RubyOnboardingStep[]` | Each step: `id`, `title`, `done`, and optional `description` and `action` (the button label) |
 | `(start)` | emits the step | The user pressed a step's action: navigate or open the flow |
 
 ## Patterns
@@ -64,7 +64,7 @@ onInvited() {
 
 ```html
 <!-- Every step on one screen: the list look -->
-<ru-onboarding-checklist look="list" [steps]="steps()" (start)="run($event)" />
+<ruby-onboarding-checklist look="list" [steps]="steps()" (start)="run($event)" />
 ```
 
 ## Design advice

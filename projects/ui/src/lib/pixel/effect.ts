@@ -1,7 +1,7 @@
 import { ComponentRef, DestroyRef, ElementRef, ViewContainerRef, afterNextRender, effect, inject } from '@angular/core';
-import { RuMotion } from '../foundations/motion/motion';
+import { RubyMotion } from '../foundations/motion/motion';
 import { findSource } from './core/source';
-import { RuPixelPlayback } from './playback';
+import { RubyPixelPlayback } from './playback';
 
 interface Effect<O> {
   set(options: Partial<O>): void;
@@ -17,11 +17,11 @@ interface Effect<O> {
  */
 export function hostPixelEffect<O, E extends Effect<O>>(create: (host: HTMLElement, speed: () => number) => E, options: () => Partial<O>): () => E | null {
   const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  const motion = inject(RuMotion);
+  const motion = inject(RubyMotion);
   const views = inject(ViewContainerRef);
   const destroyRef = inject(DestroyRef);
   let fx: E | null = null;
-  let playback: ComponentRef<RuPixelPlayback> | null = null;
+  let playback: ComponentRef<RubyPixelPlayback> | null = null;
 
   const syncPlayback = () => {
     const video = host.querySelector<HTMLVideoElement>(':scope > video');
@@ -29,7 +29,7 @@ export function hostPixelEffect<O, E extends Effect<O>>(create: (host: HTMLEleme
     playback?.destroy();
     playback = null;
     if (!video) return;
-    playback = views.createComponent(RuPixelPlayback);
+    playback = views.createComponent(RubyPixelPlayback);
     playback.setInput('video', video);
     host.appendChild(playback.location.nativeElement);
   };

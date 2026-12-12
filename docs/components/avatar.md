@@ -1,8 +1,8 @@
 ---
 name: Avatar
 group: Data display
-classes: [RuAvatar]
-selectors: [ru-avatar]
+classes: [RubyAvatar]
+selectors: [ruby-avatar]
 showcase: /disp-avatar
 summary: A user picture or initials in a circle or square, with an optional status dot; reach for it to show who someone is
 layer: none
@@ -24,13 +24,13 @@ status dot cut into its edge.
 ## Quick start
 
 ```ts
-import { RuAvatar } from '@reazndev/ruby-ui';
-// imports: [RuAvatar]
+import { RubyAvatar } from '@reazndev/ruby-ui';
+// imports: [RubyAvatar]
 ```
 
 ```html
-<ru-avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
-<ru-avatar name="Linus" shape="square" [size]="48" />
+<ruby-avatar name="Tess Ruby" src="/tess.jpg" status="online" />
+<ruby-avatar name="Deniz" shape="square" [size]="48" />
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuAvatar } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-avatar` | `name: string = ''`<br>`src: string = –`<br>`label: string = –`<br>`size: number = 36`<br>`shape: 'circle' \| 'square' = 'circle'`<br>`status: 'online' \| 'away' \| 'busy' \| 'offline' \| null = null` |
+| `ruby-avatar` | `name: string = ''`<br>`src: string = –`<br>`label: string = –`<br>`size: number = 36`<br>`shape: 'circle' \| 'square' = 'circle'`<br>`status: 'online' \| 'away' \| 'busy' \| 'offline' \| null = null` |
 <!-- api:end -->
 
 ## Options
@@ -62,14 +62,14 @@ import { RuAvatar } from '@reazndev/ruby-ui';
 ```html
 <!-- Team list: photo or initials, status only where presence matters -->
 @for (p of people; track p.name) {
-  <ru-avatar [name]="p.name" [src]="p.src" [status]="p.status" [size]="40" />
+  <ruby-avatar [name]="p.name" [src]="p.src" [status]="p.status" [size]="40" />
 }
 
 <!-- Square, for the same content in a dense layout -->
-<ru-avatar name="Linus Park" shape="square" [size]="48" />
+<ruby-avatar name="Deniz Wiker" shape="square" [size]="48" />
 
 <!-- A count in the same shape -->
-<ru-avatar label="+4" />
+<ruby-avatar label="+4" />
 ```
 
 ## Design advice
@@ -83,7 +83,7 @@ import { RuAvatar } from '@reazndev/ruby-ui';
 ## Accessibility and motion
 
 - The avatar is `role="img"` with an `aria-label` built from the name and the status, such as
-  "Ada Lovelace, online". The dot itself is hidden from screen readers.
+  "Tess Ruby, online". The dot itself is hidden from screen readers.
 - The photo has an empty `alt`; the name carries the meaning.
 - Without a `name` or `label` there is no accessible name.
 - The avatar has no motion of its own. Inside a group, it fans out; see [avatar-group](avatar-group.md).

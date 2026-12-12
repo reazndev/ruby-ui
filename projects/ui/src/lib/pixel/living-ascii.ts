@@ -10,12 +10,12 @@ const windAttribute = (v: number | string | null | undefined): LivingAsciiOption
  * that turn with the strands under them. Suits fine directional texture: grass, fur, hair, reeds.
  * WebGL2; without it the picture shows as it is.
  *
- *   <figure ruLivingAscii wind="auto"><img src="…" alt="…" /></figure>
+ *   <figure rubyLivingAscii wind="auto"><img src="…" alt="…" /></figure>
  */
-@Directive({ selector: '[ruLivingAscii]' })
-export class RuLivingAscii {
+@Directive({ selector: '[rubyLivingAscii]' })
+export class RubyLivingAscii {
   readonly mode = input(LIVING_ASCII_DEFAULTS.mode, {
-    alias: 'ruLivingAscii',
+    alias: 'rubyLivingAscii',
     transform: (v: LivingAsciiMode | '') => v || LIVING_ASCII_DEFAULTS.mode,
   });
   /** Degrees (0 blows right, 90 up), or `auto` to follow the picture's own texture. */

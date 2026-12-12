@@ -1,8 +1,8 @@
 ---
 name: Lightbox
 group: Media
-classes: [RuLightbox, RuLightboxGroup, RuLightboxView]
-selectors: [[ruLightbox], [ruLightboxGroup], ru-lightbox-view]
+classes: [RubyLightbox, RubyLightboxGroup, RubyLightboxView]
+selectors: [[rubyLightbox], [rubyLightboxGroup], ruby-lightbox-view]
 showcase: /media-lightbox
 summary: Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through
 layer: none on the page; +1 for the viewer's pager and its `float` close button
@@ -16,7 +16,7 @@ A directive that turns a thumbnail into a button: the photo opens from the thumb
 ## Use it when / not when
 
 - Use it for an image that should open larger from where it sits: a gallery, a case-study cover.
-- Several images to page through: wrap them in `ruLightboxGroup`.
+- Several images to page through: wrap them in `rubyLightboxGroup`.
 - A video: [video-player](video-player.md). The viewer shows images only.
 - A form or a message: [dialog-and-alert-dialog](dialog-and-alert-dialog.md) or [morphing-dialog](morphing-dialog.md).
 - A photo that only needs to be seen where it is: [image](image.md) on its own.
@@ -25,15 +25,15 @@ A directive that turns a thumbnail into a button: the photo opens from the thumb
 ## Quick start
 
 ```ts
-import { RuImage, RuLightbox, RuLightboxGroup } from '@reazndev/ruby-ui';
-// imports: [RuImage, RuLightbox, RuLightboxGroup]
+import { RubyImage, RubyLightboxImports } from '@reazndev/ruby-ui';
+// imports: [RubyImage, RubyLightboxImports]
 ```
 
 ```html
-<div ruLightboxGroup>
+<div rubyLightboxGroup>
   @for (c of covers; track c.src) {
-    <button ruLightbox [attr.aria-label]="'Open ' + c.alt">
-      <ru-image [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
+    <button rubyLightbox [attr.aria-label]="'Open ' + c.alt">
+      <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
     </button>
   }
 </div>
@@ -44,29 +44,29 @@ import { RuImage, RuLightbox, RuLightboxGroup } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruLightbox]` as ruLightbox (RuLightbox) | `ruLightbox: string = ''` |
-| `[ruLightboxGroup]` (RuLightboxGroup) | – |
-| `ru-lightbox-view` (RuLightboxView) | – |
+| `[rubyLightbox]` as rubyLightbox (RubyLightbox) | `rubyLightbox: string = ''` |
+| `[rubyLightboxGroup]` (RubyLightboxGroup) | – |
+| `ruby-lightbox-view` (RubyLightboxView) | – |
 <!-- api:end -->
 
 ## Options
 
 | Form | Use it for |
 |---|---|
-| `ruLightbox` on its own | One image; the full-size file is the thumbnail's own `src`. |
-| `ruLightbox="full.jpg"` | The thumbnail is small and the full-size file is separate. Empty uses the thumbnail's `src`. |
-| `ruLightboxGroup` on a container | Pages between every `ruLightbox` inside it, in DOM order. |
+| `rubyLightbox` on its own | One image; the full-size file is the thumbnail's own `src`. |
+| `rubyLightbox="full.jpg"` | The thumbnail is small and the full-size file is separate. Empty uses the thumbnail's `src`. |
+| `rubyLightboxGroup` on a container | Pages between every `rubyLightbox` inside it, in DOM order. |
 
 ## Patterns
 
 ```html
 <!-- Thumbnail small, full-size file separate -->
-<button ruLightbox="photos/dunes-4k.jpg" aria-label="Open dunes">
-  <ru-image src="photos/dunes-thumb.jpg" alt="Dunes" ratio="3/2" />
+<button rubyLightbox="photos/dunes-4k.jpg" aria-label="Open dunes">
+  <ruby-image src="photos/dunes-thumb.jpg" alt="Dunes" ratio="3/2" />
 </button>
 
 <!-- Case study: one cover that opens large -->
-<button ruLightbox="cover-full.jpg" aria-label="Open cover">
+<button rubyLightbox="cover-full.jpg" aria-label="Open cover">
   <img src="cover-thumb.jpg" alt="Project cover, dunes at dusk" />
 </button>
 ```
@@ -90,5 +90,5 @@ import { RuImage, RuLightbox, RuLightboxGroup } from '@reazndev/ruby-ui';
 
 ## Gotchas
 
-- Without an `img` inside the trigger and without a `ruLightbox` value there is no photo to show.
+- Without an `img` inside the trigger and without a `rubyLightbox` value there is no photo to show.
 - The directive handles the click only. Put it on a `button` (or a link) so Enter and Space work.

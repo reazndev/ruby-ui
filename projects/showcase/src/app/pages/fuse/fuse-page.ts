@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
 import {
-  RuButton,
-  RuFuse,
-  RuFuseOrientation,
-  RuFusePaint,
-  RuInteractive,
-  RuLayer,
-  RuSegmented,
-  RuShape,
-  RuSwitch,
-  RuToggle,
+  RubyButton,
+  RubyFuse,
+  RubyFuseOrientation,
+  RubyFusePaint,
+  RubyInteractive,
+  RubyLayer,
+  RubySegmented,
+  RubyShape,
+  RubySwitch,
+  RubyToggle,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
@@ -21,28 +21,28 @@ interface BoxItem {
 
 @Component({
   selector: 'sc-fuse-page',
-  imports: [SC_KIT, RuFuse, RuShape, RuLayer, RuInteractive, RuSegmented, RuToggle, RuSwitch, RuButton],
+  imports: [SC_KIT, RubyFuse, RubyShape, RubyLayer, RubyInteractive, RubySegmented, RubyToggle, RubySwitch, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Fuse" lede="Adjacent selections join into one shape.">
       <sc-section title="Playground">
         <div class="controls">
-          <ru-segmented [(value)]="paint" aria-label="Paint">
-            <button ruToggle="control">Control</button>
-            <button ruToggle="float">Float</button>
-            <button ruToggle="primary">Primary</button>
-            <button ruToggle="tint">Tint</button>
-          </ru-segmented>
-          <ru-segmented [(value)]="orientation" aria-label="Axis">
-            <button ruToggle="horizontal">Row</button>
-            <button ruToggle="vertical">Column</button>
-          </ru-segmented>
-          <ru-switch [(checked)]="seam">Seam</ru-switch>
-          <ru-switch [(checked)]="concave">Concave inset</ru-switch>
-          <ru-switch [(checked)]="touchOnly">Touch only</ru-switch>
+          <ruby-segmented [(value)]="paint" aria-label="Paint">
+            <button rubyToggle="control">Control</button>
+            <button rubyToggle="float">Float</button>
+            <button rubyToggle="primary">Primary</button>
+            <button rubyToggle="tint">Tint</button>
+          </ruby-segmented>
+          <ruby-segmented [(value)]="orientation" aria-label="Axis">
+            <button rubyToggle="horizontal">Row</button>
+            <button rubyToggle="vertical">Column</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="seam">Seam</ruby-switch>
+          <ruby-switch [(checked)]="concave">Concave inset</ruby-switch>
+          <ruby-switch [(checked)]="touchOnly">Touch only</ruby-switch>
           <div class="actions">
-            <button ruButton size="sm" variant="secondary" (click)="addItem()">Add</button>
-            <button ruButton size="sm" variant="secondary" [disabled]="boxes().length <= 2" (click)="removeItem()">Remove</button>
+            <button rubyButton size="sm" variant="secondary" (click)="addItem()">Add</button>
+            <button rubyButton size="sm" variant="secondary" [disabled]="boxes().length <= 2" (click)="removeItem()">Remove</button>
           </div>
         </div>
 
@@ -51,10 +51,10 @@ interface BoxItem {
           [class.vertical]="orientation() === 'vertical'"
           [class.concave]="concave()"
           [class.gapped]="touchOnly()"
-          ruShape
-          ruLayer="-1"
+          rubyShape
+          rubyLayer="-1"
         >
-          <ru-fuse
+          <ruby-fuse
             [items]="boxEls()"
             [on]="boxOn()"
             [paint]="paint()"
@@ -67,7 +67,7 @@ interface BoxItem {
               #box
               type="button"
               class="box"
-              ruInteractive
+              rubyInteractive
               [class.primary]="paint() === 'primary' && item.on"
               [attr.aria-pressed]="item.on"
               (click)="toggle(item.id)"
@@ -80,9 +80,9 @@ interface BoxItem {
 
       <sc-section title="Static pair with seam">
         <div class="pair">
-          <ru-fuse [items]="[first, second]" seam />
-          <button #first type="button" class="seg" ruInteractive>Prev</button>
-          <button #second type="button" class="seg" ruInteractive>Next</button>
+          <ruby-fuse [items]="[first, second]" seam />
+          <button #first type="button" class="seg" rubyInteractive>Prev</button>
+          <button #second type="button" class="seg" rubyInteractive>Next</button>
         </div>
       </sc-section>
     </sc-page>
@@ -160,15 +160,15 @@ interface BoxItem {
       color: var(--fg);
     }
     /* Labels sit over the fused pill, which does not move: no hover sink or press shift. */
-    :is(.box, .seg).ru-interactive:is([data-hover], [data-hot], [data-press]) {
+    :is(.box, .seg).ruby-interactive:is([data-hover], [data-hot], [data-press]) {
       transform: none;
     }
   `,
 })
 export class FusePage {
   protected readonly maxInfinity = Infinity;
-  protected readonly paint = signal<RuFusePaint>('control');
-  protected readonly orientation = signal<RuFuseOrientation>('horizontal');
+  protected readonly paint = signal<RubyFusePaint>('control');
+  protected readonly orientation = signal<RubyFuseOrientation>('horizontal');
   protected readonly seam = signal(false);
   protected readonly concave = signal(false);
   protected readonly touchOnly = signal(false);

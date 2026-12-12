@@ -1,58 +1,58 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RuRadio, RuRadioGroup, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RubyRadio, RubyRadioGroup, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-radio-page',
-  imports: [SC_KIT, RuRadioGroup, RuRadio, RuSegmented, RuToggle, RuSwitch, FormsModule, ScReadout],
+  imports: [SC_KIT, RubyRadioGroup, RubyRadio, RubySegmented, RubyToggle, RubySwitch, FormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Radio group" lede="Use the arrow keys to change the selection.">
       <sc-section title="Vertical">
-        <ru-radio-group value="week" aria-label="Digest">
+        <ruby-radio-group value="week" aria-label="Digest">
           @for (o of digests; track o.value) {
-            <ru-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ru-radio>
+            <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ o.label }}</ruby-radio>
           }
-        </ru-radio-group>
+        </ruby-radio-group>
       </sc-section>
 
       <sc-section title="Tweak">
+        <div class="controls">
+          <ruby-segmented [value]="orientation()" (valueChange)="orientation.set($event ?? 'vertical')" aria-label="Orientation">
+            <button rubyToggle="vertical">Vertical</button>
+            <button rubyToggle="horizontal">Horizontal</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="long">Long labels</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
-            <ru-radio-group value="week" [orientation]="orientation()" [disabled]="off()" aria-label="Digest">
+            <ruby-radio-group value="week" [orientation]="orientation()" [disabled]="off()" aria-label="Digest">
               @for (o of digests; track o.value) {
-                <ru-radio [value]="o.value" [disabled]="!!o.off">{{ long() ? o.label + ', sent at 9:00 in your time zone' : o.label }}</ru-radio>
+                <ruby-radio [value]="o.value" [disabled]="!!o.off">{{ long() ? o.label + ', sent at 9:00 in your time zone' : o.label }}</ruby-radio>
               }
-            </ru-radio-group>
-          </div>
-          <div class="controls">
-            <ru-segmented [value]="orientation()" (valueChange)="orientation.set($event ?? 'vertical')" aria-label="Orientation">
-              <button ruToggle="vertical">Vertical</button>
-              <button ruToggle="horizontal">Horizontal</button>
-            </ru-segmented>
-            <ru-switch [(checked)]="off">Disabled</ru-switch>
-            <ru-switch [(checked)]="long">Long labels</ru-switch>
+            </ruby-radio-group>
           </div>
         </div>
       </sc-section>
 
       <sc-section title="Disabled group">
-        <ru-radio-group value="day" disabled aria-label="Digest">
+        <ruby-radio-group value="day" disabled aria-label="Digest">
           @for (o of digests; track o.value) {
-            <ru-radio [value]="o.value">{{ o.label }}</ru-radio>
+            <ruby-radio [value]="o.value">{{ o.label }}</ruby-radio>
           }
-        </ru-radio-group>
+        </ruby-radio-group>
       </sc-section>
 
       <sc-section title="Horizontal, template form (ngModel)">
         <div class="col">
-          <ru-radio-group orientation="horizontal" [(ngModel)]="size" name="size" aria-label="Size">
-            <ru-radio value="s">Small</ru-radio>
-            <ru-radio value="m">Medium</ru-radio>
-            <ru-radio value="l">Large</ru-radio>
-          </ru-radio-group>
+          <ruby-radio-group orientation="horizontal" [(ngModel)]="size" name="size" aria-label="Size">
+            <ruby-radio value="s">Small</ruby-radio>
+            <ruby-radio value="m">Medium</ruby-radio>
+            <ruby-radio value="l">Large</ruby-radio>
+          </ruby-radio-group>
           <sc-readout [value]="size()" />
         </div>
       </sc-section>

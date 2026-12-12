@@ -2,9 +2,9 @@
  * Whether the user's last input was a key or the pointer. Keyboard-initiated moves repeat fast (a
  * held arrow key) and must land at once, so motion that follows them snaps instead of travelling.
  */
-export type RuModality = 'keyboard' | 'pointer';
+export type RubyModality = 'keyboard' | 'pointer';
 
-let last: RuModality = 'pointer';
+let last: RubyModality = 'pointer';
 let listening = false;
 
 /** Starts listening on the document. Safe to call many times and on the server. */
@@ -18,6 +18,6 @@ export function trackModality(): void {
 }
 
 /** The kind of input that came last. Call `trackModality()` once before reading it. */
-export function lastModality(): RuModality {
+export function lastModality(): RubyModality {
   return last;
 }

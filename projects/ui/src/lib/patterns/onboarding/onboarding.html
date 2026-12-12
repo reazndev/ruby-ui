@@ -1,56 +1,56 @@
-<div class="ru-ob" ruSurface="-1">
-  <header class="ru-ob-head">
-    <h3 class="ru-ob-heading">{{ heading() }}</h3>
-    <span class="ru-ob-count" [attr.aria-label]="doneCount() + ' of ' + total() + ' done'">
-      <ru-sliding-number [value]="doneCount()" /><span>/{{ total() }}</span>
+<div class="ruby-ob" rubySurface="-1">
+  <header class="ruby-ob-head">
+    <h3 class="ruby-ob-heading">{{ heading() }}</h3>
+    <span class="ruby-ob-count" [attr.aria-label]="doneCount() + ' of ' + total() + ' done'">
+      <ruby-sliding-number [value]="doneCount()" /><span>/{{ total() }}</span>
     </span>
   </header>
 
   @if (look() === 'ring') {
-    <div class="ru-ob-ring">
-      <ru-progress variant="ring" [value]="doneCount()" [max]="total()" [size]="72" showValue aria-label="Setup progress" />
-      <ru-content-swap class="ru-ob-next" [key]="next()?.id ?? 'done'" [direction]="1" distance="24px">
+    <div class="ruby-ob-ring">
+      <ruby-progress variant="ring" [value]="doneCount()" [max]="total()" [size]="72" showValue aria-label="Setup progress" />
+      <ruby-content-swap class="ruby-ob-next" [key]="next()?.id ?? 'done'" [direction]="1" distance="24px">
         @if (next(); as step) {
-          <span class="ru-ob-title">{{ step.title }}</span>
+          <span class="ruby-ob-title">{{ step.title }}</span>
           @if (step.description) {
-            <span class="ru-ob-desc">{{ step.description }}</span>
+            <span class="ruby-ob-desc">{{ step.description }}</span>
           }
           @if (step.action) {
-            <button ruButton variant="primary" size="sm" (click)="start.emit(step)">{{ step.action }}</button>
+            <button rubyButton variant="primary" size="sm" (click)="start.emit(step)">{{ step.action }}</button>
           }
         } @else {
-          <span class="ru-ob-title">You're all set</span>
+          <span class="ruby-ob-title">You're all set</span>
         }
-      </ru-content-swap>
+      </ruby-content-swap>
     </div>
-    <ru-step-track [steps]="track()" aria-label="Steps" />
+    <ruby-step-track [steps]="track()" aria-label="Steps" />
   } @else {
-    <ru-progress [value]="doneCount()" [max]="total()" aria-label="Setup progress" />
-    <ol class="ru-ob-steps">
+    <ruby-progress [value]="doneCount()" [max]="total()" aria-label="Setup progress" />
+    <ol class="ruby-ob-steps">
       @for (step of steps(); track step.id) {
         <li
-          class="ru-ob-step"
-          ruCollapsible
+          class="ruby-ob-step"
+          rubyCollapsible
           [open]="open() === step.id"
           [disabled]="step.done"
           (openChange)="openChange(step, $event)"
           [attr.data-done]="step.done ? '' : null"
           [attr.data-fresh]="fresh().has(step.id) ? '' : null"
         >
-          <button type="button" class="ru-ob-row" ruCollapsibleTrigger ruInteractive>
-            <ru-icon class="ru-ob-check" [icon]="step.done ? icons.done : icons.todo" morph="stagger" />
-            <span class="ru-ob-title">{{ step.title }}</span>
+          <button type="button" class="ruby-ob-row" rubyCollapsibleTrigger rubyInteractive>
+            <ruby-icon class="ruby-ob-check" [icon]="step.done ? icons.done : icons.todo" morph="stagger" />
+            <span class="ruby-ob-title">{{ step.title }}</span>
           </button>
-          <ru-collapsible-content>
-            <div class="ru-ob-detail">
+          <ruby-collapsible-content>
+            <div class="ruby-ob-detail">
               @if (step.description) {
-                <p class="ru-ob-desc">{{ step.description }}</p>
+                <p class="ruby-ob-desc">{{ step.description }}</p>
               }
               @if (step.action) {
-                <button ruButton variant="primary" size="sm" (click)="start.emit(step)">{{ step.action }}</button>
+                <button rubyButton variant="primary" size="sm" (click)="start.emit(step)">{{ step.action }}</button>
               }
             </div>
-          </ru-collapsible-content>
+          </ruby-collapsible-content>
         </li>
       }
     </ol>

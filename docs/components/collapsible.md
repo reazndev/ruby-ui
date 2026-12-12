@@ -1,8 +1,8 @@
 ---
 name: Collapsible
 group: Disclosure and lists
-classes: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent]
-selectors: [[ruCollapsible], ru-collapsible, [ruCollapsibleTrigger], ru-collapsible-content, [ruCollapsibleContent]]
+classes: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent]
+selectors: [[rubyCollapsible], ruby-collapsible, [rubyCollapsibleTrigger], ruby-collapsible-content, [rubyCollapsibleContent]]
 showcase: /disp-collapsible
 summary: One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced"
 layer: none (the trigger is an inline row with a hover fill)
@@ -12,7 +12,7 @@ related: [accordion, animate-height, reasoning-and-tool-call, settings]
 # Collapsible
 
 Shows and hides one block of content. Behavior and ARIA come from the ng-primitives collapsible,
-and the height animates through `ruAnimateHeight`.
+and the height animates through `rubyAnimateHeight`.
 
 ## Use it when / not when
 
@@ -25,14 +25,14 @@ and the height animates through `ruAnimateHeight`.
 ## Quick start
 
 ```ts
-import { RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon, ruChevronDown } from '@reazndev/ruby-ui';
-// imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon]
+import { RubyCollapsibleImports, RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui';
+// imports: [RubyCollapsibleImports, RubyIcon]
 ```
 
 ```html
-<div ruCollapsible>
-  <button ruCollapsibleTrigger>Advanced <ru-icon class="ru-chevron" [icon]="ruChevronDown" /></button>
-  <ru-collapsible-content>Retries, timeouts and the region used for new deploys.</ru-collapsible-content>
+<div rubyCollapsible>
+  <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+  <ruby-collapsible-content>Retries, timeouts and the region used for new deploys.</ruby-collapsible-content>
 </div>
 ```
 
@@ -41,9 +41,9 @@ import { RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon, ruCh
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruCollapsible], ru-collapsible` (RuCollapsible) | from primitive: open, defaultOpen, disabled<br>outputs from primitive: (openChange) |
-| `[ruCollapsibleTrigger]` (RuCollapsibleTrigger) | – |
-| `ru-collapsible-content, [ruCollapsibleContent]` (RuCollapsibleContent) | – |
+| `[rubyCollapsible], ruby-collapsible` (RubyCollapsible) | from primitive: open, defaultOpen, disabled<br>outputs from primitive: (openChange) |
+| `[rubyCollapsibleTrigger]` (RubyCollapsibleTrigger) | – |
+| `ruby-collapsible-content, [rubyCollapsibleContent]` (RubyCollapsibleContent) | – |
 <!-- api:end -->
 
 ## Options
@@ -51,24 +51,24 @@ import { RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon, ruCh
 - `[(open)]`: two-way open state. Leave it unbound for an uncontrolled collapsible.
 - `defaultOpen`: starts open without binding state.
 - `disabled`: the trigger dims and stops toggling.
-- `.ru-chevron`: give an icon inside the trigger this class and it turns over with ease-out
+- `.ruby-chevron`: give an icon inside the trigger this class and it turns over with ease-out
   when open. It is a class, not an input.
 
 ## Patterns
 
 ```html
 <!-- Controlled, with a disabled switch -->
-<div ruCollapsible [(open)]="open" [disabled]="locked()">
-  <button ruCollapsibleTrigger>Advanced <ru-icon class="ru-chevron" [icon]="ruChevronDown" /></button>
-  <ru-collapsible-content>
+<div rubyCollapsible [(open)]="open" [disabled]="locked()">
+  <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+  <ruby-collapsible-content>
     <p>Retries, timeouts and the region used for new deploys.</p>
-  </ru-collapsible-content>
+  </ruby-collapsible-content>
 </div>
 
 <!-- Starts open -->
-<div ruCollapsible defaultOpen>
-  <button ruCollapsibleTrigger>Release notes <ru-icon class="ru-chevron" [icon]="ruChevronDown" /></button>
-  <ru-collapsible-content><p>…</p></ru-collapsible-content>
+<div rubyCollapsible defaultOpen>
+  <button rubyCollapsibleTrigger>Release notes <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
+  <ruby-collapsible-content><p>…</p></ruby-collapsible-content>
 </div>
 ```
 
@@ -86,13 +86,13 @@ import { RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon, ruCh
 - `aria-expanded`, `aria-controls`, keyboard (Enter and Space) and the closed state come from
   ng-primitives. Use a real `<button>` as the trigger.
 - Closed content is hidden with `until-found`, so browser find-in-page can still open it.
-- Motion: height animates with `ruAnimateHeight`, the content fades and unblurs on open and
+- Motion: height animates with `rubyAnimateHeight`, the content fades and unblurs on open and
   blurs out on close, the chevron turns with ease-out. All of it follows the global speed and
   is instant at speed 0.
 
 ## Gotchas
 
-- `ru-collapsible-content` clips its overflow, so focus rings and shadows of children at its edge
+- `ruby-collapsible-content` clips its overflow, so focus rings and shadows of children at its edge
   get cut. Leave a little padding inside.
-- Trigger and content must sit inside the same `ruCollapsible` element.
+- Trigger and content must sit inside the same `rubyCollapsible` element.
 - The trigger's look sits at zero specificity (`:where`), so any class you add overrides it.

@@ -1,33 +1,35 @@
 import { ChangeDetectionStrategy, Component, Directive, ElementRef, ViewEncapsulation, inject, input } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { NgpSearch, NgpSearchClear } from 'ng-primitives/search';
-import { RuShape } from '../foundations/shape';
-import { RuIcon, ruX } from '../icons';
+import { RubyField, RubyInput } from './field';
+import { RubyShape } from '../foundations/shape';
+import { rubyX } from '../icons';
 import { matchesShortcut } from './shortcut';
+import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
 
 /**
- * Turns a `ru-field` into a search field (ng-primitives search): Escape clears it, and the clear
+ * Turns a `ruby-field` into a search field (ng-primitives search): Escape clears it, and the clear
  * button fades in once there is text while the Kbd hint fades out. The attribute value is an
  * optional global shortcut that focuses the field.
  *
- *   <ru-field ruSearch="mod+k">
- *     <ru-icon [icon]="ruSearch" />
- *     <input ruInput type="search" placeholder="Search" aria-label="Search" />
- *     <button ruSearchClear></button>
- *     <ru-kbd keys="mod+k" />
- *   </ru-field>
+ *   <ruby-field rubySearch="mod+k">
+ *     <ruby-icon [icon]="rubySearch" />
+ *     <input rubyInput type="search" placeholder="Search" aria-label="Search" />
+ *     <button rubySearchClear></button>
+ *     <ruby-kbd keys="mod+k" />
+ *   </ruby-field>
  */
 @Directive({
-  selector: 'ru-field[ruSearch]',
+  selector: 'ruby-field[rubySearch]',
   hostDirectives: [NgpSearch],
   host: {
-    class: 'ru-search',
+    class: 'ruby-search',
     '(document:keydown)': 'focusOnShortcut($event)',
   },
 })
-export class RuSearch {
+export class RubySearch {
   /** A shortcut such as `mod+k` that focuses the field from anywhere; empty for none. */
-  readonly shortcut = input('', { alias: 'ruSearch' });
+  readonly shortcut = input('', { alias: 'rubySearch' });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
@@ -51,26 +53,27 @@ export class RuSearch {
  * takes focus: pressing it keeps the caret in the input, so the user can type the next query.
  */
 @Component({
-  selector: 'button[ruSearchClear]',
-  imports: [RuIcon],
+  selector: 'button[rubySearchClear]',
+  imports: [RubyButtonBody],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [NgpButton, NgpSearchClear, RuShape],
+  hostDirectives: [NgpButton, NgpSearchClear, RubyShape],
   host: {
-    class: 'ru-btn ru-btn-only-icon ru-interactive ru-search-clear',
+    class: 'ruby-btn-only-icon ruby-search-clear',
     type: 'button',
-    'data-variant': 'ghost',
-    'data-size': 'sm',
     'data-round': '',
     '[attr.aria-label]': 'label()',
     '(mousedown)': '$event.preventDefault()',
     '(click)': 'search?.focus()',
   },
-  template: `<span class="ru-btn-body"><ru-icon [icon]="icon" /></span>`,
-  styleUrl: '../actions/button.scss',
+  template: `<span rubyButtonBody [icon]="icon"></span>`,
 })
-export class RuSearchClear {
+export class RubySearchClear extends RubyButtonFace {
+  protected readonly size = () => 'sm' as const;
+  protected readonly faceVariant = () => 'ghost' as const;
   readonly label = input('Clear search', { alias: 'aria-label' });
-  protected readonly icon = ruX;
-  protected readonly search = inject(RuSearch, { optional: true });
+  protected readonly icon = rubyX;
+  protected readonly search = inject(RubySearch, { optional: true });
 }
+
+export const RubySearchImports = [RubySearch, RubyField, RubyInput, RubySearchClear] as const;

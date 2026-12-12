@@ -3,15 +3,15 @@
 @include p.host;
 
 :host {
-  --ru-pre-bg: var(--page);
-  --ru-pre-fg: var(--fg);
+  --ruby-pre-bg: var(--page);
+  --ruby-pre-fg: var(--fg);
   font-family: inherit;
 }
 
 .panel {
   @include p.fill;
   overflow: visible;
-  fill: var(--ru-pre-bg);
+  fill: var(--ruby-pre-bg);
   // The panel sits above the page: its moving edge casts a soft shadow onto what it reveals.
   filter: drop-shadow(0 6px 18px rgb(0 0 0 / calc(0.28 * var(--depth, 0.6))));
 }
@@ -21,7 +21,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--ru-pre-fg);
+  color: var(--ruby-pre-fg);
   font-size: clamp(28px, 9cqw, 64px);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -35,7 +35,7 @@
   align-items: center;
   gap: 0.3em;
   white-space: nowrap;
-  animation: ru-word-in var(--t-hover) var(--ease-out) backwards;
+  animation: ruby-word-in var(--t-hover) var(--ease-out) backwards;
 
   &::before {
     content: '';
@@ -46,19 +46,19 @@
   }
 
   &.first {
-    animation: ru-word-first calc(var(--t-morph) * 1.4) var(--ease-out) backwards;
+    animation: ruby-word-first calc(var(--t-morph) * 1.4) var(--ease-out) backwards;
   }
 }
 
 // Not from 0: the old word is already gone, so a fully clear first frame would flash an empty panel.
-@keyframes ru-word-in {
+@keyframes ruby-word-in {
   from {
     opacity: 0.4;
     filter: blur(4px);
   }
 }
 
-@keyframes ru-word-first {
+@keyframes ruby-word-first {
   from {
     opacity: 0;
     filter: blur(6px);

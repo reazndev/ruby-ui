@@ -1,6 +1,6 @@
 @use '../../../../styles/shape';
 
-.ru-nav-menu {
+.ruby-nav-menu {
   --nav-join: 12px;
   --tab-join: var(--nav-join);
   --trig-h: var(--h-md);
@@ -11,10 +11,10 @@
   @media (max-width: 639.98px) { --trig-h: var(--h-lg); }
 
   // Popups stay on top of sibling surfaces.
-  &:has(.ru-nav-viewport[data-open]) { z-index: var(--z-popover); }
+  &:has(.ruby-nav-viewport[data-open]) { z-index: var(--z-popover); }
 }
 
-.ru-nav-list {
+.ruby-nav-list {
   position: relative;
   z-index: 2;
   display: flex;
@@ -22,9 +22,9 @@
   padding: 4px;
 }
 
-.ru-nav-entry { display: flex; }
+.ruby-nav-entry { display: flex; }
 
-.ru-nav-trigger {
+.ruby-nav-trigger {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -47,14 +47,14 @@
   &:is(:disabled, [data-disabled]) { opacity: var(--disabled-opacity); cursor: not-allowed; }
 }
 
-.ru-nav-chevron {
+.ruby-nav-chevron {
   font-size: 13px;
   color: var(--fg-3);
   transition: transform var(--t-move) var(--ease-spring);
   [data-open] > & { transform: rotate(180deg); }
 }
 
-.ru-nav-hover {
+.ruby-nav-hover {
   z-index: 0;
   border-radius: var(--r);
   background: var(--hover-fill);
@@ -63,12 +63,12 @@
 }
 
 // Invisible: the morph panel's join follows it from trigger to trigger.
-.ru-nav-join {
+.ruby-nav-join {
   border-radius: calc(var(--trig-h) / 2) calc(var(--trig-h) / 2) 0 0;
   &[data-empty] { visibility: visible; }
 }
 
-.ru-nav-viewport {
+.ruby-nav-viewport {
   position: absolute;
   left: 0;
   top: calc(100% + 6px);
@@ -94,7 +94,7 @@
   &[data-still] { transition: none; }
 }
 
-.ru-nav-surface {
+.ruby-nav-surface {
   @include shape.paint('f1');
   position: absolute;
   inset: 0;
@@ -103,7 +103,7 @@
   :not([data-open]) > & { transform: scale(0.97); }
 }
 
-.ru-nav-clip {
+.ruby-nav-clip {
   position: absolute;
   inset: var(--band, 0) 0 0 0;
   overflow: clip;
@@ -111,7 +111,7 @@
   [data-open] & { pointer-events: auto; }
 }
 
-.ru-nav-body {
+.ruby-nav-body {
   position: absolute;
   left: 0;
   top: 0;
@@ -121,9 +121,9 @@
   padding: 8px;
 }
 
-.ru-nav-content { outline: none; }
+.ruby-nav-content { outline: none; }
 
-.ru-nav-link {
+.ruby-nav-link {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -141,8 +141,8 @@
 }
 
 // Morph: the panel grows out of the open trigger.
-.ru-nav-menu[data-variant='morph'] {
-  .ru-nav-viewport { top: 0; }
-  .ru-nav-surface { transform-origin: top center; }
-  &:has(.ru-nav-viewport[data-open]) .ru-nav-hover { opacity: 0; }
+.ruby-nav-menu[data-variant='morph'] {
+  .ruby-nav-viewport { top: 0; }
+  .ruby-nav-surface { transform-origin: top center; }
+  &:has(.ruby-nav-viewport[data-open]) .ruby-nav-hover { opacity: 0; }
 }

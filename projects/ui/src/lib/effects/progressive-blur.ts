@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { loadEffectStyles } from './styles';
 
-export type RuProgressiveBlurSide = 'top' | 'bottom' | 'left' | 'right';
+export type RubyProgressiveBlurSide = 'top' | 'bottom' | 'left' | 'right';
 
 const LAYERS = 6;
-const TOWARD: Record<RuProgressiveBlurSide, string> = {
+const TOWARD: Record<RubyProgressiveBlurSide, string> = {
   top: 'to top',
   bottom: 'to bottom',
   left: 'to left',
@@ -14,26 +14,26 @@ const TOWARD: Record<RuProgressiveBlurSide, string> = {
 /**
  * A blur that grows toward one edge of its positioned parent: stacked backdrop blurs, each
  * doubling and masked to its own band. Supports all four edges (`top`, `bottom`, `left`, `right`).
- * Set `--ru-blur-size` (or `height`/`width` on the host) to control how far the blur reaches.
+ * Set `--ruby-blur-size` (or `height`/`width` on the host) to control how far the blur reaches.
  *
- *   <div class="scroll-area"> … <ru-progressive-blur side="bottom" /></div>
+ *   <div class="scroll-area"> … <ruby-progressive-blur side="bottom" /></div>
  */
 @Component({
-  selector: 'ru-progressive-blur',
+  selector: 'ruby-progressive-blur',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (layer of layers(); track $index) {
-      <span class="ru-pblur-layer" [style.backdrop-filter]="layer.filter" [style.mask-image]="layer.mask"></span>
+      <span class="ruby-pblur-layer" [style.backdrop-filter]="layer.filter" [style.mask-image]="layer.mask"></span>
     }
   `,
   host: {
-    class: 'ru-progressive-blur',
+    class: 'ruby-progressive-blur',
     'aria-hidden': 'true',
     '[attr.data-side]': 'side()',
   },
 })
-export class RuProgressiveBlur {
-  readonly side = input<RuProgressiveBlurSide>('bottom');
+export class RubyProgressiveBlur {
+  readonly side = input<RubyProgressiveBlurSide>('bottom');
   /** Blur at the edge, in px. */
   readonly blur = input(12);
 

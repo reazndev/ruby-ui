@@ -8,11 +8,11 @@ import {
   inject,
 } from '@angular/core';
 import { injectDatePickerWeek, injectDateRangePickerState } from 'ng-primitives/date-picker';
-import { RuShape, ShapeKind } from '../foundations/shape';
+import { RubyShape, ShapeKind } from '../foundations/shape';
 import { dayKey } from './dates';
 
 /** The day under the pointer in a calendar, provided by the month view for the range preview. */
-export const RU_CALENDAR_HOVER = new InjectionToken<WritableSignal<Date | null>>('RU_CALENDAR_HOVER');
+export const RUBY_CALENDAR_HOVER = new InjectionToken<WritableSignal<Date | null>>('RUBY_CALENDAR_HOVER');
 
 /** The part of the range inside one week row, as column indices 0–6. */
 export interface RangeSpan {
@@ -52,21 +52,21 @@ export function rangeBandShape(span: RangeSpan): ShapeKind {
  * days, so a range over several weeks is one band per row.
  */
 @Component({
-  selector: 'ru-range-band',
-  imports: [RuShape],
+  selector: 'ruby-range-band',
+  imports: [RubyShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-cal-band-host', 'aria-hidden': 'true' },
+  host: { class: 'ruby-cal-band-host', 'aria-hidden': 'true' },
   template: `
     @if (kind(); as kind) {
-      <span class="ru-cal-band" [ruShape]="kind"></span>
+      <span class="ruby-cal-band" [rubyShape]="kind"></span>
     }
   `,
 })
-export class RuRangeBand {
+export class RubyRangeBand {
   private readonly week = injectDatePickerWeek<Date>();
   private readonly range = injectDateRangePickerState<Date>();
-  private readonly hover = inject(RU_CALENDAR_HOVER);
+  private readonly hover = inject(RUBY_CALENDAR_HOVER);
 
   /**
    * The picked range, or while only the start is picked, the preview to the day under the pointer

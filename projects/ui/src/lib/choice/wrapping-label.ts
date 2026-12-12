@@ -2,7 +2,7 @@ import { DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
 
 /**
  * Lets a choice control sit inside a `<label>` the way a native input does. Custom elements are not
- * labelable, so `<label>Wi-Fi <ru-switch /></label>` would leave the switch unnamed and a click on
+ * labelable, so `<label>Wi-Fi <ruby-switch /></label>` would leave the switch unnamed and a click on
  * the text would do nothing. When the host has no name of its own (projected text, `aria-label` or
  * `aria-labelledby`), it takes the label's text as its `aria-label` and follows later changes, and
  * a click on the label's text clicks the control. Call from the control's constructor.

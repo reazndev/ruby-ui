@@ -22,11 +22,11 @@ const SAMPLE_WINDOW = 90;
  * Works only while the menu is a sheet (`SHEET`).
  */
 @Directive({
-  selector: '[ruSheetDrag]',
+  selector: '[rubySheetDrag]',
   host: { '(pointerdown)': 'press($event)' },
 })
-export class RuSheetDrag {
-  readonly sheet = input.required<HTMLElement>({ alias: 'ruSheetDrag' });
+export class RubySheetDrag {
+  readonly sheet = input.required<HTMLElement>({ alias: 'rubySheetDrag' });
   /** The sheet was dragged away; it is already on its way out. */
   readonly dismissed = output<void>();
 

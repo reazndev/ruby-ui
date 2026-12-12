@@ -1,4 +1,4 @@
-export const RU_EASE = {
+export const RUBY_EASE = {
   out: 'cubic-bezier(.23, 1, .32, 1)',
   io: 'cubic-bezier(.65, 0, .35, 1)',
 } as const;
@@ -24,5 +24,5 @@ function cubicBezierEasing(css: string): Easing {
   };
 }
 
-export const easeOut = cubicBezierEasing(RU_EASE.out);
-export const easeIo = cubicBezierEasing(RU_EASE.io);
+export const easeOut = cubicBezierEasing(RUBY_EASE.out);
+export const easeIo = cubicBezierEasing(RUBY_EASE.io);

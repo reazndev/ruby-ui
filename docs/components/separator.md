@@ -1,8 +1,8 @@
 ---
 name: Separator
 group: Layout and surfaces
-classes: [RuSeparator]
-selectors: [ru-separator]
+classes: [RubySeparator]
+selectors: [ruby-separator]
 showcase: /lay-separator
 summary: A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate
 layer: none
@@ -16,23 +16,23 @@ A 1px divider in the row-line color, horizontal by default, announced to assisti
 ## Use it when / not when
 
 - Two groups in a card or list that spacing alone makes look merged.
-- Groups inside a toolbar: use the toolbar's own `ru-toolbar-separator` in [toolbar](toolbar.md).
+- Groups inside a toolbar: use the toolbar's own `ruby-toolbar-separator` in [toolbar](toolbar.md).
 - Two areas the user resizes: [split-pane](split-pane.md).
 - Space between sections: a gap in [stack-cluster-grid](stack-cluster-grid.md), not a line.
 
 ## Quick start
 
 ```ts
-import { RuCard, RuSeparator } from '@reazndev/ruby-ui';
-// imports: [RuCard, RuSeparator]
+import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui';
+// imports: [RubyCardImports, RubySeparator]
 ```
 
 ```html
-<ru-card>
+<ruby-card>
   <span>Notifications</span>
-  <ru-separator />
+  <ruby-separator />
   <span>Mentions and replies</span>
-</ru-card>
+</ruby-card>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuCard, RuSeparator } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-separator` | from primitive: orientation |
+| `ruby-separator` | from primitive: orientation |
 <!-- api:end -->
 
 ## Options
@@ -55,14 +55,14 @@ import { RuCard, RuSeparator } from '@reazndev/ruby-ui';
 ```html
 <!-- Vertical divider between icon groups in a row with a fixed height -->
 <div class="tools">
-  <button ruIconButton [icon]="bold" aria-label="Bold"></button>
-  <button ruIconButton [icon]="italic" aria-label="Italic"></button>
-  <ru-separator orientation="vertical" />
-  <button ruIconButton [icon]="link" aria-label="Link"></button>
+  <button rubyIconButton [icon]="bold" aria-label="Bold"></button>
+  <button rubyIconButton [icon]="italic" aria-label="Italic"></button>
+  <ruby-separator orientation="vertical" />
+  <button rubyIconButton [icon]="link" aria-label="Link"></button>
 </div>
 ```
 
-Set the row in CSS: `.tools { display: flex; align-items: center; height: 34px; } .tools ru-separator { margin: 6px; }`.
+Set the row in CSS: `.tools { display: flex; align-items: center; height: 34px; } .tools ruby-separator { margin: 6px; }`.
 
 ## Design advice
 

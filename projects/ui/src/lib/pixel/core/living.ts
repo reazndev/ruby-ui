@@ -9,7 +9,7 @@
  *   3. ascii mode: the same strands again, writing their heading; one texel per 5×7 cell with the
  *      cell's color and mean heading; then the glyphs at device pixels.
  */
-import { RU_DURATION } from '../../foundations/motion/motion';
+import { RUBY_DURATION } from '../../foundations/motion/motion';
 import { GlProgram, glDraw, glProgram } from './gl';
 import { GLYPH_H, GLYPH_W, glyphAtlas } from './living-glyphs';
 import { LivingMaps, deriveMaps } from './living-maps';
@@ -148,12 +148,12 @@ class LivingGl {
     const maxSamples = gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES) as Int32Array | null;
     const samples = Math.min(4, maxSamples?.[0] ?? 0);
 
-    this.ground = glProgram(gl, GROUND_FRAG, FIELD_UNIFORMS, 'ruLivingAscii:ground');
-    this.strand = glProgram(gl, STRAND_FRAG, FIELD_UNIFORMS, 'ruLivingAscii:strand', STRAND_VERT);
-    this.dir = glProgram(gl, DIR_FRAG, FIELD_UNIFORMS, 'ruLivingAscii:dir', STRAND_VERT);
-    this.grade = glProgram(gl, GRADE_FRAG, ['uField', 'uFrame'], 'ruLivingAscii:grade');
-    this.reduce = glProgram(gl, REDUCE_FRAG, ['uField', 'uDir'], 'ruLivingAscii:reduce');
-    this.glyphs = glProgram(gl, GLYPH_FRAG, ['uCells', 'uAtlas', 'uRes', 'uScale', 'uCover'], 'ruLivingAscii:glyphs');
+    this.ground = glProgram(gl, GROUND_FRAG, FIELD_UNIFORMS, 'rubyLivingAscii:ground');
+    this.strand = glProgram(gl, STRAND_FRAG, FIELD_UNIFORMS, 'rubyLivingAscii:strand', STRAND_VERT);
+    this.dir = glProgram(gl, DIR_FRAG, FIELD_UNIFORMS, 'rubyLivingAscii:dir', STRAND_VERT);
+    this.grade = glProgram(gl, GRADE_FRAG, ['uField', 'uFrame'], 'rubyLivingAscii:grade');
+    this.reduce = glProgram(gl, REDUCE_FRAG, ['uField', 'uDir'], 'rubyLivingAscii:reduce');
+    this.glyphs = glProgram(gl, GLYPH_FRAG, ['uCells', 'uAtlas', 'uRes', 'uScale', 'uCover'], 'rubyLivingAscii:glyphs');
 
     this.img = this.texture(gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR);
     this.map = this.texture(gl.LINEAR, gl.LINEAR);
@@ -381,7 +381,7 @@ export class LivingAscii {
   private stepGust(f: PixelFrame): boolean {
     const g = this.gust;
     const target = this.options.pointer && this.aim.on ? 1 : 0;
-    const span = f.speed * RU_DURATION.enter;
+    const span = f.speed * RUBY_DURATION.enter;
     const k = span > 0 ? Math.min(1, f.dt / span) : 1;
     g.strength += (target - g.strength) * k;
     // The motion fades unless the pointer keeps moving.

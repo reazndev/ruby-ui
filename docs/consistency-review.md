@@ -24,7 +24,7 @@ different pages at DPR 2. Sheets (light and dark of each) are in
 
 Clean already: no `@Input(`/`@Output(`, every `@Component` is `OnPush`, focus rings are the shaped
 ruby ring on every shaped control (focus sheet), hover rows use `--hover-fill` almost everywhere,
-sliding thumbs all go through `ruIndicator`, and floats all open through `floatMotion()`.
+sliding thumbs all go through `rubyIndicator`, and floats all open through `floatMotion()`.
 
 ---
 
@@ -83,7 +83,7 @@ Sidebar rows use the density tokens. **Needs the user's call:** the sketch has f
 
 ### H3. Disabled segmented option is not dimmed
 
-`choice/toggles.scss:47-49` sets only `cursor` on `.ru-toggle[data-disabled]`. The item keeps opacity 1
+`choice/toggles.scss:47-49` sets only `cursor` on `.ruby-toggle[data-disabled]`. The item keeps opacity 1
 and the same `--fg-2` as every unselected option, so "Week" on the segmented page looks enabled
 (`disabled-light.png`, "segmented: opacity 1").
 
@@ -91,11 +91,11 @@ and the same `--fg-2` as every unselected option, so "Week" on the segmented pag
 
 ### H4. `:not(:first-child)` on items inside a shaped parent
 
-`signature/split-accordion/split-accordion.scss:49`: `.ru-split-item` sits in the shaped
-`.ru-split-stack` (`split-accordion.ts:85-94`), whose first child is the engine's `<svg>`. Verified:
+`signature/split-accordion/split-accordion.scss:49`: `.ruby-split-item` sits in the shaped
+`.ruby-split-stack` (`split-accordion.ts:85-94`), whose first child is the engine's `<svg>`. Verified:
 opening the first item gives it `margin-top: 10px` (first child is `svg`).
 
-**Standard:** `:not(:first-of-type)` (or `* + .ru-split-item:is(...)` written so the svg can't
+**Standard:** `:not(:first-of-type)` (or `* + .ruby-split-item:is(...)` written so the svg can't
 match). Also check `data/timeline.scss:26,29,55,99,125` and `data/table.scss:137-148` if their
 parents ever become shaped (they are not today).
 
@@ -175,8 +175,8 @@ in `_theme.scss`) and `--scrim-soft` for the spotlight variant.
 
 ### M7. Hard-coded easing keywords and colors in TS/SCSS
 
-- Easing keywords bypass `RU_EASE`: `overlays/dialog.ts:176` (`'ease-out'`), `extras/tag-input.ts:277`
-  (`'ease-in-out'`), `effects/pointer.ts:20` (`ease-out`). **Standard:** `RU_EASE.out` / `RU_EASE.io`.
+- Easing keywords bypass `RUBY_EASE`: `overlays/dialog.ts:176` (`'ease-out'`), `extras/tag-input.ts:277`
+  (`'ease-in-out'`), `effects/pointer.ts:20` (`ease-out`). **Standard:** `RUBY_EASE.out` / `RUBY_EASE.io`.
 - Plain white/black: `pickers/color-picker.scss:26-27,61,65-66,75,104-105,123-124` (thumb ring and
   shadows, not scaled by `--depth`/`--hl` in two spots), `showpiece/cursor/cursor.scss:138`,
   `actions/button-group.scss:12-14` (primary seams), dead fallbacks `var(--pri-fg, #fff)` in

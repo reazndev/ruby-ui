@@ -1,34 +1,23 @@
+@use '../../overlays/modal';
+
 @use '../../../../styles/text';
 
 // Command menu. The panel is portaled into the body, so the styles are global and prefixed.
 
-.ru-command-menu {
+.ruby-command-menu {
   display: contents;
 }
 
 // The palette sits near the top so the field never moves while the list grows and shrinks under it.
-.ru-cmd-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
+.ruby-cmd-backdrop {
+  @include modal.backdrop($blur: 4px);
   display: grid;
   justify-items: center;
   align-items: start;
   padding: 14vh 16px 16px;
-  background: var(--scrim);
-  -webkit-backdrop-filter: blur(4px) saturate(1.1);
-  backdrop-filter: blur(4px) saturate(1.1);
-  opacity: 0;
-  transition: opacity var(--t-enter) var(--ease-out);
-
-  &[data-enter] { opacity: 1; }
-  &[data-exit] {
-    opacity: 0;
-    transition-duration: var(--t-hover);
-  }
 }
 
-.ru-cmd {
+.ruby-cmd {
   --cmd-w: 560px;
   --cmd-list-h: 340px;
   --cmd-row: calc(40px * var(--density));
@@ -62,7 +51,7 @@
 // Opened by its shortcut there is no trigger to grow from: the palette appears in place, at once
 // nearly full size. The phone sheet rises either way.
 @media not all and (max-width: 640px) {
-  .ru-cmd[data-in-place] {
+  .ruby-cmd[data-in-place] {
     transition-duration: var(--t-hover);
 
     &:not([data-enter], [data-exit]) { transform: scale(0.98); }
@@ -70,7 +59,7 @@
 }
 
 // Head: search icon (or the page crumb), the field and the Escape hint.
-.ru-cmd-head {
+.ruby-cmd-head {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -78,12 +67,12 @@
   padding: 0 14px 0 16px;
   border-bottom: 1px solid var(--row-line);
 
-  > ru-icon { flex: none; font-size: 18px; color: var(--fg-3); }
+  > ruby-icon { flex: none; font-size: 18px; color: var(--fg-3); }
 }
 
-.ru-cmd-close.ru-btn { display: none; }
+.ruby-cmd-close.ruby-btn { display: none; }
 
-.ru-cmd-input {
+.ruby-cmd-input {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -100,58 +89,57 @@
 
 // The page crumb: the page's name; a click goes back. It arrives from where the row was, its name
 // swaps in the direction of travel, and it leaves in place, out of the flow so nothing waits on it.
-.ru-cmd-crumb {
+.ruby-cmd-crumb {
   flex: none;
   max-width: 45%;
   margin-left: -8px;
-  animation: ru-cmd-crumb-in var(--t-enter) var(--ease-spring);
+  animation: ruby-cmd-crumb-in var(--t-enter) var(--ease-spring);
 
   // `safe` keeps a long name start-aligned, so the back icon is never cut on the left.
-  .ru-btn-body {
+  .ruby-btn-body {
     min-width: 0;
     justify-content: safe center;
   }
   // Only the name fades. It is a block so Firefox, which cannot fade, shows its "…" instead of a
   // hard cut; every box around it may shrink below its text.
-  ru-content-swap {
+  ruby-content-swap {
     min-width: 0;
     grid-template-columns: minmax(0, auto);
   }
-  .ru-swap-body {
+  .ruby-swap-body {
     display: block;
     justify-self: stretch;
     min-width: 0;
     @include text.truncate;
   }
 }
-.ru-cmd-crumb.ru-cmd-crumb-out {
+.ruby-cmd-crumb.ruby-cmd-crumb-out {
   position: absolute;
   pointer-events: none;
-  animation: ru-cmd-crumb-out var(--t-hover) var(--ease-out) forwards;
+  animation: ruby-cmd-crumb-out var(--t-hover) var(--ease-out) forwards;
 }
-@keyframes ru-cmd-crumb-in {
+@keyframes ruby-cmd-crumb-in {
   from { opacity: 0; transform: translateX(8px) scale(0.92); }
 }
-@keyframes ru-cmd-crumb-out {
+@keyframes ruby-cmd-crumb-out {
   to { opacity: 0; transform: translateX(8px) scale(0.92); }
 }
 
-.ru-cmd-list {
+.ruby-cmd-list {
   max-height: var(--cmd-list-h);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  @include modal.scroll;
   scroll-padding: 8px;
   scrollbar-width: thin;
 }
 
-// Pages slide in the direction of travel (ru-content-swap); the list is a column.
-.ru-cmd-pages.ru-content-swap {
+// Pages slide in the direction of travel (ruby-content-swap); the list is a column.
+.ruby-cmd-pages.ruby-content-swap {
   display: grid;
   justify-items: stretch;
   padding: 6px;
 
-  > .ru-swap-body,
-  > .ru-swap-ghost {
+  > .ruby-swap-body,
+  > .ruby-swap-ghost {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -159,28 +147,28 @@
   }
 }
 
-.ru-cmd-section + .ru-cmd-section { margin-top: 4px; }
+.ruby-cmd-section + .ruby-cmd-section { margin-top: 4px; }
 
-.ru-cmd-heading {
+.ruby-cmd-heading {
   padding: 8px 10px 4px;
   color: var(--fg-3);
   font: 600 11px var(--font);
 }
 
-// Rows are option-list rows (`ru-option-list`: the sliding highlight and no dead zones), a little
+// Rows are option-list rows (`ruby-option-list`: the sliding highlight and no dead zones), a little
 // taller than in a select.
-.ru-cmd-options.ru-option-list {
+.ruby-cmd-options.ruby-option-list {
   overflow: visible;
   --opt-h: var(--cmd-row);
 }
-.ru-option.ru-cmd-item {
+.ruby-option.ruby-cmd-item {
   padding: 0 10px;
 
-  > .ru-kbd { flex: none; }
+  > .ruby-kbd { flex: none; }
 }
 
 // Pages above a command found by a search: "Theme › Dark".
-.ru-cmd-path {
+.ruby-cmd-path {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -188,14 +176,14 @@
   margin-right: -6px;
   color: var(--fg-3);
 
-  > ru-icon { font-size: 12px; }
+  > ruby-icon { font-size: 12px; }
 }
-.ru-cmd-chevron { flex: none; font-size: 15px; color: var(--fg-3); }
+.ruby-cmd-chevron { flex: none; font-size: 15px; color: var(--fg-3); }
 
-.ru-cmd-options .ru-option-empty { padding: 28px 0 30px; }
+.ruby-cmd-options .ruby-option-empty { padding: 28px 0 30px; }
 
 // Footer: key hints and the action panel button.
-.ru-cmd-foot {
+.ruby-cmd-foot {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -205,30 +193,30 @@
   color: var(--fg-3);
   font: 500 12px var(--font);
 }
-.ru-cmd-keys {
+.ruby-cmd-keys {
   display: flex;
   gap: 14px;
 
   > span { display: inline-flex; align-items: center; gap: 6px; }
-  .ru-kbd + .ru-kbd { margin-left: -3px; }
+  .ruby-kbd + .ruby-kbd { margin-left: -3px; }
 }
-.ru-cmd-actions {
+.ruby-cmd-actions {
   margin-left: auto;
   padding-right: 4px;
 }
 
 // The action panel: a menu that floats above the command menu.
-.ru-cmd-action-menu {
+.ruby-cmd-action-menu {
   z-index: calc(var(--z-modal) + 5);
 }
 
 // ─── Phones: a full-height sheet that rises from the bottom ───
 @media (max-width: 640px) {
-  .ru-cmd-backdrop {
+  .ruby-cmd-backdrop {
     align-items: end;
     padding: 0;
   }
-  .ru-cmd {
+  .ruby-cmd {
     --cmd-list-h: none;
     width: 100%;
     height: calc(100dvh - 12px);
@@ -243,16 +231,16 @@
       transition-duration: var(--t-move);
     }
   }
-  .ru-cmd-list { flex: 1; }
-  // The head drags the sheet down (ruSheetDrag), so the browser must not take the gesture.
-  .ru-cmd-head { touch-action: none; }
+  .ruby-cmd-list { flex: 1; }
+  // The head drags the sheet down (rubySheetDrag), so the browser must not take the gesture.
+  .ruby-cmd-head { touch-action: none; }
   // Touch has no Escape: the hint becomes a close button.
-  .ru-cmd-esc { display: none; }
-  .ru-cmd-close.ru-btn { display: inline-flex; margin-right: -8px; }
+  .ruby-cmd-esc { display: none; }
+  .ruby-cmd-close.ruby-btn { display: inline-flex; margin-right: -8px; }
   // A thumb-sized Actions button, without the shortcut hint.
-  .ru-cmd-foot { height: 56px; }
-  .ru-cmd-actions.ru-btn { --h: var(--h-lg); }
-  .ru-cmd-actions .ru-kbd { display: none; }
-  .ru-cmd-foot { padding-bottom: env(safe-area-inset-bottom); }
-  .ru-cmd-keys { display: none; }
+  .ruby-cmd-foot { height: 56px; }
+  .ruby-cmd-actions.ruby-btn { --h: var(--h-lg); }
+  .ruby-cmd-actions .ruby-kbd { display: none; }
+  .ruby-cmd-foot { padding-bottom: env(safe-area-inset-bottom); }
+  .ruby-cmd-keys { display: none; }
 }

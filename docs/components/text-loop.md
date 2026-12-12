@@ -1,8 +1,8 @@
 ---
 name: Text loop
 group: Effects
-classes: [RuTextLoop]
-selectors: [ru-text-loop]
+classes: [RubyTextLoop]
+selectors: [ruby-text-loop]
 showcase: /fx-text-loop
 summary: Cycles through a list of words in one spot, the old word blurring out while the next one's letters rise in, for a rotating word in a headline
 layer: none
@@ -25,14 +25,14 @@ and the width follows each word.
 ## Quick start
 
 ```ts
-import { RuTextLoop } from '@reazndev/ruby-ui';
-// imports: [RuTextLoop]
+import { RubyTextLoop } from '@reazndev/ruby-ui';
+// imports: [RubyTextLoop]
 
 protected readonly words = ['tactile', 'quick', 'quiet'];
 ```
 
 ```html
-<h1>Feels <ru-text-loop [words]="words" /></h1>
+<h1>Feels <ruby-text-loop [words]="words" /></h1>
 ```
 
 ## API
@@ -40,7 +40,7 @@ protected readonly words = ['tactile', 'quick', 'quiet'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-text-loop` | `words: readonly string[] = required`<br>`interval: number = 2600` |
+| `ruby-text-loop` | `words: readonly string[] = required`<br>`interval: number = 2600` |
 <!-- api:end -->
 
 ## Options
@@ -54,10 +54,10 @@ protected readonly words = ['tactile', 'quick', 'quiet'];
 
 ```html
 <!-- Hero headline: the loop closes the sentence, so the line stays short -->
-<h1>Feels <ru-text-loop [words]="words" /></h1>
+<h1>Feels <ruby-text-loop [words]="words" /></h1>
 
 <!-- Longer words need more reading time -->
-<h1>Built for <ru-text-loop [words]="longWords" [interval]="4000" /></h1>
+<h1>Built for <ruby-text-loop [words]="longWords" [interval]="4000" /></h1>
 ```
 
 ## Design advice

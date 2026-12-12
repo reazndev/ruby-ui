@@ -3,7 +3,7 @@
  */
 
 /** A category on the x axis: a name, a number, or a moment (Dates switch the axis to a time scale). */
-export type RuChartLabel = string | number | Date;
+export type RubyChartLabel = string | number | Date;
 
 export interface ChartTick {
   /** Pixel position along the axis. */
@@ -69,16 +69,16 @@ function dateFormat(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
 }
 
 /** The short form for axes and legends. */
-export function labelText(label: RuChartLabel): string {
+export function labelText(label: RubyChartLabel): string {
   return label instanceof Date ? dateFormat({ month: 'short', day: 'numeric' }).format(label) : String(label);
 }
 
 /** The long form for tooltips and the data table. */
-export function labelTitle(label: RuChartLabel): string {
+export function labelTitle(label: RubyChartLabel): string {
   return label instanceof Date ? dateFormat({ weekday: 'short', month: 'short', day: 'numeric' }).format(label) : String(label);
 }
 
-export const isTimeAxis = (labels: readonly RuChartLabel[]) => labels.length > 1 && labels.every((l) => l instanceof Date);
+export const isTimeAxis = (labels: readonly RubyChartLabel[]) => labels.length > 1 && labels.every((l) => l instanceof Date);
 
 /**
  * Which categories get a label: every k-th one so that labels `width` px wide keep a gap. The last

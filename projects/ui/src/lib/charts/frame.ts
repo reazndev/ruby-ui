@@ -13,13 +13,13 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
-import { RuShape } from '../foundations/shape';
-import { RuButton } from '../actions/button';
-import { RuIcon, ruCircleAlert, ruInbox } from '../icons';
-import { RuEmptyState } from '../feedback/empty-state';
-import { ChartRect, RuChartBase, chartColor } from './chart';
+import { RubyShape } from '../foundations/shape';
+import { RubyButton } from '../actions/button';
+import { RubyIcon, rubyCircleAlert, rubyInbox } from '../icons';
+import { RubyEmptyState } from '../feedback/empty-state';
+import { ChartRect, RubyChartBase, chartColor } from './chart';
 import { textWidth } from './scale';
 
 let uid = 0;
@@ -28,39 +28,39 @@ let uid = 0;
 const TIP_GAP = 14;
 
 /**
- * The parts every chart shares, around the marks the chart projects (`<svg:g ruChartMarks>`):
+ * The parts every chart shares, around the marks the chart projects (`<svg:g rubyChartMarks>`):
  * legend, axes and hairline rows, crosshair and band, the tooltip, keyboard and pointer focus,
  * loading, empty and error states, and the visually hidden summary and data table. Used inside
- * the chart components; it reads them through `RuChartBase`.
+ * the chart components; it reads them through `RubyChartBase`.
  */
 @Component({
-  selector: 'ru-chart-frame',
-  imports: [RuShape, RuButton, RuIcon, RuEmptyState],
+  selector: 'ruby-chart-frame',
+  imports: [RubyShape, RubyButton, RubyIcon, RubyEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-chart-frame',
+    class: 'ruby-chart-frame',
     '[attr.data-legend]': 'chart.legendPlace',
     '[attr.data-mini]': 'chart.mini() || null',
-    '[attr.data-ru-open]': 'tip() ? "" : null',
+    '[attr.data-ruby-open]': 'tip() ? "" : null',
   },
   template: `
     @if (chart.legend().length && !message()) {
-      <div class="ru-chart-legend" role="group" aria-label="Series">
+      <div class="ruby-chart-legend" role="group" aria-label="Series">
         @for (item of chart.legend(); track item.name) {
           <button
-            ruButton
+            rubyButton
             variant="ghost"
             size="sm"
-            class="ru-chart-legend-item"
+            class="ruby-chart-legend-item"
             [attr.aria-pressed]="!item.hidden"
             [attr.data-off]="item.hidden || null"
             (click)="chart.toggle(item.name)"
           >
-            <span class="ru-chart-key" [attr.data-key]="chart.key" [style.--c]="color(item.slot)"></span>
-            <span class="ru-chart-legend-name">{{ item.name }}</span>
+            <span class="ruby-chart-key" [attr.data-key]="chart.key" [style.--c]="color(item.slot)"></span>
+            <span class="ruby-chart-legend-name">{{ item.name }}</span>
             @if (item.value) {
-              <span class="ru-chart-legend-value">{{ item.value }}</span>
+              <span class="ruby-chart-legend-value">{{ item.value }}</span>
             }
           </button>
         }
@@ -68,7 +68,7 @@ const TIP_GAP = 14;
     }
     <div
       #body
-      class="ru-chart-body"
+      class="ruby-chart-body"
       role="img"
       [attr.data-status]="status()"
       [attr.tabindex]="interactive() ? 0 : null"
@@ -81,9 +81,9 @@ const TIP_GAP = 14;
       (blur)="blur()"
       (keydown)="key($event)"
     >
-      <svg class="ru-chart-svg" [attr.width]="size().w" [attr.height]="size().h" aria-hidden="true" focusable="false">
+      <svg class="ruby-chart-svg" [attr.width]="size().w" [attr.height]="size().h" aria-hidden="true" focusable="false">
         @if (!chart.mini()) {
-          <g class="ru-chart-grid">
+          <g class="ruby-chart-grid">
             @for (t of valueTicks(); track t.label) {
               @if (chart.horizontal()) {
                 <line [attr.x1]="t.pos" [attr.x2]="t.pos" [attr.y1]="plot().y" [attr.y2]="plot().y + plot().h" />
@@ -95,7 +95,7 @@ const TIP_GAP = 14;
             }
             @for (t of chart.categoryTicks(); track $index) {
               @if (chart.horizontal()) {
-                <text class="ru-chart-cat" [attr.x]="plot().x - 12" [attr.y]="t.pos" dy=".34em" text-anchor="end">{{ t.label }}</text>
+                <text class="ruby-chart-cat" [attr.x]="plot().x - 12" [attr.y]="t.pos" dy=".34em" text-anchor="end">{{ t.label }}</text>
               } @else {
                 <text [attr.x]="t.pos" [attr.y]="plot().y + plot().h + 17" [attr.text-anchor]="t.anchor">{{ t.label }}</text>
               }
@@ -103,32 +103,32 @@ const TIP_GAP = 14;
           </g>
         }
         @if (chart.band(); as b) {
-          <rect class="ru-chart-band" [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="8" />
+          <rect class="ruby-chart-band" [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="8" />
         }
-        <ng-content select="[ruChartMarks]" />
+        <ng-content select="[rubyChartMarks]" />
         @if (chart.hover === 'x' && anchor(); as a) {
-          <line class="ru-chart-cross" x1="0" x2="0" [attr.y1]="plot().y" [attr.y2]="plot().y + plot().h" [style.translate]="a[0] + 'px 0'" />
+          <line class="ruby-chart-cross" x1="0" x2="0" [attr.y1]="plot().y" [attr.y2]="plot().y + plot().h" [style.translate]="a[0] + 'px 0'" />
         }
         @for (d of chart.cursor(); track $index) {
-          <circle class="ru-chart-cursor" r="4" [style.translate]="d.x + 'px ' + d.y + 'px'" [style.--c]="color(d.slot)" />
+          <circle class="ruby-chart-cursor" r="4" [style.translate]="d.x + 'px ' + d.y + 'px'" [style.--c]="color(d.slot)" />
         }
       </svg>
-      <ng-content select="[ruChartOverlay]" />
+      <ng-content select="[rubyChartOverlay]" />
 
       @if (tip(); as t) {
         <div
           #tipEl
-          class="ru-chart-tip"
+          class="ruby-chart-tip"
           [class.flip]="t.flip"
           [style.transform]="'translate(' + t.x + 'px, ' + t.y + 'px)'"
           [style.--tip-nudge.px]="t.nudge"
           aria-hidden="true"
         >
-          <div class="ru-chart-tip-surface" ruShape>
-            <div class="ru-chart-tip-title">{{ t.title }}</div>
+          <div class="ruby-chart-tip-surface" rubyShape>
+            <div class="ruby-chart-tip-title">{{ t.title }}</div>
             @for (r of t.rows; track r.name) {
-              <div class="ru-chart-tip-row">
-                <span class="ru-chart-tip-key" [style.--c]="color(r.slot)"></span>
+              <div class="ruby-chart-tip-row">
+                <span class="ruby-chart-tip-key" [style.--c]="color(r.slot)"></span>
                 <b>{{ r.value }}</b>
                 <span>{{ r.name }}</span>
               </div>
@@ -138,25 +138,25 @@ const TIP_GAP = 14;
       }
 
       @if (message()) {
-        <div class="ru-chart-state">
-          <svg class="ru-chart-rows" [attr.width]="size().w" [attr.height]="size().h" aria-hidden="true" focusable="false">
+        <div class="ruby-chart-state">
+          <svg class="ruby-chart-rows" [attr.width]="size().w" [attr.height]="size().h" aria-hidden="true" focusable="false">
             @for (y of rows(); track $index) {
               <line [attr.x1]="empty().x" [attr.x2]="empty().x + empty().w" [attr.y1]="y" [attr.y2]="y" />
             }
           </svg>
           @if (chart.mini()) {
             @if (status() === 'error') {
-              <ru-icon class="ru-chart-mini-alert" [icon]="icons.alert" />
+              <ruby-icon class="ruby-chart-mini-alert" [icon]="icons.alert" />
             }
           } @else if (status() === 'empty') {
-            <ru-empty-state class="ru-chart-message" variant="row" [icon]="icons.empty" text="No data" />
+            <ruby-empty-state class="ruby-chart-message" variant="row" [icon]="icons.empty" text="No data" />
           } @else {
-            <ru-empty-state class="ru-chart-message" data-error variant="row" [icon]="icons.alert" text="Couldn't load data"><ng-content /></ru-empty-state>
+            <ruby-empty-state class="ruby-chart-message" data-error variant="row" [icon]="icons.alert" text="Couldn't load data"><ng-content /></ruby-empty-state>
           }
         </div>
       }
     </div>
-    <div class="ru-chart-sr" [id]="srId">
+    <div class="ruby-chart-sr" [id]="srId">
       <p>{{ chart.summary() }}</p>
       @if (!chart.empty()) {
         <table>
@@ -183,15 +183,15 @@ const TIP_GAP = 14;
         </table>
       }
     </div>
-    <span class="ru-chart-sr" aria-live="polite">{{ announcement() }}</span>
+    <span class="ruby-chart-sr" aria-live="polite">{{ announcement() }}</span>
   `,
   styleUrl: './charts.scss',
 })
-export class RuChartFrame {
-  protected readonly chart = inject(RuChartBase);
+export class RubyChartFrame {
+  protected readonly chart = inject(RubyChartBase);
   protected readonly color = chartColor;
-  protected readonly icons = { alert: ruCircleAlert, empty: ruInbox };
-  protected readonly srId = `ru-chart-sr-${++uid}`;
+  protected readonly icons = { alert: rubyCircleAlert, empty: rubyInbox };
+  protected readonly srId = `ruby-chart-sr-${++uid}`;
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   private readonly tipEl = viewChild<ElementRef<HTMLElement>>('tipEl');
   private readonly focused = signal(false);
@@ -203,7 +203,7 @@ export class RuChartFrame {
 
   /**
    * What the body shows: the data, the auto skeleton (the chart that hosts the frame binds
-   * `ruSkeleton` to `chart.bones()`), the last render dimmed, or a message.
+   * `rubySkeleton` to `chart.bones()`), the last render dimmed, or a message.
    */
   protected readonly status = computed(() => {
     const state = this.chart.state();
@@ -266,7 +266,7 @@ export class RuChartFrame {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroy = inject(DestroyRef);
-    const motion = inject(RuMotion);
+    const motion = inject(RubyMotion);
 
     afterNextRender(() => {
       const body = this.body().nativeElement;
@@ -311,7 +311,7 @@ export class RuChartFrame {
       const el = this.tipEl()?.nativeElement;
       untracked(() => {
         if (t && el && lastX !== null && Math.abs(t.x - lastX) > 12 && !motion.instant()) {
-          motionBlur(el, motion.ms(RU_DURATION.move), Math.min(1.2, Math.abs(t.x - lastX) / 40), 'x');
+          motionBlur(el, motion.ms(RUBY_DURATION.move), Math.min(1.2, Math.abs(t.x - lastX) / 40), 'x');
         }
         lastX = t?.x ?? null;
       });

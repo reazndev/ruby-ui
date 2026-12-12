@@ -15,13 +15,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgpPromptComposer, NgpPromptComposerDictation, NgpPromptComposerInput, injectPromptComposerState } from 'ng-primitives/ai';
-import { RuShape } from '../foundations/shape';
-import { RuIcon } from '../icons';
-import { RuAnimateHeight } from '../effects/animate-height';
-import { RuIconButton } from '../actions/button';
-import { RuTextarea } from '../fields/field';
+import { RubyShape } from '../foundations/shape';
+import { RubyAnimateHeight } from '../effects/animate-height';
+import { RubyButton, RubyIconButton } from '../actions/button';
+import { RubyTextarea } from '../fields/field';
 import { cornerNotchShape } from '../layout/kinds';
-import { ruArrowUp, ruMic, ruSquare } from '../icons';
+import { rubyArrowUp, rubyMic, rubySquare } from '../icons';
+import { RubyAttachment } from './attachment';
 import { watchMicLevel } from './mic-level';
 
 /**
@@ -30,7 +30,7 @@ import { watchMicLevel } from './mic-level';
  * - `pill`: one −1 pill with tools, text and send in a row; as the text wraps it grows into a
  *   20px card.
  */
-export type RuComposerLayout = 'tray' | 'pill';
+export type RubyComposerLayout = 'tray' | 'pill';
 
 /** Bars in the dictation level meter. */
 const LEVEL_BARS = 5;
@@ -42,9 +42,9 @@ const NOTCH = cornerNotchShape('bottom-right');
 
 /**
  * The prompt box of a chat, on ng-primitives prompt composer: Enter sends, Shift+Enter adds a
- * line, the text grows the box. `ru-attachment`s go in a row above the text; anything else inside
+ * line, the text grows the box. `ruby-attachment`s go in a row above the text; anything else inside
  * (attach button, model picker) goes in the tools slot. While `streaming`, the send button morphs
- * into a stop button and Enter does nothing. Inside `ru-thread`, suggestions fill it and sending
+ * into a stop button and Enter does nothing. Inside `ruby-thread`, suggestions fill it and sending
  * scrolls the thread to the bottom.
  *
  * The mic button dictates into the text (Web Speech API, through ng-primitives): words appear as
@@ -55,23 +55,23 @@ const NOTCH = cornerNotchShape('bottom-right');
  * It picks its layout from its own width: the notched tray when there is room, the growing pill
  * below 440px. `look` forces either one; `layout()` says which one shows.
  *
- *   <ru-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" (attach)="add($event)">
- *     @for (f of files(); track f.id) { <ru-attachment [name]="f.name" (removed)="drop(f)" /> }
- *     <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach"></button>
+ *   <ruby-prompt-composer #composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" (attach)="add($event)">
+ *     @for (f of files(); track f.id) { <ruby-attachment [name]="f.name" (removed)="drop(f)" /> }
+ *     <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach"></button>
  *     @if (composer.layout() === 'tray') {
- *       <ru-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
+ *       <ruby-select look="quiet" [options]="models" [(value)]="model" aria-label="Model" />
  *     }
- *   </ru-prompt-composer>
+ *   </ruby-prompt-composer>
  */
 @Component({
-  selector: 'ru-prompt-composer',
-  exportAs: 'ruPromptComposer',
-  imports: [NgpPromptComposerInput, NgpPromptComposerDictation, RuTextarea, RuShape, RuIcon, RuIconButton, RuAnimateHeight],
+  selector: 'ruby-prompt-composer',
+  exportAs: 'rubyPromptComposer',
+  imports: [NgpPromptComposerInput, NgpPromptComposerDictation, RubyTextarea, RubyShape, RubyButton, RubyIconButton, RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] }, RuShape],
+  hostDirectives: [{ directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] }, RubyShape],
   host: {
-    class: 'ru-composer',
+    class: 'ruby-composer',
     '[attr.data-look]': 'layout()',
     '[attr.data-layer]': 'layout() === "tray" ? -1 : null',
     '[attr.data-streaming]': 'streaming() ? "" : null',
@@ -84,53 +84,48 @@ const NOTCH = cornerNotchShape('bottom-right');
   },
   template: `
     <div
-      class="ru-composer-frame"
-      [ruShape]="layout() === 'tray' ? notch : ''"
-      [ruShapeTarget]="layout() === 'tray' ? sendButton() : null"
+      class="ruby-composer-frame"
+      [rubyShape]="layout() === 'tray' ? notch : ''"
+      [rubyShapeTarget]="layout() === 'tray' ? sendButton() : null"
       data-layer="-1"
       (click)="focusText($event)"
     >
-      <div class="ru-composer-files" ruAnimateHeight><ng-content select="ru-attachment" /></div>
+      <div class="ruby-composer-files" rubyAnimateHeight><ng-content select="ruby-attachment" /></div>
       <textarea
         #text
-        class="ru-composer-text"
+        class="ruby-composer-text"
         ngpPromptComposerInput
-        ruTextarea
+        rubyTextarea
         [attr.placeholder]="placeholder()"
         [attr.aria-label]="label()"
         (paste)="onPaste($event)"
       ></textarea>
-      <div class="ru-composer-tools"><ng-content /></div>
+      <div class="ruby-composer-tools"><ng-content /></div>
       @if (dictation() && composer().dictationSupported) {
         <button
           #mic
-          class="ru-btn ru-interactive ru-btn-only-icon ru-composer-mic"
+          rubyButton
+          class="ruby-btn-only-icon ruby-composer-mic"
           ngpPromptComposerDictation
           [ngpPromptComposerDictationLanguage]="dictationLanguage()"
-          ruShape
           data-round
-          data-size="md"
-          [attr.data-variant]="composer().isDictating() ? 'secondary' : 'ghost'"
-          [attr.data-paint]="composer().isDictating() ? 'quiet' : null"
-          [attr.data-layer]="composer().isDictating() ? 1 : null"
+          [iconEnd]="micIcon"
+          [variant]="composer().isDictating() ? 'secondary' : 'ghost'"
           [attr.aria-label]="composer().isDictating() ? 'Stop dictation' : 'Dictate'"
           [attr.aria-pressed]="composer().isDictating()"
         >
-          <span class="ru-btn-body">
-            <span class="ru-composer-level" aria-hidden="true">
-              @for (bar of bars; track bar) {
-                <span></span>
-              }
-            </span>
-            <ru-icon [icon]="micIcon" />
+          <span class="ruby-composer-level" aria-hidden="true">
+            @for (bar of bars; track bar) {
+              <span></span>
+            }
           </span>
         </button>
       }
       <button
         #send
-        ruIconButton
+        rubyIconButton
         round
-        class="ru-composer-send"
+        class="ruby-composer-send"
         variant="primary"
         [size]="layout() === 'tray' ? 'lg' : 'md'"
         [icon]="streaming() ? stopIcon : sendIcon"
@@ -142,9 +137,9 @@ const NOTCH = cornerNotchShape('bottom-right');
   `,
   styleUrl: './prompt-composer.scss',
 })
-export class RuPromptComposer {
+export class RubyPromptComposer {
   /** `auto` follows the composer's width; `tray` or `pill` holds that layout at any width. */
-  readonly look = input<RuComposerLayout | 'auto'>('auto');
+  readonly look = input<RubyComposerLayout | 'auto'>('auto');
   /** An answer is streaming: send becomes stop and Enter does nothing. */
   readonly streaming = input(false, { transform: booleanAttribute });
   readonly placeholder = input('Ask anything');
@@ -160,7 +155,7 @@ export class RuPromptComposer {
 
   private readonly width = signal<number | null>(null);
   /** The layout on screen. */
-  readonly layout = computed<RuComposerLayout>(() => {
+  readonly layout = computed<RubyComposerLayout>(() => {
     const look = this.look();
     if (look !== 'auto') return look;
     const width = this.width();
@@ -170,9 +165,9 @@ export class RuPromptComposer {
   protected readonly composer = injectPromptComposerState();
   protected readonly sendButton = computed(() => this.sendRef().nativeElement);
   protected readonly notch = NOTCH;
-  protected readonly sendIcon = ruArrowUp;
-  protected readonly stopIcon = ruSquare;
-  protected readonly micIcon = ruMic;
+  protected readonly sendIcon = rubyArrowUp;
+  protected readonly stopIcon = rubySquare;
+  protected readonly micIcon = rubyMic;
   protected readonly bars = Array.from({ length: LEVEL_BARS }, (_, i) => i);
   /** Files are dragged over the composer. */
   protected readonly dropping = signal(false);
@@ -187,7 +182,7 @@ export class RuPromptComposer {
     // Runs before the primitive's own Enter handler on the textarea: hold Enter while an answer
     // streams, and while an IME is composing (Enter then confirms the word, it must not send).
     const guard = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter' || e.shiftKey || !(e.target as Element).matches('.ru-composer-text')) return;
+      if (e.key !== 'Enter' || e.shiftKey || !(e.target as Element).matches('.ruby-composer-text')) return;
       if (e.isComposing || e.keyCode === 229) return e.stopImmediatePropagation();
       if (this.streaming()) {
         e.preventDefault();
@@ -261,3 +256,5 @@ export class RuPromptComposer {
     if (!(event.target as Element).closest('button, a, input, textarea, [tabindex], [role="combobox"]')) this.focus();
   }
 }
+
+export const RubyPromptComposerImports = [RubyPromptComposer, RubyAttachment] as const;
