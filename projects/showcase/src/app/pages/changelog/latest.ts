@@ -3,17 +3,112 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "field-kbd": {
-    "id": "4b78bf3",
+  "disp-accordion": {
+    "id": "100a1db",
     "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "choice-switch": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
   },
   "choice-segmented": {
-    "id": "4b78bf3",
+    "id": "100a1db",
     "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "sliding-indicator": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "fx-sliding-number": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "shape": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "show-dock": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "icons": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "pat-onboarding": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "field-otp": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "ext-tag-input": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "act-hold-button": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "sig-player": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "fx-layout": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "chart-line": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
+  },
+  "chart-donut": {
+    "id": "100a1db",
+    "date": "2026-12-12",
+    "title": "Ease animations to their targets without bouncing"
   },
   "nav-tabs": {
+    "id": "a0c0023",
+    "date": "2026-12-12",
+    "title": "Group related demos and retire Dynamic Island and Feature Card"
+  },
+  "lay-card": {
+    "id": "a0c0023",
+    "date": "2026-12-12",
+    "title": "Group related demos and retire Dynamic Island and Feature Card"
+  },
+  "lay-bento": {
+    "id": "a0c0023",
+    "date": "2026-12-12",
+    "title": "Group related demos and retire Dynamic Island and Feature Card"
+  },
+  "media-marquee": {
+    "id": "a0c0023",
+    "date": "2026-12-12",
+    "title": "Group related demos and retire Dynamic Island and Feature Card"
+  },
+  "sig-roster": {
+    "id": "a0c0023",
+    "date": "2026-12-12",
+    "title": "Group related demos and retire Dynamic Island and Feature Card"
+  },
+  "field-kbd": {
     "id": "4b78bf3",
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
@@ -28,22 +123,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
   },
-  "field-otp": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
   "fb-skeleton": {
     "id": "4b78bf3",
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
   },
   "act-button": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
-  "shape": {
     "id": "4b78bf3",
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
@@ -59,11 +144,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
   "fuse": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "icons": {
     "id": "515204a",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
@@ -88,11 +168,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
-  "disp-accordion": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
   "fb-toast": {
     "id": "515204a",
     "date": "2026-12-12",
@@ -108,11 +183,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
-  "lay-card": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
   "pick-calendar": {
     "id": "515204a",
     "date": "2026-12-12",
@@ -123,25 +193,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
-  "show-dock": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
   "sig-gallery": {
     "id": "515204a",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "sig-roster": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "fx-sliding-number": {
-    "id": "a0ba56b",
-    "date": "2026-12-10",
-    "title": "Merge number flow into sliding number"
   },
   "blk-pricing": {
     "id": "a0ba56b",
@@ -238,11 +293,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "lay-bento": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "nav-breadcrumbs": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -293,17 +343,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "show-island": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "fb-empty-state": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "blk-bento": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -348,11 +388,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "blk-social": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "ai-message": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -379,11 +414,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Sink cards and panels, raise only what floats"
   },
   "nav-menu": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pat-onboarding": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -498,20 +528,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-10",
     "title": "A clearer password strength meter"
   },
-  "choice-switch": {
-    "id": "db8ba3b",
-    "date": "2026-12-10",
-    "title": "A clearer password strength meter"
-  },
   "ai-reasoning": {
     "id": "ef28d50",
     "date": "2026-12-10",
     "title": "The dot-matrix family is gone"
-  },
-  "sliding-indicator": {
-    "id": "92b0215",
-    "date": "2026-12-02",
-    "title": "Shapes match their box exactly"
   },
   "disp-description-list": {
     "id": "04fae39",
