@@ -1,11 +1,11 @@
 // Files in an upload list: −1 rows with a thin progress bar.
-.ru-file-item {
+.ruby-file-item {
   display: block;
   min-width: 0;
-  animation: ru-file-in var(--t-enter) var(--ease-out);
+  animation: ruby-file-in var(--t-enter) var(--ease-out);
 }
 
-.ru-file {
+.ruby-file {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -14,27 +14,27 @@
   border-radius: 14px;
 }
 
-.ru-file-icon {
+.ruby-file-icon {
   flex: none;
   font-size: 18px;
   color: var(--fg-3);
   transition: color var(--t-hover) var(--ease-out);
 }
 
-.ru-file-main {
+.ruby-file-main {
   display: grid;
   flex: 1;
   min-width: 0;
 }
 
-.ru-file-line {
+.ruby-file-line {
   display: flex;
   align-items: baseline;
   gap: 8px;
   min-width: 0;
 }
 
-.ru-file-name {
+.ruby-file-name {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -44,7 +44,7 @@
   white-space: nowrap;
 }
 
-.ru-file-meta {
+.ruby-file-meta {
   flex: none;
   color: var(--fg-3);
   font: 400 12px/1.4 var(--font);
@@ -52,7 +52,7 @@
 }
 
 // The bar folds away once the upload is done.
-.ru-file-bar {
+.ruby-file-bar {
   position: relative;
   height: 4px;
   margin-top: 6px;
@@ -77,18 +77,18 @@
   }
 }
 
-.ru-file-item[data-state='done'] {
-  .ru-file-icon { color: var(--success); }
-  .ru-file-bar { height: 0; margin-top: 0; opacity: 0; }
+.ruby-file-item[data-state='done'] {
+  .ruby-file-icon { color: var(--success); }
+  .ruby-file-bar { height: 0; margin-top: 0; opacity: 0; }
 }
 
-.ru-file-item[data-state='error'] {
-  .ru-file-icon,
-  .ru-file-meta { color: var(--danger-fg); }
-  .ru-file-bar { height: 0; margin-top: 0; opacity: 0; }
+.ruby-file-item[data-state='error'] {
+  .ruby-file-icon,
+  .ruby-file-meta { color: var(--danger-fg); }
+  .ruby-file-bar { height: 0; margin-top: 0; opacity: 0; }
 }
 
-@keyframes ru-file-in {
+@keyframes ruby-file-in {
   from {
     opacity: 0;
     transform: translateY(-4px);

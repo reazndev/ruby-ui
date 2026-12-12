@@ -120,19 +120,21 @@ is the one place danger has to stop the hand. Decided 2026-12-10.
 
 ## Type
 
-Figtree Round, our own cut of Figtree with rounded corners and stroke ends, is the only font
+Figtree Round, our own cut of Figtree with rounded corners and stroke ends, is the default UI font
 (`--font`). Plain Figtree is the alternative; the sketch's font switch flips between them. Two
 weights carry most text: 500 (`--weight`) for control labels, so controls read as controls, and 400
 (`--weight-content`) for what you read in rows, cells and body copy. Headings and emphasis go
 heavier.
 
-- **Self-hosted.** `styles/_fonts.scss` declares both from `projects/ui/fonts/`, which ships with
+- **Code.** Code blocks and diffs use [Paper Mono](https://github.com/paper-design/paper-mono/releases/tag/v1.000)
+  through `--font-mono`. The variable WOFF2 covers weights 100 to 800.
+- **Self-hosted.** `styles/_fonts.scss` declares the fonts from `projects/ui/fonts/`, which ships with
   the library, and `ruby.scss` includes it. Apps load nothing from Google Fonts. The sketch build
   inlines the same files.
 - **Weights.** Figtree Round is static, so it has one file per weight the components set: 300–900
   in steps of 100, plus 450, 550, 650 and 750. `sketch/tools/round-figtree.py` builds them from
   Figtree's sources at a radius of 0.45 of the stem width (corner method).
-- **Metrics.** Both fonts use ascent 90%, descent 30%, line gap 0. The line box stays 1.2em, but
+- **Metrics.** Both Figtree fonts use ascent 90%, descent 30%, line gap 0. The line box stays 1.2em, but
   the text sits 0.05em higher, so a line's centre falls between lowercase and capitals and text
   centres beside icons. Labels that must centre their capitals exactly in a pill (the badge, the
   password toggle) also trim to cap height with `text-box: trim-both cap alphabetic`.
@@ -146,7 +148,7 @@ shadows, highlights and rings on one screen.
 
 | Layer | Name | Used for | Paint bundle |
 | --- | --- | --- | --- |
-| +1 | Raised | Floats: menus, popovers, dialogs, drawers, toasts, dragged items (`ruPaint="float"`, the default). Knobs: switch knob, slider thumb, segmented and pill-tab thumbs, selected toolbar toggles, number-field steppers, kbd keys (`control`). Primary and danger buttons (`primary`) | `--f1-*`, `--p1-*`, `--pri-*` |
+| +1 | Raised | Floats: menus, popovers, dialogs, drawers, toasts, dragged items (`rubyPaint="float"`, the default). Knobs: switch knob, slider thumb, segmented and pill-tab thumbs, selected toolbar toggles, number-field steppers, kbd keys (`control`). Primary and danger buttons (`primary`) | `--f1-*`, `--p1-*`, `--pri-*` |
 | 0 | Ground | Page, main panel | `--g0-*` |
 | −1 | Field | Cards, panels, tables, tab panels, inputs, select/date/color triggers, trays, toolbars, tracks, code blocks, drop zones | `--n1-*` |
 | −2 | Deep | A −1 cut into a −1: a field in a card, a track in a panel. Automatic | `--n1-*` (deep copies) |
@@ -160,7 +162,7 @@ shadows, highlights and rings on one screen.
   inside a −1 (`--deep-*`, the −2 step), inside a +1 (`--raised-*`) and inside a −1 in a +1
   (`--raised-deep-*`). `shape.paint()` repoints them: a −1 surface hands `--deeper-*` to its
   children, the ground resets them, a +1 surface hands down the raised copies. So nobody writes
-  `ruLayer="-2"` except for the rare well that must sit deeper than its context says, and a −1
+  `rubyLayer="-2"` except for the rare well that must sit deeper than its context says, and a −1
   inside a −2 stays −2.
 - **Selection is never raised.** The marker on the current item in a list or nav (sidebar, breadcrumbs, pagination,
   listbox, option list, selectable list, list, accordion tray) is a sunken −1 pill. Knobs and
@@ -171,13 +173,13 @@ shadows, highlights and rings on one screen.
   them still separates.
 - `--surface` is the fill of the nearest painted surface, for children that must match what they
   sit on (chart cutouts, badge rings, table rows).
-- App shells (`ru-sidebar`): the chrome behind the sidebar is −1, the main panel is ground (0), and
+- App shells (`ruby-sidebar`): the chrome behind the sidebar is −1, the main panel is ground (0), and
   cards inside it are −1 again. On phones the sidebar is a +1 drawer.
 - Floats sit on the same +1 fill as knobs; nothing stacks beyond +1.
 
 ## Breakpoints
 
-One scale, in `RU_BREAKPOINTS` / `RuBreakpoints` (services/breakpoints.ts). SCSS media queries repeat
+One scale, in `RUBY_BREAKPOINTS` / `RubyBreakpoints` (services/breakpoints.ts). SCSS media queries repeat
 the same numbers.
 
 | Name | Width | Used for |
@@ -212,17 +214,17 @@ corners match everywhere and work in every browser.
   the light sits in the top half and the middle never turns brown.
 - **Redraw:** on resize (ResizeObserver), when a tab is selected, and when a notch's button
   resizes. Never on hover. While something moves without resizing, see Animated redraws below.
-- **In Angular:** `[ruShape]` takes a kind function (`rectShape`, `notchShape`, `tabsShape`,
+- **In Angular:** `[rubyShape]` takes a kind function (`rectShape`, `notchShape`, `tabsShape`,
   `badgeNotchShape`, tree-shakable) or a name registered with `provideShapeKinds()`, and
-  `[ruShapeTarget]` for the element the kind measures (corner button, active tab, badge), plus
-  `[ruShapeTargets]` for kinds that join several boxes. One ResizeObserver for the whole page
+  `[rubyShapeTarget]` for the element the kind measures (corner button, active tab, badge), plus
+  `[rubyShapeTargets]` for kinds that join several boxes. One ResizeObserver for the whole page
   watches every shaped element and its targets; the shapes that resized in a frame measure first
   and paint after, so they share one layout. The SVGs are sized by CSS and have no viewBox, so a
   redraw only writes paths. Kind settings are CSS lengths (`--notch-gap`, `--notch-shoulder`,
   `--tab-join`, `--split-gap`, `--join-radius`, `--neck`, `--neck-radius`); `setVars()` and
   `animateTo()` override them from JS.
-- **Layers:** `ruLayer="-2|-1|0|1"` sets the `--s-*` paint from the bundle, with hover and pressed
-  paint when the element also has `ruInteractive`. On +1, `ruPaint` picks `float` (popups,
+- **Layers:** `rubyLayer="-2|-1|0|1"` sets the `--s-*` paint from the bundle, with hover and pressed
+  paint when the element also has `rubyInteractive`. On +1, `rubyPaint` picks `float` (popups,
   `--f1-*`, the default), `control` (knobs you drag, `--p1-*`), `quiet` (a flat neutral tint with no
   ring or shadow, for secondary buttons, selection thumbs and keycaps; tweak with `--quiet-fill` and
   `--quiet-fill-hover`) or `primary` (ruby fill, `--pri-*`).
@@ -234,7 +236,7 @@ corners match everywhere and work in every browser.
 
 ### Kinds that join boxes
 
-In `foundations/shape/joins.ts`. Group and bridge take their boxes from `[ruShapeTargets]`.
+In `foundations/shape/joins.ts`. Group and bridge take their boxes from `[rubyShapeTargets]`.
 
 | Kind | What it draws | Settings |
 | --- | --- | --- |
@@ -245,9 +247,9 @@ In `foundations/shape/joins.ts`. Group and bridge take their boxes from `[ruShap
 Because the group kind derives corners from gaps, a component animates only the gaps (margins) and
 the corners follow on the same curve. The accordion works this way.
 
-### Fused runs (`ru-fuse`)
+### Fused runs (`ruby-fuse`)
 
-`ru-fuse` (`foundations/fuse`) is the one primitive for items that sit next to each other and
+`ruby-fuse` (`foundations/fuse`) is the one primitive for items that sit next to each other and
 fuse into one shape while they are "on": selected toggles, filled rating pills, toolbar buttons,
 selected list rows, the number field's side buttons and table pills. Give it the items (elements
 or a selector) and which are on; it draws one `groupShape` per run behind them and animates the
@@ -257,7 +259,7 @@ fused group with `groupShape` for this.
 
 ### Animated redraws
 
-`RuShapeAnimator` (root service) runs one animation-frame loop for every shape that moves. Each
+`RubyShapeAnimator` (root service) runs one animation-frame loop for every shape that moves. Each
 frame it runs every driver's step (writes: the styles that move things), then measures every shape
 named (reads only), then paints them all (writes only). However many shapes animate, a frame costs
 one layout and never reads after a write. A ResizeObserver firing for a shape the loop already
@@ -270,11 +272,11 @@ const stop = animator.drive((now) => {
 }, () => [shape]);                                       // redrawn after every step
 ```
 
-- `RuShape.animateTo({ '--neck': 0 }, { duration?, bounce? })` animates lengths in the shared loop.
+- `RubyShape.animateTo({ '--neck': 0 }, { duration?, bounce? })` animates lengths in the shared loop.
   Each move starts at the current value and ends at the target. The legacy `bounce` option has no effect. `setVars()` sets them without motion.
-- `RuShape.measure()` returns the paint step, for anything batching shapes itself; `redraw()` still
+- `RubyShape.measure()` returns the paint step, for anything batching shapes itself; `redraw()` still
   measures and paints at once.
-- Durations scale with `--speed` (drivers use `RuMotion.ms()`); at Instant each move finishes on
+- Durations scale with `--speed` (drivers use `RubyMotion.ms()`); at Instant each move finishes on
   its first step, so the end state paints at once.
 
 ## Inverted corners in use
@@ -284,7 +286,7 @@ const stop = animator.drive((now) => {
 | Tabs | Active tab joins the panel with two concave corners (`tabs` kind). |
 | Card | Notch cut around the corner button with an even 6px gap (`notch` kind). |
 | Accordion | Closed items fuse into one card; where widths step, the joins are concave (`groupShape`). |
-| Fused runs | Neighbouring "on" items share one shape with concave joins (`ru-fuse`). |
+| Fused runs | Neighbouring "on" items share one shape with concave joins (`ruby-fuse`). |
 | Menu | An open submenu grows out of the parent menu as one surface with a concave join. |
 | Swap field, player | A round button sits in a notch in the middle of an edge (`edgeNotchShape`). |
 | Bridge | Two cards joined by a concave waist that can pinch off (`bridgeShape`). |
@@ -295,21 +297,21 @@ const stop = animator.drive((now) => {
   tighter shadow; press pushes further and drops the shadow. Nothing moves up or down.
 - **Toolbars, menus, tab bars:** nearest-item hover, so gaps never leave nothing hovered
   (`hoverZone` in `sketch/src/shared.js`).
-- **States:** `ruInteractive` uses ng-primitives interactions, which set `data-hover`, `data-press`
+- **States:** `rubyInteractive` uses ng-primitives interactions, which set `data-hover`, `data-press`
   and `data-focus-visible` (touch-safe). Hover zones set `data-hot`; styles treat it like hover.
 - **Focus:** 2px `--focus` (ruby), offset 2px (`--focus-width`, `--focus-offset`). Shaped elements
   draw the ring as a second SVG path that follows the outline, notches included, instead of
   `outline`. Components can show it with `--s-focus: 1` (fields on `:focus-within`).
 - **Touch targets:** on coarse pointers every control's hit area grows to 40px each way without
   changing its look. SCSS components include `interactions.touch-target` once (the element must
-  be positioned and leave `::after` free); plain-CSS components add the `ru-touch` class.
-- **Scroll edges:** scrollers fade their edges where more content hides with `[ruScrollFade]`
+  be positioned and leave `::after` free); plain-CSS components add the `ruby-touch` class.
+- **Scroll edges:** scrollers fade their edges where more content hides with `[rubyScrollFade]`
   (`layout/scroll-fade.ts`). Each fade grows with the distance left to scroll, up to 28px
-  (`RU_SCROLL_FADE`). `ru-scroll-area` uses the same directive.
+  (`RUBY_SCROLL_FADE`). `ruby-scroll-area` uses the same directive.
 
 ## Stacking
 
 `--z-raised` 1, `--z-sticky` 10, `--z-lift` 20, `--z-modal` 30, `--z-popover` 40, `--z-tooltip` 50,
 `--z-toast` 60. Floating elements are positioned by ng-primitives (floating-ui) and portaled, so equal
 values resolve by DOM order. Popups stay on top: a shaped surface that contains an open trigger
-(`data-open` from ng-primitives, or `data-ru-open`) rises to `--z-lift`.
+(`data-open` from ng-primitives, or `data-ruby-open`) rises to `--z-lift`.

@@ -1,8 +1,8 @@
 ---
 name: Bar chart
 group: Charts
-classes: [RuBarChart]
-selectors: [ru-bar-chart]
+classes: [RubyBarChart]
+selectors: [ruby-bar-chart]
 showcase: /chart-bar
 summary: A column or horizontal bar chart for comparing categories or a few periods, with the focused bar in color and the rest in gray; use line-chart for many points over time
 layer: none
@@ -25,18 +25,18 @@ its value, and the others stay quiet gray. Several series can sit side by side o
 ## Quick start
 
 ```ts
-import { RuBarChart, RuCard } from '@reazndev/ruby-ui';
-// imports: [RuBarChart, RuCard]
+import { RubyBarChart, RubyCardImports } from '@reazndev/ruby-ui';
+// imports: [RubyBarChart, RubyCardImports]
 
 weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 sessions = [420, 510, 480, 530, 390];
 ```
 
 ```html
-<ru-card>
+<ruby-card>
   <span>Sessions</span>
-  <ru-bar-chart [labels]="weekdays" [series]="[{ name: 'Sessions', values: sessions }]" aria-label="Sessions per weekday" />
-</ru-card>
+  <ruby-bar-chart [labels]="weekdays" [series]="[{ name: 'Sessions', values: sessions }]" aria-label="Sessions per weekday" />
+</ruby-card>
 ```
 
 ## API
@@ -44,7 +44,7 @@ sessions = [420, 510, 480, 530, 390];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-bar-chart` | `labels: readonly RuChartLabel[] = required`<br>`series: readonly RuChartSeries[] = required`<br>`orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`layout: 'grouped' \| 'stacked' = 'grouped'`<br>`focus: number = –` |
+| `ruby-bar-chart` | `labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`layout: 'grouped' \| 'stacked' = 'grouped'`<br>`focus: number = –` |
 <!-- api:end -->
 
 ## Options
@@ -63,13 +63,13 @@ sessions = [420, 510, 480, 530, 390];
 
 ```html
 <!-- Ranked: horizontal, the third model highlighted -->
-<ru-bar-chart orientation="horizontal" [labels]="models" [series]="[{ name: 'Spend', values: spend }]" [focus]="2" [format]="{ style: 'currency', currency: 'EUR' }" aria-label="Spend by model" />
+<ruby-bar-chart orientation="horizontal" [labels]="models" [series]="[{ name: 'Spend', values: spend }]" [focus]="2" [format]="{ style: 'currency', currency: 'EUR' }" aria-label="Spend by model" />
 
 <!-- Split by client: stacked -->
-<ru-bar-chart layout="stacked" [labels]="weekdays" [series]="byClient()" aria-label="Sessions per weekday by client" />
+<ruby-bar-chart layout="stacked" [labels]="weekdays" [series]="byClient()" aria-label="Sessions per weekday by client" />
 
 <!-- Horizontal bars need a height that fits the category list -->
-<ru-bar-chart orientation="horizontal" style="--chart-h: 200px" [labels]="models" [series]="[{ name: 'Spend', values: spend }]" aria-label="Spend by model" />
+<ruby-bar-chart orientation="horizontal" style="--chart-h: 200px" [labels]="models" [series]="[{ name: 'Spend', values: spend }]" aria-label="Spend by model" />
 ```
 
 ## Design advice

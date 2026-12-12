@@ -1,10 +1,10 @@
 import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterRenderEffect, inject } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { originFrom } from '../foundations/motion/effects';
 
 /** App-wide settings for every floating element (menus, popovers, tooltips, hover cards). */
-export interface RuOverlayConfig {
+export interface RubyOverlayConfig {
   /**
    * What an open float does when the page scrolls: `block` locks the page, `reposition` follows its
    * trigger, `close` closes it. Unset, each float keeps its own default (menus block, context
@@ -13,15 +13,15 @@ export interface RuOverlayConfig {
   readonly scrollBehavior?: 'block' | 'reposition' | 'close';
 }
 
-const RU_OVERLAY_CONFIG = new InjectionToken<RuOverlayConfig>('RuOverlayConfig', { factory: () => ({}) });
+const RUBY_OVERLAY_CONFIG = new InjectionToken<RubyOverlayConfig>('RubyOverlayConfig', { factory: () => ({}) });
 
 /**
  * Sets the overlay settings for a part of the app; floats opened inside it read them.
  *
- *   providers: [provideRuOverlays({ scrollBehavior: 'reposition' })]
+ *   providers: [provideRubyOverlays({ scrollBehavior: 'reposition' })]
  */
-export function provideRuOverlays(config: RuOverlayConfig): Provider {
-  return { provide: RU_OVERLAY_CONFIG, useValue: config };
+export function provideRubyOverlays(config: RubyOverlayConfig): Provider {
+  return { provide: RUBY_OVERLAY_CONFIG, useValue: config };
 }
 
 /** Space floating-ui keeps between a shifted float and the screen edge. */
@@ -39,7 +39,7 @@ interface OffsetState {
  * reference (a context menu at the pointer).
  */
 function pushOf(reference: unknown): number {
-  if (!(reference instanceof Element) || !reference.classList.contains('ru-interactive')) return 1;
+  if (!(reference instanceof Element) || !reference.classList.contains('ruby-interactive')) return 1;
   return parseFloat(getComputedStyle(reference).scale) || 1;
 }
 
@@ -70,7 +70,7 @@ export function restingOffset(gap: number): number {
 
 /**
  * The ng-primitives config provider for one kind of float (`provideMenuConfig`, …) with our own
- * settings, built where the trigger is so it picks up the nearest `provideRuOverlays`. A plain
+ * settings, built where the trigger is so it picks up the nearest `provideRubyOverlays`. A plain
  * `provideMenuConfig` on a trigger would replace whatever the app provided above it.
  */
 export function floatConfig<C extends object>(provide: (config: Partial<C>) => Provider[], own: Partial<C>): Provider {
@@ -80,7 +80,7 @@ export function floatConfig<C extends object>(provide: (config: Partial<C>) => P
     useFactory: () => {
       const gap = (own as { offset?: unknown }).offset;
       const offset = typeof gap === 'number' ? { offset: restingOffset(gap) } : {};
-      const config = { shift: { padding: EDGE_PADDING }, ...own, ...offset, ...inject(RU_OVERLAY_CONFIG) } as Partial<C>;
+      const config = { shift: { padding: EDGE_PADDING }, ...own, ...offset, ...inject(RUBY_OVERLAY_CONFIG) } as Partial<C>;
       return (provide(config) as ValueProvider[])[0].useValue;
     },
   };
@@ -111,7 +111,7 @@ export interface FloatMotionOptions {
 export function floatMotion(options: FloatMotionOptions = {}): void {
   const host: HTMLElement = inject(ElementRef).nativeElement;
   const overlay = injectOverlay();
-  const motion = inject(RuMotion);
+  const motion = inject(RubyMotion);
   let running: Animation[] = [];
   let shown = false;
 
@@ -121,14 +121,14 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     const trigger = options.fromTrigger === false ? null : overlay.triggerInjector.get(ElementRef, null)?.nativeElement;
     if (trigger instanceof Element) originFrom(trigger, host);
     else host.style.transformOrigin = overlay.transformOrigin();
-    host.setAttribute('data-ru-in', '');
+    host.setAttribute('data-ruby-in', '');
     if (options.enter?.(host)) return;
     if (motion.instant()) return;
     if (overlay.instantTransition()) return;
     running = [
-      host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: motion.ms(RU_DURATION.hover), easing: RU_EASE.out }),
+      host.animate([{ opacity: 0 }, { opacity: 1 }], { duration: motion.ms(RUBY_DURATION.hover), easing: RUBY_EASE.out }),
       host.animate([{ transform: `scale(${options.from ?? 0.92})` }, { transform: 'none' }], {
-        duration: motion.ms(RU_DURATION.enter),
+        duration: motion.ms(RUBY_DURATION.enter),
         easing: motion.spring,
       }),
     ];

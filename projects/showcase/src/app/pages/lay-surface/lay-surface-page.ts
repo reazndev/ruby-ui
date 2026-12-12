@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuPaint, RuSegmented, RuSurface, RuToggle, RuWell, ruUpload } from '@reazndev/ruby-ui';
+import { RubyPaint, RubySegmented, RubySurface, RubyToggle, RubyWell, rubyUpload } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-surface-page',
-  imports: [LAY_IMPORTS, RuSurface, RuWell, RuSegmented, RuToggle],
+  imports: [LAY_IMPORTS, RubySurface, RubyWell, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Surface and well" lede="Any box on a layer, drawn by the shape engine.">
       <sc-section title="Surface">
         @for (l of layers; track l.n) {
-          <div class="tile" [ruSurface]="l.n" [paint]="l.n === 1 ? paint() : 'float'" [class.on-primary]="l.n === 1 && paint() === 'primary'">
+          <div class="tile" [rubySurface]="l.n" [paint]="l.n === 1 ? paint() : 'float'" [class.on-primary]="l.n === 1 && paint() === 'primary'">
             <b>{{ l.n > 0 ? '+' + l.n : l.n }}</b>
             <span class="s">{{ l.name }}</span>
           </div>
@@ -18,16 +18,16 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="Raised paint">
-        <ru-segmented [value]="paint()" (valueChange)="paint.set($event ?? 'float')" aria-label="paint">
-          <button ruToggle="float">Float</button>
-          <button ruToggle="control">Control</button>
-          <button ruToggle="primary">Primary</button>
-        </ru-segmented>
+        <ruby-segmented [value]="paint()" (valueChange)="paint.set($event ?? 'float')" aria-label="paint">
+          <button rubyToggle="float">Float</button>
+          <button rubyToggle="control">Control</button>
+          <button rubyToggle="primary">Primary</button>
+        </ruby-segmented>
       </sc-section>
 
       <sc-section title="Well">
-        <div ruWell class="drop">
-          <ru-icon class="drop-icon" [icon]="ruUpload" />
+        <div rubyWell class="drop">
+          <ruby-icon class="drop-icon" [icon]="rubyUpload" />
           <span class="m">Drop files</span>
         </div>
       </sc-section>
@@ -52,6 +52,6 @@ export class LaySurfacePage {
     { n: 0, name: 'Ground' },
     { n: 1, name: 'Float' },
   ];
-  protected readonly ruUpload = ruUpload;
-  protected readonly paint = signal<RuPaint>('float');
+  protected readonly rubyUpload = rubyUpload;
+  protected readonly paint = signal<RubyPaint>('float');
 }

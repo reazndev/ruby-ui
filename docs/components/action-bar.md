@@ -1,8 +1,8 @@
 ---
 name: Action bar
 group: Actions
-classes: [RuActionBar]
-selectors: [ru-action-bar]
+classes: [RubyActionBar]
+selectors: [ruby-action-bar]
 showcase: /act-action-bar
 summary: A tray of item actions with one tooltip that slides to the hovered or focused action, for message and item actions
 layer: −1 (the well tray)
@@ -24,16 +24,16 @@ its `aria-label`, plus its `aria-keyshortcuts` as a key hint.
 ## Quick start
 
 ```ts
-import { RuActionBar, RuButton, RuIconButton, RuToolbarItem, ruArchive, ruCornerDownLeft } from '@reazndev/ruby-ui';
-// imports: [RuActionBar, RuButton, RuIconButton, RuToolbarItem]
-// in the class: protected readonly reply = ruCornerDownLeft; protected readonly archive = ruArchive;
+import { RubyActionBar, RubyButtonImports, RubyToolbarImports, rubyArchive, rubyCornerDownLeft } from '@reazndev/ruby-ui';
+// imports: [RubyActionBar, RubyButtonImports, RubyToolbarImports]
+// in the class: protected readonly reply = rubyCornerDownLeft; protected readonly archive = rubyArchive;
 ```
 
 ```html
-<ru-action-bar aria-label="Message actions">
-  <button ruButton ruToolbarItem [icon]="reply" aria-label="Reply" aria-keyshortcuts="R">Reply</button>
-  <button ruIconButton ruToolbarItem [icon]="archive" aria-label="Archive" aria-keyshortcuts="E"></button>
-</ru-action-bar>
+<ruby-action-bar aria-label="Message actions">
+  <button rubyButton rubyToolbarItem [icon]="reply" aria-label="Reply" aria-keyshortcuts="R">Reply</button>
+  <button rubyIconButton rubyToolbarItem [icon]="archive" aria-label="Archive" aria-keyshortcuts="E"></button>
+</ruby-action-bar>
 ```
 
 ## API
@@ -41,37 +41,37 @@ import { RuActionBar, RuButton, RuIconButton, RuToolbarItem, ruArchive, ruCorner
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-action-bar` | – |
+| `ruby-action-bar` | – |
 <!-- api:end -->
 
 ## Options
 
-The bar has no inputs. Each item is a control with `ruToolbarItem`.
+The bar has no inputs. Each item is a control with `rubyToolbarItem`.
 
 | Item | Tooltip |
 |---|---|
-| `ruIconButton ruToolbarItem` | Shows its `aria-label` |
-| `ruButton ruToolbarItem` (text) | Shows its `aria-label` only; without one, no tooltip |
+| `rubyIconButton rubyToolbarItem` | Shows its `aria-label` |
+| `rubyButton rubyToolbarItem` (text) | Shows its `aria-label` only; without one, no tooltip |
 | `aria-keyshortcuts="E"` | Adds the key hint after the label |
 
 - Items keep their own variant: ghost (default) or secondary on the well.
-- `ruToolbarItemDisabled` takes a disabled item out of the arrow-key ring. Also set `disabled`.
+- `rubyToolbarItemDisabled` takes a disabled item out of the arrow-key ring. Also set `disabled`.
 
 ## Patterns
 
 ```html
 <!-- Icon actions from data; shortcut hints appear only when the keys work in the app -->
-<ru-action-bar aria-label="Message actions">
+<ruby-action-bar aria-label="Message actions">
   @for (a of actions; track a.label) {
-    <button ruIconButton ruToolbarItem [icon]="a.icon" [aria-label]="a.label" [attr.aria-keyshortcuts]="a.key"></button>
+    <button rubyIconButton rubyToolbarItem [icon]="a.icon" [aria-label]="a.label" [attr.aria-keyshortcuts]="a.key"></button>
   }
-</ru-action-bar>
+</ruby-action-bar>
 
 <!-- Text primary action first, then icon actions -->
-<ru-action-bar aria-label="Message">
-  <button ruButton ruToolbarItem [icon]="reply" aria-label="Reply" aria-keyshortcuts="R">Reply</button>
-  <button ruIconButton ruToolbarItem [icon]="share" aria-label="Forward" aria-keyshortcuts="F"></button>
-</ru-action-bar>
+<ruby-action-bar aria-label="Message">
+  <button rubyButton rubyToolbarItem [icon]="reply" aria-label="Reply" aria-keyshortcuts="R">Reply</button>
+  <button rubyIconButton rubyToolbarItem [icon]="share" aria-label="Forward" aria-keyshortcuts="F"></button>
+</ruby-action-bar>
 
 <!-- Leave room above the bar for the tooltip: add margin-top to the bar in CSS -->
 ```
@@ -97,7 +97,7 @@ The bar has no inputs. Each item is a control with `ruToolbarItem`.
 ## Gotchas
 
 - A text item with no `aria-label` shows no tooltip at all.
-- Items must have `ruToolbarItem`. A plain button inside the bar is outside the focus ring and the
+- Items must have `rubyToolbarItem`. A plain button inside the bar is outside the focus ring and the
   hot-item tracking.
 - The bar has no `orientation` or `surface` input. For a vertical or bare toolbar, use
   [toolbar](toolbar.md).

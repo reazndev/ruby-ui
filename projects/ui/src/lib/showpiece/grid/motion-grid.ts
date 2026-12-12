@@ -11,8 +11,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RuMotion } from '../../foundations/motion/motion';
-import { RuThemeWatch } from '../../services/theme-watch';
+import { RubyMotion } from '../../foundations/motion/motion';
+import { RubyThemeWatch } from '../../services/theme-watch';
 import { g2Box } from '../cursor/g2';
 
 /** A stable pseudo-random 0..1 per cell, so each cell keeps its own rate and phase. */
@@ -26,10 +26,10 @@ function cellHash(x: number, y: number, seed = 0): number {
  * - `ripple`: rings spread from the pointer (from the centre while it is away); cells near it glow.
  * - `twinkle`: random cells flash and fade.
  */
-export type RuMotionGridPattern = 'wave' | 'ripple' | 'twinkle';
+export type RubyMotionGridPattern = 'wave' | 'ripple' | 'twinkle';
 
 /** - `tile`: G2 squares that swell when lit. `dot`: dots that grow. `plus`: crosses that turn into an ×. */
-export type RuMotionGridCell = 'tile' | 'dot' | 'plus';
+export type RubyMotionGridCell = 'tile' | 'dot' | 'plus';
 
 interface Ring {
   x: number;
@@ -39,7 +39,7 @@ interface Ring {
 }
 
 /** Pattern time of the frame shown at Instant, chosen so each pattern reads at a glance. */
-const STILL: Record<RuMotionGridPattern, number> = { wave: 0.55, ripple: 0.38, twinkle: 2.35 };
+const STILL: Record<RubyMotionGridPattern, number> = { wave: 0.55, ripple: 0.38, twinkle: 2.35 };
 const RING_SPEED = 9;
 const RING_LIFE = 1.7;
 const AUTO_RING = 1.2;
@@ -54,7 +54,7 @@ interface Glow {
 }
 
 /** Intensity 0..1 of a cell at pattern time `t` (seconds at speed ×1). */
-function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, rings: readonly Ring[], glow: Glow): number {
+function level(pattern: RubyMotionGridPattern, x: number, y: number, t: number, rings: readonly Ring[], glow: Glow): number {
   switch (pattern) {
     case 'wave': {
       const v = (Math.sin((x + y * 0.6) * 0.42 - t * 3.1) + 1) / 2;
@@ -81,22 +81,22 @@ function level(pattern: RuMotionGridPattern, x: number, y: number, t: number, ri
 
 /**
  * A grid of cells animating in a pattern, for loading states and hero decoration. It fills its own
- * box (give it a height) with as many cells as fit, centred. Colors come from `--ru-grid-base` and
- * `--ru-grid-lit`. Decorative: hidden from screen readers. At Instant it holds one still frame.
+ * box (give it a height) with as many cells as fit, centred. Colors come from `--ruby-grid-base` and
+ * `--ruby-grid-lit`. Decorative: hidden from screen readers. At Instant it holds one still frame.
  *
- *   <ru-motion-grid style="height: 220px" />
- *   <ru-motion-grid pattern="wave" cell="tile" [size]="14" />
+ *   <ruby-motion-grid style="height: 220px" />
+ *   <ruby-motion-grid pattern="wave" cell="tile" [size]="14" />
  */
 @Component({
-  selector: 'ru-motion-grid',
+  selector: 'ruby-motion-grid',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<canvas #canvas></canvas><i #probe></i>`,
   styleUrl: './motion-grid.scss',
-  host: { class: 'ru-motion-grid', 'aria-hidden': 'true' },
+  host: { class: 'ruby-motion-grid', 'aria-hidden': 'true' },
 })
-export class RuMotionGrid {
-  readonly pattern = input<RuMotionGridPattern>('ripple');
-  readonly cell = input<RuMotionGridCell>('dot');
+export class RubyMotionGrid {
+  readonly pattern = input<RubyMotionGridPattern>('ripple');
+  readonly cell = input<RubyMotionGridCell>('dot');
   /** Cell size in px. */
   readonly size = input(12, { transform: numberAttribute });
   /** Gap between cells in px. */
@@ -105,8 +105,8 @@ export class RuMotionGrid {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly probeRef = viewChild.required<ElementRef<HTMLElement>>('probe');
-  private readonly motion = inject(RuMotion);
-  private readonly theme = inject(RuThemeWatch);
+  private readonly motion = inject(RubyMotion);
+  private readonly theme = inject(RubyThemeWatch);
   private readonly box = signal({ w: 0, h: 0 });
 
   private colors = { base: '#0000', lit: '#000' };
@@ -192,7 +192,7 @@ export class RuMotionGrid {
       probe.style.color = `var(${name})`;
       return getComputedStyle(probe).color;
     };
-    return { base: read('--ru-grid-base'), lit: read('--ru-grid-lit') };
+    return { base: read('--ruby-grid-base'), lit: read('--ruby-grid-lit') };
   }
 
   private schedule(): void {

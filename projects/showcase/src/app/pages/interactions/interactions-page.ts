@@ -1,32 +1,32 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuHoverZone, RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
+import { RubyHoverZone, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { NotchDemo } from '../shape/shape-page';
 
 @Component({
   selector: 'sc-interactions-page',
-  imports: [SC_KIT, RuShape, RuLayer, RuInteractive, RuHoverZone, NotchDemo],
+  imports: [SC_KIT, RubyShape, RubyLayer, RubyInteractive, RubyHoverZone, NotchDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Interactions" lede="Hover and press push the control in, focus follows the outline.">
       <sc-section title="Hover, press, focus">
-        <button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="control">Save</button>
-        <button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="primary">Publish</button>
-        <button class="pill" ruShape ruInteractive ruLayer="-1">Field</button>
-        <div class="card" tabindex="0" ruShape ruInteractive ruLayer="-1">Card</div>
-        <button class="pill" ruShape ruInteractive ruInteractiveDisabled ruLayer="1" ruPaint="control" disabled>Off</button>
+        <button class="pill" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control">Save</button>
+        <button class="pill" rubyShape rubyInteractive rubyLayer="1" rubyPaint="primary">Publish</button>
+        <button class="pill" rubyShape rubyInteractive rubyLayer="-1">Field</button>
+        <div class="card" tabindex="0" rubyShape rubyInteractive rubyLayer="-1">Card</div>
+        <button class="pill" rubyShape rubyInteractive rubyInteractiveDisabled rubyLayer="1" rubyPaint="control" disabled>Off</button>
       </sc-section>
 
       <sc-section title="Focus ring">
-        <span class="pill ring" ruShape ruLayer="1" ruPaint="control">Pill</span>
-        <span class="pill ring" ruShape ruLayer="-1">Field</span>
+        <span class="pill ring" rubyShape rubyLayer="1" rubyPaint="control">Pill</span>
+        <span class="pill ring" rubyShape rubyLayer="-1">Field</span>
         <sc-notch-demo class="ring" [width]="240" />
       </sc-section>
 
       <sc-section title="No dead zones">
-        <div class="tray" ruShape ruLayer="-1" ruHoverZone="button">
+        <div class="tray" rubyShape rubyLayer="-1" rubyHoverZone="button">
           @for (b of ['B', 'I', 'U', 'S']; track b) {
-            <button class="ghost" ruShape ruInteractive [attr.aria-label]="b">{{ b }}</button>
+            <button class="ghost" rubyShape rubyInteractive [attr.aria-label]="b">{{ b }}</button>
           }
         </div>
       </sc-section>

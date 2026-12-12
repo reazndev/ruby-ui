@@ -24,12 +24,12 @@ import {
   NgpColorSwatchPicker,
   NgpColorSwatchPickerItem,
 } from 'ng-primitives/color';
-import { RuField } from '../fields/field';
-import { RuInteractive } from '../foundations/interactions/interactive';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon } from '../icons/icon';
-import { ruPlus } from '../icons/icons';
-import { RuPopover, RuPopoverTrigger } from '../overlays/popover';
+import { RubyField } from '../fields/field';
+import { RubyInteractive } from '../foundations/interactions/interactive';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyIcon } from '../icons/icon';
+import { rubyPlus } from '../icons/icons';
+import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
 
 /** Swatch values (data, not theme tokens): ruby and a spread of the palette's 700 steps. */
 const SWATCHES = ['#a50f18', '#e03c1b', '#d97706', '#65a30d', '#0d9488', '#0284c7', '#4f46e5', '#9333ea', '#db2777', '#111827'];
@@ -39,7 +39,7 @@ const SWATCHES = ['#a50f18', '#e03c1b', '#d97706', '#65a30d', '#0d9488', '#0284c
  * - `inline`: the full picker in a card.
  * - `swatches`: swatches first; the plus swatch unfolds the area and hue for a custom color.
  */
-export type RuColorPickerLook = 'popover' | 'inline' | 'swatches';
+export type RubyColorPickerLook = 'popover' | 'inline' | 'swatches';
 
 const parse = (hex: string) => {
   try {
@@ -54,11 +54,11 @@ const parse = (hex: string) => {
  * and swatches. Area and slider take arrows (Shift for bigger steps) and drag; swatches are one tab
  * stop with arrow keys. `value` is a hex string.
  *
- *   <ru-color-picker [(value)]="tint" />
- *   <ru-color-picker look="inline" [(value)]="tint" [swatches]="brand" />
+ *   <ruby-color-picker [(value)]="tint" />
+ *   <ruby-color-picker look="inline" [(value)]="tint" [swatches]="brand" />
  */
 @Component({
-  selector: 'ru-color-picker',
+  selector: 'ruby-color-picker',
   imports: [
     NgTemplateOutlet,
     NgpColorPicker,
@@ -70,49 +70,49 @@ const parse = (hex: string) => {
     NgpColorField,
     NgpColorSwatchPicker,
     NgpColorSwatchPickerItem,
-    RuField,
-    RuIcon,
-    RuShape,
-    RuLayer,
-    RuInteractive,
-    RuPopover,
-    RuPopoverTrigger,
+    RubyField,
+    RubyIcon,
+    RubyShape,
+    RubyLayer,
+    RubyInteractive,
+    RubyPopover,
+    RubyPopoverTrigger,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-color-picker', '[attr.data-look]': 'look()', '[style.--ru-color]': 'value()' },
+  host: { class: 'ruby-color-picker', '[attr.data-look]': 'look()', '[style.--ruby-color]': 'value()' },
   template: `
     <ng-template #panel>
       <!-- The popover portals the panel out of the host, so it sets the color variable itself. -->
-      <div class="ru-color-panel" [style.--ru-color]="value()" ngpColorPicker [ngpColorPickerValue]="color()" (ngpColorPickerValueChange)="set($event)">
-        <div class="ru-color-mixer" [attr.data-open]="look() !== 'swatches' || custom() ? '' : null" [inert]="look() === 'swatches' && !custom()">
-          <div class="ru-color-mixer-clip">
-            <div class="ru-color-area" ngpColorArea aria-label="Saturation and brightness">
-              <span class="ru-color-thumb" ngpColorAreaThumb></span>
+      <div class="ruby-color-panel" [style.--ruby-color]="value()" ngpColorPicker [ngpColorPickerValue]="color()" (ngpColorPickerValueChange)="set($event)">
+        <div class="ruby-color-mixer" [attr.data-open]="look() !== 'swatches' || custom() ? '' : null" [inert]="look() === 'swatches' && !custom()">
+          <div class="ruby-color-mixer-clip">
+            <div class="ruby-color-area" ngpColorArea aria-label="Saturation and brightness">
+              <span class="ruby-color-thumb" ngpColorAreaThumb></span>
             </div>
-            <div class="ru-color-slider" ngpColorSlider ngpColorSliderChannel="hue" aria-label="Hue">
-              <div class="ru-color-track" ngpColorSliderTrack></div>
-              <span class="ru-color-thumb" ngpColorSliderThumb></span>
+            <div class="ruby-color-slider" ngpColorSlider ngpColorSliderChannel="hue" aria-label="Hue">
+              <div class="ruby-color-track" ngpColorSliderTrack></div>
+              <span class="ruby-color-thumb" ngpColorSliderThumb></span>
             </div>
-            <ru-field class="ru-color-hex">
-              <span class="ru-color-dot" aria-hidden="true"></span>
-              <input ngpColorField class="ru-input" aria-label="Hex color" spellcheck="false" (keydown.enter)="redrawField($event)" />
-            </ru-field>
+            <ruby-field class="ruby-color-hex">
+              <span class="ruby-color-dot" aria-hidden="true"></span>
+              <input ngpColorField class="ruby-input" aria-label="Hex color" spellcheck="false" (keydown.enter)="redrawField($event)" />
+            </ruby-field>
           </div>
         </div>
-        <div class="ru-color-swatches" ngpColorSwatchPicker aria-label="Swatches">
+        <div class="ruby-color-swatches" ngpColorSwatchPicker aria-label="Swatches">
           @for (c of swatchColors(); track c.hex) {
-            <button type="button" class="ru-color-swatch" [ngpColorSwatchPickerItem]="c.color" [style.--swatch]="c.hex"></button>
+            <button type="button" class="ruby-color-swatch" [ngpColorSwatchPickerItem]="c.color" [style.--swatch]="c.hex"></button>
           }
           @if (look() === 'swatches') {
             <button
               type="button"
-              class="ru-color-swatch ru-color-custom"
+              class="ruby-color-swatch ruby-color-custom"
               [attr.aria-expanded]="custom()"
               aria-label="Custom color"
               (click)="custom.set(!custom())"
             >
-              <ru-icon [icon]="plus" />
+              <ruby-icon [icon]="plus" />
             </button>
           }
         </div>
@@ -120,25 +120,25 @@ const parse = (hex: string) => {
     </ng-template>
 
     @if (look() === 'popover') {
-      <button type="button" class="ru-color-trigger" ruShape ruInteractive ruLayer="-1" [attr.aria-label]="'Color ' + code().join('')" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-start">
-        <span class="ru-color-dot" aria-hidden="true"></span>
-        <span class="ru-color-code" aria-hidden="true">@for (ch of code(); track $index) {<span>{{ ch }}</span>}</span>
+      <button type="button" class="ruby-color-trigger" rubyShape rubyInteractive rubyLayer="-1" [attr.aria-label]="'Color ' + code().join('')" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-start">
+        <span class="ruby-color-dot" aria-hidden="true"></span>
+        <span class="ruby-color-code" aria-hidden="true">@for (ch of code(); track $index) {<span>{{ ch }}</span>}</span>
       </button>
       <ng-template #pop>
-        <ru-popover class="ru-color-pop"><ng-container [ngTemplateOutlet]="panel" /></ru-popover>
+        <ruby-popover class="ruby-color-pop"><ng-container [ngTemplateOutlet]="panel" /></ruby-popover>
       </ng-template>
     } @else {
-      <div class="ru-color-card" ruShape ruLayer="-1"><ng-container [ngTemplateOutlet]="panel" /></div>
+      <div class="ruby-color-card" rubyShape rubyLayer="-1"><ng-container [ngTemplateOutlet]="panel" /></div>
     }
   `,
   styleUrl: './color-picker.scss',
 })
-export class RuColorPicker {
+export class RubyColorPicker {
   readonly value = model('#a50f18');
-  readonly look = input<RuColorPickerLook>('popover');
+  readonly look = input<RubyColorPickerLook>('popover');
   readonly swatches = input<readonly string[]>(SWATCHES);
 
-  protected readonly plus = ruPlus;
+  protected readonly plus = rubyPlus;
   private readonly injector = inject(Injector);
   protected readonly custom = signal(false);
   /**

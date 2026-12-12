@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAvatar, RuChip, RuChipVariant, RuTone, ruRotateCcw } from '@reazndev/ruby-ui';
+import { RubyAvatar, RubyChip, RubyChipVariant, RubyTone, rubyRotateCcw } from '@reazndev/ruby-ui';
 import { OWNER, REVIEWER } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
-const TAGS: { label: string; tone: RuTone }[] = [
+const TAGS: { label: string; tone: RubyTone }[] = [
   { label: 'Design', tone: 'accent' },
   { label: 'Motion', tone: 'info' },
   { label: 'Bug', tone: 'danger' },
@@ -13,22 +13,22 @@ const TAGS: { label: string; tone: RuTone }[] = [
 
 @Component({
   selector: 'sc-disp-chip-page',
-  imports: [DISP_IMPORTS, RuChip, RuAvatar],
+  imports: [DISP_IMPORTS, RubyChip, RubyAvatar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Chip" lede="A pill label. Removable chips play out before they go.">
       <div class="controls">
-        <button ruButton [icon]="ruReset" (click)="reset()">Reset</button>
-        <ru-switch [checked]="removable()" (checkedChange)="removable.set($event)">Removable</ru-switch>
+        <button rubyButton [icon]="rubyReset" (click)="reset()">Reset</button>
+        <ruby-switch [checked]="removable()" (checkedChange)="removable.set($event)">Removable</ruby-switch>
       </div>
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
             <div class="chips">
               @for (t of tags()[v.name]; track t.label) {
-                <ru-chip [variant]="v.variant" [tone]="t.tone" [removable]="removable()" [removeLabel]="'Remove ' + t.label" (removed)="drop(v.name, t.label)">
+                <ruby-chip [variant]="v.variant" [tone]="t.tone" [removable]="removable()" [removeLabel]="'Remove ' + t.label" (removed)="drop(v.name, t.label)">
                   {{ t.label }}
-                </ru-chip>
+                </ruby-chip>
               } @empty {
                 <span class="s">All removed</span>
               }
@@ -38,8 +38,8 @@ const TAGS: { label: string; tone: RuTone }[] = [
       </sc-versions>
 
       <sc-section title="With avatar">
-        <ru-chip><ru-avatar ruLead [name]="owner.name" [size]="20" />{{ owner.first }}</ru-chip>
-        <ru-chip variant="tint"><ru-avatar ruLead [name]="reviewer.name" [size]="20" />{{ reviewer.first }}</ru-chip>
+        <ruby-chip><ruby-avatar rubyLead [name]="owner.name" [size]="20" />{{ owner.first }}</ruby-chip>
+        <ruby-chip variant="tint"><ruby-avatar rubyLead [name]="reviewer.name" [size]="20" />{{ reviewer.first }}</ruby-chip>
       </sc-section>
     </sc-page>
   `,
@@ -53,12 +53,12 @@ const TAGS: { label: string; tone: RuTone }[] = [
 export class DispChipPage {
   protected readonly reviewer = REVIEWER;
   protected readonly owner = OWNER;
-  protected readonly versions: { name: string; label: string; variant: RuChipVariant }[] = [
+  protected readonly versions: { name: string; label: string; variant: RubyChipVariant }[] = [
     { name: 'sunken', label: 'Sunken pill · default', variant: 'sunken' },
     { name: 'tint', label: 'Tone tint', variant: 'tint' },
   ];
   protected readonly tags = signal<Record<string, typeof TAGS>>(this.fresh());
-  protected readonly ruReset = ruRotateCcw;
+  protected readonly rubyReset = rubyRotateCcw;
   protected readonly removable = signal(true);
 
   protected drop(version: string, label: string): void {

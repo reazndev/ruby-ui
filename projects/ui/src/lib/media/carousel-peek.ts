@@ -3,7 +3,7 @@
  * with a coast on release, eased moves for buttons and keys, and a live blur while the row
  * travels fast. Cards are centred; neighbours shrink and dim with their distance (`--peek`).
  */
-import { RU_DURATION } from '../foundations/motion/motion';
+import { RUBY_DURATION } from '../foundations/motion/motion';
 import { easeIo, easeOut } from '../foundations/motion/easing';
 import type { CarouselEngine, CarouselHost } from './carousel';
 import { LiveBlur, liveBlur } from './live-blur';
@@ -38,7 +38,7 @@ export class PeekTrack implements CarouselEngine {
     const distance = Math.abs(to - this.nearest(this.host.stage.scrollLeft));
     this.shown = to;
     this.host.settle(to);
-    this.scrollTo(this.snapLeft(to), this.host.motion.ms(RU_DURATION.move * (1.3 + 0.2 * Math.min(3, distance))), easeIo);
+    this.scrollTo(this.snapLeft(to), this.host.motion.ms(RUBY_DURATION.move * (1.3 + 0.2 * Math.min(3, distance))), easeIo);
   }
 
   sync(index: number): void {
@@ -91,7 +91,7 @@ export class PeekTrack implements CarouselEngine {
       target = Math.max(0, Math.min(this.host.slides().length - 1, target));
       this.shown = target;
       this.host.settle(target);
-      this.scrollTo(this.snapLeft(target), this.host.motion.ms(RU_DURATION.enter * 1.2), easeOut);
+      this.scrollTo(this.snapLeft(target), this.host.motion.ms(RUBY_DURATION.enter * 1.2), easeOut);
       // Snapping comes back only once the coast holds it off; the layout reads above would
       // otherwise let the browser snap the row in one jump.
       track.removeAttribute('data-dragging');

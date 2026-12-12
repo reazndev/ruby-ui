@@ -1,64 +1,64 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, computed, inject, input, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RuSegmented } from '../../choice/segmented';
-import { RuSlider } from '../../choice/slider';
-import { RuToggle } from '../../choice/toggle';
-import { RuContentSwap } from '../../effects/content-swap';
-import { RuIndicator } from '../../foundations/indicator';
-import { RU_SPEEDS, RuMotion } from '../../foundations/motion/motion';
-import { RuShape } from '../../foundations/shape';
-import { RuTheme, RuThemeMode } from '../../foundations/theme/theme';
-import { RuIcon, RuIconData, ruMonitor, ruMoon, ruSun } from '../../icons';
-import { RuSurface } from '../../layout/surface';
+import { RubySegmented } from '../../choice/segmented';
+import { RubySlider } from '../../choice/slider';
+import { RubyToggle } from '../../choice/toggle';
+import { RubyContentSwap } from '../../effects/content-swap';
+import { RubyIndicator } from '../../foundations/indicator';
+import { RUBY_SPEEDS, RubyMotion } from '../../foundations/motion/motion';
+import { RubyShape } from '../../foundations/shape';
+import { RubyTheme, RubyThemeMode } from '../../foundations/theme/theme';
+import { RubyIcon, RubyIconData, rubyMonitor, rubyMoon, rubySun } from '../../icons';
+import { RubySurface } from '../../layout/surface';
 
 /**
  * - `tiles`: theme previews drawn in their own theme, and a speed switch.
  * - `compact`: a small −1 panel for a menu or popover: an icon theme switch and a speed slider.
  */
-export type RuAppearanceLook = 'tiles' | 'compact';
+export type RubyAppearanceLook = 'tiles' | 'compact';
 
 interface ThemeOption {
-  readonly mode: RuThemeMode;
+  readonly mode: RubyThemeMode;
   readonly label: string;
-  readonly icon: RuIconData;
+  readonly icon: RubyIconData;
 }
 
 let nextId = 0;
 
 const THEMES: readonly ThemeOption[] = [
-  { mode: 'system', label: 'System', icon: ruMonitor },
-  { mode: 'light', label: 'Light', icon: ruSun },
-  { mode: 'dark', label: 'Dark', icon: ruMoon },
+  { mode: 'system', label: 'System', icon: rubyMonitor },
+  { mode: 'light', label: 'Light', icon: rubySun },
+  { mode: 'dark', label: 'Dark', icon: rubyMoon },
 ];
 
 /**
- * Theme and motion speed controls, bound to `RuTheme` and `RuMotion`, so a change applies to the
+ * Theme and motion speed controls, bound to `RubyTheme` and `RubyMotion`, so a change applies to the
  * whole app at once and is remembered.
  *
- *   <ru-appearance-settings look="compact" />
+ *   <ruby-appearance-settings look="compact" />
  */
 @Component({
-  selector: 'ru-appearance-settings',
-  imports: [NgTemplateOutlet, RuSurface, RuSegmented, RuToggle, RuSlider, RuIcon, RuShape, RuIndicator, RuContentSwap],
+  selector: 'ruby-appearance-settings',
+  imports: [NgTemplateOutlet, RubySurface, RubySegmented, RubyToggle, RubySlider, RubyIcon, RubyShape, RubyIndicator, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-appearance', '[attr.data-look]': 'look()' },
+  host: { class: 'ruby-appearance', '[attr.data-look]': 'look()' },
   templateUrl: './appearance.html',
   styleUrl: './appearance.scss',
 })
-export class RuAppearanceSettings {
-  readonly look = input<RuAppearanceLook>('tiles');
+export class RubyAppearanceSettings {
+  readonly look = input<RubyAppearanceLook>('tiles');
 
-  protected readonly theme = inject(RuTheme);
-  protected readonly motion = inject(RuMotion);
+  protected readonly theme = inject(RubyTheme);
+  protected readonly motion = inject(RubyMotion);
   protected readonly themes = THEMES;
-  protected readonly speeds = RU_SPEEDS;
-  protected readonly speedText = (i: number) => RU_SPEEDS[i]?.name ?? String(i);
+  protected readonly speeds = RUBY_SPEEDS;
+  protected readonly speedText = (i: number) => RUBY_SPEEDS[i]?.name ?? String(i);
   protected readonly speedName = computed(() => this.speedText(this.motion.speed()));
   private readonly tiles = viewChildren<ElementRef<HTMLElement>>('tile');
   /** The picked theme tile, for the sliding ring. */
   protected readonly pickedTile = computed(() => this.tiles()[THEMES.findIndex((t) => t.mode === this.theme.mode())]?.nativeElement ?? null);
-  protected readonly name = `ru-appearance-${nextId++}`;
+  protected readonly name = `ruby-appearance-${nextId++}`;
 
   protected setSpeed(value: unknown): void {
     if (typeof value === 'number') this.motion.setSpeed(value);

@@ -20,16 +20,16 @@ import {
 } from '@angular/core';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { NgpTabButton, NgpTabList, NgpTabPanel, NgpTabset } from 'ng-primitives/tabs';
-import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuShapeAnimator } from '../../foundations/shape/animator';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyShapeAnimator } from '../../foundations/shape/animator';
 import { ShapeKind, rectShape, tabsShape } from '../../foundations/shape/kinds';
-import { RuIndicator } from '../../foundations/indicator/indicator';
+import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
 import { shapeFollower } from '../shared/follow';
-import { RuScrollFade } from '../../layout/scroll-fade';
+import { RubyScrollFade } from '../../layout/scroll-fade';
 
 /**
  * Joined tabs, where the active tab melts into its panel with two concave corners:
@@ -39,7 +39,7 @@ import { RuScrollFade } from '../../layout/scroll-fade';
  * - `pill`: a −1 tray with a raised thumb that slides between tabs.
  * - `ghost`: no tray; a −1 thumb under the active tab and a hover pill that follows the pointer.
  */
-export type RuTabsVariant = 'well' | 'pill' | 'ghost';
+export type RubyTabsVariant = 'well' | 'pill' | 'ghost';
 
 const noSurface: ShapeKind = () => null;
 
@@ -107,13 +107,13 @@ const joinedTabsShape: ShapeKind = (ctx) => {
   };
 };
 
-/** A tab button. Put it inside `ru-tab-list`. */
+/** A tab button. Put it inside `ruby-tab-list`. */
 @Directive({
-  selector: '[ruTab]',
+  selector: '[rubyTab]',
   hostDirectives: [{ directive: NgpTabButton, inputs: ['ngpTabButtonValue: value', 'ngpTabButtonDisabled: disabled'] }],
-  host: { class: 'ru-tab' },
+  host: { class: 'ruby-tab' },
 })
-export class RuTab {
+export class RubyTab {
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
   private readonly button = inject(NgpTabButton);
   readonly value = this.button.value;
@@ -128,12 +128,12 @@ export class RuTab {
  * groups inside it stand alone; the group's own host cannot do this, because it looks one element up.
  */
 @Directive({
-  selector: '[ruTabPanel]',
+  selector: '[rubyTabPanel]',
   hostDirectives: [{ directive: NgpTabPanel, inputs: ['ngpTabPanelValue: value'] }],
   providers: [provideRovingFocusGroupState({ inherit: false })],
-  host: { class: 'ru-tab-panel' },
+  host: { class: 'ruby-tab-panel' },
 })
-export class RuTabPanel {
+export class RubyTabPanel {
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
   readonly active = inject(NgpTabPanel).active;
 }
@@ -143,24 +143,24 @@ export class RuTabPanel {
  * Home and End move between tabs (ng-primitives roving focus).
  */
 @Component({
-  selector: 'ru-tab-list',
-  imports: [RuIndicator, RuShape, RuScrollFade],
+  selector: 'ruby-tab-list',
+  imports: [RubyIndicator, RubyShape, RubyScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NgpTabList, RuShape],
+  hostDirectives: [NgpTabList, RubyShape],
   template: `
-    <div #scroll class="ru-tab-scroll" ruScrollFade>
-      <div #track class="ru-tab-track">
-        <span class="ru-tabs-hover" [ruIndicator]="hot()"></span>
-        <span #thumb class="ru-tabs-thumb" ruShape [ruIndicator]="tabs.activeTab()"></span>
+    <div #scroll class="ruby-tab-scroll" rubyScrollFade>
+      <div #track class="ruby-tab-track">
+        <span class="ruby-tabs-hover" [rubyIndicator]="hot()"></span>
+        <span #thumb class="ruby-tabs-thumb" rubyShape [rubyIndicator]="tabs.activeTab()"></span>
         <ng-content />
       </div>
     </div>
   `,
-  host: { class: 'ru-tab-list' },
+  host: { class: 'ruby-tab-list' },
 })
-export class RuTabList {
-  protected readonly tabs = inject(RuTabs);
-  private readonly motion = inject(RuMotion);
+export class RubyTabList {
+  protected readonly tabs = inject(RubyTabs);
+  private readonly motion = inject(RubyMotion);
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly scroll = viewChild.required<ElementRef<HTMLElement>>('scroll');
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
@@ -171,7 +171,7 @@ export class RuTabList {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       const scroller = this.scroll().nativeElement;
-      const zone = hoverZone(this.track().nativeElement, '.ru-tab', (item) => this.hot.set(item));
+      const zone = hoverZone(this.track().nativeElement, '.ruby-tab', (item) => this.hot.set(item));
       const onScroll = () => this.tabs.redrawJoin();
       scroller.addEventListener('scroll', onScroll, { passive: true });
       this.reveal(this.tabs.activeTab(), false);
@@ -207,20 +207,20 @@ export class RuTabList {
  * Tabs on ng-primitives. The panel content swaps in the direction of travel with a motion blur,
  * and the panel's height follows the new content.
  *
- *   <ru-tabs [(value)]="tab">
- *     <ru-tab-list aria-label="Files">
- *       <button ruTab value="diff">Diff</button>
- *       <button ruTab value="readme">README.md</button>
- *     </ru-tab-list>
- *     <div ruTabPanel value="diff">…</div>
- *     <div ruTabPanel value="readme">…</div>
- *   </ru-tabs>
+ *   <ruby-tabs [(value)]="tab">
+ *     <ruby-tab-list aria-label="Files">
+ *       <button rubyTab value="diff">Diff</button>
+ *       <button rubyTab value="readme">README.md</button>
+ *     </ruby-tab-list>
+ *     <div rubyTabPanel value="diff">…</div>
+ *     <div rubyTabPanel value="readme">…</div>
+ *   </ruby-tabs>
  *
  * In the joined `well` variant the join slides from tab to tab with the thumb's spring.
  */
 @Component({
-  selector: 'ru-tabs',
-  imports: [RuShape],
+  selector: 'ruby-tabs',
+  imports: [RubyShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './tabs.scss',
@@ -232,26 +232,26 @@ export class RuTabList {
     },
   ],
   template: `
-    <div class="ru-tabs-frame" [ruShape]="frameKind()" [ruShapeTarget]="join()">
-      <ng-content select="ru-tab-list" />
-      <div #panels class="ru-tabs-panels"><ng-content /></div>
+    <div class="ruby-tabs-frame" [rubyShape]="frameKind()" [rubyShapeTarget]="join()">
+      <ng-content select="ruby-tab-list" />
+      <div #panels class="ruby-tabs-panels"><ng-content /></div>
     </div>
   `,
-  host: { class: 'ru-tabs', '[attr.data-variant]': 'variant()', '[attr.data-fill]': 'fill() ? "" : null' },
+  host: { class: 'ruby-tabs', '[attr.data-variant]': 'variant()', '[attr.data-fill]': 'fill() ? "" : null' },
 })
-export class RuTabs {
-  readonly variant = input<RuTabsVariant>('well');
+export class RubyTabs {
+  readonly variant = input<RubyTabsVariant>('well');
   /** Stretch the frame and the active panel to the height the parent gives the tabs (a flex column). */
   readonly fill = input(false, { transform: booleanAttribute });
 
-  private readonly motion = inject(RuMotion);
-  private readonly animator = inject(RuShapeAnimator);
+  private readonly motion = inject(RubyMotion);
+  private readonly animator = inject(RubyShapeAnimator);
   private readonly injector = inject(Injector);
   private readonly tabset = inject(NgpTabset);
-  private readonly list = contentChild(RuTabList);
-  private readonly tabs = contentChildren(RuTab, { descendants: true });
-  private readonly panelList = contentChildren(RuTabPanel, { descendants: true });
-  private readonly frame = viewChild.required(RuShape);
+  private readonly list = contentChild(RubyTabList);
+  private readonly tabs = contentChildren(RubyTab, { descendants: true });
+  private readonly panelList = contentChildren(RubyTabPanel, { descendants: true });
+  private readonly frame = viewChild.required(RubyShape);
   private readonly panels = viewChild.required<ElementRef<HTMLElement>>('panels');
   private readonly follow = shapeFollower(this.frame, () => [this.join(), this.panels().nativeElement]);
 
@@ -293,11 +293,11 @@ export class RuTabs {
         write: () => {
           const body = this.panelList().find((p) => p.active())?.el;
           if (!body) return;
-          const duration = this.motion.ms(RU_DURATION.move);
-          playSwap(host, body, snap, { dir, axis: 'x', distance: '24px', duration, easing: RU_EASE.io });
+          const duration = this.motion.ms(RUBY_DURATION.move);
+          playSwap(host, body, snap, { dir, axis: 'x', distance: '24px', duration, easing: RUBY_EASE.io });
           const to = host.offsetHeight;
           if (!this.fill() && Math.abs(to - height) > 0.5) {
-            host.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RU_EASE.io });
+            host.animate([{ height: `${height}px` }, { height: `${to}px` }], { duration, easing: RUBY_EASE.io });
           }
         },
       },
@@ -306,4 +306,4 @@ export class RuTabs {
   }
 }
 
-export const RU_TABS = [RuTabs, RuTabList, RuTab, RuTabPanel] as const;
+export const RubyTabsImports = [RubyTabs, RubyTabList, RubyTab, RubyTabPanel] as const;

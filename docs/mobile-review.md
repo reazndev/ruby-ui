@@ -70,7 +70,7 @@ and are the model for the fixes below:
 ### H2 · Context menu closes when the finger lifts
 
 - **Page:** `ovl-context-menu`, both versions.
-- **Where:** `projects/ui/src/lib/overlays/menu.ts:79-92` (`RuContextMenuTrigger`) wraps
+- **Where:** `projects/ui/src/lib/overlays/menu.ts:79-92` (`RubyContextMenuTrigger`) wraps
   `NgpContextMenuTrigger`. Its long-press timer (700 ms) opens the menu while the finger is down;
   the `pointerup` and `click` from lifting then land outside the menu and dismiss it.
 - **Effect:** with synthetic touch the menu is open at 1000 ms (`…-ovl-context-menu-press.png`)
@@ -78,14 +78,14 @@ and are the model for the fixes below:
   context menu on a phone, so this blocks the feature. Chrome on Android also fires `contextmenu`
   during a long-press, which ng-primitives swallows; confirm on a real phone before and after
   the fix.
-- **Fix:** in `RuContextMenuTrigger`, after a touch-opened menu (`openOrigin === 'touch'`, or a
+- **Fix:** in `RubyContextMenuTrigger`, after a touch-opened menu (`openOrigin === 'touch'`, or a
   `pointerdown` with `pointerType === 'touch'` that lasted ≥ 700 ms), swallow the next `click` on
   the document in the capture phase and ignore outside-dismiss for that one gesture. Pair it with
   H1 so the menu opens fully on screen next to the finger.
 
 ### H3 · Controls stay 27–38 px tall on touch
 
-- **Pages:** all. The probe counted 600+ interactive elements under 44 px. Most common: `ruButton`
+- **Pages:** all. The probe counted 600+ interactive elements under 44 px. Most common: `rubyButton`
   32 × 32 (md icon) and 27 × 27 (sm), text buttons 32 px, checkbox and switch rows 24 px, toggle
   group items 26 px, tabs 32 px, breadcrumb links 27 px, segmented items, option and menu rows
   (`--h-row`, about 30 px).
@@ -98,7 +98,7 @@ and are the model for the fixes below:
   1. In `_tokens.scss`, add `@media (pointer: coarse) { :root { --h-row: 44px; } }` so menu,
      option, command and list rows reach 44 px (Linear and Raycast do this on mobile; rows have
      room).
-  2. In `_interactions.scss`, give `[ruInteractive]` / `.ru-interactive` a coarse-pointer hit area:
+  2. In `_interactions.scss`, give `[rubyInteractive]` / `.ruby-interactive` a coarse-pointer hit area:
      `@media (pointer: coarse) { @include hit-area(44px, after); }` on positioned controls, so
      27–38 px pills keep their size and get a 44 px target. Elements that already use `::after`
      need `before` instead.
@@ -118,12 +118,12 @@ and are the model for the fixes below:
   `Actions Ctrl K` footer), `field-search` (`Ctrl K` inside the field), `ex-dashboard` (top bar
   search shows `Ctrl K`), `ovl-context-menu` and `ovl-menu` (shortcut column), the showcase shell
   filter (`/`).
-- **Where:** `projects/ui/src/lib/fields/kbd.scss:2` (`.ru-kbd` always shows),
+- **Where:** `projects/ui/src/lib/fields/kbd.scss:2` (`.ruby-kbd` always shows),
   `projects/ui/src/lib/fields/field.scss:191-192`, `patterns/command-menu/command-menu.html:51,86,124`,
-  `overlays/menu.ts:203` (menu rows end in `ru-kbd`).
+  `overlays/menu.ts:203` (menu rows end in `ruby-kbd`).
 - **Effect:** noise that takes width; in the context menu it pushes the menu past the edge.
 - **Fix:** in `kbd.scss`, hide hints on touch-only devices:
-  `@media (hover: none) and (pointer: coarse) { .ru-kbd:not([data-always]) { display: none; } }`,
+  `@media (hover: none) and (pointer: coarse) { .ruby-kbd:not([data-always]) { display: none; } }`,
   with `data-always` for the `field-kbd` demo page. In the command menu sheet, replace the `Esc`
   chip with a `Cancel` text button (`command-menu.html:51`) and keep the footer `Actions` button
   but drop its chip.
@@ -145,9 +145,9 @@ and are the model for the fixes below:
 ### M3 · Color picker should be a sheet on phones
 
 - **Page:** `pick-color` A. The 260 px popover covers the next demo and touches the right edge.
-- **Where:** `projects/ui/src/lib/pickers/color-picker.ts:119` uses `ruPopoverTrigger` always.
+- **Where:** `projects/ui/src/lib/pickers/color-picker.ts:119` uses `rubyPopoverTrigger` always.
 - **Fix:** follow `pickers/date-picker.ts:34` (sheet under 640 px): open the same panel in
-  `ru-drawer` on `RuBreakpoints.isMobile()`. A sheet gives the area and hue tracks full width,
+  `ruby-drawer` on `RubyBreakpoints.isMobile()`. A sheet gives the area and hue tracks full width,
   which also makes the 14 px hue thumb easier to drag.
 - **Screen:** `…-mobile-pick-color.png`.
 
@@ -177,10 +177,10 @@ Each is under 24 px and also listed in `docs/a11y-audit.md`; they matter more on
 | Component | Size | Where | Fix |
 | --- | --- | --- | --- |
 | Chip remove `×` | 19 × 19 | `display/chip.ts:86-91` | Already has a 24 px `::before`; raise it to 44 px on coarse pointers. |
-| Number field steppers | 30 × 22 | `fields/number-field.scss:84,120` (`.ru-nf-btn`) | 44 px hit area on coarse pointers. |
-| Carousel dots | 16 × 16 | `media/carousel.scss:82` (`.ru-carousel-dot`) | Hit area; swipe already works, so dots are secondary. |
+| Number field steppers | 30 × 22 | `fields/number-field.scss:84,120` (`.ruby-nf-btn`) | 44 px hit area on coarse pointers. |
+| Carousel dots | 16 × 16 | `media/carousel.scss:82` (`.ruby-carousel-dot`) | Hit area; swipe already works, so dots are secondary. |
 | Collapsible card header | 290 × 18 | `pages/disp-collapsible/disp-collapsible-page.ts:26,57` | Pad the header button to fill the card head. |
-| Reasoning trigger | 28 px tall | `ai/reasoning.ts` (`.ru-reasoning-trigger`) | Covered by H3's hit area. |
+| Reasoning trigger | 28 px tall | `ai/reasoning.ts` (`.ruby-reasoning-trigger`) | Covered by H3's hit area. |
 | Color hue / area thumbs | 14 px | `pickers/color-picker.scss:35,43` | Hit area; M3 widens the tracks. |
 
 ## Low
@@ -214,7 +214,7 @@ or leave as is if the showcase stays desktop-first.
 - `fx-in-view`, `nav-menu` B, `nav-sidebar`, `show-morph-popover`, `ai-suggestions` A: stages
   reserve 300–500 px of empty height for content that appears on scroll or open. Fine for the
   showcase; consider a smaller `min-height` under 640 px.
-- `blk-landing`: the page's own `ru-top-bar` is sticky inside the showcase shell's sticky header
+- `blk-landing`: the page's own `ruby-top-bar` is sticky inside the showcase shell's sticky header
   (`top: 64`). It hides on scroll, so nothing is covered, but on a short screen two bars stack
   briefly at the top. Showcase only.
 

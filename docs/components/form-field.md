@@ -1,8 +1,8 @@
 ---
 name: Form field
 group: Form controls
-classes: [RuFormField, RuLabel, RuDescription, RuError]
-selectors: [ru-form-field, [ruLabel], [ruDescription], [ruError]]
+classes: [RubyFormField, RubyLabel, RubyDescription, RubyError]
+selectors: [ruby-form-field, [rubyLabel], [rubyDescription], [rubyError]]
 showcase: /field-form-field
 summary: The wrapper that ties a label, a control, help text and error messages together for any form control
 layer: none
@@ -24,18 +24,18 @@ messages, with the ids and ARIA links wired for screen readers.
 ## Quick start
 
 ```ts
-import { RuFormField, RuLabel, RuDescription, RuError, RuField, RuInput } from '@reazndev/ruby-ui';
-// imports: [RuFormField, RuLabel, RuDescription, RuError, RuField, RuInput]
+import { RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui';
+// imports: [RubyFormFieldImports, RubyFieldImports]
 ```
 
 ```html
-<ru-form-field>
-  <label ruLabel>Email</label>
-  <ru-field><input ruInput type="email" formControlName="email" /></ru-field>
-  <p ruDescription>For sign-in only.</p>
-  <p ruError="required">Enter your email.</p>
-  <p ruError="email">Not an email address.</p>
-</ru-form-field>
+<ruby-form-field>
+  <label rubyLabel>Email</label>
+  <ruby-field><input rubyInput type="email" formControlName="email" /></ruby-field>
+  <p rubyDescription>For sign-in only.</p>
+  <p rubyError="required">Enter your email.</p>
+  <p rubyError="email">Not an email address.</p>
+</ruby-form-field>
 ```
 
 ## API
@@ -43,36 +43,36 @@ import { RuFormField, RuLabel, RuDescription, RuError, RuField, RuInput } from '
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-form-field` (RuFormField) | – |
-| `[ruLabel]` (RuLabel) | from primitive: id |
-| `[ruDescription]` (RuDescription) | from primitive: id |
-| `[ruError]` (RuError) | from primitive: id, ruError |
+| `ruby-form-field` (RubyFormField) | – |
+| `[rubyLabel]` (RubyLabel) | from primitive: id |
+| `[rubyDescription]` (RubyDescription) | from primitive: id |
+| `[rubyError]` (RubyError) | from primitive: id, rubyError |
 <!-- api:end -->
 
 ## Options
 
 | Part | Use |
 |---|---|
-| `<label ruLabel>` | The name of the control. Gets `for` pointing at the control. |
-| `<p ruDescription>` | Help text. Hidden while an error shows. |
-| `<p ruError>` | A message for any error. `ruError="required"` shows only for that validator's error. |
+| `<label rubyLabel>` | The name of the control. Gets `for` pointing at the control. |
+| `<p rubyDescription>` | Help text. Hidden while an error shows. |
+| `<p rubyError>` | A message for any error. `rubyError="required"` shows only for that validator's error. |
 | `[formControl]`, `formControlName` | Reactive forms. |
 | `[formField]` | Signal forms. |
 
-Several `ruError` lines can sit in one field; each shows only for its own validator.
+Several `rubyError` lines can sit in one field; each shows only for its own validator.
 
 ## Patterns
 
 ```html
 <!-- Errors show after the user has touched the form, so submit marks every field touched -->
 <form [formGroup]="group" (ngSubmit)="group.markAllAsTouched()">
-  <ru-form-field>
-    <label ruLabel>Username</label>
-    <ru-field><input ruInput formControlName="username" /></ru-field>
-    <p ruDescription>3 characters or more.</p>
-    <p ruError="minlength">Too short.</p>
-  </ru-form-field>
-  <button ruButton variant="primary" type="submit">Continue</button>
+  <ruby-form-field>
+    <label rubyLabel>Username</label>
+    <ruby-field><input rubyInput formControlName="username" /></ruby-field>
+    <p rubyDescription>3 characters or more.</p>
+    <p rubyError="minlength">Too short.</p>
+  </ruby-form-field>
+  <button rubyButton variant="primary" type="submit">Continue</button>
 </form>
 ```
 
@@ -87,12 +87,12 @@ profile = form(this.model, (p) => {
 ```
 
 ```html
-<ru-form-field>
-  <label ruLabel>Work email</label>
-  <ru-field><input ruInput [formField]="profile.email" /></ru-field>
-  <p ruError="required">Enter your email.</p>
-  <p ruError="email">Not an email address.</p>
-</ru-form-field>
+<ruby-form-field>
+  <label rubyLabel>Work email</label>
+  <ruby-field><input rubyInput [formField]="profile.email" /></ruby-field>
+  <p rubyError="required">Enter your email.</p>
+  <p rubyError="email">Not an email address.</p>
+</ruby-form-field>
 ```
 
 ## Design advice
@@ -115,4 +115,4 @@ profile = form(this.model, (p) => {
 - Errors are hidden until the control is touched or dirty. A form that is invalid on load shows no
   message until the user leaves a field or submits (use `markAllAsTouched()` on submit).
 - Help text is hidden while an error shows; a field never shows both.
-- Keep the label, control, help and errors inside the same `ru-form-field`, or the links are lost.
+- Keep the label, control, help and errors inside the same `ruby-form-field`, or the links are lost.

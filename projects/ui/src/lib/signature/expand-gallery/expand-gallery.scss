@@ -1,11 +1,11 @@
 // The notch around the open button grows with it. These two are registered so they can
 // transition; the shape engine reads them through --notch-gap and --notch-shoulder.
-@property --ru-gallery-gap {
+@property --ruby-gallery-gap {
   syntax: '<length>';
   inherits: true;
   initial-value: 0px;
 }
-@property --ru-gallery-shoulder {
+@property --ruby-gallery-shoulder {
   syntax: '<length>';
   inherits: true;
   initial-value: 0px;
@@ -32,10 +32,10 @@
 
 .strip {
   --grow: 1;
-  --ru-gallery-gap: 0px;
-  --ru-gallery-shoulder: var(--r-card);
-  --notch-gap: var(--ru-gallery-gap);
-  --notch-shoulder: var(--ru-gallery-shoulder);
+  --ruby-gallery-gap: 0px;
+  --ruby-gallery-shoulder: var(--r-card);
+  --notch-gap: var(--ruby-gallery-gap);
+  --notch-shoulder: var(--ruby-gallery-shoulder);
   position: relative;
   flex: var(--grow) 1 0;
   min-width: 0;
@@ -48,11 +48,11 @@
   // An item-to-item move: ease in and out (motion rule 4).
   transition:
     flex-grow var(--t-move) var(--ease-io),
-    --ru-gallery-gap var(--t-move) var(--ease-io),
-    --ru-gallery-shoulder var(--t-move) var(--ease-io);
+    --ruby-gallery-gap var(--t-move) var(--ease-io),
+    --ruby-gallery-shoulder var(--t-move) var(--ease-io);
 
   // Strips sit flush in a row; pushing the hovered strip in breaks the shared top/bottom edge.
-  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
+  &.ruby-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
     scale: none;
   }
 }
@@ -99,8 +99,8 @@ img {
 // The wide strip carries the open button in a corner notch that grows with it.
 .strip[data-active] {
   --grow: 6;
-  --ru-gallery-gap: 6px;
-  --ru-gallery-shoulder: 12px;
+  --ruby-gallery-gap: 6px;
+  --ruby-gallery-shoulder: 12px;
 
   .scrim,
   .label {
@@ -128,7 +128,7 @@ img {
     width var(--t-move) var(--ease-io),
     height var(--t-move) var(--ease-io);
 
-  ru-icon {
+  ruby-icon {
     flex: none;
     opacity: 0;
     transition: opacity var(--t-hover) var(--ease-out);
@@ -138,5 +138,5 @@ img {
   width: 36px;
   height: 36px;
 
-  ru-icon { opacity: 1; }
+  ruby-icon { opacity: 1; }
 }

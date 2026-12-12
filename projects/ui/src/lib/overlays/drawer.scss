@@ -2,7 +2,7 @@
 
 @include scroll-lock.rules;
 
-.ru-drawer-backdrop {
+.ruby-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
@@ -29,7 +29,7 @@
   }
 }
 
-.ru-drawer {
+.ruby-drawer {
   --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
   // Modal: the deeper float shadow, so a menu opened from it still separates.
   --s-drop: var(--f1-drop-lift);
@@ -56,12 +56,12 @@
     transition-duration: var(--t-enter);
   }
 }
-.ru-drawer-backdrop[data-dragging] {
+.ruby-drawer-backdrop[data-dragging] {
   transition: none;
-  .ru-drawer { transition: none; }
+  .ruby-drawer { transition: none; }
 }
 
-.ru-drawer-handle {
+.ruby-drawer-handle {
   flex: none;
   align-self: center;
   width: 40px;
@@ -70,7 +70,7 @@
   border-radius: 999px;
   cursor: grab;
 }
-.ru-drawer-content {
+.ruby-drawer-content {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -85,18 +85,18 @@
 
 // Bottom sheet: below the top snap point the finger moves the sheet and the content holds still.
 // Fully open with the content at its top, pulling down moves the sheet and pushing up scrolls.
-.ru-drawer-backdrop[data-side='bottom'] {
-  .ru-drawer:not([data-expanded]) .ru-drawer-content {
+.ruby-drawer-backdrop[data-side='bottom'] {
+  .ruby-drawer:not([data-expanded]) .ruby-drawer-content {
     overflow-y: hidden;
     touch-action: none;
   }
-  .ru-drawer[data-expanded] .ru-drawer-content:not([data-fade-start]) {
+  .ruby-drawer[data-expanded] .ruby-drawer-content:not([data-fade-start]) {
     touch-action: pan-down;
   }
 }
 
 // Side sheet: floats inside the margin with every corner rounded.
-.ru-drawer-backdrop[data-side='right'] .ru-drawer {
+.ruby-drawer-backdrop[data-side='right'] .ruby-drawer {
   width: min(400px, 100%);
   max-height: none;
   padding: 20px;

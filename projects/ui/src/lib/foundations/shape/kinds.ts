@@ -1,6 +1,6 @@
 /*
  * Shape kinds: functions from a measured box to an outline. Framework-free and tree-shakable;
- * import only the kinds a component draws and pass them to `[ruShape]`.
+ * import only the kinds a component draws and pass them to `[rubyShape]`.
  */
 import { Point, ShapeGeometry } from './geometry';
 
@@ -19,14 +19,14 @@ export interface ShapeContext {
   readonly height: number;
   /** The element's own border radii: top-left, top-right, bottom-right, bottom-left. */
   readonly radii: readonly [number, number, number, number];
-  /** The element passed as `ruShapeTarget` (corner button, active tab, badge), if any. */
+  /** The element passed as `rubyShapeTarget` (corner button, active tab, badge), if any. */
   readonly target: ShapeBox | null;
-  /** The elements passed as `ruShapeTargets` (the parts of a group or bridge), in the given order. */
+  /** The elements passed as `rubyShapeTargets` (the parts of a group or bridge), in the given order. */
   readonly targets: readonly ShapeBox[];
   /** Corner smoothing from `--smooth` (0 = G1, 0.6 = G2), for kinds that size cuts to fit corners. */
   readonly smooth: number;
   /**
-   * Resolves a length custom property: a value set from JS with `RuShape.setVars()`/`animateTo()`
+   * Resolves a length custom property: a value set from JS with `RubyShape.setVars()`/`animateTo()`
    * wins, then the CSS value on the element (min()/calc() allowed).
    */
   length(name: string, fallback: number): number;

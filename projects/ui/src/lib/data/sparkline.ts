@@ -14,13 +14,13 @@ let uid = 0;
  * box (96 × 28 by default). It draws in on first render and when the values change, at the global
  * motion speed.
  *
- *   <ru-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />
+ *   <ruby-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />
  */
 @Component({
-  selector: 'ru-sparkline',
+  selector: 'ruby-sparkline',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-sparkline', role: 'img' },
+  host: { class: 'ruby-sparkline', role: 'img' },
   template: `
     @for (run of [values()]; track 'run:' + run) {
       <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -30,22 +30,22 @@ let uid = 0;
             <stop offset="1" stop-color="currentColor" stop-opacity="0" />
           </linearGradient>
         </defs>
-        <path class="ru-spark-area" [attr.d]="area()" [attr.fill]="'url(#' + fillId + ')'" />
-        <path class="ru-spark-line" [attr.d]="line()" />
+        <path class="ruby-spark-area" [attr.d]="area()" [attr.fill]="'url(#' + fillId + ')'" />
+        <path class="ruby-spark-line" [attr.d]="line()" />
       </svg>
       @if (end(); as e) {
-        <span class="ru-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
+        <span class="ruby-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
       }
     }
   `,
   styleUrl: './sparkline.scss',
 })
-export class RuSparkline {
+export class RubySparkline {
   readonly values = input.required<readonly number[]>();
 
   protected readonly w = W;
   protected readonly h = H;
-  protected readonly fillId = `ru-spark-${++uid}`;
+  protected readonly fillId = `ruby-spark-${++uid}`;
 
   private readonly points = computed(() => {
     const v = this.values();

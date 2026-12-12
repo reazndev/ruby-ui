@@ -14,35 +14,35 @@ import {
 import { NgpInput } from 'ng-primitives/input';
 import { setupInteractions } from 'ng-primitives/interactions';
 import { NgpTextarea } from 'ng-primitives/textarea';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuShape } from '../foundations/shape';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape';
 
 /**
  * - `well`: a recessed −1 pill (the sketch).
  * - `floating`: a taller −1 pill whose label sits inside and floats up on focus or when filled.
  */
-export type RuFieldVariant = 'well' | 'floating';
+export type RubyFieldVariant = 'well' | 'floating';
 
 /**
  * The surface of a text field: a shaped pill holding a native control plus optional leading icon
- * and trailing items (buttons, a Kbd hint, a unit). Put a `<textarea ruTextarea>` inside for a
+ * and trailing items (buttons, a Kbd hint, a unit). Put a `<textarea rubyTextarea>` inside for a
  * multi-line field with 20px corners. The focus ring follows the shape; an invalid, touched
  * control turns it red. Clicking anywhere on the surface focuses the control.
  *
- *   <ru-field>
- *     <ru-icon [icon]="ruMail" />
- *     <input ruInput type="email" formControlName="email" placeholder="you@company.com" />
- *   </ru-field>
+ *   <ruby-field>
+ *     <ruby-icon [icon]="rubyMail" />
+ *     <input rubyInput type="email" formControlName="email" placeholder="you@company.com" />
+ *   </ruby-field>
  *
- * With `variant="floating"`, put the `<label ruLabel>` inside the field, before the control.
+ * With `variant="floating"`, put the `<label rubyLabel>` inside the field, before the control.
  */
 @Component({
-  selector: 'ru-field',
+  selector: 'ruby-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [RuShape],
+  hostDirectives: [RubyShape],
   host: {
-    class: 'ru-field',
+    class: 'ruby-field',
     '[attr.data-variant]': 'variant()',
     'data-layer': '-1',
     '[attr.data-filled]': 'filled() ? "" : null',
@@ -52,8 +52,8 @@ export type RuFieldVariant = 'well' | 'floating';
   template: `<ng-content />`,
   styleUrl: './field.scss',
 })
-export class RuField {
-  readonly variant = input<RuFieldVariant>('well');
+export class RubyField {
+  readonly variant = input<RubyFieldVariant>('well');
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly filled = signal(false);
@@ -80,28 +80,28 @@ export class RuField {
   }
 }
 
-/** A native text input inside `ru-field`, on ng-primitives input (form control, ids, states). */
+/** A native text input inside `ruby-field`, on ng-primitives input (form control, ids, states). */
 @Directive({
-  selector: 'input[ruInput]',
+  selector: 'input[rubyInput]',
   hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }],
-  host: { class: 'ru-input' },
+  host: { class: 'ruby-input' },
 })
-export class RuInput {}
+export class RubyInput {}
 
 /**
- * A native textarea inside `ru-field` that grows with its content. `rows` sets the minimum height;
+ * A native textarea inside `ruby-field` that grows with its content. `rows` sets the minimum height;
  * a CSS `max-height` caps it, after which it scrolls. The height change animates at the global
  * speed (the field's outline follows it frame by frame). It fits again when its text width
  * changes, since the same text then wraps to a different number of lines.
  */
 @Directive({
-  selector: 'textarea[ruTextarea]',
+  selector: 'textarea[rubyTextarea]',
   hostDirectives: [{ directive: NgpTextarea, inputs: ['id', 'disabled'] }],
-  host: { class: 'ru-textarea', rows: '1', '(input)': 'fit(true)' },
+  host: { class: 'ruby-textarea', rows: '1', '(input)': 'fit(true)' },
 })
-export class RuTextarea {
+export class RubyTextarea {
   private readonly el: HTMLTextAreaElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private measured: string | null = null;
 
   constructor() {
@@ -142,8 +142,10 @@ export class RuTextarea {
     const to = el.offsetHeight;
     if (!animate || Math.abs(to - from) < 1 || this.motion.instant()) return;
     el.animate([{ height: `${from}px` }, { height: `${to}px` }], {
-      duration: this.motion.ms(RU_DURATION.move),
-      easing: RU_EASE.out,
+      duration: this.motion.ms(RUBY_DURATION.move),
+      easing: RUBY_EASE.out,
     });
   }
 }
+
+export const RubyFieldImports = [RubyField, RubyInput, RubyTextarea] as const;

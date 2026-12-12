@@ -1,22 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
-  RuIcon,
-  RuMessage,
-  RuMessageActions,
-  RuMessageActionsLook,
-  RuReasoning,
-  RuStreamingText,
-  RuSuggestion,
-  RuSuggestions,
-  RuThread,
-  RuToolCall,
-  RuToolStatus,
-  ruCode,
-  ruFileText,
-  ruGlobe,
-  ruLayers,
-  ruList,
-  ruPaperclip,
+  RubyIcon,
+  RubyMessage,
+  RubyMessageActions,
+  RubyMessageActionsLook,
+  RubyReasoning,
+  RubyStreamingText,
+  RubySuggestion,
+  RubySuggestions,
+  RubyThread,
+  RubyToolCall,
+  RubyToolStatus,
+  rubyCode,
+  rubyFileText,
+  rubyGlobe,
+  rubyLayers,
+  rubyList,
+  rubyPaperclip,
 } from '@reazndev/ruby-ui';
 import { PreviewStep, previewLoop } from '../preview';
 import { FIT } from './fit';
@@ -43,25 +43,25 @@ const THOUGHTS = 'Start with the layers, then the notch.';
 /** A question gets its answer: thinking, a tool call, then the reply streams in word by word. */
 @Component({
   selector: 'sc-chat-preview',
-  imports: [RuThread, RuMessage, RuReasoning, RuStreamingText, RuToolCall],
+  imports: [RubyThread, RubyMessage, RubyReasoning, RubyStreamingText, RubyToolCall],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-thread class="fit">
-      <ru-message from="user">{{ question }}</ru-message>
-      <ru-message [streaming]="streaming()">
-        <ru-reasoning [running]="thinking()" [seconds]="2">
-          <ru-streaming-text [text]="thoughts" />
-        </ru-reasoning>
-        <ru-tool-call [status]="tool()">Read design.md <span ruToolMeta>{{ tool() === 'running' ? '' : '0.9s' }}</span></ru-tool-call>
-        <ru-streaming-text [text]="answer()" [streaming]="streaming()" />
-      </ru-message>
-    </ru-thread>
+    <ruby-thread class="fit">
+      <ruby-message from="user">{{ question }}</ruby-message>
+      <ruby-message [streaming]="streaming()">
+        <ruby-reasoning [running]="thinking()" [seconds]="2">
+          <ruby-streaming-text [text]="thoughts" />
+        </ruby-reasoning>
+        <ruby-tool-call [status]="tool()">Read design.md <span rubyToolMeta>{{ tool() === 'running' ? '' : '0.9s' }}</span></ruby-tool-call>
+        <ruby-streaming-text [text]="answer()" [streaming]="streaming()" />
+      </ruby-message>
+    </ruby-thread>
   `,
   styles: [
     FIT,
     `
-    ru-thread { width: min(100% - 40px, 460px); height: calc(100% - 28px); }
-    ru-streaming-text { font-size: 14px; }
+    ruby-thread { width: min(100% - 40px, 460px); height: calc(100% - 28px); }
+    ruby-streaming-text { font-size: 14px; }
   `,
   ],
 })
@@ -69,7 +69,7 @@ export class ChatPreview {
   protected readonly question = QUESTION;
   protected readonly thoughts = THOUGHTS;
   protected readonly thinking = signal(false);
-  protected readonly tool = signal<RuToolStatus>('done');
+  protected readonly tool = signal<RubyToolStatus>('done');
   protected readonly answer = signal(ANSWER);
   protected readonly streaming = signal(false);
 
@@ -108,29 +108,29 @@ const REPLY = 'Raise the user bubble one step; answers sit on the ground.';
 /** The answer's actions in both looks, with a rating given and taken back. */
 @Component({
   selector: 'sc-message-preview',
-  imports: [RuThread, RuMessage, RuMessageActions, RuStreamingText],
+  imports: [RubyThread, RubyMessage, RubyMessageActions, RubyStreamingText],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-thread class="fit">
-      <ru-message from="user">Which layer for messages?</ru-message>
-      <ru-message class="shown">
-        <ru-streaming-text [text]="reply" />
-        <ru-message-actions [look]="look()" [text]="reply" [rating]="rating()" />
-      </ru-message>
-    </ru-thread>
+    <ruby-thread class="fit">
+      <ruby-message from="user">Which layer for messages?</ruby-message>
+      <ruby-message class="shown">
+        <ruby-streaming-text [text]="reply" />
+        <ruby-message-actions [look]="look()" [text]="reply" [rating]="rating()" />
+      </ruby-message>
+    </ruby-thread>
   `,
   styles: [
     FIT,
     `
-    ru-thread { width: calc(100% - 28px); height: calc(100% - 28px); }
-    ru-streaming-text { font-size: 14px; }
-    ru-message.shown > ru-message-actions { opacity: 1; }
+    ruby-thread { width: calc(100% - 28px); height: calc(100% - 28px); }
+    ruby-streaming-text { font-size: 14px; }
+    ruby-message.shown > ruby-message-actions { opacity: 1; }
   `,
   ],
 })
 export class MessagePreview {
   protected readonly reply = REPLY;
-  protected readonly look = signal<RuMessageActionsLook>('tray');
+  protected readonly look = signal<RubyMessageActionsLook>('tray');
   protected readonly rating = signal<'up' | 'down' | null>(null);
 
   constructor() {
@@ -154,10 +154,10 @@ const STREAM = 'New words come in from a soft blur, one by one. Words already on
 /** An answer streams in: each new word arrives from a soft blur, the rest stay put. */
 @Component({
   selector: 'sc-streaming-preview',
-  imports: [RuStreamingText],
+  imports: [RubyStreamingText],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-streaming-text [text]="text()" [streaming]="streaming()" />`,
-  styles: ':host { width: min(100%, 250px); align-self: start; margin-top: 12px; } ru-streaming-text { font-size: 14px; }',
+  template: `<ruby-streaming-text [text]="text()" [streaming]="streaming()" />`,
+  styles: ':host { width: min(100%, 250px); align-self: start; margin-top: 12px; } ruby-streaming-text { font-size: 14px; }',
 })
 export class StreamingPreview {
   protected readonly text = signal(STREAM);
@@ -192,15 +192,15 @@ const TOOLS = [
 /** The dot scanner runs while it thinks; tool calls spin, then check off or fail. */
 @Component({
   selector: 'sc-reasoning-preview',
-  imports: [RuReasoning, RuStreamingText, RuToolCall],
+  imports: [RubyReasoning, RubyStreamingText, RubyToolCall],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-reasoning [running]="thinking()" [seconds]="4">
-      <ru-streaming-text [text]="thoughts" />
-    </ru-reasoning>
+    <ruby-reasoning [running]="thinking()" [seconds]="4">
+      <ruby-streaming-text [text]="thoughts" />
+    </ruby-reasoning>
     <div class="tools">
       @for (t of tools; track t.label; let i = $index) {
-        <ru-tool-call [status]="statuses()[i]">{{ t.label }} <span ruToolMeta>{{ statuses()[i] === 'running' ? '' : t.meta }}</span></ru-tool-call>
+        <ruby-tool-call [status]="statuses()[i]">{{ t.label }} <span rubyToolMeta>{{ statuses()[i] === 'running' ? '' : t.meta }}</span></ruby-tool-call>
       }
     </div>
   `,
@@ -213,10 +213,10 @@ export class ReasoningPreview {
   protected readonly tools = TOOLS;
   protected readonly thoughts = THOUGHTS;
   protected readonly thinking = signal(false);
-  protected readonly statuses = signal<RuToolStatus[]>(['done', 'done', 'error']);
+  protected readonly statuses = signal<RubyToolStatus[]>(['done', 'done', 'error']);
 
   constructor() {
-    const settle = (i: number, status: RuToolStatus) => () => {
+    const settle = (i: number, status: RubyToolStatus) => () => {
       this.statuses.update((s) => s.map((x, j) => (j === i ? status : x)));
       return 900;
     };
@@ -242,36 +242,36 @@ export class ReasoningPreview {
 
 const STARTERS = [
   [
-    { icon: ruList, label: 'Summarize', prompt: 'Summarize this thread in five bullets.' },
-    { icon: ruGlobe, label: 'Translate', prompt: 'Translate the last answer to German.' },
-    { icon: ruCode, label: 'Explain code', prompt: 'Explain what this function does.' },
+    { icon: rubyList, label: 'Summarize', prompt: 'Summarize this thread in five bullets.' },
+    { icon: rubyGlobe, label: 'Translate', prompt: 'Translate the last answer to German.' },
+    { icon: rubyCode, label: 'Explain code', prompt: 'Explain what this function does.' },
   ],
   [
-    { icon: ruPaperclip, label: 'Attachments', prompt: 'How should the composer handle attachments?' },
-    { icon: ruLayers, label: 'Layers', prompt: 'Which layer should a floating composer use?' },
-    { icon: ruFileText, label: 'Write docs', prompt: 'Draft the docs for the composer.' },
+    { icon: rubyPaperclip, label: 'Attachments', prompt: 'How should the composer handle attachments?' },
+    { icon: rubyLayers, label: 'Layers', prompt: 'Which layer should a floating composer use?' },
+    { icon: rubyFileText, label: 'Write docs', prompt: 'Draft the docs for the composer.' },
   ],
 ];
 
 /** Starter prompts stagger in as pill chips; a new chat brings a new set. */
 @Component({
   selector: 'sc-suggestions-preview',
-  imports: [RuThread, RuSuggestions, RuSuggestion, RuIcon],
+  imports: [RubyThread, RubySuggestions, RubySuggestion, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-thread>
+    <ruby-thread>
       @for (set of shown(); track set.key) {
-        <ru-suggestions>
+        <ruby-suggestions>
           @for (s of set.items; track s.label) {
-            <button [ruSuggestion]="s.prompt"><ru-icon [icon]="s.icon" />{{ s.label }}</button>
+            <button [rubySuggestion]="s.prompt"><ruby-icon [icon]="s.icon" />{{ s.label }}</button>
           }
-        </ru-suggestions>
+        </ruby-suggestions>
       }
-    </ru-thread>
+    </ruby-thread>
   `,
   styles: `
     :host { width: min(100%, 260px); }
-    ru-suggestions { justify-content: center; }
+    ruby-suggestions { justify-content: center; }
   `,
 })
 export class SuggestionsPreview {

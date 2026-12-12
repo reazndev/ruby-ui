@@ -13,7 +13,7 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
+import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 import { g2Rect } from './g2';
 
 type CursorState = 'idle' | 'hover' | 'label' | 'caret';
@@ -38,41 +38,41 @@ const SNAP_PAD = 6;
 /** Share of the pointer's offset from the control's centre the highlight follows. */
 const SNAP_PULL = 0.12;
 
-/** The fixed layer the cursor draws in. Created once per `[ruCursor]` region, appended to <body>. */
+/** The fixed layer the cursor draws in. Created once per `[rubyCursor]` region, appended to <body>. */
 @Component({
-  selector: 'ru-cursor-layer',
+  selector: 'ruby-cursor-layer',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './cursor.scss',
-  template: `<svg class="ru-cursor-svg"><path class="ru-cursor-shape" /></svg><span class="ru-cursor-label"></span>`,
-  host: { class: 'ru-cursor-layer', 'aria-hidden': 'true' },
+  template: `<svg class="ruby-cursor-svg"><path class="ruby-cursor-shape" /></svg><span class="ruby-cursor-label"></span>`,
+  host: { class: 'ruby-cursor-layer', 'aria-hidden': 'true' },
 })
-export class RuCursorLayer {}
+export class RubyCursorLayer {}
 
 /**
  * Replaces the pointer inside a region with a dot that snaps around whatever control is under it as
  * a soft highlight, turns into a pill with the text of `data-cursor-label`, and becomes a caret over
  * text fields. Mouse and pen only; touch, devices without hover and Instant keep the native cursor.
  *
- *   <section ruCursor>
+ *   <section rubyCursor>
  *     <a href="/work" data-cursor-label="Open">…</a>
  *   </section>
  */
-@Directive({ selector: '[ruCursor]' })
-export class RuCursor {
+@Directive({ selector: '[rubyCursor]' })
+export class RubyCursor {
   private readonly region: HTMLElement = inject(ElementRef).nativeElement;
   private readonly doc = inject(DOCUMENT);
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly appRef = inject(ApplicationRef);
   private readonly injector = inject(EnvironmentInjector);
 
   private layer?: { host: HTMLElement; shape: SVGPathElement; label: HTMLElement; destroy: () => void };
-  private readonly x = new RuSpring(0, RU_BOUNCE.calm);
-  private readonly y = new RuSpring(0, RU_BOUNCE.calm);
-  private readonly w = new RuSpring(0, RU_BOUNCE.bouncy);
-  private readonly h = new RuSpring(0, RU_BOUNCE.bouncy);
-  private readonly r = new RuSpring(0, RU_BOUNCE.calm);
-  private readonly scale = new RuSpring(1, RU_BOUNCE.bouncy);
+  private readonly x = new RubySpring(0, RUBY_BOUNCE.calm);
+  private readonly y = new RubySpring(0, RUBY_BOUNCE.calm);
+  private readonly w = new RubySpring(0, RUBY_BOUNCE.bouncy);
+  private readonly h = new RubySpring(0, RUBY_BOUNCE.bouncy);
+  private readonly r = new RubySpring(0, RUBY_BOUNCE.calm);
+  private readonly scale = new RubySpring(1, RUBY_BOUNCE.bouncy);
 
   private visible = false;
   private px = 0;
@@ -98,7 +98,7 @@ export class RuCursor {
     });
     destroyRef.onDestroy(() => {
       cancelAnimationFrame(this.raf);
-      this.region.removeAttribute('data-ru-cursor');
+      this.region.removeAttribute('data-ruby-cursor');
       this.layer?.destroy();
     });
   }
@@ -119,7 +119,7 @@ export class RuCursor {
     // Appear on the pointer, not flying in from the last place the cursor left.
     [this.x, this.y, this.w, this.h, this.r].forEach((s, i) => s.to([goal.x, goal.y, goal.w, goal.h, goal.r][i], 0, now));
     this.visible = true;
-    this.region.setAttribute('data-ru-cursor', '');
+    this.region.setAttribute('data-ruby-cursor', '');
     this.layer!.host.toggleAttribute('data-visible', true);
     this.schedule();
   }
@@ -135,13 +135,13 @@ export class RuCursor {
   private hide(): void {
     if (!this.visible) return;
     this.visible = false;
-    this.region.removeAttribute('data-ru-cursor');
+    this.region.removeAttribute('data-ruby-cursor');
     this.layer?.host.removeAttribute('data-visible');
   }
 
   private press(down: boolean): void {
     if (!this.visible) return;
-    this.scale.to(down ? 0.86 : 1, this.motion.ms(down ? RU_DURATION.press * 2 : RU_DURATION.enter), performance.now());
+    this.scale.to(down ? 0.86 : 1, this.motion.ms(down ? RUBY_DURATION.press * 2 : RUBY_DURATION.enter), performance.now());
     this.schedule();
   }
 
@@ -200,9 +200,9 @@ export class RuCursor {
     const now = performance.now();
     const goal = this.goal();
     // The caret holds still on its field: a short move. Everything else follows on the move spring.
-    const follow = this.motion.ms(this.state === 'caret' ? RU_DURATION.hover : RU_DURATION.move);
-    const grow = this.motion.ms(RU_DURATION.morph);
-    const set = (s: RuSpring, v: number, d: number) => Math.abs(s.target - v) > 0.01 && s.to(v, d, now);
+    const follow = this.motion.ms(this.state === 'caret' ? RUBY_DURATION.hover : RUBY_DURATION.move);
+    const grow = this.motion.ms(RUBY_DURATION.morph);
+    const set = (s: RubySpring, v: number, d: number) => Math.abs(s.target - v) > 0.01 && s.to(v, d, now);
     set(this.x, goal.x, follow);
     set(this.y, goal.y, follow);
     set(this.w, goal.w, grow);
@@ -233,15 +233,15 @@ export class RuCursor {
 
   private ensureLayer(): void {
     if (this.layer) return;
-    const ref = createComponent(RuCursorLayer, { environmentInjector: this.injector });
+    const ref = createComponent(RubyCursorLayer, { environmentInjector: this.injector });
     this.appRef.attachView(ref.hostView);
     const host = ref.location.nativeElement as HTMLElement;
     host.dataset['state'] = 'idle';
     this.doc.body.append(host);
     this.layer = {
       host,
-      shape: host.querySelector('.ru-cursor-shape')!,
-      label: host.querySelector('.ru-cursor-label')!,
+      shape: host.querySelector('.ruby-cursor-shape')!,
+      label: host.querySelector('.ruby-cursor-label')!,
       destroy: () => {
         this.appRef.detachView(ref.hostView);
         ref.destroy();

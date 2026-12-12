@@ -1,5 +1,5 @@
 import { DestroyRef, inject } from '@angular/core';
-import { RuDrawable, RuShapeAnimator } from '../../foundations/shape/animator';
+import { RubyDrawable, RubyShapeAnimator } from '../../foundations/shape/animator';
 
 const moving = (el: Element | null | undefined) => !!el?.getAnimations().some((a) => a.playState === 'running');
 
@@ -10,8 +10,8 @@ const moving = (el: Element | null | undefined) => !!el?.getAnimations().some((a
  * three frames, which catches transitions that start in the same frame. Call it in an injection
  * context; the loop stops when the caller is destroyed.
  */
-export function shapeFollower(shape: () => RuDrawable, movers: () => readonly (Element | null | undefined)[]): () => void {
-  const animator = inject(RuShapeAnimator);
+export function shapeFollower(shape: () => RubyDrawable, movers: () => readonly (Element | null | undefined)[]): () => void {
+  const animator = inject(RubyShapeAnimator);
   let stop: (() => void) | null = null;
   inject(DestroyRef).onDestroy(() => stop?.());
   return () => {

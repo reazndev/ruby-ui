@@ -1,0 +1,86 @@
+:host { display: block; min-width: 0; width: 100%; }
+
+.frame {
+  border-radius: var(--r-card);
+  --s-ring: var(--n1-ring);
+}
+
+.preview {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: var(--preview-height, 184px);
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(24px, 4vw, 46px) clamp(16px, 3vw, 36px);
+  box-sizing: border-box;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    background: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent) 0.8px, transparent 1px) center / 16px 16px;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+.source {
+  position: relative;
+  margin: 0 1px 1px;
+  padding: 12px 0 4px;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+  --s-ring: transparent;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+
+  ruby-segmented button { font-size: 12px; height: 26px; padding-inline: 10px; gap: 5px; }
+}
+
+// The source and its controls share the same well.
+:host ::ng-deep .source .ruby-code-well {
+  --s-top: transparent;
+  --s-bot: transparent;
+  --s-inset: transparent;
+  --s-ring: transparent;
+}
+
+:host ::ng-deep .source .ruby-code-body {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+:host ::ng-deep .source.brief:has(> .more.folded) .ruby-code > code {
+  mask-image: linear-gradient(currentColor calc(100% - 2lh), transparent);
+}
+
+// Leave room to scroll the last line clear of the toggle.
+:host ::ng-deep .source:has(> .more) {
+  .ruby-code-line:last-child { padding-inline-end: 124px; }
+  &.brief .ruby-code-line:last-child { padding-inline-end: 156px; }
+}
+
+.more {
+  position: absolute;
+  inset-inline-end: 16px;
+  bottom: 12px;
+  display: flex;
+
+  button ::ng-deep ruby-icon { transition: rotate var(--t-move) var(--ease-out); }
+  button[aria-expanded='true'] ::ng-deep ruby-icon { rotate: 180deg; }
+}
+
+@media (max-width: 600px) {
+  .preview { padding: 24px 14px; }
+  :host ::ng-deep .source {
+    &.brief .ruby-code > code { min-width: 0; }
+    &.brief .ruby-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ruby-code { font-size: 12px; }
+    .ruby-code-frame { --code-pad: 8px; }
+    .ruby-code-no { padding-right: 10px; }
+  }
+}

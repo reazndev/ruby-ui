@@ -1,8 +1,8 @@
 ---
 name: Banner
 group: Feedback and status
-classes: [RuBanner]
-selectors: [ru-banner]
+classes: [RubyBanner]
+selectors: [ruby-banner]
 showcase: /fb-banner
 summary: A full-width notice across the top of a page or panel that applies to the whole view, with a status icon and optional action and dismiss
 layer: −1 (the bar is a recessed card)
@@ -26,15 +26,15 @@ optional action and an optional dismiss that collapses its height.
 ## Quick start
 
 ```ts
-import { RuBanner, RuButton } from '@reazndev/ruby-ui';
-// imports: [RuBanner, RuButton]
+import { RubyBanner, RubyButtonImports } from '@reazndev/ruby-ui';
+// imports: [RubyBanner, RubyButtonImports]
 ```
 
 ```html
-<ru-banner status="warning" dismissible>
+<ruby-banner status="warning" dismissible>
   Billing fails in 3 days.
-  <button ruButton size="sm" ruBannerAction>Update card</button>
-</ru-banner>
+  <button rubyButton size="sm" rubyBannerAction>Update card</button>
+</ruby-banner>
 ```
 
 ## API
@@ -42,7 +42,7 @@ import { RuBanner, RuButton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-banner` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`icon: RuIconData = –`<br>`dismissible: boolean = false`<br>`[(open)]: boolean = true` |
+| `ruby-banner` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`icon: RubyIconData = –`<br>`dismissible: boolean = false`<br>`[(open)]: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -63,19 +63,19 @@ import { RuBanner, RuButton } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Dismissible notice, action in the banner -->
-<ru-banner status="info" dismissible [(open)]="maintenanceOpen">
+<ruby-banner status="info" dismissible [(open)]="maintenanceOpen">
   Maintenance on Sunday, 02:00 to 03:00 UTC.
-  <button ruButton size="sm" ruBannerAction>Details</button>
-</ru-banner>
+  <button rubyButton size="sm" rubyBannerAction>Details</button>
+</ruby-banner>
 
 <!-- Problem that must stay visible: not dismissible -->
-<ru-banner status="danger">
+<ruby-banner status="danger">
   Payments are failing. Check your card.
-  <button ruButton size="sm" ruBannerAction>Fix payment</button>
-</ru-banner>
+  <button rubyButton size="sm" rubyBannerAction>Fix payment</button>
+</ruby-banner>
 
 <!-- Bring back a dismissed banner -->
-<button ruButton size="sm" variant="ghost" (click)="maintenanceOpen.set(true)">Show notice</button>
+<button rubyButton size="sm" variant="ghost" (click)="maintenanceOpen.set(true)">Show notice</button>
 ```
 
 ## Design advice
@@ -96,7 +96,7 @@ import { RuBanner, RuButton } from '@reazndev/ruby-ui';
 
 ## Gotchas
 
-- Content without `ruBannerAction` lands in the text column. Only the element with that attribute
+- Content without `rubyBannerAction` lands in the text column. Only the element with that attribute
   goes to the action slot.
 - The height animation runs when `open` changes. Removing the banner with `@if` skips it.
 - The first `open` value is applied without animation, so a banner that starts closed stays closed

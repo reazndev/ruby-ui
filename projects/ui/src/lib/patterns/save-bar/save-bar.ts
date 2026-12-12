@@ -15,13 +15,13 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RuButton } from '../../actions/button';
+import { RubyButton } from '../../actions/button';
 import { motionBlur } from '../../foundations/motion/effects';
-import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
-import { RuLayer } from '../../foundations/shape/layer';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuAnnouncer } from '../../services/announcer';
-import { RuHotkeys } from '../hotkeys';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyAnnouncer } from '../../services/announcer';
+import { RubyHotkeys } from '../hotkeys';
 
 /** How long a first Escape waits for the second one. */
 const ARM_MS = 4000;
@@ -33,26 +33,26 @@ const ARM_MS = 4000;
  * With `confirmDiscard` (the default) the first Escape only asks, and a second one within a few
  * seconds discards.
  *
- *   <ru-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />
+ *   <ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />
  */
 @Component({
-  selector: 'ru-save-bar',
-  imports: [RuButton, RuShape, RuLayer],
+  selector: 'ruby-save-bar',
+  imports: [RubyButton, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './save-bar.scss',
-  host: { class: 'ru-save-bar' },
+  host: { class: 'ruby-save-bar' },
   template: `
     @if (dirty()) {
-      <div #body class="ru-save-bar-body" ruShape ruLayer="1" role="region" aria-label="Unsaved changes" animate.enter="ru-save-bar-in" animate.leave="ru-save-bar-out">
-        <span class="ru-save-bar-note" [attr.data-armed]="armed() ? '' : null">{{ armed() ? 'Discard changes?' : note() }}</span>
-        <button ruButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">Discard</button>
-        <button ruButton variant="primary" [loading]="saving()" (click)="save.emit()">Save</button>
+      <div #body class="ruby-save-bar-body" rubyShape rubyLayer="1" role="region" aria-label="Unsaved changes" animate.enter="ruby-save-bar-in" animate.leave="ruby-save-bar-out">
+        <span class="ruby-save-bar-note" [attr.data-armed]="armed() ? '' : null">{{ armed() ? 'Discard changes?' : note() }}</span>
+        <button rubyButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">Discard</button>
+        <button rubyButton variant="primary" [loading]="saving()" (click)="save.emit()">Save</button>
       </div>
     }
   `,
 })
-export class RuSaveBar {
+export class RubySaveBar {
   readonly dirty = input(false, { transform: booleanAttribute });
   readonly saving = input(false, { transform: booleanAttribute });
   readonly note = input('Unsaved changes');
@@ -63,20 +63,20 @@ export class RuSaveBar {
 
   protected readonly armed = signal(false);
   private readonly body = viewChild<ElementRef<HTMLElement>>('body');
-  private readonly motion = inject(RuMotion);
-  private readonly announcer = inject(RuAnnouncer);
+  private readonly motion = inject(RubyMotion);
+  private readonly announcer = inject(RubyAnnouncer);
   private readonly injector = inject(Injector);
   private disarm: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    const hotkeys = inject(RuHotkeys);
+    const hotkeys = inject(RubyHotkeys);
     effect((onCleanup) => {
       if (!this.dirty()) return;
       untracked(() => this.announcer.polite(this.note()));
       afterNextRender(
         () => {
           const el = this.body()?.nativeElement;
-          if (el) motionBlur(el, this.motion.ms(RU_DURATION.enter), 3, 'y');
+          if (el) motionBlur(el, this.motion.ms(RUBY_DURATION.enter), 3, 'y');
         },
         { injector: this.injector },
       );

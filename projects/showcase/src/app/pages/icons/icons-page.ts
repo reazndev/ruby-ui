@@ -11,81 +11,81 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
-  RuCodeBlock,
-  RuCopyButton,
-  RuField,
-  RuHoverZone,
-  RuIcon,
-  RuIconData,
-  RuIconMorph,
-  RuIconSet,
-  RuIconSource,
-  RuIconState,
-  RuIconStatus,
-  RuInput,
-  RuInteractive,
-  RuLayer,
-  RuSearch,
-  RuSearchClear,
-  RuSegmented,
-  RuShape,
-  RuSlider,
-  RuToggle,
-  RuToggleButton,
-  ruBell,
-  ruBellOff,
-  ruCheck,
-  ruCopy,
-  ruEye,
-  ruEyeOff,
-  ruHeart,
-  ruMenu,
-  ruMic,
-  ruMicOff,
-  ruPause,
-  ruPlay,
-  ruPlus,
-  ruRefreshCw,
-  ruSave,
-  ruSearch,
-  ruSend,
-  ruUpload,
-  ruVolume2,
-  ruVolumeX,
-  ruX,
+  RubyCodeBlock,
+  RubyCopyButton,
+  RubyField,
+  RubyHoverZone,
+  RubyIcon,
+  RubyIconData,
+  RubyIconMorph,
+  RubyIconSet,
+  RubyIconSource,
+  RubyIconState,
+  RubyIconStatus,
+  RubyInput,
+  RubyInteractive,
+  RubyLayer,
+  RubySearch,
+  RubySearchClear,
+  RubySegmented,
+  RubyShape,
+  RubySlider,
+  RubyToggle,
+  RubyToggleButton,
+  rubyBell,
+  rubyBellOff,
+  rubyCheck,
+  rubyCopy,
+  rubyEye,
+  rubyEyeOff,
+  rubyHeart,
+  rubyMenu,
+  rubyMic,
+  rubyMicOff,
+  rubyPause,
+  rubyPlay,
+  rubyPlus,
+  rubyRefreshCw,
+  rubySave,
+  rubySearch,
+  rubySend,
+  rubyUpload,
+  rubyVolume2,
+  rubyVolumeX,
+  rubyX,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { drawingPaths, exportName, loadIcons } from './icon-data';
 
-const PAIRS: readonly (readonly [RuIconData, RuIconData])[] = [
-  [ruMenu, ruX],
-  [ruPlay, ruPause],
-  [ruPlus, ruX],
-  [ruCopy, ruCheck],
-  [ruEye, ruEyeOff],
-  [ruBell, ruBellOff],
-  [ruMic, ruMicOff],
-  [ruVolume2, ruVolumeX],
+const PAIRS: readonly (readonly [RubyIconData, RubyIconData])[] = [
+  [rubyMenu, rubyX],
+  [rubyPlay, rubyPause],
+  [rubyPlus, rubyX],
+  [rubyCopy, rubyCheck],
+  [rubyEye, rubyEyeOff],
+  [rubyBell, rubyBellOff],
+  [rubyMic, rubyMicOff],
+  [rubyVolume2, rubyVolumeX],
 ];
 
 /** State demos: the idle icon and how a run ends. */
-const RUNS: readonly { icon: RuIconData; ends: RuIconStatus; wait: number }[] = [
-  { icon: ruCopy, ends: 'done', wait: 0 },
-  { icon: ruUpload, ends: 'done', wait: 1400 },
-  { icon: ruSave, ends: 'error', wait: 1400 },
+const RUNS: readonly { icon: RubyIconData; ends: RubyIconStatus; wait: number }[] = [
+  { icon: rubyCopy, ends: 'done', wait: 0 },
+  { icon: rubyUpload, ends: 'done', wait: 1400 },
+  { icon: rubySave, ends: 'error', wait: 1400 },
 ];
-const REACTS = [ruSend, ruRefreshCw, ruBell, ruHeart] as const;
+const REACTS = [rubySend, rubyRefreshCw, rubyBell, rubyHeart] as const;
 
 /** How long a finished state shows before the icon returns to idle. */
 const SETTLE_MS = 1600;
 /** Tiles drawn at first, and added each time the end of the grid scrolls into view. */
 const PAGE = 300;
-/** `ru-icon`'s own stroke width; the usage snippet only names a stroke that differs from it. */
+/** `ruby-icon`'s own stroke width; the usage snippet only names a stroke that differs from it. */
 const DEFAULT_STROKE = 1.5;
 
-const inBoth = (i: RuIconData) => !!(i.lucide && i.hugeicons);
+const inBoth = (i: RubyIconData) => !!(i.lucide && i.hugeicons);
 
-const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = [
+const SOURCES: readonly { key: RubyIconSource; label: string; short: string }[] = [
   { key: 'lucide', label: 'Lucide', short: 'L' },
   { key: 'hugeicons', label: 'Hugeicons', short: 'H' },
 ];
@@ -100,57 +100,57 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
   selector: 'sc-icons-page',
   imports: [
     SC_KIT,
-    RuCodeBlock,
-    RuCopyButton,
-    RuField,
-    RuHoverZone,
-    RuIcon,
-    RuIconState,
-    RuInput,
-    RuInteractive,
-    RuLayer,
-    RuSearch,
-    RuSearchClear,
-    RuSegmented,
-    RuShape,
-    RuSlider,
-    RuToggle,
-    RuToggleButton,
+    RubyCodeBlock,
+    RubyCopyButton,
+    RubyField,
+    RubyHoverZone,
+    RubyIcon,
+    RubyIconState,
+    RubyInput,
+    RubyInteractive,
+    RubyLayer,
+    RubySearch,
+    RubySearchClear,
+    RubySegmented,
+    RubyShape,
+    RubySlider,
+    RubyToggle,
+    RubyToggleButton,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Icons" [lede]="lede()" [style.--icon-stroke]="stroke()">
       <div class="demos">
         <sc-section title="Pairs">
-          <div class="row" ruHoverZone=".demo">
+          <div class="row" rubyHoverZone=".demo">
             @for (pair of pairs; track $index; let i = $index) {
               <button
                 class="demo"
-                ruInteractive
+                rubyInteractive
                 [attr.aria-label]="pair[flips()[i] % 2].name"
                 (click)="flip(i)"
               >
-                <ru-icon [icon]="pair[flips()[i] % 2]" [morph]="morph()" />
+                <ruby-icon [icon]="pair[flips()[i] % 2]" [morph]="morph()" />
               </button>
             }
           </div>
         </sc-section>
 
         <sc-section title="States">
-          <div class="row" ruHoverZone=".demo">
+          <div class="row" rubyHoverZone=".demo">
             @for (run of runs; track $index; let i = $index) {
               <button
                 class="demo"
-                ruInteractive
+                rubyInteractive
                 [attr.aria-label]="run.icon.name + ', ' + states()[i]"
                 (click)="start(i)"
               >
-                <ru-icon-state [icon]="run.icon" [state]="states()[i]" />
+                <ruby-icon-state [icon]="run.icon" [state]="states()[i]" />
               </button>
             }
             @for (icon of reacts; track icon.name) {
-              <button class="demo" ruInteractive [attr.aria-label]="icon.name" (click)="glyph.play()">
-                <ru-icon-state #glyph [icon]="icon" />
+              <button class="demo" rubyInteractive [attr.aria-label]="icon.name" (click)="glyph.play()">
+                <ruby-icon-state #glyph [icon]="icon" />
               </button>
             }
           </div>
@@ -158,19 +158,19 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       </div>
 
       <div class="find">
-        <ru-field ruSearch="/" class="search">
-          <ru-icon [icon]="searchIcon" />
+        <ruby-field rubySearch="/" class="search">
+          <ruby-icon [icon]="searchIcon" />
           <input
-            ruInput
+            rubyInput
             type="search"
             placeholder="Search names"
             aria-label="Search icons"
             [value]="query()"
             (input)="setQuery($any($event.target).value)"
           />
-          <button ruSearchClear (click)="setQuery('')"></button>
-        </ru-field>
-        <button ruToggleButton [selected]="bothOnly()" (selectedChange)="setBothOnly($event)">In both sets</button>
+          <button rubySearchClear (click)="setQuery('')"></button>
+        </ruby-field>
+        <button rubyToggleButton [selected]="bothOnly()" (selectedChange)="setBothOnly($event)">In both sets</button>
         <span class="count">{{ matches().length }} icons</span>
       </div>
 
@@ -181,12 +181,12 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
           } @else if (!matches().length) {
             <p class="empty">No icons match.</p>
           } @else {
-            <div class="grid" ruHoverZone=".tile" role="list">
+            <div class="grid" rubyHoverZone=".tile" role="list">
               @for (icon of shown(); track icon.name) {
                 <button
                   class="tile"
                   role="listitem"
-                  ruInteractive
+                  rubyInteractive
                   [class.on]="icon === selected()"
                   [attr.aria-pressed]="icon === selected()"
                   [attr.aria-label]="icon.name"
@@ -216,30 +216,30 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
           }
         </div>
 
-        <aside class="detail" ruShape ruLayer="-1" aria-live="polite">
+        <aside class="detail" rubyShape rubyLayer="-1" aria-live="polite">
           @if (selected(); as icon) {
-            <div class="stage" ruShape ruLayer="-1">
-              <ru-icon class="hero" [icon]="icon" [set]="shownSet()" [morph]="morph()" />
+            <div class="stage" rubyShape rubyLayer="-1">
+              <ruby-icon class="hero" [icon]="icon" [set]="shownSet()" [morph]="morph()" />
             </div>
-            <ru-segmented aria-label="Icon set" [value]="shownSet()" (valueChange)="setSet($event)">
+            <ruby-segmented aria-label="Icon set" [value]="shownSet()" (valueChange)="setSet($event)">
               @for (s of sources; track s.key) {
-                <button [ruToggle]="s.key" [disabled]="!icon[s.key]">{{ s.label }}</button>
+                <button [rubyToggle]="s.key" [disabled]="!icon[s.key]">{{ s.label }}</button>
               }
-            </ru-segmented>
+            </ruby-segmented>
             <div class="settings">
               <span aria-hidden="true">Stroke</span>
-              <ru-slider [(value)]="stroke" [min]="0.5" [max]="3" [step]="0.25" label="Stroke" />
+              <ruby-slider [(value)]="stroke" [min]="0.5" [max]="3" [step]="0.25" label="Stroke" />
               <span aria-hidden="true">Morph</span>
-              <ru-segmented aria-label="Morph style" [value]="morph()" (valueChange)="$event && morph.set($any($event))">
-                <button ruToggle="ease">Ease in and out</button>
-                <button ruToggle="spring">Ease out</button>
-                <button ruToggle="stagger">Stagger</button>
-              </ru-segmented>
+              <ruby-segmented aria-label="Morph style" [value]="morph()" (valueChange)="$event && morph.set($any($event))">
+                <button rubyToggle="ease">Ease in and out</button>
+                <button rubyToggle="spring">Ease out</button>
+                <button rubyToggle="stagger">Stagger</button>
+              </ruby-segmented>
             </div>
             <h2>{{ icon.name }}</h2>
             <div class="code">
               <code>{{ exportOf(icon) }}</code>
-              <button ruCopyButton [value]="importOf(icon)" aria-label="Copy import"></button>
+              <button rubyCopyButton [value]="importOf(icon)" aria-label="Copy import"></button>
             </div>
             <dl>
               @for (s of sources; track s.key) {
@@ -255,7 +255,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
                 </div>
               }
             </dl>
-            <ru-code-block lang="html" [lineNumbers]="false" [code]="usage()" />
+            <ruby-code-block lang="html" [lineNumbers]="false" [code]="usage()" />
           } @else {
             <p class="empty">Pick an icon.</p>
           }
@@ -282,7 +282,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       font-size: 14px;
       color: var(--fg-3);
     }
-    .detail .settings ru-segmented {
+    .detail .settings ruby-segmented {
       justify-self: start;
     }
     .search {
@@ -449,7 +449,7 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
       font-size: 168px;
       color: var(--fg);
     }
-    .detail ru-segmented {
+    .detail ruby-segmented {
       align-self: center;
     }
     h2 {
@@ -532,31 +532,31 @@ export class IconsPage {
   protected readonly pairs = PAIRS;
   protected readonly runs = RUNS;
   protected readonly reacts = REACTS;
-  protected readonly searchIcon = ruSearch;
+  protected readonly searchIcon = rubySearch;
   protected readonly paths = drawingPaths;
-  protected readonly exportOf = (icon: RuIconData) => exportName(icon.name);
-  protected readonly importOf = (icon: RuIconData) =>
+  protected readonly exportOf = (icon: RubyIconData) => exportName(icon.name);
+  protected readonly importOf = (icon: RubyIconData) =>
     `import { ${exportName(icon.name)} } from '@reazndev/ruby-ui';`;
 
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  protected readonly iconSet = inject(RuIconSet);
+  protected readonly iconSet = inject(RubyIconSet);
 
   protected readonly stroke = signal(DEFAULT_STROKE);
-  protected readonly morph = signal<RuIconMorph>('ease');
+  protected readonly morph = signal<RubyIconMorph>('ease');
   /** How often each pair has been flipped; even shows the first icon. */
   protected readonly flips = signal(PAIRS.map(() => 0));
-  protected readonly states = signal<RuIconStatus[]>(RUNS.map(() => 'idle'));
+  protected readonly states = signal<RubyIconStatus[]>(RUNS.map(() => 'idle'));
 
   /**
-   * Every icon, fetched as data: importing RU_ICONS would put the whole set (several MB) in the
+   * Every icon, fetched as data: importing RUBY_ICONS would put the whole set (several MB) in the
    * showcase's main bundle. tools/icons/build.mjs writes the file.
    */
-  protected readonly all = signal<readonly RuIconData[]>([]);
+  protected readonly all = signal<readonly RubyIconData[]>([]);
   protected readonly query = signal('');
   protected readonly bothOnly = signal(false);
   protected readonly limit = signal(PAGE);
-  protected readonly selected = signal<RuIconData | undefined>(undefined);
+  protected readonly selected = signal<RubyIconData | undefined>(undefined);
 
   protected readonly lede = computed(() => {
     const all = this.all();
@@ -575,7 +575,7 @@ export class IconsPage {
   });
   protected readonly shown = computed(() => this.matches().slice(0, this.limit()));
   /** The page's set, or the other one when the selected icon has no drawing there. */
-  protected readonly shownSet = computed<RuIconSource>(() => {
+  protected readonly shownSet = computed<RubyIconSource>(() => {
     const icon = this.selected();
     const set = this.iconSet.set();
     if (!icon || icon[set]) return set;
@@ -583,7 +583,7 @@ export class IconsPage {
   });
 
   /**
-   * The selected icon as the panel shows it, naming only what differs from `ru-icon`'s defaults.
+   * The selected icon as the panel shows it, naming only what differs from `ruby-icon`'s defaults.
    * The set is named only when the icon has both drawings; otherwise it falls back on its own.
    */
   protected readonly usage = computed(() => {
@@ -597,8 +597,8 @@ export class IconsPage {
       this.stroke() !== DEFAULT_STROKE && `style="--icon-stroke: ${this.stroke()}"`,
     ].filter(Boolean);
     return attrs.length === 1
-      ? `<ru-icon ${attrs[0]} />`
-      : `<ru-icon\n${attrs.map((a) => `  ${a}`).join('\n')}\n/>`;
+      ? `<ruby-icon ${attrs[0]} />`
+      : `<ruby-icon\n${attrs.map((a) => `  ${a}`).join('\n')}\n/>`;
   });
 
   private readonly more = viewChild<ElementRef<HTMLElement>>('more');
@@ -641,7 +641,7 @@ export class IconsPage {
   protected start(i: number): void {
     if (this.states()[i] !== 'idle') return;
     const { ends, wait } = RUNS[i];
-    const set = (state: RuIconStatus) =>
+    const set = (state: RubyIconStatus) =>
       this.states.update((s) => s.map((v, j) => (j === i ? state : v)));
     if (wait) set('busy');
     this.later(() => {
@@ -658,14 +658,14 @@ export class IconsPage {
     this.timers.add(id);
   }
 
-  protected select(icon: RuIconData): void {
+  protected select(icon: RubyIconData): void {
     this.selected.set(icon);
     this.router.navigate([], { queryParams: { icon: icon.name }, replaceUrl: true });
   }
 
   /** The panel's switch is the page's set switch: the preview and the demos morph together. */
   protected setSet(value: unknown): void {
-    if (value) this.iconSet.set.set(value as RuIconSource);
+    if (value) this.iconSet.set.set(value as RubyIconSource);
   }
 
   protected setQuery(value: string): void {

@@ -1,35 +1,35 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuHoverCard, RuHoverCardTrigger, RuIcon, ruCalendar, ruExternalLink } from '@reazndev/ruby-ui';
+import { RubyHoverCard, RubyHoverCardTrigger, RubyIcon, rubyCalendar, rubyExternalLink } from '@reazndev/ruby-ui';
 import { REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
 @Component({
   selector: 'sc-ovl-hover-card-page',
-  imports: [SC_KIT, RuHoverCard, RuHoverCardTrigger, RuIcon],
+  imports: [SC_KIT, RubyHoverCard, RubyHoverCardTrigger, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Hover card" lede="A preview that grows from a link or avatar while the pointer rests on it.">
       <sc-versions>
         <sc-version name="Arrow" label="arrow, default">
-          <p class="line">Reviewed by <a href="#" class="mention" (click)="$event.preventDefault()" [ruHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
+          <p class="line">Reviewed by <a href="#" class="mention" (click)="$event.preventDefault()" [rubyHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
         </sc-version>
         <sc-version name="Plain" label='[arrow]="false"'>
-          <p class="line">Read the <a href="#" class="mention" (click)="$event.preventDefault()" [ruHoverCardTrigger]="preview">motion notes</a>.</p>
+          <p class="line">Read the <a href="#" class="mention" (click)="$event.preventDefault()" [rubyHoverCardTrigger]="preview">motion notes</a>.</p>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Placements">
         <div class="row">
           @for (side of sides; track side) {
-            <button class="avatar" [attr.aria-label]="reviewer.name + ', ' + side" [ruHoverCardTrigger]="profile" [ruHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
+            <button class="avatar" [attr.aria-label]="reviewer.name + ', ' + side" [rubyHoverCardTrigger]="profile" [rubyHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
           }
         </div>
       </sc-section>
     </sc-page>
 
     <ng-template #profile>
-      <ru-hover-card>
+      <ruby-hover-card>
         <div class="who">
           <span class="avatar big">{{ reviewer.initials }}</span>
           <div>
@@ -37,17 +37,17 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
             <p class="muted">Design engineer</p>
           </div>
         </div>
-        <p class="muted meta"><ru-icon [icon]="calendar" /> Joined March 2024</p>
-      </ru-hover-card>
+        <p class="muted meta"><ruby-icon [icon]="calendar" /> Joined March 2024</p>
+      </ruby-hover-card>
     </ng-template>
 
     <ng-template #preview>
-      <ru-hover-card [arrow]="false">
+      <ruby-hover-card [arrow]="false">
         <div class="thumb"></div>
         <p class="title">Motion rules</p>
         <p class="muted">Origin, direction, blur and one global speed.</p>
-        <p class="muted meta"><ru-icon [icon]="external" /> ruby.design/motion</p>
-      </ru-hover-card>
+        <p class="muted meta"><ruby-icon [icon]="external" /> ruby.design/motion</p>
+      </ruby-hover-card>
     </ng-template>
   `,
   styles: `
@@ -68,6 +68,6 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 export class OvlHoverCardPage {
   protected readonly reviewer = REVIEWER;
   protected readonly sides = ['top', 'right', 'bottom', 'left'] as const;
-  protected readonly calendar = ruCalendar;
-  protected readonly external = ruExternalLink;
+  protected readonly calendar = rubyCalendar;
+  protected readonly external = rubyExternalLink;
 }

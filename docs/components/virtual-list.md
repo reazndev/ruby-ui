@@ -1,8 +1,8 @@
 ---
 name: Virtual list
 group: Disclosure and lists
-classes: [RuVirtualList, RuVirtualItem]
-selectors: [ru-virtual-list, ng-template[ruVirtualItem]]
+classes: [RubyVirtualList, RubyVirtualItem]
+selectors: [ruby-virtual-list, ng-template[rubyVirtualItem]]
 showcase: /data-virtual-list
 summary: A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results
 layer: −1 (well look), none (lines look)
@@ -27,17 +27,17 @@ well fades at the top and bottom edges while it scrolls.
 ## Quick start
 
 ```ts
-import { RuVirtualItem, RuVirtualList } from '@reazndev/ruby-ui';
-// imports: [RuVirtualList, RuVirtualItem]
+import { RubyVirtualListImports } from '@reazndev/ruby-ui';
+// imports: [RubyVirtualListImports]
 ```
 
 ```html
-<ru-virtual-list [items]="logs" [itemSize]="34">
-  <ng-template ruVirtualItem let-log>
+<ruby-virtual-list [items]="logs" [itemSize]="34">
+  <ng-template rubyVirtualItem let-log>
     <span class="at">{{ log.at }}</span>
     <span class="msg">{{ log.message }}</span>
   </ng-template>
-</ru-virtual-list>
+</ruby-virtual-list>
 ```
 
 ## API
@@ -45,8 +45,8 @@ import { RuVirtualItem, RuVirtualList } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-virtual-list` (RuVirtualList) | `items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom |
-| `ng-template[ruVirtualItem]` (RuVirtualItem) | – |
+| `ruby-virtual-list` (RubyVirtualList) | `items: readonly T[] = required`<br>`itemSize: number = 36`<br>`look: 'well' \| 'lines' = 'well'`<br>`trackBy: (index: number, item: T) => unknown = (i) => i`<br>from primitive: loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ng-template[rubyVirtualItem]` (RubyVirtualItem) | – |
 <!-- api:end -->
 
 ## Options
@@ -65,20 +65,20 @@ import { RuVirtualItem, RuVirtualList } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Loading: bones over sample rows until the first items arrive -->
-<ru-virtual-list [items]="rows()" [loading]="loading()" [itemSize]="36">
-  <ng-template ruVirtualItem let-row>{{ row.name }}</ng-template>
-</ru-virtual-list>
+<ruby-virtual-list [items]="rows()" [loading]="loading()" [itemSize]="36">
+  <ng-template rubyVirtualItem let-row>{{ row.name }}</ng-template>
+</ruby-virtual-list>
 
 <!-- Stable rows with trackBy on an id, so updates do not redraw every row -->
-<ru-virtual-list [items]="events" [trackBy]="byId" [itemSize]="44">
-  <ng-template ruVirtualItem let-e let-i="index">{{ i + 1 }}. {{ e.title }}</ng-template>
-</ru-virtual-list>
+<ruby-virtual-list [items]="events" [trackBy]="byId" [itemSize]="44">
+  <ng-template rubyVirtualItem let-e let-i="index">{{ i + 1 }}. {{ e.title }}</ng-template>
+</ruby-virtual-list>
 
 <!-- Own empty state -->
-<ru-virtual-list [items]="results" [itemSize]="36">
-  <ru-empty-state text="No matches" />
-  <ng-template ruVirtualItem let-r>{{ r.title }}</ng-template>
-</ru-virtual-list>
+<ruby-virtual-list [items]="results" [itemSize]="36">
+  <ruby-empty-state text="No matches" />
+  <ng-template rubyVirtualItem let-r>{{ r.title }}</ng-template>
+</ruby-virtual-list>
 ```
 
 `byId` is `(_: number, item: Event) => item.id`, defined on the component.
@@ -88,7 +88,7 @@ import { RuVirtualItem, RuVirtualList } from '@reazndev/ruby-ui';
 - Keep every row the same height. A row taller than `itemSize` is clipped; a shorter one leaves a gap.
 - Use `well` in a card or panel, and `lines` for dense data that sits on the page.
 - Keep rows to one line. Truncate the long part with an ellipsis instead of wrapping.
-- Give the list a clear empty state with `ru-empty-state` when a filter can return nothing.
+- Give the list a clear empty state with `ruby-empty-state` when a filter can return nothing.
 - Put the column labels above the list, not inside it; the rows scroll and the labels must not.
 
 ## Accessibility and motion
@@ -109,4 +109,4 @@ import { RuVirtualItem, RuVirtualList } from '@reazndev/ruby-ui';
   `trackBy` on a stable id, or rows are reused for the wrong data.
 - `itemSize` sets the row height through `--row-h`; changing the template's height without changing
   `itemSize` breaks the scroll math.
-- The template is a single `ng-template[ruVirtualItem]`. Only the first one is used.
+- The template is a single `ng-template[rubyVirtualItem]`. Only the first one is used.

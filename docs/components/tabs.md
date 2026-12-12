@@ -1,8 +1,8 @@
 ---
 name: Tabs (joined, pill)
 group: Navigation
-classes: [RuTabs, RuTabList, RuTab, RuTabPanel]
-selectors: [ru-tabs, ru-tab-list, [ruTab], [ruTabPanel]]
+classes: [RubyTabs, RubyTabList, RubyTab, RubyTabPanel]
+selectors: [ruby-tabs, ruby-tab-list, [rubyTab], [rubyTabPanel]]
 showcase: /nav-tabs
 summary: Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them
 layer: "−1 (pill tray and joined well panel), +1 (pill thumb), −1 (ghost thumb)"
@@ -25,23 +25,23 @@ one joined to its panel, two light.
 ## Quick start
 
 ```ts
-import { RU_TABS } from '@reazndev/ruby-ui';
-// imports: [RU_TABS]
+import { RubyTabsImports } from '@reazndev/ruby-ui';
+// imports: [RubyTabsImports]
 
 tab = 'usage';
 ```
 
 ```html
-<ru-tabs [(value)]="tab">
-  <ru-tab-list aria-label="Project">
-    <button ruTab value="usage">Usage</button>
-    <button ruTab value="readme">Readme</button>
-    <button ruTab value="diff">Changes</button>
-  </ru-tab-list>
-  <div ruTabPanel value="usage">…</div>
-  <div ruTabPanel value="readme">…</div>
-  <div ruTabPanel value="diff">…</div>
-</ru-tabs>
+<ruby-tabs [(value)]="tab">
+  <ruby-tab-list aria-label="Project">
+    <button rubyTab value="usage">Usage</button>
+    <button rubyTab value="readme">Readme</button>
+    <button rubyTab value="diff">Changes</button>
+  </ruby-tab-list>
+  <div rubyTabPanel value="usage">…</div>
+  <div rubyTabPanel value="readme">…</div>
+  <div rubyTabPanel value="diff">…</div>
+</ruby-tabs>
 ```
 
 ## API
@@ -49,10 +49,10 @@ tab = 'usage';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-tabs` (RuTabs) | `variant: 'well' \| 'pill' \| 'ghost' = 'well'`<br>`fill: boolean = false`<br>from primitive: value, activateOnFocus<br>outputs from primitive: (valueChange) |
-| `ru-tab-list` (RuTabList) | – |
-| `[ruTab]` (RuTab) | from primitive: value, disabled |
-| `[ruTabPanel]` (RuTabPanel) | from primitive: value |
+| `ruby-tabs` (RubyTabs) | `variant: 'well' \| 'pill' \| 'ghost' = 'well'`<br>`fill: boolean = false`<br>from primitive: value, activateOnFocus<br>outputs from primitive: (valueChange) |
+| `ruby-tab-list` (RubyTabList) | – |
+| `[rubyTab]` (RubyTab) | from primitive: value, disabled |
+| `[rubyTabPanel]` (RubyTabPanel) | from primitive: value |
 <!-- api:end -->
 
 ## Options
@@ -67,35 +67,35 @@ tab = 'usage';
   flex container.
 - `activateOnFocus` (ng-primitives): on, focus selects the tab as arrow keys move. Off, arrow keys
   only move focus and Enter, Space or a click selects.
-- `disabled` on a `ruTab`: the tab stays visible and cannot be selected.
+- `disabled` on a `rubyTab`: the tab stays visible and cannot be selected.
 
 ## Patterns
 
 ```html
 <!-- Long list of tabs: the row scrolls and keeps the active tab in view -->
-<ru-tabs variant="pill" [(value)]="file">
-  <ru-tab-list aria-label="Workspace files">
+<ruby-tabs variant="pill" [(value)]="file">
+  <ruby-tab-list aria-label="Workspace files">
     @for (f of files; track f) {
-      <button ruTab [value]="f">{{ f }}</button>
+      <button rubyTab [value]="f">{{ f }}</button>
     }
-  </ru-tab-list>
+  </ruby-tab-list>
   @for (f of files; track f) {
-    <div ruTabPanel [value]="f">…</div>
+    <div rubyTabPanel [value]="f">…</div>
   }
-</ru-tabs>
+</ruby-tabs>
 
 <!-- Icons in a tab: the icon goes first, plain text after -->
-<button ruTab value="diff"><ru-icon [icon]="ruGitBranch" />Diff</button>
+<button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
 
 <!-- Fill the height the parent gives (parent: fixed height, display flex) -->
-<ru-tabs variant="well" fill [(value)]="tab">…</ru-tabs>
+<ruby-tabs variant="well" fill [(value)]="tab">…</ruby-tabs>
 ```
 
 ## Design advice
 
 - One look per tab set. Use the joined look for the main view, `pill` or `ghost` for switching
   inside a section.
-- Panels go inside `ru-tabs`. The joined frame is the surface, so don't wrap a joined panel in
+- Panels go inside `ruby-tabs`. The joined frame is the surface, so don't wrap a joined panel in
   another card.
 - Keep labels to a word or two. File names are fine.
 - Give the tab list a clear name of what the tabs switch (Project, Workspace files), not "Tabs".
@@ -105,7 +105,7 @@ tab = 'usage';
 
 - Roles, arrow keys, Home and End, and the tab to panel links come from ng-primitives tabs. Nothing
   to add.
-- Give `ru-tab-list` an `aria-label`. The showcase sets one on every list.
+- Give `ruby-tab-list` an `aria-label`. The showcase sets one on every list.
 - The thumb slides to the active tab. Panel content swaps in the direction of travel with a
   motion blur, and the panel height animates to the new content unless `fill` is set.
 - In a scrolling row the active tab is brought into view with a 24px margin. The row scrolls
@@ -113,8 +113,8 @@ tab = 'usage';
 
 ## Gotchas
 
-- `ru-tab-list` must be a direct child of `ru-tabs`; the frame projects only that element. Panels
-  can sit anywhere inside `ru-tabs`.
-- A `ruTab` value must match a `ruTabPanel` value. A panel without a tab is never shown.
+- `ruby-tab-list` must be a direct child of `ruby-tabs`; the frame projects only that element. Panels
+  can sit anywhere inside `ruby-tabs`.
+- A `rubyTab` value must match a `rubyTabPanel` value. A panel without a tab is never shown.
 - A panel that holds a toolbar or another roving group keeps its own tab stop. The panel resets
   the focus group on purpose; don't work around it.

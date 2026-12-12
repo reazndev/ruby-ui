@@ -4,7 +4,7 @@
 
 One global setting: Instant plus three speeds. Every duration is a base value times `--speed`, so
 all components keep the same feel at every speed. `prefers-reduced-motion` starts at Instant and
-beats a stored speed until the user picks one with `RuMotion.setSpeed()` in the current session.
+beats a stored speed until the user picks one with `RubyMotion.setSpeed()` in the current session.
 
 | Speed | Multiplier | Press | Hover | Move | Enter | Morph |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -22,11 +22,11 @@ Tokens: `--t-press --t-hover --t-move --t-enter --t-morph`. JavaScript uses `ms(
 | `--ease-out` | `cubic-bezier(.23, 1, .32, 1)` | Entering, reacting to input |
 | `--ease-io` | `cubic-bezier(.65, 0, .35, 1)` | Moving from one item to another |
 
-Every move stops at its target. If the target changes mid-move, `RuSpring` starts the next
+Every move stops at its target. If the target changes mid-move, `RubySpring` starts the next
 ease-out from the current position. It discards the old velocity so the move can reverse at once.
 
 The legacy tokens `--ease-spring` and `--ease-bounce` both use `--ease-out`. The SCSS
-`spring()` function, `RuMotion.spring`, `RuMotion.bouncy`, `springEasing()` and `springCurve()`
+`spring()` function, `RubyMotion.spring`, `RubyMotion.bouncy`, `springEasing()` and `springCurve()`
 use the same curve. Existing bounce arguments have no effect.
 
 ## Rules for every component

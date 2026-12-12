@@ -1,6 +1,6 @@
 @use '../../../styles/interactions';
 // The select trigger: a −1 field with a chevron, like a text field.
-.ru-select {
+.ruby-select {
   @include interactions.touch-target;
   position: relative;
   box-sizing: border-box;
@@ -27,28 +27,28 @@
     cursor: not-allowed;
   }
 }
-.ru-select-value {
+.ruby-select-value {
   flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ru-select-placeholder {
+.ruby-select-placeholder {
   color: var(--fg-3);
 }
-.ru-select-icon {
+.ruby-select-icon {
   font-size: 16px;
   color: var(--fg-2);
 }
-.ru-select-chevron {
+.ruby-select-chevron {
   font-size: 15px;
   color: var(--fg-3);
 }
 
 // Quiet: the paint stays on the layer (so the shaped focus ring still works) but shows only on
 // hover and while open.
-.ru-select[data-look='quiet'] {
+.ruby-select[data-look='quiet'] {
   --s-top: transparent;
   --s-bot: transparent;
   --s-ring: transparent;
@@ -58,7 +58,7 @@
   --s-drop: drop-shadow(0 0 0 transparent);
   color: var(--fg-2);
 
-  &:is([data-hover], [data-ru-open]) {
+  &:is([data-hover], [data-ruby-open]) {
     --s-top: var(--hover-fill);
     --s-bot: var(--hover-fill);
     color: var(--fg);

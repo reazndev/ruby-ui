@@ -1,8 +1,8 @@
 ---
 name: Hotkey
 group: Foundations
-classes: [RuHotkey, RuHotkeyScope]
-selectors: [[ruHotkey], [ruHotkeyScope]]
+classes: [RubyHotkey, RubyHotkeyScope]
+selectors: [[rubyHotkey], [rubyHotkeyScope]]
 showcase: /pat-command-menu
 summary: App-wide keyboard shortcuts with scopes, so an open command menu or dialog takes its keys before the page does
 layer: none
@@ -18,7 +18,7 @@ the page's while it is open.
 
 - Use it for app-level keys: open search (`mod+k`), save (`mod+s`), send (`mod+enter`), or keys that
   work only while an overlay is open.
-- A visible button or menu item that should also answer its key: `ruHotkey` on the button. It clicks
+- A visible button or menu item that should also answer its key: `rubyHotkey` on the button. It clicks
   the host, so there is one handler.
 - Showing the key: [kbd](kbd.md).
 - A full command palette with its own shortcut and actions: [command-menu](command-menu.md).
@@ -27,8 +27,8 @@ the page's while it is open.
 ## Quick start
 
 ```ts
-import { RuHotkey, injectHotkey } from '@reazndev/ruby-ui';
-// imports: [RuHotkey]
+import { RubyHotkeyImports, RubyButtonImports, injectHotkey } from '@reazndev/ruby-ui';
+// imports: [RubyHotkeyImports, RubyButtonImports]
 // in the component's constructor:
 constructor() {
   injectHotkey('mod+k', () => this.openSearch());
@@ -36,7 +36,7 @@ constructor() {
 ```
 
 ```html
-<button ruButton variant="primary" ruHotkey="mod+enter">Send</button>
+<button rubyButton variant="primary" rubyHotkey="mod+enter">Send</button>
 ```
 
 ## API
@@ -44,8 +44,8 @@ constructor() {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruHotkey]` as ruHotkey (RuHotkey) | `ruHotkey: string = required`<br>`ruHotkeyIn: string = RU_GLOBAL_SCOPE` |
-| `[ruHotkeyScope]` (RuHotkeyScope) | `ruHotkeyScope: string = required`<br>`ruHotkeyScopeModal: boolean = true` |
+| `[rubyHotkey]` as rubyHotkey (RubyHotkey) | `rubyHotkey: string = required`<br>`rubyHotkeyIn: string = RUBY_GLOBAL_SCOPE` |
+| `[rubyHotkeyScope]` (RubyHotkeyScope) | `rubyHotkeyScope: string = required`<br>`rubyHotkeyScopeModal: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -55,10 +55,10 @@ constructor() {
 | `scope` (`bind` and `injectHotkey`) | `global` | The scope the binding lives in. It fires only while that scope is reachable |
 | `inInputs` | `true` for `mod`, `ctrl`, `alt` and `esc`; `false` for plain keys | Whether it fires while typing in a field |
 | `label` | none | The name shown in shortcut lists |
-| `ruHotkeyIn` (on `ruHotkey`) | `global` | The scope the element's shortcut belongs to |
-| `ruHotkeyScopeModal` (on `ruHotkeyScope`) | `true` | Whether the scope hides the scopes below it |
+| `rubyHotkeyIn` (on `rubyHotkey`) | `global` | The scope the element's shortcut belongs to |
+| `rubyHotkeyScopeModal` (on `rubyHotkeyScope`) | `true` | Whether the scope hides the scopes below it |
 
-`RuHotkeys` (inject it) also offers `bind()`, which returns the function that unbinds, `enter()`, which
+`RubyHotkeys` (inject it) also offers `bind()`, which returns the function that unbinds, `enter()`, which
 pushes a scope, `active()`, the bindings that can fire now, and `text('mod+k')`, which returns `⌘K`
 on Apple and `Ctrl+K` elsewhere.
 
@@ -66,19 +66,19 @@ on Apple and `Ctrl+K` elsewhere.
 
 ```ts
 // Unbind by hand when the binding is not tied to the component's lifetime
-private readonly hotkeys = inject(RuHotkeys);
+private readonly hotkeys = inject(RubyHotkeys);
 private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: 'Copy link' });
 ```
 
 ```html
 <!-- An overlay owns its keys while it is open -->
-<div class="panel" ruHotkeyScope="rename">
+<div class="panel" rubyHotkeyScope="rename">
   <input (keydown.enter)="save()" />
 </div>
 
 <!-- Shortcut list from the bindings that can fire right now -->
 @for (b of hotkeys.active(); track b.shortcut) {
-  <div class="key"><ru-kbd [keys]="b.shortcut" />{{ b.label }}</div>
+  <div class="key"><ruby-kbd [keys]="b.shortcut" />{{ b.label }}</div>
 }
 ```
 
@@ -92,7 +92,7 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
 
 ## Accessibility and motion
 
-- `ruHotkey` sets `aria-keyshortcuts` on the element, so assistive technology can announce the key.
+- `rubyHotkey` sets `aria-keyshortcuts` on the element, so assistive technology can announce the key.
 - No motion of its own. Overlays it opens animate under their own rules.
 
 ## Gotchas
@@ -103,7 +103,7 @@ private off = this.hotkeys.bind('mod+shift+c', () => this.copyLink(), { label: '
   open, page shortcuts stop working.
 - Plain keys (`g`, `?`) skip text fields. `mod`, `ctrl`, `alt` and `esc` fire in fields unless you pass
   `inInputs: false`.
-- `ruHotkey` does nothing when the host is `:disabled`.
+- `rubyHotkey` does nothing when the host is `:disabled`.
 - `bind()` returns an unbind function you must call yourself. `injectHotkey()` unbinds with the
   component's lifetime.
 - There is no page of its own. The command menu page shows it in use.

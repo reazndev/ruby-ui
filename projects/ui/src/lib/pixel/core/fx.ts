@@ -3,7 +3,7 @@
  * distortions (see fx-modes.ts).
  * WebGL2 when available, Canvas 2D otherwise. Framework-free.
  */
-import { RU_DURATION } from '../../foundations/motion/motion';
+import { RUBY_DURATION } from '../../foundations/motion/motion';
 import { FX_LOOKS, PixelFxMode, fxSource } from './fx-modes';
 import { GlProgram, glDraw, glProgram } from './gl';
 import { blueNoise } from './noise';
@@ -48,7 +48,7 @@ class GlState {
   }
 
   program(mode: PixelFxMode): GlProgram | null {
-    if (!this.programs.has(mode)) this.programs.set(mode, glProgram(this.gl, fxSource(mode), UNIFORMS, `ruPixelFx:${mode}`));
+    if (!this.programs.has(mode)) this.programs.set(mode, glProgram(this.gl, fxSource(mode), UNIFORMS, `rubyPixelFx:${mode}`));
     return this.programs.get(mode)!;
   }
 
@@ -154,7 +154,7 @@ export class PixelFx {
       this.theme = f.theme;
     }
 
-    const span = f.speed * RU_DURATION.enter;
+    const span = f.speed * RUBY_DURATION.enter;
     const target = pointer && this.aim.on ? 1 : 0;
     this.lensStrength = span > 0 ? this.lensStrength + (target - this.lensStrength) * Math.min(1, f.dt / span) : target;
 

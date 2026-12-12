@@ -10,29 +10,29 @@ import {
   input,
   isDevMode,
 } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../motion/motion';
-import { RU_BOUNCE, RuSpring } from '../motion/spring';
-import { RuDrawable, RuShapeAnimator } from './animator';
+import { RUBY_DURATION, RubyMotion } from '../motion/motion';
+import { RUBY_BOUNCE, RubySpring } from '../motion/spring';
+import { RubyDrawable, RubyShapeAnimator } from './animator';
 import { layoutSize } from './box';
 import { ShapeGeometry, offsetGeometry, shapePath } from './geometry';
 import { ShapeBox, ShapeContext, ShapeKind, rectShape } from './kinds';
 
 /** Named kinds, for templates that pick a kind by string. Add them with `provideShapeKinds()`. */
-export const RU_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>('RU_SHAPE_KINDS', {
+export const RUBY_SHAPE_KINDS = new InjectionToken<Readonly<Record<string, ShapeKind>>>('RUBY_SHAPE_KINDS', {
   factory: () => ({ rect: rectShape }),
 });
 
 /** Registers named kinds next to the built-in `rect`, e.g. `provideShapeKinds({ notch: notchShape })`. */
 export function provideShapeKinds(kinds: Record<string, ShapeKind>): Provider {
   return {
-    provide: RU_SHAPE_KINDS,
-    useFactory: () => ({ ...inject(RU_SHAPE_KINDS, { skipSelf: true, optional: true }), rect: rectShape, ...kinds }),
+    provide: RUBY_SHAPE_KINDS,
+    useFactory: () => ({ ...inject(RUBY_SHAPE_KINDS, { skipSelf: true, optional: true }), rect: rectShape, ...kinds }),
   };
 }
 
-/** Options for `RuShape.animateTo()`. */
-export interface RuShapeAnimateOptions {
-  /** Base duration in ms at speed ×1 (default RU_DURATION.morph); scaled by the global speed. */
+/** Options for `RubyShape.animateTo()`. */
+export interface RubyShapeAnimateOptions {
+  /** Base duration in ms at speed ×1 (default RUBY_DURATION.morph); scaled by the global speed. */
   readonly duration?: number;
   /** Legacy option. All shapes ease to their target without overshooting. */
   readonly bounce?: number;
@@ -43,12 +43,12 @@ type ElementInput = HTMLElement | ElementRef<HTMLElement> | null | undefined;
 const SVG = 'http://www.w3.org/2000/svg';
 const RADII = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'] as const;
 /** The inner shadow's blur and drop, and the room its path keeps around the outlines for them. */
-const INSET_ID = 'ru-shape-inset';
+const INSET_ID = 'ruby-shape-inset';
 const INSET_BLUR = 2.2;
 const INSET_DROP = 1.4;
 const INSET_ROOM = 12;
 let uid = 0;
-/** Lengths measured by `RuShape.length()`, by their CSS text (vars already substituted). */
+/** Lengths measured by `RubyShape.length()`, by their CSS text (vars already substituted). */
 const probed = new Map<string, number>();
 
 function svg<T extends SVGElement = SVGElement>(tag: string, attrs: Record<string, string> = {}, children: Element[] = []): T {
@@ -77,7 +77,7 @@ function shareInsetFilter(host: HTMLElement): void {
   const root = host.getRootNode();
   const scope = root instanceof ShadowRoot ? root : host.ownerDocument;
   if (scope.getElementById(INSET_ID)) return;
-  const defs = svg('svg', { class: 'ru-shape-defs', 'aria-hidden': 'true', focusable: 'false', width: '0', height: '0' }, [
+  const defs = svg('svg', { class: 'ruby-shape-defs', 'aria-hidden': 'true', focusable: 'false', width: '0', height: '0' }, [
     svg('filter', { id: INSET_ID, x: '0', y: '0', width: '1', height: '1', 'color-interpolation-filters': 'sRGB' }, [
       svg('feGaussianBlur', { stdDeviation: `${INSET_BLUR}` }),
       svg('feOffset', { dy: `${INSET_DROP}` }),
@@ -98,14 +98,14 @@ function insetPath(outlines: readonly ShapeGeometry[], ds: readonly string[]): s
 
 /** The surface: gradient fill, inner shadow, 1px inner ring and an edge highlight/shade stroke. */
 function buildSurface(): Surface {
-  const id = `ru-sh${++uid}`;
+  const id = `ruby-sh${++uid}`;
   const path = (cls: string, attrs: Record<string, string> = {}) => svg<SVGPathElement>('path', { class: `s-path ${cls}`, ...attrs });
   const fill = path('s-fill', { fill: `url(#${id}f)` });
   const inset = path('s-inset', { filter: `url(#${INSET_ID})` });
   const clip = path('');
   const ring = path('s-ring');
   const edge = path('s-edge', { stroke: `url(#${id}e)` });
-  const root = svg<SVGSVGElement>('svg', { class: 'ru-shape', 'aria-hidden': 'true', focusable: 'false' }, [
+  const root = svg<SVGSVGElement>('svg', { class: 'ruby-shape', 'aria-hidden': 'true', focusable: 'false' }, [
     svg('defs', {}, [
       svg('linearGradient', { id: `${id}f`, x1: '0', y1: '0', x2: '0', y2: '1' }, [
         svg('stop', { class: 's-top', offset: '0' }),
@@ -152,34 +152,34 @@ const element = (t: ElementInput) => (t instanceof ElementRef ? t.nativeElement 
 /**
  * Draws the element's surface as an SVG path with G2 corners, behind its content.
  *
- *   <div ruShape ruLayer="1">…</div>                                   rounded rect
- *   <div [ruShape]="notch" [ruShapeTarget]="cornerButton" ruLayer="1"> card notched around a button
- *   <div [ruShape]="group" [ruShapeTargets]="items" ruLayer="1">      items joined into one surface
+ *   <div rubyShape rubyLayer="1">…</div>                                   rounded rect
+ *   <div [rubyShape]="notch" [rubyShapeTarget]="cornerButton" rubyLayer="1"> card notched around a button
+ *   <div [rubyShape]="group" [rubyShapeTargets]="items" rubyLayer="1">      items joined into one surface
  *
  * Reads `border-*-radius` and `--smooth` from CSS. Paint comes from the `--s-*` variables (see
- * `ruLayer`), so states and themes stay CSS. Sets `data-shaped` once drawn; before that the element
+ * `rubyLayer`), so states and themes stay CSS. Sets `data-shaped` once drawn; before that the element
  * keeps a plain CSS background as the fallback. Redraws on resize of the element or its targets,
  * batched with every other shape that resized in the same frame.
- * While something moves without resizing, drive redraws through `RuShapeAnimator`, or animate the
+ * While something moves without resizing, drive redraws through `RubyShapeAnimator`, or animate the
  * kind's lengths with `animateTo()`.
  */
 @Directive({
-  selector: '[ruShape]',
-  exportAs: 'ruShape',
+  selector: '[rubyShape]',
+  exportAs: 'rubyShape',
   host: { 'data-shape': '' },
 })
-export class RuShape implements RuDrawable {
+export class RubyShape implements RubyDrawable {
   /** A kind function (tree-shakable) or a name registered with `provideShapeKinds()`. Empty = rect. */
-  readonly kind = input<ShapeKind | string | null | undefined>('', { alias: 'ruShape' });
+  readonly kind = input<ShapeKind | string | null | undefined>('', { alias: 'rubyShape' });
   /** The element the kind measures: the corner button, the active tab, the badge. */
-  readonly target = input<ElementInput>(null, { alias: 'ruShapeTarget' });
+  readonly target = input<ElementInput>(null, { alias: 'rubyShapeTarget' });
   /** The elements a group or bridge kind joins, in order. */
-  readonly targets = input<readonly ElementInput[]>([], { alias: 'ruShapeTargets' });
+  readonly targets = input<readonly ElementInput[]>([], { alias: 'rubyShapeTargets' });
 
   private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
-  private readonly kinds = inject(RU_SHAPE_KINDS);
-  private readonly animator = inject(RuShapeAnimator);
-  private readonly motion = inject(RuMotion);
+  private readonly kinds = inject(RUBY_SHAPE_KINDS);
+  private readonly animator = inject(RubyShapeAnimator);
+  private readonly motion = inject(RubyMotion);
   private surface: Surface | null = null;
   private ring: SVGSVGElement | null = null;
   private readonly observed = new Set<HTMLElement>();
@@ -191,14 +191,14 @@ export class RuShape implements RuDrawable {
   private readonly vars = new Map<string, number>();
   /** The value each length had at the last draw, so an animation can start from it. */
   private readonly resolved = new Map<string, number>();
-  private readonly springs = new Map<string, RuSpring>();
+  private readonly springs = new Map<string, RubySpring>();
   private settle: (() => void)[] = [];
   private animating = false;
   private stopVars: (() => void) | null = null;
 
   constructor() {
     afterNextRender(() => {
-      this.ring = svg<SVGSVGElement>('svg', { class: 'ru-shape-ring', 'aria-hidden': 'true', focusable: 'false' }, [
+      this.ring = svg<SVGSVGElement>('svg', { class: 'ruby-shape-ring', 'aria-hidden': 'true', focusable: 'false' }, [
         svg('path', { class: 's-path' }),
       ]);
       this.surface = buildSurface();
@@ -233,7 +233,7 @@ export class RuShape implements RuDrawable {
 
   /**
    * Reads everything the kind needs and returns the writes that draw it, so a batch of shapes can
-   * measure first and paint after (see RuShapeAnimator). `redraw()` does both at once.
+   * measure first and paint after (see RubyShapeAnimator). `redraw()` does both at once.
    */
   measure(): (() => void) | null {
     const surface = this.surface;
@@ -283,12 +283,12 @@ export class RuShape implements RuDrawable {
    *
    *   shape.animateTo({ '--neck': 0 });          // the bridge pinches off
    */
-  animateTo(vars: Readonly<Record<string, number>>, options: RuShapeAnimateOptions = {}): Promise<void> {
+  animateTo(vars: Readonly<Record<string, number>>, options: RubyShapeAnimateOptions = {}): Promise<void> {
     const now = performance.now();
-    const duration = this.motion.ms(options.duration ?? RU_DURATION.morph);
+    const duration = this.motion.ms(options.duration ?? RUBY_DURATION.morph);
     Object.entries(vars).forEach(([name, value]) => {
       const from = this.vars.get(name) ?? this.resolved.get(name) ?? value;
-      const spring = this.springs.get(name) ?? new RuSpring(from, options.bounce ?? RU_BOUNCE.bouncy);
+      const spring = this.springs.get(name) ?? new RubySpring(from, options.bounce ?? RUBY_BOUNCE.bouncy);
       spring.to(value, duration, now);
       this.springs.set(name, spring);
     });
@@ -335,7 +335,7 @@ export class RuShape implements RuDrawable {
     if (typeof kind === 'function') return kind;
     if (!kind) return rectShape;
     const named = this.kinds[kind];
-    if (!named && isDevMode()) console.warn(`ruShape: unknown kind "${kind}", drawing rect. Register it with provideShapeKinds().`);
+    if (!named && isDevMode()) console.warn(`rubyShape: unknown kind "${kind}", drawing rect. Register it with provideShapeKinds().`);
     return named ?? rectShape;
   }
 

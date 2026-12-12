@@ -4,28 +4,28 @@
  * marker already styles what follows it; when the closing marker lands nothing changes style,
  * and the words already on screen keep their DOM nodes.
  */
-import { RuCodeLang } from '../data/highlight';
+import { RubyCodeLang } from '../data/highlight';
 
 /** One word and the whitespace after it. `i` counts words across the whole answer. */
-export interface RuWord {
+export interface RubyWord {
   readonly text: string;
   readonly space: string;
   readonly i: number;
 }
 
-export interface RuSegment {
+export interface RubySegment {
   readonly style: 'text' | 'code' | 'strong';
   /** Whitespace before the first word, so a space after inline code stays outside the code. */
   readonly lead: string;
-  readonly words: readonly RuWord[];
+  readonly words: readonly RubyWord[];
 }
 
-export type RuBlock =
-  | { readonly kind: 'p' | 'h'; readonly line: readonly RuSegment[] }
-  | { readonly kind: 'ul' | 'ol'; readonly items: readonly (readonly RuSegment[])[] }
-  | { readonly kind: 'code'; readonly lang: RuCodeLang; readonly code: string; readonly open: boolean };
+export type RubyBlock =
+  | { readonly kind: 'p' | 'h'; readonly line: readonly RubySegment[] }
+  | { readonly kind: 'ul' | 'ol'; readonly items: readonly (readonly RubySegment[])[] }
+  | { readonly kind: 'code'; readonly lang: RubyCodeLang; readonly code: string; readonly open: boolean };
 
-const LANGS: Record<string, RuCodeLang> = {
+const LANGS: Record<string, RubyCodeLang> = {
   ts: 'ts',
   typescript: 'ts',
   js: 'ts',
@@ -46,7 +46,7 @@ const HEADING = /^#{1,4}\s+/;
 type RawBlock =
   | { kind: 'p' | 'h'; text: string }
   | { kind: 'ul' | 'ol'; items: string[] }
-  | { kind: 'code'; lang: RuCodeLang; lines: string[]; open: boolean };
+  | { kind: 'code'; lang: RubyCodeLang; lines: string[]; open: boolean };
 
 function rawBlocks(source: string): RawBlock[] {
   const blocks: RawBlock[] = [];
@@ -99,11 +99,11 @@ function rawBlocks(source: string): RawBlock[] {
 }
 
 /** Splits a line into styled segments of words; `counter` numbers the words across blocks. */
-function inline(text: string, counter: { i: number }): RuSegment[] {
+function inline(text: string, counter: { i: number }): RubySegment[] {
   // A lone trailing star is probably the first half of `**`; hold it back until the next token.
   const body = text.replace(/(^|[^*])\*$/, '$1');
-  const segments: RuSegment[] = [];
-  let style: RuSegment['style'] = 'text';
+  const segments: RubySegment[] = [];
+  let style: RubySegment['style'] = 'text';
   for (const part of body.split(/(`|\*\*)/)) {
     if (part === '`' && style !== 'strong') {
       style = style === 'code' ? 'text' : 'code';
@@ -122,9 +122,9 @@ function inline(text: string, counter: { i: number }): RuSegment[] {
 }
 
 /** Parses streamed markdown into blocks of numbered words. */
-export function parseAnswer(source: string): RuBlock[] {
+export function parseAnswer(source: string): RubyBlock[] {
   const counter = { i: 0 };
-  return rawBlocks(source).map((b): RuBlock => {
+  return rawBlocks(source).map((b): RubyBlock => {
     switch (b.kind) {
       case 'code':
         return { kind: 'code', lang: b.lang, code: b.lines.join('\n'), open: b.open };

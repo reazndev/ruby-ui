@@ -1,8 +1,8 @@
 ---
 name: Tooltip
 group: Overlays
-classes: [RuTooltipTrigger]
-selectors: [[ruTooltip]]
+classes: [RubyTooltipTrigger]
+selectors: [[rubyTooltip]]
 showcase: /ovl-tooltip
 summary: A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click
 layer: none (inverted gray 1000 paint)
@@ -17,7 +17,7 @@ optional second line.
 ## Use it when / not when
 
 - Name an icon-only control: [icon-button](icon-button.md) with a tooltip and an `aria-label`.
-- Show the shortcut of an action: `ruTooltipKbd`.
+- Show the shortcut of an action: `rubyTooltipKbd`.
 - Explain why a control is unavailable: a `disabled="soft"` control with a tooltip.
 - A row of icon buttons that share one moving label: [action-bar](action-bar.md).
 - Text the reader must read at length, or anything with a button in it: [popover](popover.md).
@@ -26,12 +26,12 @@ optional second line.
 ## Quick start
 
 ```ts
-import { RuIconButton, RuTooltipTrigger, ruArchive } from '@reazndev/ruby-ui';
-// imports: [RuIconButton, RuTooltipTrigger]
+import { RubyButtonImports, RubyTooltipTrigger, rubyArchive } from '@reazndev/ruby-ui';
+// imports: [RubyButtonImports, RubyTooltipTrigger]
 ```
 
 ```html
-<button ruIconButton [icon]="archive" aria-label="Archive" ruTooltip="Archive" ruTooltipKbd="e"></button>
+<button rubyIconButton [icon]="archive" aria-label="Archive" rubyTooltip="Archive" rubyTooltipKbd="e"></button>
 ```
 
 ## API
@@ -39,38 +39,38 @@ import { RuIconButton, RuTooltipTrigger, ruArchive } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruTooltip]` | `ruTooltip: string = required`<br>`ruTooltipKbd: string = ''`<br>`ruTooltipDescription: string = ''`<br>from primitive: ruTooltipPlacement, ruTooltipDisabled, ruTooltipShowDelay |
+| `[rubyTooltip]` | `rubyTooltip: string = required`<br>`rubyTooltipKbd: string = ''`<br>`rubyTooltipDescription: string = ''`<br>from primitive: rubyTooltipPlacement, rubyTooltipDisabled, rubyTooltipShowDelay |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 | --- | --- | --- |
-| `ruTooltip` (required) | string | The label. Short, sentence case, no full stop |
-| `ruTooltipKbd` | `ru-kbd` syntax: `e`, `mod+k` | A real shortcut. Shows ⌘ or Ctrl by platform |
-| `ruTooltipDescription` | string | The rich form: a bold label over a quieter line that wraps at 220px |
-| `ruTooltipPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side of the trigger |
-| `ruTooltipDisabled` | boolean | Turns the tooltip off for this trigger |
-| `ruTooltipShowDelay` | ms, 450ms by default | How long the pointer or focus rests before the tooltip shows |
+| `rubyTooltip` (required) | string | The label. Short, sentence case, no full stop |
+| `rubyTooltipKbd` | `ruby-kbd` syntax: `e`, `mod+k` | A real shortcut. Shows ⌘ or Ctrl by platform |
+| `rubyTooltipDescription` | string | The rich form: a bold label over a quieter line that wraps at 220px |
+| `rubyTooltipPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side of the trigger |
+| `rubyTooltipDisabled` | boolean | Turns the tooltip off for this trigger |
+| `rubyTooltipShowDelay` | ms, 450ms by default | How long the pointer or focus rests before the tooltip shows |
 
 ## Patterns
 
 ```html
 <!-- Icon button with a shortcut -->
-<button ruIconButton [icon]="archive" aria-label="Archive" ruTooltip="Archive" ruTooltipKbd="e"></button>
+<button rubyIconButton [icon]="archive" aria-label="Archive" rubyTooltip="Archive" rubyTooltipKbd="e"></button>
 
 <!-- Rich form when the label alone cannot say what happens -->
 <button
-  ruIconButton
+  rubyIconButton
   [icon]="send"
   aria-label="Forward"
-  ruTooltip="Forward"
-  ruTooltipKbd="f"
-  ruTooltipDescription="Sends a copy with the attachments."
+  rubyTooltip="Forward"
+  rubyTooltipKbd="f"
+  rubyTooltipDescription="Sends a copy with the attachments."
 ></button>
 
 <!-- Unavailable, with the reason. Plain disabled would drop the trigger out of focus -->
-<button ruIconButton [icon]="trash" aria-label="Delete" disabled="soft" ruTooltip="Select a message first"></button>
+<button rubyIconButton [icon]="trash" aria-label="Delete" disabled="soft" rubyTooltip="Select a message first"></button>
 ```
 
 ## Design advice

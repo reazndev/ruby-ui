@@ -1,24 +1,24 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuIconButton, RuSwitch, RuTopBar, ruBell, ruSearch } from '@reazndev/ruby-ui';
+import { RubyIconButton, RubySwitch, RubyTopBar, rubyBell, rubySearch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-top-bar-page',
-  imports: [SC_KIT, RuTopBar, RuIconButton, RuSwitch],
+  imports: [SC_KIT, RubyTopBar, RubyIconButton, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Top bar" lede="A floating pill that gets out of the way while you scroll down.">
       <sc-section title="Interactive">
         <div class="controls">
-          <ru-switch [(checked)]="hideOnScroll">Hide on scroll</ru-switch>
+          <ruby-switch [(checked)]="hideOnScroll">Hide on scroll</ruby-switch>
         </div>
         <div #scroller class="screen">
-          <ru-top-bar [scrollTarget]="scroller" [hideOnScroll]="hideOnScroll()">
+          <ruby-top-bar [scrollTarget]="scroller" [hideOnScroll]="hideOnScroll()">
             <span class="brand"><i></i>Ruby Labs</span>
             <span class="grow"></span>
-            <button ruIconButton round [icon]="ruSearch" aria-label="Search"></button>
-            <button ruIconButton round [icon]="ruBell" aria-label="Notifications"></button>
-          </ru-top-bar>
+            <button rubyIconButton round [icon]="rubySearch" aria-label="Search"></button>
+            <button rubyIconButton round [icon]="rubyBell" aria-label="Notifications"></button>
+          </ruby-top-bar>
           <ul>
             @for (r of rows; track r) {
               <li><b>Thread {{ r }}</b><span>Short preview of the message.</span></li>
@@ -28,12 +28,12 @@ import { SC_KIT } from '../../kit/kit';
       </sc-section>
       <sc-section title="Always shown">
         <div #scrollerStatic class="screen">
-          <ru-top-bar [scrollTarget]="scrollerStatic" [hideOnScroll]="false">
+          <ruby-top-bar [scrollTarget]="scrollerStatic" [hideOnScroll]="false">
             <span class="brand"><i></i>Ruby Labs</span>
             <span class="grow"></span>
-            <button ruIconButton round [icon]="ruSearch" aria-label="Search"></button>
-            <button ruIconButton round [icon]="ruBell" aria-label="Notifications"></button>
-          </ru-top-bar>
+            <button rubyIconButton round [icon]="rubySearch" aria-label="Search"></button>
+            <button rubyIconButton round [icon]="rubyBell" aria-label="Notifications"></button>
+          </ruby-top-bar>
           <ul>
             @for (r of rows; track r) {
               <li><b>Thread {{ r }}</b><span>Short preview of the message.</span></li>
@@ -64,8 +64,8 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class NavTopBarPage {
-  protected readonly ruSearch = ruSearch;
-  protected readonly ruBell = ruBell;
+  protected readonly rubySearch = rubySearch;
+  protected readonly rubyBell = rubyBell;
   protected readonly hideOnScroll = signal(true);
   protected readonly rows = Array.from({ length: 18 }, (_, i) => i + 1);
 }

@@ -10,38 +10,38 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RuIcon, RuIconData, ruChevronRight, ruFile, ruFolder, ruFolderOpen } from '../icons';
+import { RubyIcon, RubyIconData, rubyChevronRight, rubyFile, rubyFolder, rubyFolderOpen } from '../icons';
 
-export interface RuTreeNode {
+export interface RubyTreeNode {
   readonly label: string;
   /** Leaf icon; folders show an open or closed folder. */
-  readonly icon?: RuIconData;
+  readonly icon?: RubyIconData;
   readonly meta?: string;
-  readonly children?: readonly RuTreeNode[];
+  readonly children?: readonly RubyTreeNode[];
   /** Starts expanded. */
   readonly open?: boolean;
 }
 
-const hasChildren = (node: RuTreeNode) => !!node.children?.length;
+const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
 
 /**
  * Nested, expandable items on the CDK tree: arrows move, Right and Left open and close, Enter
  * selects, typeahead jumps. Opening animates the height at the global speed, and an indent guide
  * runs down each open folder.
  *
- *   <ru-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
+ *   <ruby-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
  */
 @Component({
-  selector: 'ru-tree',
-  imports: [CdkTreeModule, RuIcon],
+  selector: 'ruby-tree',
+  imports: [CdkTreeModule, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-tree', '[attr.aria-label]': 'null' },
+  host: { class: 'ruby-tree', '[attr.aria-label]': 'null' },
   template: `
     <cdk-tree #tree [dataSource]="roots()" [childrenAccessor]="childrenOf" [attr.aria-label]="label()">
       <cdk-nested-tree-node
         *cdkTreeNodeDef="let node"
-        class="ru-tree-node"
+        class="ruby-tree-node"
         [isExpandable]="expandable(node)"
         [cdkTreeNodeTypeaheadLabel]="node.label"
         [attr.data-selected]="selected() === node ? '' : null"
@@ -49,21 +49,21 @@ const hasChildren = (node: RuTreeNode) => !!node.children?.length;
         (activation)="pick(node)"
         (click)="$event.stopPropagation()"
       >
-        <div class="ru-tree-row" (click)="pick(node)">
-          <span class="ru-tree-chevron" aria-hidden="true">
+        <div class="ruby-tree-row" (click)="pick(node)">
+          <span class="ruby-tree-chevron" aria-hidden="true">
             @if (expandable(node)) {
-              <ru-icon [icon]="chevron" />
+              <ruby-icon [icon]="chevron" />
             }
           </span>
-          <ru-icon class="ru-tree-icon" [icon]="iconOf(node)" />
-          <span class="ru-tree-label">{{ node.label }}</span>
+          <ruby-icon class="ruby-tree-icon" [icon]="iconOf(node)" />
+          <span class="ruby-tree-label">{{ node.label }}</span>
           @if (node.meta) {
-            <span class="ru-tree-meta">{{ node.meta }}</span>
+            <span class="ruby-tree-meta">{{ node.meta }}</span>
           }
         </div>
         @if (expandable(node)) {
-          <div class="ru-tree-group" role="group" [attr.data-open]="isOpen(node) ? '' : null" [attr.inert]="isOpen(node) ? null : ''">
-            <div class="ru-tree-group-inner"><ng-container cdkTreeNodeOutlet /></div>
+          <div class="ruby-tree-group" role="group" [attr.data-open]="isOpen(node) ? '' : null" [attr.inert]="isOpen(node) ? null : ''">
+            <div class="ruby-tree-group-inner"><ng-container cdkTreeNodeOutlet /></div>
           </div>
         }
       </cdk-nested-tree-node>
@@ -71,33 +71,33 @@ const hasChildren = (node: RuTreeNode) => !!node.children?.length;
   `,
   styleUrl: './tree.scss',
 })
-export class RuTree {
-  readonly nodes = input.required<readonly RuTreeNode[]>();
+export class RubyTree {
+  readonly nodes = input.required<readonly RubyTreeNode[]>();
   readonly label = input<string>('', { alias: 'aria-label' });
-  readonly selected = model<RuTreeNode | null>(null);
+  readonly selected = model<RubyTreeNode | null>(null);
 
-  protected readonly chevron = ruChevronRight;
+  protected readonly chevron = rubyChevronRight;
   protected readonly roots = computed(() => [...this.nodes()]);
-  protected readonly childrenOf = (node: RuTreeNode) => [...(node.children ?? [])];
+  protected readonly childrenOf = (node: RubyTreeNode) => [...(node.children ?? [])];
   protected readonly expandable = hasChildren;
 
-  private readonly tree = viewChild.required<CdkTree<RuTreeNode>>('tree');
-  private readonly open = signal<ReadonlySet<RuTreeNode>>(new Set());
+  private readonly tree = viewChild.required<CdkTree<RubyTreeNode>>('tree');
+  private readonly open = signal<ReadonlySet<RubyTreeNode>>(new Set());
 
   constructor() {
     afterNextRender(() => {
-      const walk = (nodes: readonly RuTreeNode[]): RuTreeNode[] => nodes.flatMap((n) => [n, ...walk(n.children ?? [])]);
+      const walk = (nodes: readonly RubyTreeNode[]): RubyTreeNode[] => nodes.flatMap((n) => [n, ...walk(n.children ?? [])]);
       walk(this.nodes())
         .filter((n) => n.open && hasChildren(n))
         .forEach((n) => this.tree().expand(n));
     });
   }
 
-  protected isOpen(node: RuTreeNode): boolean {
+  protected isOpen(node: RubyTreeNode): boolean {
     return this.open().has(node);
   }
 
-  protected setOpen(node: RuTreeNode, open: boolean): void {
+  protected setOpen(node: RubyTreeNode, open: boolean): void {
     this.open.update((set) => {
       const next = new Set(set);
       if (open) next.add(node);
@@ -106,13 +106,13 @@ export class RuTree {
     });
   }
 
-  protected iconOf(node: RuTreeNode): RuIconData {
-    if (hasChildren(node)) return this.isOpen(node) ? ruFolderOpen : ruFolder;
-    return node.icon ?? ruFile;
+  protected iconOf(node: RubyTreeNode): RubyIconData {
+    if (hasChildren(node)) return this.isOpen(node) ? rubyFolderOpen : rubyFolder;
+    return node.icon ?? rubyFile;
   }
 
   /** Selects a node; folders also open or close. */
-  protected pick(node: RuTreeNode): void {
+  protected pick(node: RubyTreeNode): void {
     this.selected.set(node);
     if (hasChildren(node)) this.tree().toggle(node);
   }

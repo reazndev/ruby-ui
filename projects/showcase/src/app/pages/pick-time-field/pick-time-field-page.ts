@@ -1,57 +1,57 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RuButton, RuSwitch, RuTimeField } from '@reazndev/ruby-ui';
+import { RubyButton, RubySwitch, RubyTimeField } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-pick-time-field-page',
-  imports: [SC_KIT, RuTimeField, RuButton, ReactiveFormsModule, ScReadout, RuSwitch],
+  imports: [SC_KIT, RubyTimeField, RubyButton, ReactiveFormsModule, ScReadout, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Time field" lede="Hours and minutes you type or step with the arrows. Stepped digits roll.">
       <sc-section title="Tweak">
+        <div class="controls">
+          <ruby-switch [(checked)]="hour12">12 hours</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
             <div class="col">
-              <ru-time-field [hour12]="hour12()" [disabled]="disabled()" [(value)]="tweaked" aria-label="Start" />
+              <ruby-time-field [hour12]="hour12()" [disabled]="disabled()" [(value)]="tweaked" aria-label="Start" />
               <p class="note">{{ tweaked() ?? '—' }}</p>
             </div>
-          </div>
-          <div class="controls">
-            <ru-switch [(checked)]="hour12">12 hours</ru-switch>
-            <ru-switch [(checked)]="disabled">Disabled</ru-switch>
           </div>
         </div>
       </sc-section>
 
       <sc-section title="24 hours">
         <div class="col">
-          <ru-time-field [(value)]="a" aria-label="Start" />
+          <ruby-time-field [(value)]="a" aria-label="Start" />
           <p class="note">{{ a() ?? '—' }}</p>
         </div>
       </sc-section>
 
       <sc-section title="12 hours">
         <div class="col">
-          <ru-time-field hour12 [(value)]="b" aria-label="Start" />
+          <ruby-time-field hour12 [(value)]="b" aria-label="Start" />
           <p class="note">{{ b() ?? '—' }}</p>
         </div>
       </sc-section>
 
       <sc-section title="Empty">
         <div class="col">
-          <ru-time-field [(value)]="c" aria-label="Start" />
+          <ruby-time-field [(value)]="c" aria-label="Start" />
           <p class="note">{{ c() ?? '—' }}</p>
         </div>
       </sc-section>
 
       <sc-section title="Form control">
         <div class="col">
-          <ru-time-field [formControl]="start" aria-label="Start" />
+          <ruby-time-field [formControl]="start" aria-label="Start" />
           <sc-readout [value]="value()" />
-          <button ruButton (click)="toggle()">{{ start.disabled ? 'Enable' : 'Disable' }}</button>
+          <button rubyButton (click)="toggle()">{{ start.disabled ? 'Enable' : 'Disable' }}</button>
         </div>
       </sc-section>
     </sc-page>

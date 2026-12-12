@@ -1,5 +1,5 @@
 import { DestroyRef, afterNextRender, inject } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 
 /** Fades in while rising 12px. */
 export const RISE_IN: Keyframe[] = [
@@ -18,15 +18,15 @@ export const BLUR_IN: Keyframe[] = [
  * apart (scaled by the motion speed). At Instant nothing is hidden. Call it from a constructor.
  */
 export function enterOnView(host: HTMLElement, targets: () => HTMLElement[], frames: Keyframe[], step: () => number): void {
-  const motion = inject(RuMotion);
+  const motion = inject(RubyMotion);
   const destroyRef = inject(DestroyRef);
   afterNextRender(() => {
     if (motion.instant()) return;
     const anims = targets().map((el, i) => {
       const anim = el.animate(frames, {
-        duration: motion.ms(RU_DURATION.enter * 1.5),
+        duration: motion.ms(RUBY_DURATION.enter * 1.5),
         delay: motion.ms(step()) * i,
-        easing: RU_EASE.out,
+        easing: RUBY_EASE.out,
         fill: 'backwards',
       });
       anim.pause();

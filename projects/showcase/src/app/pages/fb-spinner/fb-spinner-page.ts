@@ -1,32 +1,32 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButton, RuSlider, RuSpinner } from '@reazndev/ruby-ui';
+import { RubyButton, RubySlider, RubySpinner } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-fb-spinner-page',
-  imports: [SC_KIT, RuSpinner, RuButton, RuSlider],
+  imports: [SC_KIT, RubySpinner, RubyButton, RubySlider],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Spinner" lede="A running arc for buttons, fields and toasts. Still dots at Instant.">
       <sc-section title="Sizes">
         <div class="sizes">
-          <ru-spinner [size]="16" />
-          <ru-spinner [size]="24" />
-          <ru-spinner [size]="36" class="accent" />
+          <ruby-spinner [size]="16" />
+          <ruby-spinner [size]="24" />
+          <ruby-spinner [size]="36" class="accent" />
         </div>
       </sc-section>
 
       <sc-section title="Live size">
         <div class="live">
-          <div class="preview"><ru-spinner [size]="size()" class="accent" /></div>
-          <ru-slider class="slider" [min]="12" [max]="48" [step]="2" [(value)]="size" label="Spinner size" />
+          <div class="preview"><ruby-spinner [size]="size()" class="accent" /></div>
+          <ruby-slider class="slider" [min]="12" [max]="48" [step]="2" [(value)]="size" label="Spinner size" />
           <span class="px">{{ size() }} px</span>
         </div>
       </sc-section>
 
       <sc-section title="In context">
-        <span class="chip"><ru-spinner [size]="14" />Saving</span>
-        <button ruButton variant="primary" loading>Deploy</button>
+        <span class="chip"><ruby-spinner [size]="14" />Saving</span>
+        <button rubyButton variant="primary" loading>Deploy</button>
       </sc-section>
     </sc-page>
   `,

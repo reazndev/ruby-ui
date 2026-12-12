@@ -1,8 +1,8 @@
 ---
 name: Link
 group: Actions
-classes: [RuLink]
-selectors: [a[ruLink]]
+classes: [RubyLink]
+selectors: [a[rubyLink]]
 showcase: /act-link
 summary: An inline text link with a faint underline that darkens on hover, for navigation inside running text
 layer: none
@@ -18,7 +18,7 @@ hover. `external` adds an arrow and opens a new tab safely.
 
 - Navigation inside a sentence: "Read the changelog before you update."
 - A standalone navigation action that should look like a button: [button](button.md) with
-  `<a ruButton href>`.
+  `<a rubyButton href>`.
 - Navigation between sections of an app: [navigation-menu](navigation-menu.md) or
   [sidebar](sidebar.md).
 - The path to the current page: [breadcrumbs](breadcrumbs.md).
@@ -27,13 +27,13 @@ hover. `external` adds an arrow and opens a new tab safely.
 ## Quick start
 
 ```ts
-import { RuLink } from '@reazndev/ruby-ui';
-// imports: [RuLink]
+import { RubyLink } from '@reazndev/ruby-ui';
+// imports: [RubyLink]
 ```
 
 ```html
-<p>Read the <a ruLink href="/changelog">changelog</a> before you update.</p>
-<a ruLink href="https://angular.dev" external>Angular docs</a>
+<p>Read the <a rubyLink href="/changelog">changelog</a> before you update.</p>
+<a rubyLink href="https://angular.dev" external>Angular docs</a>
 ```
 
 ## API
@@ -41,7 +41,7 @@ import { RuLink } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `a[ruLink]` | `external: boolean = false` |
+| `a[rubyLink]` | `external: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -56,13 +56,13 @@ import { RuLink } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Inside a paragraph: the link keeps the sentence's size and line height -->
-<p>Changes land in the <a ruLink href="/changelog">changelog</a> first.</p>
+<p>Changes land in the <a rubyLink href="/changelog">changelog</a> first.</p>
 
 <!-- External: the arrow sits outside the underline -->
-<a ruLink href="https://angular.dev" external>Angular docs</a>
+<a rubyLink href="https://angular.dev" external>Angular docs</a>
 
 <!-- Link text that says where it goes -->
-<a ruLink href="/pricing">See the pricing plans</a>
+<a rubyLink href="/pricing">See the pricing plans</a>
 ```
 
 ## Design advice

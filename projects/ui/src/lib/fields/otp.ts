@@ -17,10 +17,10 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgpInputOtpInput, NgpInputOtpSlot, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
-import { RuSkeletonStyleLoader } from '../feedback/skeleton-styles';
-import { RuIndicator } from '../foundations/indicator';
-import { RuMotion } from '../foundations/motion/motion';
-import { RuLayer, RuShape } from '../foundations/shape';
+import { RubySkeletonStyleLoader } from '../feedback/skeleton-styles';
+import { RubyIndicator } from '../foundations/indicator';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyLayer, RubyShape } from '../foundations/shape';
 
 /**
  * A one-time code input on ng-primitives input-otp: one hidden native input (autocomplete
@@ -29,16 +29,16 @@ import { RuLayer, RuShape } from '../foundations/shape';
  * While `busy`, the cells slide together into one bar with a light sweeping across it; a rejected
  * code (`invalid`) uses the danger colour. Works with `[(value)]`, reactive forms and signal forms.
  *
- *   <ru-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
+ *   <ruby-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
  */
 @Component({
-  selector: 'ru-otp',
-  imports: [NgpInputOtpInput, NgpInputOtpSlot, RuShape, RuLayer, RuIndicator],
+  selector: 'ruby-otp',
+  imports: [NgpInputOtpInput, NgpInputOtpSlot, RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideInputOtpState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RuOtp), multi: true }],
+  providers: [provideInputOtpState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyOtp), multi: true }],
   host: {
-    class: 'ru-otp',
+    class: 'ruby-otp',
     '[attr.data-complete]': 'value().length === length() ? "" : null',
     '[attr.data-invalid]': 'invalid() ? "" : null',
     '[attr.data-busy]': 'busy() ? "" : null',
@@ -50,26 +50,26 @@ import { RuLayer, RuShape } from '../foundations/shape';
   },
   template: `
     <input ngpInputOtpInput [readOnly]="busy()" [attr.aria-label]="ariaLabel()" [attr.aria-invalid]="invalid() || null" />
-    <span class="ru-otp-bar" ruShape ruLayer="-1">
+    <span class="ruby-otp-bar" rubyShape rubyLayer="-1">
       @if (busy()) {
-        <span class="ru-skeleton-sweep"></span>
+        <span class="ruby-skeleton-sweep"></span>
       }
     </span>
-    <span class="ru-otp-thumb" [ruIndicator]="activeCell()" ruShape ruLayer="1" ruPaint="quiet"></span>
+    <span class="ruby-otp-thumb" [rubyIndicator]="activeCell()" rubyShape rubyLayer="1" rubyPaint="quiet"></span>
     @for (i of cells(); track i) {
       @if (separatorBefore(i)) {
-        <span class="ru-otp-sep" aria-hidden="true"></span>
+        <span class="ruby-otp-sep" aria-hidden="true"></span>
       }
-      <div class="ru-otp-cell" [style.--pull-gaps]="(length() - 1) / 2 - i" [style.--pull-seps]="separators() / 2 - separatorsBefore(i)">
-        <span class="ru-otp-well" ruShape ruLayer="-1"></span>
-        <span #slot class="ru-otp-slot"></span>
-        <span ngpInputOtpSlot class="ru-otp-char"></span>
+      <div class="ruby-otp-cell" [style.--pull-gaps]="(length() - 1) / 2 - i" [style.--pull-seps]="separators() / 2 - separatorsBefore(i)">
+        <span class="ruby-otp-well" rubyShape rubyLayer="-1"></span>
+        <span #slot class="ruby-otp-slot"></span>
+        <span ngpInputOtpSlot class="ruby-otp-char"></span>
       </div>
     }
   `,
   styleUrl: './otp.scss',
 })
-export class RuOtp implements ControlValueAccessor {
+export class RubyOtp implements ControlValueAccessor {
   readonly value = model('');
   /** Number of characters. */
   readonly length = input(6, { transform: numberAttribute });
@@ -92,7 +92,7 @@ export class RuOtp implements ControlValueAccessor {
   protected readonly separators = computed(() => this.separatorsBefore(this.length() - 1));
   private readonly slots = viewChildren<ElementRef<HTMLElement>>('slot');
   private readonly formDisabled = signal(false);
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
 
   private readonly state = ngpInputOtp({
     value: this.value,
@@ -125,7 +125,7 @@ export class RuOtp implements ControlValueAccessor {
 
   constructor() {
     // The checking sweep is the skeleton's.
-    inject(RuSkeletonStyleLoader).load();
+    inject(RubySkeletonStyleLoader).load();
   }
 
   private onChange: (value: string) => void = () => {};

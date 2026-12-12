@@ -7,12 +7,12 @@ import { hostPixelEffect } from './effect';
  * LED), tape and film (CRT, VHS, film, glitch), colour maps (duotone, thermal, X-ray, sketch, paint)
  * and distortions (chromatic, bloom, zoom, liquid, kaleidoscope). WebGL2, with a Canvas 2D fallback.
  *
- *   <figure ruPixelFx="halftone" trigger="scroll" pointer><img src="…" alt="…" /></figure>
+ *   <figure rubyPixelFx="halftone" trigger="scroll" pointer><img src="…" alt="…" /></figure>
  */
-@Directive({ selector: '[ruPixelFx]' })
-export class RuPixelFx {
+@Directive({ selector: '[rubyPixelFx]' })
+export class RubyPixelFx {
   readonly mode = input(PIXEL_FX_DEFAULTS.mode, {
-    alias: 'ruPixelFx',
+    alias: 'rubyPixelFx',
     transform: (v: PixelFxMode | '') => v || PIXEL_FX_DEFAULTS.mode,
   });
   /** The look's scale in CSS pixels: a pixel, dot, scanline, grain or brush. Kaleidoscope: the slice count. */

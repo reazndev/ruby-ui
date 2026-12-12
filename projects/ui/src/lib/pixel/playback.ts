@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
-import { RuIconButton } from '../actions';
-import { RuMotion } from '../foundations/motion/motion';
-import { ruPause, ruPlay } from '../icons/icons';
+import { RubyIconButton } from '../actions';
+import { RubyMotion } from '../foundations/motion/motion';
+import { rubyPause, rubyPlay } from '../icons/icons';
 
 /**
  * The pause button a pixel effect puts over a video source (WCAG 2.2.2: moving content that runs
@@ -10,8 +10,8 @@ import { ruPause, ruPlay } from '../icons/icons';
  * Created by `hostPixelEffect`; not used in templates.
  */
 @Component({
-  selector: 'ru-pixel-playback',
-  imports: [RuIconButton],
+  selector: 'ruby-pixel-playback',
+  imports: [RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -23,7 +23,7 @@ import { ruPause, ruPlay } from '../icons/icons';
   `,
   template: `
     <button
-      ruIconButton
+      rubyIconButton
       round
       size="sm"
       variant="float"
@@ -33,16 +33,16 @@ import { ruPause, ruPlay } from '../icons/icons';
     ></button>
   `,
 })
-export class RuPixelPlayback {
+export class RubyPixelPlayback {
   readonly video = input.required<HTMLVideoElement>();
 
   protected readonly playing = signal(false);
-  protected readonly playIcon = ruPlay;
-  protected readonly pauseIcon = ruPause;
+  protected readonly playIcon = rubyPlay;
+  protected readonly pauseIcon = rubyPause;
   private userPaused = false;
 
   constructor() {
-    const motion = inject(RuMotion);
+    const motion = inject(RubyMotion);
     effect((onCleanup) => {
       const video = this.video();
       const sync = () => this.playing.set(!video.paused);

@@ -1,8 +1,8 @@
 ---
 name: OTP input
 group: Form controls
-classes: [RuOtp]
-selectors: [ru-otp]
+classes: [RubyOtp]
+selectors: [ruby-otp]
 showcase: /field-otp
 summary: Separate cells for a short one-time or verification code, with paste and SMS autofill
 layer: −1 (the cells); the sliding thumb is +1
@@ -23,12 +23,12 @@ pasting, and separate recessed cells show each character.
 ## Quick start
 
 ```ts
-import { RuOtp } from '@reazndev/ruby-ui';
-// imports: [RuOtp]
+import { RubyOtp } from '@reazndev/ruby-ui';
+// imports: [RubyOtp]
 ```
 
 ```html
-<ru-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
+<ruby-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
 ```
 
 ## API
@@ -36,7 +36,7 @@ import { RuOtp } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-otp` | `[(value)]: string = ''`<br>`length: number = 6`<br>`group: number = 3`<br>`pattern: string = '[0-9]'`<br>`placeholder: string = ''`<br>`disabled: boolean = false`<br>`invalid: boolean = false`<br>`busy: boolean = false`<br>`aria-label: string = 'One-time code'`<br>`(complete): string` |
+| `ruby-otp` | `[(value)]: string = ''`<br>`length: number = 6`<br>`group: number = 3`<br>`pattern: string = '[0-9]'`<br>`placeholder: string = ''`<br>`disabled: boolean = false`<br>`invalid: boolean = false`<br>`busy: boolean = false`<br>`aria-label: string = 'One-time code'`<br>`(complete): string` |
 <!-- api:end -->
 
 ## Options
@@ -55,7 +55,7 @@ import { RuOtp } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Check on complete: busy while the server checks, then invalid if it was rejected -->
-<ru-otp
+<ruby-otp
   [(value)]="code"
   [busy]="checking()"
   [invalid]="rejected()"
@@ -66,7 +66,7 @@ import { RuOtp } from '@reazndev/ruby-ui';
 <p class="hint">That code did not match. Try again.</p>
 
 <!-- Letters, four cells, no groups -->
-<ru-otp [length]="4" [group]="0" pattern="[A-Za-z0-9]" placeholder="·" aria-label="Room code" />
+<ruby-otp [length]="4" [group]="0" pattern="[A-Za-z0-9]" placeholder="·" aria-label="Room code" />
 ```
 
 ## Design advice
@@ -94,5 +94,5 @@ import { RuOtp } from '@reazndev/ruby-ui';
 - `(complete)` fires once every cell is filled, including after a paste of the whole code.
 - `pattern` tests one character at a time, not the whole string.
 - `invalid` only changes the colour. It does not mark a form control invalid; use a form field's
-  `ruError` for that.
+  `rubyError` for that.
 - `group="0"` draws no gaps; any other value draws a gap before every that many cells.

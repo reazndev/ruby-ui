@@ -1,8 +1,8 @@
 ---
 name: Copy button
 group: Actions
-classes: [RuCopyButton]
-selectors: [button[ruCopyButton]]
+classes: [RubyCopyButton]
+selectors: [button[rubyCopyButton]]
 showcase: /act-copy-button
 summary: A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens
 layer: quiet fill with text (secondary); none as an icon-only ghost; `variant` overrides
@@ -26,13 +26,13 @@ content: an icon alone is a ghost square; with text it is a quiet button whose l
 ## Quick start
 
 ```ts
-import { RuCopyButton } from '@reazndev/ruby-ui';
-// imports: [RuCopyButton]
+import { RubyCopyButton } from '@reazndev/ruby-ui';
+// imports: [RubyCopyButton]
 ```
 
 ```html
-<button ruCopyButton [value]="installCommand" aria-label="Copy command"></button>
-<button ruCopyButton [value]="link">Copy link</button>
+<button rubyCopyButton [value]="installCommand" aria-label="Copy command"></button>
+<button rubyCopyButton [value]="link">Copy link</button>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruCopyButton]` as ruCopyButton | `value: string = required`<br>`variant: 'ghost' \| 'secondary' \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled |
+| `button[rubyCopyButton]` as rubyCopyButton | `value: string = required`<br>`variant: 'ghost' \| 'secondary' \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled |
 <!-- api:end -->
 
 ## Options
@@ -63,16 +63,16 @@ import { RuCopyButton } from '@reazndev/ruby-ui';
 <!-- Command in a snippet box: a small quiet copy control at the end -->
 <div class="snippet">
   <code>npm i @reazndev/ruby-ui</code>
-  <button ruCopyButton variant="secondary" size="sm" [value]="command" aria-label="Copy command"></button>
+  <button rubyCopyButton variant="secondary" size="sm" [value]="command" aria-label="Copy command"></button>
 </div>
 
 <!-- Labelled, with its own confirmation text -->
-<button ruCopyButton [value]="inviteUrl" copiedLabel="Link copied" announce="Invite link copied">
+<button rubyCopyButton [value]="inviteUrl" copiedLabel="Link copied" announce="Invite link copied">
   Copy invite link
 </button>
 
 <!-- Track the copied state -->
-<button ruCopyButton [value]="token" (copiedChange)="justCopied.set($event)">Copy token</button>
+<button rubyCopyButton [value]="token" (copiedChange)="justCopied.set($event)">Copy token</button>
 ```
 
 ## Design advice

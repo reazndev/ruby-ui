@@ -137,14 +137,16 @@ ${choose}
   fs.writeFileSync(idx, out);
   // Broken links between guides and unknown `related` slugs.
   const broken = [];
+  const exists = (slug) => fs.existsSync(path.join(dir, slug + '.md'));
   for (const r of rows) {
     const md = fs.readFileSync(path.join(dir, r.slug + '.md'), 'utf8');
     const rel = (r.front.related || '').replace(/[\[\]]/g, '').split(',').map((x) => x.trim()).filter(Boolean);
-    for (const x of rel) if (!slugs.has(x)) broken.push(`${r.slug}: related ${x}`);
-    for (const m of md.matchAll(/\]\(([a-z0-9-]+)\.md(#[^)]*)?\)/g)) if (!slugs.has(m[1]) && m[1] !== 'README') broken.push(`${r.slug}: link ${m[1]}.md`);
+    for (const x of rel) if (!exists(x)) broken.push(`${r.slug}: related ${x}`);
+    for (const m of md.matchAll(/\]\(([a-z0-9-]+)\.md(#[^)]*)?\)/g)) if (!exists(m[1])) broken.push(`${r.slug}: link ${m[1]}.md`);
   }
   if (broken.length) console.log('broken guide links:\n  ' + broken.join('\n  '));
   const todo = rows.filter((r) => fs.readFileSync(path.join(dir, r.slug + '.md'), 'utf8').includes('TODO')).map((r) => r.slug);
   console.log(`guides: ${rows.length}, still with TODO: ${todo.length}${todo.length && todo.length < 20 ? ' (' + todo.join(', ') + ')' : ''}`);
 };
 module.exports.slugOf = slugOf;
+module.exports.parseFront = parseFront;

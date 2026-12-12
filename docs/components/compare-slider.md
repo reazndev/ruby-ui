@@ -1,8 +1,8 @@
 ---
 name: Compare slider
 group: Media
-classes: [RuCompare, RuBefore, RuAfter]
-selectors: [ru-compare, [ruBefore], [ruAfter]]
+classes: [RubyCompare, RubyBefore, RubyAfter]
+selectors: [ruby-compare, [rubyBefore], [rubyAfter]]
 showcase: /media-compare
 summary: Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side
 layer: +1 (the handle)
@@ -24,16 +24,16 @@ Two images on one frame, split by a handle the user drags, clicks or moves with 
 ## Quick start
 
 ```ts
-import { RuAfter, RuBefore, RuCompare } from '@reazndev/ruby-ui';
-// imports: [RuCompare, RuBefore, RuAfter]
+import { RubyCompareImports } from '@reazndev/ruby-ui';
+// imports: [RubyCompareImports]
 // protected readonly split = signal(50);
 ```
 
 ```html
-<ru-compare label="Colour grade" [(value)]="split">
-  <img ruBefore src="raw.jpg" alt="Before: flat grey" />
-  <img ruAfter src="graded.jpg" alt="After: graded" />
-</ru-compare>
+<ruby-compare label="Colour grade" [(value)]="split">
+  <img rubyBefore src="raw.jpg" alt="Before: flat grey" />
+  <img rubyAfter src="graded.jpg" alt="After: graded" />
+</ruby-compare>
 ```
 
 ## API
@@ -41,9 +41,9 @@ import { RuAfter, RuBefore, RuCompare } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-compare` (RuCompare) | `label: string = 'Compare'`<br>`ratio: string \| number = '3/2'`<br>`[(value)]: number = 50` |
-| `[ruBefore]` (RuBefore) | – |
-| `[ruAfter]` (RuAfter) | – |
+| `ruby-compare` (RubyCompare) | `label: string = 'Compare'`<br>`ratio: string \| number = '3/2'`<br>`[(value)]: number = 50` |
+| `[rubyBefore]` (RubyBefore) | – |
+| `[rubyAfter]` (RubyAfter) | – |
 <!-- api:end -->
 
 ## Options
@@ -58,16 +58,16 @@ import { RuAfter, RuBefore, RuCompare } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Square frame, before image ends at 30% -->
-<ru-compare ratio="1" label="Focus" [value]="30">
-  <img ruBefore src="before.jpg" alt="Before: soft" />
-  <img ruAfter src="after.jpg" alt="After: sharp" />
-</ru-compare>
+<ruby-compare ratio="1" label="Focus" [value]="30">
+  <img rubyBefore src="before.jpg" alt="Before: soft" />
+  <img rubyAfter src="after.jpg" alt="After: sharp" />
+</ruby-compare>
 
 <!-- Caption under the frame, outside the component -->
-<ru-compare label="Colour grade" [(value)]="split">
-  <img ruBefore src="raw.jpg" alt="Before: flat grey" />
-  <img ruAfter src="graded.jpg" alt="After: graded" />
-</ru-compare>
+<ruby-compare label="Colour grade" [(value)]="split">
+  <img rubyBefore src="raw.jpg" alt="Before: flat grey" />
+  <img rubyAfter src="graded.jpg" alt="After: graded" />
+</ruby-compare>
 <span>{{ split() }}% before</span>
 ```
 
@@ -89,5 +89,5 @@ import { RuAfter, RuBefore, RuCompare } from '@reazndev/ruby-ui';
 ## Gotchas
 
 - `value` is a percentage of the before image (0 to 100), not a fraction.
-- Both `ruBefore` and `ruAfter` are needed; a missing side leaves an empty half.
+- Both `rubyBefore` and `rubyAfter` are needed; a missing side leaves an empty half.
 - `ratio` is a CSS aspect ratio. `"1"`, `"4/5"` and `"3/2"` all work.

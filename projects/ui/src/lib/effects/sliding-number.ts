@@ -13,15 +13,15 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RU_BOUNCE, RuSpring } from '../foundations/motion/spring';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RUBY_BOUNCE, RubySpring } from '../foundations/motion/spring';
 import { loadEffectStyles } from './styles';
 
 /** Each column repeats its digits on both sides of the one in view, so a roll never runs out. */
 const COPIES = 3;
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
-const stripY = (index: number) => `translateY(calc(${-index} * var(--ru-num-h)))`;
+const stripY = (index: number) => `translateY(calc(${-index} * var(--ruby-num-h)))`;
 
 /** Strongest blur (px) and the travel speed (px per ms) that reaches it. */
 const BLUR_MAX = 1.6;
@@ -43,7 +43,7 @@ interface Cell extends Token {
   /** How many digits the column holds: 10, or fewer when `max` caps its leading digit. */
   range: number;
   /** Position in digits, unbounded: rolls keep adding to it, the strip shows it modulo `range`. */
-  spring?: RuSpring;
+  spring?: RubySpring;
   leaving?: boolean;
 }
 
@@ -85,21 +85,21 @@ function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
  * Tabular figures; screen readers get the formatted value, and
  * changes are announced politely. At Instant the new value shows immediately.
  *
- *   <ru-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />
- *   <ru-sliding-number [value]="followers()" [format]="{ notation: 'compact' }" />
+ *   <ruby-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />
+ *   <ruby-sliding-number [value]="followers()" [format]="{ notation: 'compact' }" />
  */
 @Component({
-  selector: 'ru-sliding-number',
+  selector: 'ruby-sliding-number',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span class="ru-sr-only">{{ text() }}</span><span #cells class="ru-num-cells" aria-hidden="true"></span
-    ><svg class="ru-num-fx" aria-hidden="true">
+  template: `<span class="ruby-sr-only">{{ text() }}</span><span #cells class="ruby-num-cells" aria-hidden="true"></span
+    ><svg class="ruby-num-fx" aria-hidden="true">
       <filter [attr.id]="filter" x="0" y="-30%" width="100%" height="160%" color-interpolation-filters="sRGB">
         <feGaussianBlur #blur stdDeviation="0 0" />
       </filter>
     </svg>`,
-  host: { class: 'ru-sliding-number' },
+  host: { class: 'ruby-sliding-number' },
 })
-export class RuSlidingNumber {
+export class RubySlidingNumber {
   readonly value = input.required<number>();
   readonly format = input<Intl.NumberFormatOptions>();
   readonly locale = input<string>(inject(LOCALE_ID));
@@ -122,11 +122,11 @@ export class RuSlidingNumber {
   private readonly formatter = computed(() => new Intl.NumberFormat(this.locale(), this.format()));
   protected readonly text = computed(() => this.formatter().format(this.value()));
   private readonly tokens = computed(() => numberTokens(this.formatter().formatToParts(this.value())));
-  protected readonly filter = `ru-num-blur${++filterId}`;
+  protected readonly filter = `ruby-num-blur${++filterId}`;
 
   private readonly cellsRef = viewChild.required<ElementRef<HTMLElement>>('cells');
   private readonly blurRef = viewChild.required<ElementRef<SVGFEGaussianBlurElement>>('blur');
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(LiveAnnouncer);
   /** Cells in DOM order, leaving ones included until their exit ends. */
   private cells: Cell[] = [];
@@ -166,7 +166,7 @@ export class RuSlidingNumber {
 
   private update(host: HTMLElement, tokens: Token[], dir: number, animate: boolean): void {
     const now = performance.now();
-    const duration = animate ? this.motion.ms(RU_DURATION.morph) : 0;
+    const duration = animate ? this.motion.ms(RUBY_DURATION.morph) : 0;
     const integers = tokens.filter((t) => t.key.startsWith('i')).length;
     const live = this.cells.filter((c) => !c.leaving);
     const byKey = new Map(live.map((c) => [c.key, c]));
@@ -276,7 +276,7 @@ export class RuSlidingNumber {
           { width: `${width}px`, opacity: 1, transform: 'none' },
           { width: '0px', opacity: 0, transform: `translateY(${-dir * 45}%) scale(0.85)` },
         ],
-        { duration: duration * 0.7, easing: RU_EASE.out, fill: 'forwards' },
+        { duration: duration * 0.7, easing: RUBY_EASE.out, fill: 'forwards' },
       )
       .finished.then(done, done);
   }
@@ -309,15 +309,15 @@ export class RuSlidingNumber {
   private createCell(doc: Document, token: Token, range: number): Cell {
     const el = doc.createElement('span');
     if (!token.digit) {
-      el.className = 'ru-num-ch';
+      el.className = 'ruby-num-ch';
       el.textContent = token.text;
       return { ...token, el, range: 0 };
     }
-    el.className = 'ru-num-dg';
+    el.className = 'ruby-num-dg';
     const strip = doc.createElement('span');
-    strip.className = 'ru-num-strip';
+    strip.className = 'ruby-num-strip';
     strip.textContent = Array.from({ length: COPIES * range }, (_, i) => i % range).join('\n');
     el.append(strip);
-    return { ...token, el, strip, range, spring: new RuSpring(+token.text, RU_BOUNCE.calm) };
+    return { ...token, el, strip, range, spring: new RubySpring(+token.text, RUBY_BOUNCE.calm) };
   }
 }

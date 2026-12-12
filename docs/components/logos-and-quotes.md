@@ -1,8 +1,8 @@
 ---
 name: Logos and quotes
 group: Page blocks
-classes: [RuLogoStrip, RuQuotes]
-selectors: [ru-logo-strip, ru-quotes]
+classes: [RubyLogoStrip, RubyQuotes]
+selectors: [ruby-logo-strip, ruby-quotes]
 showcase: /media-marquee
 summary: A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing
 layer: 0 (logos on the ground); quote cards are −1 cards
@@ -11,8 +11,8 @@ related: [block-frame, hero, pricing, marquee]
 
 # Logos and quotes
 
-Two social-proof blocks: a `ru-logo-strip` of client names or icons that loops slowly, and
-`ru-quotes`, two rows of testimonial cards looping in opposite directions. Both take the shared
+Two social-proof blocks: a `ruby-logo-strip` of client names or icons that loops slowly, and
+`ruby-quotes`, two rows of testimonial cards looping in opposite directions. Both take the shared
 block heading.
 
 ## Use it when / not when
@@ -25,16 +25,16 @@ block heading.
 ## Quick start
 
 ```ts
-import { RuLogoStrip, RuQuotes, RuLogo, RuQuote, ruHouse } from '@reazndev/ruby-ui';
-// imports: [RuLogoStrip, RuQuotes]
+import { RubyLogoStrip, RubyQuotes, RubyLogo, RubyQuote, rubyHouse } from '@reazndev/ruby-ui';
+// imports: [RubyLogoStrip, RubyQuotes]
 
-clients: RuLogo[] = [{ label: 'Ruby Labs' }, { label: 'Riso 13', icon: ruHouse }];
-quotes: RuQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, Gleis 7' }];
+clients: RubyLogo[] = [{ label: 'Ruby Labs' }, { label: 'Riso 13', icon: rubyHouse }];
+quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, Gleis 7' }];
 ```
 
 ```html
-<ru-logo-strip eyebrow="Trusted by" [logos]="clients" />
-<ru-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" />
+<ruby-logo-strip eyebrow="Trusted by" [logos]="clients" />
+<ruby-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" />
 ```
 
 ## API
@@ -42,33 +42,33 @@ quotes: RuQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, Gl
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-logo-strip` (RuLogoStrip) | `logos: readonly RuLogo[] = required`<br>`speed: number = 32` |
-| `ru-quotes` (RuQuotes) | `quotes: readonly RuQuote[] = required`<br>`speed: number = 24` |
+| `ruby-logo-strip` (RubyLogoStrip) | `logos: readonly RubyLogo[] = required`<br>`speed: number = 32` |
+| `ruby-quotes` (RubyQuotes) | `quotes: readonly RubyQuote[] = required`<br>`speed: number = 24` |
 <!-- api:end -->
 
-- `RuLogo`: `label` (the text shown), optional `icon` (icon data shown before it). Logos are text
+- `RubyLogo`: `label` (the text shown), optional `icon` (icon data shown before it). Logos are text
   and icons; there is no image slot.
-- `RuQuote`: `text`, `name`, `role`, optional `avatar` (image URL, shown beside the name).
+- `RubyQuote`: `text`, `name`, `role`, optional `avatar` (image URL, shown beside the name).
 - `speed`: pixels per second at the default speed, scaled by the global speed (see
   [marquee](marquee.md)). Logo default 32, quotes default 24.
 - Both take the block heading (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 
 ## Options
 
-- `ru-logo-strip` with only an `eyebrow` ("Trusted by") and `layout="aside"` reads well beside the
+- `ruby-logo-strip` with only an `eyebrow` ("Trusted by") and `layout="aside"` reads well beside the
   strip.
-- `ru-quotes` splits `quotes` into two rows of about equal length; the second row runs in reverse.
+- `ruby-quotes` splits `quotes` into two rows of about equal length; the second row runs in reverse.
 
 ## Patterns
 
 ```html
 <!-- Logo strip beside its label, with a quiet link -->
-<ru-logo-strip layout="aside" eyebrow="Trusted by" [logos]="clients">
-  <a ruBlockHead ruButton variant="ghost" href="/customers">All customers</a>
-</ru-logo-strip>
+<ruby-logo-strip layout="aside" eyebrow="Trusted by" [logos]="clients">
+  <a rubyBlockHead rubyButton variant="ghost" href="/customers">All customers</a>
+</ruby-logo-strip>
 
 <!-- Quote rail under the hero, stacked -->
-<ru-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" [speed]="28" />
+<ruby-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" [speed]="28" />
 ```
 
 ## Design advice

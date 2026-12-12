@@ -25,17 +25,17 @@ import {
 } from '@angular/core';
 import { NgpDialog, NgpDialogContext, NgpDialogManager, NgpDialogOverlay, NgpDialogRef } from 'ng-primitives/dialog';
 import { NgpMenuTrigger } from 'ng-primitives/menu';
-import { RuButton, RuIconButton } from '../../actions/button';
-import { RuAnimateHeight } from '../../effects/animate-height';
-import { RuContentSwap } from '../../effects/content-swap';
-import { RuKbd } from '../../fields/kbd';
+import { RubyButton, RubyIconButton } from '../../actions/button';
+import { RubyAnimateHeight } from '../../effects/animate-height';
+import { RubyContentSwap } from '../../effects/content-swap';
+import { RubyKbd } from '../../fields/kbd';
 import { originFrom } from '../../foundations/motion/effects';
-import { RuLayer, RuShape } from '../../foundations/shape';
-import { RuIcon, ruChevronLeft, ruChevronRight, ruCornerDownLeft, ruSearch, ruX } from '../../icons';
-import { RuMenu, RuMenuItem, RuMenuTrigger } from '../../overlays/menu';
-import { RuOptionContent, RuOptionEmpty, RuOptionList } from '../../pickers/option-list';
-import { RuHotkeyScope, RuHotkeys, injectHotkey } from '../hotkeys';
-import { RuCommand, RuCommandHit, RuCommandSection, findCommand, rankCommands } from './commands';
+import { RubyLayer, RubyShape } from '../../foundations/shape';
+import { RubyIcon, rubyChevronLeft, rubyChevronRight, rubyCornerDownLeft, rubySearch, rubyX } from '../../icons';
+import { RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
+import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from '../../pickers/option-list';
+import { RubyHotkeyScope, RubyHotkeys, injectHotkey } from '../hotkeys';
+import { RubyCommand, RubyCommandHit, RubyCommandSection, findCommand, rankCommands } from './commands';
 
 /** Below this width the palette is a full-height sheet that rises from the bottom. */
 const SHEET = '(max-width: 640px)';
@@ -43,18 +43,18 @@ let nextId = 0;
 
 /** One row of the list. Highlighted through the CDK active-descendant key manager. */
 @Directive({
-  selector: '[ruCommandOption]',
+  selector: '[rubyCommandOption]',
   host: {
-    class: 'ru-option ru-cmd-item',
+    class: 'ruby-option ruby-cmd-item',
     role: 'option',
     '[id]': 'id',
     '[attr.aria-selected]': 'active()',
     '[attr.data-active]': 'active() ? "" : null',
   },
 })
-export class RuCommandOption implements Highlightable {
-  readonly hit = input.required<RuCommandHit>({ alias: 'ruCommandOption' });
-  readonly id = `ru-cmd-opt-${nextId++}`;
+export class RubyCommandOption implements Highlightable {
+  readonly hit = input.required<RubyCommandHit>({ alias: 'rubyCommandOption' });
+  readonly id = `ruby-cmd-opt-${nextId++}`;
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
   readonly active = signal(false);
   readonly disabled = false;
@@ -77,44 +77,44 @@ export class RuCommandOption implements Highlightable {
  * cmdk's command-score. ⌘K on a highlighted item opens its action panel with the secondary actions
  * and their shortcuts, Raycast style.
  *
- *   <ru-command-menu #cmd [commands]="commands" shortcut="mod+k" />
- *   <button ruButton [ruCommandTrigger]="cmd">Search</button>
+ *   <ruby-command-menu #cmd [commands]="commands" shortcut="mod+k" />
+ *   <button rubyButton [rubyCommandTrigger]="cmd">Search</button>
  *
  * Built on the ng-primitives dialog (focus trap, scroll lock, focus return) and the CDK
  * active-descendant key manager: focus stays in the search field and the list follows it. The
  * menu enters its own hotkey scope while open, so its keys win over the page's.
  */
 @Component({
-  selector: 'ru-command-menu',
-  exportAs: 'ruCommandMenu',
+  selector: 'ruby-command-menu',
+  exportAs: 'rubyCommandMenu',
   imports: [
     NgpDialog,
     NgpDialogOverlay,
-    RuButton,
-    RuIconButton,
-    RuShape,
-    RuLayer,
-    RuIcon,
-    RuKbd,
-    RuOptionList,
-    RuOptionContent,
-    RuOptionEmpty,
-    RuAnimateHeight,
-    RuContentSwap,
-    RuMenu,
-    RuMenuItem,
-    RuMenuTrigger,
-    RuHotkeyScope,
-    RuCommandOption,
+    RubyButton,
+    RubyIconButton,
+    RubyShape,
+    RubyLayer,
+    RubyIcon,
+    RubyKbd,
+    RubyOptionList,
+    RubyOptionContent,
+    RubyOptionEmpty,
+    RubyAnimateHeight,
+    RubyContentSwap,
+    RubyMenu,
+    RubyMenuItem,
+    RubyMenuTrigger,
+    RubyHotkeyScope,
+    RubyCommandOption,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-command-menu' },
+  host: { class: 'ruby-command-menu' },
   templateUrl: './command-menu.html',
   styleUrl: './command-menu.scss',
 })
-export class RuCommandMenu {
-  readonly commands = input.required<readonly RuCommand[]>();
+export class RubyCommandMenu {
+  readonly commands = input.required<readonly RubyCommand[]>();
   readonly placeholder = input('Search');
   /** A shortcut that opens and closes the menu from anywhere, e.g. `mod+k`. Empty for none. */
   readonly shortcut = input('');
@@ -123,36 +123,36 @@ export class RuCommandMenu {
   /** localStorage key for the recent picks. */
   readonly storageKey = input('ru-command-recent');
   /** Emits each command that ran, primary or secondary. */
-  readonly ran = output<RuCommand>();
+  readonly ran = output<RubyCommand>();
 
-  protected readonly icons = { search: ruSearch, back: ruChevronLeft, open: ruChevronRight, enter: ruCornerDownLeft, close: ruX };
+  protected readonly icons = { search: rubySearch, back: rubyChevronLeft, open: rubyChevronRight, enter: rubyCornerDownLeft, close: rubyX };
   protected readonly uid = nextId++;
-  protected readonly listId = `ru-cmd-list-${this.uid}`;
-  protected readonly scope = `ru-command-${this.uid}`;
+  protected readonly listId = `ruby-cmd-list-${this.uid}`;
+  protected readonly scope = `ruby-command-${this.uid}`;
 
   protected readonly isOpen = signal(false);
   /** The pages the user went into, outermost first. */
-  protected readonly stack = signal<readonly RuCommand[]>([]);
+  protected readonly stack = signal<readonly RubyCommand[]>([]);
   protected readonly direction = signal(1);
   protected readonly query = signal('');
   protected readonly page = computed(() => this.stack().at(-1) ?? null);
   private readonly recentIds = signal<readonly string[]>([]);
 
-  protected readonly sections = computed<RuCommandSection[]>(() => {
+  protected readonly sections = computed<RubyCommandSection[]>(() => {
     const page = this.page();
     const query = this.query();
     const ranked = rankCommands(page?.children ?? this.commands(), query);
     if (page || query.trim() || !this.recents()) return ranked;
     const recent = this.recentIds()
       .map((id) => findCommand(this.commands(), id))
-      .filter((hit): hit is RuCommandHit => !!hit)
+      .filter((hit): hit is RubyCommandHit => !!hit)
       .slice(0, this.recents())
       .map((hit) => ({ ...hit, key: `recent:${hit.key}` }));
     return recent.length ? [{ name: 'Recent', hits: recent }, ...ranked] : ranked;
   });
 
-  private readonly options = viewChildren(RuCommandOption);
-  protected readonly activeOption = signal<RuCommandOption | null>(null);
+  private readonly options = viewChildren(RubyCommandOption);
+  protected readonly activeOption = signal<RubyCommandOption | null>(null);
   protected readonly activeHit = computed(() => this.activeOption()?.hit() ?? null);
 
   private readonly template = viewChild.required<TemplateRef<NgpDialogContext>>('panelTpl');
@@ -166,7 +166,7 @@ export class RuCommandMenu {
   private readonly scroll = inject(ScrollStrategyOptions);
   private readonly vcr = inject(ViewContainerRef);
   private readonly injector = inject(Injector);
-  private readonly hotkeys = inject(RuHotkeys);
+  private readonly hotkeys = inject(RubyHotkeys);
   private readonly win = inject(DOCUMENT).defaultView;
   private readonly keys = new ActiveDescendantKeyManager(this.options, this.injector).withWrap().withVerticalOrientation();
   private readonly triggers: HTMLElement[] = [];
@@ -226,7 +226,7 @@ export class RuCommandMenu {
     });
   }
 
-  /** Opens the menu. `trigger` is where it grows from; defaults to the first `ruCommandTrigger`. */
+  /** Opens the menu. `trigger` is where it grows from; defaults to the first `rubyCommandTrigger`. */
   show(trigger?: HTMLElement): void {
     if (this.ref) return;
     const from = trigger ?? this.triggers.find((t) => t.isConnected) ?? null;
@@ -251,7 +251,7 @@ export class RuCommandMenu {
     this.ref?.close();
   }
 
-  /** Called by `ruCommandTrigger`; the first one is where a shortcut-opened menu grows from. */
+  /** Called by `rubyCommandTrigger`; the first one is where a shortcut-opened menu grows from. */
   registerTrigger(el: HTMLElement): () => void {
     this.triggers.push(el);
     return () => this.triggers.splice(this.triggers.indexOf(el), 1);
@@ -282,7 +282,7 @@ export class RuCommandMenu {
     if (option && option !== this.keys.activeItem) this.keys.setActiveItem(option);
   }
 
-  protected choose(hit: RuCommandHit): void {
+  protected choose(hit: RubyCommandHit): void {
     const { command } = hit;
     if (command.children) {
       this.direction.set(1);
@@ -305,7 +305,7 @@ export class RuCommandMenu {
     this.focusField();
   }
 
-  protected runAction(item: RuCommand, action: RuCommand): void {
+  protected runAction(item: RubyCommand, action: RubyCommand): void {
     this.remember(item);
     this.close();
     action.run?.();
@@ -313,7 +313,7 @@ export class RuCommandMenu {
   }
 
   /** The actions panel's first row is the primary action. */
-  protected primaryLabel(command: RuCommand): string {
+  protected primaryLabel(command: RubyCommand): string {
     return command.children ? 'Open' : 'Run';
   }
 
@@ -348,7 +348,7 @@ export class RuCommandMenu {
     if (from && !this.win?.matchMedia(SHEET).matches) originFrom(from, panel);
   }
 
-  private remember(command: RuCommand): void {
+  private remember(command: RubyCommand): void {
     if (!this.recents()) return;
     const ids = [command.id, ...this.recentIds().filter((id) => id !== command.id)].slice(0, 12);
     this.recentIds.set(ids);
@@ -371,14 +371,14 @@ export class RuCommandMenu {
 /**
  * Opens a command menu on click, and is where it grows from (also when opened by its shortcut).
  *
- *   <button ruButton [ruCommandTrigger]="cmd">Search</button>
+ *   <button rubyButton [rubyCommandTrigger]="cmd">Search</button>
  */
 @Directive({
-  selector: '[ruCommandTrigger]',
+  selector: '[rubyCommandTrigger]',
   host: { 'aria-haspopup': 'dialog', '(click)': 'menu().show(host)' },
 })
-export class RuCommandTrigger {
-  readonly menu = input.required<RuCommandMenu>({ alias: 'ruCommandTrigger' });
+export class RubyCommandTrigger {
+  readonly menu = input.required<RubyCommandMenu>({ alias: 'rubyCommandTrigger' });
   protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   constructor() {
@@ -386,4 +386,4 @@ export class RuCommandTrigger {
   }
 }
 
-export const RU_COMMAND_MENU = [RuCommandMenu, RuCommandTrigger] as const;
+export const RubyCommandMenuImports = [RubyCommandMenu, RubyCommandTrigger, RubyCommandOption] as const;

@@ -15,10 +15,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { RuShape } from '../foundations/shape';
-import { RuContentSwap } from '../effects';
-import { RuIcon, ruCheck, ruCopy } from '../icons';
-import { RuButtonSize, RuButtonVariant, buttonPaint } from './button';
+import { RubyShape } from '../foundations/shape';
+import { RubyContentSwap } from '../effects';
+import { RubyIcon, rubyCheck, rubyCopy } from '../icons';
+import { RubyButtonSize, RubyButtonVariant, buttonPaint } from './button';
 
 /** How long the check stays before the icon morphs back. Feedback time, not motion: not scaled. */
 const COPIED_MS = 1600;
@@ -29,22 +29,22 @@ const COPIED_MS = 1600;
  * - icon only: a ghost square, the morphing icon is the whole feedback;
  * - with text: a quiet regular button whose label swaps up to `copiedLabel` and back.
  *
- *   <button ruCopyButton [value]="url" aria-label="Copy link"></button>
- *   <button ruCopyButton [value]="url">Copy link</button>
+ *   <button rubyCopyButton [value]="url" aria-label="Copy link"></button>
+ *   <button rubyCopyButton [value]="url">Copy link</button>
  *
  * `variant` overrides the paint the content picks, e.g. a quiet icon button in a card's notch.
  */
 @Component({
-  selector: 'button[ruCopyButton]',
-  exportAs: 'ruCopyButton',
-  imports: [RuIcon, RuContentSwap],
+  selector: 'button[rubyCopyButton]',
+  exportAs: 'rubyCopyButton',
+  imports: [RubyIcon, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RuShape],
+  hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RubyShape],
   host: {
-    class: 'ru-btn ru-interactive ru-copy',
+    class: 'ruby-btn ruby-interactive ruby-copy',
     type: 'button',
-    '[class.ru-btn-only-icon]': '!hasText()',
+    '[class.ruby-btn-only-icon]': '!hasText()',
     '[attr.data-variant]': 'paintVariant()',
     '[attr.data-size]': 'size()',
     '[attr.data-layer]': 'paint() ? 1 : null',
@@ -53,23 +53,23 @@ const COPIED_MS = 1600;
     '(click)': 'copy()',
   },
   template: `
-    <span class="ru-btn-body">
-      <ru-icon [icon]="copied() ? check : copyIcon" morph="spring" />
-      <ru-content-swap class="ru-copy-label" [key]="copied()" axis="y" [direction]="copied() ? 1 : -1">
+    <span class="ruby-btn-body">
+      <ruby-icon [icon]="copied() ? check : copyIcon" morph="spring" />
+      <ruby-content-swap class="ruby-copy-label" [key]="copied()" axis="y" [direction]="copied() ? 1 : -1">
         <span #text [hidden]="copied()"><ng-content /></span>
         @if (copied()) {
           <span>{{ copiedLabel() }}</span>
         }
-      </ru-content-swap>
+      </ruby-content-swap>
     </span>
   `,
   styleUrls: ['./button.scss', './copy-button.scss'],
 })
-export class RuCopyButton {
+export class RubyCopyButton {
   readonly value = input.required<string>();
   /** Overrides the paint the content picks: ghost when icon-only, secondary (quiet) with text. */
-  readonly variant = input<Extract<RuButtonVariant, 'ghost' | 'secondary'> | null>(null);
-  readonly size = input<RuButtonSize>('md');
+  readonly variant = input<Extract<RubyButtonVariant, 'ghost' | 'secondary'> | null>(null);
+  readonly size = input<RubyButtonSize>('md');
   /** Announced to screen readers after copying. */
   readonly announce = input('Copied');
   /** The label shown while copied, when the button has text. */
@@ -80,8 +80,8 @@ export class RuCopyButton {
   protected readonly hasText = signal(false);
   protected readonly paintVariant = computed(() => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'));
   protected readonly paint = computed(() => buttonPaint(this.paintVariant()));
-  protected readonly check = ruCheck;
-  protected readonly copyIcon = ruCopy;
+  protected readonly check = rubyCheck;
+  protected readonly copyIcon = rubyCopy;
 
   private readonly text = viewChild.required<ElementRef<HTMLElement>>('text');
   private readonly clipboard = inject(Clipboard);

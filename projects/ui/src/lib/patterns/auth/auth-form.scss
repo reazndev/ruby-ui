@@ -1,5 +1,5 @@
 // Auth form.
-.ru-auth {
+.ruby-auth {
   display: block;
   width: 100%;
   max-width: 340px;
@@ -8,7 +8,7 @@
 }
 
 // Brand mark small and at the start, the mode switch above the steps.
-.ru-auth-shell {
+.ruby-auth-shell {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -17,24 +17,24 @@
   border-radius: var(--r-card);
 }
 
-.ru-auth-main {
+.ruby-auth-main {
   display: flex;
   flex-direction: column;
   gap: 16px;
   align-self: stretch;
 }
 
-.ru-auth-mode {
+.ruby-auth-mode {
   align-self: flex-start;
 }
 
 // Steps slide sideways; the swap's body is a column here.
-.ru-auth-steps.ru-content-swap {
+.ruby-auth-steps.ruby-content-swap {
   display: grid;
   justify-items: stretch;
 
-  > .ru-swap-body,
-  > .ru-swap-ghost {
+  > .ruby-swap-body,
+  > .ruby-swap-ghost {
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
@@ -42,12 +42,12 @@
   }
 }
 
-.ru-auth-title {
+.ruby-auth-title {
   margin: 0;
   font: 650 20px/1.25 var(--font);
   letter-spacing: -0.015em;
 }
-.ru-auth-sub {
+.ruby-auth-sub {
   margin: -6px 0 0;
   color: var(--fg-2);
   overflow-wrap: anywhere;
@@ -55,18 +55,18 @@
   b { color: var(--fg); font-weight: 600; }
 }
 
-.ru-auth-form {
+.ruby-auth-form {
   display: flex;
   flex-direction: column;
   gap: 14px;
   margin: 0;
 
-  > .ru-btn { width: 100%; }
+  > .ruby-btn { width: 100%; }
 }
 
 // The error line keeps its place, so the buttons below never move when it shows. Its negative
 // margins let it borrow half of each form gap.
-.ru-auth-error {
+.ruby-auth-error {
   min-height: 18px;
   margin-block: -4px;
 
@@ -87,7 +87,7 @@
   }
 }
 
-.ru-auth-alt {
+.ruby-auth-alt {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -96,8 +96,8 @@
 }
 
 // On a surface: the form keeps its width and the surface pads around it.
-.ru-auth:not([data-surface='bare']) {
+.ruby-auth:not([data-surface='bare']) {
   max-width: 388px;
 
-  .ru-auth-shell { padding: 24px; }
+  .ruby-auth-shell { padding: 24px; }
 }

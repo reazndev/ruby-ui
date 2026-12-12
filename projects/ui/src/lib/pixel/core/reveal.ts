@@ -6,7 +6,7 @@
  * by a threshold map so its edge stays pixelated; without one it is a plain dither dissolve.
  * Cells keep their state, so reversing mid-way starts a new front from the new origin with no jump.
  */
-import { RU_DURATION, RU_EASE } from '../../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE } from '../../foundations/motion/motion';
 import { ThresholdMap, thresholdAt } from './noise';
 import { PixelFrame, PointerEventInfo } from './surface';
 
@@ -50,8 +50,8 @@ export function cubicBezier(css: string): Ease {
   };
 }
 
-export const easeOut = cubicBezier(RU_EASE.out);
-export const easeInOut = cubicBezier(RU_EASE.io);
+export const easeOut = cubicBezier(RUBY_EASE.out);
+export const easeInOut = cubicBezier(RUBY_EASE.io);
 
 /** A cell position, in cells. */
 export type CellPoint = readonly [x: number, y: number];
@@ -108,7 +108,7 @@ export class RevealMask {
    */
   wipe(e: PointerEventInfo, cell: number, speed: number): void {
     if (e.type === 'move') return;
-    this.go(e.type === 'enter' ? 0 : 1, [e.x / cell, e.y / cell], speed * RU_DURATION.morph);
+    this.go(e.type === 'enter' ? 0 : 1, [e.x / cell, e.y / cell], speed * RUBY_DURATION.morph);
   }
 
   /** Stateless: the effect shows in cells whose key is below `amount` (for scroll scrubbing). */

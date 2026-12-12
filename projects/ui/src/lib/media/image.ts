@@ -8,34 +8,34 @@ import {
   linkedSignal,
   viewChild,
 } from '@angular/core';
-import { RuSkeleton } from '../feedback/skeleton';
-import { RuAspectFrame } from '../layout/aspect-frame';
+import { RubySkeleton } from '../feedback/skeleton';
+import { RubyAspectFrame } from '../layout/aspect-frame';
 
 /**
- * An image at a fixed ratio with G2 corners (it sits in `ru-aspect-frame`). While it loads, a
+ * An image at a fixed ratio with G2 corners (it sits in `ruby-aspect-frame`). While it loads, a
  * skeleton fills the frame; the photo then fades in and settles from 104%. Extra content
  * (a caption, a badge) is laid over the photo.
  *
- *   <ru-image src="cover.jpg" alt="Dunes" ratio="7/5" />
+ *   <ruby-image src="cover.jpg" alt="Dunes" ratio="7/5" />
  */
 @Component({
-  selector: 'ru-image',
-  imports: [RuAspectFrame, RuSkeleton],
+  selector: 'ruby-image',
+  imports: [RubyAspectFrame, RubySkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-image',
+    class: 'ruby-image',
     '[attr.data-loaded]': 'loaded() ? "" : null',
   },
   template: `
-    <ru-aspect-frame [ratio]="ratio()">
+    <ruby-aspect-frame [ratio]="ratio()">
       @if (!loaded()) {
-        <ru-skeleton class="ru-image-skeleton" shape="card" />
+        <ruby-skeleton class="ruby-image-skeleton" shape="card" />
       }
       @if (src()) {
         <img
           #photo
-          class="ru-image-photo"
+          class="ruby-image-photo"
           [src]="src()"
           [alt]="alt()"
           [attr.loading]="lazy() ? 'lazy' : null"
@@ -45,11 +45,11 @@ import { RuAspectFrame } from '../layout/aspect-frame';
         />
       }
       <ng-content />
-    </ru-aspect-frame>
+    </ruby-aspect-frame>
   `,
   styleUrl: './image.scss',
 })
-export class RuImage {
+export class RubyImage {
   readonly src = input<string>('');
   readonly alt = input.required<string>();
   /** CSS aspect ratio, e.g. `7/5`, `16/9`, `1`. */

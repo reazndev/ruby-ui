@@ -1,8 +1,8 @@
 ---
 name: Layout transition
 group: Effects
-classes: [RuLayout]
-selectors: [[ruLayout]]
+classes: [RubyLayout]
+selectors: [[rubyLayout]]
 showcase: /fx-layout
 summary: Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place
 layer: none
@@ -25,13 +25,13 @@ it (FLIP). Reordered items glide, and a grown pill stretches without its content
 ## Quick start
 
 ```ts
-import { RuLayout } from '@reazndev/ruby-ui';
-// imports: [RuLayout]
+import { RubyLayout } from '@reazndev/ruby-ui';
+// imports: [RubyLayout]
 ```
 
 ```html
 @for (chip of chips(); track chip) {
-  <span class="chip" ruShape ruLayer="-1" ruLayout>{{ chip }}</span>
+  <span class="chip" rubyShape rubyLayer="-1" rubyLayout>{{ chip }}</span>
 }
 ```
 
@@ -40,7 +40,7 @@ import { RuLayout } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruLayout]` | – |
+| `[rubyLayout]` | – |
 <!-- api:end -->
 
 ## Options
@@ -57,12 +57,12 @@ No inputs. What moves:
 ```html
 <!-- Reorderable list: the key must stay with the item -->
 @for (item of items(); track item.id) {
-  <li ruLayout>{{ item.name }}</li>
+  <li rubyLayout>{{ item.name }}</li>
 }
 
 <!-- A note that expands in place when its state changes -->
 <div class="dock" [class.open]="open()">
-  <div class="note" ruShape ruLayer="1" ruLayout>
+  <div class="note" rubyShape rubyLayer="1" rubyLayout>
     @if (open()) {
       <span><b>3 new</b> · Linear mentioned you</span>
     } @else {
@@ -76,7 +76,7 @@ No inputs. What moves:
 
 - Use a stable `track` key. The directive follows elements that persist, so a new key makes a new
   element that arrives without a glide.
-- Put `ruLayout` on the element that moves, not on its parent.
+- Put `rubyLayout` on the element that moves, not on its parent.
 - Keep the animated set small. Many flights at once look busy.
 - Pair it with enter and leave animations for items that come and go.
 

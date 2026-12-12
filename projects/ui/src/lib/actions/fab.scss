@@ -2,7 +2,7 @@
 
 // Floating action button: the primary pillow lifted to the float shadow, fixed bottom right.
 // Redefines --pri-drop instead of --s-drop so hover tightens and press clears the shadow normally.
-.ru-fab.ru-btn {
+.ruby-fab.ruby-btn {
   --h: 52px;
   --pad: 18px;
   position: fixed;
@@ -10,7 +10,7 @@
   bottom: 20px;
   z-index: var(--z-sticky);
   font-size: 15px;
-  ru-icon { font-size: 22px; flex: none; }
+  ruby-icon { font-size: 22px; flex: none; }
   &[data-variant='primary'] { --pri-drop: var(--f1-drop); }
   transition:
     transform var(--t-enter) var(--ease-spring),
@@ -19,26 +19,26 @@
     interactions.$push-transition;
 
   // Grid column 1fr -> 0fr collapses from the exact label width on frame 1 (no max-width dead zone).
-  .ru-fab-slot {
+  .ruby-fab-slot {
     display: inline-grid;
     grid-template-columns: 1fr;
     transition: grid-template-columns var(--t-move) var(--ease-io), opacity var(--t-move) var(--ease-out);
   }
-  .ru-fab-label {
+  .ruby-fab-label {
     overflow: hidden;
     min-width: 0;
   }
-  &:has(.ru-fab-label:empty) {
+  &:has(.ruby-fab-label:empty) {
     padding: 0;
     width: var(--h);
-    .ru-fab-slot { display: none; }
+    .ruby-fab-slot { display: none; }
   }
 
   // Tucked: the label folds away and the pill becomes a circle.
   &[data-tucked] {
     padding: 0 calc((var(--h) - 22px) / 2);
-    .ru-fab-slot { grid-template-columns: 0fr; opacity: 0; }
-    .ru-btn-body { gap: 0; }
+    .ruby-fab-slot { grid-template-columns: 0fr; opacity: 0; }
+    .ruby-btn-body { gap: 0; }
   }
-  .ru-btn-body { transition: gap var(--t-move) var(--ease-io); }
+  .ruby-btn-body { transition: gap var(--t-move) var(--ease-io); }
 }

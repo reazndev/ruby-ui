@@ -1,39 +1,39 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, inject, viewChild } from '@angular/core';
 import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
-import { RuMotion } from '../foundations/motion/motion';
-import { RuInteractive } from '../foundations/interactions';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuScrollFade } from '../layout/scroll-fade';
-import { RuIcon, ruArrowDown } from '../icons';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyInteractive } from '../foundations/interactions';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyScrollFade } from '../layout/scroll-fade';
+import { RubyIcon, rubyArrowDown } from '../icons';
 
 /**
  * A chat: a scrolling list of messages that sticks to the bottom while an answer streams, and a
  * footer slot for the composer. Built on ng-primitives thread: scrolling up lets go of the bottom,
- * and a floating round arrow brings the reader back. Messages (`ru-message`) go straight inside;
- * anything marked `ruThreadFooter` (usually `ru-prompt-composer`) sits below the list. Give the
+ * and a floating round arrow brings the reader back. Messages (`ruby-message`) go straight inside;
+ * anything marked `rubyThreadFooter` (usually `ruby-prompt-composer`) sits below the list. Give the
  * thread a height.
  *
- *   <ru-thread>
- *     @for (m of messages(); track m.id) { <ru-message [from]="m.from">…</ru-message> }
- *     <ru-prompt-composer ruThreadFooter (send)="ask($event)" />
- *   </ru-thread>
+ *   <ruby-thread>
+ *     @for (m of messages(); track m.id) { <ruby-message [from]="m.from">…</ruby-message> }
+ *     <ruby-prompt-composer rubyThreadFooter (send)="ask($event)" />
+ *   </ruby-thread>
  */
 @Component({
-  selector: 'ru-thread',
-  exportAs: 'ruThread',
-  imports: [NgpThreadViewport, RuIcon, RuShape, RuLayer, RuInteractive, RuScrollFade],
+  selector: 'ruby-thread',
+  exportAs: 'rubyThread',
+  imports: [NgpThreadViewport, RubyIcon, RubyShape, RubyLayer, RubyInteractive, RubyScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpThread],
-  host: { class: 'ru-thread' },
+  host: { class: 'ruby-thread' },
   template: `
-    <div class="ru-thread-stage">
+    <div class="ruby-thread-stage">
       <div
         #log
-        class="ru-thread-viewport"
+        class="ruby-thread-viewport"
         ngpThreadViewport
         #viewport="ngpThreadViewport"
-        ruScrollFade="y"
+        rubyScrollFade="y"
         role="log"
         aria-live="off"
         tabindex="-1"
@@ -42,36 +42,36 @@ import { RuIcon, ruArrowDown } from '../icons';
       </div>
       <button
         type="button"
-        class="ru-thread-jump ru-touch"
-        ruShape
-        ruInteractive
-        [ruLayer]="1"
+        class="ruby-thread-jump ruby-touch"
+        rubyShape
+        rubyInteractive
+        [rubyLayer]="1"
         [class.on]="!viewport.isAtBottom()"
         [attr.aria-hidden]="viewport.isAtBottom() || null"
         [attr.tabindex]="viewport.isAtBottom() ? -1 : null"
         aria-label="Jump to latest"
         (click)="toLatest()"
       >
-        <ru-icon [icon]="arrowDown" />
+        <ruby-icon [icon]="arrowDown" />
       </button>
     </div>
-    <ng-content select="[ruThreadFooter]" />
+    <ng-content select="[rubyThreadFooter]" />
   `,
   styles: `
-    .ru-thread {
+    .ruby-thread {
       display: flex;
       flex-direction: column;
       gap: 10px;
       min-height: 0;
     }
-    .ru-thread-stage {
+    .ruby-thread-stage {
       position: relative;
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
     }
-    .ru-thread-viewport {
+    .ruby-thread-viewport {
       flex: 1;
       min-height: 0;
       display: flex;
@@ -83,7 +83,7 @@ import { RuIcon, ruArrowDown } from '../icons';
       scrollbar-width: thin;
       scrollbar-color: var(--row-line) transparent;
     }
-    .ru-thread-jump {
+    .ruby-thread-jump {
       position: absolute;
       left: 50%;
       bottom: 12px;
@@ -108,9 +108,9 @@ import { RuIcon, ruArrowDown } from '../icons';
         visibility 0s linear 0s;
     }
     /* Focus lands here after the jump button hides itself; the log needs no ring. */
-    .ru-thread-viewport:focus { outline: none; }
-    .ru-thread-jump > ru-icon { font-size: 16px; }
-    .ru-thread-jump:not(.on) {
+    .ruby-thread-viewport:focus { outline: none; }
+    .ruby-thread-jump > ruby-icon { font-size: 16px; }
+    .ruby-thread-jump:not(.on) {
       opacity: 0;
       scale: 0.9;
       translate: -50% 10px;
@@ -119,20 +119,20 @@ import { RuIcon, ruArrowDown } from '../icons';
       transition-duration: var(--t-hover), var(--t-hover), var(--t-hover), 0s;
       transition-delay: 0s, 0s, 0s, var(--t-hover);
     }
-    .ru-thread-jump[data-focus-visible] { --s-focus: 1; }
+    .ruby-thread-jump[data-focus-visible] { --s-focus: 1; }
   `,
 })
-export class RuThread {
-  protected readonly arrowDown = ruArrowDown;
+export class RubyThread {
+  protected readonly arrowDown = rubyArrowDown;
   private readonly thread = inject(NgpThread);
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly log = viewChild.required<ElementRef<HTMLElement>>('log');
 
   /** Scrolls to the newest message; the thread then follows the stream again. */
   toLatest(): void {
     const log = this.log().nativeElement;
     // The button hides once at the bottom; focus on it moves to the log instead of the page.
-    const hadFocus = log.parentElement?.querySelector('.ru-thread-jump') === document.activeElement;
+    const hadFocus = log.parentElement?.querySelector('.ruby-thread-jump') === document.activeElement;
     this.thread.scrollToBottom(this.motion.instant() ? 'instant' : 'smooth');
     if (hadFocus) log.focus({ preventScroll: true });
   }

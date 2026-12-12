@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { RU_EASE, easeIo, easeOut } from './easing';
-import { RU_BOUNCE, RuSpring, springCurve, springEasing } from './spring';
+import { RUBY_EASE, easeIo, easeOut } from './easing';
+import { RUBY_BOUNCE, RubySpring, springCurve, springEasing } from './spring';
 
 function expectForward(sample: (t: number) => number) {
   const values = Array.from({ length: 1001 }, (_, i) => sample(i / 1000));
@@ -13,15 +13,15 @@ describe('Eased motion', () => {
   it('approaches the endpoint without crossing it, even with legacy bounce values', () => {
     expectForward(easeIo);
     expectForward(easeOut);
-    for (const bounce of [...Object.values(RU_BOUNCE), 0.12, 0.42, 1]) {
+    for (const bounce of [...Object.values(RUBY_BOUNCE), 0.12, 0.42, 1]) {
       expectForward(springCurve(bounce));
-      expect(springEasing(bounce)).toBe(RU_EASE.out);
+      expect(springEasing(bounce)).toBe(RUBY_EASE.out);
     }
   });
 
   it('stays between the current position and each new target after an interruption', () => {
     for (const delta of [-5, 0.01]) {
-      const move = new RuSpring(0);
+      const move = new RubySpring(0);
       move.to(100, 300, 0);
       const start = move.at(30);
       move.to(start + delta, 500, 30);
@@ -35,7 +35,7 @@ describe('Eased motion', () => {
   });
 
   it('lands immediately at Instant speed', () => {
-    const move = new RuSpring(1);
+    const move = new RubySpring(1);
     move.to(0, 0, 10);
     expect(move.at(10)).toBe(0);
     expect(move.settled(10)).toBe(true);

@@ -1,58 +1,58 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_SIDEBAR, RuIconButton, RuSegmented, RuSidebarMobile, RuSwitch, RuToggle, ruCalendar, ruFolder, ruHouse, ruInbox, ruLayers, ruMenu, ruSettings, ruStar, ruUsers } from '@reazndev/ruby-ui';
+import { RubySidebarImports, RubyIconButton, RubySegmented, RubySidebarMobile, RubySwitch, RubyToggle, rubyCalendar, rubyFolder, rubyHouse, rubyInbox, rubyLayers, rubyMenu, rubySettings, rubyStar, rubyUsers } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-sidebar-page',
-  imports: [SC_KIT, RU_SIDEBAR, RuIconButton, RuSegmented, RuSwitch, RuToggle],
+  imports: [SC_KIT, RubySidebarImports, RubyIconButton, RubySegmented, RubySwitch, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sidebar" lede="Sections, a sliding active item, a rail when collapsed and a drawer on phones.">
       <sc-section title="Interactive">
         <div class="controls">
-          <ru-switch [(checked)]="collapsed">Collapsed</ru-switch>
-          <ru-segmented [value]="mobile()" (valueChange)="pickMobile($event)" aria-label="Phone mode">
-            <button ruToggle="drawer">Drawer</button>
-            <button ruToggle="rail">Rail</button>
-          </ru-segmented>
+          <ruby-switch [(checked)]="collapsed">Collapsed</ruby-switch>
+          <ruby-segmented [value]="mobile()" (valueChange)="pickMobile($event)" aria-label="Phone mode">
+            <button rubyToggle="drawer">Drawer</button>
+            <button rubyToggle="rail">Rail</button>
+          </ruby-segmented>
         </div>
-        <ru-sidebar class="demo" [(collapsed)]="collapsed" [mobile]="mobile()" label="Workspace">
-          <span ruSidebarHeader class="brand"><i></i>Ruby Labs</span>
-          <ru-sidebar-section>
+        <ruby-sidebar class="demo" [(collapsed)]="collapsed" [mobile]="mobile()" label="Workspace">
+          <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
+          <ruby-sidebar-section>
             @for (i of top; track i.label) {
-              <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="go($event, i.label)"></a>
+              <a rubySidebarItem href="#" [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="go($event, i.label)"></a>
             }
-          </ru-sidebar-section>
-          <ru-sidebar-section label="Projects" [(open)]="projectsOpen">
+          </ruby-sidebar-section>
+          <ruby-sidebar-section label="Projects" [(open)]="projectsOpen">
             @for (i of projects; track i.label) {
-              <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [active]="active() === i.label" (click)="go($event, i.label)"></a>
+              <a rubySidebarItem href="#" [label]="i.label" [icon]="i.icon" [active]="active() === i.label" (click)="go($event, i.label)"></a>
             }
-          </ru-sidebar-section>
-          <div ruSidebarMain class="main">
-            <header><button ruIconButton ruSidebarTrigger [icon]="menu" aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
+          </ruby-sidebar-section>
+          <div rubySidebarMain class="main">
+            <header><button rubyIconButton rubySidebarTrigger [icon]="menu" aria-label="Open navigation"></button><h3>{{ active() }}</h3></header>
             <p>Nothing new here.</p>
           </div>
-        </ru-sidebar>
+        </ruby-sidebar>
       </sc-section>
 
       <sc-section title="Collapsed to a rail">
-        <ru-sidebar class="demo" [collapsed]="true" mobile="rail" label="Workspace rail">
-          <span ruSidebarHeader class="brand"><i></i>Ruby Labs</span>
-          <ru-sidebar-section>
+        <ruby-sidebar class="demo" [collapsed]="true" mobile="rail" label="Workspace rail">
+          <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
+          <ruby-sidebar-section>
             @for (i of top; track i.label) {
-              <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="go($event, i.label)"></a>
+              <a rubySidebarItem href="#" [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="go($event, i.label)"></a>
             }
-          </ru-sidebar-section>
-          <ru-sidebar-section label="Projects">
+          </ruby-sidebar-section>
+          <ruby-sidebar-section label="Projects">
             @for (i of projects; track i.label) {
-              <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [active]="active() === i.label" (click)="go($event, i.label)"></a>
+              <a rubySidebarItem href="#" [label]="i.label" [icon]="i.icon" [active]="active() === i.label" (click)="go($event, i.label)"></a>
             }
-          </ru-sidebar-section>
-          <div ruSidebarMain class="main">
+          </ruby-sidebar-section>
+          <div rubySidebarMain class="main">
             <header><h3>{{ active() }}</h3></header>
             <p>Nothing new here.</p>
           </div>
-        </ru-sidebar>
+        </ruby-sidebar>
       </sc-section>
     </sc-page>
   `,
@@ -69,22 +69,22 @@ import { SC_KIT } from '../../kit/kit';
 })
 export class NavSidebarPage {
   protected readonly collapsed = signal(false);
-  protected readonly mobile = signal<RuSidebarMobile>('drawer');
+  protected readonly mobile = signal<RubySidebarMobile>('drawer');
   protected readonly projectsOpen = signal(true);
   protected readonly top = [
-    { label: 'Home', icon: ruHouse, badge: undefined },
-    { label: 'Inbox', icon: ruInbox, badge: 4 },
-    { label: 'Calendar', icon: ruCalendar, badge: undefined },
-    { label: 'Team', icon: ruUsers, badge: undefined },
+    { label: 'Home', icon: rubyHouse, badge: undefined },
+    { label: 'Inbox', icon: rubyInbox, badge: 4 },
+    { label: 'Calendar', icon: rubyCalendar, badge: undefined },
+    { label: 'Team', icon: rubyUsers, badge: undefined },
   ];
   protected readonly projects = [
-    { label: 'Portfolio', icon: ruStar },
-    { label: 'Design system', icon: ruLayers },
-    { label: 'Archive', icon: ruFolder },
-    { label: 'Settings', icon: ruSettings },
+    { label: 'Portfolio', icon: rubyStar },
+    { label: 'Design system', icon: rubyLayers },
+    { label: 'Archive', icon: rubyFolder },
+    { label: 'Settings', icon: rubySettings },
   ];
   protected readonly active = signal('Inbox');
-  protected readonly menu = ruMenu;
+  protected readonly menu = rubyMenu;
 
   protected pickMobile(value: string | null): void {
     if (value === 'drawer' || value === 'rail') this.mobile.set(value);

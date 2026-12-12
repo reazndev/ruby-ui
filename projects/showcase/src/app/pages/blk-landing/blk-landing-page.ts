@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuButton,
-  RuCtaBand,
-  RuFaq,
-  RuLogoStrip,
-  RuPricing,
-  RuPricingPeriod,
-  RuProjectGrid,
-  RuQuotes,
-  RuSiteFooter,
-  RuTopBar,
-  ruArrowRight,
+  RubyButton,
+  RubyCtaBand,
+  RubyFaq,
+  RubyLogoStrip,
+  RubyPricing,
+  RubyPricingPeriod,
+  RubyProjectGrid,
+  RubyQuotes,
+  RubySiteFooter,
+  RubyTopBar,
+  rubyArrowRight,
 } from '@reazndev/ruby-ui';
 import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../blk-shared/blk-data';
 import { ScHeroDemo } from '../blk-shared/blk-demos';
@@ -19,48 +19,48 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
 @Component({
   selector: 'sc-blk-landing-page',
   imports: [
-    RuTopBar,
-    RuButton,
-    RuLogoStrip,
-    RuProjectGrid,
-    RuQuotes,
-    RuPricing,
-    RuFaq,
-    RuCtaBand,
-    RuSiteFooter,
+    RubyTopBar,
+    RubyButton,
+    RubyLogoStrip,
+    RubyProjectGrid,
+    RubyQuotes,
+    RubyPricing,
+    RubyFaq,
+    RubyCtaBand,
+    RubySiteFooter,
     ScHeroDemo,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-top-bar class="bar">
+    <ruby-top-bar class="bar">
       <a class="brand" href="#top"><i></i>Ruby</a>
       <span class="grow"></span>
       <nav class="links" aria-label="Sections">
-        <a ruButton variant="ghost" size="sm" href="#work">Work</a>
-        <a ruButton variant="ghost" size="sm" href="#pricing">Pricing</a>
+        <a rubyButton variant="ghost" size="sm" href="#work">Work</a>
+        <a rubyButton variant="ghost" size="sm" href="#pricing">Pricing</a>
       </nav>
-      <a ruButton variant="primary" size="sm" href="#pricing">Get started</a>
-    </ru-top-bar>
+      <a rubyButton variant="primary" size="sm" href="#pricing">Get started</a>
+    </ruby-top-bar>
 
     <main class="page" id="top">
       <sc-hero-demo />
-      <ru-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
+      <ruby-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
 
-      <ru-project-grid id="work" align="start" eyebrow="Work" heading="Selected projects" [projects]="projects" look="covers" />
+      <ruby-project-grid id="work" align="start" eyebrow="Work" heading="Selected projects" [projects]="projects" look="covers" />
 
-      <ru-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" />
+      <ruby-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" />
 
-      <ru-pricing id="pricing" eyebrow="Pricing" heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [(period)]="period" yearlyNote="−20%" />
+      <ruby-pricing id="pricing" eyebrow="Pricing" heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [(period)]="period" yearlyNote="−20%" />
 
-      <ru-faq layout="aside" heading="Questions" lede="Short answers to what people ask first." [items]="faq" />
+      <ruby-faq layout="aside" heading="Questions" lede="Short answers to what people ask first." [items]="faq" />
 
-      <ru-cta-band heading="Start building today" lede="Free while you try it. No card needed.">
-        <a ruButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
-      </ru-cta-band>
+      <ruby-cta-band heading="Start building today" lede="Free while you try it. No card needed.">
+        <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+      </ruby-cta-band>
 
-      <ru-site-footer [columns]="footer" note="© 2026 Ruby Labs">
-        <span ruFooterBrand class="brand"><i></i>Ruby</span>
-      </ru-site-footer>
+      <ruby-site-footer [columns]="footer" note="© 2026 Ruby Labs">
+        <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+      </ruby-site-footer>
     </main>
   `,
   styles: `
@@ -71,7 +71,7 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
     .grow { flex: 1; }
     .links { display: flex; gap: 2px; margin-right: 6px; }
     .page { display: flex; flex-direction: column; gap: clamp(72px, 10vw, 120px); padding-bottom: 32px; }
-    .page > ru-logo-strip { margin-top: calc(clamp(72px, 10vw, 120px) * -0.5); }
+    .page > ruby-logo-strip { margin-top: calc(clamp(72px, 10vw, 120px) * -0.5); }
     [id] { scroll-margin-top: 80px; }
     @media (max-width: 640px) {
       .links { display: none; }
@@ -85,6 +85,6 @@ export class BlkLandingPage {
   protected readonly tiers = TIERS;
   protected readonly faq = FAQ;
   protected readonly footer = FOOTER;
-  protected readonly period = signal<RuPricingPeriod>('month');
-  protected readonly arrow = ruArrowRight;
+  protected readonly period = signal<RubyPricingPeriod>('month');
+  protected readonly arrow = rubyArrowRight;
 }

@@ -1,8 +1,8 @@
 ---
 name: Area chart
 group: Charts
-classes: [RuAreaChart]
-selectors: [ru-area-chart]
+classes: [RubyAreaChart]
+selectors: [ruby-area-chart]
 showcase: /chart-area
 summary: An area chart with a soft wash under each series, for volume over time where overlapping series are the point; use line-chart when exact values matter more
 layer: none
@@ -25,15 +25,15 @@ rather than stack, so the shape of each series stays readable against the others
 ## Quick start
 
 ```ts
-import { RuAreaChart, RuCard } from '@reazndev/ruby-ui';
-// imports: [RuAreaChart, RuCard]
+import { RubyAreaChart, RubyCardImports } from '@reazndev/ruby-ui';
+// imports: [RubyAreaChart, RubyCardImports]
 ```
 
 ```html
-<ru-card>
+<ruby-card>
   <span>Tokens by model</span>
-  <ru-area-chart [labels]="labels" [series]="series" [format]="{ notation: 'compact' }" aria-label="Tokens per day by model" />
-</ru-card>
+  <ruby-area-chart [labels]="labels" [series]="series" [format]="{ notation: 'compact' }" aria-label="Tokens per day by model" />
+</ruby-card>
 ```
 
 ## API
@@ -41,7 +41,7 @@ import { RuAreaChart, RuCard } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-area-chart` | `labels: readonly RuChartLabel[] = required`<br>`series: readonly RuChartSeries[] = required` |
+| `ruby-area-chart` | `labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required` |
 <!-- api:end -->
 
 ## Options
@@ -58,13 +58,13 @@ The inputs are the same as [line-chart](line-chart.md): `labels`, `series`, `min
 
 ```html
 <!-- Several models; the legend toggles each -->
-<ru-area-chart [labels]="labels" [series]="byModel()" aria-label="Tokens per day by model" />
+<ruby-area-chart [labels]="labels" [series]="byModel()" aria-label="Tokens per day by model" />
 
 <!-- One series: the wash alone -->
-<ru-area-chart [labels]="labels" [series]="[{ name: 'Tokens', values: tokens }]" aria-label="Tokens per day" />
+<ruby-area-chart [labels]="labels" [series]="[{ name: 'Tokens', values: tokens }]" aria-label="Tokens per day" />
 
 <!-- Sparkline wash in a stat -->
-<ru-area-chart mini [labels]="labels" [series]="[{ name: 'Spend', values: spend }]" aria-label="Spend trend" />
+<ruby-area-chart mini [labels]="labels" [series]="[{ name: 'Spend', values: spend }]" aria-label="Spend trend" />
 ```
 
 ## Design advice

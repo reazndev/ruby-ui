@@ -1,8 +1,8 @@
 ---
 name: Relative time
 group: Data display
-classes: [RuRelativeTimePipe]
-selectors: [ruRelativeTime]
+classes: [RubyRelativeTimePipe]
+selectors: [rubyRelativeTime]
 showcase: /disp-meta
 summary: A pipe that formats a date as "2h ago" or "in 3 days" and keeps values from the last day ticking; reach for it for any time that reads better relative
 layer: none
@@ -25,13 +25,13 @@ timer.
 ## Quick start
 
 ```ts
-import { RuRelativeTimePipe } from '@reazndev/ruby-ui';
-// imports: [RuRelativeTimePipe]
+import { RubyRelativeTimePipe } from '@reazndev/ruby-ui';
+// imports: [RubyRelativeTimePipe]
 ```
 
 ```html
-<time>{{ updated | ruRelativeTime }}</time>
-<time>{{ invite.expires | ruRelativeTime: 'long' }}</time>
+<time>{{ updated | rubyRelativeTime }}</time>
+<time>{{ invite.expires | rubyRelativeTime: 'long' }}</time>
 ```
 
 ## API
@@ -39,7 +39,7 @@ import { RuRelativeTimePipe } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruRelativeTime` | – |
+| `rubyRelativeTime` | – |
 <!-- api:end -->
 
 ## Options
@@ -59,15 +59,15 @@ import { RuRelativeTimePipe } from '@reazndev/ruby-ui';
 <!-- A list row -->
 <ul>
   @for (run of runs; track run.id) {
-    <li>{{ run.name }} · {{ run.finishedAt | ruRelativeTime }}</li>
+    <li>{{ run.name }} · {{ run.finishedAt | rubyRelativeTime }}</li>
   }
 </ul>
 
 <!-- A sentence -->
-<p>Your trial ends {{ trialEnds | ruRelativeTime: 'long' }}.</p>
+<p>Your trial ends {{ trialEnds | rubyRelativeTime: 'long' }}.</p>
 
 <!-- Empty values render nothing -->
-<span>{{ maybeDate | ruRelativeTime }}</span>
+<span>{{ maybeDate | rubyRelativeTime }}</span>
 ```
 
 ## Design advice

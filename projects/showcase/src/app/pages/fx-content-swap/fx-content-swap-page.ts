@@ -1,40 +1,40 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuContentSwap, RuSegmented, RuToggle, ruCheck, ruChevronLeft, ruChevronRight, ruCopy } from '@reazndev/ruby-ui';
+import { RubyContentSwap, RubySegmented, RubyToggle, rubyCheck, rubyChevronLeft, rubyChevronRight, rubyCopy } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 @Component({
   selector: 'sc-fx-content-swap-page',
-  imports: [FX_IMPORTS, RuContentSwap, RuSegmented, RuToggle],
+  imports: [FX_IMPORTS, RubyContentSwap, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Content swap" lede="One slot, two states.">
       <div class="fx-controls">
-        <ru-segmented aria-label="Axis" [value]="axis()" (valueChange)="$event && axis.set($any($event))">
-          <button ruToggle="x">Horizontal</button>
-          <button ruToggle="y">Vertical</button>
-        </ru-segmented>
+        <ruby-segmented aria-label="Axis" [value]="axis()" (valueChange)="$event && axis.set($any($event))">
+          <button rubyToggle="x">Horizontal</button>
+          <button rubyToggle="y">Vertical</button>
+        </ruby-segmented>
       </div>
 
       <sc-section>
         <div class="demo">
-          <button ruButton variant="secondary" (click)="copy()">
-            <ru-content-swap [key]="copied()" [direction]="copied() ? 1 : -1" [axis]="axis()">
+          <button rubyButton variant="secondary" (click)="copy()">
+            <ruby-content-swap [key]="copied()" [direction]="copied() ? 1 : -1" [axis]="axis()">
               @if (copied()) {
-                <ru-icon [icon]="ruCheck" /> Copied
+                <ruby-icon [icon]="rubyCheck" /> Copied
               } @else {
-                <ru-icon [icon]="ruCopy" /> Copy link
+                <ruby-icon [icon]="rubyCopy" /> Copy link
               }
-            </ru-content-swap>
+            </ruby-content-swap>
           </button>
 
           <div class="pager">
-            <button ruIconButton variant="secondary" round [icon]="ruChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
-            <ru-content-swap class="month" [key]="month()" [direction]="dir()" [axis]="axis()">
+            <button rubyIconButton variant="secondary" round [icon]="rubyChevronLeft" aria-label="Previous month" (click)="step(-1)"></button>
+            <ruby-content-swap class="month" [key]="month()" [direction]="dir()" [axis]="axis()">
               {{ months[month()] }}
-            </ru-content-swap>
-            <button ruIconButton variant="secondary" round [icon]="ruChevronRight" aria-label="Next month" (click)="step(1)"></button>
+            </ruby-content-swap>
+            <button rubyIconButton variant="secondary" round [icon]="rubyChevronRight" aria-label="Next month" (click)="step(1)"></button>
           </div>
         </div>
       </sc-section>
@@ -55,10 +55,10 @@ export class FxContentSwapPage {
   protected readonly month = signal(10);
   protected readonly dir = signal(1);
   protected readonly copied = signal(false);
-  protected readonly ruCheck = ruCheck;
-  protected readonly ruCopy = ruCopy;
-  protected readonly ruChevronLeft = ruChevronLeft;
-  protected readonly ruChevronRight = ruChevronRight;
+  protected readonly rubyCheck = rubyCheck;
+  protected readonly rubyCopy = rubyCopy;
+  protected readonly rubyChevronLeft = rubyChevronLeft;
+  protected readonly rubyChevronRight = rubyChevronRight;
   private timer?: ReturnType<typeof setTimeout>;
 
   protected step(dir: number): void {

@@ -1,33 +1,33 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuButton, RuIconButton, RuPopover, RuPopoverTrigger, ruCopy, ruLink, ruSettings, ruShare, ruUserPlus } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton, RubyPopover, RubyPopoverTrigger, rubyCopy, rubyLink, rubySettings, rubyShare, rubyUserPlus } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
 @Component({
   selector: 'sc-ovl-popover-page',
-  imports: [SC_KIT, RuButton, RuIconButton, RuPopover, RuPopoverTrigger],
+  imports: [SC_KIT, RubyButton, RubyIconButton, RubyPopover, RubyPopoverTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Popover" lede="The panel opens from its trigger.">
       <sc-section title="Popover">
         <div class="row">
-          <button ruButton [icon]="share" [ruPopoverTrigger]="sharePanel">Share</button>
-          <button ruIconButton variant="secondary" [icon]="settings" aria-label="Invite settings" [ruPopoverTrigger]="invitePanel"></button>
-          <button ruButton disabled [icon]="invite" [ruPopoverTrigger]="invitePanel">Invite</button>
+          <button rubyButton [icon]="share" [rubyPopoverTrigger]="sharePanel">Share</button>
+          <button rubyIconButton variant="secondary" [icon]="settings" aria-label="Invite settings" [rubyPopoverTrigger]="invitePanel"></button>
+          <button rubyButton disabled [icon]="invite" [rubyPopoverTrigger]="invitePanel">Invite</button>
         </div>
       </sc-section>
 
       <sc-section title="Placements">
         <div class="row">
           @for (side of sides; track side) {
-            <button ruButton variant="ghost" [ruPopoverTrigger]="sidePanel" [ruPopoverTriggerPlacement]="side">{{ side }}</button>
+            <button rubyButton variant="ghost" [rubyPopoverTrigger]="sidePanel" [rubyPopoverTriggerPlacement]="side">{{ side }}</button>
           }
         </div>
       </sc-section>
     </sc-page>
 
     <ng-template #sharePanel>
-      <ru-popover>
+      <ruby-popover>
         <div class="stack">
           <div>
             <p class="title">Share project</p>
@@ -35,22 +35,22 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
           </div>
           <div class="row link">
             <span class="url">ruby.design/p/pesto</span>
-            <button ruIconButton [icon]="copy" aria-label="Copy link" variant="secondary"></button>
+            <button rubyIconButton [icon]="copy" aria-label="Copy link" variant="secondary"></button>
           </div>
         </div>
-      </ru-popover>
+      </ruby-popover>
     </ng-template>
     <ng-template #invitePanel>
-      <ru-popover>
+      <ruby-popover>
         <div class="stack">
           <p class="title">Invite people</p>
           <p class="muted">They join as editors.</p>
-          <button ruButton variant="primary" [icon]="link">Copy invite link</button>
+          <button rubyButton variant="primary" [icon]="link">Copy invite link</button>
         </div>
-      </ru-popover>
+      </ruby-popover>
     </ng-template>
     <ng-template #sidePanel>
-      <ru-popover><p class="muted">Grows out of its trigger.</p></ru-popover>
+      <ruby-popover><p class="muted">Grows out of its trigger.</p></ruby-popover>
     </ng-template>
   `,
   styles: `
@@ -61,9 +61,9 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 })
 export class OvlPopoverPage {
   protected readonly sides = ['top', 'right', 'bottom', 'left'] as const;
-  protected readonly share = ruShare;
-  protected readonly settings = ruSettings;
-  protected readonly invite = ruUserPlus;
-  protected readonly copy = ruCopy;
-  protected readonly link = ruLink;
+  protected readonly share = rubyShare;
+  protected readonly settings = rubySettings;
+  protected readonly invite = rubyUserPlus;
+  protected readonly copy = rubyCopy;
+  protected readonly link = rubyLink;
 }

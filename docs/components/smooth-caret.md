@@ -1,8 +1,8 @@
 ---
 name: Smooth caret
 group: Form controls
-classes: [RuSmoothCaret]
-selectors: [input[ruSmoothCaret]]
+classes: [RubySmoothCaret]
+selectors: [input[rubySmoothCaret]]
 showcase: /sig-caret
 summary: Add a gliding caret to a text input, so the cursor smears to its new place and keeps up with typing
 layer: none
@@ -26,13 +26,13 @@ long moves and keeps up with fast typing. The input stays the real, accessible f
 ## Quick start
 
 ```ts
-import { RuSmoothCaret } from '@reazndev/ruby-ui';
-// imports: [RuSmoothCaret]
+import { RubySmoothCaret } from '@reazndev/ruby-ui';
+// imports: [RubySmoothCaret]
 ```
 
 ```html
 <label class="field">
-  <input ruSmoothCaret />
+  <input rubySmoothCaret />
 </label>
 ```
 
@@ -41,7 +41,7 @@ import { RuSmoothCaret } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `input[ruSmoothCaret]` | – |
+| `input[rubySmoothCaret]` | – |
 <!-- api:end -->
 
 ## Options
@@ -53,7 +53,7 @@ There are no inputs. Two things control the look, both set in CSS:
 
 ```html
 <label class="field" [style.--caret]="'var(--accent)'">
-  <input ruSmoothCaret />
+  <input rubySmoothCaret />
 </label>
 ```
 
@@ -62,12 +62,12 @@ There are no inputs. Two things control the look, both set in CSS:
 ```html
 <!-- Search with the brand colour on the caret -->
 <label class="field" [style.--caret]="'var(--accent)'">
-  <input ruSmoothCaret type="search" aria-label="Search" />
+  <input rubySmoothCaret type="search" aria-label="Search" />
 </label>
 
 <!-- Password: works the same; the drawn caret sits after each dot -->
 <label class="field">
-  <input ruSmoothCaret type="password" aria-label="Password" />
+  <input rubySmoothCaret type="password" aria-label="Password" />
 </label>
 ```
 

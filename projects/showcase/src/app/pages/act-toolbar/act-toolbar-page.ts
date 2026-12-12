@@ -1,77 +1,77 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuBarSurface,
-  RuButton,
-  RuIconButton,
-  RuSegmented,
-  RuToggle,
-  RuToggleButton,
-  RuToolbar,
-  RuToolbarItem,
-  RuToolbarSeparator,
-  ruAlignCenter,
-  ruAlignLeft,
-  ruAlignRight,
-  ruBold,
-  ruCode,
-  ruItalic,
-  ruLink,
-  ruList,
-  ruUnderline,
+  RubyBarSurface,
+  RubyButton,
+  RubyIconButton,
+  RubySegmented,
+  RubyToggle,
+  RubyToggleButton,
+  RubyToolbar,
+  RubyToolbarItem,
+  RubyToolbarSeparator,
+  rubyAlignCenter,
+  rubyAlignLeft,
+  rubyAlignRight,
+  rubyBold,
+  rubyCode,
+  rubyItalic,
+  rubyLink,
+  rubyList,
+  rubyUnderline,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-toolbar-page',
-  imports: [SC_KIT, RuToolbar, RuToolbarItem, RuToolbarSeparator, RuIconButton, RuToggleButton, RuButton, RuSegmented, RuToggle],
+  imports: [SC_KIT, RubyToolbar, RubyToolbarItem, RubyToolbarSeparator, RubyIconButton, RubyToggleButton, RubyButton, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Selected toggles side by side fuse into one shape.">
       <sc-section title="Format: toggle neighbours to fuse and split them">
         <div class="controls">
-          <ru-segmented [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface">
-            <button ruToggle="well">Well</button>
-            <button ruToggle="none">None</button>
-          </ru-segmented>
-          <ru-segmented [value]="orientation()" (valueChange)="orientation.set($event ?? 'horizontal')" aria-label="Orientation">
-            <button ruToggle="horizontal">Row</button>
-            <button ruToggle="vertical">Column</button>
-          </ru-segmented>
+          <ruby-segmented [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface">
+            <button rubyToggle="well">Well</button>
+            <button rubyToggle="none">None</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="orientation()" (valueChange)="orientation.set($event ?? 'horizontal')" aria-label="Orientation">
+            <button rubyToggle="horizontal">Row</button>
+            <button rubyToggle="vertical">Column</button>
+          </ruby-segmented>
         </div>
-        <ru-toolbar aria-label="Format" [surface]="surface()" [orientation]="orientation()">
+        <ruby-toolbar aria-label="Format" [surface]="surface()" [orientation]="orientation()">
           @for (t of marks; track t.label) {
-            <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
+            <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
           }
-          <ru-toolbar-separator />
+          <ruby-toolbar-separator />
           @for (t of aligns; track t.label) {
-            <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
+            <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
           }
-          <ru-toolbar-separator />
-          <button ruIconButton ruToolbarItem [icon]="link" aria-label="Link"></button>
-          <button ruIconButton ruToolbarItem [icon]="code" aria-label="Code"></button>
-        </ru-toolbar>
+          <ruby-toolbar-separator />
+          <button rubyIconButton rubyToolbarItem [icon]="link" aria-label="Link"></button>
+          <button rubyIconButton rubyToolbarItem [icon]="code" aria-label="Code"></button>
+        </ruby-toolbar>
       </sc-section>
 
       <sc-section title="Vertical, and a bare row with a text action">
-        <ru-toolbar orientation="vertical" aria-label="Tools">
+        <ruby-toolbar orientation="vertical" aria-label="Tools">
           @for (t of tools; track t.label) {
-            <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
+            <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
           }
-        </ru-toolbar>
-        <ru-toolbar surface="none" aria-label="Selection">
-          <button ruButton ruToolbarItem variant="ghost" size="sm">Comment</button>
-          <ru-toolbar-separator />
-          <button ruToggleButton ruToolbarItem iconOnly size="sm" [icon]="bold" aria-label="Bold"></button>
-          <button ruToggleButton ruToolbarItem iconOnly size="sm" [icon]="italic" aria-label="Italic"></button>
-        </ru-toolbar>
+        </ruby-toolbar>
+        <ruby-toolbar surface="none" aria-label="Selection">
+          <button rubyButton rubyToolbarItem variant="ghost" size="sm">Comment</button>
+          <ruby-toolbar-separator />
+          <button rubyToggleButton rubyToolbarItem iconOnly size="sm" [icon]="bold" aria-label="Bold"></button>
+          <button rubyToggleButton rubyToolbarItem iconOnly size="sm" [icon]="italic" aria-label="Italic"></button>
+        </ruby-toolbar>
       </sc-section>
 
       <sc-section title="Disabled item">
-        <ru-toolbar aria-label="Format">
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="bold" aria-label="Bold" [(selected)]="locked"></button>
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="italic" aria-label="Italic" [selected]="true" disabled ruToolbarItemDisabled></button>
-          <button ruToggleButton ruToolbarItem iconOnly [icon]="underline" aria-label="Underline"></button>
-        </ru-toolbar>
+        <ruby-toolbar aria-label="Format">
+          <button rubyToggleButton rubyToolbarItem iconOnly [icon]="bold" aria-label="Bold" [(selected)]="locked"></button>
+          <button rubyToggleButton rubyToolbarItem iconOnly [icon]="italic" aria-label="Italic" [selected]="true" disabled rubyToolbarItemDisabled></button>
+          <button rubyToggleButton rubyToolbarItem iconOnly [icon]="underline" aria-label="Underline"></button>
+        </ruby-toolbar>
       </sc-section>
     </sc-page>
   `,
@@ -79,26 +79,26 @@ import { SC_KIT } from '../../kit/kit';
 })
 export class ActToolbarPage {
   protected readonly marks = [
-    { icon: ruBold, label: 'Bold', on: signal(true) },
-    { icon: ruItalic, label: 'Italic', on: signal(true) },
-    { icon: ruUnderline, label: 'Underline', on: signal(false) },
+    { icon: rubyBold, label: 'Bold', on: signal(true) },
+    { icon: rubyItalic, label: 'Italic', on: signal(true) },
+    { icon: rubyUnderline, label: 'Underline', on: signal(false) },
   ];
   protected readonly aligns = [
-    { icon: ruAlignLeft, label: 'Align left', on: signal(true) },
-    { icon: ruAlignCenter, label: 'Align center', on: signal(false) },
-    { icon: ruAlignRight, label: 'Align right', on: signal(false) },
+    { icon: rubyAlignLeft, label: 'Align left', on: signal(true) },
+    { icon: rubyAlignCenter, label: 'Align center', on: signal(false) },
+    { icon: rubyAlignRight, label: 'Align right', on: signal(false) },
   ];
   protected readonly tools = [
-    { icon: ruList, label: 'List', on: signal(true) },
-    { icon: ruLink, label: 'Link', on: signal(true) },
-    { icon: ruCode, label: 'Code', on: signal(false) },
+    { icon: rubyList, label: 'List', on: signal(true) },
+    { icon: rubyLink, label: 'Link', on: signal(true) },
+    { icon: rubyCode, label: 'Code', on: signal(false) },
   ];
   protected readonly locked = signal(true);
-  protected readonly surface = signal<RuBarSurface>('well');
+  protected readonly surface = signal<RubyBarSurface>('well');
   protected readonly orientation = signal<'horizontal' | 'vertical'>('horizontal');
-  protected readonly bold = ruBold;
-  protected readonly italic = ruItalic;
-  protected readonly underline = ruUnderline;
-  protected readonly link = ruLink;
-  protected readonly code = ruCode;
+  protected readonly bold = rubyBold;
+  protected readonly italic = rubyItalic;
+  protected readonly underline = rubyUnderline;
+  protected readonly link = rubyLink;
+  protected readonly code = rubyCode;
 }

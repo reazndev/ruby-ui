@@ -15,20 +15,20 @@ import {
 } from '@angular/core';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
 import { FAN_STAGGER } from '../../display/avatar-group';
-import { RuContentSwap } from '../../effects/content-swap';
-import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
+import { RubyContentSwap } from '../../effects/content-swap';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
-import { RuIndicator } from '../../foundations/indicator/indicator';
-import { RuHoverZone } from '../../foundations/interactions/hover-zone';
-import { RuInteractive } from '../../foundations/interactions/interactive';
-import { RuShapeAnimator } from '../../foundations/shape/animator';
-import { RuShape } from '../../foundations/shape/shape';
+import { RubyIndicator } from '../../foundations/indicator/indicator';
+import { RubyHoverZone } from '../../foundations/interactions/hover-zone';
+import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { RubyShapeAnimator } from '../../foundations/shape/animator';
+import { RubyShape } from '../../foundations/shape/shape';
 import { ringBiteShape } from '../../layout/kinds';
-import { RuShapeClip } from '../shape-clip/shape-clip';
-import { RuAutoFit } from '../shared/auto-fit';
-import { RuLetterRoll } from './letter-roll';
+import { RubyShapeClip } from '../shape-clip/shape-clip';
+import { RubyAutoFit } from '../shared/auto-fit';
+import { RubyLetterRoll } from './letter-roll';
 
-export interface RuRosterPerson {
+export interface RubyRosterPerson {
   readonly name: string;
   /** Photo URL. Without one the avatar shows initials on the person's hue. */
   readonly image?: string;
@@ -41,20 +41,20 @@ export interface RuRosterPerson {
  * - `tray`: round-square avatars in a well; the hot one grows and the name below rolls letter by letter.
  * - `stack`: overlapping circles that fan apart on hover, with a tooltip that slides between them.
  */
-export type RuRosterVariant = 'display' | 'tray' | 'stack';
+export type RubyRosterVariant = 'display' | 'tray' | 'stack';
 
 const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'cyan'];
 
 /**
  * An avatar group that answers the pointer: the nearest avatar is always the hot one (no dead
  * zones), and its name rolls in the direction of travel. Arrow keys move between avatars.
- * While loading under `ruSkeleton` the avatars become bones and the group label stays.
+ * While loading under `rubySkeleton` the avatars become bones and the group label stays.
  *
- *   <ru-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
+ *   <ruby-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />
  */
 @Component({
-  selector: 'ru-roster',
-  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RuShape, RuInteractive, RuHoverZone, RuIndicator, RuShapeClip, RuLetterRoll, RuContentSwap, RuAutoFit],
+  selector: 'ruby-roster',
+  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RubyShape, RubyInteractive, RubyHoverZone, RubyIndicator, RubyShapeClip, RubyLetterRoll, RubyContentSwap, RubyAutoFit],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -62,16 +62,16 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       class="row"
       role="group"
       [attr.aria-label]="label() || null"
-      ruShape
+      rubyShape
       [attr.data-layer]="variant() === 'tray' ? -1 : null"
       ngpRovingFocusGroup
       ngpRovingFocusGroupOrientation="horizontal"
-      ruHoverZone=".item"
-      (ruHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)"
+      rubyHoverZone=".item"
+      (rubyHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)"
       (focusout)="leaveFocus($event)"
     >
       @if (variant() === 'display') {
-        <span class="dot" [ruIndicator]="activeItem()"></span>
+        <span class="dot" [rubyIndicator]="activeItem()"></span>
       }
       @for (p of shown(); track p.name; let i = $index) {
         <button
@@ -79,7 +79,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           type="button"
           class="item"
           ngpRovingFocusItem
-          ruInteractive
+          rubyInteractive
           [attr.aria-label]="p.name"
           [attr.data-i]="i"
           [attr.data-active]="active() === i ? '' : null"
@@ -87,9 +87,9 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
           (focus)="focused.set(i)"
           (click)="picked.emit(p)"
         >
-          <span #face class="face" [ruShape]="biteKind()" [ruShapeTarget]="biteOf(i)" [style.--face]="'var(--' + hue(p, i) + '-700)'" [style.color]="'var(--' + hue(p, i) + '-on)'">
+          <span #face class="face" [rubyShape]="biteKind()" [rubyShapeTarget]="biteOf(i)" [style.--face]="'var(--' + hue(p, i) + '-700)'" [style.color]="'var(--' + hue(p, i) + '-on)'">
             @if (p.image) {
-              <img ruShapeClip [src]="p.image" alt="" />
+              <img rubyShapeClip [src]="p.image" alt="" />
             } @else {
               {{ initials(p.name) }}
             }
@@ -98,34 +98,34 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
       }
       @if (more()) {
         <span #item class="item more" role="img" [attr.aria-label]="moreName()" [attr.data-i]="shown().length" [attr.data-active]="active() === shown().length ? '' : null" [style.--i]="shown().length">
-          <span #face class="face" [ruShape]="biteKind()">+{{ more() }}</span>
+          <span #face class="face" [rubyShape]="biteKind()">+{{ more() }}</span>
         </span>
       }
       @if (variant() === 'stack') {
         <span #tip class="tip-anchor" aria-hidden="true" [attr.data-on]="active() !== null ? '' : null" [style.--at]="tipAt()">
-          <span class="tip" ruShape data-layer="1">
-            <ru-content-swap [key]="tipKey()" [direction]="direction()">{{ nameAt(tipAt()) }}</ru-content-swap>
+          <span class="tip" rubyShape data-layer="1">
+            <ruby-content-swap [key]="tipKey()" [direction]="direction()">{{ nameAt(tipAt()) }}</ruby-content-swap>
           </span>
         </span>
       }
     </div>
     @if (variant() === 'display') {
-      <ru-letter-roll class="name" ruSkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" [ruAutoFit]="name()" [ruAutoFitMax]="60" />
+      <ruby-letter-roll class="name" rubySkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" [rubyAutoFit]="name()" [rubyAutoFitMax]="60" />
     } @else if (variant() === 'tray') {
-      <ru-letter-roll class="name" ruSkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
+      <ruby-letter-roll class="name" rubySkeletonSkip [class.idle]="active() === null" [text]="name()" [direction]="direction()" />
     }
   `,
   styleUrl: './hover-roster.scss',
-  host: { class: 'ru-roster', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ruby-roster', '[attr.data-variant]': 'variant()' },
 })
-export class RuRoster {
-  readonly people = input.required<readonly RuRosterPerson[]>();
-  readonly variant = input<RuRosterVariant>('display');
+export class RubyRoster {
+  readonly people = input.required<readonly RubyRosterPerson[]>();
+  readonly variant = input<RubyRosterVariant>('display');
   /** The group's name, shown while no avatar is hot. */
   readonly label = input('');
   /** How many avatars to show; the rest gather in a `+N` chip. All by default. */
   readonly max = input(Infinity);
-  readonly picked = output<RuRosterPerson>();
+  readonly picked = output<RubyRosterPerson>();
 
   protected readonly hovered = signal<number | null>(null);
   protected readonly focused = signal<number | null>(null);
@@ -160,7 +160,7 @@ export class RuRoster {
 
   private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
   private readonly tip = viewChild<ElementRef<HTMLElement>>('tip');
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   protected readonly activeItem = computed(() => {
     const i = this.active();
     return i === null ? null : (this.items()[i]?.nativeElement ?? null);
@@ -171,8 +171,8 @@ export class RuRoster {
   private readonly open = computed(() => this.active() !== null);
   protected readonly biteKind = computed(() => (this.variant() === 'stack' ? ringBiteShape : ''));
   private readonly faces = viewChildren('face', { read: ElementRef });
-  private readonly faceShapes = viewChildren('face', { read: RuShape });
-  private readonly animator = inject(RuShapeAnimator);
+  private readonly faceShapes = viewChildren('face', { read: RubyShape });
+  private readonly animator = inject(RubyShapeAnimator);
 
   protected biteOf(i: number): HTMLElement | null {
     return this.variant() === 'stack' ? (this.faces()[i + 1]?.nativeElement ?? null) : null;
@@ -186,7 +186,7 @@ export class RuRoster {
       this.open();
       untracked(() => {
         stop?.();
-        const end = performance.now() + this.motion.ms(RU_DURATION.move + FAN_STAGGER * this.faceShapes().length) + 60;
+        const end = performance.now() + this.motion.ms(RUBY_DURATION.move + FAN_STAGGER * this.faceShapes().length) + 60;
         stop = this.animator.drive((now) => now < end, () => this.faceShapes());
       });
     });
@@ -204,7 +204,7 @@ export class RuRoster {
             void tip.offsetWidth;
             tip.removeAttribute('data-still');
           } else if (at !== null && shownAt !== null && at !== shownAt) {
-            motionBlur(tip, this.motion.ms(RU_DURATION.move), Math.min(1.6, Math.abs(at - shownAt) * 0.9), 'x');
+            motionBlur(tip, this.motion.ms(RUBY_DURATION.move), Math.min(1.6, Math.abs(at - shownAt) * 0.9), 'x');
           }
           shownAt = at;
         });
@@ -217,7 +217,7 @@ export class RuRoster {
     return i === this.shown().length && this.more() ? this.moreName() : (this.shown()[i]?.name ?? '');
   }
 
-  protected hue(p: RuRosterPerson, i: number): string {
+  protected hue(p: RubyRosterPerson, i: number): string {
     return p.hue ?? HUES[i % HUES.length];
   }
 

@@ -1,8 +1,8 @@
 ---
 name: Progressive blur
 group: Effects
-classes: [RuProgressiveBlur]
-selectors: [ru-progressive-blur]
+classes: [RubyProgressiveBlur]
+selectors: [ruby-progressive-blur]
 showcase: /fx-progressive-blur
 summary: A backdrop blur that deepens toward one edge of a scroll area or section, so content fades out under a bar or edge without a hard line
 layer: none
@@ -24,14 +24,14 @@ of its positioned parent.
 ## Quick start
 
 ```ts
-import { RuProgressiveBlur } from '@reazndev/ruby-ui';
-// imports: [RuProgressiveBlur]
+import { RubyProgressiveBlur } from '@reazndev/ruby-ui';
+// imports: [RubyProgressiveBlur]
 ```
 
 ```html
 <div class="frame">
   <div class="scroll" tabindex="0">…</div>
-  <ru-progressive-blur side="bottom" [blur]="12" />
+  <ruby-progressive-blur side="bottom" [blur]="12" />
 </div>
 ```
 
@@ -43,7 +43,7 @@ positioned inside it.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-progressive-blur` | `side: 'top' \| 'bottom' \| 'left' \| 'right' = 'bottom'`<br>`blur: number = 12` |
+| `ruby-progressive-blur` | `side: 'top' \| 'bottom' \| 'left' \| 'right' = 'bottom'`<br>`blur: number = 12` |
 <!-- api:end -->
 
 ## Options
@@ -52,7 +52,7 @@ positioned inside it.
 |---|---|
 | `side` | The edge the blur grows toward: `bottom` (default), `top`, `left`, `right`. |
 | `blur` | Strongest blur, at the edge, in px. Default 12. The showcase offers 6, 12 and 20; the scroll area uses 6. |
-| `--ru-blur-size` | CSS custom property on the element: the band's size. Default 30% of the parent. |
+| `--ruby-blur-size` | CSS custom property on the element: the band's size. Default 30% of the parent. |
 
 ## Patterns
 
@@ -60,12 +60,12 @@ positioned inside it.
 <!-- Top and bottom of a vertical scroller -->
 <div class="frame">
   <div class="scroll" tabindex="0">…</div>
-  <ru-progressive-blur side="top" [blur]="12" />
-  <ru-progressive-blur side="bottom" [blur]="12" />
+  <ruby-progressive-blur side="top" [blur]="12" />
+  <ruby-progressive-blur side="bottom" [blur]="12" />
 </div>
 
 <!-- A short band under a sticky header -->
-<ru-progressive-blur side="top" [blur]="8" style="--ru-blur-size: 56px" />
+<ruby-progressive-blur side="top" [blur]="8" style="--ruby-blur-size: 56px" />
 ```
 
 ## Design advice

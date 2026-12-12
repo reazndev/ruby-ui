@@ -1,4 +1,4 @@
-.ru-showcase-frame {
+.ruby-showcase-frame {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -8,7 +8,7 @@
 }
 
 // The stage centres the live component on the −1 surface.
-.ru-sf-stage {
+.ruby-sf-stage {
   position: relative;
   box-sizing: border-box;
   display: flex;
@@ -21,16 +21,16 @@
   border-radius: var(--r-card);
 }
 
-.ru-showcase-frame[data-look='tabs'] {
-  .ru-tab-panel.ru-sf-stage { min-height: 180px; }
-  .ru-sf-code .ru-code-block { display: block; }
+.ruby-showcase-frame[data-look='tabs'] {
+  .ruby-tab-panel.ruby-sf-stage { min-height: 180px; }
+  .ruby-sf-code .ruby-code-block { display: block; }
 }
 
-.ru-showcase-frame[data-look='drawer'] {
+.ruby-showcase-frame[data-look='drawer'] {
   --notch-gap: 6px;
   --notch-shoulder: 12px;
-  .ru-sf-stage { padding-bottom: 48px; }
-  .ru-sf-toggle {
+  .ruby-sf-stage { padding-bottom: 48px; }
+  .ruby-sf-toggle {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -38,14 +38,14 @@
     border-radius: var(--r);
   }
 }
-.ru-sf-drawer:empty { display: none; }
+.ruby-sf-drawer:empty { display: none; }
 
-.ru-sf-split {
+.ruby-sf-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 @container (min-width: 640px) {
-  .ru-sf-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ruby-sf-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 

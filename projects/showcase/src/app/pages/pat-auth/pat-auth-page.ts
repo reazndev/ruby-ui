@@ -1,51 +1,53 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RU_AUTH_FORM, RuAuthStep, RuAuthSurface, RuSegmented, RuToaster, RuToggle } from '@reazndev/ruby-ui';
+import { RubyAuthFormImports, RubyAuthStep, RubyAuthSurface, RubySegmented, RubyToaster, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Demo {
-  readonly surface: RuAuthSurface;
+  readonly surface: RubyAuthSurface;
   readonly label: string;
-  readonly step: ReturnType<typeof signal<RuAuthStep>>;
+  readonly step: ReturnType<typeof signal<RubyAuthStep>>;
   readonly busy: ReturnType<typeof signal<boolean>>;
   readonly error: ReturnType<typeof signal<string | null>>;
 }
 
-function demo(surface: RuAuthSurface, label: string): Demo {
-  return { surface, label, step: signal<RuAuthStep>('details'), busy: signal(false), error: signal<string | null>(null) };
+function demo(surface: RubyAuthSurface, label: string): Demo {
+  return { surface, label, step: signal<RubyAuthStep>('details'), busy: signal(false), error: signal<string | null>(null) };
 }
 
 @Component({
   selector: 'sc-pat-auth-page',
-  imports: [SC_KIT, RU_AUTH_FORM, RuSegmented, RuToggle],
+  imports: [SC_KIT, RubyAuthFormImports, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sign in or sign up" lede="Try an email code. Use all zeros to see an error.">
-      <sc-section title="Live">
-        <ru-segmented [(value)]="codeLength" aria-label="Code length">
-          <button [ruToggle]="4">4 digits</button>
-          <button [ruToggle]="6">6 digits</button>
-        </ru-segmented>
+      <sc-section>
+        <div class="controls">
+          <ruby-segmented [(value)]="codeLength" aria-label="Code length">
+            <button [rubyToggle]="4">4 digits</button>
+            <button [rubyToggle]="6">6 digits</button>
+          </ruby-segmented>
+        </div>
+        <sc-versions>
+          @for (d of demos; track d.surface) {
+            <sc-version [name]="d.surface" [label]="d.label">
+              <ruby-auth-form
+                [surface]="d.surface"
+                [codeLength]="codeLength()"
+                [(step)]="d.step"
+                [pending]="d.busy()"
+                [error]="d.error()"
+                (requestCode)="send(d)"
+                (verify)="check(d, $event.code)"
+              ></ruby-auth-form>
+            </sc-version>
+          }
+        </sc-versions>
       </sc-section>
-      <sc-versions>
-        @for (d of demos; track d.surface) {
-          <sc-version [name]="d.surface" [label]="d.label">
-            <ru-auth-form
-              [surface]="d.surface"
-              [codeLength]="codeLength()"
-              [(step)]="d.step"
-              [pending]="d.busy()"
-              [error]="d.error()"
-              (requestCode)="send(d)"
-              (verify)="check(d, $event.code)"
-            ></ru-auth-form>
-          </sc-version>
-        }
-      </sc-versions>
     </sc-page>
   `,
 })
 export class PatAuthPage {
-  private readonly toaster = inject(RuToaster);
+  private readonly toaster = inject(RubyToaster);
   protected readonly codeLength = signal(6);
   protected readonly demos = [demo('bare', 'Bare, default'), demo('lowered', 'Lowered well')];
 

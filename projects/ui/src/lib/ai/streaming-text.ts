@@ -1,9 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, effect, inject, input, untracked } from '@angular/core';
-import { RuMotion } from '../foundations/motion/motion';
-import { RuAnnouncer } from '../services/announcer';
-import { RuCodeBlock } from '../data/code-block';
-import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyAnnouncer } from '../services/announcer';
+import { RubyCodeBlock } from '../data/code-block';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { parseAnswer } from './markdown';
 
 /** Gap between two words of one burst, so a burst flows in instead of popping (ms at speed ×1). */
@@ -14,32 +14,32 @@ const MAX_LAG = 220;
 /**
  * Text that grows as tokens arrive and reveals each new word from a soft blur, word by word. Words
  * already on screen keep their DOM nodes, so nothing re-renders, jumps or restarts. Understands
- * paragraphs, headings, lists, inline code, bold and fenced code blocks (shown in `ru-code-block`).
+ * paragraphs, headings, lists, inline code, bold and fenced code blocks (shown in `ruby-code-block`).
  * Text that is already there when the component appears, or arrives while `streaming` is off,
  * shows at once. Streaming with no text yet, skeleton lines hold its place.
  *
- *   <ru-streaming-text [text]="answer()" [streaming]="busy()" />
+ *   <ruby-streaming-text [text]="answer()" [streaming]="busy()" />
  */
 @Component({
-  selector: 'ru-streaming-text',
-  imports: [NgTemplateOutlet, RuCodeBlock, RuAutoSkeleton],
+  selector: 'ruby-streaming-text',
+  imports: [NgTemplateOutlet, RubyCodeBlock, RubyAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-stream',
+    class: 'ruby-stream',
     '[attr.data-streaming]': 'streaming() ? "" : null',
     '[attr.aria-busy]': 'streaming() || null',
   },
   template: `
     <ng-template #line let-segments>
       @for (s of segments; track $index) {<ng-container>{{ s.lead }}</ng-container>@switch (s.style) {
-          @case ('code') {<code class="ru-stream-code">@for (w of s.words; track w.i) {<span class="ru-w" [class.ru-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}</code>}
-          @case ('strong') {<strong>@for (w of s.words; track w.i) {<span class="ru-w" [class.ru-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}</strong>}
-          @default {@for (w of s.words; track w.i) {<span class="ru-w" [class.ru-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}}
+          @case ('code') {<code class="ruby-stream-code">@for (w of s.words; track w.i) {<span class="ruby-w" [class.ruby-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}</code>}
+          @case ('strong') {<strong>@for (w of s.words; track w.i) {<span class="ruby-w" [class.ruby-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}</strong>}
+          @default {@for (w of s.words; track w.i) {<span class="ruby-w" [class.ruby-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}}
         }}
     </ng-template>
     @if (waiting()) {
-      <p class="ru-stream-wait" [ruSkeleton]="true">{{ sample }}</p>
+      <p class="ruby-stream-wait" [rubySkeleton]="true">{{ sample }}</p>
     }
     @for (b of blocks(); track $index + b.kind) {
       @switch (b.kind) {
@@ -52,25 +52,25 @@ const MAX_LAG = 220;
         @case ('ul') {
           <ul>
             @for (item of b.items; track $index) {
-              <li class="ru-stream-li"><ng-container *ngTemplateOutlet="line; context: { $implicit: item }" /></li>
+              <li class="ruby-stream-li"><ng-container *ngTemplateOutlet="line; context: { $implicit: item }" /></li>
             }
           </ul>
         }
         @case ('ol') {
           <ol>
             @for (item of b.items; track $index) {
-              <li class="ru-stream-li"><ng-container *ngTemplateOutlet="line; context: { $implicit: item }" /></li>
+              <li class="ruby-stream-li"><ng-container *ngTemplateOutlet="line; context: { $implicit: item }" /></li>
             }
           </ol>
         }
         @case ('code') {
-          <ru-code-block class="ru-stream-block" [code]="b.code" [lang]="b.lang" [lineNumbers]="false" [copyable]="!b.open" />
+          <ruby-code-block class="ruby-stream-block" [code]="b.code" [lang]="b.lang" [lineNumbers]="false" [copyable]="!b.open" />
         }
       }
     }
   `,
   styles: `
-    .ru-stream {
+    .ruby-stream {
       --stream-reveal: calc(var(--t-enter) * 1.6);
       display: flex;
       flex-direction: column;
@@ -80,29 +80,29 @@ const MAX_LAG = 220;
       font: 400 15px/1.6 var(--font);
       overflow-wrap: anywhere;
     }
-    .ru-stream > :is(p, h4, ul, ol) { margin: 0; }
-    .ru-stream > h4 { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; margin-top: 4px; }
-    .ru-stream > :is(ul, ol) { display: flex; flex-direction: column; gap: 4px; padding-left: 22px; }
-    .ru-stream-li::marker { color: var(--fg-3); }
-    .ru-stream strong { font-weight: 650; }
-    .ru-stream-code {
+    .ruby-stream > :is(p, h4, ul, ol) { margin: 0; }
+    .ruby-stream > h4 { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; margin-top: 4px; }
+    .ruby-stream > :is(ul, ol) { display: flex; flex-direction: column; gap: 4px; padding-left: 22px; }
+    .ruby-stream-li::marker { color: var(--fg-3); }
+    .ruby-stream strong { font-weight: 650; }
+    .ruby-stream-code {
       padding: 1px 5px;
       border-radius: 6px;
       background: var(--n1-top, var(--hover-fill));
       box-shadow: inset 0 0 0 1px var(--row-line);
       font: 500 0.88em/1 var(--mono, ui-monospace, monospace);
     }
-    .ru-stream-block { margin: 2px 0; }
+    .ruby-stream-block { margin: 2px 0; }
 
-    .ru-w-in { animation: ru-word-blur var(--stream-reveal) var(--ease-out) backwards; }
+    .ruby-w-in { animation: ruby-word-blur var(--stream-reveal) var(--ease-out) backwards; }
     /* New code lines fade in while the answer streams. */
-    .ru-stream[data-streaming] .ru-code-line { animation: ru-word-fade var(--stream-reveal) var(--ease-out) backwards; }
+    .ruby-stream[data-streaming] .ruby-code-line { animation: ruby-word-fade var(--stream-reveal) var(--ease-out) backwards; }
 
-    @keyframes ru-word-fade { from { opacity: 0; } }
-    @keyframes ru-word-blur { from { opacity: 0; filter: blur(5px); } }
+    @keyframes ruby-word-fade { from { opacity: 0; } }
+    @keyframes ruby-word-blur { from { opacity: 0; filter: blur(5px); } }
   `,
 })
-export class RuStreamingText {
+export class RubyStreamingText {
   /** Everything received so far. It may grow on every token. */
   readonly text = input.required<string>();
   /** While on, new words reveal; turn it off when the stream ends. */
@@ -113,7 +113,7 @@ export class RuStreamingText {
   /** Sets the skeleton's line lengths: one full line and a shorter one. */
   protected readonly sample = 'An answer is on its way and will begin streaming here in a moment, word by word.';
 
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   /** Animation delay per word index; −1 means the word shows at once. */
   private delays: number[] = [];
   /** The time the next new word may start, so each burst flows in word by word. */
@@ -123,7 +123,7 @@ export class RuStreamingText {
   constructor() {
     // The thread log stays silent while tokens stream (announcing each would be noise), so the
     // end of a stream is announced once.
-    const announcer = inject(RuAnnouncer);
+    const announcer = inject(RubyAnnouncer);
     let was = false;
     effect(() => {
       const streaming = this.streaming();

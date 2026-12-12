@@ -21,11 +21,11 @@ import {
   NgpPaginationPrevious,
   injectPaginationState,
 } from 'ng-primitives/pagination';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuIndicator } from '../../foundations/indicator/indicator';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { HoverZone, hoverZone } from '../../foundations/interactions/hover-zone';
-import { RuIcon } from '../../icons/icon';
-import { ruChevronLeft, ruChevronRight } from '../../icons/icons';
+import { RubyIcon } from '../../icons/icon';
+import { rubyChevronLeft, rubyChevronRight } from '../../icons/icons';
 
 /** A page slot: a page number, or a gap (null) where pages are skipped. */
 type Slot = number | null;
@@ -48,11 +48,11 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
  * page is a sunken pill that slides between numbers; a hover pill follows the nearest item,
  * arrows included (no dead zones).
  *
- *   <ru-pagination [(page)]="page" [pageCount]="12" />
+ *   <ruby-pagination [(page)]="page" [pageCount]="12" />
  */
 @Component({
-  selector: 'ru-pagination',
-  imports: [NgpPaginationButton, NgpPaginationNext, NgpPaginationPrevious, RuShape, RuIndicator, RuIcon],
+  selector: 'ruby-pagination',
+  imports: [NgpPaginationButton, NgpPaginationNext, NgpPaginationPrevious, RubyShape, RubyIndicator, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './pagination.scss',
@@ -64,29 +64,29 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
     },
   ],
   template: `
-    <div #pages class="ru-pages" ruShape>
-      <span class="ru-pages-hover" [ruIndicator]="hot()"></span>
-      <span class="ru-pages-thumb" ruShape [ruIndicator]="currentEl()"></span>
-      <button class="ru-page ru-page-step" ngpPaginationPrevious aria-label="Previous page"><ru-icon [icon]="prev" /></button>
+    <div #pages class="ruby-pages" rubyShape>
+      <span class="ruby-pages-hover" [rubyIndicator]="hot()"></span>
+      <span class="ruby-pages-thumb" rubyShape [rubyIndicator]="currentEl()"></span>
+      <button class="ruby-page ruby-page-step" ngpPaginationPrevious aria-label="Previous page"><ruby-icon [icon]="prev" /></button>
       @for (slot of slots(); track $index) {
         @if (slot === null) {
-          <span class="ru-page-gap" aria-hidden="true">…</span>
+          <span class="ruby-page-gap" aria-hidden="true">…</span>
         } @else {
-          <button #num class="ru-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">{{ slot }}</button>
+          <button #num class="ruby-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">{{ slot }}</button>
         }
       }
-      <button class="ru-page ru-page-step" ngpPaginationNext aria-label="Next page"><ru-icon [icon]="next" /></button>
+      <button class="ruby-page ruby-page-step" ngpPaginationNext aria-label="Next page"><ruby-icon [icon]="next" /></button>
     </div>
   `,
-  host: { class: 'ru-pagination', role: 'navigation', '[attr.aria-label]': 'label()', '[style.--page-digits]': 'digits()' },
+  host: { class: 'ruby-pagination', role: 'navigation', '[attr.aria-label]': 'label()', '[style.--page-digits]': 'digits()' },
 })
-export class RuPagination {
+export class RubyPagination {
   /** Most page slots shown, gaps included. */
   readonly size = input(7);
   readonly label = input('Pagination');
 
-  protected readonly prev = ruChevronLeft;
-  protected readonly next = ruChevronRight;
+  protected readonly prev = rubyChevronLeft;
+  protected readonly next = rubyChevronRight;
   private readonly state = injectPaginationState();
   protected readonly page = computed(() => this.state().page());
   protected readonly count = computed(() => Math.max(1, this.state().pageCount()));
@@ -112,13 +112,13 @@ export class RuPagination {
     const destroyRef = inject(DestroyRef);
     let zone: HoverZone | null = null;
     afterNextRender(() => {
-      zone = hoverZone(this.pages().nativeElement, '.ru-page', (item) => this.hot.set(item));
+      zone = hoverZone(this.pages().nativeElement, '.ruby-page', (item) => this.hot.set(item));
       const parent = this.host.parentElement ?? this.host;
       const tray = this.pages().nativeElement;
       // Fits as many page slots as the parent has room for, measured from the rendered slots.
       const checkWidth = () => {
-        const num = tray.querySelector<HTMLElement>('.ru-page:not(.ru-page-step)');
-        const step = tray.querySelector<HTMLElement>('.ru-page-step');
+        const num = tray.querySelector<HTMLElement>('.ruby-page:not(.ruby-page-step)');
+        const step = tray.querySelector<HTMLElement>('.ruby-page-step');
         const avail = parent.clientWidth;
         if (!avail || !num || !step) return;
         const css = getComputedStyle(tray);

@@ -1,8 +1,8 @@
 ---
 name: Donut chart
 group: Charts
-classes: [RuDonutChart]
-selectors: [ru-donut-chart]
+classes: [RubyDonutChart]
+selectors: [ruby-donut-chart]
 showcase: /chart-donut
 summary: A thin ring for a whole split into a few parts, with the total in the centre and a legend that lists each share; use it for six or fewer parts
 layer: none
@@ -24,8 +24,8 @@ slice while the others fade back. The legend beside it lists each share and togg
 ## Quick start
 
 ```ts
-import { RuCard, RuDonutChart } from '@reazndev/ruby-ui';
-// imports: [RuCard, RuDonutChart]
+import { RubyCardImports, RubyDonutChart } from '@reazndev/ruby-ui';
+// imports: [RubyCardImports, RubyDonutChart]
 
 slices = [
   { name: 'Model A', value: 420 },
@@ -35,9 +35,9 @@ slices = [
 ```
 
 ```html
-<ru-card>
-  <ru-donut-chart [slices]="slices" label="Tokens" [format]="{ notation: 'compact' }" aria-label="Tokens by model" />
-</ru-card>
+<ruby-card>
+  <ruby-donut-chart [slices]="slices" label="Tokens" [format]="{ notation: 'compact' }" aria-label="Tokens by model" />
+</ruby-card>
 ```
 
 ## API
@@ -45,7 +45,7 @@ slices = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-donut-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`[(active)]: number \| null = null`<br>`slices: readonly RuChartSlice[] = required`<br>`label: string = 'Total'` |
+| `ruby-donut-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`[(active)]: number \| null = null`<br>`slices: readonly RubyChartSlice[] = required`<br>`label: string = 'Total'` |
 <!-- api:end -->
 
 ## Options
@@ -64,13 +64,13 @@ The legend sits beside the ring, not above it.
 
 ```html
 <!-- Total with a legend -->
-<ru-donut-chart [slices]="slices" label="Spend" [format]="{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }" aria-label="Spend by team" />
+<ruby-donut-chart [slices]="slices" label="Spend" [format]="{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }" aria-label="Spend by team" />
 
 <!-- Highlight one slice from outside -->
-<ru-donut-chart [slices]="slices" [active]="2" aria-label="Tokens by model" />
+<ruby-donut-chart [slices]="slices" [active]="2" aria-label="Tokens by model" />
 
 <!-- Small ring next to a figure -->
-<ru-donut-chart mini [slices]="slices" aria-label="Tokens by model" />
+<ruby-donut-chart mini [slices]="slices" aria-label="Tokens by model" />
 ```
 
 ## Design advice

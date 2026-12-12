@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAutoSkeleton, RuCard, RuStat, ruShuffle } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton, RubyCard, RubyStat, rubyShuffle } from '@reazndev/ruby-ui';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 
 interface Metric {
@@ -16,41 +16,41 @@ const METRICS: Metric[] = [
 
 @Component({
   selector: 'sc-disp-stat-page',
-  imports: [DISP_IMPORTS, RuStat, RuCard, RuAutoSkeleton],
+  imports: [DISP_IMPORTS, RubyStat, RubyCard, RubyAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Stat card" lede="A metric with its trend. Values roll.">
       <sc-versions>
         <sc-version name="card" label="Card · default">
-          <ru-card class="demo">
-            <ru-stat label="Revenue" [value]="revenue()" [format]="eur" [trend]="trend()" [goodWhen]="goodWhen()" />
-          </ru-card>
+          <ruby-card class="demo">
+            <ruby-stat label="Revenue" [value]="revenue()" [format]="eur" [trend]="trend()" [goodWhen]="goodWhen()" />
+          </ruby-card>
         </sc-version>
         <sc-version name="goal" label="Ground with goal">
-          <ru-card class="demo" layer="0">
-            <ru-stat label="Signups" [value]="signups()" [trend]="trend()" [goodWhen]="goodWhen()" [goal]="500" />
-          </ru-card>
+          <ruby-card class="demo" layer="0">
+            <ruby-stat label="Signups" [value]="signups()" [trend]="trend()" [goodWhen]="goodWhen()" [goal]="500" />
+          </ruby-card>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Settings">
+        <div class="controls">
+          <button rubyButton [icon]="rubyShuffle" (click)="shuffle()">Shuffle</button>
+          <label class="ctrl">
+            <span>Good when</span>
+            <ruby-segmented [value]="goodWhen()" (valueChange)="goodWhen.set($event ?? 'up')" aria-label="Good when">
+              <button rubyToggle="up">up</button>
+              <button rubyToggle="down">down</button>
+            </ruby-segmented>
+          </label>
+          <ruby-switch [checked]="load.loading()" (checkedChange)="load.loading.set($event)">Loading</ruby-switch>
+        </div>
         <div class="stack">
-          <div class="controls">
-            <button ruButton [icon]="ruShuffle" (click)="shuffle()">Shuffle</button>
-            <label class="ctrl">
-              <span>Good when</span>
-              <ru-segmented [value]="goodWhen()" (valueChange)="goodWhen.set($event ?? 'up')" aria-label="Good when">
-                <button ruToggle="up">up</button>
-                <button ruToggle="down">down</button>
-              </ru-segmented>
-            </label>
-            <ru-switch [checked]="load.loading()" (checkedChange)="load.loading.set($event)">Loading</ru-switch>
-          </div>
           <div class="cards">
             @for (m of load.items(); track $index) {
-              <ru-card [ruSkeleton]="load.loading()">
-                <ru-stat [label]="m.label" [value]="m.value" [trend]="m.trend" [goodWhen]="goodWhen()" />
-              </ru-card>
+              <ruby-card [rubySkeleton]="load.loading()">
+                <ruby-stat [label]="m.label" [value]="m.value" [trend]="m.trend" [goodWhen]="goodWhen()" />
+              </ruby-card>
             }
           </div>
         </div>
@@ -71,7 +71,7 @@ export class DispStatPage {
   protected readonly trend = signal(0.124);
   protected readonly goodWhen = signal<'up' | 'down'>('up');
   protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 };
-  protected readonly ruShuffle = ruShuffle;
+  protected readonly rubyShuffle = rubyShuffle;
   protected readonly load = demoLoad(METRICS, { label: 'Metric', value: 12345, trend: 0.1 });
 
   protected shuffle(): void {

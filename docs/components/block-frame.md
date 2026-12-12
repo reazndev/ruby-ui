@@ -1,8 +1,8 @@
 ---
 name: Block frame
 group: Page blocks
-classes: [RuBlock]
-selectors: [ru-block]
+classes: [RubyBlock]
+selectors: [ruby-block]
 showcase: /blk-landing
 summary: The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section
 layer: none
@@ -24,14 +24,14 @@ page block (pricing, FAQ, project grid, quotes, CTA band) is built on it.
 ## Quick start
 
 ```ts
-import { RuBlock } from '@reazndev/ruby-ui';
-// imports: [RuBlock]
+import { RubyBlock } from '@reazndev/ruby-ui';
+// imports: [RubyBlock]
 ```
 
 ```html
-<ru-block id="features" eyebrow="Features" heading="Small parts you feel everywhere">
-  <ru-bento rowHeight="210px">…</ru-bento>
-</ru-block>
+<ruby-block id="features" eyebrow="Features" heading="Small parts you feel everywhere">
+  <ruby-bento rowHeight="210px">…</ruby-bento>
+</ruby-block>
 ```
 
 ## API
@@ -39,12 +39,12 @@ import { RuBlock } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-block` | `options: RuBlockOptions = –` |
+| `ruby-block` | `options: RubyBlockOptions = –` |
 <!-- api:end -->
 
-The heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) come from `RuBlockOptions`,
-which the block hosts. Set them directly on `<ru-block>`. Blocks such as `ru-cta-band` host the
-same options and pass them to their inner `ru-block`.
+The heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) come from `RubyBlockOptions`,
+which the block hosts. Set them directly on `<ruby-block>`. Blocks such as `ruby-cta-band` host the
+same options and pass them to their inner `ruby-block`.
 
 ## Options
 
@@ -60,14 +60,14 @@ same options and pass them to their inner `ru-block`.
 
 ```html
 <!-- Aside layout: heading left, content right, with a button under the heading -->
-<ru-block layout="aside" eyebrow="Work" heading="Selected projects" lede="Recent launches.">
-  <a ruBlockHead ruButton variant="ghost" href="/work">All projects</a>
-  <ru-project-grid [projects]="projects" look="covers" />
-</ru-block>
+<ruby-block layout="aside" eyebrow="Work" heading="Selected projects" lede="Recent launches.">
+  <a rubyBlockHead rubyButton variant="ghost" href="/work">All projects</a>
+  <ruby-project-grid [projects]="projects" look="covers" />
+</ruby-block>
 
 ```
 
-`[ruBlockHead]` projects extra content into the heading area (a button under an aside heading).
+`[rubyBlockHead]` projects extra content into the heading area (a button under an aside heading).
 
 ## Design advice
 
@@ -89,5 +89,5 @@ same options and pass them to their inner `ru-block`.
 - The heading is an `h2`. The page's `h1` belongs in the [hero](hero.md) or the page header.
 - `aside` is decided by the block's own container width (760px), not the window. A block in a
   narrow column stays stacked even on a wide screen.
-- `[ruBlockHead]` is the only projection slot for the heading area; other content goes into the
+- `[rubyBlockHead]` is the only projection slot for the heading area; other content goes into the
   default slot.

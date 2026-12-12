@@ -6,12 +6,12 @@ import { hostPixelEffect } from './effect';
  * Renders the image, video or canvas inside the host as characters. The media stays in the DOM,
  * invisible, so it keeps the size and the alt text.
  *
- *   <figure ruAscii color="sampled" pointer><img src="…" alt="…" /></figure>
+ *   <figure rubyAscii color="sampled" pointer><img src="…" alt="…" /></figure>
  */
-@Directive({ selector: '[ruAscii]', exportAs: 'ruAscii' })
-export class RuAscii {
+@Directive({ selector: '[rubyAscii]', exportAs: 'rubyAscii' })
+export class RubyAscii {
   /** Characters from empty to dense. */
-  readonly ramp = input(ASCII_DEFAULTS.ramp, { alias: 'ruAscii', transform: (v: string) => v || ASCII_DEFAULTS.ramp });
+  readonly ramp = input(ASCII_DEFAULTS.ramp, { alias: 'rubyAscii', transform: (v: string) => v || ASCII_DEFAULTS.ramp });
   /** Cell height in CSS pixels. */
   readonly cell = input(ASCII_DEFAULTS.cell, { transform: numberAttribute });
   /** A token (`--fg`), a CSS color, or `sampled`. */
@@ -34,16 +34,16 @@ export class RuAscii {
 /**
  * A generative character animation for loaders and hero art. Size it with CSS.
  *
- *   <ru-ascii-art pattern="torus" label="Spinning ring" />
+ *   <ruby-ascii-art pattern="torus" label="Spinning ring" />
  */
 @Component({
-  selector: 'ru-ascii-art',
+  selector: 'ruby-ascii-art',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '',
   host: { role: 'img', '[attr.aria-label]': 'label()' },
   styles: ':host { display: block; position: relative; min-height: 1em; }',
 })
-export class RuAsciiArt {
+export class RubyAsciiArt {
   readonly pattern = input<AsciiPatternName>(ASCII_ART_DEFAULTS.pattern);
   readonly ramp = input(ASCII_ART_DEFAULTS.ramp);
   readonly cell = input(ASCII_ART_DEFAULTS.cell, { transform: numberAttribute });

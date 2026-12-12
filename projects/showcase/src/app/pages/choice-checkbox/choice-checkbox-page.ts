@@ -2,53 +2,55 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { RuCheckbox, RuSwitch } from '@reazndev/ruby-ui';
+import { RubyCheckbox, RubySwitch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-checkbox-page',
-  imports: [SC_KIT, RuCheckbox, RuSwitch, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RubyCheckbox, RubySwitch, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Checkbox" lede="The box turns ruby and the check draws in at the motion speed.">
       <sc-section title="States">
         <div class="col">
-          <ru-checkbox>Email</ru-checkbox>
-          <ru-checkbox [checked]="true">Push</ru-checkbox>
-          <ru-checkbox [indeterminate]="true">Some</ru-checkbox>
-          <ru-checkbox disabled>Off and locked</ru-checkbox>
-          <ru-checkbox [checked]="true" disabled>On and locked</ru-checkbox>
+          <ruby-checkbox>Email</ruby-checkbox>
+          <ruby-checkbox [checked]="true">Push</ruby-checkbox>
+          <ruby-checkbox [indeterminate]="true">Some</ruby-checkbox>
+          <ruby-checkbox disabled>Off and locked</ruby-checkbox>
+          <ruby-checkbox [checked]="true" disabled>On and locked</ruby-checkbox>
         </div>
       </sc-section>
 
       <sc-section title="Tweak">
+        <div class="controls">
+          <ruby-switch [(checked)]="mixed">Indeterminate</ruby-switch>
+          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="long">Long label</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
-            <ru-checkbox [(checked)]="on" [(indeterminate)]="mixed" [disabled]="off()">{{ long() ? longLabel : 'Email' }}</ru-checkbox>
-          </div>
-          <div class="controls">
-            <ru-switch [(checked)]="mixed">Indeterminate</ru-switch>
-            <ru-switch [(checked)]="off">Disabled</ru-switch>
-            <ru-switch [(checked)]="long">Long label</ru-switch>
+            <ruby-checkbox [(checked)]="on" [(indeterminate)]="mixed" [disabled]="off()">{{ long() ? longLabel : 'Email' }}</ruby-checkbox>
           </div>
         </div>
       </sc-section>
 
       <sc-section title="Select all">
         <div class="col">
-          <ru-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ru-checkbox>
+          <ruby-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="setAll($event)">All files</ruby-checkbox>
           @for (f of files; track f; let i = $index) {
-            <ru-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick(i, $event)">{{ f }}</ru-checkbox>
+            <ruby-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick(i, $event)">{{ f }}</ruby-checkbox>
           }
         </div>
       </sc-section>
 
       <sc-section title="Reactive form">
+        <div class="controls">
+          <ruby-switch [checked]="false" (checkedChange)="lock($event)">Disable form</ruby-switch>
+        </div>
         <form class="col" [formGroup]="form">
-          <ru-checkbox formControlName="terms">Accept terms</ru-checkbox>
-          <ru-checkbox formControlName="news">Newsletter</ru-checkbox>
-          <ru-switch [checked]="false" (checkedChange)="lock($event)">Disable form</ru-switch>
+          <ruby-checkbox formControlName="terms">Accept terms</ruby-checkbox>
+          <ruby-checkbox formControlName="news">Newsletter</ruby-checkbox>
           <sc-readout [value]="value()" />
         </form>
       </sc-section>

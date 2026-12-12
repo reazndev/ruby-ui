@@ -1,8 +1,8 @@
 ---
 name: Auth form
 group: Page-level patterns
-classes: [RuAuthForm, RuAuthBrand]
-selectors: [ru-auth-form, [ruAuthBrand]]
+classes: [RubyAuthForm, RubyAuthBrand]
+selectors: [ruby-auth-form, [rubyAuthBrand]]
 showcase: /pat-auth
 summary: Sign in and sign up with an emailed one-time code, on a bare or sunken surface; reach for it on a login page that uses email codes instead of passwords
 layer: 0 bare; −1 lowered
@@ -23,18 +23,18 @@ Sign in or sign up with an emailed one-time code. It has a sign-in or sign-up sw
 ## Quick start
 
 ```ts
-import { RuAuthBrand, RuAuthDetails, RuAuthForm, RuAuthStep } from '@reazndev/ruby-ui';
-// imports: [RuAuthForm, RuAuthBrand]
+import { RubyAuthFormImports, RubyAuthDetails, RubyAuthStep } from '@reazndev/ruby-ui';
+// imports: [RubyAuthFormImports]
 
-readonly step = signal<RuAuthStep>('details');
+readonly step = signal<RubyAuthStep>('details');
 readonly busy = signal(false);
 readonly error = signal<string | null>(null);
 ```
 
 ```html
-<ru-auth-form surface="lowered" [(step)]="step" [pending]="busy()" [error]="error()" (requestCode)="send($event)" (verify)="check($event)">
-  <img ruAuthBrand src="logo.svg" alt="" />
-</ru-auth-form>
+<ruby-auth-form surface="lowered" [(step)]="step" [pending]="busy()" [error]="error()" (requestCode)="send($event)" (verify)="check($event)">
+  <img rubyAuthBrand src="logo.svg" alt="" />
+</ruby-auth-form>
 ```
 
 ## API
@@ -42,8 +42,8 @@ readonly error = signal<string | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-auth-form` (RuAuthForm) | `[(mode)]: 'sign-in' \| 'sign-up' = 'sign-in'`<br>`[(step)]: 'details' \| 'code' = 'details'`<br>`surface: 'bare' \| 'lowered' = 'bare'`<br>`pending: boolean = false`<br>`error: string \| null = null`<br>`codeLength: number = 6`<br>`(requestCode): RuAuthDetails`<br>`(verify): { email: string; code: string }` |
-| `[ruAuthBrand]` (RuAuthBrand) | – |
+| `ruby-auth-form` (RubyAuthForm) | `[(mode)]: 'sign-in' \| 'sign-up' = 'sign-in'`<br>`[(step)]: 'details' \| 'code' = 'details'`<br>`surface: 'bare' \| 'lowered' = 'bare'`<br>`pending: boolean = false`<br>`error: string \| null = null`<br>`codeLength: number = 6`<br>`(requestCode): RubyAuthDetails`<br>`(verify): { email: string; code: string }` |
+| `[rubyAuthBrand]` (RubyAuthBrand) | – |
 <!-- api:end -->
 
 ## Options
@@ -63,7 +63,7 @@ readonly error = signal<string | null>(null);
 
 ```ts
 // The parent owns the flow: send the code, then move to the code step
-async send(d: RuAuthDetails) {
+async send(d: RubyAuthDetails) {
   this.busy.set(true);
   try {
     await this.yourApi.sendCode(d.email); // your call
@@ -86,7 +86,7 @@ async check({ email, code }: { email: string; code: string }) {
 ## Design advice
 
 - Use `bare` for a full sign-in page and `lowered` for a card on a page background.
-- Put the brand mark in `ruAuthBrand` above the form. Keep it small; it is not a banner.
+- Put the brand mark in `rubyAuthBrand` above the form. Keep it small; it is not a banner.
 - Leave the button labels as the component sets them ("Continue", "Verify").
 - Set `codeLength` to the length of the code your email sends.
 

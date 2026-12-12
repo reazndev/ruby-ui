@@ -2,12 +2,12 @@
 // `start` and `end` fuse both into one raised pill (shape engine group kind) with a hairline seam.
 @use '../../../styles/interactions';
 
-.ru-number-field {
+.ruby-number-field {
   display: block;
   min-width: 0;
 }
 
-.ru-nf {
+.ruby-nf {
   --pad: 12px;
   // Room between the well's edge and a raised button.
   --inset: 3px;
@@ -23,23 +23,23 @@
   color: var(--fg);
   cursor: text;
 
-  > ru-icon { flex: none; font-size: 16px; color: var(--fg-3); }
+  > ruby-icon { flex: none; font-size: 16px; color: var(--fg-3); }
 
   @media (hover: hover) {
-    &:hover:where(:not(:has(.ru-nf-input:disabled))) { --s-ring: var(--n1-hover-ring); }
+    &:hover:where(:not(:has(.ruby-nf-input:disabled))) { --s-ring: var(--n1-hover-ring); }
   }
   &:focus-within { --s-focus: 1; }
   &:has([aria-invalid='true']) {
     --s-ring: var(--danger-line);
     --focus: var(--danger);
   }
-  &:has(.ru-nf-input:disabled) {
+  &:has(.ruby-nf-input:disabled) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 }
 
-.ru-nf-value {
+.ruby-nf-value {
   display: grid;
   flex: 1;
   align-items: center;
@@ -49,13 +49,13 @@
   > * { grid-area: 1 / 1; }
 }
 
-.ru-nf-input,
-.ru-nf-roll {
+.ruby-nf-input,
+.ruby-nf-roll {
   font: 500 14px/1.4 var(--font);
   font-variant-numeric: tabular-nums;
 }
 
-.ru-nf-input {
+.ruby-nf-input {
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -70,15 +70,15 @@
   &:focus-visible { outline: none; }
   &::placeholder { color: var(--fg-3); opacity: 1; }
   // The rolling digits draw the value; the input keeps the caret and selection.
-  &.ru-nf-ghost { color: transparent; }
+  &.ruby-nf-ghost { color: transparent; }
 }
 
-.ru-nf-roll {
+.ruby-nf-roll {
   justify-self: start;
   pointer-events: none;
 }
 
-.ru-nf-btn {
+.ruby-nf-btn {
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -94,41 +94,41 @@
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out), interactions.$push-transition;
 
-  ru-icon { font-size: 14px; }
+  ruby-icon { font-size: 14px; }
   &[data-hover]:not([data-disabled]) { color: var(--fg); }
   &[data-disabled] { color: var(--fg-3); opacity: var(--disabled-opacity); cursor: not-allowed; }
 }
 
 // ── Split: a round raised button at each end, the value centred ────────
 
-.ru-nf-round {
+.ruby-nf-round {
   @include interactions.hit-area;
   width: var(--btn-h);
 }
 
-.ru-number-field[data-buttons='split'] {
-  .ru-nf-input { text-align: center; }
-  .ru-nf-roll { justify-self: center; }
+.ruby-number-field[data-buttons='split'] {
+  .ruby-nf-input { text-align: center; }
+  .ruby-nf-roll { justify-self: center; }
 }
 
 // ── Start / end: both buttons fused into one raised pill ────────────────
 
-.ru-number-field:is([data-buttons='start'], [data-buttons='end']) .ru-nf { padding-left: var(--pad); }
-.ru-number-field[data-buttons='start'] .ru-nf {
+.ruby-number-field:is([data-buttons='start'], [data-buttons='end']) .ruby-nf { padding-left: var(--pad); }
+.ruby-number-field[data-buttons='start'] .ruby-nf {
   padding: 0 var(--pad) 0 var(--inset);
-  > .ru-nf-pair { order: -1; }
+  > .ruby-nf-pair { order: -1; }
 }
 
-// The pill paints as one surface (`ru-fuse` with `seam`); its buttons are paintless segments with
+// The pill paints as one surface (`ruby-fuse` with `seam`); its buttons are paintless segments with
 // a hover fill, as in the button group. Each segment keeps a round radius for the pill ends.
-.ru-nf-pair {
+.ruby-nf-pair {
   position: relative;
   display: flex;
   flex: none;
   border-radius: calc(var(--btn-h) / 2);
 
   @media (hover: hover) {
-    &:has(.ru-nf-seg[data-hover]:not([data-disabled])) .ru-fuse-surface {
+    &:has(.ruby-nf-seg[data-hover]:not([data-disabled])) .ruby-fuse-surface {
       --s-top: var(--p1-hover-top);
       --s-bot: var(--p1-hover-bot);
       --s-ring: var(--p1-hover-ring);
@@ -138,7 +138,7 @@
   }
 }
 
-.ru-nf-seg {
+.ruby-nf-seg {
   width: calc(var(--btn-h) + 4px);
 
   // The hover fill hugs the seam with a small radius and the pill's end with a round one.
@@ -153,5 +153,5 @@
   }
   & + &::before { border-radius: 6px calc(var(--btn-h) / 2) calc(var(--btn-h) / 2) 6px; }
   &[data-hover]:not([data-disabled])::before { opacity: 1; }
-  > ru-icon { position: relative; }
+  > ruby-icon { position: relative; }
 }

@@ -1,62 +1,74 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_TABS, RuIcon, RuSegmented, RuToggle, RuSwitch, RuTabsVariant, ruFileText, ruGitBranch, ruTable } from '@reazndev/ruby-ui';
+import { RubyTabsImports, RubyIcon, RubySegmented, RubyToggle, RubySwitch, RubyTabsVariant, rubyFileText, rubyGitBranch, rubyTable } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { NAV_DEMO } from '../nav-shared/nav-demo';
 
 @Component({
   selector: 'sc-nav-tabs-page',
-  imports: [SC_KIT, RU_TABS, RuIcon, RuSegmented, RuToggle, RuSwitch, NAV_DEMO],
+  imports: [SC_KIT, RubyTabsImports, RubyIcon, RubySegmented, RubyToggle, RubySwitch, NAV_DEMO],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Tabs" lede="Join the active tab to its panel or use a sliding pill.">
-      <ru-switch [(checked)]="activateOnFocus">Activate on focus</ru-switch>
+      <sc-section>
+        <ruby-tabs value="overview" aria-label="Project">
+          <ruby-tab-list aria-label="Project views">
+            <button rubyTab value="overview">Overview</button>
+            <button rubyTab value="activity">Activity</button>
+            <button rubyTab value="settings">Settings</button>
+          </ruby-tab-list>
+          <div rubyTabPanel value="overview">Three projects are live.</div>
+          <div rubyTabPanel value="activity">The last build passed 12 minutes ago.</div>
+          <div rubyTabPanel value="settings">Only owners can change project settings.</div>
+        </ruby-tabs>
+      </sc-section>
+      <ruby-switch [(checked)]="activateOnFocus">Activate on focus</ruby-switch>
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
-            <ru-tabs [variant]="v.variant" value="csv" [activateOnFocus]="activateOnFocus()">
-              <ru-tab-list aria-label="Files">
-                <button ruTab value="diff"><ru-icon [icon]="ruGitBranch" />Diff</button>
-                <button ruTab value="readme"><ru-icon [icon]="ruFileText" />README.md</button>
-                <button ruTab value="csv"><ru-icon [icon]="ruTable" />usage.csv</button>
-              </ru-tab-list>
-              <div ruTabPanel value="diff"><sc-nav-diff /></div>
-              <div ruTabPanel value="readme"><sc-nav-readme /></div>
-              <div ruTabPanel value="csv"><sc-nav-usage /></div>
-            </ru-tabs>
+            <ruby-tabs [variant]="v.variant" value="csv" [activateOnFocus]="activateOnFocus()">
+              <ruby-tab-list aria-label="Files">
+                <button rubyTab value="diff"><ruby-icon [icon]="rubyGitBranch" />Diff</button>
+                <button rubyTab value="readme"><ruby-icon [icon]="rubyFileText" />README.md</button>
+                <button rubyTab value="csv"><ruby-icon [icon]="rubyTable" />usage.csv</button>
+              </ruby-tab-list>
+              <div rubyTabPanel value="diff"><sc-nav-diff /></div>
+              <div rubyTabPanel value="readme"><sc-nav-readme /></div>
+              <div rubyTabPanel value="csv"><sc-nav-usage /></div>
+            </ruby-tabs>
           </sc-version>
         }
       </sc-versions>
 
       <sc-section title="Scrollable tabs">
         <div class="controls">
-          <ru-switch [(checked)]="fill">Fill height</ru-switch>
-          <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'well')" aria-label="Tab style">
+          <ruby-switch [(checked)]="fill">Fill height</ruby-switch>
+          <ruby-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'well')" aria-label="Tab style">
             @for (v of versions; track v.variant) {
-              <button [ruToggle]="v.variant">{{ v.name }}</button>
+              <button [rubyToggle]="v.variant">{{ v.name }}</button>
             }
-          </ru-segmented>
+          </ruby-segmented>
         </div>
         <div class="box" [class.tall]="fill()">
-          <ru-tabs id="scroll-tabs" [variant]="variant()" [fill]="fill()" [activateOnFocus]="activateOnFocus()" [(value)]="scrollTab">
-            <ru-tab-list aria-label="Workspace files">
+          <ruby-tabs id="scroll-tabs" [variant]="variant()" [fill]="fill()" [activateOnFocus]="activateOnFocus()" [(value)]="scrollTab">
+            <ruby-tab-list aria-label="Workspace files">
               @for (t of manyTabs; track t.value) {
-                <button ruTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
+                <button rubyTab [value]="t.value" [disabled]="t.disabled">{{ t.label }}</button>
               }
-            </ru-tab-list>
+            </ruby-tab-list>
             @for (t of manyTabs; track t.value) {
-              <div ruTabPanel [value]="t.value">
+              <div rubyTabPanel [value]="t.value">
                 <p class="note">{{ t.note }}</p>
               </div>
             }
-          </ru-tabs>
+          </ruby-tabs>
         </div>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    sc-page > ru-switch { align-self: flex-start; }
-    ru-tabs { width: 100%; }
-    sc-version ru-tabs { align-self: flex-start; }
+    sc-page > ruby-switch { align-self: flex-start; }
+    ruby-tabs { width: 100%; max-width: 480px; }
+    sc-version ruby-tabs { align-self: flex-start; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }
     .box { display: flex; width: 100%; max-width: 520px; }
     .box.tall { height: 220px; }
@@ -64,14 +76,14 @@ import { NAV_DEMO } from '../nav-shared/nav-demo';
   `,
 })
 export class NavTabsPage {
-  protected readonly ruGitBranch = ruGitBranch;
-  protected readonly ruFileText = ruFileText;
-  protected readonly ruTable = ruTable;
-  protected readonly variant = signal<RuTabsVariant>('well');
+  protected readonly rubyGitBranch = rubyGitBranch;
+  protected readonly rubyFileText = rubyFileText;
+  protected readonly rubyTable = rubyTable;
+  protected readonly variant = signal<RubyTabsVariant>('well');
   protected readonly fill = signal(false);
   protected readonly activateOnFocus = signal(true);
   protected scrollTab = 'readme';
-  protected readonly versions: { name: string; label: string; variant: RuTabsVariant }[] = [
+  protected readonly versions: { name: string; label: string; variant: RubyTabsVariant }[] = [
     { name: 'Joined', label: 'well (default)', variant: 'well' },
     { name: 'Pill', label: 'With tray', variant: 'pill' },
     { name: 'Ghost', label: 'Without tray', variant: 'ghost' },

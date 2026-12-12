@@ -1,8 +1,8 @@
-import { RuIcon, RuInteractive, RuLayer, RuSegmented, RuShape, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RubyIcon, RubyInteractive, RubyLayer, RubySegmented, RubyShape, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the signature pages: the page kit, paint and states, and the tweak controls. */
-export const SIG_IMPORTS = [SC_KIT, RuShape, RuLayer, RuInteractive, RuIcon, RuSegmented, RuToggle, RuSwitch] as const;
+export const SIG_IMPORTS = [SC_KIT, RubyShape, RubyLayer, RubyInteractive, RubyIcon, RubySegmented, RubyToggle, RubySwitch] as const;
 
 /** Shared demo styles: a live demo over its tweak controls, a −1 field and round icon buttons. */
 export const SIG_STYLES = `
@@ -21,7 +21,7 @@ export const SIG_STYLES = `
     cursor: text;
   }
   .sig-field:focus-within { --s-focus: 1; }
-  .sig-field ru-icon { font-size: 16px; }
+  .sig-field ruby-icon { font-size: 16px; }
   .sig-field input {
     flex: 1;
     min-width: 0;

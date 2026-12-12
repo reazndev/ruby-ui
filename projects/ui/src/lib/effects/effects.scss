@@ -1,7 +1,7 @@
-// Global CSS for the effects. Loaded once by loadEffectStyles(); every selector is prefixed `ru-`.
+// Global CSS for the effects. Loaded once by loadEffectStyles(); every selector is prefixed `ruby-`.
 // Durations read `--speed`, so `--speed: 0` (Instant) stops every looping effect.
 
-.ru-sr-only {
+.ruby-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -15,7 +15,7 @@
 
 // ── Content swap ─────────────────────────────────────────────────────────
 
-.ru-content-swap {
+.ruby-content-swap {
   position: relative;
   display: inline-grid;
   justify-items: start;
@@ -24,12 +24,12 @@
 }
 
 // Vertical swaps stay inside the line and fade at its edges.
-.ru-content-swap[data-axis='y'] {
+.ruby-content-swap[data-axis='y'] {
   overflow-y: clip;
   mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
 }
 
-.ru-swap-body {
+.ruby-swap-body {
   display: inline-flex;
   align-items: center;
   gap: inherit;
@@ -37,7 +37,7 @@
 }
 
 // A frozen copy of the old content while it leaves.
-.ru-swap-ghost {
+.ruby-swap-ghost {
   position: absolute;
   margin: 0;
   pointer-events: none;
@@ -50,47 +50,47 @@
 
 // ── Sliding number ───────────────────────────────────────────────────────
 
-.ru-sliding-number {
-  --ru-num-h: 1.15em;
+.ruby-sliding-number {
+  --ruby-num-h: 1.15em;
   position: relative;
   display: inline-flex;
   // Digits are a flex row: in a right-to-left page it would run backwards (12,480 as 084,21).
   direction: ltr;
   unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
-  line-height: var(--ru-num-h);
+  line-height: var(--ruby-num-h);
 }
 
-.ru-num-cells {
+.ruby-num-cells {
   position: relative;
   display: inline-flex;
-  height: var(--ru-num-h);
+  height: var(--ruby-num-h);
 }
 
-.ru-num-dg,
-.ru-num-ch {
+.ruby-num-dg,
+.ruby-num-ch {
   display: inline-block;
-  height: var(--ru-num-h);
+  height: var(--ruby-num-h);
   overflow: hidden;
 }
 
 // Soft top and bottom edges, so digits fade as they roll out of the window.
-.ru-num-dg {
+.ruby-num-dg {
   mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
 }
 
-.ru-num-strip {
+.ruby-num-strip {
   display: block;
   white-space: pre;
   text-align: center;
-  line-height: var(--ru-num-h);
+  line-height: var(--ruby-num-h);
 }
 
-.ru-num-ch {
+.ruby-num-ch {
   white-space: pre;
 }
 
-.ru-num-fx {
+.ruby-num-fx {
   position: absolute;
   width: 0;
   height: 0;
@@ -100,18 +100,18 @@
 
 // ── Text loop ────────────────────────────────────────────────────────────
 
-.ru-text-loop {
+.ruby-text-loop {
   display: inline-block;
 }
 
-.ru-loop-letter {
+.ruby-loop-letter {
   display: inline-block;
   white-space: pre;
-  animation: ru-letter-in calc(var(--t-enter, 320ms) * 1.2) var(--ease-out, ease-out) backwards;
+  animation: ruby-letter-in calc(var(--t-enter, 320ms) * 1.2) var(--ease-out, ease-out) backwards;
   animation-delay: calc(var(--i) * 28ms * var(--speed, 1));
 }
 
-@keyframes ru-letter-in {
+@keyframes ruby-letter-in {
   from {
     opacity: 0;
     transform: translateY(0.4em);
@@ -121,30 +121,30 @@
 
 // ── Text shimmer ─────────────────────────────────────────────────────────
 
-.ru-shimmer {
-  --ru-shimmer-base: var(--fg-3);
-  --ru-shimmer-peak: var(--fg);
-  color: var(--ru-shimmer-base);
+.ruby-shimmer {
+  --ruby-shimmer-base: var(--fg-3);
+  --ruby-shimmer-peak: var(--fg);
+  color: var(--ruby-shimmer-base);
   background: linear-gradient(
       100deg,
-      var(--ru-shimmer-base) 38%,
-      var(--ru-shimmer-peak) 50%,
-      var(--ru-shimmer-base) 62%
+      var(--ruby-shimmer-base) 38%,
+      var(--ruby-shimmer-peak) 50%,
+      var(--ruby-shimmer-base) 62%
     )
     100% 0 / 300% 100% no-repeat;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: ru-shimmer-sweep calc(2200ms * var(--speed, 1)) linear infinite;
+  animation: ruby-shimmer-sweep calc(2200ms * var(--speed, 1)) linear infinite;
 }
 
-@keyframes ru-shimmer-sweep {
+@keyframes ruby-shimmer-sweep {
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
 }
 
 // Instant: no loop, the label rests in its base color.
-:root[data-speed='0'] .ru-shimmer {
+:root[data-speed='0'] .ruby-shimmer {
   animation: none;
   background: none;
   -webkit-text-fill-color: currentColor;
@@ -153,7 +153,7 @@
 // ── Text scramble ────────────────────────────────────────────────────────
 
 // The final character keeps its width; a scrambled glyph is drawn over it.
-.ru-scr-ch {
+.ruby-scr-ch {
   position: relative;
   white-space: pre;
 
@@ -173,17 +173,17 @@
 
 // ── Text reveal ──────────────────────────────────────────────────────────
 
-.ru-reveal-word {
+.ruby-reveal-word {
   display: inline-block;
 }
 
 // ── Spotlight ────────────────────────────────────────────────────────────
 
-.ru-spotlight {
-  --ru-spot-size: 220px;
+.ruby-spotlight {
+  --ruby-spot-size: 220px;
   // Ink at a low share, not --hover-fill: on a white card the hover tint and the white highlight
   // both vanish, while ink reads as a soft sheen in light and a glow in dark.
-  --ru-spot: color-mix(in oklab, var(--fg) 8%, transparent);
+  --ruby-spot: color-mix(in oklab, var(--fg) 8%, transparent);
   position: relative;
   isolation: isolate;
 
@@ -197,8 +197,8 @@
     pointer-events: none;
     opacity: 0;
     background:
-      radial-gradient(circle calc(var(--ru-spot-size) * 0.35) at var(--ru-spot-x, 50%) var(--ru-spot-y, 50%), var(--s-hl, transparent), transparent),
-      radial-gradient(circle var(--ru-spot-size) at var(--ru-spot-x, 50%) var(--ru-spot-y, 50%), var(--ru-spot), transparent);
+      radial-gradient(circle calc(var(--ruby-spot-size) * 0.35) at var(--ruby-spot-x, 50%) var(--ruby-spot-y, 50%), var(--s-hl, transparent), transparent),
+      radial-gradient(circle var(--ruby-spot-size) at var(--ruby-spot-x, 50%) var(--ruby-spot-y, 50%), var(--ruby-spot), transparent);
     transition: opacity var(--t-hover, 150ms) var(--ease-out, ease-out);
   }
 
@@ -209,7 +209,7 @@
 
 // ── Progressive blur ─────────────────────────────────────────────────────
 
-.ru-progressive-blur {
+.ruby-progressive-blur {
   position: absolute;
   pointer-events: none;
   border-radius: inherit;
@@ -217,7 +217,7 @@
   &[data-side='top'],
   &[data-side='bottom'] {
     inset-inline: 0;
-    height: var(--ru-blur-size, 30%);
+    height: var(--ruby-blur-size, 30%);
   }
 
   &[data-side='top'] {
@@ -231,7 +231,7 @@
   &[data-side='left'],
   &[data-side='right'] {
     inset-block: 0;
-    width: var(--ru-blur-size, 30%);
+    width: var(--ruby-blur-size, 30%);
   }
 
   &[data-side='left'] {
@@ -243,104 +243,104 @@
   }
 }
 
-.ru-pblur-layer {
+.ruby-pblur-layer {
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
 
 // ── View transitions ─────────────────────────────────────────────────────
-// withRuViewTransitions() sets data-ru-vt (forward, back or none) and data-ru-vt-axis on <html> for
+// withRubyViewTransitions() sets data-ruby-vt (forward, back or none) and data-ruby-vt-axis on <html> for
 // the length of a route transition, so these rules touch no other view transition on the page.
 
-:root[data-ru-vt] {
-  --ru-vt-shift: 24px;
+:root[data-ruby-vt] {
+  --ruby-vt-shift: 24px;
 }
 
 // The live page under the snapshots keeps taking clicks and scrolls.
-:root[data-ru-vt]::view-transition {
+:root[data-ruby-vt]::view-transition {
   pointer-events: none;
 }
 
-// Shared elements (ruTransitionName) spring from their old box to the new one.
-:root[data-ru-vt]::view-transition-group(*) {
+// Shared elements (rubyTransitionName) spring from their old box to the new one.
+:root[data-ruby-vt]::view-transition-group(*) {
   animation-duration: var(--t-morph);
   animation-timing-function: var(--ease-spring);
 }
 
 // Blur goes on the images, not on the image pair: Chrome stops showing the images' fade when
 // their pair has an SVG filter.
-:root[data-ru-vt]::view-transition-old(*),
-:root[data-ru-vt]::view-transition-new(*) {
+:root[data-ruby-vt]::view-transition-old(*),
+:root[data-ruby-vt]::view-transition-new(*) {
   animation-timing-function: var(--ease-out);
-  filter: var(--ru-vt-morph-blur, none);
+  filter: var(--ruby-vt-morph-blur, none);
 }
 
 // The old image is stretched to the new box, so it hands over early.
-:root[data-ru-vt]::view-transition-old(*) {
+:root[data-ruby-vt]::view-transition-old(*) {
   animation-duration: calc(var(--t-morph) * 0.4);
 }
 
-// The route region (ruRouteTransition): the old content leaves and the new arrives in the
+// The route region (rubyRouteTransition): the old content leaves and the new arrives in the
 // direction of travel, item to item, like a tab panel swap.
-:root[data-ru-vt]::view-transition-group(ru-route) {
+:root[data-ruby-vt]::view-transition-group(ruby-route) {
   animation-duration: var(--t-move);
   animation-timing-function: var(--ease-io);
 }
 
-:root[data-ru-vt]::view-transition-old(ru-route) {
-  animation: ru-vt-leave calc(var(--t-move) * 0.75) var(--ease-io) both;
-  filter: var(--ru-vt-route-blur, none);
+:root[data-ruby-vt]::view-transition-old(ruby-route) {
+  animation: ruby-vt-leave calc(var(--t-move) * 0.75) var(--ease-io) both;
+  filter: var(--ruby-vt-route-blur, none);
 }
 
-:root[data-ru-vt]::view-transition-new(ru-route) {
-  animation: ru-vt-arrive var(--t-move) var(--ease-io) both;
-  filter: var(--ru-vt-route-blur, none);
+:root[data-ruby-vt]::view-transition-new(ruby-route) {
+  animation: ruby-vt-arrive var(--t-move) var(--ease-io) both;
+  filter: var(--ruby-vt-route-blur, none);
 }
 
 @each $dir, $sign in (forward: 1, back: -1, none: 0) {
-  :root[data-ru-vt='#{$dir}'][data-ru-vt-axis='x'] {
-    --ru-vt-from: calc(var(--ru-vt-shift) * #{$sign}) 0;
-    --ru-vt-to: calc(var(--ru-vt-shift) * #{-$sign}) 0;
+  :root[data-ruby-vt='#{$dir}'][data-ruby-vt-axis='x'] {
+    --ruby-vt-from: calc(var(--ruby-vt-shift) * #{$sign}) 0;
+    --ruby-vt-to: calc(var(--ruby-vt-shift) * #{-$sign}) 0;
   }
 
-  :root[data-ru-vt='#{$dir}'][data-ru-vt-axis='y'] {
-    --ru-vt-from: 0 calc(var(--ru-vt-shift) * #{$sign});
-    --ru-vt-to: 0 calc(var(--ru-vt-shift) * #{-$sign});
+  :root[data-ruby-vt='#{$dir}'][data-ruby-vt-axis='y'] {
+    --ruby-vt-from: 0 calc(var(--ruby-vt-shift) * #{$sign});
+    --ruby-vt-to: 0 calc(var(--ruby-vt-shift) * #{-$sign});
   }
 }
 
-@keyframes ru-vt-leave {
+@keyframes ruby-vt-leave {
   to {
     opacity: 0;
-    translate: var(--ru-vt-to);
+    translate: var(--ruby-vt-to);
   }
 }
 
-@keyframes ru-vt-arrive {
+@keyframes ruby-vt-arrive {
   from {
     opacity: 0;
-    translate: var(--ru-vt-from);
+    translate: var(--ruby-vt-from);
   }
 }
 
 // The page itself never travels, so it never blurs.
-:root[data-ru-vt]::view-transition-old(root),
-:root[data-ru-vt]::view-transition-new(root) {
+:root[data-ruby-vt]::view-transition-old(root),
+:root[data-ruby-vt]::view-transition-new(root) {
   filter: none;
 }
 
 // With a region, the rest of the page swaps at once; the new page stays live underneath.
-:root[data-ru-vt][data-ru-vt-region]::view-transition-old(root) {
+:root[data-ruby-vt][data-ruby-vt-region]::view-transition-old(root) {
   animation: none;
   opacity: 0;
 }
 
-:root[data-ru-vt][data-ru-vt-region]::view-transition-new(root) {
+:root[data-ruby-vt][data-ruby-vt-region]::view-transition-new(root) {
   animation: none;
 }
 
 // Without a region the whole page cross-fades, over the move duration.
-:root[data-ru-vt]::view-transition-group(root) {
+:root[data-ruby-vt]::view-transition-group(root) {
   animation-duration: var(--t-move);
 }

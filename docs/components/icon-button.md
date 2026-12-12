@@ -1,8 +1,8 @@
 ---
 name: Icon button
 group: Actions
-classes: [RuIconButton]
-selectors: [button[ruIconButton], a[ruIconButton]]
+classes: [RubyIconButton]
+selectors: [button[rubyIconButton], a[rubyIconButton]]
 showcase: /act-icon-button
 summary: A button with only an icon and a required accessible name, for familiar tools in headers, cards and toolbars
 layer: +1 for primary, danger and float; secondary is a flat fill, ghost has no layer
@@ -27,14 +27,14 @@ ghost G2 square by default, or a circle with `round`.
 ## Quick start
 
 ```ts
-import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
-// imports: [RuIconButton]
-// in the class: protected readonly plus = ruPlus;
+import { RubyButtonImports, rubyPlus } from '@reazndev/ruby-ui';
+// imports: [RubyButtonImports]
+// in the class: protected readonly plus = rubyPlus;
 ```
 
 ```html
-<button ruIconButton [icon]="plus" aria-label="New issue"></button>
-<button ruIconButton variant="primary" round [icon]="plus" aria-label="New issue"></button>
+<button rubyIconButton [icon]="plus" aria-label="New issue"></button>
+<button rubyIconButton variant="primary" round [icon]="plus" aria-label="New issue"></button>
 ```
 
 ## API
@@ -42,7 +42,7 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruIconButton], a[ruIconButton]` as ruIconButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'ghost'`<br>`icon: RuIconData = required`<br>`aria-label: string = required`<br>`round: boolean = false`<br>from primitive: disabled, loading |
+| `button[rubyIconButton], a[rubyIconButton]` as rubyIconButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'ghost'`<br>`icon: RubyIconData = required`<br>`aria-label: string = required`<br>`round: boolean = false`<br>from primitive: disabled, loading |
 <!-- api:end -->
 
 ## Options
@@ -63,16 +63,16 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Card header tool: ghost, with a tooltip that says the same as the label -->
-<button ruIconButton [icon]="more" aria-label="More" ruTooltip="More actions"></button>
+<button rubyIconButton [icon]="more" aria-label="More" rubyTooltip="More actions"></button>
 
 <!-- Round primary add button, one per view -->
-<button ruIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
+<button rubyIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
 
 <!-- Busy while saving: the spinner takes the icon's place, clicks are ignored -->
-<button ruIconButton variant="secondary" [icon]="copy" aria-label="Copy" [loading]="busy()"></button>
+<button rubyIconButton variant="secondary" [icon]="copy" aria-label="Copy" [loading]="busy()"></button>
 ```
 
-`ruTooltip` needs `RuTooltipTrigger` in the component's imports.
+`rubyTooltip` needs `RubyTooltipTrigger` in the component's imports.
 
 ## Design advice
 
@@ -96,5 +96,5 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
 ## Gotchas
 
 - `variant` defaults to `ghost` here, unlike Button (`secondary`).
-- `icon` is required and takes icon data (`[icon]="plus"`), not an `<ru-icon>` child.
+- `icon` is required and takes icon data (`[icon]="plus"`), not an `<ruby-icon>` child.
 - `type` defaults to `button`. Set `type="submit"` for a form's submit button.

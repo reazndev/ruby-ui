@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inject, input, untracked } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 
 /**
@@ -7,10 +7,10 @@ import { motionBlur } from '../../foundations/motion/effects';
  * direction of travel: `direction` 1 starts at the first letter, -1 at the last. Decorative
  * (`aria-hidden`); put the accessible text on the control that drives it.
  *
- *   <ru-letter-roll [text]="name()" [direction]="dir()" />
+ *   <ruby-letter-roll [text]="name()" [direction]="dir()" />
  */
 @Component({
-  selector: 'ru-letter-roll',
+  selector: 'ruby-letter-roll',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '',
   styles: `
@@ -21,17 +21,17 @@ import { motionBlur } from '../../foundations/motion/effects';
       overflow-clip-margin: 0.1em;
       white-space: pre;
     }
-    :host ::ng-deep .ru-roll-line { grid-area: 1 / 1; }
-    :host ::ng-deep .ru-roll-ch { display: inline-block; }
+    :host ::ng-deep .ruby-roll-line { grid-area: 1 / 1; }
+    :host ::ng-deep .ruby-roll-ch { display: inline-block; }
   `,
   host: { 'aria-hidden': 'true' },
 })
-export class RuLetterRoll {
+export class RubyLetterRoll {
   readonly text = input.required<string>();
   readonly direction = input(1);
 
   private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private line: HTMLElement | null = null;
 
   constructor() {
@@ -48,17 +48,17 @@ export class RuLetterRoll {
     const old = this.line;
     if (old?.dataset['text'] === text) return;
     const line = this.host.ownerDocument.createElement('span');
-    line.className = 'ru-roll-line';
+    line.className = 'ruby-roll-line';
     line.dataset['text'] = text;
     // A space alone in an inline-block collapses to nothing wherever white-space isn't preserved
     // (a copied or restyled preview), so words would run together: draw it as a no-break space.
     line.append(
       ...[...text].map((c) =>
-        Object.assign(this.host.ownerDocument.createElement('span'), { className: 'ru-roll-ch', textContent: c === ' ' ? ' ' : c }),
+        Object.assign(this.host.ownerDocument.createElement('span'), { className: 'ruby-roll-ch', textContent: c === ' ' ? ' ' : c }),
       ),
     );
     // Lines already leaving are dropped, so fast moves never stack more than two lines.
-    this.host.querySelectorAll('.ru-roll-line[data-leaving]').forEach((el) => el.remove());
+    this.host.querySelectorAll('.ruby-roll-line[data-leaving]').forEach((el) => el.remove());
     this.host.append(line);
     this.line = line;
     if (!old || this.motion.instant()) {
@@ -89,9 +89,9 @@ export class RuLetterRoll {
       ch.getAnimations().forEach((a) => a.cancel());
       ch.style.transform = `translateY(${y}px)`;
     });
-    const leaving = play(outgoing, (ch) => ch.style.transform, 'translateY(-110%)', this.motion.ms(RU_DURATION.move), RU_EASE.io, [1, 0]);
-    play(incoming, () => 'translateY(110%)', 'none', this.motion.ms(RU_DURATION.enter), RU_EASE.out, [0.4, 1]);
-    motionBlur(this.host, this.motion.ms(RU_DURATION.enter), 1, 'y');
+    const leaving = play(outgoing, (ch) => ch.style.transform, 'translateY(-110%)', this.motion.ms(RUBY_DURATION.move), RUBY_EASE.io, [1, 0]);
+    play(incoming, () => 'translateY(110%)', 'none', this.motion.ms(RUBY_DURATION.enter), RUBY_EASE.out, [0.4, 1]);
+    motionBlur(this.host, this.motion.ms(RUBY_DURATION.enter), 1, 'y');
     Promise.all(leaving.map((a) => a.finished)).then(
       () => old.remove(),
       () => old.remove(),

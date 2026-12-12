@@ -1,8 +1,8 @@
-import { RuButton, RuIcon, RuIconButton } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIcon, RubyIconButton } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the Layout, Disclosure and Data display pages. */
-export const LAY_IMPORTS = [SC_KIT, RuIcon, RuButton, RuIconButton] as const;
+export const LAY_IMPORTS = [SC_KIT, RubyIcon, RubyButton, RubyIconButton] as const;
 
 /** Demo copy styles shared by those pages. */
 export const LAY_STYLES = `

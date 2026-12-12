@@ -1,12 +1,12 @@
-import { RuIconData } from '../icons/format';
+import { RubyIconData } from '../icons/format';
 import { skeletonSamples } from '../feedback/auto-skeleton/auto-skeleton';
 import { commandScore } from './command-score';
 
 /** One choice in a listbox, select, combobox or multi-select. */
-export interface RuPickOption<T = string> {
+export interface RubyPickOption<T = string> {
   readonly value: T;
   readonly label: string;
-  readonly icon?: RuIconData;
+  readonly icon?: RubyIconData;
   /** Quiet trailing text: a count, a shortcut, a secondary name. */
   readonly hint?: string;
   /** Extra words the search matches that are not in the label. */
@@ -18,16 +18,16 @@ export interface RuPickOption<T = string> {
 const SAMPLE_LABELS = ['Sample row', 'Longer sample', 'Sample', 'A sample row', 'Sample'];
 
 /**
- * Rows a loading list lays out under its skeleton (`[ruSkeleton]`). Disabled, so arrows, Enter
+ * Rows a loading list lays out under its skeleton (`[rubySkeleton]`). Disabled, so arrows, Enter
  * and clicks skip them while they show; each value is a fresh symbol, so it is a unique track key
  * and never matches a real value (a sample never shows as picked, not even next to an empty one).
  */
-export function loadingOptions<T>(): RuPickOption<T>[] {
+export function loadingOptions<T>(): RubyPickOption<T>[] {
   return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: Symbol('loading') as unknown as T, label: SAMPLE_LABELS[i], disabled: true }));
 }
 
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */
-export function rankOptions<T>(options: readonly RuPickOption<T>[], query: string): RuPickOption<T>[] {
+export function rankOptions<T>(options: readonly RubyPickOption<T>[], query: string): RubyPickOption<T>[] {
   const q = query.trim();
   if (!q) return [...options];
   return options
@@ -41,7 +41,7 @@ export function rankOptions<T>(options: readonly RuPickOption<T>[], query: strin
  * Type-ahead: typing letters quickly jumps to the next option whose label starts with them.
  * Returns a key handler that gives back the matched option, or null.
  */
-export function typeahead<T>(options: () => readonly RuPickOption<T>[], current: () => T | null | undefined): (key: string) => RuPickOption<T> | null {
+export function typeahead<T>(options: () => readonly RubyPickOption<T>[], current: () => T | null | undefined): (key: string) => RubyPickOption<T> | null {
   let buffer = '';
   let timer: ReturnType<typeof setTimeout> | undefined;
   return (key) => {

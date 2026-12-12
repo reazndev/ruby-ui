@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, inject, signal } from '@angular/core';
 import { NgpToolbar } from 'ng-primitives/toolbar';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
-import { RuShape } from '../foundations/shape';
-import { RuContentSwap } from '../effects';
-import { RU_BAR_FOCUS_RING, injectBarHotItem } from './toolbar';
+import { RubyShape } from '../foundations/shape';
+import { RubyContentSwap } from '../effects';
+import { RUBY_BAR_FOCUS_RING, injectBarHotItem } from './toolbar';
 
 interface TipText {
   label: string;
@@ -15,44 +15,44 @@ const center = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2;
 
 /**
  * A −1 tray of actions with arrow-key focus and one tooltip that slides to the hot item and swaps
- * its label in the direction of travel. Items are any controls marked `ruToolbarItem`; the label comes from `aria-label` and the key
+ * its label in the direction of travel. Items are any controls marked `rubyToolbarItem`; the label comes from `aria-label` and the key
  * hint from `aria-keyshortcuts`, so the accessible name and the tooltip never drift apart.
  *
- *   <ru-action-bar aria-label="Message">
- *     <button ruButton ruToolbarItem [icon]="ruUndo2">Reply</button>
- *     <button ruIconButton ruToolbarItem [icon]="ruArchive" aria-label="Archive" aria-keyshortcuts="E"></button>
- *   </ru-action-bar>
+ *   <ruby-action-bar aria-label="Message">
+ *     <button rubyButton rubyToolbarItem [icon]="rubyUndo2">Reply</button>
+ *     <button rubyIconButton rubyToolbarItem [icon]="rubyArchive" aria-label="Archive" aria-keyshortcuts="E"></button>
+ *   </ruby-action-bar>
  */
 @Component({
-  selector: 'ru-action-bar',
-  imports: [RuShape, RuContentSwap],
+  selector: 'ruby-action-bar',
+  imports: [RubyShape, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [NgpToolbar, RuShape],
-  providers: [RU_BAR_FOCUS_RING],
+  hostDirectives: [NgpToolbar, RubyShape],
+  providers: [RUBY_BAR_FOCUS_RING],
   host: {
-    class: 'ru-toolbar ru-action-bar',
+    class: 'ruby-toolbar ruby-action-bar',
     'data-surface': 'well',
     'data-layer': '-1',
   },
   template: `
     <ng-content />
-    <span class="ru-action-tip" ruShape aria-hidden="true" [class.on]="tipOn()" [class.jump]="!dir()" [style.--x.px]="x()">
-      <ru-content-swap [key]="tip().label" [direction]="dir()">
-        <span class="ru-action-tip-body">
+    <span class="ruby-action-tip" rubyShape aria-hidden="true" [class.on]="tipOn()" [class.jump]="!dir()" [style.--x.px]="x()">
+      <ruby-content-swap [key]="tip().label" [direction]="dir()">
+        <span class="ruby-action-tip-body">
           {{ tip().label }}
           @if (tip().keys) {
             <kbd>{{ tip().keys }}</kbd>
           }
         </span>
-      </ru-content-swap>
+      </ruby-content-swap>
     </span>
   `,
   styleUrls: ['./button.scss', './toolbar.scss', './action-bar.scss'],
 })
-export class RuActionBar {
+export class RubyActionBar {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   /** The tip keeps its last text while it fades out. */
   protected readonly tip = signal<TipText>({ label: '', keys: '' });
   protected readonly tipOn = signal(false);
@@ -74,8 +74,8 @@ export class RuActionBar {
     const sliding = this.tipOn();
     this.dir.set(sliding ? Math.sign(x - this.x()) : 0);
     if (sliding) {
-      const tip = this.host.querySelector<HTMLElement>('.ru-action-tip');
-      if (tip) motionBlur(tip, this.motion.ms(RU_DURATION.move), Math.min(1.8, Math.abs(x - this.x()) / 40));
+      const tip = this.host.querySelector<HTMLElement>('.ruby-action-tip');
+      if (tip) motionBlur(tip, this.motion.ms(RUBY_DURATION.move), Math.min(1.8, Math.abs(x - this.x()) / 40));
     }
     this.x.set(x);
     this.tip.set({ label, keys: el.getAttribute('aria-keyshortcuts') ?? '' });

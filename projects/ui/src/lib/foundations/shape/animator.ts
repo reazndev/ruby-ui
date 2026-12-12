@@ -1,14 +1,14 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 
 /** Something drawn in two passes, so many of them share one layout per frame. */
-export interface RuDrawable {
+export interface RubyDrawable {
   /** Reads layout only, and returns the writes that draw the result (null when hidden). */
   measure(): (() => void) | null;
 }
 
 interface Driver {
   step(now: number): boolean;
-  shapes(): Iterable<RuDrawable>;
+  shapes(): Iterable<RubyDrawable>;
 }
 
 /**
@@ -22,28 +22,28 @@ interface Driver {
  *     return !spring.settled(now);                 // keep going?
  *   }, () => [shape]);                             // redrawn after every step
  *
- * Durations belong to the driver; use RuMotion so they scale with the global speed. At Instant a
+ * Durations belong to the driver; use RubyMotion so they scale with the global speed. At Instant a
  * driver's spring is already settled, so its first frame paints the end state and stops.
  */
 @Injectable({ providedIn: 'root' })
-export class RuShapeAnimator {
+export class RubyShapeAnimator {
   private readonly win = inject(DOCUMENT).defaultView;
   private readonly drivers = new Set<Driver>();
-  private readonly queued = new Set<RuDrawable>();
+  private readonly queued = new Set<RubyDrawable>();
   /** Shapes painted by the latest frame, so their ResizeObservers can skip the same redraw. */
-  private readonly painted = new Set<RuDrawable>();
+  private readonly painted = new Set<RubyDrawable>();
   private frame = 0;
   /** One ResizeObserver for every shape: the shapes to redraw when each element resizes. */
   private observer: ResizeObserver | null = null;
-  private readonly watched = new Map<Element, Set<RuDrawable>>();
-  private readonly fresh = new Set<RuDrawable>();
+  private readonly watched = new Map<Element, Set<RubyDrawable>>();
+  private readonly fresh = new Set<RubyDrawable>();
 
   /**
    * Redraws `shape` whenever `el` resizes, and once now (before the next paint). Every resize in a
    * frame is handled in one batch: all shapes measure first, then all paint, so a page of shapes
    * costs one layout instead of one per shape.
    */
-  observe(el: Element, shape: RuDrawable): void {
+  observe(el: Element, shape: RubyDrawable): void {
     const shapes = this.watched.get(el);
     if (shapes) {
       // The observer only reports a newly observed element, so draw this one ourselves.
@@ -61,7 +61,7 @@ export class RuShapeAnimator {
     if (!this.win) return;
     this.watched.set(el, new Set([shape]));
     this.observer ??= new this.win.ResizeObserver((entries) => {
-      const resized = new Set<RuDrawable>();
+      const resized = new Set<RubyDrawable>();
       // A shape the animator painted this frame is already up to date.
       for (const entry of entries) this.watched.get(entry.target)?.forEach((s) => this.painted.has(s) || resized.add(s));
       this.paint(resized);
@@ -70,7 +70,7 @@ export class RuShapeAnimator {
   }
 
   /** Stops redrawing `shape` when `el` resizes. */
-  unobserve(el: Element, shape: RuDrawable): void {
+  unobserve(el: Element, shape: RubyDrawable): void {
     const shapes = this.watched.get(el);
     if (!shapes?.delete(shape) || shapes.size) return;
     this.watched.delete(el);
@@ -85,7 +85,7 @@ export class RuShapeAnimator {
    * browser paints whatever state change started the motion (CSS would otherwise show the end
    * state for a frame).
    */
-  drive(step: (now: number) => boolean, shapes: () => Iterable<RuDrawable>): () => void {
+  drive(step: (now: number) => boolean, shapes: () => Iterable<RubyDrawable>): () => void {
     const driver: Driver = { step, shapes };
     const now = this.win?.performance.now() ?? 0;
     if (step(now)) this.drivers.add(driver);
@@ -95,13 +95,13 @@ export class RuShapeAnimator {
   }
 
   /** Redraws the shapes in the next frame's batch. */
-  queue(...shapes: RuDrawable[]): void {
+  queue(...shapes: RubyDrawable[]): void {
     shapes.forEach((s) => this.queued.add(s));
     this.schedule();
   }
 
   /** Measures every shape (reads only), then paints them all (writes only). */
-  private paint(shapes: Iterable<RuDrawable>): void {
+  private paint(shapes: Iterable<RubyDrawable>): void {
     const paints = Array.from(shapes, (shape) => shape.measure());
     paints.forEach((paint) => paint?.());
   }

@@ -12,19 +12,19 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RuContentSwap } from '../../effects/content-swap';
-import { RuSlidingNumber } from '../../effects/sliding-number';
-import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
+import { RubyContentSwap } from '../../effects/content-swap';
+import { RubySlidingNumber } from '../../effects/sliding-number';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { edgeNotchShape } from '../../foundations/shape/joins';
-import { RuLayer } from '../../foundations/shape/layer';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuButton, RuIconButton } from '../../actions/button';
-import { ruArrowUpDown } from '../../icons/icons';
-import { RuSmoothCaret } from '../smooth-caret/smooth-caret';
-import { RuAutoFit } from '../shared/auto-fit';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyButton, RubyIconButton } from '../../actions/button';
+import { rubyArrowUpDown } from '../../icons/icons';
+import { RubySmoothCaret } from '../smooth-caret/smooth-caret';
+import { RubyAutoFit } from '../shared/auto-fit';
 import { crossSwap } from './cross';
 
-export interface RuAmountCurrency {
+export interface RubyAmountCurrency {
   readonly code: string;
   /** One or two characters for the coin, e.g. `€`. */
   readonly symbol: string;
@@ -40,29 +40,29 @@ export interface RuAmountCurrency {
  * - `well`: one well; the big amount and the small converted line trade places on swap.
  * - `cards`: two stacked cards with a swap button in a notch cut into the edges they share.
  */
-export type RuAmountFieldVariant = 'well' | 'cards';
+export type RubyAmountFieldVariant = 'well' | 'cards';
 
 /**
  * A large amount entry that converts as you type. The amount shrinks to stay on one line, the
  * converted value rolls digit by digit, and the swap button sends both values across to each
  * other's place. Typing keeps the caret in place across inserted group separators.
  *
- *   <ru-amount-field [(pair)]="pair" [(amount)]="amount" />
+ *   <ruby-amount-field [(pair)]="pair" [(amount)]="amount" />
  */
 @Component({
-  selector: 'ru-amount-field',
-  imports: [RuShape, RuLayer, RuButton, RuIconButton, RuSlidingNumber, RuContentSwap, RuSmoothCaret, RuAutoFit],
+  selector: 'ruby-amount-field',
+  imports: [RubyShape, RubyLayer, RubyButton, RubyIconButton, RubySlidingNumber, RubyContentSwap, RubySmoothCaret, RubyAutoFit],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './amount-field.html',
   styleUrl: './amount-field.scss',
-  host: { class: 'ru-amount-field', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ruby-amount-field', '[attr.data-variant]': 'variant()' },
 })
-export class RuAmountField {
+export class RubyAmountField {
   /** The currency typed in, then the one it converts to. Swapping reverses it. */
-  readonly pair = model.required<readonly [RuAmountCurrency, RuAmountCurrency]>();
+  readonly pair = model.required<readonly [RubyAmountCurrency, RubyAmountCurrency]>();
   /** The typed amount, or null while empty. */
   readonly amount = model<number | null>(null);
-  readonly variant = input<RuAmountFieldVariant>('well');
+  readonly variant = input<RubyAmountFieldVariant>('well');
   readonly decimals = input(2);
   readonly locale = input<string>(inject(LOCALE_ID));
 
@@ -91,7 +91,7 @@ export class RuAmountField {
   /** Half-turns of the swap icon; it always turns the same way. */
   protected readonly turns = signal(0);
   protected readonly edgeNotch = edgeNotchShape;
-  protected readonly ruArrowUpDown = ruArrowUpDown;
+  protected readonly rubyArrowUpDown = rubyArrowUpDown;
 
   private readonly formatter = computed(() => new Intl.NumberFormat(this.locale(), { maximumFractionDigits: this.decimals() }));
   private readonly symbols = computed(() => {
@@ -107,7 +107,7 @@ export class RuAmountField {
   private readonly entry = viewChild.required<ElementRef<HTMLElement>>('entry');
   /** Missing while the well shows the over-balance message instead of the converted line. */
   private readonly result = viewChild<ElementRef<HTMLElement>>('result');
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly app = inject(ApplicationRef);
 
   protected typed(event: Event): void {
@@ -149,17 +149,17 @@ export class RuAmountField {
     };
     const sides = () => [this.entry().nativeElement, this.result()?.nativeElement ?? null] as const;
     crossSwap(this.layer().nativeElement, sides, apply, {
-      duration: this.motion.ms(RU_DURATION.morph),
-      easing: RU_EASE.io,
+      duration: this.motion.ms(RUBY_DURATION.morph),
+      easing: RUBY_EASE.io,
     });
   }
 
-  protected hueVar(c: RuAmountCurrency): string {
+  protected hueVar(c: RubyAmountCurrency): string {
     return `var(--${c.hue ?? 'gray'}-700)`;
   }
 
   /** Text on the coin: each hue's -on color (dark on bright hues like green, white on deep ones). */
-  protected hueOn(c: RuAmountCurrency): string {
+  protected hueOn(c: RubyAmountCurrency): string {
     return `var(--${c.hue ?? 'gray'}-on)`;
   }
 

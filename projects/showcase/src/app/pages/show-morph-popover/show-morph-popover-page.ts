@@ -1,53 +1,53 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
-  RuButton,
-  RuIconButton,
-  RuMorphPopover,
-  ruCopy,
-  ruFileText,
-  ruFolder,
-  ruLink,
-  ruListChecks,
-  ruMail,
-  ruMessageCircle,
-  ruPlus,
-  ruShare,
+  RubyButton,
+  RubyIconButton,
+  RubyMorphPopover,
+  rubyCopy,
+  rubyFileText,
+  rubyFolder,
+  rubyLink,
+  rubyListChecks,
+  rubyMail,
+  rubyMessageCircle,
+  rubyPlus,
+  rubyShare,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-show-morph-popover-page',
-  imports: [SC_KIT, RuMorphPopover, RuButton, RuIconButton],
+  imports: [SC_KIT, RubyMorphPopover, RubyButton, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Morphing popover" lede="The button you pressed grows into the popover.">
       <sc-versions>
         <sc-version name="pill" label="Pill to card (default)">
           <div class="stage-row">
-            <ru-morph-popover label="Share" [icon]="ruShare">
+            <ruby-morph-popover label="Share" [icon]="rubyShare">
               <div class="share">
                 <div class="targets">
-                  <button ruIconButton round variant="secondary" [icon]="ruMail" aria-label="Email"></button>
-                  <button ruIconButton round variant="secondary" [icon]="ruMessageCircle" aria-label="Message"></button>
-                  <button ruIconButton round variant="secondary" [icon]="ruLink" aria-label="Link"></button>
+                  <button rubyIconButton round variant="secondary" [icon]="rubyMail" aria-label="Email"></button>
+                  <button rubyIconButton round variant="secondary" [icon]="rubyMessageCircle" aria-label="Message"></button>
+                  <button rubyIconButton round variant="secondary" [icon]="rubyLink" aria-label="Link"></button>
                 </div>
                 <div class="link">
                   <span>ruby.dev/p/dunes</span>
-                  <button ruButton size="sm" variant="primary" [icon]="ruCopy">Copy</button>
+                  <button rubyButton size="sm" variant="primary" [icon]="rubyCopy">Copy</button>
                 </div>
               </div>
-            </ru-morph-popover>
+            </ruby-morph-popover>
           </div>
         </sc-version>
         <sc-version name="corner" label="Corner notch">
           <div class="stage-row end">
-            <ru-morph-popover variant="corner" label="New" [icon]="ruPlus">
+            <ruby-morph-popover variant="corner" label="New" [icon]="rubyPlus">
               <div class="menu">
-                <button ruButton variant="ghost" [icon]="ruListChecks">Issue</button>
-                <button ruButton variant="ghost" [icon]="ruFolder">Project</button>
-                <button ruButton variant="ghost" [icon]="ruFileText">Document</button>
+                <button rubyButton variant="ghost" [icon]="rubyListChecks">Issue</button>
+                <button rubyButton variant="ghost" [icon]="rubyFolder">Project</button>
+                <button rubyButton variant="ghost" [icon]="rubyFileText">Document</button>
               </div>
-            </ru-morph-popover>
+            </ruby-morph-popover>
           </div>
         </sc-version>
       </sc-versions>
@@ -76,13 +76,13 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class ShowMorphPopoverPage {
-  protected readonly ruShare = ruShare;
-  protected readonly ruPlus = ruPlus;
-  protected readonly ruMail = ruMail;
-  protected readonly ruMessageCircle = ruMessageCircle;
-  protected readonly ruLink = ruLink;
-  protected readonly ruCopy = ruCopy;
-  protected readonly ruListChecks = ruListChecks;
-  protected readonly ruFolder = ruFolder;
-  protected readonly ruFileText = ruFileText;
+  protected readonly rubyShare = rubyShare;
+  protected readonly rubyPlus = rubyPlus;
+  protected readonly rubyMail = rubyMail;
+  protected readonly rubyMessageCircle = rubyMessageCircle;
+  protected readonly rubyLink = rubyLink;
+  protected readonly rubyCopy = rubyCopy;
+  protected readonly rubyListChecks = rubyListChecks;
+  protected readonly rubyFolder = rubyFolder;
+  protected readonly rubyFileText = rubyFileText;
 }

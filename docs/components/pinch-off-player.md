@@ -1,8 +1,8 @@
 ---
 name: Pinch-off player
 group: Media
-classes: [RuPinchPlayer]
-selectors: [ru-pinch-player]
+classes: [RubyPinchPlayer]
+selectors: [ruby-pinch-player]
 showcase: /sig-player
 summary: A play button that grows into a mini player bar and pinches back into the button; use it for a compact clip or track player in a card, row or toolbar
 layer: +1 (the bar; the primary button uses its own +1 cap)
@@ -23,13 +23,13 @@ A play button that opens into a mini player: the bar grows out of the button, an
 ## Quick start
 
 ```ts
-import { RuPinchPlayer } from '@reazndev/ruby-ui';
-// imports: [RuPinchPlayer]
+import { RubyPinchPlayer } from '@reazndev/ruby-ui';
+// imports: [RubyPinchPlayer]
 protected readonly playing = signal(false);
 ```
 
 ```html
-<ru-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />
+<ruby-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />
 ```
 
 ## API
@@ -37,7 +37,7 @@ protected readonly playing = signal(false);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-pinch-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` |
+| `ruby-pinch-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` |
 <!-- api:end -->
 
 ## Options
@@ -55,10 +55,10 @@ Size is set with CSS variables on the element, not inputs: `--size` (button, 48p
 
 ```html
 <!-- Card footer: neutral, so the card keeps its one call to action -->
-<ru-pinch-player buttonPaint="control" [(playing)]="playing" [progress]="progress()" [time]="time()" />
+<ruby-pinch-player buttonPaint="control" [(playing)]="playing" [progress]="progress()" [time]="time()" />
 
 <!-- Longer bar -->
-<ru-pinch-player [style.--bar.px]="300" [(playing)]="playing" [progress]="progress()" [time]="time()" />
+<ruby-pinch-player [style.--bar.px]="300" [(playing)]="playing" [progress]="progress()" [time]="time()" />
 ```
 
 `progress` and `time` come from your player; the component only draws them.

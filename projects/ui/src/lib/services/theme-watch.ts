@@ -5,7 +5,7 @@ import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
  * canvas paint is re-read from the tokens and redrawn at the new ratio.
  */
 @Injectable({ providedIn: 'root' })
-export class RuThemeWatch {
+export class RubyThemeWatch {
   readonly version = signal(0);
 
   constructor() {

@@ -1,8 +1,8 @@
 ---
 name: Scroll area
 group: Layout and surfaces
-classes: [RuScrollArea]
-selectors: [ru-scroll-area]
+classes: [RubyScrollArea]
+selectors: [ruby-scroll-area]
 showcase: /lay-scroll-area
 summary: A scroll container with a thin overlay thumb that shows while scrolling and an edge fade where more content hides; reach for it for any bounded panel or list that scrolls
 layer: none
@@ -25,17 +25,17 @@ A native scroll container with an overlay thumb, an edge fade and a focusable vi
 ## Quick start
 
 ```ts
-import { RuScrollArea } from '@reazndev/ruby-ui';
-// imports: [RuScrollArea]
+import { RubyScrollArea } from '@reazndev/ruby-ui';
+// imports: [RubyScrollArea]
 ```
 
 ```html
 <!-- The area needs a height: it scrolls only when its box is shorter than its content -->
-<ru-scroll-area style="height: 240px">
+<ruby-scroll-area style="height: 240px">
   @for (row of rows; track row.id) {
     <div class="row">{{ row.title }}</div>
   }
-</ru-scroll-area>
+</ruby-scroll-area>
 ```
 
 ## API
@@ -43,7 +43,7 @@ import { RuScrollArea } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-scroll-area` | `orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`edge: 'none' \| 'fade' \| 'blur' = 'fade'`<br>`focusable: boolean = true` |
+| `ruby-scroll-area` | `orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`edge: 'none' \| 'fade' \| 'blur' = 'fade'`<br>`focusable: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -58,19 +58,19 @@ import { RuScrollArea } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Panel: the area fills the card body at a fixed height -->
-<ru-card>
-  <div ruCardHeader>Activity</div>
-  <ru-scroll-area style="height: 240px">…rows…</ru-scroll-area>
-</ru-card>
+<ruby-card>
+  <div rubyCardHeader>Activity</div>
+  <ruby-scroll-area style="height: 240px">…rows…</ruby-scroll-area>
+</ruby-card>
 
 <!-- Horizontal strip: padding under the chips keeps the thumb off them -->
-<ru-scroll-area orientation="horizontal">
+<ruby-scroll-area orientation="horizontal">
   <div class="chips">…chips…</div>
-</ru-scroll-area>
+</ruby-scroll-area>
 <!-- .chips { display: flex; gap: 6px; width: max-content; padding: 4px 2px 14px; } -->
 
 <!-- Listbox that moves its own focus: the area is no tab stop -->
-<ru-scroll-area [focusable]="false">…options…</ru-scroll-area>
+<ruby-scroll-area [focusable]="false">…options…</ruby-scroll-area>
 ```
 
 ## Design advice

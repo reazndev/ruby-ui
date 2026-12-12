@@ -1,0 +1,84 @@
+import { Location } from '@angular/common';
+import { Injectable, computed, inject, resource } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { PAGES } from '../pages/registry';
+import type { DocApiGroup } from './doc-api';
+import type { DocSource } from './doc-example';
+
+export const INSTALL = 'npm install @reazndev/ruby-ui';
+export const STYLES = "@use '@reazndev/ruby-ui/styles/ruby';";
+export const REQUIREMENTS = 'This version uses Angular 22.3, Angular CDK 22, ng-primitives 0.132 and RxJS 7.8.';
+
+interface ComponentDoc {
+  examples: Record<string, DocSource>;
+  api?: DocApiGroup[];
+  guides?: string[];
+}
+
+const setup = [
+  REQUIREMENTS,
+  'Install once per app.',
+  '```bash', INSTALL, '```',
+  'Add this to the top of the global styles.scss file.',
+  '```scss', STYLES, '```',
+].join('\n');
+
+export function copyText(title: string, guides: string[], example?: DocSource): string {
+  const sections = ['# ruby-ui · ' + title, setup];
+  for (const guide of guides) {
+    const body = guide.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').replace(/<!-- api:.*?-->(?:\r?\n)?/g, '');
+    sections.push(body.trim());
+  }
+  if (example) {
+    sections.push('## Angular example');
+    for (const lang of ['ts', 'html'] as const) {
+      const source = example[lang];
+      const fence = source.includes('```') ? '````' : '```';
+      sections.push(['example.' + lang, fence + lang, source, fence].join('\n'));
+    }
+  }
+  return sections.join('\n\n');
+}
+
+const pathOf = (url: string) => url.split(/[?#]/)[0].replace(/^\//, '');
+
+@Injectable({ providedIn: 'root' })
+export class DocContent {
+  readonly current = toSignal(inject(Router).events.pipe(
+    filter((event) => event instanceof NavigationEnd),
+    map((event) => pathOf(event.urlAfterRedirects)),
+  ), { initialValue: pathOf(inject(Location).path()) });
+  private readonly route = computed(() => this.current().split('/')[0]);
+  readonly page = computed(() => PAGES.find((page) => page.path === this.route()));
+
+  // Keep the index cached across pages, but only load the guides for the current route.
+  readonly reference = resource({
+    params: () => this.route() && !['changelog', 'installation'].includes(this.route()) ? true : undefined,
+    loader: async ({ abortSignal }) => {
+      const response = await fetch(new URL('component-docs.json', document.baseURI), { signal: abortSignal });
+      if (!response.ok) throw new Error('Unable to load component docs');
+      return response.json() as Promise<Record<string, ComponentDoc>>;
+    },
+  });
+  readonly doc = computed(() => this.reference.hasValue() ? this.reference.value()[this.route()] : undefined);
+  private readonly guides = resource({
+    params: () => this.doc()?.guides,
+    loader: ({ params, abortSignal }) => Promise.all(params.map(async (file) => {
+      const response = await fetch(new URL('guides/' + file, document.baseURI), { signal: abortSignal });
+      if (!response.ok) throw new Error('Unable to load component guide');
+      return response.text();
+    })),
+  });
+
+  readonly canCopy = computed(() => this.route() === 'installation' || !!this.doc());
+  readonly forAI = computed(() => {
+    const title = this.page()?.title ?? '';
+    if (this.route() === 'installation') return copyText(title, []);
+    const page = this.doc();
+    if (!page || this.guides.isLoading()) return '';
+    // The compiled example still works when a Markdown file is unavailable.
+    return copyText(title, this.guides.hasValue() ? this.guides.value() : [], Object.values(page.examples)[0]);
+  });
+}

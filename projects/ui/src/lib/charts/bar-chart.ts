@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwardRef, input } from '@angular/core';
-import { ChartRect, RuCartesianChart, RuChartBase, chartColor } from './chart';
-import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
-import { RuChartFrame } from './frame';
+import { ChartRect, RubyCartesianChart, RubyChartBase, chartColor } from './chart';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RubyChartFrame } from './frame';
 import { ChartPoint, barPath } from './paths';
 import { textWidth } from './scale';
 
-export type RuBarOrientation = 'vertical' | 'horizontal';
-export type RuBarLayout = 'grouped' | 'stacked';
+export type RubyBarOrientation = 'vertical' | 'horizontal';
+export type RubyBarLayout = 'grouped' | 'stacked';
 
 const GAP = 2;
 
@@ -16,41 +16,41 @@ const GAP = 2;
  * its value; horizontal bars show every value. Bars grow from the baseline in sequence on first view
  * and morph when the data changes. Hover or arrow keys move the focus to the nearest category.
  *
- *   <ru-bar-chart [labels]="weekdays" [series]="[{ name: 'Sessions', values: sessions }]" aria-label="Sessions per weekday" />
+ *   <ruby-bar-chart [labels]="weekdays" [series]="[{ name: 'Sessions', values: sessions }]" aria-label="Sessions per weekday" />
  */
 @Component({
-  selector: 'ru-bar-chart',
-  imports: [RuChartFrame, RuAutoSkeleton],
+  selector: 'ruby-bar-chart',
+  imports: [RubyChartFrame, RubyAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [{ provide: RuChartBase, useExisting: forwardRef(() => RuBarChart) }],
+  providers: [{ provide: RubyChartBase, useExisting: forwardRef(() => RubyBarChart) }],
   host: {
-    class: 'ru-chart',
+    class: 'ruby-chart',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-mini]': 'mini() || null',
   },
   template: `
-    <ru-chart-frame [ruSkeleton]="bones()">
-      <svg:g ruChartMarks class="ru-chart-marks">
+    <ruby-chart-frame [rubySkeleton]="bones()">
+      <svg:g rubyChartMarks class="ruby-chart-marks">
         @for (b of geometry().bars; track b.key) {
           <svg:path
-            class="ru-chart-bar"
+            class="ruby-chart-bar"
             [attr.d]="b.d"
             [attr.data-muted]="b.muted || null"
             [attr.fill]="b.muted ? null : color(b.slot)"
           />
         }
         @for (l of geometry().labels; track $index) {
-          <svg:text class="ru-chart-value" [attr.x]="l.x" [attr.y]="l.y" [attr.text-anchor]="l.anchor" dy=".34em">{{ l.text }}</svg:text>
+          <svg:text class="ruby-chart-value" [attr.x]="l.x" [attr.y]="l.y" [attr.text-anchor]="l.anchor" dy=".34em">{{ l.text }}</svg:text>
         }
       </svg:g>
       <ng-content />
-    </ru-chart-frame>
+    </ruby-chart-frame>
   `,
 })
-export class RuBarChart extends RuCartesianChart {
-  readonly orientation = input<RuBarOrientation>('vertical');
-  readonly layout = input<RuBarLayout>('grouped');
+export class RubyBarChart extends RubyCartesianChart {
+  readonly orientation = input<RubyBarOrientation>('vertical');
+  readonly layout = input<RubyBarLayout>('grouped');
 
   readonly kind = 'Bar chart';
   readonly key = 'box';

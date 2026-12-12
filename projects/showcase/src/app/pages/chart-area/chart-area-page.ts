@@ -1,30 +1,30 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuAreaChart, RuCard, RuSegmented, RuToggle } from '@reazndev/ruby-ui';
+import { RubyAreaChart, RubyCard, RubySegmented, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { CHART_RANGES, ChartRange, dayLabels, tokensByModel } from '../chart-data/chart-data';
 
 @Component({
   selector: 'sc-chart-area-page',
-  imports: [SC_KIT, RuAreaChart, RuCard, RuSegmented, RuToggle],
+  imports: [SC_KIT, RubyAreaChart, RubyCard, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Area chart" lede="Volume over time as soft washes. The legend hides a series.">
-      <ru-segmented class="range" [value]="range()" (valueChange)="range.set($event ?? '30d')" aria-label="Range">
+      <ruby-segmented class="range" [value]="range()" (valueChange)="range.set($event ?? '30d')" aria-label="Range">
         @for (r of ranges; track r.id) {
-          <button [ruToggle]="r.id">{{ r.label }}</button>
+          <button [rubyToggle]="r.id">{{ r.label }}</button>
         }
-      </ru-segmented>
+      </ruby-segmented>
       <sc-section title="Three series">
-        <ru-card class="card wide">
+        <ruby-card class="card wide">
           <span class="title">Tokens by model</span>
-          <ru-area-chart [labels]="labels()" [series]="series()" [format]="compact" aria-label="Tokens per day by model" />
-        </ru-card>
+          <ruby-area-chart [labels]="labels()" [series]="series()" [format]="compact" aria-label="Tokens per day by model" />
+        </ruby-card>
       </sc-section>
       <sc-section title="One series">
-        <ru-card class="card wide">
+        <ruby-card class="card wide">
           <span class="title">Tokens</span>
-          <ru-area-chart [labels]="labels()" [series]="single()" [format]="compact" aria-label="Tokens per day" />
-        </ru-card>
+          <ruby-area-chart [labels]="labels()" [series]="single()" [format]="compact" aria-label="Tokens per day" />
+        </ruby-card>
       </sc-section>
     </sc-page>
   `,

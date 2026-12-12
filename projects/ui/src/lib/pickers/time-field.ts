@@ -8,16 +8,16 @@ import {
   linkedSignal,
   model,
 } from '@angular/core';
-import { RuFormControl, provideValueAccessor } from '../choice/form-control';
-import { RuField } from '../fields/field';
-import { RuIcon } from '../icons/icon';
-import { ruClock } from '../icons/icons';
-import { RuSegmentSpec, RuSegments } from './segments';
+import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
+import { RubyField } from '../fields/field';
+import { RubyIcon } from '../icons/icon';
+import { rubyClock } from '../icons/icons';
+import { RubySegmentSpec, RubySegments } from './segments';
 
-const HOURS_24: RuSegmentSpec = { key: 'h', label: 'Hours', min: 0, max: 23, digits: 2, placeholder: '––', separator: ':' };
-const HOURS_12: RuSegmentSpec = { ...HOURS_24, min: 1, max: 12 };
-const MINUTES: RuSegmentSpec = { key: 'm', label: 'Minutes', min: 0, max: 59, digits: 2, placeholder: '––' };
-const PERIOD: RuSegmentSpec = { key: 'p', label: 'AM or PM', min: 0, max: 1, digits: 2, names: ['AM', 'PM'], placeholder: '––' };
+const HOURS_24: RubySegmentSpec = { key: 'h', label: 'Hours', min: 0, max: 23, digits: 2, placeholder: '––', separator: ':' };
+const HOURS_12: RubySegmentSpec = { ...HOURS_24, min: 1, max: 12 };
+const MINUTES: RubySegmentSpec = { key: 'm', label: 'Minutes', min: 0, max: 59, digits: 2, placeholder: '––' };
+const PERIOD: RubySegmentSpec = { key: 'p', label: 'AM or PM', min: 0, max: 1, digits: 2, names: ['AM', 'PM'], placeholder: '––' };
 
 /** "HH:mm" (24 h) from the segment values, or null while any part is empty. */
 function toValue([h, m, p]: (number | null)[], hour12: boolean): string | null {
@@ -38,33 +38,33 @@ function toSegments(value: string | null, hour12: boolean): (number | null)[] {
  * button: arrows step and wrap, digits type and move on, Backspace clears. `value` is "HH:mm" in
  * 24-hour time, or null while incomplete.
  *
- *   <ru-time-field [(value)]="start" aria-label="Start time" />
- *   <ru-time-field hour12 [(value)]="start" />
- *   <ru-time-field formControlName="start" />              reactive and template forms
+ *   <ruby-time-field [(value)]="start" aria-label="Start time" />
+ *   <ruby-time-field hour12 [(value)]="start" />
+ *   <ruby-time-field formControlName="start" />              reactive and template forms
  */
 @Component({
-  selector: 'ru-time-field',
-  imports: [RuField, RuIcon, RuSegments],
+  selector: 'ruby-time-field',
+  imports: [RubyField, RubyIcon, RubySegments],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideValueAccessor(() => RuTimeField)],
-  host: { class: 'ru-time-field', role: 'group' },
+  providers: [provideValueAccessor(() => RubyTimeField)],
+  host: { class: 'ruby-time-field', role: 'group' },
   template: `
-    <ru-field (click)="segments.focusFirst()">
-      <ru-icon [icon]="clock" />
-      <ru-segments #segments [specs]="specs()" [values]="parts()" (valuesChange)="change($event)" look="thumb" [disabled]="isDisabled()" />
-    </ru-field>
+    <ruby-field (click)="segments.focusFirst()">
+      <ruby-icon [icon]="clock" />
+      <ruby-segments #segments [specs]="specs()" [values]="parts()" (valuesChange)="change($event)" look="thumb" [disabled]="isDisabled()" />
+    </ruby-field>
   `,
   styles: `
-    .ru-time-field { display: inline-block; vertical-align: top; }
-    .ru-time-field > .ru-field { gap: 6px; padding-left: 12px; padding-right: 5px; cursor: default; }
+    .ruby-time-field { display: inline-block; vertical-align: top; }
+    .ruby-time-field > .ruby-field { gap: 6px; padding-left: 12px; padding-right: 5px; cursor: default; }
   `,
 })
-export class RuTimeField extends RuFormControl<string | null> {
+export class RubyTimeField extends RubyFormControl<string | null> {
   readonly value = model<string | null>(null);
   readonly hour12 = input(false, { transform: booleanAttribute });
 
-  protected readonly clock = ruClock;
+  protected readonly clock = rubyClock;
   protected readonly specs = computed(() => (this.hour12() ? [HOURS_12, MINUTES, PERIOD] : [HOURS_24, MINUTES]));
   /** The segments keep partial input (an hour without minutes) that `value` cannot hold. */
   protected readonly parts = linkedSignal<{ value: string | null; hour12: boolean }, (number | null)[]>({

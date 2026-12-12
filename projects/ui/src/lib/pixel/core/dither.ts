@@ -3,7 +3,7 @@
  * down to a 2–4 color token palette, plus the effect that draws it over an image, video or canvas.
  * Framework-free.
  */
-import { RU_DURATION } from '../../foundations/motion/motion';
+import { RUBY_DURATION } from '../../foundations/motion/motion';
 import { ThresholdMap, bayer, blueNoise, thresholdAt } from './noise';
 import { Rgb, resolveRamp } from './palette';
 import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
@@ -170,7 +170,7 @@ export class DitherEffect {
     if (trigger === 'scroll') mask.scrub(edgeAmount(f), null);
     else if (trigger === 'view' && !this.entered) {
       this.entered = true;
-      mask.go(1, null, f.speed * RU_DURATION.morph * 2);
+      mask.go(1, null, f.speed * RUBY_DURATION.morph * 2);
     } else mask.step(f.dt);
 
     const pixels = new Uint32Array(this.image!.data.buffer);

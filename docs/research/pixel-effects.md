@@ -9,7 +9,7 @@ notes the idea we took into the pixel work.
 
 | Page | What it does | Technique (from frames and the public demo usage) | What we build from it |
 | --- | --- | --- | --- |
-| [skiper14](https://skiper-ui.com/v1/skiper14) ASCII simulation | A 3D car model turns slowly, drawn in white characters on black. | three.js renders a `.glb` model; an ASCII pass samples the frame per cell and maps brightness to a ramp (` .:-+*=%@#`), shown as text. Props: ramp, invert, font size, colors, rotation speed. | `ruAscii` (any image, video or canvas to characters) and `ru-ascii-art` (generative scenes, including a z-buffered spinning torus, without a 3D engine). |
+| [skiper14](https://skiper-ui.com/v1/skiper14) ASCII simulation | A 3D car model turns slowly, drawn in white characters on black. | three.js renders a `.glb` model; an ASCII pass samples the frame per cell and maps brightness to a ramp (` .:-+*=%@#`), shown as text. Props: ramp, invert, font size, colors, rotation speed. | `rubyAscii` (any image, video or canvas to characters) and `ruby-ascii-art` (generative scenes, including a z-buffered spinning torus, without a 3D engine). |
 | [skiper31](https://skiper-ui.com/v1/skiper31) Text scroll | Letters and app icons fan out in 3D and settle as you scroll. | Scroll progress drives per-letter rotate/translate with `perspective`; the centre item moves least. | Scroll-linked effects measure the host against the viewport and scrub by position, not by time. |
 | [skiper32](https://skiper-ui.com/v1/skiper32) Images reveal 001 | A wall of images tilts in from a vanishing point. | Scroll-driven 3D transforms with random per-image offsets. | Per-cell random offsets: our reveal fronts mix a noise threshold into the sweep so edges stay pixelated. |
 | [skiper33](https://skiper-ui.com/v1/skiper33) Images reveal 002 | Two columns of images lean back in perspective and straighten at the centre. | Rotation and blur keyed to distance from the viewport centre. | `trigger="scroll"`: clean at the viewport centre, full effect toward the edges. |
@@ -23,15 +23,15 @@ notes the idea we took into the pixel work.
 
 ## What we built
 
-- **Dither** (`ruDither`): ordered Bayer 2/4/8, a 64×64 blue-noise map made at runtime with
+- **Dither** (`rubyDither`): ordered Bayer 2/4/8, a 64×64 blue-noise map made at runtime with
   void-and-cluster, Floyd–Steinberg (serpentine) and Atkinson. Palettes are 2–4 tokens sorted dark to
   light, so shadows stay shadows in both themes. Reveal on view, a wipe from the pointer on hover,
   and scroll scrubbing, all driven by one cell mask.
-- **ASCII** (`ruAscii`, `ru-ascii-art`): a glyph atlas blitted per cell and tinted in one pass.
+- **ASCII** (`rubyAscii`, `ruby-ascii-art`): a glyph atlas blitted per cell and tinted in one pass.
   Density is the distance from the picture's own background tone, so the subject is drawn on empty
   paper in both themes. Scramble-in, a scramble wave from the pointer, a pointer ripple.
   Generative patterns: torus, noise field, wave loader.
-- **Shaders** (`ruPixelFx`): one WebGL2 fragment shader with pixelate, halftone and CRT modes, a
+- **Shaders** (`rubyPixelFx`): one WebGL2 fragment shader with pixelate, halftone and CRT modes, a
   pointer lens or bulge, a hover wipe through the same cell mask (uploaded as an R8 texture), and
   progressive scroll. A Canvas 2D fallback draws the same looks per cell.
 

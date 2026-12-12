@@ -1,8 +1,8 @@
 ---
 name: Tree
 group: Disclosure and lists
-classes: [RuTree]
-selectors: [ru-tree]
+classes: [RubyTree]
+selectors: [ruby-tree]
 showcase: /data-tree
 summary: Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters
 layer: none
@@ -26,22 +26,22 @@ selected node.
 
 ```ts
 import { signal } from '@angular/core';
-import { RuTree, RuTreeNode, ruFileText } from '@reazndev/ruby-ui';
-// imports: [RuTree]
+import { RubyTree, RubyTreeNode, rubyFileText } from '@reazndev/ruby-ui';
+// imports: [RubyTree]
 ```
 
 ```html
-<ru-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
+<ruby-tree [nodes]="files" [(selected)]="file" aria-label="Files" />
 ```
 
 ```ts
-files: RuTreeNode[] = [
+files: RubyTreeNode[] = [
   { label: 'src', open: true, children: [
     { label: 'app.ts', meta: '2 KB' },
-    { label: 'README.md', icon: ruFileText },
+    { label: 'README.md', icon: rubyFileText },
   ] },
 ];
-file = signal<RuTreeNode | null>(null);
+file = signal<RubyTreeNode | null>(null);
 ```
 
 ## API
@@ -49,7 +49,7 @@ file = signal<RuTreeNode | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-tree` | `nodes: readonly RuTreeNode[] = required`<br>`aria-label: string = ''`<br>`[(selected)]: RuTreeNode \| null = null` |
+| `ruby-tree` | `nodes: readonly RubyTreeNode[] = required`<br>`aria-label: string = ''`<br>`[(selected)]: RubyTreeNode \| null = null` |
 <!-- api:end -->
 
 ## Options
@@ -68,10 +68,10 @@ The tree has one look. The node data sets each row:
 
 ```html
 <!-- Preselect a node: the same object reference from the nodes array -->
-<ru-tree [nodes]="files" [(selected)]="current" aria-label="Project files" />
+<ruby-tree [nodes]="files" [(selected)]="current" aria-label="Project files" />
 
 <!-- React to the selection; folders also open and close when picked -->
-<ru-tree [nodes]="files" (selectedChange)="open($event)" aria-label="Files" />
+<ruby-tree [nodes]="files" (selectedChange)="open($event)" aria-label="Files" />
 ```
 
 ## Design advice

@@ -1,34 +1,34 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAnimateHeight, ruCircleAlert, ruMinus, ruPlus } from '@reazndev/ruby-ui';
+import { RubyAnimateHeight, rubyCircleAlert, rubyMinus, rubyPlus } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 const ROWS = ['Design review', 'Ship tokens', 'Port the toast', 'Shape engine docs', 'Motion audit', 'Icon morphs'];
 
 @Component({
   selector: 'sc-fx-animate-height-page',
-  imports: [FX_IMPORTS, RuAnimateHeight],
+  imports: [FX_IMPORTS, RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Animate height" lede="The box follows its content.">
       <div class="fx-controls">
-        <button ruIconButton variant="secondary" round [icon]="ruMinus" aria-label="Remove row" (click)="count.set(count() - 1)" [disabled]="count() === 0"></button>
-        <button ruIconButton variant="secondary" round [icon]="ruPlus" aria-label="Add row" (click)="count.set(count() + 1)" [disabled]="count() === rows.length"></button>
-        <button ruButton variant="secondary" (click)="error.set(!error())">Toggle error</button>
+        <button rubyIconButton variant="secondary" round [icon]="rubyMinus" aria-label="Remove row" (click)="count.set(count() - 1)" [disabled]="count() === 0"></button>
+        <button rubyIconButton variant="secondary" round [icon]="rubyPlus" aria-label="Add row" (click)="count.set(count() + 1)" [disabled]="count() === rows.length"></button>
+        <button rubyButton variant="secondary" (click)="error.set(!error())">Toggle error</button>
       </div>
 
       <sc-section>
         <div class="demo">
-          <div class="fx-card" ruShape ruLayer="-1" ruAnimateHeight>
+          <div class="fx-card" rubyShape rubyLayer="-1" rubyAnimateHeight>
             @for (row of rows.slice(0, count()); track row) {
               <div class="row">{{ row }}</div>
             } @empty {
               <div class="row fx-muted">Nothing here</div>
             }
           </div>
-          <div class="field-wrap" ruAnimateHeight>
-            <div class="field" ruShape ruLayer="-1">name@ruby.dev</div>
+          <div class="field-wrap" rubyAnimateHeight>
+            <div class="field" rubyShape rubyLayer="-1">name@ruby.dev</div>
             @if (error()) {
-              <p class="error"><ru-icon [icon]="ruCircleAlert" /> That address is taken</p>
+              <p class="error"><ruby-icon [icon]="rubyCircleAlert" /> That address is taken</p>
             }
           </div>
         </div>
@@ -51,7 +51,7 @@ export class FxAnimateHeightPage {
   protected readonly rows = ROWS;
   protected readonly count = signal(3);
   protected readonly error = signal(false);
-  protected readonly ruMinus = ruMinus;
-  protected readonly ruPlus = ruPlus;
-  protected readonly ruCircleAlert = ruCircleAlert;
+  protected readonly rubyMinus = rubyMinus;
+  protected readonly rubyPlus = rubyPlus;
+  protected readonly rubyCircleAlert = rubyCircleAlert;
 }

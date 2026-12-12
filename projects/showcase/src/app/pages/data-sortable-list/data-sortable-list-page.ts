@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButton, RuSegmented, RuSortableItem, RuSortableList, RuSortableLook, RuToggle } from '@reazndev/ruby-ui';
+import { RubyButton, RubySegmented, RubySortableItem, RubySortableList, RubySortableLook, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Task {
@@ -17,39 +17,39 @@ const TASKS: Task[] = [
 
 @Component({
   selector: 'sc-data-sortable-list-page',
-  imports: [SC_KIT, RuButton, RuSortableList, RuSortableItem, RuSegmented, RuToggle],
+  imports: [SC_KIT, RubyButton, RubySortableList, RubySortableItem, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sortable list" lede="Drag the grip, or focus it and use the arrows, Home and End.">
       <sc-versions>
         <sc-version name="Raised cards" label='look="cards", default'>
-          <ru-sortable-list class="demo" [(items)]="a" [label]="title">
-            <ng-template ruSortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
-          </ru-sortable-list>
+          <ruby-sortable-list class="demo" [(items)]="a" [label]="title">
+            <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+          </ruby-sortable-list>
         </sc-version>
         <sc-version name="Tray rows" label='look="rows"'>
-          <ru-sortable-list class="demo" look="rows" [(items)]="b" [label]="title">
-            <ng-template ruSortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
-          </ru-sortable-list>
+          <ruby-sortable-list class="demo" look="rows" [(items)]="b" [label]="title">
+            <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+          </ruby-sortable-list>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Try it">
         <div class="controls">
-          <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'cards')" aria-label="Look">
-            <button ruToggle="cards">Cards</button>
-            <button ruToggle="rows">Rows</button>
-          </ru-segmented>
-          <ru-segmented [value]="count()" (valueChange)="setCount($event ?? 4)" aria-label="Items">
-            <button [ruToggle]="0">None</button>
-            <button [ruToggle]="1">One</button>
-            <button [ruToggle]="5">Five</button>
-          </ru-segmented>
-          <button ruButton size="sm" (click)="reverse()">Reverse</button>
+          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'cards')" aria-label="Look">
+            <button rubyToggle="cards">Cards</button>
+            <button rubyToggle="rows">Rows</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="count()" (valueChange)="setCount($event ?? 4)" aria-label="Items">
+            <button [rubyToggle]="0">None</button>
+            <button [rubyToggle]="1">One</button>
+            <button [rubyToggle]="5">Five</button>
+          </ruby-segmented>
+          <button rubyButton size="sm" (click)="reverse()">Reverse</button>
         </div>
-        <ru-sortable-list class="demo" [look]="look()" [(items)]="c" [label]="title">
-          <ng-template ruSortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
-        </ru-sortable-list>
+        <ruby-sortable-list class="demo" [look]="look()" [(items)]="c" [label]="title">
+          <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+        </ruby-sortable-list>
       </sc-section>
     </sc-page>
   `,
@@ -64,7 +64,7 @@ export class DataSortableListPage {
   protected readonly a = signal(TASKS.slice(0, 4));
   protected readonly b = signal(TASKS.slice(0, 4));
   protected readonly c = signal([...TASKS]);
-  protected readonly look = signal<RuSortableLook>('cards');
+  protected readonly look = signal<RubySortableLook>('cards');
   protected readonly count = signal(5);
   protected readonly title = (t: Task) => t.title;
 

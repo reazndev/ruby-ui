@@ -1,8 +1,8 @@
 ---
 name: Text shimmer
 group: Effects
-classes: [RuTextShimmer]
-selectors: [[ruTextShimmer]]
+classes: [RubyTextShimmer]
+selectors: [[rubyTextShimmer]]
 showcase: /fx-text-shimmer
 summary: A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating)
 layer: none
@@ -24,12 +24,12 @@ works in both themes.
 ## Quick start
 
 ```ts
-import { RuTextShimmer } from '@reazndev/ruby-ui';
-// imports: [RuTextShimmer]
+import { RubyTextShimmer } from '@reazndev/ruby-ui';
+// imports: [RubyTextShimmer]
 ```
 
 ```html
-<span ruTextShimmer>Thinking</span>
+<span rubyTextShimmer>Thinking</span>
 ```
 
 ## API
@@ -37,7 +37,7 @@ import { RuTextShimmer } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruTextShimmer]` | – |
+| `[rubyTextShimmer]` | – |
 <!-- api:end -->
 
 ## Options
@@ -47,18 +47,18 @@ them on tokens:
 
 | Property | Default | Meaning |
 |---|---|---|
-| `--ru-shimmer-base` | `--fg-3` | The resting colour of the text. |
-| `--ru-shimmer-peak` | `--fg` | The colour of the band as it passes. |
+| `--ruby-shimmer-base` | `--fg-3` | The resting colour of the text. |
+| `--ruby-shimmer-peak` | `--fg` | The colour of the band as it passes. |
 
 ## Patterns
 
 ```html
 <!-- Status line: the icon sits outside the shimmering span -->
-<span class="status"><ru-icon [icon]="ruSparkles" /><span ruTextShimmer>Thinking</span></span>
+<span class="status"><ruby-icon [icon]="rubySparkles" /><span rubyTextShimmer>Thinking</span></span>
 
 <!-- A sentence inside a card -->
-<div class="fx-card" ruShape ruLayer="1">
-  <span ruTextShimmer>Searching 14 files for "useShape"…</span>
+<div class="fx-card" rubyShape rubyLayer="1">
+  <span rubyTextShimmer>Searching 14 files for "useShape"…</span>
 </div>
 ```
 

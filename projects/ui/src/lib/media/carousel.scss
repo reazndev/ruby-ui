@@ -1,5 +1,5 @@
 @use '../../../styles/interactions';
-.ru-carousel {
+.ruby-carousel {
   --slide-gap: 12px;
   display: flex;
   flex-direction: column;
@@ -7,16 +7,16 @@
   min-width: 0;
 }
 
-.ru-carousel-viewport {
+.ruby-carousel-viewport {
   position: relative;
   container-type: inline-size;
 }
 
-.ru-carousel-track {
+.ruby-carousel-track {
   outline: none;
   cursor: grab;
 
-  > .ru-slide {
+  > .ruby-slide {
     user-select: none;
     -webkit-user-drag: none;
     img { -webkit-user-drag: none; }
@@ -24,12 +24,12 @@
 }
 
 // Keyboard focus rings the active slide.
-.ru-carousel-track:focus-visible .ru-slide[data-active][data-shape],
-.ru-carousel-track:focus-visible .ru-slide[data-active] > [data-shape] {
+.ruby-carousel-track:focus-visible .ruby-slide[data-active][data-shape],
+.ruby-carousel-track:focus-visible .ruby-slide[data-active] > [data-shape] {
   --s-focus: 1;
 }
 
-.ru-carousel-bar {
+.ruby-carousel-bar {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,7 +37,7 @@
 }
 
 // Peek: a scrolling row; cards centred, neighbours shrink and dim with their distance (--peek, 0 at rest).
-.ru-carousel[data-look='peek'] .ru-carousel-track {
+.ruby-carousel[data-look='peek'] .ruby-carousel-track {
   // The side padding lets the first and last cards centre; the block padding leaves room for the focus ring.
   --slide-w: min(72cqw, 280px);
   display: flex;
@@ -53,7 +53,7 @@
   &:is([data-moving], [data-dragging]) { scroll-snap-type: none; }
   &[data-dragging] { cursor: grabbing; user-select: none; }
 
-  > .ru-slide {
+  > .ruby-slide {
     flex: none;
     width: var(--slide-w);
     scroll-snap-align: center;
@@ -63,7 +63,7 @@
   }
 }
 
-.ru-carousel-dots {
+.ruby-carousel-dots {
   position: relative;
   display: flex;
   align-items: center;
@@ -73,14 +73,14 @@
 }
 // Every dot keeps its width, so the thumb springs to a box that holds still; it reaches past the
 // active dot's cell into the gaps on both sides to read as a pill.
-.ru-carousel-thumb {
+.ruby-carousel-thumb {
   position: absolute;
   box-sizing: content-box;
   margin-left: -6px;
   padding-inline: 6px;
   border-radius: var(--r);
 }
-.ru-carousel-dot {
+.ruby-carousel-dot {
   @include interactions.hit-area($pseudo: after);
   position: relative;
   display: grid;
@@ -110,11 +110,11 @@
 }
 
 // Deck: the slides stack in one grid cell; the engine places each card with a transform.
-.ru-carousel[data-look='deck'] {
+.ruby-carousel[data-look='deck'] {
   --deck-w: min(220px, 70%);
   gap: 18px;
 
-  .ru-carousel-track {
+  .ruby-carousel-track {
     display: grid;
     width: var(--deck-w);
     margin-inline: auto;
@@ -122,7 +122,7 @@
     padding-top: 36px;
     touch-action: pan-y;
 
-    > .ru-slide {
+    > .ruby-slide {
       grid-area: 1 / 1;
       transform-origin: 50% 110%;
       transition:
@@ -136,7 +136,7 @@
   }
 }
 
-.ru-carousel-count {
+.ruby-carousel-count {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
@@ -151,5 +151,5 @@
 
 // Touch: dots grow only in height so neighbours never overlap.
 @media (pointer: coarse) {
-  .ru-carousel-dot::after { height: interactions.$touch-size; }
+  .ruby-carousel-dot::after { height: interactions.$touch-size; }
 }

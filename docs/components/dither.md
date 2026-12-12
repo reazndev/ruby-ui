@@ -1,8 +1,8 @@
 ---
 name: Dither
 group: Pixel effects
-classes: [RuDither]
-selectors: [[ruDither]]
+classes: [RubyDither]
+selectors: [[rubyDither]]
 showcase: /pixel-dither
 summary: A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear
 layer: none
@@ -26,13 +26,13 @@ the theme tokens.
 ## Quick start
 
 ```ts
-import { RuDither } from '@reazndev/ruby-ui';
-// imports: [RuDither]
+import { RubyDither } from '@reazndev/ruby-ui';
+// imports: [RubyDither]
 ```
 
 ```html
 <!-- Give the figure a size, and let the media fill it (see Patterns) -->
-<figure ruDither class="fill">
+<figure rubyDither class="fill">
   <img src="orbs.jpg" alt="Three spheres on a floor" width="960" height="640" />
 </figure>
 ```
@@ -42,32 +42,32 @@ import { RuDither } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruDither]` as ruDither | `ruDither: 'bayer2' \| 'bayer4' \| 'bayer8' \| 'blue-noise' \| 'floyd-steinberg' \| 'atkinson' = 'atkinson'`<br>`palette: readonly string[] = ['--page', '--gray-600', '--ruby-700', '--fg']`<br>`pixel: number = 2`<br>`trigger: 'none' \| 'view' \| 'hover' \| 'scroll' = 'hover'` |
+| `[rubyDither]` as rubyDither | `rubyDither: 'bayer2' \| 'bayer4' \| 'bayer8' \| 'blue-noise' \| 'floyd-steinberg' \| 'atkinson' = 'atkinson'`<br>`palette: readonly string[] = ['--page', '--gray-600', '--ruby-700', '--fg']`<br>`pixel: number = 2`<br>`trigger: 'none' \| 'view' \| 'hover' \| 'scroll' = 'hover'` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 |---|---|---|
-| `ruDither` (the algorithm, as the attribute value) | `atkinson` (default) and `floyd-steinberg`: error diffusion, where the dots follow the picture's detail. `bayer2`, `bayer4`, `bayer8`: a regular threshold pattern; a bigger number is a bigger repeat. `blue-noise`: a non-repeating pattern | Atkinson for most pictures; a Bayer pattern for a deliberate retro look |
+| `rubyDither` (the algorithm, as the attribute value) | `atkinson` (default) and `floyd-steinberg`: error diffusion, where the dots follow the picture's detail. `bayer2`, `bayer4`, `bayer8`: a regular threshold pattern; a bigger number is a bigger repeat. `blue-noise`: a non-repeating pattern | Atkinson for most pictures; a Bayer pattern for a deliberate retro look |
 | `palette` | 2 to 4 tokens or CSS colors; sorted dark to light when drawn | 2 tones for bold art, 3 for a calm one, 4 by default |
 | `pixel` | Dither pixel size in CSS px, default 2 | 1 to 2 for detail, 3 or more for chunky art |
 | `trigger` | `hover` (default): dithered at rest; the pointer wipes the effect away from where it enters, and it returns from where the pointer leaves. `view`: comes in the first time it scrolls into view. `scroll`: clean at the center of the viewport, dithered toward the edges. `none`: always on | `view` for heroes, `scroll` for long pages, `hover` for cards, `none` for static art |
 
-- `replay()` plays the `view` entrance again. Get the directive with `#ref="ruDither"`.
+- `replay()` plays the `view` entrance again. Get the directive with `#ref="rubyDither"`.
 
 ## Patterns
 
 ```html
-<!-- Hero image, comes in on view, with a replay button (imports RuIconButton; replayIcon = ruRotateCcw) -->
-<figure ruDither="bayer4" trigger="view" pixel="3" [palette]="threeTone" #dither="ruDither" class="fill">
+<!-- Hero image, comes in on view, with a replay button (imports RubyIconButton; replayIcon = rubyRotateCcw) -->
+<figure rubyDither="bayer4" trigger="view" pixel="3" [palette]="threeTone" #dither="rubyDither" class="fill">
   <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
 </figure>
-<button ruIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="dither.replay()"></button>
+<button rubyIconButton round variant="float" [icon]="replayIcon" aria-label="Replay" (click)="dither.replay()"></button>
 
 <!-- Backdrop: a gradient as the source, dithered to the theme -->
-<div class="fx fill" ruDither [palette]="ditherPalette">
-  <canvas ruGradient [resolution]="0.5" [grain]="0"></canvas>
+<div class="fx fill" rubyDither [palette]="ditherPalette">
+  <canvas rubyGradient [resolution]="0.5" [grain]="0"></canvas>
 </div>
 ```
 

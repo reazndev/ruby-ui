@@ -1,8 +1,8 @@
 ---
 name: Rating
 group: Form controls
-classes: [RuRating]
-selectors: [ru-rating]
+classes: [RubyRating]
+selectors: [ruby-rating]
 showcase: /choice-rating
 summary: Score something on a short scale drawn as a row of pills that fuse into one fill as the value grows
 layer: +1 (fused fill); the empty pills are inset
@@ -24,14 +24,14 @@ previews a value, a click sets it.
 ## Quick start
 
 ```ts
-import { RuRating } from '@reazndev/ruby-ui';
-// imports: [RuRating]
+import { RubyRating } from '@reazndev/ruby-ui';
+// imports: [RubyRating]
 protected readonly score = signal(3);
 ```
 
 ```html
-<ru-rating [(value)]="score" aria-label="Rating" />
-<ru-rating count="6" [formControl]="effort" aria-label="Effort" />
+<ruby-rating [(value)]="score" aria-label="Rating" />
+<ruby-rating count="6" [formControl]="effort" aria-label="Effort" />
 ```
 
 ## API
@@ -39,7 +39,7 @@ protected readonly score = signal(3);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-rating` | `disabled: boolean = false`<br>`[(value)]: number = 0`<br>`count: number = 5`<br>`readonly: boolean = false` |
+| `ruby-rating` | `disabled: boolean = false`<br>`[(value)]: number = 0`<br>`count: number = 5`<br>`readonly: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -57,13 +57,13 @@ There are no variants. The scale is set with inputs:
 
 ```html
 <!-- Read-only average on a product card -->
-<ru-rating [value]="4" readonly aria-label="Average rating" />
+<ruby-rating [value]="4" readonly aria-label="Average rating" />
 
 <!-- Six steps, in a reactive form -->
-<ru-rating count="6" [formControl]="effort" aria-label="Effort" />
+<ruby-rating count="6" [formControl]="effort" aria-label="Effort" />
 
 <!-- Count from state -->
-<ru-rating [(value)]="score" [count]="count()" aria-label="Score" />
+<ruby-rating [(value)]="score" [count]="count()" aria-label="Score" />
 ```
 
 ## Design advice

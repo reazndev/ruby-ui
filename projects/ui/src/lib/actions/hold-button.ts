@@ -9,10 +9,10 @@ import {
   signal,
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { RuMotion } from '../foundations/motion/motion';
-import { RuShape } from '../foundations/shape';
-import { RuIcon, RuIconData } from '../icons';
-import { RuButtonSize } from './button';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape';
+import { RubyIcon, RubyIconData } from '../icons';
+import { RubyButtonSize } from './button';
 
 /** How long the confirm step waits for the second press at Instant speed. */
 const CONFIRM_WINDOW_MS = 3000;
@@ -22,17 +22,17 @@ const CONFIRM_WINDOW_MS = 3000;
  * early drains the fill. Space and Enter hold it from the keyboard. At Instant speed there is no
  * fill to watch, so the first press arms a confirm step and the second press fires.
  *
- *   <button ruHoldButton [icon]="ruTrash2" (confirm)="delete()">Delete</button>
+ *   <button rubyHoldButton [icon]="rubyTrash2" (confirm)="delete()">Delete</button>
  */
 @Component({
-  selector: 'button[ruHoldButton]',
-  exportAs: 'ruHoldButton',
-  imports: [RuIcon],
+  selector: 'button[rubyHoldButton]',
+  exportAs: 'rubyHoldButton',
+  imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RuShape],
+  hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RubyShape],
   host: {
-    class: 'ru-btn ru-interactive ru-hold',
+    class: 'ruby-btn ruby-interactive ruby-hold',
     type: 'button',
     'data-layer': '1',
     'data-paint': 'danger',
@@ -52,29 +52,29 @@ const CONFIRM_WINDOW_MS = 3000;
     '(blur)': 'cancel(); arming.set(false)',
   },
   template: `
-    <span class="ru-hold-fill" aria-hidden="true"></span>
-    <span class="ru-btn-body">
+    <span class="ruby-hold-fill" aria-hidden="true"></span>
+    <span class="ruby-btn-body">
       @if (icon(); as i) {
-        <ru-icon [icon]="i" />
+        <ruby-icon [icon]="i" />
       }
-      <span class="ru-hold-label">
-        <span class="ru-hold-idle"><ng-content /></span>
-        <span class="ru-hold-confirm">{{ confirmLabel() }}</span>
+      <span class="ruby-hold-label">
+        <span class="ruby-hold-idle"><ng-content /></span>
+        <span class="ruby-hold-confirm">{{ confirmLabel() }}</span>
       </span>
     </span>
   `,
   styleUrls: ['./button.scss', './hold-button.scss'],
 })
-export class RuHoldButton {
+export class RubyHoldButton {
   /** Hold time at speed ×1, in ms; scales with the motion speed. */
   readonly duration = input(1200);
-  readonly icon = input<RuIconData | null>(null);
-  readonly size = input<RuButtonSize>('md');
+  readonly icon = input<RubyIconData | null>(null);
+  readonly size = input<RubyButtonSize>('md');
   /** Label of the confirm step at Instant speed. */
   readonly confirmLabel = input('Confirm');
   readonly confirm = output<void>();
 
-  protected readonly motion = inject(RuMotion);
+  protected readonly motion = inject(RubyMotion);
   private readonly ngp = inject(NgpButton);
   protected readonly holding = signal(false);
   protected readonly full = signal(false);

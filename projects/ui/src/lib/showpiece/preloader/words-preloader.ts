@@ -12,8 +12,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { motionBlur } from '../../foundations/motion/effects';
-import { RU_DURATION } from '../../foundations/motion/motion';
-import { RuPreloader } from './preloader';
+import { RUBY_DURATION } from '../../foundations/motion/motion';
+import { RubyPreloader } from './preloader';
 
 const HELLO = ['Hello', 'Bonjour', 'Ciao', 'Hallo', 'Hola', 'Olá', 'Hej', 'Ahoj'];
 /** Base ms at ×1: the first word holds, the rest flick past, the last one settles. */
@@ -26,10 +26,10 @@ const LAST = 240;
  * A full-cover preloader that greets with a sequence of words, then lifts away like a curtain whose
  * bottom edge hangs in a convex curve that flattens as it goes.
  *
- *   <ru-words-preloader [progress]="loaded()" (done)="ready.set(true)" />
+ *   <ruby-words-preloader [progress]="loaded()" (done)="ready.set(true)" />
  */
 @Component({
-  selector: 'ru-words-preloader',
+  selector: 'ruby-words-preloader',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './words-preloader.scss',
   template: `
@@ -40,9 +40,9 @@ const LAST = 240;
       }
     </div>
   `,
-  host: { class: 'ru-words-preloader' },
+  host: { class: 'ruby-words-preloader' },
 })
-export class RuWordsPreloader extends RuPreloader {
+export class RubyWordsPreloader extends RubyPreloader {
   readonly words = input<readonly string[]>(HELLO);
 
   protected readonly index = signal(0);
@@ -50,7 +50,7 @@ export class RuWordsPreloader extends RuPreloader {
   protected get introBase(): number {
     return FIRST + (this.words().length - 1) * EACH + LAST;
   }
-  protected readonly exitBase = RU_DURATION.morph * 1.6;
+  protected readonly exitBase = RUBY_DURATION.morph * 1.6;
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly panel = viewChild.required<ElementRef<SVGPathElement>>('panel');

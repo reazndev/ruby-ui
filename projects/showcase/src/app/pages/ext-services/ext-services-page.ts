@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, WritableSignal, afterNextRender, computed, inject, signal } from '@angular/core';
-import { RuAnnouncer, RuBreakpoints, RuButton, RuScrollLock, RuSwitch, ruBell, ruTriangleAlert } from '@reazndev/ruby-ui';
+import { RubyAnnouncer, RubyBreakpoints, RubyButton, RubyScrollLock, RubySwitch, rubyBell, rubyTriangleAlert } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** What the screen reader reads, and how often: the CDK live region the announcer writes to. */
@@ -21,14 +21,14 @@ function liveRegion() {
 
 @Component({
   selector: 'sc-ext-services-page',
-  imports: [SC_KIT, RuButton, RuSwitch],
+  imports: [SC_KIT, RubyButton, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Services" lede="Announcer, breakpoints and scroll lock.">
       <sc-section title="Announcer">
         <div class="row">
-          <button ruButton [icon]="bell" (click)="say('polite')">Polite</button>
-          <button ruButton variant="primary" [icon]="alert" (click)="say('assertive')">Assertive</button>
+          <button rubyButton [icon]="bell" (click)="say('polite')">Polite</button>
+          <button rubyButton variant="primary" [icon]="alert" (click)="say('assertive')">Assertive</button>
         </div>
         <p class="read">
           <span class="key">Reads</span> {{ live.text() || '—' }}
@@ -48,9 +48,11 @@ function liveRegion() {
       </sc-section>
 
       <sc-section title="Scroll lock">
+        <div class="controls">
+          <label class="lock"><ruby-switch [checked]="!!first()" (checkedChange)="hold(first, $event)" /> Sheet</label>
+          <label class="lock"><ruby-switch [checked]="!!second()" (checkedChange)="hold(second, $event)" /> Dialog</label>
+        </div>
         <div class="row">
-          <label class="lock"><ru-switch [checked]="!!first()" (checkedChange)="hold(first, $event)" /> Sheet</label>
-          <label class="lock"><ru-switch [checked]="!!second()" (checkedChange)="hold(second, $event)" /> Dialog</label>
           <span class="state" [class.on]="lock.locked()">{{ lock.locked() ? 'Page locked' : 'Page scrolls' }}</span>
         </div>
       </sc-section>
@@ -74,16 +76,16 @@ function liveRegion() {
   `,
 })
 export class ExtServicesPage {
-  protected readonly bell = ruBell;
-  protected readonly alert = ruTriangleAlert;
-  protected readonly lock = inject(RuScrollLock);
+  protected readonly bell = rubyBell;
+  protected readonly alert = rubyTriangleAlert;
+  protected readonly lock = inject(RubyScrollLock);
   protected readonly first = signal<(() => void) | null>(null);
   protected readonly second = signal<(() => void) | null>(null);
   protected readonly live = liveRegion();
   protected readonly pressed = signal(0);
 
-  private readonly announcer = inject(RuAnnouncer);
-  private readonly bp = inject(RuBreakpoints);
+  private readonly announcer = inject(RubyAnnouncer);
+  private readonly bp = inject(RubyBreakpoints);
 
   protected readonly facts = computed(() => [
     { name: 'Mobile', value: this.bp.isMobile() ? 'Yes' : 'No', on: this.bp.isMobile() },

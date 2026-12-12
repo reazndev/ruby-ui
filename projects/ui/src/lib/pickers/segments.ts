@@ -10,13 +10,13 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { RuContentSwap } from '../effects/content-swap';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { RuIndicator } from '../foundations/indicator';
-import { RuShape } from '../foundations/shape';
+import { RubyContentSwap } from '../effects/content-swap';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RubyIndicator } from '../foundations/indicator';
+import { RubyShape } from '../foundations/shape';
 
 /** One editable part of a time or date field: hours, minutes, day, month, year, AM/PM. */
-export interface RuSegmentSpec {
+export interface RubySegmentSpec {
   readonly key: string;
   /** Accessible name, e.g. "Hours". */
   readonly label: string;
@@ -36,7 +36,7 @@ export interface RuSegmentSpec {
  * - `tint`: the focused segment gets the selected tint.
  * - `thumb`: a raised thumb springs to the focused segment (sliding indicator).
  */
-export type RuSegmentsLook = 'tint' | 'thumb';
+export type RubySegmentsLook = 'tint' | 'thumb';
 
 /**
  * What a key press does to a segment. `advance` moves focus to the next segment. `dir` is the
@@ -57,7 +57,7 @@ const wrap = (v: number, min: number, max: number) => min + ((((v - min) % (max 
  * segment moves on once no further digit could fit), Backspace clears. Returns null for keys the
  * segment does not handle.
  */
-export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: string, key: string): SegmentStep | null {
+export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: string, key: string): SegmentStep | null {
   const step = (by: number): SegmentStep => ({ value: wrap((value ?? (by > 0 ? spec.min - 1 : spec.max + 1)) + by, spec.min, spec.max), buffer: '', advance: false, dir: Math.sign(by) });
   const big = Math.max(1, Math.round((spec.max - spec.min + 1) / 10));
   switch (key) {
@@ -99,12 +99,12 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
  * numbers roll in the direction of the step (sliding number), names slide; typed digits jump.
  */
 @Component({
-  selector: 'ru-segments',
-  imports: [RuSlidingNumber, RuContentSwap, RuIndicator, RuShape],
+  selector: 'ruby-segments',
+  imports: [RubySlidingNumber, RubyContentSwap, RubyIndicator, RubyShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-segments',
+    class: 'ruby-segments',
     '[attr.data-look]': 'look()',
     role: 'group',
     '[attr.aria-disabled]': 'disabled() || null',
@@ -113,12 +113,12 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
   },
   template: `
     @if (look() === 'thumb') {
-      <span class="ru-segment-thumb" [ruIndicator]="focusedEl()" ruShape data-layer="1" data-paint="quiet"></span>
+      <span class="ruby-segment-thumb" [rubyIndicator]="focusedEl()" rubyShape data-layer="1" data-paint="quiet"></span>
     }
     @for (spec of specs(); track spec.key; let i = $index) {
       <span
         #segment
-        class="ru-segment"
+        class="ruby-segment"
         role="spinbutton"
         [attr.tabindex]="disabled() ? -1 : 0"
         inputmode="numeric"
@@ -131,13 +131,13 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
         [attr.data-focused]="focused() === i ? '' : null"
         (focus)="focus(i)"
         (keydown)="key($event, i)"
-        >@if (values()[i] === null) {<span>{{ spec.placeholder }}</span>} @else if (spec.names) {<ru-content-swap
+        >@if (values()[i] === null) {<span>{{ spec.placeholder }}</span>} @else if (spec.names) {<ruby-content-swap
             [key]="values()[i]"
             [direction]="roll() ?? 1"
             axis="y"
             distance="0.7em"
-            >{{ text(spec, values()[i]) }}</ru-content-swap
-          >} @else {<ru-sliding-number
+            >{{ text(spec, values()[i]) }}</ruby-content-swap
+          >} @else {<ruby-sliding-number
             [value]="values()[i]!"
             [direction]="roll()"
             [max]="spec.max"
@@ -146,16 +146,16 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
           />}</span
       >
       @if (spec.separator) {
-        <span class="ru-segment-sep" aria-hidden="true">{{ spec.separator }}</span>
+        <span class="ruby-segment-sep" aria-hidden="true">{{ spec.separator }}</span>
       }
     }
   `,
   styleUrl: './segments.scss',
 })
-export class RuSegments {
-  readonly specs = input.required<readonly RuSegmentSpec[]>();
+export class RubySegments {
+  readonly specs = input.required<readonly RubySegmentSpec[]>();
   readonly values = model.required<(number | null)[]>();
-  readonly look = input<RuSegmentsLook>('tint');
+  readonly look = input<RubySegmentsLook>('tint');
   readonly disabled = input(false, { transform: booleanAttribute });
 
   protected readonly focused = signal<number | null>(null);
@@ -172,7 +172,7 @@ export class RuSegments {
     return last && last.values === this.values() ? last.dir : undefined;
   });
 
-  protected text(spec: RuSegmentSpec, value: number | null): string {
+  protected text(spec: RubySegmentSpec, value: number | null): string {
     if (value === null) return spec.placeholder;
     if (spec.names) return spec.names[value - spec.min];
     return String(value).padStart(spec.digits, '0');

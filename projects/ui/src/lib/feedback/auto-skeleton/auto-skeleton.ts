@@ -14,13 +14,13 @@ import {
   numberAttribute,
   untracked,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
-import { RuSkeletonStyleLoader } from '../skeleton-styles';
-import { RuBones } from './bones';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
+import { RubySkeletonStyleLoader } from '../skeleton-styles';
+import { RubyBones } from './bones';
 import { COVERED_ATTR, Rect, SKIP_ATTR, measureBones, revealPieces } from './measure';
 
 /** Host state for the global skeleton CSS: `pending` hides initial sample data, `loading` shows bones, `reveal` lets content in. */
-const STATE_ATTR = 'data-ru-skeleton';
+const STATE_ATTR = 'data-ruby-skeleton';
 /** A blurred glyph sharpens into the text: the text shadow's blur radius at the start, in px. */
 const TEXT_BLUR = 3;
 /** Blocks (buttons, images, avatars) come in from this blur, in px. */
@@ -28,10 +28,10 @@ const BLOCK_BLUR = 1.8;
 const FOCUSABLE_TAGS = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary']);
 
 /** The side the content comes in from when loading ends; `center` spreads out from the middle. */
-export type RuSkeletonFrom = 'top' | 'bottom' | 'left' | 'right' | 'center';
+export type RubySkeletonFrom = 'top' | 'bottom' | 'left' | 'right' | 'center';
 
 /** How far along the reveal a box starts, 0 to 1: its nearest edge's distance from where the reveal starts. */
-function revealAt(box: Rect, from: RuSkeletonFrom, width: number, height: number): number {
+function revealAt(box: Rect, from: RubySkeletonFrom, width: number, height: number): number {
   const clamp = (v: number) => Math.min(1, Math.max(0, v));
   switch (from) {
     case 'bottom':
@@ -112,7 +112,7 @@ type Placement = { rect: DOMRect; clipPath: string } | null;
  * then every layer is written, so regions never force a layout one after another. Scroll events
  * already come at most once per frame and before paint, so the layers move in the same frame.
  */
-const tracked = new Set<RuAutoSkeleton>();
+const tracked = new Set<RubyAutoSkeleton>();
 let bodyObserver: ResizeObserver | undefined;
 
 function syncTracked(): void {
@@ -125,7 +125,7 @@ function remeasureTracked(): void {
   syncTracked();
 }
 
-function track(region: RuAutoSkeleton): void {
+function track(region: RubyAutoSkeleton): void {
   if (!tracked.size) {
     window.addEventListener('scroll', syncTracked, { capture: true, passive: true });
     window.addEventListener('resize', remeasureTracked, { passive: true });
@@ -135,7 +135,7 @@ function track(region: RuAutoSkeleton): void {
   tracked.add(region);
 }
 
-function untrack(region: RuAutoSkeleton): void {
+function untrack(region: RubyAutoSkeleton): void {
   if (!tracked.delete(region) || tracked.size) return;
   window.removeEventListener('scroll', syncTracked, { capture: true });
   window.removeEventListener('resize', remeasureTracked);
@@ -144,19 +144,19 @@ function untrack(region: RuAutoSkeleton): void {
 }
 
 /**
- * Turns real content into its own skeleton while `ruSkeleton` is true. The content keeps its layout,
+ * Turns real content into its own skeleton while `rubySkeleton` is true. The content keeps its layout,
  * invisible, and each line of text, image, icon, avatar and control is drawn as a bone of the same
  * size and corners, so nothing moves when the data arrives. Render the content with sample data
  * while loading (see `skeletonSamples`). One light sweep crosses every bone of the region; it holds
- * still at Instant. When loading ends, the bones dissolve from one side (`ruSkeletonFrom`, top by
+ * still at Instant. When loading ends, the bones dissolve from one side (`rubySkeletonFrom`, top by
  * default) and the content sharpens in where each bone was.
  *
- *   <article [ruSkeleton]="loading()">…</article>
- *   <span ruSkeletonSkip>Revenue</span>     stays as it is while loading
- *   <div ruBone="50%">…</div>               one bone for the whole element, with its own radius
+ *   <article [rubySkeleton]="loading()">…</article>
+ *   <span rubySkeletonSkip>Revenue</span>     stays as it is while loading
+ *   <div rubyBone="50%">…</div>               one bone for the whole element, with its own radius
  *
- * A short delay (`ruSkeletonDelay`, default 150 ms) prevents fast loads from flashing bones, and
- * `ruSkeletonMinDuration` (default 400 ms) keeps bones visible long enough not to blink once shown.
+ * A short delay (`rubySkeletonDelay`, default 150 ms) prevents fast loads from flashing bones, and
+ * `rubySkeletonMinDuration` (default 400 ms) keeps bones visible long enough not to blink once shown.
  * Both remain active at Instant so reduced-motion users never get rapid flicker. The bone layer is
  * portaled onto `document.body` so the host's child list (`:last-child`) and stacking are untouched.
  *
@@ -164,25 +164,25 @@ function untrack(region: RuAutoSkeleton): void {
  * from assistive tech.
  */
 @Directive({
-  selector: '[ruSkeleton]',
-  exportAs: 'ruSkeleton',
+  selector: '[rubySkeleton]',
+  exportAs: 'rubySkeleton',
 })
-export class RuAutoSkeleton {
-  readonly loading = input(false, { alias: 'ruSkeleton', transform: booleanAttribute });
+export class RubyAutoSkeleton {
+  readonly loading = input(false, { alias: 'rubySkeleton', transform: booleanAttribute });
   /** Wait this long (ms) before showing bones, so fast loads never flash. */
-  readonly delay = input(150, { alias: 'ruSkeletonDelay', transform: numberAttribute });
+  readonly delay = input(150, { alias: 'rubySkeletonDelay', transform: numberAttribute });
   /** Once bones appear, keep them at least this long (ms) so they never blink. */
-  readonly minDuration = input(400, { alias: 'ruSkeletonMinDuration', transform: numberAttribute });
+  readonly minDuration = input(400, { alias: 'rubySkeletonMinDuration', transform: numberAttribute });
   /** Where the content comes in from when loading ends: a side, or `center` to spread out from the middle. */
-  readonly from = input<RuSkeletonFrom>('top', { alias: 'ruSkeletonFrom' });
+  readonly from = input<RubySkeletonFrom>('top', { alias: 'rubySkeletonFrom' });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly appRef = inject(ApplicationRef);
   private readonly environmentInjector = inject(EnvironmentInjector);
   private readonly injector = inject(Injector);
 
-  private bones: ComponentRef<RuBones> | null = null;
+  private bones: ComponentRef<RubyBones> | null = null;
   private covered: HTMLElement[] = [];
   private inert: HTMLElement[] = [];
   private savedTabIndex: string | null | undefined;
@@ -200,7 +200,7 @@ export class RuAutoSkeleton {
   private mutations?: MutationObserver;
 
   constructor() {
-    inject(RuSkeletonStyleLoader).load();
+    inject(RubySkeletonStyleLoader).load();
     afterRenderEffect({
       write: () => {
         const loading = this.loading();
@@ -290,7 +290,7 @@ export class RuAutoSkeleton {
   private showBones(fadeIn: boolean): void {
     this.clearDelayTimer();
     this.stopAnimations();
-    const fade = fadeIn ? this.motion.ms(RU_DURATION.hover) : 0;
+    const fade = fadeIn ? this.motion.ms(RUBY_DURATION.hover) : 0;
     this.setState(fade ? 'cover' : 'loading');
     this.shownAt = performance.now();
     this.bones ??= this.createBones();
@@ -308,7 +308,7 @@ export class RuAutoSkeleton {
    * so it applies only once the fade is done.
    */
   private crossFade(layer: HTMLElement, duration: number): void {
-    const options = { duration, easing: RU_EASE.out, fill: 'forwards' as const };
+    const options = { duration, easing: RUBY_EASE.out, fill: 'forwards' as const };
     const bones = layer.animate([{ opacity: 0 }, {}], options);
     this.track(bones);
     revealPieces(this.host, layer).forEach((piece) =>
@@ -321,10 +321,10 @@ export class RuAutoSkeleton {
     }, () => {});
   }
 
-  private createBones(): ComponentRef<RuBones> {
-    const el = document.createElement('ru-bones');
-    const ref = createComponent(RuBones, { environmentInjector: this.environmentInjector, elementInjector: this.injector, hostElement: el });
-    ref.setInput('ruShape', ref.instance.kind);
+  private createBones(): ComponentRef<RubyBones> {
+    const el = document.createElement('ruby-bones');
+    const ref = createComponent(RubyBones, { environmentInjector: this.environmentInjector, elementInjector: this.injector, hostElement: el });
+    ref.setInput('rubyShape', ref.instance.kind);
     this.appRef.attachView(ref.hostView);
     document.body.append(el);
     ref.changeDetectorRef.detectChanges();
@@ -416,7 +416,7 @@ export class RuAutoSkeleton {
 
   /**
    * The sample content cannot be focused, clicked or read while loading; only the region's busy
-   * state and any `[ruSkeletonSkip]` controls stay reachable.
+   * state and any `[rubySkeletonSkip]` controls stay reachable.
    */
   private setInert(): void {
     if (this.savedTabIndex === undefined) {
@@ -449,8 +449,8 @@ export class RuAutoSkeleton {
     this.stopAnimations();
     this.release();
     const layer = this.bones?.location.nativeElement as HTMLElement | undefined;
-    const spread = this.motion.ms(RU_DURATION.move);
-    const enter = this.motion.ms(RU_DURATION.enter);
+    const spread = this.motion.ms(RUBY_DURATION.move);
+    const enter = this.motion.ms(RUBY_DURATION.enter);
     if (!layer || !enter) {
       this.finish();
       return;
@@ -466,7 +466,7 @@ export class RuAutoSkeleton {
     const colors = pieces.map((p) => (p.block ? '' : getComputedStyle(p.el).color));
     this.setState('reveal');
     pieces.forEach((piece, i) => {
-      const options = { duration: enter, delay: spread * revealAt(piece.box, from, width, height), easing: RU_EASE.out, fill: 'backwards' as const };
+      const options = { duration: enter, delay: spread * revealAt(piece.box, from, width, height), easing: RUBY_EASE.out, fill: 'backwards' as const };
       const keyframes = piece.block
         ? [{ opacity: 0, filter: `blur(${BLOCK_BLUR}px)` }, { opacity: 1, filter: 'blur(0px)' }]
         : [
@@ -478,7 +478,7 @@ export class RuAutoSkeleton {
     });
     // A soft front passes over the bones in step with the pieces: a bone starts to go as its piece
     // starts to come in, and is gone in a hover's time, while the piece eases in behind it.
-    const fade = this.motion.ms(RU_DURATION.hover);
+    const fade = this.motion.ms(RUBY_DURATION.hover);
     const front = this.sweepFront(layer, from, width, height, spread, fade);
     this.track(front);
     front.finished.then(() => this.finish(), () => {});
@@ -488,7 +488,7 @@ export class RuAutoSkeleton {
    * The mask that clears the bones: a linear front from a side, or a growing hole from the middle.
    * Its leading edge travels the region in `spread`, and each bone is gone `fade` after it reaches it.
    */
-  private sweepFront(layer: HTMLElement, from: RuSkeletonFrom, width: number, height: number, spread: number, fade: number): Animation {
+  private sweepFront(layer: HTMLElement, from: RubySkeletonFrom, width: number, height: number, spread: number, fade: number): Animation {
     const timing = { duration: spread + fade, easing: 'linear', fill: 'forwards' as const };
     if (from === 'center') {
       const reach = Math.hypot(width, height) / 2;

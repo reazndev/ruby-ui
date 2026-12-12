@@ -1,28 +1,28 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
 import { NgpToast, NgpToastManager, injectToastContextSignal } from 'ng-primitives/toast';
 import { motionBlur } from '../../foundations/motion/effects';
-import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
-import type { RuToastData } from './toaster';
-import { RuToastCard } from './toast-card';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import type { RubyToastData } from './toaster';
+import { RubyToastCard } from './toast-card';
 
-export interface RuToastContext {
-  data: RuToastData;
+export interface RubyToastContext {
+  data: RubyToastData;
 }
 
 /**
- * One toast in the toaster's stack. `RuToaster.show()` creates it; it is not used in templates.
+ * One toast in the toaster's stack. `RubyToaster.show()` creates it; it is not used in templates.
  * ng-primitives runs the stack (order, offsets, timers, swipe); this adds the look and the motion:
  * enter from the edge with the spring, tuck behind when collapsed, leave toward the edge or along
  * the swipe, with a short motion blur on the way.
  */
 @Component({
-  selector: 'ru-toast',
-  imports: [RuToastCard],
+  selector: 'ruby-toast',
+  imports: [RubyToastCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NgpToast],
   template: `
     @let c = context();
-    <ru-toast-card
+    <ruby-toast-card
       [status]="c.data.status ?? 'neutral'"
       [heading]="c.data.title"
       [actionLabel]="c.data.action?.label"
@@ -33,17 +33,17 @@ export interface RuToastContext {
   `,
   styleUrl: './toast.scss',
 })
-export class RuToast {
+export class RubyToast {
   protected readonly toast = inject(NgpToast);
-  protected readonly context = injectToastContextSignal<RuToastContext>();
+  protected readonly context = injectToastContextSignal<RubyToastContext>();
   private readonly manager = inject(NgpToastManager);
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   /** Whether the stack is spread out, read from NgpToast's public `data-expanded` attribute. */
   protected readonly expanded = signal(false);
 
   constructor() {
-    afterNextRender(() => motionBlur(this.host, this.motion.ms(RU_DURATION.enter), 1.6, 'y'));
+    afterNextRender(() => motionBlur(this.host, this.motion.ms(RUBY_DURATION.enter), 1.6, 'y'));
     const spread = new MutationObserver(() => this.expanded.set(this.host.getAttribute('data-expanded') === 'true'));
     spread.observe(this.host, { attributes: true, attributeFilter: ['data-expanded'] });
     // Blur along the way out: sideways after a sideways swipe, otherwise toward the edge.
@@ -51,7 +51,7 @@ export class RuToast {
       if (!this.host.hasAttribute('data-exit')) return;
       exits.disconnect();
       const dir = this.host.getAttribute('data-swipe-direction');
-      motionBlur(this.host, this.motion.ms(RU_DURATION.move), 1.6, dir === 'left' || dir === 'right' ? 'x' : 'y');
+      motionBlur(this.host, this.motion.ms(RUBY_DURATION.move), 1.6, dir === 'left' || dir === 'right' ? 'x' : 'y');
     });
     exits.observe(this.host, { attributes: true, attributeFilter: ['data-exit'] });
     // Keyboard focus inside a toast spreads the stack like hover does, which shows every toast's

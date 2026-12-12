@@ -1,8 +1,8 @@
 ---
 name: Drawer
 group: Overlays
-classes: [RuDrawer]
-selectors: [ru-drawer]
+classes: [RubyDrawer]
+selectors: [ruby-drawer]
 showcase: /ovl-drawer
 summary: A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
 layer: +1 (handle is −1)
@@ -26,18 +26,18 @@ snaps to fractions of its size, or closes when dragged past the lowest point.
 ## Quick start
 
 ```ts
-import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
-// imports: [RU_DIALOG, RuButton, RuDrawer]
+import { RubyDrawerImports, RubyButtonImports, rubyMapPin } from '@reazndev/ruby-ui';
+// imports: [RubyDrawerImports, RubyButtonImports]
 ```
 
 ```html
-<button ruButton [icon]="mapPin" [ruDialogTrigger]="details">Details</button>
+<button rubyButton [icon]="mapPin" [rubyDialogTrigger]="details">Details</button>
 
 <ng-template #details>
-  <ru-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
+  <ruby-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
     <p>Opening hours, rooms and the price for each one.</p>
-    <div class="row end"><button ruButton variant="primary" ruDialogClose>Book</button></div>
-  </ru-drawer>
+    <div class="row end"><button rubyButton variant="primary" rubyDialogClose>Book</button></div>
+  </ruby-drawer>
 </ng-template>
 ```
 
@@ -46,7 +46,7 @@ import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-drawer` | `side: 'bottom' \| 'right' = 'bottom'`<br>`snapPoints: readonly number[] = [1]`<br>`label: string = –` |
+| `ruby-drawer` | `side: 'bottom' \| 'right' = 'bottom'`<br>`snapPoints: readonly number[] = [1]`<br>`label: string = –` |
 <!-- api:end -->
 
 ## Options
@@ -55,7 +55,7 @@ import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
 | --- | --- | --- |
 | `side` | `bottom` (default), `right` | `bottom` attaches to the edge with a handle. `right` floats with a margin |
 | `snapPoints` | `[1]` (default), `[0.45, 1]`, `[0.3, 0.6, 1]` | Visible fractions of the panel, smallest first. `1` is fully open |
-| `label` | string | The accessible name. Required unless the content has a `ruDialogTitle` |
+| `label` | string | The accessible name. Required unless the content has a `rubyDialogTitle` |
 
 - `[1]` is a plain sheet: drag down to close.
 - Each snap point is a fraction of the panel's height (bottom) or width (right), not pixels.
@@ -64,23 +64,23 @@ import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Side panel for filters -->
-<button ruButton [icon]="filter" [ruDialogTrigger]="filters">Filters</button>
+<button rubyButton [icon]="filter" [rubyDialogTrigger]="filters">Filters</button>
 
 <ng-template #filters>
-  <ru-drawer side="right" label="Filters">
+  <ruby-drawer side="right" label="Filters">
     <p class="title">Filters</p>
     <!-- controls go here -->
-  </ru-drawer>
+  </ruby-drawer>
 </ng-template>
 ```
 
 ```html
 <!-- A control inside the sheet that must not start a drag -->
-<ru-drawer label="Price">
+<ruby-drawer label="Price">
   <div data-no-drag>
     <!-- a slider or a map goes here -->
   </div>
-</ru-drawer>
+</ruby-drawer>
 ```
 
 ## Design advice
@@ -108,4 +108,4 @@ import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
   elements. Put a slider or map behind `data-no-drag` if it must take its own gestures.
 - A drag does not start while the content is scrolled down. Scroll first.
 - Write snap points smallest first. The drawer snaps through them in the order given.
-- Give the sheet a name: either `label` or a `ruDialogTitle` inside it.
+- Give the sheet a name: either `label` or a `rubyDialogTitle` inside it.

@@ -1,99 +1,115 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuButton,
-  RuButtonSize,
-  RuButtonVariant,
-  RuLayer,
-  RuSegmented,
-  RuShape,
-  RuSwitch,
-  RuToggle,
-  ruArrowRight,
-  ruPlus,
-  ruTrash2,
-  ruUpload,
+  RubyButton,
+  RubyButtonSize,
+  RubyButtonVariant,
+  RubyLayer,
+  RubySegmented,
+  RubyShape,
+  RubySwitch,
+  RubyToggle,
+  rubyArrowRight,
+  rubyPlus,
+  rubyTrash2,
+  rubyUpload,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-button-page',
-  imports: [SC_KIT, RuButton, RuShape, RuLayer, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubyButton, RubyShape, RubyLayer, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Button" lede="Primary and danger wear the pillow cap; secondary is a quiet neutral fill.">
-      <sc-section title="Variants">
-        <button ruButton variant="primary" [icon]="plus">New</button>
-        <button ruButton variant="secondary">Cancel</button>
-        <button ruButton variant="ghost">Skip</button>
-        <button ruButton variant="danger" [icon]="trash">Delete</button>
+    <sc-page title="Button" lede="Use a button to run an action, submit a form or open a dialog.">
+      <sc-section>
+        <button rubyButton variant="primary">Save</button>
+        <button rubyButton variant="secondary">Cancel</button>
+        <button rubyButton variant="ghost">Skip</button>
+        <button rubyButton variant="danger" [icon]="trash">Delete</button>
       </sc-section>
 
-      <sc-section title="Quiet button across surfaces">
+      <sc-section title="Buttons on different surfaces">
         <div class="surfaces">
-          <div class="surface" ruShape ruLayer="0">
+          <div class="surface" rubyShape rubyLayer="0">
             <span class="tag">Ground (0)</span>
             <div class="row">
-              <button ruButton>Cancel</button>
-              <button ruButton variant="primary">Save</button>
+              <button rubyButton>Cancel</button>
+              <button rubyButton variant="primary">Save</button>
             </div>
           </div>
-          <div class="surface" ruShape ruLayer="-1">
+          <div class="surface" rubyShape rubyLayer="-1">
             <span class="tag">Card (−1)</span>
             <div class="row">
-              <button ruButton>Cancel</button>
-              <button ruButton variant="primary">Save</button>
+              <button rubyButton>Cancel</button>
+              <button rubyButton variant="primary">Save</button>
             </div>
           </div>
-          <div class="surface" ruShape ruLayer="-2">
+          <div class="surface" rubyShape rubyLayer="-2">
             <span class="tag">Well (−2)</span>
             <div class="row">
-              <button ruButton>Cancel</button>
-              <button ruButton variant="primary">Save</button>
+              <button rubyButton>Cancel</button>
+              <button rubyButton variant="primary">Save</button>
             </div>
           </div>
-          <div class="surface" ruShape ruLayer="1">
+          <div class="surface" rubyShape rubyLayer="1">
             <span class="tag">Dialog (+1)</span>
             <div class="row">
-              <button ruButton>Cancel</button>
-              <button ruButton variant="primary">Save</button>
+              <button rubyButton>Cancel</button>
+              <button rubyButton variant="primary">Save</button>
             </div>
           </div>
         </div>
       </sc-section>
 
       <sc-section title="Sizes">
-        <button ruButton variant="primary" size="sm">Small</button>
-        <button ruButton variant="primary">Medium</button>
-        <button ruButton variant="primary" size="lg">Large</button>
-        <button ruButton size="sm">Small</button>
-        <button ruButton>Medium</button>
-        <button ruButton size="lg">Large</button>
+        <button rubyButton variant="primary" size="sm">Small</button>
+        <button rubyButton variant="primary">Medium</button>
+        <button rubyButton variant="primary" size="lg">Large</button>
+        <button rubyButton size="sm">Small</button>
+        <button rubyButton>Medium</button>
+        <button rubyButton size="lg">Large</button>
       </sc-section>
 
       <sc-section title="Icons">
-        <button ruButton variant="primary" [icon]="upload">Upload</button>
-        <button ruButton [iconEnd]="arrow">Continue</button>
-        <a ruButton variant="ghost" href="#" [iconEnd]="arrow" (click)="$event.preventDefault()">Docs</a>
+        <button rubyButton variant="primary" [icon]="upload">Upload</button>
+        <button rubyButton [iconEnd]="arrow">Continue</button>
+        <a rubyButton variant="ghost" href="#" [iconEnd]="arrow" (click)="$event.preventDefault()">Docs</a>
       </sc-section>
 
-      <sc-section title="Loading">
-        <button ruButton variant="primary" [loading]="loading()" (click)="load()">Publish</button>
-        <button ruButton [loading]="loading()" (click)="load()">Save changes</button>
-        <button ruButton variant="danger" size="sm" [loading]="loading()" (click)="load()">Remove</button>
+      <sc-section title="Loading" description="Click any button to see how the loading state blocks a second submission.">
+        <button rubyButton variant="primary" [loading]="loading()" (click)="load()">Publish</button>
+        <button rubyButton [loading]="loading()" (click)="load()">Save changes</button>
+        <button rubyButton variant="danger" size="sm" [loading]="loading()" (click)="load()">Remove</button>
       </sc-section>
 
       <sc-section title="Disabled">
-        <button ruButton variant="primary" disabled>New</button>
-        <button ruButton disabled>Cancel</button>
-        <button ruButton variant="ghost" disabled>Skip</button>
-        <button ruButton variant="danger" disabled="soft">Delete</button>
+        <button rubyButton variant="primary" disabled>New</button>
+        <button rubyButton disabled>Cancel</button>
+        <button rubyButton variant="ghost" disabled>Skip</button>
+        <button rubyButton variant="danger" disabled="soft">Delete</button>
       </sc-section>
 
-      <sc-section title="Tweak">
+      <sc-section title="Playground">
+        <div class="controls">
+          <ruby-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant">
+            <button rubyToggle="primary">Primary</button>
+            <button rubyToggle="secondary">Secondary</button>
+            <button rubyToggle="ghost">Ghost</button>
+            <button rubyToggle="danger">Danger</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
+            <button rubyToggle="sm">Sm</button>
+            <button rubyToggle="md">Md</button>
+            <button rubyToggle="lg">Lg</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="showIcon">Icon</ruby-switch>
+          <ruby-switch [(checked)]="tweakLoading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="tweakDisabled">Disabled</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
             <button
-              ruButton
+              rubyButton
               [variant]="variant()"
               [size]="size()"
               [icon]="showIcon() ? plus : null"
@@ -102,22 +118,6 @@ import { SC_KIT } from '../../kit/kit';
             >
               Save changes
             </button>
-          </div>
-          <div class="controls">
-            <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant">
-              <button ruToggle="primary">Primary</button>
-              <button ruToggle="secondary">Secondary</button>
-              <button ruToggle="ghost">Ghost</button>
-              <button ruToggle="danger">Danger</button>
-            </ru-segmented>
-            <ru-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
-              <button ruToggle="sm">Sm</button>
-              <button ruToggle="md">Md</button>
-              <button ruToggle="lg">Lg</button>
-            </ru-segmented>
-            <ru-switch [(checked)]="showIcon">Icon</ru-switch>
-            <ru-switch [(checked)]="tweakLoading">Loading</ru-switch>
-            <ru-switch [(checked)]="tweakDisabled">Disabled</ru-switch>
           </div>
         </div>
       </sc-section>
@@ -134,14 +134,14 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class ActButtonPage {
-  protected readonly plus = ruPlus;
-  protected readonly trash = ruTrash2;
-  protected readonly upload = ruUpload;
-  protected readonly arrow = ruArrowRight;
+  protected readonly plus = rubyPlus;
+  protected readonly trash = rubyTrash2;
+  protected readonly upload = rubyUpload;
+  protected readonly arrow = rubyArrowRight;
   protected readonly loading = signal(false);
 
-  protected readonly variant = signal<RuButtonVariant>('secondary');
-  protected readonly size = signal<RuButtonSize>('md');
+  protected readonly variant = signal<RubyButtonVariant>('secondary');
+  protected readonly size = signal<RubyButtonSize>('md');
   protected readonly showIcon = signal(false);
   protected readonly tweakLoading = signal(false);
   protected readonly tweakDisabled = signal(false);

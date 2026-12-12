@@ -1,58 +1,58 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuAvatar, RuAvatarGroup, RuAvatarPerson, RuAvatarStatus } from '@reazndev/ruby-ui';
+import { RubyAvatar, RubyAvatarGroup, RubyAvatarPerson, RubyAvatarStatus } from '@reazndev/ruby-ui';
 import { TEAM } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 const PHOTOS: Record<number, string> = { 1: 'demo/pixel-orbs.jpg', 3: 'demo/pixel-dunes.jpg' };
-const CREW: RuAvatarPerson[] = TEAM.slice(0, 12).map(({ name }, i) => ({ name, src: PHOTOS[i] }));
-const STATUSES: RuAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'online'];
+const CREW: RubyAvatarPerson[] = TEAM.slice(0, 12).map(({ name }, i) => ({ name, src: PHOTOS[i] }));
+const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'online'];
 
 @Component({
   selector: 'sc-disp-avatar-page',
-  imports: [DISP_IMPORTS, RuAvatar, RuAvatarGroup],
+  imports: [DISP_IMPORTS, RubyAvatar, RubyAvatarGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Avatar" lede="Picture or initials; the status dot sits in a cut-out.">
       <sc-section title="Avatar">
         @for (p of people; track p.name) {
-          <ru-avatar [name]="p.name" [src]="p.src" [status]="p.status" [size]="44" />
+          <ruby-avatar [name]="p.name" [src]="p.src" [status]="p.status" [size]="44" />
         }
         @for (p of people.slice(0, 3); track p.name) {
-          <ru-avatar [name]="p.name" [src]="p.src" [status]="p.status" shape="square" [size]="44" />
+          <ruby-avatar [name]="p.name" [src]="p.src" [status]="p.status" shape="square" [size]="44" />
         }
       </sc-section>
 
       <sc-section title="Sizes">
         @for (s of sizes; track s) {
-          <ru-avatar [name]="people[2].name" status="online" [size]="s" />
+          <ruby-avatar [name]="people[2].name" status="online" [size]="s" />
         }
       </sc-section>
 
       <sc-section title="Group: hover or tab in to fan out">
+        <div class="controls">
+          <label class="ctrl">
+            <span>People</span>
+            <ruby-segmented [value]="count()" (valueChange)="count.set($event ?? 5)" aria-label="People">
+              @for (n of counts; track n) {
+                <button [rubyToggle]="n">{{ n }}</button>
+              }
+            </ruby-segmented>
+          </label>
+          <label class="ctrl">
+            <span>Size</span>
+            <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 40)" aria-label="Size">
+              @for (s of groupSizes; track s) {
+                <button [rubyToggle]="s">{{ s }}</button>
+              }
+            </ruby-segmented>
+          </label>
+          <ruby-switch [checked]="more()" (checkedChange)="more.set($event)">More count</ruby-switch>
+        </div>
         <div class="stack">
-          <div class="controls">
-            <label class="ctrl">
-              <span>People</span>
-              <ru-segmented [value]="count()" (valueChange)="count.set($event ?? 5)" aria-label="People">
-                @for (n of counts; track n) {
-                  <button [ruToggle]="n">{{ n }}</button>
-                }
-              </ru-segmented>
-            </label>
-            <label class="ctrl">
-              <span>Size</span>
-              <ru-segmented [value]="size()" (valueChange)="size.set($event ?? 40)" aria-label="Size">
-                @for (s of groupSizes; track s) {
-                  <button [ruToggle]="s">{{ s }}</button>
-                }
-              </ru-segmented>
-            </label>
-            <ru-switch [checked]="more()" (checkedChange)="more.set($event)">More count</ru-switch>
-          </div>
           <div class="groups">
-            <ru-avatar-group [people]="shown()" [total]="more() ? shown().length + 8 : 0" [size]="size()" />
-            <ru-avatar-group [people]="crew.slice(0, 2)" [size]="32" />
-            <ru-avatar-group [people]="crew" [total]="40" [size]="28" />
+            <ruby-avatar-group [people]="shown()" [total]="more() ? shown().length + 8 : 0" [size]="size()" />
+            <ruby-avatar-group [people]="crew.slice(0, 2)" [size]="32" />
+            <ruby-avatar-group [people]="crew" [total]="40" [size]="28" />
           </div>
         </div>
       </sc-section>

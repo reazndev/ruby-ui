@@ -1,12 +1,12 @@
 // ── Logo strip ──────────────────────────────────────────────────────────────
 
-.ru-logo-strip {
+.ruby-logo-strip {
   display: block;
   --marquee-gap: 48px;
   --marquee-fade: 64px;
 }
 
-.ru-logo {
+.ruby-logo {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -16,27 +16,27 @@
   white-space: nowrap;
   color: var(--fg-3);
 
-  ru-icon { font-size: 20px; }
+  ruby-icon { font-size: 20px; }
 }
 
 // ── Quotes ──────────────────────────────────────────────────────────────────
 
-.ru-quotes { display: block; }
+.ruby-quotes { display: block; }
 
-.ru-quotes-rows {
+.ruby-quotes-rows {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.ru-quotes-row {
+.ruby-quotes-row {
   --marquee-gap: 14px;
   --marquee-fade: 48px;
   // Room for the cards' drop shadows inside the marquee's clip.
   padding-block: 4px 10px;
 }
 
-.ru-quote-card {
+.ruby-quote-card {
   --card-pad: 18px 18px 16px;
   width: 300px;
   min-height: 140px;

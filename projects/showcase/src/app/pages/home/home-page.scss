@@ -13,7 +13,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-ru-segmented button { font-size: 13px; }
+ruby-segmented button { font-size: 13px; }
 
 // Stick within the gallery so the pill stays centred even when the sidebar becomes a drawer.
 .dock {
@@ -36,12 +36,12 @@ ru-segmented button { font-size: 13px; }
   pointer-events: auto;
   --s-drop: var(--f1-drop-lift);
 
-  code, [ruCopyButton]::before {
+  code, [rubyCopyButton]::before {
     font: 500 var(--command-size, 14px)/1 var(--font-mono, ui-monospace, monospace);
   }
 
   // Keep the command's width, including the icon and gap, while the label reads "Copied".
-  [ruCopyButton]::before {
+  [rubyCopyButton]::before {
     content: attr(aria-description);
     visibility: hidden;
     grid-area: 1 / 1;

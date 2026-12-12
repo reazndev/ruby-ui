@@ -14,7 +14,7 @@ import {
   inject,
   untracked,
 } from '@angular/core';
-import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
+import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
 
 /**
  * How far the caret smears behind itself while it travels: `per` pixels for each pixel of speed
@@ -37,13 +37,13 @@ const PASSWORD_DOT = '•';
 
 /** Global rules a directive cannot carry: the hidden native caret and the drawn one. */
 @Component({
-  selector: 'ru-smooth-caret-styles',
+  selector: 'ruby-smooth-caret-styles',
   template: '',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    input[data-ru-caret] { caret-color: transparent; }
-    .ru-caret {
+    input[data-ruby-caret] { caret-color: transparent; }
+    .ruby-caret {
       position: absolute;
       left: 0;
       top: 0;
@@ -56,20 +56,20 @@ const PASSWORD_DOT = '•';
       will-change: transform, width;
       transition: background-color var(--t-hover) var(--ease-out), opacity var(--t-hover) var(--ease-out);
     }
-    .ru-caret[data-on] { opacity: 1; }
+    .ruby-caret[data-on] { opacity: 1; }
   `,
 })
-class RuSmoothCaretStyles {}
+class RubySmoothCaretStyles {}
 
 @Injectable({ providedIn: 'root' })
-class RuSmoothCaretStyleLoader {
+class RubySmoothCaretStyleLoader {
   private readonly injector = inject(EnvironmentInjector);
   private loaded = false;
 
   load(): void {
     if (this.loaded) return;
     this.loaded = true;
-    createComponent(RuSmoothCaretStyles, { environmentInjector: this.injector });
+    createComponent(RubySmoothCaretStyles, { environmentInjector: this.injector });
   }
 }
 
@@ -79,25 +79,25 @@ class RuSmoothCaretStyleLoader {
  * keys, Home/End, mouse placement and IME composition. The native input stays the accessible
  * element; the drawn caret is `aria-hidden`. At Instant the native caret comes back.
  *
- *   <label class="field"><input ruSmoothCaret /></label>
+ *   <label class="field"><input rubySmoothCaret /></label>
  *
  * The caret is drawn in the input's parent, which becomes `position: relative` if it is static.
  * CSS: `--caret` (default `--focus`). A selection shows the native highlight and hides the caret.
  */
 @Directive({
-  selector: 'input[ruSmoothCaret]',
-  host: { '[attr.data-ru-caret]': 'on() ? "" : null' },
+  selector: 'input[rubySmoothCaret]',
+  host: { '[attr.data-ruby-caret]': 'on() ? "" : null' },
 })
-export class RuSmoothCaret {
+export class RubySmoothCaret {
   private readonly input: HTMLInputElement = inject(ElementRef<HTMLInputElement>).nativeElement;
   private readonly doc = inject(DOCUMENT);
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   protected readonly on = () => !this.motion.instant();
 
   private caret: HTMLElement | null = null;
   private mirror: HTMLElement | null = null;
   /** The caret's x, on the calm spring. */
-  private readonly x = new RuSpring(0, RU_BOUNCE.calm);
+  private readonly x = new RubySpring(0, RUBY_BOUNCE.calm);
   /** The last painted x, for the velocity that drives the smear. */
   private drawn = { x: 0, at: 0 };
   private target = { x: 0, top: 0, height: 0, size: 0 };
@@ -115,7 +115,7 @@ export class RuSmoothCaret {
   private resize: ResizeObserver | null = null;
 
   constructor() {
-    inject(RuSmoothCaretStyleLoader).load();
+    inject(RubySmoothCaretStyleLoader).load();
     const win = this.doc.defaultView!;
     const schedule = () => {
       if (this.queued || !this.caret) return;
@@ -147,7 +147,7 @@ export class RuSmoothCaret {
       if (!parent) return;
       if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
       this.caret = this.doc.createElement('span');
-      this.caret.className = 'ru-caret';
+      this.caret.className = 'ruby-caret';
       this.caret.setAttribute('aria-hidden', 'true');
       this.caret.setAttribute('data-transient', '');
       this.mirror = this.doc.createElement('span');
@@ -237,7 +237,7 @@ export class RuSmoothCaret {
    * changes, so it is home before the next key; under a frame and a half it jumps.
    */
   private travel(now: number, chars: number): number {
-    const full = this.motion.ms(RU_DURATION.move);
+    const full = this.motion.ms(RUBY_DURATION.move);
     if (this.pointer) {
       this.smear = 1;
       return full;
@@ -318,7 +318,7 @@ export class RuSmoothCaret {
   private paint(x: number, velocity: number): void {
     const caret = this.caret!;
     const { per, max } = STRETCH;
-    const duration = Math.max(1, this.motion.ms(RU_DURATION.move)) / 1000;
+    const duration = Math.max(1, this.motion.ms(RUBY_DURATION.move)) / 1000;
     const stretch = this.smear * Math.min(max, Math.abs(velocity) * duration * per);
     const left = x - (velocity > 0 ? stretch : 0);
     const right = x + (velocity < 0 ? stretch : 0);

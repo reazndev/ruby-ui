@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, inject, input } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../motion/motion';
 import { motionBlur } from '../motion/effects';
 import { layoutSize } from '../shape/box';
 
@@ -8,25 +8,25 @@ import { layoutSize } from '../shape/box';
  * nav, toggle groups and the action bar tooltip.
  *
  *   <div class="track">                       position: relative
- *     <span [ruIndicator]="activeButton"></span>
+ *     <span [rubyIndicator]="activeButton"></span>
  *     <button #a …>…</button>
  *   </div>
  *
  * The thumb is absolutely positioned in its offset parent and takes the item's position and size.
  * It snaps without animation on first layout and on resize, springs when the item changes, and
- * blurs along its path while travelling. Style it like any surface (`ruShape`, `ruLayer`).
+ * blurs along its path while travelling. Style it like any surface (`rubyShape`, `rubyLayer`).
  */
 @Directive({
-  selector: '[ruIndicator]',
-  exportAs: 'ruIndicator',
-  host: { class: 'ru-indicator', 'aria-hidden': 'true' },
+  selector: '[rubyIndicator]',
+  exportAs: 'rubyIndicator',
+  host: { class: 'ruby-indicator', 'aria-hidden': 'true' },
 })
-export class RuIndicator {
+export class RubyIndicator {
   /** The active item, or null to hide the thumb. */
-  readonly item = input<HTMLElement | ElementRef<HTMLElement> | null | undefined>(null, { alias: 'ruIndicator' });
+  readonly item = input<HTMLElement | ElementRef<HTMLElement> | null | undefined>(null, { alias: 'rubyIndicator' });
 
   private readonly thumb: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private observer: ResizeObserver | null = null;
   private observed: HTMLElement | null = null;
   private at: { x: number; y: number; w: number; h: number } | null = null;
@@ -37,7 +37,7 @@ export class RuIndicator {
       this.observer = new ResizeObserver((entries) => {
         if (this.frame) return;
         // A folding section moves later rows on every frame. Follow them before paint when
-        // only the track changed. Defer size changes to avoid a loop with ruShape's observer.
+        // only the track changed. Defer size changes to avoid a loop with rubyShape's observer.
         if (entries.every((entry) => entry.target !== this.observed)) {
           this.place(false);
           return;
@@ -89,7 +89,7 @@ export class RuIndicator {
       const dy = y - this.at.y;
       const axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
       const distance = Math.abs(axis === 'x' ? dx : dy);
-      motionBlur(this.thumb, this.motion.ms(RU_DURATION.move), Math.min(1.6, distance / 25), axis);
+      motionBlur(this.thumb, this.motion.ms(RUBY_DURATION.move), Math.min(1.6, distance / 25), axis);
     }
     this.thumb.toggleAttribute('data-still', !moving);
     Object.assign(this.thumb.style, {

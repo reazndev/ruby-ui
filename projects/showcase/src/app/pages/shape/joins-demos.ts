@@ -1,34 +1,34 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuIcon,
-  RuInteractive,
-  RuLayer,
-  RuShape,
+  RubyIcon,
+  RubyInteractive,
+  RubyLayer,
+  RubyShape,
   bridgeShape,
   edgeNotchShape,
   groupShape,
-  ruArrowUpDown,
-  ruBell,
-  ruHouse,
-  ruLink,
-  ruPlus,
-  ruSearch,
-  ruUnlink,
-  ruUser,
+  rubyArrowUpDown,
+  rubyBell,
+  rubyHouse,
+  rubyLink,
+  rubyPlus,
+  rubySearch,
+  rubyUnlink,
+  rubyUser,
 } from '@reazndev/ruby-ui';
 
 /** Joined group: boxes that touch fuse (with a concave step), a box apart rounds off by its gap. */
 @Component({
   selector: 'sc-group-demo',
-  imports: [RuShape, RuLayer],
+  imports: [RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="stack" [ruShape]="group" [ruShapeTargets]="[a, b, c]" ruLayer="-1">
+    <div class="stack" [rubyShape]="group" [rubyShapeTargets]="[a, b, c]" rubyLayer="-1">
       <div #a class="part">Wide</div>
       <div #b class="part narrow">Step</div>
       <div #c class="part split">Apart</div>
     </div>
-    <div class="row" [ruShape]="group" [ruShapeTargets]="[d, e, f]" ruLayer="1" ruPaint="control">
+    <div class="row" [rubyShape]="group" [rubyShapeTargets]="[d, e, f]" rubyLayer="1" rubyPaint="control">
       <span #d class="seg">Day</span>
       <span #e class="seg">Week</span>
       <span #f class="seg">Month</span>
@@ -51,23 +51,23 @@ export class GroupDemo {
 /** Bridge: two cards joined by a concave waist that pinches off. */
 @Component({
   selector: 'sc-bridge-demo',
-  imports: [RuShape, RuLayer, RuInteractive, RuIcon],
+  imports: [RubyShape, RubyLayer, RubyInteractive, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="pair" [ruShape]="bridge" [ruShapeTargets]="[top, bottom]" ruLayer="-1" #shape="ruShape">
+    <div class="pair" [rubyShape]="bridge" [rubyShapeTargets]="[top, bottom]" rubyLayer="-1" #shape="rubyShape">
       <div #top class="card"><span>From</span><b>1,250</b></div>
       <div #bottom class="card"><span>To</span><b>0.42</b></div>
     </div>
     <button
       class="round"
-      ruShape
-      ruInteractive
-      ruLayer="1"
-      ruPaint="control"
+      rubyShape
+      rubyInteractive
+      rubyLayer="1"
+      rubyPaint="control"
       [attr.aria-label]="joined() ? 'Pinch off' : 'Join'"
       (click)="toggle(shape)"
     >
-      <ru-icon [icon]="joined() ? unlink : link" morph="spring" />
+      <ruby-icon [icon]="joined() ? unlink : link" morph="spring" />
     </button>
   `,
   styles: `
@@ -81,11 +81,11 @@ export class GroupDemo {
 })
 export class BridgeDemo {
   protected readonly bridge = bridgeShape;
-  protected readonly link = ruLink;
-  protected readonly unlink = ruUnlink;
+  protected readonly link = rubyLink;
+  protected readonly unlink = rubyUnlink;
   protected readonly joined = signal(true);
 
-  protected toggle(shape: RuShape): void {
+  protected toggle(shape: RubyShape): void {
     this.joined.update((j) => !j);
     shape.animateTo({ '--neck': this.joined() ? 72 : 0 });
   }
@@ -94,22 +94,22 @@ export class BridgeDemo {
 /** Edge notch: a swap button between two cards, and a button cradled in a bottom bar's top edge. */
 @Component({
   selector: 'sc-edge-notch-demo',
-  imports: [RuShape, RuLayer, RuInteractive, RuIcon],
+  imports: [RubyShape, RubyLayer, RubyInteractive, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="swap">
-      <div class="card" [ruShape]="notch" [ruShapeTarget]="swap" ruLayer="-1"><span>Pay</span><b>1,250</b></div>
-      <div class="card" [ruShape]="notch" [ruShapeTarget]="swap" ruLayer="-1"><span>Get</span><b>0.42</b></div>
-      <button #swap class="swap-btn" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Swap">
-        <ru-icon [icon]="arrows" />
+      <div class="card" [rubyShape]="notch" [rubyShapeTarget]="swap" rubyLayer="-1"><span>Pay</span><b>1,250</b></div>
+      <div class="card" [rubyShape]="notch" [rubyShapeTarget]="swap" rubyLayer="-1"><span>Get</span><b>0.42</b></div>
+      <button #swap class="swap-btn" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control" aria-label="Swap">
+        <ruby-icon [icon]="arrows" />
       </button>
     </div>
     <div class="dock">
-      <nav class="bar" [ruShape]="notch" [ruShapeTarget]="add" ruLayer="-1">
-        <ru-icon [icon]="home" /><ru-icon [icon]="search" /><span></span><ru-icon [icon]="bell" /><ru-icon [icon]="user" />
+      <nav class="bar" [rubyShape]="notch" [rubyShapeTarget]="add" rubyLayer="-1">
+        <ruby-icon [icon]="home" /><ruby-icon [icon]="search" /><span></span><ruby-icon [icon]="bell" /><ruby-icon [icon]="user" />
       </nav>
-      <button #add class="add" ruShape ruInteractive ruLayer="1" ruPaint="primary" aria-label="New">
-        <ru-icon [icon]="plus" />
+      <button #add class="add" rubyShape rubyInteractive rubyLayer="1" rubyPaint="primary" aria-label="New">
+        <ruby-icon [icon]="plus" />
       </button>
     </div>
   `,
@@ -165,10 +165,10 @@ export class BridgeDemo {
 })
 export class EdgeNotchDemo {
   protected readonly notch = edgeNotchShape;
-  protected readonly arrows = ruArrowUpDown;
-  protected readonly plus = ruPlus;
-  protected readonly home = ruHouse;
-  protected readonly search = ruSearch;
-  protected readonly bell = ruBell;
-  protected readonly user = ruUser;
+  protected readonly arrows = rubyArrowUpDown;
+  protected readonly plus = rubyPlus;
+  protected readonly home = rubyHouse;
+  protected readonly search = rubySearch;
+  protected readonly bell = rubyBell;
+  protected readonly user = rubyUser;
 }

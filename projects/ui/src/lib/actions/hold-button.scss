@@ -1,10 +1,10 @@
 // Hold to confirm. The fill runs linearly for the hold time (--hold-ms, already speed-scaled) and
 // drains quickly on early release. Pill ends stay round, so the fill clips to the pill radius.
-.ru-hold {
+.ruby-hold {
   --hold-ink: color-mix(in oklab, var(--danger-solid), #000 30%);
   overflow: visible;
 
-  .ru-hold-fill {
+  .ruby-hold-fill {
     position: absolute;
     inset: 0;
     border-radius: inherit;
@@ -20,22 +20,22 @@
       transition: transform var(--t-move) var(--ease-out);
     }
   }
-  .ru-btn-body { position: relative; }
-  &[data-holding] .ru-hold-fill::before {
+  .ruby-btn-body { position: relative; }
+  &[data-holding] .ruby-hold-fill::before {
     transform: scaleX(1);
     transition: transform calc(var(--hold-ms) * 1ms) linear;
   }
   // Release the press when the hold completes.
-  &.ru-interactive[data-full]:not([data-disabled]) { scale: 1; }
+  &.ruby-interactive[data-full]:not([data-disabled]) { scale: 1; }
 
   // Both labels share one cell so arming never changes the width. Arming only happens at Instant
   // speed, so the swap is a plain visibility flip, which also hides the unused label from readers.
-  .ru-hold-label { display: inline-grid; place-items: center; }
-  .ru-hold-idle,
-  .ru-hold-confirm { grid-area: 1 / 1; }
-  .ru-hold-confirm { visibility: hidden; }
+  .ruby-hold-label { display: inline-grid; place-items: center; }
+  .ruby-hold-idle,
+  .ruby-hold-confirm { grid-area: 1 / 1; }
+  .ruby-hold-confirm { visibility: hidden; }
   &[data-arming] {
-    .ru-hold-idle { visibility: hidden; }
-    .ru-hold-confirm { visibility: visible; }
+    .ruby-hold-idle { visibility: hidden; }
+    .ruby-hold-confirm { visibility: visible; }
   }
 }

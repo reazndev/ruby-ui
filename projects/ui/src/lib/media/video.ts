@@ -11,11 +11,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgpSlider, NgpSliderRange, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
-import { RuIconButton } from '../actions/button';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { ruMaximize2, ruPause, ruPlay, ruVolume2, ruVolumeX } from '../icons/icons';
-import { RuAspectFrame } from '../layout/aspect-frame';
+import { RubyIconButton } from '../actions/button';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { rubyMaximize2, rubyPause, rubyPlay, rubyVolume2, rubyVolumeX } from '../icons/icons';
+import { RubyAspectFrame } from '../layout/aspect-frame';
 
 /** Idle time (ms) before the controls of a playing video fade. */
 const IDLE = 1800;
@@ -31,15 +31,15 @@ const clock = (s: number) => {
  * play button morphs between play and pause. Clicking the picture plays and pauses; the scrubber is
  * an ng-primitives slider (arrow keys seek).
  *
- *   <ru-video src="clip.webm" poster="clip.jpg" label="Product tour" ratio="16/10" />
+ *   <ruby-video src="clip.webm" poster="clip.jpg" label="Product tour" ratio="16/10" />
  */
 @Component({
-  selector: 'ru-video',
-  imports: [RuAspectFrame, RuIconButton, RuShape, RuLayer, NgpSlider, NgpSliderTrack, NgpSliderRange, NgpSliderThumb],
+  selector: 'ruby-video',
+  imports: [RubyAspectFrame, RubyIconButton, RubyShape, RubyLayer, NgpSlider, NgpSliderTrack, NgpSliderRange, NgpSliderThumb],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-video',
+    class: 'ruby-video',
     '[attr.data-playing]': 'playing() ? "" : null',
     '[attr.data-idle]': 'idle() ? "" : null',
     '(pointermove)': 'wake()',
@@ -47,7 +47,7 @@ const clock = (s: number) => {
     '(focusin)': 'wake()',
   },
   template: `
-    <ru-aspect-frame [ratio]="ratio()">
+    <ruby-aspect-frame [ratio]="ratio()">
       <video
         #video
         [src]="src()"
@@ -64,10 +64,10 @@ const clock = (s: number) => {
         (loadedmetadata)="duration.set(video.duration)"
         (volumechange)="muted.set(video.muted)"
       ></video>
-      <div class="ru-video-pill" ruShape ruLayer="1">
-        <button ruIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"></button>
+      <div class="ruby-video-pill" rubyShape rubyLayer="1">
+        <button rubyIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"></button>
         <div
-          class="ru-video-scrub"
+          class="ruby-video-scrub"
           ngpSlider
           [ngpSliderValue]="time()"
           [ngpSliderMax]="duration() || 1"
@@ -75,10 +75,10 @@ const clock = (s: number) => {
           (ngpSliderValueChange)="seek($event)"
           (pointerdown)="keyed.set(false)"
         >
-          <div class="ru-video-track" ngpSliderTrack>
-            <div class="ru-video-fill" ngpSliderRange></div>
+          <div class="ruby-video-track" ngpSliderTrack>
+            <div class="ruby-video-fill" ngpSliderRange></div>
             <span
-              class="ru-video-thumb"
+              class="ruby-video-thumb"
               ngpSliderThumb
               aria-label="Seek"
               [attr.aria-valuetext]="clock(time())"
@@ -88,15 +88,15 @@ const clock = (s: number) => {
             ></span>
           </div>
         </div>
-        <span class="ru-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
-        <button ruIconButton round size="sm" [icon]="muted() ? mutedIcon : soundIcon" [aria-label]="muted() ? 'Unmute' : 'Mute'" (click)="video.muted = !video.muted"></button>
-        <button ruIconButton round size="sm" [icon]="fullIcon" aria-label="Full screen" (click)="fullscreen()"></button>
+        <span class="ruby-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
+        <button rubyIconButton round size="sm" [icon]="muted() ? mutedIcon : soundIcon" [aria-label]="muted() ? 'Unmute' : 'Mute'" (click)="video.muted = !video.muted"></button>
+        <button rubyIconButton round size="sm" [icon]="fullIcon" aria-label="Full screen" (click)="fullscreen()"></button>
       </div>
-    </ru-aspect-frame>
+    </ruby-aspect-frame>
   `,
   styleUrl: './video.scss',
 })
-export class RuVideo {
+export class RubyVideo {
   readonly src = input.required<string>();
   readonly poster = input<string>('');
   /** Accessible name of the video. */
@@ -112,11 +112,11 @@ export class RuVideo {
   /** Arrow keys seek after a click focused the thumb: the slider still counts it as pointer focus. */
   protected readonly keyed = signal(false);
   protected readonly clock = clock;
-  protected readonly playIcon = ruPlay;
-  protected readonly pauseIcon = ruPause;
-  protected readonly soundIcon = ruVolume2;
-  protected readonly mutedIcon = ruVolumeX;
-  protected readonly fullIcon = ruMaximize2;
+  protected readonly playIcon = rubyPlay;
+  protected readonly pauseIcon = rubyPause;
+  protected readonly soundIcon = rubyVolume2;
+  protected readonly mutedIcon = rubyVolumeX;
+  protected readonly fullIcon = rubyMaximize2;
   private readonly videoRef = viewChild.required<ElementRef<HTMLVideoElement>>('video');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private timer: ReturnType<typeof setTimeout> | undefined;

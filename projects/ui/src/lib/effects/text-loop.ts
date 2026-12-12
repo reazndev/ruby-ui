@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal } from '@angular/core';
-import { RuMotion } from '../foundations/motion/motion';
-import { RuContentSwap } from './content-swap';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyContentSwap } from './content-swap';
 import { onScreen } from './on-screen';
 import { loadEffectStyles } from './styles';
 
@@ -9,23 +9,23 @@ import { loadEffectStyles } from './styles';
  * after another, and the width follows each word. Screen readers read the whole list once. It
  * stands still at Instant (and so with reduced motion) and pauses while off screen.
  *
- *   A component library that feels <ru-text-loop [words]="['tactile', 'quick', 'quiet']" />
+ *   A component library that feels <ruby-text-loop [words]="['tactile', 'quick', 'quiet']" />
  */
 @Component({
-  selector: 'ru-text-loop',
-  imports: [RuContentSwap],
+  selector: 'ruby-text-loop',
+  imports: [RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="ru-sr-only">{{ words().join(', ') }}</span>
-    <ru-content-swap aria-hidden="true" [key]="index()" [direction]="0">
+    <span class="ruby-sr-only">{{ words().join(', ') }}</span>
+    <ruby-content-swap aria-hidden="true" [key]="index()" [direction]="0">
       @for (letter of letters(); track letter.id) {
-        <span class="ru-loop-letter" [style.--i]="$index">{{ letter.char }}</span>
+        <span class="ruby-loop-letter" [style.--i]="$index">{{ letter.char }}</span>
       }
-    </ru-content-swap>
+    </ruby-content-swap>
   `,
-  host: { class: 'ru-text-loop' },
+  host: { class: 'ruby-text-loop' },
 })
-export class RuTextLoop {
+export class RubyTextLoop {
   readonly words = input.required<readonly string[]>();
   /** Time each word stays, in ms. Not scaled by the motion speed: it is reading time. */
   readonly interval = input(2600);
@@ -36,7 +36,7 @@ export class RuTextLoop {
 
   constructor() {
     loadEffectStyles();
-    const motion = inject(RuMotion);
+    const motion = inject(RubyMotion);
     const visible = onScreen(inject(ElementRef).nativeElement);
     effect((onCleanup) => {
       if (motion.instant() || !visible()) return;

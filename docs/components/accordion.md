@@ -1,8 +1,8 @@
 ---
 name: Accordion
 group: Disclosure and lists
-classes: [RuAccordion, RuAccordionItem]
-selectors: [ru-accordion, ru-accordion-item]
+classes: [RubyAccordion, RubyAccordionItem]
+selectors: [ruby-accordion, ruby-accordion-item]
 showcase: /disp-accordion
 summary: A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
 layer: −1 (stack and compact items), −1 well with a sunken open card (tray)
@@ -27,19 +27,19 @@ splits the stack and rounds every corner it touches.
 ## Quick start
 
 ```ts
-import { RU_ACCORDION } from '@reazndev/ruby-ui';
-// imports: [RU_ACCORDION]
+import { RubyAccordionImports } from '@reazndev/ruby-ui';
+// imports: [RubyAccordionImports]
 ```
 
 ```html
-<ru-accordion look="stack" type="multiple" [(value)]="open">
-  <ru-accordion-item value="payments" title="Payments" [icon]="ruCreditCard">
+<ruby-accordion look="stack" type="multiple" [(value)]="open">
+  <ruby-accordion-item value="payments" title="Payments" [icon]="rubyCreditCard">
     Cards, invoices and refunds.
-  </ru-accordion-item>
-  <ru-accordion-item value="alerts" title="Alerts" [icon]="ruBell">
+  </ruby-accordion-item>
+  <ruby-accordion-item value="alerts" title="Alerts" [icon]="rubyBell">
     Choose what pings you and when.
-  </ru-accordion-item>
-</ru-accordion>
+  </ruby-accordion-item>
+</ruby-accordion>
 ```
 
 ## API
@@ -47,8 +47,8 @@ import { RU_ACCORDION } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-accordion` (RuAccordion) | `look: 'stack' \| 'tray' \| 'compact' = 'stack'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange) |
-| `ru-accordion-item` (RuAccordionItem) | `title: string = required`<br>`icon: RuIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
+| `ruby-accordion` (RubyAccordion) | `look: 'stack' \| 'tray' \| 'compact' = 'stack'`<br>from primitive: type, value, collapsible, disabled<br>outputs from primitive: (valueChange) |
+| `ruby-accordion-item` (RubyAccordionItem) | `title: string = required`<br>`icon: RubyIconData = –`<br>`level: number = 3`<br>from primitive: value, disabled |
 <!-- api:end -->
 
 ## Options
@@ -68,20 +68,20 @@ import { RU_ACCORDION } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Single open, the first item open by default -->
-<ru-accordion [(value)]="open">
+<ruby-accordion [(value)]="open">
   @for (q of faq; track q.id) {
-    <ru-accordion-item [value]="q.id" [title]="q.question">{{ q.answer }}</ru-accordion-item>
+    <ruby-accordion-item [value]="q.id" [title]="q.question">{{ q.answer }}</ruby-accordion-item>
   }
-</ru-accordion>
+</ruby-accordion>
 
 <!-- Settings group in the tray look, with one locked item -->
-<ru-accordion look="tray" type="multiple" [value]="['alerts']">
-  <ru-accordion-item value="alerts" title="Alerts" [icon]="ruBell">Choose what pings you.</ru-accordion-item>
-  <ru-accordion-item value="vault" title="Vault" [icon]="ruLock" disabled>Locked by your admin.</ru-accordion-item>
-</ru-accordion>
+<ruby-accordion look="tray" type="multiple" [value]="['alerts']">
+  <ruby-accordion-item value="alerts" title="Alerts" [icon]="rubyBell">Choose what pings you.</ruby-accordion-item>
+  <ruby-accordion-item value="vault" title="Vault" [icon]="rubyLock" disabled>Locked by your admin.</ruby-accordion-item>
+</ruby-accordion>
 
 <!-- Heading level follows the page outline -->
-<ru-accordion-item [level]="2" value="billing" title="Billing">Invoices and refunds.</ru-accordion-item>
+<ruby-accordion-item [level]="2" value="billing" title="Billing">Invoices and refunds.</ruby-accordion-item>
 ```
 
 ## Design advice

@@ -1,8 +1,8 @@
 ---
 name: Description list
 group: Disclosure and lists
-classes: [RuDescriptionList]
-selectors: [ru-description-list]
+classes: [RubyDescriptionList]
+selectors: [ruby-description-list]
 showcase: /disp-description-list
 summary: Label and value pairs for details, settings and summaries, drawn as a well of rows or a grid of tiles
 layer: −1 (well surface), none (surface none)
@@ -25,16 +25,16 @@ a responsive grid of tiles.
 ## Quick start
 
 ```ts
-import { RuDescriptionList } from '@reazndev/ruby-ui';
-// imports: [RuDescriptionList]
+import { RubyDescriptionList } from '@reazndev/ruby-ui';
+// imports: [RubyDescriptionList]
 ```
 
 ```html
-<ru-description-list>
+<ruby-description-list>
   <div><dt>Plan</dt><dd>Pro, yearly</dd></div>
   <div><dt>Seats</dt><dd>18 of 25</dd></div>
   <div><dt>Renews</dt><dd>Dec 1, 2026</dd></div>
-</ru-description-list>
+</ruby-description-list>
 ```
 
 ## API
@@ -42,7 +42,7 @@ import { RuDescriptionList } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-description-list` | `layout: 'rows' \| 'tiles' = 'rows'`<br>`surface: 'well' \| 'none' = 'well'` |
+| `ruby-description-list` | `layout: 'rows' \| 'tiles' = 'rows'`<br>`surface: 'well' \| 'none' = 'well'` |
 <!-- api:end -->
 
 ## Options
@@ -61,26 +61,26 @@ import { RuDescriptionList } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Details inside a card: no second surface -->
-<ru-card>
-  <ru-description-list surface="none">
+<ruby-card>
+  <ruby-description-list surface="none">
     @for (p of pairs; track p.label) {
       <div><dt>{{ p.label }}</dt><dd>{{ p.value }}</dd></div>
     }
-  </ru-description-list>
-</ru-card>
+  </ruby-description-list>
+</ruby-card>
 
 <!-- Summary tiles -->
-<ru-description-list layout="tiles" surface="none">
+<ruby-description-list layout="tiles" surface="none">
   <div><dt>Revenue</dt><dd>$12.4k</dd></div>
   <div><dt>Orders</dt><dd>248</dd></div>
-</ru-description-list>
+</ruby-description-list>
 
 <!-- Loading: bones in the same layout, until the data arrives -->
-<ru-description-list [ruSkeleton]="loading()">
+<ruby-description-list [rubySkeleton]="loading()">
   @for (p of pairs(); track p.label) {
     <div><dt>{{ p.label }}</dt><dd>{{ p.value }}</dd></div>
   }
-</ru-description-list>
+</ruby-description-list>
 ```
 
 ## Design advice

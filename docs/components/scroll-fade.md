@@ -1,8 +1,8 @@
 ---
 name: Scroll fade
 group: Layout and surfaces
-classes: [RuScrollFade]
-selectors: [[ruScrollFade]]
+classes: [RubyScrollFade]
+selectors: [[rubyScrollFade]]
 showcase: /lay-scroll-area
 summary: A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area
 layer: none
@@ -16,7 +16,7 @@ A directive that fades the edges of a scroll container. The fade grows with the 
 ## Use it when / not when
 
 - A scroller you built (a tab row, an option list, a dialog body) that needs the fade but not the
-  thumb and focus: `ruScrollFade`.
+  thumb and focus: `rubyScrollFade`.
 - A panel that also needs the thumb, drag and a focusable viewport: [scroll-area](scroll-area.md).
   It uses this directive internally.
 - Content that fits its box: nothing to fade, no directive needed.
@@ -24,13 +24,13 @@ A directive that fades the edges of a scroll container. The fade grows with the 
 ## Quick start
 
 ```ts
-import { RuScrollFade } from '@reazndev/ruby-ui';
-// imports: [RuScrollFade]
+import { RubyScrollFade } from '@reazndev/ruby-ui';
+// imports: [RubyScrollFade]
 ```
 
 ```html
-<div class="tabs" ruScrollFade>…tabs…</div>
-<div class="list" ruScrollFade="y">…items…</div>
+<div class="tabs" rubyScrollFade>…tabs…</div>
+<div class="list" rubyScrollFade="y">…items…</div>
 ```
 
 ```css
@@ -44,15 +44,15 @@ import { RuScrollFade } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruScrollFade]` as ruScrollFade | `ruScrollFade: 'x' \| 'y' = 'x'`<br>`ruScrollFadeMask: boolean = true` |
+| `[rubyScrollFade]` as rubyScrollFade | `rubyScrollFade: 'x' \| 'y' = 'x'`<br>`rubyScrollFadeMask: boolean = true` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values, default | Meaning |
 |---|---|---|
-| `ruScrollFade` | `x` (default), `y` | The axis to fade. Attribute only, no value means `x` |
-| `ruScrollFadeMask` | `true` (default), `false` | `false` measures only: it writes the fade variables and draws no mask |
+| `rubyScrollFade` | `x` (default), `y` | The axis to fade. Attribute only, no value means `x` |
+| `rubyScrollFadeMask` | `true` (default), `false` | `false` measures only: it writes the fade variables and draws no mask |
 
 While the element can scroll that way, the host gets `--fade-start` and `--fade-end` (px, up to 28)
 and `data-fade-start` / `data-fade-end`.
@@ -61,11 +61,11 @@ and `data-fade-start` / `data-fade-end`.
 
 ```html
 <!-- An overlay outside the masked element reads the fade lengths -->
-<div class="row" ruScrollFade #fade="ruScrollFade">…tabs…</div>
+<div class="row" rubyScrollFade #fade="rubyScrollFade">…tabs…</div>
 <span class="more" [style.opacity]="fade.end() ? 1 : 0">More</span>
 
 <!-- Measure the edges without a mask -->
-<div class="list" ruScrollFade="y" [ruScrollFadeMask]="false">…</div>
+<div class="list" rubyScrollFade="y" [rubyScrollFadeMask]="false">…</div>
 ```
 
 ## Design advice

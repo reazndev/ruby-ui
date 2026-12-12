@@ -13,11 +13,11 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { RuMotion } from '../../foundations/motion/motion';
-import { RuIndicator } from '../../foundations/indicator/indicator';
+import { RubyMotion } from '../../foundations/motion/motion';
+import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 
-export interface RuTocItem {
+export interface RubyTocItem {
   /** The id of the heading in the page. */
   readonly id: string;
   readonly label: string;
@@ -30,21 +30,21 @@ export interface RuTocItem {
  * third of the scroller is current, and a ruby thumb slides to it along a −1 rail. Clicking a link
  * scrolls to its heading.
  *
- *   <ru-toc [items]="sections" [scrollRoot]="article" />
+ *   <ruby-toc [items]="sections" [scrollRoot]="article" />
  */
 @Component({
-  selector: 'ru-toc',
-  imports: [RuIndicator],
+  selector: 'ruby-toc',
+  imports: [RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './toc.scss',
   template: `
-    <nav #list class="ru-toc-list" [attr.aria-label]="label()">
-      <span class="ru-toc-thumb" [ruIndicator]="currentEl()"></span>
+    <nav #list class="ruby-toc-list" [attr.aria-label]="label()">
+      <span class="ruby-toc-thumb" [rubyIndicator]="currentEl()"></span>
       @for (item of items(); track item.id) {
         <a
           #link
-          class="ru-toc-link"
+          class="ruby-toc-link"
           [href]="'#' + item.id"
           [attr.data-level]="item.level ?? 1"
           [attr.aria-current]="current() === item.id ? 'location' : null"
@@ -54,10 +54,10 @@ export interface RuTocItem {
       }
     </nav>
   `,
-  host: { class: 'ru-toc' },
+  host: { class: 'ruby-toc' },
 })
-export class RuToc {
-  readonly items = input.required<readonly RuTocItem[]>();
+export class RubyToc {
+  readonly items = input.required<readonly RubyTocItem[]>();
   /** The element that scrolls; the window when empty. */
   readonly scrollRoot = input<HTMLElement | null>(null);
   readonly label = input('On this page');
@@ -69,13 +69,13 @@ export class RuToc {
     const i = this.items().findIndex((item) => item.id === this.current());
     return this.links()[i]?.nativeElement ?? null;
   });
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly doc = inject(ElementRef).nativeElement.ownerDocument as Document;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const zone = hoverZone(this.list().nativeElement, '.ru-toc-link');
+      const zone = hoverZone(this.list().nativeElement, '.ruby-toc-link');
       destroyRef.onDestroy(() => zone.destroy());
     });
     effect((onCleanup) => {

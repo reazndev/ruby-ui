@@ -57,9 +57,9 @@ export interface SurfaceOptions {
   maxFps?: number;
 }
 
-/** Optional debug sink: set `globalThis.ruPixelDebug = []` to collect draw costs in ms. */
+/** Optional debug sink: set `globalThis.rubyPixelDebug = []` to collect draw costs in ms. */
 interface DebugSink {
-  ruPixelDebug?: { name: string; ms: number }[];
+  rubyPixelDebug?: { name: string; ms: number }[];
 }
 
 export class PixelSurface {
@@ -131,7 +131,7 @@ export class PixelSurface {
   private cover(host: HTMLElement): HTMLCanvasElement {
     const canvas = host.ownerDocument.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
-    canvas.className = 'ru-pixel-canvas';
+    canvas.className = 'ruby-pixel-canvas';
     Object.assign(canvas.style, {
       position: 'absolute',
       inset: '0',
@@ -197,7 +197,7 @@ export class PixelSurface {
       viewTop: (rect?.top ?? 0) * dpr,
       viewHeight: innerHeight * dpr,
     });
-    (globalThis as DebugSink).ruPixelDebug?.push({ name: this.name, ms: performance.now() - t0 });
+    (globalThis as DebugSink).rubyPixelDebug?.push({ name: this.name, ms: performance.now() - t0 });
     if (more) this.invalidate();
     else this.last = 0;
   };

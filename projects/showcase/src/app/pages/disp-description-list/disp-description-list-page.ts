@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAutoSkeleton, RuCard, RuDescriptionLayout, RuDescriptionList, RuDescriptionSurface } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton, RubyCard, RubyDescriptionLayout, RubyDescriptionList, RubyDescriptionSurface } from '@reazndev/ruby-ui';
 import { REVIEWER } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 
@@ -17,73 +17,73 @@ const PAIRS: Pair[] = [
 
 @Component({
   selector: 'sc-disp-description-list-page',
-  imports: [DISP_IMPORTS, RuDescriptionList, RuCard, RuAutoSkeleton],
+  imports: [DISP_IMPORTS, RubyDescriptionList, RubyCard, RubyAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Description list" lede="Label and value pairs.">
       <sc-versions>
         <sc-version name="well" label="Rows in well · default">
-          <ru-description-list class="demo">
+          <ruby-description-list class="demo">
             @for (p of pairs; track p.k) {
               <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
             }
-          </ru-description-list>
+          </ruby-description-list>
         </sc-version>
         <sc-version name="none" label="Rows in card">
-          <ru-card class="demo">
-            <ru-description-list surface="none">
+          <ruby-card class="demo">
+            <ruby-description-list surface="none">
               @for (p of pairs; track p.k) {
                 <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
               }
-            </ru-description-list>
-          </ru-card>
+            </ruby-description-list>
+          </ruby-card>
         </sc-version>
         <sc-version name="tiles" label="Tiles">
-          <ru-card class="demo">
-            <ru-description-list layout="tiles" surface="none">
+          <ruby-card class="demo">
+            <ruby-description-list layout="tiles" surface="none">
               @for (p of pairs; track p.k) {
                 <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
               }
-            </ru-description-list>
-          </ru-card>
+            </ruby-description-list>
+          </ruby-card>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Settings">
+        <div class="controls">
+          <label class="ctrl">
+            <span>Layout</span>
+            <ruby-segmented [value]="layout()" (valueChange)="layout.set($event ?? 'rows')" aria-label="Layout">
+              <button rubyToggle="rows">rows</button>
+              <button rubyToggle="tiles">tiles</button>
+            </ruby-segmented>
+          </label>
+          <label class="ctrl">
+            <span>Surface</span>
+            <ruby-segmented [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface">
+              <button rubyToggle="well">well</button>
+              <button rubyToggle="none">none</button>
+            </ruby-segmented>
+          </label>
+          <ruby-switch [checked]="load.loading()" (checkedChange)="load.loading.set($event)">Loading</ruby-switch>
+        </div>
         <div class="stack">
-          <div class="controls">
-            <label class="ctrl">
-              <span>Layout</span>
-              <ru-segmented [value]="layout()" (valueChange)="layout.set($event ?? 'rows')" aria-label="Layout">
-                <button ruToggle="rows">rows</button>
-                <button ruToggle="tiles">tiles</button>
-              </ru-segmented>
-            </label>
-            <label class="ctrl">
-              <span>Surface</span>
-              <ru-segmented [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface">
-                <button ruToggle="well">well</button>
-                <button ruToggle="none">none</button>
-              </ru-segmented>
-            </label>
-            <ru-switch [checked]="load.loading()" (checkedChange)="load.loading.set($event)">Loading</ru-switch>
-          </div>
-          <ru-description-list class="demo" [layout]="layout()" [surface]="surface()" [ruSkeleton]="load.loading()">
+          <ruby-description-list class="demo" [layout]="layout()" [surface]="surface()" [rubySkeleton]="load.loading()">
             @for (p of load.items(); track $index) {
               <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
             }
-          </ru-description-list>
+          </ruby-description-list>
         </div>
       </sc-section>
 
       <sc-section title="Long values and one pair">
-        <ru-description-list class="demo">
+        <ruby-description-list class="demo">
           <div><dt>Webhook</dt><dd>https://hooks.example.com/workspaces/ruby-labs/deployments/production</dd></div>
           <div><dt>Owner</dt><dd>{{ reviewer.name }}, Design engineering, Lisbon office</dd></div>
-        </ru-description-list>
-        <ru-description-list class="demo">
+        </ruby-description-list>
+        <ruby-description-list class="demo">
           <div><dt>Status</dt><dd>Active</dd></div>
-        </ru-description-list>
+        </ruby-description-list>
       </sc-section>
     </sc-page>
   `,
@@ -92,7 +92,7 @@ const PAIRS: Pair[] = [
 export class DispDescriptionListPage {
   protected readonly reviewer = REVIEWER;
   protected readonly pairs = PAIRS;
-  protected readonly layout = signal<RuDescriptionLayout>('rows');
-  protected readonly surface = signal<RuDescriptionSurface>('well');
+  protected readonly layout = signal<RubyDescriptionLayout>('rows');
+  protected readonly surface = signal<RubyDescriptionSurface>('well');
   protected readonly load = demoLoad(PAIRS, { k: 'Label', v: 'Value text' });
 }

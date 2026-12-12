@@ -3,25 +3,25 @@
  * dependencies. Output is plain tokens, rendered as text spans, so code is never parsed as HTML.
  */
 
-export type RuCodeLang = 'ts' | 'html' | 'scss' | 'json' | 'bash' | 'text';
+export type RubyCodeLang = 'ts' | 'html' | 'scss' | 'json' | 'bash' | 'text';
 
 /** Token classes; the code styles color each one. */
-export type RuTokenKind = 'comment' | 'string' | 'keyword' | 'number' | 'fn' | 'type' | 'tag' | 'attr' | 'prop' | 'var' | 'punct';
+export type RubyTokenKind = 'comment' | 'string' | 'keyword' | 'number' | 'fn' | 'type' | 'tag' | 'attr' | 'prop' | 'var' | 'punct';
 
-export interface RuToken {
+export interface RubyToken {
   readonly text: string;
   /** Empty for plain text. */
-  readonly kind: RuTokenKind | '';
+  readonly kind: RubyTokenKind | '';
 }
 
-type Rule = readonly [RegExp, RuTokenKind];
+type Rule = readonly [RegExp, RubyTokenKind];
 
 const words = (list: string) => new RegExp(`\\b(?:${list.split(' ').join('|')})\\b`);
 
 const STRING = /'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"/;
 const C_COMMENT = /\/\/.*|\/\*[\s\S]*?\*\//;
 
-const RULES: Record<Exclude<RuCodeLang, 'text'>, readonly Rule[]> = {
+const RULES: Record<Exclude<RubyCodeLang, 'text'>, readonly Rule[]> = {
   ts: [
     [C_COMMENT, 'comment'],
     [/`(?:\\.|[^`\\])*`/, 'string'],
@@ -77,14 +77,14 @@ const RULES: Record<Exclude<RuCodeLang, 'text'>, readonly Rule[]> = {
 };
 
 /** One sticky regex per rule, compiled once per language. */
-const compiled = new Map<RuCodeLang, readonly (readonly [RegExp, RuTokenKind])[]>();
-function rulesFor(lang: Exclude<RuCodeLang, 'text'>) {
+const compiled = new Map<RubyCodeLang, readonly (readonly [RegExp, RubyTokenKind])[]>();
+function rulesFor(lang: Exclude<RubyCodeLang, 'text'>) {
   if (!compiled.has(lang)) compiled.set(lang, RULES[lang].map(([re, kind]) => [new RegExp(re.source, 'ym'), kind] as const));
   return compiled.get(lang)!;
 }
 
 /** The first rule that matches at `i`, or null. */
-function matchAt(rules: readonly (readonly [RegExp, RuTokenKind])[], code: string, i: number): RuToken | null {
+function matchAt(rules: readonly (readonly [RegExp, RubyTokenKind])[], code: string, i: number): RubyToken | null {
   for (const [re, kind] of rules) {
     re.lastIndex = i;
     const text = re.exec(code)?.[0];
@@ -94,10 +94,10 @@ function matchAt(rules: readonly (readonly [RegExp, RuTokenKind])[], code: strin
 }
 
 /** Splits code into tokens, scanning left to right; the first rule that matches wins. */
-function tokenize(code: string, lang: RuCodeLang): RuToken[] {
+function tokenize(code: string, lang: RubyCodeLang): RubyToken[] {
   if (lang === 'text') return [{ text: code, kind: '' }];
   const rules = rulesFor(lang);
-  const out: RuToken[] = [];
+  const out: RubyToken[] = [];
   let plain = '';
   let i = 0;
   while (i < code.length) {
@@ -116,8 +116,8 @@ function tokenize(code: string, lang: RuCodeLang): RuToken[] {
 }
 
 /** Highlights code and splits it into lines; tokens that span lines (block comments) are split too. */
-export function highlightLines(code: string, lang: RuCodeLang): RuToken[][] {
-  return tokenize(code, lang).reduce<RuToken[][]>(
+export function highlightLines(code: string, lang: RubyCodeLang): RubyToken[][] {
+  return tokenize(code, lang).reduce<RubyToken[][]>(
     (lines, token) => {
       token.text.split('\n').forEach((part, i) => {
         if (i > 0) lines.push([]);

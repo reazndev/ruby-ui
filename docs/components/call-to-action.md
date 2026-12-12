@@ -1,8 +1,8 @@
 ---
 name: Call to action
 group: Page blocks
-classes: [RuCtaBand]
-selectors: [ru-cta-band]
+classes: [RubyCtaBand]
+selectors: [ruby-cta-band]
 showcase: /blk-cta
 summary: A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page
 layer: −1 (ripple well) or +1 (ruby band)
@@ -24,14 +24,14 @@ either a sunken ripple field or a raised ruby surface.
 ## Quick start
 
 ```ts
-import { RuCtaBand } from '@reazndev/ruby-ui';
-// imports: [RuCtaBand, RuButton]
+import { RubyCtaBand } from '@reazndev/ruby-ui';
+// imports: [RubyCtaBand, RubyButton]
 ```
 
 ```html
-<ru-cta-band heading="Start building today" lede="Free while you try it. No card needed.">
-  <a ruButton variant="primary" size="lg" href="/start">Get started</a>
-</ru-cta-band>
+<ruby-cta-band heading="Start building today" lede="Free while you try it. No card needed.">
+  <a rubyButton variant="primary" size="lg" href="/start">Get started</a>
+</ruby-cta-band>
 ```
 
 ## API
@@ -39,11 +39,11 @@ import { RuCtaBand } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-cta-band` | `look: 'ripple' \| 'ruby' = 'ripple'` |
+| `ruby-cta-band` | `look: 'ripple' \| 'ruby' = 'ripple'` |
 <!-- api:end -->
 
 Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`) and the
-`ruBlockHead` slot.
+`rubyBlockHead` slot.
 
 ## Options
 
@@ -60,15 +60,15 @@ Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `al
 
 ```html
 <!-- Ruby band: the button is secondary, because the band is already ruby -->
-<ru-cta-band look="ruby" heading="Start building today" lede="Free while you try it.">
-  <a ruButton variant="secondary" size="lg" href="/start">Get started</a>
-</ru-cta-band>
+<ruby-cta-band look="ruby" heading="Start building today" lede="Free while you try it.">
+  <a rubyButton variant="secondary" size="lg" href="/start">Get started</a>
+</ruby-cta-band>
 
 <!-- Aside layout with two actions -->
-<ru-cta-band layout="aside" heading="Ready when you are" align="start">
-  <a ruButton variant="primary" href="/start">Get started</a>
-  <a ruButton variant="ghost" href="/contact">Talk to us</a>
-</ru-cta-band>
+<ruby-cta-band layout="aside" heading="Ready when you are" align="start">
+  <a rubyButton variant="primary" href="/start">Get started</a>
+  <a rubyButton variant="ghost" href="/contact">Talk to us</a>
+</ruby-cta-band>
 ```
 
 ## Design advice

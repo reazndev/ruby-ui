@@ -35,35 +35,35 @@
 // ---------------------------------------------------------------------------------------------
 // Layout
 // ---------------------------------------------------------------------------------------------
-.ru-chart {
+.ruby-chart {
   // Rings around dots and gaps between segments use the surface the chart sits on.
   --chart-surface: var(--surface);
   display: block;
   min-width: 0;
 }
-.ru-chart[data-mini] {
+.ruby-chart[data-mini] {
   display: inline-block;
   width: 120px;
   vertical-align: middle;
 }
 
-.ru-chart-frame {
+.ruby-chart-frame {
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
 }
-.ru-chart-frame[data-legend='side'] > .ru-chart-body {
+.ruby-chart-frame[data-legend='side'] > .ruby-chart-body {
   flex: 1 1 140px;
 }
-.ru-chart-frame[data-legend='side'] {
+.ruby-chart-frame[data-legend='side'] {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
 }
 
-.ru-chart-body {
+.ruby-chart-body {
   position: relative;
   min-width: 0;
   height: var(--chart-h, 240px);
@@ -78,15 +78,15 @@
     outline-offset: var(--focus-offset);
   }
 }
-.ru-donut .ru-chart-body {
+.ruby-donut .ruby-chart-body {
   height: var(--chart-h, 200px);
 }
-[data-mini] .ru-chart-body {
+[data-mini] .ruby-chart-body {
   height: var(--chart-h, 32px);
   border-radius: 6px;
 }
 
-.ru-chart-svg {
+.ruby-chart-svg {
   position: absolute;
   inset: 0;
   display: block;
@@ -96,7 +96,7 @@
 // ---------------------------------------------------------------------------------------------
 // Axes: hairline rows, quiet tabular numbers
 // ---------------------------------------------------------------------------------------------
-.ru-chart-grid {
+.ruby-chart-grid {
   line {
     stroke: var(--row-line);
     stroke-width: 1;
@@ -108,16 +108,16 @@
     font-variant-numeric: tabular-nums;
   }
   > * {
-    animation: ru-chart-fade var(--t-enter) var(--ease-out) backwards;
+    animation: ruby-chart-fade var(--t-enter) var(--ease-out) backwards;
   }
-  .ru-chart-cat {
+  .ruby-chart-cat {
     fill: var(--fg-2);
     font-size: 12px;
   }
 }
 
-.ru-chart-end-label,
-.ru-chart-value {
+.ruby-chart-end-label,
+.ruby-chart-value {
   fill: var(--fg-2);
   font: 600 12px/1 var(--font);
   font-variant-numeric: tabular-nums;
@@ -126,52 +126,52 @@
 // ---------------------------------------------------------------------------------------------
 // Marks
 // ---------------------------------------------------------------------------------------------
-.ru-chart-line {
+.ruby-chart-line {
   fill: none;
   stroke: var(--c);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ru-chart-wash {
+.ruby-chart-wash {
   transition: opacity var(--t-enter) var(--ease-out);
 
   &[data-off] {
     opacity: 0;
   }
 }
-[data-mini] .ru-chart-line {
+[data-mini] .ruby-chart-line {
   stroke-width: 1.75;
 }
 // Dots carry a 2px ring in the surface color, so they read where they cross a line.
-.ru-chart-dot,
-.ru-chart-cursor {
+.ruby-chart-dot,
+.ruby-chart-cursor {
   fill: var(--c);
   stroke: var(--chart-surface);
   stroke-width: 4;
   paint-order: stroke;
 }
 // A mini line is short enough that the full ring would eat its last few pixels.
-[data-mini] .ru-chart-dot {
+[data-mini] .ruby-chart-dot {
   r: 2.5;
   stroke-width: 2;
 }
-.ru-chart-cursor {
-  animation: ru-chart-pop var(--t-enter) var(--ease-spring) backwards;
+.ruby-chart-cursor {
+  animation: ruby-chart-pop var(--t-enter) var(--ease-spring) backwards;
   transform-box: fill-box;
   transform-origin: center;
 }
-.ru-chart-cross {
+.ruby-chart-cross {
   stroke: var(--fg-3);
   stroke-opacity: 0.4;
   stroke-width: 1;
   shape-rendering: crispEdges;
 }
-.ru-chart-band {
+.ruby-chart-band {
   fill: var(--hover-fill);
 }
 
-.ru-chart-bar {
+.ruby-chart-bar {
   transition: fill var(--t-hover) var(--ease-out);
 
   &[data-muted] {
@@ -179,19 +179,19 @@
   }
 }
 
-.ru-donut-arc {
+.ruby-donut-arc {
   fill: none;
   stroke: var(--c);
   stroke-linecap: round;
   transition: opacity var(--t-hover) var(--ease-out);
 }
-[data-mini] .ru-donut-arc {
+[data-mini] .ruby-donut-arc {
   stroke-linecap: butt;
 }
-.ru-chart-marks[data-hot] .ru-donut-arc:not([data-active]) {
+.ruby-chart-marks[data-hot] .ruby-donut-arc:not([data-active]) {
   opacity: 0.35;
 }
-.ru-donut-center {
+.ruby-donut-center {
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -200,14 +200,14 @@
   translate: -50% -50%;
   pointer-events: none;
 }
-.ru-donut-value {
+.ruby-donut-value {
   color: var(--fg);
   font-size: 26px;
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
-.ru-donut-label {
+.ruby-donut-label {
   max-width: 14ch;
   overflow: hidden;
   color: var(--fg-3);
@@ -220,7 +220,7 @@
 // Tooltip: the overlays tooltip paint (inverted), sliding along with the crosshair
 // ---------------------------------------------------------------------------------------------
 // A zero-size point at the anchor; the surface hangs off it to either side.
-.ru-chart-tip {
+.ruby-chart-tip {
   position: absolute;
   top: 0;
   left: 0;
@@ -230,7 +230,7 @@
   pointer-events: none;
   transition: transform var(--t-move) var(--ease-out);
 }
-.ru-chart-tip-surface {
+.ruby-chart-tip-surface {
   --s-top: var(--gray-1000);
   --s-bot: color-mix(in oklab, var(--gray-1000) 92%, var(--gray-700));
   --s-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
@@ -247,16 +247,16 @@
   translate: calc(14px + var(--tip-nudge, 0px)) -50%;
   transform-origin: left center;
   transition: translate var(--t-move) var(--ease-out);
-  animation: ru-chart-tip-in var(--t-enter) var(--ease-spring) backwards;
+  animation: ruby-chart-tip-in var(--t-enter) var(--ease-spring) backwards;
 }
-.ru-chart-tip.flip .ru-chart-tip-surface {
+.ruby-chart-tip.flip .ruby-chart-tip-surface {
   translate: calc(-100% - 14px) -50%;
   transform-origin: right center;
 }
-.ru-chart-tip-title {
+.ruby-chart-tip-title {
   color: color-mix(in oklab, var(--gray-100) 64%, transparent);
 }
-.ru-chart-tip-row {
+.ruby-chart-tip-row {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -269,7 +269,7 @@
     color: color-mix(in oklab, var(--gray-100) 64%, transparent);
   }
 }
-.ru-chart-tip-key {
+.ruby-chart-tip-key {
   flex: none;
   width: 10px;
   height: 2.5px;
@@ -280,17 +280,17 @@
 // ---------------------------------------------------------------------------------------------
 // Legend: ghost buttons that toggle series
 // ---------------------------------------------------------------------------------------------
-.ru-chart-legend {
+.ruby-chart-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0 2px;
   margin-inline-start: -10px;
 }
-.ru-chart-legend-item {
+.ruby-chart-legend-item {
   color: var(--fg-2);
   font-size: 12px;
 
-  .ru-btn-body {
+  .ruby-btn-body {
     gap: 8px;
   }
   &[data-off] {
@@ -299,7 +299,7 @@
     text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
   }
 }
-.ru-chart-key {
+.ruby-chart-key {
   flex: none;
   width: 10px;
   height: 10px;
@@ -323,13 +323,13 @@
     opacity: 0.3;
   }
 }
-.ru-chart-legend-value {
+.ruby-chart-legend-value {
   margin-inline-start: auto;
   padding-inline-start: 12px;
   color: var(--fg-3);
   font-variant-numeric: tabular-nums;
 }
-[data-legend='side'] .ru-chart-legend {
+[data-legend='side'] .ruby-chart-legend {
   order: 2;
   flex: 1 1 120px;
   flex-direction: column;
@@ -337,11 +337,11 @@
   max-width: 240px;
   margin: 0;
 
-  .ru-chart-legend-item {
+  .ruby-chart-legend-item {
     width: 100%;
   }
   // The button centres its body in a grid cell; here the body spans it, so shares line up on the right.
-  .ru-btn-body {
+  .ruby-btn-body {
     justify-self: stretch;
     justify-content: flex-start;
   }
@@ -350,27 +350,27 @@
 // ---------------------------------------------------------------------------------------------
 // States
 // ---------------------------------------------------------------------------------------------
-.ru-chart-body[data-status='busy'] .ru-chart-marks {
+.ruby-chart-body[data-status='busy'] .ruby-chart-marks {
   opacity: 0.4;
   transition: opacity var(--t-enter) var(--ease-out);
 }
-.ru-chart-body:is([data-status='empty'], [data-status='error']) :is(.ru-chart-svg, .ru-donut-center),
-.ru-donut .ru-chart-body[data-status='loading'] .ru-chart-svg {
+.ruby-chart-body:is([data-status='empty'], [data-status='error']) :is(.ruby-chart-svg, .ruby-donut-center),
+.ruby-donut .ruby-chart-body[data-status='loading'] .ruby-chart-svg {
   visibility: hidden;
 }
 // While a donut loads, the auto skeleton draws this circle as its one bone.
-.ru-donut-bone {
+.ruby-donut-bone {
   position: absolute;
   aspect-ratio: 1;
   translate: -50% -50%;
 }
-.ru-chart-state {
+.ruby-chart-state {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
 }
-.ru-chart-rows {
+.ruby-chart-rows {
   position: absolute;
   inset: 0;
   overflow: visible;
@@ -380,27 +380,27 @@
     shape-rendering: crispEdges;
   }
 }
-.ru-chart-message {
+.ruby-chart-message {
   position: relative;
 }
 // The message sits on the chart's own surface, hiding the rows behind it.
-.ru-chart-message [data-layer] {
+.ruby-chart-message [data-layer] {
   --s-top: var(--chart-surface);
   --s-bot: var(--chart-surface);
   --s-hl: transparent;
   --s-shade: transparent;
 }
-.ru-chart-message[data-error] .icon {
+.ruby-chart-message[data-error] .icon {
   color: var(--danger-fg);
 }
-.ru-chart-mini-alert {
+.ruby-chart-mini-alert {
   position: relative;
   color: var(--danger-fg);
   font-size: 14px;
 }
 
 // Visually hidden summary, data table and live region.
-.ru-chart-sr {
+.ruby-chart-sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -409,13 +409,13 @@
   white-space: nowrap;
 }
 
-@keyframes ru-chart-fade {
+@keyframes ruby-chart-fade {
   from { opacity: 0; }
 }
-@keyframes ru-chart-pop {
+@keyframes ruby-chart-pop {
   from { scale: 0; }
 }
-@keyframes ru-chart-tip-in {
+@keyframes ruby-chart-tip-in {
   from {
     opacity: 0;
     scale: 0.94;

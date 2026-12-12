@@ -5,15 +5,15 @@ $bar-height: 56px;
 // The page scrolls the window, so the sidebar column sticks to the viewport; its nav scrolls on its own.
 .shell {
   --side-w: 240px;
-  --ru-panel-pad-y: 0;
-  --ru-panel-pad-x: 0;
+  --ruby-panel-pad-y: 0;
+  --ruby-panel-pad-x: 0;
   min-height: 100dvh;
   border-radius: 0;
 }
 :host ::ng-deep .shell {
-  > .ru-side-frame { min-height: 100dvh; }
+  > .ruby-side-frame { min-height: 100dvh; }
   // Recently changed: a small ruby dot after the title, like an unread mark.
-  .ru-side-item[data-updated] .ru-side-label::after {
+  .ruby-side-item[data-updated] .ruby-side-label::after {
     content: '';
     display: inline-block;
     width: 6px;
@@ -23,7 +23,7 @@ $bar-height: 56px;
     border-radius: 50%;
     background: var(--accent);
   }
-  &:not([data-mobile]) > .ru-side-frame > .ru-side {
+  &:not([data-mobile]) > .ruby-side-frame > .ruby-side {
     position: sticky;
     top: 0;
     align-self: flex-start;
@@ -53,43 +53,56 @@ $bar-height: 56px;
   flex-wrap: wrap;
   gap: 8px;
 
+  > button { margin-left: auto; }
   .speed { display: flex; width: 100%; box-sizing: border-box; }
   .speed button { flex: 1 1 auto; min-width: 0; padding: 0 2px; font-size: 12px; }
 }
 
-.main { min-height: 100%; }
+.main {
+  --doc-width: 860px;
+  --page-padding: 40px;
+  min-height: 100%;
+}
 
 .bar {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  height: $bar-height;
-  padding: 0 24px;
-  box-sizing: border-box;
+  padding: 0 var(--page-padding);
   border-radius: var(--r-card) var(--r-card) 0 0;
   background: var(--page);
 }
 
-.bar .brand { margin-right: auto; padding-right: 6px; }
+.bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: $bar-height;
+  max-width: var(--doc-width);
+  margin-inline: auto;
+}
 
+.copy-ai { flex: none; margin-left: auto; min-width: 124px; }
 .variants {
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   padding: 4px;
-  margin: -4px -4px 20px;
-
-  ru-segmented { min-width: max-content; }
+  margin: -4px;
+  ruby-segmented { min-width: max-content; }
 }
 
-.content { padding: 16px 40px 80px; }
+// Raised controls inside examples must scroll under the sticky toolbar.
+.content { isolation: isolate; padding: 16px var(--page-padding) 80px; }
 
 :host(.narrow) {
-  .bar { padding: 0 16px; gap: 6px; border-radius: 0; }
-  .content { padding: 8px 16px 64px; }
+  .shell { --ruby-panel-pad-x: 0; --ruby-panel-pad-y: 0; }
+  .main { --page-padding: 16px; }
+  .bar { border-radius: 0; }
+  .bar-inner { gap: 6px; }
+  .bar .brand { margin-right: auto; padding-right: 6px; }
+  .content { padding-block: 8px 64px; }
+  .variants { margin-bottom: 24px; }
 }
 
 // Skip link: invisible until focused, then shown in the top-left corner.
@@ -113,8 +126,7 @@ $bar-height: 56px;
 .content:focus { outline: none; }
 
 :host(.home) {
-  .shell { --ru-panel-pad-x: 0; --ru-panel-pad-y: 0; }
+  .shell { --ruby-panel-pad-x: 0; --ruby-panel-pad-y: 0; }
   .content { padding: 0; }
   .bar .filter { flex: 1; min-width: 0; }
-  .side-controls > button { margin-left: auto; }
 }

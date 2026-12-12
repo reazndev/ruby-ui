@@ -1,7 +1,7 @@
 // Button group: one shaped surface; the buttons inside are paintless segments.
 $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
 
-.ru-btn-group {
+.ruby-btn-group {
   display: inline-flex;
   vertical-align: middle;
   --seg-hover: var(--hover-fill);
@@ -16,11 +16,11 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   }
 }
 
-.ru-btn-group-surface {
+.ruby-btn-group-surface {
   display: inline-flex;
   border-radius: var(--r);
 
-  > .ru-btn {
+  > .ruby-btn {
     --s-top: transparent;
     --s-bot: transparent;
     --s-ring: transparent;
@@ -31,12 +31,12 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     color: inherit;
     border-radius: 6px;
 
-    // `of .ru-btn`: the shape engine prepends its <svg>, so plain :first-child never matches.
+    // `of .ruby-btn`: the shape engine prepends its <svg>, so plain :first-child never matches.
     // The end radius stops at half the height: a 999px pill radius next to the seam radius would
     // scale every corner down (CSS radius scaling), squaring off the seam side.
     --end-r: min(var(--r), var(--h) / 2);
-    &:nth-child(1 of .ru-btn) { border-top-left-radius: var(--end-r); border-bottom-left-radius: var(--end-r); }
-    &:nth-last-child(1 of .ru-btn) { border-top-right-radius: var(--end-r); border-bottom-right-radius: var(--end-r); }
+    &:nth-child(1 of .ruby-btn) { border-top-left-radius: var(--end-r); border-bottom-left-radius: var(--end-r); }
+    &:nth-last-child(1 of .ruby-btn) { border-top-right-radius: var(--end-r); border-bottom-right-radius: var(--end-r); }
     &#{$hover} { --s-top: var(--seg-hover); --s-bot: var(--seg-hover); }
     &[data-press]:not([data-disabled]) {
       --s-top: var(--seg-hover);
@@ -46,7 +46,7 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
     &:is(:focus-visible, [data-focus-visible]) { z-index: 1; }
 
     // Seam: a hairline with a highlight on its right, inset from the top and bottom.
-    & + .ru-btn::before {
+    & + .ruby-btn::before {
       content: '';
       position: absolute;
       left: -0.5px;
@@ -62,9 +62,9 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
 
 // When every segment in a group is disabled (including a disabled split button), dim the whole
 // shared surface once instead of leaving the outer pill at full opacity over dim labels.
-.ru-btn-group:has(> .ru-btn-group-surface > .ru-btn):not(:has(> .ru-btn-group-surface > .ru-btn:not([data-disabled]))) {
+.ruby-btn-group:has(> .ruby-btn-group-surface > .ruby-btn):not(:has(> .ruby-btn-group-surface > .ruby-btn:not([data-disabled]))) {
   opacity: var(--disabled-opacity);
   cursor: not-allowed;
 
-  > .ru-btn-group-surface > .ru-btn[data-disabled] { opacity: 1; }
+  > .ruby-btn-group-surface > .ruby-btn[data-disabled] { opacity: 1; }
 }

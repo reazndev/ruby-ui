@@ -79,7 +79,7 @@ input.amount {
 
 // The swap icon always turns the same way, half a turn per swap.
 .swap {
-  ru-icon {
+  ruby-icon {
     rotate: calc(var(--turns) * 180deg);
     transition: rotate var(--t-morph) var(--ease-bounce);
   }

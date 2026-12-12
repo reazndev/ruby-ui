@@ -1,52 +1,52 @@
 import { ChangeDetectionStrategy, Component, Directive, TemplateRef, ViewEncapsulation, input } from '@angular/core';
-import { RuIconButton } from '../../actions/button';
-import { ruMoreHorizontal } from '../../icons';
-import { RuMenuTrigger } from '../../overlays/menu';
+import { RubyIconButton } from '../../actions/button';
+import { rubyMoreHorizontal } from '../../icons';
+import { RubyMenuTrigger } from '../../overlays/menu';
 
-/** Marks the page's one primary action inside `ru-page-header`. */
-@Directive({ selector: '[ruPageAction]', host: { class: 'ru-page-action' } })
-export class RuPageAction {}
+/** Marks the page's one primary action inside `ruby-page-header`. */
+@Directive({ selector: '[rubyPageAction]', host: { class: 'ruby-page-action' } })
+export class RubyPageAction {}
 
 /**
  * The top of a page on the ground: title, description, one primary action and an overflow menu
  * for the rest.
  *
- *   <ru-page-header heading="Issues" description="Everything assigned to the team." [menu]="more">
- *     <button ruButton variant="primary" ruPageAction [icon]="ruPlus">New issue</button>
- *   </ru-page-header>
- *   <ng-template #more><ru-menu>…</ru-menu></ng-template>
+ *   <ruby-page-header heading="Issues" description="Everything assigned to the team." [menu]="more">
+ *     <button rubyButton variant="primary" rubyPageAction [icon]="rubyPlus">New issue</button>
+ *   </ruby-page-header>
+ *   <ng-template #more><ruby-menu>…</ruby-menu></ng-template>
  */
 @Component({
-  selector: 'ru-page-header',
-  imports: [RuIconButton, RuMenuTrigger],
+  selector: 'ruby-page-header',
+  imports: [RubyIconButton, RubyMenuTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-page-header' },
+  host: { class: 'ruby-page-header' },
   template: `
-    <header class="ru-ph">
-      <div class="ru-ph-text">
-        <h1 class="ru-ph-title">{{ heading() }}</h1>
+    <header class="ruby-ph">
+      <div class="ruby-ph-text">
+        <h1 class="ruby-ph-title">{{ heading() }}</h1>
         @if (description()) {
-          <p class="ru-ph-desc">{{ description() }}</p>
+          <p class="ruby-ph-desc">{{ description() }}</p>
         }
       </div>
-      <div class="ru-ph-actions">
-        <ng-content select="[ruPageAction]" />
+      <div class="ruby-ph-actions">
+        <ng-content select="[rubyPageAction]" />
         @if (menu(); as m) {
-          <button ruIconButton [icon]="more" aria-label="More actions" [ruMenuTrigger]="m" ruMenuTriggerPlacement="bottom-end"></button>
+          <button rubyIconButton [icon]="more" aria-label="More actions" [rubyMenuTrigger]="m" rubyMenuTriggerPlacement="bottom-end"></button>
         }
       </div>
     </header>
   `,
   styleUrl: './page-header.scss',
 })
-export class RuPageHeader {
+export class RubyPageHeader {
   readonly heading = input.required<string>();
   readonly description = input<string>();
-  /** The overflow menu: an `ng-template` holding a `ru-menu`. */
+  /** The overflow menu: an `ng-template` holding a `ruby-menu`. */
   readonly menu = input<TemplateRef<any> | null>(null);
 
-  protected readonly more = ruMoreHorizontal;
+  protected readonly more = rubyMoreHorizontal;
 }
 
-export const RU_PAGE_HEADER = [RuPageHeader, RuPageAction] as const;
+export const RubyPageHeaderImports = [RubyPageHeader, RubyPageAction] as const;

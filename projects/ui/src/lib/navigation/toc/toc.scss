@@ -1,11 +1,11 @@
 @use '../../../../styles/shape';
 
-.ru-toc {
+.ruby-toc {
   display: block;
   min-width: 0;
 }
 
-.ru-toc-list {
+.ruby-toc-list {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -26,7 +26,7 @@
   }
 }
 
-.ru-toc-link {
+.ruby-toc-link {
   position: relative;
   z-index: 1;
   display: block;
@@ -50,7 +50,7 @@
   }
 }
 
-.ru-toc-thumb {
+.ruby-toc-thumb {
   z-index: 0;
   overflow: visible;
   border-radius: 10px;

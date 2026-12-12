@@ -1,6 +1,6 @@
 :host {
-  --ru-grid-base: color-mix(in oklab, var(--fg) 8%, transparent);
-  --ru-grid-lit: var(--accent-fg);
+  --ruby-grid-base: color-mix(in oklab, var(--fg) 8%, transparent);
+  --ruby-grid-lit: var(--accent-fg);
   position: relative;
   display: block;
   min-height: 60px;

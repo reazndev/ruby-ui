@@ -31,41 +31,41 @@ import {
   injectDatePickerWeek,
   injectDateRangePickerState,
 } from 'ng-primitives/date-picker';
-import { RuContentSwap } from '../effects/content-swap';
+import { RubyContentSwap } from '../effects/content-swap';
 import { SwapSnapshot, playSwap, snapshotSwap } from '../effects/swap';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuShape } from '../foundations/shape';
-import { RuIcon } from '../icons/icon';
-import { ruChevronLeft, ruChevronRight } from '../icons/icons';
-import { RU_CALENDAR_HOVER, RuRangeBand } from './range-band';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape';
+import { RubyIcon } from '../icons/icon';
+import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
+import { RUBY_CALENDAR_HOVER, RubyRangeBand } from './range-band';
 import { CALENDAR_CONFIG, addDays, sameDay, startOfWeek } from './dates';
 
 /**
  * - `month`: the whole month; the picked day is a raised ruby disc.
  * - `week`: one week at a time, a compact strip for tight spaces.
  */
-export type RuCalendarView = 'month' | 'week';
+export type RubyCalendarView = 'month' | 'week';
 
 
 /** Marks the row that holds the focused day, so the week strip can show only that row. */
 @Directive({
-  selector: '[ruCalendarRow]',
-  host: { class: 'ru-cal-row', role: 'row', '[attr.data-current]': 'current() ? "" : null' },
+  selector: '[rubyCalendarRow]',
+  host: { class: 'ruby-cal-row', role: 'row', '[attr.data-current]': 'current() ? "" : null' },
 })
-export class RuCalendarRow {
+export class RubyCalendarRow {
   private readonly week = injectDatePickerWeek<Date>();
-  private readonly month = inject(RuCalendarMonth);
+  private readonly month = inject(RubyCalendarMonth);
   protected readonly current = computed(() => this.week.some((d) => sameDay(d, this.month.focused())));
 }
 
 /**
- * The month view inside `ru-calendar`, `ru-range-calendar` and the date pickers: a header with
+ * The month view inside `ruby-calendar`, `ruby-range-calendar` and the date pickers: a header with
  * the month and arrows, weekday initials and the day grid. Behavior comes from the ng-primitives
  * date picker around it (arrows, Home/End, PageUp/PageDown, Enter). When the month changes, the old
  * grid leaves and the new one arrives in the direction of travel, with a motion blur.
  */
 @Component({
-  selector: 'ru-calendar-month',
+  selector: 'ruby-calendar-month',
   imports: [
     NgpDatePickerLabel,
     NgpDatePickerNextMonth,
@@ -75,41 +75,41 @@ export class RuCalendarRow {
     NgpDatePickerCellRender,
     NgpDatePickerCell,
     NgpDatePickerDateButton,
-    RuCalendarRow,
-    RuRangeBand,
-    RuIcon,
-    RuContentSwap,
+    RubyCalendarRow,
+    RubyRangeBand,
+    RubyIcon,
+    RubyContentSwap,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [{ provide: RU_CALENDAR_HOVER, useFactory: () => signal<Date | null>(null) }],
-  host: { class: 'ru-cal', '[attr.data-view]': 'view()' },
+  providers: [{ provide: RUBY_CALENDAR_HOVER, useFactory: () => signal<Date | null>(null) }],
+  host: { class: 'ruby-cal', '[attr.data-view]': 'view()' },
   template: `
-    <header class="ru-cal-head">
-      <h2 class="ru-cal-title" ngpDatePickerLabel>
-        <ru-content-swap [key]="title()" [direction]="dir()" distance="14px">{{ title() }}</ru-content-swap>
+    <header class="ruby-cal-head">
+      <h2 class="ruby-cal-title" ngpDatePickerLabel>
+        <ruby-content-swap [key]="title()" [direction]="dir()" distance="14px">{{ title() }}</ruby-content-swap>
       </h2>
       @if (view() === 'week') {
-        <button type="button" class="ru-cal-nav" aria-label="Previous week" (click)="shiftWeek(-1)"><ru-icon [icon]="prev" /></button>
-        <button type="button" class="ru-cal-nav" aria-label="Next week" (click)="shiftWeek(1)"><ru-icon [icon]="next" /></button>
+        <button type="button" class="ruby-cal-nav" aria-label="Previous week" (click)="shiftWeek(-1)"><ruby-icon [icon]="prev" /></button>
+        <button type="button" class="ruby-cal-nav" aria-label="Next week" (click)="shiftWeek(1)"><ruby-icon [icon]="next" /></button>
       } @else {
-        <button type="button" class="ru-cal-nav" ngpDatePickerPreviousMonth aria-label="Previous month"><ru-icon [icon]="prev" /></button>
-        <button type="button" class="ru-cal-nav" ngpDatePickerNextMonth aria-label="Next month"><ru-icon [icon]="next" /></button>
+        <button type="button" class="ruby-cal-nav" ngpDatePickerPreviousMonth aria-label="Previous month"><ruby-icon [icon]="prev" /></button>
+        <button type="button" class="ruby-cal-nav" ngpDatePickerNextMonth aria-label="Next month"><ruby-icon [icon]="next" /></button>
       }
     </header>
-    <div class="ru-cal-weekdays" aria-hidden="true">
+    <div class="ruby-cal-weekdays" aria-hidden="true">
       @for (day of weekdays(); track $index) {
         <span>{{ day }}</span>
       }
     </div>
-    <div class="ru-cal-viewport" #viewport>
-      <div class="ru-cal-grid" ngpDatePickerGrid #grid (pointerover)="hoverDay($event)" (pointerleave)="hover.set(null)">
-        <div *ngpDatePickerRowRender ruCalendarRow>
+    <div class="ruby-cal-viewport" #viewport>
+      <div class="ruby-cal-grid" ngpDatePickerGrid #grid (pointerover)="hoverDay($event)" (pointerleave)="hover.set(null)">
+        <div *ngpDatePickerRowRender rubyCalendarRow>
           @if (isRange) {
-            <ru-range-band />
+            <ruby-range-band />
           }
-          <div class="ru-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
-            <button type="button" class="ru-cal-day" ngpDatePickerDateButton [attr.data-date]="date.getTime()" [attr.autofocus]="autofocus() && isFocused(date) ? '' : null">{{ date.getDate() }}</button>
+          <div class="ruby-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
+            <button type="button" class="ruby-cal-day" ngpDatePickerDateButton [attr.data-date]="date.getTime()" [attr.autofocus]="autofocus() && isFocused(date) ? '' : null">{{ date.getDate() }}</button>
           </div>
         </div>
       </div>
@@ -117,8 +117,8 @@ export class RuCalendarRow {
   `,
   styleUrl: './calendar.scss',
 })
-export class RuCalendarMonth {
-  readonly view = input<RuCalendarView>('month');
+export class RubyCalendarMonth {
+  readonly view = input<RubyCalendarView>('month');
   /** Marks the focused day `autofocus`, so a popover or sheet that opens the calendar focuses it. */
   readonly autofocus = input(false, { transform: booleanAttribute });
 
@@ -129,12 +129,12 @@ export class RuCalendarMonth {
 
   readonly focused = computed(() => this.state().focusedDate());
   /** The day under the pointer, for the range preview. */
-  readonly hover = inject(RU_CALENDAR_HOVER);
+  readonly hover = inject(RUBY_CALENDAR_HOVER);
 
   private readonly locale = inject(LOCALE_ID);
-  private readonly motion = inject(RuMotion);
-  protected readonly prev = ruChevronLeft;
-  protected readonly next = ruChevronRight;
+  private readonly motion = inject(RubyMotion);
+  protected readonly prev = rubyChevronLeft;
+  protected readonly next = rubyChevronRight;
 
   protected readonly title = computed(() =>
     new Intl.DateTimeFormat(this.locale, { month: 'long', year: 'numeric' }).format(this.focused()),
@@ -189,8 +189,8 @@ export class RuCalendarMonth {
               dir: this.dir(),
               axis: 'x',
               distance: '40%',
-              duration: this.motion.ms(RU_DURATION.move),
-              easing: RU_EASE.io,
+              duration: this.motion.ms(RUBY_DURATION.move),
+              easing: RUBY_EASE.io,
             });
           }
           shown = page;
@@ -209,7 +209,7 @@ export class RuCalendarMonth {
   }
 
   protected hoverDay(event: PointerEvent): void {
-    const day = (event.target as HTMLElement).closest<HTMLElement>('.ru-cal-day');
+    const day = (event.target as HTMLElement).closest<HTMLElement>('.ruby-cal-day');
     if (day?.dataset['date']) this.hover.set(new Date(+day.dataset['date']));
   }
 }
@@ -217,17 +217,17 @@ export class RuCalendarMonth {
 /**
  * A month grid for picking one date, on ng-primitives date picker.
  *
- *   <ru-calendar [(date)]="due" />
- *   <ru-calendar view="week" [(date)]="due" />
- *   <ru-calendar firstDayOfWeek="7" [(date)]="due" />   Sunday first (default Monday, or the app's
+ *   <ruby-calendar [(date)]="due" />
+ *   <ruby-calendar view="week" [(date)]="due" />
+ *   <ruby-calendar firstDayOfWeek="7" [(date)]="due" />   Sunday first (default Monday, or the app's
  *                                                         `provideDatePickerConfig`)
  *
  * Today is marked with a dot; the picked day is ruby. `bare` drops the card and `autofocus`
  * focuses the day, for use inside a popover or sheet.
  */
 @Component({
-  selector: 'ru-calendar',
-  imports: [RuCalendarMonth],
+  selector: 'ruby-calendar',
+  imports: [RubyCalendarMonth],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [CALENDAR_CONFIG],
@@ -245,14 +245,14 @@ export class RuCalendarMonth {
       ],
       outputs: ['ngpDatePickerDateChange: dateChange', 'ngpDatePickerFocusedDateChange: focusedDateChange'],
     },
-    RuShape,
+    RubyShape,
   ],
-  host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : -1' },
-  template: `<ru-calendar-month [view]="view()" [autofocus]="autofocus()" />`,
+  host: { class: 'ruby-calendar', '[attr.data-layer]': 'bare() ? null : -1' },
+  template: `<ruby-calendar-month [view]="view()" [autofocus]="autofocus()" />`,
   styleUrl: './calendar.scss',
 })
-export class RuCalendar {
-  readonly view = input<RuCalendarView>('month');
+export class RubyCalendar {
+  readonly view = input<RubyCalendarView>('month');
   readonly bare = input(false, { transform: booleanAttribute });
   /** Focuses the picked (or focused) day when the calendar opens in a popover or sheet. */
   readonly autofocus = input(false, { transform: booleanAttribute });
@@ -263,11 +263,11 @@ export class RuCalendar {
  * ruby discs and a tinted pill band joins them. While only the start is picked, the band previews
  * the range to the day under the pointer.
  *
- *   <ru-range-calendar [(startDate)]="from" [(endDate)]="to" />
+ *   <ruby-range-calendar [(startDate)]="from" [(endDate)]="to" />
  */
 @Component({
-  selector: 'ru-range-calendar',
-  imports: [RuCalendarMonth],
+  selector: 'ruby-range-calendar',
+  imports: [RubyCalendarMonth],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [CALENDAR_CONFIG],
@@ -290,14 +290,16 @@ export class RuCalendar {
         'ngpDateRangePickerFocusedDateChange: focusedDateChange',
       ],
     },
-    RuShape,
+    RubyShape,
   ],
-  host: { class: 'ru-calendar', '[attr.data-layer]': 'bare() ? null : -1' },
-  template: `<ru-calendar-month [autofocus]="autofocus()" />`,
+  host: { class: 'ruby-calendar', '[attr.data-layer]': 'bare() ? null : -1' },
+  template: `<ruby-calendar-month [autofocus]="autofocus()" />`,
   styleUrl: './calendar.scss',
 })
-export class RuRangeCalendar {
+export class RubyRangeCalendar {
   readonly bare = input(false, { transform: booleanAttribute });
   /** Focuses the start (or focused) day when the calendar opens in a popover or sheet. */
   readonly autofocus = input(false, { transform: booleanAttribute });
 }
+
+export const RubyCalendarImports = [RubyCalendar, RubyRangeCalendar] as const;

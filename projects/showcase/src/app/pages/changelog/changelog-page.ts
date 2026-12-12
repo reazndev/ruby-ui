@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { RuAutoSkeleton, RuButton, RuLink, RuPickOption, RuSelect, RuStateView, skeletonSamples } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton, RubyButton, RubyLink, RubyPickOption, RubySelect, RubyStateView, skeletonSamples } from '@reazndev/ruby-ui';
 import { map } from 'rxjs';
 import { SC_KIT } from '../../kit/kit';
 import { formatDate, loadChangelog } from './changelog-data';
@@ -21,12 +21,12 @@ const SAMPLE: ChangeEntry = {
 /** The changelog, built from the git history: dates on the left, entries on the right. */
 @Component({
   selector: 'sc-changelog-page',
-  imports: [SC_KIT, RouterLink, RuSelect, RuLink, RuAutoSkeleton, RuStateView, RuButton],
+  imports: [SC_KIT, RouterLink, RubySelect, RubyLink, RubyAutoSkeleton, RubyStateView, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './changelog-page.scss',
   template: `
     <sc-page title="Changelog" lede="What changed in ruby-ui, newest first.">
-      <ru-select
+      <ruby-select
         class="filter"
         search
         [options]="options()"
@@ -38,11 +38,11 @@ const SAMPLE: ChangeEntry = {
       />
 
       @if (failed()) {
-        <ru-state-view alert heading="Couldn’t load the changelog">
-          <button ruButton size="sm" (click)="load()">Try again</button>
-        </ru-state-view>
+        <ruby-state-view alert heading="Couldn’t load the changelog">
+          <button rubyButton size="sm" (click)="load()">Try again</button>
+        </ruby-state-view>
       } @else {
-        <div class="days" [ruSkeleton]="!data()">
+        <div class="days" [rubySkeleton]="!data()">
           @for (day of days(); track day.date) {
             <section class="day" [attr.aria-label]="day.label">
               <time class="date" [attr.datetime]="day.date">{{ day.label }}</time>
@@ -67,7 +67,7 @@ const SAMPLE: ChangeEntry = {
                         @for (key of e.components; track key; let last = $last) {
                           @let c = data()!.components[key];
                           @if (c.path) {
-                            <a ruLink [routerLink]="c.path">{{ c.name }}</a>
+                            <a rubyLink [routerLink]="c.path">{{ c.name }}</a>
                           } @else {
                             <span>{{ c.name }}</span>
                           }
@@ -98,7 +98,7 @@ export class ChangelogPage {
     initialValue: ALL,
   });
 
-  protected readonly options = computed<RuPickOption<string>[]>(() => [
+  protected readonly options = computed<RubyPickOption<string>[]>(() => [
     { value: ALL, label: 'All components' },
     ...Object.entries(this.data()?.components ?? {}).map(([value, c]) => ({ value, label: c.name })),
   ]);

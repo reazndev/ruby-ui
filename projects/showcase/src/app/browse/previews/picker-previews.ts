@@ -1,25 +1,25 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuColorPicker,
-  RuCombobox,
-  RuDatePicker,
-  RuDateRangePicker,
-  RuListbox,
-  RuMultiSelect,
-  RuPickOption,
-  RuTimeField,
+  RubyColorPicker,
+  RubyCombobox,
+  RubyDatePicker,
+  RubyDateRangePicker,
+  RubyListbox,
+  RubyMultiSelect,
+  RubyPickOption,
+  RubyTimeField,
 } from '@reazndev/ruby-ui';
 import { PEOPLE } from '../../pages/pick-shared/data';
 import { previewLoop } from '../preview';
 
-const STATUSES: RuPickOption[] = [
+const STATUSES: RubyPickOption[] = [
   { value: 'backlog', label: 'Backlog' },
   { value: 'progress', label: 'In progress' },
   { value: 'review', label: 'In review' },
   { value: 'done', label: 'Done' },
 ];
 
-const LABELS: RuPickOption[] = [
+const LABELS: RubyPickOption[] = [
   { value: 'bug', label: 'Bug' },
   { value: 'design', label: 'Design' },
   { value: 'docs', label: 'Docs' },
@@ -35,10 +35,10 @@ function fromToday(days: number): Date {
 /** The sunken pill springs from status to status inside the well. */
 @Component({
   selector: 'sc-listbox-preview',
-  imports: [RuListbox],
+  imports: [RubyListbox],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-listbox [options]="statuses" [(value)]="status" aria-label="Status" />`,
-  styles: ':host { min-width: 0; width: min(100%, 200px); font-size: 13px; } ru-listbox { width: 100%; }',
+  template: `<ruby-listbox [options]="statuses" [(value)]="status" aria-label="Status" />`,
+  styles: ':host { min-width: 0; width: min(100%, 200px); font-size: 13px; } ruby-listbox { width: 100%; }',
 })
 export class ListboxPreview {
   protected readonly statuses = STATUSES;
@@ -51,9 +51,9 @@ export class ListboxPreview {
 
 @Component({
   selector: 'sc-combobox-preview',
-  imports: [RuCombobox],
+  imports: [RubyCombobox],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-combobox [options]="people" placeholder="Assign to" aria-label="Owner" />`,
+  template: `<ruby-combobox [options]="people" placeholder="Assign to" aria-label="Owner" />`,
   styles: ':host { width: min(100%, 220px); }',
 })
 export class ComboboxPreview {
@@ -63,11 +63,11 @@ export class ComboboxPreview {
 /** Chips arrive and leave inside the field; the count look rolls its number. */
 @Component({
   selector: 'sc-multi-select-preview',
-  imports: [RuMultiSelect],
+  imports: [RubyMultiSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
-    <ru-multi-select look="count" [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+    <ruby-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+    <ruby-multi-select look="count" [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
   `,
   styles: ':host { display: grid; gap: 12px; min-width: 0; width: min(100%, 240px); }',
 })
@@ -82,9 +82,9 @@ export class MultiSelectPreview {
 
 @Component({
   selector: 'sc-date-picker-preview',
-  imports: [RuDatePicker],
+  imports: [RubyDatePicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-date-picker [date]="today" aria-label="Due date" />`,
+  template: `<ruby-date-picker [date]="today" aria-label="Due date" />`,
 })
 export class DatePickerPreview {
   protected readonly today = fromToday(0);
@@ -92,9 +92,9 @@ export class DatePickerPreview {
 
 @Component({
   selector: 'sc-date-range-preview',
-  imports: [RuDateRangePicker],
+  imports: [RubyDateRangePicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-date-range-picker [start]="start" [end]="end" aria-label="Dates" />`,
+  template: `<ruby-date-range-picker [start]="start" [end]="end" aria-label="Dates" />`,
 })
 export class DateRangePreview {
   protected readonly start = fromToday(-6);
@@ -104,11 +104,11 @@ export class DateRangePreview {
 /** The hours and minutes roll to each new time, in 24 and 12 hours. */
 @Component({
   selector: 'sc-time-field-preview',
-  imports: [RuTimeField],
+  imports: [RubyTimeField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-time-field [(value)]="time" aria-label="Start" />
-    <ru-time-field hour12 [(value)]="time" aria-label="Start" />
+    <ruby-time-field [(value)]="time" aria-label="Start" />
+    <ruby-time-field hour12 [(value)]="time" aria-label="Start" />
   `,
   styles: ':host { display: grid; justify-items: center; gap: 12px; }',
 })
@@ -123,12 +123,12 @@ export class TimeFieldPreview {
 /** The swatch trigger and the inline picker share a value: the thumbs and the hex move with it. */
 @Component({
   selector: 'sc-color-preview',
-  imports: [RuColorPicker],
+  imports: [RubyColorPicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="row">
-      <ru-color-picker [(value)]="color" />
-      <ru-color-picker class="inline" look="inline" [(value)]="color" />
+      <ruby-color-picker [(value)]="color" />
+      <ruby-color-picker class="inline" look="inline" [(value)]="color" />
     </div>
   `,
   styles: `

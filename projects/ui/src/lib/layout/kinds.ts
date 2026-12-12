@@ -1,10 +1,10 @@
 /*
- * Shape kinds for layout and display components. Framework-free; pass them to `[ruShape]`.
+ * Shape kinds for layout and display components. Framework-free; pass them to `[rubyShape]`.
  */
 import { Point, ShapeGeometry } from '../foundations/shape/geometry';
 import { ShapeKind, rectShape } from '../foundations/shape/kinds';
 
-export type RuCorner = 'top-left' | 'top-right' | 'bottom-right' | 'bottom-left';
+export type RubyCorner = 'top-left' | 'top-right' | 'bottom-right' | 'bottom-left';
 
 /** Index of a corner in the element's radii: top-left, top-right, bottom-right, bottom-left. */
 const cornerIndex = (left: boolean, top: boolean) => (top ? (left ? 0 : 1) : left ? 3 : 2);
@@ -14,7 +14,7 @@ const cornerIndex = (left: boolean, top: boolean) => (top ? (left ? 0 : 1) : lef
  * several cards), with an even gap. The target may hang over the edge. Mirrors `notchShape`, which
  * only cuts the top-right corner. CSS: `--notch-gap` (6px) and `--notch-shoulder` (10px).
  */
-export function cornerNotchShape(corner: RuCorner = 'top-right'): ShapeKind {
+export function cornerNotchShape(corner: RubyCorner = 'top-right'): ShapeKind {
   const flipX = corner.endsWith('left');
   const flipY = corner.startsWith('bottom');
   return (ctx) => {

@@ -1,45 +1,55 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuButtonSize,
-  RuSegmented,
-  RuSwitch,
-  RuToggle,
-  RuToggleButton,
-  ruBell,
-  ruBellOff,
-  ruBold,
-  ruEye,
-  ruEyeOff,
-  ruItalic,
-  ruUnderline,
+  RubyButtonSize,
+  RubySegmented,
+  RubySwitch,
+  RubyToggle,
+  RubyToggleButton,
+  rubyBell,
+  rubyBellOff,
+  rubyBold,
+  rubyEye,
+  rubyEyeOff,
+  rubyItalic,
+  rubyUnderline,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-toggle-button-page',
-  imports: [SC_KIT, RuToggleButton, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubyToggleButton, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Toggle button" lede="Off is a ghost; on rises into a +1 control cap.">
       <sc-section title="Icon only and with label">
-        <button ruToggleButton iconOnly [icon]="bold" aria-label="Bold" [selected]="true"></button>
-        <button ruToggleButton iconOnly [icon]="italic" aria-label="Italic"></button>
-        <button ruToggleButton iconOnly [icon]="underline" aria-label="Underline"></button>
-        <button ruToggleButton [icon]="bell" [iconOn]="bellOff">Mute</button>
+        <button rubyToggleButton iconOnly [icon]="bold" aria-label="Bold" [selected]="true"></button>
+        <button rubyToggleButton iconOnly [icon]="italic" aria-label="Italic"></button>
+        <button rubyToggleButton iconOnly [icon]="underline" aria-label="Underline"></button>
+        <button rubyToggleButton [icon]="bell" [iconOn]="bellOff">Mute</button>
       </sc-section>
 
       <sc-section title="Sizes and disabled">
-        <button ruToggleButton size="sm" [icon]="eye" [iconOn]="eyeOff">Hide</button>
-        <button ruToggleButton size="lg" [icon]="eye" [iconOn]="eyeOff" [selected]="true">Hide</button>
-        <button ruToggleButton disabled [icon]="eye">Hide</button>
-        <button ruToggleButton disabled [selected]="true" [icon]="eye">Hide</button>
+        <button rubyToggleButton size="sm" [icon]="eye" [iconOn]="eyeOff">Hide</button>
+        <button rubyToggleButton size="lg" [icon]="eye" [iconOn]="eyeOff" [selected]="true">Hide</button>
+        <button rubyToggleButton disabled [icon]="eye">Hide</button>
+        <button rubyToggleButton disabled [selected]="true" [icon]="eye">Hide</button>
       </sc-section>
 
       <sc-section title="Tweak">
+        <div class="controls">
+          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
+            <button rubyToggle="sm">Sm</button>
+            <button rubyToggle="md">Md</button>
+            <button rubyToggle="lg">Lg</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="selected">Selected</ruby-switch>
+          <ruby-switch [(checked)]="iconOnly">Icon only</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
             <button
-              ruToggleButton
+              rubyToggleButton
               [(selected)]="selected"
               [size]="size()"
               [iconOnly]="iconOnly()"
@@ -53,16 +63,6 @@ import { SC_KIT } from '../../kit/kit';
               }
             </button>
           </div>
-          <div class="controls">
-            <ru-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
-              <button ruToggle="sm">Sm</button>
-              <button ruToggle="md">Md</button>
-              <button ruToggle="lg">Lg</button>
-            </ru-segmented>
-            <ru-switch [(checked)]="selected">Selected</ru-switch>
-            <ru-switch [(checked)]="iconOnly">Icon only</ru-switch>
-            <ru-switch [(checked)]="disabled">Disabled</ru-switch>
-          </div>
         </div>
       </sc-section>
     </sc-page>
@@ -74,16 +74,16 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class ActToggleButtonPage {
-  protected readonly bold = ruBold;
-  protected readonly italic = ruItalic;
-  protected readonly underline = ruUnderline;
-  protected readonly bell = ruBell;
-  protected readonly bellOff = ruBellOff;
-  protected readonly eye = ruEye;
-  protected readonly eyeOff = ruEyeOff;
+  protected readonly bold = rubyBold;
+  protected readonly italic = rubyItalic;
+  protected readonly underline = rubyUnderline;
+  protected readonly bell = rubyBell;
+  protected readonly bellOff = rubyBellOff;
+  protected readonly eye = rubyEye;
+  protected readonly eyeOff = rubyEyeOff;
 
   protected readonly selected = signal(false);
-  protected readonly size = signal<RuButtonSize>('md');
+  protected readonly size = signal<RubyButtonSize>('md');
   protected readonly iconOnly = signal(false);
   protected readonly disabled = signal(false);
 }
