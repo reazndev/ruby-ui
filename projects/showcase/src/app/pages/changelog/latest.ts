@@ -3,6 +3,131 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "disp-accordion": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "act-button-group": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "act-button": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "pick-calendar": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "lay-card": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "pick-color": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "act-copy-button": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "pick-date-picker": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "pick-date-range": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "show-dock": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "sig-gallery": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "field-upload": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "act-fab": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "act-hold-button": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "sig-roster": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "act-icon-button": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "interactions": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "field-kbd": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "show-morph-dialog": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "choice-segmented": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "pick-select": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "act-split-button": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "ai-suggestions": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "act-toggle-button": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
+  "choice-toggle-group": {
+    "id": "2699c08",
+    "date": "2026-12-12",
+    "title": "Keep button labels steady and show the reflection throughout a press"
+  },
   "nav-sidebar": {
     "id": "49f37e5",
     "date": "2026-12-12",
@@ -13,17 +138,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Keep sidebar selection and keyboard focus on visible links"
   },
-  "disp-accordion": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
   "choice-switch": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "choice-segmented": {
     "id": "100a1db",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
@@ -34,11 +149,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Ease animations to their targets without bouncing"
   },
   "shape": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "show-dock": {
     "id": "100a1db",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
@@ -59,11 +169,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Ease animations to their targets without bouncing"
   },
   "ext-tag-input": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "act-hold-button": {
     "id": "100a1db",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
@@ -93,11 +198,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Group related demos and retire Dynamic Island and Feature Card"
   },
-  "lay-card": {
-    "id": "a0c0023",
-    "date": "2026-12-12",
-    "title": "Group related demos and retire Dynamic Island and Feature Card"
-  },
   "lay-bento": {
     "id": "a0c0023",
     "date": "2026-12-12",
@@ -108,32 +208,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Group related demos and retire Dynamic Island and Feature Card"
   },
-  "sig-roster": {
-    "id": "a0c0023",
-    "date": "2026-12-12",
-    "title": "Group related demos and retire Dynamic Island and Feature Card"
-  },
-  "field-kbd": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
-  "choice-toggle-group": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
   "act-toolbar": {
     "id": "4b78bf3",
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
   },
   "fb-skeleton": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
-  "act-button": {
     "id": "4b78bf3",
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
@@ -149,16 +229,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
   "fuse": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "interactions": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "act-button-group": {
     "id": "515204a",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
@@ -184,21 +254,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
   "field-number": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "pick-calendar": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "pick-color": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "sig-gallery": {
     "id": "515204a",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
@@ -254,11 +309,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Drop the wide shadow under popups"
   },
   "ovl-drawer": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "pick-select": {
     "id": "026c068",
     "date": "2026-12-11",
     "title": "Drop the wide shadow under popups"
@@ -323,21 +373,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "act-copy-button": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pick-date-picker": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pick-date-range": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "data-diff": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -353,22 +388,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "field-upload": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "act-fab": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "blk-hero": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "act-icon-button": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -399,11 +419,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Sink cards and panels, raise only what floats"
   },
   "nav-tab-bar": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "show-morph-dialog": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -463,22 +478,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "act-split-button": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "disp-stat": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "nav-stepper": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "ai-suggestions": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
