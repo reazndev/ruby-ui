@@ -93,7 +93,7 @@ readonly source = `
 - The code is real text in a `<pre><code>`, so it can be selected and read in order.
 - The copy button is labelled "Copy code". Its focus ring and keyboard come from the button.
 - The body is a labelled group (the file name, or "Code"), so a keyboard user who tabs into a sideways scroll knows what the stop is.
-- Motion: the copy icon morphs into a check on the spring and back. Nothing else moves.
+- Motion: the copy icon morphs into a check with ease-out and back. Nothing else moves.
 
 ## Gotchas
 

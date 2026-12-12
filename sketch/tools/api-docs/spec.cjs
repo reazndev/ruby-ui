@@ -183,7 +183,6 @@ module.exports = [
  ['Preloaders', ['RuWordsPreloader', 'RuCounterPreloader'], []],
  ['Cursor', ['RuCursor', 'RuCursorLayer', 'RuCursorTrail'], []],
  ['Motion grid', ['RuMotionGrid'], []],
- ['Dynamic island', ['RuIsland', 'RuIslandState', 'RuWaveform'], []],
  ['Morphing popover', ['RuMorphPopover'], []],
  ['Morphing dialog', ['RuMorphDialog'], []],
  ['Dock', ['RuDock'], []],
@@ -191,7 +190,6 @@ module.exports = [
 ['Page blocks', [
  ['Block frame', ['RuBlock'], []],
  ['Hero', ['RuHero'], []],
- ['Feature card', ['RuFeatureCard'], []],
  ['Project grid', ['RuProjectGrid'], []],
  ['Pricing', ['RuPricing', 'RuPriceTierCard'], []],
  ['Logos and quotes', ['RuLogoStrip', 'RuQuotes'], []],

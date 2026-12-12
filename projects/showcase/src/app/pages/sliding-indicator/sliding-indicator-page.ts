@@ -7,7 +7,7 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RuShape, RuLayer, RuIndicator, RuHoverZone],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Sliding indicator" lede="A thumb that springs to the active item and blurs while it travels.">
+    <sc-page title="Sliding indicator" lede="A thumb that slides to the active item and blurs while it travels.">
       <sc-section title="Row">
         <div class="track" ruShape ruLayer="-1" role="radiogroup" ruHoverZone="button">
           <span class="thumb" [ruIndicator]="active()" ruShape ruLayer="1" ruPaint="control"></span>

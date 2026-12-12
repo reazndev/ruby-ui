@@ -6,7 +6,7 @@ selectors: [[ruInView], [ruStagger]]
 showcase: /fx-in-view
 summary: Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists
 layer: none
-related: [text-reveal, animate-height, layout-transition, feature-card, pricing]
+related: [text-reveal, animate-height, layout-transition, pricing]
 ---
 # In view and stagger
 

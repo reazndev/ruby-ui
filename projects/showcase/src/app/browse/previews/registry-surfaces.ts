@@ -8,7 +8,6 @@ const ai = () => import('./ai-previews');
 
 /** Live previews added in the second round for the surfaces page groups. One line per page path. */
 export const SURFACES_PREVIEWS: Record<string, PreviewEntry> = {
-  'lay-card': { load: () => layout().then((m) => m.CardPreview) },
   'lay-surface': { load: () => layout().then((m) => m.SurfacePreview) },
   'lay-stack': { load: () => layout().then((m) => m.StackPreview) },
   'lay-separator': { load: () => layout().then((m) => m.SeparatorPreview) },

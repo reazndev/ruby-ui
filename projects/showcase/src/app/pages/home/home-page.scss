@@ -17,7 +17,7 @@
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
 
-  ru-segmented { width: max-content; }
+  ru-segmented { min-width: max-content; }
   button { font-size: 13px; }
 }
 
@@ -40,7 +40,8 @@
 }
 
 @container (min-width: 560px) {
-  .grid sc-browse-card[data-size='wide'] { grid-column: span 2; }
+  .grid.showpieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid:not(.showpieces) sc-browse-card[data-size='wide'] { grid-column: span 2; }
 }
 
 @container (max-width: 559px) {

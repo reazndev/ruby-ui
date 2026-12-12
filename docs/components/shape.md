@@ -87,7 +87,7 @@ protected readonly pills = viewChildren<ElementRef<HTMLElement>>('pill');
 ```
 
 ```ts
-// Animate a kind's length: the bridge pinches off with a bounce
+// Animate a kind's length: the bridge pinches off
 readonly shape = viewChild.required(RuShape);
 pinch() { this.shape().animateTo({ '--neck': -12 }); }
 ```
@@ -107,7 +107,7 @@ pinch() { this.shape().animateTo({ '--neck': -12 }); }
   own role and name.
 - Resizing the element or its targets redraws the outline on the next frame, batched with other
   shapes.
-- Lengths set with `animateTo()` spring to their new value and keep their velocity when retargeted.
+- Lengths set with `animateTo()` ease to each new target from their current value.
   At Instant they jump.
 
 ## Gotchas

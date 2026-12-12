@@ -34,7 +34,7 @@ export function boxOf(el: Element, radius?: number): RuBox {
   return { x: r.left, y: r.top, width: r.width, height: r.height, radii: [R, R, R, R] };
 }
 
-/** The box `p` of the way from `a` to `b`. Springs overshoot past 1; sizes and radii never go negative. */
+/** The box `p` of the way from `a` to `b`. Sizes and radii never go negative. */
 export function mixBox(a: RuBox, b: RuBox, p: number): RuBox {
   const width = Math.max(0, mix(a.width, b.width, p));
   const height = Math.max(0, mix(a.height, b.height, p));
@@ -62,8 +62,7 @@ export function placeBox(el: HTMLElement, box: RuBox): void {
 }
 
 /**
- * How far a morph has gone: 0 is the trigger, 1 the open surface. It springs (keeping its velocity
- * when reversed mid-flight, so an interrupted open folds back smoothly) and runs its frames in the
+ * How far a morph has gone: 0 is the trigger, 1 the open surface. It runs in the
  * shared shape loop, so shaped surfaces redraw in the same frame as the boxes move. Call it in an
  * injection context. At Instant every move lands at once.
  *

@@ -269,33 +269,6 @@ export class DialogPreview {
   }
 }
 
-/** The danger confirmation grows out of Delete, with the risky action on the right. */
-@Component({
-  selector: 'sc-alert-dialog-preview',
-  imports: [MiniDialog, RuButton],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <sc-mini-dialog [open]="open()">
-      <button scTrigger ruButton variant="danger" [icon]="trash">Delete project</button>
-      <p class="title">Delete Aurora?</p>
-      <p class="muted">Its 48 issues go with it. This can't be undone.</p>
-      <div class="actions">
-        <button ruButton size="sm" variant="ghost">Cancel</button>
-        <button ruButton size="sm" variant="danger">Delete</button>
-      </div>
-    </sc-mini-dialog>
-  `,
-  styles: MINI_DIALOG_STYLES,
-})
-export class AlertDialogPreview {
-  protected readonly trash = ruTrash2;
-  protected readonly open = signal(false);
-
-  constructor() {
-    previewLoop([() => this.open.set(false), () => this.open.set(true)]);
-  }
-}
-
 type DrawerState = 'snap' | 'full' | 'closed' | 'side';
 
 /**

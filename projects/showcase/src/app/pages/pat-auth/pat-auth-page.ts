@@ -19,7 +19,7 @@ function demo(surface: RuAuthSurface, label: string): Demo {
   imports: [SC_KIT, RU_AUTH_FORM, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Auth form" lede="Sign in or sign up with an emailed code. All zeros fails.">
+    <sc-page title="Sign in or sign up" lede="Try an email code. Use all zeros to see an error.">
       <sc-section title="Live">
         <ru-segmented [(value)]="codeLength" aria-label="Code length">
           <button [ruToggle]="4">4 digits</button>

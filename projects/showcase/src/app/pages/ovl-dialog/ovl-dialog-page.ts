@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, inject, signal, viewChild } from '@angular/core';
 import { NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
-import { RU_DIALOG, RuButton, RuIconButton, RuSwitch, ruPencil, ruSettings } from '@reazndev/ruby-ui';
+import { RU_DIALOG, RuButton, RuIconButton, RuSegmented, RuSwitch, RuToggle, ruPencil, ruSettings, ruTrash2 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
 @Component({
   selector: 'sc-ovl-dialog-page',
-  imports: [SC_KIT, RU_DIALOG, RuButton, RuIconButton, RuSwitch],
+  imports: [SC_KIT, RU_DIALOG, RuButton, RuIconButton, RuSegmented, RuSwitch, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Dialog" lede="A modal +1 panel with 20px corners over a blurred page. It grows out of its trigger and shrinks back into it.">
@@ -18,11 +18,25 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
         </div>
       </sc-section>
 
-      <sc-section title="Live">
+      <sc-section title="Dialog options">
         <div class="controls">
           <ru-switch [(checked)]="long">Long content</ru-switch>
           <ru-switch [(checked)]="outsideCloses">Outside click closes</ru-switch>
           <button ruButton variant="ghost" (click)="openFromCode()">Open from code</button>
+        </div>
+      </sc-section>
+
+      <sc-section title="Alert dialog">
+        <div class="controls">
+          <ru-segmented [value]="tone()" (valueChange)="tone.set($event ?? 'danger')" aria-label="Tone">
+            <button ruToggle="danger">danger</button>
+            <button ruToggle="neutral">neutral</button>
+          </ru-segmented>
+          <ru-switch [(checked)]="alertOutsideCloses">Outside click closes</ru-switch>
+        </div>
+        <div class="row">
+          <button ruButton variant="danger" [icon]="trash" [ruDialogTrigger]="confirm" [ruDialogTriggerCloseOnOutsideClick]="alertOutsideCloses()">Delete project</button>
+          <button ruButton variant="ghost" (click)="openAlert()">From code</button>
         </div>
       </sc-section>
     </sc-page>
@@ -43,6 +57,17 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
         </footer>
       </ru-dialog>
     </ng-template>
+
+    <ng-template #confirm>
+      <ru-dialog role="alertdialog" [tone]="tone()">
+        <h2 ruDialogTitle>Delete Aurora?</h2>
+        <p ruDialogDescription>Its 48 issues and files go with it. This can't be undone.</p>
+        <footer ruDialogActions>
+          <button ruButton variant="ghost" ruDialogClose>Cancel</button>
+          <button ruButton [variant]="tone() === 'danger' ? 'danger' : 'primary'" ruDialogClose>Delete</button>
+        </footer>
+      </ru-dialog>
+    </ng-template>
   `,
   styles: `
     ${OVL_STYLES}
@@ -59,6 +84,10 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
   `,
 })
 export class OvlDialogPage {
+  protected readonly trash = ruTrash2;
+  protected readonly tone = signal<'danger' | 'neutral'>('danger');
+  protected readonly alertOutsideCloses = signal(false);
+  private readonly confirm = viewChild.required<TemplateRef<NgpDialogContext>>('confirm');
   protected readonly pencil = ruPencil;
   protected readonly settings = ruSettings;
   protected readonly long = signal(false);
@@ -69,6 +98,10 @@ export class OvlDialogPage {
   );
   private readonly dialog = viewChild.required<TemplateRef<NgpDialogContext>>('dialog');
   private readonly dialogs = inject(NgpDialogManager);
+
+  protected openAlert(): void {
+    this.dialogs.open(this.confirm(), { role: 'alertdialog', closeOnOutsideClick: this.alertOutsideCloses() });
+  }
 
   /** No trigger element: the dialog comes from the centre. */
   protected openFromCode(): void {

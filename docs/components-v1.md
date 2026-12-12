@@ -120,20 +120,19 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Menu | Built `/ovl-menu`; submenus fuse into the parent surface | A dropdown list of actions with submenus, icons and shortcuts. | ng-primitives menu | sketch `.menu` | P0 | Layer +2. Sliding highlight. Submenu opens on hover intent. |
 | Context menu | Built `/ovl-context-menu` | A menu opened by right-click or long press. | ng-primitives context-menu | — | P1 | Shares menu styles. |
 | Dialog | Built `/ovl-dialog`; morphs from its trigger | A modal panel with focus trap and backdrop. | ng-primitives dialog | — | P1 | Layer +2, 20px corners. Enters with scale + fade; backdrop blur. |
-| Alert dialog | Built `/ovl-alert-dialog` | A dialog that asks to confirm a risky action. | ng-primitives dialog (role alertdialog) | — | P1 | Primary action on the right; danger variant. |
+| Alert dialog | Built `/ovl-dialog` | A dialog that asks to confirm a risky action. | ng-primitives dialog (role alertdialog) | — | P1 | Primary action on the right; danger variant. |
 | Drawer | Built `/ovl-drawer`; options: `side` bottom (default, snap points), right | A bottom or side sheet that follows the finger and snaps. | ng-primitives dialog + custom drag | Vaul (reimplement drag and snap points) | P1 | Mobile replacement for dialog and popover. Handle is a −1 pill. |
 | Hover card | Built `/ovl-hover-card`; options: `arrow` true (default), false | A preview card shown on hover over a link or avatar. | ng-primitives preview-card | — | P2 | Layer +2. |
 | Morphing popover | Built `/show-morph-popover`; options: `variant` pill (default), corner | A trigger that grows into its popover. | ng-primitives popover + layout transition | Motion Primitives morphing popover | P2 | Depends on FLIP effect and shape engine animating radius. |
 | Morphing dialog | Built `/show-morph-dialog`; options: `variant` stack (default), split | A card that expands into a full dialog. | ng-primitives dialog + layout transition | Motion Primitives morphing dialog | P2 | Used by project showcase. |
 | Toaster | Built `/fb-toast` | A stack of toasts that expands on hover and dismisses by swipe. | ng-primitives toast | Sonner (MIT), sketch `toaster` | P0 | One-line pills with a status glyph. Layer +2. |
-| Dynamic island | Built `/show-island` | A pill at the top that morphs to show status or progress. | Custom | Cult UI dynamic island | P2 | Showcase piece; depends on morph and shape radius animation. |
 
 ## Navigation
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Tabs (joined) | Built `/nav-joined-tabs`; options: `variant` raised (default), well | Tabs where the active tab melts into its panel. | ng-primitives tabs | sketch `.tabs-wrap` | P1 | Signature inverted corner (`tabs` kind). Panel content cross-fades. |
-| Tabs (pill and underline) | Built `/nav-tabs`; options: `variant` pill, ghost | Lighter tab styles with a sliding indicator. | ng-primitives tabs | Linear, Vercel | P1 | Uses sliding indicator. |
+| Tabs (joined) | Built `/nav-tabs`; options: `variant` well (default) | Tabs where the active tab melts into its panel. | ng-primitives tabs | sketch `.tabs-wrap` | P1 | Signature inverted corner (`tabs` kind). Panel content cross-fades. |
+| Tabs (pill and ghost) | Built `/nav-tabs`; options: `variant` pill, ghost | Lighter tab styles with a sliding indicator. | ng-primitives tabs | Linear, Vercel | P1 | Uses sliding indicator. |
 | Navigation menu | Built `/nav-menu`; options: `variant` slide (default), morph | A top nav with dropdown panels that slide between items. | ng-primitives navigation-menu | Stripe/Radix nav menu | P1 | One panel that resizes and slides between triggers. |
 | Sidebar | Built `/nav-sidebar` | A collapsible app sidebar with sections and active item. | Custom (ng-primitives roving-focus + collapsible) | Linear sidebar | P1 | Active item +1 with a concave join to the content edge (optional). |
 | Top bar | Built `/nav-top-bar` | A sticky header with blur that hides on scroll down. | Custom | sketch `.bar`, X top bar | P1 | Uses scroll direction signal. |
@@ -182,8 +181,8 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
 | Surface | Built `/lay-surface` | A box that takes a layer (−1 to +2) and shape. | Custom | sketch `.lt` | P0 | The generic wrapper; most components compose it. |
-| Card | Built `/lay-card`; options: `layer` 1 (default, raised), 0 | A 20px-corner panel with header, body and footer slots. | Custom | sketch `.stage` | P0 | Layer 0 or +1. Hover lift variant for clickable cards. |
-| Notch card | Built `/lay-notch-card` | A card with its corner cut around a corner button. | Custom | sketch `.notch-card` | P1 | `notch` kind; button sits in the notch with an even gap. |
+| Card | Built `/lay-card`; options: `layer` −1 (default), 0 | A 20px-corner panel with header, body and footer slots. | Custom | sketch `.stage` | P0 | Clickable cards push in on press. |
+| Notch card | Built `/lay-card` | A card with its corner cut around a corner button. | Custom | sketch `.notch-card` | P1 | `notch` kind; button sits in the notch with an even gap. |
 | Well | Built `/lay-surface` | A sunken area for grouped controls or empty drop targets. | Custom | sketch `.tray` | P1 | Layer −1. |
 | Stack, cluster, grid | Built `/lay-stack` | Layout primitives for vertical, wrapping and grid spacing. | Custom | — | P0 | Spacing from tokens; density knob scales gaps. |
 | Separator | Built `/lay-separator` | A horizontal or vertical divider. | ng-primitives separator | — | P1 | Use rarely; spacing first. |
@@ -261,9 +260,9 @@ Directives that add motion to any element. All read the motion service and do no
 | Settings section | Built `/pat-settings`; options: `layout` stacked (default), aside | A titled group of settings rows. | Custom | Linear settings | P1 | Section on 0, rows on +1 card. |
 | Settings row | Built `/pat-settings` | Label, description and one control on the right. | Custom | Linear settings | P1 | Takes switch, select, segmented control or button in a slot. |
 | Page header | Built `/pat-page-header` | Title, description, primary action and overflow menu. | Custom | Linear | P1 | One primary action per screen. |
-| Empty state | Built `/pat-empty-state` | A full-page or panel empty view with one action. | Custom | Linear, Notion | P1 | Illustration slot uses the pixel-art dither style. |
-| Error state | Built `/pat-error-state` | A failed-load view with retry. | Custom | — | P1 | Same layout as empty state. |
-| Not found page | Built `/pat-not-found` | The 404 page. | Custom | — | P2 | Reuses error state. |
+| Empty state | Built `/pat-empty-state` | A full-page or panel empty view with one action. | Custom | Linear, Notion | P1 | Uses the same state view as errors and missing pages. |
+| Error state | Built `/pat-empty-state` | A failed-load view with retry. | Custom | — | P1 | Same layout as empty state. |
+| Not found page | Built `/pat-empty-state` | The 404 page. | Custom | — | P2 | Reuses error state. |
 | Onboarding checklist | Built `/pat-onboarding`; options: `look` ring (default), list | A list of first-use steps with progress. | Custom | Linear onboarding | P2 | Ties into the Powerbar first-use flags. |
 | Auth form | Built `/pat-auth`; options: `surface` bare (default), raised, lowered | Sign-in and sign-up layouts with OTP step. | Custom | — | P2 | Composes form field, OTP input, button. |
 | Theme and motion settings | Built `/pat-appearance`; options: `look` tiles (default), compact | Controls for theme, font and motion speed. | Custom | sketch control bar | P1 | Dogfoods segmented control and the motion service. |
@@ -296,13 +295,12 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | Gradient | Built `/pixel-gradient` | An animated melt gradient in OKLab on its own canvas, so a pixel effect can sit on top. | `canvas[ruGradient]` | Pauses off screen and at Instant. Used by the Browse hero. |
 | Video source | Built, used by the pixel pages | Feeds a playing video to a pixel effect. | `ru-pixel-playback` (internal, not exported; put a plain `<video>` in a pixel host) | |
 
-### Showpieces
+### Experimental
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
 | Preloaders | Built `/show2-preloaders`; words (lifting curtain), counter `variant` corner (default), ring, rise | Intro screens: words and counter. | `ru-words-preloader`, `ru-counter-preloader`, `ru-pixel-preloader` | |
 | Cursor trail | Built `/show2-cursor`; options: `variant` photo (default), icon | Photos, icon chips or stamps that trail the pointer. | `ru-cursor-trail` | |
-| Waveform | Built, no own page | Animated audio bars. | `ru-waveform` | Part of the dynamic island. |
 
 ### Smaller pieces
 
@@ -324,10 +322,9 @@ Built from library pieces; every block with a heading takes `layout` stacked or 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
 | Hero | Built `/blk-hero` | Headline, lede and actions over an ASCII backdrop. | `ru-hero` | |
-| Feature bento | Built `/blk-bento` | Feature cards with live demo wells. | `ru-feature-card` | |
 | Project grid | Built `/blk-projects`; options: `look` gallery (default), covers, index | Filterable project cards. | `ru-project-grid` | Kept thin, on purpose. |
 | Pricing | Built `/blk-pricing` | Price tiers with an edge badge. | `ru-pricing`, `ru-price-tier` | |
-| Logos and quotes | Built `/blk-social` | A logo strip and a quote rail. | `ru-logo-strip`, `ru-quotes` | |
+| Logos and quotes | Built `/media-marquee` | A logo strip and a quote rail. | `ru-logo-strip`, `ru-quotes` | |
 | FAQ | Built `/blk-faq` | A centred accordion of questions; two-way `value` for the open one. | `ru-faq` | |
 | Call to action | Built `/blk-cta`; options: `look` ripple (default), ruby | A closing band with one action. | `ru-cta-band` | |
 | Footer | Built `/blk-footer` | Link columns. | `ru-site-footer` | |

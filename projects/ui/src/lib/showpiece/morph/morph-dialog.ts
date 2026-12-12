@@ -143,7 +143,6 @@ export class RuMorphDialog {
     shapes: () => this.shapes(),
     frame: (p, box, from, to) => this.frame(p, box, from, to),
     contentAt: CONTENT_AT,
-    // A large surface: the calm spring, so it lands without wobbling the page.
     bounce: RU_BOUNCE.calm,
     attached: (root) => {
       this.root = root;

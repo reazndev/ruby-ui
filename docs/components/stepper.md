@@ -92,7 +92,7 @@ import { RU_STEPPER } from '@reazndev/ruby-ui';
   `aria-disabled`.
 - Focus stays on the button that was pressed when the flow advances or goes back.
 - Motion: the content swaps in the direction of travel with a motion blur; the panel height animates
-  to the new step; the groove fills on the spring; Back appears and leaves only when it truly appears
+  to the new step; the groove fills with ease-out; Back appears and leaves only when it truly appears
   or leaves; the Continue label crossfades to Finish in place.
 
 ## Gotchas

@@ -96,7 +96,7 @@ import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarItem, RuToolbarSepara
 - One tab stop for the whole bar. Arrow keys move between items (ng-primitives toolbar).
 - Icon-only items need an `aria-label`.
 - The item nearest the pointer is hot, and keyboard focus moves the hot item too.
-- Motion: fused runs spring as items turn on, off, reorder or leave. Each item follows the Button
+- Motion: fused runs change shape as items turn on, off, reorder or leave. Each item follows the Button
   and Toggle rules.
 
 ## Gotchas

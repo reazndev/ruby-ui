@@ -34,7 +34,7 @@ export function provideShapeKinds(kinds: Record<string, ShapeKind>): Provider {
 export interface RuShapeAnimateOptions {
   /** Base duration in ms at speed ×1 (default RU_DURATION.morph); scaled by the global speed. */
   readonly duration?: number;
-  /** Spring bounce (default RU_BOUNCE.bouncy, ~10% overshoot). */
+  /** Legacy option. All shapes ease to their target without overshooting. */
   readonly bounce?: number;
 }
 
@@ -277,11 +277,11 @@ export class RuShape implements RuDrawable {
   }
 
   /**
-   * Springs lengths the kind reads to new values, redrawing every frame in the shared batch. Starts
-   * from the current value (JS or CSS) and keeps velocity when retargeted mid-flight. Resolves when
+   * Animates lengths the kind reads to new values, redrawing every frame in the shared batch. Starts
+   * from the current value (JS or CSS) on each change of target. Resolves when
    * every length has settled. At Instant it jumps.
    *
-   *   shape.animateTo({ '--neck': 0 });          // the bridge pinches off with a bounce
+   *   shape.animateTo({ '--neck': 0 });          // the bridge pinches off
    */
   animateTo(vars: Readonly<Record<string, number>>, options: RuShapeAnimateOptions = {}): Promise<void> {
     const now = performance.now();

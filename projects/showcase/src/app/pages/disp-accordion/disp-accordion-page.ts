@@ -32,7 +32,7 @@ const ROWS: Row[] = [
   imports: [DISP_IMPORTS, RU_ACCORDION],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Accordion" lede="One spring opens an item, splits the stack and rounds every corner it touches.">
+    <sc-page title="Accordion" lede="Opening an item separates the cards and rounds their corners.">
       <sc-versions>
         @for (v of looks; track v.look) {
           <sc-version [name]="v.look" [label]="v.label">

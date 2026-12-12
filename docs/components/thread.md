@@ -87,7 +87,7 @@ No options. The look comes from [message](message.md) and the composer.
 
 - The list is a `log` region with `aria-live="off"`, so screen readers do not read every streamed token. Announce the finished answer with the streaming text's own "Reply ready" (it fires when `streaming` turns off).
 - When the reader is scrolled up, the jump button appears. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
-- Motion: the thread stays at the bottom while an answer grows. The jump button fades and rises in with the spring. Jumping scrolls smoothly, or at once at Instant.
+- Motion: the thread stays at the bottom while an answer grows. The jump button fades and rises in with ease-out. Jumping scrolls smoothly, or at once at Instant.
 
 ## Gotchas
 

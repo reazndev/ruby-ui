@@ -6,7 +6,7 @@ selectors: [ru-motion-grid]
 showcase: /show2-motion-grid
 summary: A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data
 layer: none
-related: [preloaders, cursor, dynamic-island]
+related: [preloaders, cursor]
 ---
 
 # Motion grid

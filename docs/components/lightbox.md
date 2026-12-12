@@ -11,7 +11,7 @@ related: [image, carousel, morphing-dialog, dialog-and-alert-dialog, layout-tran
 
 # Lightbox
 
-A directive that turns a thumbnail into a button: the photo springs out of the thumbnail full screen and back into it on close.
+A directive that turns a thumbnail into a button: the photo opens from the thumbnail full screen and back into it on close.
 
 ## Use it when / not when
 
@@ -86,7 +86,7 @@ import { RuImage, RuLightbox, RuLightboxGroup } from '@reazndev/ruby-ui';
 - Arrow keys page. The pager buttons are labelled Previous image and Next image; the close button is labelled Close.
 - The viewer's alt text is the thumbnail's `alt`, so write real alt text on the thumbnail.
 - A trigger with no text needs `aria-label`. The directive sets `aria-haspopup="dialog"`.
-- Motion: the photo springs from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. At Instant everything jumps.
+- Motion: the photo slides from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. At Instant everything jumps.
 
 ## Gotchas
 

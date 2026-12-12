@@ -11,7 +11,7 @@ related: [collapsible, list, tree, tabs, description-list]
 
 # Accordion
 
-A stack of collapsible items on the ng-primitives accordion, where one spring opens an item,
+A stack of collapsible items on the ng-primitives accordion, where one transition opens an item,
 splits the stack and rounds every corner it touches.
 
 ## Use it when / not when
@@ -97,12 +97,12 @@ import { RU_ACCORDION } from '@reazndev/ruby-ui';
 - The title row is a button from ng-primitives with `aria-expanded` and `aria-controls`, and its
   keyboard comes from ng-primitives too. Nothing to add.
 - Each title sits in a heading. `level` (default 3) sets its heading level; match the page outline.
-- Motion: the body springs open at the morph speed, the chevron rotates, the body blurs in as it
+- Motion: the body eases open at the morph speed, the chevron rotates, the body blurs in as it
   opens, and the neighbouring cards split apart. Instant turns all of it off.
 
 ## Gotchas
 
 - The `title` input is required. Body content is projected, so it is not a title.
-- Don't set `margin-top`, `height` or `opacity` on items or bodies yourself; the spring writes
+- Don't set `margin-top`, `height` or `opacity` on items or bodies yourself; the animation writes
   those per frame and clears them when it settles.
 - `value` is the item's `value`, not its index. Use stable ids so `[(value)]` survives a reorder.

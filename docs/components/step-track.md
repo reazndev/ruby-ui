@@ -87,8 +87,8 @@ readonly track = computed<RuStepTrackStep[]>(() =>
 
 - The host is a list and each groove is a list item with the step's `label` when there is one.
 - The track is not focusable and has no keyboard behaviour; the names are what assistive tech reads.
-- Motion: a groove fills from the left on the spring when its step becomes done or current, and
-  empties with the same spring when the state goes back.
+- Motion: a groove fills from the left with ease-out when its step becomes done or current, and
+  empties at the same speed when the state goes back.
 
 ## Gotchas
 

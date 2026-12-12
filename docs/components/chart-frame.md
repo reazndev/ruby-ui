@@ -85,7 +85,7 @@ crosshair or band, and the keyboard focus.
 - While interactive, the plot is focusable. Arrow keys move the active point, Home and End jump to the
   first and last, and Escape clears it. The active point is announced.
 - Pointer movement snaps to the nearest point. The tooltip gets a short directional blur when it jumps.
-- Charts draw in when they scroll into view. Data changes morph on the calm spring. At Instant nothing
+- Charts draw in when they scroll into view. Data changes morph with ease-out. At Instant nothing
   animates and the first draw appears at once.
 
 ## Gotchas

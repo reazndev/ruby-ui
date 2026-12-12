@@ -17,7 +17,7 @@ interface Project {
 
 const PROJECTS: Project[] = [
   { id: 'shape', name: 'Shape engine', team: 'Foundations', tone: 'var(--accent)', summary: 'G2 corners and concave joins drawn as one SVG path per surface.' },
-  { id: 'motion', name: 'Motion', team: 'Foundations', tone: 'var(--info)', summary: 'One global speed, springs sampled into linear() and directional blur.' },
+  { id: 'motion', name: 'Motion', team: 'Foundations', tone: 'var(--info)', summary: 'One global speed, shared easing curves and directional blur.' },
   { id: 'icons', name: 'Icon set', team: 'Design', tone: 'var(--success)', summary: 'Lucide and Hugeicons redrawn on one anchor count so any icon morphs.' },
   { id: 'docs', name: 'Docs', team: 'Platform', tone: 'var(--warning)', summary: 'A usage guide per component with generated API tables.' },
 ];

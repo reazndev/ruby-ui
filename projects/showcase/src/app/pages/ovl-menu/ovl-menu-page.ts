@@ -24,7 +24,7 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RU_MENU, RuButton, RuIconButton, RuIcon, RuKbd],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Menu" lede="One highlight springs between items; the nearest item is always hovered. A submenu grows out of its row as part of the same surface.">
+    <sc-page title="Menu" lede="The highlight follows the pointer to the nearest item. A submenu grows out of its row as part of the same surface.">
       <sc-section title="Menu with a submenu">
         <button ruButton [iconEnd]="chevronDown" [ruMenuTrigger]="actions">Actions</button>
       </sc-section>

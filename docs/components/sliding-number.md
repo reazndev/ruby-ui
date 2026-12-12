@@ -82,7 +82,7 @@ import { RuSlidingNumber } from '@reazndev/ruby-ui';
   that ticks often, set `announce="false"` and announce the final value yourself.
 - Set `announce="false"` where a parent already exposes the value: a slider thumb, a spinbutton,
   a split pane divider.
-- Motion: each changed digit rolls on the calm spring over the morph duration, in the direction of
+- Motion: each changed digit rolls with ease-out over the morph duration, in the direction of
   the change. Moving columns get a short vertical blur. Digits that appear or disappear grow and
   shrink in width. Symbols that change in place (sign, K to M, currency) swap through a short blur
   while the width eases. At Instant the new value shows at once.

@@ -17,7 +17,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 | `--r` | 999px (pill) | Control radius |
 | `--r-card` | 20px | Card radius |
 | `--smooth` | 0.6 | Corner smoothing: 0 = G1 arc, 0.6 = G2 (iOS-like), 1 = squircle |
-| bounce | 0.12 / 0.42 | Spring overshoot: calm (`--ease-spring`) and bouncy (`--ease-bounce`, about 10%) |
+| Legacy easing | `--ease-spring`, `--ease-bounce` | Both use `--ease-out` |
 | `--density` | 0.95 | Control height scale |
 | `--weight` | 500 | Control labels: buttons, tabs, nav items, choice labels |
 | `--weight-content` | 400 | Reading text: list, tree, table and menu rows, timeline, meta |
@@ -243,14 +243,14 @@ In `foundations/shape/joins.ts`. Group and bridge take their boxes from `[ruShap
 | `edgeNotchShape` | The edge nearest the target is cut around it with an even gap, meeting the edge in curved shoulders. The arc is centred on the target; when the target sits half outside the edge, the walls flare instead of the arc shrinking. | `--notch-gap` (6px), `--notch-shoulder` (10px) |
 
 Because the group kind derives corners from gaps, a component animates only the gaps (margins) and
-the corners follow on the same spring. The accordion works this way.
+the corners follow on the same curve. The accordion works this way.
 
 ### Fused runs (`ru-fuse`)
 
 `ru-fuse` (`foundations/fuse`) is the one primitive for items that sit next to each other and
 fuse into one shape while they are "on": selected toggles, filled rating pills, toolbar buttons,
 selected list rows, the number field's side buttons and table pills. Give it the items (elements
-or a selector) and which are on; it draws one `groupShape` per run behind them and springs the
+or a selector) and which are on; it draws one `groupShape` per run behind them and animates the
 runs as items turn on, turn off, reorder or leave. `paint` picks the +1 paint, `tint`
 (`--selected-fill`) or `none`; `seam` draws a hairline between fused items. Do not hand-roll a
 fused group with `groupShape` for this.
@@ -270,12 +270,11 @@ const stop = animator.drive((now) => {
 }, () => [shape]);                                       // redrawn after every step
 ```
 
-- `RuShape.animateTo({ '--neck': 0 }, { duration?, bounce? })` springs the lengths a kind reads,
-  redrawing in the shared loop; it starts from the current value, keeps velocity when retargeted
-  and resolves when settled. `setVars()` sets them without motion.
+- `RuShape.animateTo({ '--neck': 0 }, { duration?, bounce? })` animates lengths in the shared loop.
+  Each move starts at the current value and ends at the target. The legacy `bounce` option has no effect. `setVars()` sets them without motion.
 - `RuShape.measure()` returns the paint step, for anything batching shapes itself; `redraw()` still
   measures and paints at once.
-- Durations scale with `--speed` (drivers use `RuMotion.ms()`); at Instant a spring is settled on
+- Durations scale with `--speed` (drivers use `RuMotion.ms()`); at Instant each move finishes on
   its first step, so the end state paints at once.
 
 ## Inverted corners in use

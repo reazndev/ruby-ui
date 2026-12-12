@@ -87,7 +87,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 - Name the trigger with `aria-label`. With `search`, the list is named after it.
 - Type letters on the closed trigger to pick the matching option. With `search`, typing opens the
   list with those letters as the query.
-- Motion: the panel springs out of the trigger; one highlight slides between rows; the check draws
+- Motion: the panel opens from the trigger; one highlight slides between rows; the check draws
   on the picked row. Durations follow the global speed.
 
 ## Gotchas

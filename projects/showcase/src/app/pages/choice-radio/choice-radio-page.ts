@@ -9,7 +9,7 @@ import { ScReadout } from '../choice-shared/readout';
   imports: [SC_KIT, RuRadioGroup, RuRadio, RuSegmented, RuToggle, RuSwitch, FormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Radio group" lede="Arrow keys move the pick; the well turns ruby and the dot springs in.">
+    <sc-page title="Radio group" lede="Use the arrow keys to change the selection.">
       <sc-section title="Vertical">
         <ru-radio-group value="week" aria-label="Digest">
           @for (o of digests; track o.value) {

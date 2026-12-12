@@ -18,30 +18,6 @@ import { previewLoop } from '../preview';
 
 const PEOPLE = ['Mia Chen', 'Ada Lovelace', 'Sam Ortiz', 'Noor Haddad', 'Lea Brandt'].map((name) => ({ name }));
 
-/** The thumb slides between tabs and the panel swaps. */
-@Component({
-  selector: 'sc-tabs-preview',
-  imports: [RuTabs, RuTabList, RuTab],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-tabs variant="pill" [value]="tab()">
-      <ru-tab-list aria-label="Project">
-        @for (t of tabs; track t) {
-          <button ruTab [value]="t">{{ t }}</button>
-        }
-      </ru-tab-list>
-    </ru-tabs>
-  `,
-})
-export class TabsPreview {
-  protected readonly tabs = ['Usage', 'Readme', 'Changes'];
-  protected readonly tab = signal('Usage');
-
-  constructor() {
-    previewLoop(['Usage', 'Readme', 'Changes', 'Readme'].map((t) => () => this.tab.set(t)));
-  }
-}
-
 /** The active tab melts into its panel through two concave corners and moves along. */
 @Component({
   selector: 'sc-joined-tabs-preview',

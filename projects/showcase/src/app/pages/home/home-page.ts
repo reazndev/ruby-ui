@@ -1,18 +1,17 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injectable, computed, inject, signal } from '@angular/core';
 import { RuButton, RuSegmented, RuToggle, provideRuOverlays } from '@reazndev/ruby-ui';
 import { BrowseCard } from '../../browse/browse-card';
 import { BrowseHero } from '../../browse/browse-hero';
 import { PREVIEWS } from '../../browse/previews';
-import { PAGES, PAGE_GROUPS } from '../registry';
+import { COLLECTIONS, Collection, catalogPages } from '../catalog';
 
-const ALL = 'All';
+// Keep the same results when Back returns from a demo.
+@Injectable({ providedIn: 'root' })
+class BrowseState {
+  readonly collection = signal<Collection>('Core');
+  readonly query = signal('');
+}
 
-/** Every page but the start pages, live previews first, each run in sidebar group order. */
-const CARDS = PAGES.filter((p) => p.group !== 'Start')
-  .map((page) => ({ page, entry: PREVIEWS[page.path] }))
-  .sort((a, b) => Number(!a.entry) - Number(!b.entry) || PAGE_GROUPS.indexOf(a.page.group) - PAGE_GROUPS.indexOf(b.page.group));
-
-/** The library's front page: the hero, a row of group filters, and a bento of every page. */
 @Component({
   selector: 'sc-home-page',
   imports: [BrowseHero, BrowseCard, RuButton, RuSegmented, RuToggle],
@@ -24,22 +23,22 @@ const CARDS = PAGES.filter((p) => p.group !== 'Start')
 
     <section class="browse" aria-label="Components">
       <div class="groups">
-        <ru-segmented [value]="group()" (valueChange)="group.set($any($event) ?? all)" aria-label="Group">
-          @for (g of groups; track g) {
-            <button [ruToggle]="g">{{ g }}</button>
+        <ru-segmented [value]="query().trim() ? null : collection()" (valueChange)="choose($event)" aria-label="Collection">
+          @for (name of collections; track name) {
+            <button [ruToggle]="name">{{ name }}</button>
           }
         </ru-segmented>
       </div>
 
       <p class="count" aria-live="polite">{{ shown().length }} {{ shown().length === 1 ? 'page' : 'pages' }}</p>
 
-      <div class="grid">
+      <div class="grid" [class.showpieces]="collection() === 'Showpieces' && !query().trim()">
         @for (card of shown(); track card.page.path) {
           <sc-browse-card [page]="card.page" [entry]="card.entry" />
         } @empty {
           <div class="empty">
             <p>Nothing matches “{{ query() }}”</p>
-            <button ruButton size="sm" (click)="reset()">Clear filters</button>
+            <button ruButton size="sm" (click)="query.set('')">Clear filters</button>
           </div>
         }
       </div>
@@ -48,22 +47,22 @@ const CARDS = PAGES.filter((p) => p.group !== 'Start')
   styleUrl: './home-page.scss',
 })
 export class HomePage {
-  protected readonly all = ALL;
-  protected readonly groups = [ALL, ...PAGE_GROUPS.filter((g) => CARDS.some((c) => c.page.group === g))];
-  protected readonly query = signal('');
-  protected readonly group = signal<string>(ALL);
+  protected readonly collections = COLLECTIONS;
+  private readonly state = inject(BrowseState);
+  protected readonly collection = this.state.collection;
+  protected readonly query = this.state.query;
 
   protected readonly shown = computed(() => {
-    const q = this.query().trim().toLowerCase();
-    const group = this.group();
-    return CARDS.filter(
-      ({ page }) =>
-        (group === ALL || page.group === group) && (!q || page.title.toLowerCase().includes(q) || page.group.toLowerCase().includes(q)),
-    );
+    const query = this.query().trim();
+    const collection = this.collection();
+    return catalogPages(query)
+      .filter((item) => query ? item.collection !== 'Start' : item.collection === collection)
+      .map(({ page }) => ({ page, entry: PREVIEWS[page.path] }));
   });
 
-  protected reset(): void {
+  protected choose(value: Collection | null): void {
+    if (!value) return;
     this.query.set('');
-    this.group.set(ALL);
+    this.collection.set(value);
   }
 }

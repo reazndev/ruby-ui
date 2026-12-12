@@ -3,7 +3,7 @@ name: Logos and quotes
 group: Page blocks
 classes: [RuLogoStrip, RuQuotes]
 selectors: [ru-logo-strip, ru-quotes]
-showcase: /blk-social
+showcase: /media-marquee
 summary: A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing
 layer: 0 (logos on the ground); quote cards are −1 cards
 related: [block-frame, hero, pricing, marquee]

@@ -109,7 +109,7 @@ this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
 - Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
   locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
 - `ruDialogTitle` and `ruDialogDescription` name and describe the dialog. Always give it a title.
-- Motion: the panel grows out of the trigger's box on the spring and shrinks back on close. Content
+- Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
   fades in once there is room. At Instant it appears in place.
 
 ## Gotchas

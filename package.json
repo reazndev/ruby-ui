@@ -7,8 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "build:pages": "node sketch/build.js && ng build showcase --base-href / && cp dist/showcase/browser/index.html dist/showcase/browser/404.html",
-    "start:leurs": "ng serve leurs --port 4310"
+    "build:pages": "node sketch/build.js && ng build showcase --base-href / && cp dist/showcase/browser/index.html dist/showcase/browser/404.html"
   },
   "private": true,
   "packageManager": "npm@12.2.3",

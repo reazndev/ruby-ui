@@ -83,7 +83,7 @@ back and forward buttons follow history order, and any other change cross-fades 
 ## Accessibility and motion
 
 - Swapped content leaves and arrives with ease-in-out over the move duration. A shared element
-  springs over the morph duration.
+  eases over the morph duration.
 - Travel gets a short motion blur along its axis (motion rule 3). The page itself never blurs.
 - Instant speed and `prefers-reduced-motion` skip the transition. Browsers without view transitions
   swap with no animation.

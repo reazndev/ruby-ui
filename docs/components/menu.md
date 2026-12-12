@@ -105,7 +105,7 @@ import { RU_MENU, RuButton, RuIcon, RuKbd, ruChevronDown, ruCopy, ruPencil, ruTr
 ## Accessibility and motion
 
 - Arrow keys, Enter, Escape and ARIA come from ng-primitives. Label icon-only triggers with `aria-label`.
-- One highlight pill springs between rows. The nearest row is always hovered, so gaps between
+- One highlight pill slides between rows. The nearest row is always hovered, so gaps between
   rows are never dead. Keyboard focus moves the highlight too.
 - A submenu opens on hover intent, ArrowRight or Enter. Below the `mobile` breakpoint (640px) it
   opens inline under its row instead.

@@ -4,15 +4,15 @@ group: Showpieces
 classes: [RuDock]
 selectors: [ru-dock]
 showcase: /show-dock
-summary: A row of app icons on a floating tray that magnify under the pointer and bounce when launched; for an app launcher or a showcase, not for primary navigation
+summary: A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation
 layer: +1 (tray)
 related: [floating-action-button, toolbar, tooltip]
 ---
 
 # Dock
 
-A toolbar of app icons on a +1 tray: the icons nearest the pointer swell, a single tooltip slides
-between them, and a click bounces the icon.
+A toolbar of app icons on a +1 tray: the icons nearest the pointer grow and a single tooltip slides
+between them.
 
 ## Use it when / not when
 
@@ -85,10 +85,9 @@ launch(item: RuDockItem) {
 - Items are toolbar items (ng-primitives toolbar): Tab moves into the dock and arrow keys move
   between icons. The focused icon swells too, so keyboard users see the same feedback.
 - Each item is a button named by its `label`.
-- Pointer swell is for mouse and pen only. On touch there is no swell; a tap bounces the icon.
+- Pointer swell is for mouse and pen only. On touch the icons stay at their usual size.
 - Motion: neighbours swell and the tray widens smoothly with the pointer; the tooltip slides between
-  icons and changes text with a content swap. A click plays a launch hop (up, down, a smaller hop,
-  settle). At Instant nothing swells or bounces.
+  icons and changes text with a content swap. At Instant the icons stay at their usual size.
 
 ## Gotchas
 

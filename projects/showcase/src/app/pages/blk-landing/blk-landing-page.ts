@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuBlock,
   RuButton,
   RuCtaBand,
   RuFaq,
@@ -14,7 +13,7 @@ import {
   ruArrowRight,
 } from '@reazndev/ruby-ui';
 import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../blk-shared/blk-data';
-import { ScBentoDemo, ScHeroDemo } from '../blk-shared/blk-demos';
+import { ScHeroDemo } from '../blk-shared/blk-demos';
 
 /** A whole landing page built from the blocks, for the portfolio and product sites. */
 @Component({
@@ -22,7 +21,6 @@ import { ScBentoDemo, ScHeroDemo } from '../blk-shared/blk-demos';
   imports: [
     RuTopBar,
     RuButton,
-    RuBlock,
     RuLogoStrip,
     RuProjectGrid,
     RuQuotes,
@@ -31,7 +29,6 @@ import { ScBentoDemo, ScHeroDemo } from '../blk-shared/blk-demos';
     RuCtaBand,
     RuSiteFooter,
     ScHeroDemo,
-    ScBentoDemo,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -39,7 +36,6 @@ import { ScBentoDemo, ScHeroDemo } from '../blk-shared/blk-demos';
       <a class="brand" href="#top"><i></i>Ruby</a>
       <span class="grow"></span>
       <nav class="links" aria-label="Sections">
-        <a ruButton variant="ghost" size="sm" href="#features">Features</a>
         <a ruButton variant="ghost" size="sm" href="#work">Work</a>
         <a ruButton variant="ghost" size="sm" href="#pricing">Pricing</a>
       </nav>
@@ -49,10 +45,6 @@ import { ScBentoDemo, ScHeroDemo } from '../blk-shared/blk-demos';
     <main class="page" id="top">
       <sc-hero-demo />
       <ru-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
-
-      <ru-block id="features" eyebrow="Features" heading="Small parts you feel everywhere">
-        <sc-bento-demo />
-      </ru-block>
 
       <ru-project-grid id="work" align="start" eyebrow="Work" heading="Selected projects" [projects]="projects" look="covers" />
 

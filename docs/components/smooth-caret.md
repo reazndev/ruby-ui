@@ -84,7 +84,7 @@ There are no inputs. Two things control the look, both set in CSS:
 
 - The native input keeps focus and value, so screen readers, autofill and IME composition behave
   as they do on a plain input. The drawn caret is `aria-hidden`.
-- The caret glides on a calm spring. A key move takes longer the more characters it crosses, so a
+- The caret glides with ease-out. A key move takes longer the more characters it crosses, so a
   word jump takes longer than one letter. A typed letter lands within about two frames.
 - Long key moves (more than three characters) smear the caret toward the new place. Pointer
   placement is always a full move.

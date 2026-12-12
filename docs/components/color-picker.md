@@ -78,7 +78,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 - The trigger is named "Color" plus its hex code, automatically. The hex field is "Hex color".
 - The area, hue slider and swatch group have built-in names ("Saturation and brightness", "Hue",
   "Swatches"). The custom swatch button shows `aria-expanded`.
-- Motion: the popover springs out of the trigger; the `swatches` look unfolds the custom controls.
+- Motion: the popover opens from the trigger; the `swatches` look unfolds the custom controls.
 
 ## Gotchas
 

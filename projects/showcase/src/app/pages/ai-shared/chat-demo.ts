@@ -116,7 +116,7 @@ export const DEMO_HISTORY: readonly Omit<DemoMessage, 'id'>[] = [
 
 1. **Depth.** A gradient cap with a top highlight, and a soft drop shadow.
 2. **Response.** Hover pushes the control back a little; press pushes it further.
-3. **Motion.** Every move eases out or springs, at one global speed.
+3. **Motion.** One speed setting controls every transition.
 
 Keep borders for when spacing and type can't do the job.`,
   },

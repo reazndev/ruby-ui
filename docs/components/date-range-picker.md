@@ -76,7 +76,7 @@ to = signal<Date | undefined>(undefined);
 - The presets form a group named "Quick ranges".
 - The band previews the range while the end is open. The ends are ruby discs.
 - Under 560px the trigger opens a bottom sheet, labelled with `aria-label`.
-- Motion: the popover springs out of the trigger.
+- Motion: the popover opens from the trigger.
 
 ## Gotchas
 

@@ -25,8 +25,8 @@
     transform: scaleX(1);
     transition: transform calc(var(--hold-ms) * 1ms) linear;
   }
-  // Full: the push springs back out past rest, which says "let go now" (beats the press push).
-  &.ru-interactive[data-full]:not([data-disabled]) { scale: 1.03; }
+  // Release the press when the hold completes.
+  &.ru-interactive[data-full]:not([data-disabled]) { scale: 1; }
 
   // Both labels share one cell so arming never changes the width. Arming only happens at Instant
   // speed, so the swap is a plain visibility flip, which also hides the unused label from readers.

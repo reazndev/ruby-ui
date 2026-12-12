@@ -13,7 +13,6 @@ import {
   RuSegmented,
   RuShape,
   RuSlidingNumber,
-  RuSwitch,
   RuToggle,
   RuToolbar,
   RuToolbarItem,
@@ -28,12 +27,10 @@ import {
   ruUnderline,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
-const STEPS = ['Origin', 'Direction', 'Blur', 'Spring', 'Speed'] as const;
+const STEPS = ['Origin', 'Direction', 'Blur', 'Easing', 'Speed'] as const;
 const CURVES = [
   { name: 'ease-out', token: '--ease-out', use: 'Enter' },
   { name: 'ease-io', token: '--ease-io', use: 'Switch' },
-  { name: 'spring', token: '--ease-spring', use: 'Settle' },
-  { name: 'bounce', token: '--ease-bounce', use: 'Toggle' },
 ] as const;
 @Component({
   selector: 'sc-motion-page',
@@ -49,14 +46,13 @@ const CURVES = [
     RuSegmented,
     RuShape,
     RuSlidingNumber,
-    RuSwitch,
     RuToggle,
     RuToolbar,
     RuToolbarItem,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Motion" lede="One global speed, shared springs, and eight rules every component follows.">
+    <sc-page title="Motion" lede="One speed controls every animation. Each move stops at its target.">
       <sc-section title="Speed">
         <div class="speed-block">
           <ru-segmented
@@ -137,7 +133,6 @@ const CURVES = [
         <div class="rule-demo ease-demo">
           <div class="ease-head">
             <button ruButton size="sm" [icon]="replayIcon" (click)="raced.set(!raced())">Play</button>
-            <ru-switch [(checked)]="toggleOn">Bounce</ru-switch>
           </div>
           <div class="tracks" [class.end]="raced()">
             @for (c of curves; track c.name) {
@@ -336,7 +331,6 @@ export class MotionPage {
   protected readonly stepDir = signal(1);
   protected readonly range = signal<string | null>('Week');
   protected readonly raced = signal(false);
-  protected readonly toggleOn = signal(false);
   protected readonly stackOpen = signal(false);
 
   protected setSpeed(value: string | null): void {

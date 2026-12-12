@@ -5,6 +5,9 @@
     "body": "ruby-ui was ported from the sketch in two days: the shape engine with G2 and inverted corners, the four layers, one global motion speed, and the first set of components in light and dark.\n\nEvery component in the sidebar dates from this build unless a later entry says otherwise."
   },
   "commits": {
+    "e18c47b": {
+      "components": ["accordion", "action-bar", "amount-field", "ascii", "aspect-frame", "auth-form", "banner", "bento-grid", "breadcrumbs", "button-group", "button", "calendar", "call-to-action", "card-and-notch-card", "chip", "code-block", "collapsible", "color-picker", "combobox", "command-menu", "content-swap", "context-menu", "copy-button", "date-picker", "date-range-picker", "dialog-and-alert-dialog", "diff-view", "dither", "dock", "drawer", "empty-state-block", "expand-gallery", "field", "file-upload", "floating-action-button", "fuse", "hero", "hover-card", "hover-roster", "icon-button", "layer", "lightbox", "list", "listbox", "logos-and-quotes", "menu", "message", "mobile-tab-bar", "model-picker", "morphing-dialog", "morphing-popover", "multi-select", "navigation-menu", "onboarding-checklist", "option-list", "pagination", "popover", "pricing", "project-grid", "prompt-composer", "save-bar", "segmented-control", "select", "selectable-list", "settings", "shape-clip", "showcase-frame", "sidebar", "sortable-list", "split-button", "stat", "stepper", "suggestions", "surface-and-well", "table", "tabs", "theme-and-motion-settings", "thread", "toast-card", "toolbar", "top-bar", "video-player", "video-source"]
+    },
     "4efdefc": {
       "type": "Changed",
       "title": "The package is now @reazndev/ruby-ui",
@@ -121,7 +124,7 @@
       "type": "Removed",
       "title": "The dot-matrix family is gone",
       "body": "ru-dot-matrix, ru-dot-text, ru-dot-loader, ru-dot-bar, ru-dot-ring, ru-dot-chart, ru-dot-icon and the pixel preloader were removed. RuThemeWatch moved to the services.",
-      "components": ["reasoning-and-tool-call", "dynamic-island", "preloaders"]
+      "components": ["reasoning-and-tool-call", "preloaders"]
     },
     "00ce727": {
       "type": "Changed",

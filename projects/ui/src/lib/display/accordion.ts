@@ -42,14 +42,9 @@ export type RuAccordionLook = 'stack' | 'tray' | 'compact';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-/**
- * The gap between two neighbours as a share of `--split-gap`, from their open springs a and b.
- * Either one open makes the full gap; an adjacent swap keeps it full instead of dipping; overshoot
- * widens it and a closing spring's undershoot squashes the pair together, which is the bounce.
- */
+// A swap between neighbours keeps the gap open as their progress crosses over.
 function splitShare(a: number, b: number): number {
-  const apart = Math.max(a, b, Math.min(1, Math.max(0, a) + Math.max(0, b)));
-  return apart + Math.min(a, b, 0);
+  return clamp01(a + b);
 }
 
 /**
@@ -187,7 +182,7 @@ export class RuAccordionItem {
   private readonly accordion = inject(RuAccordion);
   private readonly state = injectAccordionItemState();
   readonly open = computed(() => this.state().open());
-  /** 0 closed, 1 open; overshoots on the bouncy spring. */
+  /** 0 closed, 1 open. */
   readonly spring = new RuSpring(0, RU_BOUNCE.bouncy);
   /** The sunken card behind the open item in the tray look (selection is never raised). */
   readonly card = viewChild('card', { read: RuShape });

@@ -1,6 +1,6 @@
 import { DestroyRef, Directive, ElementRef, afterEveryRender, afterNextRender, inject } from '@angular/core';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RU_BOUNCE, springCurve } from '../foundations/motion/spring';
+import { easeOut } from '../foundations/motion/easing';
 import { motionBlur } from '../foundations/motion/effects';
 
 interface Box {
@@ -14,8 +14,6 @@ const sameBox = (a: Box, b: Box) =>
   Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1 && Math.abs(a.w - b.w) < 1 && Math.abs(a.h - b.h) < 1;
 
 const resizes = (a: Box, b: Box) => Math.abs(a.w - b.w) >= 1 || Math.abs(a.h - b.h) >= 1;
-
-const springProgress = springCurve(RU_BOUNCE.calm);
 
 /**
  * Animates the host from its old layout box to its new one after every render that moves or
@@ -136,7 +134,7 @@ export class RuLayout {
       time = anim.currentTime;
       if (flight) {
         const t = flight.duration > 0 ? Math.min(1, Math.max(0, Number(time ?? 0) / flight.duration)) : 1;
-        const e = springProgress(t);
+        const e = easeOut(t);
         visual = {
           x: flight.from.x + (flight.to.x - flight.from.x) * e,
           y: flight.from.y + (flight.to.y - flight.from.y) * e,

@@ -48,25 +48,15 @@ const REACTIONS: Record<RuIconReaction, { frames: Keyframes; ms: number; easing:
     ms: 640,
     easing: RU_EASE.io,
   },
-  // A damped swing about the top of the bell.
   ring: {
-    frames: [0, 16, -12, 8, -5, 2, 0].map((deg) => ({
-      transform: `rotate(${deg}deg)`,
-      transformOrigin: '50% 12%',
-    })),
-    ms: 760,
+    frames: [{ transform: 'rotate(12deg)', transformOrigin: '50% 12%' }, { transform: 'rotate(0)', transformOrigin: '50% 12%' }],
+    ms: RU_DURATION.enter,
     easing: RU_EASE.out,
   },
   pop: {
-    frames: [
-      { transform: 'scale(1)' },
-      { transform: 'scale(0.8)', offset: 0.2 },
-      { transform: 'scale(1.14)', offset: 0.5 },
-      { transform: 'scale(0.97)', offset: 0.75 },
-      { transform: 'scale(1)' },
-    ],
-    ms: 480,
-    easing: 'linear',
+    frames: [{ transform: 'scale(0.85)' }, { transform: 'scale(1)' }],
+    ms: RU_DURATION.enter,
+    easing: RU_EASE.out,
   },
   // Out to the top right, back in from the bottom left.
   fly: {
@@ -79,23 +69,16 @@ const REACTIONS: Record<RuIconReaction, { frames: Keyframes; ms: number; easing:
     ms: 680,
     easing: 'linear',
   },
-  // Skiper's "it stopped" wobble: −15°, +5°, −2°, rest.
   shake: {
-    frames: [
-      { transform: 'rotate(0)' },
-      { transform: 'rotate(-15deg)', offset: 0.25 },
-      { transform: 'rotate(5deg)', offset: 0.55 },
-      { transform: 'rotate(-2deg)', offset: 0.8 },
-      { transform: 'rotate(0)' },
-    ],
-    ms: 600,
-    easing: 'linear',
+    frames: [{ transform: 'rotate(-8deg)' }, { transform: 'rotate(0)' }],
+    ms: RU_DURATION.enter,
+    easing: RU_EASE.out,
   },
 };
 
 /**
  * An icon that shows what its action is doing, for buttons and toasts. `busy` draws a spinner,
- * `done` a check that pops, `error` an X that shakes; `idle` shows `icon`. Each change morphs
+ * `done` a check that pops, `error` an X that straightens; `idle` shows `icon`. Each change morphs
  * from what is on screen. `play()` runs a one-off reaction: the bell rings, send flies off and
  * back, refresh spins, anything else pops.
  *

@@ -1,7 +1,7 @@
 # Version picks (2026-11-20)
 
 **Status:** applied on 2026-11-20. Losing versions are deleted and kept versions are named options;
-`components-v1.md` and `api.md` describe the result, and `/review` lists every request below. This
+`components-v1.md` and `api.md` describe the result. This
 file stays as the record of what was picked and why.
 
 The night run built 2–3 versions of every component. The user picked on 2026-11-20. This file is
@@ -35,7 +35,7 @@ shown on each showcase page (`sc-version name label`).
 
 ## Requests
 
-Each request has an id. The review page (`/review`) lists them so the user can check each one.
+Each request has an id.
 
 ### Actions
 
@@ -291,4 +291,4 @@ Each request has an id. The review page (`/review`) lists them so the user can c
 - `/` **Browse**: the library's front page. A hero (gradient backdrop with our dither and ASCII
   effects as alternatives, a headline animated with our text effects, the npm install line, a
   search field) over a grid of live component previews in motion.
-- `/review`: every request above with what to check, a link to the page, and a live preview.
+- The former `/review` page tracked these requests until the picks were complete.

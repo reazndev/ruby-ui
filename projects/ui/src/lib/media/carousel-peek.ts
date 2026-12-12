@@ -3,13 +3,11 @@
  * with a coast on release, eased moves for buttons and keys, and a live blur while the row
  * travels fast. Cards are centred; neighbours shrink and dim with their distance (`--peek`).
  */
-import { RU_DURATION, RU_EASE } from '../foundations/motion/motion';
-import { cubicBezierEasing } from '../icons/easing';
+import { RU_DURATION } from '../foundations/motion/motion';
+import { easeIo, easeOut } from '../foundations/motion/easing';
 import type { CarouselEngine, CarouselHost } from './carousel';
 import { LiveBlur, liveBlur } from './live-blur';
 
-const easeIo = cubicBezierEasing(RU_EASE.io);
-const easeOut = cubicBezierEasing(RU_EASE.out);
 /** How far (ms) a released drag coasts on its velocity before it snaps. */
 const COAST = 170;
 

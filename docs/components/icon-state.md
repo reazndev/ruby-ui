@@ -11,7 +11,7 @@ related: [icon, copy-button, icon-button, toast-card]
 
 # Icon state
 
-An icon that shows what its action is doing: `busy` spins, `done` pops to a check, `error` shakes
+An icon that shows what its action is doing: `busy` spins, `done` pops to a check, `error` tilts
 an X. `play()` runs a one-off reaction on demand.
 
 ## Use it when / not when
@@ -61,10 +61,10 @@ and rotate-cw spin, anything else pops. The `reaction` input overrides that.
 | `reaction` | Looks like | Use it for |
 |---|---|---|
 | `spin` | One full turn | Refresh, rotate |
-| `ring` | Damped swing from the top | Bell, notifications |
-| `pop` | Squash and overshoot | Confirmation, a count bump |
+| `ring` | Single tilt from the top | Bell, notifications |
+| `pop` | Grow to full size | Confirmation, a count bump |
 | `fly` | Out to the top right, back in from the bottom left | Send |
-| `shake` | A wobble | Rejected or failed |
+| `shake` | A single tilt | Rejected or failed |
 
 ## Patterns
 

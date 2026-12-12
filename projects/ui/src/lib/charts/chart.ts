@@ -1,5 +1,5 @@
 import { Directive, Signal, booleanAttribute, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
-import { RU_BOUNCE, RU_DURATION, RuMotion, springCurve } from '../foundations/motion/motion';
+import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { RuShapeAnimator } from '../foundations/shape/animator';
 import { ChartPoint } from './paths';
 import {
@@ -16,7 +16,8 @@ import {
   timeTicks,
   valueFormat,
 } from './scale';
-import { Matrix, MatrixTween, easeOut } from './tween';
+import { Matrix, MatrixTween } from './tween';
+import { easeOut } from '../foundations/motion/easing';
 
 /**
  * - `ready`: the data.
@@ -65,7 +66,6 @@ export interface ChartTable {
 /** The color of a palette slot (1–8): `--chart-1` … `--chart-8`, ruby first. */
 export const chartColor = (slot: number) => `var(--chart-${((((slot - 1) % 8) + 8) % 8) + 1})`;
 
-const spring = springCurve(RU_BOUNCE.calm);
 
 /**
  * What every chart shares: state, size, first-view and motion clock, the legend's hidden series,
@@ -232,10 +232,10 @@ export abstract class RuCartesianChart extends RuChartBase {
     return niceDomain(lo, hi, Math.max(2, Math.round(this.valueLength() / 52)));
   });
 
-  private readonly values = new MatrixTween(spring);
-  private readonly bounds = new MatrixTween(spring);
+  private readonly values = new MatrixTween(easeOut);
+  private readonly bounds = new MatrixTween(easeOut);
   /** First and last moment on a time axis: a new range morphs the axis, not the points' order. */
-  private readonly span = new MatrixTween(spring);
+  private readonly span = new MatrixTween(easeOut);
   private readonly alphas = new MatrixTween(easeOut);
   private readonly reveal = new MatrixTween(easeOut);
   private started = false;

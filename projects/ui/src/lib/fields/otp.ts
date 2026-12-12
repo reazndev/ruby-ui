@@ -25,9 +25,9 @@ import { RuLayer, RuShape } from '../foundations/shape';
 /**
  * A one-time code input on ng-primitives input-otp: one hidden native input (autocomplete
  * `one-time-code`, paste anywhere, SMS autofill) drawn as separate −1 cells. While focused, a raised
- * thumb slides to the cell the next character goes into. A filled cell pops in with a spring.
+ * thumb slides to the cell the next character goes into. New characters ease into place.
  * While `busy`, the cells slide together into one bar with a light sweeping across it; a rejected
- * code (`invalid`) shakes once. Works with `[(value)]`, reactive forms and signal forms.
+ * code (`invalid`) uses the danger colour. Works with `[(value)]`, reactive forms and signal forms.
  *
  *   <ru-otp [(value)]="code" (complete)="verify($event)" aria-label="Verification code" />
  */
@@ -80,7 +80,7 @@ export class RuOtp implements ControlValueAccessor {
   /** Shown in empty cells. */
   readonly placeholder = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Shows the cells in the danger colour and shakes them once, for a rejected code. */
+  /** Shows the cells in the danger colour, for a rejected code. */
   readonly invalid = input(false, { transform: booleanAttribute });
   /** The code is being checked: the cells close into one bar with a sweeping light and take no input. */
   readonly busy = input(false, { transform: booleanAttribute });
