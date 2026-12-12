@@ -1,6 +1,6 @@
 @use '../../../styles/interactions';
 
-// Kbd: one raised +1 keycap per key, drawn by the shape engine.
+// Kbd: one quiet keycap per key, drawn by the shape engine.
 .ru-kbd {
   display: inline-flex;
   align-items: center;
@@ -22,10 +22,12 @@
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;
-  min-width: 22px;
-  height: 22px;
+  --kbd-h: 22px;
+  min-width: var(--kbd-h);
+  height: var(--kbd-h);
   padding: 0 5px;
-  border-radius: 7px;
+  // Concentric with the control-height field or row the key sits in: its radius less the inset.
+  border-radius: max(4px, calc(var(--r) - (var(--h-md) - var(--kbd-h)) / 2));
   color: var(--fg);
   font: 500 11px/1 var(--font);
   transition: interactions.$push-transition;
@@ -42,6 +44,8 @@
   // Held keys push in, as a press does everywhere else.
   @include interactions.push($on-hover: null, $on-press: '[data-press]');
   &[data-press] {
+    --s-top: var(--quiet-fill-hover);
+    --s-bot: var(--quiet-fill-hover);
     --s-inset: var(--n1-inset);
     --s-drop: drop-shadow(0 0 0 transparent);
     --s-hl: transparent;

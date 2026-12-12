@@ -67,6 +67,21 @@ $s-body-even: color-mix(in srgb, var(--s-top), var(--s-bot));
   }
 }
 
+// The quiet paint: a flat neutral tint with no ring or shadow, a shade darker than what it sits on
+// in light and lighter in dark. Secondary buttons, selection thumbs and keycaps wear it. Tweak it
+// per element with --quiet-fill and --quiet-fill-hover.
+@mixin quiet-paint {
+  @include paint('p1');
+  --quiet-fill: color-mix(in oklab, var(--fg) 7%, transparent);
+  --quiet-fill-hover: color-mix(in oklab, var(--fg) 11%, transparent);
+  --s-top: var(--quiet-fill);
+  --s-bot: var(--quiet-fill);
+  --s-ring: transparent;
+  --s-hl: color-mix(in oklab, var(--p1-hl) 50%, transparent);
+  --s-shade: transparent;
+  --s-drop: drop-shadow(0 0 0 transparent);
+}
+
 // A solid color turned into a lowkey-3D cap: lighter top (scaled by --grad), darker ring, white
 // highlight and shade. The primary paint uses the same recipe. Small fills (badges, bars, dots)
 // pass a larger $lift so the gradient still shows at a few pixels tall.
@@ -124,6 +139,7 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
   :where([data-layer='0']) { @include paint('g0'); }
   :where([data-layer='1']) { @include paint('f1'); }
   :where([data-layer='1'][data-paint='control']) { @include paint('p1'); }
+  :where([data-layer='1'][data-paint='quiet']) { @include quiet-paint; }
   :where([data-layer='1'][data-paint='primary']) {
     @include paint('pri');
     --s-body: var(--pri-body);
@@ -159,6 +175,11 @@ $cap-shade: rgb(0 0 0 / calc(0.18 * var(--depth)));
   }
   :where(.ru-interactive[data-layer='1'][data-paint='primary'][data-press]:not([data-disabled])) {
     --s-inset: var(--pri-press-inset);
+  }
+  // Quiet surfaces only deepen their tint on hover and press.
+  :where(.ru-interactive[data-layer='1'][data-paint='quiet']:is(#{$hover}, [data-press]:not([data-disabled]))) {
+    --s-top: var(--quiet-fill-hover);
+    --s-bot: var(--quiet-fill-hover);
   }
 
   // Fallback before the engine draws (SSR, no JS): plain CSS paint with the element's own corners.

@@ -25,7 +25,7 @@ import { RU_TOGGLE_HOST, RuToggle, RuToggleHost } from './toggle';
  *     <button ruToggle="italic" aria-label="Italic"><ru-icon [icon]="ruItalic" /></button>
  *   </ru-toggle-group>
  *
- * A −1 tray; picked neighbours fuse into one raised pill (`ru-fuse`) that stretches and splits.
+ * A −1 tray; picked neighbours fuse into one quiet pill (`ru-fuse`) that stretches and splits.
  * Works with signal forms (`value` model, an array), reactive and template forms. Behaviour,
  * roving focus and ARIA come from ng-primitives' toggle group in multiple mode.
  */
@@ -43,7 +43,7 @@ import { RU_TOGGLE_HOST, RuToggle, RuToggleHost } from './toggle';
   ],
   host: { class: 'ru-toggle-group ru-toggles', 'data-layer': '-1' },
   template: `
-    <ru-fuse [items]="items()" [on]="picked()" />
+    <ru-fuse [items]="items()" [on]="picked()" paint="quiet" />
     <ng-content />
   `,
   styleUrl: './toggles.scss',

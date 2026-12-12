@@ -73,7 +73,7 @@ activate(id: string) {
 - `ru-option-list` `rest`: the option the highlight rests on while the list is quiet.
 - `ru-option-content` `mark`: `check` (trailing check, single choice), `box` (leading box, several),
   `none`. `query` bolds the matching letters of the label.
-- `ru-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a raised thumb springs
+- `ru-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a quiet thumb springs
   to the focused segment). It is two-way bound through `values`.
 
 ## Patterns

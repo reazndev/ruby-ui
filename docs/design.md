@@ -223,10 +223,11 @@ corners match everywhere and work in every browser.
   `animateTo()` override them from JS.
 - **Layers:** `ruLayer="-2|-1|0|1"` sets the `--s-*` paint from the bundle, with hover and pressed
   paint when the element also has `ruInteractive`. On +1, `ruPaint` picks `float` (popups,
-  `--f1-*`, the default), `control` (knobs, `--p1-*`) or `primary` (ruby fill, `--pri-*`).
+  `--f1-*`, the default), `control` (knobs you drag, `--p1-*`), `quiet` (a flat neutral tint with no
+  ring or shadow, for secondary buttons, selection thumbs and keycaps; tweak with `--quiet-fill` and
+  `--quiet-fill-hover`) or `primary` (ruby fill, `--pri-*`).
 - **Buttons:** `primary` and `danger` wear the pillow cap (the call to action). `secondary`, the
-  default, is a quiet neutral fill (`data-paint="quiet"`, tweak with `--btn-quiet` and
-  `--btn-quiet-hover`) that does not stand out. `float` is the +1 popup paint for controls over
+  default, is the quiet paint (`data-paint="quiet"`) that does not stand out. `float` is the +1 popup paint for controls over
   photos and video. `ghost` has no layer until hovered.
 - **Fallback:** until the engine draws (SSR, no JS), a `[data-layer]` element paints a plain CSS
   gradient and 1px ring with its own G1 corners. The engine sets `data-shaped` once drawn.

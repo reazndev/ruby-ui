@@ -83,7 +83,7 @@ $layers-light: (
 
 $layers-dark: (
   'ink': '0 0 0',
-  'n1-ring': 'rgb(0 0 0 / calc(0.5 * var(--ring)))',
+  'n1-ring': 'rgb(0 0 0 / calc(0.2 * var(--ring)))',
   'n1-hl': 'transparent',
   'n1-shade': 'transparent',
   'g0-top': '#161513',

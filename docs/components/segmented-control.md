@@ -11,7 +11,7 @@ related: [toggle-group, toggle-button, tabs, radio-group, select]
 
 # Segmented control
 
-A −1 tray of `ruToggle` options with one raised thumb that slides to the picked option; single
+A −1 tray of `ruToggle` options with one flat quiet thumb that slides to the picked option; single
 choice, with form support.
 
 ## Use it when / not when
