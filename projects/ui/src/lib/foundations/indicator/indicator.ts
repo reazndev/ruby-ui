@@ -70,8 +70,9 @@ export class RuIndicator {
     const t = track.getBoundingClientRect();
     const r = item.getBoundingClientRect();
     const k = t.width / layoutSize(track)[0] || 1;
-    const x = (r.left - t.left) / k - track.clientLeft;
-    const y = (r.top - t.top) / k - track.clientTop;
+    // A scrolling track lays the thumb out in its content, which the viewport rects don't include.
+    const x = (r.left - t.left) / k - track.clientLeft + track.scrollLeft;
+    const y = (r.top - t.top) / k - track.clientTop + track.scrollTop;
     const w = r.width / k;
     const h = r.height / k;
     this.thumb.toggleAttribute('data-empty', false);
