@@ -215,7 +215,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
 | Sliding number | `ru-sliding-number` | `value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`locale: string = inject(LOCALE_ID)`<br>`direction: number = –`<br>`max: number = –`<br>`announce: boolean = true` | `<ru-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />` |
-| Number flow | `ru-number-flow` | `value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`locale: string = inject(LOCALE_ID)` | `<ru-number-flow [value]="price()" [format]="{ style: 'currency', currency: 'EUR' }" />` |
 | Text loop | `ru-text-loop` | `words: readonly string[] = required`<br>`interval: number = 2600` | `<ru-text-loop [words]="words" variant="blur" />` |
 | Text shimmer | `[ruTextShimmer]` | – | `<span ruTextShimmer>Thinking</span>` |
 | Text reveal | `ru-text-reveal` | `text: string = required`<br>`step: number = 60` | `<ru-text-reveal text="Components that feel tactile." />` |

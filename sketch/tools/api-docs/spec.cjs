@@ -149,7 +149,6 @@ module.exports = [
 ]],
 ['Effects', [
  ['Sliding number', ['RuSlidingNumber'], []],
- ['Number flow', ['RuNumberFlow'], []],
  ['Text loop', ['RuTextLoop'], [], '<ru-text-loop [words]="words" variant="blur" />'],
  ['Text shimmer', ['RuTextShimmer'], []],
  ['Text reveal', ['RuTextReveal'], []],

@@ -31,7 +31,6 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
 
   'show2-cursor': { load: () => showpiece().then((m) => m.CursorTrailPreview) },
   'show2-preloaders': { load: () => showpiece().then((m) => m.PreloadersPreview) },
-  'show2-number-flow': { load: () => showpiece().then((m) => m.NumberFlowPreview) },
   'show2-motion-grid': { load: () => showpiece().then((m) => m.MotionGridPreview) },
   'show-dock': { load: () => showpiece().then((m) => m.DockPreview) },
   'show-morph-dialog': { load: () => showpiece().then((m) => m.MorphDialogPreview) },

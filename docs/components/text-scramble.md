@@ -19,7 +19,7 @@ character settles at its own moment.
 - A status label that changes and should replay each time.
 - A short code, name or ID revealed on screen.
 - A paragraph: the total time is fixed, so a long line flickers fast. Use [text-reveal](text-reveal.md).
-- A number: [sliding-number](sliding-number.md) or [number-flow](number-flow.md).
+- A number: [sliding-number](sliding-number.md).
 - Text that changes many times a second: each change replays the scramble.
 
 ## Quick start

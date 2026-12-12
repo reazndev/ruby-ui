@@ -13,14 +13,13 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RU_BOUNCE, RuSpring } from '../foundations/motion/spring';
 import { loadEffectStyles } from './styles';
 
 /** Each column repeats its digits on both sides of the one in view, so a roll never runs out. */
 const COPIES = 3;
 
-const isDigit = (c: string) => c >= '0' && c <= '9';
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 const stripY = (index: number) => `translateY(calc(${-index} * var(--ru-num-h)))`;
 
@@ -30,23 +29,64 @@ const BLUR_SPEED = 1.4;
 
 let filterId = 0;
 
-interface Cell {
+/** One formatted piece: a digit, or a symbol (sign, group, decimal, currency, unit, compact suffix). */
+interface Token {
+  key: string;
+  digit: boolean;
+  text: string;
+}
+
+interface Cell extends Token {
   el: HTMLElement;
-  char: string;
   /** The rolling column, for digit cells. */
   strip?: HTMLElement;
   /** How many digits the column holds: 10, or fewer when `max` caps its leading digit. */
   range: number;
   /** Position in digits, unbounded: rolls keep adding to it, the strip shows it modulo `range`. */
   spring?: RuSpring;
+  leaving?: boolean;
 }
 
 /**
- * A number whose digits roll to each new value. Tabular figures; screen readers get the formatted
- * value, and changes are announced politely. At Instant the new value shows immediately. A column
- * springs from wherever it is with the speed it has, so a fast counter keeps rolling smoothly.
+ * Keys the formatted parts so the same place keeps the same cell across values: integer digits by
+ * their place counted from the decimal point, fraction digits by their place after it, groups by
+ * the place they follow, and every other part by its type and occurrence.
+ */
+function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
+  let place = parts.filter((p) => p.type === 'integer').reduce((n, p) => n + p.value.length, 0);
+  let fraction = 0;
+  const seen: Record<string, number> = {};
+  return parts.flatMap((part): Token[] => {
+    switch (part.type) {
+      case 'integer':
+        return [...part.value].map((text) => ({ key: `i${--place}`, digit: true, text }));
+      case 'fraction':
+        return [...part.value].map((text) => ({ key: `f${fraction++}`, digit: true, text }));
+      case 'group':
+        return [{ key: `g${place}`, digit: false, text: part.value }];
+      // Plus and minus share a key so a sign change cross-fades in place. Several locales format
+      // the minus as a hyphen; show a true minus, the width of a plus.
+      case 'plusSign':
+      case 'minusSign':
+        return [{ key: 'sign', digit: false, text: part.value === '-' ? '−' : part.value }];
+      default: {
+        const n = (seen[part.type] = (seen[part.type] ?? -1) + 1);
+        return [{ key: `${part.type}${n}`, digit: false, text: part.value }];
+      }
+    }
+  });
+}
+
+/**
+ * A formatted number whose digits roll to each new value. Any `Intl.NumberFormat` options work
+ * (currency, percent, compact, units, sign display): digits keep their place around the decimal
+ * point, digits entering or leaving grow and shrink the width, and symbols (K → M, + → −)
+ * cross-fade in place. A column springs from wherever it is with the speed it has, so a fast
+ * counter keeps rolling smoothly. Tabular figures; screen readers get the formatted value, and
+ * changes are announced politely. At Instant the new value shows immediately.
  *
  *   <ru-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />
+ *   <ru-sliding-number [value]="followers()" [format]="{ notation: 'compact' }" />
  */
 @Component({
   selector: 'ru-sliding-number',
@@ -79,13 +119,16 @@ export class RuSlidingNumber {
    */
   readonly announce = input(true, { transform: booleanAttribute });
 
-  protected readonly text = computed(() => new Intl.NumberFormat(this.locale(), this.format()).format(this.value()));
+  private readonly formatter = computed(() => new Intl.NumberFormat(this.locale(), this.format()));
+  protected readonly text = computed(() => this.formatter().format(this.value()));
+  private readonly tokens = computed(() => numberTokens(this.formatter().formatToParts(this.value())));
   protected readonly filter = `ru-num-blur${++filterId}`;
 
   private readonly cellsRef = viewChild.required<ElementRef<HTMLElement>>('cells');
   private readonly blurRef = viewChild.required<ElementRef<SVGFEGaussianBlurElement>>('blur');
   private readonly motion = inject(RuMotion);
   private readonly announcer = inject(LiveAnnouncer);
+  /** Cells in DOM order, leaving ones included until their exit ends. */
   private cells: Cell[] = [];
   private shown?: string;
   private prevValue?: number;
@@ -95,15 +138,14 @@ export class RuSlidingNumber {
     loadEffectStyles();
     afterRenderEffect({
       write: () => {
-        const next = this.text();
-        const value = this.value();
-        untracked(() => this.render(next, value));
+        const next = { text: this.text(), value: this.value(), tokens: this.tokens() };
+        untracked(() => this.render(next.text, next.value, next.tokens));
       },
     });
     inject(DestroyRef).onDestroy(() => this.frame && cancelAnimationFrame(this.frame));
   }
 
-  private render(next: string, value: number): void {
+  private render(next: string, value: number, tokens: Token[]): void {
     const prev = this.shown;
     const prevValue = this.prevValue;
     this.prevValue = value;
@@ -111,94 +153,132 @@ export class RuSlidingNumber {
     this.shown = next;
     if (prev !== undefined && this.announce()) this.announcer.announce(next, 'polite');
     const dir = this.direction() ?? Math.sign(value - (prevValue ?? value));
-    this.columns(
-      this.cellsRef().nativeElement,
-      next,
-      dir,
-      prev !== undefined && !this.motion.instant() && this.direction() !== 0,
-    );
+    const animate = prev !== undefined && !this.motion.instant() && this.direction() !== 0;
+    this.update(this.cellsRef().nativeElement, tokens, dir, animate);
   }
 
-  /** The digit range of the column `place` steps from the right. */
-  private rangeAt(place: number, digits: number): number {
+  /** The digit range of a column: `max` caps only the leading integer digit. */
+  private rangeOf(token: Token, integers: number): number {
     const max = this.max();
-    if (max === undefined || place !== digits - 1) return 10;
-    return Math.min(10, Math.floor(max / 10 ** place) + 1);
+    if (max === undefined || token.key !== `i${integers - 1}`) return 10;
+    return Math.min(10, Math.floor(max / 10 ** (integers - 1)) + 1);
   }
 
-  /** Lines cells up from the right, so ones stay ones when the number gains or loses digits. */
-  private columns(host: HTMLElement, next: string, dir: number, animate: boolean): void {
-    const chars = [...next];
-    const old = this.cells;
-    const duration = animate ? this.motion.ms(RU_DURATION.morph) : 0;
-    const digits = chars.filter(isDigit).length;
+  private update(host: HTMLElement, tokens: Token[], dir: number, animate: boolean): void {
     const now = performance.now();
+    const duration = animate ? this.motion.ms(RU_DURATION.morph) : 0;
+    const integers = tokens.filter((t) => t.key.startsWith('i')).length;
+    const live = this.cells.filter((c) => !c.leaving);
+    const byKey = new Map(live.map((c) => [c.key, c]));
 
-    const slots: { cell?: Cell; leaving?: Cell }[] = [];
-    let place = 0;
-    for (let p = 0; p < Math.max(chars.length, old.length); p++) {
-      const char = chars[chars.length - 1 - p];
-      const before = old[old.length - 1 - p];
-      let cell: Cell | undefined;
-      if (char !== undefined) {
-        const digit = isDigit(char);
-        const range = digit ? this.rangeAt(place++, digits) : 0;
-        if (digit && before?.spring && before.range === range) {
-          cell = before;
-          const at = before.spring.target;
-          before.spring.to(at + this.rollSteps(mod(at, range), +char, dir, range), duration, now);
-        } else if (!digit && before && !before.strip && before.char === char) {
-          cell = before;
-        } else {
-          cell = this.createCell(host.ownerDocument, char, range);
-        }
+    // A cell carries over when its place holds the same kind of piece; a digit column whose range
+    // changed is rebuilt, and the old one leaves from where it stood.
+    const plan = tokens.map((token) => {
+      const range = token.digit ? this.rangeOf(token, integers) : 0;
+      const old = byKey.get(token.key);
+      const keep = old && old.digit === token.digit && old.range === range ? old : undefined;
+      return { token, range, old, keep };
+    });
+    const kept = new Set(plan.map((p) => p.keep));
+
+    // Walk the old order alongside the new, so leaving cells exit from where they were.
+    const order: Cell[] = [];
+    let o = 0;
+    const flushThrough = (until?: Cell) => {
+      while (o < this.cells.length) {
+        const old = this.cells[o++];
+        if (!kept.has(old)) order.push(old);
+        if (old === until) return;
       }
-      slots.unshift({ cell, leaving: before && before !== cell ? before : undefined });
+    };
+    const next: Cell[] = [];
+    const entering: Cell[] = [];
+    const symbols: Cell[] = [];
+    for (const { token, range, old, keep } of plan) {
+      flushThrough(old);
+      let cell = keep;
+      if (!cell) {
+        cell = this.createCell(host.ownerDocument, token, range);
+        entering.push(cell);
+      } else if (cell.spring) {
+        const at = cell.spring.target;
+        cell.spring.to(at + this.rollSteps(mod(at, range), +token.text, dir, range), duration, now);
+      } else if (cell.text !== token.text) {
+        symbols.push(cell);
+      }
+      cell.text = token.text;
+      order.push(cell);
+      next.push(cell);
     }
+    flushThrough();
 
-    const order = slots.flatMap((s) => [s.leaving, s.cell]).filter((c): c is Cell => !!c);
     order.forEach((c, i) => {
       if (host.children[i] !== c.el) host.insertBefore(c.el, host.children[i] ?? null);
     });
-
-    const leaving = slots.map((s) => s.leaving).filter((c): c is Cell => !!c);
-    const entering = slots.map((s) => s.cell).filter((c): c is Cell => !!c && !old.includes(c));
-    this.cells = slots.map((s) => s.cell).filter((c): c is Cell => !!c);
+    const current = new Set(next);
+    const leaving = order.filter((c) => !current.has(c) && !c.leaving);
+    this.cells = order;
     this.paint(now);
+
     if (!animate) {
-      leaving.forEach((c) => c.el.remove());
+      order.filter((c) => !current.has(c)).forEach((c) => c.el.remove());
+      this.cells = next;
+      symbols.forEach((c) => (c.el.textContent = c.text));
       return;
     }
     const easing = this.motion.spring;
-    const shift = (sign: number) => `translateY(${sign * 50}%)`;
-    entering.forEach((c) => {
-      const width = c.el.getBoundingClientRect().width;
-      c.el.animate(
-        [
-          { width: '0px', opacity: 0, transform: shift(dir || 1) },
-          { width: `${width}px`, opacity: 1, transform: 'none' },
-        ],
-        { duration, easing },
-      );
-    });
-    leaving.forEach((c) => {
-      const width = c.el.getBoundingClientRect().width;
-      c.el
-        .animate(
-          [
-            { width: `${width}px`, opacity: 1, transform: 'none' },
-            { width: '0px', opacity: 0, transform: shift(-(dir || 1)) },
-          ],
-          { duration: duration * 0.6, easing, fill: 'forwards' },
-        )
-        .finished.then(() => c.el.remove(), () => c.el.remove());
-    });
+    symbols.forEach((c) => this.changeSymbol(c, duration, easing));
+    entering.forEach((c) => this.enter(c, dir || 1, duration, easing));
+    leaving.forEach((c) => this.leave(c, dir || 1, duration));
   }
 
   /** Shortest roll in the direction of the change. */
   private rollSteps(from: number, to: number, dir: number, range: number): number {
     if (from === to) return 0;
     return dir < 0 ? -mod(from - to, range) : mod(to - from, range);
+  }
+
+  /** Symbols swap text through a short blur while the width eases between the two. */
+  private changeSymbol(cell: Cell, duration: number, easing: string): void {
+    const from = cell.el.getBoundingClientRect().width;
+    cell.el.textContent = cell.text;
+    const to = cell.el.getBoundingClientRect().width;
+    cell.el.animate(
+      [
+        { width: `${from}px`, opacity: 0.2, filter: 'blur(2px)' },
+        { width: `${to}px`, opacity: 1, filter: 'blur(0)' },
+      ],
+      { duration, easing },
+    );
+  }
+
+  private enter(cell: Cell, dir: number, duration: number, easing: string): void {
+    const width = cell.el.getBoundingClientRect().width;
+    cell.el.animate(
+      [
+        { width: '0px', opacity: 0, transform: `translateY(${dir * 45}%) scale(0.85)` },
+        { width: `${width}px`, opacity: 1, transform: 'none' },
+      ],
+      { duration, easing },
+    );
+  }
+
+  private leave(cell: Cell, dir: number, duration: number): void {
+    cell.leaving = true;
+    const width = cell.el.getBoundingClientRect().width;
+    const done = () => {
+      cell.el.remove();
+      this.cells = this.cells.filter((c) => c !== cell);
+    };
+    cell.el
+      .animate(
+        [
+          { width: `${width}px`, opacity: 1, transform: 'none' },
+          { width: '0px', opacity: 0, transform: `translateY(${-dir * 45}%) scale(0.85)` },
+        ],
+        { duration: duration * 0.7, easing: RU_EASE.out, fill: 'forwards' },
+      )
+      .finished.then(done, done);
   }
 
   /**
@@ -226,18 +306,18 @@ export class RuSlidingNumber {
     if (moving) this.frame = requestAnimationFrame((t) => this.paint(t));
   }
 
-  private createCell(doc: Document, char: string, range: number): Cell {
+  private createCell(doc: Document, token: Token, range: number): Cell {
     const el = doc.createElement('span');
-    if (!isDigit(char)) {
+    if (!token.digit) {
       el.className = 'ru-num-ch';
-      el.textContent = char;
-      return { el, char, range: 0 };
+      el.textContent = token.text;
+      return { ...token, el, range: 0 };
     }
     el.className = 'ru-num-dg';
     const strip = doc.createElement('span');
     strip.className = 'ru-num-strip';
     strip.textContent = Array.from({ length: COPIES * range }, (_, i) => i % range).join('\n');
     el.append(strip);
-    return { el, char, strip, range, spring: new RuSpring(+char, RU_BOUNCE.calm) };
+    return { ...token, el, strip, range, spring: new RuSpring(+token.text, RU_BOUNCE.calm) };
   }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RuSlidingNumber, RuSwitch, ruMinus, ruPlus, ruShuffle } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
@@ -26,6 +26,20 @@ import { FX_IMPORTS } from '../fx-shared/fx';
           <ru-sliding-number [value]="value() * 1.5" [format]="currency" [announce]="false" />
           <ru-sliding-number [value]="(value() % 100) / 100" [format]="percent" [announce]="false" />
           <ru-sliding-number [value]="value() * 1234" [format]="compact" [announce]="false" />
+          <span class="change" [class.down]="change() < 0">
+            <ru-sliding-number [value]="change()" [format]="signed" [announce]="false" />
+          </span>
+        </div>
+      </sc-section>
+
+      <sc-section title="Locales">
+        <div class="locales">
+          @for (l of locales; track l.locale) {
+            <div class="locale" ruShape ruLayer="-1">
+              <span>{{ l.locale }}</span>
+              <ru-sliding-number [value]="value() * l.rate" [locale]="l.locale" [format]="l.format" [announce]="false" />
+            </div>
+          }
         </div>
       </sc-section>
     </sc-page>
@@ -35,7 +49,20 @@ import { FX_IMPORTS } from '../fx-shared/fx';
     `
       .fx-controls { align-items: center; }
       .big { font-size: 48px; font-weight: 650; letter-spacing: -0.03em; }
-      .formats { flex-direction: row; flex-wrap: wrap; gap: 28px; font-size: 22px; font-weight: 600; }
+      .formats { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 22px; font-weight: 600; }
+      .change {
+        display: inline-flex;
+        padding: 2px 10px;
+        border-radius: var(--r);
+        background: var(--success-bg);
+        color: var(--success-fg);
+        font-size: 15px;
+        transition: background var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
+      }
+      .change.down { background: var(--danger-bg); color: var(--danger-fg); }
+      .locales { display: flex; flex-wrap: wrap; gap: 10px; }
+      .locale { display: inline-flex; align-items: baseline; gap: 12px; padding: 10px 16px; border-radius: var(--r); font-size: 17px; font-weight: 600; }
+      .locale span { font-size: 12px; font-weight: 500; color: var(--fg-3); }
     `,
   ],
 })
@@ -45,15 +72,29 @@ export class FxSlidingNumberPage {
   protected readonly currency: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR' };
   protected readonly percent: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 0 };
   protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
+  /** The last step as a share of the value before it, so a sign change shows + crossing to −. */
+  protected readonly change = computed(() => this.step() / Math.max(1, this.value() - this.step()));
+  protected readonly signed: Intl.NumberFormatOptions = { style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 1 };
+  protected readonly locales: { locale: string; rate: number; format: Intl.NumberFormatOptions }[] = [
+    { locale: 'de-DE', rate: 1.5, format: { style: 'currency', currency: 'EUR' } },
+    { locale: 'en-IN', rate: 135, format: { style: 'currency', currency: 'INR', maximumFractionDigits: 0 } },
+    { locale: 'ja-JP', rate: 240, format: { style: 'currency', currency: 'JPY' } },
+  ];
+  private readonly step = signal(0);
   protected readonly ruMinus = ruMinus;
   protected readonly ruPlus = ruPlus;
   protected readonly ruShuffle = ruShuffle;
 
   protected add(n: number): void {
-    this.value.update((v) => Math.max(0, v + n));
+    this.set(Math.max(0, this.value() + n));
   }
 
   protected shuffle(): void {
-    this.value.set(Math.floor(Math.random() * 99000) + 10);
+    this.set(Math.floor(Math.random() * 99000) + 10);
+  }
+
+  private set(next: number): void {
+    this.step.set(next - this.value());
+    this.value.set(next);
   }
 }

@@ -196,7 +196,6 @@ export const PAGES: ShowcasePage[] = [
   { path: 'ext-split-pane', title: 'Split pane', group: 'Layout', load: () => import('./ext-split-pane/ext-split-pane-page').then((m) => m.ExtSplitPanePage) },
   { path: 'show2-cursor', title: 'Cursor', group: 'Showpieces', load: () => import('./show2-cursor/show2-cursor-page').then((m) => m.Show2CursorPage) },
   { path: 'show2-preloaders', title: 'Preloaders', group: 'Showpieces', load: () => import('./show2-preloaders/show2-preloaders-page').then((m) => m.Show2PreloadersPage) },
-  { path: 'show2-number-flow', title: 'Number flow', group: 'Showpieces', load: () => import('./show2-number-flow/show2-number-flow-page').then((m) => m.Show2NumberFlowPage) },
   { path: 'show2-motion-grid', title: 'Motion grid', group: 'Showpieces', load: () => import('./show2-motion-grid/show2-motion-grid-page').then((m) => m.Show2MotionGridPage) },
   { path: 'show-island', title: 'Dynamic island', group: 'Showpieces', load: () => import('./show-island/show-island-page').then((m) => m.ShowIslandPage) },
   { path: 'show-dock', title: 'Dock', group: 'Showpieces', load: () => import('./show-dock/show-dock-page').then((m) => m.ShowDockPage) },
