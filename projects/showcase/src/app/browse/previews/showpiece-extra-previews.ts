@@ -14,7 +14,6 @@ import {
   RuMotionGrid,
   RuMotionGridCell,
   RuMotionGridPattern,
-  RuNumberFlow,
   RuShape,
   RuShapeClip,
   RuWordsPreloader,
@@ -118,53 +117,6 @@ export class PreloadersPreview {
       (['counter', 'words'] as const).map((k) => () => this.kind.set(k)),
       4200,
     );
-  }
-}
-
-const SCENARIOS = [
-  { price: 1249.5, change: 0.124, followers: 1240 },
-  { price: 89, change: -0.031, followers: 12500 },
-  { price: 18420.75, change: 0.006, followers: 1_320_000 },
-];
-
-/** A price, a change and a compact count flow between values. */
-@Component({
-  selector: 'sc-number-flow-preview',
-  imports: [RuNumberFlow],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-number-flow class="price" [value]="s().price" [format]="price" />
-    <span class="row">
-      <span class="change" [class.down]="s().change < 0"><ru-number-flow [value]="s().change" [format]="change" /></span>
-      <span class="followers"><ru-number-flow [value]="s().followers" [format]="compact" /> followers</span>
-    </span>
-  `,
-  styles: `
-    :host { display: grid; justify-items: center; gap: 10px; }
-    .price { font-size: 32px; font-weight: 650; letter-spacing: -0.03em; }
-    .row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-    .change {
-      display: inline-flex;
-      padding: 2px 10px;
-      border-radius: var(--r);
-      background: var(--success-bg);
-      color: var(--success-fg);
-      font-weight: 600;
-      transition: background var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
-    }
-    .change.down { background: var(--danger-bg); color: var(--danger-fg); }
-    .followers { color: var(--fg-3); }
-  `,
-})
-export class NumberFlowPreview {
-  protected readonly price: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR' };
-  protected readonly change: Intl.NumberFormatOptions = { style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 1 };
-  protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
-  private readonly index = signal(0);
-  protected readonly s = computed(() => SCENARIOS[this.index()]);
-
-  constructor() {
-    previewLoop(SCENARIOS.map((_, i) => () => this.index.set(i)));
   }
 }
 

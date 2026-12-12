@@ -237,7 +237,7 @@ Directives that add motion to any element. All read the motion service and do no
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
 | Sliding number | Built `/fx-sliding-number` | Digits roll to a new value, column by column. | Custom | sketch `slidingNumber`, Motion Primitives sliding number | P0 | Already in the sketch; used by stat card, badge, number field. |
-| Number flow | Built `/show2-number-flow` | Animated number formatting with locale, units and sign changes. | NumberFlow (MIT) or Custom | NumberFlow | P2 | Decide: wrap `number-flow` web component or extend sliding number. |
+| Number flow | Merged into sliding number | Animated number formatting with locale, units and sign changes. | Custom | NumberFlow | P2 | Sliding number now keys digits by place and cross-fades symbols, so one component covers both. |
 | Text loop | Built `/fx-text-loop` | Cycles through a list of words in place. | Custom | Motion Primitives text loop | P1 | Sketch hero `.loop`. Width animates between words. |
 | Text shimmer | Built `/fx-text-shimmer` | A light sweep across text for loading labels. | Custom | Motion Primitives text shimmer | P1 | Used by reasoning block and AI "thinking". |
 | Text reveal | Built `/fx-text-scramble` | Splits text into words or lines and reveals them in sequence. | Custom | Motion Primitives text effect | P2 | Screen readers read the whole string. |

@@ -98,7 +98,7 @@ confused with.
 | A box on a chosen layer, or a sunken tray | [surface-and-well](surface-and-well.md) | raising a card to +1 |
 | Spacing between items | [stack-cluster-grid](stack-cluster-grid.md) | [separator](separator.md) (only when spacing fails) |
 | A custom shaped element | [shape](shape.md) + [layer](layer.md) | CSS `border-radius`, `clip-path` or masks |
-| A number that changes while watched | [sliding-number](sliding-number.md), [number-flow](number-flow.md) for formatted values | plain text |
+| A number that changes while watched | [sliding-number](sliding-number.md) | plain text |
 <!-- choose:end -->
 
 ## Catalog
@@ -291,8 +291,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Sliding number](sliding-number.md) | `ru-sliding-number` | A number whose digits roll column by column to each new value, for stats, counters, badges and readouts that change while the user watches |
-| [Number flow](number-flow.md) | `ru-number-flow` | A formatted number that springs between values, with digits rolling and symbols like the sign, unit or K to M cross-fading in place, for prices and live figures |
+| [Sliding number](sliding-number.md) | `ru-sliding-number` | A formatted number whose digits roll to each new value while signs and symbols cross-fade in place, for stats, counters, prices and readouts that change while the user watches |
 | [Text loop](text-loop.md) | `ru-text-loop` | Cycles through a list of words in one spot, the old word blurring out while the next one's letters rise in, for a rotating word in a headline |
 | [Text shimmer](text-shimmer.md) | `[ruTextShimmer]` | A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating) |
 | [Text reveal](text-reveal.md) | `ru-text-reveal` | Reveals a sentence word by word, each word fading in from a soft blur, once, when it scrolls into view |

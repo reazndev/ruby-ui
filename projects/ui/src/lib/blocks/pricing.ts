@@ -19,7 +19,7 @@ import { RuShape } from '../foundations/shape/shape';
 import { edgeNotchShape } from '../foundations/shape/joins';
 import { RuIcon } from '../icons/icon';
 import { ruCheck } from '../icons/icons';
-import { RuNumberFlow } from '../showpiece/numberflow/number-flow';
+import { RuSlidingNumber } from '../effects/sliding-number';
 import { RU_BLOCK_OPTIONS, RuBlock, RuBlockOptions } from './block';
 
 export interface RuPriceTier {
@@ -44,7 +44,7 @@ export type RuPricingPeriod = 'month' | 'year';
  */
 @Component({
   selector: 'ru-price-tier',
-  imports: [RuShape, RuLayer, RuButton, RuIcon, RuNumberFlow],
+  imports: [RuShape, RuLayer, RuButton, RuIcon, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-price-tier' },
@@ -57,7 +57,7 @@ export type RuPricingPeriod = 'month' | 'year';
         }
       </div>
       <p class="ru-price-amount">
-        <ru-number-flow [value]="price()" [format]="format()" />
+        <ru-sliding-number [value]="price()" [format]="format()" [announce]="false" />
         <span class="ru-price-per">/ mo</span>
       </p>
       <button ruButton class="ru-price-cta" [variant]="tier().badge ? 'primary' : 'secondary'" (click)="choose.emit()">

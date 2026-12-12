@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal } from '@angular/core';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RU_DURATION } from '../../foundations/motion/motion';
-import { RuNumberFlow } from '../numberflow/number-flow';
+import { RuSlidingNumber } from '../../effects/sliding-number';
 import { RuPreloader } from './preloader';
 
 /**
@@ -14,13 +14,13 @@ export type RuCounterPreloaderVariant = 'corner' | 'ring' | 'rise';
 const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 0 };
 
 /**
- * A full-cover preloader that counts to 100 with a number flow, then reveals the page.
+ * A full-cover preloader that counts to 100 with a sliding number, then reveals the page.
  *
  *   <ru-counter-preloader [progress]="loaded()" (done)="ready.set(true)" />
  */
 @Component({
   selector: 'ru-counter-preloader',
-  imports: [RuNumberFlow],
+  imports: [RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './counter-preloader.scss',
   template: `
@@ -41,10 +41,10 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       }
       <!-- A fresh count per run, so a replay starts at 0 instead of rolling down from 100. -->
       @for (run of [run()]; track 'run:' + run) {
-        <ru-number-flow class="count" [value]="value()" [format]="percentFormat" />
+        <ru-sliding-number class="count" [value]="value()" [format]="percentFormat" [announce]="false" />
         @if (variant() === 'rise') {
           <!-- A light copy clipped to the fill, so the digits change colour exactly where the fill passes them. -->
-          <div class="lit" aria-hidden="true"><ru-number-flow class="count" [value]="value()" [format]="percentFormat" /></div>
+          <div class="lit" aria-hidden="true"><ru-sliding-number class="count" [value]="value()" [format]="percentFormat" [announce]="false" /></div>
         }
       }
     </div>
