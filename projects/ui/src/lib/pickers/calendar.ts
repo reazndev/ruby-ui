@@ -5,6 +5,7 @@ import {
   ElementRef,
   LOCALE_ID,
   ViewEncapsulation,
+  afterNextRender,
   afterRenderEffect,
   booleanAttribute,
   computed,
@@ -35,6 +36,7 @@ import { RubyContentSwap } from '../effects/content-swap';
 import { SwapSnapshot, playSwap, snapshotSwap } from '../effects/swap';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape';
+import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
 import { RUBY_CALENDAR_HOVER, RubyRangeBand } from './range-band';
@@ -79,6 +81,7 @@ export class RubyCalendarRow {
     RubyRangeBand,
     RubyIcon,
     RubyContentSwap,
+    RubyInteractive,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -90,8 +93,8 @@ export class RubyCalendarRow {
         <ruby-content-swap [key]="title()" [direction]="dir()" distance="14px">{{ title() }}</ruby-content-swap>
       </h2>
       @if (view() === 'week') {
-        <button type="button" class="ruby-cal-nav" aria-label="Previous week" (click)="shiftWeek(-1)"><ruby-icon [icon]="prev" /></button>
-        <button type="button" class="ruby-cal-nav" aria-label="Next week" (click)="shiftWeek(1)"><ruby-icon [icon]="next" /></button>
+        <button type="button" class="ruby-cal-nav" rubyInteractive aria-label="Previous week" (click)="shiftWeek(-1)"><ruby-icon [icon]="prev" /></button>
+        <button type="button" class="ruby-cal-nav" rubyInteractive aria-label="Next week" (click)="shiftWeek(1)"><ruby-icon [icon]="next" /></button>
       } @else {
         <button type="button" class="ruby-cal-nav" ngpDatePickerPreviousMonth aria-label="Previous month"><ruby-icon [icon]="prev" /></button>
         <button type="button" class="ruby-cal-nav" ngpDatePickerNextMonth aria-label="Next month"><ruby-icon [icon]="next" /></button>
@@ -103,7 +106,7 @@ export class RubyCalendarRow {
       }
     </div>
     <div class="ruby-cal-viewport" #viewport>
-      <div class="ruby-cal-grid" ngpDatePickerGrid #grid (pointerover)="hoverDay($event)" (pointerleave)="hover.set(null)">
+      <div class="ruby-cal-grid" ngpDatePickerGrid #grid (pointerover)="hoverDay($event)" (pointerleave)="hover.set(null)" (click)="pick($event)" (animationend)="picked($event)">
         <div *ngpDatePickerRowRender rubyCalendarRow>
           @if (isRange) {
             <ruby-range-band />
@@ -162,6 +165,17 @@ export class RubyCalendarMonth {
   private readonly grid = viewChild.required('grid', { read: ElementRef<HTMLElement> });
 
   constructor() {
+    // ng-primitives' day button handles Enter and Space itself and stops them, so they are caught
+    // on the way down to mark the day the keyboard picked.
+    afterNextRender(() =>
+      this.grid().nativeElement.addEventListener(
+        'keydown',
+        (e: KeyboardEvent) => {
+          if ((e.key === 'Enter' || e.key === ' ') && !(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)) this.mark(e.target);
+        },
+        { capture: true },
+      ),
+    );
     // The picked day (or the range start), not today, is the grid's tab stop (ARIA date grid).
     // Only the uncontrolled default: a bound `focusedDate` still wins.
     effect(() => {
@@ -173,14 +187,12 @@ export class RubyCalendarMonth {
     afterRenderEffect({
       write: () => {
         const page = this.page();
-        // Re-snapshot whenever what the grid draws changes, so the leaving copy is current.
+        // Re-snapshot whenever what the grid draws changes, so the leaving copy is current. Not on
+        // hover: the pointer leaves the grid (clearing the preview) before it reaches an arrow.
         this.single()?.date();
         this.range()?.startDate();
         this.range()?.endDate();
-        if (this.isRange) {
-          this.hover();
-          this.focused();
-        }
+        if (this.isRange) this.focused();
         untracked(() => {
           const viewport = this.viewport().nativeElement;
           const grid = this.grid().nativeElement;
@@ -206,6 +218,22 @@ export class RubyCalendarMonth {
 
   protected isFocused(date: Date): boolean {
     return sameDay(date, this.focused());
+  }
+
+  protected pick(event: MouseEvent): void {
+    this.mark(event.target);
+  }
+
+  /** Marks a day the user picked (click, Enter or Space), so only that day plays the pick. */
+  private mark(target: EventTarget | null): void {
+    const day = target instanceof Element ? target.closest('.ruby-cal-day:not([data-disabled])') : null;
+    if (!day) return;
+    this.grid().nativeElement.querySelectorAll('[data-picked]').forEach((d: Element) => d.removeAttribute('data-picked'));
+    day.setAttribute('data-picked', '');
+  }
+
+  protected picked(event: AnimationEvent): void {
+    if (event.animationName === 'ruby-cal-pick') (event.target as HTMLElement).removeAttribute('data-picked');
   }
 
   protected hoverDay(event: PointerEvent): void {

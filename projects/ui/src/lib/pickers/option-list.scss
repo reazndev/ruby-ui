@@ -1,4 +1,5 @@
 @use '../../../styles/interactions';
+@use '../../../styles/text';
 
 // Option lists shared by listbox, select, combobox and multi-select. Unencapsulated: the option
 // rows are the consumers' own elements (they carry the ng-primitives option directive).
@@ -62,9 +63,7 @@
 .ruby-option-content > .ruby-option-label {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 .ruby-option-content[data-checked] .ruby-option-label {
   font-weight: var(--weight);

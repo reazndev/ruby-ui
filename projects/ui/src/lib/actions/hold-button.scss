@@ -1,6 +1,10 @@
 // The shape clips the sweep under the same reflection and rim as a regular danger button.
 .ruby-hold {
   --s-progress: color-mix(in oklab, var(--danger-solid), #000 30%);
+  // The hold owns the pointer: a drift would start a scroll and cancel it, and iOS would open its
+  // long-press menu.
+  touch-action: none;
+  -webkit-touch-callout: none;
 
   > .ruby-shape .s-progress {
     transform: scaleX(0);

@@ -1,4 +1,4 @@
-import { Directive, ElementRef, InjectionToken, Signal, computed, effect, inject, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, InjectionToken, ViewEncapsulation, Signal, computed, effect, inject, untracked } from '@angular/core';
 import { ngpInteractions } from 'ng-primitives/interactions';
 import { injectRovingFocusGroupState, injectRovingFocusItemState } from 'ng-primitives/roving-focus';
 import { NgpToggleGroupItem, injectToggleGroupItemState } from 'ng-primitives/toggle-group';
@@ -22,9 +22,14 @@ export const RUBY_TOGGLE_HOST = new InjectionToken<RubyToggleHost>('RUBY_TOGGLE_
  * Selection, roving focus and ARIA come from ng-primitives' toggle-group item. Add an icon with
  * `<ruby-icon>`; an icon-only option needs an `aria-label`.
  */
-@Directive({
+@Component({
   selector: '[rubyToggle]',
   exportAs: 'rubyToggle',
+  // The label gets its own box, so a cut label fades on its own and never masks the button's
+  // focus ring or touch target. Icons sit before it.
+  template: '<ng-content select="ruby-icon" /><span class="ruby-toggle-label"><ng-content /></span>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
   hostDirectives: [
     RubyShape,
     { directive: NgpToggleGroupItem, inputs: ['ngpToggleGroupItemValue: rubyToggle', 'ngpToggleGroupItemDisabled: disabled'] },

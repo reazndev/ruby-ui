@@ -50,7 +50,7 @@ No inputs. What the directive does for each change:
 
 | Change | Result |
 |---|---|
-| A child is added or removed | The height eases to the new size. The new child fades in from a 4 px drop and a 2 px blur. |
+| A child is added or removed | The height eases to the new size. A new child fades in from a 4 px drop and a 2 px blur; a removed one fades out in place. |
 | A child resizes (text, an image loading, a nested transition) | The height follows the child. |
 | The host's width changes (a window resize) | Applies at once. |
 
@@ -84,10 +84,14 @@ No inputs. What the directive does for each change:
 - The directive hides nothing and announces nothing. For messages that appear, set `aria-live` on
   the host, as the form field does.
 - The clip during the tween keeps a focused field's ring inside the box while it grows.
-- Motion: the height eases out over the move duration. New children fade and rise. At Instant
-  every change applies at once.
+- Motion: the height eases out over the move duration. New children fade and rise. A removed
+  child leaves a copy in its place that fades out at hover speed while the space closes over it.
+  At Instant every change applies at once.
 
 ## Gotchas
+
+- Give the host `position: relative` when children can be removed. The fading copy is absolutely
+  placed, and an unpositioned host does not clip it, so it paints over what slides up below.
 
 - Only direct children are watched for resizing. Deeper changes still reach it through DOM
   mutations and the child's own size.

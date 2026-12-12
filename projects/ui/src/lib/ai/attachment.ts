@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, output, viewChild } from '@angular/core';
+import { AnimationCallbackEvent, ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, output, viewChild } from '@angular/core';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyChip } from '../display/chip';
+import { RubyChip, foldChip } from '../display/chip';
 import { RubyIcon, RubyIconData, rubyCode, rubyFileText, rubyImage } from '../icons';
 
 const KIND_ICONS: [RegExp, RubyIconData][] = [
@@ -11,7 +11,8 @@ const KIND_ICONS: [RegExp, RubyIconData][] = [
 /**
  * A file attached to a prompt: a quiet chip with the file's kind icon (from its name) and a remove
  * button. It grows in from nothing when added and shrinks away when removed, then emits `removed`
- * so the parent can drop it.
+ * so the parent can drop it. Dropped by the parent in any other way (sent with the prompt), it
+ * shrinks away too.
  *
  *   @for (f of files(); track f.id) { <ruby-attachment [name]="f.name" (removed)="drop(f)" /> }
  */
@@ -19,7 +20,7 @@ const KIND_ICONS: [RegExp, RubyIconData][] = [
   selector: 'ruby-attachment',
   imports: [RubyChip, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { style: 'display: contents' },
+  host: { style: 'display: contents', '(animate.leave)': 'leave($event)' },
   template: `
     <ruby-chip #chip class="ruby-attachment" variant="sunken" removable [removeLabel]="'Remove ' + name()" (removed)="removed.emit()">
       <span rubyLead><ruby-icon [icon]="icon()" /></span>
@@ -52,5 +53,12 @@ export class RubyAttachment {
         { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out },
       );
     });
+  }
+
+  /** A chip removed with its own button has folded away already. */
+  protected leave(event: AnimationCallbackEvent): void {
+    const chip: HTMLElement = this.chip().nativeElement;
+    if (this.motion.instant() || chip.getBoundingClientRect().width < 1) return event.animationComplete();
+    foldChip(chip, this.motion.ms(RUBY_DURATION.hover)).finished.then(event.animationComplete, event.animationComplete);
   }
 }

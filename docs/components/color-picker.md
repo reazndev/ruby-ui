@@ -81,6 +81,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
   "Swatches"). The custom swatch button shows `aria-expanded`.
 - The hex code and color dot scale together on hover and press. The popover opens from the
   trigger. The `swatches` look unfolds the custom controls.
+- Swatches push in on hover and press.
 
 ## Gotchas
 

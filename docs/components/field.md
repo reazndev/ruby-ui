@@ -93,7 +93,8 @@ import { RubyFieldImports } from '@reazndev/ruby-ui';
 - A click anywhere on the pill focuses the control.
 - An invalid, touched control turns its ring red. Pair it with a message so the reason is in text.
 - The focus ring follows the pill's shape. The textarea's height animates at the move speed as it
-  grows. The floating label moves inside the field on focus or when filled.
+  grows. The floating label moves inside the field on focus or when filled. A label too long for
+  the field fades out at the end.
 
 ## Gotchas
 

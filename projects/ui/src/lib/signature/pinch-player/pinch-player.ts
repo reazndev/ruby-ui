@@ -44,7 +44,7 @@ const SNAP_AT = 0.8;
     <div class="surface" #surface="rubyShape" [rubyShape]="kind" [rubyShapeTargets]="[track, button]" rubyLayer="1" rubyPaint="control">
       <div #track class="track" aria-hidden="true">
         <div class="content">
-          <span class="bar"><span class="fill" [style.width.%]="progress() * 100"></span></span>
+          <span class="bar"><span class="fill" [style.--p]="progress()"></span></span>
           @if (time()) {
             <span class="time">{{ time() }}</span>
           }

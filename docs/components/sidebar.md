@@ -121,15 +121,14 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 - Arrow keys, Home and End move between visible links in the labelled `nav`. If you fold the
   section that holds the current tab stop, Tab can still reach the first visible link.
 - When the drawer opens on a phone it becomes a modal dialog (`role="dialog"`, `aria-modal`, named by
-  `label`) and focus stays inside it. Escape, a tap on the scrim or picking an item closes it, and
-  focus returns to the trigger.
+  `label`) and focus stays inside it. Escape, a tap on the scrim, picking an item or swiping it
+  towards the edge closes it, and focus returns to the trigger. A swipe closes the drawer past 30%
+  of its width or on a quick flick; a shorter one lets it ease back.
 - The collapse toggle announces its state (`aria-expanded`) and its label (Collapse or Expand).
 - The nav scrolls on its own and fades its edges while more items hide there. The header, top and
   footer slots stay in place.
 - The selection marker slides between links and follows the selected row when sections above it
-  fold. Closing its own section hides the marker until the section finishes opening again.
-- The drawer slides in from the left with a horizontal motion blur. Sections animate their height.
-  Both follow the global speed.
+- The drawer follows a swipe. Sections can reverse direction midway through a fold. Labels fade in as the sidebar expands, and long labels fade at the edge.
 
 ## Gotchas
 

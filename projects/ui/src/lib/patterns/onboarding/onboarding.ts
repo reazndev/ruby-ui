@@ -14,6 +14,7 @@ import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger } from 
 import { RubyProgress } from '../../display/progress';
 import { RubyContentSwap } from '../../effects/content-swap';
 import { RubySlidingNumber } from '../../effects/sliding-number';
+import { RubyInteractive } from '../../foundations/interactions';
 import { RubyIcon, rubyCircle, rubyCircleCheck } from '../../icons';
 import { RubySurface } from '../../layout/surface';
 import { RubyStepTrack, RubyStepTrackStep } from '../../navigation/stepper/step-track';
@@ -45,7 +46,7 @@ const NONE = '';
  */
 @Component({
   selector: 'ruby-onboarding-checklist',
-  imports: [RubySurface, RubyStepTrack, RubyIcon, RubyButton, RubyProgress, RubySlidingNumber, RubyContentSwap, RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent],
+  imports: [RubySurface, RubyStepTrack, RubyIcon, RubyButton, RubyProgress, RubySlidingNumber, RubyContentSwap, RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-onboarding', '[attr.data-look]': 'look()' },

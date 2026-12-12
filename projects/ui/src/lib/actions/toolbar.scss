@@ -1,4 +1,6 @@
 // Toolbar and action bar share this sheet (unencapsulated, keyed on classes).
+@use '../../../styles/interactions';
+
 .ruby-toolbar {
   position: relative;
   display: inline-flex;
@@ -27,8 +29,10 @@
 }
 
 // Raised items hand their paint to the fused surface (`ruby-fuse`). Their own shape keeps the focus
-// ring and tints the segment on hover and press.
+// ring and tints the segment on hover and press. The fused surface does not push, so the item
+// keeps still too and answers with paint only.
 ruby-toolbar [rubyToolbarItem]:is([data-layer='1'][data-paint='control']):not([data-disabled]) {
+  @include interactions.still;
   --s-top: transparent;
   --s-bot: transparent;
   --s-ring: transparent;

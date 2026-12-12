@@ -70,7 +70,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
       @if (look() === 'count' && value().length) {
         <span class="ruby-multi-count" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out"><ruby-sliding-number [value]="value().length" /></span>
       }
-      <button ngpComboboxButton type="button" class="ruby-combo-button" tabindex="-1" aria-label="Show options">
+      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" aria-label="Show options">
         <ruby-icon [icon]="chevrons" />
       </button>
 
@@ -119,6 +119,6 @@ export class RubyMultiSelect<T> extends RubyChipField<T> {
   protected fold(event: AnimationCallbackEvent): void {
     const chip = event.target as HTMLElement;
     if (this.motion.instant() || chip.offsetWidth < 1) return event.animationComplete();
-    foldChip(chip, this.motion.ms(RUBY_DURATION.enter)).finished.then(event.animationComplete, event.animationComplete);
+    foldChip(chip, this.motion.ms(RUBY_DURATION.move)).finished.then(event.animationComplete, event.animationComplete);
   }
 }

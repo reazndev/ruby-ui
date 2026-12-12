@@ -1,3 +1,5 @@
+@use '../../../styles/text';
+
 // Charts. Global (ViewEncapsulation.None): the frame styles marks its charts project into it.
 
 // ---------------------------------------------------------------------------------------------
@@ -156,6 +158,11 @@
   r: 2.5;
   stroke-width: 2;
 }
+// The crosshair and its dots glide with the tooltip, on the same tempo.
+.ruby-chart-cursor,
+.ruby-chart-cross {
+  transition: translate var(--t-move) var(--ease-out);
+}
 .ruby-chart-cursor {
   animation: ruby-chart-pop var(--t-enter) var(--ease-spring) backwards;
   transform-box: fill-box;
@@ -209,11 +216,9 @@
 }
 .ruby-donut-label {
   max-width: 14ch;
-  overflow: hidden;
   color: var(--fg-3);
   font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -350,9 +355,11 @@
 // ---------------------------------------------------------------------------------------------
 // States
 // ---------------------------------------------------------------------------------------------
+.ruby-chart-marks {
+  transition: opacity var(--t-enter) var(--ease-out);
+}
 .ruby-chart-body[data-status='busy'] .ruby-chart-marks {
   opacity: 0.4;
-  transition: opacity var(--t-enter) var(--ease-out);
 }
 .ruby-chart-body:is([data-status='empty'], [data-status='error']) :is(.ruby-chart-svg, .ruby-donut-center),
 .ruby-donut .ruby-chart-body[data-status='loading'] .ruby-chart-svg {
@@ -413,7 +420,10 @@
   from { opacity: 0; }
 }
 @keyframes ruby-chart-pop {
-  from { scale: 0; }
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
 }
 @keyframes ruby-chart-tip-in {
   from {

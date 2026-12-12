@@ -108,7 +108,7 @@ img {
   }
   .label {
     transform: none;
-    transition-delay: calc(80ms * var(--speed));
+    transition-delay: calc(var(--t-hover) * 0.6);
   }
 }
 

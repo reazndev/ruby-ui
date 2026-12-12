@@ -19,6 +19,7 @@ import {
 } from '@angular/core';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { RubyButton } from '../../actions/button';
+import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
 
@@ -47,7 +48,7 @@ export class RubyStep extends CdkStep {}
  */
 @Component({
   selector: 'ruby-stepper',
-  imports: [NgTemplateOutlet, CdkStepHeader, RubyButton],
+  imports: [NgTemplateOutlet, CdkStepHeader, RubyButton, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './stepper.scss',
@@ -58,6 +59,8 @@ export class RubyStep extends CdkStep {}
         <button
           cdkStepHeader
           class="ruby-step-head"
+          rubyInteractive
+          [rubyInteractiveDisabled]="!step.isNavigable()"
           role="tab"
           [id]="_getStepLabelId(i)"
           [attr.aria-label]="step.label"

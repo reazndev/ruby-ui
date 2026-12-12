@@ -44,7 +44,7 @@ import { RubyStagger } from '../effects/in-view';
     .ruby-suggestion[data-focus-visible] { --s-focus: 1; }
     .ruby-suggestion > ruby-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
     .ruby-suggestion:is([data-hover], [data-focus-visible]) > ruby-icon { color: var(--fg); }
-    .ruby-suggestion-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .ruby-suggestion-text { min-width: 0; }
   `,
 })
 export class RubySuggestions {}
@@ -60,7 +60,7 @@ export class RubySuggestions {}
   host: { class: 'ruby-suggestion ruby-touch', type: 'button', 'data-layer': '-1' },
   template: `
     <ng-content select="ruby-icon" />
-    <span class="ruby-suggestion-text"><ng-content /></span>
+    <span class="ruby-suggestion-text ruby-truncate"><ng-content /></span>
   `,
 })
 export class RubySuggestion {}

@@ -27,7 +27,8 @@ export interface RubyTabBarItem {
 
 /**
  * A bottom bar with 3–5 destinations for phones, on ng-primitives tabs (arrow keys, Home, End).
- * The bar is a raised surface; a −1 pill slides behind the active icon.
+ * The bar is a raised surface; a −1 pill slides behind the active icon. A pressed item darkens its
+ * icon well, and badges pop in and out.
  *
  *   <ruby-tab-bar [items]="destinations" [(value)]="tab" />
  */
@@ -46,7 +47,7 @@ export interface RubyTabBarItem {
           <span class="ruby-tb-icon">
             <ruby-icon [icon]="item.icon" />
             @if (item.badge) {
-              <span class="ruby-tb-badge">{{ item.badge }}</span>
+              <span class="ruby-tb-badge" animate.enter="ruby-tb-badge-in" animate.leave="ruby-tb-badge-out">{{ item.badge }}</span>
             }
           </span>
           <span class="ruby-tb-label">{{ item.label }}</span>

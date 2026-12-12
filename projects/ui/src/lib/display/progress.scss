@@ -10,12 +10,14 @@
   overflow: hidden;
 }
 .ruby-progress-fill {
-  @include track.bar;
+  @include track.slide;
 }
 
 // Indeterminate: a short fill travels the track. With no speed it rests in the middle.
 .ruby-progress[data-indeterminate] .ruby-progress-fill {
+  inset: 0 auto 0 0;
   width: 34%;
+  translate: none;
   transform: translateX(97%);
   animation: ruby-progress-travel calc(var(--t-morph) * 3.4) var(--ease-io) infinite;
 }

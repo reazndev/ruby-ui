@@ -1,4 +1,5 @@
 @use '../../../styles/interactions';
+@use '../../../styles/text';
 
 @mixin field($padding) {
   @include interactions.touch-target;
@@ -31,7 +32,5 @@
 @mixin value {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }

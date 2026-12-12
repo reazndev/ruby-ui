@@ -26,7 +26,10 @@
   .ruby-sf-code .ruby-code-block { display: block; }
 }
 
+// The drawer has no gap above it: the space is padding inside the code, so it opens and closes
+// with the drawer's height instead of popping.
 .ruby-showcase-frame[data-look='drawer'] {
+  gap: 0;
   --notch-gap: 6px;
   --notch-shoulder: 12px;
   .ruby-sf-stage { padding-bottom: 48px; }
@@ -38,7 +41,9 @@
     border-radius: var(--r);
   }
 }
-.ruby-sf-drawer:empty { display: none; }
+// Positioned so the closing code fades out in place (rubyAnimateHeight's leave ghost).
+.ruby-sf-drawer { position: relative; }
+.ruby-sf-drawer-code { padding-top: 8px; }
 
 .ruby-sf-split {
   display: grid;

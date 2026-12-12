@@ -102,12 +102,13 @@ const parse = (hex: string) => {
         </div>
         <div class="ruby-color-swatches" ngpColorSwatchPicker aria-label="Swatches">
           @for (c of swatchColors(); track c.hex) {
-            <button type="button" class="ruby-color-swatch" [ngpColorSwatchPickerItem]="c.color" [style.--swatch]="c.hex"></button>
+            <button type="button" class="ruby-color-swatch" rubyInteractive [ngpColorSwatchPickerItem]="c.color" [style.--swatch]="c.hex"></button>
           }
           @if (look() === 'swatches') {
             <button
               type="button"
               class="ruby-color-swatch ruby-color-custom"
+              rubyInteractive
               [attr.aria-expanded]="custom()"
               aria-label="Custom color"
               (click)="custom.set(!custom())"

@@ -92,9 +92,9 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
       <ruby-field class="ruby-date-segments">
         <ruby-segments [specs]="specs()" [values]="parts()" (valuesChange)="typed($event)" [disabled]="isDisabled()" />
         @if (narrow()) {
-          <button type="button" class="ruby-date-open" aria-label="Open calendar" [disabled]="isDisabled()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ruby-date-open" rubyInteractive [rubyInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
         } @else {
-          <button type="button" class="ruby-date-open" aria-label="Open calendar" [disabled]="isDisabled()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ruby-date-open" rubyInteractive [rubyInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
         }
       </ruby-field>
     } @else if (look() === 'presets') {

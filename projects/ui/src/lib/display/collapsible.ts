@@ -58,12 +58,16 @@ export const RUBY_DISCLOSURE_STYLES = `
     outline: none;
     transition: background-color var(--t-hover) var(--ease-out);
   }
-  :where(.ruby-collapsible-trigger:hover:not([data-disabled])) { background-color: var(--hover-fill); }
   :where(.ruby-collapsible-trigger) > .ruby-chevron {
     color: var(--fg-3);
     transition-property: rotate, color;
   }
-  :where(.ruby-collapsible-trigger:is(:hover, [data-open])) > .ruby-chevron { color: var(--fg); }
+  :where(.ruby-collapsible-trigger[data-open]) > .ruby-chevron { color: var(--fg); }
+  /* Touch screens keep a tapped element hovered, so only a fine pointer paints hover. */
+  @media (hover: hover) and (pointer: fine) {
+    :where(.ruby-collapsible-trigger:hover:not([data-disabled])) { background-color: var(--hover-fill); }
+    :where(.ruby-collapsible-trigger:hover) > .ruby-chevron { color: var(--fg); }
+  }
   :where(.ruby-collapsible-trigger:focus-visible) {
     outline: var(--focus-width) solid var(--focus);
     outline-offset: var(--focus-offset);

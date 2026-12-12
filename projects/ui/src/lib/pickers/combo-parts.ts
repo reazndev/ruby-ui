@@ -14,6 +14,7 @@ import { RubyChip } from '../display/chip';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyField } from '../fields/field';
 import { RubyShape } from '../foundations/shape';
+import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { RubyPickOption } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook } from './option-list';
@@ -84,5 +85,5 @@ export class RubyComboPanel<T> {
 
 export const RUBY_COMBO_IMPORTS = [
   RubyField, RubyIcon, NgpCombobox, NgpComboboxInput, NgpComboboxButton,
-  NgpComboboxPortal, NgpComboboxDropdown, RubyPickFloat, RubyComboPanel,
+  NgpComboboxPortal, NgpComboboxDropdown, RubyPickFloat, RubyComboPanel, RubyInteractive,
 ] as const;

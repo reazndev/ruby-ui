@@ -10,6 +10,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -85,6 +86,11 @@ export class RubyAuthForm {
   protected readonly email = signal('');
   protected readonly name = signal('');
   protected readonly code = signal('');
+  /** The error, or the last one while it fades out after it clears. */
+  protected readonly lastError = linkedSignal<string | null, string>({
+    source: this.error,
+    computation: (error, prev) => error || prev?.value || '',
+  });
   protected readonly layer = computed(() => LAYER[this.surface()]);
   protected readonly direction = computed(() => (this.step() === 'code' ? 1 : -1));
   protected readonly title = computed(() =>
@@ -137,7 +143,6 @@ export class RubyAuthForm {
     if (this.code().length < this.codeLength() || this.pending()) return;
     this.verify.emit({ email: this.email().trim(), code: this.code() });
   }
-
 }
 
 export const RubyAuthFormImports = [RubyAuthForm, RubyAuthBrand] as const;

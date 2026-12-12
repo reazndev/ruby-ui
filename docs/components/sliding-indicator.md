@@ -56,7 +56,7 @@ above the thumb.
 | `[rubyIndicator]` value | Result |
 |---|---|
 | An element or `ElementRef` | The thumb moves to its box and takes its width and height |
-| `null` or `undefined` | The thumb hides (`data-empty`) |
+| `null` or `undefined` | The thumb fades out (`data-empty`). When an item comes back, the thumb appears on it instead of sliding over from the old one |
 
 Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 
@@ -98,6 +98,7 @@ Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
   keys move the selection.
 - The thumb slides to a new selection and blurs along the travel axis. It snaps on first layout,
   on resize and at Instant. When only the track changes size, it follows the item in the same frame.
+- Keyboard changes and the first selection after an empty state snap into place.
 
 ## Gotchas
 

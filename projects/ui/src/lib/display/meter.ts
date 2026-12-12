@@ -28,7 +28,7 @@ export type RubyMeterVariant = 'bar' | 'gauge';
         <ruby-sliding-number class="ruby-meter-value" [value]="fraction()" [format]="percent" aria-hidden="true" />
       }
     } @else {
-      <span class="ruby-meter-fill"></span>
+      <span class="ruby-meter-clip"><span class="ruby-meter-fill"></span></span>
       @for (t of ticks(); track $index) {
         <span class="ruby-meter-tick" [style.left.%]="t * 100"></span>
       }

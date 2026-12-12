@@ -16,6 +16,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RubyButton } from '../../actions/button';
+import { RubyContentSwap } from '../../effects/content-swap';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { RubyLayer } from '../../foundations/shape/layer';
@@ -37,19 +38,29 @@ const ARM_MS = 4000;
  */
 @Component({
   selector: 'ruby-save-bar',
-  imports: [RubyButton, RubyShape, RubyLayer],
+  imports: [RubyButton, RubyShape, RubyLayer, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './save-bar.scss',
   host: { class: 'ruby-save-bar' },
+  // The bar stays mounted and moves by transition, so a quick undo turns it around mid-flight.
   template: `
-    @if (dirty()) {
-      <div #body class="ruby-save-bar-body" rubyShape rubyLayer="1" role="region" aria-label="Unsaved changes" animate.enter="ruby-save-bar-in" animate.leave="ruby-save-bar-out">
-        <span class="ruby-save-bar-note" [attr.data-armed]="armed() ? '' : null">{{ armed() ? 'Discard changes?' : note() }}</span>
-        <button rubyButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">Discard</button>
-        <button rubyButton variant="primary" [loading]="saving()" (click)="save.emit()">Save</button>
-      </div>
-    }
+    <div
+      #body
+      class="ruby-save-bar-body"
+      rubyShape
+      rubyLayer="1"
+      role="region"
+      aria-label="Unsaved changes"
+      [attr.data-shown]="dirty() ? '' : null"
+      [inert]="!dirty()"
+    >
+      <span class="ruby-save-bar-note" [attr.data-armed]="armed() ? '' : null">
+        <ruby-content-swap [key]="armed()" [direction]="0">{{ armed() ? 'Discard changes?' : note() }}</ruby-content-swap>
+      </span>
+      <button rubyButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">Discard</button>
+      <button rubyButton variant="primary" [loading]="saving()" (click)="save.emit()">Save</button>
+    </div>
   `,
 })
 export class RubySaveBar {
@@ -76,7 +87,7 @@ export class RubySaveBar {
       afterNextRender(
         () => {
           const el = this.body()?.nativeElement;
-          if (el) motionBlur(el, this.motion.ms(RUBY_DURATION.enter), 3, 'y');
+          if (el) motionBlur(el, this.motion.ms(RUBY_DURATION.enter), 1.8, 'y');
         },
         { injector: this.injector },
       );

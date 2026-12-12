@@ -1,5 +1,7 @@
 @use '../../overlays/modal';
 
+@use '../../../../styles/text';
+
 // Command menu. The panel is portaled into the body, so the styles are global and prefixed.
 
 .ruby-command-menu {
@@ -46,6 +48,16 @@
   }
 }
 
+// Opened by its shortcut there is no trigger to grow from: the palette appears in place, at once
+// nearly full size. The phone sheet rises either way.
+@media not all and (max-width: 640px) {
+  .ruby-cmd[data-in-place] {
+    transition-duration: var(--t-hover);
+
+    &:not([data-enter], [data-exit]) { transform: scale(0.98); }
+  }
+}
+
 // Head: search icon (or the page crumb), the field and the Escape hint.
 .ruby-cmd-head {
   display: flex;
@@ -75,17 +87,42 @@
   &::placeholder { color: var(--fg-3); opacity: 1; }
 }
 
-// The page crumb: the page's name; a click goes back. It arrives from where the row was.
+// The page crumb: the page's name; a click goes back. It arrives from where the row was, its name
+// swaps in the direction of travel, and it leaves in place, out of the flow so nothing waits on it.
 .ruby-cmd-crumb {
   flex: none;
   max-width: 45%;
   margin-left: -8px;
   animation: ruby-cmd-crumb-in var(--t-enter) var(--ease-spring);
 
-  .ruby-btn-body { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  // `safe` keeps a long name start-aligned, so the back icon is never cut on the left.
+  .ruby-btn-body {
+    min-width: 0;
+    justify-content: safe center;
+  }
+  // Only the name fades. It is a block so Firefox, which cannot fade, shows its "…" instead of a
+  // hard cut; every box around it may shrink below its text.
+  ruby-content-swap {
+    min-width: 0;
+    grid-template-columns: minmax(0, auto);
+  }
+  .ruby-swap-body {
+    display: block;
+    justify-self: stretch;
+    min-width: 0;
+    @include text.truncate;
+  }
+}
+.ruby-cmd-crumb.ruby-cmd-crumb-out {
+  position: absolute;
+  pointer-events: none;
+  animation: ruby-cmd-crumb-out var(--t-hover) var(--ease-out) forwards;
 }
 @keyframes ruby-cmd-crumb-in {
   from { opacity: 0; transform: translateX(8px) scale(0.92); }
+}
+@keyframes ruby-cmd-crumb-out {
+  to { opacity: 0; transform: translateX(8px) scale(0.92); }
 }
 
 .ruby-cmd-list {
@@ -195,6 +232,8 @@
     }
   }
   .ruby-cmd-list { flex: 1; }
+  // The head drags the sheet down (rubySheetDrag), so the browser must not take the gesture.
+  .ruby-cmd-head { touch-action: none; }
   // Touch has no Escape: the hint becomes a close button.
   .ruby-cmd-esc { display: none; }
   .ruby-cmd-close.ruby-btn { display: inline-flex; margin-right: -8px; }

@@ -30,7 +30,7 @@ import { RubyAspectFrame } from '../layout/aspect-frame';
   template: `
     <ruby-aspect-frame [ratio]="ratio()">
       @if (!loaded()) {
-        <ruby-skeleton class="ruby-image-skeleton" shape="card" />
+        <ruby-skeleton class="ruby-image-skeleton" shape="card" animate.leave="ruby-image-skeleton-out" />
       }
       @if (src()) {
         <img

@@ -75,7 +75,7 @@ There is no look option. Code blocks inside an answer use [code-block](code-bloc
 - The words are plain text; the reveal changes how they appear, not what they say. Screen readers read the final text.
 - The component announces "Reply ready" politely when `streaming` goes from on to off.
 - While streaming with no text, skeleton lines hold the answer's place.
-- Motion: each new word fades and blurs in (5px at its peak), spaced so a burst flows rather than pops. Code lines fade in. At Instant, words appear at once; reduced motion starts at Instant.
+- Motion: each new word fades and blurs in (5px at its peak), spaced so a burst flows rather than pops. When a burst is too big to flow in, the words that wait for the queue only fade in, so dozens of blurs never run at once. Code lines fade in. At Instant, words appear at once; reduced motion starts at Instant.
 
 ## Gotchas
 

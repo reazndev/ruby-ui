@@ -122,8 +122,11 @@ $exit: calc(var(--t-morph) * 1.6);
     position: absolute;
     left: clamp(16px, 5cqw, 40px);
     // The count rides the fill's edge until it reaches the top; then the fill passes behind it.
-    bottom: min(calc(var(--p) * 100%), calc(100% - 1.3em));
-    transition: bottom var(--t-move) var(--ease-spring);
+    // A translate, not `bottom`, so the hero-size count moves without layout. The panel fills the
+    // host, the size container, so 100cqh is the panel's height.
+    bottom: 0;
+    translate: 0 calc(-1 * min(var(--p) * 100cqh, 100cqh - 1.3em));
+    transition: translate var(--t-move) var(--ease-spring);
   }
 
   // Same box and spring as the fill's top edge.

@@ -1,17 +1,35 @@
 @use 'track';
 
+// Registered so the fill eases from one level's colour to the next; gradients cannot.
+@property --ruby-meter-fill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 .ruby-meter {
   @include track.frame;
+  --ruby-meter-fill: var(--ruby-700);
+  --fill: var(--ruby-meter-fill);
 
-  &[data-level='warning'] { --fill: var(--warning); }
-  &[data-level='danger'] { --fill: var(--danger); }
+  transition: --ruby-meter-fill var(--t-hover) var(--ease-out);
+
+  &[data-level='warning'] { --ruby-meter-fill: var(--warning); }
+  &[data-level='danger'] { --ruby-meter-fill: var(--danger); }
 }
 
 .ruby-meter[data-variant='bar'] {
   @include track.well;
 }
+// Clips the sliding fill to the well's round ends; the ticks sit outside it.
+.ruby-meter-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
 .ruby-meter-fill {
-  @include track.bar($levels: true);
+  @include track.slide;
 }
 // Threshold ticks sit just above the track.
 .ruby-meter-tick {
@@ -43,7 +61,7 @@
 }
 .ruby-gauge-track { stroke: var(--n1-bot); filter: drop-shadow(0 1px 0 var(--n1-ring)); }
 .ruby-gauge-fill {
-  @include track.arc($levels: true);
+  @include track.arc;
 }
 .ruby-meter-value {
   grid-area: 1 / 1;

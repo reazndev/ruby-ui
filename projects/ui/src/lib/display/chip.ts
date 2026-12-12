@@ -49,7 +49,7 @@ export type RubyChipVariant = 'sunken' | 'tint';
   imports: [RubyIcon],
   template: `
     <ng-content select="[rubyLead]" />
-    <span class="ruby-chip-label"><ng-content /></span>
+    <span class="ruby-chip-label ruby-truncate"><ng-content /></span>
     @if (removable()) {
       <button type="button" class="ruby-chip-x ruby-touch" [attr.aria-label]="removeLabel()" (click)="remove()">
         <ruby-icon [icon]="x" />
@@ -97,7 +97,7 @@ export type RubyChipVariant = 'sunken' | 'tint';
         border-radius: 50%;
         font-size: 14px;
       }
-      .ruby-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .ruby-chip-label { min-width: 0; }
       .ruby-chip-x {
         position: relative;
         display: inline-grid;
@@ -118,7 +118,9 @@ export type RubyChipVariant = 'sunken' | 'tint';
       }
       /* A 24px pointer target around the 20px mark (WCAG 2.5.8), same as the hit-area mixin. */
       .ruby-chip-x::before { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; translate: -50% -50%; }
-      .ruby-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
+      @media (hover: hover) and (pointer: fine) {
+        .ruby-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
+      }
       .ruby-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     `,
   ],
@@ -150,7 +152,7 @@ export class RubyChip {
       done();
       return;
     }
-    const fold = foldChip(this.host, this.motion.ms(RUBY_DURATION.enter));
+    const fold = foldChip(this.host, this.motion.ms(RUBY_DURATION.move));
     const finish = () => {
       if (this.removable()) return done();
       // The field became disabled during the fold. Keep its value and restore the chip.

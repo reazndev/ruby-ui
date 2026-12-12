@@ -47,9 +47,12 @@
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  transition: background-color var(--t-hover) var(--ease-out);
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
+  @include interactions.push;
 
-  &:hover:not(:disabled),
+  &#{interactions.$hover},
   &[data-ruby-open],
   &[data-open] {
     background: var(--hover-fill);

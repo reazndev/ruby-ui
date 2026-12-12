@@ -5,6 +5,7 @@ import {
   ViewEncapsulation,
   booleanAttribute,
   computed,
+  effect,
   forwardRef,
   inject,
   input,
@@ -19,7 +20,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgpInputOtpInput, NgpInputOtpSlot, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
 import { RubySkeletonStyleLoader } from '../feedback/skeleton-styles';
 import { RubyIndicator } from '../foundations/indicator';
-import { RubyMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 
 /**
@@ -47,6 +48,7 @@ import { RubyLayer, RubyShape } from '../foundations/shape';
     '[style.--seps]': 'separators()',
     '(focusout)': 'onTouched()',
     '(transitionend)': 'onTransitionEnd($event)',
+    '(transitioncancel)': 'onTransitionEnd($event)',
   },
   template: `
     <input ngpInputOtpInput [readOnly]="busy()" [attr.aria-label]="ariaLabel()" [attr.aria-invalid]="invalid() || null" />
@@ -126,6 +128,13 @@ export class RubyOtp implements ControlValueAccessor {
   constructor() {
     // The checking sweep is the skeleton's.
     inject(RubySkeletonStyleLoader).load();
+    // A check that ends before the cells start sliding, or a single cell that never slides, fires
+    // no transition event. The cells are back in place after one move at the latest.
+    effect((onCleanup) => {
+      if (this.busy() || !this.closed()) return;
+      const timer = setTimeout(() => this.closed.set(false), this.motion.ms(RUBY_DURATION.move));
+      onCleanup(() => clearTimeout(timer));
+    });
   }
 
   private onChange: (value: string) => void = () => {};

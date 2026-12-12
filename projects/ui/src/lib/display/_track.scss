@@ -20,23 +20,23 @@
   border-radius: var(--r);
 }
 
-@mixin bar($levels: false) {
+// A full-width fill slid in from the left to `--p`, so it moves on the compositor instead of
+// laying out every frame. The well clips it, which keeps the round leading cap.
+@mixin slide {
   @include fill;
   position: absolute;
-  inset: 0 auto 0 0;
-  width: max(var(--track-h), calc(var(--p) * 100%));
+  inset: 0;
   border-radius: inherit;
-  $move: width var(--t-morph) var(--ease-spring);
-  @if $levels { transition: $move, background var(--t-hover) var(--ease-out); }
-  @else { transition: $move; }
+  translate: calc(max(var(--track-h), var(--p) * 100%) - 100%) 0;
+  transition:
+    translate var(--t-morph) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out);
 }
 
-@mixin arc($levels: false) {
+@mixin arc {
   stroke: var(--fill);
   stroke-dasharray: 100;
   stroke-dashoffset: calc(100 - var(--p) * 100);
   filter: drop-shadow(0 1px 1px rgb(var(--ink) / calc(0.25 * var(--depth))));
-  $move: stroke-dashoffset var(--t-morph) var(--ease-spring);
-  @if $levels { transition: $move, stroke var(--t-hover) var(--ease-out); }
-  @else { transition: $move; }
+  transition: stroke-dashoffset var(--t-morph) var(--ease-spring);
 }

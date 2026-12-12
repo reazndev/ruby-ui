@@ -1,5 +1,8 @@
 // Tree. Rows use plain CSS corners (many small elements); indent guides are 1px lines.
 
+@use '../../../styles/interactions';
+@use '../../../styles/text';
+
 .ruby-tree {
   --row-h: calc(32px * var(--density));
   --row-r: 8px;
@@ -38,9 +41,11 @@
   user-select: none;
   transition:
     background-color var(--t-hover) var(--ease-out),
-    color var(--t-hover) var(--ease-out);
+    color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
 
-  &:hover { background-color: var(--hover-fill); color: var(--fg); }
+  @include interactions.hover { &:hover { background-color: var(--hover-fill); color: var(--fg); } }
+  @include interactions.still-on-hover;
 }
 
 .ruby-tree-node[data-selected] > .ruby-tree-row {
@@ -75,9 +80,7 @@
 
 .ruby-tree-label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 
 .ruby-tree-meta {
@@ -121,6 +124,8 @@
   background: var(--guide);
   transition: background-color var(--t-hover) var(--ease-out);
 }
-.ruby-tree-node:has(> .ruby-tree-row:hover) > .ruby-tree-group::before {
-  background: color-mix(in oklab, var(--fg-3) 60%, transparent);
+@include interactions.hover {
+  .ruby-tree-node:has(> .ruby-tree-row:hover) > .ruby-tree-group::before {
+    background: color-mix(in oklab, var(--fg-3) 60%, transparent);
+  }
 }

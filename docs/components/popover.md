@@ -94,7 +94,8 @@ import { RubyButtonImports, RubyPopoverImports, rubyShare } from '@reazndev/ruby
 - Placement, focus, Escape and outside clicks come from ng-primitives (floating-ui).
 - An icon-only trigger needs `aria-label`, as in the patterns above.
 - Motion: once placed, the panel grows from a 0.92 scale with its origin at the trigger's
-  centre. Nothing comes from the page centre.
+  centre. Nothing comes from the page centre. Reopened while it is still fading out, it grows back
+  from where the exit got to.
 
 ## Gotchas
 

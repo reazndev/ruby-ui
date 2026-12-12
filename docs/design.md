@@ -310,6 +310,10 @@ const stop = animator.drive((now) => {
 - **Scroll edges:** scrollers fade their edges where more content hides with `[rubyScrollFade]`
   (`layout/scroll-fade.ts`). Each fade grows with the distance left to scroll, up to 28px
   (`RUBY_SCROLL_FADE`). `ruby-scroll-area` uses the same directive.
+- **Cut text:** a line that does not fit fades out at the cut edge, never ends in "…". Use
+  `@include text.truncate` (`styles/_text.scss`) or the `ruby-truncate` class; the fade only shows
+  while text is hidden. Text inputs get the same fade from `rubyScrollFade`. Browsers without scroll
+  timelines fall back to the ellipsis.
 
 ## Stacking
 

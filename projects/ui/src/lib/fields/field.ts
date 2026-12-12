@@ -1,3 +1,4 @@
+import { RubyScrollFade } from '../layout/scroll-fade';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -80,10 +81,13 @@ export class RubyField {
   }
 }
 
-/** A native text input inside `ruby-field`, on ng-primitives input (form control, ids, states). */
+/**
+ * A native text input inside `ruby-field`, on ng-primitives input (form control, ids, states). A
+ * value longer than the field fades out at the edge where it is cut.
+ */
 @Directive({
   selector: 'input[rubyInput]',
-  hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }],
+  hostDirectives: [{ directive: NgpInput, inputs: ['id', 'disabled'] }, RubyScrollFade],
   host: { class: 'ruby-input' },
 })
 export class RubyInput {}
@@ -136,6 +140,9 @@ export class RubyTextarea {
     const el = this.el;
     this.measured = this.key();
     const from = el.offsetHeight;
+    // A running height animation overrides the inline height, so the measure below would read
+    // the animated box instead of the text.
+    el.getAnimations().forEach((a) => a.cancel());
     el.style.height = 'auto';
     const borders = el.offsetHeight - el.clientHeight;
     el.style.height = `${el.scrollHeight + borders}px`;

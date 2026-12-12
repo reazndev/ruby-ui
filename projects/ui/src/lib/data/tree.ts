@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RubyIcon, RubyIconData, rubyChevronRight, rubyFile, rubyFolder, rubyFolderOpen } from '../icons';
+import { RubyInteractive } from '../foundations/interactions/interactive';
 
 export interface RubyTreeNode {
   readonly label: string;
@@ -33,7 +34,7 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
  */
 @Component({
   selector: 'ruby-tree',
-  imports: [CdkTreeModule, RubyIcon],
+  imports: [CdkTreeModule, RubyIcon, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-tree', '[attr.aria-label]': 'null' },
@@ -49,7 +50,7 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
         (activation)="pick(node)"
         (click)="$event.stopPropagation()"
       >
-        <div class="ruby-tree-row" (click)="pick(node)">
+        <div class="ruby-tree-row" rubyInteractive (click)="pick(node)">
           <span class="ruby-tree-chevron" aria-hidden="true">
             @if (expandable(node)) {
               <ruby-icon [icon]="chevron" />

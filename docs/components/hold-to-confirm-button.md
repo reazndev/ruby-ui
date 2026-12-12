@@ -79,6 +79,8 @@ import { RubyHoldButton, rubyTrash2 } from '@reazndev/ruby-ui';
 - Pointer: only the primary button starts the hold. Moving the pointer off the button cancels it.
 - The face, icon and label scale together. The highlight expands on hover and narrows on press.
   The fill passes under the highlight and rim so both stay visible throughout the hold.
+- Touch: the button owns the touch for the whole hold, so a small drift does not scroll the page,
+  and iOS shows no long-press menu.
 - The fill runs linearly for the hold time, scaled by the speed. Release early and it drains fast.
 - The button returns to full size when the fill reaches the end. Release to confirm.
 - At Instant speed there is no fill. The first activation arms the button, which shows

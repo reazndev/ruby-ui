@@ -36,9 +36,8 @@ import { RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from '../../pickers/option-list';
 import { RubyHotkeyScope, RubyHotkeys, injectHotkey } from '../hotkeys';
 import { RubyCommand, RubyCommandHit, RubyCommandSection, findCommand, rankCommands } from './commands';
+import { RubySheetDrag, SHEET } from './sheet-drag';
 
-/** Below this width the palette is a full-height sheet that rises from the bottom. */
-const SHEET = '(max-width: 640px)';
 let nextId = 0;
 
 /** One row of the list. Highlighted through the CDK active-descendant key manager. */
@@ -71,11 +70,12 @@ export class RubyCommandOption implements Highlightable {
 }
 
 /**
- * A ⌘K command menu: a palette centred near the top that grows from its trigger, with a sliding
- * highlight and key hints below. It searches actions and pages (nested ones too), groups them,
- * opens nested pages (Backspace on an empty search goes back) and lists recent picks. Ranking is
- * cmdk's command-score. ⌘K on a highlighted item opens its action panel with the secondary actions
- * and their shortcuts, Raycast style.
+ * A ⌘K command menu: a palette centred near the top that grows from its trigger (opened by its
+ * shortcut, it appears in place), with a sliding highlight and key hints below. It searches
+ * actions and pages (nested ones too), groups them, opens nested pages (Backspace on an empty
+ * search goes back) and lists recent picks. Ranking is cmdk's command-score. ⌘K on a highlighted
+ * item opens its action panel with the secondary actions and their shortcuts, Raycast style. On
+ * phones it is a sheet that drags down to close.
  *
  *   <ruby-command-menu #cmd [commands]="commands" shortcut="mod+k" />
  *   <button rubyButton [rubyCommandTrigger]="cmd">Search</button>
@@ -106,6 +106,7 @@ export class RubyCommandOption implements Highlightable {
     RubyMenuTrigger,
     RubyHotkeyScope,
     RubyCommandOption,
+    RubySheetDrag,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -131,6 +132,8 @@ export class RubyCommandMenu {
   protected readonly scope = `ruby-command-${this.uid}`;
 
   protected readonly isOpen = signal(false);
+  /** Opened without a trigger (by the shortcut): the palette appears in place, quickly. */
+  protected readonly inPlace = signal(false);
   /** The pages the user went into, outermost first. */
   protected readonly stack = signal<readonly RubyCommand[]>([]);
   protected readonly direction = signal(1);
@@ -169,7 +172,6 @@ export class RubyCommandMenu {
   private readonly hotkeys = inject(RubyHotkeys);
   private readonly win = inject(DOCUMENT).defaultView;
   private readonly keys = new ActiveDescendantKeyManager(this.options, this.injector).withWrap().withVerticalOrientation();
-  private readonly triggers: HTMLElement[] = [];
   private ref: NgpDialogRef | null = null;
   /** Focus that comes back to the actions button after its panel closes goes on to the search field. */
   private refocus = false;
@@ -226,10 +228,14 @@ export class RubyCommandMenu {
     });
   }
 
-  /** Opens the menu. `trigger` is where it grows from; defaults to the first `rubyCommandTrigger`. */
+  /**
+   * Opens the menu. `trigger` is where it grows from. Without one (the shortcut) nobody pressed
+   * a button, so the palette appears in place.
+   */
   show(trigger?: HTMLElement): void {
     if (this.ref) return;
-    const from = trigger ?? this.triggers.find((t) => t.isConnected) ?? null;
+    const from = trigger ?? null;
+    this.inPlace.set(!from);
     this.stack.set([]);
     this.query.set('');
     this.ref = this.manager.open(this.template(), {
@@ -249,12 +255,6 @@ export class RubyCommandMenu {
   close(): void {
     if (this.actionsOpen()) this.actionsTrigger()?.hide();
     this.ref?.close();
-  }
-
-  /** Called by `rubyCommandTrigger`; the first one is where a shortcut-opened menu grows from. */
-  registerTrigger(el: HTMLElement): () => void {
-    this.triggers.push(el);
-    return () => this.triggers.splice(this.triggers.indexOf(el), 1);
   }
 
   protected onInput(value: string): void {
@@ -369,7 +369,7 @@ export class RubyCommandMenu {
 }
 
 /**
- * Opens a command menu on click, and is where it grows from (also when opened by its shortcut).
+ * Opens a command menu on click, and is where it grows from.
  *
  *   <button rubyButton [rubyCommandTrigger]="cmd">Search</button>
  */
@@ -380,10 +380,6 @@ export class RubyCommandMenu {
 export class RubyCommandTrigger {
   readonly menu = input.required<RubyCommandMenu>({ alias: 'rubyCommandTrigger' });
   protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
-
-  constructor() {
-    effect((onCleanup) => onCleanup(this.menu().registerTrigger(this.host)));
-  }
 }
 
 export const RubyCommandMenuImports = [RubyCommandMenu, RubyCommandTrigger, RubyCommandOption] as const;

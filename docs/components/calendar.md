@@ -91,7 +91,8 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 - The weekday row is hidden from assistive tech. Each day button carries its date.
 - The number stays centered as the day button shrinks on hover and press.
 - Motion: a month or week slides in the direction of travel with a motion blur. Under reduced motion
-  it is instant.
+  it is instant. The ruby disc springs in only on the day the user picks, not when a month swap shows
+  a day that was already picked.
 - The range band previews the range to the day under the pointer while the end is open.
 
 ## Gotchas

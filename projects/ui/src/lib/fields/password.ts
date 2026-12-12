@@ -20,6 +20,7 @@ import { RubyShape } from '../foundations/shape';
 import { rubyEye, rubyEyeOff } from '../icons';
 import { RubyDescription } from './form-field';
 import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
+import { RubyScrollFade } from '../layout/scroll-fade';
 
 /**
  * Turns a `ruby-field` into a password field (ng-primitives password). Visibility resets to hidden
@@ -49,7 +50,7 @@ export class RubyPassword {
 /** The password input. Keep `type="password"` in the markup so it renders masked from the start. */
 @Directive({
   selector: 'input[rubyPasswordInput]',
-  hostDirectives: [{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }],
+  hostDirectives: [{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }, RubyScrollFade],
   host: { class: 'ruby-input', '(input)': 'sync()' },
 })
 export class RubyPasswordInput implements DoCheck {

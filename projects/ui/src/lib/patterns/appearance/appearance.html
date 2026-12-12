@@ -15,7 +15,7 @@
     <div class="ruby-app-tiles" role="radiogroup" aria-label="Theme">
       <span class="ruby-app-ring" [rubyIndicator]="pickedTile()" rubyShape></span>
       @for (t of themes; track t.mode) {
-        <label #tile class="ruby-app-tile" [attr.data-mode]="t.mode">
+        <label #tile class="ruby-app-tile" rubyInteractive [attr.data-mode]="t.mode">
           <input type="radio" [name]="name" [value]="t.mode" [checked]="theme.mode() === t.mode" (change)="theme.mode.set(t.mode)" />
           <span class="ruby-app-preview" aria-hidden="true">
             @for (half of t.mode === 'system' ? ['light', 'dark'] : [t.mode]; track half) {

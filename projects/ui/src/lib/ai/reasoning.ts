@@ -13,11 +13,12 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyMotion } from '../foundations/motion/motion';
 import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger } from '../display/collapsible';
 import { RubyContentSwap } from '../effects/content-swap';
 import { RubyTextShimmer } from '../effects/text-shimmer';
-import { RubyIcon, rubyCheck, rubyChevronDown, rubyLoaderCircle, rubyX } from '../icons';
+import { RubyInteractive } from '../foundations/interactions';
+import { RubyIcon, rubyCheck, rubyChevronDown, rubyLoader, rubyLoaderCircle, rubyX } from '../icons';
 import { RubyAnnouncer } from '../services/announcer';
 
 /**
@@ -31,13 +32,13 @@ import { RubyAnnouncer } from '../services/announcer';
  */
 @Component({
   selector: 'ruby-reasoning',
-  imports: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyContentSwap, RubyTextShimmer, RubyIcon],
+  imports: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyContentSwap, RubyTextShimmer, RubyIcon, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-reasoning', '[attr.data-running]': 'running() ? "" : null' },
   template: `
     <div rubyCollapsible [(open)]="open">
-      <button type="button" class="ruby-reasoning-trigger ruby-touch" rubyCollapsibleTrigger>
+      <button type="button" class="ruby-reasoning-trigger ruby-touch" rubyCollapsibleTrigger rubyInteractive>
         <ruby-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
             <span rubyTextShimmer>Thinking</span>
@@ -68,9 +69,12 @@ import { RubyAnnouncer } from '../services/announcer';
       color: var(--fg-2);
       font: var(--weight) 13px/20px var(--font);
       cursor: pointer;
-      transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
+      transition:
+        background-color var(--t-hover) var(--ease-out),
+        color var(--t-hover) var(--ease-out),
+        scale var(--t-move) var(--ease-out);
     }
-    .ruby-reasoning-trigger:hover { background: var(--hover-fill); color: var(--fg); }
+    .ruby-reasoning-trigger:is([data-hover], [data-press]) { background: var(--hover-fill); color: var(--fg); }
     .ruby-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     .ruby-reasoning-trigger > .ruby-chevron { font-size: 14px; color: var(--fg-3); }
     /* A softer, slower light keeps the label calm while it thinks. */
@@ -110,6 +114,10 @@ export class RubyReasoning {
 export type RubyToolStatus = 'running' | 'done' | 'error';
 
 const STATUS_ICONS = { running: rubyLoaderCircle, done: rubyCheck, error: rubyX };
+/** One turn of the running spinner, in ms at speed ×1. The stylesheet's spin uses the same value. */
+const SPIN_PERIOD = 900;
+/** Quadratic ease-out: its starting speed is exactly twice its average, unlike the token curves. */
+const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
 
 /**
  * One tool call in an answer: a status icon, a label and quiet trailing details (`rubyToolMeta`).
@@ -130,7 +138,8 @@ const STATUS_ICONS = { running: rubyLoaderCircle, done: rubyCheck, error: rubyX 
   },
   template: `
     <span class="ruby-tool-icon" #spin><ruby-icon [icon]="icon()" morph="spring" /></span>
-    <span class="ruby-tool-label" rubyTextShimmer [class.ruby-tool-still]="status() !== 'running'"><ng-content /></span>
+    <!-- Two spans: the shimmer and the edge fade are both animations. -->
+    <span class="ruby-tool-label ruby-truncate"><span rubyTextShimmer [class.ruby-tool-still]="status() !== 'running'"><ng-content /></span></span>
     <span class="ruby-tool-meta"><ng-content select="[rubyToolMeta]" /></span>
   `,
   styles: `
@@ -157,8 +166,8 @@ const STATUS_ICONS = { running: rubyLoaderCircle, done: rubyCheck, error: rubyX 
     .ruby-tool-call[data-status='done'] .ruby-tool-icon { color: var(--success-fg); }
     .ruby-tool-call[data-status='error'] .ruby-tool-icon { color: var(--danger-fg); }
     .ruby-tool-call[data-status='running'] .ruby-tool-icon { animation: ruby-tool-spin calc(900ms * var(--speed)) linear infinite; }
-    .ruby-tool-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ruby-tool-label.ruby-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
+    .ruby-tool-label { min-width: 0; }
+    .ruby-tool-label .ruby-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
     .ruby-tool-meta { margin-left: auto; flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
     .ruby-tool-meta:empty { display: none; }
 
@@ -173,7 +182,11 @@ export class RubyToolCall {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly spin = viewChild.required('spin', { read: ElementRef<HTMLElement> });
 
-  protected readonly icon = computed(() => STATUS_ICONS[this.status()]);
+  /** At Instant nothing spins, so a running call shows the spoked loader, which reads as busy standing still. */
+  protected readonly icon = computed(() => {
+    const status = this.status();
+    return status === 'running' && this.motion.instant() ? rubyLoader : STATUS_ICONS[status];
+  });
 
   constructor() {
     // When the spinner stops, it finishes its turn instead of snapping back to upright.
@@ -192,10 +205,15 @@ export class RubyToolCall {
     });
   }
 
+  /**
+   * Eases out over the rest of the turn, starting at the spin's own speed: the ease-out starts at
+   * twice its average speed, so it takes twice as long as the spin would for the same angle.
+   */
   private settle(): void {
     const el = this.spin().nativeElement;
     const from = parseFloat(getComputedStyle(el).rotate) || 0;
     if (this.motion.instant() || !from) return;
-    el.animate([{ rotate: `${from}deg` }, { rotate: '360deg' }], { duration: this.motion.ms(RUBY_DURATION.morph), easing: RUBY_EASE.out });
+    const duration = 2 * ((360 - from) / 360) * this.motion.ms(SPIN_PERIOD);
+    el.animate([{ rotate: `${from}deg` }, { rotate: '360deg' }], { duration, easing: SETTLE_EASE });
   }
 }

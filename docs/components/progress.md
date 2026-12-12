@@ -81,7 +81,8 @@ import { RubyProgress } from '@reazndev/ruby-ui';
   state is handled there too.
 - Give every instance an accessible name with `aria-label`. The showcase and `ruby-stat` always do.
 - The ring's percent text is hidden from screen readers; the progressbar still exposes the value.
-- Motion: the fill slides to each new value, the ring arc sweeps, and indeterminate shimmer loops.
+- Motion: the fill slides to each new value (and fades in from empty), the ring arc sweeps, and
+  indeterminate shimmer loops.
   At Instant the value jumps and the indeterminate state rests in the middle.
 
 ## Gotchas

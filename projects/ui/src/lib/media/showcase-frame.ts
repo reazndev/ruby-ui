@@ -54,7 +54,7 @@ const notch = cornerNotchShape('bottom-right');
         </div>
         <div class="ruby-sf-drawer" rubyAnimateHeight>
           @if (open()) {
-            <ng-container [ngTemplateOutlet]="source" />
+            <div class="ruby-sf-drawer-code"><ng-container [ngTemplateOutlet]="source" /></div>
           }
         </div>
       }

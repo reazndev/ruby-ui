@@ -5,6 +5,7 @@ import { RubySlider } from '../../choice/slider';
 import { RubyToggle } from '../../choice/toggle';
 import { RubyContentSwap } from '../../effects/content-swap';
 import { RubyIndicator } from '../../foundations/indicator';
+import { RubyInteractive } from '../../foundations/interactions';
 import { RUBY_SPEEDS, RubyMotion } from '../../foundations/motion/motion';
 import { RubyShape } from '../../foundations/shape';
 import { RubyTheme, RubyThemeMode } from '../../foundations/theme/theme';
@@ -39,7 +40,7 @@ const THEMES: readonly ThemeOption[] = [
  */
 @Component({
   selector: 'ruby-appearance-settings',
-  imports: [NgTemplateOutlet, RubySurface, RubySegmented, RubyToggle, RubySlider, RubyIcon, RubyShape, RubyIndicator, RubyContentSwap],
+  imports: [NgTemplateOutlet, RubySurface, RubySegmented, RubyToggle, RubySlider, RubyIcon, RubyShape, RubyIndicator, RubyContentSwap, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-appearance', '[attr.data-look]': 'look()' },

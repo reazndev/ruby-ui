@@ -2,6 +2,7 @@
 // options are projected buttons; every selector starts with a `ruby-` class.
 
 @use '../../../styles/interactions';
+@use '../../../styles/text';
 
 .ruby-toggles {
   // Items fill the tray minus its padding, so the tray is one control height.
@@ -54,7 +55,7 @@
   &[data-disabled] {
     cursor: not-allowed;
   }
-  &:has(> ruby-icon:only-child) {
+  &:has(> .ruby-toggle-label:empty) {
     padding: 0;
   }
   ruby-icon {
@@ -71,9 +72,18 @@
   @include interactions.touch-target(before);
 }
 
-// In a segmented control that outgrows its container, options give up their padding first (text
-// may overflow the content box into it), and only then clip.
+.ruby-toggle-label {
+  min-width: 0;
+  &:empty { display: none; }
+}
+
+// In a segmented control that outgrows its container, options shrink and their labels fade out at
+// the end. `safe` keeps a long label start-aligned, so it is cut on one side only, the faded one.
+// The fade sits on the label: on the button, its mask would also clip the focus ring.
 .ruby-segmented .ruby-toggle-item {
   flex-shrink: 1;
-  overflow: clip;
+  justify-content: safe center;
+}
+.ruby-segmented .ruby-toggle-label {
+  @include text.truncate;
 }

@@ -136,7 +136,9 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
             }
           </span>
         </span>
-        <span class="ruby-file-bar" [style.--p]="progress() ?? 1" aria-hidden="true"></span>
+        <span class="ruby-file-fold">
+          <span class="ruby-file-bar" [style.--p]="progress() ?? 1" aria-hidden="true"></span>
+        </span>
       </span>
       <button
         rubyIconButton

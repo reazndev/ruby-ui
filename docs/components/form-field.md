@@ -108,7 +108,8 @@ profile = form(this.model, (p) => {
 - ng-primitives sets the ids, `for`, `aria-labelledby` and `aria-describedby`; nothing to add.
 - Errors appear once the control is touched or dirty, so a fresh form stays quiet.
 - The message area is `aria-live="polite"`, so a new error is announced.
-- The message area animates its height. An error drops in from the field above with a short blur.
+- The message area animates its height. An error drops in from the field above with a short blur,
+  and the help text or error it replaces fades out in place.
 
 ## Gotchas
 

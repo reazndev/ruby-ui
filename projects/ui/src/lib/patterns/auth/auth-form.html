@@ -13,15 +13,18 @@
       <h2 class="ruby-auth-title">{{ title() }}</h2>
       @if (step() === 'details') {
         <form class="ruby-auth-form" (submit)="submitDetails($event)">
-          @if (mode() === 'sign-up') {
-            <ruby-form-field>
-              <label rubyLabel>Name</label>
-              <ruby-field>
-                <ruby-icon [icon]="icons.user" />
-                <input rubyInput autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
-              </ruby-field>
-            </ruby-form-field>
-          }
+          <!-- Its own height tween, so the fields below slide as the name field opens and closes. -->
+          <div class="ruby-auth-name" rubyAnimateHeight>
+            @if (mode() === 'sign-up') {
+              <ruby-form-field>
+                <label rubyLabel>Name</label>
+                <ruby-field>
+                  <ruby-icon [icon]="icons.user" />
+                  <input rubyInput autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
+                </ruby-field>
+              </ruby-form-field>
+            }
+          </div>
           <ruby-form-field>
             <label rubyLabel>Email</label>
             <ruby-field>
@@ -43,7 +46,7 @@
         <form class="ruby-auth-form" (submit)="submitCode($event)">
           <p class="ruby-auth-sub">Enter the code we sent to <b>{{ email() }}</b></p>
           <ruby-otp [(value)]="code" [length]="codeLength()" [invalid]="!!error()" (complete)="submitCode()" aria-label="Code" />
-          <div class="ruby-auth-error" aria-live="polite" [attr.data-shown]="error() ? '' : null"><p>{{ error() }}</p></div>
+          <div class="ruby-auth-error" aria-live="polite" [attr.data-shown]="error() ? '' : null"><p>{{ lastError() }}</p></div>
           <button rubyButton variant="primary" type="submit" [loading]="pending()" [disabled]="code().length < codeLength()">Verify</button>
           <div class="ruby-auth-alt">
             <button rubyButton variant="ghost" size="sm" type="button" [icon]="icons.back" (click)="step.set('details')">Use another email</button>

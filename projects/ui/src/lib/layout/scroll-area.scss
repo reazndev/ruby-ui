@@ -1,3 +1,5 @@
+@use '../../../styles/interactions';
+
 .ruby-scroll-area {
   --thumb-w: 5px;
   position: relative;
@@ -69,13 +71,15 @@
   width: var(--thumb-size);
   transform: translateX(var(--thumb-pos));
 }
-.ruby-scroll-area:is([data-scrolling], [data-dragging]) .ruby-scroll-thumb,
-.ruby-scroll-track:hover .ruby-scroll-thumb {
+.ruby-scroll-area:is([data-scrolling], [data-dragging]) .ruby-scroll-thumb {
   opacity: 0.55;
 }
-.ruby-scroll-track:hover,
 .ruby-scroll-area[data-dragging] {
   --thumb-w: 8px;
+}
+@include interactions.hover {
+  .ruby-scroll-track:hover .ruby-scroll-thumb { opacity: 0.55; }
+  .ruby-scroll-track:hover { --thumb-w: 8px; }
 }
 .ruby-scroll-area[data-dragging] .ruby-scroll-thumb { cursor: grabbing; opacity: 0.7; }
 

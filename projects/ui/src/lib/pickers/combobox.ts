@@ -55,7 +55,7 @@ import { RubyPickOption, optionRows } from './option';
         (click)="cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
-      <button ngpComboboxButton type="button" class="ruby-combo-button" tabindex="-1" aria-label="Show suggestions">
+      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" aria-label="Show suggestions">
         <ruby-icon [icon]="chevrons" />
       </button>
 

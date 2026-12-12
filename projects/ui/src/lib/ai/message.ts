@@ -1,6 +1,19 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, model, output } from '@angular/core';
+import {
+  AnimationCallbackEvent,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  ViewEncapsulation,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { NgpThreadMessage } from 'ng-primitives/ai';
 import { RubyShape } from '../foundations/shape';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyActionBar } from '../actions/action-bar';
 import { RubyIconButton } from '../actions/button';
 import { RubyCopyButton } from '../actions/copy-button';
@@ -8,6 +21,7 @@ import { RubyToggleButton } from '../actions/toggle-button';
 import { RubyToolbar, RubyToolbarItem } from '../actions/toolbar';
 import { rubyPencil, rubyRefreshCw, rubyThumbsDown, rubyThumbsUp } from '../icons';
 import { RubyBreakpoints } from '../services/breakpoints';
+import { RubyThread } from './thread';
 
 export type RubyMessageFrom = 'user' | 'assistant';
 
@@ -15,7 +29,8 @@ export type RubyMessageFrom = 'user' | 'assistant';
  * One chat message. A user message is a −1 bubble on the right; an assistant message
  * sits on the ground (0) at full width. Put `ruby-message-actions` inside: it shows on hover or
  * keyboard focus (always on touch screens) and stays hidden while the message streams. Must sit
- * inside `ruby-thread`, which keeps the newest message in view as it grows.
+ * inside `ruby-thread`, which keeps the newest message in view as it grows. A message added after
+ * the thread opens rises in; a user's bubble grows from its bottom-right corner, by the composer.
  *
  *   <ruby-message from="assistant" [streaming]="busy()">
  *     <ruby-streaming-text [text]="answer()" [streaming]="busy()" />
@@ -33,6 +48,7 @@ export type RubyMessageFrom = 'user' | 'assistant';
     '[attr.data-from]': 'from()',
     '[attr.data-streaming]': 'streaming() ? "" : null',
     '[attr.aria-busy]': 'streaming() || null',
+    '(animate.enter)': 'enter($event)',
   },
   template: `
     <div class="ruby-message-body" rubyShape [attr.data-layer]="from() === 'user' ? -1 : null">
@@ -59,7 +75,7 @@ export type RubyMessageFrom = 'user' | 'assistant';
       min-width: 0;
     }
     .ruby-message[data-from='assistant'] > .ruby-message-body { width: 100%; }
-    .ruby-message[data-from='user'] { align-items: flex-end; }
+    .ruby-message[data-from='user'] { align-items: flex-end; transform-origin: bottom right; }
     .ruby-message[data-from='user'] > .ruby-message-body {
       max-width: min(82%, 560px);
       padding: 9px 15px 10px;
@@ -95,6 +111,23 @@ export type RubyMessageFrom = 'user' | 'assistant';
 export class RubyMessage {
   readonly from = input<RubyMessageFrom>('assistant');
   readonly streaming = input(false, { transform: booleanAttribute });
+
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly motion = inject(RubyMotion);
+  private readonly thread = inject(RubyThread, { optional: true });
+
+  protected enter(event: AnimationCallbackEvent): void {
+    if (!this.thread?.rendered || this.motion.instant()) return event.animationComplete();
+    this.host
+      .animate(
+        [
+          { opacity: 0, translate: '0 6px', scale: 0.98 },
+          { opacity: 1, translate: '0 0', scale: 1 },
+        ],
+        { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out },
+      )
+      .finished.then(event.animationComplete, event.animationComplete);
+  }
 }
 
 export type RubyMessageAction = 'copy' | 'retry' | 'rate' | 'edit';

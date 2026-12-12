@@ -3,6 +3,7 @@ import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import { RubyButton } from '../actions/button';
 import { RubySegmented } from '../choice/segmented';
 import { RubyToggle } from '../choice/toggle';
+import { RubyContentSwap } from '../effects/content-swap';
 import { rubyChevronDown } from '../icons';
 import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
 import { RubyListbox } from '../pickers/listbox';
@@ -12,14 +13,14 @@ import { RubyPickOption } from '../pickers/option';
  * Picks the model of a chat, and how hard it thinks (effort), from one quiet trigger in the
  * composer's tools: "Opus 5.5" plus a small gauge whose filled bars show the effort. It opens a
  * popover with the models (hint = a short tag such as "Fast") and, when `efforts` are given, an
- * effort row. Without efforts, picking a model closes the panel; with them it stays open so both
+ * effort row. A new pick cross-fades into the trigger, whose width follows. Without efforts, picking a model closes the panel; with them it stays open so both
  * can be set in one go.
  *
  *   <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
  */
 @Component({
   selector: 'ruby-model-picker',
-  imports: [RubyButton, RubyPopover, RubyPopoverTrigger, RubyListbox, RubySegmented, RubyToggle],
+  imports: [RubyButton, RubyPopover, RubyPopoverTrigger, RubyListbox, RubySegmented, RubyToggle, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-model-picker' },
@@ -34,7 +35,7 @@ import { RubyPickOption } from '../pickers/option';
       rubyPopoverTriggerPlacement="top-start"
       [attr.aria-label]="label() + ': ' + summary()"
     >
-      {{ current()?.label ?? placeholder() }}
+      <ruby-content-swap [key]="current()?.label" [direction]="0">{{ current()?.label ?? placeholder() }}</ruby-content-swap>
       @if (efforts().length) {
         <span class="ruby-effort-gauge" aria-hidden="true">
           @for (e of efforts(); track e.value; let i = $index) {
