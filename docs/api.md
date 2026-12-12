@@ -236,6 +236,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | ASCII | `[ruAscii]` as ruAscii | `ruAscii: string = built-in ramp`<br>`cell: number = 9`<br>`color: string = 'sampled'`<br>`trigger: 'none' \| 'view' \| 'hover' = 'none'`<br>`pointer: boolean = true` | `<figure ruAscii color="sampled" pointer><img src="…" alt="…" /></figure>` |
 | ASCII art | `ru-ascii-art` | `pattern: 'torus' \| 'noise' \| 'wave' = 'noise'`<br>`ramp: string = built-in ramp`<br>`cell: number = 10`<br>`color: string \| readonly string[] = ['--fg-3', '--ruby-900']`<br>`label: string = required` | `<ru-ascii-art pattern="torus" label="Spinning ring" />` |
 | Shaders | `[ruPixelFx]` | `ruPixelFx: 'pixelate' \| 'halftone' \| 'crt' = 'halftone'`<br>`cell: number = 7`<br>`color: string = '--fg'`<br>`pointer: boolean = true`<br>`trigger: 'none' \| 'hover' \| 'scroll' = 'none'` | `<figure ruPixelFx="halftone" trigger="scroll" pointer><img src="…" alt="…" /></figure>` |
+| Living ASCII | `[ruLivingAscii]` | `ruLivingAscii: 'ascii' \| 'strands' = 'ascii'`<br>`wind: number \| 'auto' = 'auto'`<br>`sway: number = 1`<br>`pointer: boolean = true` | `<figure ruLivingAscii><img src="…" alt="…" /></figure>` |
 | Video source | `ru-pixel-playback` | `video: HTMLVideoElement = required` | – |
 | Gradient | `canvas[ruGradient]` | `colors: readonly string[] = page to ruby tokens`<br>`grain: number = 0.16`<br>`resolution: number \| undefined = undefined` | `<canvas ruGradient></canvas>` |
 

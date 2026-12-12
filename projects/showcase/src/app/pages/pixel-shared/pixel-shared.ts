@@ -14,11 +14,12 @@ export const PIXEL_IMPORTS = [
   TWEAK_IMPORTS,
 ] as const;
 
-/** Demo media, generated for the showcase (see docs/research/pixel-effects.md). */
+/** Demo media, generated for the showcase (see docs/research/pixel-effects.md). The grass is from living-ascii (MIT). */
 export const DEMO = {
   orbs: 'demo/pixel-orbs.jpg',
   ring: 'demo/pixel-ring.jpg',
   dunes: 'demo/pixel-dunes.jpg',
+  grass: 'demo/pixel-grass.jpg',
   loop: 'demo/pixel-loop.webm',
 } as const;
 
