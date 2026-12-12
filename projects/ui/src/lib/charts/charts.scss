@@ -1,3 +1,5 @@
+@use '../../../styles/text';
+
 // Charts. Global (ViewEncapsulation.None): the frame styles marks its charts project into it.
 
 // ---------------------------------------------------------------------------------------------
@@ -156,6 +158,11 @@
   r: 2.5;
   stroke-width: 2;
 }
+// The crosshair and its dots glide with the tooltip, on the same tempo.
+.ru-chart-cursor,
+.ru-chart-cross {
+  transition: translate var(--t-move) var(--ease-out);
+}
 .ru-chart-cursor {
   animation: ru-chart-pop var(--t-enter) var(--ease-spring) backwards;
   transform-box: fill-box;
@@ -209,11 +216,9 @@
 }
 .ru-donut-label {
   max-width: 14ch;
-  overflow: hidden;
   color: var(--fg-3);
   font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -350,9 +355,11 @@
 // ---------------------------------------------------------------------------------------------
 // States
 // ---------------------------------------------------------------------------------------------
+.ru-chart-marks {
+  transition: opacity var(--t-enter) var(--ease-out);
+}
 .ru-chart-body[data-status='busy'] .ru-chart-marks {
   opacity: 0.4;
-  transition: opacity var(--t-enter) var(--ease-out);
 }
 .ru-chart-body:is([data-status='empty'], [data-status='error']) :is(.ru-chart-svg, .ru-donut-center),
 .ru-donut .ru-chart-body[data-status='loading'] .ru-chart-svg {
@@ -413,7 +420,10 @@
   from { opacity: 0; }
 }
 @keyframes ru-chart-pop {
-  from { scale: 0; }
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
 }
 @keyframes ru-chart-tip-in {
   from {

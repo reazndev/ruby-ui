@@ -1,3 +1,5 @@
+@use '../../../../styles/text';
+
 // Command menu. The panel is portaled into the body, so the styles are global and prefixed.
 
 .ru-command-menu {
@@ -57,6 +59,16 @@
   }
 }
 
+// Opened by its shortcut there is no trigger to grow from: the palette appears in place, at once
+// nearly full size. The phone sheet rises either way.
+@media not all and (max-width: 640px) {
+  .ru-cmd[data-in-place] {
+    transition-duration: var(--t-hover);
+
+    &:not([data-enter], [data-exit]) { transform: scale(0.98); }
+  }
+}
+
 // Head: search icon (or the page crumb), the field and the Escape hint.
 .ru-cmd-head {
   display: flex;
@@ -86,17 +98,29 @@
   &::placeholder { color: var(--fg-3); opacity: 1; }
 }
 
-// The page crumb: the page's name; a click goes back. It arrives from where the row was.
+// The page crumb: the page's name; a click goes back. It arrives from where the row was, its name
+// swaps in the direction of travel, and it leaves in place, out of the flow so nothing waits on it.
 .ru-cmd-crumb {
   flex: none;
   max-width: 45%;
   margin-left: -8px;
   animation: ru-cmd-crumb-in var(--t-enter) var(--ease-spring);
 
-  .ru-btn-body { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ru-btn-body {
+    min-width: 0;
+    @include text.truncate;
+  }
+}
+.ru-cmd-crumb.ru-cmd-crumb-out {
+  position: absolute;
+  pointer-events: none;
+  animation: ru-cmd-crumb-out var(--t-hover) var(--ease-out) forwards;
 }
 @keyframes ru-cmd-crumb-in {
   from { opacity: 0; transform: translateX(8px) scale(0.92); }
+}
+@keyframes ru-cmd-crumb-out {
+  to { opacity: 0; transform: translateX(8px) scale(0.92); }
 }
 
 .ru-cmd-list {
@@ -207,6 +231,8 @@
     }
   }
   .ru-cmd-list { flex: 1; }
+  // The head drags the sheet down (ruSheetDrag), so the browser must not take the gesture.
+  .ru-cmd-head { touch-action: none; }
   // Touch has no Escape: the hint becomes a close button.
   .ru-cmd-esc { display: none; }
   .ru-cmd-close.ru-btn { display: inline-flex; margin-right: -8px; }

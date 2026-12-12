@@ -89,7 +89,7 @@ Only the first visible series gets the faint fill. Lines stay bare so they don't
 - The plot is focusable while interactive. Arrow keys move the crosshair; Home and End jump to the
   ends; Escape clears it.
 - Screen readers get a summary sentence and a data table with every value.
-- Lines reveal from left to right on first view. Data changes and legend toggles morph the points with
+- Lines reveal from left to right on first view, a little faster than a full morph. Data changes and legend toggles morph the points with
   ease-out. At Instant the chart appears at once.
 
 ## Gotchas

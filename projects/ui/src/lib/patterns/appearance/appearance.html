@@ -15,7 +15,7 @@
     <div class="ru-app-tiles" role="radiogroup" aria-label="Theme">
       <span class="ru-app-ring" [ruIndicator]="pickedTile()" ruShape></span>
       @for (t of themes; track t.mode) {
-        <label #tile class="ru-app-tile" [attr.data-mode]="t.mode">
+        <label #tile class="ru-app-tile" ruInteractive [attr.data-mode]="t.mode">
           <input type="radio" [name]="name" [value]="t.mode" [checked]="theme.mode() === t.mode" (change)="theme.mode.set(t.mode)" />
           <span class="ru-app-preview" aria-hidden="true">
             @for (half of t.mode === 'system' ? ['light', 'dark'] : [t.mode]; track half) {

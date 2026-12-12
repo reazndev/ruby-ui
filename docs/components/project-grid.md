@@ -91,9 +91,11 @@ projects: RuProject[] = [
 - Filters are a toggle group; the tags are announced as toggle buttons.
 - Inside the dialog, focus is trapped and returns to the card on close (see
   [morphing-dialog](morphing-dialog.md)).
-- Motion: filtered cards glide to their new places (stagger 60 ms at ×1); cards tilt under the
-  pointer in `covers`; the gallery's current card swaps with a vertical slide. All scale with the
-  global speed; at Instant the change is immediate.
+- Motion: cards stagger in on first view (60 ms apart at ×1). When the filter changes, the
+  filtered-out cards fade out where they were while the rest glide to their new places, and cards
+  that come back scale in. Cards tilt under the pointer in `covers`. In the gallery, the current
+  card slides in from the side of the strip you picked. All scale with the global speed; at
+  Instant the change is immediate.
 
 ## Gotchas
 
