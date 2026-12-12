@@ -3,20 +3,110 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "blk-projects": {
-    "id": "262b110",
+  "pat-command-menu": {
+    "id": "7dc18a0",
     "date": "2026-12-12",
-    "title": "Animate filtering, form switches and chat messages"
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
-  "pat-auth": {
-    "id": "262b110",
+  "nav-sidebar": {
+    "id": "7dc18a0",
     "date": "2026-12-12",
-    "title": "Animate filtering, form switches and chat messages"
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "show-morph-dialog": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-drawer": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-popover": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-tooltip": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-menu": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-hover-card": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-dialog": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "media-lightbox": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "field-input": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "field-password": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "lay-scroll-area": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "pat-save-bar": {
-    "id": "262b110",
+    "id": "7dc18a0",
     "date": "2026-12-12",
-    "title": "Animate filtering, form switches and chat messages"
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "nav-toc": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "pat-auth": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "fx-animate-height": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "blk-projects": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "pick-calendar": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "nav-breadcrumbs": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "media-video": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "chart-states": {
     "id": "262b110",
@@ -24,11 +114,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Animate filtering, form switches and chat messages"
   },
   "chart-line": {
-    "id": "262b110",
-    "date": "2026-12-12",
-    "title": "Animate filtering, form switches and chat messages"
-  },
-  "pat-command-menu": {
     "id": "262b110",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
@@ -73,11 +158,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
-  "media-lightbox": {
-    "id": "5c35edc",
-    "date": "2026-12-12",
-    "title": "Make media and showpieces follow the pointer closely"
-  },
   "ext-split-pane": {
     "id": "5c35edc",
     "date": "2026-12-12",
@@ -88,17 +168,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
-  "show-morph-dialog": {
-    "id": "5c35edc",
-    "date": "2026-12-12",
-    "title": "Make media and showpieces follow the pointer closely"
-  },
   "media-image": {
-    "id": "5c35edc",
-    "date": "2026-12-12",
-    "title": "Make media and showpieces follow the pointer closely"
-  },
-  "media-video": {
     "id": "5c35edc",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
@@ -127,16 +197,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "5c35edc",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
-  },
-  "nav-sidebar": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
-  "nav-breadcrumbs": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "nav-pagination": {
     "id": "234d2c1",
@@ -198,11 +258,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
-  "nav-toc": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
   "data-table": {
     "id": "234d2c1",
     "date": "2026-12-12",
@@ -218,31 +273,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
-  "ovl-dialog": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "ovl-drawer": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "ovl-menu": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "ovl-popover": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "ovl-tooltip": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
   "fb-toast": {
     "id": "1014dcd",
     "date": "2026-12-12",
@@ -254,11 +284,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Reverse overlays mid-animation instead of popping"
   },
   "fb-skeleton": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "pick-calendar": {
     "id": "1014dcd",
     "date": "2026-12-12",
     "title": "Reverse overlays mid-animation instead of popping"
@@ -299,16 +324,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Smooth out buttons, toggles and fields"
   },
   "act-toolbar": {
-    "id": "2d42593",
-    "date": "2026-12-12",
-    "title": "Smooth out buttons, toggles and fields"
-  },
-  "field-input": {
-    "id": "2d42593",
-    "date": "2026-12-12",
-    "title": "Smooth out buttons, toggles and fields"
-  },
-  "field-password": {
     "id": "2d42593",
     "date": "2026-12-12",
     "title": "Smooth out buttons, toggles and fields"
@@ -368,17 +383,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Fade cut text and land sliding highlights on arrow keys"
   },
-  "fx-animate-height": {
-    "id": "568f125",
-    "date": "2026-12-12",
-    "title": "Fade cut text and land sliding highlights on arrow keys"
-  },
   "fx-in-view": {
-    "id": "568f125",
-    "date": "2026-12-12",
-    "title": "Fade cut text and land sliding highlights on arrow keys"
-  },
-  "lay-scroll-area": {
     "id": "568f125",
     "date": "2026-12-12",
     "title": "Fade cut text and land sliding highlights on arrow keys"
@@ -497,11 +502,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "1d32315",
     "date": "2026-12-11",
     "title": "Show menu shortcuts as quiet text"
-  },
-  "ovl-hover-card": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
   },
   "sig-amount": {
     "id": "e18c47b",
