@@ -8,7 +8,6 @@ import {
   ruDownload,
   ruInbox,
   ruKey,
-  ruMonitor,
   ruMoon,
   ruPalette,
   ruSettings,
@@ -63,7 +62,6 @@ export function exCommands(
   run: { newKey: () => void; exportCsv: () => void; range: (r: ExRange) => void; go: (path: string) => void },
 ): RuCommand[] {
   const themes: [RuThemeMode, string, typeof ruSun][] = [
-    ['system', 'System', ruMonitor],
     ['light', 'Light', ruSun],
     ['dark', 'Dark', ruMoon],
   ];

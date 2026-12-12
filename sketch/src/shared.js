@@ -5,6 +5,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  remove: (k) => { try { localStorage.removeItem(k); } catch {} },
 };
 const speed = () => parseFloat(getComputedStyle(root).getPropertyValue('--speed')) || 0;
 const ms = (base) => base * speed();
@@ -443,11 +444,16 @@ const relayout = (scope = document) => {
 
 /* Theme, font and motion speed controls in the top bar */
 function initGlobalControls(onSpeed) {
-  const applyTheme = (v) => { v === 'system' ? delete root.dataset.theme : root.dataset.theme = v; store.set('sk-theme', v); };
+  // A pick that matches the device is forgotten, so the page follows the device again.
+  const device = () => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const applyTheme = (v) => {
+    if (v === device()) { delete root.dataset.theme; store.remove('sk-theme'); }
+    else { root.dataset.theme = v; store.set('sk-theme', v); }
+  };
   const applyFont = (v) => { v === 'figtree' ? root.dataset.font = 'figtree' : delete root.dataset.font; store.set('sk-type', v); document.fonts.ready.then(() => requestAnimationFrame(() => relayout())); };
   const applySpeed = (v) => { root.dataset.speed = v; store.set('sk-speed', v); onSpeed?.(); };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const initial = { theme: store.get('sk-theme') || 'system', font: store.get('sk-type') || 'round', speed: store.get('sk-speed') || (reduced ? '0' : '2') };
+  const initial = { theme: ['light', 'dark'].find((t) => t === store.get('sk-theme')) || device(), font: store.get('sk-type') || 'round', speed: store.get('sk-speed') || (reduced ? '0' : '2') };
   applyTheme(initial.theme); applyFont(initial.font); applySpeed(initial.speed);
   const controls = { theme: applyTheme, font: applyFont, speed: applySpeed };
   $$('.bar .seg').forEach((seg) => {
