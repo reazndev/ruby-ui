@@ -1,8 +1,10 @@
 /*
- * Image shaders for pixel art: pixelate, halftone and CRT over an image, video or canvas.
+ * Image shaders over an image, video or canvas: pixel art, film and tape looks, colour maps and
+ * distortions (see fx-modes.ts).
  * WebGL2 when available, Canvas 2D otherwise. Framework-free.
  */
 import { RU_DURATION } from '../../foundations/motion/motion';
+import { FX_LOOKS, PixelFxMode, fxSource } from './fx-modes';
 import { GlProgram, glDraw, glProgram } from './gl';
 import { blueNoise } from './noise';
 import { Rgb, luma, resolveColor } from './palette';
@@ -10,15 +12,15 @@ import { PixelTrigger, RevealMask, edgeAmount } from './reveal';
 import { PixelSource, Sampler, coverCrop, findSource, onSourceChange, sourceFailed, sourcePolled, sourceReady, sourceSize } from './source';
 import { PixelFrame, PixelSurface, PointerEventInfo } from './surface';
 
-export type PixelFxMode = 'pixelate' | 'halftone' | 'crt';
+export type { PixelFxMode } from './fx-modes';
 
 export interface PixelFxOptions {
   mode: PixelFxMode;
   /** Pixel, dot or scanline size in CSS pixels. */
   cell: number;
-  /** Halftone ink: a token, a CSS color, or `sampled` for the picture's own colors. */
+  /** Ink for halftone, duotone and sketch: a token, a CSS color, or `sampled` for the picture's own colors. */
   color: string;
-  /** Pixelate clears a lens around the pointer, halftone dots swell, CRT bulges. */
+  /** Lets the pointer act on the look: a lens, a bulge, a ripple or a new centre, per mode. */
   pointer: boolean;
   /**
    * `none`: always on. `hover`: the pointer wipes the effect away from where it enters and back from
@@ -29,108 +31,29 @@ export interface PixelFxOptions {
 
 export const PIXEL_FX_DEFAULTS: PixelFxOptions = { mode: 'halftone', cell: 7, color: '--fg', pointer: true, trigger: 'none' };
 
-const MODES: Record<PixelFxMode, number> = { pixelate: 0, halftone: 1, crt: 2 };
+const UNIFORMS = ['uTex', 'uMask', 'uRes', 'uCrop', 'uSrcScale', 'uCell', 'uUseMask', 'uScroll', 'uView', 'uPointer', 'uReach', 'uTime', 'uInk', 'uPaper', 'uSampled', 'uPaperLight'];
 
-const FRAG = `#version 300 es
-precision highp float;
-uniform sampler2D uTex;
-uniform sampler2D uMask;
-uniform vec2 uRes;
-uniform vec4 uCrop;
-uniform float uSrcScale;
-uniform float uCell;
-uniform int uMode;
-uniform float uUseMask;
-uniform float uScroll;
-uniform vec2 uView;
-uniform vec3 uPointer;
-uniform float uReach;
-uniform float uTime;
-uniform vec3 uInk;
-uniform vec3 uPaper;
-uniform float uSampled;
-uniform float uPaperLight;
-in vec2 vUv;
-out vec4 outColor;
+/** Looks the Canvas 2D fallback can draw; the others show the clean picture there. */
+const FALLBACK_LOOKS: ReadonlySet<PixelFxMode> = new Set(['pixelate', 'halftone', 'crt']);
 
-vec3 tex(vec2 p, float px) {
-  vec2 uv = uCrop.xy + clamp(p / uRes, 0.0, 1.0) * uCrop.zw;
-  return textureLod(uTex, uv, log2(max(1.0, px * uSrcScale))).rgb;
-}
-float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
-float lens(vec2 p, float r) {
-  float d = distance(p, uPointer.xy);
-  return uPointer.z * exp(-(d * d) / (r * r));
-}
-float amount(vec2 p) {
-  float a = 1.0;
-  if (uUseMask > 0.5) a *= texelFetch(uMask, ivec2(p / uCell), 0).r;
-  if (uScroll > 0.5) {
-    float y = (uView.x + p.y) / uView.y;
-    a *= smoothstep(0.0, 1.0, clamp(max(1.0 - y / 0.42, (y - 0.58) / 0.42), 0.0, 1.0));
+/** The source and mask textures, shared by every look, and each look's program, compiled on first use. */
+class GlState {
+  readonly tex: WebGLTexture;
+  readonly mask: WebGLTexture;
+  private readonly programs = new Map<PixelFxMode, GlProgram | null>();
+
+  constructor(readonly gl: WebGL2RenderingContext) {
+    this.tex = this.texture(gl.LINEAR_MIPMAP_LINEAR);
+    this.mask = this.texture(gl.NEAREST);
   }
-  return a;
-}
 
-vec3 pixelate(vec2 p, float a) {
-  float s = a * (1.0 - lens(p, uReach));
-  float c = mix(1.0, uCell, s);
-  return tex((floor(p / c) + 0.5) * c, c);
-}
+  program(mode: PixelFxMode): GlProgram | null {
+    if (!this.programs.has(mode)) this.programs.set(mode, glProgram(this.gl, fxSource(mode), UNIFORMS, `ruPixelFx:${mode}`));
+    return this.programs.get(mode)!;
+  }
 
-vec3 halftone(vec2 p, float a, vec3 clean) {
-  const float ang = 0.4636;
-  mat2 rot = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
-  vec2 rp = rot * p;
-  vec2 centre = (floor(rp / uCell) + 0.5) * uCell;
-  vec3 sc = tex(transpose(rot) * centre, uCell);
-  float cover = smoothstep(0.1, 0.92, uPaperLight > 0.5 ? 1.0 - luma(sc) : luma(sc));
-  float r = sqrt(cover) * uCell * 0.6 * (1.0 + 0.9 * lens(p, uReach));
-  float dotMask = 1.0 - smoothstep(r - 0.8, r + 0.8, length(rp - centre));
-  vec3 ink = uSampled > 0.5 ? sc : uInk;
-  return mix(clean, mix(uPaper, ink, dotMask), a);
-}
-
-vec3 crt(vec2 p, float a, vec3 clean) {
-  vec2 uv = p / uRes;
-  vec2 cc = uv - 0.5;
-  float l = lens(p, uReach * 1.3) * a;
-  vec2 warped = uv + cc * dot(cc, cc) * 0.12 * a - (p - uPointer.xy) / uRes * l * 0.2;
-  if (warped.x < 0.0 || warped.y < 0.0 || warped.x > 1.0 || warped.y > 1.0) return mix(clean, vec3(0.015), a);
-  vec2 wp = warped * uRes;
-  float row = floor(wp.y / uCell);
-  vec2 sp = vec2(wp.x, (row + 0.5) * uCell);
-  float ab = (1.0 + 4.0 * l) * a * uCell / 6.0;
-  vec3 c3 = vec3(tex(sp + vec2(ab, 0.0), 2.0).r, tex(sp, 2.0).g, tex(sp - vec2(ab, 0.0), 2.0).b);
-  float scan = 0.42 + 0.58 * sin(fract(wp.y / uCell) * 3.14159);
-  float sub = mod(floor(wp.x / max(1.0, uCell / 3.0)), 3.0);
-  vec3 grille = vec3(sub == 0.0, sub == 1.0, sub == 2.0) * 0.5 + 0.62;
-  float band = 1.0 + 0.09 * smoothstep(0.06, 0.0, abs(fract(warped.y - uTime * 0.11) - 0.5));
-  float flicker = 1.0 + 0.012 * sin(uTime * 61.0);
-  float vignette = 1.0 - 0.9 * dot(cc, cc);
-  vec3 tube = c3 * scan * grille * 1.32 * band * flicker * vignette;
-  return mix(clean, tube, a);
-}
-
-void main() {
-  vec2 p = vec2(vUv.x, 1.0 - vUv.y) * uRes;
-  float a = amount(p);
-  vec3 clean = tex(p, 1.0);
-  vec3 col = uMode == 0 ? mix(clean, pixelate(p, a), step(0.001, a)) : uMode == 1 ? halftone(p, a, clean) : crt(p, a, clean);
-  outColor = vec4(col, 1.0);
-}`;
-
-const UNIFORMS = ['uTex', 'uMask', 'uRes', 'uCrop', 'uSrcScale', 'uCell', 'uMode', 'uUseMask', 'uScroll', 'uView', 'uPointer', 'uReach', 'uTime', 'uInk', 'uPaper', 'uSampled', 'uPaperLight'];
-
-interface GlState extends GlProgram {
-  tex: WebGLTexture;
-  mask: WebGLTexture;
-}
-
-function compile(gl: WebGL2RenderingContext): GlState | null {
-  const prog = glProgram(gl, FRAG, UNIFORMS, 'ruPixelFx');
-  if (!prog) return null;
-  const texture = (filter: number) => {
+  private texture(filter: number): WebGLTexture {
+    const gl = this.gl;
     const t = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
@@ -138,8 +61,7 @@ function compile(gl: WebGL2RenderingContext): GlState | null {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
-  };
-  return { ...prog, tex: texture(gl.LINEAR_MIPMAP_LINEAR), mask: texture(gl.NEAREST) };
+  }
 }
 
 /** Draws a shader effect over the host's media child. */
@@ -174,11 +96,11 @@ export class PixelFx {
     });
     const canvas = this.surface.canvas;
     const gl = canvas.getContext('webgl2', { antialias: false });
-    this.gl = gl ? compile(gl) : null;
+    this.gl = gl ? new GlState(gl) : null;
     if (!this.gl) this.ctx2d = canvas.getContext('2d');
     canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
     canvas.addEventListener('webglcontextrestored', () => {
-      this.gl = gl ? compile(gl) : null;
+      this.gl = gl ? new GlState(gl) : null;
       this.dirty = true;
       this.surface.invalidate();
     });
@@ -241,12 +163,15 @@ export class PixelFx {
     else this.draw2d(this.ctx2d!, f, src, cell, mask);
     this.dirty = false;
     const easing = Math.abs(target - this.lensStrength) > 0.002;
-    return polled || mask.busy || easing || (mode === 'crt' && f.speed > 0);
+    return polled || mask.busy || easing || (!!FX_LOOKS[mode].animated && !!this.gl && f.speed > 0);
   }
 
   private drawGl(state: GlState, f: PixelFrame, src: PixelSource, polled: boolean, cell: number, mask: RevealMask): void {
-    const { gl, program, tex, mask: maskTex, loc } = state;
     const { mode, color, trigger } = this.options;
+    const prog = state.program(mode);
+    if (!prog) return;
+    const { gl, program, loc } = prog;
+    const { tex, mask: maskTex } = state;
     gl.viewport(0, 0, f.width, f.height);
     gl.useProgram(program);
     gl.activeTexture(gl.TEXTURE0);
@@ -273,7 +198,6 @@ export class PixelFx {
     gl.uniform4f(loc['uCrop'], sx / sw, sy / sh, cw / sw, ch / sh);
     gl.uniform1f(loc['uSrcScale'], cw / f.width);
     gl.uniform1f(loc['uCell'], cell);
-    gl.uniform1i(loc['uMode'], MODES[mode]);
     gl.uniform1f(loc['uUseMask'], trigger === 'hover' ? 1 : 0);
     gl.uniform1f(loc['uScroll'], trigger === 'scroll' ? 1 : 0);
     gl.uniform2f(loc['uView'], f.viewTop, f.viewHeight);
@@ -284,10 +208,10 @@ export class PixelFx {
     gl.uniform3f(loc['uPaper'], ...norm(this.paper));
     gl.uniform1f(loc['uSampled'], color === 'sampled' ? 1 : 0);
     gl.uniform1f(loc['uPaperLight'], luma(this.paper) > 0.5 ? 1 : 0);
-    glDraw(state);
+    glDraw(prog);
   }
 
-  /** Fallback: the same looks per cell, without the pointer lens and the barrel bend. */
+  /** Fallback: pixelate, halftone and CRT per cell, without the pointer lens and the barrel bend. Other looks show the picture. */
   private draw2d(ctx: CanvasRenderingContext2D, f: PixelFrame, src: PixelSource, cell: number, mask: RevealMask): void {
     const { mode, color } = this.options;
     const { cols, rows, state } = mask;
@@ -295,6 +219,7 @@ export class PixelFx {
     const [sx, sy, cw, ch] = coverCrop(sw, sh, f.width, f.height);
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(src, sx, sy, cw, ch, 0, 0, f.width, f.height);
+    if (!FALLBACK_LOOKS.has(mode)) return;
     const rgba = this.sampler.sample(src, cols, rows, cols * cell, rows * cell);
     const paperIsLight = luma(this.paper) > 0.5;
     if (mode === 'halftone') {

@@ -30,9 +30,12 @@ const MODES: { mode: PixelFxMode; cell: number }[] = [
   { mode: 'halftone', cell: 7 },
   { mode: 'pixelate', cell: 12 },
   { mode: 'crt', cell: 4 },
+  { mode: 'glitch', cell: 5 },
+  { mode: 'thermal', cell: 7 },
+  { mode: 'sketch', cell: 6 },
 ];
 
-/** The same photo through the halftone, pixelate and CRT shaders. */
+/** The same photo through a cycle of shader looks. */
 @Component({
   selector: 'sc-shader-preview',
   imports: [RuPixelFx],
