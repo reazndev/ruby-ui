@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import {
-  RuBreakpoints,
-  RuButton,
-  RuCopyButton,
-  RuLayer,
-  RuSegmented,
-  RuShape,
-  RuToggle,
-  provideRuOverlays,
+  RubyBreakpoints,
+  RubyButton,
+  RubyCopyButton,
+  RubyLayer,
+  RubySegmented,
+  RubyShape,
+  RubyToggle,
+  provideRubyOverlays,
 } from '@reazndev/ruby-ui';
 import { BrowseCard } from '../../browse/browse-card';
 import { BrowseHero } from '../../browse/browse-hero';
@@ -17,24 +17,24 @@ import { COLLECTIONS } from '../catalog';
 
 @Component({
   selector: 'sc-home-page',
-  imports: [BrowseHero, BrowseCard, RuButton, RuCopyButton, RuShape, RuLayer, RuSegmented, RuToggle],
-  providers: [provideRuOverlays({ scrollBehavior: 'reposition' })],
+  imports: [BrowseHero, BrowseCard, RubyButton, RubyCopyButton, RubyShape, RubyLayer, RubySegmented, RubyToggle],
+  providers: [provideRubyOverlays({ scrollBehavior: 'reposition' })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let pages = browse.pages();
     <sc-browse-hero>
-      <ru-segmented [value]="browse.active()" (valueChange)="browse.choose($event)" aria-label="Collection">
+      <ruby-segmented [value]="browse.active()" (valueChange)="browse.choose($event)" aria-label="Collection">
         @for (name of collections; track name) {
-          <button [ruToggle]="name">{{ name }}</button>
+          <button [rubyToggle]="name">{{ name }}</button>
         }
-      </ru-segmented>
+      </ruby-segmented>
       <span class="count" aria-live="polite">{{ pages.length }} {{ pages.length === 1 ? 'element' : 'elements' }}</span>
     </sc-browse-hero>
 
     <div class="dock">
-      <div class="install" ruShape ruLayer="1">
+      <div class="install" rubyShape rubyLayer="1">
         <button
-          ruCopyButton
+          rubyCopyButton
           variant="ghost"
           size="lg"
           [value]="install()"
@@ -52,7 +52,7 @@ import { COLLECTIONS } from '../catalog';
       } @empty {
         <div class="empty">
           <p>No matching components</p>
-          <button ruButton size="sm" (click)="browse.query.set('')">Clear search</button>
+          <button rubyButton size="sm" (click)="browse.query.set('')">Clear search</button>
         </div>
       }
     </section>
@@ -61,7 +61,7 @@ import { COLLECTIONS } from '../catalog';
 })
 export class HomePage {
   protected readonly collections = COLLECTIONS;
-  private readonly mobile = inject(RuBreakpoints).isMobile;
+  private readonly mobile = inject(RubyBreakpoints).isMobile;
   protected readonly install = computed(() => `npm ${this.mobile() ? 'i' : 'install'} @reazndev/ruby-ui`);
   protected readonly browse = inject(BrowseState);
   protected readonly previews = PREVIEWS;

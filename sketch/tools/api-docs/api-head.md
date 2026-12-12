@@ -5,8 +5,12 @@ Generated from the `input()`, `model()` and `output()` declarations in `projects
 2026-11-20, after the picks were applied. Import everything from `@reazndev/ruby-ui`.
 
 ```ts
-import { RuButton, RuIcon, ruCheck } from '@reazndev/ruby-ui';
+import { RubyButtonImports, RubyCardImports } from '@reazndev/ruby-ui';
+// imports: [RubyButtonImports, RubyCardImports]
 ```
+
+Each import group includes the parts of a component. For example, `RubyCardImports`
+contains `RubyCard` and `RubyCardAction`. You can also import either on its own.
 
 ## How to read the tables
 
@@ -18,10 +22,10 @@ import { RuButton, RuIcon, ruCheck } from '@reazndev/ruby-ui';
 | from primitive | Inputs and outputs forwarded from an ng-primitives or CDK host directive, under the name shown. |
 
 Inputs named `look` choose between the named options a component kept after the picks (for
-example `ru-accordion look="tray"`); the default is the picked default. Button `variant` sets the
+example `ruby-accordion look="tray"`); the default is the picked default. Button `variant` sets the
 kind of button: `secondary` is the quiet everyday button, `primary` and `danger` are the call to
 action, `float` is the popup paint for controls over photos and video, `ghost` has no fill.
 
-Inputs with a `ru` alias are directive inputs: `[ruTooltip]="'Save'"` sets the tooltip's label.
-Components that can load take `loading` and forward it to the auto skeleton (`[ruSkeleton]`), so
-`ruSkeletonDelay` and `ruSkeletonMinDuration` appear under "from primitive".
+Inputs with a `ruby` alias are directive inputs: `[rubyTooltip]="'Save'"` sets the tooltip's label.
+Components that can load take `loading` and forward it to the auto skeleton (`[rubySkeleton]`), so
+`rubySkeletonDelay` and `rubySkeletonMinDuration` appear under "from primitive".

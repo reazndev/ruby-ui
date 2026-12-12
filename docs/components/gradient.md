@@ -1,8 +1,8 @@
 ---
 name: Gradient
 group: Pixel effects
-classes: [RuGradient]
-selectors: [canvas[ruGradient]]
+classes: [RubyGradient]
+selectors: [canvas[rubyGradient]]
 showcase: /pixel-gradient
 summary: An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect
 layer: none
@@ -26,14 +26,14 @@ color and melt back into it.
 ## Quick start
 
 ```ts
-import { RuGradient } from '@reazndev/ruby-ui';
-// imports: [RuGradient]
+import { RubyGradient } from '@reazndev/ruby-ui';
+// imports: [RubyGradient]
 ```
 
 ```html
 <!-- The canvas fills its parent, so the parent needs a size -->
 <div class="backdrop">
-  <canvas ruGradient></canvas>
+  <canvas rubyGradient></canvas>
 </div>
 ```
 
@@ -46,7 +46,7 @@ import { RuGradient } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `canvas[ruGradient]` | `colors: readonly string[] = page to ruby tokens`<br>`grain: number = 0.16`<br>`resolution: number \| undefined = undefined` |
+| `canvas[rubyGradient]` | `colors: readonly string[] = page to ruby tokens`<br>`grain: number = 0.16`<br>`resolution: number \| undefined = undefined` |
 <!-- api:end -->
 
 ## Options
@@ -62,13 +62,13 @@ import { RuGradient } from '@reazndev/ruby-ui';
 ```html
 <!-- A soft wash, 3 stops, for a card -->
 <div class="card">
-  <canvas ruGradient [colors]="wash" [resolution]="0.5"></canvas>
+  <canvas rubyGradient [colors]="wash" [resolution]="0.5"></canvas>
   <h3 class="title">Ship it</h3>
 </div>
 
 <!-- A gradient as the source of a dither: no grain, half resolution -->
-<div ruDither class="fill" [palette]="ditherPalette">
-  <canvas ruGradient [resolution]="0.5" [grain]="0"></canvas>
+<div rubyDither class="fill" [palette]="ditherPalette">
+  <canvas rubyGradient [resolution]="0.5" [grain]="0"></canvas>
 </div>
 ```
 

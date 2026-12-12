@@ -1,13 +1,13 @@
 @use '../../../../styles/shape';
 
-.ru-sidebar {
+.ruby-sidebar {
   --side-w: 224px;
   --side-rail: 58px;
   --item-h: calc(34px * var(--density));
   --item-r: 11px;
   // The main panel's padding.
-  --ru-panel-pad-y: 18px;
-  --ru-panel-pad-x: 20px;
+  --ruby-panel-pad-y: 18px;
+  --ruby-panel-pad-x: 20px;
   display: block;
   min-width: 0;
   border-radius: var(--r-card);
@@ -20,13 +20,13 @@
   &[data-collapsed] { --side-w: var(--side-rail); }
 }
 
-.ru-side-frame {
+.ruby-side-frame {
   display: flex;
   height: 100%;
   border-radius: var(--r-card);
 }
 
-.ru-side {
+.ruby-side {
   display: flex;
   flex: none;
   flex-direction: column;
@@ -37,7 +37,7 @@
   transition: width var(--t-morph) var(--ease-io);
 }
 
-.ru-side-top {
+.ruby-side-top {
   display: flex;
   flex: none;
   align-items: center;
@@ -48,7 +48,7 @@
   padding-left: 10px;
   transition: padding-left var(--t-morph) var(--ease-io), gap var(--t-morph) var(--ease-io);
 
-  > [ruSidebarHeader] {
+  > [rubySidebarHeader] {
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
@@ -56,7 +56,7 @@
   }
 }
 
-.ru-side-toggle {
+.ruby-side-toggle {
   flex: none;
   margin-left: auto;
   color: var(--fg-3);
@@ -64,17 +64,17 @@
 }
 
 // Outside the nav, so its hover zone only reaches the items.
-.ru-side > [ruSidebarTop],
-.ru-side > [ruSidebarFooter] {
+.ruby-side > [rubySidebarTop],
+.ruby-side > [rubySidebarFooter] {
   flex: none;
   min-width: 0;
   transition: opacity var(--t-hover) var(--ease-out), visibility 0s;
 }
-.ru-side > [ruSidebarFooter] { margin-top: auto; }
+.ruby-side > [rubySidebarFooter] { margin-top: auto; }
 
 // The nav scrolls on its own, so the header, top and footer stay put and the shape paint behind
 // the column never scrolls away. The inline padding keeps the thumb's edge inside the clip.
-.ru-side-nav {
+.ruby-side-nav {
   flex: 1 1 0;
   min-height: 0;
   margin-inline: -4px;
@@ -85,20 +85,20 @@
 }
 
 // The indicator observes its offset parent. Its height changes whenever a section folds.
-.ru-side-track {
+.ruby-side-track {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.ru-side-section {
+.ruby-side-section {
   display: flex;
   flex-direction: column;
   & + & { margin-top: 8px; }
 }
 
-.ru-side-heading {
+.ruby-side-heading {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -115,11 +115,11 @@
   transition: color var(--t-hover) var(--ease-out);
 
   &:is(:hover, [data-hot]) { color: var(--fg-2); }
-  ru-icon { font-size: 12px; transition: transform var(--t-move) var(--ease-spring); }
-  &[data-closed] ru-icon { transform: rotate(-90deg); }
+  ruby-icon { font-size: 12px; transition: transform var(--t-move) var(--ease-spring); }
+  &[data-closed] ruby-icon { transform: rotate(-90deg); }
 }
 
-.ru-side-body {
+.ruby-side-body {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -127,20 +127,20 @@
   overflow-clip-margin: 4px;
   &[data-closed] { height: 0; }
   &[data-closed]:not([data-exit]) { visibility: hidden; }
-  &[data-enter] { animation: ru-side-open var(--t-move) var(--ease-out); }
-  &[data-exit] { animation: ru-side-close var(--t-move) var(--ease-io); }
+  &[data-enter] { animation: ruby-side-open var(--t-move) var(--ease-out); }
+  &[data-exit] { animation: ruby-side-close var(--t-move) var(--ease-io); }
 }
 
-@keyframes ru-side-open {
+@keyframes ruby-side-open {
   from { height: 0; opacity: 0; }
   to { height: var(--ngp-collapsible-content-height); opacity: 1; }
 }
-@keyframes ru-side-close {
+@keyframes ruby-side-close {
   from { height: var(--ngp-collapsible-content-height); opacity: 1; }
   to { height: 0; opacity: 0; }
 }
 
-.ru-side-item {
+.ruby-side-item {
   position: relative;
   z-index: 1;
   display: flex;
@@ -162,18 +162,18 @@
   overflow: clip;
   cursor: pointer;
   outline-offset: -2px;
-  // Scrolled into view clear of the nav's edge fade (RU_SCROLL_FADE).
+  // Scrolled into view clear of the nav's edge fade (RUBY_SCROLL_FADE).
   scroll-margin-block: 28px;
   -webkit-tap-highlight-color: transparent;
   transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
 
-  ru-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
+  ruby-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
   &[data-hot] { color: var(--fg); }
   &[data-hot]:not([data-active]) { background: var(--hover-fill); }
-  &[data-active] { color: var(--fg); ru-icon { color: var(--fg); } }
+  &[data-active] { color: var(--fg); ruby-icon { color: var(--fg); } }
 }
 
-.ru-side-label {
+.ruby-side-label {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -181,7 +181,7 @@
   transition: opacity var(--t-hover) var(--ease-out);
 }
 
-.ru-side-badge {
+.ruby-side-badge {
   flex: none;
   min-width: 18px;
   padding: 1px 6px;
@@ -196,34 +196,34 @@
 }
 
 // The active item sinks into a pill on the chrome (selection is never raised); the content is a ground panel.
-.ru-side-thumb { @include shape.paint('n1'); z-index: 0; border-radius: var(--item-r); }
+.ruby-side-thumb { @include shape.paint('n1'); z-index: 0; border-radius: var(--item-r); }
 
 // The thumb sits outside the folding body, so wait until its row is fully visible.
-.ru-side-track:has(.ru-side-body[data-enter] .ru-side-item[data-active]) > .ru-side-thumb {
+.ruby-side-track:has(.ruby-side-body[data-enter] .ruby-side-item[data-active]) > .ruby-side-thumb {
   opacity: 0;
 }
 
-.ru-side-main {
+.ruby-side-main {
   @include shape.paint('g0');
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
   margin: 8px 8px 8px 4px;
-  padding: var(--ru-panel-pad-y) var(--ru-panel-pad-x);
+  padding: var(--ruby-panel-pad-y) var(--ruby-panel-pad-x);
   border-radius: var(--r-card);
 }
 
 // Collapsed to an icon rail: labels, counts and headings fade out; toggle and icons align on center.
-.ru-sidebar[data-collapsed] {
-  .ru-side-top { padding-left: 0; gap: 0; }
-  .ru-side-top > [ruSidebarHeader] { width: 0; opacity: 0; }
-  .ru-side-toggle { margin-inline: auto; }
-  .ru-side-item { padding: 0 13px; }
-  .ru-side-label,
-  .ru-side-badge,
-  .ru-side-heading > span { opacity: 0; }
-  .ru-side-heading { height: 10px; pointer-events: none; ru-icon { display: none; } }
-  .ru-side > :is([ruSidebarTop], [ruSidebarFooter]) {
+.ruby-sidebar[data-collapsed] {
+  .ruby-side-top { padding-left: 0; gap: 0; }
+  .ruby-side-top > [rubySidebarHeader] { width: 0; opacity: 0; }
+  .ruby-side-toggle { margin-inline: auto; }
+  .ruby-side-item { padding: 0 13px; }
+  .ruby-side-label,
+  .ruby-side-badge,
+  .ruby-side-heading > span { opacity: 0; }
+  .ruby-side-heading { height: 10px; pointer-events: none; ruby-icon { display: none; } }
+  .ruby-side > :is([rubySidebarTop], [rubySidebarFooter]) {
     opacity: 0;
     visibility: hidden;
     overflow: hidden;
@@ -232,29 +232,29 @@
 }
 
 // The drawer trigger only shows while there is a drawer to open.
-.ru-sidebar:not([data-mobile='drawer']) .ru-side-trigger { display: none; }
+.ruby-sidebar:not([data-mobile='drawer']) .ruby-side-trigger { display: none; }
 
 // Rail on phones: no expand toggle, so the header has nothing to hold.
-.ru-sidebar[data-mobile='rail'] .ru-side-top { padding-left: 0; }
+.ruby-sidebar[data-mobile='rail'] .ruby-side-top { padding-left: 0; }
 
 // Drawer (phones): the main panel is the whole screen; the sidebar is a +1 sheet from the left.
-.ru-sidebar[data-mobile='drawer'] {
+.ruby-sidebar[data-mobile='drawer'] {
   --item-h: var(--h-lg);
   --s-top: transparent;
   --s-bot: transparent;
   --s-ring: transparent;
-  --ru-panel-pad-y: 14px;
-  --ru-panel-pad-x: 16px;
+  --ruby-panel-pad-y: 14px;
+  --ruby-panel-pad-x: 16px;
   border-radius: 0;
 
-  .ru-side-main {
+  .ruby-side-main {
     margin: 0;
     border-radius: 0;
     @include shape.paint('g0');
     --s-ring: transparent;
   }
 
-  .ru-side {
+  .ruby-side {
     @include shape.paint('f1');
     position: fixed;
     z-index: var(--z-modal);
@@ -271,7 +271,7 @@
       translate var(--t-enter) var(--ease-io),
       visibility 0s linear var(--t-enter);
   }
-  &[data-open] .ru-side {
+  &[data-open] .ruby-side {
     translate: 0 0;
     visibility: visible;
     transition:
@@ -281,7 +281,7 @@
 
 }
 
-.ru-side-scrim {
+.ruby-side-scrim {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
@@ -292,7 +292,7 @@
     opacity var(--t-enter) var(--ease-out),
     visibility 0s linear var(--t-enter);
 
-  [data-open] > .ru-side-frame > & {
+  [data-open] > .ruby-side-frame > & {
     opacity: 1;
     visibility: visible;
     transition: opacity var(--t-enter) var(--ease-out), visibility 0s;
@@ -300,4 +300,4 @@
 }
 
 // While the drawer is open the sidebar rises above the rest of the page.
-.ru-sidebar[data-open] { position: relative; z-index: var(--z-modal); }
+.ruby-sidebar[data-open] { position: relative; z-index: var(--z-modal); }

@@ -1,8 +1,8 @@
 ---
 name: Stat
 group: Data display
-classes: [RuStat]
-selectors: [ru-stat]
+classes: [RubyStat]
+selectors: [ruby-stat]
 showcase: /disp-stat
 summary: A metric with a label, a rolling value, a trend arrow and an optional goal bar; reach for it for one number people check at a glance
 layer: none (sits in a card: −1 recessed, or 0 ground with a goal)
@@ -12,7 +12,7 @@ related: [card-and-notch-card, progress, sparkline, sliding-number]
 # Stat
 
 A single metric: a label, the value (it rolls to new values), an optional trend with an arrow and an
-optional goal bar. It is a block of text, so put it in a `ru-card`.
+optional goal bar. It is a block of text, so put it in a `ruby-card`.
 
 ## Use it when / not when
 
@@ -24,14 +24,14 @@ optional goal bar. It is a block of text, so put it in a `ru-card`.
 ## Quick start
 
 ```ts
-import { RuCard, RuStat } from '@reazndev/ruby-ui';
-// imports: [RuCard, RuStat]
+import { RubyCardImports, RubyStat } from '@reazndev/ruby-ui';
+// imports: [RubyCardImports, RubyStat]
 
 protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 };
 ```
 
 ```html
-<ru-card><ru-stat label="Revenue" [value]="12480" [format]="eur" [trend]="0.124" /></ru-card>
+<ruby-card><ruby-stat label="Revenue" [value]="12480" [format]="eur" [trend]="0.124" /></ruby-card>
 ```
 
 ## API
@@ -39,7 +39,7 @@ protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-stat` | `label: string = –`<br>`value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`trend: number = –`<br>`goal: number = –`<br>`goodWhen: 'up' \| 'down' = 'up'`<br>`locale: string = inject(LOCALE_ID)` |
+| `ruby-stat` | `label: string = –`<br>`value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`trend: number = –`<br>`goal: number = –`<br>`goodWhen: 'up' \| 'down' = 'up'`<br>`locale: string = inject(LOCALE_ID)` |
 <!-- api:end -->
 
 ## Options
@@ -51,23 +51,23 @@ protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency
 - `goal`: adds a bar from zero to the goal and a "Goal 500" line in the value's format.
 - `format`: `Intl.NumberFormatOptions`, such as currency, percent or decimal places. Without it the
   value prints as a plain number.
-- Card: `ru-card` is recessed (−1) by default. The showcase puts a goal stat on the ground with
-  `<ru-card layer="0">`.
+- Card: `ruby-card` is recessed (−1) by default. The showcase puts a goal stat on the ground with
+  `<ruby-card layer="0">`.
 
 ## Patterns
 
 ```html
 <!-- Dashboard row: one stat per card, equal widths -->
 <div class="grid">
-  <ru-card><ru-stat label="Visitors" [value]="48210" [trend]="0.082" /></ru-card>
-  <ru-card><ru-stat label="Orders" [value]="1640" [trend]="0.21" /></ru-card>
+  <ruby-card><ruby-stat label="Visitors" [value]="48210" [trend]="0.082" /></ruby-card>
+  <ruby-card><ruby-stat label="Orders" [value]="1640" [trend]="0.21" /></ruby-card>
 </div>
 
 <!-- Goal on the ground -->
-<ru-card layer="0"><ru-stat label="Signups" [value]="312" [goal]="500" /></ru-card>
+<ruby-card layer="0"><ruby-stat label="Signups" [value]="312" [goal]="500" /></ruby-card>
 
 <!-- Lower is better: the colour follows the direction -->
-<ru-card><ru-stat label="Churn" [value]="2" [trend]="-0.3" goodWhen="down" /></ru-card>
+<ruby-card><ruby-stat label="Churn" [value]="2" [trend]="-0.3" goodWhen="down" /></ruby-card>
 ```
 
 ## Design advice

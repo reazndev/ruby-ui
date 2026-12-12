@@ -1,24 +1,24 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSegmented, RuStatus, RuStatusDot, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyStatus, RubyStatusDot, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-fb-status-dot-page',
-  imports: [SC_KIT, RuStatusDot, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubyStatusDot, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Status dot" lede="A dot in a tinted ring. Work in progress runs an arc around it.">
       <sc-section title="Live">
         <div class="controls">
-          <ru-segmented [value]="status()" (valueChange)="status.set($event ?? 'success')" aria-label="Status">
+          <ruby-segmented [value]="status()" (valueChange)="status.set($event ?? 'success')" aria-label="Status">
             @for (s of states; track s.status) {
-              <button [ruToggle]="s.status">{{ s.status }}</button>
+              <button [rubyToggle]="s.status">{{ s.status }}</button>
             }
-          </ru-segmented>
-          <ru-switch [(checked)]="pulse">Pulse</ru-switch>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="pulse">Pulse</ruby-switch>
         </div>
         <div class="live-row">
-          <ru-status-dot [status]="status()" [pulse]="pulse()" />
+          <ruby-status-dot [status]="status()" [pulse]="pulse()" />
           <span>{{ status() }}{{ pulse() ? ', running' : '' }}</span>
         </div>
       </sc-section>
@@ -26,14 +26,14 @@ import { SC_KIT } from '../../kit/kit';
       <sc-section title="States">
         <ul>
           @for (s of states; track s.text) {
-            <li><ru-status-dot [status]="s.status" [pulse]="!!s.pulse" />{{ s.text }}</li>
+            <li><ruby-status-dot [status]="s.status" [pulse]="!!s.pulse" />{{ s.text }}</li>
           }
         </ul>
       </sc-section>
 
       <sc-section title="Standalone, with a label">
-        <ru-status-dot status="success" label="Online" />
-        <ru-status-dot status="warning" pulse label="Building" />
+        <ruby-status-dot status="success" label="Online" />
+        <ruby-status-dot status="warning" pulse label="Building" />
       </sc-section>
     </sc-page>
   `,
@@ -45,9 +45,9 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class FbStatusDotPage {
-  protected readonly status = signal<RuStatus>('warning');
+  protected readonly status = signal<RubyStatus>('warning');
   protected readonly pulse = signal(true);
-  protected readonly states: { status: RuStatus; text: string; pulse?: boolean }[] = [
+  protected readonly states: { status: RubyStatus; text: string; pulse?: boolean }[] = [
     { status: 'success', text: 'Ready' },
     { status: 'warning', text: 'Building', pulse: true },
     { status: 'info', text: 'Deploying', pulse: true },

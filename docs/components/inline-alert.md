@@ -1,8 +1,8 @@
 ---
 name: Inline alert
 group: Feedback and status
-classes: [RuAlert]
-selectors: [ru-alert]
+classes: [RubyAlert]
+selectors: [ruby-alert]
 showcase: /fb-alert
 summary: A status message inside content, in a recessed field, for a problem or note about one part of the page; use banner for page-wide notices
 layer: -1 (a recessed field)
@@ -26,16 +26,16 @@ and an optional action.
 ## Quick start
 
 ```ts
-import { RuAlert, RuButton } from '@reazndev/ruby-ui';
-// imports: [RuAlert, RuButton]
+import { RubyAlert, RubyButtonImports } from '@reazndev/ruby-ui';
+// imports: [RubyAlert, RubyButtonImports]
 ```
 
 ```html
-<ru-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ru-alert>
-<ru-alert variant="compact" status="info">
+<ruby-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ruby-alert>
+<ruby-alert variant="compact" status="info">
   Synced 2 min ago
-  <button ruButton size="sm" variant="ghost" ruAlertAction>Sync</button>
-</ru-alert>
+  <button rubyButton size="sm" variant="ghost" rubyAlertAction>Sync</button>
+</ruby-alert>
 ```
 
 ## API
@@ -43,7 +43,7 @@ import { RuAlert, RuButton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-alert` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`variant: 'block' \| 'compact' = 'block'`<br>`heading: string = –`<br>`icon: RuIconData = –` |
+| `ruby-alert` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`variant: 'block' \| 'compact' = 'block'`<br>`heading: string = –`<br>`icon: RubyIconData = –` |
 <!-- api:end -->
 
 ## Options
@@ -55,19 +55,19 @@ import { RuAlert, RuButton } from '@reazndev/ruby-ui';
 - `status`: `info` (default), `success`, `warning`, `danger` or `neutral`. Each has its own icon,
   the same as [banner](banner.md).
 - `heading`: a short bold line. Shown in `block` only.
-- `icon`: replaces the status icon, for example `[icon]="ruInbox"`.
+- `icon`: replaces the status icon, for example `[icon]="rubyInbox"`.
 
 ## Patterns
 
 ```html
 <!-- Form-level error, above the submit button -->
-<ru-alert status="danger" heading="Couldn't save">The name is already taken.</ru-alert>
+<ruby-alert status="danger" heading="Couldn't save">The name is already taken.</ruby-alert>
 
 <!-- Dense status line inside a card -->
-<ru-alert variant="compact" status="success">Deploy finished</ru-alert>
+<ruby-alert variant="compact" status="success">Deploy finished</ruby-alert>
 
 <!-- Own icon, same status colors -->
-<ru-alert status="neutral" [icon]="ruInbox" heading="No webhooks yet">Add one to receive events.</ru-alert>
+<ruby-alert status="neutral" [icon]="rubyInbox" heading="No webhooks yet">Add one to receive events.</ruby-alert>
 ```
 
 ## Design advice
@@ -91,5 +91,5 @@ import { RuAlert, RuButton } from '@reazndev/ruby-ui';
 ## Gotchas
 
 - `heading` is ignored in `compact`.
-- Put the action in an element with `ruAlertAction`. Other projected content goes in the text.
+- Put the action in an element with `rubyAlertAction`. Other projected content goes in the text.
 - `status` sets the icon and color together. Use `icon` to change only the glyph.

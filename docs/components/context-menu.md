@@ -1,8 +1,8 @@
 ---
 name: Context menu
 group: Overlays
-classes: [RuContextMenuTrigger, RuContextMenu]
-selectors: [[ruContextMenuTrigger], ru-context-menu]
+classes: [RubyContextMenuTrigger, RubyContextMenu]
+selectors: [[rubyContextMenuTrigger], ruby-context-menu]
 showcase: /ovl-context-menu
 summary: A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere
 layer: +1
@@ -25,19 +25,19 @@ submenu rules of [menu](menu.md).
 ## Quick start
 
 ```ts
-import { RU_MENU, RuIcon, RuKbd, ruCopy } from '@reazndev/ruby-ui';
-// imports: [RU_MENU, RuIcon, RuKbd]
+import { RubyMenuImports, RubyIcon, RubyKbd, rubyCopy } from '@reazndev/ruby-ui';
+// imports: [RubyMenuImports, RubyIcon, RubyKbd]
 ```
 
 ```html
-<div [ruContextMenuTrigger]="canvas">Right-click or long press</div>
+<div [rubyContextMenuTrigger]="canvas">Right-click or long press</div>
 
 <ng-template #canvas>
-  <ru-context-menu>
-    <button ruMenuItem><ru-icon [icon]="copy" />Copy<ru-kbd keys="mod+c" /></button>
+  <ruby-context-menu>
+    <button rubyMenuItem><ruby-icon [icon]="copy" />Copy<ruby-kbd keys="mod+c" /></button>
     <hr />
-    <button ruMenuItemCheckbox [(checked)]="grid">Show grid</button>
-  </ru-context-menu>
+    <button rubyMenuItemCheckbox [(checked)]="grid">Show grid</button>
+  </ruby-context-menu>
 </ng-template>
 ```
 
@@ -46,16 +46,16 @@ import { RU_MENU, RuIcon, RuKbd, ruCopy } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruContextMenuTrigger]` (RuContextMenuTrigger) | from primitive: ruContextMenuTrigger, ruContextMenuTriggerDisabled, ruContextMenuTriggerContext |
-| `ru-context-menu` (RuContextMenu) | – |
+| `[rubyContextMenuTrigger]` (RubyContextMenuTrigger) | from primitive: rubyContextMenuTrigger, rubyContextMenuTriggerDisabled, rubyContextMenuTriggerContext |
+| `ruby-context-menu` (RubyContextMenu) | – |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 | --- | --- | --- |
-| `ruContextMenuTriggerDisabled` | boolean | Stops the menu on an item that has nothing to offer |
-| `ruContextMenuTriggerContext` | any (ng-primitives context) | Data for the menu template |
+| `rubyContextMenuTriggerDisabled` | boolean | Stops the menu on an item that has nothing to offer |
+| `rubyContextMenuTriggerContext` | any (ng-primitives context) | Data for the menu template |
 
 - Rows, checkable items, submenus and `danger` are the same as [menu](menu.md). Use that guide's
   options for them.
@@ -66,14 +66,14 @@ import { RU_MENU, RuIcon, RuKbd, ruCopy } from '@reazndev/ruby-ui';
 ```html
 <!-- A submenu inside the context menu -->
 <ng-template #canvas>
-  <ru-context-menu>
-    <button ruMenuItem><ru-icon [icon]="copy" />Copy<ru-kbd keys="mod+c" /></button>
-    <button ruMenuItem [ruSubmenuTrigger]="arrange">Arrange</button>
-  </ru-context-menu>
+  <ruby-context-menu>
+    <button rubyMenuItem><ruby-icon [icon]="copy" />Copy<ruby-kbd keys="mod+c" /></button>
+    <button rubyMenuItem [rubySubmenuTrigger]="arrange">Arrange</button>
+  </ruby-context-menu>
 </ng-template>
 
 <!-- A locked row keeps the trigger but turns the menu off -->
-<div class="row" [ruContextMenuTrigger]="rowMenu" [ruContextMenuTriggerDisabled]="locked()">Pesto</div>
+<div class="row" [rubyContextMenuTrigger]="rowMenu" [rubyContextMenuTriggerDisabled]="locked()">Pesto</div>
 ```
 
 ## Design advice
@@ -93,7 +93,7 @@ import { RU_MENU, RuIcon, RuKbd, ruCopy } from '@reazndev/ruby-ui';
 
 ## Gotchas
 
-- Context menus close on page scroll by default. Set `provideRuOverlays({ scrollBehavior: 'reposition' })`
+- Context menus close on page scroll by default. Set `provideRubyOverlays({ scrollBehavior: 'reposition' })`
   for the part of the app where they should follow the surface instead.
 - Right-click replaces the browser's menu for everything under the trigger. Don't attach it to text
   inputs or to areas where the browser menu is needed.

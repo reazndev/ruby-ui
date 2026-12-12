@@ -1,8 +1,8 @@
 ---
 name: Time field
 group: Pickers
-classes: [RuTimeField]
-selectors: [ru-time-field]
+classes: [RubyTimeField]
+selectors: [ruby-time-field]
 showcase: /pick-time-field
 summary: Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value
 layer: −1 field, +1 thumb that slides to the focused segment
@@ -24,15 +24,15 @@ the value is "HH:mm" in 24-hour time, or `null` while incomplete.
 ## Quick start
 
 ```ts
-import { RuTimeField } from '@reazndev/ruby-ui';
-// imports: [RuTimeField]
+import { RubyTimeField } from '@reazndev/ruby-ui';
+// imports: [RubyTimeField]
 
 start = signal<string | null>(null);
 ```
 
 ```html
-<ru-time-field [(value)]="start" aria-label="Start time" />
-<ru-time-field hour12 [(value)]="start" aria-label="Start time" />
+<ruby-time-field [(value)]="start" aria-label="Start time" />
+<ruby-time-field hour12 [(value)]="start" aria-label="Start time" />
 ```
 
 ## API
@@ -40,7 +40,7 @@ start = signal<string | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-time-field` | `disabled: boolean = false`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false` |
+| `ruby-time-field` | `disabled: boolean = false`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -53,11 +53,11 @@ start = signal<string | null>(null);
 
 ```html
 <!-- A start and end pair -->
-<ru-time-field [(value)]="start" aria-label="Start" />
-<ru-time-field [(value)]="end" aria-label="End" />
+<ruby-time-field [(value)]="start" aria-label="Start" />
+<ruby-time-field [(value)]="end" aria-label="End" />
 
 <!-- Form control, 12-hour -->
-<ru-time-field hour12 formControlName="start" aria-label="Start" />
+<ruby-time-field hour12 formControlName="start" aria-label="Start" />
 ```
 
 ## Design advice

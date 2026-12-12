@@ -1,28 +1,28 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBanner, RuButton, RuSegmented, RuStatus, RuSwitch, RuToggle, ruRotateCw } from '@reazndev/ruby-ui';
+import { RubyBanner, RubyButton, RubySegmented, RubyStatus, RubySwitch, RubyToggle, rubyRotateCw } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-fb-banner-page',
-  imports: [SC_KIT, RuBanner, RuButton, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubyBanner, RubyButton, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Banner" lede="A card across a page or panel. Dismiss collapses its height.">
       <sc-section title="Dismiss">
         <div class="controls">
-          <ru-segmented [value]="status()" (valueChange)="status.set($event ?? 'warning')" aria-label="Banner status">
+          <ruby-segmented [value]="status()" (valueChange)="status.set($event ?? 'warning')" aria-label="Banner status">
             @for (s of statuses; track $index) {
-              <button [ruToggle]="s.status">{{ s.status }}</button>
+              <button [rubyToggle]="s.status">{{ s.status }}</button>
             }
-          </ru-segmented>
-          <ru-switch [(checked)]="dismissible">Dismissible</ru-switch>
-          <button ruButton size="sm" variant="ghost" [icon]="reset" (click)="open.set(true)">Reset</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="dismissible">Dismissible</ruby-switch>
+          <button rubyButton size="sm" variant="ghost" [icon]="reset" (click)="open.set(true)">Reset</button>
         </div>
         <div class="panel">
-          <ru-banner [status]="status()" [dismissible]="dismissible()" [(open)]="open">
+          <ruby-banner [status]="status()" [dismissible]="dismissible()" [(open)]="open">
             Billing fails in 3 days.
-            <button ruButton size="sm" ruBannerAction>Update</button>
-          </ru-banner>
+            <button rubyButton size="sm" rubyBannerAction>Update</button>
+          </ruby-banner>
           <div class="lines"><i></i><i></i><i></i></div>
         </div>
       </sc-section>
@@ -30,7 +30,7 @@ import { SC_KIT } from '../../kit/kit';
       <sc-section title="Statuses">
         <div class="stack">
           @for (s of statuses; track $index) {
-            <ru-banner [status]="s.status" dismissible>{{ s.text }}</ru-banner>
+            <ruby-banner [status]="s.status" dismissible>{{ s.text }}</ruby-banner>
           }
         </div>
       </sc-section>
@@ -47,11 +47,11 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class FbBannerPage {
-  protected readonly reset = ruRotateCw;
+  protected readonly reset = rubyRotateCw;
   protected readonly open = signal(true);
-  protected readonly status = signal<RuStatus>('warning');
+  protected readonly status = signal<RubyStatus>('warning');
   protected readonly dismissible = signal(true);
-  protected readonly statuses: { status: RuStatus; text: string }[] = [
+  protected readonly statuses: { status: RubyStatus; text: string }[] = [
     { status: 'info', text: 'Maintenance on Sunday, 02:00 to 03:00 UTC.' },
     { status: 'success', text: 'Your domain is verified.' },
     { status: 'warning', text: 'You have used 90% of your build minutes.' },

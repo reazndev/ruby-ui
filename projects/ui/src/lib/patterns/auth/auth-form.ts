@@ -15,37 +15,37 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { RuButton } from '../../actions/button';
-import { RuSegmented } from '../../choice/segmented';
-import { RuToggle } from '../../choice/toggle';
-import { RuAnimateHeight } from '../../effects/animate-height';
-import { RuContentSwap } from '../../effects/content-swap';
-import { RuField, RuInput } from '../../fields/field';
-import { RuFormField, RuLabel } from '../../fields/form-field';
-import { RuOtp } from '../../fields/otp';
-import { RuShape, type RuLayerLevel } from '../../foundations/shape';
-import { RuIcon, ruArrowLeft, ruMail, ruUser } from '../../icons';
+import { RubyButton } from '../../actions/button';
+import { RubySegmented } from '../../choice/segmented';
+import { RubyToggle } from '../../choice/toggle';
+import { RubyAnimateHeight } from '../../effects/animate-height';
+import { RubyContentSwap } from '../../effects/content-swap';
+import { RubyField, RubyInput } from '../../fields/field';
+import { RubyFormField, RubyLabel } from '../../fields/form-field';
+import { RubyOtp } from '../../fields/otp';
+import { RubyShape, type RubyLayerLevel } from '../../foundations/shape';
+import { RubyIcon, rubyArrowLeft, rubyMail, rubyUser } from '../../icons';
 
-export type RuAuthMode = 'sign-in' | 'sign-up';
-export type RuAuthStep = 'details' | 'code';
+export type RubyAuthMode = 'sign-in' | 'sign-up';
+export type RubyAuthStep = 'details' | 'code';
 
 /**
  * - `bare`: on the ground, no surface of its own.
  * - `lowered`: in a sunken (−1) well.
  */
-export type RuAuthSurface = 'bare' | 'lowered';
+export type RubyAuthSurface = 'bare' | 'lowered';
 
-const LAYER: Record<RuAuthSurface, RuLayerLevel | null> = { bare: null, lowered: -1 };
+const LAYER: Record<RubyAuthSurface, RubyLayerLevel | null> = { bare: null, lowered: -1 };
 
-export interface RuAuthDetails {
-  readonly mode: RuAuthMode;
+export interface RubyAuthDetails {
+  readonly mode: RubyAuthMode;
   readonly email: string;
   readonly name: string;
 }
 
-/** The brand mark or art of `ru-auth-form` (a logo or an image). */
-@Directive({ selector: '[ruAuthBrand]', host: { class: 'ru-auth-brand' } })
-export class RuAuthBrand {}
+/** The brand mark or art of `ruby-auth-form` (a logo or an image). */
+@Directive({ selector: '[rubyAuthBrand]', host: { class: 'ruby-auth-brand' } })
+export class RubyAuthBrand {}
 
 /**
  * Sign in and sign up with an emailed one-time code. A segmented control picks sign in or sign up;
@@ -54,34 +54,34 @@ export class RuAuthBrand {}
  * moves `step` on; "Resend code" emits `requestCode` again. `surface="lowered"` puts the form in
  * a sunken well.
  *
- *   <ru-auth-form surface="lowered" [(step)]="step" [pending]="busy()" [error]="error()"
+ *   <ruby-auth-form surface="lowered" [(step)]="step" [pending]="busy()" [error]="error()"
  *                 (requestCode)="send($event)" (verify)="check($event)">
- *     <img ruAuthBrand src="logo.svg" alt="" />
- *   </ru-auth-form>
+ *     <img rubyAuthBrand src="logo.svg" alt="" />
+ *   </ruby-auth-form>
  */
 @Component({
-  selector: 'ru-auth-form',
-  imports: [RuShape, RuIcon, RuButton, RuField, RuInput, RuFormField, RuLabel, RuOtp, RuSegmented, RuToggle, RuAnimateHeight, RuContentSwap],
+  selector: 'ruby-auth-form',
+  imports: [RubyShape, RubyIcon, RubyButton, RubyField, RubyInput, RubyFormField, RubyLabel, RubyOtp, RubySegmented, RubyToggle, RubyAnimateHeight, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-auth', '[attr.data-surface]': 'surface()' },
+  host: { class: 'ruby-auth', '[attr.data-surface]': 'surface()' },
   templateUrl: './auth-form.html',
   styleUrl: './auth-form.scss',
 })
-export class RuAuthForm {
-  readonly mode = model<RuAuthMode>('sign-in');
-  readonly step = model<RuAuthStep>('details');
-  readonly surface = input<RuAuthSurface>('bare');
+export class RubyAuthForm {
+  readonly mode = model<RubyAuthMode>('sign-in');
+  readonly step = model<RubyAuthStep>('details');
+  readonly surface = input<RubyAuthSurface>('bare');
   /** Shows the primary button's spinner while the parent sends or checks. */
   readonly pending = input(false);
   /** A message under the code, e.g. a wrong code. */
   readonly error = input<string | null>(null);
   readonly codeLength = input(6);
 
-  readonly requestCode = output<RuAuthDetails>();
+  readonly requestCode = output<RubyAuthDetails>();
   readonly verify = output<{ email: string; code: string }>();
 
-  protected readonly icons = { mail: ruMail, user: ruUser, back: ruArrowLeft };
+  protected readonly icons = { mail: rubyMail, user: rubyUser, back: rubyArrowLeft };
   protected readonly email = signal('');
   protected readonly name = signal('');
   protected readonly code = signal('');
@@ -103,7 +103,7 @@ export class RuAuthForm {
       untracked(() => {
         if (step === 'details') this.code.set('');
         if (first) return void (first = false);
-        afterNextRender(() => this.host.querySelector<HTMLInputElement>(`.ru-swap-body ${step === 'code' ? '.ru-otp input' : 'input[type=email]'}`)?.focus(), {
+        afterNextRender(() => this.host.querySelector<HTMLInputElement>(`.ruby-swap-body ${step === 'code' ? '.ruby-otp input' : 'input[type=email]'}`)?.focus(), {
           injector: this.injector,
         });
       });
@@ -123,7 +123,7 @@ export class RuAuthForm {
     // The OTP's thumb follows the caret, which a cleared value does not move: put it back at the start.
     afterNextRender(
       () => {
-        const input = this.host.querySelector<HTMLInputElement>('.ru-swap-body .ru-otp input');
+        const input = this.host.querySelector<HTMLInputElement>('.ruby-swap-body .ruby-otp input');
         input?.focus();
         input?.setSelectionRange(0, 0);
       },
@@ -140,4 +140,4 @@ export class RuAuthForm {
 
 }
 
-export const RU_AUTH_FORM = [RuAuthForm, RuAuthBrand] as const;
+export const RubyAuthFormImports = [RubyAuthForm, RubyAuthBrand] as const;

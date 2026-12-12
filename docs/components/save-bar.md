@@ -1,8 +1,8 @@
 ---
 name: Save bar
 group: Page-level patterns
-classes: [RuSaveBar]
-selectors: [ru-save-bar]
+classes: [RubySaveBar]
+selectors: [ruby-save-bar]
 showcase: /pat-save-bar
 summary: A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step
 layer: +1 pill
@@ -23,17 +23,17 @@ A floating pill at the bottom of a scroll container that shows while there are u
 ## Quick start
 
 ```ts
-import { RuSaveBar, RuSettingsRow, RuSettingsSection } from '@reazndev/ruby-ui';
-// imports: [RuSaveBar, RuSettingsSection, RuSettingsRow]
+import { RubySaveBar, RubySettingsImports } from '@reazndev/ruby-ui';
+// imports: [RubySaveBar, RubySettingsImports]
 ```
 
 ```html
 <!-- The bar goes after the form, inside the same scroll container -->
-<ru-settings-section heading="Workspace">
-  <ru-settings-row label="Name">…</ru-settings-row>
-</ru-settings-section>
+<ruby-settings-section heading="Workspace">
+  <ruby-settings-row label="Name">…</ruby-settings-row>
+</ruby-settings-section>
 
-<ru-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="reset()" />
+<ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="reset()" />
 ```
 
 ## API
@@ -41,7 +41,7 @@ import { RuSaveBar, RuSettingsRow, RuSettingsSection } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-save-bar` | `dirty: boolean = false`<br>`saving: boolean = false`<br>`note: string = 'Unsaved changes'`<br>`confirmDiscard: boolean = true`<br>`(save): void`<br>`(discard): void` |
+| `ruby-save-bar` | `dirty: boolean = false`<br>`saving: boolean = false`<br>`note: string = 'Unsaved changes'`<br>`confirmDiscard: boolean = true`<br>`(save): void`<br>`(discard): void` |
 <!-- api:end -->
 
 ## Options
@@ -59,12 +59,12 @@ import { RuSaveBar, RuSettingsRow, RuSettingsSection } from '@reazndev/ruby-ui';
 
 ```html
 <!-- A note that names what is pending -->
-<ru-save-bar note="Unsaved workspace changes" [dirty]="dirty()" (save)="save()" (discard)="reset()" />
+<ruby-save-bar note="Unsaved workspace changes" [dirty]="dirty()" (save)="save()" (discard)="reset()" />
 ```
 
 ```html
 <!-- Discard on the first Escape, for changes that are cheap to make again -->
-<ru-save-bar [confirmDiscard]="false" [dirty]="dirty()" (save)="save()" (discard)="reset()" />
+<ruby-save-bar [confirmDiscard]="false" [dirty]="dirty()" (save)="save()" (discard)="reset()" />
 ```
 
 ## Design advice

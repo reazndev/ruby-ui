@@ -1,28 +1,28 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { NgpThreadSuggestion } from 'ng-primitives/ai';
-import { RuInteractive } from '../foundations/interactions';
-import { RuShape } from '../foundations/shape';
-import { RuStagger } from '../effects/in-view';
+import { RubyInteractive } from '../foundations/interactions';
+import { RubyShape } from '../foundations/shape';
+import { RubyStagger } from '../effects/in-view';
 
 /**
  * Starter prompts, usually above the composer of an empty chat: a wrapping row of −1 pills
  * that stagger in when the group first comes into view.
  *
- *   <ru-suggestions>
- *     <button ruSuggestion="Summarize this thread in five bullets"><ru-icon [icon]="ruList" /> Summarize</button>
- *   </ru-suggestions>
+ *   <ruby-suggestions>
+ *     <button rubySuggestion="Summarize this thread in five bullets"><ruby-icon [icon]="rubyList" /> Summarize</button>
+ *   </ruby-suggestions>
  */
 @Component({
-  selector: 'ru-suggestions',
+  selector: 'ruby-suggestions',
   template: '<ng-content />',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: RuStagger, inputs: ['ruStaggerStep: step'] }],
-  host: { class: 'ru-suggestions', role: 'group' },
+  hostDirectives: [{ directive: RubyStagger, inputs: ['rubyStaggerStep: step'] }],
+  host: { class: 'ruby-suggestions', role: 'group' },
   styles: `
-    .ru-suggestions { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .ruby-suggestions { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
 
-    .ru-suggestion {
+    .ruby-suggestion {
       position: relative;
       box-sizing: border-box;
       display: inline-flex;
@@ -40,27 +40,29 @@ import { RuStagger } from '../effects/in-view';
       cursor: pointer;
       outline: none;
     }
-    .ru-suggestion:has(> ru-icon) { padding-left: 11px; }
-    .ru-suggestion[data-focus-visible] { --s-focus: 1; }
-    .ru-suggestion > ru-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
-    .ru-suggestion:is([data-hover], [data-focus-visible]) > ru-icon { color: var(--fg); }
-    .ru-suggestion-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .ruby-suggestion:has(> ruby-icon) { padding-left: 11px; }
+    .ruby-suggestion[data-focus-visible] { --s-focus: 1; }
+    .ruby-suggestion > ruby-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
+    .ruby-suggestion:is([data-hover], [data-focus-visible]) > ruby-icon { color: var(--fg); }
+    .ruby-suggestion-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   `,
 })
-export class RuSuggestions {}
+export class RubySuggestions {}
 
 /**
- * One starter prompt. Clicking it puts `ruSuggestion` (the full prompt) into the thread's composer
+ * One starter prompt. Clicking it puts `rubySuggestion` (the full prompt) into the thread's composer
  * and focuses it, so the label can stay short.
  */
 @Component({
-  selector: 'button[ruSuggestion]',
+  selector: 'button[rubySuggestion]',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [{ directive: NgpThreadSuggestion, inputs: ['ngpThreadSuggestion: ruSuggestion'] }, RuShape, RuInteractive],
-  host: { class: 'ru-suggestion ru-touch', type: 'button', 'data-layer': '-1' },
+  hostDirectives: [{ directive: NgpThreadSuggestion, inputs: ['ngpThreadSuggestion: rubySuggestion'] }, RubyShape, RubyInteractive],
+  host: { class: 'ruby-suggestion ruby-touch', type: 'button', 'data-layer': '-1' },
   template: `
-    <ng-content select="ru-icon" />
-    <span class="ru-suggestion-text"><ng-content /></span>
+    <ng-content select="ruby-icon" />
+    <span class="ruby-suggestion-text"><ng-content /></span>
   `,
 })
-export class RuSuggestion {}
+export class RubySuggestion {}
+
+export const RubySuggestionsImports = [RubySuggestions, RubySuggestion] as const;

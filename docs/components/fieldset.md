@@ -1,8 +1,8 @@
 ---
 name: Fieldset
 group: Form controls
-classes: [RuFieldset]
-selectors: [ru-fieldset]
+classes: [RubyFieldset]
+selectors: [ruby-fieldset]
 showcase: /field-fieldset
 summary: Group related form fields under a legend and an optional hint, with spacing and type only and no border
 layer: none
@@ -24,21 +24,21 @@ it adds no border or surface.
 ## Quick start
 
 ```ts
-import { RuFieldset, RuFormField, RuLabel, RuField, RuInput } from '@reazndev/ruby-ui';
-// imports: [RuFieldset, RuFormField, RuLabel, RuField, RuInput]
+import { RubyFieldset, RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui';
+// imports: [RubyFieldset, RubyFormFieldImports, RubyFieldImports]
 ```
 
 ```html
-<ru-fieldset legend="Profile" hint="Shown on your public page.">
-  <ru-form-field>
-    <label ruLabel>Display name</label>
-    <ru-field><input ruInput /></ru-field>
-  </ru-form-field>
-  <ru-form-field>
-    <label ruLabel>Website</label>
-    <ru-field><input ruInput placeholder="https://" /></ru-field>
-  </ru-form-field>
-</ru-fieldset>
+<ruby-fieldset legend="Profile" hint="Shown on your public page.">
+  <ruby-form-field>
+    <label rubyLabel>Display name</label>
+    <ruby-field><input rubyInput /></ruby-field>
+  </ruby-form-field>
+  <ruby-form-field>
+    <label rubyLabel>Website</label>
+    <ruby-field><input rubyInput placeholder="https://" /></ruby-field>
+  </ruby-form-field>
+</ruby-fieldset>
 ```
 
 ## API
@@ -46,7 +46,7 @@ import { RuFieldset, RuFormField, RuLabel, RuField, RuInput } from '@reazndev/ru
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-fieldset` | `legend: string = required`<br>`hint: string = –`<br>`disabled: boolean = false` |
+| `ruby-fieldset` | `legend: string = required`<br>`hint: string = –`<br>`disabled: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -62,21 +62,21 @@ There are no variants. Three inputs:
 
 ```html
 <!-- Billing, with a hint and a locked state -->
-<ru-fieldset legend="Billing" hint="Shown on every invoice." [disabled]="locked()">
-  <ru-form-field>
-    <label ruLabel>Company</label>
-    <ru-field><input ruInput value="Ruby Labs" /></ru-field>
-  </ru-form-field>
-  <ru-form-field>
-    <label ruLabel>Seats</label>
-    <ru-number-field [value]="12" [min]="1" />
-  </ru-form-field>
-</ru-fieldset>
+<ruby-fieldset legend="Billing" hint="Shown on every invoice." [disabled]="locked()">
+  <ruby-form-field>
+    <label rubyLabel>Company</label>
+    <ruby-field><input rubyInput value="Ruby Labs" /></ruby-field>
+  </ruby-form-field>
+  <ruby-form-field>
+    <label rubyLabel>Seats</label>
+    <ruby-number-field [value]="12" [min]="1" />
+  </ruby-form-field>
+</ruby-fieldset>
 
 <!-- Two groups on one form -->
 <form>
-  <ru-fieldset legend="Account">…</ru-fieldset>
-  <ru-fieldset legend="Notifications" hint="We only email on changes.">…</ru-fieldset>
+  <ruby-fieldset legend="Account">…</ruby-fieldset>
+  <ruby-fieldset legend="Notifications" hint="We only email on changes.">…</ruby-fieldset>
 </form>
 ```
 

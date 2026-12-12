@@ -1,27 +1,27 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuCarousel, RuImage, RuSlide } from '@reazndev/ruby-ui';
+import { RubyCarousel, RubyImage, RubySlide } from '@reazndev/ruby-ui';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({
   selector: 'sc-media-carousel-page',
-  imports: [MEDIA_IMPORTS, RuCarousel, RuImage, RuSlide],
+  imports: [MEDIA_IMPORTS, RubyCarousel, RubyImage, RubySlide],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Carousel" lede="Swipe, drag or use the arrow keys. Slides blur while they travel.">
       <sc-versions>
         <sc-version class="row" name="peek" label="Peek cards (default)">
-          <ru-carousel class="wide" label="Covers" [(index)]="peek">
+          <ruby-carousel class="wide" label="Covers" [(index)]="peek">
             @for (c of covers; track c.src) {
-              <ru-image ruSlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
+              <ruby-image rubySlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
             }
-          </ru-carousel>
+          </ruby-carousel>
         </sc-version>
         <sc-version name="deck" label="Fanning deck">
-          <ru-carousel class="wide" look="deck" label="Covers">
+          <ruby-carousel class="wide" look="deck" label="Covers">
             @for (c of covers; track c.src) {
-              <ru-image ruSlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
+              <ruby-image rubySlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
             }
-          </ru-carousel>
+          </ruby-carousel>
         </sc-version>
       </sc-versions>
     </sc-page>

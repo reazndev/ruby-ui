@@ -1,8 +1,8 @@
 ---
 name: View transitions
 group: Effects
-classes: [RuRouteTransition, RuTransitionName, RuViewTransitions]
-selectors: [[ruRouteTransition], [ruTransitionName]]
+classes: [RubyRouteTransition, RubyTransitionName, RubyViewTransitions]
+selectors: [[rubyRouteTransition], [rubyTransitionName]]
 showcase: /fx-view-transitions
 summary: Animates router navigations with the browser's view transitions, sliding route content the way the user travels and morphing shared elements between pages
 layer: none
@@ -10,9 +10,9 @@ related: [instant-nav, layout-transition, morphing-dialog, content-swap, tabs]
 ---
 # View transitions
 
-`withRuViewTransitions()` runs Angular's router view transitions with the library's motion. Content
-inside a `ruRouteTransition` region slides in the direction of travel, and elements with the same
-`ruTransitionName` on both pages morph into each other. Without a region, the whole page cross-fades.
+`withRubyViewTransitions()` runs Angular's router view transitions with the library's motion. Content
+inside a `rubyRouteTransition` region slides in the direction of travel, and elements with the same
+`rubyTransitionName` on both pages morph into each other. Without a region, the whole page cross-fades.
 
 ## Use it when / not when
 
@@ -25,14 +25,14 @@ inside a `ruRouteTransition` region slides in the direction of travel, and eleme
 ## Quick start
 
 ```ts
-import { withRuViewTransitions, RuRouteTransition, RuTransitionName } from '@reazndev/ruby-ui';
+import { withRubyViewTransitions, RubyViewTransitionImports } from '@reazndev/ruby-ui';
 
-provideRouter(routes, withRuViewTransitions());
-// imports: [RuRouteTransition, RuTransitionName]
+provideRouter(routes, withRubyViewTransitions());
+// imports: [RubyViewTransitionImports]
 ```
 
 ```html
-<main ruRouteTransition><router-outlet /></main>
+<main rubyRouteTransition><router-outlet /></main>
 ```
 
 ## API
@@ -40,17 +40,17 @@ provideRouter(routes, withRuViewTransitions());
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruRouteTransition]` (RuRouteTransition) | `ruRouteTransition: 'x' \| 'y' = 'x'` |
-| `[ruTransitionName]` (RuTransitionName) | `ruTransitionName: string = required` |
+| `[rubyRouteTransition]` (RubyRouteTransition) | `rubyRouteTransition: 'x' \| 'y' = 'x'` |
+| `[rubyTransitionName]` (RubyTransitionName) | `rubyTransitionName: string = required` |
 <!-- api:end -->
 
 ## Options
 
 | Piece | What it does |
 |---|---|
-| `withRuViewTransitions()` | Router feature. Replaces `withViewTransitions()`. The first navigation does not animate. |
-| `ruRouteTransition="x" \| "y"` | Marks the element around a `<router-outlet>` whose content swaps. Its content slides along the axis; the rest of the page swaps at once. Default `x`. |
-| `ruTransitionName="key"` | A shared element. The element with the same key on the new page morphs from this one's box. |
+| `withRubyViewTransitions()` | Router feature. Replaces `withViewTransitions()`. The first navigation does not animate. |
+| `rubyRouteTransition="x" \| "y"` | Marks the element around a `<router-outlet>` whose content swaps. Its content slides along the axis; the rest of the page swaps at once. Default `x`. |
+| `rubyTransitionName="key"` | A shared element. The element with the same key on the new page morphs from this one's box. |
 
 Direction comes from the URLs: a deeper path goes forward and a shallower one back. Between sibling
 routes, the order in the router config decides, so declare tabs left to right. Otherwise the browser's
@@ -61,16 +61,16 @@ back and forward buttons follow history order, and any other change cross-fades 
 ```html
 <!-- Tabs backed by child routes: siblings slide left and right -->
 <nav>
-  <a ruButton routerLink="projects">Projects</a>
-  <a ruButton routerLink="activity">Activity</a>
+  <a rubyButton routerLink="projects">Projects</a>
+  <a rubyButton routerLink="activity">Activity</a>
 </nav>
-<div ruRouteTransition><router-outlet /></div>
+<div rubyRouteTransition><router-outlet /></div>
 
 <!-- A card that opens into its detail page; the detail's header carries the same key -->
 @for (p of projects; track p.id) {
-  <a ruTransitionName="project-{{ p.id }}" [routerLink]="p.id">{{ p.name }}</a>
+  <a rubyTransitionName="project-{{ p.id }}" [routerLink]="p.id">{{ p.name }}</a>
 }
-<header ruTransitionName="project-{{ project.id }}">{{ project.name }}</header>
+<header rubyTransitionName="project-{{ project.id }}">{{ project.name }}</header>
 ```
 
 ## Design advice

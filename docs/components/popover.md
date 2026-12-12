@@ -1,8 +1,8 @@
 ---
 name: Popover
 group: Overlays
-classes: [RuPopoverTrigger, RuPopover]
-selectors: [[ruPopoverTrigger], ru-popover]
+classes: [RubyPopoverTrigger, RubyPopover]
+selectors: [[rubyPopoverTrigger], ruby-popover]
 showcase: /ovl-popover
 summary: A floating panel anchored to a trigger for content that is more than a list of actions; reach for it for a share link, a small form or a picker
 layer: +1
@@ -27,17 +27,17 @@ opening from the trigger.
 ## Quick start
 
 ```ts
-import { RuButton, RuPopover, RuPopoverTrigger, ruShare } from '@reazndev/ruby-ui';
-// imports: [RuButton, RuPopover, RuPopoverTrigger]
+import { RubyButtonImports, RubyPopoverImports, rubyShare } from '@reazndev/ruby-ui';
+// imports: [RubyButtonImports, RubyPopoverImports]
 ```
 
 ```html
-<button ruButton [icon]="share" [ruPopoverTrigger]="panel">Share</button>
+<button rubyButton [icon]="share" [rubyPopoverTrigger]="panel">Share</button>
 
 <ng-template #panel>
-  <ru-popover>
+  <ruby-popover>
     <p>Anyone with the link can view.</p>
-  </ru-popover>
+  </ruby-popover>
 </ng-template>
 ```
 
@@ -46,39 +46,39 @@ import { RuButton, RuPopover, RuPopoverTrigger, ruShare } from '@reazndev/ruby-u
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruPopoverTrigger]` as ruPopoverTrigger (RuPopoverTrigger) | – |
-| `ru-popover` (RuPopover) | – |
+| `[rubyPopoverTrigger]` as rubyPopoverTrigger (RubyPopoverTrigger) | from primitive: rubyPopoverTrigger, rubyPopoverTriggerPlacement, rubyPopoverTriggerOffset, rubyPopoverTriggerDisabled, rubyPopoverTriggerShowDelay, rubyPopoverTriggerHideDelay, rubyPopoverTriggerContext<br>outputs from primitive: (rubyPopoverTriggerOpenChange) |
+| `ruby-popover` (RubyPopover) | – |
 <!-- api:end -->
 
 ## Options
 
 | Setting | Values | Use it for |
 | --- | --- | --- |
-| `ruPopoverTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side of the trigger; pick the side with room |
-| `ruPopoverTriggerOffset` | number, 8px by default | Gap between trigger and panel |
-| `ruPopoverTriggerDisabled` | boolean | Stops it opening without removing the trigger |
+| `rubyPopoverTriggerPlacement` | `top`, `right`, `bottom`, `left` (the showcase shows all four) | The side of the trigger; pick the side with room |
+| `rubyPopoverTriggerOffset` | number, 8px by default | Gap between trigger and panel |
+| `rubyPopoverTriggerDisabled` | boolean | Stops it opening without removing the trigger |
 
-- `ru-popover` has no options: the panel is one surface, and its look is fixed.
+- `ruby-popover` has no options: the panel is one surface, and its look is fixed.
 - The trigger takes a `TemplateRef`, not a component: wrap the content in `<ng-template>`.
 
 ## Patterns
 
 ```html
 <!-- Icon trigger with an accessible name, and a copy field inside -->
-<button ruIconButton variant="secondary" [icon]="share" aria-label="Share" [ruPopoverTrigger]="sharePanel"></button>
+<button rubyIconButton variant="secondary" [icon]="share" aria-label="Share" [rubyPopoverTrigger]="sharePanel"></button>
 
 <ng-template #sharePanel>
-  <ru-popover>
+  <ruby-popover>
     <p class="title">Share project</p>
     <div class="row">
       <span>ruby.design/p/pesto</span>
-      <button ruIconButton variant="secondary" [icon]="copy" aria-label="Copy link"></button>
+      <button rubyIconButton variant="secondary" [icon]="copy" aria-label="Copy link"></button>
     </div>
-  </ru-popover>
+  </ruby-popover>
 </ng-template>
 
 <!-- Pick the side from the layout -->
-<button ruButton variant="ghost" [ruPopoverTrigger]="panel" [ruPopoverTriggerPlacement]="side">{{ side }}</button>
+<button rubyButton variant="ghost" [rubyPopoverTrigger]="panel" [rubyPopoverTriggerPlacement]="side">{{ side }}</button>
 ```
 
 ## Design advice
@@ -100,4 +100,4 @@ import { RuButton, RuPopover, RuPopoverTrigger, ruShare } from '@reazndev/ruby-u
 
 - Positioning is ng-primitives' floating-ui. Don't place a popover with your own CSS or a fixed
   `top` and `left`; use the placement input.
-- The `<ru-popover>` root must sit inside the `<ng-template>` that the trigger names.
+- The `<ruby-popover>` root must sit inside the `<ng-template>` that the trigger names.

@@ -1,7 +1,7 @@
 /*
  * Kinds that join or cut between several boxes: a joined group, a bridge with a concave neck, and
  * a notch in the middle of an edge. Framework-free and tree-shakable. Group and bridge read their
- * boxes from `ruShapeTargets`; the edge notch reads `ruShapeTarget`.
+ * boxes from `rubyShapeTargets`; the edge notch reads `rubyShapeTarget`.
  */
 import { Point, ShapeGeometry } from './geometry';
 import { ShapeBox, ShapeKind, SingleShapeKind, rectShape } from './kinds';
@@ -103,7 +103,7 @@ export const groupShape: ShapeKind = (ctx) => {
  * Bridge: the first two targets joined by a neck with concave corners, a smooth waist. `--neck` is
  * the neck's width (default half the narrower box); below 0.5px the bridge snaps into two outlines.
  * The waist curves fill the gap between the boxes (`--neck-radius`, default half the gap). Boxes
- * that touch merge as in a group. For a pinch-off, animate `--neck` to zero with `RuShape.animateTo()`.
+ * that touch merge as in a group. For a pinch-off, animate `--neck` to zero with `RubyShape.animateTo()`.
  */
 export const bridgeShape: ShapeKind = (ctx) => {
   if (ctx.targets.length < 2) return groupShape(ctx);
@@ -215,7 +215,7 @@ export const edgeNotchShape: SingleShapeKind = (ctx) => {
  * Drag handle: a pill with a bump on each side it can be dragged toward. The bump's walls slope out
  * at 45°, so its rounded tip and the concave `--join-radius` (3px) joins both fit at full size.
  * The bumps draw outside the box, so the handle keeps its size. `--bump-up` and `--bump-down`
- * (0–1) grow each bump to `--bump-depth` (3px); spring them with `RuShape.animateTo()` to swap
+ * (0–1) grow each bump to `--bump-depth` (3px); spring them with `RubyShape.animateTo()` to swap
  * direction. `--bump-width` (30% of the pill) is the tip's width, `--bump-radius` (3px) its corners.
  */
 export const handleShape: SingleShapeKind = (ctx) => {

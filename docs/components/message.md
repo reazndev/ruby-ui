@@ -1,8 +1,8 @@
 ---
 name: Message
 group: AI
-classes: [RuMessage, RuMessageActions, RuMessageButtons]
-selectors: [ru-message, ru-message-actions, ru-message-buttons]
+classes: [RubyMessage, RubyMessageActions, RubyMessageButtons]
+selectors: [ruby-message, ruby-message-actions, ruby-message-buttons]
 showcase: /ai-message
 summary: One chat turn, a user bubble or a full-width answer, with copy, retry, edit and rate actions that show on hover or focus; reach for it for each turn inside a thread
 layer: −1 user bubble, 0 assistant answer
@@ -18,22 +18,22 @@ One chat turn: a recessed bubble for the user, a full-width answer on the ground
 - Use it for each turn inside a [thread](thread.md).
 - Answer text that streams: put [streaming-text](streaming-text.md) inside the message.
 - A notice about the app, not the conversation: [banner](banner.md) or [inline-alert](inline-alert.md).
-- `ru-message-buttons` is the shared button list the actions use. Use `ru-message-actions` instead.
+- `ruby-message-buttons` is the shared button list the actions use. Use `ruby-message-actions` instead.
 
 ## Quick start
 
 ```ts
-import { RuMessage, RuMessageActions, RuStreamingText } from '@reazndev/ruby-ui';
-// imports: [RuMessage, RuMessageActions, RuStreamingText]
+import { RubyMessageImports, RubyStreamingText } from '@reazndev/ruby-ui';
+// imports: [RubyMessageImports, RubyStreamingText]
 ```
 
 ```html
-<ru-message from="user">Summarize the release notes.</ru-message>
+<ruby-message from="user">Summarize the release notes.</ruby-message>
 
-<ru-message [streaming]="busy()">
-  <ru-streaming-text [text]="answer()" [streaming]="busy()" />
-  <ru-message-actions [text]="answer()" [(rating)]="rating" (retry)="ask()" />
-</ru-message>
+<ruby-message [streaming]="busy()">
+  <ruby-streaming-text [text]="answer()" [streaming]="busy()" />
+  <ruby-message-actions [text]="answer()" [(rating)]="rating" (retry)="ask()" />
+</ruby-message>
 ```
 
 ## API
@@ -41,9 +41,9 @@ import { RuMessage, RuMessageActions, RuStreamingText } from '@reazndev/ruby-ui'
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-message` (RuMessage) | `from: 'user' \| 'assistant' = 'assistant'`<br>`streaming: boolean = false` |
-| `ru-message-actions` (RuMessageActions) | `look: 'tray' \| 'quiet' = 'tray'`<br>`actions: readonly RuMessageAction[] = ['copy', 'retry', 'rate']`<br>`text: string = ''`<br>`[(rating)]: 'up' \| 'down' \| null = null`<br>`(retry): void`<br>`(edit): void` |
-| `ru-message-buttons` (RuMessageButtons) | – |
+| `ruby-message` (RubyMessage) | `from: 'user' \| 'assistant' = 'assistant'`<br>`streaming: boolean = false` |
+| `ruby-message-actions` (RubyMessageActions) | `look: 'tray' \| 'quiet' = 'tray'`<br>`actions: readonly RubyMessageAction[] = ['copy', 'retry', 'rate']`<br>`text: string = ''`<br>`[(rating)]: 'up' \| 'down' \| null = null`<br>`(retry): void`<br>`(edit): void` |
+| `ruby-message-buttons` (RubyMessageButtons) | – |
 <!-- api:end -->
 
 ## Options
@@ -58,18 +58,18 @@ import { RuMessage, RuMessageActions, RuStreamingText } from '@reazndev/ruby-ui'
 
 ```html
 <!-- Answer with a two-way rating -->
-<ru-message>
-  <ru-streaming-text [text]="answer()" />
-  <ru-message-actions [text]="answer()" [(rating)]="rating" (retry)="regenerate()" />
-</ru-message>
+<ruby-message>
+  <ruby-streaming-text [text]="answer()" />
+  <ruby-message-actions [text]="answer()" [(rating)]="rating" (retry)="regenerate()" />
+</ruby-message>
 ```
 
 ```html
 <!-- User message: edit puts the prompt back in the composer -->
-<ru-message from="user">
+<ruby-message from="user">
   {{ prompt() }}
-  <ru-message-actions look="quiet" [actions]="['copy', 'edit']" [text]="prompt()" (edit)="composer.focus()" />
-</ru-message>
+  <ruby-message-actions look="quiet" [actions]="['copy', 'edit']" [text]="prompt()" (edit)="composer.focus()" />
+</ruby-message>
 ```
 
 ## Design advice
@@ -89,6 +89,6 @@ import { RuMessage, RuMessageActions, RuStreamingText } from '@reazndev/ruby-ui'
 
 ## Gotchas
 
-- Set `streaming` on `ru-message`, not only on the text: the message's streaming state is what hides its actions.
-- `ru-message-actions` must be a direct child of `ru-message`; the hover reveal and the user-message layout select it that way.
+- Set `streaming` on `ruby-message`, not only on the text: the message's streaming state is what hides its actions.
+- `ruby-message-actions` must be a direct child of `ruby-message`; the hover reveal and the user-message layout select it that way.
 - In the `tray` look on a user message, the actions sit beside the bubble on hover screens and below it on touch screens.

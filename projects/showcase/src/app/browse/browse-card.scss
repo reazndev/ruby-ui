@@ -9,7 +9,7 @@ sc-browse-card {
     height: 100%;
   }
 
-  > .tile > .ru-card-surface {
+  > .tile > .ruby-card-surface {
     --s-ring: transparent;
   }
 
@@ -35,7 +35,7 @@ sc-browse-card {
     &[hidden] { display: none; }
   }
 
-  > .tile > .ru-card-surface > .name {
+  > .tile > .ruby-card-surface > .name {
     display: flex;
     align-self: flex-start;
     align-items: center;
@@ -47,7 +47,7 @@ sc-browse-card {
     font-weight: 550;
     text-decoration: none;
 
-    ru-icon { font-size: 15px; }
+    ruby-icon { font-size: 15px; }
     &:focus-visible { color: var(--accent-fg); }
   }
 

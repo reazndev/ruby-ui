@@ -1,8 +1,8 @@
 ---
 name: Text reveal
 group: Effects
-classes: [RuTextReveal]
-selectors: [ru-text-reveal]
+classes: [RubyTextReveal]
+selectors: [ruby-text-reveal]
 showcase: /fx-text-scramble
 summary: Reveals a sentence word by word, each word fading in from a soft blur, once, when it scrolls into view
 layer: none
@@ -24,12 +24,12 @@ Splits a sentence into words and reveals them in sequence, once, when the elemen
 ## Quick start
 
 ```ts
-import { RuTextReveal } from '@reazndev/ruby-ui';
-// imports: [RuTextReveal]
+import { RubyTextReveal } from '@reazndev/ruby-ui';
+// imports: [RubyTextReveal]
 ```
 
 ```html
-<ru-text-reveal text="Components that feel tactile." />
+<ruby-text-reveal text="Components that feel tactile." />
 ```
 
 ## API
@@ -37,7 +37,7 @@ import { RuTextReveal } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-text-reveal` | `text: string = required`<br>`step: number = 60` |
+| `ruby-text-reveal` | `text: string = required`<br>`step: number = 60` |
 <!-- api:end -->
 
 ## Options
@@ -51,10 +51,10 @@ import { RuTextReveal } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Display heading: a quicker step suits big type -->
-<h2 class="display"><ru-text-reveal [text]="heading()" [step]="30" /></h2>
+<h2 class="display"><ruby-text-reveal [text]="heading()" [step]="30" /></h2>
 
 <!-- A quote with the default step -->
-<blockquote><ru-text-reveal [text]="quote" /></blockquote>
+<blockquote><ruby-text-reveal [text]="quote" /></blockquote>
 ```
 
 ## Design advice

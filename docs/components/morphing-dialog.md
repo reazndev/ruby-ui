@@ -1,8 +1,8 @@
 ---
 name: Morphing dialog
 group: Showpieces
-classes: [RuMorphDialog]
-selectors: [ru-morph-dialog]
+classes: [RubyMorphDialog]
+selectors: [ruby-morph-dialog]
 showcase: /show-morph-dialog
 summary: A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations
 layer: −1 card, +1 dialog
@@ -24,15 +24,15 @@ travel to their places in the dialog while the page blurs behind it.
 ## Quick start
 
 ```ts
-import { RuMorphDialog } from '@reazndev/ruby-ui';
-// imports: [RuMorphDialog]
+import { RubyMorphDialog } from '@reazndev/ruby-ui';
+// imports: [RubyMorphDialog]
 ```
 
 ```html
-<ru-morph-dialog src="/covers/dunes.jpg" title="Dunes" meta="Pixel study · 2026">
+<ruby-morph-dialog src="/covers/dunes.jpg" title="Dunes" meta="Pixel study · 2026">
   <p>A dithered landscape drawn one dot at a time.</p>
-  <button ruButton variant="primary" [iconEnd]="ruArrowUpRight">Open project</button>
-</ru-morph-dialog>
+  <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Open project</button>
+</ruby-morph-dialog>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuMorphDialog } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-morph-dialog` | `variant: 'stack' \| 'split' = 'stack'`<br>`src: string = required`<br>`title: string = required`<br>`meta: string = ''`<br>`[(open)]: boolean = false` |
+| `ruby-morph-dialog` | `variant: 'stack' \| 'split' = 'stack'`<br>`src: string = required`<br>`title: string = required`<br>`meta: string = ''`<br>`[(open)]: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -60,16 +60,16 @@ import { RuMorphDialog } from '@reazndev/ruby-ui';
 ```html
 <!-- Project grid of morphing cards -->
 @for (p of projects; track p.slug) {
-  <ru-morph-dialog [src]="p.cover" [title]="p.name" [meta]="p.year">
+  <ruby-morph-dialog [src]="p.cover" [title]="p.name" [meta]="p.year">
     <p>{{ p.summary }}</p>
-    <a ruButton variant="primary" [href]="p.url" [iconEnd]="ruArrowUpRight">Open project</a>
-  </ru-morph-dialog>
+    <a rubyButton variant="primary" [href]="p.url" [iconEnd]="rubyArrowUpRight">Open project</a>
+  </ruby-morph-dialog>
 }
 
 <!-- Split row for a list of albums -->
-<ru-morph-dialog variant="split" [src]="album.cover" [title]="album.name" [meta]="album.meta">
-  <button ruButton variant="primary" [iconEnd]="ruArrowUpRight">Listen</button>
-</ru-morph-dialog>
+<ruby-morph-dialog variant="split" [src]="album.cover" [title]="album.name" [meta]="album.meta">
+  <button rubyButton variant="primary" [iconEnd]="rubyArrowUpRight">Listen</button>
+</ruby-morph-dialog>
 ```
 
 ## Design advice

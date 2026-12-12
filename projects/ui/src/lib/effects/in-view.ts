@@ -5,10 +5,10 @@ import { RISE_IN, enterOnView } from './enter';
  * Fades the host in while it rises, the first time it scrolls into view. At Instant nothing is
  * hidden.
  *
- *   <section ruInView>…</section>
+ *   <section rubyInView>…</section>
  */
-@Directive({ selector: '[ruInView]' })
-export class RuInView {
+@Directive({ selector: '[rubyInView]' })
+export class RubyInView {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     enterOnView(host, () => [host], RISE_IN, () => 0);
@@ -18,17 +18,17 @@ export class RuInView {
 /**
  * Fades the host's items in one after another, rising, the first time the host scrolls into
  * view. The items are the host's element children (the shape engine's SVGs are skipped), or the
- * elements matching `ruStaggerTarget` inside the host when the items sit deeper.
+ * elements matching `rubyStaggerTarget` inside the host when the items sit deeper.
  *
- *   <ul ruStagger>@for (item of items; track item.id) { <li>…</li> }</ul>
- *   <div ruStagger ruStaggerTarget=".card">…</div>
+ *   <ul rubyStagger>@for (item of items; track item.id) { <li>…</li> }</ul>
+ *   <div rubyStagger rubyStaggerTarget=".card">…</div>
  */
-@Directive({ selector: '[ruStagger]' })
-export class RuStagger {
+@Directive({ selector: '[rubyStagger]' })
+export class RubyStagger {
   /** Delay between items in ms at the default speed. */
-  readonly step = input(50, { alias: 'ruStaggerStep' });
+  readonly step = input(50, { alias: 'rubyStaggerStep' });
   /** A selector for the items, when they are not the host's direct children. */
-  readonly target = input('', { alias: 'ruStaggerTarget' });
+  readonly target = input('', { alias: 'rubyStaggerTarget' });
 
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
@@ -40,3 +40,5 @@ export class RuStagger {
     enterOnView(host, items, RISE_IN, this.step);
   }
 }
+
+export const RubyInViewImports = [RubyInView, RubyStagger] as const;

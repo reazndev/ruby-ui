@@ -1,8 +1,8 @@
 ---
 name: Number field
 group: Form controls
-classes: [RuNumberField]
-selectors: [ru-number-field]
+classes: [RubyNumberField]
+selectors: [ruby-number-field]
 showcase: /field-number
 summary: A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices
 layer: −1
@@ -23,15 +23,15 @@ digits that roll to each new value when the user is not typing.
 ## Quick start
 
 ```ts
-import { RuNumberField } from '@reazndev/ruby-ui';
-// imports: [RuNumberField]
+import { RubyNumberField } from '@reazndev/ruby-ui';
+// imports: [RubyNumberField]
 ```
 
 ```html
-<ru-form-field>
-  <label ruLabel>Quantity</label>
-  <ru-number-field [(value)]="qty" [min]="0" [max]="99" />
-</ru-form-field>
+<ruby-form-field>
+  <label rubyLabel>Quantity</label>
+  <ruby-number-field [(value)]="qty" [min]="0" [max]="99" />
+</ruby-form-field>
 ```
 
 ## API
@@ -39,7 +39,7 @@ import { RuNumberField } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-number-field` | `[(value)]: number \| null = null`<br>`min: number = -Infinity`<br>`max: number = Infinity`<br>`step: number = 1`<br>`largeStep: number = 10`<br>`disabled: boolean = false`<br>`readonly: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`buttons: 'split' \| 'start' \| 'end' = 'split'`<br>`placeholder: string = ''`<br>`aria-label: string \| null = null`<br>`decreaseLabel: string = 'Decrease'`<br>`increaseLabel: string = 'Increase'` |
+| `ruby-number-field` | `[(value)]: number \| null = null`<br>`min: number = -Infinity`<br>`max: number = Infinity`<br>`step: number = 1`<br>`largeStep: number = 10`<br>`disabled: boolean = false`<br>`readonly: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`buttons: 'split' \| 'start' \| 'end' = 'split'`<br>`placeholder: string = ''`<br>`aria-label: string \| null = null`<br>`decreaseLabel: string = 'Decrease'`<br>`increaseLabel: string = 'Increase'` |
 <!-- api:end -->
 
 ## Options
@@ -54,29 +54,29 @@ import { RuNumberField } from '@reazndev/ruby-ui';
   `largeStep`; Home and End jump to the bounds.
 - `format`: `Intl.NumberFormatOptions` for the display, e.g. `{ style: 'currency', currency: 'EUR' }`.
   Defaults to the plain number with no grouping.
-- Project a `ru-icon` to lead the value and any other content (a unit) to follow it.
+- Project a `ruby-icon` to lead the value and any other content (a unit) to follow it.
 - `placeholder`, `aria-label`, `decreaseLabel` and `increaseLabel` (English defaults) for the text.
 
 ## Patterns
 
 ```html
 <!-- Currency with half steps -->
-<ru-number-field [value]="12.5" [step]="0.5" [min]="0" [format]="{ style: 'currency', currency: 'EUR' }" aria-label="Price" />
+<ruby-number-field [value]="12.5" [step]="0.5" [min]="0" [format]="{ style: 'currency', currency: 'EUR' }" aria-label="Price" />
 
 <!-- Fused at the start with an icon; fused at the end with a unit -->
-<ru-number-field buttons="start" [(value)]="seats" [min]="1" [max]="250">
-  <ru-icon [icon]="ruUsers" />
-</ru-number-field>
-<ru-number-field buttons="end" [(value)]="opacity" [min]="0" [max]="100">
+<ruby-number-field buttons="start" [(value)]="seats" [min]="1" [max]="250">
+  <ruby-icon [icon]="rubyUsers" />
+</ruby-number-field>
+<ruby-number-field buttons="end" [(value)]="opacity" [min]="0" [max]="100">
   <span class="unit">%</span>
-</ru-number-field>
+</ruby-number-field>
 
 <!-- Reactive form with a range error -->
-<ru-form-field>
-  <label ruLabel>Days</label>
-  <ru-number-field [formControl]="days" />
-  <p ruError="max">Up to 30 days.</p>
-</ru-form-field>
+<ruby-form-field>
+  <label rubyLabel>Days</label>
+  <ruby-number-field [formControl]="days" />
+  <p rubyError="max">Up to 30 days.</p>
+</ruby-form-field>
 ```
 
 ## Design advice
@@ -92,7 +92,7 @@ import { RuNumberField } from '@reazndev/ruby-ui';
 
 - Arrow keys step; Shift and Page keys take large steps; Home and End go to the bounds
   (ng-primitives).
-- Pass `aria-label` when there is no `ruLabel`. Translate `decreaseLabel` and `increaseLabel`.
+- Pass `aria-label` when there is no `rubyLabel`. Translate `decreaseLabel` and `increaseLabel`.
 - When the user is not typing, the digits roll to each new value (sliding number). At Instant they change at once.
 - While typing, the plain value shows; once it commits, the digits roll to the formatted value.
 

@@ -1,8 +1,8 @@
 ---
 name: Expand gallery
 group: Media
-classes: [RuExpandGallery]
-selectors: [ru-expand-gallery]
+classes: [RubyExpandGallery]
+selectors: [ruby-expand-gallery]
 showcase: /sig-gallery
 summary: A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus
 layer: −1 (the strips)
@@ -24,16 +24,16 @@ A row of image strips: the one under the pointer or focus widens, and the wide o
 ## Quick start
 
 ```ts
-import { RuExpandGallery, RuGalleryItem } from '@reazndev/ruby-ui';
-// imports: [RuExpandGallery]
-protected readonly covers: RuGalleryItem[] = [
+import { RubyExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui';
+// imports: [RubyExpandGallery]
+protected readonly covers: RubyGalleryItem[] = [
   { src: 'cover-1.jpg', alt: 'Ruby orb', label: 'Orb' },
   { src: 'cover-2.jpg', alt: 'Teal stripes' },
 ];
 ```
 
 ```html
-<ru-expand-gallery [items]="covers" (opened)="open($event)" />
+<ruby-expand-gallery [items]="covers" (opened)="open($event)" />
 ```
 
 ## API
@@ -41,7 +41,7 @@ protected readonly covers: RuGalleryItem[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-expand-gallery` | `items: readonly RuGalleryItem[] = required`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`[(active)]: number = 0`<br>`(opened): RuGalleryItem` |
+| `ruby-expand-gallery` | `items: readonly RubyGalleryItem[] = required`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`[(active)]: number = 0`<br>`(opened): RubyGalleryItem` |
 <!-- api:end -->
 
 ## Options
@@ -57,13 +57,13 @@ protected readonly covers: RuGalleryItem[] = [
 
 ```html
 <!-- Open a project page for the wide strip -->
-<ru-expand-gallery [items]="projects" (opened)="openProject($event)" />
+<ruby-expand-gallery [items]="projects" (opened)="openProject($event)" />
 
 <!-- Keep the wide strip in sync with outside state -->
-<ru-expand-gallery [items]="projects" [(active)]="current" />
+<ruby-expand-gallery [items]="projects" [(active)]="current" />
 
 <!-- Three items, forced row -->
-<ru-expand-gallery [items]="featured" orientation="horizontal" />
+<ruby-expand-gallery [items]="featured" orientation="horizontal" />
 ```
 
 `openProject(item)` and `current` (a `signal(0)`) are yours to define.

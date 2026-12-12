@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuTextShimmer, ruSparkles } from '@reazndev/ruby-ui';
+import { RubyTextShimmer, rubySparkles } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-text-shimmer-page',
-  imports: [FX_IMPORTS, RuTextShimmer],
+  imports: [FX_IMPORTS, RubyTextShimmer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text shimmer" lede="For labels that are still working.">
       <sc-section>
         <div class="demo">
-          <span class="status"><ru-icon class="fx-muted" [icon]="ruSparkles" /><span ruTextShimmer>Thinking</span></span>
-          <div class="fx-card" ruShape ruLayer="-1">
-            <span ruTextShimmer>Searching 14 files for "useShape"…</span>
+          <span class="status"><ruby-icon class="fx-muted" [icon]="rubySparkles" /><span rubyTextShimmer>Thinking</span></span>
+          <div class="fx-card" rubyShape rubyLayer="-1">
+            <span rubyTextShimmer>Searching 14 files for "useShape"…</span>
           </div>
         </div>
       </sc-section>
@@ -27,5 +27,5 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   ],
 })
 export class FxTextShimmerPage {
-  protected readonly ruSparkles = ruSparkles;
+  protected readonly rubySparkles = rubySparkles;
 }

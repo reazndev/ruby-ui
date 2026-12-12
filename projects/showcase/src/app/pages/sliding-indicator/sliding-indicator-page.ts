@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
-import { RuHoverZone, RuIndicator, RuLayer, RuShape } from '@reazndev/ruby-ui';
+import { RubyHoverZone, RubyIndicator, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-sliding-indicator-page',
-  imports: [SC_KIT, RuShape, RuLayer, RuIndicator, RuHoverZone],
+  imports: [SC_KIT, RubyShape, RubyLayer, RubyIndicator, RubyHoverZone],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sliding indicator" lede="A thumb that slides to the active item and blurs while it travels.">
       <sc-section title="Row">
-        <div class="track" ruShape ruLayer="-1" role="radiogroup" ruHoverZone="button">
-          <span class="thumb" [ruIndicator]="active()" ruShape ruLayer="1" ruPaint="control"></span>
+        <div class="track" rubyShape rubyLayer="-1" role="radiogroup" rubyHoverZone="button">
+          <span class="thumb" [rubyIndicator]="active()" rubyShape rubyLayer="1" rubyPaint="control"></span>
           @for (o of options; track o; let i = $index) {
             <button #opt role="radio" [attr.aria-checked]="selected() === i" (click)="selected.set(i)">{{ o }}</button>
           }

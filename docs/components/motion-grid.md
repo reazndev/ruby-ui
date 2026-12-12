@@ -1,8 +1,8 @@
 ---
 name: Motion grid
 group: Showpieces
-classes: [RuMotionGrid]
-selectors: [ru-motion-grid]
+classes: [RubyMotionGrid]
+selectors: [ruby-motion-grid]
 showcase: /show2-motion-grid
 summary: A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data
 layer: none
@@ -24,13 +24,13 @@ the pointer and taps. It is decoration: hidden from screen readers.
 ## Quick start
 
 ```ts
-import { RuMotionGrid } from '@reazndev/ruby-ui';
-// imports: [RuMotionGrid]
+import { RubyMotionGrid } from '@reazndev/ruby-ui';
+// imports: [RubyMotionGrid]
 ```
 
 ```html
-<ru-motion-grid style="height: 220px" />
-<ru-motion-grid pattern="wave" cell="tile" [size]="14" />
+<ruby-motion-grid style="height: 220px" />
+<ruby-motion-grid pattern="wave" cell="tile" [size]="14" />
 ```
 
 The host has `min-height: 60px` and no height of its own; give it a height or it collapses to
@@ -41,7 +41,7 @@ the minimum.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-motion-grid` | `pattern: 'wave' \| 'ripple' \| 'twinkle' = 'ripple'`<br>`cell: 'tile' \| 'dot' \| 'plus' = 'dot'`<br>`size: number = 12`<br>`gap: number = 6` |
+| `ruby-motion-grid` | `pattern: 'wave' \| 'ripple' \| 'twinkle' = 'ripple'`<br>`cell: 'tile' \| 'dot' \| 'plus' = 'dot'`<br>`size: number = 12`<br>`gap: number = 6` |
 <!-- api:end -->
 
 ## Options
@@ -56,7 +56,7 @@ the minimum.
 | `cell` `plus` | Crosses that turn into an × | Technical or editorial |
 | `size`, `gap` | px | Cell size and spacing; the grid fits and centres in the box |
 
-Colours come from `--ru-grid-base` (the unlit cell) and `--ru-grid-lit` (the lit cell). The
+Colours come from `--ruby-grid-base` (the unlit cell) and `--ruby-grid-lit` (the lit cell). The
 defaults are `fg` at 8% and `accent-fg`.
 
 ## Patterns
@@ -64,19 +64,19 @@ defaults are `fg` at 8% and `accent-fg`.
 ```html
 <!-- Hero backdrop: quiet, neutral lit cells -->
 <div class="hero">
-  <ru-motion-grid class="bg" [gap]="8" />
+  <ruby-motion-grid class="bg" [gap]="8" />
 </div>
-<style>.bg { --ru-grid-lit: var(--fg-2); }</style>
+<style>.bg { --ruby-grid-lit: var(--fg-2); }</style>
 
 <!-- Loading tray -->
-<div class="tray" style="height: 120px" ruShape ruLayer="-1">
-  <ru-motion-grid pattern="twinkle" cell="plus" [size]="16" />
+<div class="tray" style="height: 120px" rubyShape rubyLayer="-1">
+  <ruby-motion-grid pattern="twinkle" cell="plus" [size]="16" />
 </div>
 ```
 
 ## Design advice
 
-- Put it in a well or a tray (`ruLayer="-1"`) or on the page ground. The lit colour is accent-fg,
+- Put it in a well or a tray (`rubyLayer="-1"`) or on the page ground. The lit colour is accent-fg,
   so it reads in both themes without changes.
 - Use `tile` on bigger trays and `dot` on heroes; keep one cell style per view.
 - Lower the lit colour to `--fg-2` for neutral pages where ruby would compete with the call to

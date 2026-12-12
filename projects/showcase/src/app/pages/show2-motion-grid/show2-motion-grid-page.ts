@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuMotionGrid, RuMotionGridCell, RuMotionGridPattern } from '@reazndev/ruby-ui';
+import { RubyMotionGrid, RubyMotionGridCell, RubyMotionGridPattern } from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 @Component({
   selector: 'sc-show2-motion-grid-page',
-  imports: [SHOW2_IMPORTS, RuMotionGrid],
+  imports: [SHOW2_IMPORTS, RubyMotionGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Motion grid" lede="Cells animating in patterns, for loading states and hero decoration.">
       <sc-versions id="grid">
         @for (v of versions; track v.pattern) {
           <sc-version [name]="v.pattern" [label]="v.label">
-            <div class="tray" ruShape ruLayer="-1">
-              <ru-motion-grid [pattern]="v.pattern" [cell]="v.cell" [size]="v.size" [gap]="v.gap" [class]="v.tone" />
+            <div class="tray" rubyShape rubyLayer="-1">
+              <ruby-motion-grid [pattern]="v.pattern" [cell]="v.cell" [size]="v.size" [gap]="v.gap" [class]="v.tone" />
             </div>
           </sc-version>
         }
@@ -21,19 +21,19 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
       <sc-section title="Patterns">
         <div class="patterns">
           @for (p of patterns; track p) {
-            <div class="tray small" ruShape ruLayer="-1">
-              <ru-motion-grid [pattern]="p" cell="tile" [size]="10" [gap]="4" />
+            <div class="tray small" rubyShape rubyLayer="-1">
+              <ruby-motion-grid [pattern]="p" cell="tile" [size]="10" [gap]="4" />
             </div>
           }
         </div>
       </sc-section>
 
       <sc-section title="Hero">
-        <div class="hero" ruShape ruLayer="-1">
-          <ru-motion-grid class="bg neutral" [gap]="8" />
+        <div class="hero" rubyShape rubyLayer="-1">
+          <ruby-motion-grid class="bg neutral" [gap]="8" />
           <div class="copy">
             <h2>Quiet motion</h2>
-            <button ruButton variant="primary">Get started</button>
+            <button rubyButton variant="primary">Get started</button>
           </div>
         </div>
       </sc-section>
@@ -46,15 +46,15 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
       box-sizing: border-box;
       border-radius: var(--r-card);
     }
-    .tray ru-motion-grid { height: 200px; }
-    .tray.small ru-motion-grid { height: 120px; }
+    .tray ruby-motion-grid { height: 200px; }
+    .tray.small ruby-motion-grid { height: 120px; }
     .patterns {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 16px;
       width: 100%;
     }
-    .neutral { --ru-grid-lit: var(--fg-2); }
+    .neutral { --ruby-grid-lit: var(--fg-2); }
     .hero {
       position: relative;
       display: grid;
@@ -84,11 +84,11 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
   `,
 })
 export class Show2MotionGridPage {
-  protected readonly patterns: RuMotionGridPattern[] = ['wave', 'ripple', 'twinkle'];
+  protected readonly patterns: RubyMotionGridPattern[] = ['wave', 'ripple', 'twinkle'];
   protected readonly versions: {
     label: string;
-    pattern: RuMotionGridPattern;
-    cell: RuMotionGridCell;
+    pattern: RubyMotionGridPattern;
+    cell: RubyMotionGridCell;
     size: number;
     gap: number;
     tone: string;

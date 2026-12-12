@@ -1,8 +1,8 @@
 ---
 name: Hold-to-confirm button
 group: Actions
-classes: [RuHoldButton]
-selectors: [button[ruHoldButton]]
+classes: [RubyHoldButton]
+selectors: [button[rubyHoldButton]]
 showcase: /act-hold-button
 summary: A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog
 layer: +1 (danger cap with the sweep under its highlight and rim)
@@ -26,13 +26,13 @@ Release early and the fill drains without firing.
 ## Quick start
 
 ```ts
-import { RuHoldButton, ruTrash2 } from '@reazndev/ruby-ui';
-// imports: [RuHoldButton]
-// in the class: protected readonly trash = ruTrash2;
+import { RubyHoldButton, rubyTrash2 } from '@reazndev/ruby-ui';
+// imports: [RubyHoldButton]
+// in the class: protected readonly trash = rubyTrash2;
 ```
 
 ```html
-<button ruHoldButton [icon]="trash" (confirm)="delete()">Delete project</button>
+<button rubyHoldButton [icon]="trash" (confirm)="delete()">Delete project</button>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuHoldButton, ruTrash2 } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruHoldButton]` as ruHoldButton | `duration: number = 1200`<br>`icon: RuIconData \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`confirmLabel: string = 'Confirm'`<br>`(confirm): void`<br>from primitive: disabled |
+| `button[rubyHoldButton]` as rubyHoldButton | `duration: number = 1200`<br>`icon: RubyIconData \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`confirmLabel: string = 'Confirm'`<br>`(confirm): void`<br>from primitive: disabled |
 <!-- api:end -->
 
 ## Options
@@ -59,10 +59,10 @@ import { RuHoldButton, ruTrash2 } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Longer hold for something costly to recover -->
-<button ruHoldButton [duration]="2000" (confirm)="deleteAccount()">Delete account</button>
+<button rubyHoldButton [duration]="2000" (confirm)="deleteAccount()">Delete account</button>
 
 <!-- Compact, in a row of item actions -->
-<button ruHoldButton size="sm" (confirm)="remove(member)">Remove</button>
+<button rubyHoldButton size="sm" (confirm)="remove(member)">Remove</button>
 ```
 
 ## Design advice

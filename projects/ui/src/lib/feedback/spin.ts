@@ -1,5 +1,5 @@
 import { DestroyRef, ElementRef, effect, inject, untracked } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 
 const PERIOD = 800;
 
@@ -8,7 +8,7 @@ const PERIOD = 800;
  * upright position instead of snapping back. Nothing turns at Instant. Call in an injection context.
  */
 export function spinWhile(target: () => ElementRef<Element> | undefined, active: () => boolean): void {
-  const motion = inject(RuMotion);
+  const motion = inject(RubyMotion);
   let anim: Animation | undefined;
 
   effect(() => {
@@ -25,8 +25,8 @@ export function spinWhile(target: () => ElementRef<Element> | undefined, active:
       const angle = (((Number(anim.currentTime) || 0) % period) / period) * 360;
       anim.cancel();
       anim = undefined;
-      const duration = motion.ms(RU_DURATION.morph);
-      if (duration) el.animate([{ rotate: `${angle}deg` }, { rotate: '360deg' }], { duration, easing: RU_EASE.out });
+      const duration = motion.ms(RUBY_DURATION.morph);
+      if (duration) el.animate([{ rotate: `${angle}deg` }, { rotate: '360deg' }], { duration, easing: RUBY_EASE.out });
     });
   });
 

@@ -11,11 +11,11 @@ import {
 } from '@angular/core';
 import { NgpAvatar, NgpAvatarFallback, NgpAvatarImage } from 'ng-primitives/avatar';
 import { rectShape } from '../foundations/shape/kinds';
-import { RuShape } from '../foundations/shape/shape';
+import { RubyShape } from '../foundations/shape/shape';
 import { cornerNotchShape, ringBiteShape } from '../layout/kinds';
-import { RuShapeClip } from '../signature/shape-clip/shape-clip';
+import { RubyShapeClip } from '../signature/shape-clip/shape-clip';
 
-export type RuAvatarStatus = 'online' | 'away' | 'busy' | 'offline';
+export type RubyAvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
 /** Hues for initials, picked by name so a person keeps their color. */
 const HUES = ['ruby', 'blue', 'green', 'amber', 'violet', 'teal', 'pink', 'indigo', 'orange', 'cyan'];
@@ -38,29 +38,29 @@ const squareNotch = cornerNotchShape('bottom-right');
  * squares. Everything inside (photo, initials) is clipped to the same outline, so a cut shows what
  * lies behind it.
  *
- *   <ru-avatar name="Tess Ruby" src="/tess.jpg" status="online" />
- *   <ru-avatar name="Deniz" shape="square" [size]="48" />
- *   <ru-avatar label="+4" />                       a count in the same shape
+ *   <ruby-avatar name="Tess Ruby" src="/tess.jpg" status="online" />
+ *   <ruby-avatar name="Deniz" shape="square" [size]="48" />
+ *   <ruby-avatar label="+4" />                       a count in the same shape
  */
 @Component({
-  selector: 'ru-avatar',
-  imports: [RuShape, RuShapeClip, NgpAvatarImage, NgpAvatarFallback],
+  selector: 'ruby-avatar',
+  imports: [RubyShape, RubyShapeClip, NgpAvatarImage, NgpAvatarFallback],
   template: `
-    <span #body class="ru-avatar-body" [ruShape]="kind()" [ruShapeTarget]="target()" aria-hidden="true">
-      <span class="ru-avatar-face" ruShapeClip>
+    <span #body class="ruby-avatar-body" [rubyShape]="kind()" [rubyShapeTarget]="target()" aria-hidden="true">
+      <span class="ruby-avatar-face" rubyShapeClip>
         @if (src()) {
           <img ngpAvatarImage [src]="src()" alt="" />
         }
-        <span ngpAvatarFallback class="ru-avatar-initials">{{ label() ?? initials() }}</span>
+        <span ngpAvatarFallback class="ruby-avatar-initials">{{ label() ?? initials() }}</span>
       </span>
     </span>
     @if (status()) {
-      <span #dot class="ru-avatar-status" [attr.data-status]="status()" aria-hidden="true"></span>
+      <span #dot class="ruby-avatar-status" [attr.data-status]="status()" aria-hidden="true"></span>
     }
   `,
   hostDirectives: [NgpAvatar],
   host: {
-    class: 'ru-avatar',
+    class: 'ruby-avatar',
     role: 'img',
     '[attr.aria-label]': 'description()',
     '[attr.data-shape-kind]': 'shape()',
@@ -72,21 +72,21 @@ const squareNotch = cornerNotchShape('bottom-right');
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuAvatar {
+export class RubyAvatar {
   readonly name = input('');
   readonly src = input<string>();
   /** Text shown instead of initials, e.g. `+4` in a group. */
   readonly label = input<string>();
   readonly size = input(36, { transform: numberAttribute });
   readonly shape = input<'circle' | 'square'>('circle');
-  readonly status = input<RuAvatarStatus | null>(null);
+  readonly status = input<RubyAvatarStatus | null>(null);
 
   /** The element to cut a ring around: set by the avatar group to the previous avatar. */
   readonly bite = signal<HTMLElement | null>(null);
   /** The drawn picture, for neighbours to cut around. */
   readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
   /** The outline, for a group to redraw while its avatars move. */
-  readonly outline = viewChild.required(RuShape);
+  readonly outline = viewChild.required(RubyShape);
 
   private readonly dot = viewChild<ElementRef<HTMLElement>>('dot');
   protected readonly initials = computed(() => initialsOf(this.name()));

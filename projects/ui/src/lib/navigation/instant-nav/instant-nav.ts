@@ -39,18 +39,18 @@ import { Observable, defaultIfEmpty, filter, firstValueFrom, of, take } from 'rx
  * navigation renders at once. The Angular take on Next.js prefetching:
  *
  * - A link scrolls into view → its route's lazy code loads in idle time (`viewport`).
- * - Hover, focus or press on a link → its code loads now and the route's `ruPrefetch` runs (`intent`).
- * - The page renders immediately and shows `[ruSkeleton]` for anything still loading.
+ * - Hover, focus or press on a link → its code loads now and the route's `rubyPrefetch` runs (`intent`).
+ * - The page renders immediately and shows `[rubySkeleton]` for anything still loading.
  *
- * It watches every same-origin `<a href>` in the document, so `routerLink`, `ruButton` anchors and
+ * It watches every same-origin `<a href>` in the document, so `routerLink`, `rubyButton` anchors and
  * sidebar items all take part without extra markup.
  */
-export interface RuInstantNavOptions {
-  /** Start switched on. `RuInstantNav.enabled` can flip it at runtime. Default `true`. */
+export interface RubyInstantNavOptions {
+  /** Start switched on. `RubyInstantNav.enabled` can flip it at runtime. Default `true`. */
   enabled?: boolean;
   /** Load a route's code when a link to it is visible, in idle time. Skipped under Save-Data and 2G. Default `true`. */
   viewport?: boolean;
-  /** Load code and run `ruPrefetch` on hover, focus and press. Default `true`. */
+  /** Load code and run `rubyPrefetch` on hover, focus and press. Default `true`. */
   intent?: boolean;
   /** Milliseconds the mouse rests on a link before it counts as intent. Default `50`. */
   hoverDelay?: number;
@@ -58,8 +58,8 @@ export interface RuInstantNavOptions {
   concurrency?: number;
 }
 
-/** What a route's `ruPrefetch` hook receives. Params are merged from every matched route. */
-export interface RuPrefetchContext {
+/** What a route's `rubyPrefetch` hook receives. Params are merged from every matched route. */
+export interface RubyPrefetchContext {
   url: string;
   params: Params;
   queryParams: Params;
@@ -67,23 +67,23 @@ export interface RuPrefetchContext {
 
 /**
  * Route data hook, run on intent in an injection context (root injector), so it can `inject()`
- * services. Warm a cache the page reads too, for example `RuNavCache`. Errors are swallowed.
- * Set `data: { ruPrefetch: false }` to keep a route out of prefetching entirely.
+ * services. Warm a cache the page reads too, for example `RubyNavCache`. Errors are swallowed.
+ * Set `data: { rubyPrefetch: false }` to keep a route out of prefetching entirely.
  */
-export type RuPrefetchFn = (ctx: RuPrefetchContext) => unknown;
+export type RubyPrefetchFn = (ctx: RubyPrefetchContext) => unknown;
 
 /** The route `data` key for the hook. */
-export const RU_PREFETCH = 'ruPrefetch';
+export const RUBY_PREFETCH = 'rubyPrefetch';
 
-const DEFAULTS: Required<RuInstantNavOptions> = {
+const DEFAULTS: Required<RubyInstantNavOptions> = {
   enabled: true,
   viewport: true,
   intent: true,
   hoverDelay: 50,
   concurrency: 2,
 };
-const RU_INSTANT_NAV_OPTIONS = new InjectionToken<Required<RuInstantNavOptions>>(
-  'RU_INSTANT_NAV_OPTIONS',
+const RUBY_INSTANT_NAV_OPTIONS = new InjectionToken<Required<RubyInstantNavOptions>>(
+  'RUBY_INSTANT_NAV_OPTIONS',
   {
     providedIn: 'root',
     factory: () => DEFAULTS,
@@ -94,16 +94,16 @@ const DATA_REPEAT_MS = 2000;
 
 /**
  * Preloading strategy that loads nothing by itself. Angular's preloader hands it a loader for every
- * lazy route after each navigation; it keeps them so `RuInstantNav` can fire the right one later.
+ * lazy route after each navigation; it keeps them so `RubyInstantNav` can fire the right one later.
  * Loading through the router's own loader means the router marks the route as loaded and shares
  * in-flight requests with a real navigation.
  */
 @Injectable({ providedIn: 'root' })
-export class RuInstantNavPreloading implements PreloadingStrategy {
+export class RubyInstantNavPreloading implements PreloadingStrategy {
   private readonly loaders = new WeakMap<Route, () => Observable<unknown>>();
 
   preload(route: Route, load: () => Observable<unknown>): Observable<unknown> {
-    if (route.data?.[RU_PREFETCH] !== false) this.loaders.set(route, load);
+    if (route.data?.[RUBY_PREFETCH] !== false) this.loaders.set(route, load);
     return of(null);
   }
 
@@ -171,18 +171,18 @@ function matchChain(routes: Routes, segments: UrlSegment[], group: UrlSegmentGro
 
 /** Prefetches the code and data of routes by URL. Used by the link watcher; call it yourself too. */
 @Injectable({ providedIn: 'root' })
-export class RuInstantNav {
+export class RubyInstantNav {
   private readonly router = inject(Router);
-  private readonly strategy = inject(RuInstantNavPreloading);
+  private readonly strategy = inject(RubyInstantNavPreloading);
   private readonly injector = inject(EnvironmentInjector);
   private readonly dataRuns = new WeakMap<Route, Map<string, number>>();
 
   /** Master switch, live. Starts from the `enabled` option. */
-  readonly enabled = signal(inject(RU_INSTANT_NAV_OPTIONS).enabled);
+  readonly enabled = signal(inject(RUBY_INSTANT_NAV_OPTIONS).enabled);
 
   /**
    * Loads the lazy code of every route `url` lands on (lazy children included). With `data`, also
-   * runs each matched route's `ruPrefetch` hook. Resolves when the code is loaded; never rejects.
+   * runs each matched route's `rubyPrefetch` hook. Resolves when the code is loaded; never rejects.
    */
   async prefetch(url: string | UrlTree, options: { data?: boolean } = {}): Promise<void> {
     const tree = typeof url === 'string' ? this.router.parseUrl(url) : url;
@@ -209,8 +209,8 @@ export class RuInstantNav {
     }
   }
 
-  private runData(route: Route, ctx: RuPrefetchContext): void {
-    const hook = route.data?.[RU_PREFETCH];
+  private runData(route: Route, ctx: RubyPrefetchContext): void {
+    const hook = route.data?.[RUBY_PREFETCH];
     if (typeof hook !== 'function') return;
     let runs = this.dataRuns.get(route);
     if (!runs) this.dataRuns.set(route, (runs = new Map()));
@@ -218,7 +218,7 @@ export class RuInstantNav {
     if (now - (runs.get(ctx.url) ?? -Infinity) < DATA_REPEAT_MS) return;
     runs.set(ctx.url, now);
     try {
-      const out = runInInjectionContext(this.injector, () => (hook as RuPrefetchFn)(ctx));
+      const out = runInInjectionContext(this.injector, () => (hook as RubyPrefetchFn)(ctx));
       if (out instanceof Promise) out.catch(() => undefined);
     } catch {
       // A prefetch is a hint; the page loads its own data if this fails.
@@ -228,14 +228,14 @@ export class RuInstantNav {
 
 type IdleFn = (cb: () => void) => void;
 
-/** @internal Watches links in the document and feeds `RuInstantNav`. Browser only. */
+/** @internal Watches links in the document and feeds `RubyInstantNav`. Browser only. */
 @Injectable({ providedIn: 'root' })
-export class RuInstantNavLinks {
+export class RubyInstantNavLinks {
   private readonly doc = inject(DOCUMENT);
   private readonly router = inject(Router);
-  private readonly nav = inject(RuInstantNav);
+  private readonly nav = inject(RubyInstantNav);
   private readonly locationStrategy = inject(LocationStrategy);
-  private readonly options = inject(RU_INSTANT_NAV_OPTIONS);
+  private readonly options = inject(RUBY_INSTANT_NAV_OPTIONS);
   private readonly destroyRef = inject(DestroyRef);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
@@ -377,9 +377,9 @@ export class RuInstantNavLinks {
     return el instanceof HTMLAnchorElement ? el : null;
   }
 
-  /** `off` skips the link, `intent` skips only viewport loading. Read from the nearest `data-ru-prefetch`. */
+  /** `off` skips the link, `intent` skips only viewport loading. Read from the nearest `data-ruby-prefetch`. */
   private modeOf(a: Element): 'all' | 'intent' | 'off' {
-    const v = a.closest('[data-ru-prefetch]')?.getAttribute('data-ru-prefetch');
+    const v = a.closest('[data-ruby-prefetch]')?.getAttribute('data-ruby-prefetch');
     return v === 'off' || v === 'intent' ? v : 'all';
   }
 
@@ -422,23 +422,23 @@ export class RuInstantNavLinks {
  * Turns on instant navigation for the app. Add it after `provideRouter`; it replaces
  * `withPreloading` (it is a preloading strategy itself), so don't use both.
  *
- *   providers: [provideRouter(routes), provideRuInstantNav()]
- *   providers: [provideRouter(routes), provideRuInstantNav({ viewport: false })]  // intent only
+ *   providers: [provideRouter(routes), provideRubyInstantNav()]
+ *   providers: [provideRouter(routes), provideRubyInstantNav({ viewport: false })]  // intent only
  */
-export function provideRuInstantNav(options: RuInstantNavOptions = {}): EnvironmentProviders {
+export function provideRubyInstantNav(options: RubyInstantNavOptions = {}): EnvironmentProviders {
   return makeEnvironmentProviders([
-    { provide: RU_INSTANT_NAV_OPTIONS, useValue: { ...DEFAULTS, ...options } },
-    { provide: PreloadingStrategy, useExisting: RuInstantNavPreloading },
+    { provide: RUBY_INSTANT_NAV_OPTIONS, useValue: { ...DEFAULTS, ...options } },
+    { provide: PreloadingStrategy, useExisting: RubyInstantNavPreloading },
     provideAppInitializer(() => {
-      if (!(inject(PreloadingStrategy) instanceof RuInstantNavPreloading)) {
+      if (!(inject(PreloadingStrategy) instanceof RubyInstantNavPreloading)) {
         if (isDevMode())
           console.warn(
-            '[ruby-ui] provideRuInstantNav: another PreloadingStrategy wins (withPreloading?). Instant navigation is off.',
+            '[ruby-ui] provideRubyInstantNav: another PreloadingStrategy wins (withPreloading?). Instant navigation is off.',
           );
         return;
       }
       inject(RouterPreloader).setUpPreloading();
-      inject(RuInstantNavLinks).start();
+      inject(RubyInstantNavLinks).start();
     }),
   ]);
 }

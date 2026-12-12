@@ -1,8 +1,8 @@
 ---
 name: State view (empty, error, not found)
 group: Page-level patterns
-classes: [RuStateView]
-selectors: [ru-state-view]
+classes: [RubyStateView]
+selectors: [ruby-state-view]
 showcase: /pat-empty-state
 summary: A one-line empty, error or not-found view with one optional action, for a panel or a whole page; reach for it when a view has nothing to show
 layer: none
@@ -23,18 +23,18 @@ One line and one action for a view with nothing to show: empty, failed to load, 
 ## Quick start
 
 ```ts
-import { RuButton, RuStateView, ruArrowLeft, ruPlus } from '@reazndev/ruby-ui';
-// imports: [RuStateView, RuButton]
+import { RubyButtonImports, RubyStateView, rubyArrowLeft, rubyPlus } from '@reazndev/ruby-ui';
+// imports: [RubyStateView, RubyButtonImports]
 ```
 
 ```html
-<ru-state-view heading="No issues yet">
-  <button ruButton size="sm" [icon]="ruPlus">New issue</button>
-</ru-state-view>
+<ruby-state-view heading="No issues yet">
+  <button rubyButton size="sm" [icon]="rubyPlus">New issue</button>
+</ruby-state-view>
 
-<ru-state-view code="404" heading="This page doesn’t exist">
-  <a ruButton [icon]="ruArrowLeft" routerLink="/">Go home</a>
-</ru-state-view>
+<ruby-state-view code="404" heading="This page doesn’t exist">
+  <a rubyButton [icon]="rubyArrowLeft" routerLink="/">Go home</a>
+</ruby-state-view>
 ```
 
 ## API
@@ -42,7 +42,7 @@ import { RuButton, RuStateView, ruArrowLeft, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-state-view` | `heading: string = required`<br>`code: string = ''`<br>`alert: boolean = false` |
+| `ruby-state-view` | `heading: string = required`<br>`code: string = ''`<br>`alert: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -58,16 +58,16 @@ import { RuButton, RuStateView, ruArrowLeft, ruPlus } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Error with retry: the line is an alert; the button shows progress -->
-<ru-state-view alert heading="Couldn’t load issues">
-  <button ruButton size="sm" [icon]="ruRefreshCw" [loading]="busy()" (click)="retry()">Retry</button>
-</ru-state-view>
+<ruby-state-view alert heading="Couldn’t load issues">
+  <button rubyButton size="sm" [icon]="rubyRefreshCw" [loading]="busy()" (click)="retry()">Retry</button>
+</ruby-state-view>
 ```
 
 ```html
 <!-- Filters that match nothing: say why, and offer the way out -->
-<ru-state-view heading="No issues match these filters">
-  <button ruButton size="sm" (click)="clearFilters()">Clear filters</button>
-</ru-state-view>
+<ruby-state-view heading="No issues match these filters">
+  <button rubyButton size="sm" (click)="clearFilters()">Clear filters</button>
+</ruby-state-view>
 ```
 
 ## Design advice

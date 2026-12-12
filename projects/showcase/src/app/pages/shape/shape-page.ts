@@ -1,19 +1,19 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RuInteractive, RuLayer, RuShape, badgeNotchShape, notchShape } from '@reazndev/ruby-ui';
+import { RubyInteractive, RubyLayer, RubyShape, badgeNotchShape, notchShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { BridgeDemo, EdgeNotchDemo, GroupDemo } from './joins-demos';
 
 /** A card notched around its corner button. */
 @Component({
   selector: 'sc-notch-demo',
-  imports: [RuShape, RuLayer, RuInteractive],
+  imports: [RubyShape, RubyLayer, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="card" [ruShape]="notch" [ruShapeTarget]="btn" ruLayer="-1">
+    <div class="card" [rubyShape]="notch" [rubyShapeTarget]="btn" rubyLayer="-1">
       <span class="label">Credits</span>
       <b>{{ width() > 220 ? '12,480' : '96' }}</b>
     </div>
-    <button #btn class="corner" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Add">+</button>
+    <button #btn class="corner" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control" aria-label="Add">+</button>
   `,
   styles: `
     :host { position: relative; display: block; }
@@ -43,15 +43,15 @@ export class NotchDemo {
 
 @Component({
   selector: 'sc-shape-page',
-  imports: [SC_KIT, RuShape, RuLayer, NotchDemo, GroupDemo, BridgeDemo, EdgeNotchDemo],
+  imports: [SC_KIT, RubyShape, RubyLayer, NotchDemo, GroupDemo, BridgeDemo, EdgeNotchDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Shape" lede="One path engine draws every surface: G2 corners and inverted corners.">
       <sc-section title="Rect">
-        <span class="pill" ruShape ruLayer="1" ruPaint="control">Pill</span>
-        <span class="pill sm" ruShape ruLayer="1" ruPaint="control">Small</span>
-        <div class="rect" ruShape ruLayer="-1"></div>
-        <div class="rect wide" ruShape ruLayer="-1"></div>
+        <span class="pill" rubyShape rubyLayer="1" rubyPaint="control">Pill</span>
+        <span class="pill sm" rubyShape rubyLayer="1" rubyPaint="control">Small</span>
+        <div class="rect" rubyShape rubyLayer="-1"></div>
+        <div class="rect wide" rubyShape rubyLayer="-1"></div>
       </sc-section>
 
       <sc-section title="Notch">
@@ -61,8 +61,8 @@ export class NotchDemo {
 
       <sc-section title="Badge notch">
         @for (size of [40, 32]; track size) {
-          <div class="toast" [style.--s.px]="size" [ruShape]="badge" [ruShapeTarget]="ic" ruLayer="1">
-            <span #ic class="badge" ruShape ruLayer="1" ruPaint="primary">!</span>
+          <div class="toast" [style.--s.px]="size" [rubyShape]="badge" [rubyShapeTarget]="ic" rubyLayer="1">
+            <span #ic class="badge" rubyShape rubyLayer="1" rubyPaint="primary">!</span>
             <b>Low credits</b>
             <span class="body">96 left this month</span>
           </div>
@@ -84,7 +84,7 @@ export class NotchDemo {
       <sc-section title="Smoothing">
         @for (s of [0, 0.6, 1]; track s) {
           <figure>
-            <div class="sq" ruShape ruLayer="1" ruPaint="control" [style.--smooth]="s"></div>
+            <div class="sq" rubyShape rubyLayer="1" rubyPaint="control" [style.--smooth]="s"></div>
             <figcaption>{{ s }}</figcaption>
           </figure>
         }

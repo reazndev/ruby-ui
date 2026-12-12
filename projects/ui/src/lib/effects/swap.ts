@@ -1,4 +1,4 @@
-import { RU_EASE } from '../foundations/motion/motion';
+import { RUBY_EASE } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 
 /** The old content of a slot, cloned and measured right before the slot changes. */
@@ -23,7 +23,7 @@ export interface SwapMotion {
 /** Clones `body` (the element that holds the slot's content) before its content changes. */
 export function snapshotSwap(host: HTMLElement, body: HTMLElement): SwapSnapshot {
   const ghost = body.cloneNode(true) as HTMLElement;
-  ghost.classList.add('ru-swap-ghost');
+  ghost.classList.add('ruby-swap-ghost');
   ghost.setAttribute('aria-hidden', 'true');
   ghost.inert = true;
   return {
@@ -49,7 +49,7 @@ export function playSwap(host: HTMLElement, body: HTMLElement, snap: SwapSnapsho
   const hostWidth = host.getBoundingClientRect().width;
   host.getAnimations().forEach((a) => a.cancel());
   if (Math.abs(hostWidth - snap.hostWidth) > 0.5) {
-    host.animate([{ width: `${snap.hostWidth}px` }, { width: `${hostWidth}px` }], { duration, easing: RU_EASE.io });
+    host.animate([{ width: `${snap.hostWidth}px` }, { width: `${hostWidth}px` }], { duration, easing: RUBY_EASE.io });
   }
 
   const translate = axis === 'x' ? 'translateX' : 'translateY';

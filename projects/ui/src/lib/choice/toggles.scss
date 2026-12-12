@@ -1,9 +1,9 @@
 // Segmented control and toggle group: one look for both. Global (not encapsulated) because the
-// options are projected buttons; every selector starts with a `ru-` class.
+// options are projected buttons; every selector starts with a `ruby-` class.
 
 @use '../../../styles/interactions';
 
-.ru-toggles {
+.ruby-toggles {
   // Items fill the tray minus its padding, so the tray is one control height.
   --item-h: calc(var(--h-md) - 6px);
   position: relative;
@@ -21,7 +21,7 @@
   }
 }
 
-.ru-toggle-item {
+.ruby-toggle-item {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -48,32 +48,32 @@
   // push, so pushing the label alone would shrink the text inside its surface.
   @include interactions.still;
   // A disabled tray dims as a whole; a disabled option dims on its own.
-  .ru-toggles:not([data-disabled]) &[data-disabled] {
+  .ruby-toggles:not([data-disabled]) &[data-disabled] {
     opacity: var(--disabled-opacity);
   }
   &[data-disabled] {
     cursor: not-allowed;
   }
-  &:has(> ru-icon:only-child) {
+  &:has(> ruby-icon:only-child) {
     padding: 0;
   }
-  ru-icon {
+  ruby-icon {
     font-size: 16px;
   }
 }
 
-.ru-toggles-thumb {
+.ruby-toggles-thumb {
   border-radius: var(--r);
 }
 
 // Options get a 40px target on touch screens; the tray stays one control height.
-.ru-toggle-item {
+.ruby-toggle-item {
   @include interactions.touch-target(before);
 }
 
 // In a segmented control that outgrows its container, options give up their padding first (text
 // may overflow the content box into it), and only then clip.
-.ru-segmented .ru-toggle-item {
+.ruby-segmented .ruby-toggle-item {
   flex-shrink: 1;
   overflow: clip;
 }

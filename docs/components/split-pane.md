@@ -1,8 +1,8 @@
 ---
 name: Split pane
 group: Layout and surfaces
-classes: [RuSplitPane]
-selectors: [ru-split-pane]
+classes: [RubySplitPane]
+selectors: [ruby-split-pane]
 showcase: /ext-split-pane
 summary: Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors
 layer: −1 for the divider grip; the panes paint their own
@@ -24,15 +24,15 @@ Two panes with a divider the user drags or steps with the arrow keys. The start 
 ## Quick start
 
 ```ts
-import { RuSplitPane } from '@reazndev/ruby-ui';
-// imports: [RuSplitPane]
+import { RubySplitPane } from '@reazndev/ruby-ui';
+// imports: [RubySplitPane]
 ```
 
 ```html
-<ru-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]" style="height: 320px">
-  <nav ruStart>…</nav>
-  <main ruEnd>…</main>
-</ru-split-pane>
+<ruby-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]" style="height: 320px">
+  <nav rubyStart>…</nav>
+  <main rubyEnd>…</main>
+</ruby-split-pane>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuSplitPane } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-split-pane` | `[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` |
+| `ruby-split-pane` | `[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` |
 <!-- api:end -->
 
 ## Options
@@ -58,17 +58,17 @@ import { RuSplitPane } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Nested: a navigation column, and a vertical split on the right -->
-<ru-split-pane [(size)]="outer" [min]="96">
-  <div ruStart>…tree…</div>
-  <ru-split-pane ruEnd orientation="vertical" [(size)]="inner" [min]="72" [snaps]="[30, 50, 70]">
-    <div ruStart>…editor…</div>
-    <div ruEnd>…output…</div>
-  </ru-split-pane>
-</ru-split-pane>
+<ruby-split-pane [(size)]="outer" [min]="96">
+  <div rubyStart>…tree…</div>
+  <ruby-split-pane rubyEnd orientation="vertical" [(size)]="inner" [min]="72" [snaps]="[30, 50, 70]">
+    <div rubyStart>…editor…</div>
+    <div rubyEnd>…output…</div>
+  </ruby-split-pane>
+</ruby-split-pane>
 
 <!-- Scrollable pane: the area fills the pane (the pane is a flex column) -->
-<div ruStart class="pane">
-  <ru-scroll-area style="flex: 1">…files…</ru-scroll-area>
+<div rubyStart class="pane">
+  <ruby-scroll-area style="flex: 1">…files…</ruby-scroll-area>
 </div>
 ```
 

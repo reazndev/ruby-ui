@@ -1,9 +1,9 @@
-.ru-site-footer {
+.ruby-site-footer {
   display: block;
   container-type: inline-size;
 }
 
-.ru-footer-inner {
+.ruby-footer-inner {
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -11,23 +11,23 @@
   border-top: 1px solid var(--row-line);
 }
 
-.ru-footer-brand {
+.ruby-footer-brand {
   font-size: 15px;
   font-weight: 650;
   color: var(--fg);
 }
 
-.ru-footer-cols {
+.ruby-footer-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px 24px;
 }
 
 @container (min-width: 520px) {
-  .ru-footer-cols { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .ruby-footer-cols { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 }
 
-.ru-footer-col {
+.ruby-footer-col {
   h3 {
     margin: 0 0 12px;
     font-size: 13px;
@@ -47,17 +47,17 @@
   }
 }
 
-.ru-footer-bottom {
+.ruby-footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
 
-  .ru-appearance { width: auto; flex: 0 1 300px; }
+  .ruby-appearance { width: auto; flex: 0 1 300px; }
 }
 
-.ru-footer-note {
+.ruby-footer-note {
   margin: 0;
   font-size: 12px;
   color: var(--fg-3);

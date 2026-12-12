@@ -1,8 +1,8 @@
 ---
 name: Table of contents
 group: Navigation
-classes: [RuToc]
-selectors: [ru-toc]
+classes: [RubyToc]
+selectors: [ruby-toc]
 showcase: /nav-toc
 summary: In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages
 layer: "−1 (rail), ruby thumb on the rail"
@@ -25,10 +25,10 @@ slides along a rail to it. Clicking a link scrolls to its heading.
 ## Quick start
 
 ```ts
-import { RuToc, RuTocItem } from '@reazndev/ruby-ui';
-// imports: [RuToc]
+import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui';
+// imports: [RubyToc]
 
-readonly sections: RuTocItem[] = [
+readonly sections: RubyTocItem[] = [
   { id: 'intro', label: 'Introduction' },
   { id: 'paint', label: 'Paint', level: 2 },
 ];
@@ -36,7 +36,7 @@ readonly sections: RuTocItem[] = [
 
 ```html
 <div class="doc">
-  <ru-toc [items]="sections" />
+  <ruby-toc [items]="sections" />
   <article>
     <h2 id="intro">Introduction</h2>
     …
@@ -51,7 +51,7 @@ readonly sections: RuTocItem[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-toc` | `items: readonly RuTocItem[] = required`<br>`scrollRoot: HTMLElement \| null = null`<br>`label: string = 'On this page'` |
+| `ruby-toc` | `items: readonly RubyTocItem[] = required`<br>`scrollRoot: HTMLElement \| null = null`<br>`label: string = 'On this page'` |
 <!-- api:end -->
 
 ## Options
@@ -67,12 +67,12 @@ readonly sections: RuTocItem[] = [
 ```html
 <!-- Article in its own scroll container: pass the container -->
 <div class="doc">
-  <ru-toc [items]="sections" [scrollRoot]="article" />
+  <ruby-toc [items]="sections" [scrollRoot]="article" />
   <article #article>…</article>
 </div>
 
 <!-- Subsections shown or hidden with a switch: derive the list once -->
-<ru-toc [items]="shown()" [scrollRoot]="article" />
+<ruby-toc [items]="shown()" [scrollRoot]="article" />
 
 // shown = computed(() => (this.nested() ? this.sections : this.sections.filter((s) => s.level !== 2)))
 ```

@@ -1,8 +1,8 @@
 ---
 name: Stepper
 group: Navigation
-classes: [RuStepper, RuStep]
-selectors: [ru-stepper, ru-step]
+classes: [RubyStepper, RubyStep]
+selectors: [ruby-stepper, ruby-step]
 showcase: /nav-stepper
 summary: Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps
 layer: "−1 (step grooves, ruby fill), +1 (Continue button)"
@@ -25,15 +25,15 @@ goes on, a "2 of 4 · Team" caption, and Back and Continue under the content.
 ## Quick start
 
 ```ts
-import { RU_STEPPER } from '@reazndev/ruby-ui';
-// imports: [RU_STEPPER]
+import { RubyStepperImports } from '@reazndev/ruby-ui';
+// imports: [RubyStepperImports]
 ```
 
 ```html
-<ru-stepper (finish)="save()">
-  <ru-step label="Account">…</ru-step>
-  <ru-step label="Details">…</ru-step>
-</ru-stepper>
+<ruby-stepper (finish)="save()">
+  <ruby-step label="Account">…</ruby-step>
+  <ruby-step label="Details">…</ruby-step>
+</ruby-stepper>
 ```
 
 ## API
@@ -41,8 +41,8 @@ import { RU_STEPPER } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-stepper` (RuStepper) | `label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void` |
-| `ru-step` (RuStep) | – |
+| `ruby-stepper` (RubyStepper) | `label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void` |
+| `ruby-step` (RubyStep) | – |
 <!-- api:end -->
 
 ## Options
@@ -60,19 +60,19 @@ import { RU_STEPPER } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Own buttons, no built-in controls -->
-<ru-stepper #s controls="false">
-  <ru-step label="Account">…</ru-step>
-</ru-stepper>
-<button ruButton variant="primary" (click)="s.next()">Next</button>
+<ruby-stepper #s controls="false">
+  <ruby-step label="Account">…</ruby-step>
+</ruby-stepper>
+<button rubyButton variant="primary" (click)="s.next()">Next</button>
 
 <!-- Validate each step with its form -->
-<ru-stepper linear (finish)="save()">
-  <ru-step label="Account" [stepControl]="accountForm">…</ru-step>
-  <ru-step label="Details" [stepControl]="detailsForm">…</ru-step>
-</ru-stepper>
+<ruby-stepper linear (finish)="save()">
+  <ruby-step label="Account" [stepControl]="accountForm">…</ruby-step>
+  <ruby-step label="Details" [stepControl]="detailsForm">…</ruby-step>
+</ruby-stepper>
 
 <!-- Deploy wording -->
-<ru-stepper backLabel="Previous" nextLabel="Next" finishLabel="Deploy" (finish)="deploy()">…</ru-stepper>
+<ruby-stepper backLabel="Previous" nextLabel="Next" finishLabel="Deploy" (finish)="deploy()">…</ruby-stepper>
 ```
 
 ## Design advice
@@ -103,5 +103,5 @@ import { RU_STEPPER } from '@reazndev/ruby-ui';
   Back or Finish next to the built-in ones.
 - Only the current step's content is in the DOM. Anything a step keeps in local component state is
   lost when the user moves on.
-- The stepper draws its own grooves; it does not render `ru-step-track`. Use [step-track](step-track.md)
+- The stepper draws its own grooves; it does not render `ruby-step-track`. Use [step-track](step-track.md)
   for progress outside a stepper.

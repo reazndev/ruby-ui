@@ -9,17 +9,17 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RuAscii, RuBreakpoints, RuMotion } from '@reazndev/ruby-ui';
+import { RubyAscii, RubyBreakpoints, RubyMotion } from '@reazndev/ruby-ui';
 import { watchInView } from './in-view';
 import { gearRenderer } from './gears';
 
 @Component({
   selector: 'sc-browse-hero',
-  imports: [RuAscii],
+  imports: [RubyAscii],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="gears" [ruAscii]="ramp" color="--accent-fg" [cell]="mobile() ? 5 : 7" [pointer]="false" aria-hidden="true">
-      <canvas #source data-ru-push></canvas>
+    <div class="gears" [rubyAscii]="ramp" color="--accent-fg" [cell]="mobile() ? 5 : 7" [pointer]="false" aria-hidden="true">
+      <canvas #source data-ruby-push></canvas>
     </div>
     <h1><span>Tactile</span> components for Angular</h1>
     <div class="collections"><ng-content /></div>
@@ -28,8 +28,8 @@ import { gearRenderer } from './gears';
 })
 export class BrowseHero {
   protected readonly ramp = ' .:!+x=*#%MW@▓█';
-  protected readonly mobile = inject(RuBreakpoints).isMobile;
-  private readonly motion = inject(RuMotion);
+  protected readonly mobile = inject(RubyBreakpoints).isMobile;
+  private readonly motion = inject(RubyMotion);
   private readonly source = viewChild.required<ElementRef<HTMLCanvasElement>>('source');
 
   constructor() {
@@ -66,7 +66,7 @@ export class BrowseHero {
         if (speed) time += Math.min(now - last, 100) / 1000 / speed;
         last = now;
         drawGears(time);
-        canvas.dispatchEvent(new Event('ru-pixels'));
+        canvas.dispatchEvent(new Event('ruby-pixels'));
         if (speed) frame = requestAnimationFrame(render);
       };
       render(last);

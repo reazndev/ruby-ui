@@ -4902,4 +4902,4 @@ export * from './set/zoom-out-area';
 export * from './set/zoom-square';
 export * from './set/zsh';
 export * from './set/zzz';
-export { RU_ICONS } from './all';
+export { RUBY_ICONS } from './all';

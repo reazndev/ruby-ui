@@ -1,23 +1,23 @@
 import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
-import { RU_EASE } from './easing';
+import { RUBY_EASE } from './easing';
 
-export { RU_EASE } from './easing';
+export { RUBY_EASE } from './easing';
 
 export * from './spring';
 
 /** Speed steps: Instant plus three speeds. The index is the value stored in `data-speed`. */
-export const RU_SPEEDS = [
+export const RUBY_SPEEDS = [
   { name: 'Instant', factor: 0 },
   { name: 'Swift', factor: 0.55 },
   { name: 'Default', factor: 0.875 },
   { name: 'Calm', factor: 1.35 },
 ] as const;
 
-/** Index of Default in RU_SPEEDS. */
+/** Index of Default in RUBY_SPEEDS. */
 const DEFAULT_SPEED = 2;
 
 /** Base durations in ms at speed ×1. CSS mirrors them as `--t-*` tokens. */
-export const RU_DURATION = { press: 90, hover: 150, move: 260, enter: 320, morph: 480 } as const;
+export const RUBY_DURATION = { press: 90, hover: 150, move: 260, enter: 320, morph: 480 } as const;
 
 const STORE_KEY = 'ru-speed';
 /** Session flag: the user picked a speed in this session, so it beats prefers-reduced-motion. */
@@ -33,19 +33,19 @@ const REDUCE = '(prefers-reduced-motion: reduce)';
  * follows the system setting when it changes.
  */
 @Injectable({ providedIn: 'root' })
-export class RuMotion {
+export class RubyMotion {
   private readonly doc = inject(DOCUMENT);
   private readonly win = this.doc.defaultView;
   private readonly reduce = this.win?.matchMedia?.(REDUCE);
   private readonly current = signal(this.systemSpeed());
 
-  /** Index into RU_SPEEDS. Change it with `setSpeed()`. */
+  /** Index into RUBY_SPEEDS. Change it with `setSpeed()`. */
   readonly speed = this.current.asReadonly();
-  readonly factor = computed(() => RU_SPEEDS[this.speed()].factor);
+  readonly factor = computed(() => RUBY_SPEEDS[this.speed()].factor);
   readonly instant = computed(() => this.factor() === 0);
   /** Legacy names for consumers that read the motion presets directly. */
-  readonly spring = RU_EASE.out;
-  readonly bouncy = RU_EASE.out;
+  readonly spring = RUBY_EASE.out;
+  readonly bouncy = RUBY_EASE.out;
 
   constructor() {
     effect(() => {
@@ -58,7 +58,7 @@ export class RuMotion {
 
   /** The user picked a speed: apply it, remember it, and let it beat reduced motion this session. */
   setSpeed(index: number): void {
-    if (!RU_SPEEDS[index]) return;
+    if (!RUBY_SPEEDS[index]) return;
     this.current.set(index);
     try {
       this.win?.localStorage.setItem(STORE_KEY, String(index));
@@ -84,7 +84,7 @@ export class RuMotion {
     if (this.reduce?.matches && !this.chosen()) return 0;
     try {
       const stored = this.win?.localStorage.getItem(STORE_KEY);
-      if (stored != null && stored !== '' && Number.isInteger(+stored) && RU_SPEEDS[+stored]) return +stored;
+      if (stored != null && stored !== '' && Number.isInteger(+stored) && RUBY_SPEEDS[+stored]) return +stored;
     } catch {}
     return this.reduce?.matches ? 0 : DEFAULT_SPEED;
   }

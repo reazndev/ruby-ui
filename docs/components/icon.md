@@ -1,8 +1,8 @@
 ---
 name: Icon
 group: Foundations
-classes: [RuIcon]
-selectors: [ru-icon]
+classes: [RubyIcon]
+selectors: [ruby-icon]
 showcase: /icons
 summary: A stroke icon from the ruby-ui set that morphs point by point into any other icon, for every glyph in the UI
 layer: none (badge mode draws a +1 circle)
@@ -24,14 +24,14 @@ the strokes morph point by point into the new one.
 ## Quick start
 
 ```ts
-import { RuIcon, ruBell, ruCheck, ruMenu, ruX } from '@reazndev/ruby-ui';
-// imports: [RuIcon]
+import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-ui';
+// imports: [RubyIcon]
 ```
 
 ```html
-<ru-icon [icon]="ruCheck" />
-<ru-icon [icon]="open() ? ruX : ruMenu" morph="stagger" />
-<ru-icon [icon]="ruBell" badge />
+<ruby-icon [icon]="rubyCheck" />
+<ruby-icon [icon]="open() ? rubyX : rubyMenu" morph="stagger" />
+<ruby-icon [icon]="rubyBell" badge />
 ```
 
 ## API
@@ -39,7 +39,7 @@ import { RuIcon, ruBell, ruCheck, ruMenu, ruX } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-icon` | `icon: RuIconData = required`<br>`morph: 'ease' \| 'spring' \| 'stagger' = 'ease'`<br>`badge: boolean = false`<br>`set: 'lucide' \| 'hugeicons' = –` |
+| `ruby-icon` | `icon: RubyIconData = required`<br>`morph: 'ease' \| 'spring' \| 'stagger' = 'ease'`<br>`badge: boolean = false`<br>`set: 'lucide' \| 'hugeicons' = –` |
 <!-- api:end -->
 
 ## Options
@@ -53,29 +53,29 @@ import { RuIcon, ruBell, ruCheck, ruMenu, ruX } from '@reazndev/ruby-ui';
 | Input | Default | What it does |
 |---|---|---|
 | `badge` | `false` | Draws the glyph inside a raised +1 circle, 2em across |
-| `set` | app-wide `RuIconSet` | Draws from `lucide` or `hugeicons`. An icon missing from that set uses the other drawing |
+| `set` | app-wide `RubyIconSet` | Draws from `lucide` or `hugeicons`. An icon missing from that set uses the other drawing |
 
-Set the app default with `provideRuIconSet('hugeicons')`. Changing `RuIconSet` morphs every icon on
+Set the app default with `provideRubyIconSet('hugeicons')`. Changing `RubyIconSet` morphs every icon on
 screen into the other set.
 
 ## Patterns
 
 ```html
 <!-- Toggle an icon with a morph -->
-<button ruButton (click)="open.set(!open())">
-  <ru-icon [icon]="open() ? ruX : ruMenu" morph="stagger" />
+<button rubyButton (click)="open.set(!open())">
+  <ruby-icon [icon]="open() ? rubyX : rubyMenu" morph="stagger" />
 </button>
 
 <!-- A leading glyph on a button: pass the icon as data, not as a child -->
-<button ruButton variant="primary" [icon]="ruPlus">New issue</button>
+<button rubyButton variant="primary" [icon]="rubyPlus">New issue</button>
 
 <!-- One icon from the other set -->
-<ru-icon [icon]="ruHouse" set="hugeicons" />
+<ruby-icon [icon]="rubyHouse" set="hugeicons" />
 ```
 
 ## Design advice
 
-- Use one set per app. Switch the app default with `provideRuIconSet`, not each icon.
+- Use one set per app. Switch the app default with `provideRubyIconSet`, not each icon.
 - Size with `font-size`, not width or height. The icon is 1em square.
 - Color with `color`; strokes are `currentColor`.
 - Keep the default stroke (`--icon-stroke`, 1.5 in the 24-unit box) unless the design says otherwise.

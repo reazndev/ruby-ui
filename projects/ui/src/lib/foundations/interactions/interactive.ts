@@ -11,14 +11,14 @@ import { setupInteractions } from 'ng-primitives/interactions';
  * If the element already has ng-primitives interactions (NgpButton and friends), those are reused.
  */
 @Directive({
-  selector: '[ruInteractive]',
+  selector: '[rubyInteractive]',
   host: {
-    class: 'ru-interactive',
+    class: 'ruby-interactive',
     '[attr.data-disabled]': 'disabled() ? "" : null',
   },
 })
-export class RuInteractive {
-  readonly disabled = input(false, { alias: 'ruInteractiveDisabled', transform: booleanAttribute });
+export class RubyInteractive {
+  readonly disabled = input(false, { alias: 'rubyInteractiveDisabled', transform: booleanAttribute });
 
   constructor() {
     setupInteractions({ hover: true, press: true, focusVisible: true, disabled: this.disabled });

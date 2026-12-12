@@ -47,6 +47,7 @@ export const PAGE_GROUPS = [
  */
 export const PAGES: ShowcasePage[] = [
   { path: '', title: 'Home', group: 'Start', load: () => import('./home/home-page').then((m) => m.HomePage) },
+  { path: 'installation', title: 'Installation', group: 'Start', load: () => import('./installation/installation-page').then((m) => m.InstallationPage) },
   { path: 'changelog', title: 'Changelog', group: 'Start', load: () => import('./changelog/changelog-page').then((m) => m.ChangelogPage) },
   { path: 'colors', title: 'Colors', group: 'Foundations', load: () => import('./colors/colors-page').then((m) => m.ColorsPage) },
   { path: 'layers', title: 'Layers', group: 'Foundations', load: () => import('./layers/layers-page').then((m) => m.LayersPage) },

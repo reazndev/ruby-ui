@@ -151,9 +151,9 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
 
   // Hover: brighter paint and a tighter shadow (the push itself is in _interactions.scss).
   $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
-  :where(.ru-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
+  :where(.ruby-interactive[data-layer='-1']#{$hover}) { --s-ring: var(--n1-hover-ring); }
   @each $selector, $bundle in ("[data-paint='control']": 'p1', $pillow: 'pri') {
-    :where(.ru-interactive[data-layer='1']#{$selector}#{$hover}) {
+    :where(.ruby-interactive[data-layer='1']#{$selector}#{$hover}) {
       --s-top: var(--#{$bundle}-hover-top);
       --s-body: var(--#{$bundle}-hover-body);
       --s-bot: var(--#{$bundle}-hover-bot);
@@ -165,22 +165,22 @@ $pillow: ":is([data-paint='primary'], [data-paint='danger'])";
   }
 
   // Float controls (buttons over media) take the tighter control shadow and ring on hover.
-  :where(.ru-interactive[data-layer='1'][data-paint='float']#{$hover}) {
+  :where(.ruby-interactive[data-layer='1'][data-paint='float']#{$hover}) {
     --s-ring: var(--p1-hover-ring);
     --s-drop: var(--p1-drop-hover);
   }
 
   // Press: the surface is pushed in, so its drop shadow goes and an inner shadow appears.
-  :where(.ru-interactive[data-layer][data-press]:not([data-disabled])) {
+  :where(.ruby-interactive[data-layer][data-press]:not([data-disabled])) {
     --s-drop: drop-shadow(0 0 0 transparent);
     --s-hl: transparent;
     --s-inset: var(--n1-inset);
   }
-  :where(.ru-interactive[data-layer='1']#{$pillow}[data-press]:not([data-disabled])) {
+  :where(.ruby-interactive[data-layer='1']#{$pillow}[data-press]:not([data-disabled])) {
     --s-inset: var(--pri-press-inset);
   }
   // Quiet surfaces only deepen their tint on hover and press.
-  :where(.ru-interactive[data-layer='1'][data-paint='quiet']:is(#{$hover}, [data-press]:not([data-disabled]))) {
+  :where(.ruby-interactive[data-layer='1'][data-paint='quiet']:is(#{$hover}, [data-press]:not([data-disabled]))) {
     --s-top: var(--quiet-fill-hover);
     --s-bot: var(--quiet-fill-hover);
   }
@@ -204,8 +204,8 @@ $surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-m
     box-shadow: none !important;
   }
 
-  .ru-shape,
-  .ru-shape-ring {
+  .ruby-shape,
+  .ruby-shape-ring {
     position: absolute;
     left: 0;
     top: 0;
@@ -216,7 +216,7 @@ $surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-m
     overflow: visible;
     pointer-events: none;
   }
-  .ru-shape {
+  .ruby-shape {
     filter: var(--s-drop);
     // Visibility (see the unpainted query below) shows at once and hides only after the slowest
     // paint fade, so fading out to no paint still plays.
@@ -243,20 +243,20 @@ $surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-m
   // look the same as none, but each still costs a filter pass per shape on every raster. The
   // queries read the host's --s-* values; browsers without style queries paint as before.
   @container style(--s-inset: transparent) {
-    .ru-shape .s-inset { display: none; }
+    .ruby-shape .s-inset { display: none; }
   }
   @container style(--s-drop: drop-shadow(0 0 0 transparent)) {
-    .ru-shape { filter: none; }
+    .ruby-shape { filter: none; }
   }
   // A surface with no paint at all (a ghost control at rest) is hidden, not removed, so its stop
   // and stroke transitions keep running and hover fades in and out as before.
   @container style(--s-top: transparent) and style(--s-bot: transparent) and style(--s-ring: transparent) and
     style(--s-hl: transparent) and style(--s-shade: transparent) and style(--s-inset: transparent) {
-    .ru-shape { visibility: hidden; }
+    .ruby-shape { visibility: hidden; }
   }
 
   // Shared paint definitions stay outside the layout.
-  .ru-shape-defs {
+  .ruby-shape-defs {
     position: absolute;
     pointer-events: none;
     radialGradient stop { stop-color: #fff; }
@@ -264,7 +264,7 @@ $surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-m
 
   // Focus ring that follows the outline. Shown on keyboard focus, or when a component sets
   // `--s-focus: 1` (fields on :focus-within, for example).
-  .ru-shape-ring {
+  .ruby-shape-ring {
     fill: none;
     stroke: var(--focus);
     stroke-width: var(--focus-width);
@@ -277,8 +277,8 @@ $surface-transition: filter var(--t-hover) var(--ease-out), visibility var(--t-m
   }
 
   // Popups stay on top: a surface holding an open popup rises above its siblings. ng-primitives
-  // marks open triggers with data-open; use data-ru-open for anything else that opens in place.
-  [data-shaped]:has([data-open], [data-ru-open]) {
+  // marks open triggers with data-open; use data-ruby-open for anything else that opens in place.
+  [data-shaped]:has([data-open], [data-ruby-open]) {
     z-index: var(--z-lift);
   }
 }

@@ -1,8 +1,8 @@
 ---
 name: Meter
 group: Data display
-classes: [RuMeter]
-selectors: [ru-meter]
+classes: [RubyMeter]
+selectors: [ruby-meter]
 showcase: /disp-meter
 summary: A gauge for a known range, such as quota used, that turns warning and danger at set thresholds; reach for it when the value is a level, not work in progress
 layer: −1 well (bar track)
@@ -24,12 +24,12 @@ danger at `danger`.
 ## Quick start
 
 ```ts
-import { RuMeter } from '@reazndev/ruby-ui';
-// imports: [RuMeter]
+import { RubyMeter } from '@reazndev/ruby-ui';
+// imports: [RubyMeter]
 ```
 
 ```html
-<ru-meter [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
+<ruby-meter [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
 ```
 
 ## API
@@ -37,7 +37,7 @@ import { RuMeter } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-meter` | `value: number = 0`<br>`min: number = 0`<br>`max: number = 100`<br>`warn: number \| undefined = undefined`<br>`danger: number \| undefined = undefined`<br>`variant: 'bar' \| 'gauge' = 'bar'`<br>`showValue: boolean = true` |
+| `ruby-meter` | `value: number = 0`<br>`min: number = 0`<br>`max: number = 100`<br>`warn: number \| undefined = undefined`<br>`danger: number \| undefined = undefined`<br>`variant: 'bar' \| 'gauge' = 'bar'`<br>`showValue: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -58,13 +58,13 @@ import { RuMeter } from '@reazndev/ruby-ui';
 ```html
 <!-- Quota: the raw numbers in text, the meter for the shape -->
 <div class="row"><span>Storage</span><span>{{ used() }} of 20 GB</span></div>
-<ru-meter [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
+<ruby-meter [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
 
 <!-- Half gauge -->
-<ru-meter variant="gauge" [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
+<ruby-meter variant="gauge" [value]="used()" [max]="20" [warn]="15" [danger]="18" aria-label="Storage" />
 
 <!-- No thresholds: the fill stays ruby -->
-<ru-meter [value]="fill()" aria-label="Disk" />
+<ruby-meter [value]="fill()" aria-label="Disk" />
 ```
 
 ## Design advice

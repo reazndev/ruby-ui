@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, numberAttribute } from '@angular/core';
-import { RuSlidingNumber } from '../effects/sliding-number';
+import { RubySlidingNumber } from '../effects/sliding-number';
 
 /** Status colors from the theme, plus neutral gray and the ruby accent. */
-export type RuTone = 'neutral' | 'accent' | 'success' | 'warning' | 'info' | 'danger';
+export type RubyTone = 'neutral' | 'accent' | 'success' | 'warning' | 'info' | 'danger';
 
 /** Tone → CSS custom properties, shared by badges and chips. Neutral and accent map to gray and ruby. */
-export const RU_TONE_STYLES = `
+export const RUBY_TONE_STYLES = `
   [data-tone] { --t-solid: var(--gray-700); --t-fg: var(--fg-2); --t-bg: var(--gray-200); --t-on: var(--gray-on); }
   [data-tone='accent'] { --t-solid: var(--ruby-700); --t-fg: var(--ruby-900); --t-bg: var(--ruby-200); --t-on: var(--ruby-on); }
   [data-tone='success'] { --t-solid: var(--success); --t-fg: var(--success-fg); --t-bg: var(--success-bg); --t-on: var(--success-on); }
@@ -18,28 +18,28 @@ export const RU_TONE_STYLES = `
  * A small raised pill for a count or status, with a gradient cap and top highlight. Counts roll with
  * the sliding number; above `max` they show `max+`.
  *
- *   <ru-badge [count]="unread()" tone="accent" />
- *   <ru-badge tone="success">Live</ru-badge>
+ *   <ruby-badge [count]="unread()" tone="accent" />
+ *   <ruby-badge tone="success">Live</ruby-badge>
  */
 @Component({
-  selector: 'ru-badge',
-  imports: [RuSlidingNumber],
+  selector: 'ruby-badge',
+  imports: [RubySlidingNumber],
   template: `
     @if (count() !== undefined) {
-      <span class="ru-badge-count">
-        <ru-sliding-number [value]="shown()" />
+      <span class="ruby-badge-count">
+        <ruby-sliding-number [value]="shown()" />
         @if (over()) {
           <span>+</span>
         }
       </span>
     }
-    <span class="ru-badge-label"><ng-content /></span>
+    <span class="ruby-badge-label"><ng-content /></span>
   `,
-  host: { class: 'ru-badge', '[attr.data-tone]': 'tone()' },
+  host: { class: 'ruby-badge', '[attr.data-tone]': 'tone()' },
   styles: [
-    RU_TONE_STYLES,
+    RUBY_TONE_STYLES,
     `
-      .ru-badge {
+      .ruby-badge {
         box-sizing: border-box;
         display: inline-flex;
         align-items: center;
@@ -61,22 +61,22 @@ export const RU_TONE_STYLES = `
           0 0 0 0.5px color-mix(in oklab, var(--t-solid), #000 30%),
           0 1px 2px rgb(var(--ink) / calc(0.18 * var(--depth)));
       }
-      .ru-badge-count { display: inline-flex; }
+      .ruby-badge-count { display: inline-flex; }
       /* Trim to cap height so the capitals sit centred in the pill whatever ascent and descent the
          loaded font reports. Without it a fallback font (Figtree blocked) sits 1.5px high. */
-      .ru-badge-label { text-box: trim-both cap alphabetic; }
-      .ru-badge-label:empty { display: none; }
+      .ruby-badge-label { text-box: trim-both cap alphabetic; }
+      .ruby-badge-label:empty { display: none; }
     `,
   ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuBadge {
+export class RubyBadge {
   readonly count = input<number | undefined, unknown>(undefined, {
     transform: (v) => (v === undefined || v === null || v === '' ? undefined : numberAttribute(v, 0)),
   });
   readonly max = input(99, { transform: numberAttribute });
-  readonly tone = input<RuTone>('neutral');
+  readonly tone = input<RubyTone>('neutral');
 
   protected readonly over = computed(() => (this.count() ?? 0) > this.max());
   protected readonly shown = computed(() => Math.min(this.count() ?? 0, this.max()));

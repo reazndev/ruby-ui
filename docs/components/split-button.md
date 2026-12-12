@@ -1,8 +1,8 @@
 ---
 name: Split button
 group: Actions
-classes: [RuSplitButton]
-selectors: [ru-split-button]
+classes: [RubySplitButton]
+selectors: [ruby-split-button]
 showcase: /act-split-button
 summary: A main action joined to a menu toggle, for one primary action with a few related variants
 layer: one group surface the two halves share, the +1 ruby cap (primary) or a quiet fill (secondary)
@@ -12,7 +12,7 @@ related: [button, button-group, menu, icon-button]
 # Split button
 
 A main action and a menu toggle joined into one pill by a hairline seam. The toggle opens a
-`<ru-menu>` on the shared overlay stack, aligned to the trailing edge.
+`<ruby-menu>` on the shared overlay stack, aligned to the trailing edge.
 
 ## Use it when / not when
 
@@ -26,20 +26,20 @@ A main action and a menu toggle joined into one pill by a hairline seam. The tog
 ## Quick start
 
 ```ts
-import { RuMenu, RuMenuItem, RuSplitButton } from '@reazndev/ruby-ui';
-// imports: [RuSplitButton, RuMenu, RuMenuItem]
+import { RubyMenuImports, RubySplitButton } from '@reazndev/ruby-ui';
+// imports: [RubySplitButton, RubyMenuImports]
 ```
 
 ```html
-<ru-split-button variant="primary" [menu]="more" menuLabel="More deploy options" (action)="deploy()">
+<ruby-split-button variant="primary" [menu]="more" menuLabel="More deploy options" (action)="deploy()">
   Deploy
-</ru-split-button>
+</ruby-split-button>
 
 <ng-template #more>
-  <ru-menu>
-    <button ruMenuItem (click)="deployProd()">Deploy to production</button>
-    <button ruMenuItem (click)="schedule()">Schedule deploy</button>
-  </ru-menu>
+  <ruby-menu>
+    <button rubyMenuItem (click)="deployProd()">Deploy to production</button>
+    <button rubyMenuItem (click)="schedule()">Schedule deploy</button>
+  </ruby-menu>
 </ng-template>
 ```
 
@@ -48,7 +48,7 @@ import { RuMenu, RuMenuItem, RuSplitButton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-split-button` | `variant: 'primary' \| 'secondary' = 'primary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`disabled: boolean = false`<br>`menu: NgpOverlayContent<unknown> = required`<br>`menuLabel: string = 'More options'`<br>`(action): void` |
+| `ruby-split-button` | `variant: 'primary' \| 'secondary' = 'primary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`disabled: boolean = false`<br>`menu: NgpOverlayContent<unknown> = required`<br>`menuLabel: string = 'More options'`<br>`(action): void` |
 <!-- api:end -->
 
 ## Options
@@ -66,13 +66,13 @@ import { RuMenu, RuMenuItem, RuSplitButton } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Save, with format options in the menu -->
-<ru-split-button [menu]="formats" menuLabel="More save options" (action)="save()">Save</ru-split-button>
+<ruby-split-button [menu]="formats" menuLabel="More save options" (action)="save()">Save</ruby-split-button>
 
 <!-- Quiet and small, inside a dense form row -->
-<ru-split-button variant="secondary" size="sm" [menu]="exports" (action)="export()">Export</ru-split-button>
+<ruby-split-button variant="secondary" size="sm" [menu]="exports" (action)="export()">Export</ruby-split-button>
 
 <!-- Disabled as a whole until the form is ready -->
-<ru-split-button [disabled]="!ready()" [menu]="more">Publish</ru-split-button>
+<ruby-split-button [disabled]="!ready()" [menu]="more">Publish</ruby-split-button>
 ```
 
 ## Design advice
@@ -95,5 +95,5 @@ import { RuMenu, RuMenuItem, RuSplitButton } from '@reazndev/ruby-ui';
 
 - Listen to `(action)`. There is no click output on the host.
 - `menu` is required and takes an `ng-template` reference, not a component.
-- Menu items must be `ruMenuItem` inside a `<ru-menu>`.
+- Menu items must be `rubyMenuItem` inside a `<ruby-menu>`.
 - `variant` defaults to `primary`, unlike Button (`secondary`).

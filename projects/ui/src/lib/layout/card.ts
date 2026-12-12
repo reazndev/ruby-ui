@@ -12,13 +12,13 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { setupInteractions } from 'ng-primitives/interactions';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { RuCorner, cornerNotchShape } from './kinds';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyCorner, cornerNotchShape } from './kinds';
 
 /** Marks the corner action of a card: the card's corner is cut around it with an even gap. */
-@Directive({ selector: '[ruCardAction]', host: { class: 'ru-card-action' } })
-export class RuCardAction {
+@Directive({ selector: '[rubyCardAction]', host: { class: 'ruby-card-action' } })
+export class RubyCardAction {
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
 }
 
@@ -27,7 +27,7 @@ const NOTCH = {
   'top-right': cornerNotchShape('top-right'),
   'bottom-right': cornerNotchShape('bottom-right'),
   'bottom-left': cornerNotchShape('bottom-left'),
-} satisfies Record<RuCorner, unknown>;
+} satisfies Record<RubyCorner, unknown>;
 
 function toCardLayer(value: unknown): -1 | 0 {
   return numberAttribute(value, -1) === 0 ? 0 : -1;
@@ -37,50 +37,50 @@ function toCardLayer(value: unknown): -1 | 0 {
  * A 20px-corner panel with header, body and footer slots: recessed (−1, the default) or flat on
  * the ground (0). Wells inside a card sit one step deeper on their own.
  *
- *   <ru-card>
- *     <div ruCardHeader>Usage</div>
+ *   <ruby-card>
+ *     <div rubyCardHeader>Usage</div>
  *     …body…
- *     <div ruCardFooter>…</div>
- *     <button ruCardAction …>+</button>     corner action: the card notches around it
- *   </ru-card>
+ *     <div rubyCardFooter>…</div>
+ *     <button rubyCardAction …>+</button>     corner action: the card notches around it
+ *   </ruby-card>
  *
- *   <a ruCard interactive href="…">…</a>   clickable: hover tightens the shadow, press pushes in
+ *   <a rubyCard interactive href="…">…</a>   clickable: hover tightens the shadow, press pushes in
  *
  * `notch` picks the corner for the action (default top-right). `notchTarget` notches around an
  * element outside the card instead, e.g. a hub button shared by bento cards.
  *
  * CSS: `--card-pad` and `--card-gap` space the slots, `--card-action` is the room the header keeps
  * for a top corner action, `--notch-gap` and `--notch-shoulder` tune the cut. The inner
- * `.ru-card-surface` is a flex column; give it another layout from the caller when the content
+ * `.ruby-card-surface` is a flex column; give it another layout from the caller when the content
  * needs one.
  */
 @Component({
-  selector: 'ru-card, [ruCard]',
-  imports: [RuShape, RuLayer],
+  selector: 'ruby-card, [rubyCard]',
+  imports: [RubyShape, RubyLayer],
   template: `
-    <div class="ru-card-surface" [ruShape]="kind()" [ruShapeTarget]="target()" [ruLayer]="layer()">
-      <ng-content select="[ruCardHeader]" />
+    <div class="ruby-card-surface" [rubyShape]="kind()" [rubyShapeTarget]="target()" [rubyLayer]="layer()">
+      <ng-content select="[rubyCardHeader]" />
       <ng-content />
-      <ng-content select="[ruCardFooter]" />
+      <ng-content select="[rubyCardFooter]" />
     </div>
-    <ng-content select="[ruCardAction]" />
+    <ng-content select="[rubyCardAction]" />
   `,
   host: {
-    class: 'ru-card',
-    '[class.ru-interactive]': 'interactive()',
+    class: 'ruby-card',
+    '[class.ruby-interactive]': 'interactive()',
     '[attr.data-notch]': 'target() ? notch() : null',
   },
   styleUrl: './card.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuCard {
+export class RubyCard {
   readonly layer = input<-1 | 0, unknown>(-1, { transform: toCardLayer });
   readonly interactive = input(false, { transform: booleanAttribute });
-  readonly notch = input<RuCorner>('top-right');
+  readonly notch = input<RubyCorner>('top-right');
   readonly notchTarget = input<HTMLElement | null>(null);
 
-  private readonly action = contentChild(RuCardAction);
+  private readonly action = contentChild(RubyCardAction);
   protected readonly target = computed(() => this.notchTarget() ?? this.action()?.el ?? null);
   protected readonly kind = computed(() => NOTCH[this.notch()]);
 
@@ -88,3 +88,5 @@ export class RuCard {
     setupInteractions({ hover: true, press: true, focusVisible: true, disabled: computed(() => !this.interactive()) });
   }
 }
+
+export const RubyCardImports = [RubyCard, RubyCardAction] as const;

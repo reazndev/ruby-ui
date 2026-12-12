@@ -1,48 +1,48 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButton, RuCard, RuEmptyState, RuEmptyStateVariant, RuSegmented, RuSwitch, RuToggle, ruInbox, ruPlus } from '@reazndev/ruby-ui';
+import { RubyButton, RubyCard, RubyEmptyState, RubyEmptyStateVariant, RubySegmented, RubySwitch, RubyToggle, rubyInbox, rubyPlus } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-fb-empty-state-page',
-  imports: [SC_KIT, RuEmptyState, RuButton, RuCard, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubyEmptyState, RubyButton, RubyCard, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Empty state" lede="One icon, one line, one action.">
       <sc-versions>
         @for (v of variants; track v.variant) {
           <sc-version [name]="v.variant" [label]="v.label">
-            <ru-empty-state class="demo" [variant]="v.variant" [icon]="inbox" text="No issues yet">
-              <button ruButton size="sm" [variant]="v.variant === 'row' ? 'secondary' : 'primary'" [icon]="plus">New issue</button>
-            </ru-empty-state>
+            <ruby-empty-state class="demo" [variant]="v.variant" [icon]="inbox" text="No issues yet">
+              <button rubyButton size="sm" [variant]="v.variant === 'row' ? 'secondary' : 'primary'" [icon]="plus">New issue</button>
+            </ruby-empty-state>
           </sc-version>
         }
       </sc-versions>
 
       <sc-section title="Live">
         <div class="controls">
-          <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'well')" aria-label="Variant">
-            <button ruToggle="well">well</button>
-            <button ruToggle="badge">badge</button>
-            <button ruToggle="row">row</button>
-          </ru-segmented>
-          <ru-switch [(checked)]="showAction">Action</ru-switch>
-          <ru-switch [(checked)]="inCard">Inside card</ru-switch>
+          <ruby-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'well')" aria-label="Variant">
+            <button rubyToggle="well">well</button>
+            <button rubyToggle="badge">badge</button>
+            <button rubyToggle="row">row</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="showAction">Action</ruby-switch>
+          <ruby-switch [(checked)]="inCard">Inside card</ruby-switch>
         </div>
         <div class="live-wrap">
           @if (inCard()) {
-            <ru-card>
-              <ru-empty-state class="demo" [variant]="variant()" [icon]="inbox" text="No deployments match this filter yet">
+            <ruby-card>
+              <ruby-empty-state class="demo" [variant]="variant()" [icon]="inbox" text="No deployments match this filter yet">
                 @if (showAction()) {
-                  <button ruButton size="sm" [variant]="variant() === 'row' ? 'secondary' : 'primary'" [icon]="plus">New deploy</button>
+                  <button rubyButton size="sm" [variant]="variant() === 'row' ? 'secondary' : 'primary'" [icon]="plus">New deploy</button>
                 }
-              </ru-empty-state>
-            </ru-card>
+              </ruby-empty-state>
+            </ruby-card>
           } @else {
-            <ru-empty-state class="demo" [variant]="variant()" [icon]="inbox" text="No deployments match this filter yet">
+            <ruby-empty-state class="demo" [variant]="variant()" [icon]="inbox" text="No deployments match this filter yet">
               @if (showAction()) {
-                <button ruButton size="sm" [variant]="variant() === 'row' ? 'secondary' : 'primary'" [icon]="plus">New deploy</button>
+                <button rubyButton size="sm" [variant]="variant() === 'row' ? 'secondary' : 'primary'" [icon]="plus">New deploy</button>
               }
-            </ru-empty-state>
+            </ruby-empty-state>
           }
         </div>
       </sc-section>
@@ -55,12 +55,12 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class FbEmptyStatePage {
-  protected readonly inbox = ruInbox;
-  protected readonly plus = ruPlus;
-  protected readonly variant = signal<RuEmptyStateVariant>('row');
+  protected readonly inbox = rubyInbox;
+  protected readonly plus = rubyPlus;
+  protected readonly variant = signal<RubyEmptyStateVariant>('row');
   protected readonly showAction = signal(true);
   protected readonly inCard = signal(true);
-  protected readonly variants: { variant: RuEmptyStateVariant; label: string }[] = [
+  protected readonly variants: { variant: RubyEmptyStateVariant; label: string }[] = [
     { variant: 'well', label: 'Recessed well, default' },
     { variant: 'badge', label: 'Raised badge' },
     { variant: 'row', label: 'Single row' },

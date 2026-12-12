@@ -1,8 +1,8 @@
 ---
 name: Top bar
 group: Navigation
-classes: [RuTopBar]
-selectors: [ru-top-bar]
+classes: [RubyTopBar]
+selectors: [ruby-top-bar]
 showcase: /nav-top-bar
 summary: Sticky floating header that hides while the user scrolls down and returns on scroll up; reach for it over long scrolling content
 layer: +1 (floating pill)
@@ -27,21 +27,21 @@ scrolls down, so the content gets the full screen.
 ## Quick start
 
 ```ts
-import { RuIconButton, RuTopBar, ruBell, ruSearch } from '@reazndev/ruby-ui';
-// imports: [RuTopBar, RuIconButton]
+import { RubyButtonImports, RubyTopBar, rubyBell, rubySearch } from '@reazndev/ruby-ui';
+// imports: [RubyTopBar, RubyButtonImports]
 
-readonly ruSearch = ruSearch;
-readonly ruBell = ruBell;
+readonly rubySearch = rubySearch;
+readonly rubyBell = rubyBell;
 ```
 
 ```html
 <div #scroller class="screen">
-  <ru-top-bar [scrollTarget]="scroller">
+  <ruby-top-bar [scrollTarget]="scroller">
     <nav aria-label="Main">…</nav>
     <span class="grow"></span>
-    <button ruIconButton round [icon]="ruSearch" aria-label="Search"></button>
-    <button ruIconButton round [icon]="ruBell" aria-label="Notifications"></button>
-  </ru-top-bar>
+    <button rubyIconButton round [icon]="rubySearch" aria-label="Search"></button>
+    <button rubyIconButton round [icon]="rubyBell" aria-label="Notifications"></button>
+  </ruby-top-bar>
   …content…
 </div>
 ```
@@ -51,7 +51,7 @@ readonly ruBell = ruBell;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-top-bar` | `scrollTarget: HTMLElement \| null = null`<br>`hideOnScroll: boolean = true` |
+| `ruby-top-bar` | `scrollTarget: HTMLElement \| null = null`<br>`hideOnScroll: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -65,13 +65,13 @@ readonly ruBell = ruBell;
 
 ```html
 <!-- Page scroll: follow the window -->
-<ru-top-bar>
+<ruby-top-bar>
   <span>Ruby Labs</span>
-  <button ruIconButton round [icon]="ruBell" aria-label="Notifications"></button>
-</ru-top-bar>
+  <button rubyIconButton round [icon]="rubyBell" aria-label="Notifications"></button>
+</ruby-top-bar>
 
 <!-- Always visible, e.g. when search lives in the bar -->
-<ru-top-bar [scrollTarget]="scroller" [hideOnScroll]="false">…</ru-top-bar>
+<ruby-top-bar [scrollTarget]="scroller" [hideOnScroll]="false">…</ruby-top-bar>
 ```
 
 ## Design advice

@@ -1,8 +1,8 @@
 ---
 name: File upload
 group: Form controls
-classes: [RuDropzone, RuFileList, RuFileItem]
-selectors: [ru-dropzone, ru-file-list, ru-file-item]
+classes: [RubyDropzone, RubyFileList, RubyFileItem]
+selectors: [ruby-dropzone, ruby-file-list, ruby-file-item]
 showcase: /field-upload
 summary: Take files by drop, paste or picker, and list each one with progress, size, errors and remove
 layer: −1 (dropzone well and file rows)
@@ -11,8 +11,8 @@ related: [progress, inline-alert, button, field]
 
 # File upload
 
-A `ru-dropzone` well that picks or receives files and emits them, plus a `ru-file-list` of
-`ru-file-item` rows that you fill in and drive with progress and errors.
+A `ruby-dropzone` well that picks or receives files and emits them, plus a `ruby-file-list` of
+`ruby-file-item` rows that you fill in and drive with progress and errors.
 
 ## Use it when / not when
 
@@ -24,18 +24,18 @@ A `ru-dropzone` well that picks or receives files and emits them, plus a `ru-fil
 ## Quick start
 
 ```ts
-import { RuDropzone, RuFileItem, RuFileList } from '@reazndev/ruby-ui';
-// imports: [RuDropzone, RuFileList, RuFileItem]
+import { RubyFileUploadImports } from '@reazndev/ruby-ui';
+// imports: [RubyFileUploadImports]
 ```
 
 ```html
-<ru-dropzone multiple accept="image/*" (selected)="add($event)" (rejected)="reject($event)" />
+<ruby-dropzone multiple accept="image/*" (selected)="add($event)" (rejected)="reject($event)" />
 
-<ru-file-list>
+<ruby-file-list>
   @for (f of files(); track f.id) {
-    <ru-file-item [name]="f.name" [size]="f.size" [progress]="f.progress" (remove)="remove(f.id)" />
+    <ruby-file-item [name]="f.name" [size]="f.size" [progress]="f.progress" (remove)="remove(f.id)" />
   }
-</ru-file-list>
+</ruby-file-list>
 ```
 
 The dropzone keeps no files. `selected` emits what was dropped or picked; your code adds those to
@@ -46,9 +46,9 @@ the list and runs the upload.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-dropzone` (RuDropzone) | `accept: string[] \| undefined = undefined`<br>`multiple: boolean = false`<br>`maxFileSize: number \| undefined = undefined`<br>`disabled: boolean = false`<br>`variant: 'well' \| 'row' = 'well'`<br>`label: string = 'Drop files or browse'`<br>`(selected): FileList \| null`<br>`(rejected): NgpFileRejection[]` |
-| `ru-file-list` (RuFileList) | – |
-| `ru-file-item` (RuFileItem) | `name: string = required`<br>`size: number = –`<br>`progress: number \| null = null`<br>`error: string \| null = null`<br>`(remove): void` |
+| `ruby-dropzone` (RubyDropzone) | `accept: string[] \| undefined = undefined`<br>`multiple: boolean = false`<br>`maxFileSize: number \| undefined = undefined`<br>`disabled: boolean = false`<br>`variant: 'well' \| 'row' = 'well'`<br>`label: string = 'Drop files or browse'`<br>`(selected): FileList \| null`<br>`(rejected): NgpFileRejection[]` |
+| `ruby-file-list` (RubyFileList) | – |
+| `ruby-file-item` (RubyFileItem) | `name: string = required`<br>`size: number = –`<br>`progress: number \| null = null`<br>`error: string \| null = null`<br>`(remove): void` |
 <!-- api:end -->
 
 ## Options
@@ -81,13 +81,13 @@ async add(list: FileList | null) {
 
 ```html
 <!-- Rejected files go on the list with an error, not in a toast -->
-<ru-dropzone multiple maxFileSize="5000000" (rejected)="reject($event)" />
-<ru-file-item [name]="f.name" [error]="f.error" />
+<ruby-dropzone multiple maxFileSize="5000000" (rejected)="reject($event)" />
+<ruby-file-item [name]="f.name" [error]="f.error" />
 
 <!-- Your own words in the zone -->
-<ru-dropzone>
+<ruby-dropzone>
   <span>Drop a PDF contract here</span>
-</ru-dropzone>
+</ruby-dropzone>
 ```
 
 ## Design advice

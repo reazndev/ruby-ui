@@ -1,8 +1,8 @@
 ---
 name: Progress
 group: Data display
-classes: [RuProgress]
-selectors: [ru-progress]
+classes: [RubyProgress]
+selectors: [ruby-progress]
 showcase: /disp-progress
 summary: A linear or ring progress indicator for a task with a known percent, or indeterminate when the length is unknown; reach for it while someone waits on work
 layer: −1 well (bar track); none for the ring
@@ -24,13 +24,13 @@ travels the track.
 ## Quick start
 
 ```ts
-import { RuProgress } from '@reazndev/ruby-ui';
-// imports: [RuProgress]
+import { RubyProgress } from '@reazndev/ruby-ui';
+// imports: [RubyProgress]
 ```
 
 ```html
-<ru-progress [value]="42" aria-label="Upload" />
-<ru-progress variant="ring" [value]="done()" [max]="total()" showValue aria-label="Upload" />
+<ruby-progress [value]="42" aria-label="Upload" />
+<ruby-progress variant="ring" [value]="done()" [max]="total()" showValue aria-label="Upload" />
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuProgress } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-progress` | `value: number \| null = null`<br>`min: number = 0`<br>`max: number = 100`<br>`variant: 'bar' \| 'ring' = 'bar'`<br>`size: number = 48`<br>`showValue: boolean = false` |
+| `ruby-progress` | `value: number \| null = null`<br>`min: number = 0`<br>`max: number = 100`<br>`variant: 'bar' \| 'ring' = 'bar'`<br>`size: number = 48`<br>`showValue: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -58,13 +58,13 @@ import { RuProgress } from '@reazndev/ruby-ui';
 ```html
 <!-- Label and percent in text, the bar for the shape -->
 <div class="row"><span>Uploading report.pdf</span><span>{{ pct() }}%</span></div>
-<ru-progress [value]="pct()" aria-label="Uploading report.pdf" />
+<ruby-progress [value]="pct()" aria-label="Uploading report.pdf" />
 
 <!-- Unknown length -->
-<ru-progress aria-label="Syncing" />
+<ruby-progress aria-label="Syncing" />
 
 <!-- Ring, larger, with the value in the middle -->
-<ru-progress variant="ring" [value]="done()" [max]="total()" [size]="72" showValue aria-label="Upload" />
+<ruby-progress variant="ring" [value]="done()" [max]="total()" [size]="72" showValue aria-label="Upload" />
 ```
 
 ## Design advice
@@ -78,7 +78,7 @@ import { RuProgress } from '@reazndev/ruby-ui';
 
 - ARIA comes from ng-primitives: `role="progressbar"` with the value, min and max. Indeterminate
   state is handled there too.
-- Give every instance an accessible name with `aria-label`. The showcase and `ru-stat` always do.
+- Give every instance an accessible name with `aria-label`. The showcase and `ruby-stat` always do.
 - The ring's percent text is hidden from screen readers; the progressbar still exposes the value.
 - Motion: the fill slides to each new value, the ring arc sweeps, and indeterminate shimmer loops.
   At Instant the value jumps and the indeterminate state rests in the middle.

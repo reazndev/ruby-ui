@@ -76,7 +76,7 @@ export interface FusedPart {
   readonly row: HTMLElement;
   /** The submenu's surface. */
   readonly panel: HTMLElement;
-  /** The length that runs 0 (folded into the row) … 1 (open), animated with `RuShape.animateTo()`. */
+  /** The length that runs 0 (folded into the row) … 1 (open), animated with `RubyShape.animateTo()`. */
   readonly progress: string;
   /** Row and panel as last measured, so the part can fold away after the submenu has left the DOM. */
   boxes: { row: Rect; panel: Rect } | null;

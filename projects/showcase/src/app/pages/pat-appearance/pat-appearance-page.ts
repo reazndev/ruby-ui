@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuAppearanceLook, RuAppearanceSettings } from '@reazndev/ruby-ui';
+import { RubyAppearanceLook, RubyAppearanceSettings } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-pat-appearance-page',
-  imports: [SC_KIT, RuAppearanceSettings],
+  imports: [SC_KIT, RubyAppearanceSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Theme and motion" lede="Changes apply to the whole app at once.">
       <sc-versions>
         @for (v of looks; track v.look) {
           <sc-version [name]="v.look" [label]="v.label">
-            <ru-appearance-settings [look]="v.look" />
+            <ruby-appearance-settings [look]="v.look" />
           </sc-version>
         }
       </sc-versions>
@@ -19,7 +19,7 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class PatAppearancePage {
-  protected readonly looks: { look: RuAppearanceLook; label: string }[] = [
+  protected readonly looks: { look: RubyAppearanceLook; label: string }[] = [
     { look: 'tiles', label: 'Preview tiles, default' },
     { look: 'compact', label: 'Compact panel' },
   ];

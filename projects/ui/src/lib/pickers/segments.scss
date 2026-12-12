@@ -1,5 +1,5 @@
 // Segmented time and date fields. The surface is the field's own (a −1 pill); segments are text.
-.ru-segments {
+.ruby-segments {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -7,7 +7,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.ru-segment {
+.ruby-segment {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -29,30 +29,30 @@
   &[data-empty] {
     color: var(--fg-3);
   }
-  ru-sliding-number {
+  ruby-sliding-number {
     font: inherit;
   }
 }
-.ru-segments[data-disabled] {
+.ruby-segments[data-disabled] {
   opacity: var(--disabled-opacity);
   cursor: not-allowed;
 }
-.ru-segment-sep {
+.ruby-segment-sep {
   color: var(--fg-3);
   padding: 0 1px;
 }
 
 // Tint: the focused segment takes the selected tint.
-.ru-segments:not([data-look='thumb']) .ru-segment[data-focused] {
+.ruby-segments:not([data-look='thumb']) .ruby-segment[data-focused] {
   background: var(--selected-fill-hot);
   color: var(--fg);
 }
 
 // Thumb: a raised thumb springs between segments.
-.ru-segment-thumb {
+.ruby-segment-thumb {
   z-index: 0;
   border-radius: 8px;
 }
-.ru-segments[data-look='thumb'] .ru-segment[data-focused] {
+.ruby-segments[data-look='thumb'] .ruby-segment[data-focused] {
   color: var(--fg);
 }

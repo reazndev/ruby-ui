@@ -54,16 +54,16 @@ export function hoverZone(group: HTMLElement, itemSelector: string | (() => stri
 /**
  * Nearest-item hover for a toolbar, menu or tab bar:
  *
- *   <div ruHoverZone="button" (ruHoverZoneChange)="tip($event)">…</div>
+ *   <div rubyHoverZone="button" (rubyHoverZoneChange)="tip($event)">…</div>
  *
  * Items matching the selector get `data-hot`; the shared interaction styles treat it like hover.
  */
-@Directive({ selector: '[ruHoverZone]', exportAs: 'ruHoverZone' })
-export class RuHoverZone {
+@Directive({ selector: '[rubyHoverZone]', exportAs: 'rubyHoverZone' })
+export class RubyHoverZone {
   /** CSS selector for the items inside the group. */
-  readonly items = input.required<string>({ alias: 'ruHoverZone' });
+  readonly items = input.required<string>({ alias: 'rubyHoverZone' });
   /** The hot item, or null when the pointer leaves the group. */
-  readonly hotChange = output<HTMLElement | null>({ alias: 'ruHoverZoneChange' });
+  readonly hotChange = output<HTMLElement | null>({ alias: 'rubyHoverZoneChange' });
 
   private zone: HoverZone | null = null;
 

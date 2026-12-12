@@ -6,12 +6,12 @@ import { hostPixelEffect } from './effect';
 /**
  * Dithers the image, video or canvas inside the host down to a 2–4 color token palette.
  *
- *   <figure ruDither="atkinson" trigger="hover"><img src="…" alt="…" /></figure>
+ *   <figure rubyDither="atkinson" trigger="hover"><img src="…" alt="…" /></figure>
  */
-@Directive({ selector: '[ruDither]', exportAs: 'ruDither' })
-export class RuDither {
+@Directive({ selector: '[rubyDither]', exportAs: 'rubyDither' })
+export class RubyDither {
   readonly algorithm = input(DITHER_DEFAULTS.algorithm, {
-    alias: 'ruDither',
+    alias: 'rubyDither',
     transform: (v: DitherAlgorithm | '') => v || DITHER_DEFAULTS.algorithm,
   });
   /** Token names or CSS colors, sorted dark to light when drawn. */

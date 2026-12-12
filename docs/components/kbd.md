@@ -1,8 +1,8 @@
 ---
 name: Kbd
 group: Foundations
-classes: [RuKbd]
-selectors: [ru-kbd]
+classes: [RubyKbd]
+selectors: [ruby-kbd]
 showcase: /field-kbd
 summary: A keyboard shortcut hint of quiet keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held
 layer: +1 (flat keycaps, quiet paint)
@@ -24,13 +24,13 @@ Ctrl elsewhere, and a key pushes in while the user holds it.
 ## Quick start
 
 ```ts
-import { RuKbd } from '@reazndev/ruby-ui';
-// imports: [RuKbd]
+import { RubyKbd } from '@reazndev/ruby-ui';
+// imports: [RubyKbd]
 ```
 
 ```html
-<button ruButton>Search<ru-kbd keys="mod+k" /></button>
-<button ruButton variant="ghost">Copy link<ru-kbd keys="mod+shift+c" /></button>
+<button rubyButton>Search<ruby-kbd keys="mod+k" /></button>
+<button rubyButton variant="ghost">Copy link<ruby-kbd keys="mod+shift+c" /></button>
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuKbd } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-kbd` | `keys: string = required`<br>`platform: 'auto' \| 'apple' \| 'other' = 'auto'` |
+| `ruby-kbd` | `keys: string = required`<br>`platform: 'auto' \| 'apple' \| 'other' = 'auto'` |
 <!-- api:end -->
 
 ## Options
@@ -59,11 +59,11 @@ Key tokens in `keys`, joined with `+`:
 
 ```html
 <!-- Trailing shortcut in a menu item -->
-<button ruMenuItem>Rename<ru-kbd keys="r" /></button>
+<button rubyMenuItem>Rename<ruby-kbd keys="r" /></button>
 
 <!-- A shortcut list driven by the registered hotkeys (see hotkey) -->
 @for (b of hotkeys.active(); track b.shortcut) {
-  <div class="key"><ru-kbd [keys]="b.shortcut" />{{ b.label }}</div>
+  <div class="key"><ruby-kbd [keys]="b.shortcut" />{{ b.label }}</div>
 }
 ```
 

@@ -1,8 +1,8 @@
 ---
 name: Image
 group: Media
-classes: [RuImage]
-selectors: [ru-image]
+classes: [RubyImage]
+selectors: [ruby-image]
 showcase: /media-image
 summary: A photo at a fixed ratio with G2 corners and a skeleton while it loads; use it for every photo in a card, grid or row
 layer: none
@@ -25,12 +25,12 @@ A photo in a fixed-ratio frame with G2 corners, a skeleton while it loads and a 
 ## Quick start
 
 ```ts
-import { RuImage } from '@reazndev/ruby-ui';
-// imports: [RuImage]
+import { RubyImage } from '@reazndev/ruby-ui';
+// imports: [RubyImage]
 ```
 
 ```html
-<ru-image src="cover.jpg" alt="Dunes at dusk" ratio="7/5" />
+<ruby-image src="cover.jpg" alt="Dunes at dusk" ratio="7/5" />
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuImage } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-image` | `src: string = ''`<br>`alt: string = required`<br>`ratio: string \| number = '7/5'`<br>`lazy: boolean = true` |
+| `ruby-image` | `src: string = ''`<br>`alt: string = required`<br>`ratio: string \| number = '7/5'`<br>`lazy: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -56,18 +56,18 @@ Extra content (a caption, a badge) goes in the default slot and is laid over the
 
 ```html
 <!-- Card cover: caption laid over the photo (position it with your own CSS) -->
-<ru-image src="cover.jpg" alt="Dunes at dusk" ratio="4/5">
+<ruby-image src="cover.jpg" alt="Dunes at dusk" ratio="4/5">
   <span class="caption">Dunes</span>
-</ru-image>
+</ruby-image>
 
 <!-- Grid: one ratio for every cell -->
 <figure>
-  <ru-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
+  <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
   <figcaption>{{ c.alt }}</figcaption>
 </figure>
 
 <!-- Decorative texture: empty alt, nothing for screen readers to announce -->
-<ru-image src="texture.jpg" alt="" ratio="1" />
+<ruby-image src="texture.jpg" alt="" ratio="1" />
 ```
 
 ## Design advice

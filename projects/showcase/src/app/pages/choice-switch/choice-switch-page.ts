@@ -1,44 +1,44 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RuSwitch } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-switch-page',
-  imports: [SC_KIT, RuSwitch, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RubySwitch, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Switch" lede="The knob's icon morphs from a cross to a check; the knob stretches while pressed.">
-      <sc-section title="States">
+    <sc-page title="Switch" lede="Turn a setting on or off. The change takes effect immediately.">
+      <sc-section>
         <div class="rows">
-          <ru-switch [checked]="true">Auto-deploy</ru-switch>
-          <ru-switch>Preview comments</ru-switch>
-          <ru-switch disabled>Off and locked</ru-switch>
-          <ru-switch [checked]="true" disabled>On and locked</ru-switch>
+          <ruby-switch [checked]="true">Auto-deploy</ruby-switch>
+          <ruby-switch>Preview comments</ruby-switch>
+          <ruby-switch disabled>Off and locked</ruby-switch>
+          <ruby-switch [checked]="true" disabled>On and locked</ruby-switch>
         </div>
       </sc-section>
 
-      <sc-section title="Tweak">
+      <sc-section title="Playground">
+        <div class="controls">
+          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="long">Long label</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage rows">
-            <ru-switch [(checked)]="on" [disabled]="off()">{{ long() ? longLabel : 'Auto-deploy' }}</ru-switch>
-          </div>
-          <div class="controls">
-            <ru-switch [(checked)]="off">Disabled</ru-switch>
-            <ru-switch [(checked)]="long">Long label</ru-switch>
+            <ruby-switch [(checked)]="on" [disabled]="off()">{{ long() ? longLabel : 'Auto-deploy' }}</ruby-switch>
           </div>
         </div>
       </sc-section>
 
       <sc-section title="Without a label">
-        <ru-switch [checked]="true" aria-label="Sync" />
+        <ruby-switch [checked]="true" aria-label="Sync" />
       </sc-section>
 
       <sc-section title="Form control">
         <div class="col">
-          <ru-switch [formControl]="sync">Sync</ru-switch>
+          <ruby-switch [formControl]="sync">Sync</ruby-switch>
           <sc-readout [value]="value()" />
         </div>
       </sc-section>

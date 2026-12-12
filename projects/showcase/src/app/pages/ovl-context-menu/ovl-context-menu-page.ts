@@ -1,38 +1,38 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RU_MENU, RuIcon, RuKbd, RuLayer, RuShape, ruChevronRight, ruCopy, ruLayers, ruShare, ruTrash2 } from '@reazndev/ruby-ui';
+import { RubyMenuImports, RubyIcon, RubyKbd, RubyLayer, RubyShape, rubyChevronRight, rubyCopy, rubyLayers, rubyShare, rubyTrash2 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-ovl-context-menu-page',
-  imports: [SC_KIT, RU_MENU, RuIcon, RuKbd, RuShape, RuLayer],
+  imports: [SC_KIT, RubyMenuImports, RubyIcon, RubyKbd, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Context menu" lede="Right-click or long press. The menu grows from the pointer; a submenu grows out of its row.">
       <sc-section title="Canvas">
-        <div class="area" ruShape ruLayer="-1" [ruContextMenuTrigger]="canvas">Right-click or long press</div>
+        <div class="area" rubyShape rubyLayer="-1" [rubyContextMenuTrigger]="canvas">Right-click or long press</div>
       </sc-section>
     </sc-page>
 
     <ng-template #canvas>
-      <ru-context-menu>
-        <button ruMenuItem><ru-icon [icon]="copy" />Copy<ru-kbd keys="mod+c" /></button>
-        <button ruMenuItem><ru-icon [icon]="share" />Share<ru-kbd keys="mod+shift+s" /></button>
-        <button ruMenuItem [ruSubmenuTrigger]="arrange"><ru-icon [icon]="layers" />Arrange<ru-icon [icon]="chevronRight" /></button>
+      <ruby-context-menu>
+        <button rubyMenuItem><ruby-icon [icon]="copy" />Copy<ruby-kbd keys="mod+c" /></button>
+        <button rubyMenuItem><ruby-icon [icon]="share" />Share<ruby-kbd keys="mod+shift+s" /></button>
+        <button rubyMenuItem [rubySubmenuTrigger]="arrange"><ruby-icon [icon]="layers" />Arrange<ruby-icon [icon]="chevronRight" /></button>
         <hr />
-        <button ruMenuItemCheckbox [(checked)]="grid">Show grid</button>
-        <button ruMenuItemCheckbox [(checked)]="snap">Snap to grid</button>
+        <button rubyMenuItemCheckbox [(checked)]="grid">Show grid</button>
+        <button rubyMenuItemCheckbox [(checked)]="snap">Snap to grid</button>
         <hr />
-        <button ruMenuItem danger disabled><ru-icon [icon]="trash" />Delete<ru-kbd keys="mod+backspace" /></button>
-      </ru-context-menu>
+        <button rubyMenuItem danger disabled><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace" /></button>
+      </ruby-context-menu>
     </ng-template>
 
     <ng-template #arrange>
-      <ru-menu>
-        <button ruMenuItem>Bring to front<ru-kbd keys="mod+shift+]" /></button>
-        <button ruMenuItem>Bring forward<ru-kbd keys="mod+]" /></button>
-        <button ruMenuItem>Send backward<ru-kbd keys="mod+[" /></button>
-        <button ruMenuItem>Send to back<ru-kbd keys="mod+shift+[" /></button>
-      </ru-menu>
+      <ruby-menu>
+        <button rubyMenuItem>Bring to front<ruby-kbd keys="mod+shift+]" /></button>
+        <button rubyMenuItem>Bring forward<ruby-kbd keys="mod+]" /></button>
+        <button rubyMenuItem>Send backward<ruby-kbd keys="mod+[" /></button>
+        <button rubyMenuItem>Send to back<ruby-kbd keys="mod+shift+[" /></button>
+      </ruby-menu>
     </ng-template>
   `,
   styles: `
@@ -52,9 +52,9 @@ import { SC_KIT } from '../../kit/kit';
 export class OvlContextMenuPage {
   protected readonly grid = signal(true);
   protected readonly snap = signal(false);
-  protected readonly copy = ruCopy;
-  protected readonly share = ruShare;
-  protected readonly layers = ruLayers;
-  protected readonly chevronRight = ruChevronRight;
-  protected readonly trash = ruTrash2;
+  protected readonly copy = rubyCopy;
+  protected readonly share = rubyShare;
+  protected readonly layers = rubyLayers;
+  protected readonly chevronRight = rubyChevronRight;
+  protected readonly trash = rubyTrash2;
 }

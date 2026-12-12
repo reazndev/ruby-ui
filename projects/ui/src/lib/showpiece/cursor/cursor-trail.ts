@@ -10,21 +10,21 @@ import {
   numberAttribute,
   viewChildren,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
-import { RuLayer } from '../../foundations/shape/layer';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuIcon } from '../../icons/icon';
-import { RuIconData } from '../../icons/format';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyIcon } from '../../icons/icon';
+import { RubyIconData } from '../../icons/format';
 import { g2Box } from './g2';
 
 /**
  * - `photo`: G2-clipped photos pop up along the path, tilted toward the travel, and shrink away.
  * - `icon`: raised round chips holding icons.
  */
-export type RuCursorTrailVariant = 'photo' | 'icon';
+export type RubyCursorTrailVariant = 'photo' | 'icon';
 
 /** Pointer travel in px between two drops, and the item size, per variant. */
-const SPEC: Record<RuCursorTrailVariant, { every: number; w: number; h: number; r: number }> = {
+const SPEC: Record<RubyCursorTrailVariant, { every: number; w: number; h: number; r: number }> = {
   photo: { every: 84, w: 104, h: 128, r: 16 },
   icon: { every: 52, w: 44, h: 44, r: 22 },
 };
@@ -35,12 +35,12 @@ const SPEC: Record<RuCursorTrailVariant, { every: number; w: number; h: number; 
  * and off at Instant.
  *
  *   <section class="hero">                         position: relative
- *     <ru-cursor-trail [images]="covers" />
+ *     <ruby-cursor-trail [images]="covers" />
  *   </section>
  */
 @Component({
-  selector: 'ru-cursor-trail',
-  imports: [RuShape, RuLayer, RuIcon],
+  selector: 'ruby-cursor-trail',
+  imports: [RubyShape, RubyLayer, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './cursor-trail.scss',
   template: `
@@ -52,9 +52,9 @@ const SPEC: Record<RuCursorTrailVariant, { every: number; w: number; h: number; 
             <svg class="edge" [attr.viewBox]="'0 0 ' + spec().w + ' ' + spec().h"><path transform="translate(.75 .75)" [attr.d]="edge()" /></svg>
           }
           @default {
-            <span class="chip" ruShape ruLayer="1" ruPaint="control" [class.ruby]="$index % 3 === 0">
+            <span class="chip" rubyShape rubyLayer="1" rubyPaint="control" [class.ruby]="$index % 3 === 0">
               @if (slot.icon) {
-                <ru-icon [icon]="slot.icon" />
+                <ruby-icon [icon]="slot.icon" />
               }
             </span>
           }
@@ -62,14 +62,14 @@ const SPEC: Record<RuCursorTrailVariant, { every: number; w: number; h: number; 
       </span>
     }
   `,
-  host: { class: 'ru-cursor-trail', 'aria-hidden': 'true', '[attr.data-variant]': 'variant()' },
+  host: { class: 'ruby-cursor-trail', 'aria-hidden': 'true', '[attr.data-variant]': 'variant()' },
 })
-export class RuCursorTrail {
-  readonly variant = input<RuCursorTrailVariant>('photo');
+export class RubyCursorTrail {
+  readonly variant = input<RubyCursorTrailVariant>('photo');
   /** Photo URLs for `photo`. */
   readonly images = input<readonly string[]>([]);
   /** Icons for `icon`. */
-  readonly icons = input<readonly RuIconData[]>([]);
+  readonly icons = input<readonly RubyIconData[]>([]);
   /** Items on screen at once. */
   readonly max = input(8, { transform: numberAttribute });
 
@@ -88,7 +88,7 @@ export class RuCursorTrail {
   });
 
   private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
 
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
@@ -137,7 +137,7 @@ export class RuCursorTrail {
     item.style.left = `${x - w / 2}px`;
     item.style.top = `${y - h / 2}px`;
     item.style.zIndex = String(z);
-    const life = this.motion.ms(RU_DURATION.morph * 2.4);
+    const life = this.motion.ms(RUBY_DURATION.morph * 2.4);
     // Tilt toward the travel, up to 10°.
     const tilt = Math.max(-10, Math.min(10, dx * 0.4));
     const at = (scale: number, rot: number) => `rotate(${rot}deg) scale(${scale})`;
@@ -145,7 +145,7 @@ export class RuCursorTrail {
       [
         { transform: at(0, 0), opacity: 1, easing: this.motion.bouncy, offset: 0 },
         { transform: at(1, tilt), opacity: 1, easing: 'linear', offset: 0.32 },
-        { transform: at(1, tilt), opacity: 1, easing: RU_EASE.io, offset: 0.62 },
+        { transform: at(1, tilt), opacity: 1, easing: RUBY_EASE.io, offset: 0.62 },
         { transform: at(0.2, tilt * 0.5), opacity: 0, offset: 1 },
       ],
       { duration: life },

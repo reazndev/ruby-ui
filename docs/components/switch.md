@@ -1,8 +1,8 @@
 ---
 name: Switch
 group: Form controls
-classes: [RuSwitch]
-selectors: [ru-switch]
+classes: [RubySwitch]
+selectors: [ruby-switch]
 showcase: /choice-switch
 summary: An on/off toggle for a setting that takes effect as soon as it is flipped
 layer: −1 (the track); the knob is +1
@@ -25,12 +25,12 @@ when on. The text is the label, placed before the track.
 ## Quick start
 
 ```ts
-import { RuSwitch } from '@reazndev/ruby-ui';
-// imports: [RuSwitch]
+import { RubySwitch } from '@reazndev/ruby-ui';
+// imports: [RubySwitch]
 ```
 
 ```html
-<ru-switch [(checked)]="autoDeploy">Auto-deploy</ru-switch>
+<ruby-switch [(checked)]="autoDeploy">Auto-deploy</ruby-switch>
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuSwitch } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-switch` | `disabled: boolean = false`<br>`[(checked)]: boolean = false`<br>`required: boolean = false` |
+| `ruby-switch` | `disabled: boolean = false`<br>`[(checked)]: boolean = false`<br>`required: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -54,13 +54,13 @@ import { RuSwitch } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Reactive form -->
-<ru-switch formControlName="sync">Sync</ru-switch>
+<ruby-switch formControlName="sync">Sync</ruby-switch>
 
 <!-- No visible label: the setting is named by its row -->
-<ru-switch [(checked)]="sync" aria-label="Sync" />
+<ruby-switch [(checked)]="sync" aria-label="Sync" />
 
 <!-- Long label wraps beside the track -->
-<ru-switch [(checked)]="deploy">Deploy every push to the main branch after checks pass</ru-switch>
+<ruby-switch [(checked)]="deploy">Deploy every push to the main branch after checks pass</ruby-switch>
 ```
 
 ## Design advice
@@ -79,4 +79,4 @@ import { RuSwitch } from '@reazndev/ruby-ui';
 
 ## Gotchas
 
-- Don't add a `ruLabel`; the text content is the label.
+- Don't add a `rubyLabel`; the text content is the label.

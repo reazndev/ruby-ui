@@ -1,20 +1,20 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
-  RuCursor,
-  RuCursorTrail,
-  RuCursorTrailVariant,
-  RuField,
-  RuInput,
-  RuShapeClip,
-  ruArrowUpRight,
-  ruHeart,
-  ruMove,
-  ruMusic,
-  ruPlus,
-  ruSearch,
-  ruSparkles,
-  ruStar,
-  ruZap,
+  RubyCursor,
+  RubyCursorTrail,
+  RubyCursorTrailVariant,
+  RubyField,
+  RubyInput,
+  RubyShapeClip,
+  rubyArrowUpRight,
+  rubyHeart,
+  rubyMove,
+  rubyMusic,
+  rubyPlus,
+  rubySearch,
+  rubySparkles,
+  rubyStar,
+  rubyZap,
 } from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
@@ -22,25 +22,25 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
 
 @Component({
   selector: 'sc-show2-cursor-page',
-  imports: [SHOW2_IMPORTS, RuCursor, RuCursorTrail, RuField, RuInput, RuShapeClip],
+  imports: [SHOW2_IMPORTS, RubyCursor, RubyCursorTrail, RubyField, RubyInput, RubyShapeClip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Cursor" lede="A follower that reacts to what it is over, and trails that follow the pointer. Mouse only.">
       <sc-section title="Follower">
-              <div class="region" ruShape ruLayer="-1" ruCursor>
+              <div class="region" rubyShape rubyLayer="-1" rubyCursor>
                 <a class="work" href="#" data-cursor-label="View" (click)="$event.preventDefault()">
-                  <span class="cover" ruShape><img ruShapeClip src="sig/cover-3.jpg" alt="Project cover" /></span>
-                  <span>Ruby Labs <ru-icon [icon]="arrow" /></span>
+                  <span class="cover" rubyShape><img rubyShapeClip src="sig/cover-3.jpg" alt="Project cover" /></span>
+                  <span>Ruby Labs <ruby-icon [icon]="arrow" /></span>
                 </a>
                 <div class="row">
-                  <button ruButton variant="primary" size="sm" [icon]="plus">Add</button>
-                  <button ruIconButton round [icon]="heart" aria-label="Like"></button>
-                  <button ruIconButton round [icon]="star" aria-label="Star"></button>
+                  <button rubyButton variant="primary" size="sm" [icon]="plus">Add</button>
+                  <button rubyIconButton round [icon]="heart" aria-label="Like"></button>
+                  <button rubyIconButton round [icon]="star" aria-label="Star"></button>
                 </div>
-                <ru-field>
-                  <ru-icon [icon]="search" />
-                  <input ruInput placeholder="Search" aria-label="Search" />
-                </ru-field>
+                <ruby-field>
+                  <ruby-icon [icon]="search" />
+                  <input rubyInput placeholder="Search" aria-label="Search" />
+                </ruby-field>
               </div>
       </sc-section>
 
@@ -48,9 +48,9 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
         <sc-versions id="trail">
           @for (v of trails; track v.name) {
             <sc-version [name]="v.name" [label]="v.label">
-              <div class="pad" ruShape ruLayer="-1">
-                <ru-icon class="hint" [icon]="move" />
-                <ru-cursor-trail [variant]="v.variant" [images]="covers" [icons]="icons" />
+              <div class="pad" rubyShape rubyLayer="-1">
+                <ruby-icon class="hint" [icon]="move" />
+                <ruby-cursor-trail [variant]="v.variant" [images]="covers" [icons]="icons" />
               </div>
             </sc-version>
           }
@@ -87,7 +87,7 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
     }
     .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .work span { display: inline-flex; align-items: center; gap: 4px; }
-    .work ru-icon { color: var(--fg-3); }
+    .work ruby-icon { color: var(--fg-3); }
     .row { display: flex; align-items: center; gap: 8px; }
     .pad {
       position: relative;
@@ -103,14 +103,14 @@ const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);
 })
 export class Show2CursorPage {
   protected readonly covers = COVERS;
-  protected readonly icons = [ruHeart, ruStar, ruSparkles, ruZap, ruMusic];
-  protected readonly arrow = ruArrowUpRight;
-  protected readonly plus = ruPlus;
-  protected readonly heart = ruHeart;
-  protected readonly star = ruStar;
-  protected readonly search = ruSearch;
-  protected readonly move = ruMove;
-  protected readonly trails: { name: string; label: string; variant: RuCursorTrailVariant }[] = [
+  protected readonly icons = [rubyHeart, rubyStar, rubySparkles, rubyZap, rubyMusic];
+  protected readonly arrow = rubyArrowUpRight;
+  protected readonly plus = rubyPlus;
+  protected readonly heart = rubyHeart;
+  protected readonly star = rubyStar;
+  protected readonly search = rubySearch;
+  protected readonly move = rubyMove;
+  protected readonly trails: { name: string; label: string; variant: RubyCursorTrailVariant }[] = [
     { name: 'photo', label: 'Photo trail (default)', variant: 'photo' },
     { name: 'icon', label: 'Icon trail', variant: 'icon' },
   ];

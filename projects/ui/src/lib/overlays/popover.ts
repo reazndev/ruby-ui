@@ -1,54 +1,56 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation } from '@angular/core';
 import { NgpPopover, NgpPopoverTrigger, providePopoverConfig } from 'ng-primitives/popover';
-import { RuLayer, RuShape } from '../foundations/shape';
+import { RubyLayer, RubyShape } from '../foundations/shape';
 import { floatConfig, floatMotion } from './float';
 
 /**
  * Opens a popover from this element.
  *
- *   <button [ruPopoverTrigger]="panel" ruPopoverTriggerPlacement="bottom">Share</button>
- *   <ng-template #panel><ru-popover>…</ru-popover></ng-template>
+ *   <button [rubyPopoverTrigger]="panel" rubyPopoverTriggerPlacement="bottom">Share</button>
+ *   <ng-template #panel><ruby-popover>…</ruby-popover></ng-template>
  *
  * Positioning, focus, Escape and outside clicks come from ng-primitives (floating-ui).
  */
 @Directive({
-  selector: '[ruPopoverTrigger]',
-  exportAs: 'ruPopoverTrigger',
+  selector: '[rubyPopoverTrigger]',
+  exportAs: 'rubyPopoverTrigger',
   providers: [floatConfig(providePopoverConfig, { offset: 8 })],
   hostDirectives: [
     {
       directive: NgpPopoverTrigger,
       inputs: [
-        'ngpPopoverTrigger: ruPopoverTrigger',
-        'ngpPopoverTriggerPlacement: ruPopoverTriggerPlacement',
-        'ngpPopoverTriggerOffset: ruPopoverTriggerOffset',
-        'ngpPopoverTriggerDisabled: ruPopoverTriggerDisabled',
-        'ngpPopoverTriggerShowDelay: ruPopoverTriggerShowDelay',
-        'ngpPopoverTriggerHideDelay: ruPopoverTriggerHideDelay',
-        'ngpPopoverTriggerContext: ruPopoverTriggerContext',
+        'ngpPopoverTrigger: rubyPopoverTrigger',
+        'ngpPopoverTriggerPlacement: rubyPopoverTriggerPlacement',
+        'ngpPopoverTriggerOffset: rubyPopoverTriggerOffset',
+        'ngpPopoverTriggerDisabled: rubyPopoverTriggerDisabled',
+        'ngpPopoverTriggerShowDelay: rubyPopoverTriggerShowDelay',
+        'ngpPopoverTriggerHideDelay: rubyPopoverTriggerHideDelay',
+        'ngpPopoverTriggerContext: rubyPopoverTriggerContext',
       ],
-      outputs: ['ngpPopoverTriggerOpenChange: ruPopoverTriggerOpenChange'],
+      outputs: ['ngpPopoverTriggerOpenChange: rubyPopoverTriggerOpenChange'],
     },
   ],
 })
-export class RuPopoverTrigger {}
+export class RubyPopoverTrigger {}
 
 /**
  * A floating panel on layer +1. Once floating-ui has placed it, it springs in from a slight scale
  * with its transform origin on the trigger, so it grows out of what opened it.
  */
 @Component({
-  selector: 'ru-popover',
-  imports: [RuShape, RuLayer],
+  selector: 'ruby-popover',
+  imports: [RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpPopover],
-  host: { class: 'ru-popover ru-float' },
-  template: `<div class="ru-float-surface" ruShape ruLayer="1"><ng-content /></div>`,
+  host: { class: 'ruby-popover ruby-float' },
+  template: `<div class="ruby-float-surface" rubyShape rubyLayer="1"><ng-content /></div>`,
   styleUrl: './popover.scss',
 })
-export class RuPopover {
+export class RubyPopover {
   constructor() {
     floatMotion();
   }
 }
+
+export const RubyPopoverImports = [RubyPopover, RubyPopoverTrigger] as const;

@@ -1,8 +1,8 @@
 ---
 name: Dock
 group: Showpieces
-classes: [RuDock]
-selectors: [ru-dock]
+classes: [RubyDock]
+selectors: [ruby-dock]
 showcase: /show-dock
 summary: A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation
 layer: +1 (tray)
@@ -25,18 +25,18 @@ between them.
 ## Quick start
 
 ```ts
-import { RuDock, RuDockItem, ruHouse, ruMail, ruSettings } from '@reazndev/ruby-ui';
-// imports: [RuDock]
+import { RubyDock, RubyDockItem, rubyHouse, rubyMail, rubySettings } from '@reazndev/ruby-ui';
+// imports: [RubyDock]
 
-apps: RuDockItem[] = [
-  { id: 'home', label: 'Home', icon: ruHouse },
-  { id: 'mail', label: 'Mail', icon: ruMail, running: true },
-  { id: 'settings', label: 'Settings', icon: ruSettings },
+apps: RubyDockItem[] = [
+  { id: 'home', label: 'Home', icon: rubyHouse },
+  { id: 'mail', label: 'Mail', icon: rubyMail, running: true },
+  { id: 'settings', label: 'Settings', icon: rubySettings },
 ];
 ```
 
 ```html
-<ru-dock [items]="apps" aria-label="Apps" (activate)="launch($event)" />
+<ruby-dock [items]="apps" aria-label="Apps" (activate)="launch($event)" />
 ```
 
 ## API
@@ -44,14 +44,14 @@ apps: RuDockItem[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-dock` | `items: readonly RuDockItem[] = required`<br>`(activate): RuDockItem` |
+| `ruby-dock` | `items: readonly RubyDockItem[] = required`<br>`(activate): RubyDockItem` |
 <!-- api:end -->
 
 ## Options
 
-- `RuDockItem`: `id` (track key), `label` (accessible name and tooltip), `icon` (icon data),
+- `RubyDockItem`: `id` (track key), `label` (accessible name and tooltip), `icon` (icon data),
   `running` (optional; shows a small dot under the icon).
-- `aria-label` on `ru-dock` names the toolbar.
+- `aria-label` on `ruby-dock` names the toolbar.
 - `(activate)` emits the item that was clicked or tapped.
 - CSS: `--dock-max` (icon size at rest, 44px; the swell grows from it), `--dock-gap` (6px),
   `--dock-pad-x` (8px), `--dock-icon-r` (icon corner radius, 12px).
@@ -60,14 +60,14 @@ apps: RuDockItem[] = [
 
 ```html
 <!-- Mark an app as running after launch; the list is replaced so the dot appears -->
-<ru-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
+<ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
 
 <!-- Smaller icons and tighter spacing -->
-<ru-dock [items]="apps" aria-label="Apps" style="--dock-max: 36px; --dock-gap: 4px" />
+<ruby-dock [items]="apps" aria-label="Apps" style="--dock-max: 36px; --dock-gap: 4px" />
 ```
 
 ```ts
-launch(item: RuDockItem) {
+launch(item: RubyDockItem) {
   this.apps.update((apps) => apps.map((a) => (a.id === item.id ? { ...a, running: true } : a)));
 }
 ```

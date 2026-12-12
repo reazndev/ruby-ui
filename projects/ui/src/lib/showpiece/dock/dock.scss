@@ -3,7 +3,7 @@
 // Dock. Widths and icon sizes are written every frame by dock.ts; the tray is centred in the host,
 // so it widens evenly on both sides and the page never moves.
 
-.ru-dock {
+.ruby-dock {
   --dock-max: 44px;
   --dock-gap: 6px;
   --dock-pad-x: 8px;
@@ -17,7 +17,7 @@
   box-sizing: border-box;
 }
 
-.ru-dock-tray {
+.ruby-dock-tray {
   // Icons shrink to fit a narrow container (--dock-n is the item count).
   --dock-size: min(var(--dock-max), calc((100cqw - 2 * var(--dock-pad-x) - (var(--dock-n) - 1) * var(--dock-gap)) / var(--dock-n)));
   display: flex;
@@ -27,7 +27,7 @@
   border-radius: var(--r-card);
 }
 
-.ru-dock-item {
+.ruby-dock-item {
   position: relative;
   flex: none;
   width: var(--dock-size);
@@ -60,7 +60,7 @@
 }
 
 // The tile grows from the bottom, out of the tray. Its glyph scales with it.
-.ru-dock-icon {
+.ruby-dock-icon {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -73,11 +73,11 @@
   border-radius: var(--dock-icon-r);
   container-type: size;
 
-  ru-icon {
+  ruby-icon {
     font-size: 46cqw;
   }
 }
-.ru-dock-item:is([data-hover], [data-hot]) .ru-dock-icon {
+.ruby-dock-item:is([data-hover], [data-hot]) .ruby-dock-icon {
   --s-top: var(--p1-hover-top);
   --s-bot: var(--p1-hover-bot);
   --s-ring: var(--p1-hover-ring);
@@ -85,17 +85,17 @@
   --s-shade: var(--p1-hover-shade);
   --s-drop: var(--p1-drop-hover);
 }
-.ru-dock-item[data-press] .ru-dock-icon {
+.ruby-dock-item[data-press] .ruby-dock-icon {
   --s-drop: drop-shadow(0 0 0 transparent);
   --s-hl: transparent;
   --s-inset: var(--n1-inset);
 }
-.ru-dock-item:focus-visible .ru-dock-icon {
+.ruby-dock-item:focus-visible .ruby-dock-icon {
   --s-focus: 1;
 }
 
 // One tooltip above the hot icon; it rides the swell and slides between icons.
-.ru-dock-tip {
+.ruby-dock-tip {
   --s-top: var(--gray-1000);
   --s-bot: color-mix(in oklab, var(--gray-1000), var(--gray-800) 30%);
   --s-hl: rgb(255 255 255 / calc(0.12 * var(--hl)));

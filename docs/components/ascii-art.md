@@ -1,8 +1,8 @@
 ---
 name: ASCII art
 group: Pixel effects
-classes: [RuAsciiArt]
-selectors: [ru-ascii-art]
+classes: [RubyAsciiArt]
+selectors: [ruby-ascii-art]
 showcase: /pixel-ascii-art
 summary: A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration
 layer: none
@@ -26,13 +26,13 @@ until you remove it.
 ## Quick start
 
 ```ts
-import { RuAsciiArt } from '@reazndev/ruby-ui';
-// imports: [RuAsciiArt]
+import { RubyAsciiArt } from '@reazndev/ruby-ui';
+// imports: [RubyAsciiArt]
 ```
 
 ```html
 <!-- Size it with CSS: the host is one line tall until you do -->
-<ru-ascii-art class="art" pattern="torus" label="Spinning ring" />
+<ruby-ascii-art class="art" pattern="torus" label="Spinning ring" />
 ```
 
 ```css
@@ -44,7 +44,7 @@ import { RuAsciiArt } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-ascii-art` | `pattern: 'torus' \| 'noise' \| 'wave' = 'noise'`<br>`ramp: string = built-in ramp`<br>`cell: number = 10`<br>`color: string \| readonly string[] = ['--fg-3', '--ruby-900']`<br>`label: string = required` |
+| `ruby-ascii-art` | `pattern: 'torus' \| 'noise' \| 'wave' = 'noise'`<br>`ramp: string = built-in ramp`<br>`cell: number = 10`<br>`color: string \| readonly string[] = ['--fg-3', '--ruby-900']`<br>`label: string = required` |
 <!-- api:end -->
 
 ## Options
@@ -64,13 +64,13 @@ import { RuAsciiArt } from '@reazndev/ruby-ui';
 
 ```html
 <!-- A thin wave loader next to text -->
-<span class="inline"><ru-ascii-art class="wave" pattern="wave" cell="10" color="--fg-3" label="Syncing" />Syncing</span>
+<span class="inline"><ruby-ascii-art class="wave" pattern="wave" cell="10" color="--fg-3" label="Syncing" />Syncing</span>
 
 <!-- A hero object: a torus with a heat-style color list -->
-<ru-ascii-art class="art" pattern="torus" cell="11" [color]="heat" label="A spinning ring" />
+<ruby-ascii-art class="art" pattern="torus" cell="11" [color]="heat" label="A spinning ring" />
 
 <!-- A tweakable pattern -->
-<ru-ascii-art class="art" [pattern]="pattern()" [cell]="cell()" [color]="color()" label="Tweakable pattern" />
+<ruby-ascii-art class="art" [pattern]="pattern()" [cell]="cell()" [color]="color()" label="Tweakable pattern" />
 ```
 
 ```ts

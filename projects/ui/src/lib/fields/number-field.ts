@@ -21,52 +21,52 @@ import {
   provideNumberFieldState,
 } from 'ng-primitives/number-field';
 import { uniqueId } from 'ng-primitives/utils';
-import { RuFuse } from '../foundations/fuse';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon, ruMinus, ruPlus } from '../icons';
-import { RuSlidingNumber } from '../effects/sliding-number';
+import { RubyFuse } from '../foundations/fuse';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyIcon, rubyMinus, rubyPlus } from '../icons';
+import { RubySlidingNumber } from '../effects/sliding-number';
 
 /**
  * Where the step buttons sit.
  * - `split`: − at the start and + at the end, each its own raised button, the value centred.
  * - `start` / `end`: − and + side by side at one end, fused into one raised pill.
  */
-export type RuNumberFieldButtons = 'split' | 'start' | 'end';
+export type RubyNumberFieldButtons = 'split' | 'start' | 'end';
 
 /**
  * A numeric field on ng-primitives number-field: arrow keys step, Shift and Page keys take large
  * steps, Home and End jump to the bounds. While the field is not being typed in, the digits roll
  * to each new value (sliding number). Works with `[(value)]`, reactive forms and signal forms.
  *
- *   <ru-number-field [(value)]="seats" [min]="1" [max]="50" aria-label="Seats" />
- *   <ru-number-field formControlName="price" [step]="0.5" buttons="end" [format]="{ style: 'currency', currency: 'EUR' }" />
+ *   <ruby-number-field [(value)]="seats" [min]="1" [max]="50" aria-label="Seats" />
+ *   <ruby-number-field formControlName="price" [step]="0.5" buttons="end" [format]="{ style: 'currency', currency: 'EUR' }" />
  *
- * Project a `ru-icon` to lead the value, and any other content (a unit) to follow it.
+ * Project a `ruby-icon` to lead the value, and any other content (a unit) to follow it.
  */
 @Component({
-  selector: 'ru-number-field',
-  imports: [RuShape, RuLayer, RuFuse, RuIcon, RuSlidingNumber, NgpNumberFieldInput, NgpNumberFieldIncrement, NgpNumberFieldDecrement],
+  selector: 'ruby-number-field',
+  imports: [RubyShape, RubyLayer, RubyFuse, RubyIcon, RubySlidingNumber, NgpNumberFieldInput, NgpNumberFieldIncrement, NgpNumberFieldDecrement],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideNumberFieldState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RuNumberField), multi: true }],
+  providers: [provideNumberFieldState(), { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RubyNumberField), multi: true }],
   host: {
-    class: 'ru-number-field',
+    class: 'ruby-number-field',
     '[attr.data-buttons]': 'buttons()',
   },
   template: `
-    <div class="ru-nf" ruShape ruLayer="-1" (pointerdown)="focusInput($event)">
+    <div class="ruby-nf" rubyShape rubyLayer="-1" (pointerdown)="focusInput($event)">
       @if (buttons() === 'split') {
-        <button ngpNumberFieldDecrement class="ru-nf-btn ru-nf-round ru-interactive" ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="decreaseLabel()">
-          <ru-icon [icon]="minus" />
+        <button ngpNumberFieldDecrement class="ruby-nf-btn ruby-nf-round ruby-interactive" rubyShape rubyLayer="1" rubyPaint="control" [attr.aria-label]="decreaseLabel()">
+          <ruby-icon [icon]="minus" />
         </button>
       }
-      <ng-content select="ru-icon" />
-      <span class="ru-nf-value">
+      <ng-content select="ruby-icon" />
+      <span class="ruby-nf-value">
         <input
           #input
           ngpNumberFieldInput
-          class="ru-nf-input"
-          [class.ru-nf-ghost]="rolling()"
+          class="ruby-nf-input"
+          [class.ruby-nf-ghost]="rolling()"
           [placeholder]="placeholder()"
           [attr.aria-label]="ariaLabel()"
           (input)="typing.set(true)"
@@ -74,22 +74,22 @@ export type RuNumberFieldButtons = 'split' | 'start' | 'end';
           (keydown.enter)="typing.set(false)"
         />
         @if (rolling()) {
-          <ru-sliding-number class="ru-nf-roll" aria-hidden="true" [value]="value() ?? 0" [format]="displayFormat()" />
+          <ruby-sliding-number class="ruby-nf-roll" aria-hidden="true" [value]="value() ?? 0" [format]="displayFormat()" />
         }
       </span>
       <ng-content />
       @if (buttons() === 'split') {
-        <button ngpNumberFieldIncrement class="ru-nf-btn ru-nf-round ru-interactive" ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="increaseLabel()">
-          <ru-icon [icon]="plus" />
+        <button ngpNumberFieldIncrement class="ruby-nf-btn ruby-nf-round ruby-interactive" rubyShape rubyLayer="1" rubyPaint="control" [attr.aria-label]="increaseLabel()">
+          <ruby-icon [icon]="plus" />
         </button>
       } @else {
-        <span class="ru-nf-pair">
-          <ru-fuse [items]="[dec, inc]" seam />
-          <button #dec ngpNumberFieldDecrement class="ru-nf-btn ru-nf-seg" [attr.aria-label]="decreaseLabel()">
-            <ru-icon [icon]="minus" />
+        <span class="ruby-nf-pair">
+          <ruby-fuse [items]="[dec, inc]" seam />
+          <button #dec ngpNumberFieldDecrement class="ruby-nf-btn ruby-nf-seg" [attr.aria-label]="decreaseLabel()">
+            <ruby-icon [icon]="minus" />
           </button>
-          <button #inc ngpNumberFieldIncrement class="ru-nf-btn ru-nf-seg" [attr.aria-label]="increaseLabel()">
-            <ru-icon [icon]="plus" />
+          <button #inc ngpNumberFieldIncrement class="ruby-nf-btn ruby-nf-seg" [attr.aria-label]="increaseLabel()">
+            <ruby-icon [icon]="plus" />
           </button>
         </span>
       }
@@ -97,7 +97,7 @@ export type RuNumberFieldButtons = 'split' | 'start' | 'end';
   `,
   styleUrl: './number-field.scss',
 })
-export class RuNumberField implements ControlValueAccessor {
+export class RubyNumberField implements ControlValueAccessor {
   readonly value = model<number | null>(null);
   readonly min = input(-Infinity, { transform: numberAttribute });
   readonly max = input(Infinity, { transform: numberAttribute });
@@ -107,14 +107,14 @@ export class RuNumberField implements ControlValueAccessor {
   readonly readonly = input(false, { transform: booleanAttribute });
   /** How the value shows while not being edited. Defaults to the plain number. */
   readonly format = input<Intl.NumberFormatOptions>();
-  readonly buttons = input<RuNumberFieldButtons>('split');
+  readonly buttons = input<RubyNumberFieldButtons>('split');
   readonly placeholder = input('');
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
   readonly decreaseLabel = input('Decrease');
   readonly increaseLabel = input('Increase');
 
-  protected readonly minus = ruMinus;
-  protected readonly plus = ruPlus;
+  protected readonly minus = rubyMinus;
+  protected readonly plus = rubyPlus;
   private readonly inputRef = viewChild.required<ElementRef<HTMLInputElement>>('input');
 
   /** True between the first keystroke and the commit (blur, Enter, a step). */
@@ -128,7 +128,7 @@ export class RuNumberField implements ControlValueAccessor {
 
   constructor() {
     ngpNumberField({
-      id: signal(uniqueId('ru-number-field')),
+      id: signal(uniqueId('ruby-number-field')),
       value: this.value,
       min: this.min,
       max: this.max,

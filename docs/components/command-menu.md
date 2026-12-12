@@ -1,8 +1,8 @@
 ---
 name: Command menu
 group: Page-level patterns
-classes: [RuCommandMenu, RuCommandTrigger, RuCommandOption]
-selectors: [ru-command-menu, [ruCommandTrigger], [ruCommandOption]]
+classes: [RubyCommandMenu, RubyCommandTrigger, RubyCommandOption]
+selectors: [ruby-command-menu, [rubyCommandTrigger], [rubyCommandOption]]
 showcase: /pat-command-menu
 summary: A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything
 layer: +1 palette
@@ -23,18 +23,18 @@ A ⌘K palette for the whole app: one search field, grouped commands, nested pag
 ## Quick start
 
 ```ts
-import { RuButton, RuCommand, RuCommandMenu, RuCommandTrigger, ruSearch } from '@reazndev/ruby-ui';
-// imports: [RuCommandMenu, RuCommandTrigger, RuButton]
+import { RubyButtonImports, RubyCommand, RubyCommandMenuImports, rubySearch } from '@reazndev/ruby-ui';
+// imports: [RubyCommandMenuImports, RubyButtonImports]
 
-readonly commands: RuCommand[] = [
+readonly commands: RubyCommand[] = [
   { id: 'new', label: 'New issue', group: 'Create', shortcut: 'mod+shift+n', run: () => this.newIssue() },
   { id: 'go', label: 'Go to', group: 'Navigate', children: [{ id: 'inbox', label: 'Inbox', run: () => this.go('/inbox') }] },
 ];
 ```
 
 ```html
-<ru-command-menu #menu [commands]="commands" shortcut="mod+k" />
-<button ruButton [icon]="ruSearch" [ruCommandTrigger]="menu">Search</button>
+<ruby-command-menu #menu [commands]="commands" shortcut="mod+k" />
+<button rubyButton [icon]="rubySearch" [rubyCommandTrigger]="menu">Search</button>
 ```
 
 ## API
@@ -42,16 +42,16 @@ readonly commands: RuCommand[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-command-menu` as ruCommandMenu (RuCommandMenu) | `commands: readonly RuCommand[] = required`<br>`placeholder: string = 'Search'`<br>`shortcut: string = ''`<br>`recents: number = 4`<br>`storageKey: string = 'ru-command-recent'`<br>`(ran): RuCommand` |
-| `[ruCommandTrigger]` (RuCommandTrigger) | `ruCommandTrigger: RuCommandMenu = required` |
-| `[ruCommandOption]` (RuCommandOption) | `ruCommandOption: RuCommandHit = required` |
+| `ruby-command-menu` as rubyCommandMenu (RubyCommandMenu) | `commands: readonly RubyCommand[] = required`<br>`placeholder: string = 'Search'`<br>`shortcut: string = ''`<br>`recents: number = 4`<br>`storageKey: string = 'ru-command-recent'`<br>`(ran): RubyCommand` |
+| `[rubyCommandTrigger]` (RubyCommandTrigger) | `rubyCommandTrigger: RubyCommandMenu = required` |
+| `[rubyCommandOption]` (RubyCommandOption) | `rubyCommandOption: RubyCommandHit = required` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Meaning |
 |---|---|
-| `commands` (required) | The tree of `RuCommand`s: `id`, `label`, `group`, `keywords`, `shortcut`, `hint`, `children`, `actions`, `run` |
+| `commands` (required) | The tree of `RubyCommand`s: `id`, `label`, `group`, `keywords`, `shortcut`, `hint`, `children`, `actions`, `run` |
 | `placeholder` | Search placeholder. Default "Search" |
 | `shortcut` | Key that opens and closes the palette from anywhere, e.g. `mod+k`. Empty means none |
 | `recents` | How many recent picks show above the list. Default 4; 0 turns them off |
@@ -93,6 +93,6 @@ A command's `hint` is short text on the right ("Page", a count). Its `shortcut` 
 
 ## Gotchas
 
-- A `shortcut` on a command only shows its key chip. The key works outside the open palette only if you bind it with `RuHotkeys` (see [hotkey](hotkey.md)).
+- A `shortcut` on a command only shows its key chip. The key works outside the open palette only if you bind it with `RubyHotkeys` (see [hotkey](hotkey.md)).
 - Recent picks live in the browser's localStorage under `storageKey`. They are per browser, not per account.
-- `ruCommandTrigger` takes the menu's template reference (`#menu`), so the trigger and the menu must be in the same template.
+- `rubyCommandTrigger` takes the menu's template reference (`#menu`), so the trigger and the menu must be in the same template.

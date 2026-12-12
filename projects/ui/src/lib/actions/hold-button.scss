@@ -1,13 +1,13 @@
 // The shape clips the sweep under the same reflection and rim as a regular danger button.
-.ru-hold {
+.ruby-hold {
   --s-progress: color-mix(in oklab, var(--danger-solid), #000 30%);
 
-  > .ru-shape .s-progress {
+  > .ruby-shape .s-progress {
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--t-move) var(--ease-out);
   }
-  &[data-holding] > .ru-shape .s-progress {
+  &[data-holding] > .ruby-shape .s-progress {
     transform: scaleX(1);
     transition: transform calc(var(--hold-ms) * 1ms) linear;
   }
@@ -16,13 +16,13 @@
 
   // Both labels share one cell so arming never changes the width. Arming only happens at Instant
   // speed, so the swap is a plain visibility flip, which also hides the unused label from readers.
-  .ru-hold-label { display: contents; }
-  .ru-hold-label:has(.ru-hold-confirm) { display: inline-grid; place-items: center; }
-  .ru-hold-idle,
-  .ru-hold-confirm { grid-area: 1 / 1; }
-  .ru-hold-confirm { visibility: hidden; }
+  .ruby-hold-label { display: contents; }
+  .ruby-hold-label:has(.ruby-hold-confirm) { display: inline-grid; place-items: center; }
+  .ruby-hold-idle,
+  .ruby-hold-confirm { grid-area: 1 / 1; }
+  .ruby-hold-confirm { visibility: hidden; }
   &[data-arming] {
-    .ru-hold-idle { visibility: hidden; }
-    .ru-hold-confirm { visibility: visible; }
+    .ruby-hold-idle { visibility: hidden; }
+    .ruby-hold-confirm { visibility: visible; }
   }
 }

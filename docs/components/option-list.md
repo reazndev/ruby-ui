@@ -1,8 +1,8 @@
 ---
 name: Option list (internal parts)
 group: Pickers
-classes: [RuOptionList, RuOptionContent, RuOptionEmpty, RuSegments, RuRangeBand, RuPickFloat, RuCalendarMonth, RuCalendarRow]
-selectors: [ru-option-list, ru-option-content, ru-option-empty, ru-segments, ru-range-band, [ruPickFloat], ru-calendar-month, [ruCalendarRow]]
+classes: [RubyOptionList, RubyOptionContent, RubyOptionEmpty, RubySegments, RubyRangeBand, RubyPickFloat, RubyCalendarMonth, RubyCalendarRow]
+selectors: [ruby-option-list, ruby-option-content, ruby-option-empty, ruby-segments, ruby-range-band, [rubyPickFloat], ruby-calendar-month, [rubyCalendarRow]]
 showcase: /fb-skeleton
 summary: The shared list body, option row and segment parts behind the pickers; reach for them only when building a new picker on an ng-primitives primitive
 layer: none (the highlight is a sunken pill with `look="thumb"`, the host sets the rest)
@@ -28,9 +28,9 @@ A custom select body. The primitive owns the keyboard and the active option; the
 asks the primitive to activate what the pointer is over.
 
 ```ts
-import { RuOptionList, RuOptionContent, RuOptionEmpty, RuPickOption } from '@reazndev/ruby-ui';
-// imports: [RuOptionList, RuOptionContent, RuOptionEmpty]
-// plus NgpSelectOption from 'ng-primitives/select'; state = injectSelectState<T>() as in RuSelect
+import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui';
+// imports: [RubyOptionListImports]
+// plus NgpSelectOption from 'ng-primitives/select'; state = injectSelectState<T>() as in RubySelect
 
 activate(id: string) {
   this.state().activeDescendantManager.activateById(id, { origin: 'pointer', scroll: false });
@@ -38,15 +38,15 @@ activate(id: string) {
 ```
 
 ```html
-<ru-option-list [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
+<ruby-option-list [active]="state().activeDescendantManager.id()" (activate)="activate($event)">
   @for (o of options(); track o.value) {
-    <div class="ru-option" ngpSelectOption [ngpSelectOptionValue]="o.value">
-      <ru-option-content [option]="o" [selected]="o.value === value()" />
+    <div class="ruby-option" ngpSelectOption [ngpSelectOptionValue]="o.value">
+      <ruby-option-content [option]="o" [selected]="o.value === value()" />
     </div>
   } @empty {
-    <ru-option-empty />
+    <ruby-option-empty />
   }
-</ru-option-list>
+</ruby-option-list>
 ```
 
 ## API
@@ -54,36 +54,36 @@ activate(id: string) {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-option-list` (RuOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' \| 'tint' = 'pill'`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
-| `ru-option-content` (RuOptionContent) | `option: RuPickOption<unknown> = required`<br>`selected: boolean = false`<br>`mark: 'check' \| 'box' \| 'none' = 'check'`<br>`query: string = ''` |
-| `ru-option-empty` (RuOptionEmpty) | – |
-| `ru-segments` (RuSegments) | `specs: readonly RuSegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
-| `ru-range-band` (RuRangeBand) | – |
-| `[ruPickFloat]` (RuPickFloat) | `ruPickFloat: HTMLElement \| null \| undefined = null` |
-| `ru-calendar-month` (RuCalendarMonth) | `view: 'month' \| 'week' = 'month'`<br>`autofocus: boolean = false` |
-| `[ruCalendarRow]` (RuCalendarRow) | – |
+| `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' \| 'tint' = 'pill'`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
+| `ruby-option-content` (RubyOptionContent) | `option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`mark: 'check' \| 'box' \| 'none' = 'check'`<br>`query: string = ''` |
+| `ruby-option-empty` (RubyOptionEmpty) | – |
+| `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
+| `ruby-range-band` (RubyRangeBand) | – |
+| `[rubyPickFloat]` (RubyPickFloat) | `rubyPickFloat: HTMLElement \| null \| undefined = null` |
+| `ruby-calendar-month` (RubyCalendarMonth) | `view: 'month' \| 'week' = 'month'`<br>`autofocus: boolean = false` |
+| `[rubyCalendarRow]` (RubyCalendarRow) | – |
 <!-- api:end -->
 
 ## Options
 
-- `ru-option-list` `look`: `pill` (default) is a soft fill, for menus and popovers; `thumb` is a sunken
+- `ruby-option-list` `look`: `pill` (default) is a soft fill, for menus and popovers; `thumb` is a sunken
   pill; `tint` is a faint neutral tint for lists with checkboxes.
-- `ru-option-list` `quiet`: hides the highlight until the pointer is inside. Pass `!focused` for a
+- `ruby-option-list` `quiet`: hides the highlight until the pointer is inside. Pass `!focused` for a
   list in the page; a popup is always engaged.
-- `ru-option-list` `rest`: the option the highlight rests on while the list is quiet.
-- `ru-option-content` `mark`: `check` (trailing check, single choice), `box` (leading box, several),
+- `ruby-option-list` `rest`: the option the highlight rests on while the list is quiet.
+- `ruby-option-content` `mark`: `check` (trailing check, single choice), `box` (leading box, several),
   `none`. `query` bolds the matching letters of the label.
-- `ru-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a quiet thumb slides
+- `ruby-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a quiet thumb slides
   to the focused segment). It is two-way bound through `values`.
 
 ## Patterns
 
 ```html
 <!-- A list in the page: quiet until the pointer or focus is in it -->
-<ru-option-list [quiet]="!focused()" [active]="active()" (activate)="activate($event)">…</ru-option-list>
+<ruby-option-list [quiet]="!focused()" [active]="active()" (activate)="activate($event)">…</ruby-option-list>
 
 <!-- Checkboxes in a list -->
-<ru-option-content [option]="o" [selected]="picked.includes(o.value)" mark="box" />
+<ruby-option-content [option]="o" [selected]="picked.includes(o.value)" mark="box" />
 ```
 
 ## Design advice
@@ -106,8 +106,8 @@ activate(id: string) {
 
 - Rows must carry the primitive's option directive (`ngpSelectOption`, `ngpListboxOption` or
   `ngpComboboxOption`). A row without `role="option"` gets no pointer following.
-- The `ruSkeleton` demo on the showcase adds `role="option"` by hand. Real pickers get it from
+- The `rubySkeleton` demo on the showcase adds `role="option"` by hand. Real pickers get it from
   ng-primitives; a `loading` input on the picker is the supported skeleton.
-- Not exported from the package index: `ruPickFloat` (`RuPickFloat`) and `ru-range-band`. Use them
+- Not exported from the package index: `rubyPickFloat` (`RubyPickFloat`) and `ruby-range-band`. Use them
   only inside the library.
 

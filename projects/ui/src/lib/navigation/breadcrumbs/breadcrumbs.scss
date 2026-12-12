@@ -1,6 +1,6 @@
 @use '../../../../styles/shape';
 
-.ru-breadcrumbs {
+.ruby-breadcrumbs {
   --crumb-h: var(--h-sm);
   display: block;
   min-width: 0;
@@ -11,7 +11,7 @@
 }
 
 // A −1 tray; the current page sinks one step deeper (selection is never raised).
-.ru-crumbs {
+.ruby-crumbs {
   @include shape.paint('n1');
   position: relative;
   display: inline-flex;
@@ -26,12 +26,12 @@
   list-style: none;
 }
 
-.ru-crumb {
+.ruby-crumb {
   display: flex;
   min-width: 0;
 }
 
-.ru-crumb-link {
+.ruby-crumb-link {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -51,11 +51,11 @@
   transition: color var(--t-hover) var(--ease-out);
 
   > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  ru-icon { flex: none; font-size: 14px; }
+  ruby-icon { flex: none; font-size: 14px; }
   &[data-hot] { color: var(--fg); }
 }
 
-.ru-crumb-page {
+.ruby-crumb-page {
   padding: 0 12px;
   color: var(--fg);
   cursor: default;
@@ -63,9 +63,9 @@
   text-overflow: ellipsis;
 }
 
-.ru-crumb-more { padding: 0 6px; }
+.ruby-crumb-more { padding: 0 6px; }
 
-.ru-crumb-sep {
+.ruby-crumb-sep {
   display: flex;
   flex: none;
   color: var(--fg-3);
@@ -73,7 +73,7 @@
   opacity: 0.5;
 }
 
-.ru-crumbs-hover {
+.ruby-crumbs-hover {
   z-index: 0;
   border-radius: var(--r);
   background: var(--hover-fill);
@@ -82,7 +82,7 @@
 }
 
 // A pill: round ends need no shape engine, and items resize while the trail folds.
-.ru-crumbs-thumb {
+.ruby-crumbs-thumb {
   z-index: 0;
   border-radius: var(--r);
   background: var(--l-n1-bg);
@@ -90,9 +90,9 @@
 }
 
 // New crumbs arrive from the right: you went deeper.
-.ru-crumb-in { animation: ru-crumb-in var(--t-enter) var(--ease-out); }
-@keyframes ru-crumb-in {
+.ruby-crumb-in { animation: ruby-crumb-in var(--t-enter) var(--ease-out); }
+@keyframes ruby-crumb-in {
   from { opacity: 0; transform: translateX(10px); filter: blur(1.2px); }
 }
 
-.ru-crumb-menu-item { text-decoration: none; }
+.ruby-crumb-menu-item { text-decoration: none; }

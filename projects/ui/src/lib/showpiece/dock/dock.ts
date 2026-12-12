@@ -13,21 +13,21 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpToolbar } from 'ng-primitives/toolbar';
-import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
-import { RuShapeAnimator } from '../../foundations/shape/animator';
-import { RuInteractive } from '../../foundations/interactions/interactive';
-import { RuLayer } from '../../foundations/shape/layer';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuToolbarItem, injectBarHotItem } from '../../actions/toolbar';
-import { RuContentSwap } from '../../effects/content-swap';
-import { RuIcon } from '../../icons/icon';
-import { RuIconData } from '../../icons/format';
+import { RubyShapeAnimator } from '../../foundations/shape/animator';
+import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyToolbarItem, injectBarHotItem } from '../../actions/toolbar';
+import { RubyContentSwap } from '../../effects/content-swap';
+import { RubyIcon } from '../../icons/icon';
+import { RubyIconData } from '../../icons/format';
 
-export interface RuDockItem {
+export interface RubyDockItem {
   readonly id: string;
   readonly label: string;
-  readonly icon: RuIconData;
+  readonly icon: RubyIconData;
   /** Shows the running dot under the icon. */
   readonly running?: boolean;
 }
@@ -54,41 +54,41 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
  * tray, neighbours swell with the icon under the pointer and the tray widens smoothly around them,
  * so nothing jumps. One tooltip follows pointer and keyboard focus. Touch and Instant skip magnification.
  *
- *   <ru-dock [items]="apps" aria-label="Apps" (activate)="open($event)" />
+ *   <ruby-dock [items]="apps" aria-label="Apps" (activate)="open($event)" />
  *
  * CSS: `--dock-size` (44px icons), `--dock-gap` (6px).
  */
 @Component({
-  selector: 'ru-dock',
-  imports: [RuShape, RuLayer, RuInteractive, RuIcon, RuToolbarItem, RuContentSwap],
+  selector: 'ruby-dock',
+  imports: [RubyShape, RubyLayer, RubyInteractive, RubyIcon, RubyToolbarItem, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpToolbar],
   host: {
-    class: 'ru-dock',
+    class: 'ruby-dock',
     '[style.--dock-n]': 'items().length',
     '(pointermove)': 'track($event)',
     '(pointerleave)': 'track(null)',
   },
   template: `
-    <div #tray class="ru-dock-tray" ruShape ruLayer="1">
+    <div #tray class="ruby-dock-tray" rubyShape rubyLayer="1">
       @for (item of items(); track item.id) {
         <button
           type="button"
-          class="ru-dock-item"
-          ruToolbarItem
-          ruInteractive
+          class="ruby-dock-item"
+          rubyToolbarItem
+          rubyInteractive
           [attr.aria-label]="item.label"
           [attr.data-running]="item.running ? '' : null"
           (click)="activate.emit(item)"
         >
-          <span class="ru-dock-icon" ruShape ruLayer="1" ruPaint="control"><ru-icon [icon]="item.icon" /></span>
+          <span class="ruby-dock-icon" rubyShape rubyLayer="1" rubyPaint="control"><ruby-icon [icon]="item.icon" /></span>
         </button>
       }
-      <span #tipBox class="ru-dock-tip" ruShape aria-hidden="true" [class.on]="tipOn()">
+      <span #tipBox class="ruby-dock-tip" rubyShape aria-hidden="true" [class.on]="tipOn()">
         @for (s of [tipSession()]; track 'run:' + s) {
           @if (tip()) {
-            <ru-content-swap [key]="tip()" [direction]="tipDir()">{{ tip() }}</ru-content-swap>
+            <ruby-content-swap [key]="tip()" [direction]="tipDir()">{{ tip() }}</ruby-content-swap>
           }
         }
       </span>
@@ -96,10 +96,10 @@ const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
   `,
   styleUrl: './dock.scss',
 })
-export class RuDock {
-  readonly items = input.required<readonly RuDockItem[]>();
+export class RubyDock {
+  readonly items = input.required<readonly RubyDockItem[]>();
   /** Emits the item that was clicked or tapped. */
-  readonly activate = output<RuDockItem>();
+  readonly activate = output<RubyDockItem>();
 
   protected readonly tip = signal('');
   protected readonly tipOn = signal(false);
@@ -110,9 +110,9 @@ export class RuDock {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly tray = viewChild.required<ElementRef<HTMLElement>>('tray');
   private readonly tipEl = viewChild.required<ElementRef<HTMLElement>>('tipBox');
-  private readonly shapes = viewChildren(RuShape);
-  private readonly motion = inject(RuMotion);
-  private readonly animator = inject(RuShapeAnimator);
+  private readonly shapes = viewChildren(RubyShape);
+  private readonly motion = inject(RubyMotion);
+  private readonly animator = inject(RubyShapeAnimator);
 
   /** Pointer x from the dock's centre, or null when the pointer is away. */
   private pointer: number | null = null;
@@ -155,15 +155,15 @@ export class RuDock {
   }
 
   private onHot(el: HTMLElement | null): void {
-    const items = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ru-dock-item')];
+    const items = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ruby-dock-item')];
     const index = el ? items.indexOf(el) : -1;
     const wasOn = this.tipOn();
     const sliding = wasOn && index >= 0 && this.hot >= 0;
     this.tipDir.set(sliding ? Math.sign(index - this.hot) : 0);
     if (sliding && this.hot !== index) {
       // Clear any earlier ghost so rapid sweeps across icons never stack labels.
-      this.tipEl().nativeElement.querySelectorAll('.ru-swap-ghost').forEach((g) => g.remove());
-      motionBlur(this.tipEl().nativeElement, this.motion.ms(RU_DURATION.move), 1.2, 'x');
+      this.tipEl().nativeElement.querySelectorAll('.ruby-swap-ghost').forEach((g) => g.remove());
+      motionBlur(this.tipEl().nativeElement, this.motion.ms(RUBY_DURATION.move), 1.2, 'x');
     }
     if (index >= 0 && !wasOn) {
       this.follow.x = NaN; // appear in place, not slide in from the last spot
@@ -190,7 +190,7 @@ export class RuDock {
     const cs = getComputedStyle(this.tray().nativeElement);
     const len = (name: string, fallback: number) => parseFloat(cs.getPropertyValue(name)) || fallback;
     // --dock-size is a min() of the container width; an item's height (never written) resolves it.
-    const size = this.tray().nativeElement.querySelector<HTMLElement>('.ru-dock-item')?.offsetHeight || 44;
+    const size = this.tray().nativeElement.querySelector<HTMLElement>('.ruby-dock-item')?.offsetHeight || 44;
     const gap = len('--dock-gap', 6);
     const n = this.items().length;
     const padX = parseFloat(cs.paddingLeft) || 0;
@@ -230,7 +230,7 @@ export class RuDock {
 
     // The swell is centred on the pointer, or on the focused icon when the keyboard moves.
     const pitch = m.size + m.gap;
-    const keyboard = this.pointer === null && this.hot >= 0 && !!this.host.querySelector('.ru-dock-item:focus-visible');
+    const keyboard = this.pointer === null && this.hot >= 0 && !!this.host.querySelector('.ruby-dock-item:focus-visible');
     const centre = this.pointer !== null ? this.unswell(this.pointer, m) : keyboard ? (this.hot - (n - 1) / 2) * pitch : null;
     const swell = !this.motion.instant() && centre !== null;
     let targets = Array.from({ length: n }, (_, i) => {
@@ -251,7 +251,7 @@ export class RuDock {
       return next;
     });
 
-    const cells = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ru-dock-item')];
+    const cells = [...this.tray().nativeElement.querySelectorAll<HTMLElement>('.ruby-dock-item')];
     cells.forEach((cell, i) => {
       const w = m.size * this.scales[i];
       cell.style.width = `${w}px`;

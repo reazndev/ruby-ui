@@ -1,19 +1,19 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { RuButton, ruCheck, ruPlus } from '@reazndev/ruby-ui';
+import { RubyButton, rubyCheck, rubyPlus } from '@reazndev/ruby-ui';
 
 @Component({
   selector: 'sc-deploy-button',
-  imports: [RuButton],
+  imports: [RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button ruButton variant="primary" (click)="deploy()" [icon]="done() ? check : plus" [loading]="loading()">
+    <button rubyButton variant="primary" (click)="deploy()" [icon]="done() ? check : plus" [loading]="loading()">
       {{ done() ? 'Deployed' : 'Deploy' }}
     </button>
   `,
 })
 export class DeployButton {
-  protected readonly plus = ruPlus;
-  protected readonly check = ruCheck;
+  protected readonly plus = rubyPlus;
+  protected readonly check = rubyCheck;
   protected readonly loading = signal(false);
   protected readonly done = signal(false);
 
@@ -41,10 +41,10 @@ export class DeployButton {
 
 @Component({
   selector: 'sc-button-preview',
-  imports: [RuButton, DeployButton],
+  imports: [RubyButton, DeployButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button ruButton (click)="deploy.cancel()">Cancel</button>
+    <button rubyButton (click)="deploy.cancel()">Cancel</button>
     <sc-deploy-button #deploy />
   `,
   styles: ':host { display: flex; gap: 8px; }',

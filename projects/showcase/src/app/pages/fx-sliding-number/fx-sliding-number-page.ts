@@ -1,33 +1,33 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuSlidingNumber, RuSwitch, ruMinus, ruPlus, ruShuffle } from '@reazndev/ruby-ui';
+import { RubySlidingNumber, RubySwitch, rubyMinus, rubyPlus, rubyShuffle } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-sliding-number-page',
-  imports: [FX_IMPORTS, RuSlidingNumber, RuSwitch],
+  imports: [FX_IMPORTS, RubySlidingNumber, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sliding number" lede="Digits roll in the direction of the change.">
       <div class="fx-controls">
-        <button ruIconButton variant="secondary" round [icon]="ruMinus" aria-label="Subtract 1" (click)="add(-1)"></button>
-        <button ruIconButton variant="secondary" round [icon]="ruPlus" aria-label="Add 1" (click)="add(1)"></button>
-        <button ruButton variant="secondary" (click)="add(25)">+25</button>
-        <button ruButton variant="secondary" (click)="add(-480)">−480</button>
-        <button ruButton variant="secondary" [icon]="ruShuffle" (click)="shuffle()">Shuffle</button>
-        <ru-switch [(checked)]="announce">Announce</ru-switch>
+        <button rubyIconButton variant="secondary" round [icon]="rubyMinus" aria-label="Subtract 1" (click)="add(-1)"></button>
+        <button rubyIconButton variant="secondary" round [icon]="rubyPlus" aria-label="Add 1" (click)="add(1)"></button>
+        <button rubyButton variant="secondary" (click)="add(25)">+25</button>
+        <button rubyButton variant="secondary" (click)="add(-480)">−480</button>
+        <button rubyButton variant="secondary" [icon]="rubyShuffle" (click)="shuffle()">Shuffle</button>
+        <ruby-switch [(checked)]="announce">Announce</ruby-switch>
       </div>
 
       <sc-section>
-        <ru-sliding-number class="big" [value]="value()" [announce]="announce()" />
+        <ruby-sliding-number class="big" [value]="value()" [announce]="announce()" />
       </sc-section>
 
       <sc-section title="Formats">
-        <div class="fx-card formats" ruShape ruLayer="-1">
-          <ru-sliding-number [value]="value() * 1.5" [format]="currency" [announce]="false" />
-          <ru-sliding-number [value]="(value() % 100) / 100" [format]="percent" [announce]="false" />
-          <ru-sliding-number [value]="value() * 1234" [format]="compact" [announce]="false" />
+        <div class="fx-card formats" rubyShape rubyLayer="-1">
+          <ruby-sliding-number [value]="value() * 1.5" [format]="currency" [announce]="false" />
+          <ruby-sliding-number [value]="(value() % 100) / 100" [format]="percent" [announce]="false" />
+          <ruby-sliding-number [value]="value() * 1234" [format]="compact" [announce]="false" />
           <span class="change" [class.down]="change() < 0">
-            <ru-sliding-number [value]="change()" [format]="signed" [announce]="false" />
+            <ruby-sliding-number [value]="change()" [format]="signed" [announce]="false" />
           </span>
         </div>
       </sc-section>
@@ -35,9 +35,9 @@ import { FX_IMPORTS } from '../fx-shared/fx';
       <sc-section title="Locales">
         <div class="locales">
           @for (l of locales; track l.locale) {
-            <div class="locale" ruShape ruLayer="-1">
+            <div class="locale" rubyShape rubyLayer="-1">
               <span>{{ l.locale }}</span>
-              <ru-sliding-number [value]="value() * l.rate" [locale]="l.locale" [format]="l.format" [announce]="false" />
+              <ruby-sliding-number [value]="value() * l.rate" [locale]="l.locale" [format]="l.format" [announce]="false" />
             </div>
           }
         </div>
@@ -81,9 +81,9 @@ export class FxSlidingNumberPage {
     { locale: 'ja-JP', rate: 240, format: { style: 'currency', currency: 'JPY' } },
   ];
   private readonly step = signal(0);
-  protected readonly ruMinus = ruMinus;
-  protected readonly ruPlus = ruPlus;
-  protected readonly ruShuffle = ruShuffle;
+  protected readonly rubyMinus = rubyMinus;
+  protected readonly rubyPlus = rubyPlus;
+  protected readonly rubyShuffle = rubyShuffle;
 
   protected add(n: number): void {
     this.set(Math.max(0, this.value() + n));

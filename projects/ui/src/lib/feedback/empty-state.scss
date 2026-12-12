@@ -13,7 +13,7 @@
   text-align: center;
 }
 // Ground-level box: no paint of its own, it only lays the parts out, so it blends onto cards too.
-// Wrapped in :where() so overrides like `.ru-chart-message [data-layer]` still win.
+// Wrapped in :where() so overrides like `.ruby-chart-message [data-layer]` still win.
 :host(:not([data-variant='well'])) :where(.box) {
   --s-top: transparent;
   --s-bot: transparent;

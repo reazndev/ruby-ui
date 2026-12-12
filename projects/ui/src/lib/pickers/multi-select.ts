@@ -13,36 +13,36 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { RuChip, foldChip } from '../display/chip';
-import { RuLayout } from '../effects/layout';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { RU_COMBO_IMPORTS } from './combo-parts';
-import { ruChevronsUpDown, ruSearch } from '../icons/icons';
-import { RuPickOption, loadingOptions, rankOptions } from './option';
+import { RubyChip, foldChip } from '../display/chip';
+import { RubyLayout } from '../effects/layout';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RUBY_COMBO_IMPORTS } from './combo-parts';
+import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
+import { RubyPickOption, loadingOptions, rankOptions } from './option';
 
 /**
  * - `chips`: chips sit in the field before the text, and the field grows to fit them.
  * - `count`: no chips; a rolling count in the field (ticks in the list show which).
  */
-export type RuMultiSelectLook = 'chips' | 'count';
+export type RubyMultiSelectLook = 'chips' | 'count';
 
 /**
  * A combobox that picks several values, on ng-primitives combobox (multiple). Picked values show
- * as chips that scale in while their neighbours glide over (ruLayout), and fold away again.
+ * as chips that scale in while their neighbours glide over (rubyLayout), and fold away again.
  * Backspace in an empty field removes the last one.
  *
- *   <ru-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
- *   <ru-multi-select look="count" …/>   a rolling count instead of chips
+ *   <ruby-multi-select [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+ *   <ruby-multi-select look="count" …/>   a rolling count instead of chips
  */
 @Component({
-  selector: 'ru-multi-select',
-  imports: [RU_COMBO_IMPORTS, RuChip, RuLayout, RuSlidingNumber],
+  selector: 'ruby-multi-select',
+  imports: [RUBY_COMBO_IMPORTS, RubyChip, RubyLayout, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-multi-select', '[attr.data-look]': 'look()' },
+  host: { class: 'ruby-multi-select', '[attr.data-look]': 'look()' },
   template: `
-    <ru-field
+    <ruby-field
       #field
       ngpCombobox
       #cb="ngpCombobox"
@@ -55,15 +55,15 @@ export type RuMultiSelectLook = 'chips' | 'count';
     >
       @if (look() === 'chips') {
         @for (o of chosen(); track o.value) {
-          <ru-chip ruLayout variant="sunken" removable [removeLabel]="'Remove ' + o.label" (removed)="drop(o.value)" animate.enter="ru-chip-in" (animate.leave)="fold($event)">{{ o.label }}</ru-chip>
+          <ruby-chip rubyLayout variant="sunken" removable [removeLabel]="'Remove ' + o.label" (removed)="drop(o.value)" animate.enter="ruby-chip-in" (animate.leave)="fold($event)">{{ o.label }}</ruby-chip>
         }
       } @else {
-        <ru-icon [icon]="searchIcon" />
+        <ruby-icon [icon]="searchIcon" />
       }
       <input
-        ruLayout
+        rubyLayout
         ngpComboboxInput
-        class="ru-input"
+        class="ruby-input"
         [value]="query()"
         [placeholder]="value().length && look() === 'chips' ? '' : placeholder()"
         [attr.aria-label]="label()"
@@ -72,46 +72,46 @@ export type RuMultiSelectLook = 'chips' | 'count';
         (keydown.backspace)="back()"
       />
       @if (look() === 'count' && value().length) {
-        <span class="ru-multi-count" animate.enter="ru-chip-in" animate.leave="ru-chip-out"><ru-sliding-number [value]="value().length" /></span>
+        <span class="ruby-multi-count" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out"><ruby-sliding-number [value]="value().length" /></span>
       }
-      <button ngpComboboxButton type="button" class="ru-combo-button" tabindex="-1" aria-label="Show options">
-        <ru-icon [icon]="chevrons" />
+      <button ngpComboboxButton type="button" class="ruby-combo-button" tabindex="-1" aria-label="Show options">
+        <ruby-icon [icon]="chevrons" />
       </button>
 
-      <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
-        <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
-          <ru-option-list
-            [ruSkeleton]="loading()"
+      <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
+        <div class="ruby-float-surface ruby-pick-surface" rubyShape rubyLayer="1">
+          <ruby-option-list
+            [rubySkeleton]="loading()"
             [look]="look() === 'count' ? 'tint' : 'pill'"
             [active]="cb.activeDescendantManager.id()"
             (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
           >
             @for (o of rows(); track o.value) {
-              <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
-                <ru-option-content [option]="o" [selected]="value().includes(o.value)" mark="box" />
+              <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
+                <ruby-option-content [option]="o" [selected]="value().includes(o.value)" mark="box" />
               </div>
             } @empty {
-              <ru-option-empty />
+              <ruby-option-empty />
             }
-          </ru-option-list>
+          </ruby-option-list>
         </div>
       </div>
-    </ru-field>
+    </ruby-field>
   `,
   styleUrls: ['./multi-select.scss', './combobox.scss', './pick-panel.scss'],
 })
-export class RuMultiSelect<T> {
-  readonly options = input.required<readonly RuPickOption<T>[]>();
+export class RubyMultiSelect<T> {
+  readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T[]>([]);
-  readonly look = input<RuMultiSelectLook>('chips');
+  readonly look = input<RubyMultiSelectLook>('chips');
   readonly placeholder = input('Add');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly disabled = input(false, { transform: booleanAttribute });
   /** The options are on their way: the open list shows skeleton rows. */
   readonly loading = input(false, { transform: booleanAttribute });
 
-  protected readonly searchIcon = ruSearch;
-  protected readonly chevrons = ruChevronsUpDown;
+  protected readonly searchIcon = rubySearch;
+  protected readonly chevrons = rubyChevronsUpDown;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
 
@@ -119,13 +119,13 @@ export class RuMultiSelect<T> {
   protected readonly chosen = computed(() =>
     this.value()
       .map((v) => this.options().find((o) => o.value === v))
-      .filter((o): o is RuPickOption<T> => !!o),
+      .filter((o): o is RubyPickOption<T> => !!o),
   );
   private readonly shown = computed(() => rankOptions(this.options(), this.query()));
   protected readonly rows = computed(() => (this.loading() ? loadingOptions<T>() : this.shown()));
 
-  private readonly chips = viewChildren(RuChip);
-  private readonly motion = inject(RuMotion);
+  private readonly chips = viewChildren(RubyChip);
+  private readonly motion = inject(RubyMotion);
 
   protected typed(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
@@ -141,7 +141,7 @@ export class RuMultiSelect<T> {
   protected fold(event: AnimationCallbackEvent): void {
     const chip = event.target as HTMLElement;
     if (this.motion.instant() || chip.offsetWidth < 1) return event.animationComplete();
-    foldChip(chip, this.motion.ms(RU_DURATION.enter)).finished.then(event.animationComplete, event.animationComplete);
+    foldChip(chip, this.motion.ms(RUBY_DURATION.enter)).finished.then(event.animationComplete, event.animationComplete);
   }
 
   protected drop(value: T): void {

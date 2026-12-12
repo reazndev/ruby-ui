@@ -1,43 +1,43 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButtonGroup, RuCard, RuChip, RuCluster, RuGrid, RuSlider, RuSpace, RuStack } from '@reazndev/ruby-ui';
+import { RubyButtonGroup, RubyCard, RubyChip, RubyCluster, RubyGrid, RubySlider, RubySpace, RubyStack } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-stack-page',
-  imports: [LAY_IMPORTS, RuStack, RuCluster, RuGrid, RuCard, RuChip, RuButtonGroup, RuSlider],
+  imports: [LAY_IMPORTS, RubyStack, RubyCluster, RubyGrid, RubyCard, RubyChip, RubyButtonGroup, RubySlider],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Stack, cluster, grid" lede="Spacing from one scale; the density knob scales every gap.">
-      <ru-button-group aria-label="Density">
+      <ruby-button-group aria-label="Density">
         @for (d of densities; track d.v) {
-          <button ruButton [attr.aria-pressed]="density() === d.v" (click)="density.set(d.v)">{{ d.name }}</button>
+          <button rubyButton [attr.aria-pressed]="density() === d.v" (click)="density.set(d.v)">{{ d.name }}</button>
         }
-      </ru-button-group>
-      <ru-slider class="gap" [(value)]="gap" [min]="0" [max]="8" label="gap" />
+      </ruby-button-group>
+      <ruby-slider class="gap" [(value)]="gap" [min]="0" [max]="8" label="gap" />
 
       <div class="all" [style.--density]="density()">
         <sc-section title="Stack">
-          <ru-stack [gap]="gap()" class="col">
+          <ruby-stack [gap]="gap()" class="col">
             @for (i of [1, 2, 3]; track i) {
               <div class="bar"></div>
             }
-          </ru-stack>
+          </ruby-stack>
         </sc-section>
 
         <sc-section title="Cluster">
-          <ru-cluster [gap]="gap()" class="demo">
+          <ruby-cluster [gap]="gap()" class="demo">
             @for (t of tags; track t) {
-              <ru-chip variant="sunken">{{ t }}</ru-chip>
+              <ruby-chip variant="sunken">{{ t }}</ruby-chip>
             }
-          </ru-cluster>
+          </ruby-cluster>
         </sc-section>
 
         <sc-section title="Grid">
-          <ru-grid min="160px" [gap]="gap()" class="demo-wide">
+          <ruby-grid min="160px" [gap]="gap()" class="demo-wide">
             @for (i of [1, 2, 3, 4, 5, 6]; track i) {
-              <ru-card class="cell"><span class="s">{{ i }}</span></ru-card>
+              <ruby-card class="cell"><span class="s">{{ i }}</span></ruby-card>
             }
-          </ru-grid>
+          </ruby-grid>
         </sc-section>
       </div>
     </sc-page>
@@ -60,6 +60,6 @@ export class LayStackPage {
     { name: 'Roomy', v: 1.15 },
   ];
   protected readonly density = signal(0.95);
-  protected readonly gap = signal<RuSpace>(4);
+  protected readonly gap = signal<RubySpace>(4);
   protected readonly tags = ['Design', 'Motion', 'Shape', 'Tokens', 'Angular', 'Layers', 'G2'];
 }

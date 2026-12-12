@@ -1,6 +1,6 @@
 import { DOCUMENT, DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 
-export type RuThemeMode = 'system' | 'light' | 'dark';
+export type RubyThemeMode = 'system' | 'light' | 'dark';
 
 const STORE_KEY = 'ru-theme';
 
@@ -9,13 +9,13 @@ const STORE_KEY = 'ru-theme';
  * prefers-color-scheme tokens apply) and stores the choice in localStorage under `ru-theme`.
  */
 @Injectable({ providedIn: 'root' })
-export class RuTheme {
+export class RubyTheme {
   private readonly doc = inject(DOCUMENT);
   private readonly win = this.doc.defaultView;
   private readonly systemDark = signal(this.win?.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false);
 
   /** The chosen mode. */
-  readonly mode = signal<RuThemeMode>(this.storedMode());
+  readonly mode = signal<RubyThemeMode>(this.storedMode());
   /** The theme in effect after resolving `system`. */
   readonly resolved = computed<'light' | 'dark'>(() => {
     const mode = this.mode();
@@ -39,7 +39,7 @@ export class RuTheme {
     });
   }
 
-  private storedMode(): RuThemeMode {
+  private storedMode(): RubyThemeMode {
     try {
       const v = this.win?.localStorage.getItem(STORE_KEY);
       if (v === 'light' || v === 'dark' || v === 'system') return v;

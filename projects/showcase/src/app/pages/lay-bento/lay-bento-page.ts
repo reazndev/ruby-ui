@@ -1,44 +1,44 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBento, RuBentoItem, RuCard, RuCardAction, RuSegmented, RuSlider, RuSlidingNumber, RuToggle, ruArrowUpRight, ruPlus, ruSparkles } from '@reazndev/ruby-ui';
+import { RubyBento, RubyBentoItem, RubyCard, RubyCardAction, RubySegmented, RubySlider, RubySlidingNumber, RubyToggle, rubyArrowUpRight, rubyPlus, rubySparkles } from '@reazndev/ruby-ui';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-lay-bento-page',
-  imports: [LAY_IMPORTS, RuBento, RuBentoItem, RuCard, RuCardAction, RuSlidingNumber, RuSegmented, RuToggle, RuSlider],
+  imports: [LAY_IMPORTS, RubyBento, RubyBentoItem, RubyCard, RubyCardAction, RubySlidingNumber, RubySegmented, RubyToggle, RubySlider],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Bento grid" lede="Cards with mixed spans. Four columns fold to two, then one.">
       <sc-section title="Mixed spans">
         <div class="controls">
-          <ru-segmented [value]="columns()" (valueChange)="columns.set($event ?? 4)" aria-label="columns">
-            <button [ruToggle]="4">4 columns</button>
-            <button [ruToggle]="2">2 columns</button>
-          </ru-segmented>
-          <ru-slider class="rows" [(value)]="row" [min]="96" [max]="200" [step]="4" label="Row height" />
+          <ruby-segmented [value]="columns()" (valueChange)="columns.set($event ?? 4)" aria-label="columns">
+            <button [rubyToggle]="4">4 columns</button>
+            <button [rubyToggle]="2">2 columns</button>
+          </ruby-segmented>
+          <ruby-slider class="rows" [(value)]="row" [min]="96" [max]="200" [step]="4" label="Row height" />
         </div>
-        <ru-bento class="demo-wide" [columns]="columns()" [rowHeight]="row() + 'px'">
-          <ru-card ruBentoItem cols="2" rows="2">
-            <div ruCardHeader><ru-icon [icon]="ruSparkles" /> Projects</div>
+        <ruby-bento class="demo-wide" [columns]="columns()" [rowHeight]="row() + 'px'">
+          <ruby-card rubyBentoItem cols="2" rows="2">
+            <div rubyCardHeader><ruby-icon [icon]="rubySparkles" /> Projects</div>
             <span class="hero">Ruby UI</span>
             <span class="m">Angular components with G2 corners.</span>
-            <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="ruArrowUpRight" aria-label="Open"></button>
-          </ru-card>
-          <ru-card ruBentoItem cols="2" notch="bottom-right">
-            <div ruCardHeader>Credits</div>
-            <ru-sliding-number class="num" [value]="credits()" />
-            <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="Add 1 credit" (click)="addCredit()"></button>
-          </ru-card>
-          <ru-card ruBentoItem layer="0" notch="top-left">
-            <div ruCardHeader>Issues</div>
+            <button rubyCardAction rubyIconButton round variant="secondary" size="lg" [icon]="rubyArrowUpRight" aria-label="Open"></button>
+          </ruby-card>
+          <ruby-card rubyBentoItem cols="2" notch="bottom-right">
+            <div rubyCardHeader>Credits</div>
+            <ruby-sliding-number class="num" [value]="credits()" />
+            <button rubyCardAction rubyIconButton round variant="secondary" [icon]="rubyPlus" aria-label="Add 1 credit" (click)="addCredit()"></button>
+          </ruby-card>
+          <ruby-card rubyBentoItem layer="0" notch="top-left">
+            <div rubyCardHeader>Issues</div>
             <span class="num">14</span>
-            <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="New issue"></button>
-          </ru-card>
-          <ru-card ruBentoItem layer="0" notch="bottom-left">
-            <div ruCardHeader>PRs</div>
+            <button rubyCardAction rubyIconButton round variant="secondary" [icon]="rubyPlus" aria-label="New issue"></button>
+          </ruby-card>
+          <ruby-card rubyBentoItem layer="0" notch="bottom-left">
+            <div rubyCardHeader>PRs</div>
             <span class="num">3</span>
-            <button ruCardAction ruIconButton round variant="secondary" [icon]="ruPlus" aria-label="New pull request"></button>
-          </ru-card>
-        </ru-bento>
+            <button rubyCardAction rubyIconButton round variant="secondary" [icon]="rubyPlus" aria-label="New pull request"></button>
+          </ruby-card>
+        </ruby-bento>
       </sc-section>
     </sc-page>
   `,
@@ -54,12 +54,12 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   ],
 })
 export class LayBentoPage {
-  protected readonly ruPlus = ruPlus;
+  protected readonly rubyPlus = rubyPlus;
   protected readonly credits = signal(2481);
   protected readonly columns = signal(4);
   protected readonly row = signal(136);
-  protected readonly ruSparkles = ruSparkles;
-  protected readonly ruArrowUpRight = ruArrowUpRight;
+  protected readonly rubySparkles = rubySparkles;
+  protected readonly rubyArrowUpRight = rubyArrowUpRight;
 
   protected addCredit(): void {
     this.credits.update((credits) => credits + 1);

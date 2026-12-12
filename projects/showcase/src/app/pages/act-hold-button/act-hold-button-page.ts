@@ -1,35 +1,48 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuButtonSize,
-  RuHoldButton,
-  RuSegmented,
-  RuSwitch,
-  RuToggle,
-  ruTrash2,
+  RubyButtonSize,
+  RubyHoldButton,
+  RubySegmented,
+  RubySwitch,
+  RubyToggle,
+  rubyTrash2,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-hold-button-page',
-  imports: [SC_KIT, RuHoldButton, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubyHoldButton, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Hold to confirm" lede="Hold until the sweep fills, then let go. At Instant speed it arms a second press.">
       <sc-section title="Hold until the sweep fills">
-        <button ruHoldButton [icon]="trash" (confirm)="done('Deleted project')">Delete project</button>
+        <button rubyHoldButton [icon]="trash" (confirm)="done('Deleted project')">Delete project</button>
       </sc-section>
 
       <sc-section title="Sizes and disabled">
-        <button ruHoldButton size="sm" (confirm)="done('Removed')">Remove</button>
-        <button ruHoldButton size="lg" [icon]="trash" (confirm)="done('Deleted')">Delete</button>
-        <button ruHoldButton disabled>Delete</button>
+        <button rubyHoldButton size="sm" (confirm)="done('Removed')">Remove</button>
+        <button rubyHoldButton size="lg" [icon]="trash" (confirm)="done('Deleted')">Delete</button>
+        <button rubyHoldButton disabled>Delete</button>
       </sc-section>
 
       <sc-section title="Tweak">
+        <div class="controls">
+          <ruby-segmented [value]="duration()" (valueChange)="duration.set($event ?? 1200)" aria-label="Duration">
+            <button [rubyToggle]="600">600 ms</button>
+            <button [rubyToggle]="1200">1200 ms</button>
+            <button [rubyToggle]="2000">2000 ms</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
+            <button rubyToggle="sm">Sm</button>
+            <button rubyToggle="md">Md</button>
+            <button rubyToggle="lg">Lg</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
             <button
-              ruHoldButton
+              rubyHoldButton
               [duration]="duration()"
               [size]="size()"
               [disabled]="disabled()"
@@ -38,19 +51,6 @@ import { SC_KIT } from '../../kit/kit';
             >
               Delete project
             </button>
-          </div>
-          <div class="controls">
-            <ru-segmented [value]="duration()" (valueChange)="duration.set($event ?? 1200)" aria-label="Duration">
-              <button [ruToggle]="600">600 ms</button>
-              <button [ruToggle]="1200">1200 ms</button>
-              <button [ruToggle]="2000">2000 ms</button>
-            </ru-segmented>
-            <ru-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
-              <button ruToggle="sm">Sm</button>
-              <button ruToggle="md">Md</button>
-              <button ruToggle="lg">Lg</button>
-            </ru-segmented>
-            <ru-switch [(checked)]="disabled">Disabled</ru-switch>
           </div>
         </div>
       </sc-section>
@@ -66,10 +66,10 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class ActHoldButtonPage {
-  protected readonly trash = ruTrash2;
+  protected readonly trash = rubyTrash2;
   protected readonly log = signal('');
   protected readonly duration = signal(1200);
-  protected readonly size = signal<RuButtonSize>('md');
+  protected readonly size = signal<RubyButtonSize>('md');
   protected readonly disabled = signal(false);
   private n = 0;
 

@@ -45,7 +45,7 @@ time since the trigger under each frame.
    preset, so the hover fill and the focus ring are circles inside the pill tray. The library's
    icon button uses `--r-btn: min(var(--r), 10px)` (`projects/ui/src/lib/actions/button.scss:100`),
    which gives a 10px G2 square. In the round tray this reads as a different family. Restore:
-   in `action-bar.scss`, add `.ru-action-bar .ru-btn-only-icon { --r-btn: var(--r); }`, or render
+   in `action-bar.scss`, add `.ruby-action-bar .ruby-btn-only-icon { --r-btn: var(--r); }`, or render
    the items with `round`. The 10px icon button elsewhere is an open decision
    (`docs/consistency-review.md` L9), but the tray in the sketch is round.
 
@@ -89,13 +89,13 @@ time since the trigger under each frame.
    toggle. The library menu is also 208px wide, against `min-width: 224px` in the sketch, and the
    showcase items drop the shortcut hints and the separator
    (`projects/showcase/src/app/pages/act-split-button/act-split-button-page.ts:34`). Restore
-   `bottom-start` if the left alignment matters, and add `ru-kbd` hints and a separator to the demo.
+   `bottom-start` if the left alignment matters, and add `ruby-kbd` hints and a separator to the demo.
    The motion origin is already correct either way.
 
 6. **Notched card: the corner button's icon is `--fg-2`.** Secondary icon buttons are tinted
    (`projects/ui/src/lib/actions/button.scss:110`). The sketch's corner button is a plain
    secondary button in `--fg` (`sketch/src/base.css:219`). Against the white card the bell or plus
-   icon looks disabled. Restore `--fg` for secondary icon buttons, or at least for `[ruCardAction]`.
+   icon looks disabled. Restore `--fg` for secondary icon buttons, or at least for `[rubyCardAction]`.
 
 7. **Switch: the label is heavier and larger.** The library uses `500 14px/1.3`
    (`projects/ui/src/lib/choice/_choice.scss:65`). The sketch's `.sw-row` uses `400 13px/1.5`
@@ -123,7 +123,7 @@ time since the trigger under each frame.
     (`projects/showcase/src/app/pages/field-shared/field.ts:10`, `gap: 16px`) overrides the library's
     correct 6px form-field gap (`projects/ui/src/lib/fields/form-field.scss:4`). Measured gaps were
     16px from label to field and 16px from field to help text, against 6px in the sketch. Wrap
-    the field in a container instead of putting `.col` on `ru-form-field`.
+    the field in a container instead of putting `.col` on `ruby-form-field`.
 
 ### Intentional differences (not regressions)
 

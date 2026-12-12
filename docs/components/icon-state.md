@@ -1,8 +1,8 @@
 ---
 name: Icon state
 group: Foundations
-classes: [RuIconState]
-selectors: [ru-icon-state]
+classes: [RubyIconState]
+selectors: [ruby-icon-state]
 showcase: /icons
 summary: An icon that shows what its action is doing (busy, done, error) and runs one-off reactions like a bell ring or a send fly
 layer: none
@@ -24,17 +24,17 @@ an X. `play()` runs a one-off reaction on demand.
 ## Quick start
 
 ```ts
-import { RuIconState, ruBell, ruCopy } from '@reazndev/ruby-ui';
-// imports: [RuIconState]
+import { RubyIconState, rubyBell, rubyCopy } from '@reazndev/ruby-ui';
+// imports: [RubyIconState]
 ```
 
 ```html
 <button type="button" class="icon" aria-label="Copy link" (click)="copy()">
-  <ru-icon-state [icon]="ruCopy" [state]="copied() ? 'done' : 'idle'" />
+  <ruby-icon-state [icon]="rubyCopy" [state]="copied() ? 'done' : 'idle'" />
 </button>
 
 <button type="button" aria-label="Notify" (click)="bell.play()">
-  <ru-icon-state #bell [icon]="ruBell" />
+  <ruby-icon-state #bell [icon]="rubyBell" />
 </button>
 ```
 
@@ -43,7 +43,7 @@ import { RuIconState, ruBell, ruCopy } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-icon-state` | `icon: RuIconData = required`<br>`state: 'idle' \| 'busy' \| 'done' \| 'error' = 'idle'`<br>`morph: 'ease' \| 'spring' \| 'stagger' = 'stagger'`<br>`reaction: 'spin' \| 'ring' \| 'pop' \| 'fly' \| 'shake' = –` |
+| `ruby-icon-state` | `icon: RubyIconData = required`<br>`state: 'idle' \| 'busy' \| 'done' \| 'error' = 'idle'`<br>`morph: 'ease' \| 'spring' \| 'stagger' = 'stagger'`<br>`reaction: 'spin' \| 'ring' \| 'pop' \| 'fly' \| 'shake' = –` |
 <!-- api:end -->
 
 ## Options
@@ -71,12 +71,12 @@ and rotate-cw spin, anything else pops. The `reaction` input overrides that.
 ```html
 <!-- An async save: the state follows the request -->
 <button type="button" class="icon" aria-label="Save" (click)="save()">
-  <ru-icon-state [icon]="ruCheck"
+  <ruby-icon-state [icon]="rubyCheck"
     [state]="saving() ? 'busy' : failed() ? 'error' : saved() ? 'done' : 'idle'" />
 </button>
 
 <!-- A signal that is not a lasting state: play it when a message arrives -->
-<ru-icon-state #bell [icon]="ruBell" reaction="ring" />
+<ruby-icon-state #bell [icon]="rubyBell" reaction="ring" />
 ```
 
 ```ts

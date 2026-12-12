@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
-import { RuMotion } from '../../foundations/motion/motion';
-import { RuShape, ShapeGeometry, ShapeKind, shapesPath } from '../../foundations/shape';
+import { RubyMotion } from '../../foundations/motion/motion';
+import { RubyShape, ShapeGeometry, ShapeKind, shapesPath } from '../../foundations/shape';
 import { skeletonSweepPhase } from '../skeleton-styles';
 import { Bone } from './measure';
 
@@ -18,15 +18,15 @@ const geometry = (bone: Bone): ShapeGeometry =>
 /**
  * The bones of one skeleton region: every bone is an outline of a single −1 field surface drawn by
  * the shape engine (G2 corners, own gradient, inner shadow), and one light sweep crosses all of
- * them, clipped to their outlines. Created by `ruSkeleton`; not used in templates.
+ * them, clipped to their outlines. Created by `rubySkeleton`; not used in templates.
  */
 @Component({
-  selector: 'ru-bones',
+  selector: 'ruby-bones',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [{ directive: RuShape, inputs: ['ruShape'] }],
+  hostDirectives: [{ directive: RubyShape, inputs: ['rubyShape'] }],
   template: `
     @if (!motion.instant() && clip()) {
-      <span class="ru-bones-sweep" [style.clip-path]="clip()" [style.--phase.ms]="phase()"></span>
+      <span class="ruby-bones-sweep" [style.clip-path]="clip()" [style.--phase.ms]="phase()"></span>
     }
   `,
   host: {
@@ -35,12 +35,12 @@ const geometry = (bone: Bone): ShapeGeometry =>
     'data-layer': '-1',
   },
 })
-export class RuBones {
+export class RubyBones {
   readonly bones = signal<readonly Bone[]>([]);
 
-  protected readonly motion = inject(RuMotion);
+  protected readonly motion = inject(RubyMotion);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly shape = inject(RuShape);
+  private readonly shape = inject(RubyShape);
   private readonly outlines = computed(() => this.bones().map(geometry));
 
   /** The shape kind: the bones as outlines. */

@@ -1,45 +1,45 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import {
-  RuCollapsible,
-  RuCollapsibleContent,
-  RuCollapsibleTrigger,
-  RuDescriptionList,
-  RuIcon,
-  RuList,
-  RuListItem,
-  RuOption,
-  RuSelectableList,
-  RuSortableItem,
-  RuSortableList,
-  RuTree,
-  RuTreeNode,
-  RuVirtualItem,
-  RuVirtualList,
-  ruChevronDown,
-  ruFileText,
-  ruInbox,
-  ruSend,
-  ruStar,
+  RubyCollapsible,
+  RubyCollapsibleContent,
+  RubyCollapsibleTrigger,
+  RubyDescriptionList,
+  RubyIcon,
+  RubyList,
+  RubyListItem,
+  RubyOption,
+  RubySelectableList,
+  RubySortableItem,
+  RubySortableList,
+  RubyTree,
+  RubyTreeNode,
+  RubyVirtualItem,
+  RubyVirtualList,
+  rubyChevronDown,
+  rubyFileText,
+  rubyInbox,
+  rubySend,
+  rubyStar,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** Two rows open and close in turn; the height animates and the chevron turns. */
 @Component({
   selector: 'sc-collapsible-preview',
-  imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon],
+  imports: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (row of rows; track row.title; let i = $index) {
-      <div ruCollapsible [open]="open() === i">
-        <button ruCollapsibleTrigger>{{ row.title }} <ru-icon class="ru-chevron" [icon]="chevron" /></button>
-        <ru-collapsible-content><p>{{ row.body }}</p></ru-collapsible-content>
+      <div rubyCollapsible [open]="open() === i">
+        <button rubyCollapsibleTrigger>{{ row.title }} <ruby-icon class="ruby-chevron" [icon]="chevron" /></button>
+        <ruby-collapsible-content><p>{{ row.body }}</p></ruby-collapsible-content>
       </div>
     }
   `,
   styles: ':host { display: grid; gap: 6px; width: min(100%, 240px); align-self: start; font-size: 13px; } p { margin: 6px 0 0; color: var(--fg-2); }',
 })
 export class CollapsiblePreview {
-  protected readonly chevron = ruChevronDown;
+  protected readonly chevron = rubyChevronDown;
   protected readonly rows = [
     { title: 'Advanced', body: 'Retries, timeouts and the region for new deploys.' },
     { title: 'Webhooks', body: 'Post each deploy to a URL you choose.' },
@@ -54,23 +54,23 @@ export class CollapsiblePreview {
 /** The sunken selection slides from row to row. */
 @Component({
   selector: 'sc-list-preview',
-  imports: [RuList, RuListItem, RuIcon],
+  imports: [RubyList, RubyListItem, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-list>
+    <ruby-list>
       @for (n of rows; track n.title; let i = $index) {
-        <button ruListItem [selected]="selected() === i" (click)="selected.set(i)"><ru-icon ruLead [icon]="n.icon" />{{ n.title }}<span ruMeta>{{ n.count }}</span></button>
+        <button rubyListItem [selected]="selected() === i" (click)="selected.set(i)"><ruby-icon rubyLead [icon]="n.icon" />{{ n.title }}<span rubyMeta>{{ n.count }}</span></button>
       }
-    </ru-list>
+    </ruby-list>
   `,
   styles: ':host { width: min(100%, 240px); font-size: 13px; }',
 })
 export class ListPreview {
   protected readonly rows = [
-    { title: 'Inbox', icon: ruInbox, count: 12 },
-    { title: 'Starred', icon: ruStar, count: 3 },
-    { title: 'Sent', icon: ruSend, count: 48 },
-    { title: 'Drafts', icon: ruFileText, count: 2 },
+    { title: 'Inbox', icon: rubyInbox, count: 12 },
+    { title: 'Starred', icon: rubyStar, count: 3 },
+    { title: 'Sent', icon: rubySend, count: 48 },
+    { title: 'Drafts', icon: rubyFileText, count: 2 },
   ];
   protected readonly selected = signal(0);
 
@@ -82,14 +82,14 @@ export class ListPreview {
 /** Label and value rows in a well; the plan changes and the values follow. */
 @Component({
   selector: 'sc-description-list-preview',
-  imports: [RuDescriptionList],
+  imports: [RubyDescriptionList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-description-list>
+    <ruby-description-list>
       @for (p of plans[plan()]; track p.k) {
         <div><dt>{{ p.k }}</dt><dd>{{ p.v }}</dd></div>
       }
-    </ru-description-list>
+    </ruby-description-list>
   `,
   styles: ':host { width: min(100%, 250px); font-size: 13px; }',
 })
@@ -116,14 +116,14 @@ export class DescriptionListPreview {
 /** Rows get picked one after another; neighbouring picks fuse into one shape. */
 @Component({
   selector: 'sc-selectable-list-preview',
-  imports: [RuSelectableList, RuOption],
+  imports: [RubySelectableList, RubyOption],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-selectable-list [(value)]="picked" aria-label="Files">
+    <ruby-selectable-list [(value)]="picked" aria-label="Files">
       @for (f of files; track f.id) {
-        <div ruOption [value]="f.id">{{ f.name }}<span ruMeta>{{ f.size }}</span></div>
+        <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
       }
-    </ru-selectable-list>
+    </ruby-selectable-list>
   `,
   styles: ':host { width: min(100%, 240px); font-size: 13px; }',
 })
@@ -144,16 +144,16 @@ export class SelectableListPreview {
 /** Ten thousand log rows scroll by under the fading edges; only a few are ever in the DOM. */
 @Component({
   selector: 'sc-virtual-list-preview',
-  imports: [RuVirtualList, RuVirtualItem],
+  imports: [RubyVirtualList, RubyVirtualItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-virtual-list [items]="logs" [itemSize]="30">
-      <ng-template ruVirtualItem let-log>
+    <ruby-virtual-list [items]="logs" [itemSize]="30">
+      <ng-template rubyVirtualItem let-log>
         <span class="no">{{ log.id }}</span>
         <span class="lvl" [attr.data-level]="log.level">{{ log.level }}</span>
         <span class="msg">{{ log.message }}</span>
       </ng-template>
-    </ru-virtual-list>
+    </ruby-virtual-list>
   `,
   styles: `
     :host { width: 100%; --vlist-h: 180px; font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -173,20 +173,20 @@ export class VirtualListPreview {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   constructor() {
-    const scroll = (top: number) => () => this.host.querySelector('.ru-vlist-viewport')?.scrollTo({ top, behavior: 'smooth' });
+    const scroll = (top: number) => () => this.host.querySelector('.ruby-vlist-viewport')?.scrollTo({ top, behavior: 'smooth' });
     previewLoop([scroll(0), scroll(240), scroll(600), scroll(1200)]);
   }
 }
 
 @Component({
   selector: 'sc-tree-preview',
-  imports: [RuTree],
+  imports: [RubyTree],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-tree [nodes]="files" aria-label="Files" />`,
+  template: `<ruby-tree [nodes]="files" aria-label="Files" />`,
   styles: ':host { width: min(100%, 240px); align-self: start; max-height: 100%; overflow: auto; font-size: 13px; }',
 })
 export class TreePreview {
-  protected readonly files: RuTreeNode[] = [
+  protected readonly files: RubyTreeNode[] = [
     {
       label: 'src',
       children: [
@@ -202,12 +202,12 @@ export class TreePreview {
 /** Tasks swap places as their priority changes. */
 @Component({
   selector: 'sc-sortable-list-preview',
-  imports: [RuSortableList, RuSortableItem],
+  imports: [RubySortableList, RubySortableItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-sortable-list [(items)]="tasks" [label]="title">
-      <ng-template ruSortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
-    </ru-sortable-list>
+    <ruby-sortable-list [(items)]="tasks" [label]="title">
+      <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+    </ruby-sortable-list>
   `,
   styles: `
     :host { width: min(100%, 250px); font-size: 13px; }

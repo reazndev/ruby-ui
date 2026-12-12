@@ -1,8 +1,8 @@
 ---
 name: Button group
 group: Actions
-classes: [RuButtonGroup]
-selectors: [ru-button-group]
+classes: [RubyButtonGroup]
+selectors: [ruby-button-group]
 showcase: /act-button-group
 summary: Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together
 layer: one surface, a quiet fill (secondary) or the +1 ruby cap (primary); the buttons inside paint nothing
@@ -25,17 +25,17 @@ segments with their own focus rings and seams.
 ## Quick start
 
 ```ts
-import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } from '@reazndev/ruby-ui';
-// imports: [RuButton, RuButtonGroup]
-// in the class: protected readonly left = ruAlignLeft; center = ruAlignCenter; right = ruAlignRight;
+import { RubyButtonImports, RubyButtonGroup, rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-ui';
+// imports: [RubyButtonImports, RubyButtonGroup]
+// in the class: protected readonly left = rubyAlignLeft; center = rubyAlignCenter; right = rubyAlignRight;
 ```
 
 ```html
-<ru-button-group aria-label="Alignment">
-  <button ruButton [icon]="left">Left</button>
-  <button ruButton [icon]="center">Center</button>
-  <button ruButton [icon]="right">Right</button>
-</ru-button-group>
+<ruby-button-group aria-label="Alignment">
+  <button rubyButton [icon]="left">Left</button>
+  <button rubyButton [icon]="center">Center</button>
+  <button rubyButton [icon]="right">Right</button>
+</ruby-button-group>
 ```
 
 ## API
@@ -43,7 +43,7 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-button-group` | `variant: 'primary' \| 'secondary' = 'secondary'` |
+| `ruby-button-group` | `variant: 'primary' \| 'secondary' = 'secondary'` |
 <!-- api:end -->
 
 ## Options
@@ -54,28 +54,28 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 | `primary` | One ruby cap with a single highlight across the group | A pager or pair where one button is the main action |
 
 - The group has only `variant`. Set `size` and `disabled` on each child button.
-- Icon-only children work: `<button ruIconButton ...>` inside the group.
+- Icon-only children work: `<button rubyIconButton ...>` inside the group.
 
 ## Patterns
 
 ```html
 <!-- Pager: ruby surface, icon at the trailing edge for "next" -->
-<ru-button-group variant="primary" aria-label="Pages">
-  <button ruButton [icon]="prev">Back</button>
-  <button ruButton [iconEnd]="next">Next</button>
-</ru-button-group>
+<ruby-button-group variant="primary" aria-label="Pages">
+  <button rubyButton [icon]="prev">Back</button>
+  <button rubyButton [iconEnd]="next">Next</button>
+</ruby-button-group>
 
 <!-- Icon-only alignment tools on the quiet default -->
-<ru-button-group aria-label="Align">
-  <button ruIconButton [icon]="left" aria-label="Left"></button>
-  <button ruIconButton [icon]="center" aria-label="Center"></button>
-</ru-button-group>
+<ruby-button-group aria-label="Align">
+  <button rubyIconButton [icon]="left" aria-label="Left"></button>
+  <button rubyIconButton [icon]="center" aria-label="Center"></button>
+</ruby-button-group>
 
 <!-- Size on each child, not on the group -->
-<ru-button-group aria-label="Pages">
-  <button ruButton size="sm" [icon]="prev">Back</button>
-  <button ruButton size="sm" [iconEnd]="next">Next</button>
-</ru-button-group>
+<ruby-button-group aria-label="Pages">
+  <button rubyButton size="sm" [icon]="prev">Back</button>
+  <button rubyButton size="sm" [iconEnd]="next">Next</button>
+</ruby-button-group>
 ```
 
 ## Design advice
@@ -99,5 +99,5 @@ import { RuButton, RuButtonGroup, ruAlignCenter, ruAlignLeft, ruAlignRight } fro
 ## Gotchas
 
 - `size` and `disabled` on the group do nothing. Set them on each button.
-- Children must be `ruButton` or `ruIconButton` directly inside the group. The seams and outer
-  radii select `.ru-btn` children, so a wrapper element between them breaks the joined shape.
+- Children must be `rubyButton` or `rubyIconButton` directly inside the group. The seams and outer
+  radii select `.ruby-btn` children, so a wrapper element between them breaks the joined shape.

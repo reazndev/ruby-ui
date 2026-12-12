@@ -1,8 +1,8 @@
 ---
 name: Project grid
 group: Page blocks
-classes: [RuProjectGrid]
-selectors: [ru-project-grid]
+classes: [RubyProjectGrid]
+selectors: [ruby-project-grid]
 showcase: /blk-projects
 summary: A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page
 layer: −1 cards; the open dialog is +1
@@ -24,17 +24,17 @@ its card.
 ## Quick start
 
 ```ts
-import { RuProjectGrid, RuProject } from '@reazndev/ruby-ui';
-// imports: [RuProjectGrid]
+import { RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui';
+// imports: [RubyProjectGrid]
 
-projects: RuProject[] = [
+projects: RubyProject[] = [
   { title: 'Ruby Labs', meta: 'Brand · 2026', cover: '/covers/ruby.jpg', tags: ['Brand', 'Web'],
     text: 'A brand system for a lab.', href: '/work/ruby-labs' },
 ];
 ```
 
 ```html
-<ru-project-grid heading="Selected work" [projects]="projects" look="covers" />
+<ruby-project-grid heading="Selected work" [projects]="projects" look="covers" />
 ```
 
 ## API
@@ -42,10 +42,10 @@ projects: RuProject[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-project-grid` | `projects: readonly RuProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []` |
+| `ruby-project-grid` | `projects: readonly RubyProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []` |
 <!-- api:end -->
 
-`RuProject` fields: `title`, `meta` (one short line: role and year), `cover` (image URL), `tags`,
+`RubyProject` fields: `title`, `meta` (one short line: role and year), `cover` (image URL), `tags`,
 `text` (optional, shown once open), `href` (optional, adds the link button in the dialog).
 
 ## Options
@@ -66,15 +66,15 @@ projects: RuProject[] = [
 
 ```html
 <!-- Index of work, no filters, custom link label -->
-<ru-project-grid look="index" [filters]="false" linkLabel="Read case study" [projects]="work" />
+<ruby-project-grid look="index" [filters]="false" linkLabel="Read case study" [projects]="work" />
 
 <!-- Controlled filter -->
-<ru-project-grid look="covers" [projects]="work" [(picked)]="tags" />
+<ruby-project-grid look="covers" [projects]="work" [(picked)]="tags" />
 
 <!-- Aligned with a block heading action -->
-<ru-project-grid eyebrow="Work" heading="Selected projects" align="start" [projects]="projects" look="covers">
-  <a ruBlockHead ruButton variant="ghost" href="/work">All projects</a>
-</ru-project-grid>
+<ruby-project-grid eyebrow="Work" heading="Selected projects" align="start" [projects]="projects" look="covers">
+  <a rubyBlockHead rubyButton variant="ghost" href="/work">All projects</a>
+</ruby-project-grid>
 ```
 
 ## Design advice

@@ -1,5 +1,5 @@
 import { Injectable, Type, computed, effect, inject, signal, untracked } from '@angular/core';
-import { RuMotion } from '@reazndev/ruby-ui';
+import { RubyMotion } from '@reazndev/ruby-ui';
 
 /** Each gallery entry loads its own standalone preview on demand. */
 export interface PreviewEntry {
@@ -9,7 +9,7 @@ export interface PreviewEntry {
 /** Provided by each browse card. `playing` is true while the card is on screen and motion is on. */
 @Injectable()
 export class PreviewState {
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   readonly visible = signal(false);
   readonly playing = computed(() => this.visible() && !this.motion.instant());
   readonly hovered = signal(false);
@@ -28,7 +28,7 @@ export const PREVIEW_HOLD = 2200;
  */
 export function previewLoop(steps: readonly PreviewStep[], hold = PREVIEW_HOLD): void {
   const state = inject(PreviewState);
-  const motion = inject(RuMotion);
+  const motion = inject(RubyMotion);
   let index = 0;
   effect((onCleanup) => {
     if (state.interacted() || state.hovered()) return;

@@ -1,41 +1,41 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import {
-  RuAutoSkeleton,
-  RuAvatar,
-  RuAvatarGroup,
-  RuAvatarPerson,
-  RuButton,
-  RuCard,
-  RuCell,
-  RuCodeBlock,
-  RuColumn,
-  RuDescriptionList,
-  RuImage,
-  RuLineChart,
-  RuList,
-  RuListItem,
-  RuOptionContent,
-  RuOptionList,
-  RuPickOption,
-  RuSegmented,
-  RuSkeleton,
-  RuSkeletonFrom,
-  RuStat,
-  RuStatusDot,
-  RuSwitch,
-  RuTable,
-  RuToggle,
-  ruGlobe,
-  ruRotateCw,
-  ruServer,
-  ruShield,
-  ruZap,
+  RubyAutoSkeleton,
+  RubyAvatar,
+  RubyAvatarGroup,
+  RubyAvatarPerson,
+  RubyButton,
+  RubyCard,
+  RubyCell,
+  RubyCodeBlock,
+  RubyColumn,
+  RubyDescriptionList,
+  RubyImage,
+  RubyLineChart,
+  RubyList,
+  RubyListItem,
+  RubyOptionContent,
+  RubyOptionList,
+  RubyPickOption,
+  RubySegmented,
+  RubySkeleton,
+  RubySkeletonFrom,
+  RubyStat,
+  RubyStatusDot,
+  RubySwitch,
+  RubyTable,
+  RubyToggle,
+  rubyGlobe,
+  rubyRotateCw,
+  rubyServer,
+  rubyShield,
+  rubyZap,
   skeletonSamples,
 } from '@reazndev/ruby-ui';
 import { GUEST, REVIEWER, TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 
-interface Person extends RuAvatarPerson {
+interface Person extends RubyAvatarPerson {
   role: string;
   seen: string;
 }
@@ -61,10 +61,10 @@ const DEPLOYS: Deploy[] = [
   { name: 'worker-sync', status: 'Failed', region: 'Frankfurt', ms: 3104 },
 ];
 
-const REGIONS: RuPickOption<string>[] = [
-  { value: 'fra', label: 'Frankfurt', hint: 'eu-central', icon: ruServer },
-  { value: 'iad', label: 'Virginia', hint: 'us-east', icon: ruGlobe },
-  { value: 'hnd', label: 'Tokyo', hint: 'ap-northeast', icon: ruShield },
+const REGIONS: RubyPickOption<string>[] = [
+  { value: 'fra', label: 'Frankfurt', hint: 'eu-central', icon: rubyServer },
+  { value: 'iad', label: 'Virginia', hint: 'us-east', icon: rubyGlobe },
+  { value: 'hnd', label: 'Tokyo', hint: 'ap-northeast', icon: rubyShield },
 ];
 
 const CHART_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -83,42 +83,42 @@ const USAGE = [
   html(
     'Card with buttons',
     `
-      <ru-card [ruSkeleton]="loading()">
-        <ru-avatar [name]="user().name" status="online" />
+      <ruby-card [rubySkeleton]="loading()">
+        <ruby-avatar [name]="user().name" status="online" />
         <p>{{ user().bio }}</p>
-        <button ruButton variant="primary">Follow</button>
-      </ru-card>
+        <button rubyButton variant="primary">Follow</button>
+      </ruby-card>
     `,
   ),
   html(
     'Stat card',
     `
-      <ru-card [ruSkeleton]="loading()">
-        <ru-stat label="Visitors" [value]="visitors()" [trend]="trend()" />
-      </ru-card>
+      <ruby-card [rubySkeleton]="loading()">
+        <ruby-stat label="Visitors" [value]="visitors()" [trend]="trend()" />
+      </ruby-card>
     `,
   ),
   html(
     'List',
     `
-      <ru-list [ruSkeleton]="loading()">
+      <ruby-list [rubySkeleton]="loading()">
         @for (p of people(); track $index) {
-          <div ruListItem>{{ p.name }}</div>
+          <div rubyListItem>{{ p.name }}</div>
         }
-      </ru-list>
+      </ruby-list>
     `,
   ),
   html(
     'Table',
     `
-      <ru-table [loading]="loading()"
+      <ruby-table [loading]="loading()"
         [data]="rows()" [columns]="columns" />
     `,
   ),
   html(
     'Description list',
     `
-      <dl ruDescriptionList [ruSkeleton]="loading()">
+      <dl rubyDescriptionList [rubySkeleton]="loading()">
         <div><dt>Plan</dt><dd>{{ plan() }}</dd></div>
       </dl>
     `,
@@ -126,37 +126,37 @@ const USAGE = [
   html(
     'Chart',
     `
-      <ru-card [ruSkeleton]="loading()">
-        <span ruSkeletonSkip>Requests</span>
-        <ru-line-chart [labels]="days" [series]="series()" />
-      </ru-card>
+      <ruby-card [rubySkeleton]="loading()">
+        <span rubySkeletonSkip>Requests</span>
+        <ruby-line-chart [labels]="days" [series]="series()" />
+      </ruby-card>
     `,
   ),
   html(
     'Image',
     `
-      <ru-card [ruSkeleton]="loading()">
-        <ru-image [src]="cover()" alt="Cover" ratio="16/9" />
+      <ruby-card [rubySkeleton]="loading()">
+        <ruby-image [src]="cover()" alt="Cover" ratio="16/9" />
         <b>{{ title() }}</b>
-      </ru-card>
+      </ruby-card>
     `,
   ),
   html(
     'Select options',
     `
-      <ru-option-list [ruSkeleton]="loading()">
+      <ruby-option-list [rubySkeleton]="loading()">
         @for (o of options(); track o.value) {
-          <div class="ru-option" role="option">
-            <ru-option-content [option]="o" />
+          <div class="ruby-option" role="option">
+            <ruby-option-content [option]="o" />
           </div>
         }
-      </ru-option-list>
+      </ruby-option-list>
     `,
   ),
   html(
     'Text',
     `
-      <article [ruSkeleton]="loading()">
+      <article [rubySkeleton]="loading()">
         <h2>{{ post().title }}</h2>
         <p>{{ post().body }}</p>
       </article>
@@ -165,25 +165,25 @@ const USAGE = [
   html(
     'Skip and bone',
     `
-      <div [ruSkeleton]="loading()">
-        <span ruSkeletonSkip>Always shown</span>
-        <div ruBone="12px" class="preview">…</div>
+      <div [rubySkeleton]="loading()">
+        <span rubySkeletonSkip>Always shown</span>
+        <div rubyBone="12px" class="preview">…</div>
       </div>
     `,
   ),
   html(
     'Delay and minimum time',
     `
-      <ru-card [ruSkeleton]="loading()"
-        [ruSkeletonDelay]="150"
-        [ruSkeletonMinDuration]="400">…</ru-card>
+      <ruby-card [rubySkeleton]="loading()"
+        [rubySkeletonDelay]="150"
+        [rubySkeletonMinDuration]="400">…</ruby-card>
     `,
   ),
   html(
     'Reveal direction',
     `
-      <ru-card [ruSkeleton]="loading()"
-        ruSkeletonFrom="left">…</ru-card>
+      <ruby-card [rubySkeleton]="loading()"
+        rubySkeletonFrom="left">…</ruby-card>
     `,
   ),
   {
@@ -206,68 +206,68 @@ const FAST_MS = 80;
   selector: 'sc-fb-skeleton-page',
   imports: [
     SC_KIT,
-    RuAutoSkeleton,
-    RuAvatar,
-    RuAvatarGroup,
-    RuButton,
-    RuCard,
-    RuCell,
-    RuCodeBlock,
-    RuDescriptionList,
-    RuImage,
-    RuLineChart,
-    RuList,
-    RuListItem,
-    RuOptionContent,
-    RuOptionList,
-    RuSegmented,
-    RuSkeleton,
-    RuStat,
-    RuStatusDot,
-    RuSwitch,
-    RuTable,
-    RuToggle,
+    RubyAutoSkeleton,
+    RubyAvatar,
+    RubyAvatarGroup,
+    RubyButton,
+    RubyCard,
+    RubyCell,
+    RubyCodeBlock,
+    RubyDescriptionList,
+    RubyImage,
+    RubyLineChart,
+    RubyList,
+    RubyListItem,
+    RubyOptionContent,
+    RubyOptionList,
+    RubySegmented,
+    RubySkeleton,
+    RubyStat,
+    RubyStatusDot,
+    RubySwitch,
+    RubyTable,
+    RubyToggle,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Skeleton" lede="Loading content draws itself as bones of its own size and corners, so nothing moves when the data lands.">
       <sc-section title="Auto skeleton">
         <div class="controls">
-          <button ruButton variant="primary" [icon]="reloadIcon" [disabled]="hold()" (click)="reload(fetchMs)">Reload</button>
-          <button ruButton [icon]="fastIcon" [disabled]="hold()" (click)="reload(fastMs)">Fast load (80 ms)</button>
-          <ru-switch [checked]="hold()" (checkedChange)="setHold($event)">Hold loading</ru-switch>
+          <button rubyButton variant="primary" [icon]="reloadIcon" [disabled]="hold()" (click)="reload(fetchMs)">Reload</button>
+          <button rubyButton [icon]="fastIcon" [disabled]="hold()" (click)="reload(fastMs)">Fast load (80 ms)</button>
+          <ruby-switch [checked]="hold()" (checkedChange)="setHold($event)">Hold loading</ruby-switch>
           <label class="ctrl">
             <span>Delay</span>
-            <ru-segmented [value]="delay()" (valueChange)="delay.set($event ?? 150)" aria-label="Skeleton delay">
-              <button [ruToggle]="0">0</button>
-              <button [ruToggle]="150">150 ms</button>
-              <button [ruToggle]="350">350 ms</button>
-            </ru-segmented>
+            <ruby-segmented [value]="delay()" (valueChange)="delay.set($event ?? 150)" aria-label="Skeleton delay">
+              <button [rubyToggle]="0">0</button>
+              <button [rubyToggle]="150">150 ms</button>
+              <button [rubyToggle]="350">350 ms</button>
+            </ruby-segmented>
           </label>
           <label class="ctrl">
             <span>Min</span>
-            <ru-segmented [value]="minDuration()" (valueChange)="minDuration.set($event ?? 400)" aria-label="Minimum visible duration">
-              <button [ruToggle]="0">0</button>
-              <button [ruToggle]="400">400 ms</button>
-              <button [ruToggle]="800">800 ms</button>
-            </ru-segmented>
+            <ruby-segmented [value]="minDuration()" (valueChange)="minDuration.set($event ?? 400)" aria-label="Minimum visible duration">
+              <button [rubyToggle]="0">0</button>
+              <button [rubyToggle]="400">400 ms</button>
+              <button [rubyToggle]="800">800 ms</button>
+            </ruby-segmented>
           </label>
           <label class="ctrl">
             <span>From</span>
-            <ru-segmented [value]="from()" (valueChange)="from.set($event ?? 'top')" aria-label="Reveal direction">
-              <button ruToggle="top">Top</button>
-              <button ruToggle="bottom">Bottom</button>
-              <button ruToggle="left">Left</button>
-              <button ruToggle="right">Right</button>
-              <button ruToggle="center">Center</button>
-            </ru-segmented>
+            <ruby-segmented [value]="from()" (valueChange)="from.set($event ?? 'top')" aria-label="Reveal direction">
+              <button rubyToggle="top">Top</button>
+              <button rubyToggle="bottom">Bottom</button>
+              <button rubyToggle="left">Left</button>
+              <button rubyToggle="right">Right</button>
+              <button rubyToggle="center">Center</button>
+            </ruby-segmented>
           </label>
         </div>
 
         <div class="grid">
-          <ru-card class="profile" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
+          <ruby-card class="profile" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
             <div class="head">
-              <ru-avatar [name]="reviewer.name" [size]="44" status="online" />
+              <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
               <div class="who">
                 <b>{{ reviewer.name }}</b>
                 <small>Design engineer, Ruby Labs</small>
@@ -275,85 +275,85 @@ const FAST_MS = 80;
             </div>
             <p>Ships the shape engine and keeps the motion rules honest. Lives in Lisbon.</p>
             <div class="actions">
-              <button ruButton size="sm" variant="primary">Follow</button>
-              <button ruButton size="sm">Message</button>
+              <button rubyButton size="sm" variant="primary">Follow</button>
+              <button rubyButton size="sm">Message</button>
             </div>
-          </ru-card>
+          </ruby-card>
 
           <div class="stats">
             @for (s of stats; track s.label) {
-              <ru-card [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
-                <ru-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
-              </ru-card>
+              <ruby-card [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+                <ruby-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
+              </ruby-card>
             }
           </div>
 
-          <ru-card class="team">
-            <span class="title" ruSkeletonSkip>Team</span>
-            <ru-list [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
+          <ruby-card class="team">
+            <span class="title" rubySkeletonSkip>Team</span>
+            <ruby-list [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
               @for (p of people(); track $index) {
-                <div ruListItem role="listitem">
-                  <ru-avatar ruLead [name]="p.name" [size]="28" />
+                <div rubyListItem role="listitem">
+                  <ruby-avatar rubyLead [name]="p.name" [size]="28" />
                   {{ p.name }}
-                  <span ruMeta>{{ p.seen }}</span>
+                  <span rubyMeta>{{ p.seen }}</span>
                 </div>
               }
-            </ru-list>
-          </ru-card>
+            </ruby-list>
+          </ruby-card>
 
-          <ru-card class="crew">
-            <div class="avatars" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
-              <ru-avatar-group [people]="people()" [total]="12" [size]="32" />
+          <ruby-card class="crew">
+            <div class="avatars" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+              <ruby-avatar-group [people]="people()" [total]="12" [size]="32" />
               <span>{{ reviewer.first }}, {{ guest.first }} and 10 others are viewing</span>
             </div>
-          </ru-card>
+          </ruby-card>
 
-          <ru-description-list class="details" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
+          <ruby-description-list class="details" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
             <div><dt>Plan</dt><dd>Pro</dd></div>
             <div><dt>Seats</dt><dd>12 / 20</dd></div>
             <div><dt>Region</dt><dd>eu-central-1</dd></div>
-          </ru-description-list>
+          </ruby-description-list>
 
-          <ru-card class="media-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
-            <ru-image [src]="cover" alt="Abstract ruby landscape" ratio="16/9" [lazy]="false" />
+          <ruby-card class="media-card" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+            <ruby-image [src]="cover" alt="Abstract ruby landscape" ratio="16/9" [lazy]="false" />
             <div class="media-meta">
               <b>Release 2.4</b>
               <small>Auto skeleton and ring-cut bones</small>
             </div>
-          </ru-card>
+          </ruby-card>
         </div>
 
         <div class="grid wide">
-          <ru-card class="chart-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
-            <span class="title" ruSkeletonSkip>Requests</span>
-            <ru-line-chart class="chart" [labels]="chartLabels" [series]="chartSeries" aria-label="Requests per day" />
-          </ru-card>
+          <ruby-card class="chart-card" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+            <span class="title" rubySkeletonSkip>Requests</span>
+            <ruby-line-chart class="chart" [labels]="chartLabels" [series]="chartSeries" aria-label="Requests per day" />
+          </ruby-card>
 
-          <ru-card class="options-card">
-            <span class="title" ruSkeletonSkip>Select options</span>
-            <ru-option-list [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
+          <ruby-card class="options-card">
+            <span class="title" rubySkeletonSkip>Select options</span>
+            <ruby-option-list [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
               @for (o of regions(); track o.value) {
-                <div class="ru-option" role="option" [attr.aria-selected]="o.value === 'fra'">
-                  <ru-option-content [option]="o" [selected]="o.value === 'fra'" />
+                <div class="ruby-option" role="option" [attr.aria-selected]="o.value === 'fra'">
+                  <ruby-option-content [option]="o" [selected]="o.value === 'fra'" />
                 </div>
               }
-            </ru-option-list>
-          </ru-card>
+            </ruby-option-list>
+          </ruby-card>
 
-          <ru-card class="type-card" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
+          <ruby-card class="type-card" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
             <span class="t-36">36px Display</span>
             <span class="t-24">24px Heading</span>
             <span class="t-16">16px Lead line</span>
             <span class="t-13">13px Body copy that wraps to show bar width</span>
             <span class="t-11">11px Caption</span>
-          </ru-card>
+          </ruby-card>
         </div>
 
-        <ru-table class="deploys" [data]="deploys()" [columns]="columns" [loading]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
-          <ng-template ruCell="status" let-row>
-            <span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span>
+        <ruby-table class="deploys" [data]="deploys()" [columns]="columns" [loading]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+          <ng-template rubyCell="status" let-row>
+            <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
           </ng-template>
-        </ru-table>
+        </ruby-table>
       </sc-section>
 
       <sc-section title="Usage">
@@ -361,24 +361,24 @@ const FAST_MS = 80;
           @for (u of usage; track u.title) {
             <div class="usage-item">
               <h3>{{ u.title }}</h3>
-              <ru-code-block [lang]="u.lang" [filename]="u.filename" [code]="u.code" [lineNumbers]="false" />
+              <ruby-code-block [lang]="u.lang" [filename]="u.filename" [code]="u.code" [lineNumbers]="false" />
             </div>
           }
         </div>
       </sc-section>
 
       <sc-section title="Blocks placed by hand">
-        <ru-card class="blocks">
+        <ruby-card class="blocks">
           <div class="head">
-            <ru-skeleton shape="circle" />
+            <ruby-skeleton shape="circle" />
             <div class="who">
-              <ru-skeleton style="width: 55%" />
-              <ru-skeleton style="width: 80%; height: 10px" />
+              <ruby-skeleton style="width: 55%" />
+              <ruby-skeleton style="width: 80%; height: 10px" />
             </div>
           </div>
-          <ru-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
-          <ru-skeleton shape="pill" />
-        </ru-card>
+          <ruby-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
+          <ruby-skeleton shape="pill" />
+        </ruby-card>
       </sc-section>
     </sc-page>
   `,
@@ -393,7 +393,7 @@ const FAST_MS = 80;
     .profile p { margin: 14px 0; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
     .actions { display: flex; gap: 8px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-    .stats ru-stat { --stat-size: 28px; }
+    .stats ruby-stat { --stat-size: 28px; }
     .title { display: block; margin: 0 0 8px 8px; font-size: 13px; font-weight: 600; color: var(--fg-3); }
     .avatars { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--fg-2); }
     .details { width: 100%; box-sizing: border-box; }
@@ -414,8 +414,8 @@ const FAST_MS = 80;
     .usage-item h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--fg-2); }
     .blocks { width: 100%; max-width: 320px; }
     .blocks .who { gap: 8px; }
-    .blocks .who ru-skeleton { align-self: stretch; }
-    .blocks ru-skeleton[data-form='card'] { margin: 14px 0; }
+    .blocks .who ruby-skeleton { align-self: stretch; }
+    .blocks ruby-skeleton[data-form='card'] { margin: 14px 0; }
   `,
 })
 export class FbSkeletonPage {
@@ -425,11 +425,11 @@ export class FbSkeletonPage {
   protected readonly hold = signal(false);
   protected readonly delay = signal(150);
   protected readonly minDuration = signal(400);
-  protected readonly from = signal<RuSkeletonFrom>('top');
+  protected readonly from = signal<RubySkeletonFrom>('top');
   protected readonly fetchMs = FETCH_MS;
   protected readonly fastMs = FAST_MS;
-  protected readonly reloadIcon = ruRotateCw;
-  protected readonly fastIcon = ruZap;
+  protected readonly reloadIcon = rubyRotateCw;
+  protected readonly fastIcon = rubyZap;
   protected readonly cover = COVER_SVG;
   protected readonly chartLabels = CHART_LABELS;
   protected readonly chartSeries = CHART_SERIES;
@@ -442,14 +442,14 @@ export class FbSkeletonPage {
     this.loaded() ? DEPLOYS : skeletonSamples(4, { name: 'service-name', status: 'Ready' as const, region: 'Somewhere', ms: 1000 }),
   );
   protected readonly regions = computed(() =>
-    this.loaded() ? REGIONS : skeletonSamples(3, (i) => ({ value: `r${i}`, label: 'Region name', hint: 'zone-name', icon: ruServer })),
+    this.loaded() ? REGIONS : skeletonSamples(3, (i) => ({ value: `r${i}`, label: 'Region name', hint: 'zone-name', icon: rubyServer })),
   );
 
   protected readonly stats = [
     { label: 'Visitors', value: 12480, trend: 0.12 },
     { label: 'Signups', value: 1204, trend: 0.04 },
   ];
-  protected readonly columns: RuColumn<Deploy>[] = [
+  protected readonly columns: RubyColumn<Deploy>[] = [
     { key: 'name', label: 'Service' },
     { key: 'status', label: 'Status' },
     { key: 'region', label: 'Region' },

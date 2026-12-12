@@ -88,7 +88,7 @@ confused with.
 | Nested items | [tree](tree.md) | an [accordion](accordion.md) |
 | Thousands of rows | [virtual-list](virtual-list.md) or [table](table.md) | [list](list.md) |
 | Label and value details | [description-list](description-list.md) | [table](table.md) (many records) |
-| Route changes that render at once | [instant-nav](instant-nav.md) (`provideRuInstantNav()`) with [auto-skeleton](auto-skeleton.md) | resolvers that block the navigation |
+| Route changes that render at once | [instant-nav](instant-nav.md) (`provideRubyInstantNav()`) with [auto-skeleton](auto-skeleton.md) | resolvers that block the navigation |
 
 ### Surfaces and layout
 
@@ -107,258 +107,257 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Shape](shape.md) | `[ruShape]` | The shape engine that draws a surface with G2 and inverted corners, for notched cards, joined items and any custom shaped element |
-| [Layer](layer.md) | `[ruLayer]` | Sets the layer paint (deep, field, ground, raised) on a shaped element, so depth comes from one token set |
-| [Interactive](interactive.md) | `[ruInteractive]` | Hover, press and keyboard focus states for any custom element, so it sinks, presses and rings like a built-in control |
-| [Hover zone](hover-zone.md) | `[ruHoverZone]` | Nearest-item hover for toolbars, menus and tab bars, so the gaps between items never leave nothing hovered |
-| [Sliding indicator](sliding-indicator.md) | `[ruIndicator]` | A thumb that slides to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights |
-| [Icon](icon.md) | `ru-icon` | A stroke icon from the ruby-ui set that morphs point by point into any other icon, for every glyph in the UI |
-| [Icon state](icon-state.md) | `ru-icon-state` | An icon that shows what its action is doing (busy, done, error) and runs one-off reactions like a bell ring or a send fly |
-| [Kbd](kbd.md) | `ru-kbd` | A keyboard shortcut hint of raised keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held |
-| [Hotkey](hotkey.md) | `[ruHotkey]`, `[ruHotkeyScope]` | App-wide keyboard shortcuts with scopes, so an open command menu or dialog takes its keys before the page does |
-| [Fuse](fuse.md) | `ru-fuse` | One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece |
+| [Shape](shape.md) | `[rubyShape]` | The shape engine that draws a surface with G2 and inverted corners, for notched cards, joined items and any custom shaped element |
+| [Layer](layer.md) | `[rubyLayer]` | Sets the layer paint (deep, field, ground, raised) on a shaped element, so depth comes from one token set |
+| [Interactive](interactive.md) | `[rubyInteractive]` | Hover, press and keyboard focus states for any custom element, so it sinks, presses and rings like a built-in control |
+| [Hover zone](hover-zone.md) | `[rubyHoverZone]` | Nearest-item hover for toolbars, menus and tab bars, so the gaps between items never leave nothing hovered |
+| [Sliding indicator](sliding-indicator.md) | `[rubyIndicator]` | A thumb that slides to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights |
+| [Icon](icon.md) | `ruby-icon` | A stroke icon from the ruby-ui set that morphs point by point into any other icon, for every glyph in the UI |
+| [Icon state](icon-state.md) | `ruby-icon-state` | An icon that shows what its action is doing (busy, done, error) and runs one-off reactions like a bell ring or a send fly |
+| [Kbd](kbd.md) | `ruby-kbd` | A keyboard shortcut hint of quiet keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held |
+| [Hotkey](hotkey.md) | `[rubyHotkey]`, `[rubyHotkeyScope]` | App-wide keyboard shortcuts with scopes, so an open command menu or dialog takes its keys before the page does |
+| [Fuse](fuse.md) | `ruby-fuse` | One shape behind neighbouring items that are on, so a run of toggles, rating pills or toolbar buttons reads as one piece |
 
 ### Actions
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Button](button.md) | `button[ruButton], a[ruButton]` | A pill button with a label that runs an action; `primary` marks the one call to action in a view |
-| [Icon button](icon-button.md) | `button[ruIconButton], a[ruIconButton]` | A button with only an icon and a required accessible name, for familiar tools in headers, cards and toolbars |
-| [Split button](split-button.md) | `ru-split-button` | A main action joined to a menu toggle, for one primary action with a few related variants |
-| [Button group](button-group.md) | `ru-button-group` | Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together |
-| [Toggle button](toggle-button.md) | `button[ruToggleButton]` | A button that stays pressed, for persistent on/off state such as Bold or Mute |
-| [Copy button](copy-button.md) | `button[ruCopyButton]` | A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens |
-| [Action bar](action-bar.md) | `ru-action-bar` | A tray of item actions with one tooltip that slides to the hovered or focused action, for message and item actions |
-| [Toolbar](toolbar.md) | `ru-toolbar`, `[ruToolbarItem]`, `ru-toolbar-separator` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars |
-| [Link](link.md) | `a[ruLink]` | An inline text link with a faint underline that darkens on hover, for navigation inside running text |
-| [Hold-to-confirm button](hold-to-confirm-button.md) | `button[ruHoldButton]` | A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog |
-| [Floating action button](floating-action-button.md) | `button[ruFab]` | A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed |
+| [Button](button.md) | `button[rubyButton], a[rubyButton]` | A pill button with a label that runs an action; `primary` marks the one call to action in a view |
+| [Icon button](icon-button.md) | `button[rubyIconButton], a[rubyIconButton]` | A button with only an icon and a required accessible name, for familiar tools in headers, cards and toolbars |
+| [Split button](split-button.md) | `ruby-split-button` | A main action joined to a menu toggle, for one primary action with a few related variants |
+| [Button group](button-group.md) | `ruby-button-group` | Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together |
+| [Toggle button](toggle-button.md) | `button[rubyToggleButton]` | A button that stays pressed, for persistent on/off state such as Bold or Mute |
+| [Copy button](copy-button.md) | `button[rubyCopyButton]` | A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens |
+| [Action bar](action-bar.md) | `ruby-action-bar` | A tray of item actions with one tooltip that slides to the hovered or focused action, for message and item actions |
+| [Toolbar](toolbar.md) | `ruby-toolbar`, `[rubyToolbarItem]`, `ruby-toolbar-separator` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars |
+| [Link](link.md) | `a[rubyLink]` | An inline text link with a faint underline that darkens on hover, for navigation inside running text |
+| [Hold-to-confirm button](hold-to-confirm-button.md) | `button[rubyHoldButton]` | A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog |
+| [Floating action button](floating-action-button.md) | `button[rubyFab]` | A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed |
 
 ### Form controls
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Form field](form-field.md) | `ru-form-field`, `[ruLabel]`, `[ruDescription]`, `[ruError]` | The wrapper that ties a label, a control, help text and error messages together for any form control |
-| [Field (text input, textarea)](field.md) | `ru-field`, `input[ruInput]`, `textarea[ruTextarea]` | The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors |
-| [Search field](search-field.md) | `ru-field[ruSearch]`, `button[ruSearchClear]` | A text field for finding things on the page, with a clear button and an optional keyboard shortcut |
-| [Password field](password-field.md) | `ru-field[ruPassword]`, `input[ruPasswordInput]`, `button[ruPasswordToggle]`, `ru-password-strength` | A masked password input with a Show/Hide toggle and an optional strength meter that counts down to the minimum length, then rates the password |
-| [Number field](number-field.md) | `ru-number-field` | A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices |
-| [OTP input](otp-input.md) | `ru-otp` | Separate cells for a short one-time or verification code, with paste and SMS autofill |
-| [Checkbox](checkbox.md) | `ru-checkbox` | A box for independent yes/no choices, multi-select from a short list, and select-all with partial state |
-| [Radio group](radio-group.md) | `ru-radio-group`, `ru-radio` | A set of options where exactly one can be picked, with arrow-key focus, for choices the user should see all at once |
-| [Switch](switch.md) | `ru-switch` | An on/off toggle for a setting that takes effect as soon as it is flipped |
-| [Segmented control](segmented-control.md) | `ru-segmented` | Pick one of a few short options shown side by side, with a thumb that slides to the pick |
-| [Toggle group](toggle-group.md) | `ru-toggle-group`, `[ruToggle]` | Turn several options on and off in one row of toggles, where picked neighbours fuse into one pill |
-| [Slider](slider.md) | `ru-slider`, `ru-range-slider` | Pick a number or a range by dragging along a bar, with the value shown on the bar itself |
-| [Rating](rating.md) | `ru-rating` | Score something on a short scale drawn as a row of pills that fuse into one fill as the value grows |
-| [File upload](file-upload.md) | `ru-dropzone`, `ru-file-list`, `ru-file-item` | Take files by drop, paste or picker, and list each one with progress, size, errors and remove |
-| [Fieldset](fieldset.md) | `ru-fieldset` | Group related form fields under a legend and an optional hint, with spacing and type only and no border |
-| [Tag input](tag-input.md) | `ru-tag-input` | Enter a list of free-text tags as removable chips, with optional suggestions while typing |
-| [Smooth caret](smooth-caret.md) | `input[ruSmoothCaret]` | Add a gliding caret to a text input, so the cursor smears to its new place and keeps up with typing |
-| [Amount field](amount-field.md) | `ru-amount-field`, `[ruAutoFit]` | Enter an amount in one currency and see it converted to another, with a swap button that exchanges the two |
+| [Form field](form-field.md) | `ruby-form-field`, `[rubyLabel]`, `[rubyDescription]`, `[rubyError]` | The wrapper that ties a label, a control, help text and error messages together for any form control |
+| [Field (text input, textarea)](field.md) | `ruby-field`, `input[rubyInput]`, `textarea[rubyTextarea]` | The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors |
+| [Search field](search-field.md) | `ruby-field[rubySearch]`, `button[rubySearchClear]` | A text field for finding things on the page, with a clear button and an optional keyboard shortcut |
+| [Password field](password-field.md) | `ruby-field[rubyPassword]`, `input[rubyPasswordInput]`, `button[rubyPasswordToggle]`, `ruby-password-strength` | A masked password input with a Show/Hide toggle and an optional strength meter that counts down to the minimum length, then rates the password |
+| [Number field](number-field.md) | `ruby-number-field` | A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices |
+| [OTP input](otp-input.md) | `ruby-otp` | Separate cells for a short one-time or verification code, with paste and SMS autofill |
+| [Checkbox](checkbox.md) | `ruby-checkbox` | A box for independent yes/no choices, multi-select from a short list, and select-all with partial state |
+| [Radio group](radio-group.md) | `ruby-radio-group`, `ruby-radio` | A set of options where exactly one can be picked, with arrow-key focus, for choices the user should see all at once |
+| [Switch](switch.md) | `ruby-switch` | An on/off toggle for a setting that takes effect as soon as it is flipped |
+| [Segmented control](segmented-control.md) | `ruby-segmented` | Pick one of a few short options shown side by side, with a thumb that slides to the pick |
+| [Toggle group](toggle-group.md) | `ruby-toggle-group`, `[rubyToggle]` | Turn several options on and off in one row of toggles, where picked neighbours fuse into one pill |
+| [Slider](slider.md) | `ruby-slider`, `ruby-range-slider` | Pick a number or a range by dragging along a bar, with the value shown on the bar itself |
+| [Rating](rating.md) | `ruby-rating` | Score something on a short scale drawn as a row of pills that fuse into one fill as the value grows |
+| [File upload](file-upload.md) | `ruby-dropzone`, `ruby-file-list`, `ruby-file-item` | Take files by drop, paste or picker, and list each one with progress, size, errors and remove |
+| [Fieldset](fieldset.md) | `ruby-fieldset` | Group related form fields under a legend and an optional hint, with spacing and type only and no border |
+| [Tag input](tag-input.md) | `ruby-tag-input` | Enter a list of free-text tags as removable chips, with optional suggestions while typing |
+| [Smooth caret](smooth-caret.md) | `input[rubySmoothCaret]` | Add a gliding caret to a text input, so the cursor smears to its new place and keeps up with typing |
+| [Amount field](amount-field.md) | `ruby-amount-field`, `[rubyAutoFit]` | Enter an amount in one currency and see it converted to another, with a swap button that exchanges the two |
 
 ### Pickers
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Listbox](listbox.md) | `ru-listbox` | A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once |
-| [Select](select.md) | `ru-select` | A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar |
-| [Combobox](combobox.md) | `ru-combobox` | A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched |
-| [Multi-select](multi-select.md) | `ru-multi-select` | A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees |
-| [Calendar](calendar.md) | `ru-calendar`, `ru-range-calendar` | A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover |
-| [Date picker](date-picker.md) | `ru-date-picker` | A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form |
-| [Date range picker](date-range-picker.md) | `ru-date-range-picker` | A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time |
-| [Time field](time-field.md) | `ru-time-field` | Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value |
-| [Color picker](color-picker.md) | `ru-color-picker` | A saturation area, hue slider, swatches and hex field for picking any color; reach for it when the user chooses a color, not a named option |
-| [Option list (internal parts)](option-list.md) | `ru-option-list`, `ru-option-content`, `ru-option-empty`, `ru-segments`, `ru-range-band`, `[ruPickFloat]`, `ru-calendar-month`, `[ruCalendarRow]` | The shared list body, option row and segment parts behind the pickers; reach for them only when building a new picker on an ng-primitives primitive |
+| [Listbox](listbox.md) | `ruby-listbox` | A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once |
+| [Select](select.md) | `ruby-select` | A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar |
+| [Combobox](combobox.md) | `ruby-combobox` | A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched |
+| [Multi-select](multi-select.md) | `ruby-multi-select` | A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees |
+| [Calendar](calendar.md) | `ruby-calendar`, `ruby-range-calendar` | A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover |
+| [Date picker](date-picker.md) | `ruby-date-picker` | A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form |
+| [Date range picker](date-range-picker.md) | `ruby-date-range-picker` | A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time |
+| [Time field](time-field.md) | `ruby-time-field` | Hour and minute segments for a time of day, typed or stepped with the arrow keys; reach for it when the time is the value |
+| [Color picker](color-picker.md) | `ruby-color-picker` | A saturation area, hue slider, swatches and hex field for picking any color; reach for it when the user chooses a color, not a named option |
+| [Option list (internal parts)](option-list.md) | `ruby-option-list`, `ruby-option-content`, `ruby-option-empty`, `ruby-segments`, `ruby-range-band`, `[rubyPickFloat]`, `ruby-calendar-month`, `[rubyCalendarRow]` | The shared list body, option row and segment parts behind the pickers; reach for them only when building a new picker on an ng-primitives primitive |
 
 ### Overlays
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Popover](popover.md) | `[ruPopoverTrigger]`, `ru-popover` | A floating panel anchored to a trigger for content that is more than a list of actions; reach for it for a share link, a small form or a picker |
-| [Tooltip](tooltip.md) | `[ruTooltip]` | A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click |
-| [Menu](menu.md) | `[ruMenuTrigger]`, `[ruSubmenuTrigger]`, `ru-menu`, `[ruMenuItem]`, `[ruMenuItemCheckbox]`, `[ruMenuItemRadioGroup]`, `[ruMenuItemRadio]` | A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions |
-| [Context menu](context-menu.md) | `[ruContextMenuTrigger]`, `ru-context-menu` | A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere |
-| [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[ruDialogTrigger]`, `ru-dialog`, `[ruDialogTitle]`, `[ruDialogDescription]`, `[ruDialogActions]`, `[ruDialogClose]` | A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
-| [Drawer](drawer.md) | `ru-drawer` | A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
-| [Hover card](hover-card.md) | `[ruHoverCardTrigger]`, `ru-hover-card` | A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
-| [Toast card](toast-card.md) | `ru-toast-card`, `ru-toast` | A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
+| [Popover](popover.md) | `[rubyPopoverTrigger]`, `ruby-popover` | A floating panel anchored to a trigger for content that is more than a list of actions; reach for it for a share link, a small form or a picker |
+| [Tooltip](tooltip.md) | `[rubyTooltip]` | A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click |
+| [Menu](menu.md) | `[rubyMenuTrigger]`, `[rubySubmenuTrigger]`, `ruby-menu`, `[rubyMenuItem]`, `[rubyMenuItemCheckbox]`, `[rubyMenuItemRadioGroup]`, `[rubyMenuItemRadio]` | A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions |
+| [Context menu](context-menu.md) | `[rubyContextMenuTrigger]`, `ruby-context-menu` | A menu that opens at the pointer on right-click or long press; reach for it for extra actions on a canvas, row or item whose main actions are visible elsewhere |
+| [Dialog and alert dialog](dialog-and-alert-dialog.md) | `[rubyDialogTrigger]`, `ruby-dialog`, `[rubyDialogTitle]`, `[rubyDialogDescription]`, `[rubyDialogActions]`, `[rubyDialogClose]` | A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one |
+| [Drawer](drawer.md) | `ruby-drawer` | A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters |
+| [Hover card](hover-card.md) | `[rubyHoverCardTrigger]`, `ruby-hover-card` | A +1 preview card that opens when the pointer rests on a link or avatar; reach for it to show a person or page summary without leaving the text |
+| [Toast card](toast-card.md) | `ruby-toast-card`, `ruby-toast` | A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer |
 
 ### Navigation
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Tabs (joined, pill)](tabs.md) | `ru-tabs`, `ru-tab-list`, `[ruTab]`, `[ruTabPanel]` | Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them |
-| [Navigation menu](navigation-menu.md) | `ru-nav-menu`, `ru-nav-item`, `ng-template[ruNavContent]`, `[ruNavLink]`, `[ruNavScope]` | Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links |
-| [Sidebar](sidebar.md) | `ru-sidebar`, `ru-sidebar-section`, `a[ruSidebarItem], button[ruSidebarItem]`, `[ruSidebarTrigger]` | App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell |
-| [Top bar](top-bar.md) | `ru-top-bar` | Sticky floating header that hides while the user scrolls down and returns on scroll up; reach for it over long scrolling content |
-| [Breadcrumbs](breadcrumbs.md) | `ru-breadcrumbs` | The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies |
-| [Pagination](pagination.md) | `ru-pagination` | Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data |
-| [Stepper](stepper.md) | `ru-stepper`, `ru-step` | Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps |
-| [Step track](step-track.md) | `ru-step-track` | A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is |
-| [Table of contents](table-of-contents.md) | `ru-toc` | In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages |
-| [Mobile tab bar](mobile-tab-bar.md) | `ru-tab-bar` | Bottom bar of three to five top-level places for a phone app; reach for it when the app has a few main screens and no sidebar |
+| [Tabs (joined, pill)](tabs.md) | `ruby-tabs`, `ruby-tab-list`, `[rubyTab]`, `[rubyTabPanel]` | Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them |
+| [Navigation menu](navigation-menu.md) | `ruby-nav-menu`, `ruby-nav-item`, `ng-template[rubyNavContent]`, `[rubyNavLink]`, `[rubyNavScope]` | Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links |
+| [Sidebar](sidebar.md) | `ruby-sidebar`, `ruby-sidebar-section`, `a[rubySidebarItem], button[rubySidebarItem]`, `[rubySidebarTrigger]` | App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell |
+| [Top bar](top-bar.md) | `ruby-top-bar` | Sticky floating header that hides while the user scrolls down and returns on scroll up; reach for it over long scrolling content |
+| [Breadcrumbs](breadcrumbs.md) | `ruby-breadcrumbs` | The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies |
+| [Pagination](pagination.md) | `ruby-pagination` | Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data |
+| [Stepper](stepper.md) | `ruby-stepper`, `ruby-step` | Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps |
+| [Step track](step-track.md) | `ruby-step-track` | A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is |
+| [Table of contents](table-of-contents.md) | `ruby-toc` | In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages |
+| [Mobile tab bar](mobile-tab-bar.md) | `ruby-tab-bar` | Bottom bar of three to five top-level places for a phone app; reach for it when the app has a few main screens and no sidebar |
 
 ### Disclosure and lists
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Collapsible](collapsible.md) | `[ruCollapsible], ru-collapsible`, `[ruCollapsibleTrigger]`, `ru-collapsible-content, [ruCollapsibleContent]` | One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced" |
-| [Accordion](accordion.md) | `ru-accordion`, `ru-accordion-item` | A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see |
-| [List](list.md) | `ru-list`, `[ruListItem], ru-list-item` | A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection |
-| [Selectable list](selectable-list.md) | `ru-selectable-list`, `[ruOption]` | A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline |
-| [Tree](tree.md) | `ru-tree` | Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters |
-| [Virtual list](virtual-list.md) | `ru-virtual-list`, `ng-template[ruVirtualItem]` | A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results |
-| [Sortable list](sortable-list.md) | `ru-sortable-list`, `ng-template[ruSortableItem]` | A list whose items the user reorders by dragging a grip or with the arrow keys, for priorities, queues and task order |
-| [Description list](description-list.md) | `ru-description-list` | Label and value pairs for details, settings and summaries, drawn as a well of rows or a grid of tiles |
+| [Collapsible](collapsible.md) | `[rubyCollapsible], ruby-collapsible`, `[rubyCollapsibleTrigger]`, `ruby-collapsible-content, [rubyCollapsibleContent]` | One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced" |
+| [Accordion](accordion.md) | `ruby-accordion`, `ruby-accordion-item` | A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see |
+| [List](list.md) | `ruby-list`, `[rubyListItem], ruby-list-item` | A vertical list of rows with lead, title, meta and trail slots, for navigation menus and picked-one rows that do not need keyboard selection |
+| [Selectable list](selectable-list.md) | `ruby-selectable-list`, `[rubyOption]` | A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline |
+| [Tree](tree.md) | `ruby-tree` | Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters |
+| [Virtual list](virtual-list.md) | `ruby-virtual-list`, `ng-template[rubyVirtualItem]` | A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results |
+| [Sortable list](sortable-list.md) | `ruby-sortable-list`, `ng-template[rubySortableItem]` | A list whose items the user reorders by dragging a grip or with the arrow keys, for priorities, queues and task order |
+| [Description list](description-list.md) | `ruby-description-list` | Label and value pairs for details, settings and summaries, drawn as a well of rows or a grid of tiles |
 
 ### Data display
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Table](table.md) | `ru-table`, `ng-template[ruCell]` | A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare |
-| [Badge](badge.md) | `ru-badge` | A small raised pill for a count or a short status word, for showing how many or what state, not a label |
-| [Chip](chip.md) | `ru-chip` | A compact pill label for a tag, filter or person, optionally removable; reach for it when the user adds, filters or removes labels |
-| [Avatar](avatar.md) | `ru-avatar` | A user picture or initials in a circle or square, with an optional status dot; reach for it to show who someone is |
-| [Avatar group](avatar-group.md) | `ru-avatar-group` | Overlapping avatars that fan out on hover or focus, with a "+n" count; reach for it for a team, assignees or viewers in a compact row |
-| [Stat](stat.md) | `ru-stat` | A metric with a label, a rolling value, a trend arrow and an optional goal bar; reach for it for one number people check at a glance |
-| [Progress](progress.md) | `ru-progress` | A linear or ring progress indicator for a task with a known percent, or indeterminate when the length is unknown; reach for it while someone waits on work |
-| [Meter](meter.md) | `ru-meter` | A gauge for a known range, such as quota used, that turns warning and danger at set thresholds; reach for it when the value is a level, not work in progress |
-| [Code block](code-block.md) | `ru-code-block`, `ru-code-frame`, `[ruCodeTokens]` | Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy |
-| [Diff view](diff-view.md) | `ru-diff` | Added and removed lines with line-number gutters, unified or side by side; reach for it to show a change to code |
-| [Timeline](timeline.md) | `ru-timeline`, `ru-timeline-item` | A vertical list of dated events joined by a connector line; reach for it for an activity log or a history of changes |
-| [Key-value inline](key-value-inline.md) | `ru-meta`, `[ruMetaItem]` | A row of inline metadata with each item led by an optional icon, such as a time, a branch and an author; reach for it under a title or in a list row |
-| [Relative time](relative-time.md) | `ruRelativeTime` | A pipe that formats a date as "2h ago" or "in 3 days" and keeps values from the last day ticking; reach for it for any time that reads better relative |
-| [Sparkline](sparkline.md) | `ru-sparkline` | A tiny smooth trend line with a soft fill and an end dot; reach for it next to a number to show its direction over time |
-| [Hover roster](hover-roster.md) | `ru-roster`, `ru-letter-roll` | An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter |
+| [Table](table.md) | `ruby-table`, `ng-template[rubyCell]` | A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare |
+| [Badge](badge.md) | `ruby-badge` | A small raised pill for a count or a short status word, for showing how many or what state, not a label |
+| [Chip](chip.md) | `ruby-chip` | A compact pill label for a tag, filter or person, optionally removable; reach for it when the user adds, filters or removes labels |
+| [Avatar](avatar.md) | `ruby-avatar` | A user picture or initials in a circle or square, with an optional status dot; reach for it to show who someone is |
+| [Avatar group](avatar-group.md) | `ruby-avatar-group` | Overlapping avatars that fan out on hover or focus, with a "+n" count; reach for it for a team, assignees or viewers in a compact row |
+| [Stat](stat.md) | `ruby-stat` | A metric with a label, a rolling value, a trend arrow and an optional goal bar; reach for it for one number people check at a glance |
+| [Progress](progress.md) | `ruby-progress` | A linear or ring progress indicator for a task with a known percent, or indeterminate when the length is unknown; reach for it while someone waits on work |
+| [Meter](meter.md) | `ruby-meter` | A gauge for a known range, such as quota used, that turns warning and danger at set thresholds; reach for it when the value is a level, not work in progress |
+| [Code block](code-block.md) | `ruby-code-block`, `ruby-code-frame`, `[rubyCodeTokens]` | Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy |
+| [Diff view](diff-view.md) | `ruby-diff` | Added and removed lines with line-number gutters, unified or side by side; reach for it to show a change to code |
+| [Timeline](timeline.md) | `ruby-timeline`, `ruby-timeline-item` | A vertical list of dated events joined by a connector line; reach for it for an activity log or a history of changes |
+| [Key-value inline](key-value-inline.md) | `ruby-meta`, `[rubyMetaItem]` | A row of inline metadata with each item led by an optional icon, such as a time, a branch and an author; reach for it under a title or in a list row |
+| [Relative time](relative-time.md) | `rubyRelativeTime` | A pipe that formats a date as "2h ago" or "in 3 days" and keeps values from the last day ticking; reach for it for any time that reads better relative |
+| [Sparkline](sparkline.md) | `ruby-sparkline` | A tiny smooth trend line with a soft fill and an end dot; reach for it next to a number to show its direction over time |
+| [Hover roster](hover-roster.md) | `ruby-roster`, `ruby-letter-roll` | An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter |
 
 ### Layout and surfaces
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Surface and well](surface-and-well.md) | `[ruSurface]`, `[ruWell], ru-well` | A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits |
-| [Card and notch card](card-and-notch-card.md) | `ru-card, [ruCard]`, `[ruCardAction]` | A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content |
-| [Stack, cluster, grid](stack-cluster-grid.md) | `ru-stack`, `ru-cluster`, `ru-grid` | Spacing-only layout for a column, a wrapping row and an auto-fitting grid on one spacing scale; reach for it instead of hand-written flex and grid CSS |
-| [Separator](separator.md) | `ru-separator` | A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate |
-| [Scroll area](scroll-area.md) | `ru-scroll-area` | A scroll container with a thin overlay thumb that shows while scrolling and an edge fade where more content hides; reach for it for any bounded panel or list that scrolls |
-| [Scroll fade](scroll-fade.md) | `[ruScrollFade]` | A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area |
-| [Bento grid](bento-grid.md) | `ru-bento`, `[ruBentoItem]` | A grid of cards with column and row spans that folds to two and then one column as the container narrows; reach for it for dashboard or project tiles of different sizes |
-| [Aspect frame](aspect-frame.md) | `ru-aspect-frame` | A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video |
-| [Section](section.md) | `ru-section` | A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel |
-| [Split pane](split-pane.md) | `ru-split-pane` | Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors |
-| [Shape clip](shape-clip.md) | `[ruShapeClip]` | A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media |
+| [Surface and well](surface-and-well.md) | `[rubySurface]`, `[rubyWell], ruby-well` | A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits |
+| [Card and notch card](card-and-notch-card.md) | `ruby-card, [rubyCard]`, `[rubyCardAction]` | A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content |
+| [Stack, cluster, grid](stack-cluster-grid.md) | `ruby-stack`, `ruby-cluster`, `ruby-grid` | Spacing-only layout for a column, a wrapping row and an auto-fitting grid on one spacing scale; reach for it instead of hand-written flex and grid CSS |
+| [Separator](separator.md) | `ruby-separator` | A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate |
+| [Scroll area](scroll-area.md) | `ruby-scroll-area` | A scroll container with a thin overlay thumb that shows while scrolling and an edge fade where more content hides; reach for it for any bounded panel or list that scrolls |
+| [Scroll fade](scroll-fade.md) | `[rubyScrollFade]` | A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area |
+| [Bento grid](bento-grid.md) | `ruby-bento`, `[rubyBentoItem]` | A grid of cards with column and row spans that folds to two and then one column as the container narrows; reach for it for dashboard or project tiles of different sizes |
+| [Aspect frame](aspect-frame.md) | `ruby-aspect-frame` | A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video |
+| [Section](section.md) | `ruby-section` | A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel |
+| [Split pane](split-pane.md) | `ruby-split-pane` | Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors |
+| [Shape clip](shape-clip.md) | `[rubyShapeClip]` | A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media |
 
 ### Feedback and status
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Banner](banner.md) | `ru-banner` | A full-width notice across the top of a page or panel that applies to the whole view, with a status icon and optional action and dismiss |
-| [Inline alert](inline-alert.md) | `ru-alert` | A status message inside content, in a recessed field, for a problem or note about one part of the page; use banner for page-wide notices |
-| [Spinner](spinner.md) | `ru-spinner` | A small running arc for a short wait on one element, such as inside a field, chip or toast; use loading on buttons and a skeleton for regions |
-| [Skeleton](skeleton.md) | `ru-skeleton` | A hand-placed loading block with the corner radius of the content it stands in for; use it for placeholders with no markup yet, and auto-skeleton for real content |
-| [Auto skeleton](auto-skeleton.md) | `[ruSkeleton]` | A directive that turns real loading content into its own skeleton, drawing bones over each line, image and control; use it as the default loading state for any region that loads data |
-| [Status dot](status-dot.md) | `ru-status-dot` | A small colored dot in a tinted ring for a state such as online, building or failed, shown next to a text label |
-| [Empty state block](empty-state-block.md) | `ru-empty-state` | An icon, one line and one optional action for an empty list, table or panel; use it inside a component, and state view for a whole page |
+| [Banner](banner.md) | `ruby-banner` | A full-width notice across the top of a page or panel that applies to the whole view, with a status icon and optional action and dismiss |
+| [Inline alert](inline-alert.md) | `ruby-alert` | A status message inside content, in a recessed field, for a problem or note about one part of the page; use banner for page-wide notices |
+| [Spinner](spinner.md) | `ruby-spinner` | A small running arc for a short wait on one element, such as inside a field, chip or toast; use loading on buttons and a skeleton for regions |
+| [Skeleton](skeleton.md) | `ruby-skeleton` | A hand-placed loading block with the corner radius of the content it stands in for; use it for placeholders with no markup yet, and auto-skeleton for real content |
+| [Auto skeleton](auto-skeleton.md) | `[rubySkeleton]` | A directive that turns real loading content into its own skeleton, drawing bones over each line, image and control; use it as the default loading state for any region that loads data |
+| [Status dot](status-dot.md) | `ruby-status-dot` | A small colored dot in a tinted ring for a state such as online, building or failed, shown next to a text label |
+| [Empty state block](empty-state-block.md) | `ruby-empty-state` | An icon, one line and one optional action for an empty list, table or panel; use it inside a component, and state view for a whole page |
 
 ### Media
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Image](image.md) | `ru-image` | A photo at a fixed ratio with G2 corners and a skeleton while it loads; use it for every photo in a card, grid or row |
-| [Video player](video-player.md) | `ru-video` | A video with a poster and minimal controls on a floating pill; use it for product tours, demos and short loops on a page |
-| [Carousel](carousel.md) | `ru-carousel`, `[ruSlide]` | A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place |
-| [Lightbox](lightbox.md) | `[ruLightbox]`, `[ruLightboxGroup]`, `ru-lightbox-view` | Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through |
-| [Compare slider](compare-slider.md) | `ru-compare`, `[ruBefore]`, `[ruAfter]` | Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side |
-| [Marquee](marquee.md) | `ru-marquee` | A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers |
-| [Showcase frame](showcase-frame.md) | `ru-showcase-frame` | A stage that shows a live component with its source a tab or a button away; use it for docs pages and examples |
-| [Expand gallery](expand-gallery.md) | `ru-expand-gallery` | A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus |
-| [Pinch-off player](pinch-off-player.md) | `ru-pinch-player` | A play button that grows into a mini player bar and pinches back into the button; use it for a compact clip or track player in a card, row or toolbar |
+| [Image](image.md) | `ruby-image` | A photo at a fixed ratio with G2 corners and a skeleton while it loads; use it for every photo in a card, grid or row |
+| [Video player](video-player.md) | `ruby-video` | A video with a poster and minimal controls on a floating pill; use it for product tours, demos and short loops on a page |
+| [Carousel](carousel.md) | `ruby-carousel`, `[rubySlide]` | A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place |
+| [Lightbox](lightbox.md) | `[rubyLightbox]`, `[rubyLightboxGroup]`, `ruby-lightbox-view` | Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through |
+| [Compare slider](compare-slider.md) | `ruby-compare`, `[rubyBefore]`, `[rubyAfter]` | Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side |
+| [Marquee](marquee.md) | `ruby-marquee` | A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers |
+| [Showcase frame](showcase-frame.md) | `ruby-showcase-frame` | A stage that shows a live component with its source a tab or a button away; use it for docs pages and examples |
+| [Expand gallery](expand-gallery.md) | `ruby-expand-gallery` | A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus |
+| [Pinch-off player](pinch-off-player.md) | `ruby-pinch-player` | A play button that grows into a mini player bar and pinches back into the button; use it for a compact clip or track player in a card, row or toolbar |
 
 ### AI
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Prompt composer](prompt-composer.md) | `ru-prompt-composer`, `ru-attachment` | The chat prompt box with attachments, a tools slot, voice dictation and a send button that turns into stop while streaming; reach for it as the input of any AI chat |
-| [Model picker](model-picker.md) | `ru-model-picker` | One quiet trigger that picks a chat's model and its effort level; reach for it in the prompt composer's tools |
-| [Thread](thread.md) | `ru-thread` | A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view |
-| [Message](message.md) | `ru-message`, `ru-message-actions`, `ru-message-buttons` | One chat turn, a user bubble or a full-width answer, with copy, retry, edit and rate actions that show on hover or focus; reach for it for each turn inside a thread |
-| [Streaming text](streaming-text.md) | `ru-streaming-text` | Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token |
-| [Reasoning and tool call](reasoning-and-tool-call.md) | `ru-reasoning`, `ru-tool-call` | A collapsible "Thinking" block and one status row per tool call, shown above an answer while the model works; reach for them to show what the answer is doing |
-| [Suggestions](suggestions.md) | `ru-suggestions`, `button[ruSuggestion]` | Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step |
+| [Prompt composer](prompt-composer.md) | `ruby-prompt-composer`, `ruby-attachment` | The chat prompt box with attachments, a tools slot, voice dictation and a send button that turns into stop while streaming; reach for it as the input of any AI chat |
+| [Model picker](model-picker.md) | `ruby-model-picker` | One quiet trigger that picks a chat's model and its effort level; reach for it in the prompt composer's tools |
+| [Thread](thread.md) | `ruby-thread` | A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view |
+| [Message](message.md) | `ruby-message`, `ruby-message-actions`, `ruby-message-buttons` | One chat turn, a user bubble or a full-width answer, with copy, retry, edit and rate actions that show on hover or focus; reach for it for each turn inside a thread |
+| [Streaming text](streaming-text.md) | `ruby-streaming-text` | Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token |
+| [Reasoning and tool call](reasoning-and-tool-call.md) | `ruby-reasoning`, `ruby-tool-call` | A collapsible "Thinking" block and one status row per tool call, shown above an answer while the model works; reach for them to show what the answer is doing |
+| [Suggestions](suggestions.md) | `ruby-suggestions`, `button[rubySuggestion]` | Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step |
 
 ### Effects
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Sliding number](sliding-number.md) | `ru-sliding-number` | A formatted number whose digits roll to each new value while signs and symbols cross-fade in place, for stats, counters, prices and readouts that change while the user watches |
-| [Text loop](text-loop.md) | `ru-text-loop` | Cycles through a list of words in one spot, the old word blurring out while the next one's letters rise in, for a rotating word in a headline |
-| [Text shimmer](text-shimmer.md) | `[ruTextShimmer]` | A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating) |
-| [Text reveal](text-reveal.md) | `ru-text-reveal` | Reveals a sentence word by word, each word fading in from a soft blur, once, when it scrolls into view |
-| [Text scramble](text-scramble.md) | `ru-text-scramble` | Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes |
-| [Animate height](animate-height.md) | `[ruAnimateHeight]` | Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content |
-| [Layout transition](layout-transition.md) | `[ruLayout]` | Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place |
-| [View transitions](view-transitions.md) | `[ruRouteTransition]`, `[ruTransitionName]` | Animates router navigations with the browser's view transitions, sliding route content the way the user travels and morphing shared elements between pages |
-| [Content swap](content-swap.md) | `ru-content-swap` | Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state |
-| [In view and stagger](in-view-and-stagger.md) | `[ruInView]`, `[ruStagger]` | Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists |
-| [Tilt, spotlight, magnetic](tilt-spotlight-magnetic.md) | `[ruTilt]`, `[ruSpotlight]` | Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen |
-| [Progressive blur](progressive-blur.md) | `ru-progressive-blur` | A backdrop blur that deepens toward one edge of a scroll area or section, so content fades out under a bar or edge without a hard line |
+| [Sliding number](sliding-number.md) | `ruby-sliding-number` | A formatted number whose digits roll to each new value while signs and symbols cross-fade in place, for stats, counters, prices and readouts that change while the user watches |
+| [Text loop](text-loop.md) | `ruby-text-loop` | Cycles through a list of words in one spot, the old word blurring out while the next one's letters rise in, for a rotating word in a headline |
+| [Text shimmer](text-shimmer.md) | `[rubyTextShimmer]` | A soft light band that sweeps across a label, for text that is still working (thinking, searching, generating) |
+| [Text reveal](text-reveal.md) | `ruby-text-reveal` | Reveals a sentence word by word, each word fading in from a soft blur, once, when it scrolls into view |
+| [Text scramble](text-scramble.md) | `ruby-text-scramble` | Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes |
+| [Animate height](animate-height.md) | `[rubyAnimateHeight]` | Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content |
+| [Layout transition](layout-transition.md) | `[rubyLayout]` | Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place |
+| [View transitions](view-transitions.md) | `[rubyRouteTransition]`, `[rubyTransitionName]` | Animates router navigations with the browser's view transitions, sliding route content the way the user travels and morphing shared elements between pages |
+| [Content swap](content-swap.md) | `ruby-content-swap` | Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state |
+| [In view and stagger](in-view-and-stagger.md) | `[rubyInView]`, `[rubyStagger]` | Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists |
+| [Tilt, spotlight, magnetic](tilt-spotlight-magnetic.md) | `[rubyTilt]`, `[rubySpotlight]` | Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen |
+| [Progressive blur](progressive-blur.md) | `ruby-progressive-blur` | A backdrop blur that deepens toward one edge of a scroll area or section, so content fades out under a bar or edge without a hard line |
 
 ### Pixel effects
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Dither](dither.md) | `[ruDither]` | A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear |
-| [ASCII](ascii.md) | `[ruAscii]` | A directive that draws the image, video or canvas inside its host as characters, tinted by brightness; use it for a textured picture or backdrop with a retro terminal feel |
-| [ASCII art](ascii-art.md) | `ru-ascii-art` | A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration |
-| [Living ASCII](living-ascii.md) | `[ruLivingAscii]` | A directive that rebuilds the still picture inside its host as swaying strands and draws them as stroke glyphs that turn with the strands; use it for grass, fur, hair or reeds, not for hard-edged subjects |
-| [Shaders](shaders.md) | `[ruPixelFx]` | A directive that runs a WebGL pixelate, halftone or CRT shader over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear |
-| [Video source](video-source.md) | `ru-pixel-playback` | How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component |
-| [Gradient](gradient.md) | `canvas[ruGradient]` | An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect |
+| [Dither](dither.md) | `[rubyDither]` | A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear |
+| [ASCII](ascii.md) | `[rubyAscii]` | A directive that draws the image, video or canvas inside its host as characters, tinted by brightness; use it for a textured picture or backdrop with a retro terminal feel |
+| [ASCII art](ascii-art.md) | `ruby-ascii-art` | A generated character animation (noise, a spinning torus or a wave) with no picture behind it; use it for a loader, a hero art piece or an empty-state illustration |
+| [Shaders](shaders.md) | `[rubyPixelFx]` | A directive that runs one of eighteen WebGL looks (pixel art, tape and film, colour maps, distortions) over the image or video inside its host, with a pointer lens and a scroll mode; use it for a treated picture, not for one that must stay clear |
+| [Video source](video-source.md) | `ruby-pixel-playback` | How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component |
+| [Gradient](gradient.md) | `canvas[rubyGradient]` | An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect |
 
 ### Page-level patterns
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Command menu](command-menu.md) | `ru-command-menu`, `[ruCommandTrigger]`, `[ruCommandOption]` | A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything |
-| [Settings](settings.md) | `ru-settings-section`, `ru-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page |
-| [Page header](page-header.md) | `ru-page-header`, `[ruPageAction]` | The title, an optional description, one primary action and an overflow menu at the top of a page; reach for it on every page that has a heading |
-| [State view (empty, error, not found)](state-view.md) | `ru-state-view` | A one-line empty, error or not-found view with one optional action, for a panel or a whole page; reach for it when a view has nothing to show |
-| [Onboarding checklist](onboarding-checklist.md) | `ru-onboarding-checklist` | A first-use checklist with progress on a card, showing the next step and its action; reach for it on a home screen for a new account with setup steps |
-| [Auth form](auth-form.md) | `ru-auth-form`, `[ruAuthBrand]` | Sign in and sign up with an emailed one-time code, on a bare or sunken surface; reach for it on a login page that uses email codes instead of passwords |
-| [Save bar](save-bar.md) | `ru-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
-| [Theme and motion settings](theme-and-motion-settings.md) | `ru-appearance-settings` | Theme (system, light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
+| [Command menu](command-menu.md) | `ruby-command-menu`, `[rubyCommandTrigger]`, `[rubyCommandOption]` | A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything |
+| [Settings](settings.md) | `ruby-settings-section`, `ruby-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page |
+| [Page header](page-header.md) | `ruby-page-header`, `[rubyPageAction]` | The title, an optional description, one primary action and an overflow menu at the top of a page; reach for it on every page that has a heading |
+| [State view (empty, error, not found)](state-view.md) | `ruby-state-view` | A one-line empty, error or not-found view with one optional action, for a panel or a whole page; reach for it when a view has nothing to show |
+| [Onboarding checklist](onboarding-checklist.md) | `ruby-onboarding-checklist` | A first-use checklist with progress on a card, showing the next step and its action; reach for it on a home screen for a new account with setup steps |
+| [Auth form](auth-form.md) | `ruby-auth-form`, `[rubyAuthBrand]` | Sign in and sign up with an emailed one-time code, on a bare or sunken surface; reach for it on a login page that uses email codes instead of passwords |
+| [Save bar](save-bar.md) | `ruby-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
+| [Theme and motion settings](theme-and-motion-settings.md) | `ruby-appearance-settings` | Theme (system, light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
 
 ### Showpieces
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Preloaders](preloaders.md) | `ru-words-preloader`, `ru-counter-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
-| [Cursor](cursor.md) | `[ruCursor]`, `ru-cursor-layer`, `ru-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
-| [Motion grid](motion-grid.md) | `ru-motion-grid` | A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data |
-| [Morphing popover](morphing-popover.md) | `ru-morph-popover` | A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list |
-| [Morphing dialog](morphing-dialog.md) | `ru-morph-dialog` | A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations |
-| [Dock](dock.md) | `ru-dock` | A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation |
+| [Preloaders](preloaders.md) | `ruby-words-preloader`, `ruby-counter-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
+| [Cursor](cursor.md) | `[rubyCursor]`, `ruby-cursor-layer`, `ruby-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
+| [Motion grid](motion-grid.md) | `ruby-motion-grid` | A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data |
+| [Morphing popover](morphing-popover.md) | `ruby-morph-popover` | A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list |
+| [Morphing dialog](morphing-dialog.md) | `ruby-morph-dialog` | A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations |
+| [Dock](dock.md) | `ruby-dock` | A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation |
 
 ### Page blocks
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Block frame](block-frame.md) | `ru-block` | The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section |
-| [Hero](hero.md) | `ru-hero` | The opening block of a site: eyebrow, title, lede and actions over a sunken art field; reach for it for the first screen of a landing page |
-| [Project grid](project-grid.md) | `ru-project-grid` | A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page |
-| [Pricing](pricing.md) | `ru-pricing`, `ru-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
-| [Logos and quotes](logos-and-quotes.md) | `ru-logo-strip`, `ru-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
-| [FAQ](faq.md) | `ru-faq` | A centred accordion of questions and answers with one open at a time; reach for it on a landing or support page where visitors need short answers |
-| [Call to action](call-to-action.md) | `ru-cta-band` | A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page |
-| [Footer](footer.md) | `ru-site-footer` | The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site |
+| [Block frame](block-frame.md) | `ruby-block` | The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section |
+| [Hero](hero.md) | `ruby-hero` | The opening block of a site: eyebrow, title, lede and actions over a sunken art field; reach for it for the first screen of a landing page |
+| [Project grid](project-grid.md) | `ruby-project-grid` | A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page |
+| [Pricing](pricing.md) | `ruby-pricing`, `ruby-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
+| [Logos and quotes](logos-and-quotes.md) | `ruby-logo-strip`, `ruby-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
+| [FAQ](faq.md) | `ruby-faq` | A centred accordion of questions and answers with one open at a time; reach for it on a landing or support page where visitors need short answers |
+| [Call to action](call-to-action.md) | `ruby-cta-band` | A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page |
+| [Footer](footer.md) | `ruby-site-footer` | The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site |
 
 ### Charts
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Chart frame](chart-frame.md) | `ru-chart-frame` | The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself |
-| [Line chart](line-chart.md) | `ru-line-chart` | A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat |
-| [Area chart](area-chart.md) | `ru-area-chart` | An area chart with a soft wash under each series, for volume over time where overlapping series are the point; use line-chart when exact values matter more |
-| [Bar chart](bar-chart.md) | `ru-bar-chart` | A column or horizontal bar chart for comparing categories or a few periods, with the focused bar in color and the rest in gray; use line-chart for many points over time |
-| [Donut chart](donut-chart.md) | `ru-donut-chart` | A thin ring for a whole split into a few parts, with the total in the centre and a legend that lists each share; use it for six or fewer parts |
+| [Chart frame](chart-frame.md) | `ruby-chart-frame` | The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself |
+| [Line chart](line-chart.md) | `ruby-line-chart` | A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat |
+| [Area chart](area-chart.md) | `ruby-area-chart` | An area chart with a soft wash under each series, for volume over time where overlapping series are the point; use line-chart when exact values matter more |
+| [Bar chart](bar-chart.md) | `ruby-bar-chart` | A column or horizontal bar chart for comparing categories or a few periods, with the focused bar in color and the rest in gray; use line-chart for many points over time |
+| [Donut chart](donut-chart.md) | `ruby-donut-chart` | A thin ring for a whole split into a few parts, with the total in the centre and a legend that lists each share; use it for six or fewer parts |

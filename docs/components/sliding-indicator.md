@@ -1,8 +1,8 @@
 ---
 name: Sliding indicator
 group: Foundations
-classes: [RuIndicator]
-selectors: [[ruIndicator]]
+classes: [RubyIndicator]
+selectors: [[rubyIndicator]]
 showcase: /sliding-indicator
 summary: A thumb that slides to the active item and blurs as it travels, for segmented controls, tabs, nav rows and hover highlights
 layer: none (the thumb takes the layer you give it, usually +1)
@@ -25,15 +25,15 @@ tabs, nav rows and hover highlights.
 ## Quick start
 
 ```ts
-import { RuIndicator, RuLayer, RuShape } from '@reazndev/ruby-ui';
-// imports: [RuIndicator, RuShape, RuLayer]
+import { RubyIndicator, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+// imports: [RubyIndicator, RubyShape, RubyLayer]
 // in the class: buttons = viewChildren<ElementRef<HTMLElement>>('opt');
 //               active = computed(() => this.buttons()[this.selected()] ?? null);
 ```
 
 ```html
-<div class="track" ruShape ruLayer="-1" role="radiogroup">
-  <span class="thumb" [ruIndicator]="active()" ruShape ruLayer="1" ruPaint="control"></span>
+<div class="track" rubyShape rubyLayer="-1" role="radiogroup">
+  <span class="thumb" [rubyIndicator]="active()" rubyShape rubyLayer="1" rubyPaint="control"></span>
   @for (o of options; track o; let i = $index) {
     <button #opt role="radio" [attr.aria-checked]="selected() === i" (click)="selected.set(i)">{{ o }}</button>
   }
@@ -48,19 +48,19 @@ above the thumb.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruIndicator]` as ruIndicator | `ruIndicator: HTMLElement \| ElementRef<HTMLElement> \| null \| undefined = null` |
+| `[rubyIndicator]` as rubyIndicator | `rubyIndicator: HTMLElement \| ElementRef<HTMLElement> \| null \| undefined = null` |
 <!-- api:end -->
 
 ## Options
 
-| `[ruIndicator]` value | Result |
+| `[rubyIndicator]` value | Result |
 |---|---|
 | An element or `ElementRef` | The thumb moves to its box and takes its width and height |
 | `null` or `undefined` | The thumb hides (`data-empty`) |
 
-Thumb paint is set on the thumb with `ruLayer` and `ruPaint`:
+Thumb paint is set on the thumb with `rubyLayer` and `rubyPaint`:
 
-| `ruPaint` | Use it for |
+| `rubyPaint` | Use it for |
 |---|---|
 | `control` | The raised pill thumb the showcase uses |
 | `primary` | A ruby thumb |
@@ -69,9 +69,9 @@ Thumb paint is set on the thumb with `ruLayer` and `ruPaint`:
 
 ```html
 <!-- Hover highlight in a tab bar: a second thumb follows the pointer -->
-<div class="tabs" ruHoverZone="button" (ruHoverZoneChange)="hot.set($event)">
-  <span class="hover" [ruIndicator]="hot()"></span>
-  <span class="thumb" [ruIndicator]="active()" ruShape ruLayer="1" ruPaint="control"></span>
+<div class="tabs" rubyHoverZone="button" (rubyHoverZoneChange)="hot.set($event)">
+  <span class="hover" [rubyIndicator]="hot()"></span>
+  <span class="thumb" [rubyIndicator]="active()" rubyShape rubyLayer="1" rubyPaint="control"></span>
   <button #tab>Overview</button>
   <button>Usage</button>
 </div>
@@ -79,7 +79,7 @@ Thumb paint is set on the thumb with `ruLayer` and `ruPaint`:
 
 ```html
 <!-- Nothing selected: hide the thumb by passing null -->
-<span class="thumb" [ruIndicator]="selectedEl()" ruShape ruLayer="1" ruPaint="control"></span>
+<span class="thumb" [rubyIndicator]="selectedEl()" rubyShape rubyLayer="1" rubyPaint="control"></span>
 ```
 
 ## Design advice

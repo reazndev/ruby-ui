@@ -13,25 +13,25 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
-import { ruChevronsUpDown, ruSearch } from '../icons/icons';
-import { RU_COMBO_IMPORTS } from './combo-parts';
-import { RuPickOption, loadingOptions, rankOptions } from './option';
+import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
+import { RUBY_COMBO_IMPORTS } from './combo-parts';
+import { RubyPickOption, loadingOptions, rankOptions } from './option';
 
 /**
  * A text field with a list of suggestions that narrows as you type, on ng-primitives combobox
  * (arrows, Home/End, Enter, Escape). Suggestions are ranked with cmdk's command score, so
  * "dw" finds "Deniz Wiker", and the letters that matched are bold.
  *
- *   <ru-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
+ *   <ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
  */
 @Component({
-  selector: 'ru-combobox',
-  imports: [RU_COMBO_IMPORTS],
+  selector: 'ruby-combobox',
+  imports: [RUBY_COMBO_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-combobox' },
+  host: { class: 'ruby-combobox' },
   template: `
-    <ru-field
+    <ruby-field
       #field
       ngpCombobox
       #cb="ngpCombobox"
@@ -42,11 +42,11 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
       ngpComboboxDropdownPlacement="bottom-start"
       [ngpComboboxDropdownOffset]="6"
     >
-      <ru-icon [icon]="searchIcon" />
+      <ruby-icon [icon]="searchIcon" />
       <input
         #input
         ngpComboboxInput
-        class="ru-input"
+        class="ruby-input"
         [value]="text()"
         [placeholder]="placeholder()"
         [attr.aria-label]="label()"
@@ -55,33 +55,33 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
         (click)="cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
-      <button ngpComboboxButton type="button" class="ru-combo-button" tabindex="-1" aria-label="Show suggestions">
-        <ru-icon [icon]="chevrons" />
+      <button ngpComboboxButton type="button" class="ruby-combo-button" tabindex="-1" aria-label="Show suggestions">
+        <ruby-icon [icon]="chevrons" />
       </button>
 
-      <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
-        <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
-          <ru-option-list
-            [ruSkeleton]="loading()"
+      <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
+        <div class="ruby-float-surface ruby-pick-surface" rubyShape rubyLayer="1">
+          <ruby-option-list
+            [rubySkeleton]="loading()"
             [active]="cb.activeDescendantManager.id()"
             (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
           >
             @for (o of rows(); track o.value) {
-              <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
-                <ru-option-content [option]="o" [selected]="o.value === value()" [query]="query()" />
+              <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
+                <ruby-option-content [option]="o" [selected]="o.value === value()" [query]="query()" />
               </div>
             } @empty {
-              <ru-option-empty />
+              <ruby-option-empty />
             }
-          </ru-option-list>
+          </ruby-option-list>
         </div>
       </div>
-    </ru-field>
+    </ruby-field>
   `,
   styleUrls: ['./combobox.scss', './pick-panel.scss'],
 })
-export class RuCombobox<T> {
-  readonly options = input.required<readonly RuPickOption<T>[]>();
+export class RubyCombobox<T> {
+  readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T | undefined>(undefined);
   readonly placeholder = input('Search');
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
@@ -89,8 +89,8 @@ export class RuCombobox<T> {
   /** The options are on their way: the open list shows skeleton rows. */
   readonly loading = input(false, { transform: booleanAttribute });
 
-  protected readonly searchIcon = ruSearch;
-  protected readonly chevrons = ruChevronsUpDown;
+  protected readonly searchIcon = rubySearch;
+  protected readonly chevrons = rubyChevronsUpDown;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
 

@@ -1,8 +1,8 @@
 ---
 name: Combobox
 group: Pickers
-classes: [RuCombobox]
-selectors: [ru-combobox]
+classes: [RubyCombobox]
+selectors: [ruby-combobox]
 showcase: /pick-combobox
 summary: A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched
 layer: −1 field, +1 suggestion panel
@@ -25,10 +25,10 @@ ranked with cmdk's command score, so "dw" finds "Deniz Wiker", and the matching 
 ## Quick start
 
 ```ts
-import { RuCombobox, RuPickOption } from '@reazndev/ruby-ui';
-// imports: [RuCombobox]
+import { RubyCombobox, RubyPickOption } from '@reazndev/ruby-ui';
+// imports: [RubyCombobox]
 
-people: RuPickOption<string>[] = [
+people: RubyPickOption<string>[] = [
   { value: 'deniz', label: 'Deniz Wiker', keywords: ['dw', 'reviewer'] },
   { value: 'tess', label: 'Tess Ruby' },
 ];
@@ -36,7 +36,7 @@ owner = signal<string | undefined>(undefined);
 ```
 
 ```html
-<ru-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
+<ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
 ```
 
 ## API
@@ -44,7 +44,7 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-combobox` | `options: readonly RuPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`loading: boolean = false` |
+| `ruby-combobox` | `options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -60,10 +60,10 @@ There is one look. Behaviour is set by inputs:
 
 ```html
 <!-- Assignee picker -->
-<ru-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
+<ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
 
 <!-- Remote results: show skeleton rows while the request runs -->
-<ru-combobox [options]="results()" [loading]="searching()" placeholder="Search people" aria-label="Owner" />
+<ruby-combobox [options]="results()" [loading]="searching()" placeholder="Search people" aria-label="Owner" />
 ```
 
 ## Design advice

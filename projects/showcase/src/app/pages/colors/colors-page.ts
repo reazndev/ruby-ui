@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuShape } from '@reazndev/ruby-ui';
+import { RubyShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 const HUES = ['gray', 'ruby', 'red', 'pink', 'orange', 'amber', 'yellow', 'lime', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'purple'];
@@ -14,7 +14,7 @@ const STATUS = [
 
 @Component({
   selector: 'sc-colors-page',
-  imports: [SC_KIT, RuShape],
+  imports: [SC_KIT, RubyShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Colors" lede="15 scales in light and dark, the roles built on them, and status colors.">
@@ -22,13 +22,13 @@ const STATUS = [
         <div class="status">
           @for (s of status; track s.role) {
             <div class="pair">
-              <span ruShape class="pill solid" [style.--c]="'var(--' + s.role + ')'" [style.--on]="'var(--' + s.role + '-on)'">{{ s.label }}</span>
-              <span ruShape class="pill tint" [style.--c]="'var(--' + s.role + '-bg)'" [style.--on]="'var(--' + s.role + '-fg)'" [style.--line]="'var(--' + s.role + '-line)'">{{ s.label }}</span>
+              <span rubyShape class="pill solid" [style.--c]="'var(--' + s.role + ')'" [style.--on]="'var(--' + s.role + '-on)'">{{ s.label }}</span>
+              <span rubyShape class="pill tint" [style.--c]="'var(--' + s.role + '-bg)'" [style.--on]="'var(--' + s.role + '-fg)'" [style.--line]="'var(--' + s.role + '-line)'">{{ s.label }}</span>
             </div>
           }
           <div class="pair brand">
-            <span ruShape class="pill solid" style="--c: var(--accent); --on: var(--pri-fg)">Brand</span>
-            <span ruShape class="pill solid" style="--c: var(--danger); --on: var(--danger-on)">Danger</span>
+            <span rubyShape class="pill solid" style="--c: var(--accent); --on: var(--pri-fg)">Brand</span>
+            <span rubyShape class="pill solid" style="--c: var(--danger); --on: var(--danger-on)">Danger</span>
           </div>
         </div>
       </sc-section>

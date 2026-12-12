@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { RuMotion } from '@reazndev/ruby-ui';
+import { RubyMotion } from '@reazndev/ruby-ui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PREVIEW_HOLD, PreviewState, previewLoop } from './preview';
 
@@ -10,7 +10,7 @@ describe('Gallery autoplay', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     TestBed.configureTestingModule({ providers: [PreviewState] });
-    TestBed.inject(RuMotion).setSpeed(2);
+    TestBed.inject(RubyMotion).setSpeed(2);
     state = TestBed.inject(PreviewState);
     state.visible.set(true);
     value = 'initial';
@@ -47,7 +47,7 @@ describe('Gallery autoplay', () => {
     TestBed.tick();
     expect(value).toBe('edited');
     state.visible.set(true);
-    TestBed.inject(RuMotion).setSpeed(3);
+    TestBed.inject(RubyMotion).setSpeed(3);
     TestBed.tick();
     vi.advanceTimersByTime(PREVIEW_HOLD * 2);
     expect(value).toBe('edited');

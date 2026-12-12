@@ -1,8 +1,8 @@
 ---
 name: Marquee
 group: Media
-classes: [RuMarquee]
-selectors: [ru-marquee]
+classes: [RubyMarquee]
+selectors: [ruby-marquee]
 showcase: /media-marquee
 summary: A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers
 layer: none (strip and rail sit on the ground); −1 for the tray look
@@ -25,14 +25,14 @@ A row of items that loops sideways forever, copied to fill the width, and stops 
 ## Quick start
 
 ```ts
-import { RuMarquee } from '@reazndev/ruby-ui';
-// imports: [RuMarquee]
+import { RubyMarquee } from '@reazndev/ruby-ui';
+// imports: [RubyMarquee]
 ```
 
 ```html
-<ru-marquee>
+<ruby-marquee>
   <span>Shapes</span><span>Motion</span><span>Layers</span>
-</ru-marquee>
+</ruby-marquee>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuMarquee } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-marquee` | `look: 'strip' \| 'rail' \| 'tray' = 'strip'`<br>`speed: number = 40`<br>`reverse: boolean = false` |
+| `ruby-marquee` | `look: 'strip' \| 'rail' \| 'tray' = 'strip'`<br>`speed: number = 40`<br>`reverse: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -59,25 +59,25 @@ import { RuMarquee } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Logo strip: slower and readable -->
-<ru-marquee class="wide" [speed]="36">
+<ruby-marquee class="wide" [speed]="36">
   @for (l of logos; track l.word) {
     <span class="logo">{{ l.word }}</span>
   }
-</ru-marquee>
+</ruby-marquee>
 
 <!-- Card rail, travelling the other way -->
-<ru-marquee class="wide" look="rail" [reverse]="true">
+<ruby-marquee class="wide" look="rail" [reverse]="true">
   @for (c of covers; track c.src) {
-    <ru-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
+    <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
   }
-</ru-marquee>
+</ruby-marquee>
 
 <!-- Ticker in a well -->
-<ru-marquee class="wide" look="tray" [speed]="44">
+<ruby-marquee class="wide" look="tray" [speed]="44">
   @for (t of ticks; track t.label) {
     <span class="tick">{{ t.label }}<b>{{ t.value }}</b></span>
   }
-</ru-marquee>
+</ruby-marquee>
 ```
 
 Size the items in your own CSS: the host is a block that fills its parent, so give it a width, and set the card width on the items (the showcase uses 116px).

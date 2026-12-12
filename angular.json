@@ -11,7 +11,7 @@
       "projectType": "library",
       "root": "projects/ui",
       "sourceRoot": "projects/ui",
-      "prefix": "ru",
+      "prefix": "ruby",
       "architect": {
         "build": {
           "builder": "@angular/build:library",
@@ -49,7 +49,7 @@
       },
       "root": "projects/showcase",
       "sourceRoot": "projects/showcase/src",
-      "prefix": "ru",
+      "prefix": "ruby",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -61,6 +61,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/showcase/public"
+              },
+              {
+                "glob": "*.md",
+                "input": "docs/components",
+                "output": "guides"
               }
             ],
             "styles": [

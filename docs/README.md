@@ -20,7 +20,32 @@ Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
 
 ## Browsing components
 
-Try the controls directly on the homepage. Select a component name to open its full demo.
+Install ruby-ui once per app. The Installation page covers npm and the global SCSS import.
+Try the controls on the homepage. Select a component name to open its examples.
+Each preview starts with a short template. The TypeScript tab shows what to import and
+which fields or methods the example uses. The `// imports:` comment lists what to add to your
+component's `imports` array. Choose **Show full code** to see the complete
+Angular files. The settings above each preview stay out of the code. Copy takes the selected
+tab in the current view. Expand a property under API reference for its type and default.
+
+Import a component family such as `RubyCardImports` once in your component's `imports` array.
+It includes `RubyCard` and `RubyCardAction`. You can still import each part separately.
+
+### Migrating existing apps
+
+The prefix changed from `ru` to `ruby` without aliases. The npm package stays the same.
+Update Angular templates (`ruButton` to `rubyButton`, `<ru-card>` to `<ruby-card>`), TypeScript
+(`RuCard` to `RubyCard`, `ruPlus` to `rubyPlus`), providers (`provideRuToaster` to
+`provideRubyToaster`) and constants (`RU_SPEEDS` to `RUBY_SPEEDS`). Old import arrays such as
+`RU_TABS` become `RubyTabsImports`. Update CSS selectors, custom properties and data attributes
+that target the old prefix. The saved theme, motion and command history keys stay the same.
+
+### Navigating the docs
+
+Use **Copy for AI** at the top of a component page to copy setup instructions, the matching
+Markdown guides when available and the first Angular example. The button only writes to
+your clipboard. Motion speed, theme and site colors are at the bottom of the sidebar.
+
 Press `/` to search and Enter to open the first result.
 On phones the search field stays above the grid. Click the npm command at the bottom to copy it.
 
@@ -37,6 +62,18 @@ in the main page's `variants` array, in switcher order. The first page determine
 The picks in `picks.md` are applied: every component has its chosen version, and where several
 were kept they are named options with a default. Run `npm start` and open
 http://localhost:4200 to browse the live examples.
+
+After editing a showcase example or a component API, run `npm run docs:check`. It rebuilds
+`projects/showcase/public/component-docs.json` and compiles each template and TypeScript pair
+with Angular. Commit the updated JSON with the change. The Pages build also regenerates it.
+
+Keep short templates in `sketch/tools/api-docs/usage.mjs`. The generator reads grouped
+imports from exported `Ruby…Imports` arrays. It derives the TypeScript from each template
+and checks both the short and complete versions with Angular.
+
+The showcase reads examples from `sc-section` and `sc-versions` in each page template. Use a
+unique title for each section after the first. The guide's `showcase` and `classes` fields
+select which components appear in the API reference.
 
 `api.md` is generated from the `input()`, `model()` and `output()` declarations. After changing
 inputs, run `node sketch/tools/api-docs/extract.cjs && node sketch/tools/api-docs/gen.cjs`. The same

@@ -1,7 +1,7 @@
 @use 'scroll-lock';
 
 // Scrim: a sibling behind the panel that dims and blurs the page.
-.ru-dialog-scrim {
+.ruby-dialog-scrim {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
@@ -22,7 +22,7 @@
 
 @include scroll-lock.rules;
 
-.ru-dialog {
+.ruby-dialog {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
@@ -54,7 +54,7 @@
   }
 }
 
-.ru-dialog-surface {
+.ruby-dialog-surface {
   box-sizing: border-box;
   // Modal: the deeper float shadow, so a menu opened from it still separates.
   --s-drop: var(--f1-drop-lift);
@@ -64,7 +64,7 @@
   display: flex;
   flex-direction: column;
 }
-.ru-dialog-body {
+.ruby-dialog-body {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -75,22 +75,22 @@
   margin: -4px;
   padding: 4px;
 }
-.ru-dialog-title {
+.ruby-dialog-title {
   margin: 0;
   font: 650 17px/1.3 var(--font);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 // Plain danger: no badge, the title carries the tone and the confirm wears danger paint.
-.ru-dialog[data-tone='danger'] .ru-dialog-title {
+.ruby-dialog[data-tone='danger'] .ruby-dialog-title {
   color: var(--danger-fg);
 }
-.ru-dialog-description {
+.ruby-dialog-description {
   margin: 0;
   color: var(--fg-2);
   text-wrap: pretty;
 }
-.ru-dialog-actions {
+.ruby-dialog-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;

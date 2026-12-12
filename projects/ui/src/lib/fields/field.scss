@@ -1,8 +1,8 @@
-// Text field surface (`ru-field`) and the native controls inside it. Unencapsulated because the
+// Text field surface (`ruby-field`) and the native controls inside it. Unencapsulated because the
 // controls are the user's own projected elements.
 @use '../../../styles/interactions';
 
-.ru-field {
+.ruby-field {
   --pad: 12px;
   --icon-gap: 8px;
   position: relative;
@@ -17,43 +17,43 @@
   color: var(--fg);
   cursor: text;
 
-  > ru-icon {
+  > ruby-icon {
     font-size: 16px;
     color: var(--fg-3);
     transition: color var(--t-hover) var(--ease-out);
   }
-  &:focus-within > ru-icon:first-of-type { color: var(--fg-2); }
+  &:focus-within > ruby-icon:first-of-type { color: var(--fg-2); }
 
   // A trailing button sits closer to the end so it looks centred in the pill's round cap.
-  &:has(> :is(button, .ru-kbd):last-child) { padding-right: 5px; }
-  &:has(> .ru-kbd:last-child) { padding-right: 8px; }
+  &:has(> :is(button, .ruby-kbd):last-child) { padding-right: 5px; }
+  &:has(> .ruby-kbd:last-child) { padding-right: 8px; }
 
-  &[data-hover]:where(:not(:has(> :is(.ru-input, .ru-textarea):disabled))) { --s-ring: var(--n1-hover-ring); }
+  &[data-hover]:where(:not(:has(> :is(.ruby-input, .ruby-textarea):disabled))) { --s-ring: var(--n1-hover-ring); }
   &:focus-within { --s-focus: 1; }
   &:has([aria-invalid='true']) {
     --s-ring: var(--danger-line);
     --focus: var(--danger);
   }
-  &:has(> :is(.ru-input, .ru-textarea):disabled) {
+  &:has(> :is(.ruby-input, .ruby-textarea):disabled) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
   // Multi-line: 20px corners, top-aligned items, height follows the textarea. A
-  // `.ru-field-footer` takes its own row below the text (actions, a counter).
-  &:has(> .ru-textarea) {
+  // `.ruby-field-footer` takes its own row below the text (actions, a counter).
+  &:has(> .ruby-textarea) {
     flex-wrap: wrap;
     align-items: flex-start;
     height: auto;
     padding: 9px 14px;
     border-radius: var(--r-card);
-    > ru-icon { margin-top: 2px; }
+    > ruby-icon { margin-top: 2px; }
   }
-  &:has(> .ru-field-footer) { padding: 12px 8px 8px 16px; }
+  &:has(> .ruby-field-footer) { padding: 12px 8px 8px 16px; }
 }
 
-.ru-input,
-.ru-textarea {
+.ruby-input,
+.ruby-textarea {
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
@@ -75,12 +75,12 @@
 }
 
 // Unfocused, a long value ends in an ellipsis instead of being cut mid-letter.
-.ru-input {
+.ruby-input {
   height: 100%;
   text-overflow: ellipsis;
 }
 
-.ru-field-footer {
+.ruby-field-footer {
   display: flex;
   flex: 1 1 100%;
   align-items: center;
@@ -90,7 +90,7 @@
   cursor: default;
 }
 
-.ru-textarea {
+.ruby-textarea {
   display: block;
   resize: none;
   overflow-y: auto;
@@ -107,7 +107,7 @@
 //
 // The label and the value share one grid cell, so the label starts exactly where the text does
 // (whatever the leading icon's size) and a long label truncates before the trailing buttons.
-.ru-field[data-variant='floating'] {
+.ruby-field[data-variant='floating'] {
   --pad: 18px;
   --float-shift: 8px;
   --float-scale: 0.86;
@@ -117,10 +117,10 @@
   height: calc(48px * var(--density));
 
   // A leading icon takes the first column; trailing items fill implicit columns after the text.
-  &:has(> ru-icon ~ .ru-input) { grid-template-columns: auto minmax(0, 1fr); }
-  > :is(.ru-label, .ru-input) { grid-area: 1 / -2 / 2 / -1; }
+  &:has(> ruby-icon ~ .ruby-input) { grid-template-columns: auto minmax(0, 1fr); }
+  > :is(.ruby-label, .ruby-input) { grid-area: 1 / -2 / 2 / -1; }
 
-  > .ru-label {
+  > .ruby-label {
     justify-self: start;
     max-width: 100%;
     overflow: hidden;
@@ -138,33 +138,33 @@
   }
 
   // The placeholder leaves fast so the returning label never lands on it.
-  > .ru-input::placeholder { opacity: 0; transition: opacity var(--t-press) var(--ease-out); }
+  > .ruby-input::placeholder { opacity: 0; transition: opacity var(--t-press) var(--ease-out); }
   // Without a label inside there is nothing to float: the value stays centred.
-  &:has(> .ru-label) > .ru-input { padding-top: calc(2 * var(--float-shift)); }
-  &:not(:has(> .ru-label)) > .ru-input::placeholder { opacity: 1; }
+  &:has(> .ruby-label) > .ruby-input { padding-top: calc(2 * var(--float-shift)); }
+  &:not(:has(> .ruby-label)) > .ruby-input::placeholder { opacity: 1; }
   // The placeholder waits until the floating label has left the value line.
-  &:focus-within > .ru-input::placeholder {
+  &:focus-within > .ruby-input::placeholder {
     opacity: 1;
     transition-duration: var(--t-hover);
     transition-delay: calc(var(--t-move) * 0.35);
   }
 
   // Browser autofill fills the control before scripts can read its value, so match it in CSS too.
-  &:is(:focus-within, [data-filled], :has(> .ru-input:autofill)) > .ru-label {
+  &:is(:focus-within, [data-filled], :has(> .ruby-input:autofill)) > .ruby-label {
     transform: translateY(calc(-1 * var(--float-shift))) scale(var(--float-scale));
   }
-  &:focus-within > .ru-label { color: var(--fg-2); }
-  &:has([aria-invalid='true']) > .ru-label { color: var(--danger-fg); }
+  &:focus-within > .ruby-label { color: var(--fg-2); }
+  &:has([aria-invalid='true']) > .ruby-label { color: var(--danger-fg); }
 
   // A trailing button or Kbd sits concentric in the pill's round end, as in the well.
-  &:has(> :is(button, .ru-kbd):last-child) { padding-right: 10px; }
-  &:has(> .ru-kbd:last-child) { padding-right: 13px; }
+  &:has(> :is(button, .ruby-kbd):last-child) { padding-right: 10px; }
+  &:has(> .ruby-kbd:last-child) { padding-right: 13px; }
 }
 
 // ── Search: clear button and Kbd hint trade places ──────────────────────
 
-.ru-search {
-  > .ru-search-clear {
+.ruby-search {
+  > .ruby-search-clear {
     @include interactions.hit-area;
     position: absolute;
     top: 50%;
@@ -180,16 +180,16 @@
       pointer-events: none;
     }
   }
-  &:not(:has(> .ru-kbd)) > .ru-input { padding-right: 26px; }
+  &:not(:has(> .ruby-kbd)) > .ruby-input { padding-right: 26px; }
 
-  > .ru-kbd { transition: opacity var(--t-hover) var(--ease-out); }
+  > .ruby-kbd { transition: opacity var(--t-hover) var(--ease-out); }
   // The faded hint sits above the clear button in paint order, so it must let clicks through.
-  &:not([data-empty]) > .ru-kbd {
+  &:not([data-empty]) > .ruby-kbd {
     opacity: 0;
     pointer-events: none;
   }
   // A shortcut hint means nothing on a phone, which has no keyboard to press it with.
   @media (hover: none) and (pointer: coarse) {
-    > .ru-kbd { display: none; }
+    > .ruby-kbd { display: none; }
   }
 }

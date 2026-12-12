@@ -1,8 +1,8 @@
 ---
 name: Preloaders
 group: Showpieces
-classes: [RuWordsPreloader, RuCounterPreloader]
-selectors: [ru-words-preloader, ru-counter-preloader]
+classes: [RubyWordsPreloader, RubyCounterPreloader]
+selectors: [ruby-words-preloader, ruby-counter-preloader]
 showcase: /show2-preloaders
 summary: Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners
 layer: 0 (covers the page in the page colour)
@@ -23,12 +23,12 @@ until progress reaches 1, exit, then `(done)`.
 ## Quick start
 
 ```ts
-import { RuCounterPreloader } from '@reazndev/ruby-ui';
-// imports: [RuCounterPreloader]
+import { RubyCounterPreloader } from '@reazndev/ruby-ui';
+// imports: [RubyCounterPreloader]
 ```
 
 ```html
-<ru-counter-preloader
+<ruby-counter-preloader
   style="position: fixed"
   [progress]="loaded()"
   (done)="ready.set(true)" />
@@ -42,18 +42,18 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-words-preloader` (RuWordsPreloader) | `progress: number \| null = null`<br>`(done): void`<br>`words: readonly string[] = HELLO` |
-| `ru-counter-preloader` (RuCounterPreloader) | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` |
+| `ruby-words-preloader` (RubyWordsPreloader) | `progress: number \| null = null`<br>`(done): void`<br>`words: readonly string[] = HELLO` |
+| `ruby-counter-preloader` (RubyCounterPreloader) | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` |
 <!-- api:end -->
 
 ## Options
 
 | Component | Look | Use it for |
 | --- | --- | --- |
-| `ru-words-preloader` | Words flick past, then a curtain lifts away | Brand greeting; short loads |
-| `ru-counter-preloader` `variant="corner"` (default) | Large count in the bottom corner over a bar; panel lifts | Default loading screen |
-| `ru-counter-preloader` `variant="ring"` | Count inside a ring; the panel closes like an iris | Compact or focused loads |
-| `ru-counter-preloader` `variant="rise"` | Ruby fill rises with the count riding its edge | Loads where the progress itself is the message |
+| `ruby-words-preloader` | Words flick past, then a curtain lifts away | Brand greeting; short loads |
+| `ruby-counter-preloader` `variant="corner"` (default) | Large count in the bottom corner over a bar; panel lifts | Default loading screen |
+| `ruby-counter-preloader` `variant="ring"` | Count inside a ring; the panel closes like an iris | Compact or focused loads |
+| `ruby-counter-preloader` `variant="rise"` | Ruby fill rises with the count riding its edge | Loads where the progress itself is the message |
 
 - `progress`: 0 to 1. Leave it unset to simulate a load over the intro.
 - `words`: the greeting sequence; the default is "Hello" in eight languages.
@@ -62,10 +62,10 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 
 ```html
 <!-- Bind real progress; the preloader waits at 100% and then exits -->
-<ru-counter-preloader style="position: fixed" [progress]="loaded() / total()" (done)="ready.set(true)" />
+<ruby-counter-preloader style="position: fixed" [progress]="loaded() / total()" (done)="ready.set(true)" />
 
 <!-- No progress: it simulates a load over the intro, then emits done -->
-<ru-words-preloader style="position: fixed" [words]="['Hej', 'Hola', 'Ciao']" (done)="ready.set(true)" />
+<ruby-words-preloader style="position: fixed" [words]="['Hej', 'Hola', 'Ciao']" (done)="ready.set(true)" />
 ```
 
 ## Design advice

@@ -13,7 +13,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       display: block;
       overflow-wrap: anywhere;
       color: var(--fg-3);
-      font: 12px/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+      font: 12px/1.5 var(--font-mono);
     }
   `,
 })

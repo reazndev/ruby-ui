@@ -1,8 +1,8 @@
 ---
 name: Toggle group
 group: Form controls
-classes: [RuToggleGroup, RuToggle]
-selectors: [ru-toggle-group, [ruToggle]]
+classes: [RubyToggleGroup, RubyToggle]
+selectors: [ruby-toggle-group, [rubyToggle]]
 showcase: /choice-toggle-group
 summary: Turn several options on and off in one row of toggles, where picked neighbours fuse into one pill
 layer: −1 (tray), +1 (fused pill)
@@ -11,7 +11,7 @@ related: [segmented-control, toggle-button, checkbox, multi-select, chip]
 
 # Toggle group
 
-A −1 tray of `ruToggle` options that holds an array of picks; picked neighbours fuse into one
+A −1 tray of `rubyToggle` options that holds an array of picks; picked neighbours fuse into one
 quiet pill that stretches and splits as they change.
 
 ## Use it when / not when
@@ -27,18 +27,18 @@ quiet pill that stretches and splits as they change.
 ## Quick start
 
 ```ts
-import { RuIcon, RuToggle, RuToggleGroup, ruBold, ruItalic } from '@reazndev/ruby-ui';
-// imports: [RuToggleGroup, RuToggle, RuIcon]
+import { RubyIcon, RubyToggleGroupImports, rubyBold, rubyItalic } from '@reazndev/ruby-ui';
+// imports: [RubyToggleGroupImports, RubyIcon]
 protected readonly marks = signal<string[]>(['bold']);
-protected readonly ruBold = ruBold;
-protected readonly ruItalic = ruItalic;
+protected readonly rubyBold = rubyBold;
+protected readonly rubyItalic = rubyItalic;
 ```
 
 ```html
-<ru-toggle-group [(value)]="marks" aria-label="Format">
-  <button ruToggle="bold" aria-label="Bold"><ru-icon [icon]="ruBold" /></button>
-  <button ruToggle="italic" aria-label="Italic"><ru-icon [icon]="ruItalic" /></button>
-</ru-toggle-group>
+<ruby-toggle-group [(value)]="marks" aria-label="Format">
+  <button rubyToggle="bold" aria-label="Bold"><ruby-icon [icon]="rubyBold" /></button>
+  <button rubyToggle="italic" aria-label="Italic"><ruby-icon [icon]="rubyItalic" /></button>
+</ruby-toggle-group>
 ```
 
 ## API
@@ -46,8 +46,8 @@ protected readonly ruItalic = ruItalic;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-toggle-group` (RuToggleGroup) | `disabled: boolean = false`<br>`[(value)]: T[] = []` |
-| `[ruToggle]` as ruToggle (RuToggle) | from primitive: ruToggle, disabled |
+| `ruby-toggle-group` (RubyToggleGroup) | `disabled: boolean = false`<br>`[(value)]: T[] = []` |
+| `[rubyToggle]` as rubyToggle (RubyToggle) | from primitive: rubyToggle, disabled |
 <!-- api:end -->
 
 ## Options
@@ -56,7 +56,7 @@ There are no variants. The behaviour is fixed:
 
 - `value`: the array of picked values. `[]` means none picked.
 - A picked option can be turned off again, so the group can end up empty.
-- `disabled` on `ru-toggle-group` locks the whole row. `disabled` on one `ruToggle` locks that
+- `disabled` on `ruby-toggle-group` locks the whole row. `disabled` on one `rubyToggle` locks that
   option.
 - Focus only moves; it does not pick. Enter or Space toggles the focused option.
 
@@ -69,24 +69,24 @@ There are no variants. The behaviour is fixed:
 
 ```html
 <!-- Reactive form: the form value is an array -->
-<ru-toggle-group [formControl]="align" aria-label="Align">
+<ruby-toggle-group [formControl]="align" aria-label="Align">
   @for (a of aligns; track a.value) {
-    <button [ruToggle]="a.value" [attr.aria-label]="a.value"><ru-icon [icon]="a.icon" /></button>
+    <button [rubyToggle]="a.value" [attr.aria-label]="a.value"><ruby-icon [icon]="a.icon" /></button>
   }
-</ru-toggle-group>
+</ruby-toggle-group>
 
 <!-- Days, with the whole row disabled from state -->
-<ru-toggle-group [(value)]="picked" [disabled]="locked()" aria-label="Days">
+<ruby-toggle-group [(value)]="picked" [disabled]="locked()" aria-label="Days">
   @for (d of days; track d) {
-    <button [ruToggle]="d.toLowerCase()">{{ d }}</button>
+    <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
   }
-</ru-toggle-group>
+</ruby-toggle-group>
 
 <!-- One option locked -->
-<ru-toggle-group [(value)]="marks" aria-label="Format">
-  <button ruToggle="bold">Bold</button>
-  <button ruToggle="code" disabled>Code</button>
-</ru-toggle-group>
+<ruby-toggle-group [(value)]="marks" aria-label="Format">
+  <button rubyToggle="bold">Bold</button>
+  <button rubyToggle="code" disabled>Code</button>
+</ruby-toggle-group>
 ```
 
 ## Design advice
@@ -111,5 +111,5 @@ There are no variants. The behaviour is fixed:
 ## Gotchas
 
 - `value` is an array. A form reset or a `null` becomes `[]`, never a single value.
-- `ruToggle` only works inside `ru-toggle-group` (or `ru-segmented`); elsewhere it throws.
+- `rubyToggle` only works inside `ruby-toggle-group` (or `ruby-segmented`); elsewhere it throws.
 - Focus does not select here, unlike the segmented control. Users must press Enter or Space.

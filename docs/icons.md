@@ -7,7 +7,7 @@ no blur or scale on top of it.
 
 ## Two sets, paired
 
-Each icon (`ruHouse`) is a concept with up to one drawing per set: `lucide` and `hugeicons`. Every
+Each icon (`rubyHouse`) is a concept with up to one drawing per set: `lucide` and `hugeicons`. Every
 drawing records where it is from: `source` (`'lucide'` or `'hugeicons'`) and `ref`, its name in
 that set (`house-05`). Lucide is the default set; Hugeicons fills in the concepts Lucide lacks.
 
@@ -18,7 +18,7 @@ that set (`house-05`). Lucide is the default set; Hugeicons fills in the concept
 | Lucide only | 537 |
 | Hugeicons only | 2,782 |
 
-`ru-icon` draws the active set's drawing (`RuIconSet`, or its own `set` input) and falls back to
+`ruby-icon` draws the active set's drawing (`RubyIconSet`, or its own `set` input) and falls back to
 the other set when the icon has none there. Changing the set morphs every icon on screen into its
 other drawing.
 
@@ -52,8 +52,8 @@ at our stroke width.
 | Rule | Value |
 | --- | --- |
 | Box | 24 × 24, like Lucide |
-| Strokes per icon | `RU_ICON_STROKES` = 10 |
-| Cubic segments per stroke | `RU_ICON_SEGMENTS` = 16, so 49 points per stroke |
+| Strokes per icon | `RUBY_ICON_STROKES` = 10 |
+| Cubic segments per stroke | `RUBY_ICON_SEGMENTS` = 16, so 49 points per stroke |
 | Stroke | `currentColor`, round caps and joins, width `--icon-stroke` (default 1.5) |
 | Size | 1em square, so `font-size` sizes it |
 
@@ -80,9 +80,9 @@ to 36.95 at 0.01 precision. One stroke is 196 characters; drawings range from 19
 to 1960 characters.
 
 Each icon is its own file (`projects/ui/src/lib/icons/set/<name>.ts`) and its own export, so apps
-only bundle the icons they import, with both drawings. `RU_ICONS` (`all.ts`) lists them all and
+only bundle the icons they import, with both drawings. `RUBY_ICONS` (`all.ts`) lists them all and
 pulls in the whole set, about 6 MB. Bundlers put a file in the main chunk when the main entry
-can reach it, and every icon file is reachable through the library's barrel. So `RU_ICONS` used on
+can reach it, and every icon file is reachable through the library's barrel. So `RUBY_ICONS` used on
 a lazy page still lands in the main bundle. The showcase's Icons page fetches
 `projects/showcase/public/icons.json` (written by the build) for that reason.
 
@@ -92,13 +92,13 @@ both sets. Picking one shows its export and both source names; the URL keeps it
 (`/icons?icon=bell`). The panel's set switch is the page's only one, so the preview and the demos
 morph together. Its stroke slider sets `--icon-stroke` and its morph style applies to every icon
 on the page. The usage
-snippet, a `ru-code-block`, names the morph style, set and stroke when they differ from
-`ru-icon`'s defaults. `/icon-library` redirects there.
+snippet, a `ruby-code-block`, names the morph style, set and stroke when they differ from
+`ruby-icon`'s defaults. `/icon-library` redirects there.
 
 ## Normalization (build time)
 
 `tools/icons/build.mjs` reads Lucide's SVGs and Hugeicons' icon arrays and writes
-`projects/ui/src/lib/icons/set/`, `icons.ts` (the exports), `all.ts` (`RU_ICONS`) and the
+`projects/ui/src/lib/icons/set/`, `icons.ts` (the exports), `all.ts` (`RUBY_ICONS`) and the
 showcase's `icons.json`.
 
 1. **To cubics.** `path`, `circle`, `ellipse`, `line`, `rect` (with rounded corners), `polyline`
@@ -117,7 +117,7 @@ showcase's `icons.json`.
 ## Morph (run time)
 
 When `icon` changes, `planMorph` in `projects/ui/src/lib/icons/morph.ts` plans one track per
-stroke on screen, and `morphFrame` draws each frame over `ms(RU_DURATION.morph)`.
+stroke on screen, and `morphFrame` draws each frame over `ms(RUBY_DURATION.morph)`.
 
 1. **Hints first.** If the morph starts from a resting icon and the pair has a hint (see below),
    the strokes the hint names move the way it says.
@@ -146,7 +146,7 @@ for drawing on) in every style, since a stroke that shrank past nothing would tu
 Growing strokes fade by size and drawn strokes fade over the last quarter of their length, so
 neither lingers as a dot. A drawn stroke starts appearing at 35% of the morph and a vanishing
 one is gone by 65%, so the old strokes are still leaving when the new ones arrive and the icon
-is never empty. A morph can split a stroke in two (eye to eye-off), so `ru-icon` keeps 20 path
+is never empty. A morph can split a stroke in two (eye to eye-off), so `ruby-icon` keeps 20 path
 elements, twice the strokes of an icon.
 
 ### Styles
@@ -189,7 +189,7 @@ the first 199 icons; none has a hint.)
 
 ### Frame sheets
 
-A frame sheet renders `morphFrame` directly, the way `ru-icon` draws it: a page that bundles
+A frame sheet renders `morphFrame` directly, the way `ruby-icon` draws it: a page that bundles
 `morph.ts` and `hints.ts` with esbuild draws each pair in both directions at ten points of the
 timeline, and Playwright saves it at DPR 2. The night-run sheets are
 `~/Pictures/agent-screenshots/ruby-ui/2026-11-19-night-run-icons-hints-{ease,stagger,draw}.png`
@@ -197,7 +197,7 @@ timeline, and Playwright saves it at DPR 2. The night-run sheets are
 
 ## State icons
 
-`ru-icon-state` shows what an action is doing, for buttons and toasts. It wraps `ru-icon`, so
+`ruby-icon-state` shows what an action is doing, for buttons and toasts. It wraps `ruby-icon`, so
 every change morphs (in the `stagger` style by default).
 
 | `state` | Icon | Reaction |
@@ -216,33 +216,33 @@ combine. All of it scales with the motion speed and does nothing at Instant.
 ## API
 
 ```ts
-import { RuIcon, provideRuIconSet, ruCheck, ruCopy } from '@reazndev/ruby-ui';
+import { RubyIcon, provideRubyIconSet, rubyCheck, rubyCopy } from '@reazndev/ruby-ui';
 
 // app.config.ts: start on Hugeicons (Lucide by default)
-providers: [provideRuIconSet('hugeicons')];
+providers: [provideRubyIconSet('hugeicons')];
 
 // switch at run time; every icon morphs to its other drawing
-inject(RuIconSet).set.set('lucide');
+inject(RubyIconSet).set.set('lucide');
 ```
 
 ```html
-<ru-icon [icon]="ruCheck" />
-<ru-icon [icon]="open() ? ruX : ruMenu" morph="stagger" />
-<ru-icon [icon]="ruBell" badge />
-<ru-icon [icon]="ruHouse" set="hugeicons" />
+<ruby-icon [icon]="rubyCheck" />
+<ruby-icon [icon]="open() ? rubyX : rubyMenu" morph="stagger" />
+<ruby-icon [icon]="rubyBell" badge />
+<ruby-icon [icon]="rubyHouse" set="hugeicons" />
 
-<ru-icon-state [icon]="ruCopy" [state]="copied() ? 'done' : 'idle'" />
-<button aria-label="Notify" (click)="bell.play()"><ru-icon-state #bell [icon]="ruBell" /></button>
+<ruby-icon-state [icon]="rubyCopy" [state]="copied() ? 'done' : 'idle'" />
+<button aria-label="Notify" (click)="bell.play()"><ruby-icon-state #bell [icon]="rubyBell" /></button>
 ```
 
-`ru-icon`:
+`ruby-icon`:
 
 | Input | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `icon` | `RuIconData` | required | The icon. Changing it morphs. |
-| `morph` | `RuIconMorph`: `'ease' \| 'spring' \| 'stagger'` | `'ease'` | The morph style (see Styles). |
+| `icon` | `RubyIconData` | required | The icon. Changing it morphs. |
+| `morph` | `RubyIconMorph`: `'ease' \| 'spring' \| 'stagger'` | `'ease'` | The morph style (see Styles). |
 | `badge` | boolean | `false` | Draws the icon inside a raised (+1) circle, 2em across. |
-| `set` | `RuIconSource`: `'lucide' \| 'hugeicons'` | `RuIconSet` | The set to draw from; falls back to the other set. |
+| `set` | `RubyIconSource`: `'lucide' \| 'hugeicons'` | `RubyIconSet` | The set to draw from; falls back to the other set. |
 
 The host carries `data-source="lucide"` or `"hugeicons"`: the set of the drawing on screen.
 
@@ -252,25 +252,25 @@ The host carries `data-source="lucide"` or `"hugeicons"`: the set of the drawing
 | `color` | inherited | Stroke color. |
 | `--icon-stroke` | 1.5 | Stroke width in the 24-unit box (1.5 draws 1px at 16px). |
 
-`ru-icon-state`:
+`ruby-icon-state`:
 
 | Input or method | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `icon` | `RuIconData` | required | The idle icon. |
-| `state` | `RuIconStatus`: `'idle' \| 'busy' \| 'done' \| 'error'` | `'idle'` | What the action is doing. |
-| `morph` | `RuIconMorph` | `'stagger'` | How it morphs between states. |
-| `reaction` | `RuIconReaction`: `'spin' \| 'ring' \| 'pop' \| 'fly' \| 'shake'` | by icon | What `play()` runs. |
+| `icon` | `RubyIconData` | required | The idle icon. |
+| `state` | `RubyIconStatus`: `'idle' \| 'busy' \| 'done' \| 'error'` | `'idle'` | What the action is doing. |
+| `morph` | `RubyIconMorph` | `'stagger'` | How it morphs between states. |
+| `reaction` | `RubyIconReaction`: `'spin' \| 'ring' \| 'pop' \| 'fly' \| 'shake'` | by icon | What `play()` runs. |
 | `play(reaction?)` | method | | Runs the reaction once. |
 
 Both are decorative (`aria-hidden`). The control around them carries the accessible name, and
 should name the state too (for example "Copied").
 
-Exports: `RuIcon` and `RuIconState` (the components), the types `RuIconMorph`, `RuIconStatus` and
-`RuIconReaction`, one `ru<Name>` constant per icon (`ruChevronDown` for `chevron-down`, plus
-Lucide's aliases), `RU_ICONS` (every icon, for pickers and docs; it pulls in the whole set, see
-Packing), `RuIconData`, `RuIconDrawing` and `RuIconSource`, the set (`RuIconSet`,
-`provideRuIconSet`, `RU_ICON_SET`, and `iconDrawing(icon, set)` for the drawing an icon shows),
-and the format constants `RU_ICON_STROKES`, `RU_ICON_SEGMENTS`, `RU_ICON_POINTS`.
+Exports: `RubyIcon` and `RubyIconState` (the components), the types `RubyIconMorph`, `RubyIconStatus` and
+`RubyIconReaction`, one `ru<Name>` constant per icon (`rubyChevronDown` for `chevron-down`, plus
+Lucide's aliases), `RUBY_ICONS` (every icon, for pickers and docs; it pulls in the whole set, see
+Packing), `RubyIconData`, `RubyIconDrawing` and `RubyIconSource`, the set (`RubyIconSet`,
+`provideRubyIconSet`, `RUBY_ICON_SET`, and `iconDrawing(icon, set)` for the drawing an icon shows),
+and the format constants `RUBY_ICON_STROKES`, `RUBY_ICON_SEGMENTS`, `RUBY_ICON_POINTS`.
 
 ## Updating the set
 

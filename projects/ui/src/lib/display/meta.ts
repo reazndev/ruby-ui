@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
-import { RuIcon } from '../icons/icon';
-import { RuIconData } from '../icons/format';
+import { RubyIcon } from '../icons/icon';
+import { RubyIconData } from '../icons/format';
 
 /** One piece of inline metadata, led by an optional icon. */
 @Component({
-  selector: '[ruMetaItem]',
-  imports: [RuIcon],
-  template: `@if (icon(); as i) {<ru-icon [icon]="i" />}<ng-content />`,
-  host: { class: 'ru-meta-item' },
+  selector: '[rubyMetaItem]',
+  imports: [RubyIcon],
+  template: `@if (icon(); as i) {<ruby-icon [icon]="i" />}<ng-content />`,
+  host: { class: 'ruby-meta-item' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuMetaItem {
-  readonly icon = input<RuIconData>();
+export class RubyMetaItem {
+  readonly icon = input<RubyIconData>();
 }
 
 /**
@@ -19,19 +19,19 @@ export class RuMetaItem {
  * icon and space separates the items; they wrap as a group on narrow screens. Each child element
  * is one item.
  *
- *   <ru-meta>
- *     <span ruMetaItem [icon]="ruClock">{{ at | ruRelativeTime }}</span>
- *     <span ruMetaItem [icon]="ruGitBranch">main</span>
- *   </ru-meta>
+ *   <ruby-meta>
+ *     <span rubyMetaItem [icon]="rubyClock">{{ at | rubyRelativeTime }}</span>
+ *     <span rubyMetaItem [icon]="rubyGitBranch">main</span>
+ *   </ruby-meta>
  *
- * Pair it with `RuRelativeTimePipe` (lib/data) for times.
+ * Pair it with `RubyRelativeTimePipe` (lib/data) for times.
  */
 @Component({
-  selector: 'ru-meta',
+  selector: 'ruby-meta',
   template: '<ng-content />',
-  host: { class: 'ru-meta' },
+  host: { class: 'ruby-meta' },
   styles: `
-    .ru-meta {
+    .ruby-meta {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
@@ -41,10 +41,12 @@ export class RuMetaItem {
       color: var(--fg-2);
       font-variant-numeric: tabular-nums;
     }
-    .ru-meta > * { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; }
-    .ru-meta ru-icon { font-size: 14px; color: var(--fg-3); }
+    .ruby-meta > * { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; }
+    .ruby-meta ruby-icon { font-size: 14px; color: var(--fg-3); }
   `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuMeta {}
+export class RubyMeta {}
+
+export const RubyMetaImports = [RubyMeta, RubyMetaItem] as const;

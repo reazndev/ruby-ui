@@ -1,8 +1,8 @@
 ---
 name: Toolbar
 group: Actions
-classes: [RuToolbar, RuToolbarItem, RuToolbarSeparator]
-selectors: [ru-toolbar, [ruToolbarItem], ru-toolbar-separator]
+classes: [RubyToolbar, RubyToolbarItem, RubyToolbarSeparator]
+selectors: [ruby-toolbar, [rubyToolbarItem], ruby-toolbar-separator]
 showcase: /act-toolbar
 summary: A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars
 layer: −1 (well, default) or none
@@ -25,18 +25,18 @@ one shape. A separator or a gap ends the run.
 ## Quick start
 
 ```ts
-import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarItem, RuToolbarSeparator, ruBold, ruItalic, ruLink } from '@reazndev/ruby-ui';
-// imports: [RuToolbar, RuToolbarItem, RuToolbarSeparator, RuIconButton, RuToggleButton]
-// in the class: protected readonly bold = ruBold; italic = ruItalic; link = ruLink; isBold = signal(false);
+import { RubyButtonImports, RubyToggleButton, RubyToolbarImports, rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui';
+// imports: [RubyToolbarImports, RubyButtonImports, RubyToggleButton]
+// in the class: protected readonly bold = rubyBold; italic = rubyItalic; link = rubyLink; isBold = signal(false);
 ```
 
 ```html
-<ru-toolbar aria-label="Format">
-  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
-  <button ruToggleButton ruToolbarItem iconOnly [icon]="italic" aria-label="Italic"></button>
-  <ru-toolbar-separator />
-  <button ruIconButton ruToolbarItem [icon]="link" aria-label="Link"></button>
-</ru-toolbar>
+<ruby-toolbar aria-label="Format">
+  <button rubyToggleButton rubyToolbarItem iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
+  <button rubyToggleButton rubyToolbarItem iconOnly [icon]="italic" aria-label="Italic"></button>
+  <ruby-toolbar-separator />
+  <button rubyIconButton rubyToolbarItem [icon]="link" aria-label="Link"></button>
+</ruby-toolbar>
 ```
 
 ## API
@@ -44,9 +44,9 @@ import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarItem, RuToolbarSepara
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-toolbar` (RuToolbar) | `surface: 'well' \| 'none' = 'well'`<br>from primitive: orientation |
-| `[ruToolbarItem]` (RuToolbarItem) | from primitive: ruToolbarItemDisabled |
-| `ru-toolbar-separator` (RuToolbarSeparator) | – |
+| `ruby-toolbar` (RubyToolbar) | `surface: 'well' \| 'none' = 'well'`<br>from primitive: orientation |
+| `[rubyToolbarItem]` (RubyToolbarItem) | from primitive: rubyToolbarItemDisabled |
+| `ruby-toolbar-separator` (RubyToolbarSeparator) | – |
 <!-- api:end -->
 
 ## Options
@@ -56,32 +56,32 @@ import { RuIconButton, RuToggleButton, RuToolbar, RuToolbarItem, RuToolbarSepara
 | `surface` | `well` (default), `none` | `well`: a −1 tray behind the row. `none`: a bare row on a surface that already has its own tray |
 | `orientation` | `horizontal` (default), `vertical` | A vertical rail of tools |
 
-- Every control in the bar gets `ruToolbarItem`.
-- `ru-toolbar-separator` is a 1px divider between groups. It ends a fused run.
-- `ruToolbarItemDisabled` takes an item out of the arrow-key ring. Also set `disabled` so it looks
+- Every control in the bar gets `rubyToolbarItem`.
+- `ruby-toolbar-separator` is a 1px divider between groups. It ends a fused run.
+- `rubyToolbarItemDisabled` takes an item out of the arrow-key ring. Also set `disabled` so it looks
   disabled.
 
 ## Patterns
 
 ```html
 <!-- Vertical rail of toggles -->
-<ru-toolbar orientation="vertical" aria-label="Tools">
-  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="showList" [icon]="list" aria-label="List"></button>
-  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="showCode" [icon]="code" aria-label="Code"></button>
-</ru-toolbar>
+<ruby-toolbar orientation="vertical" aria-label="Tools">
+  <button rubyToggleButton rubyToolbarItem iconOnly [(selected)]="showList" [icon]="list" aria-label="List"></button>
+  <button rubyToggleButton rubyToolbarItem iconOnly [(selected)]="showCode" [icon]="code" aria-label="Code"></button>
+</ruby-toolbar>
 
 <!-- Bare row of text and toggle actions inside a card -->
-<ru-toolbar surface="none" aria-label="Selection">
-  <button ruButton ruToolbarItem variant="ghost" size="sm">Comment</button>
-  <ru-toolbar-separator />
-  <button ruToggleButton ruToolbarItem iconOnly size="sm" [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
-</ru-toolbar>
+<ruby-toolbar surface="none" aria-label="Selection">
+  <button rubyButton rubyToolbarItem variant="ghost" size="sm">Comment</button>
+  <ruby-toolbar-separator />
+  <button rubyToggleButton rubyToolbarItem iconOnly size="sm" [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
+</ruby-toolbar>
 
 <!-- Selected toggles side by side fuse into one shape -->
-<ru-toolbar aria-label="Style">
-  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
-  <button ruToggleButton ruToolbarItem iconOnly [(selected)]="isItalic" [icon]="italic" aria-label="Italic"></button>
-</ru-toolbar>
+<ruby-toolbar aria-label="Style">
+  <button rubyToggleButton rubyToolbarItem iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
+  <button rubyToggleButton rubyToolbarItem iconOnly [(selected)]="isItalic" [icon]="italic" aria-label="Italic"></button>
+</ruby-toolbar>
 ```
 
 ## Design advice

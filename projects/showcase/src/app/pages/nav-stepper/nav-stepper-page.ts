@@ -1,24 +1,24 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RU_STEPPER, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RubyStepperImports, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
 import { TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-stepper-page',
-  imports: [SC_KIT, RU_STEPPER, RuSegmented, RuSwitch, RuToggle],
+  imports: [SC_KIT, RubyStepperImports, RubySegmented, RubySwitch, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Stepper" lede="Steps of a flow; each groove fills as you go.">
       <sc-section title="With Back and Continue">
         <div class="controls">
-          <ru-switch [(checked)]="showControls">Controls</ru-switch>
-          <ru-switch [(checked)]="linear">Linear</ru-switch>
-          <ru-segmented [value]="labelSet()" (valueChange)="pickLabels($event)" aria-label="Button labels">
-            <button ruToggle="default">Continue / Finish</button>
-            <button ruToggle="deploy">Next / Deploy</button>
-          </ru-segmented>
+          <ruby-switch [(checked)]="showControls">Controls</ruby-switch>
+          <ruby-switch [(checked)]="linear">Linear</ruby-switch>
+          <ruby-segmented [value]="labelSet()" (valueChange)="pickLabels($event)" aria-label="Button labels">
+            <button rubyToggle="default">Continue / Finish</button>
+            <button rubyToggle="deploy">Next / Deploy</button>
+          </ruby-segmented>
         </div>
-        <ru-stepper
+        <ruby-stepper
           #s
           id="flow"
           [controls]="showControls()"
@@ -29,27 +29,27 @@ import { SC_KIT } from '../../kit/kit';
           (finish)="s.reset()"
         >
           @for (step of steps; track step.label) {
-            <ru-step [label]="step.label">
+            <ruby-step [label]="step.label">
               <p>{{ step.text }}</p>
               @for (row of step.rows; track row) {
                 <p class="row">{{ row }}</p>
               }
-            </ru-step>
+            </ruby-step>
           }
-        </ru-stepper>
+        </ruby-stepper>
       </sc-section>
       <sc-section title="Without controls">
-        <ru-stepper controls="false">
+        <ruby-stepper controls="false">
           @for (step of steps; track step.label) {
-            <ru-step [label]="step.label"><p>{{ step.text }}</p></ru-step>
+            <ruby-step [label]="step.label"><p>{{ step.text }}</p></ruby-step>
           }
-        </ru-stepper>
+        </ruby-stepper>
       </sc-section>
     </sc-page>
   `,
   styles: `
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }
-    ru-stepper { width: 100%; max-width: 520px; }
+    ruby-stepper { width: 100%; max-width: 520px; }
     p { margin: 0; padding: 4px 2px; color: var(--fg-2); font-size: 13px; }
     .row { padding: 8px 2px; border-top: 1px solid var(--row-line); }
   `,

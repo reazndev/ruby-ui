@@ -1,8 +1,8 @@
 ---
 name: Color picker
 group: Pickers
-classes: [RuColorPicker]
-selectors: [ru-color-picker]
+classes: [RubyColorPicker]
+selectors: [ruby-color-picker]
 showcase: /pick-color
 summary: A saturation area, hue slider, swatches and hex field for picking any color; reach for it when the user chooses a color, not a named option
 layer: −1 trigger or card, +1 popover
@@ -23,16 +23,16 @@ and swatches. The value is a hex string.
 ## Quick start
 
 ```ts
-import { RuColorPicker } from '@reazndev/ruby-ui';
-// imports: [RuColorPicker]
+import { RubyColorPicker } from '@reazndev/ruby-ui';
+// imports: [RubyColorPicker]
 
 tint = signal('#a50f18');
 brand = ['#a50f18', '#0d9488', '#4f46e5'];
 ```
 
 ```html
-<ru-color-picker [(value)]="tint" />
-<ru-color-picker look="inline" [(value)]="tint" [swatches]="brand" />
+<ruby-color-picker [(value)]="tint" />
+<ruby-color-picker look="inline" [(value)]="tint" [swatches]="brand" />
 ```
 
 ## API
@@ -40,7 +40,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-color-picker` | `[(value)]: string = '#a50f18'`<br>`look: 'popover' \| 'inline' \| 'swatches' = 'popover'`<br>`swatches: readonly string[] = SWATCHES` |
+| `ruby-color-picker` | `[(value)]: string = '#a50f18'`<br>`look: 'popover' \| 'inline' \| 'swatches' = 'popover'`<br>`swatches: readonly string[] = SWATCHES` |
 <!-- api:end -->
 
 ## Options
@@ -57,10 +57,10 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 
 ```html
 <!-- Brand palette first, custom color on demand -->
-<ru-color-picker look="swatches" [swatches]="brand" [(value)]="accent" />
+<ruby-color-picker look="swatches" [swatches]="brand" [(value)]="accent" />
 
 <!-- Settings page -->
-<ru-color-picker look="inline" [(value)]="accent" />
+<ruby-color-picker look="inline" [(value)]="accent" />
 ```
 
 ## Design advice

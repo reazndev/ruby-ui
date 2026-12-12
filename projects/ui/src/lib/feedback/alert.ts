@@ -1,34 +1,34 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon, RuIconData } from '../icons';
-import { RU_STATUS_ICON, RuStatus } from './status';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyIcon, RubyIconData } from '../icons';
+import { RUBY_STATUS_ICON, RubyStatus } from './status';
 
 /**
  * - `block`: the icon in a raised status disc on the left, heading and text beside it.
  * - `compact`: one line in a −1 pill with the colored icon, and an optional action at the end.
  */
-export type RuAlertVariant = 'block' | 'compact';
+export type RubyAlertVariant = 'block' | 'compact';
 
 /**
  * A message inside content, in a recessed field; the border stays neutral.
  *
- *   <ru-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ru-alert>
- *   <ru-alert variant="compact" status="info">Synced 2 min ago <a ruAlertAction href="…">Sync</a></ru-alert>
+ *   <ruby-alert status="warning" heading="Unsaved changes">Leaving now discards them.</ruby-alert>
+ *   <ruby-alert variant="compact" status="info">Synced 2 min ago <a rubyAlertAction href="…">Sync</a></ruby-alert>
  */
 @Component({
-  selector: 'ru-alert',
-  imports: [RuShape, RuLayer, RuIcon],
+  selector: 'ruby-alert',
+  imports: [RubyShape, RubyLayer, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="box" ruShape ruLayer="-1">
-      <ru-icon class="icon" [icon]="shownIcon()" [badge]="variant() === 'block'" />
+    <div class="box" rubyShape rubyLayer="-1">
+      <ruby-icon class="icon" [icon]="shownIcon()" [badge]="variant() === 'block'" />
       <div class="text">
         @if (heading() && variant() === 'block') {
           <b class="heading">{{ heading() }}</b>
         }
         <div class="body"><ng-content /></div>
       </div>
-      <span class="action"><ng-content select="[ruAlertAction]" /></span>
+      <span class="action"><ng-content select="[rubyAlertAction]" /></span>
     </div>
   `,
   styleUrl: './alert.scss',
@@ -38,12 +38,12 @@ export type RuAlertVariant = 'block' | 'compact';
     '[attr.data-variant]': 'variant()',
   },
 })
-export class RuAlert {
-  readonly status = input<RuStatus>('info');
-  readonly variant = input<RuAlertVariant>('block');
+export class RubyAlert {
+  readonly status = input<RubyStatus>('info');
+  readonly variant = input<RubyAlertVariant>('block');
   readonly heading = input<string>();
   /** Replaces the status icon. */
-  readonly icon = input<RuIconData>();
+  readonly icon = input<RubyIconData>();
 
-  protected readonly shownIcon = computed(() => this.icon() ?? RU_STATUS_ICON[this.status()]);
+  protected readonly shownIcon = computed(() => this.icon() ?? RUBY_STATUS_ICON[this.status()]);
 }

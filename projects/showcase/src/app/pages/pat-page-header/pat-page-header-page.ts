@@ -1,36 +1,36 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RU_MENU, RU_PAGE_HEADER, RuButton, RuIcon, RuToaster, ruArchive, ruDownload, ruLink, ruPlus } from '@reazndev/ruby-ui';
+import { RubyMenuImports, RubyPageHeaderImports, RubyButton, RubyIcon, RubyToaster, rubyArchive, rubyDownload, rubyLink, rubyPlus } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-pat-page-header-page',
-  imports: [SC_KIT, RU_PAGE_HEADER, RU_MENU, RuButton, RuIcon],
+  imports: [SC_KIT, RubyPageHeaderImports, RubyMenuImports, RubyButton, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Page header" lede="One primary action; the rest in the overflow menu.">
       <ng-template #more>
-        <ru-menu>
-          <button ruMenuItem (click)="say('Copied link')"><ru-icon [icon]="icons.link" />Copy link</button>
-          <button ruMenuItem (click)="say('Exported')"><ru-icon [icon]="icons.download" />Export</button>
+        <ruby-menu>
+          <button rubyMenuItem (click)="say('Copied link')"><ruby-icon [icon]="icons.link" />Copy link</button>
+          <button rubyMenuItem (click)="say('Exported')"><ruby-icon [icon]="icons.download" />Export</button>
           <hr />
-          <button ruMenuItem (click)="say('Archived')"><ru-icon [icon]="icons.archive" />Archive</button>
-        </ru-menu>
+          <button rubyMenuItem (click)="say('Archived')"><ruby-icon [icon]="icons.archive" />Archive</button>
+        </ruby-menu>
       </ng-template>
 
       <sc-section title="Action and overflow menu">
-        <ru-page-header class="demo" heading="Issues" description="Everything assigned to the team this cycle." [menu]="more">
-          <button ruButton variant="primary" ruPageAction [icon]="icons.plus" (click)="say('New issue')">New issue</button>
-        </ru-page-header>
+        <ruby-page-header class="demo" heading="Issues" description="Everything assigned to the team this cycle." [menu]="more">
+          <button rubyButton variant="primary" rubyPageAction [icon]="icons.plus" (click)="say('New issue')">New issue</button>
+        </ruby-page-header>
       </sc-section>
 
       <sc-section title="Title only">
-        <ru-page-header class="demo" heading="Inbox" />
+        <ruby-page-header class="demo" heading="Inbox" />
       </sc-section>
 
       <sc-section title="Narrow: the action shows its icon only">
-        <ru-page-header class="narrow" heading="Issues" description="Everything assigned to the team this cycle." [menu]="more">
-          <button ruButton variant="primary" ruPageAction [icon]="icons.plus" (click)="say('New issue')">New issue</button>
-        </ru-page-header>
+        <ruby-page-header class="narrow" heading="Issues" description="Everything assigned to the team this cycle." [menu]="more">
+          <button rubyButton variant="primary" rubyPageAction [icon]="icons.plus" (click)="say('New issue')">New issue</button>
+        </ruby-page-header>
       </sc-section>
     </sc-page>
   `,
@@ -40,8 +40,8 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class PatPageHeaderPage {
-  private readonly toaster = inject(RuToaster);
-  protected readonly icons = { plus: ruPlus, link: ruLink, download: ruDownload, archive: ruArchive };
+  private readonly toaster = inject(RubyToaster);
+  protected readonly icons = { plus: rubyPlus, link: rubyLink, download: rubyDownload, archive: rubyArchive };
 
   protected say(text: string): void {
     this.toaster.show(text);

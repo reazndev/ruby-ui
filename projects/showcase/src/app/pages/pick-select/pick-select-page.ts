@@ -1,18 +1,28 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSegmented, RuSelect, RuSelectLook, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySelect, RubySelectLook, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { PEOPLE, STATUSES } from '../pick-shared/data';
 
 @Component({
   selector: 'sc-pick-select-page',
-  imports: [SC_KIT, RuSelect, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubySelect, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Select" lede="A pill that opens a list from where you clicked.">
       <sc-section title="Tweak">
+        <div class="controls">
+          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'field')" aria-label="Look">
+            <button rubyToggle="field">Field</button>
+            <button rubyToggle="quiet">Quiet</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="search">Search</ruby-switch>
+          <ruby-switch [(checked)]="long">Long list</ruby-switch>
+          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
-            <ru-select
+            <ruby-select
               [look]="look()"
               [search]="search()"
               [disabled]="disabled()"
@@ -23,48 +33,38 @@ import { PEOPLE, STATUSES } from '../pick-shared/data';
               aria-label="Demo"
             />
           </div>
-          <div class="controls">
-            <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'field')" aria-label="Look">
-              <button ruToggle="field">Field</button>
-              <button ruToggle="quiet">Quiet</button>
-            </ru-segmented>
-            <ru-switch [(checked)]="search">Search</ru-switch>
-            <ru-switch [(checked)]="long">Long list</ru-switch>
-            <ru-switch [(checked)]="loading">Loading</ru-switch>
-            <ru-switch [(checked)]="disabled">Disabled</ru-switch>
-          </div>
         </div>
       </sc-section>
 
       <sc-section title="Default">
         <div class="col">
-          <ru-select [options]="statuses" [(value)]="status" aria-label="Status" />
+          <ruby-select [options]="statuses" [(value)]="status" aria-label="Status" />
           <p class="note">{{ status() }}</p>
         </div>
       </sc-section>
 
       <sc-section title="With search">
         <div class="col">
-          <ru-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
+          <ruby-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
           <p class="note">{{ owner() ?? '—' }}</p>
         </div>
       </sc-section>
 
       <sc-section title="Long list">
-        <ru-select [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
+        <ruby-select [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
       </sc-section>
 
       <sc-section title="Quiet, for toolbars and dense rows">
-        <ru-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
+        <ruby-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
       </sc-section>
 
       <sc-section title="Loading">
-        <ru-select loading [options]="statuses" placeholder="Status" aria-label="Status" />
+        <ruby-select loading [options]="statuses" placeholder="Status" aria-label="Status" />
       </sc-section>
 
       <sc-section title="Disabled">
-        <ru-select disabled [options]="statuses" [value]="status()" aria-label="Status" />
-        <ru-select search disabled [options]="people" [value]="owner()" placeholder="Owner" aria-label="Owner" />
+        <ruby-select disabled [options]="statuses" [value]="status()" aria-label="Status" />
+        <ruby-select search disabled [options]="people" [value]="owner()" placeholder="Owner" aria-label="Owner" />
       </sc-section>
     </sc-page>
   `,
@@ -77,7 +77,7 @@ export class PickSelectPage {
   protected readonly owner = signal<string | undefined>(undefined);
 
   protected readonly tweaked = signal<string | undefined>(undefined);
-  protected readonly look = signal<RuSelectLook>('field');
+  protected readonly look = signal<RubySelectLook>('field');
   protected readonly search = signal(false);
   protected readonly long = signal(false);
   protected readonly loading = signal(false);

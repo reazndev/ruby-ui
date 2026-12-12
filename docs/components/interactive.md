@@ -1,8 +1,8 @@
 ---
 name: Interactive
 group: Foundations
-classes: [RuInteractive]
-selectors: [[ruInteractive]]
+classes: [RubyInteractive]
+selectors: [[rubyInteractive]]
 showcase: /interactions
 summary: Hover, press and keyboard focus states for any custom element, so it sinks, presses and rings like a built-in control
 layer: none (its states change the paint of the layer it sits on)
@@ -26,13 +26,13 @@ sinks, presses and rings like the built-in controls.
 ## Quick start
 
 ```ts
-import { RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
-// imports: [RuShape, RuLayer, RuInteractive]
+import { RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+// imports: [RubyShape, RubyLayer, RubyInteractive]
 ```
 
 ```html
-<button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="control">Save</button>
-<div class="card" tabindex="0" ruShape ruInteractive ruLayer="1">Open</div>
+<button class="pill" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control">Save</button>
+<div class="card" tabindex="0" rubyShape rubyInteractive rubyLayer="1">Open</div>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruInteractive]` | `ruInteractiveDisabled: boolean = false` |
+| `[rubyInteractive]` | `rubyInteractiveDisabled: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -51,22 +51,22 @@ import { RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
 | Press | `data-press` | Scales to `--push` | Drop shadow goes, inner shadow appears |
 | Keyboard focus | `data-focus-visible` | None | Focus ring that follows the outline |
 
-- `ruInteractiveDisabled`: boolean. Sets `data-disabled`, which turns hover and press off.
+- `rubyInteractiveDisabled`: boolean. Sets `data-disabled`, which turns hover and press off.
 
 ## Patterns
 
 ```html
 <!-- A shaped icon trigger -->
-<button type="button" class="chip" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Filter">
-  <ru-icon [icon]="filter" />
+<button type="button" class="chip" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control" aria-label="Filter">
+  <ruby-icon [icon]="filter" />
 </button>
 
 <!-- Disabled with a reason: set the native attribute and the input -->
-<button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="control"
-  [disabled]="!canSave()" [ruInteractiveDisabled]="!canSave()">Save</button>
+<button class="pill" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control"
+  [disabled]="!canSave()" [rubyInteractiveDisabled]="!canSave()">Save</button>
 
 <!-- A focusable card needs a tab stop to get the focus ring -->
-<div class="card" tabindex="0" ruShape ruInteractive ruLayer="1">Open</div>
+<div class="card" tabindex="0" rubyShape rubyInteractive rubyLayer="1">Open</div>
 ```
 
 ## Design advice
@@ -74,7 +74,7 @@ import { RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
 - Use it only on things that act. Hover on a decorative card gives a false signal.
 - Make it focusable (a `button`, or `tabindex="0"`), or the focus ring never shows.
 - Let hover sink, never lift. Don't add your own `translateY` on hover.
-- Pair it with a layer and `ruPaint` (`control` or `primary`) for the full look. On a plain shape
+- Pair it with a layer and `rubyPaint` (`control` or `primary`) for the full look. On a plain shape
   only the sink and the ring change.
 
 ## Accessibility and motion
@@ -87,7 +87,7 @@ import { RuInteractive, RuLayer, RuShape } from '@reazndev/ruby-ui';
 
 ## Gotchas
 
-- Native `disabled` alone may not turn off the hover and press styles. Set `ruInteractiveDisabled`
+- Native `disabled` alone may not turn off the hover and press styles. Set `rubyInteractiveDisabled`
   too, as the showcase does.
-- If the element already has ng-primitives interactions (such as a `ruButton`), those are reused.
+- If the element already has ng-primitives interactions (such as a `rubyButton`), those are reused.
 - Without a focusable element there is no focus ring at all.

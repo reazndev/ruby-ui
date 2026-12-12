@@ -6,13 +6,13 @@ import { loadEffectStyles } from './styles';
  * Colors come from the text tokens, so it works in both themes. At Instant the label shows in its
  * resting color.
  *
- *   <span ruTextShimmer>Thinking</span>
+ *   <span rubyTextShimmer>Thinking</span>
  */
 @Directive({
-  selector: '[ruTextShimmer]',
-  host: { class: 'ru-shimmer' },
+  selector: '[rubyTextShimmer]',
+  host: { class: 'ruby-shimmer' },
 })
-export class RuTextShimmer {
+export class RubyTextShimmer {
   constructor() {
     loadEffectStyles();
   }

@@ -1,8 +1,8 @@
 ---
 name: Password field
 group: Form controls
-classes: [RuPassword, RuPasswordInput, RuPasswordToggle, RuPasswordStrength]
-selectors: [ru-field[ruPassword], input[ruPasswordInput], button[ruPasswordToggle], ru-password-strength]
+classes: [RubyPassword, RubyPasswordInput, RubyPasswordToggle, RubyPasswordStrength]
+selectors: [ruby-field[rubyPassword], input[rubyPasswordInput], button[rubyPasswordToggle], ruby-password-strength]
 showcase: /field-password
 summary: A masked password input with a Show/Hide toggle and an optional strength meter that counts down to the minimum length, then rates the password
 layer: −1
@@ -11,7 +11,7 @@ related: [field, form-field, otp-input, auth-form]
 
 # Password field
 
-A `ru-field` turned into an ng-primitives password field: a masked input, a Show/Hide toggle whose
+A `ruby-field` turned into an ng-primitives password field: a masked input, a Show/Hide toggle whose
 eye morphs to a crossed eye, and an optional three-bar strength meter.
 
 ## Use it when / not when
@@ -23,18 +23,15 @@ eye morphs to a crossed eye, and an optional three-bar strength meter.
 ## Quick start
 
 ```ts
-import { RuPassword, RuPasswordInput, RuPasswordToggle } from '@reazndev/ruby-ui';
-// imports: [RuPassword, RuPasswordInput, RuPasswordToggle]
+import { RubyPasswordImports } from '@reazndev/ruby-ui';
+// imports: [RubyPasswordImports]
 ```
 
 ```html
-<ru-form-field>
-  <label ruLabel>Password</label>
-  <ru-field ruPassword>
-    <input ruPasswordInput type="password" autocomplete="current-password" formControlName="password" />
-    <button ruPasswordToggle></button>
-  </ru-field>
-</ru-form-field>
+<ruby-field rubyPassword>
+  <input rubyPasswordInput type="password" autocomplete="current-password" aria-label="Password" />
+  <button rubyPasswordToggle></button>
+</ruby-field>
 ```
 
 ## API
@@ -42,21 +39,21 @@ import { RuPassword, RuPasswordInput, RuPasswordToggle } from '@reazndev/ruby-ui
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-field[ruPassword]` (RuPassword) | from primitive: visible, defaultVisible<br>outputs from primitive: (visibleChange) |
-| `input[ruPasswordInput]` (RuPasswordInput) | from primitive: id, disabled |
-| `button[ruPasswordToggle]` (RuPasswordToggle) | – |
-| `ru-password-strength` (RuPasswordStrength) | `value: string \| null \| undefined = ''`<br>`minLength: number = 12` |
+| `ruby-field[rubyPassword]` (RubyPassword) | from primitive: visible, defaultVisible<br>outputs from primitive: (visibleChange) |
+| `input[rubyPasswordInput]` (RubyPasswordInput) | from primitive: id, disabled |
+| `button[rubyPasswordToggle]` (RubyPasswordToggle) | – |
+| `ruby-password-strength` (RubyPasswordStrength) | `value: string \| null \| undefined = ''`<br>`minLength: number = 12` |
 <!-- api:end -->
 
 ## Options
 
 | Part | What it does |
 |---|---|
-| `ru-field[ruPassword]` `visible` / `defaultVisible` | Shown or masked. `defaultVisible` starts shown; `[(visible)]` controls it from outside. |
-| `input[ruPasswordInput]` | The masked input. Keep `type="password"` in the markup. |
-| `button[ruPasswordToggle]` | The show/hide button: the eye plus a Show or Hide word. It fades in once the input has text. Its accessible label is set by ng-primitives. |
-| `ru-password-strength` `value` | The text to rate. The meter does not read the input; pass it in. |
-| `ru-password-strength` `minLength` | The shortest password the form accepts. Pass the same value as its `minlength` validator. |
+| `ruby-field[rubyPassword]` `visible` / `defaultVisible` | Shown or masked. `defaultVisible` starts shown; `[(visible)]` controls it from outside. |
+| `input[rubyPasswordInput]` | The masked input. Keep `type="password"` in the markup. |
+| `button[rubyPasswordToggle]` | The show/hide button: the eye plus a Show or Hide word. It fades in once the input has text. Its accessible label is set by ng-primitives. |
+| `ruby-password-strength` `value` | The text to rate. The meter does not read the input; pass it in. |
+| `ruby-password-strength` `minLength` | The shortest password the form accepts. Pass the same value as its `minlength` validator. |
 
 The first bar fills one step per character up to `minLength`, while the hint counts down "At least
 4 more characters." Once the minimum is met the bars turn ruby and the other two show extra
@@ -67,21 +64,21 @@ half. The hint then reads "Seems fairly, pretty or very secure." It is a hint, n
 
 ```html
 <!-- Sign-up with a live strength meter; pw is a signal updated on input -->
-<ru-form-field>
-  <label ruLabel>New password</label>
-  <ru-field ruPassword>
-    <input ruPasswordInput type="password" autocomplete="new-password" placeholder="12 characters or more"
+<ruby-form-field>
+  <label rubyLabel>New password</label>
+  <ruby-field rubyPassword>
+    <input rubyPasswordInput type="password" autocomplete="new-password" placeholder="12 characters or more"
       [value]="pw()" (input)="pw.set($any($event.target).value)" />
-    <button ruPasswordToggle></button>
-  </ru-field>
-  <ru-password-strength [value]="pw()" [minLength]="12" />
-</ru-form-field>
+    <button rubyPasswordToggle></button>
+  </ruby-field>
+  <ruby-password-strength [value]="pw()" [minLength]="12" />
+</ruby-form-field>
 
 <!-- Visibility controlled from outside -->
-<ru-field ruPassword [(visible)]="showPassword">
-  <input ruPasswordInput type="password" formControlName="password" />
-  <button ruPasswordToggle></button>
-</ru-field>
+<ruby-field rubyPassword [(visible)]="showPassword">
+  <input rubyPasswordInput type="password" formControlName="password" />
+  <button rubyPasswordToggle></button>
+</ruby-field>
 ```
 
 ## Design advice
@@ -96,8 +93,8 @@ half. The hint then reads "Seems fairly, pretty or very secure." It is a hint, n
 
 - The toggle's label and announcements come from ng-primitives. The visible Show/Hide word is
   hidden from screen readers. While the input is empty the toggle is hidden and out of the tab order.
-- The bars are hidden from screen readers. The hint is a `ruDescription`, so inside a
-  `ru-form-field` it describes the input and gives way to an error, like any help text. It is not
+- The bars are hidden from screen readers. The hint is a `rubyDescription`, so inside a
+  `ruby-form-field` it describes the input and gives way to an error, like any help text. It is not
   announced while the user types.
 - Visibility resets to hidden when the form submits.
 - The eye morphs into the crossed eye and back, and the word cross-fades between Show and Hide. The toggle

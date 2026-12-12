@@ -1,17 +1,17 @@
-// Combobox and multi-select fields. The field surface itself is ru-field (a −1 pill).
-.ru-combobox,
-.ru-multi-select {
+// Combobox and multi-select fields. The field surface itself is ruby-field (a −1 pill).
+.ruby-combobox,
+.ruby-multi-select {
   display: inline-block;
   width: var(--pick-width, 260px);
   max-width: 100%;
   vertical-align: top;
 
-  > .ru-field {
+  > .ruby-field {
     width: 100%;
   }
 }
 
-.ru-combo-button {
+.ruby-combo-button {
   display: inline-grid;
   place-items: center;
   flex: none;

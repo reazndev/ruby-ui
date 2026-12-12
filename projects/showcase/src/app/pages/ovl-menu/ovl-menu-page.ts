@@ -1,108 +1,108 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RU_MENU,
-  RuButton,
-  RuIcon,
-  RuIconButton,
-  RuKbd,
-  ruArchive,
-  ruChevronDown,
-  ruChevronLeft,
-  ruChevronRight,
-  ruCopy,
-  ruFolder,
-  ruLink,
-  ruMoreHorizontal,
-  ruPencil,
-  ruStar,
-  ruTrash2,
+  RubyMenuImports,
+  RubyButton,
+  RubyIcon,
+  RubyIconButton,
+  RubyKbd,
+  rubyArchive,
+  rubyChevronDown,
+  rubyChevronLeft,
+  rubyChevronRight,
+  rubyCopy,
+  rubyFolder,
+  rubyLink,
+  rubyMoreHorizontal,
+  rubyPencil,
+  rubyStar,
+  rubyTrash2,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-ovl-menu-page',
-  imports: [SC_KIT, RU_MENU, RuButton, RuIconButton, RuIcon, RuKbd],
+  imports: [SC_KIT, RubyMenuImports, RubyButton, RubyIconButton, RubyIcon, RubyKbd],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Menu" lede="The highlight follows the pointer to the nearest item. A submenu grows out of its row as part of the same surface.">
       <sc-section title="Menu with a submenu">
-        <button ruButton [iconEnd]="chevronDown" [ruMenuTrigger]="actions">Actions</button>
+        <button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="actions">Actions</button>
       </sc-section>
 
       <sc-section title="Labels, radio rows and a disabled row">
-        <button ruIconButton variant="secondary" [icon]="more" aria-label="More" [ruMenuTrigger]="issue"></button>
+        <button rubyIconButton variant="secondary" [icon]="more" aria-label="More" [rubyMenuTrigger]="issue"></button>
       </sc-section>
 
       <sc-section title="Submenu on the left, nested submenu">
         <div class="end">
-          <button ruButton [iconEnd]="chevronDown" [ruMenuTrigger]="leftward" ruMenuTriggerPlacement="bottom-end">Move</button>
+          <button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="leftward" rubyMenuTriggerPlacement="bottom-end">Move</button>
         </div>
       </sc-section>
     </sc-page>
 
     <ng-template #actions>
-      <ru-menu>
-        <button ruMenuItem><ru-icon [icon]="pencil" />Rename<ru-kbd keys="r" /></button>
-        <button ruMenuItem><ru-icon [icon]="copy" />Duplicate<ru-kbd keys="mod+d" /></button>
-        <button ruMenuItem [ruSubmenuTrigger]="moveTo"><ru-icon [icon]="folder" />Move to<ru-icon [icon]="chevronRight" /></button>
+      <ruby-menu>
+        <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename<ruby-kbd keys="r" /></button>
+        <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate<ruby-kbd keys="mod+d" /></button>
+        <button rubyMenuItem [rubySubmenuTrigger]="moveTo"><ruby-icon [icon]="folder" />Move to<ruby-icon [icon]="chevronRight" /></button>
         <hr />
-        <button ruMenuItemCheckbox [(checked)]="starred">Starred</button>
-        <button ruMenuItemCheckbox [(checked)]="pinned">Pinned</button>
+        <button rubyMenuItemCheckbox [(checked)]="starred">Starred</button>
+        <button rubyMenuItemCheckbox [(checked)]="pinned">Pinned</button>
         <hr />
-        <button ruMenuItem danger><ru-icon [icon]="trash" />Delete<ru-kbd keys="mod+backspace" /></button>
-      </ru-menu>
+        <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete<ruby-kbd keys="mod+backspace" /></button>
+      </ruby-menu>
     </ng-template>
 
     <ng-template #moveTo>
-      <ru-menu>
-        <button ruMenuItem><ru-icon [icon]="folder" />Pesto</button>
-        <button ruMenuItem><ru-icon [icon]="folder" />Billing</button>
-        <button ruMenuItem><ru-icon [icon]="folder" />Design system</button>
-      </ru-menu>
+      <ruby-menu>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />Pesto</button>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />Billing</button>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />Design system</button>
+      </ruby-menu>
     </ng-template>
 
     <ng-template #issue>
-      <ru-menu>
-        <div ruMenuLabel>Issue</div>
-        <button ruMenuItem><ru-icon [icon]="link" />Copy link<ru-kbd keys="mod+shift+c" /></button>
-        <button ruMenuItem><ru-icon [icon]="star" />Add to favorites<ru-kbd keys="f" /></button>
-        <button ruMenuItem disabled><ru-icon [icon]="archive" />Archive<ru-kbd keys="e" /></button>
-        <div ruMenuLabel>Sort by</div>
-        <div ruMenuItemRadioGroup [(value)]="sort">
-          <button ruMenuItemRadio value="updated">Updated</button>
-          <button ruMenuItemRadio value="created">Created</button>
-          <button ruMenuItemRadio value="priority">Priority</button>
+      <ruby-menu>
+        <div rubyMenuLabel>Issue</div>
+        <button rubyMenuItem><ruby-icon [icon]="link" />Copy link<ruby-kbd keys="mod+shift+c" /></button>
+        <button rubyMenuItem><ruby-icon [icon]="star" />Add to favorites<ruby-kbd keys="f" /></button>
+        <button rubyMenuItem disabled><ruby-icon [icon]="archive" />Archive<ruby-kbd keys="e" /></button>
+        <div rubyMenuLabel>Sort by</div>
+        <div rubyMenuItemRadioGroup [(value)]="sort">
+          <button rubyMenuItemRadio value="updated">Updated</button>
+          <button rubyMenuItemRadio value="created">Created</button>
+          <button rubyMenuItemRadio value="priority">Priority</button>
         </div>
-      </ru-menu>
+      </ruby-menu>
     </ng-template>
 
     <ng-template #leftward>
-      <ru-menu>
-        <button ruMenuItem><ru-icon [icon]="pencil" />Rename</button>
-        <button ruMenuItem [ruSubmenuTrigger]="folders" ruSubmenuTriggerPlacement="left-start">
-          <ru-icon [icon]="chevronLeft" />Move to
+      <ruby-menu>
+        <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>
+        <button rubyMenuItem [rubySubmenuTrigger]="folders" rubySubmenuTriggerPlacement="left-start">
+          <ruby-icon [icon]="chevronLeft" />Move to
         </button>
-        <button ruMenuItem danger><ru-icon [icon]="trash" />Delete</button>
-      </ru-menu>
+        <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete</button>
+      </ruby-menu>
     </ng-template>
 
     <ng-template #folders>
-      <ru-menu>
-        <button ruMenuItem><ru-icon [icon]="folder" />Pesto</button>
-        <button ruMenuItem [ruSubmenuTrigger]="years" ruSubmenuTriggerPlacement="left-start">
-          <ru-icon [icon]="chevronLeft" />Archive
+      <ruby-menu>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />Pesto</button>
+        <button rubyMenuItem [rubySubmenuTrigger]="years" rubySubmenuTriggerPlacement="left-start">
+          <ruby-icon [icon]="chevronLeft" />Archive
         </button>
-        <button ruMenuItem><ru-icon [icon]="folder" />Billing</button>
-        <button ruMenuItem><ru-icon [icon]="folder" />Design system</button>
-        <button ruMenuItem><ru-icon [icon]="folder" />Marketing site</button>
-      </ru-menu>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />Billing</button>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />Design system</button>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />Marketing site</button>
+      </ruby-menu>
     </ng-template>
 
     <ng-template #years>
-      <ru-menu>
-        <button ruMenuItem><ru-icon [icon]="folder" />2025</button>
-        <button ruMenuItem><ru-icon [icon]="folder" />2024</button>
-      </ru-menu>
+      <ruby-menu>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />2025</button>
+        <button rubyMenuItem><ruby-icon [icon]="folder" />2024</button>
+      </ruby-menu>
     </ng-template>
   `,
   styles: `
@@ -113,15 +113,15 @@ export class OvlMenuPage {
   protected readonly starred = signal(true);
   protected readonly pinned = signal(false);
   protected readonly sort = signal('updated');
-  protected readonly chevronDown = ruChevronDown;
-  protected readonly chevronLeft = ruChevronLeft;
-  protected readonly chevronRight = ruChevronRight;
-  protected readonly more = ruMoreHorizontal;
-  protected readonly pencil = ruPencil;
-  protected readonly copy = ruCopy;
-  protected readonly folder = ruFolder;
-  protected readonly trash = ruTrash2;
-  protected readonly link = ruLink;
-  protected readonly star = ruStar;
-  protected readonly archive = ruArchive;
+  protected readonly chevronDown = rubyChevronDown;
+  protected readonly chevronLeft = rubyChevronLeft;
+  protected readonly chevronRight = rubyChevronRight;
+  protected readonly more = rubyMoreHorizontal;
+  protected readonly pencil = rubyPencil;
+  protected readonly copy = rubyCopy;
+  protected readonly folder = rubyFolder;
+  protected readonly trash = rubyTrash2;
+  protected readonly link = rubyLink;
+  protected readonly star = rubyStar;
+  protected readonly archive = rubyArchive;
 }

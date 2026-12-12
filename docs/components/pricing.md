@@ -1,8 +1,8 @@
 ---
 name: Pricing
 group: Page blocks
-classes: [RuPricing, RuPriceTierCard]
-selectors: [ru-pricing, ru-price-tier]
+classes: [RubyPricing, RubyPriceTierCard]
+selectors: [ruby-pricing, ruby-price-tier]
 showcase: /blk-pricing
 summary: A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans
 layer: 0 (tiers on the ground); the badged tier is −1
@@ -25,18 +25,18 @@ value when the period changes, and one tier can carry a badge cut into its top e
 ## Quick start
 
 ```ts
-import { RuPricing, RuPriceTier, RuPricingPeriod } from '@reazndev/ruby-ui';
-// imports: [RuPricing]
+import { RubyPricingImports, RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui';
+// imports: [RubyPricingImports]
 
-tiers: RuPriceTier[] = [
+tiers: RubyPriceTier[] = [
   { name: 'Starter', monthly: 0, yearly: 0, features: ['Five projects'], cta: 'Start free' },
   { name: 'Team', monthly: 24, yearly: 19, features: ['Unlimited projects', 'SSO'], cta: 'Start trial', badge: 'Popular' },
 ];
-period = signal<RuPricingPeriod>('month');
+period = signal<RubyPricingPeriod>('month');
 ```
 
 ```html
-<ru-pricing
+<ruby-pricing
   heading="Pick a plan"
   [tiers]="tiers"
   [(period)]="period"
@@ -49,12 +49,12 @@ period = signal<RuPricingPeriod>('month');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-pricing` (RuPricing) | `tiers: readonly RuPriceTier[] = required`<br>`currency: string = 'EUR'`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RuPriceTier` |
-| `ru-price-tier` (RuPriceTierCard) | `tier: RuPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR'`<br>`(choose): void` |
+| `ruby-pricing` (RubyPricing) | `tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR'`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier` |
+| `ruby-price-tier` (RubyPriceTierCard) | `tier: RubyPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR'`<br>`(choose): void` |
 <!-- api:end -->
 
-`RuPriceTier` fields: `name`, `monthly`, `yearly` (both per month), `features`, `cta` (button label,
-starting with a verb), optional `blurb` and `badge`. `ru-pricing` also takes the block heading
+`RubyPriceTier` fields: `name`, `monthly`, `yearly` (both per month), `features`, `cta` (button label,
+starting with a verb), optional `blurb` and `badge`. `ruby-pricing` also takes the block heading
 inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 
 ## Options
@@ -65,7 +65,7 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 - `currency`: ISO code for the price format (default `EUR`).
 - `badge` on a tier: sets that tier on a −1 card with the badge on its top edge, cut into the card. The
   badged tier's button becomes a primary (ruby) button; the others are secondary.
-- `(choose)` on `ru-pricing` emits the tier; on `ru-price-tier` it emits with no payload.
+- `(choose)` on `ruby-pricing` emits the tier; on `ruby-price-tier` it emits with no payload.
 
 ## Patterns
 
@@ -73,14 +73,14 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 <!-- Standalone tier row without the section frame -->
 <div class="plans">
   @for (t of tiers; track t.name) {
-    <ru-price-tier [tier]="t" [period]="period()" currency="USD" (choose)="start(t)" />
+    <ruby-price-tier [tier]="t" [period]="period()" currency="USD" (choose)="start(t)" />
   }
 </div>
 
 <!-- Heading action above the plans -->
-<ru-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period">
-  <a ruBlockHead ruButton variant="ghost" href="/compare">Compare plans</a>
-</ru-pricing>
+<ruby-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period">
+  <a rubyBlockHead rubyButton variant="ghost" href="/compare">Compare plans</a>
+</ruby-pricing>
 ```
 
 ## Design advice
@@ -103,6 +103,6 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 ## Gotchas
 
 - `tiers` is required, and every tier needs both `monthly` and `yearly` numbers.
-- `ru-price-tier` draws a card only when the tier has a `badge`; the surface is −1 only then.
+- `ruby-price-tier` draws a card only when the tier has a `badge`; the surface is −1 only then.
 - The currency is formatted with no decimals (`maximumFractionDigits: 0`); enter prices in whole
   units or format them yourself.

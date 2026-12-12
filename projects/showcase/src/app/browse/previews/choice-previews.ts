@@ -1,30 +1,30 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
-  RuCheckbox,
-  RuIcon,
-  RuRangeSlider,
-  RuSegmented,
-  RuSlider,
-  RuToggle,
-  RuToggleGroup,
-  ruAlignCenter,
-  ruAlignLeft,
-  ruAlignRight,
-  ruBold,
-  ruItalic,
-  ruUnderline,
+  RubyCheckbox,
+  RubyIcon,
+  RubyRangeSlider,
+  RubySegmented,
+  RubySlider,
+  RubyToggle,
+  RubyToggleGroup,
+  rubyAlignCenter,
+  rubyAlignLeft,
+  rubyAlignRight,
+  rubyBold,
+  rubyItalic,
+  rubyUnderline,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** Files get checked one by one; the parent goes from empty to mixed to full. */
 @Component({
   selector: 'sc-checkbox-preview',
-  imports: [RuCheckbox],
+  imports: [RubyCheckbox],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="pick($event)">All files</ru-checkbox>
+    <ruby-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="pick($event)">All files</ruby-checkbox>
     @for (file of files; track file; let i = $index) {
-      <ru-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick($event, i)">{{ file }}</ru-checkbox>
+      <ruby-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick($event, i)">{{ file }}</ruby-checkbox>
     }
   `,
   styles: ':host { display: grid; gap: 10px; } .child { margin-left: 26px; }',
@@ -52,14 +52,14 @@ export class CheckboxPreview {
 /** The thumb springs between ranges. */
 @Component({
   selector: 'sc-segmented-preview',
-  imports: [RuSegmented, RuToggle],
+  imports: [RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-segmented [(value)]="range" aria-label="Range">
+    <ruby-segmented [(value)]="range" aria-label="Range">
       @for (r of ranges; track r) {
-        <button [ruToggle]="r">{{ r }}</button>
+        <button [rubyToggle]="r">{{ r }}</button>
       }
-    </ru-segmented>
+    </ruby-segmented>
   `,
 })
 export class SegmentedPreview {
@@ -74,32 +74,32 @@ export class SegmentedPreview {
 /** Formatting toggles switch on and off; the alignment run moves its pick. */
 @Component({
   selector: 'sc-toggle-group-preview',
-  imports: [RuToggleGroup, RuToggle, RuIcon],
+  imports: [RubyToggleGroup, RubyToggle, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-toggle-group [(value)]="format" aria-label="Format">
+    <ruby-toggle-group [(value)]="format" aria-label="Format">
       @for (m of marks; track m.value) {
-        <button [ruToggle]="m.value" [attr.aria-label]="m.value"><ru-icon [icon]="m.icon" /></button>
+        <button [rubyToggle]="m.value" [attr.aria-label]="m.value"><ruby-icon [icon]="m.icon" /></button>
       }
-    </ru-toggle-group>
-    <ru-toggle-group [(value)]="align" aria-label="Align">
+    </ruby-toggle-group>
+    <ruby-toggle-group [(value)]="align" aria-label="Align">
       @for (a of aligns; track a.value) {
-        <button [ruToggle]="a.value" [attr.aria-label]="a.value"><ru-icon [icon]="a.icon" /></button>
+        <button [rubyToggle]="a.value" [attr.aria-label]="a.value"><ruby-icon [icon]="a.icon" /></button>
       }
-    </ru-toggle-group>
+    </ruby-toggle-group>
   `,
   styles: ':host { display: grid; justify-items: center; gap: 12px; }',
 })
 export class ToggleGroupPreview {
   protected readonly marks = [
-    { value: 'bold', icon: ruBold },
-    { value: 'italic', icon: ruItalic },
-    { value: 'underline', icon: ruUnderline },
+    { value: 'bold', icon: rubyBold },
+    { value: 'italic', icon: rubyItalic },
+    { value: 'underline', icon: rubyUnderline },
   ];
   protected readonly aligns = [
-    { value: 'left', icon: ruAlignLeft },
-    { value: 'center', icon: ruAlignCenter },
-    { value: 'right', icon: ruAlignRight },
+    { value: 'left', icon: rubyAlignLeft },
+    { value: 'center', icon: rubyAlignCenter },
+    { value: 'right', icon: rubyAlignRight },
   ];
   protected readonly format = signal(['bold']);
   protected readonly align = signal(['left']);
@@ -122,11 +122,11 @@ export class ToggleGroupPreview {
 /** A volume sweeps and a price range narrows. */
 @Component({
   selector: 'sc-slider-preview',
-  imports: [RuSlider, RuRangeSlider],
+  imports: [RubySlider, RubyRangeSlider],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-slider [(value)]="volume" label="Volume" />
-    <ru-range-slider [(value)]="price" label="Price" />
+    <ruby-slider [(value)]="volume" label="Volume" />
+    <ruby-range-slider [(value)]="price" label="Price" />
   `,
   styles: ':host { display: grid; gap: 20px; width: min(100%, 240px); }',
 })

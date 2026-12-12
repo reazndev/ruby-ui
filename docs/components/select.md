@@ -1,8 +1,8 @@
 ---
 name: Select
 group: Pickers
-classes: [RuSelect]
-selectors: [ru-select]
+classes: [RubySelect]
+selectors: [ruby-select]
 showcase: /pick-select
 summary: A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar
 layer: −1 trigger (`field`), +1 list panel
@@ -26,10 +26,10 @@ search field and skeleton rows while options load.
 ## Quick start
 
 ```ts
-import { RuSelect, RuPickOption } from '@reazndev/ruby-ui';
-// imports: [RuSelect]
+import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui';
+// imports: [RubySelect]
 
-statuses: RuPickOption<string>[] = [
+statuses: RubyPickOption<string>[] = [
   { value: 'todo', label: 'Todo', hint: '8' },
   { value: 'progress', label: 'In progress', hint: '5' },
 ];
@@ -37,7 +37,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 ```
 
 ```html
-<ru-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
+<ruby-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
 ```
 
 ## API
@@ -45,7 +45,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-select` | `options: readonly RuPickOption<T>[] = required`<br>`look: 'field' \| 'quiet' = 'field'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false`<br>from primitive: value, disabled, compareWith, placement<br>outputs from primitive: (valueChange), (openChange) |
+| `ruby-select` | `options: readonly RubyPickOption<T>[] = required`<br>`look: 'field' \| 'quiet' = 'field'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false`<br>from primitive: value, disabled, compareWith, placement<br>outputs from primitive: (valueChange), (openChange) |
 <!-- api:end -->
 
 ## Options
@@ -64,13 +64,13 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 
 ```html
 <!-- Toolbar: quiet until hovered -->
-<ru-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
+<ruby-select look="quiet" [options]="statuses" [(value)]="status" aria-label="Status" />
 
 <!-- Long list with a filter -->
-<ru-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
+<ruby-select search [options]="people" [(value)]="owner" placeholder="Owner" aria-label="Owner" />
 
 <!-- Options arriving from a request -->
-<ru-select [loading]="loadingPeople()" [options]="people" placeholder="Owner" aria-label="Owner" />
+<ruby-select [loading]="loadingPeople()" [options]="people" placeholder="Owner" aria-label="Owner" />
 ```
 
 ## Design advice

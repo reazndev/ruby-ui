@@ -1,8 +1,8 @@
 ---
 name: Empty state block
 group: Feedback and status
-classes: [RuEmptyState]
-selectors: [ru-empty-state]
+classes: [RubyEmptyState]
+selectors: [ruby-empty-state]
 showcase: /fb-empty-state
 summary: An icon, one line and one optional action for an empty list, table or panel; use it inside a component, and state view for a whole page
 layer: −1 (well) or none (badge and row)
@@ -25,14 +25,14 @@ stacked in a well or laid out in a row.
 ## Quick start
 
 ```ts
-import { RuButton, RuEmptyState, ruInbox, ruPlus } from '@reazndev/ruby-ui';
-// imports: [RuEmptyState, RuButton]
+import { RubyButtonImports, RubyEmptyState, rubyInbox, rubyPlus } from '@reazndev/ruby-ui';
+// imports: [RubyEmptyState, RubyButtonImports]
 ```
 
 ```html
-<ru-empty-state [icon]="ruInbox" text="No issues yet">
-  <button ruButton variant="primary" [icon]="ruPlus">New issue</button>
-</ru-empty-state>
+<ruby-empty-state [icon]="rubyInbox" text="No issues yet">
+  <button rubyButton variant="primary" [icon]="rubyPlus">New issue</button>
+</ruby-empty-state>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuButton, RuEmptyState, ruInbox, ruPlus } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-empty-state` | `icon: RuIconData = required`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` |
+| `ruby-empty-state` | `icon: RubyIconData = required`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` |
 <!-- api:end -->
 
 ## Options
@@ -57,14 +57,14 @@ import { RuButton, RuEmptyState, ruInbox, ruPlus } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Empty list inside a card: one line, secondary action -->
-<ru-card>
-  <ru-empty-state variant="row" [icon]="ruInbox" text="No invoices">
-    <button ruButton size="sm" [icon]="ruPlus">Create invoice</button>
-  </ru-empty-state>
-</ru-card>
+<ruby-card>
+  <ruby-empty-state variant="row" [icon]="rubyInbox" text="No invoices">
+    <button rubyButton size="sm" [icon]="rubyPlus">Create invoice</button>
+  </ruby-empty-state>
+</ruby-card>
 
 <!-- Filters removed everything: no action needed -->
-<ru-empty-state [icon]="ruInbox" text="Nothing matches these filters" />
+<ruby-empty-state [icon]="rubyInbox" text="Nothing matches these filters" />
 ```
 
 ## Design advice

@@ -1,56 +1,56 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuButtonGroupVariant,
-  RuButtonSize,
-  RuIcon,
-  RuMenu,
-  RuMenuItem,
-  RuSegmented,
-  RuSplitButton,
-  RuSwitch,
-  RuToggle,
-  ruCalendar,
-  ruGlobe,
-  ruZap,
+  RubyButtonGroupVariant,
+  RubyButtonSize,
+  RubyIcon,
+  RubyMenu,
+  RubyMenuItem,
+  RubySegmented,
+  RubySplitButton,
+  RubySwitch,
+  RubyToggle,
+  rubyCalendar,
+  rubyGlobe,
+  rubyZap,
 } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-split-button-page',
-  imports: [SC_KIT, RuSplitButton, RuMenu, RuMenuItem, RuIcon, RuSegmented, RuToggle, RuSwitch],
+  imports: [SC_KIT, RubySplitButton, RubyMenu, RubyMenuItem, RubyIcon, RubySegmented, RubyToggle, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Split button" lede="An action joined to its menu by a hairline seam.">
       <sc-section title="Variants">
-        <ru-split-button [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ru-split-button>
-        <ru-split-button variant="secondary" [menu]="menu" (action)="last.set('Export')">Export</ru-split-button>
+        <ruby-split-button [menu]="menu" menuLabel="More deploy options" (action)="last.set('Deploy')">Deploy</ruby-split-button>
+        <ruby-split-button variant="secondary" [menu]="menu" (action)="last.set('Export')">Export</ruby-split-button>
       </sc-section>
 
       <sc-section title="Sizes and disabled">
-        <ru-split-button size="sm" [menu]="menu" (action)="last.set('Save')">Save</ru-split-button>
-        <ru-split-button size="lg" [menu]="menu" (action)="last.set('Publish')">Publish</ru-split-button>
-        <ru-split-button disabled [menu]="menu">Deploy</ru-split-button>
-        <ru-split-button variant="secondary" disabled [menu]="menu">Share</ru-split-button>
+        <ruby-split-button size="sm" [menu]="menu" (action)="last.set('Save')">Save</ruby-split-button>
+        <ruby-split-button size="lg" [menu]="menu" (action)="last.set('Publish')">Publish</ruby-split-button>
+        <ruby-split-button disabled [menu]="menu">Deploy</ruby-split-button>
+        <ruby-split-button variant="secondary" disabled [menu]="menu">Share</ruby-split-button>
       </sc-section>
 
       <sc-section title="Tweak">
+        <div class="controls">
+          <ruby-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'primary')" aria-label="Variant">
+            <button rubyToggle="primary">Primary</button>
+            <button rubyToggle="secondary">Secondary</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
+            <button rubyToggle="sm">Sm</button>
+            <button rubyToggle="md">Md</button>
+            <button rubyToggle="lg">Lg</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
         <div class="tweak">
           <div class="stage">
-            <ru-split-button [variant]="variant()" [size]="size()" [disabled]="disabled()" [menu]="menu" (action)="last.set('Deploy')">
+            <ruby-split-button [variant]="variant()" [size]="size()" [disabled]="disabled()" [menu]="menu" (action)="last.set('Deploy')">
               Deploy
-            </ru-split-button>
-          </div>
-          <div class="controls">
-            <ru-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'primary')" aria-label="Variant">
-              <button ruToggle="primary">Primary</button>
-              <button ruToggle="secondary">Secondary</button>
-            </ru-segmented>
-            <ru-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
-              <button ruToggle="sm">Sm</button>
-              <button ruToggle="md">Md</button>
-              <button ruToggle="lg">Lg</button>
-            </ru-segmented>
-            <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+            </ruby-split-button>
           </div>
         </div>
       </sc-section>
@@ -59,11 +59,11 @@ import { SC_KIT } from '../../kit/kit';
     </sc-page>
 
     <ng-template #menu>
-      <ru-menu>
+      <ruby-menu>
         @for (item of items; track item.label) {
-          <button ruMenuItem (click)="last.set(item.label)"><ru-icon [icon]="item.icon" />{{ item.label }}</button>
+          <button rubyMenuItem (click)="last.set(item.label)"><ruby-icon [icon]="item.icon" />{{ item.label }}</button>
         }
-      </ru-menu>
+      </ruby-menu>
     </ng-template>
   `,
   styles: `
@@ -75,12 +75,12 @@ import { SC_KIT } from '../../kit/kit';
 })
 export class ActSplitButtonPage {
   protected readonly items = [
-    { label: 'Deploy to production', icon: ruZap },
-    { label: 'Schedule deploy', icon: ruCalendar },
-    { label: 'Open preview', icon: ruGlobe },
+    { label: 'Deploy to production', icon: rubyZap },
+    { label: 'Schedule deploy', icon: rubyCalendar },
+    { label: 'Open preview', icon: rubyGlobe },
   ];
   protected readonly last = signal('');
-  protected readonly variant = signal<RuButtonGroupVariant>('primary');
-  protected readonly size = signal<RuButtonSize>('md');
+  protected readonly variant = signal<RubyButtonGroupVariant>('primary');
+  protected readonly size = signal<RubyButtonSize>('md');
   protected readonly disabled = signal(false);
 }

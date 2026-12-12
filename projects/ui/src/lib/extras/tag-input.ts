@@ -15,13 +15,13 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
-import { RuChip } from '../display/chip';
-import { RuLayout } from '../effects/layout';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { ruPlus } from '../icons/icons';
-import { RU_COMBO_IMPORTS } from '../pickers/combo-parts';
-import { RuPickOption, rankOptions } from '../pickers/option';
-import { RuAnnouncer } from '../services/announcer';
+import { RubyChip } from '../display/chip';
+import { RubyLayout } from '../effects/layout';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { rubyPlus } from '../icons/icons';
+import { RUBY_COMBO_IMPORTS } from '../pickers/combo-parts';
+import { RubyPickOption, rankOptions } from '../pickers/option';
+import { RubyAnnouncer } from '../services/announcer';
 
 /** Characters that end a tag when typed or pasted. */
 const SEPARATORS = /[,;\n\t]+/;
@@ -34,18 +34,18 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
  * what was typed, Backspace in an empty field removes the last chip, and a pasted list splits on
  * commas, semicolons, tabs and new lines. With `suggestions`, a list narrows as you type; Enter
  * takes the best match and a comma always takes the text as typed. Adding a tag that is already
- * there nudges the existing chip instead. Chips scale in, glide (ruLayout) and play out.
+ * there nudges the existing chip instead. Chips scale in, glide (rubyLayout) and play out.
  *
- *   <ru-tag-input [(value)]="tags" [suggestions]="known" placeholder="Add tag" aria-label="Tags" />
+ *   <ruby-tag-input [(value)]="tags" [suggestions]="known" placeholder="Add tag" aria-label="Tags" />
  */
 @Component({
-  selector: 'ru-tag-input',
-  imports: [RU_COMBO_IMPORTS, RuChip, RuLayout],
+  selector: 'ruby-tag-input',
+  imports: [RUBY_COMBO_IMPORTS, RubyChip, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-tag-input' },
+  host: { class: 'ruby-tag-input' },
   template: `
-    <ru-field
+    <ruby-field
       #field
       ngpCombobox
       #cb="ngpCombobox"
@@ -56,15 +56,15 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       ngpComboboxDropdownPlacement="bottom-start"
       [ngpComboboxDropdownOffset]="6"
     >
-      <div class="ru-tag-track">
+      <div class="ruby-tag-track">
         @for (tag of value(); track tag) {
-          <ru-chip ruLayout variant="sunken" [removable]="!disabled()" [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ru-chip-in" animate.leave="ru-chip-out">{{ tag }}</ru-chip>
+          <ruby-chip rubyLayout variant="sunken" [removable]="!disabled()" [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
         }
         <input
           #input
-          ruLayout
+          rubyLayout
           ngpComboboxInput
-          class="ru-input"
+          class="ruby-input"
           enterkeyhint="enter"
           [value]="query()"
           [placeholder]="value().length ? '' : placeholder()"
@@ -77,27 +77,27 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
         />
       </div>
 
-      <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
+      <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
         @if (shown().length) {
-          <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
-            <ru-option-list
+          <div class="ruby-float-surface ruby-pick-surface" rubyShape rubyLayer="1">
+            <ruby-option-list
               [active]="cb.activeDescendantManager.id()"
               (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
             >
               @for (o of shown(); track o.value) {
-                <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value">
-                  <ru-option-content [option]="o" [query]="query()" />
+                <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value">
+                  <ruby-option-content [option]="o" [query]="query()" />
                 </div>
               }
-            </ru-option-list>
+            </ruby-option-list>
           </div>
         }
       </div>
-    </ru-field>
+    </ruby-field>
   `,
   styleUrls: ['./tag-input.scss', '../pickers/combobox.scss', '../pickers/pick-panel.scss', '../pickers/multi-select.scss'],
 })
-export class RuTagInput {
+export class RubyTagInput {
   readonly value = model<string[]>([]);
   /** Known tags offered while typing. Tags already added are left out. */
   readonly suggestions = input<readonly string[]>([]);
@@ -109,7 +109,7 @@ export class RuTagInput {
   protected readonly query = signal('');
 
   /** The matching suggestions, best first, then the typed text as a new tag. */
-  protected readonly shown = computed<RuPickOption<string>[]>(() => {
+  protected readonly shown = computed<RubyPickOption<string>[]>(() => {
     const tags = this.value();
     const q = this.query().trim();
     const known = rankOptions(
@@ -119,15 +119,15 @@ export class RuTagInput {
       q,
     );
     const isNew = q && !tags.some((t) => same(t, q)) && !known.some((o) => same(o.value, q));
-    return isNew && this.suggestions().length ? [...known, { value: q, label: q, icon: ruPlus, hint: 'New' }] : known;
+    return isNew && this.suggestions().length ? [...known, { value: q, label: q, icon: rubyPlus, hint: 'New' }] : known;
   });
 
   private readonly combobox = viewChild.required(NgpCombobox);
   private readonly inputEl = viewChild.required('input', { read: ElementRef<HTMLInputElement> });
-  private readonly chips = viewChildren(RuChip);
-  private readonly chipEls = viewChildren(RuChip, { read: ElementRef<HTMLElement> });
-  private readonly motion = inject(RuMotion);
-  private readonly announcer = inject(RuAnnouncer);
+  private readonly chips = viewChildren(RubyChip);
+  private readonly chipEls = viewChildren(RubyChip, { read: ElementRef<HTMLElement> });
+  private readonly motion = inject(RubyMotion);
+  private readonly announcer = inject(RubyAnnouncer);
 
   constructor() {
     // While typing, the best match is active so Enter takes it; with nothing to offer, the list closes.
@@ -215,7 +215,7 @@ export class RuTagInput {
     el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     el.animate(
       [{ opacity: 0.5 }, { opacity: 1 }],
-      { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out },
+      { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out },
     );
   }
 }

@@ -1,5 +1,5 @@
 // Toolbar and action bar share this sheet (unencapsulated, keyed on classes).
-.ru-toolbar {
+.ruby-toolbar {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -10,11 +10,11 @@
 
   &[data-orientation='vertical'] { flex-direction: column; }
   // Items touch, so raised neighbours fuse. A gap set here ends every run.
-  &:is(ru-toolbar) { gap: 0; }
+  &:is(ruby-toolbar) { gap: 0; }
   &[data-surface='none'] { padding: 0; }
 }
 
-.ru-toolbar-separator {
+.ruby-toolbar-separator {
   flex: none;
   align-self: center;
   width: 1px;
@@ -26,9 +26,9 @@
   [data-orientation='vertical'] > & { width: 18px; height: 1px; margin: 4px 0; }
 }
 
-// Raised items hand their paint to the fused surface (`ru-fuse`). Their own shape keeps the focus
+// Raised items hand their paint to the fused surface (`ruby-fuse`). Their own shape keeps the focus
 // ring and tints the segment on hover and press.
-ru-toolbar [ruToolbarItem]:is([data-layer='1'][data-paint='control']):not([data-disabled]) {
+ruby-toolbar [rubyToolbarItem]:is([data-layer='1'][data-paint='control']):not([data-disabled]) {
   --s-top: transparent;
   --s-bot: transparent;
   --s-ring: transparent;

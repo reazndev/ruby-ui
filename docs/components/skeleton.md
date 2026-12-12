@@ -1,8 +1,8 @@
 ---
 name: Skeleton
 group: Feedback and status
-classes: [RuSkeleton]
-selectors: [ru-skeleton]
+classes: [RubySkeleton]
+selectors: [ruby-skeleton]
 showcase: /fb-skeleton
 summary: A hand-placed loading block with the corner radius of the content it stands in for; use it for placeholders with no markup yet, and auto-skeleton for real content
 layer: -1 (a field)
@@ -18,7 +18,7 @@ it. It has no size of its own: set width and height in CSS.
 
 - A placeholder for content that has no markup yet: a hero image or a chart area before the
   component is rendered.
-- Real content that loads: put [auto-skeleton](auto-skeleton.md) (`[ruSkeleton]`) on the real
+- Real content that loads: put [auto-skeleton](auto-skeleton.md) (`[rubySkeleton]`) on the real
   markup instead. It measures the layout, so nothing moves when the data arrives.
 - A single button or field waiting on a request: [spinner](spinner.md), or `loading` on a
   [button](button.md).
@@ -27,14 +27,14 @@ it. It has no size of its own: set width and height in CSS.
 ## Quick start
 
 ```ts
-import { RuSkeleton } from '@reazndev/ruby-ui';
-// imports: [RuSkeleton]
+import { RubySkeleton } from '@reazndev/ruby-ui';
+// imports: [RubySkeleton]
 ```
 
 ```html
-<ru-skeleton shape="circle" style="width: 40px; height: 40px" />
-<ru-skeleton shape="text" style="width: 60%" />
-<ru-skeleton shape="card" style="height: 88px" />
+<ruby-skeleton shape="circle" style="width: 40px; height: 40px" />
+<ruby-skeleton shape="text" style="width: 60%" />
+<ruby-skeleton shape="card" style="height: 88px" />
 ```
 
 ## API
@@ -42,7 +42,7 @@ import { RuSkeleton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-skeleton` | `shape: 'text' \| 'pill' \| 'card' \| 'circle' = 'text'` |
+| `ruby-skeleton` | `shape: 'text' \| 'pill' \| 'card' \| 'circle' = 'text'` |
 <!-- api:end -->
 
 ## Options
@@ -61,20 +61,20 @@ Pick the shape of the content that will replace it, so the swap keeps the same c
 ```html
 <!-- Avatar and two lines before the data arrives -->
 <div class="row">
-  <ru-skeleton shape="circle" style="width: 36px; height: 36px" />
+  <ruby-skeleton shape="circle" style="width: 36px; height: 36px" />
   <div class="lines">
-    <ru-skeleton style="width: 55%" />
-    <ru-skeleton style="width: 80%; height: 10px" />
+    <ruby-skeleton style="width: 55%" />
+    <ruby-skeleton style="width: 80%; height: 10px" />
   </div>
 </div>
 
 <!-- Image placeholder with a smaller corner than the card -->
-<ru-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
+<ruby-skeleton shape="card" style="height: 88px; border-radius: min(var(--r-card), 14px)" />
 
-<!-- Inside a ruSkeleton region: becomes one of its bones and shares its sweep -->
-<article [ruSkeleton]="loading()">
+<!-- Inside a rubySkeleton region: becomes one of its bones and shares its sweep -->
+<article [rubySkeleton]="loading()">
   <h3>Release notes</h3>
-  <ru-skeleton shape="pill" style="width: 96px" />
+  <ruby-skeleton shape="pill" style="width: 96px" />
 </article>
 ```
 
@@ -94,5 +94,5 @@ Pick the shape of the content that will replace it, so the swap keeps the same c
 ## Gotchas
 
 - With no width or height it is invisible. Always size it in CSS or with `style`.
-- It does not hide or disable the content around it. For that, use `ruSkeleton` on the region.
-- Inside a `ruSkeleton` region it takes its size from its own style and shares the region's sweep.
+- It does not hide or disable the content around it. For that, use `rubySkeleton` on the region.
+- Inside a `rubySkeleton` region it takes its size from its own style and shares the region's sweep.

@@ -1,7 +1,7 @@
 @use '../../../styles/interactions';
 @use '../../../styles/shape';
 
-// Buttons (`ruButton`, `ruIconButton`, and every button-like action built on them).
+// Buttons (`rubyButton`, `rubyIconButton`, and every button-like action built on them).
 // Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
 
 $hover: interactions.$hover;
@@ -21,11 +21,11 @@ $hover: interactions.$hover;
   --pri-drop-hover: drop-shadow(0 1px 1px color-mix(in srgb, #{$ink} calc(16% * var(--depth)), transparent));
 }
 
-.ru-btn[data-variant='primary'],
-.ru-btn-group[data-variant='primary'] {
+.ruby-btn[data-variant='primary'],
+.ruby-btn-group[data-variant='primary'] {
   @include pillow(var(--ruby-700), var(--ruby-deep), rgb(var(--pri-ink)));
 }
-.ru-btn[data-variant='danger'] {
+.ruby-btn[data-variant='danger'] {
   $deep: color-mix(in oklab, var(--red-800), #000 45%);
   @include pillow(var(--danger-solid), $deep, var(--danger-solid));
   --pri-fg: var(--danger-on);
@@ -33,10 +33,10 @@ $hover: interactions.$hover;
   --pri-hover-ring: var(--pri-ring);
 }
 
-:is(.ru-btn, .ru-btn-group-surface)#{shape.$pillow} > .ru-shape {
+:is(.ruby-btn, .ruby-btn-group-surface)#{shape.$pillow} > .ruby-shape {
   .s-shine {
     display: block;
-    fill: url(#ru-shape-shine);
+    fill: url(#ruby-shape-shine);
     fill-opacity: calc(0.68 * var(--hl));
     transform-origin: top center;
     transition: interactions.$push-transition;
@@ -44,24 +44,24 @@ $hover: interactions.$hover;
   .s-edge { stroke-width: 5; }
 }
 
-.ru-btn#{shape.$pillow}#{$hover},
-.ru-btn-group-surface#{shape.$pillow}:has(> .ru-btn#{$hover}) {
-  > .ru-shape .s-shine { scale: 1.18 1.34; }
+.ruby-btn#{shape.$pillow}#{$hover},
+.ruby-btn-group-surface#{shape.$pillow}:has(> .ruby-btn#{$hover}) {
+  > .ruby-shape .s-shine { scale: 1.18 1.34; }
 }
 
 // When the face sinks, the upper rim casts a shadow and the lower rim catches the light.
-.ru-btn#{shape.$pillow}#{interactions.$press} {
+.ruby-btn#{shape.$pillow}#{interactions.$press} {
   --s-top: var(--pri-body);
   --s-hl: var(--pri-press-inset);
   --s-shade: color-mix(in srgb, var(--pri-hl) 50%, transparent);
 
-  > .ru-shape .s-shine {
+  > .ruby-shape .s-shine {
     scale: 1.05 0.85;
     transition-duration: var(--t-hover);
   }
 }
 
-.ru-btn {
+.ruby-btn {
   --h: var(--h-md);
   --pad: 14px;
   --btn-gap: 8px;
@@ -86,16 +86,16 @@ $hover: interactions.$hover;
 
   // Scale the face and its contents together. The hit area and focus ring stay at full size
   // so a pointer on the edge cannot repeatedly enter and leave the button.
-  $visuals: ':is(.ru-shape, .ru-btn-body, .ru-btn-spinner)';
+  $visuals: ':is(.ruby-shape, .ruby-btn-body, .ruby-btn-spinner)';
   @include interactions.still;
   @include interactions.push(
     $on-hover: '#{$hover} > #{$visuals}',
     $on-press: '#{interactions.$press} > #{$visuals}'
   );
-  > .ru-shape { transition: shape.$surface-transition, interactions.$push-transition; }
+  > .ruby-shape { transition: shape.$surface-transition, interactions.$push-transition; }
 
   // In a labelled button the icon's 1em box follows the text, including custom font sizes.
-  &[data-size]:not(.ru-btn-only-icon) { --icon-stroke: var(--icon-stroke-mark); }
+  &[data-size]:not(.ruby-btn-only-icon) { --icon-stroke: var(--icon-stroke-mark); }
   &:not([data-layer]) { background: none; }
 
   &[data-size='sm'] { --h: var(--h-sm); --pad: 10px; --btn-gap: 6px; font-size: 13px; }
@@ -119,22 +119,22 @@ $hover: interactions.$hover;
   }
 
   // Centre the visible capitals. Keep projected controls in the original flex row.
-  .ru-btn-label { text-box: trim-both cap alphabetic; }
-  .ru-btn-body > .ru-btn-label {
+  .ruby-btn-label { text-box: trim-both cap alphabetic; }
+  .ruby-btn-body > .ruby-btn-label {
     &:empty { display: none; }
     &:has(> *) { display: contents; }
   }
 
   // Use the face's vertical center and keep the text on its own layer at rest.
   // Otherwise the browser can snap the glyphs to a different pixel after scaling.
-  &:not(.ru-btn-only-icon) > .ru-btn-body {
+  &:not(.ruby-btn-only-icon) > .ruby-btn-body {
     align-self: stretch;
     will-change: scale;
   }
 
   // Content and spinner share one grid cell, so loading never changes the width.
-  .ru-btn-body,
-  .ru-btn-spinner {
+  .ruby-btn-body,
+  .ruby-btn-spinner {
     grid-area: 1 / 1;
     display: inline-flex;
     align-items: center;
@@ -142,29 +142,29 @@ $hover: interactions.$hover;
     gap: var(--btn-gap);
     transition: interactions.$push-transition;
   }
-  .ru-btn-spinner {
+  .ruby-btn-spinner {
     opacity: 0;
     pointer-events: none;
   }
   // The spinner's loops rest while the button is idle.
-  &:not([data-pending]) > .ru-btn-spinner * { animation-play-state: paused; }
+  &:not([data-pending]) > .ruby-btn-spinner * { animation-play-state: paused; }
   &[data-pending] {
     cursor: progress;
-    > .ru-btn-body { opacity: 0; }
-    > .ru-btn-spinner { opacity: 1; }
+    > .ruby-btn-body { opacity: 0; }
+    > .ruby-btn-spinner { opacity: 1; }
   }
 }
 
 // Icon-only: square with G2 corners, or a circle.
-.ru-btn-only-icon {
+.ruby-btn-only-icon {
   --r-btn: min(var(--r), 10px);
   padding: 0;
   width: var(--h);
   border-radius: var(--r-btn);
   color: var(--fg-3);
-  ru-icon { font-size: 18px; }
-  &[data-size='sm'] ru-icon { font-size: 16px; }
-  &[data-size='lg'] ru-icon { font-size: 20px; }
+  ruby-icon { font-size: 18px; }
+  &[data-size='sm'] ruby-icon { font-size: 16px; }
+  &[data-size='lg'] ruby-icon { font-size: 20px; }
   &[data-round] { border-radius: 50%; }
   &[data-variant='ghost'] { color: var(--fg-3); }
   &:is([data-variant='secondary'], [data-variant='selected'], [data-variant='float']) { color: var(--fg-2); }

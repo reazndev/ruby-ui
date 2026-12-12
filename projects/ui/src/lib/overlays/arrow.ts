@@ -1,6 +1,6 @@
 import { afterRenderEffect } from '@angular/core';
 import { injectOverlay } from 'ng-primitives/portal';
-import { Point, RuShape, ShapeKind, rectShape } from '../foundations/shape';
+import { Point, RubyShape, ShapeKind, rectShape } from '../foundations/shape';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
@@ -80,7 +80,7 @@ export const arrowShape: ShapeKind = (ctx) => {
  * marker's inset is written after this effect runs, so draw on the next frame. Call it in the
  * constructor of a float that draws `arrowShape`.
  */
-export function redrawOnArrowMove(shape: () => RuShape): void {
+export function redrawOnArrowMove(shape: () => RubyShape): void {
   const overlay = injectOverlay();
   afterRenderEffect((onCleanup) => {
     overlay.arrowPosition();

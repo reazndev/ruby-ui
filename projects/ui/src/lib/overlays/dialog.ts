@@ -23,35 +23,35 @@ import {
   NgpDialogTitle,
   injectDialogRef,
 } from 'ng-primitives/dialog';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { originFrom } from '../foundations/motion/effects';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuScrollFade } from '../layout/scroll-fade';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyScrollFade } from '../layout/scroll-fade';
 
 /**
  * Opens a dialog (or drawer) template from this element. Focus trap, Escape, focus return and
  * outside clicks come from ng-primitives; page scroll is locked with the CDK block strategy, which
  * keeps the scrollbar so nothing shifts.
  *
- *   <button [ruDialogTrigger]="confirm">Delete</button>
- *   <ng-template #confirm let-close="close"><ru-dialog>…</ru-dialog></ng-template>
+ *   <button [rubyDialogTrigger]="confirm">Delete</button>
+ *   <ng-template #confirm let-close="close"><ruby-dialog>…</ruby-dialog></ng-template>
  */
 @Directive({
-  selector: '[ruDialogTrigger]',
-  exportAs: 'ruDialogTrigger',
+  selector: '[rubyDialogTrigger]',
+  exportAs: 'rubyDialogTrigger',
   host: {
     'aria-haspopup': 'dialog',
     '[attr.aria-expanded]': 'open()',
-    '[attr.data-ru-open]': 'open() ? "" : null',
+    '[attr.data-ruby-open]': 'open() ? "" : null',
     '(click)': 'show()',
   },
 })
-export class RuDialogTrigger<R = unknown> {
-  readonly template = input.required<TemplateRef<NgpDialogContext>>({ alias: 'ruDialogTrigger' });
+export class RubyDialogTrigger<R = unknown> {
+  readonly template = input.required<TemplateRef<NgpDialogContext>>({ alias: 'rubyDialogTrigger' });
   /** Close on a click outside the panel. Turn it off for alert dialogs. */
-  readonly closeOnOutsideClick = input(true, { alias: 'ruDialogTriggerCloseOnOutsideClick', transform: booleanAttribute });
+  readonly closeOnOutsideClick = input(true, { alias: 'rubyDialogTriggerCloseOnOutsideClick', transform: booleanAttribute });
   /** Emits the result the dialog closed with. */
-  readonly closed = output<R | undefined>({ alias: 'ruDialogTriggerClosed' });
+  readonly closed = output<R | undefined>({ alias: 'rubyDialogTriggerClosed' });
 
   protected readonly open = signal(false);
   private readonly manager = inject(NgpDialogManager);
@@ -81,46 +81,46 @@ export class RuDialogTrigger<R = unknown> {
  * trigger's box on the spring and its content fades in once it has room; it shrinks back toward
  * the trigger as it closes.
  *
- *   <ru-dialog>
- *     <h2 ruDialogTitle>Rename</h2>
- *     <p ruDialogDescription>…</p>
- *     <footer ruDialogActions>…</footer>
- *   </ru-dialog>
+ *   <ruby-dialog>
+ *     <h2 rubyDialogTitle>Rename</h2>
+ *     <p rubyDialogDescription>…</p>
+ *     <footer rubyDialogActions>…</footer>
+ *   </ruby-dialog>
  *
  * For a confirmation, set `role="alertdialog"` and `tone="danger"`, and open it with
- * `ruDialogTriggerCloseOnOutsideClick="false"`.
+ * `rubyDialogTriggerCloseOnOutsideClick="false"`.
  *
  * The host is the dialog itself (ng-primitives `ngpDialog`), so the title and description inside
  * can find it. The backdrop is a sibling element the component adds next to it.
  */
 @Component({
-  selector: 'ru-dialog',
-  imports: [RuShape, RuLayer, RuScrollFade],
+  selector: 'ruby-dialog',
+  imports: [RubyShape, RubyLayer, RubyScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpDialog, inputs: ['ngpDialogRole: role'] }],
   host: {
-    class: 'ru-dialog',
+    class: 'ruby-dialog',
     '[attr.data-tone]': 'tone()',
   },
   template: `
-    <div class="ru-dialog-surface" ruShape ruLayer="1">
-      <div class="ru-dialog-body" ruScrollFade="y"><ng-content /></div>
-      <ng-content select="[ruDialogActions]" />
+    <div class="ruby-dialog-surface" rubyShape rubyLayer="1">
+      <div class="ruby-dialog-body" rubyScrollFade="y"><ng-content /></div>
+      <ng-content select="[rubyDialogActions]" />
     </div>
   `,
   styleUrl: './dialog.scss',
 })
-export class RuDialog {
+export class RubyDialog {
   readonly tone = input<'neutral' | 'danger'>('neutral');
 
   private readonly ref = injectDialogRef();
-  private readonly speed = inject(RuMotion);
+  private readonly speed = inject(RubyMotion);
 
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const scrim = host.ownerDocument.createElement('div');
-    scrim.className = 'ru-dialog-scrim';
+    scrim.className = 'ruby-dialog-scrim';
     scrim.setAttribute('aria-hidden', 'true');
     // The scrim leaves with the panel: ng-primitives marks the panel data-exit before removing it.
     const exit = new MutationObserver(() => scrim.toggleAttribute('data-exit', host.hasAttribute('data-exit')));
@@ -151,7 +151,7 @@ export class RuDialog {
     const t = trigger.getBoundingClientRect();
     // The layout box, not the bounding box: the CSS entrance has already scaled the panel down.
     const p = { left: panel.offsetLeft, top: panel.offsetTop, width: panel.offsetWidth, height: panel.offsetHeight };
-    const duration = this.speed.ms(RU_DURATION.morph);
+    const duration = this.speed.ms(RUBY_DURATION.morph);
     const inTrigger = `translate(${t.left - p.left}px, ${t.top - p.top}px) scale(${t.width / p.width}, ${t.height / p.height})`;
     panel.style.transformOrigin = '0 0';
     panel.style.setProperty('--dialog-exit', inTrigger);
@@ -166,27 +166,27 @@ export class RuDialog {
     // A delay, not a held keyframe: easing the whole effect would pull the hold forward and show
     // the text while the panel is still squashed.
     content.forEach((el) =>
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.65, delay: duration * 0.35, easing: RU_EASE.out, fill: 'backwards' }),
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.65, delay: duration * 0.35, easing: RUBY_EASE.out, fill: 'backwards' }),
     );
   }
 }
 
 /** The dialog's title; labels the dialog. */
-@Directive({ selector: '[ruDialogTitle]', hostDirectives: [NgpDialogTitle], host: { class: 'ru-dialog-title' } })
-export class RuDialogTitle {}
+@Directive({ selector: '[rubyDialogTitle]', hostDirectives: [NgpDialogTitle], host: { class: 'ruby-dialog-title' } })
+export class RubyDialogTitle {}
 
 /** The dialog's description; describes the dialog. */
-@Directive({ selector: '[ruDialogDescription]', hostDirectives: [NgpDialogDescription], host: { class: 'ru-dialog-description' } })
-export class RuDialogDescription {}
+@Directive({ selector: '[rubyDialogDescription]', hostDirectives: [NgpDialogDescription], host: { class: 'ruby-dialog-description' } })
+export class RubyDialogDescription {}
 
 /** The action row. The primary action goes last, on the right. */
-@Directive({ selector: '[ruDialogActions]', host: { class: 'ru-dialog-actions' } })
-export class RuDialogActions {}
+@Directive({ selector: '[rubyDialogActions]', host: { class: 'ruby-dialog-actions' } })
+export class RubyDialogActions {}
 
 /** Closes the enclosing dialog or drawer on click, with an optional result. */
-@Directive({ selector: '[ruDialogClose]', host: { '(click)': 'close()' } })
-export class RuDialogClose {
-  readonly result = input<unknown>(undefined, { alias: 'ruDialogClose' });
+@Directive({ selector: '[rubyDialogClose]', host: { '(click)': 'close()' } })
+export class RubyDialogClose {
+  readonly result = input<unknown>(undefined, { alias: 'rubyDialogClose' });
   private readonly ref = injectDialogRef();
 
   protected close(): void {
@@ -194,4 +194,4 @@ export class RuDialogClose {
   }
 }
 
-export const RU_DIALOG = [RuDialogTrigger, RuDialog, RuDialogTitle, RuDialogDescription, RuDialogActions, RuDialogClose] as const;
+export const RubyDialogImports = [RubyDialogTrigger, RubyDialog, RubyDialogTitle, RubyDialogDescription, RubyDialogActions, RubyDialogClose] as const;

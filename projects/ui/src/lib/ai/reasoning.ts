@@ -13,48 +13,48 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuCollapsible, RuCollapsibleContent, RuCollapsibleTrigger } from '../display/collapsible';
-import { RuContentSwap } from '../effects/content-swap';
-import { RuTextShimmer } from '../effects/text-shimmer';
-import { RuIcon, ruCheck, ruChevronDown, ruLoaderCircle, ruX } from '../icons';
-import { RuAnnouncer } from '../services/announcer';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger } from '../display/collapsible';
+import { RubyContentSwap } from '../effects/content-swap';
+import { RubyTextShimmer } from '../effects/text-shimmer';
+import { RubyIcon, rubyCheck, rubyChevronDown, rubyLoaderCircle, rubyX } from '../icons';
+import { RubyAnnouncer } from '../services/announcer';
 
 /**
  * A collapsible "Thinking" section above an answer. While `running` the label breathes; when it
  * stops the label swaps to how long it took ("Thought for 4s", measured unless `seconds` is
  * given). The reasoning text goes inside and opens on demand.
  *
- *   <ru-reasoning [running]="thinking()">
- *     <ru-streaming-text [text]="thoughts()" [streaming]="thinking()" />
- *   </ru-reasoning>
+ *   <ruby-reasoning [running]="thinking()">
+ *     <ruby-streaming-text [text]="thoughts()" [streaming]="thinking()" />
+ *   </ruby-reasoning>
  */
 @Component({
-  selector: 'ru-reasoning',
-  imports: [RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuContentSwap, RuTextShimmer, RuIcon],
+  selector: 'ruby-reasoning',
+  imports: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent, RubyContentSwap, RubyTextShimmer, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-reasoning', '[attr.data-running]': 'running() ? "" : null' },
+  host: { class: 'ruby-reasoning', '[attr.data-running]': 'running() ? "" : null' },
   template: `
-    <div ruCollapsible [(open)]="open">
-      <button type="button" class="ru-reasoning-trigger ru-touch" ruCollapsibleTrigger>
-        <ru-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
+    <div rubyCollapsible [(open)]="open">
+      <button type="button" class="ruby-reasoning-trigger ruby-touch" rubyCollapsibleTrigger>
+        <ruby-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
-            <span ruTextShimmer>Thinking</span>
+            <span rubyTextShimmer>Thinking</span>
           } @else {
             <span>Thought for {{ shownSeconds() }}s</span>
           }
-        </ru-content-swap>
-        <ru-icon class="ru-chevron" [icon]="chevron" />
+        </ruby-content-swap>
+        <ruby-icon class="ruby-chevron" [icon]="chevron" />
       </button>
-      <ru-collapsible-content>
-        <div class="ru-reasoning-body"><ng-content /></div>
-      </ru-collapsible-content>
+      <ruby-collapsible-content>
+        <div class="ruby-reasoning-body"><ng-content /></div>
+      </ruby-collapsible-content>
     </div>
   `,
   styles: `
-    .ru-reasoning { display: block; min-width: 0; }
-    .ru-reasoning-trigger {
+    .ruby-reasoning { display: block; min-width: 0; }
+    .ruby-reasoning-trigger {
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -70,28 +70,28 @@ import { RuAnnouncer } from '../services/announcer';
       cursor: pointer;
       transition: background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
     }
-    .ru-reasoning-trigger:hover { background: var(--hover-fill); color: var(--fg); }
-    .ru-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-    .ru-reasoning-trigger > .ru-chevron { font-size: 14px; color: var(--fg-3); }
+    .ruby-reasoning-trigger:hover { background: var(--hover-fill); color: var(--fg); }
+    .ruby-reasoning-trigger:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+    .ruby-reasoning-trigger > .ruby-chevron { font-size: 14px; color: var(--fg-3); }
     /* A softer, slower light keeps the label calm while it thinks. */
-    .ru-reasoning-trigger .ru-shimmer { --ru-shimmer-peak: var(--fg-2); animation-duration: calc(3000ms * var(--speed, 1)); }
-    .ru-reasoning-body {
+    .ruby-reasoning-trigger .ruby-shimmer { --ruby-shimmer-peak: var(--fg-2); animation-duration: calc(3000ms * var(--speed, 1)); }
+    .ruby-reasoning-body {
       margin: 6px 0 4px 3px;
       padding: 2px 0 2px 14px;
       box-shadow: inset 2px 0 0 var(--row-line);
       color: var(--fg-2);
       font-size: 13px;
     }
-    .ru-reasoning-body .ru-stream { color: inherit; font-size: inherit; }
+    .ruby-reasoning-body .ruby-stream { color: inherit; font-size: inherit; }
   `,
 })
-export class RuReasoning {
+export class RubyReasoning {
   readonly running = input(false, { transform: booleanAttribute });
   /** How long it thought; measured from `running` when not given. */
   readonly seconds = input<number>();
   readonly open = model(false);
 
-  protected readonly chevron = ruChevronDown;
+  protected readonly chevron = rubyChevronDown;
   private readonly measured = signal(0);
   protected readonly shownSeconds = computed(() => this.seconds() ?? this.measured());
 
@@ -107,34 +107,34 @@ export class RuReasoning {
   }
 }
 
-export type RuToolStatus = 'running' | 'done' | 'error';
+export type RubyToolStatus = 'running' | 'done' | 'error';
 
-const STATUS_ICONS = { running: ruLoaderCircle, done: ruCheck, error: ruX };
+const STATUS_ICONS = { running: rubyLoaderCircle, done: rubyCheck, error: rubyX };
 
 /**
- * One tool call in an answer: a status icon, a label and quiet trailing details (`ruToolMeta`).
+ * One tool call in an answer: a status icon, a label and quiet trailing details (`rubyToolMeta`).
  * The label shimmers while running; the spinning arc finishes its turn and morphs into a check
  * (or an x) when it ends.
  *
- *   <ru-tool-call [status]="s">Searched the docs <span ruToolMeta>3 results</span></ru-tool-call>
+ *   <ruby-tool-call [status]="s">Searched the docs <span rubyToolMeta>3 results</span></ruby-tool-call>
  */
 @Component({
-  selector: 'ru-tool-call',
-  imports: [RuIcon, RuTextShimmer],
+  selector: 'ruby-tool-call',
+  imports: [RubyIcon, RubyTextShimmer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-tool-call',
+    class: 'ruby-tool-call',
     role: 'status',
     '[attr.data-status]': 'status()',
   },
   template: `
-    <span class="ru-tool-icon" #spin><ru-icon [icon]="icon()" morph="spring" /></span>
-    <span class="ru-tool-label" ruTextShimmer [class.ru-tool-still]="status() !== 'running'"><ng-content /></span>
-    <span class="ru-tool-meta"><ng-content select="[ruToolMeta]" /></span>
+    <span class="ruby-tool-icon" #spin><ruby-icon [icon]="icon()" morph="spring" /></span>
+    <span class="ruby-tool-label" rubyTextShimmer [class.ruby-tool-still]="status() !== 'running'"><ng-content /></span>
+    <span class="ruby-tool-meta"><ng-content select="[rubyToolMeta]" /></span>
   `,
   styles: `
-    .ru-tool-call {
+    .ruby-tool-call {
       position: relative;
       display: flex;
       align-items: center;
@@ -144,7 +144,7 @@ const STATUS_ICONS = { running: ruLoaderCircle, done: ruCheck, error: ruX };
       color: var(--fg-2);
       font: var(--weight-content) 13px/1.3 var(--font);
     }
-    .ru-tool-icon {
+    .ruby-tool-icon {
       display: inline-grid;
       place-items: center;
       flex: none;
@@ -154,22 +154,22 @@ const STATUS_ICONS = { running: ruLoaderCircle, done: ruCheck, error: ruX };
       color: var(--fg-3);
       transition: color var(--t-hover) var(--ease-out);
     }
-    .ru-tool-call[data-status='done'] .ru-tool-icon { color: var(--success-fg); }
-    .ru-tool-call[data-status='error'] .ru-tool-icon { color: var(--danger-fg); }
-    .ru-tool-call[data-status='running'] .ru-tool-icon { animation: ru-tool-spin calc(900ms * var(--speed)) linear infinite; }
-    .ru-tool-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ru-tool-label.ru-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
-    .ru-tool-meta { margin-left: auto; flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
-    .ru-tool-meta:empty { display: none; }
+    .ruby-tool-call[data-status='done'] .ruby-tool-icon { color: var(--success-fg); }
+    .ruby-tool-call[data-status='error'] .ruby-tool-icon { color: var(--danger-fg); }
+    .ruby-tool-call[data-status='running'] .ruby-tool-icon { animation: ruby-tool-spin calc(900ms * var(--speed)) linear infinite; }
+    .ruby-tool-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ruby-tool-label.ruby-tool-still { background: none; color: var(--fg); -webkit-text-fill-color: currentColor; animation: none; }
+    .ruby-tool-meta { margin-left: auto; flex: none; color: var(--fg-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .ruby-tool-meta:empty { display: none; }
 
-    @keyframes ru-tool-spin { to { rotate: 1turn; } }
+    @keyframes ruby-tool-spin { to { rotate: 1turn; } }
   `,
 })
-export class RuToolCall {
-  readonly status = input<RuToolStatus>('running');
+export class RubyToolCall {
+  readonly status = input<RubyToolStatus>('running');
 
-  private readonly motion = inject(RuMotion);
-  private readonly announcer = inject(RuAnnouncer);
+  private readonly motion = inject(RubyMotion);
+  private readonly announcer = inject(RubyAnnouncer);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly spin = viewChild.required('spin', { read: ElementRef<HTMLElement> });
 
@@ -184,7 +184,7 @@ export class RuToolCall {
         if (was === 'running' && status !== 'running') {
           this.settle();
           // Only the icon changes, which the status role does not read out.
-          const label = this.host.querySelector('.ru-tool-label')?.textContent?.trim() ?? '';
+          const label = this.host.querySelector('.ruby-tool-label')?.textContent?.trim() ?? '';
           void this.announcer.polite(`${status === 'error' ? 'Failed' : 'Done'}: ${label}`);
         }
         was = status;
@@ -196,6 +196,6 @@ export class RuToolCall {
     const el = this.spin().nativeElement;
     const from = parseFloat(getComputedStyle(el).rotate) || 0;
     if (this.motion.instant() || !from) return;
-    el.animate([{ rotate: `${from}deg` }, { rotate: '360deg' }], { duration: this.motion.ms(RU_DURATION.morph), easing: RU_EASE.out });
+    el.animate([{ rotate: `${from}deg` }, { rotate: '360deg' }], { duration: this.motion.ms(RUBY_DURATION.morph), easing: RUBY_EASE.out });
   }
 }

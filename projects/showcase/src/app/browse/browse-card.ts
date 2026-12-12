@@ -14,58 +14,58 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  RuCard,
-  RuIcon,
-  RuIconData,
-  RuSkeleton,
-  ruArrowUpRight,
-  ruBell,
-  ruChartColumn,
-  ruCheck,
-  ruCloud,
-  ruHouse,
-  ruLock,
-  ruMail,
-  ruMessageCircle,
-  ruMinus,
-  ruMoon,
-  ruMusic,
-  ruPause,
-  ruPlay,
-  ruPlus,
-  ruStar,
-  ruSun,
-  ruUser,
-  ruX,
-  ruZap,
-  ruHeart,
+  RubyCard,
+  RubyIcon,
+  RubyIconData,
+  RubySkeleton,
+  rubyArrowUpRight,
+  rubyBell,
+  rubyChartColumn,
+  rubyCheck,
+  rubyCloud,
+  rubyHouse,
+  rubyLock,
+  rubyMail,
+  rubyMessageCircle,
+  rubyMinus,
+  rubyMoon,
+  rubyMusic,
+  rubyPause,
+  rubyPlay,
+  rubyPlus,
+  rubyStar,
+  rubySun,
+  rubyUser,
+  rubyX,
+  rubyZap,
+  rubyHeart,
 } from '@reazndev/ruby-ui';
 import { ShowcasePage } from '../pages/registry';
 import { watchInView } from './in-view';
 import { PreviewEntry, PreviewState } from './preview';
 
 /** A line icon per category, for cards without a live preview. */
-const GROUP_GLYPHS: Record<string, RuIconData> = {
-  Foundations: ruSun,
-  Icons: ruStar,
-  Actions: ruZap,
-  'Form controls': ruCheck,
-  Pickers: ruPlus,
-  Overlays: ruMail,
-  Navigation: ruHouse,
-  'Disclosure and lists': ruMinus,
-  'Data display': ruHeart,
-  Layout: ruPause,
-  Feedback: ruBell,
-  'Pixel effects': ruCloud,
-  Media: ruPlay,
-  AI: ruMessageCircle,
-  Effects: ruMoon,
-  Patterns: ruUser,
-  Showpieces: ruMusic,
-  Experimental: ruLock,
-  Blocks: ruX,
-  Charts: ruChartColumn,
+const GROUP_GLYPHS: Record<string, RubyIconData> = {
+  Foundations: rubySun,
+  Icons: rubyStar,
+  Actions: rubyZap,
+  'Form controls': rubyCheck,
+  Pickers: rubyPlus,
+  Overlays: rubyMail,
+  Navigation: rubyHouse,
+  'Disclosure and lists': rubyMinus,
+  'Data display': rubyHeart,
+  Layout: rubyPause,
+  Feedback: rubyBell,
+  'Pixel effects': rubyCloud,
+  Media: rubyPlay,
+  AI: rubyMessageCircle,
+  Effects: rubyMoon,
+  Patterns: rubyUser,
+  Showpieces: rubyMusic,
+  Experimental: rubyLock,
+  Blocks: rubyX,
+  Charts: rubyChartColumn,
 };
 
 /**
@@ -76,12 +76,12 @@ const GROUP_GLYPHS: Record<string, RuIconData> = {
  */
 @Component({
   selector: 'sc-browse-card',
-  imports: [RouterLink, RuCard, RuIcon, RuSkeleton, NgComponentOutlet],
+  imports: [RouterLink, RubyCard, RubyIcon, RubySkeleton, NgComponentOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [PreviewState],
   template: `
-    <ru-card class="tile" layer="0">
+    <ruby-card class="tile" layer="0">
       <div
         class="stage"
         (pointerdown)="state.interacted.set(true)"
@@ -94,17 +94,17 @@ const GROUP_GLYPHS: Record<string, RuIconData> = {
             <ng-container [ngComponentOutlet]="type" />
           } @else if (near()) {
             @if (loading()) {
-              <ru-skeleton shape="pill" class="loading" />
+              <ruby-skeleton shape="pill" class="loading" />
             } @else {
-              <ru-icon class="glyph" [icon]="glyph()" />
+              <ruby-icon class="glyph" [icon]="glyph()" />
             }
           }
         </div>
       </div>
       <a class="name" [routerLink]="'/' + page().path">
-        {{ page().title }} <ru-icon [icon]="arrow" aria-hidden="true" />
+        {{ page().title }} <ruby-icon [icon]="arrow" aria-hidden="true" />
       </a>
-    </ru-card>
+    </ruby-card>
   `,
   styleUrl: './browse-card.scss',
 })
@@ -112,8 +112,8 @@ export class BrowseCard {
   readonly page = input.required<ShowcasePage>();
   readonly entry = input<PreviewEntry | undefined>(undefined);
 
-  protected readonly arrow = ruArrowUpRight;
-  protected readonly glyph = computed(() => GROUP_GLYPHS[this.page().group] ?? ruPlus);
+  protected readonly arrow = rubyArrowUpRight;
+  protected readonly glyph = computed(() => GROUP_GLYPHS[this.page().group] ?? rubyPlus);
   /** Within a screen of the viewport: mounted and rendered. */
   protected readonly near = signal(false);
   protected readonly loading = signal(false);

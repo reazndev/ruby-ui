@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
-  RuAnimateHeight,
-  RuField,
-  RuIcon,
-  RuIconButton,
-  RuInput,
-  RuSpinner,
-  ruLink,
-  ruRotateCcw,
+  RubyAnimateHeight,
+  RubyField,
+  RubyIcon,
+  RubyIconButton,
+  RubyInput,
+  RubySpinner,
+  rubyLink,
+  rubyRotateCcw,
 } from '@reazndev/ruby-ui';
 import { SitePalette } from './site-palette';
 
@@ -17,21 +17,21 @@ import { SitePalette } from './site-palette';
  */
 @Component({
   selector: 'sc-site-palette-form',
-  imports: [RuField, RuInput, RuIcon, RuIconButton, RuSpinner, RuAnimateHeight],
+  imports: [RubyField, RubyInput, RubyIcon, RubyIconButton, RubySpinner, RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form (submit)="submit($event)">
-      <ru-field>
+      <ruby-field>
         @if (palette(); as p) {
           <span class="swatches" aria-hidden="true">
             <i [style.background]="p.bg"></i>
             <i [style.background]="p.accent ?? 'var(--ruby-700)'"></i>
           </span>
         } @else {
-          <ru-icon [icon]="linkIcon" />
+          <ruby-icon [icon]="linkIcon" />
         }
         <input
-          ruInput
+          rubyInput
           type="text"
           inputmode="url"
           autocomplete="off"
@@ -42,10 +42,10 @@ import { SitePalette } from './site-palette';
           (input)="draft.set($any($event.target).value)"
         />
         @if (loading()) {
-          <ru-spinner label="Reading the site's colors" />
+          <ruby-spinner label="Reading the site's colors" />
         } @else if (palette()) {
           <button
-            ruIconButton
+            rubyIconButton
             type="button"
             size="sm"
             round
@@ -54,9 +54,9 @@ import { SitePalette } from './site-palette';
             (click)="reset()"
           ></button>
         }
-      </ru-field>
+      </ruby-field>
     </form>
-    <div ruAnimateHeight role="status">
+    <div rubyAnimateHeight role="status">
       @if (message(); as m) {
         <p class="message" [class.error]="m.kind === 'error'">{{ m.message }}</p>
       }
@@ -93,8 +93,8 @@ import { SitePalette } from './site-palette';
 })
 export class SitePaletteForm {
   private readonly site = inject(SitePalette);
-  protected readonly linkIcon = ruLink;
-  protected readonly resetIcon = ruRotateCcw;
+  protected readonly linkIcon = rubyLink;
+  protected readonly resetIcon = rubyRotateCcw;
   protected readonly palette = this.site.palette;
   /** The link being read, else the applied one: the form is rebuilt each time the popover opens. */
   protected readonly draft = signal(this.startingDraft());

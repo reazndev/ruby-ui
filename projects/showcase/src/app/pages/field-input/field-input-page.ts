@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, effect, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import {
-  RuFieldVariant,
-  RuIconButton,
-  RuKbd,
-  RuSegmented,
-  RuSwitch,
-  RuToggle,
-  ruAtSign,
-  ruCopy,
-  ruFolder,
-  ruLink,
-  ruMail,
-  ruX,
+  RubyFieldVariant,
+  RubyIconButton,
+  RubyKbd,
+  RubySegmented,
+  RubySwitch,
+  RubyToggle,
+  rubyAtSign,
+  rubyCopy,
+  rubyFolder,
+  rubyLink,
+  rubyMail,
+  rubyX,
 } from '@reazndev/ruby-ui';
 import { OWNER } from '../demo-people';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
@@ -26,60 +26,60 @@ const badEmail = () => {
 
 @Component({
   selector: 'sc-field-input-page',
-  imports: [FIELD_IMPORTS, RuIconButton, RuKbd, RuSegmented, RuSwitch, RuToggle],
+  imports: [FIELD_IMPORTS, RubyIconButton, RubyKbd, RubySegmented, RubySwitch, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text input" lede="A −1 pill with a leading icon and a trailing slot.">
       <sc-section title="Playground">
         <div class="controls">
-          <ru-segmented [(value)]="variant" aria-label="Look">
-            <button ruToggle="well">Well</button>
-            <button ruToggle="floating">Floating</button>
-          </ru-segmented>
-          <ru-switch [(checked)]="icon">Icon</ru-switch>
-          <ru-switch [(checked)]="trailing">Button</ru-switch>
-          <ru-switch [(checked)]="invalid">Error</ru-switch>
-          <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+          <ruby-segmented [(value)]="variant" aria-label="Look">
+            <button rubyToggle="well">Well</button>
+            <button rubyToggle="floating">Floating</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="icon">Icon</ruby-switch>
+          <ruby-switch [(checked)]="trailing">Button</ruby-switch>
+          <ruby-switch [(checked)]="invalid">Error</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ru-form-field class="col">
+        <ruby-form-field class="col">
           @if (variant() === 'well') {
-            <label ruLabel>Email</label>
+            <label rubyLabel>Email</label>
           }
-          <ru-field [variant]="variant()">
+          <ruby-field [variant]="variant()">
             @if (icon()) {
-              <ru-icon [icon]="ruMail" />
+              <ruby-icon [icon]="rubyMail" />
             }
             @if (variant() === 'floating') {
-              <label ruLabel>Email</label>
+              <label rubyLabel>Email</label>
             }
-            <input ruInput type="email" placeholder="you@company.com" [formControl]="playground" />
+            <input rubyInput type="email" placeholder="you@company.com" [formControl]="playground" />
             @if (trailing()) {
-              <button ruIconButton size="sm" round variant="ghost" [icon]="ruX" aria-label="Clear email" (click)="playground.setValue('')"></button>
+              <button rubyIconButton size="sm" round variant="ghost" [icon]="rubyX" aria-label="Clear email" (click)="playground.setValue('')"></button>
             }
-          </ru-field>
-          <p ruError>Not an email address.</p>
-        </ru-form-field>
+          </ruby-field>
+          <p rubyError>Not an email address.</p>
+        </ruby-form-field>
       </sc-section>
 
       <sc-versions>
         <sc-version name="well" label="Recessed well, default">
-          <ru-form-field class="col">
-            <label ruLabel>Project name</label>
-            <ru-field>
-              <ru-icon [icon]="ruFolder" />
-              <input ruInput value="portfolio-v3" />
-            </ru-field>
-            <p ruDescription>Lowercase letters, numbers and dashes.</p>
-          </ru-form-field>
+          <ruby-form-field class="col">
+            <label rubyLabel>Project name</label>
+            <ruby-field>
+              <ruby-icon [icon]="rubyFolder" />
+              <input rubyInput value="portfolio-v3" />
+            </ruby-field>
+            <p rubyDescription>Lowercase letters, numbers and dashes.</p>
+          </ruby-form-field>
         </sc-version>
         <sc-version name="floating" label="Floating label">
-          <ru-form-field class="col">
-            <ru-field variant="floating">
-              <ru-icon [icon]="ruMail" />
-              <label ruLabel>Email</label>
-              <input ruInput type="email" placeholder="you@company.com" />
-            </ru-field>
-          </ru-form-field>
+          <ruby-form-field class="col">
+            <ruby-field variant="floating">
+              <ruby-icon [icon]="rubyMail" />
+              <label rubyLabel>Email</label>
+              <input rubyInput type="email" placeholder="you@company.com" />
+            </ruby-field>
+          </ruby-form-field>
         </sc-version>
       </sc-versions>
 
@@ -89,40 +89,40 @@ const badEmail = () => {
             @for (s of states; track s.cap) {
               <div class="state">
                 <span class="cap">{{ s.cap }}</span>
-                <ru-form-field>
+                <ruby-form-field>
                   @if (v.variant === 'well') {
-                    <label ruLabel class="sr">{{ s.label }}</label>
+                    <label rubyLabel class="sr">{{ s.label }}</label>
                   }
-                  <ru-field [variant]="v.variant">
+                  <ruby-field [variant]="v.variant">
                     @if (s.icon) {
-                      <ru-icon [icon]="s.icon" />
+                      <ruby-icon [icon]="s.icon" />
                     }
                     @if (v.variant === 'floating') {
-                      <label ruLabel>{{ s.label }}</label>
+                      <label rubyLabel>{{ s.label }}</label>
                     }
-                    <input ruInput [value]="s.value ?? ''" [placeholder]="s.placeholder ?? ''" [readOnly]="!!s.readonly" [disabled]="!!s.disabled" />
+                    <input rubyInput [value]="s.value ?? ''" [placeholder]="s.placeholder ?? ''" [readOnly]="!!s.readonly" [disabled]="!!s.disabled" />
                     @if (s.button) {
-                      <button ruIconButton size="sm" round variant="ghost" [icon]="s.button" [aria-label]="'Clear ' + s.label"></button>
+                      <button rubyIconButton size="sm" round variant="ghost" [icon]="s.button" [aria-label]="'Clear ' + s.label"></button>
                     }
-                  </ru-field>
-                </ru-form-field>
+                  </ruby-field>
+                </ruby-form-field>
               </div>
             }
             <div class="state">
               <span class="cap">Error</span>
-              <ru-form-field>
+              <ruby-form-field>
                 @if (v.variant === 'well') {
-                  <label ruLabel class="sr">Email</label>
+                  <label rubyLabel class="sr">Email</label>
                 }
-                <ru-field [variant]="v.variant">
-                  <ru-icon [icon]="ruAtSign" />
+                <ruby-field [variant]="v.variant">
+                  <ruby-icon [icon]="rubyAtSign" />
                   @if (v.variant === 'floating') {
-                    <label ruLabel>Email</label>
+                    <label rubyLabel>Email</label>
                   }
-                  <input ruInput [formControl]="v.error" />
-                </ru-field>
-                <p ruError="email">Not an email address.</p>
-              </ru-form-field>
+                  <input rubyInput [formControl]="v.error" />
+                </ruby-field>
+                <p rubyError="email">Not an email address.</p>
+              </ruby-form-field>
             </div>
           </div>
         </sc-section>
@@ -130,19 +130,19 @@ const badEmail = () => {
 
       <sc-section title="Trailing slot">
         <div class="states">
-          <ru-field>
-            <input ruInput value="72" aria-label="Weight" inputmode="decimal" />
+          <ruby-field>
+            <input rubyInput value="72" aria-label="Weight" inputmode="decimal" />
             <span class="unit">kg</span>
-          </ru-field>
-          <ru-field>
-            <input ruInput placeholder="Jump to…" aria-label="Jump to" />
-            <ru-kbd keys="mod+j" />
-          </ru-field>
-          <ru-field>
-            <ru-icon [icon]="ruLink" />
-            <input ruInput value="ruby.design/s/k3f9" aria-label="Share link" readonly />
-            <button ruIconButton size="sm" round [icon]="ruCopy" aria-label="Copy link"></button>
-          </ru-field>
+          </ruby-field>
+          <ruby-field>
+            <input rubyInput placeholder="Jump to…" aria-label="Jump to" />
+            <ruby-kbd keys="mod+j" />
+          </ruby-field>
+          <ruby-field>
+            <ruby-icon [icon]="rubyLink" />
+            <input rubyInput value="ruby.design/s/k3f9" aria-label="Share link" readonly />
+            <button rubyIconButton size="sm" round [icon]="rubyCopy" aria-label="Copy link"></button>
+          </ruby-field>
         </div>
       </sc-section>
     </sc-page>
@@ -156,33 +156,33 @@ const badEmail = () => {
   ],
 })
 export class FieldInputPage {
-  protected readonly variant = signal<RuFieldVariant>('floating');
+  protected readonly variant = signal<RubyFieldVariant>('floating');
   protected readonly icon = signal(true);
   protected readonly trailing = signal(true);
   protected readonly invalid = signal(false);
   protected readonly disabled = signal(false);
   protected readonly playground = new FormControl('', () => (this.invalid() ? { email: true } : null));
 
-  protected readonly variants: { title: string; variant: RuFieldVariant; error: FormControl<string | null> }[] = [
+  protected readonly variants: { title: string; variant: RubyFieldVariant; error: FormControl<string | null> }[] = [
     { title: 'Recessed well: states', variant: 'well', error: badEmail() },
     { title: 'Floating label: states', variant: 'floating', error: badEmail() },
   ];
   protected readonly states = [
     { cap: 'Empty', label: 'Name', placeholder: OWNER.name },
     { cap: 'Filled', label: 'Name', value: OWNER.name },
-    { cap: 'Leading and trailing', label: 'Share link', value: 'ruby.design/s/k3f9', icon: ruLink, button: ruCopy, readonly: true },
-    { cap: 'Trailing only', label: 'Tag', placeholder: 'design-system', button: ruX },
-    { cap: 'Long label', label: 'Billing contact email for invoices and receipts', placeholder: 'billing@company.com', icon: ruMail, button: ruX },
-    { cap: 'Long value', label: 'Address', value: '1600 Amphitheatre Parkway, Mountain View, CA 94043, United States', button: ruX },
+    { cap: 'Leading and trailing', label: 'Share link', value: 'ruby.design/s/k3f9', icon: rubyLink, button: rubyCopy, readonly: true },
+    { cap: 'Trailing only', label: 'Tag', placeholder: 'design-system', button: rubyX },
+    { cap: 'Long label', label: 'Billing contact email for invoices and receipts', placeholder: 'billing@company.com', icon: rubyMail, button: rubyX },
+    { cap: 'Long value', label: 'Address', value: '1600 Amphitheatre Parkway, Mountain View, CA 94043, United States', button: rubyX },
     { cap: 'Read only', label: 'Workspace ID', value: 'ws_9f3k2', readonly: true },
     { cap: 'Disabled', label: 'Workspace', value: 'ruby-labs', disabled: true },
   ];
-  protected readonly ruFolder = ruFolder;
-  protected readonly ruMail = ruMail;
-  protected readonly ruAtSign = ruAtSign;
-  protected readonly ruLink = ruLink;
-  protected readonly ruCopy = ruCopy;
-  protected readonly ruX = ruX;
+  protected readonly rubyFolder = rubyFolder;
+  protected readonly rubyMail = rubyMail;
+  protected readonly rubyAtSign = rubyAtSign;
+  protected readonly rubyLink = rubyLink;
+  protected readonly rubyCopy = rubyCopy;
+  protected readonly rubyX = rubyX;
 
   constructor() {
     effect(() => {

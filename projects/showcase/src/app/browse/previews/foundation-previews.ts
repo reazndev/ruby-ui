@@ -1,35 +1,35 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
 import {
-  RuBadge,
-  RuContentSwap,
-  RuFuse,
-  RuIcon,
-  RuIconData,
-  RuIndicator,
-  RuInteractive,
-  RuLayer,
-  RuLayerLevel,
-  RuShape,
-  RuSlidingNumber,
-  RuTone,
+  RubyBadge,
+  RubyContentSwap,
+  RubyFuse,
+  RubyIcon,
+  RubyIconData,
+  RubyIndicator,
+  RubyInteractive,
+  RubyLayer,
+  RubyLayerLevel,
+  RubyShape,
+  RubySlidingNumber,
+  RubyTone,
   notchShape,
-  ruBell,
-  ruBellOff,
-  ruCheck,
-  ruEye,
-  ruEyeOff,
-  ruHeart,
-  ruLock,
-  ruLockOpen,
-  ruMoon,
-  ruPause,
-  ruPlus,
-  ruPlay,
-  ruSearch,
-  ruSun,
-  ruTriangleAlert,
-  ruVolume2,
-  ruVolumeX,
+  rubyBell,
+  rubyBellOff,
+  rubyCheck,
+  rubyEye,
+  rubyEyeOff,
+  rubyHeart,
+  rubyLock,
+  rubyLockOpen,
+  rubyMoon,
+  rubyPause,
+  rubyPlus,
+  rubyPlay,
+  rubySearch,
+  rubySun,
+  rubyTriangleAlert,
+  rubyVolume2,
+  rubyVolumeX,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { hot, press } from './sim';
@@ -37,7 +37,7 @@ import { hot, press } from './sim';
 /** One hue's ten steps; the ramp crossfades from hue to hue while a status badge changes tone. */
 @Component({
   selector: 'sc-colors-preview',
-  imports: [RuBadge],
+  imports: [RubyBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="ramp">
@@ -45,7 +45,7 @@ import { hot, press } from './sim';
         <i [style.background]="'var(--' + hue() + '-' + step + ')'"></i>
       }
     </div>
-    <ru-badge [tone]="status().tone">{{ status().label }}</ru-badge>
+    <ruby-badge [tone]="status().tone">{{ status().label }}</ruby-badge>
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 18px; min-width: 0; width: min(100%, 240px); }
@@ -55,7 +55,7 @@ import { hot, press } from './sim';
 })
 export class ColorsPreview {
   protected readonly steps = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
-  private readonly runs: { hue: string; tone: RuTone; label: string }[] = [
+  private readonly runs: { hue: string; tone: RubyTone; label: string }[] = [
     { hue: 'ruby', tone: 'accent', label: 'Brand' },
     { hue: 'green', tone: 'success', label: 'Saved' },
     { hue: 'amber', tone: 'warning', label: 'Check' },
@@ -74,15 +74,15 @@ export class ColorsPreview {
 /** The four layers side by side, from the well to the float; the named one is ringed. */
 @Component({
   selector: 'sc-layers-preview',
-  imports: [RuShape, RuLayer, RuContentSwap],
+  imports: [RubyShape, RubyLayer, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="levels">
       @for (t of tiles; track t.level; let i = $index) {
-        <span class="level" ruShape [ruLayer]="t.level" [class.on]="at() === i">{{ t.sign }}</span>
+        <span class="level" rubyShape [rubyLayer]="t.level" [class.on]="at() === i">{{ t.sign }}</span>
       }
     </div>
-    <ru-content-swap class="caption" [key]="at()" [direction]="1">{{ tiles[at()].name }}</ru-content-swap>
+    <ruby-content-swap class="caption" [key]="at()" [direction]="1">{{ tiles[at()].name }}</ruby-content-swap>
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 14px; }
@@ -104,7 +104,7 @@ export class ColorsPreview {
   `,
 })
 export class LayersPreview {
-  protected readonly tiles: { level: RuLayerLevel; sign: string; name: string }[] = [
+  protected readonly tiles: { level: RubyLayerLevel; sign: string; name: string }[] = [
     { level: -2, sign: '−2', name: 'Well in a card' },
     { level: -1, sign: '−1', name: 'Card and field' },
     { level: 0, sign: '0', name: 'Ground' },
@@ -120,15 +120,15 @@ export class LayersPreview {
 /** A card notched around its corner button grows and shrinks; the concave notch follows the corner. */
 @Component({
   selector: 'sc-shape-preview',
-  imports: [RuShape, RuLayer, RuIcon, RuSlidingNumber],
+  imports: [RubyShape, RubyLayer, RubyIcon, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.wide]': 'wide()' },
   template: `
-    <div class="card" [ruShape]="notch" [ruShapeTarget]="corner" ruLayer="-1">
+    <div class="card" [rubyShape]="notch" [rubyShapeTarget]="corner" rubyLayer="-1">
       <span class="label">Credits</span>
-      <ru-sliding-number class="num" [value]="wide() ? 12480 : 96" />
+      <ruby-sliding-number class="num" [value]="wide() ? 12480 : 96" />
     </div>
-    <span #corner class="corner" ruShape ruLayer="1" ruPaint="control"><ru-icon [icon]="plus" /></span>
+    <span #corner class="corner" rubyShape rubyLayer="1" rubyPaint="control"><ruby-icon [icon]="plus" /></span>
   `,
   styles: `
     :host { position: relative; display: block; width: 150px; transition: width var(--t-morph) var(--ease-io); }
@@ -154,7 +154,7 @@ export class LayersPreview {
 })
 export class ShapePreview {
   protected readonly notch = notchShape;
-  protected readonly plus = ruPlus;
+  protected readonly plus = rubyPlus;
   protected readonly wide = signal(true);
 
   constructor() {
@@ -165,12 +165,12 @@ export class ShapePreview {
 /** A pointer that is not there: hover sinks half a pixel, press goes one pixel down, on each layer. */
 @Component({
   selector: 'sc-interactions-preview',
-  imports: [RuShape, RuLayer, RuInteractive],
+  imports: [RubyShape, RubyLayer, RubyInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="pill" ruShape ruInteractive ruLayer="1" ruPaint="control">Save</span>
-    <span class="pill primary" ruShape ruInteractive ruLayer="1" ruPaint="primary">Publish</span>
-    <span class="pill field" ruShape ruInteractive ruLayer="-1">Field</span>
+    <span class="pill" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control">Save</span>
+    <span class="pill primary" rubyShape rubyInteractive rubyLayer="1" rubyPaint="primary">Publish</span>
+    <span class="pill field" rubyShape rubyInteractive rubyLayer="-1">Field</span>
   `,
   styles: `
     :host { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -180,7 +180,7 @@ export class ShapePreview {
   `,
 })
 export class InteractionsPreview {
-  private readonly pills = viewChildren(RuInteractive, { read: ElementRef });
+  private readonly pills = viewChildren(RubyInteractive, { read: ElementRef });
 
   constructor() {
     const show = (i: number | null, down = false) => () => {
@@ -197,11 +197,11 @@ export class InteractionsPreview {
 /** The thumb springs to each pick and blurs along its path. */
 @Component({
   selector: 'sc-sliding-indicator-preview',
-  imports: [RuShape, RuLayer, RuIndicator],
+  imports: [RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="track" ruShape ruLayer="-1">
-      <span class="thumb" [ruIndicator]="items()[at()]" ruShape ruLayer="1" ruPaint="control"></span>
+    <div class="track" rubyShape rubyLayer="-1">
+      <span class="thumb" [rubyIndicator]="items()[at()]" rubyShape rubyLayer="1" rubyPaint="control"></span>
       @for (o of options; track o; let i = $index) {
         <span #item class="item" [class.on]="at() === i">{{ o }}</span>
       }
@@ -227,11 +227,11 @@ export class SlidingIndicatorPreview {
 /** Neighbours that are on merge into one surface, stretching and splitting on the spring. */
 @Component({
   selector: 'sc-fuse-preview',
-  imports: [RuShape, RuLayer, RuFuse],
+  imports: [RubyShape, RubyLayer, RubyFuse],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="tray" ruShape ruLayer="-1">
-      <ru-fuse [items]="boxes()" [on]="on()" />
+    <div class="tray" rubyShape rubyLayer="-1">
+      <ruby-fuse [items]="boxes()" [on]="on()" />
       @for (label of labels; track $index; let i = $index) {
         <span #box class="box" [class.on]="on()[i]">{{ label }}</span>
       }
@@ -263,11 +263,11 @@ export class FusePreview {
 /** Content moves in the direction of travel: forward slides up, back slides down. */
 @Component({
   selector: 'sc-motion-preview',
-  imports: [RuSlidingNumber, RuContentSwap],
+  imports: [RubySlidingNumber, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-sliding-number class="num" [value]="at() + 1" [direction]="dir()" />
-    <ru-content-swap class="label" [key]="at()" [direction]="dir()">{{ stages[at()] }}</ru-content-swap>
+    <ruby-sliding-number class="num" [value]="at() + 1" [direction]="dir()" />
+    <ruby-content-swap class="label" [key]="at()" [direction]="dir()">{{ stages[at()] }}</ruby-content-swap>
   `,
   styles: `
     :host { display: flex; align-items: baseline; gap: 12px; }
@@ -292,13 +292,13 @@ export class MotionPreview {
 /** What the announcer reads out, polite or assertive. */
 @Component({
   selector: 'sc-services-preview',
-  imports: [RuShape, RuLayer, RuIcon, RuBadge, RuContentSwap],
+  imports: [RubyShape, RubyLayer, RubyIcon, RubyBadge, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="well" ruShape ruLayer="-1">
-      <ru-icon class="icon" [icon]="said().urgent ? alert : bell" />
-      <ru-content-swap class="text" [key]="at()" axis="y" [direction]="1">{{ said().text }}</ru-content-swap>
-      <ru-badge [tone]="said().urgent ? 'danger' : 'neutral'">{{ said().urgent ? 'Assertive' : 'Polite' }}</ru-badge>
+    <div class="well" rubyShape rubyLayer="-1">
+      <ruby-icon class="icon" [icon]="said().urgent ? alert : bell" />
+      <ruby-content-swap class="text" [key]="at()" axis="y" [direction]="1">{{ said().text }}</ruby-content-swap>
+      <ruby-badge [tone]="said().urgent ? 'danger' : 'neutral'">{{ said().urgent ? 'Assertive' : 'Polite' }}</ruby-badge>
     </div>
   `,
   styles: `
@@ -314,8 +314,8 @@ export class ServicesPreview {
     { text: '3 new messages', urgent: false },
     { text: 'Upload failed', urgent: true },
   ];
-  protected readonly bell = ruBell;
-  protected readonly alert = ruTriangleAlert;
+  protected readonly bell = rubyBell;
+  protected readonly alert = rubyTriangleAlert;
   protected readonly at = signal(0);
   protected readonly said = computed(() => this.lines[this.at()]);
 
@@ -327,13 +327,13 @@ export class ServicesPreview {
 /** One icon morphs into the next; below, pairs flip one after another. */
 @Component({
   selector: 'sc-icons-preview',
-  imports: [RuIcon],
+  imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-icon class="hero" [icon]="hero()" />
+    <ruby-icon class="hero" [icon]="hero()" />
     <div class="pairs">
       @for (pair of pairs; track $index; let i = $index) {
-        <ru-icon [icon]="pair[flipped()[i] ? 1 : 0]" />
+        <ruby-icon [icon]="pair[flipped()[i] ? 1 : 0]" />
       }
     </div>
   `,
@@ -344,13 +344,13 @@ export class ServicesPreview {
   `,
 })
 export class IconsPreview {
-  private readonly heroes: RuIconData[] = [ruPlay, ruPause, ruHeart, ruSearch, ruCheck];
-  protected readonly pairs: [RuIconData, RuIconData][] = [
-    [ruEye, ruEyeOff],
-    [ruBell, ruBellOff],
-    [ruLock, ruLockOpen],
-    [ruSun, ruMoon],
-    [ruVolume2, ruVolumeX],
+  private readonly heroes: RubyIconData[] = [rubyPlay, rubyPause, rubyHeart, rubySearch, rubyCheck];
+  protected readonly pairs: [RubyIconData, RubyIconData][] = [
+    [rubyEye, rubyEyeOff],
+    [rubyBell, rubyBellOff],
+    [rubyLock, rubyLockOpen],
+    [rubySun, rubyMoon],
+    [rubyVolume2, rubyVolumeX],
   ];
   private readonly at = signal(0);
   protected readonly hero = computed(() => this.heroes[this.at() % this.heroes.length]);

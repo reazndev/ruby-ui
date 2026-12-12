@@ -3,7 +3,7 @@
  * (either side) and it flies out and tucks in at the back; the previous card comes back over the
  * top the same way. Hovering fans the deck out like a hand.
  */
-import { RU_DURATION } from '../foundations/motion/motion';
+import { RUBY_DURATION } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import type { CarouselEngine, CarouselHost } from './carousel';
 
@@ -76,7 +76,7 @@ export class DeckStack implements CarouselEngine {
     // The card that travels: the old top going back, or the back card coming up.
     const card = slides[dir === 1 ? top : next].el;
     const out = `translate(${side * 115}%, 4%) rotate(${side * 16}deg)`;
-    const duration = this.host.motion.ms(RU_DURATION.morph * 1.15);
+    const duration = this.host.motion.ms(RUBY_DURATION.morph * 1.15);
     const back = rest(n - 1, this.fanned);
     const backOpacity = n - 1 > VISIBLE ? 0 : 1;
     if (duration) {

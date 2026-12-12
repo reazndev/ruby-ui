@@ -1,6 +1,6 @@
 // Action bar: a dark bubble above the bar that slides to the hot item and swaps its label in the direction
 // of travel. It jumps (no slide) when it appears.
-.ru-action-tip {
+.ruby-action-tip {
   --s-top: var(--gray-1000);
   --s-bot: color-mix(in oklab, var(--gray-1000), var(--gray-800) 30%);
   --s-hl: rgb(255 255 255 / calc(0.12 * var(--hl)));
@@ -32,7 +32,7 @@
   &.jump { transition: opacity var(--t-hover) var(--ease-out), transform var(--t-hover) var(--ease-out); }
   &:not(:has(kbd)) { padding-right: 10px; }
 
-  .ru-action-tip-body { display: inline-flex; align-items: center; gap: 8px; }
+  .ruby-action-tip-body { display: inline-flex; align-items: center; gap: 8px; }
   kbd {
     display: inline-grid;
     place-items: center;

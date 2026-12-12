@@ -10,19 +10,19 @@ const optionalNumber = (v: number | string | null | undefined): number | undefin
  * ground, blended in OKLab. Decorative. It draws into its own canvas, so a pixel effect around it
  * can use it as the source:
  *
- *   <canvas ruGradient></canvas>
- *   <figure ruDither><canvas ruGradient [resolution]="0.5" [grain]="0"></canvas></figure>
+ *   <canvas rubyGradient></canvas>
+ *   <figure rubyDither><canvas rubyGradient [resolution]="0.5" [grain]="0"></canvas></figure>
  *
  * It follows the motion speed (still at Instant and under reduced motion) and pauses off screen.
  */
 @Component({
-  selector: 'canvas[ruGradient]',
+  selector: 'canvas[rubyGradient]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '',
   host: { 'aria-hidden': 'true' },
   styles: ':host { display: block; width: 100%; height: 100%; }',
 })
-export class RuGradient {
+export class RubyGradient {
   /** Token names or CSS colors from the ground to the brightest light, 2 to 8 of them. */
   readonly colors = input<readonly string[]>(GRADIENT_DEFAULTS.colors);
   /** Fine film grain at device-pixel size, 0 to 1. */

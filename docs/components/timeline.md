@@ -1,8 +1,8 @@
 ---
 name: Timeline
 group: Data display
-classes: [RuTimeline, RuTimelineItem]
-selectors: [ru-timeline, ru-timeline-item]
+classes: [RubyTimeline, RubyTimelineItem]
+selectors: [ruby-timeline, ruby-timeline-item]
 showcase: /data-timeline
 summary: A vertical list of dated events joined by a connector line; reach for it for an activity log or a history of changes
 layer: +1 (the badges look only; the rail has none)
@@ -24,16 +24,16 @@ time on each item.
 ## Quick start
 
 ```ts
-import { RuTimeline, RuTimelineItem, ruCheck } from '@reazndev/ruby-ui';
-// imports: [RuTimeline, RuTimelineItem]
+import { RubyTimelineImports, rubyCheck } from '@reazndev/ruby-ui';
+// imports: [RubyTimelineImports]
 ```
 
 ```html
-<ru-timeline [loading]="!events().length">
+<ruby-timeline [loading]="!events().length">
   @for (e of events(); track e.id) {
-    <ru-timeline-item [time]="e.at" [icon]="ruCheck">{{ e.text }}</ru-timeline-item>
+    <ruby-timeline-item [time]="e.at" [icon]="rubyCheck">{{ e.text }}</ruby-timeline-item>
   }
-</ru-timeline>
+</ruby-timeline>
 ```
 
 ## API
@@ -41,8 +41,8 @@ import { RuTimeline, RuTimelineItem, ruCheck } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-timeline` (RuTimeline) | `look: 'badges' \| 'rail' = 'badges'`<br>from primitive: step, loading, ruSkeletonDelay, ruSkeletonMinDuration, ruSkeletonFrom |
-| `ru-timeline-item` (RuTimelineItem) | `time: RuTimeInput = required`<br>`icon: RuIconData = –` |
+| `ruby-timeline` (RubyTimeline) | `look: 'badges' \| 'rail' = 'badges'`<br>from primitive: step, loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom |
+| `ruby-timeline-item` (RubyTimelineItem) | `time: RubyTimeInput = required`<br>`icon: RubyIconData = –` |
 <!-- api:end -->
 
 ## Options
@@ -56,24 +56,24 @@ import { RuTimeline, RuTimelineItem, ruCheck } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Activity with icons, newest first -->
-<ru-timeline>
-  <ru-timeline-item [time]="deployedAt" [icon]="ruCheck">Deployed to production</ru-timeline-item>
-  <ru-timeline-item [time]="taggedAt" [icon]="ruTag">Tagged v0.4.0</ru-timeline-item>
-</ru-timeline>
+<ruby-timeline>
+  <ruby-timeline-item [time]="deployedAt" [icon]="rubyCheck">Deployed to production</ruby-timeline-item>
+  <ruby-timeline-item [time]="taggedAt" [icon]="rubyTag">Tagged v0.4.0</ruby-timeline-item>
+</ruby-timeline>
 
 <!-- Dense log, no icons -->
-<ru-timeline look="rail" [step]="20">
+<ruby-timeline look="rail" [step]="20">
   @for (row of log; track row.id) {
-    <ru-timeline-item [time]="row.at">{{ row.text }}</ru-timeline-item>
+    <ruby-timeline-item [time]="row.at">{{ row.text }}</ruby-timeline-item>
   }
-</ru-timeline>
+</ruby-timeline>
 
 <!-- Loading: bones over the list, sample rows while there are no events yet -->
-<ru-timeline [loading]="loading()">
+<ruby-timeline [loading]="loading()">
   @for (e of events(); track e.id) {
-    <ru-timeline-item [time]="e.at" [icon]="ruCheck">{{ e.text }}</ru-timeline-item>
+    <ruby-timeline-item [time]="e.at" [icon]="rubyCheck">{{ e.text }}</ruby-timeline-item>
   }
-</ru-timeline>
+</ruby-timeline>
 ```
 
 ## Design advice
