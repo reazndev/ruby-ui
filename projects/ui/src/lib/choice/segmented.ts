@@ -43,7 +43,7 @@ import { RU_TOGGLE_HOST, RuToggle, RuToggleHost } from './toggle';
   ],
   host: { class: 'ru-segmented ru-toggles', 'data-layer': '-1' },
   template: `
-    <span class="ru-toggles-thumb" [ruIndicator]="active()" ruShape ruLayer="1" ruPaint="control"></span>
+    <span class="ru-toggles-thumb" [ruIndicator]="active()" ruShape ruLayer="1" ruPaint="quiet"></span>
     <ng-content />
   `,
   styleUrl: './toggles.scss',

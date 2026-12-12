@@ -113,7 +113,7 @@ export function segmentKey(spec: RuSegmentSpec, value: number | null, buffer: st
   },
   template: `
     @if (look() === 'thumb') {
-      <span class="ru-segment-thumb" [ruIndicator]="focusedEl()" ruShape data-layer="1" data-paint="control"></span>
+      <span class="ru-segment-thumb" [ruIndicator]="focusedEl()" ruShape data-layer="1" data-paint="quiet"></span>
     }
     @for (spec of specs(); track spec.key; let i = $index) {
       <span

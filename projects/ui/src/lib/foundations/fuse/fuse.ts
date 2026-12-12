@@ -374,7 +374,7 @@ export class RuFuse {
   readonly items = input<readonly ElementInput[] | string>([]);
   /** Which items are on: boolean array, CSS selector matched per item, or null for all on. */
   readonly on = input<readonly boolean[] | string | null>(null);
-  /** Surface paint: `+1` layer paint (`control`, `float`, `primary`), `well`, `tint`, or `none`. */
+  /** Surface paint: `+1` layer paint (`control`, `quiet`, `float`, `primary`), `well`, `tint`, or `none`. */
   readonly paint = input<RuFusePaint>('control');
   /** Stacking axis; `auto` detects horizontal vs vertical from the items' layout. */
   readonly orientation = input<RuFuseOrientation>('auto');

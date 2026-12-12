@@ -55,7 +55,7 @@ import { RuLayer, RuShape } from '../foundations/shape';
         <span class="ru-skeleton-sweep"></span>
       }
     </span>
-    <span class="ru-otp-thumb" [ruIndicator]="activeCell()" ruShape ruLayer="1" ruPaint="control"></span>
+    <span class="ru-otp-thumb" [ruIndicator]="activeCell()" ruShape ruLayer="1" ruPaint="quiet"></span>
     @for (i of cells(); track i) {
       @if (separatorBefore(i)) {
         <span class="ru-otp-sep" aria-hidden="true"></span>

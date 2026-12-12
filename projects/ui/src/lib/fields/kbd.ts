@@ -4,7 +4,7 @@ import { RuIcon, RuIconData, ruDelete } from '../icons';
 import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSpoken } from './shortcut';
 
 /**
- * A keyboard shortcut hint: one raised keycap per key. `mod` shows ⌘ on Apple platforms and Ctrl
+ * A keyboard shortcut hint: one quiet keycap per key. `mod` shows ⌘ on Apple platforms and Ctrl
  * elsewhere. Each key pushes in while the user holds it, so the hint answers the keyboard.
  *
  *   <ru-kbd keys="mod+k" />
@@ -27,7 +27,7 @@ const KEY_ICONS: Record<string, RuIconData> = { backspace: ruDelete };
   template: `
     <span class="ru-kbd-spoken">{{ spoken() }}</span>
     @for (key of keys(); track $index) {
-      <kbd class="ru-kbd-key" ruShape ruLayer="1" ruPaint="control" aria-hidden="true" [attr.data-press]="held().includes(key.name) ? '' : null">
+      <kbd class="ru-kbd-key" ruShape ruLayer="1" ruPaint="quiet" aria-hidden="true" [attr.data-press]="held().includes(key.name) ? '' : null">
         @if (key.icon; as icon) {
           <ru-icon [icon]="icon" />
         } @else {

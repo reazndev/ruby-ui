@@ -125,7 +125,7 @@
   .ru-tab-list { @include shape.paint('n1'); display: inline-flex; box-sizing: border-box; max-width: 100%; padding: 3px; border-radius: var(--r); }
   .ru-tab-scroll { border-radius: inherit; }
   .ru-tab-track { min-width: 0; }
-  .ru-tabs-thumb { @include shape.paint('p1'); }
+  .ru-tabs-thumb { @include shape.quiet-paint; }
 }
 .ru-tabs[data-variant='ghost'] {
   .ru-tabs-thumb { @include shape.paint('n1'); }

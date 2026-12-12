@@ -60,8 +60,8 @@
   // The quiet button tints with the text color, which on ruby reads as a dark smear: here it is
   // a light pill with ruby text, the one bright thing on the band.
   .ru-cta-actions .ru-btn[data-paint='quiet'] {
-    --btn-quiet: var(--ruby-on);
-    --btn-quiet-hover: color-mix(in oklab, var(--ruby-on) 88%, var(--ruby-800));
+    --quiet-fill: var(--ruby-on);
+    --quiet-fill-hover: color-mix(in oklab, var(--ruby-on) 88%, var(--ruby-800));
     color: var(--ruby-800);
   }
 }

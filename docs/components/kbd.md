@@ -4,14 +4,14 @@ group: Foundations
 classes: [RuKbd]
 selectors: [ru-kbd]
 showcase: /field-kbd
-summary: A keyboard shortcut hint of raised keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held
-layer: +1 (raised keycaps, control paint)
+summary: A keyboard shortcut hint of quiet keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held
+layer: +1 (flat keycaps, quiet paint)
 related: [hotkey, menu, command-menu, button]
 ---
 
 # Kbd
 
-A keyboard shortcut hint drawn as one raised keycap per key. Inside a menu row it drops the caps and reads as quiet text. Backspace draws the icon set's delete icon instead of the ⌫ glyph. `mod` shows ⌘ on Apple platforms and
+A keyboard shortcut hint drawn as one flat keycap per key, with corners concentric to the field or row it sits in. Inside a menu row it drops the caps and reads as quiet text. Backspace draws the icon set's delete icon instead of the ⌫ glyph. `mod` shows ⌘ on Apple platforms and
 Ctrl elsewhere, and a key pushes in while the user holds it.
 
 ## Use it when / not when

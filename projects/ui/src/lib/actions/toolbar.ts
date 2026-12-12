@@ -96,7 +96,7 @@ const LAYER: Record<RuBarSurface, RuLayerLevel | null> = { well: -1, none: null 
 @Component({
   selector: 'ru-toolbar',
   imports: [RuFuse],
-  template: '<ru-fuse [items]="itemSelector" [on]="raisedSelector" [maxGap]="1" /><ng-content />',
+  template: '<ru-fuse [items]="itemSelector" [on]="raisedSelector" [maxGap]="1" paint="quiet" /><ng-content />',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpToolbar, inputs: ['ngpToolbarOrientation: orientation'] }, RuShape],

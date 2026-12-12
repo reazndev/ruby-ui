@@ -60,7 +60,7 @@ tab = 'usage';
 | `variant` | Looks like | Use it for |
 |---|---|---|
 | `well` (default) | Joined: the panel is a −1 well and the active tab melts into it with two concave corners | The main view of an object, on a page |
-| `pill` | Light: a −1 tray with a raised thumb that slides between tabs, panel on the ground below | Sections of a page, settings-style views |
+| `pill` | Light: a −1 tray with a quiet thumb that slides between tabs, panel on the ground below | Sections of a page, settings-style views |
 | `ghost` | Light: no tray, a −1 thumb under the active tab, a hover pill that follows the pointer | Secondary tabs in dense areas |
 
 - `fill`: the frame and the active panel take the height the parent gives. Use it in a fixed-height
