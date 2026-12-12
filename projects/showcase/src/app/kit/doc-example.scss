@@ -54,21 +54,27 @@
   &::-webkit-scrollbar { display: none; }
 }
 
-:host ::ng-deep .source.brief:has(> .more.folded) .ruby-code > code {
-  mask-image: linear-gradient(currentColor calc(100% - 2lh), transparent);
-}
-
-// Leave room to scroll the last line clear of the toggle.
-:host ::ng-deep .source:has(> .more) {
-  .ruby-code-line:last-child { padding-inline-end: 124px; }
-  &.brief .ruby-code-line:last-child { padding-inline-end: 156px; }
+// Count source lines after the code block normalizes indentation and blank edges.
+$preview-lines: 12;
+:host ::ng-deep .source ruby-code-block {
+  &.folded .ruby-code-line:nth-child(n + #{$preview-lines + 1}) { display: none; }
+  &:has(.ruby-code-line:nth-child(#{$preview-lines + 1})) {
+    & + .more { display: flex; }
+    &.folded .ruby-code > code {
+      mask-image: linear-gradient(black calc(100% - 2lh), transparent);
+    }
+    &:not(.folded) .ruby-code-line:last-child { padding-inline-end: 128px; }
+  }
 }
 
 .more {
+  display: none;
   position: absolute;
   inset-inline-end: 16px;
   bottom: 12px;
-  display: flex;
+  border-radius: var(--r);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 
   button ::ng-deep ruby-icon { transition: rotate var(--t-move) var(--ease-out); }
   button[aria-expanded='true'] ::ng-deep ruby-icon { rotate: 180deg; }
@@ -77,8 +83,8 @@
 @media (max-width: 600px) {
   .preview { padding: 24px 14px; }
   :host ::ng-deep .source {
-    &.brief .ruby-code > code { min-width: 0; }
-    &.brief .ruby-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ruby-code > code { min-width: 0; }
+    .ruby-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
     .ruby-code { font-size: 12px; }
     .ruby-code-frame { --code-pad: 8px; }
     .ruby-code-no { padding-right: 10px; }

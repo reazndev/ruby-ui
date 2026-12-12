@@ -1,15 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   RubyButton,
-  RubyButtonSize,
-  RubyButtonVariant,
   RubyLayer,
-  RubySegmented,
   RubyShape,
-  RubySwitch,
-  RubyToggle,
   rubyArrowRight,
-  rubyPlus,
   rubyTrash2,
   rubyUpload,
 } from '@reazndev/ruby-ui';
@@ -17,7 +11,7 @@ import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-button-page',
-  imports: [SC_KIT, RubyButton, RubyShape, RubyLayer, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyButton, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Button" lede="Use a button to run an action, submit a form or open a dialog.">
@@ -88,39 +82,6 @@ import { SC_KIT } from '../../kit/kit';
         <button rubyButton variant="ghost" disabled>Skip</button>
         <button rubyButton variant="danger" disabled="soft">Delete</button>
       </sc-section>
-
-      <sc-section title="Playground">
-        <div class="controls">
-          <ruby-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant">
-            <button rubyToggle="primary">Primary</button>
-            <button rubyToggle="secondary">Secondary</button>
-            <button rubyToggle="ghost">Ghost</button>
-            <button rubyToggle="danger">Danger</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
-            <button rubyToggle="sm">Sm</button>
-            <button rubyToggle="md">Md</button>
-            <button rubyToggle="lg">Lg</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="showIcon">Icon</ruby-switch>
-          <ruby-switch [(checked)]="tweakLoading">Loading</ruby-switch>
-          <ruby-switch [(checked)]="tweakDisabled">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <button
-              rubyButton
-              [variant]="variant()"
-              [size]="size()"
-              [icon]="showIcon() ? plus : null"
-              [loading]="tweakLoading()"
-              [disabled]="tweakDisabled()"
-            >
-              Save changes
-            </button>
-          </div>
-        </div>
-      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -128,23 +89,13 @@ import { SC_KIT } from '../../kit/kit';
     .surface { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-card); }
     .tag { font-size: 12px; font-weight: 500; color: var(--fg-3); }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-    .stage { display: flex; align-items: center; min-height: 44px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   `,
 })
 export class ActButtonPage {
-  protected readonly plus = rubyPlus;
   protected readonly trash = rubyTrash2;
   protected readonly upload = rubyUpload;
   protected readonly arrow = rubyArrowRight;
   protected readonly loading = signal(false);
-
-  protected readonly variant = signal<RubyButtonVariant>('secondary');
-  protected readonly size = signal<RubyButtonSize>('md');
-  protected readonly showIcon = signal(false);
-  protected readonly tweakLoading = signal(false);
-  protected readonly tweakDisabled = signal(false);
 
   protected load(): void {
     this.loading.set(true);

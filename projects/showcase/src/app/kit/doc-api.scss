@@ -1,14 +1,15 @@
 :host, .group { display: block; min-width: 0; }
 .groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
-code { font: 14px/1.5 var(--font-mono, ui-monospace, monospace); overflow-wrap: anywhere; }
+code { font: 15px/1.5 var(--font-mono, ui-monospace, monospace); overflow-wrap: anywhere; }
 h3 code { font-size: inherit; font-weight: inherit; }
 
 .reference {
-  --columns: minmax(0, 32%) minmax(0, 1fr) 16px;
+  --columns: minmax(0, 24%) minmax(0, 1fr) 16px;
   --gutter: 16px;
+  --inset: 6px;
   border-radius: var(--r-card);
-  padding: 6px;
+  padding: var(--inset);
 }
 .table-head, .member-trigger, dl > div {
   display: grid;
@@ -18,26 +19,67 @@ h3 code { font-size: inherit; font-weight: inherit; }
 }
 .table-head, .member-trigger { padding: 11px var(--gutter); }
 .table-head, dt { color: var(--fg-3); font-size: 14px; }
-.member-trigger { width: 100%; margin: 0; border-radius: calc(var(--r-card) - 6px); }
-.member-trigger:focus-visible { outline-offset: -2px; }
-.member { border-radius: calc(var(--r-card) - 6px); transition: background-color var(--t-hover) var(--ease-out); }
-.member:has([data-open]) { background: var(--deep-n1-bot); }
-.name { color: var(--blue-900); }
-.default { color: var(--orange-900); }
+// Clip the hover fill to the whole row so the seam stays straight as details slide open.
+.member {
+  overflow: clip;
+  border-radius: calc(var(--r-card) - var(--inset));
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+.member[data-open] { background: var(--deep-n1-bot); }
+.member:has(> .member-trigger:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+.member-trigger { width: 100%; margin: 0; border-radius: 0; outline: none; }
+.name { color: var(--blue-900); font-weight: 600; }
 .details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
   padding: 14px var(--gutter) 16px;
   border-top: 1px solid var(--row-line);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
-p { margin: 0 0 14px; overflow-wrap: anywhere; }
-p code { color: var(--blue-900); }
-dl { display: grid; gap: 6px; margin: 0; }
-dl > div { align-items: baseline; }
+p { margin: 0; overflow-wrap: anywhere; }
+p code {
+  padding: 2px 4px;
+  border-radius: var(--inset);
+  background: var(--selected-fill);
+  box-shadow: inset 0 0 0 1px var(--row-line);
+  font-size: 0.88em;
+  box-decoration-break: clone;
+}
+dl { display: grid; gap: 7px; margin: 0; }
 dd { grid-column: 2 / -1; min-width: 0; margin: 0; }
+
+:host ::ng-deep .details {
+  .ruby-code-well {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding-inline-end: 8px;
+    --s-top: var(--g0-top);
+    --s-bot: var(--g0-bot);
+    --s-ring: var(--row-line);
+    --s-inset: transparent;
+    border-radius: calc(var(--r-card) - var(--inset));
+  }
+  .ruby-code-copy { position: relative; inset: auto; grid-area: 1 / 2; }
+  .ruby-code-body { grid-area: 1 / 1; }
+  .ruby-code { font-size: 14px; line-height: 1.5; }
+  .ruby-code > code { min-width: 0; }
+  .ruby-code-well .ruby-code > code > .ruby-code-line:first-child,
+  .ruby-code-line { padding-inline-end: 8px; }
+  .ruby-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .t-punct { color: var(--fg-3); }
+  .t-type, .t-keyword, .t-number, .t-tag { color: var(--orange-900); }
+  .t-attr { color: var(--fg-2); }
+  .t-string { color: var(--teal-900); }
+}
 @media (max-width: 600px) {
-  .reference { --columns: minmax(0, 44%) minmax(0, 1fr) 16px; --gutter: 10px; }
+  .reference { --columns: minmax(0, 40%) minmax(0, 1fr) 16px; --gutter: 10px; }
   .table-head, .member-trigger, dl > div { gap: 8px; }
-  code { font-size: 12px; }
-  .details { font-size: 14px; }
+  code, :host ::ng-deep .details .ruby-code { font-size: 12px; }
+  :host ::ng-deep .details .ruby-code-frame { --code-pad: 10px; }
+  .details { gap: 12px; font-size: 14px; }
 }

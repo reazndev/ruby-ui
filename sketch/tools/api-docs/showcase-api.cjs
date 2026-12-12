@@ -10,6 +10,16 @@ const records = new Map(out.map((item) => [item.cls, item]));
 
 // The primitive declarations describe types, but defaults can come from ruby-ui providers.
 const notes = {
+  RubyButton: {
+    size: { description: 'Use `sm` for compact controls, `md` for standard actions and `lg` for a larger target.' },
+    variant: { description: 'Use `primary` for the main action and `secondary` for supporting actions. Choose `ghost` for a transparent background, `float` over media or `danger` for destructive actions.' },
+    type: {
+      description: 'Sets the native `type` on a `<button>`. Use `submit` to send a form or `reset` to restore its initial values. Links ignore this input.',
+      example: '<button rubyButton type="submit">Save</button>',
+    },
+    icon: { description: 'Places an icon before the label. Use `iconEnd` to put it after the label.' },
+    iconEnd: { description: 'Places an icon after the label.' },
+  },
   RubyAccordion: {
     look: { description: 'Use stack for separate cards, tray for a shared panel or compact for short settings rows.' },
     type: { defaultValue: "'single'", description: 'Choose whether one item or several items can stay open.' },
@@ -113,7 +123,7 @@ function buildReferences() {
       if (!page.api.some((item) => item.selector === group.selector)) page.api.push(group);
     }
   }
-  result['field-textarea'] = result['field-input'];
+  result['field-textarea'] = structuredClone(result['field-input']);
   return result;
 }
 

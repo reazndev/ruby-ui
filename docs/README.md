@@ -22,11 +22,12 @@ Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
 
 Install ruby-ui once per app. The Installation page covers npm and the global SCSS import.
 Try the controls on the homepage. Select a component name to open its examples.
-Each preview starts with a short template. The TypeScript tab shows what to import and
-which fields or methods the example uses. The `// imports:` comment lists what to add to your
-component's `imports` array. Choose **Show full code** to see the complete
-Angular files. The settings above each preview stay out of the code. Copy takes the selected
-tab in the current view. Expand a property under API reference for its type and default.
+The Template and TypeScript tabs show the first 12 lines of each file. Choose **Show more**
+to reveal the remaining lines. Copy takes the entire selected file, even when the example is
+collapsed. The settings above each preview stay out of the code.
+
+Under API reference, a `?` marks an optional input. Expand a property to see its full type,
+default value and a copyable Angular example when one is available.
 
 Import a component family such as `RubyCardImports` once in your component's `imports` array.
 It includes `RubyCard` and `RubyCardAction`. You can still import each part separately.

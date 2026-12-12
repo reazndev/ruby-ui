@@ -498,7 +498,6 @@ const variants = {
   <button rubyButton>Cancel</button>
   <button rubyButton variant="primary">Save</button>
 </div>`,
-    Playground: '<button rubyButton variant="primary" size="lg">Save changes</button>',
   },
   'choice-switch': { Playground: '<ruby-switch [(checked)]="on">Auto-deploy</ruby-switch>' },
   'choice-slider': { Playground: '<ruby-slider [(value)]="one" label="Volume" />' },

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, input, signal } from '@angular/core';
 import {
   RubyAnimateHeight,
   RubyButton,
@@ -10,6 +10,8 @@ import {
   rubyChevronDown,
 } from '@reazndev/ruby-ui';
 
+const REPEAT_RADIUS = 6;
+
 interface ExampleFiles {
   html: string;
   ts: string;
@@ -20,8 +22,6 @@ export interface DocSource extends ExampleFiles {
   full?: ExampleFiles;
 }
 
-const VISIBLE_LINES = 9;
-
 @Component({
   selector: 'sc-doc-example',
   imports: [RubyAnimateHeight, RubyButton, RubyCodeBlock, RubyCopyButton, RubyLayer, RubySegmentedImports, RubyShape],
@@ -30,7 +30,7 @@ const VISIBLE_LINES = 9;
     <div class="frame" rubyShape rubyLayer="0">
       <div class="preview"><ng-content /></div>
       @if (source()) {
-        <div class="source" [class.brief]="!expanded()" rubyShape rubyLayer="-1">
+        <div class="source" rubyShape rubyLayer="-1">
           <div class="tools">
             <ruby-segmented [value]="lang()" (valueChange)="select($event)" aria-label="Example code">
               <button rubyToggle="html"><img src="logos/html5.svg" alt="" width="16" height="16" />Template</button>
@@ -38,43 +38,83 @@ const VISIBLE_LINES = 9;
             </ruby-segmented>
             <button rubyCopyButton size="sm" [value]="code()" aria-label="Copy code"></button>
           </div>
-          <div rubyAnimateHeight>
-            <ruby-code-block [code]="shown()" [lang]="lang()" [copyable]="false" />
-          </div>
-          @if (canExpand()) {
-            <div class="more" [class.folded]="folded()">
+          <div #codeArea rubyAnimateHeight>
+            <ruby-code-block [class.folded]="!expanded()" [code]="code()" [lang]="lang()" [copyable]="false" />
+            <div class="more">
               <button rubyButton size="sm" [iconEnd]="chevron" [attr.aria-expanded]="expanded()"
-                (click)="expanded.set(!expanded())">{{ expanded() ? 'Show less' : 'Show full code' }}</button>
+                (click)="toggle($event, codeArea)">{{ expanded() ? 'Show less' : 'Show more' }}</button>
             </div>
-          }
+          </div>
         </div>
       }
     </div>
   `,
   styleUrl: './doc-example.scss',
 })
-export class ScDocExample {
+export class ScDocExample implements OnDestroy {
   readonly source = input<DocSource>();
   protected readonly lang = signal<'html' | 'ts'>('html');
   protected readonly expanded = signal(false);
-  private readonly brief = computed(() => {
-    const example = this.source();
-    return this.lang() === 'ts' ? example?.snippet ?? example?.ts ?? '' : example?.html ?? '';
-  });
-  private readonly complete = computed(() => {
+  protected readonly code = computed(() => {
     const example = this.source();
     return (example?.full ?? example)?.[this.lang()] ?? '';
   });
-  protected readonly code = computed(() => this.expanded() ? this.complete() : this.brief());
-  private readonly lines = computed(() => this.brief().split('\n'));
-  private readonly long = computed(() => this.lines().length > VISIBLE_LINES + 3);
-  protected readonly canExpand = computed(() => this.expanded() || this.long() || this.brief() !== this.complete());
-  protected readonly folded = computed(() => this.long() && !this.expanded());
-  protected readonly shown = computed(() => this.folded() ? this.lines().slice(0, VISIBLE_LINES).join('\n') : this.code());
   protected readonly chevron = rubyChevronDown;
+
+  private repeat?: AbortController;
+
+  protected toggle(event: MouseEvent, area: HTMLElement): void {
+    this.repeat?.abort();
+    this.expanded.update((open) => !open);
+    if (!this.expanded() || !event.detail || event.button !== 0) return;
+    const mouse = event instanceof PointerEvent ? event.pointerType === 'mouse' : matchMedia('(hover: hover)').matches;
+    if (!mouse) return;
+
+    // Firefox rounds click coordinates but reports fractional pixels on pointermove.
+    const x = Math.round(event.clientX);
+    const y = Math.round(event.clientY);
+    const nearby = (e: MouseEvent) =>
+      Math.hypot(Math.round(e.clientX) - x, Math.round(e.clientY) - y) <= REPEAT_RADIUS;
+
+    // The button moves down. Keep its old click point usable until the pointer leaves it.
+    const repeat = new AbortController();
+    this.repeat = repeat;
+    const { signal } = repeat;
+    const clear = () => repeat.abort();
+    area.style.cursor = 'pointer';
+    area.title = 'Click again to show less';
+    signal.addEventListener('abort', () => {
+      area.style.removeProperty('cursor');
+      area.removeAttribute('title');
+      this.repeat = undefined;
+    });
+
+    area.addEventListener('pointermove', (e) => {
+      if (!nearby(e)) clear();
+    }, { signal });
+    area.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !nearby(e)) clear();
+    }, { signal });
+    area.addEventListener('click', (e) => {
+      clear();
+      if (e.detail && nearby(e) && !(e.target as Element).closest('button')) this.expanded.set(false);
+    }, { signal, capture: true });
+    area.addEventListener('pointerleave', clear, { signal });
+    area.addEventListener('pointercancel', clear, { signal });
+    window.addEventListener('scroll', clear, { signal, capture: true });
+    window.addEventListener('keydown', clear, { signal });
+    window.addEventListener('resize', clear, { signal });
+    window.addEventListener('blur', clear, { signal });
+  }
+
+  ngOnDestroy(): void {
+    this.repeat?.abort();
+  }
 
   protected select(lang: 'html' | 'ts' | null): void {
     if (!lang || this.lang() === lang) return;
+    this.repeat?.abort();
     this.lang.set(lang);
+    this.expanded.set(false);
   }
 }

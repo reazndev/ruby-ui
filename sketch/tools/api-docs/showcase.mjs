@@ -3,7 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { format } from 'prettier';
-import { ImplicitReceiver, RecursiveAstVisitor, parseTemplate } from '@angular/compiler';
+import {
+  CssSelector, ImplicitReceiver, RecursiveAstVisitor, SelectorMatcher,
+  TmplAstElement, createCssSelectorFromNode, parseTemplate,
+} from '@angular/compiler';
 import './extract.cjs';
 import { usageFor } from './usage.mjs';
 import { buildReferences } from './showcase-api.cjs';
@@ -327,11 +330,45 @@ async function examplesFor(route, { src, component, html: template }) {
   return examples;
 }
 
+// Match each binding to a short usage from this page. A nested button's size, for
+// example, belongs to the button, not to the card around it.
+async function addMemberExamples(api, examples) {
+  const matcher = new SelectorMatcher();
+  for (const group of api) matcher.addSelectables(CssSelector.parse(group.selector), group.members);
+  for (const { html } of examples) {
+    const { nodes } = parseTemplate(html, 'example.html');
+    for (const node of descendants(nodes)) {
+      if (!(node instanceof TmplAstElement)) continue;
+      const source = dedent(' '.repeat(node.sourceSpan.start.col) + node.sourceSpan.toString());
+      if (source.length > 260 || source.split('\n').length > 7 || source.includes('<sc-')) continue;
+      matcher.match(createCssSelectorFromNode(node), (_, members) => {
+        const inputs = [...node.attributes, ...node.inputs];
+        for (const member of members) {
+          const bindings = member.kind === 'output' ? node.outputs : inputs;
+          if (!bindings.some((binding) => binding.name === member.name)) continue;
+          if (!member.example || source.length < member.example.length) member.example = source;
+        }
+      });
+    }
+  }
+  for (const { members } of api) {
+    for (const member of members) {
+      if (!member.example) continue;
+      member.example = (await format(member.example, {
+        parser: 'angular', printWidth: 76, singleQuote: true, htmlWhitespaceSensitivity: 'ignore',
+      })).trimEnd();
+    }
+  }
+}
+
 const docs = {};
 for (const [folder, page] of documents) {
   if (['home', 'changelog', 'installation'].includes(folder)) continue;
   const examples = await examplesFor(folder, page);
-  if (Object.keys(examples).length) docs[folder] = { examples, ...references[folder] };
+  if (!Object.keys(examples).length) continue;
+  const reference = references[folder];
+  if (reference?.api) await addMemberExamples(reference.api, Object.values(examples));
+  docs[folder] = { examples, ...reference };
 }
 const output = path.join(root, 'public/component-docs.json');
 // Keep one page per line so a change to a single example produces a small diff.
