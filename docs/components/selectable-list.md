@@ -102,7 +102,9 @@ the selection is whatever it holds, so seed it to preselect.
 - Each option gets `aria-selected`; the list needs a name, so pass `aria-label` (or
   `aria-labelledby`) on `ru-selectable-list`.
 - Motion: the hover fill follows the pointer with no dead zones, and neighbouring selected rows
-  fuse or split as selections change. Instant turns the transitions off.
+  fuse or split as selections change. A pressed row deepens its fill instead of pushing, so it stays
+  with the fused selection. Long labels and hints fade out at the edge instead of ending in "…".
+  Instant turns the transitions off.
 
 ## Gotchas
 

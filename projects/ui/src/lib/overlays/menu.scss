@@ -190,6 +190,12 @@
   border-radius: var(--row-r);
   animation: ru-menu-highlight-in var(--t-hover) var(--ease-out);
 }
+// Rows keep still (their label sits over this separate highlight), so a press deepens the
+// highlight instead. Checkbox and radio rows keep the menu open and need this feedback most.
+.ru-menu-surface:has(.ru-menu-item[data-press]:not([data-disabled])) > .ru-menu-highlight {
+  --s-top: var(--selected-fill-hot);
+  --s-bot: var(--selected-fill-hot);
+}
 @keyframes ru-menu-highlight-in {
   from { opacity: 0; }
 }

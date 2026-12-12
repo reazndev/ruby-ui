@@ -21,6 +21,7 @@ Tokens: `--t-press --t-hover --t-move --t-enter --t-morph`. JavaScript uses `ms(
 | --- | --- | --- |
 | `--ease-out` | `cubic-bezier(.23, 1, .32, 1)` | Entering, reacting to input |
 | `--ease-io` | `cubic-bezier(.65, 0, .35, 1)` | Moving from one item to another |
+| `--ease-drawer` | `cubic-bezier(.32, .72, 0, 1)` | Drawers and sheets sliding in |
 
 Every move stops at its target. If the target changes mid-move, `RuSpring` starts the next
 ease-out from the current position. It discards the old velocity so the move can reverse at once.
@@ -40,6 +41,8 @@ use the same curve. Existing bounce arguments have no effect.
    (`motionBlur`, an SVG `feGaussianBlur` with `stdDeviation="x 0"`). Keep it a smear: about
    1.2px on text and up to 1.8px on moving surfaces.
 4. **Easing.** Item-to-item moves use `--ease-io`. Entrances and reactions use `--ease-out`.
+   Moves the keyboard started land at once (`lastModality()` in `foundations/interactions`): a
+   held arrow key must never trail behind a sliding highlight.
 5. **No dead zones.** In toolbars, menus and tab bars the nearest item is always hovered
    (`hoverZone`). Gaps stay visible; only hit detection changes.
 6. **Push in, never move.** Nothing moves up or down on hover or press. Hover brightens, tightens
@@ -54,7 +57,9 @@ use the same curve. Existing bounce arguments have no effect.
    drags them.
 7. **Popups stay on top.** A surface holding an open popup rises above its siblings.
 8. **Instant works.** At speed 0 every state change is immediate and nothing breaks.
-9. **Off screen stops.** Canvases, marquees, text loops and other script-driven loops pause when they
+9. **Staggers stay short.** A group's last item starts within 360 ms at speed ×1
+   (`RU_STAGGER_BUDGET`, `staggerStep()`); long groups close the gap between items.
+10. **Off screen stops.** Canvases, marquees, text loops and other script-driven loops pause when they
    leave the viewport or the tab is hidden. Pure CSS loops such as the text shimmer are left to the
    browser. The showcase's live previews return to their resting state when
    their card leaves view, so they never come back mid-animation.

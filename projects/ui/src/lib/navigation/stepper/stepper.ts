@@ -19,6 +19,7 @@ import {
 } from '@angular/core';
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
 import { RuButton } from '../../actions/button';
+import { RuInteractive } from '../../foundations/interactions/interactive';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
 
@@ -47,7 +48,7 @@ export class RuStep extends CdkStep {}
  */
 @Component({
   selector: 'ru-stepper',
-  imports: [NgTemplateOutlet, CdkStepHeader, RuButton],
+  imports: [NgTemplateOutlet, CdkStepHeader, RuButton, RuInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './stepper.scss',
@@ -58,6 +59,8 @@ export class RuStep extends CdkStep {}
         <button
           cdkStepHeader
           class="ru-step-head"
+          ruInteractive
+          [ruInteractiveDisabled]="!step.isNavigable()"
           role="tab"
           [id]="_getStepLabelId(i)"
           [attr.aria-label]="step.label"

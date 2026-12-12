@@ -107,5 +107,6 @@ import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
 - Drags do not start in `input`, `textarea`, `select`, `contenteditable` or `data-no-drag`
   elements. Put a slider or map behind `data-no-drag` if it must take its own gestures.
 - A drag does not start while the content is scrolled down. Scroll first.
+- One finger drags. A second finger on the sheet is ignored until the first lets go.
 - Write snap points smallest first. The drawer snaps through them in the order given.
 - Give the sheet a name: either `label` or a `ruDialogTitle` inside it.

@@ -107,10 +107,10 @@ const TIP_GAP = 14;
         }
         <ng-content select="[ruChartMarks]" />
         @if (chart.hover === 'x' && anchor(); as a) {
-          <line class="ru-chart-cross" [attr.x1]="a[0]" [attr.x2]="a[0]" [attr.y1]="plot().y" [attr.y2]="plot().y + plot().h" />
+          <line class="ru-chart-cross" x1="0" x2="0" [attr.y1]="plot().y" [attr.y2]="plot().y + plot().h" [style.translate]="a[0] + 'px 0'" />
         }
         @for (d of chart.cursor(); track $index) {
-          <circle class="ru-chart-cursor" [attr.cx]="d.x" [attr.cy]="d.y" r="4" [style.--c]="color(d.slot)" />
+          <circle class="ru-chart-cursor" r="4" [style.translate]="d.x + 'px ' + d.y + 'px'" [style.--c]="color(d.slot)" />
         }
       </svg>
       <ng-content select="[ruChartOverlay]" />

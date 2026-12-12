@@ -1,5 +1,6 @@
 @use '../../../styles/interactions';
 @use '../../../styles/shape';
+@use '../../../styles/text';
 
 // Calendar: a month grid. Day cells use plain CSS circles and rounded squares (there are 42 of
 // them and circles stay round anyway); the card and the range band are drawn by the shape engine.
@@ -51,8 +52,7 @@
   margin: 0;
   font: 600 14px/1.2 var(--font);
   letter-spacing: -0.005em;
-  overflow: hidden;
-  white-space: nowrap;
+  @include text.truncate;
 }
 .ru-cal-nav {
   display: inline-grid;
@@ -69,9 +69,9 @@
   transition:
     background-color var(--t-hover) var(--ease-out),
     interactions.$push-transition;
-  @include interactions.push(':hover', ':active');
+  @include interactions.push;
 
-  &:hover {
+  &#{interactions.$hover} {
     background: var(--hover-fill);
   }
   &:focus-visible {
@@ -144,9 +144,9 @@
     background-color var(--t-hover) var(--ease-out),
     color var(--t-hover) var(--ease-out),
     interactions.$push-transition;
-  @include interactions.push(':hover:not([data-disabled])', ':active:not([data-disabled])');
+  @include interactions.push;
 
-  &:hover:not([data-selected], [data-disabled]) {
+  &[data-hover]:not([data-selected], [data-disabled]) {
     background: var(--hover-fill);
   }
   &:focus-visible {
@@ -177,7 +177,8 @@
   }
 }
 
-// The picked day (and both ends of a range): a raised ruby disc that springs in.
+// The picked day (and both ends of a range): a raised ruby disc. It springs in only when the user
+// picks it (`data-picked`), not when a month swap or a re-render shows an already picked day.
 @mixin ruby-disc {
   background: linear-gradient(var(--pri-top), var(--pri-bot));
   box-shadow:
@@ -187,7 +188,10 @@
   filter: var(--pri-drop);
   color: var(--pri-fg);
   font-weight: 600;
-  animation: ru-cal-pick var(--t-enter) var(--ease-spring);
+
+  &[data-picked] {
+    animation: ru-cal-pick var(--t-enter) var(--ease-spring);
+  }
 
   &::after {
     background: currentColor;
@@ -207,6 +211,11 @@
 
 .ru-cal-day:is([data-selected], [data-range-start], [data-range-end]) {
   @include ruby-disc;
+}
+
+// The leaving copy of a month swap is a clone; it never replays the pick.
+.ru-swap-ghost .ru-cal-day {
+  animation: none;
 }
 
 // Week strip: only the row that holds the focused day.

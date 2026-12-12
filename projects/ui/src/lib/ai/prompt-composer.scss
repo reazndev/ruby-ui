@@ -103,7 +103,11 @@
   &[data-round] { border-radius: calc(var(--h) / 2); }
   width: auto;
   min-width: var(--h);
-  transition: color var(--t-hover) var(--ease-out), interactions.$push-transition;
+  // The padding widens with the meter, so the pill grows in one move.
+  transition:
+    color var(--t-hover) var(--ease-out),
+    padding-inline var(--t-morph) var(--ease-spring),
+    interactions.$push-transition;
 
   .ru-btn-body {
     display: inline-flex;

@@ -19,6 +19,12 @@
       width var(--t-morph) var(--ease-spring),
       height var(--t-morph) var(--ease-spring);
   }
+  // Arrow keys repeat fast: each step lands quickly so the pane keeps up with the readout.
+  &[data-keyed] > [ruStart] {
+    transition:
+      width var(--t-move) var(--ease-out),
+      height var(--t-move) var(--ease-out);
+  }
   > [ruEnd] {
     flex: 1;
     min-width: 0;
@@ -64,8 +70,11 @@
     background: var(--row-line);
     transition: background-color var(--t-hover) var(--ease-out);
   }
-  &:is(:hover, :focus-visible)::before {
+  &:focus-visible::before {
     background: var(--fg-3);
+  }
+  @include interactions.hover {
+    &:hover::before { background: var(--fg-3); }
   }
 }
 .ru-split[data-dragging] > .ru-split-handle::before {
@@ -113,16 +122,18 @@
   --s-ring: var(--fg-3);
   opacity: 0;
   transform: translate(-50%, -50%);
+  // No transition along the divider: the grip stays under the pointer instead of trailing it.
   transition:
     height var(--t-move) var(--ease-spring),
     width var(--t-move) var(--ease-spring),
-    top var(--t-hover) var(--ease-out),
-    left var(--t-hover) var(--ease-out),
     opacity var(--t-hover) var(--ease-out);
 }
-.ru-split-handle:is(:hover, :focus-visible) .ru-split-grip,
+.ru-split-handle:focus-visible .ru-split-grip,
 .ru-split[data-dragging] .ru-split-grip {
   opacity: 1;
+}
+@include interactions.hover {
+  .ru-split-handle:hover .ru-split-grip { opacity: 1; }
 }
 .ru-split-handle:focus-visible .ru-split-grip {
   --s-focus: 1;

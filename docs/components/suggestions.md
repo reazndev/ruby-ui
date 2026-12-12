@@ -85,6 +85,7 @@ There are no look options; the pills are always −1.
 - `ru-suggestions` is a group with no name by default. Give it an `aria-label` such as "Starter prompts".
 - Picking a suggestion moves focus to the composer's text box, so typing continues the prompt.
 - Motion: the pills stagger in the first time the group comes into view. At Instant they appear at once.
+- A label too long for its pill fades out at the edge.
 
 ## Gotchas
 

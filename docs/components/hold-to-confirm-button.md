@@ -76,6 +76,8 @@ import { RuHoldButton, ruTrash2 } from '@reazndev/ruby-ui';
 
 - Space or Enter from the keyboard starts the hold on keydown and fires on keyup.
 - Pointer: only the primary button starts the hold. Moving the pointer off the button cancels it.
+- Touch: the button owns the touch for the whole hold, so a small drift does not scroll the page,
+  and iOS shows no long-press menu.
 - The fill runs linearly for the hold time, scaled by the speed. Release early and it drains fast.
 - A full fill adds a small press pop (scale 1.03) that says "let go now".
 - At Instant speed there is no fill. The first activation arms the button, which shows

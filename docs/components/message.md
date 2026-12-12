@@ -85,7 +85,7 @@ import { RuMessage, RuMessageActions, RuStreamingText } from '@reazndev/ruby-ui'
 - Each action is a labelled button: Copy, Retry, Edit, Good answer, Bad answer. The rating buttons are toggles with a pressed state; choosing one thumb clears the other.
 - The actions show on hover or keyboard focus within the message, and always show on touch screens.
 - While `streaming` is on, the message is `aria-busy` and its actions are hidden (not focusable) until the answer ends.
-- Motion: the actions fade in on hover; Copy shows a check after it copies. Nothing moves in the thread itself.
+- Motion: a message added after the thread opens rises in; a user's bubble grows from its bottom-right corner, near the composer. Messages already there when the thread opens do not animate. The actions fade in on hover; Copy shows a check after it copies. At Instant, messages appear at once.
 
 ## Gotchas
 

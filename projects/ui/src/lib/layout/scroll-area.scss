@@ -1,3 +1,5 @@
+@use '../../../styles/interactions';
+
 .ru-scroll-area {
   --thumb-w: 5px;
   position: relative;
@@ -69,13 +71,15 @@
   width: var(--thumb-size);
   transform: translateX(var(--thumb-pos));
 }
-.ru-scroll-area:is([data-scrolling], [data-dragging]) .ru-scroll-thumb,
-.ru-scroll-track:hover .ru-scroll-thumb {
+.ru-scroll-area:is([data-scrolling], [data-dragging]) .ru-scroll-thumb {
   opacity: 0.55;
 }
-.ru-scroll-track:hover,
 .ru-scroll-area[data-dragging] {
   --thumb-w: 8px;
+}
+@include interactions.hover {
+  .ru-scroll-track:hover .ru-scroll-thumb { opacity: 0.55; }
+  .ru-scroll-track:hover { --thumb-w: 8px; }
 }
 .ru-scroll-area[data-dragging] .ru-scroll-thumb { cursor: grabbing; opacity: 0.7; }
 

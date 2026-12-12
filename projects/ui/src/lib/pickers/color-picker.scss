@@ -126,6 +126,8 @@
     inset 0 0 0 1px rgb(0 0 0 / calc(0.09 * var(--ring)));
   cursor: pointer;
   outline: none;
+  transition: interactions.$push-transition;
+  @include interactions.push;
 
   // The picked swatch gets a ring with a gap, springing in.
   &::after {

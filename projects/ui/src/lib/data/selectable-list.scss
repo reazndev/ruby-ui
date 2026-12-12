@@ -1,6 +1,9 @@
 // Selectable list. Rows are numerous, so they use plain CSS corners. The selection is one shaped
 // fill behind every row: `ru-fuse` merges neighbouring selected rows.
 
+@use '../../../styles/interactions';
+@use '../../../styles/text';
+
 .ru-selectable {
   --row-h: calc(38px * var(--density));
   --row-r: 10px;
@@ -33,6 +36,10 @@
     background-color var(--t-hover) var(--ease-out),
     color var(--t-hover) var(--ease-out);
 
+  // The selection is a separate fused fill behind the rows, so a row never pushes away from it.
+  // A press deepens the row's own fill instead.
+  &#{interactions.$press}:not([data-selected]) { background-color: var(--selected-fill); }
+
   &:has(> .ru-option-check) { padding-left: 10px; }
   &:is([data-hot], [data-active], [data-selected]) { color: var(--fg); }
 
@@ -57,13 +64,17 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 
-  // Two lines: a title and a quieter second line, each cut with an ellipsis.
-  &:has(> [ruOptionHint]) { display: grid; padding-block: 6px; }
-  > [ruOptionLabel], > [ruOptionHint] { overflow: hidden; text-overflow: ellipsis; }
+  // Two lines: a title and a quieter second line, each cut with a fade. The lines cut themselves,
+  // so the box around them does not.
+  &:has(> [ruOptionHint]) {
+    display: grid;
+    padding-block: 6px;
+    animation: none;
+    mask-image: none;
+  }
+  > [ruOptionLabel], > [ruOptionHint] { @include text.truncate; }
   > [ruOptionHint] { color: var(--fg-3); font-size: 12px; }
 }
 

@@ -1,4 +1,4 @@
-import { Directive, ElementRef, InjectionToken, Signal, computed, effect, inject, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, InjectionToken, ViewEncapsulation, Signal, computed, effect, inject, untracked } from '@angular/core';
 import { ngpInteractions } from 'ng-primitives/interactions';
 import { injectRovingFocusGroupState, injectRovingFocusItemState } from 'ng-primitives/roving-focus';
 import { NgpToggleGroupItem, injectToggleGroupItemState } from 'ng-primitives/toggle-group';
@@ -22,9 +22,14 @@ export const RU_TOGGLE_HOST = new InjectionToken<RuToggleHost>('RU_TOGGLE_HOST')
  * Selection, roving focus and ARIA come from ng-primitives' toggle-group item. Add an icon with
  * `<ru-icon>`; an icon-only option needs an `aria-label`.
  */
-@Directive({
+@Component({
   selector: '[ruToggle]',
   exportAs: 'ruToggle',
+  // The label gets its own box, so a cut label fades on its own and never masks the button's
+  // focus ring or touch target. Icons sit before it.
+  template: '<ng-content select="ru-icon" /><span class="ru-toggle-label"><ng-content /></span>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
   hostDirectives: [
     RuShape,
     { directive: NgpToggleGroupItem, inputs: ['ngpToggleGroupItemValue: ruToggle', 'ngpToggleGroupItemDisabled: disabled'] },

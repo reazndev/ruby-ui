@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, afterNextRender, inject, viewChild } from '@angular/core';
 import { NgpThread, NgpThreadViewport } from 'ng-primitives/ai';
 import { RuMotion } from '../foundations/motion/motion';
 import { RuInteractive } from '../foundations/interactions';
@@ -127,6 +127,12 @@ export class RuThread {
   private readonly thread = inject(NgpThread);
   private readonly motion = inject(RuMotion);
   private readonly log = viewChild.required<ElementRef<HTMLElement>>('log');
+  /** False during the first render: messages already there when the thread opens do not animate in. */
+  rendered = false;
+
+  constructor() {
+    afterNextRender(() => (this.rendered = true));
+  }
 
   /** Scrolls to the newest message; the thread then follows the stream again. */
   toLatest(): void {

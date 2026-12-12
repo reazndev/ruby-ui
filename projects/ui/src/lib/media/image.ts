@@ -30,7 +30,7 @@ import { RuAspectFrame } from '../layout/aspect-frame';
   template: `
     <ru-aspect-frame [ratio]="ratio()">
       @if (!loaded()) {
-        <ru-skeleton class="ru-image-skeleton" shape="card" />
+        <ru-skeleton class="ru-image-skeleton" shape="card" animate.leave="ru-image-skeleton-out" />
       }
       @if (src()) {
         <img

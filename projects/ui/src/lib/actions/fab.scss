@@ -12,8 +12,9 @@
   font-size: 15px;
   ru-icon { font-size: 22px; flex: none; }
   &[data-variant='primary'] { --pri-drop: var(--f1-drop); }
+  // Tucking changes the real width (padding, label column) because the shape engine draws the
+  // pill from the element's box; a scale would distort its round ends.
   transition:
-    transform var(--t-enter) var(--ease-spring),
     opacity var(--t-hover) var(--ease-out),
     padding var(--t-move) var(--ease-io),
     interactions.$push-transition;

@@ -86,7 +86,7 @@ import { RuImage, RuLightbox, RuLightboxGroup } from '@reazndev/ruby-ui';
 - Arrow keys page. The pager buttons are labelled Previous image and Next image; the close button is labelled Close.
 - The viewer's alt text is the thumbnail's `alt`, so write real alt text on the thumbnail.
 - A trigger with no text needs `aria-label`. The directive sets `aria-haspopup="dialog"`.
-- Motion: the photo slides from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. At Instant everything jumps.
+- Motion: the photo slides from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. A swipe too short to close eases the photo and the backdrop back together. Pages with a different aspect ease the frame to the new size. One finger drags; a second finger is ignored by the drag, and two fingers pinch-zoom the page. At Instant everything jumps.
 
 ## Gotchas
 

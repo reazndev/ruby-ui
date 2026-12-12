@@ -1,4 +1,5 @@
 @use 'status';
+@use '../../../styles/text';
 
 :host {
   display: block;
@@ -53,8 +54,6 @@
     &:has(.action:not(:empty)) { padding-right: 4px; }
   }
   .body {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    @include text.truncate;
   }
 }

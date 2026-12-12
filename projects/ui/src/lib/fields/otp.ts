@@ -5,6 +5,7 @@ import {
   ViewEncapsulation,
   booleanAttribute,
   computed,
+  effect,
   forwardRef,
   inject,
   input,
@@ -19,7 +20,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgpInputOtpInput, NgpInputOtpSlot, ngpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
 import { RuSkeletonStyleLoader } from '../feedback/skeleton-styles';
 import { RuIndicator } from '../foundations/indicator';
-import { RuMotion } from '../foundations/motion/motion';
+import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { RuLayer, RuShape } from '../foundations/shape';
 
 /**
@@ -47,6 +48,7 @@ import { RuLayer, RuShape } from '../foundations/shape';
     '[style.--seps]': 'separators()',
     '(focusout)': 'onTouched()',
     '(transitionend)': 'onTransitionEnd($event)',
+    '(transitioncancel)': 'onTransitionEnd($event)',
   },
   template: `
     <input ngpInputOtpInput [readOnly]="busy()" [attr.aria-label]="ariaLabel()" [attr.aria-invalid]="invalid() || null" />
@@ -126,6 +128,13 @@ export class RuOtp implements ControlValueAccessor {
   constructor() {
     // The checking sweep is the skeleton's.
     inject(RuSkeletonStyleLoader).load();
+    // A check that ends before the cells start sliding, or a single cell that never slides, fires
+    // no transition event. The cells are back in place after one move at the latest.
+    effect((onCleanup) => {
+      if (this.busy() || !this.closed()) return;
+      const timer = setTimeout(() => this.closed.set(false), this.motion.ms(RU_DURATION.move));
+      onCleanup(() => clearTimeout(timer));
+    });
   }
 
   private onChange: (value: string) => void = () => {};

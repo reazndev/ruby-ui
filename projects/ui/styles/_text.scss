@@ -1,0 +1,34 @@
+// Text that does not fit its line. Owner's rule: never end cut text in "…". The cut edge fades
+// out in opacity instead, and only while text is hidden there.
+//
+// Overflow is detected without script: the element is its own scroll container, and a scroll
+// timeline on it is inactive while nothing overflows, so the fade only applies when text is cut.
+// Browsers without scroll timelines keep the ellipsis.
+
+// Inline styles in a .ts file cannot include mixins: they use the global `.ru-truncate` class.
+@mixin truncate($fade: 2em) {
+  --truncate-fade: #{$fade};
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  @supports (animation-timeline: scroll()) {
+    text-overflow: clip;
+    animation: ru-truncate-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+  &:dir(rtl) { --truncate-side: left; }
+}
+
+// Emitted once, by ruby.scss.
+@mixin text {
+  @keyframes ru-truncate-fade {
+    from,
+    to {
+      mask-image: linear-gradient(to var(--truncate-side, right), #000 calc(100% - var(--truncate-fade, 2em)), transparent);
+    }
+  }
+  .ru-truncate {
+    @include truncate;
+  }
+}

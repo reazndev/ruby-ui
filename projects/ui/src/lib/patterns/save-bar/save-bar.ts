@@ -16,6 +16,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RuButton } from '../../actions/button';
+import { RuContentSwap } from '../../effects/content-swap';
 import { motionBlur } from '../../foundations/motion/effects';
 import { RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import { RuLayer } from '../../foundations/shape/layer';
@@ -37,19 +38,29 @@ const ARM_MS = 4000;
  */
 @Component({
   selector: 'ru-save-bar',
-  imports: [RuButton, RuShape, RuLayer],
+  imports: [RuButton, RuShape, RuLayer, RuContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './save-bar.scss',
   host: { class: 'ru-save-bar' },
+  // The bar stays mounted and moves by transition, so a quick undo turns it around mid-flight.
   template: `
-    @if (dirty()) {
-      <div #body class="ru-save-bar-body" ruShape ruLayer="1" role="region" aria-label="Unsaved changes" animate.enter="ru-save-bar-in" animate.leave="ru-save-bar-out">
-        <span class="ru-save-bar-note" [attr.data-armed]="armed() ? '' : null">{{ armed() ? 'Discard changes?' : note() }}</span>
-        <button ruButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">Discard</button>
-        <button ruButton variant="primary" [loading]="saving()" (click)="save.emit()">Save</button>
-      </div>
-    }
+    <div
+      #body
+      class="ru-save-bar-body"
+      ruShape
+      ruLayer="1"
+      role="region"
+      aria-label="Unsaved changes"
+      [attr.data-shown]="dirty() ? '' : null"
+      [inert]="!dirty()"
+    >
+      <span class="ru-save-bar-note" [attr.data-armed]="armed() ? '' : null">
+        <ru-content-swap [key]="armed()" [direction]="0">{{ armed() ? 'Discard changes?' : note() }}</ru-content-swap>
+      </span>
+      <button ruButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">Discard</button>
+      <button ruButton variant="primary" [loading]="saving()" (click)="save.emit()">Save</button>
+    </div>
   `,
 })
 export class RuSaveBar {
@@ -76,7 +87,7 @@ export class RuSaveBar {
       afterNextRender(
         () => {
           const el = this.body()?.nativeElement;
-          if (el) motionBlur(el, this.motion.ms(RU_DURATION.enter), 3, 'y');
+          if (el) motionBlur(el, this.motion.ms(RU_DURATION.enter), 1.8, 'y');
         },
         { injector: this.injector },
       );

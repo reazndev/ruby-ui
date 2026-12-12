@@ -50,7 +50,7 @@ import { RuMorphDialog } from '@reazndev/ruby-ui';
 | `stack` (default) | Tall card: cover on top, title and meta below | Tall dialog with the same stack | Portrait covers, project cards |
 | `split` | Compact row: thumbnail beside title and meta | Wide dialog with the cover filling its left half | Albums, list rows, wide content |
 
-- Below 640px wide both variants open into a full-height sheet.
+- Below 640px wide both variants open into a full-height sheet that you can drag down to close.
 - `src` is the cover image; `title` and `meta` are shown on the card and in the dialog.
 - `[(open)]` is two-way, so the parent can open or close it.
 - The body is the projected content. Put text and actions there.
@@ -86,7 +86,8 @@ import { RuMorphDialog } from '@reazndev/ruby-ui';
 - The card is a button with `aria-haspopup="dialog"` and `aria-expanded`. The dialog is
   `role="dialog"`, `aria-modal`, labelled by its title.
 - Focus is trapped (CDK) while it is open and returns to the card on close. Escape, the backdrop
-  and the close button all close it.
+  and the close button all close it. As a sheet (below 640px) it also closes when dragged down by
+  its cover past 30% of its height or flicked down; a shorter drag eases back.
 - Page scroll is locked while it is open.
 - `src` images are decorative (`alt=""`), so the title carries the meaning. If the cover adds
   information, put it in the body text.

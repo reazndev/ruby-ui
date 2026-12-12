@@ -74,7 +74,7 @@ export type RuMultiSelectLook = 'chips' | 'count';
       @if (look() === 'count' && value().length) {
         <span class="ru-multi-count" animate.enter="ru-chip-in" animate.leave="ru-chip-out"><ru-sliding-number [value]="value().length" /></span>
       }
-      <button ngpComboboxButton type="button" class="ru-combo-button" tabindex="-1" aria-label="Show options">
+      <button ngpComboboxButton type="button" class="ru-combo-button" ruInteractive tabindex="-1" aria-label="Show options">
         <ru-icon [icon]="chevrons" />
       </button>
 
@@ -141,7 +141,7 @@ export class RuMultiSelect<T> {
   protected fold(event: AnimationCallbackEvent): void {
     const chip = event.target as HTMLElement;
     if (this.motion.instant() || chip.offsetWidth < 1) return event.animationComplete();
-    foldChip(chip, this.motion.ms(RU_DURATION.enter)).finished.then(event.animationComplete, event.animationComplete);
+    foldChip(chip, this.motion.ms(RU_DURATION.move)).finished.then(event.animationComplete, event.animationComplete);
   }
 
   protected drop(value: T): void {

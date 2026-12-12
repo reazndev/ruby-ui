@@ -1,11 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   ViewEncapsulation,
   booleanAttribute,
   computed,
   forwardRef,
+  inject,
   input,
   model,
   numberAttribute,
@@ -33,6 +35,9 @@ import { RuSlidingNumber } from '../effects/sliding-number';
  */
 export type RuNumberFieldButtons = 'split' | 'start' | 'end';
 
+/** How long ng-primitives waits before a held step button starts repeating. */
+const REPEAT_DELAY = 400;
+
 /**
  * A numeric field on ng-primitives number-field: arrow keys step, Shift and Page keys take large
  * steps, Home and End jump to the bounds. While the field is not being typed in, the digits roll
@@ -52,11 +57,15 @@ export type RuNumberFieldButtons = 'split' | 'start' | 'end';
   host: {
     class: 'ru-number-field',
     '[attr.data-buttons]': 'buttons()',
+    '(keydown)': 'repeating.set($event.repeat)',
+    '(keyup)': 'repeating.set(false)',
+    '(document:pointerup)': 'release()',
+    '(document:pointercancel)': 'release()',
   },
   template: `
     <div class="ru-nf" ruShape ruLayer="-1" (pointerdown)="focusInput($event)">
       @if (buttons() === 'split') {
-        <button ngpNumberFieldDecrement class="ru-nf-btn ru-nf-round ru-interactive" ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="decreaseLabel()">
+        <button ngpNumberFieldDecrement (pointerdown)="hold()" class="ru-nf-btn ru-nf-round ru-interactive" ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="decreaseLabel()">
           <ru-icon [icon]="minus" />
         </button>
       }
@@ -74,21 +83,21 @@ export type RuNumberFieldButtons = 'split' | 'start' | 'end';
           (keydown.enter)="typing.set(false)"
         />
         @if (rolling()) {
-          <ru-sliding-number class="ru-nf-roll" aria-hidden="true" [value]="value() ?? 0" [format]="displayFormat()" />
+          <ru-sliding-number class="ru-nf-roll" aria-hidden="true" [value]="value() ?? 0" [format]="displayFormat()" [direction]="repeating() ? 0 : undefined" />
         }
       </span>
       <ng-content />
       @if (buttons() === 'split') {
-        <button ngpNumberFieldIncrement class="ru-nf-btn ru-nf-round ru-interactive" ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="increaseLabel()">
+        <button ngpNumberFieldIncrement (pointerdown)="hold()" class="ru-nf-btn ru-nf-round ru-interactive" ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="increaseLabel()">
           <ru-icon [icon]="plus" />
         </button>
       } @else {
         <span class="ru-nf-pair">
           <ru-fuse [items]="[dec, inc]" seam />
-          <button #dec ngpNumberFieldDecrement class="ru-nf-btn ru-nf-seg" [attr.aria-label]="decreaseLabel()">
+          <button #dec ngpNumberFieldDecrement (pointerdown)="hold()" class="ru-nf-btn ru-nf-seg" [attr.aria-label]="decreaseLabel()">
             <ru-icon [icon]="minus" />
           </button>
-          <button #inc ngpNumberFieldIncrement class="ru-nf-btn ru-nf-seg" [attr.aria-label]="increaseLabel()">
+          <button #inc ngpNumberFieldIncrement (pointerdown)="hold()" class="ru-nf-btn ru-nf-seg" [attr.aria-label]="increaseLabel()">
             <ru-icon [icon]="plus" />
           </button>
         </span>
@@ -121,6 +130,12 @@ export class RuNumberField implements ControlValueAccessor {
   protected readonly typing = signal(false);
   protected readonly rolling = computed(() => !this.typing() && this.value() !== null);
   protected readonly displayFormat = computed(() => this.format() ?? { useGrouping: false, maximumFractionDigits: 20 });
+  /**
+   * A held key or step button repeats fast. The digits then jump instead of rolling, so they never
+   * trail behind the value. A single step still rolls.
+   */
+  protected readonly repeating = signal(false);
+  private holdTimer?: ReturnType<typeof setTimeout>;
 
   private readonly formDisabled = signal(false);
   private onChange: (value: number | null) => void = () => {};
@@ -142,6 +157,17 @@ export class RuNumberField implements ControlValueAccessor {
         this.onChange(value);
       },
     });
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.holdTimer));
+  }
+
+  protected hold(): void {
+    clearTimeout(this.holdTimer);
+    this.holdTimer = setTimeout(() => this.repeating.set(true), REPEAT_DELAY);
+  }
+
+  protected release(): void {
+    clearTimeout(this.holdTimer);
+    this.repeating.set(false);
   }
 
   protected focusInput(event: PointerEvent): void {

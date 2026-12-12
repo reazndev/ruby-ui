@@ -3,6 +3,7 @@ import { NgpPopoverTrigger } from 'ng-primitives/popover';
 import { RuButton } from '../actions/button';
 import { RuSegmented } from '../choice/segmented';
 import { RuToggle } from '../choice/toggle';
+import { RuContentSwap } from '../effects/content-swap';
 import { ruChevronDown } from '../icons';
 import { RuPopover, RuPopoverTrigger } from '../overlays/popover';
 import { RuListbox } from '../pickers/listbox';
@@ -12,14 +13,14 @@ import { RuPickOption } from '../pickers/option';
  * Picks the model of a chat, and how hard it thinks (effort), from one quiet trigger in the
  * composer's tools: "Opus 5.5" plus a small gauge whose filled bars show the effort. It opens a
  * popover with the models (hint = a short tag such as "Fast") and, when `efforts` are given, an
- * effort row. Without efforts, picking a model closes the panel; with them it stays open so both
+ * effort row. A new pick cross-fades into the trigger, whose width follows. Without efforts, picking a model closes the panel; with them it stays open so both
  * can be set in one go.
  *
  *   <ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
  */
 @Component({
   selector: 'ru-model-picker',
-  imports: [RuButton, RuPopover, RuPopoverTrigger, RuListbox, RuSegmented, RuToggle],
+  imports: [RuButton, RuPopover, RuPopoverTrigger, RuListbox, RuSegmented, RuToggle, RuContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-model-picker' },
@@ -34,7 +35,7 @@ import { RuPickOption } from '../pickers/option';
       ruPopoverTriggerPlacement="top-start"
       [attr.aria-label]="label() + ': ' + summary()"
     >
-      {{ current()?.label ?? placeholder() }}
+      <ru-content-swap [key]="current()?.label" [direction]="0">{{ current()?.label ?? placeholder() }}</ru-content-swap>
       @if (efforts().length) {
         <span class="ru-effort-gauge" aria-hidden="true">
           @for (e of efforts(); track e.value; let i = $index) {

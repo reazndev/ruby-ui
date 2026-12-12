@@ -19,6 +19,7 @@
 
 // Emit once per stylesheet that uses float().
 @mixin keyframes {
+  // floatMotion's EXIT_SCALE mirrors the scale, to rise back from it when a float reopens mid-exit.
   @keyframes ru-float-out {
     to {
       opacity: 0;

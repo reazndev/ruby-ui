@@ -1,6 +1,19 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input, model, output } from '@angular/core';
+import {
+  AnimationCallbackEvent,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  ViewEncapsulation,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { NgpThreadMessage } from 'ng-primitives/ai';
 import { RuShape } from '../foundations/shape';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { RuActionBar } from '../actions/action-bar';
 import { RuIconButton } from '../actions/button';
 import { RuCopyButton } from '../actions/copy-button';
@@ -8,6 +21,7 @@ import { RuToggleButton } from '../actions/toggle-button';
 import { RuToolbar, RuToolbarItem } from '../actions/toolbar';
 import { ruPencil, ruRefreshCw, ruThumbsDown, ruThumbsUp } from '../icons';
 import { RuBreakpoints } from '../services/breakpoints';
+import { RuThread } from './thread';
 
 export type RuMessageFrom = 'user' | 'assistant';
 
@@ -15,7 +29,8 @@ export type RuMessageFrom = 'user' | 'assistant';
  * One chat message. A user message is a −1 bubble on the right; an assistant message
  * sits on the ground (0) at full width. Put `ru-message-actions` inside: it shows on hover or
  * keyboard focus (always on touch screens) and stays hidden while the message streams. Must sit
- * inside `ru-thread`, which keeps the newest message in view as it grows.
+ * inside `ru-thread`, which keeps the newest message in view as it grows. A message added after
+ * the thread opens rises in; a user's bubble grows from its bottom-right corner, by the composer.
  *
  *   <ru-message from="assistant" [streaming]="busy()">
  *     <ru-streaming-text [text]="answer()" [streaming]="busy()" />
@@ -33,6 +48,7 @@ export type RuMessageFrom = 'user' | 'assistant';
     '[attr.data-from]': 'from()',
     '[attr.data-streaming]': 'streaming() ? "" : null',
     '[attr.aria-busy]': 'streaming() || null',
+    '(animate.enter)': 'enter($event)',
   },
   template: `
     <div class="ru-message-body" ruShape [attr.data-layer]="from() === 'user' ? -1 : null">
@@ -59,7 +75,7 @@ export type RuMessageFrom = 'user' | 'assistant';
       min-width: 0;
     }
     .ru-message[data-from='assistant'] > .ru-message-body { width: 100%; }
-    .ru-message[data-from='user'] { align-items: flex-end; }
+    .ru-message[data-from='user'] { align-items: flex-end; transform-origin: bottom right; }
     .ru-message[data-from='user'] > .ru-message-body {
       max-width: min(82%, 560px);
       padding: 9px 15px 10px;
@@ -95,6 +111,23 @@ export type RuMessageFrom = 'user' | 'assistant';
 export class RuMessage {
   readonly from = input<RuMessageFrom>('assistant');
   readonly streaming = input(false, { transform: booleanAttribute });
+
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly motion = inject(RuMotion);
+  private readonly thread = inject(RuThread, { optional: true });
+
+  protected enter(event: AnimationCallbackEvent): void {
+    if (!this.thread?.rendered || this.motion.instant()) return event.animationComplete();
+    this.host
+      .animate(
+        [
+          { opacity: 0, translate: '0 6px', scale: 0.98 },
+          { opacity: 1, translate: '0 0', scale: 1 },
+        ],
+        { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out },
+      )
+      .finished.then(event.animationComplete, event.animationComplete);
+  }
 }
 
 export type RuMessageAction = 'copy' | 'retry' | 'rate' | 'edit';

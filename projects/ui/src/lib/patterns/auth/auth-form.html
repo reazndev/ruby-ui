@@ -13,15 +13,18 @@
       <h2 class="ru-auth-title">{{ title() }}</h2>
       @if (step() === 'details') {
         <form class="ru-auth-form" (submit)="submitDetails($event)">
-          @if (mode() === 'sign-up') {
-            <ru-form-field>
-              <label ruLabel>Name</label>
-              <ru-field>
-                <ru-icon [icon]="icons.user" />
-                <input ruInput autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
-              </ru-field>
-            </ru-form-field>
-          }
+          <!-- Its own height tween, so the fields below slide as the name field opens and closes. -->
+          <div class="ru-auth-name" ruAnimateHeight>
+            @if (mode() === 'sign-up') {
+              <ru-form-field>
+                <label ruLabel>Name</label>
+                <ru-field>
+                  <ru-icon [icon]="icons.user" />
+                  <input ruInput autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
+                </ru-field>
+              </ru-form-field>
+            }
+          </div>
           <ru-form-field>
             <label ruLabel>Email</label>
             <ru-field>
@@ -43,7 +46,7 @@
         <form class="ru-auth-form" (submit)="submitCode($event)">
           <p class="ru-auth-sub">Enter the code we sent to <b>{{ email() }}</b></p>
           <ru-otp [(value)]="code" [length]="codeLength()" [invalid]="!!error()" (complete)="submitCode()" aria-label="Code" />
-          <div class="ru-auth-error" aria-live="polite" [attr.data-shown]="error() ? '' : null"><p>{{ error() }}</p></div>
+          <div class="ru-auth-error" aria-live="polite" [attr.data-shown]="error() ? '' : null"><p>{{ lastError() }}</p></div>
           <button ruButton variant="primary" type="submit" [loading]="pending()" [disabled]="code().length < codeLength()">Verify</button>
           <div class="ru-auth-alt">
             <button ruButton variant="ghost" size="sm" type="button" [icon]="icons.back" (click)="step.set('details')">Use another email</button>

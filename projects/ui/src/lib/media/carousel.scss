@@ -58,6 +58,8 @@
     width: var(--slide-w);
     scroll-snap-align: center;
     scroll-snap-stop: always;
+    // --stretch: a mouse drag pulled past either end (rubber band).
+    translate: var(--stretch, 0px) 0;
     transform: scale(calc(1 - var(--peek, 0) * 0.1));
     opacity: calc(1 - var(--peek, 0) * 0.45);
   }
@@ -101,7 +103,10 @@
     opacity: 0.55;
     transition: opacity var(--t-hover) var(--ease-out);
   }
-  &:is([data-hot], :hover)::before { opacity: 1; }
+  &[data-hot]::before { opacity: 1; }
+  @include interactions.hover {
+    &:hover::before { opacity: 1; }
+  }
   &[data-active]::before { opacity: 0; }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);

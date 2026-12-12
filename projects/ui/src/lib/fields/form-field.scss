@@ -15,6 +15,7 @@
 }
 
 .ru-form-field-messages {
+  position: relative;
   display: grid;
   &:empty { display: none; }
 }
@@ -23,22 +24,27 @@
 .ru-error {
   margin: 0;
   font: 400 12px/1.4 var(--font);
+  transition: opacity var(--t-enter) var(--ease-out), visibility 0s;
 }
 
 .ru-description { color: var(--fg-3); }
 
-// An error replaces the help text. The message area animates its height (ruAnimateHeight); the
-// text itself drops in from the field above it with a short blur.
+// An error replaces the help text. A hidden message leaves the flow at once, so the message area
+// eases to its new height (ruAnimateHeight) while the old text fades out in place, a little faster
+// than the new one comes in. A shown error drops in from the field above it with a short blur.
 .ru-error {
-  display: none;
   color: var(--danger-fg);
-
-  &[data-shown] {
-    display: block;
-    animation: ru-error-in var(--t-enter) var(--ease-out);
-  }
+  &[data-shown] { animation: ru-error-in var(--t-enter) var(--ease-out); }
 }
-.ru-form-field:has(.ru-error[data-shown]) .ru-description { display: none; }
+.ru-error:not([data-shown]),
+.ru-form-field:has(.ru-error[data-shown]) .ru-description {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--t-hover) var(--ease-out), visibility 0s var(--t-hover);
+}
 
 @keyframes ru-error-in {
   from {

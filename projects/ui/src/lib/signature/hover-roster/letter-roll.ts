@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inject, input, untracked } from '@angular/core';
 import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
+import { staggerStep } from '../../effects/enter';
 
 /**
  * A line of text whose letters roll up one by one when it changes. The stagger runs in the
@@ -69,7 +70,8 @@ export class RuLetterRoll {
     old.dataset['leaving'] = '';
     // The leaving line keeps its size if the new text changes the host's (a name fitted to width).
     old.style.fontSize = getComputedStyle(old).fontSize;
-    const stagger = this.motion.ms(24);
+    // Long names close the gaps up, so the last letter never trails the pointer across the row.
+    const stagger = this.motion.ms(staggerStep(24, Math.max(old.children.length, line.children.length)));
     const order = (i: number, n: number) => (dir > 0 ? i : n - 1 - i);
     // Leaving letters fade as they go, so the two lines read apart where they cross.
     const play = (chars: HTMLElement[], from: (ch: HTMLElement) => string, to: string, duration: number, easing: string, fade: [number, number]) =>

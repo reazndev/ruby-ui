@@ -88,7 +88,7 @@ import { RuCarousel, RuImage, RuSlide } from '@reazndev/ruby-ui';
 - The track is focusable. Arrow keys, Home and End move one slide or go to the ends; the active slide shows a focus ring.
 - The buttons are labelled Previous and Next slide; dots are labelled Slide 1, Slide 2 and so on. Each slide reads as "n of m".
 - The track is a polite live region, so slide changes are announced.
-- Motion: peek travels as a scrolling row with blur while it moves fast; a mouse drag coasts after release, touch scrolls natively with snapping. Buttons and dots move the thumb in the direction of travel. The deck throws the top card to the back, or drags it away. At Instant every move jumps.
+- Motion: peek travels as a scrolling row with blur while it moves fast; a mouse drag coasts after release and stretches like a rubber band past either end, then eases back; touch scrolls natively with snapping. Held arrow keys take short moves that keep up with key repeat. Buttons and dots move the thumb in the direction of travel. The deck throws the top card to the back, or drags it away. At Instant every move jumps.
 
 ## Gotchas
 

@@ -27,7 +27,8 @@ export interface RuTabBarItem {
 
 /**
  * A bottom bar with 3–5 destinations for phones, on ng-primitives tabs (arrow keys, Home, End).
- * The bar is a raised surface; a −1 pill slides behind the active icon.
+ * The bar is a raised surface; a −1 pill slides behind the active icon. A pressed item darkens its
+ * icon well, and badges pop in and out.
  *
  *   <ru-tab-bar [items]="destinations" [(value)]="tab" />
  */
@@ -46,7 +47,7 @@ export interface RuTabBarItem {
           <span class="ru-tb-icon">
             <ru-icon [icon]="item.icon" />
             @if (item.badge) {
-              <span class="ru-tb-badge">{{ item.badge }}</span>
+              <span class="ru-tb-badge" animate.enter="ru-tb-badge-in" animate.leave="ru-tb-badge-out">{{ item.badge }}</span>
             }
           </span>
           <span class="ru-tb-label">{{ item.label }}</span>

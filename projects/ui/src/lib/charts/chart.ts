@@ -299,7 +299,7 @@ export abstract class RuCartesianChart extends RuChartBase {
         this.reveal.set([[1]], now, 0);
       } else {
         this.values.set(to, now, 0);
-        this.reveal.set([[1]], now, ms(RU_DURATION.morph * 2), { from: [[0]] });
+        this.reveal.set([[1]], now, ms(RU_DURATION.morph * 1.4), { from: [[0]] });
       }
     } else {
       this.values.set(to, now, ms(RU_DURATION.morph), { from });

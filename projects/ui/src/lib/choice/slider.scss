@@ -60,9 +60,11 @@
   left: var(--start);
   width: calc(var(--high) * 1% - var(--start));
 }
-:host(:not([data-disabled])) .track:hover .fill {
-  @include choice.hover-paint('pri');
-  --s-drop: drop-shadow(0 0 0 transparent);
+@include interactions.hover {
+  :host(:not([data-disabled])) .track:hover .fill {
+    @include choice.hover-paint('pri');
+    --s-drop: drop-shadow(0 0 0 transparent);
+  }
 }
 .fill::after,
 :host(.ru-range-slider) .fill::before {

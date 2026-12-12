@@ -5,6 +5,7 @@ import { RuSlider } from '../../choice/slider';
 import { RuToggle } from '../../choice/toggle';
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuIndicator } from '../../foundations/indicator';
+import { RuInteractive } from '../../foundations/interactions';
 import { RU_SPEEDS, RuMotion } from '../../foundations/motion/motion';
 import { RuShape } from '../../foundations/shape';
 import { RuTheme, RuThemeMode } from '../../foundations/theme/theme';
@@ -39,7 +40,7 @@ const THEMES: readonly ThemeOption[] = [
  */
 @Component({
   selector: 'ru-appearance-settings',
-  imports: [NgTemplateOutlet, RuSurface, RuSegmented, RuToggle, RuSlider, RuIcon, RuShape, RuIndicator, RuContentSwap],
+  imports: [NgTemplateOutlet, RuSurface, RuSegmented, RuToggle, RuSlider, RuIcon, RuShape, RuIndicator, RuContentSwap, RuInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-appearance', '[attr.data-look]': 'look()' },

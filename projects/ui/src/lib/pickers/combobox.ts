@@ -55,7 +55,7 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
         (click)="cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
-      <button ngpComboboxButton type="button" class="ru-combo-button" tabindex="-1" aria-label="Show suggestions">
+      <button ngpComboboxButton type="button" class="ru-combo-button" ruInteractive tabindex="-1" aria-label="Show suggestions">
         <ru-icon [icon]="chevrons" />
       </button>
 

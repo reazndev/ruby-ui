@@ -1,4 +1,5 @@
 @use '../../../styles/interactions';
+@use '../../../styles/text';
 // Date and date range pickers: the triggers and the panel inside the popover or sheet.
 .ru-date-picker {
   display: inline-block;
@@ -45,9 +46,7 @@
 .ru-date-text {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 .ru-date-placeholder {
   color: var(--fg-3);
@@ -75,9 +74,12 @@
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  transition: background-color var(--t-hover) var(--ease-out);
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
+  @include interactions.push;
 
-  &:hover:not(:disabled),
+  &#{interactions.$hover},
   &[data-ru-open],
   &[data-open] {
     background: var(--hover-fill);

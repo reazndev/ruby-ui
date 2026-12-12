@@ -11,8 +11,9 @@ let uid = 0;
 /**
  * A tiny inline trend chart: a smooth line over a soft fill that fades to nothing, ending in a dot.
  * It takes the color of its text (`currentColor`) and the size of its
- * box (96 × 28 by default). It draws in on first render and when the values change, at the global
- * motion speed.
+ * box (96 × 28 by default). It draws in on first render; when the values change, the line eases
+ * into its new shape and the dot moves with it, at the global motion speed. Browsers that cannot
+ * animate a path (Safari) show the new shape at once.
  *
  *   <ru-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />
  */
@@ -22,20 +23,18 @@ let uid = 0;
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-sparkline', role: 'img' },
   template: `
-    @for (run of [values()]; track 'run:' + run) {
-      <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient [attr.id]="fillId" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="currentColor" stop-opacity=".22" />
-            <stop offset="1" stop-color="currentColor" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <path class="ru-spark-area" [attr.d]="area()" [attr.fill]="'url(#' + fillId + ')'" />
-        <path class="ru-spark-line" [attr.d]="line()" />
-      </svg>
-      @if (end(); as e) {
-        <span class="ru-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
-      }
+    <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient [attr.id]="fillId" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="currentColor" stop-opacity=".22" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path class="ru-spark-area" [attr.d]="area()" [style.d]="cssPath(area())" [attr.fill]="'url(#' + fillId + ')'" />
+      <path class="ru-spark-line" [attr.d]="line()" [style.d]="cssPath(line())" />
+    </svg>
+    @if (end(); as e) {
+      <span class="ru-spark-dot" [style.left.%]="e.x" [style.top.%]="e.y"></span>
     }
   `,
   styleUrl: './sparkline.scss',
@@ -56,6 +55,11 @@ export class RuSparkline {
 
   protected readonly line = computed(() => linePath(this.points()));
   protected readonly area = computed(() => (this.points().length > 1 ? `${this.line()}L${W},${H}L0,${H}Z` : ''));
+
+  /** The path as a CSS `d` value: unlike the attribute, it transitions between shapes. */
+  protected cssPath(d: string): string {
+    return d ? `path("${d}")` : 'none';
+  }
 
   protected readonly end = computed(() => {
     const last = this.points().at(-1);

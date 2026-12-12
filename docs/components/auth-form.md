@@ -96,7 +96,7 @@ async check({ email, code }: { email: string; code: string }) {
 - Errors appear under the code in a polite live region.
 - Focus goes to the email field on the details step and to the first code box on the code step. It does not move on the first render.
 - Resend clears the code and returns focus to the first code box.
-- Motion: steps slide in the direction of travel (forward to the code, back to the details), and the form's height follows them.
+- Motion: steps slide in the direction of travel (forward to the code, back to the details), and the form's height follows them. Switching to Sign up opens the name field, and the fields below slide down. A cleared error fades out with its last message.
 
 ## Gotchas
 

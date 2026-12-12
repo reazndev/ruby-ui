@@ -208,3 +208,7 @@
 .ru-md-layer[data-sheet] .ru-md-cover-slot {
   height: 240px;
 }
+// The open sheet's cover is its drag handle: a drag there moves the sheet, never the page.
+.ru-md-layer[data-sheet][data-settled] .ru-md-cover.ru-md-fly {
+  touch-action: none;
+}

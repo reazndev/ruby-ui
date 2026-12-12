@@ -83,7 +83,9 @@ readonly pageCount = computed(() => Math.ceil(this.total() / this.perPage));
 - Previous and Next are labelled "Previous page" and "Next page"; each number is labelled "Page N".
 - The arrow at the first or last page is disabled, and it stops being hovered there.
 - Motion: the current thumb slides from one number to the next; the hover pill follows the pointer
-  across numbers and arrows alike, with no dead zones.
+  across numbers and arrows alike, with no dead zones. When the window of pages moves, the numbers
+  glide to their new slots, so the page you clicked travels into place, and pages coming into view
+  slide in from the side they come from. Keyboard moves land at once.
 
 ## Gotchas
 

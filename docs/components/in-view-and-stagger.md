@@ -77,8 +77,8 @@ import { RuInView, RuStagger } from '@reazndev/ruby-ui';
 ## Design advice
 
 - Use one stagger per group, not on every element.
-- Keep the step small. The last item lands after `step × (count − 1)` plus about 480 ms at the
-  default speed, so a long list with a big step feels slow.
+- The whole run is capped: the last item starts within 360 ms at speed ×1, so long lists close the
+  step up on their own. A small step still reads best.
 - Use it for groups that arrive once. A list the user filters should not restart its entrances.
 
 ## Accessibility and motion
@@ -86,7 +86,7 @@ import { RuInView, RuStagger } from '@reazndev/ruby-ui';
 - Items start invisible until they scroll in. They stay in the accessibility tree and in the tab
   order, so keyboard focus can reach them before they show.
 - The trigger is the host entering the viewport, ignoring its bottom 15%.
-- Motion: each item rises 12 px and fades in with an ease-out. Delay is the step times its position.
+- Motion: each item rises 12 px and fades in with an ease-out. Delay is the step times its position, capped so the run fits 360 ms.
   It plays once.
 - At Instant nothing is hidden.
 

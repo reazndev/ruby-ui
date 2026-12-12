@@ -1,3 +1,5 @@
+@use '../../../styles/interactions';
+
 // Sortable list. The dragged item lifts to +1 on the spring; the others make room on ease-in-out.
 
 .ru-sortable {
@@ -59,7 +61,7 @@
     background-color var(--t-hover) var(--ease-out),
     color var(--t-hover) var(--ease-out);
 
-  &:hover { background: var(--hover-fill); color: var(--fg-2); }
+  @include interactions.hover { &:hover { background: var(--hover-fill); color: var(--fg-2); } }
   &:active { cursor: grabbing; }
 
   // A 40px hit area for touch around the 28 × 32 grip.
@@ -90,7 +92,7 @@
   .ru-sortable-list > .ru-sortable-item {
     color: var(--fg-2);
     transition: background-color var(--t-hover) var(--ease-out);
-    &:hover { background: var(--hover-fill); color: var(--fg); }
+    @include interactions.hover { &:hover { background: var(--hover-fill); color: var(--fg); } }
   }
 }
 
@@ -121,17 +123,11 @@
   height: 100%;
   color: var(--fg);
   font: var(--weight-content) 14px/1.3 var(--font);
-  animation: ru-sortable-lift var(--t-morph) var(--ease-spring) both;
+  // A transition, not keyframes: a quick drop settles from wherever the lift had got to.
+  scale: 1.025;
+  transition: scale var(--t-morph) var(--ease-spring);
+  @starting-style { scale: 1; }
 
   .ru-sortable-grip { color: var(--fg-2); }
-  .cdk-drag-animating > & { animation: ru-sortable-settle var(--t-morph) var(--ease-spring) both; }
-}
-
-@keyframes ru-sortable-lift {
-  from { scale: 1; }
-  to { scale: 1.025; }
-}
-@keyframes ru-sortable-settle {
-  from { scale: 1.025; }
-  to { scale: 1; }
+  .cdk-drag-animating > & { scale: 1; }
 }

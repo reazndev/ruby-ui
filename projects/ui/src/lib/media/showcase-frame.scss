@@ -26,7 +26,10 @@
   .ru-sf-code .ru-code-block { display: block; }
 }
 
+// The drawer has no gap above it: the space is padding inside the code, so it opens and closes
+// with the drawer's height instead of popping.
 .ru-showcase-frame[data-look='drawer'] {
+  gap: 0;
   --notch-gap: 6px;
   --notch-shoulder: 12px;
   .ru-sf-stage { padding-bottom: 48px; }
@@ -38,7 +41,9 @@
     border-radius: var(--r);
   }
 }
-.ru-sf-drawer:empty { display: none; }
+// Positioned so the closing code fades out in place (ruAnimateHeight's leave ghost).
+.ru-sf-drawer { position: relative; }
+.ru-sf-drawer-code { padding-top: 8px; }
 
 .ru-sf-split {
   display: grid;

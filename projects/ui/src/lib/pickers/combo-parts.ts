@@ -9,6 +9,7 @@ import {
 import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuField } from '../fields/field';
 import { RuLayer, RuShape } from '../foundations/shape';
+import { RuInteractive } from '../foundations/interactions/interactive';
 import { RuIcon } from '../icons/icon';
 import { RuOptionContent, RuOptionEmpty, RuOptionList } from './option-list';
 import { RuPickFloat } from './pick-float';
@@ -30,4 +31,5 @@ export const RU_COMBO_IMPORTS = [
   RuOptionEmpty,
   RuPickFloat,
   RuAutoSkeleton,
+  RuInteractive,
 ] as const;

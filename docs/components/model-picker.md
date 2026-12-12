@@ -73,7 +73,7 @@ effort = signal('high');
 - The trigger reads "Model: Deep, High effort".
 - The popover opens with focus on the model list (arrow keys, Enter). Tab moves to the effort row, a radio group where arrow keys pick.
 - Without efforts, picking a model closes the panel. With efforts it stays open so both can be set; Escape or a click outside closes it.
-- The popover grows from the trigger, as every float does.
+- The popover grows from the trigger, as every float does. A new model's name cross-fades into the trigger, and the trigger's width follows.
 
 ## Gotchas
 

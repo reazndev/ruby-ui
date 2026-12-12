@@ -24,7 +24,7 @@ import {
   injectDialogRef,
 } from 'ng-primitives/dialog';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { originFrom } from '../foundations/motion/effects';
+import { commitRunning, originFrom } from '../foundations/motion/effects';
 import { RuLayer, RuShape } from '../foundations/shape';
 import { RuScrollFade } from '../layout/scroll-fade';
 
@@ -116,6 +116,8 @@ export class RuDialog {
 
   private readonly ref = injectDialogRef();
   private readonly speed = inject(RuMotion);
+  /** The morph and its content fades while they run. */
+  private morphing: Animation[] = [];
 
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
@@ -123,7 +125,11 @@ export class RuDialog {
     scrim.className = 'ru-dialog-scrim';
     scrim.setAttribute('aria-hidden', 'true');
     // The scrim leaves with the panel: ng-primitives marks the panel data-exit before removing it.
-    const exit = new MutationObserver(() => scrim.toggleAttribute('data-exit', host.hasAttribute('data-exit')));
+    const exit = new MutationObserver(() => {
+      const leaving = host.hasAttribute('data-exit');
+      scrim.toggleAttribute('data-exit', leaving);
+      if (leaving) this.handOver(host);
+    });
     exit.observe(host, { attributes: true, attributeFilter: ['data-exit'] });
 
     afterNextRender(() => {
@@ -136,6 +142,7 @@ export class RuDialog {
     });
     inject(DestroyRef).onDestroy(() => {
       exit.disconnect();
+      this.morphing.forEach((a) => a.cancel());
       scrim.remove();
     });
   }
@@ -155,7 +162,7 @@ export class RuDialog {
     const inTrigger = `translate(${t.left - p.left}px, ${t.top - p.top}px) scale(${t.width / p.width}, ${t.height / p.height})`;
     panel.style.transformOrigin = '0 0';
     panel.style.setProperty('--dialog-exit', inTrigger);
-    panel.animate(
+    const grow = panel.animate(
       [
         { transform: inTrigger, opacity: 0.6 },
         { transform: 'none', opacity: 1 },
@@ -165,9 +172,35 @@ export class RuDialog {
     const content = [...(panel.firstElementChild?.children ?? [])].filter((el) => !(el instanceof SVGElement));
     // A delay, not a held keyframe: easing the whole effect would pull the hold forward and show
     // the text while the panel is still squashed.
-    content.forEach((el) =>
+    const fades = content.map((el) =>
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration * 0.65, delay: duration * 0.35, easing: RU_EASE.out, fill: 'backwards' }),
     );
+    this.morphing = [grow, ...fades];
+  }
+
+  /**
+   * A close during the morph. The CSS exit transitions started from the panel's resting style,
+   * hidden under the morph, so dropping the morph would jump. They start from where the morph got
+   * to instead, and the panel shrinks back from there. ng-primitives already waits for these
+   * transitions, so they are retargeted in place, not replaced.
+   */
+  private handOver(panel: HTMLElement): void {
+    const live = this.morphing.filter((a) => a.playState === 'running');
+    this.morphing = [];
+    if (!live.length) return;
+    const now = getComputedStyle(panel);
+    for (const t of panel.getAnimations()) {
+      if (!(t instanceof CSSTransition) || !(t.effect instanceof KeyframeEffect)) continue;
+      const prop = t.transitionProperty;
+      if (prop !== 'transform' && prop !== 'opacity') continue;
+      const [from, to] = t.effect.getKeyframes();
+      t.effect.setKeyframes([{ ...from, [prop]: now[prop] }, to]);
+    }
+    // Content keeps the opacity it reached; the panel fades it out with itself.
+    live.forEach((a) => {
+      if ((a.effect as KeyframeEffect | null)?.target !== panel) commitRunning(a);
+      a.cancel();
+    });
   }
 }
 

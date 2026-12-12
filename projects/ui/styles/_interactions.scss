@@ -52,6 +52,14 @@ $push-transition: scale var(--t-move) var(--ease-out);
   &.ru-interactive:is(#{$hover}, #{$press}) { scale: none; }
 }
 
+// Hover paint for raw `:hover` rules. Touch screens fire a sticky hover on tap, so the paint only
+// applies to a fine pointer that can hover. `data-hover` from `ruInteractive` is touch-safe already.
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
 // The smallest pointer target on touch screens (WCAG 2.5.5).
 $touch-size: 40px;
 
@@ -89,9 +97,16 @@ $touch-size: 40px;
     transition:
       transform var(--t-move) var(--ease-spring),
       width var(--t-move) var(--ease-spring),
-      height var(--t-move) var(--ease-spring);
+      height var(--t-move) var(--ease-spring),
+      opacity var(--t-hover) var(--ease-out),
+      visibility 0s;
 
-    &[data-still] { transition: none; }
-    &[data-empty] { visibility: hidden; }
+    // Snapping moves at once but still fades in, so a thumb that reappears never pops.
+    &[data-still] { transition: opacity var(--t-hover) var(--ease-out), visibility 0s; }
+    &[data-empty] {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--t-hover) var(--ease-out), visibility 0s var(--t-hover);
+    }
   }
 }

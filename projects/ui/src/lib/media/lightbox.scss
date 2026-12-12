@@ -17,7 +17,8 @@
   position: absolute;
   inset: 0;
   outline: none;
-  touch-action: none;
+  // One finger drags (ours); two fingers pinch-zoom the page to inspect the photo.
+  touch-action: pinch-zoom;
   user-select: none;
 }
 
@@ -26,7 +27,6 @@
   object-fit: cover;
   -webkit-user-drag: none;
   cursor: grab;
-  will-change: left, top, width, height;
 }
 
 .ru-lightbox-close {

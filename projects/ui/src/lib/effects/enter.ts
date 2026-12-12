@@ -1,6 +1,12 @@
 import { DestroyRef, afterNextRender, inject } from '@angular/core';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 
+/** The longest a stagger may take to start its last item, in ms at speed ×1. */
+export const RU_STAGGER_BUDGET = 360;
+
+/** The delay between items (ms at speed ×1): `step`, shortened so the whole run fits the budget. */
+export const staggerStep = (step: number, count: number) => Math.min(step, RU_STAGGER_BUDGET / Math.max(1, count - 1));
+
 /** Fades in while rising 12px. */
 export const RISE_IN: Keyframe[] = [
   { opacity: 0, transform: 'translateY(12px)' },
@@ -15,17 +21,20 @@ export const BLUR_IN: Keyframe[] = [
 
 /**
  * Hides `targets` until `host` scrolls into view, then plays `frames` on them once, `step` ms
- * apart (scaled by the motion speed). At Instant nothing is hidden. Call it from a constructor.
+ * apart (scaled by the motion speed). Long runs close up so the last item starts within
+ * `RU_STAGGER_BUDGET`. At Instant nothing is hidden. Call it from a constructor.
  */
 export function enterOnView(host: HTMLElement, targets: () => HTMLElement[], frames: Keyframe[], step: () => number): void {
   const motion = inject(RuMotion);
   const destroyRef = inject(DestroyRef);
   afterNextRender(() => {
     if (motion.instant()) return;
-    const anims = targets().map((el, i) => {
+    const items = targets();
+    const gap = motion.ms(staggerStep(step(), items.length));
+    const anims = items.map((el, i) => {
       const anim = el.animate(frames, {
         duration: motion.ms(RU_DURATION.enter * 1.5),
-        delay: motion.ms(step()) * i,
+        delay: gap * i,
         easing: RU_EASE.out,
         fill: 'backwards',
       });

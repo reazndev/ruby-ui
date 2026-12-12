@@ -1,5 +1,7 @@
 // Virtual list. Rows recycle as they scroll, so they never use the shape engine.
 
+@use '../../../styles/interactions';
+
 .ru-vlist {
   --row-r: 8px;
   position: relative;
@@ -31,7 +33,7 @@
     color var(--t-hover) var(--ease-out);
 
   // Rows touch, so plain :hover already leaves no dead zone.
-  &:hover { background: var(--hover-fill); color: var(--fg); }
+  @include interactions.hover { &:hover { background: var(--hover-fill); color: var(--fg); } }
 }
 
 // Sample rows while loading and the empty state sit in the same box as the viewport.

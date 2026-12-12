@@ -12,6 +12,16 @@ const WORD_STEP = 24;
 const MAX_LAG = 220;
 
 /**
+ * How a word appears: blurring in (`ru-w-in`), only fading in (`ru-w-fade`) when a burst outruns
+ * the flow and would start dozens of blur filters at once, or at once (no class).
+ */
+interface Reveal {
+  readonly look: '' | 'ru-w-in' | 'ru-w-fade';
+  readonly delay: number;
+}
+const AT_ONCE: Reveal = { look: '', delay: 0 };
+
+/**
  * Text that grows as tokens arrive and reveals each new word from a soft blur, word by word. Words
  * already on screen keep their DOM nodes, so nothing re-renders, jumps or restarts. Understands
  * paragraphs, headings, lists, inline code, bold and fenced code blocks (shown in `ru-code-block`).
@@ -33,9 +43,9 @@ const MAX_LAG = 220;
   template: `
     <ng-template #line let-segments>
       @for (s of segments; track $index) {<ng-container>{{ s.lead }}</ng-container>@switch (s.style) {
-          @case ('code') {<code class="ru-stream-code">@for (w of s.words; track w.i) {<span class="ru-w" [class.ru-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}</code>}
-          @case ('strong') {<strong>@for (w of s.words; track w.i) {<span class="ru-w" [class.ru-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}</strong>}
-          @default {@for (w of s.words; track w.i) {<span class="ru-w" [class.ru-w-in]="delay(w.i) >= 0" [style.animation-delay.ms]="delay(w.i)">{{ w.text }}</span>{{ w.space }}}}
+          @case ('code') {<code class="ru-stream-code">@for (w of s.words; track w.i) {<span class="ru-w {{ reveal(w.i).look }}" [style.animation-delay.ms]="reveal(w.i).delay">{{ w.text }}</span>{{ w.space }}}</code>}
+          @case ('strong') {<strong>@for (w of s.words; track w.i) {<span class="ru-w {{ reveal(w.i).look }}" [style.animation-delay.ms]="reveal(w.i).delay">{{ w.text }}</span>{{ w.space }}}</strong>}
+          @default {@for (w of s.words; track w.i) {<span class="ru-w {{ reveal(w.i).look }}" [style.animation-delay.ms]="reveal(w.i).delay">{{ w.text }}</span>{{ w.space }}}}
         }}
     </ng-template>
     @if (waiting()) {
@@ -95,6 +105,7 @@ const MAX_LAG = 220;
     .ru-stream-block { margin: 2px 0; }
 
     .ru-w-in { animation: ru-word-blur var(--stream-reveal) var(--ease-out) backwards; }
+    .ru-w-fade { animation: ru-word-fade var(--stream-reveal) var(--ease-out) backwards; }
     /* New code lines fade in while the answer streams. */
     .ru-stream[data-streaming] .ru-code-line { animation: ru-word-fade var(--stream-reveal) var(--ease-out) backwards; }
 
@@ -114,8 +125,8 @@ export class RuStreamingText {
   protected readonly sample = 'An answer is on its way and will begin streaming here in a moment, word by word.';
 
   private readonly motion = inject(RuMotion);
-  /** Animation delay per word index; −1 means the word shows at once. */
-  private delays: number[] = [];
+  /** How each word appears, by word index. */
+  private reveals: Reveal[] = [];
   /** The time the next new word may start, so each burst flows in word by word. */
   private clock = 0;
   private parsed = '';
@@ -137,22 +148,23 @@ export class RuStreamingText {
   protected readonly blocks = computed(() => {
     const text = this.text();
     // A new answer (not a continuation) starts the reveal from scratch.
-    if (!text.startsWith(this.parsed)) this.delays = [];
+    if (!text.startsWith(this.parsed)) this.reveals = [];
     this.parsed = text;
     return parseAnswer(text);
   });
 
   /**
-   * The reveal delay of word `i`, fixed the first time the word renders. Read in the template so it
-   * is decided in the same pass that creates the word's node.
+   * How word `i` appears, fixed the first time the word renders. Read in the template so it is
+   * decided in the same pass that creates the word's node.
    */
-  protected delay(i: number): number {
-    const known = this.delays[i];
-    if (known !== undefined) return known;
-    if (!this.streaming() || this.motion.instant()) return (this.delays[i] = -1);
+  protected reveal(i: number): Reveal {
+    const known = this.reveals[i];
+    if (known) return known;
+    if (!this.streaming() || this.motion.instant()) return (this.reveals[i] = AT_ONCE);
     const now = performance.now();
-    const step = this.motion.ms(WORD_STEP);
-    this.clock = Math.max(now, Math.min(this.clock + step, now + this.motion.ms(MAX_LAG)));
-    return (this.delays[i] = Math.round(this.clock - now));
+    const latest = now + this.motion.ms(MAX_LAG);
+    const next = this.clock + this.motion.ms(WORD_STEP);
+    this.clock = Math.max(now, Math.min(next, latest));
+    return (this.reveals[i] = { look: next > latest ? 'ru-w-fade' : 'ru-w-in', delay: Math.round(this.clock - now) });
   }
 }

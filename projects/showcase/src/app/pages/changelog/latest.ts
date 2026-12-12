@@ -3,27 +3,402 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "nav-sidebar": {
-    "id": "a888af1",
+  "pat-command-menu": {
+    "id": "eadff68",
     "date": "2026-12-12",
-    "title": "Keep the sidebar's selection on the picked item after scrolling"
-  },
-  "sliding-indicator": {
-    "id": "a888af1",
-    "date": "2026-12-12",
-    "title": "Keep the sidebar's selection on the picked item after scrolling"
-  },
-  "disp-accordion": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "choice-switch": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
+    "title": "Show a cut command menu page name with \"…\" in Firefox"
   },
   "choice-segmented": {
+    "id": "bfeaf57",
+    "date": "2026-12-12",
+    "title": "Keep the focus ring on cut segmented options"
+  },
+  "choice-toggle-group": {
+    "id": "bfeaf57",
+    "date": "2026-12-12",
+    "title": "Keep the focus ring on cut segmented options"
+  },
+  "nav-sidebar": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "show-morph-dialog": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-drawer": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-popover": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-tooltip": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-menu": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-hover-card": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "ovl-dialog": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "media-lightbox": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "field-input": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "field-password": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "lay-scroll-area": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "pat-save-bar": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "nav-toc": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "pat-auth": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "fx-animate-height": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "blk-projects": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "pick-calendar": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "nav-breadcrumbs": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "media-video": {
+    "id": "7dc18a0",
+    "date": "2026-12-12",
+    "title": "Fix drags, overlays and fades that stuck after an interruption"
+  },
+  "chart-states": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "chart-line": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "ai-message": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "ai-composer": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "pat-onboarding": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "ai-reasoning": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "ai-streaming": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "ai-suggestions": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "pat-appearance": {
+    "id": "262b110",
+    "date": "2026-12-12",
+    "title": "Animate filtering, form switches and chat messages"
+  },
+  "show2-cursor": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "ext-split-pane": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "media-carousel": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "media-image": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "fx-pointer": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "show2-preloaders": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "sig-gallery": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "sig-roster": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "sig-player": {
+    "id": "5c35edc",
+    "date": "2026-12-12",
+    "title": "Make media and showpieces follow the pointer closely"
+  },
+  "nav-pagination": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "nav-menu": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "data-sortable-list": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "data-selectable-list": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "data-tree": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "disp-list": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "disp-chip": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "nav-tab-bar": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "disp-progress": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "disp-meter": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "data-sparkline": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "nav-stepper": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "data-table": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "data-virtual-list": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "disp-collapsible": {
+    "id": "234d2c1",
+    "date": "2026-12-12",
+    "title": "Collapse the sidebar smoothly and glide page numbers"
+  },
+  "fb-toast": {
+    "id": "1014dcd",
+    "date": "2026-12-12",
+    "title": "Reverse overlays mid-animation instead of popping"
+  },
+  "fb-status-dot": {
+    "id": "1014dcd",
+    "date": "2026-12-12",
+    "title": "Reverse overlays mid-animation instead of popping"
+  },
+  "fb-skeleton": {
+    "id": "1014dcd",
+    "date": "2026-12-12",
+    "title": "Reverse overlays mid-animation instead of popping"
+  },
+  "pick-color": {
+    "id": "1014dcd",
+    "date": "2026-12-12",
+    "title": "Reverse overlays mid-animation instead of popping"
+  },
+  "pick-date-picker": {
+    "id": "1014dcd",
+    "date": "2026-12-12",
+    "title": "Reverse overlays mid-animation instead of popping"
+  },
+  "pick-combobox": {
+    "id": "1014dcd",
+    "date": "2026-12-12",
+    "title": "Reverse overlays mid-animation instead of popping"
+  },
+  "pick-select": {
+    "id": "1014dcd",
+    "date": "2026-12-12",
+    "title": "Reverse overlays mid-animation instead of popping"
+  },
+  "pick-multi-select": {
+    "id": "1014dcd",
+    "date": "2026-12-12",
+    "title": "Reverse overlays mid-animation instead of popping"
+  },
+  "act-action-bar": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "act-button-group": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "act-toolbar": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "field-form-field": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "field-upload": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "act-hold-button": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "field-number": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "field-otp": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "choice-slider": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "choice-radio": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "choice-switch": {
+    "id": "2d42593",
+    "date": "2026-12-12",
+    "title": "Smooth out buttons, toggles and fields"
+  },
+  "sliding-indicator": {
+    "id": "568f125",
+    "date": "2026-12-12",
+    "title": "Fade cut text and land sliding highlights on arrow keys"
+  },
+  "fx-content-swap": {
+    "id": "568f125",
+    "date": "2026-12-12",
+    "title": "Fade cut text and land sliding highlights on arrow keys"
+  },
+  "fx-in-view": {
+    "id": "568f125",
+    "date": "2026-12-12",
+    "title": "Fade cut text and land sliding highlights on arrow keys"
+  },
+  "show-dock": {
+    "id": "568f125",
+    "date": "2026-12-12",
+    "title": "Fade cut text and land sliding highlights on arrow keys"
+  },
+  "disp-accordion": {
     "id": "100a1db",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
@@ -38,22 +413,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
   },
-  "show-dock": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
   "icons": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "pat-onboarding": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "field-otp": {
     "id": "100a1db",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
@@ -63,22 +423,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
   },
-  "act-hold-button": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "sig-player": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
   "fx-layout": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "chart-line": {
     "id": "100a1db",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
@@ -108,27 +453,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Group related demos and retire Dynamic Island and Feature Card"
   },
-  "sig-roster": {
-    "id": "a0c0023",
-    "date": "2026-12-12",
-    "title": "Group related demos and retire Dynamic Island and Feature Card"
-  },
   "field-kbd": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
-  "choice-toggle-group": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
-  "act-toolbar": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
-  "fb-skeleton": {
     "id": "4b78bf3",
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
@@ -158,47 +483,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
-  "act-button-group": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "ai-composer": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
   "choice-checkbox": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "fb-toast": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "field-input": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "field-number": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "pick-calendar": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "pick-color": {
-    "id": "515204a",
-    "date": "2026-12-12",
-    "title": "Push buttons in instead of moving them; brighter pillow fill"
-  },
-  "sig-gallery": {
     "id": "515204a",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
@@ -208,70 +493,15 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-10",
     "title": "Merge number flow into sliding number"
   },
-  "show2-preloaders": {
-    "id": "a0ba56b",
-    "date": "2026-12-10",
-    "title": "Merge number flow into sliding number"
-  },
   "pixel-living-ascii": {
     "id": "7209d6b",
     "date": "2026-12-11",
     "title": "Add Living ASCII pixel effect"
   },
-  "ovl-menu": {
-    "id": "1d32315",
-    "date": "2026-12-11",
-    "title": "Show menu shortcuts as quiet text"
-  },
   "ovl-context-menu": {
     "id": "1d32315",
     "date": "2026-12-11",
     "title": "Show menu shortcuts as quiet text"
-  },
-  "pat-command-menu": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "ovl-popover": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "ovl-hover-card": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "ovl-tooltip": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "ovl-dialog": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "ovl-drawer": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "pick-select": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "pick-combobox": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
-  "act-action-bar": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
   },
   "sig-amount": {
     "id": "e18c47b",
@@ -288,17 +518,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "pat-auth": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "fb-banner": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "nav-breadcrumbs": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -308,27 +528,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "disp-chip": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "disp-collapsible": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "fx-content-swap": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "act-copy-button": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pick-date-picker": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -353,11 +553,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "field-upload": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "act-fab": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -378,32 +573,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "media-lightbox": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "disp-list": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "pick-listbox": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "ai-message": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "nav-tab-bar": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "show-morph-dialog": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -413,52 +583,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "pick-multi-select": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "nav-menu": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "nav-pagination": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "blk-projects": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pat-save-bar": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "data-selectable-list": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "pat-settings": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "show2-cursor": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "media-showcase-frame": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "data-sortable-list": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -473,37 +603,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "nav-stepper": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "ai-suggestions": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "lay-surface": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "data-table": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pat-appearance": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "nav-top-bar": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "media-video": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -522,16 +627,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "68588a4",
     "date": "2026-12-10",
     "title": "The rating fills from the left"
-  },
-  "field-password": {
-    "id": "db8ba3b",
-    "date": "2026-12-10",
-    "title": "A clearer password strength meter"
-  },
-  "ai-reasoning": {
-    "id": "ef28d50",
-    "date": "2026-12-10",
-    "title": "The dot-matrix family is gone"
   },
   "disp-description-list": {
     "id": "04fae39",

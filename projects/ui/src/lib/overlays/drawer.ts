@@ -16,6 +16,7 @@ import {
 import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
 import { RuLayer, RuShape, handleShape } from '../foundations/shape';
 import { RuScrollFade } from '../layout/scroll-fade';
+import { NO_DRAG } from '../foundations/motion/drag';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
 export type RuDrawerSide = 'bottom' | 'right';
@@ -24,7 +25,6 @@ export type RuDrawerSide = 'bottom' | 'right';
 const DRAG_SLOP = 6;
 /** A flick faster than this (px/ms) moves one snap point in its direction. */
 const FLICK = 0.45;
-const NO_DRAG = 'input, textarea, select, [contenteditable], [data-no-drag]';
 
 /**
  * A sheet that follows the finger and snaps, reimplementing Vaul's drag on top of the ng-primitives
@@ -92,6 +92,10 @@ export class RuDrawer {
   private readonly ref = injectDialogRef();
   private readonly injector = inject(Injector);
   private readonly snapIndex = signal(0);
+  /** The one pointer that owns the press; a second finger is ignored until it lets go. */
+  private pointer: number | null = null;
+  /** Stops following the pointer of a press in progress. */
+  private endPress?: () => void;
   /** At the top snap point the sheet only goes down. */
   private readonly atTop = computed(() => this.snapIndex() >= this.snapPoints().length - 1);
 
@@ -102,7 +106,10 @@ export class RuDrawer {
       observer.observe(this.panel().nativeElement);
       this.measure();
     });
-    inject(DestroyRef).onDestroy(() => observer?.disconnect());
+    inject(DestroyRef).onDestroy(() => {
+      observer?.disconnect();
+      this.endPress?.();
+    });
     // The bump appears as the drawer opens and springs when the snap point changes.
     let drawn = false;
     effect(() => {
@@ -132,7 +139,7 @@ export class RuDrawer {
   }
 
   protected press(e: PointerEvent): void {
-    if (e.button !== 0 || (e.target as Element).closest(NO_DRAG)) return;
+    if (!e.isPrimary || this.pointer !== null || e.button !== 0 || (e.target as Element).closest(NO_DRAG)) return;
     const panel = this.panel().nativeElement;
     const scroller = (e.target as Element).closest('.ru-drawer-content');
     if (scroller && scroller.scrollTop > 0) return;
@@ -140,12 +147,16 @@ export class RuDrawer {
     const start = axis(e);
     const from = this.offset();
     let samples: { t: number; at: number }[] = [{ t: e.timeStamp, at: start }];
+    this.pointer = e.pointerId;
 
     const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== this.pointer) return;
       const delta = axis(ev) - start;
       if (!this.dragging()) {
         if (Math.abs(delta) < DRAG_SLOP) return;
         this.dragging.set(true);
+        // Captured only once it drags: capturing on press would retarget a tap's click to the panel.
+        if (panel.isConnected) panel.setPointerCapture(ev.pointerId);
       }
       const raw = from + delta;
       // Past fully open the panel resists, like pulling a rubber band.
@@ -154,10 +165,16 @@ export class RuDrawer {
     };
     // The finger leaves the panel as soon as it drags, so follow it on the window.
     const win = panel.ownerDocument.defaultView ?? window;
-    const up = () => {
+    const end = () => {
+      this.pointer = null;
       win.removeEventListener('pointermove', move);
       win.removeEventListener('pointerup', up);
       win.removeEventListener('pointercancel', up);
+      this.endPress = undefined;
+    };
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== this.pointer) return;
+      end();
       if (!this.dragging()) return;
       this.dragging.set(false);
       // A drag that ends off the panel would land as an outside click and close the drawer.
@@ -172,6 +189,7 @@ export class RuDrawer {
     win.addEventListener('pointermove', move);
     win.addEventListener('pointerup', up);
     win.addEventListener('pointercancel', up);
+    this.endPress = end;
   }
 
   /** Snaps to the nearest point, or one point along a flick; past the lowest point it closes. */

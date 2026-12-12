@@ -56,16 +56,28 @@
 }
 
 .ru-auth-form {
+  --auth-gap: 14px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--auth-gap);
   margin: 0;
 
   > .ru-btn { width: 100%; }
 }
 
+// The name field brings its own gap, so the empty slot takes no space at all. Positioned, so the
+// closing slot clips the field fading out of it.
+.ru-auth-name {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: calc(var(--auth-gap) * -1);
+
+  > ru-form-field { margin-bottom: var(--auth-gap); }
+}
+
 // The error line keeps its place, so the buttons below never move when it shows. Its negative
-// margins let it borrow half of each form gap.
+// margins let it borrow half of each form gap. It keeps the last message while it fades out.
 .ru-auth-error {
   min-height: 18px;
   margin-block: -4px;

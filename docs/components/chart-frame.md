@@ -84,7 +84,8 @@ crosshair or band, and the keyboard focus.
 - The plot is `role="img"`, named by the chart's `aria-label`. A hidden summary and data table follow it.
 - While interactive, the plot is focusable. Arrow keys move the active point, Home and End jump to the
   first and last, and Escape clears it. The active point is announced.
-- Pointer movement snaps to the nearest point. The tooltip gets a short directional blur when it jumps.
+- Pointer movement snaps to the nearest point. The tooltip, the crosshair and its dots glide there together. The tooltip gets a short directional blur when it jumps.
+- While `state` is `busy`, the marks dim, and they brighten again when the data lands.
 - Charts draw in when they scroll into view. Data changes morph with ease-out. At Instant nothing
   animates and the first draw appears at once.
 

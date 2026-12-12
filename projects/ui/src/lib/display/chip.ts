@@ -49,7 +49,7 @@ export type RuChipVariant = 'sunken' | 'tint';
   imports: [RuIcon],
   template: `
     <ng-content select="[ruLead]" />
-    <span class="ru-chip-label"><ng-content /></span>
+    <span class="ru-chip-label ru-truncate"><ng-content /></span>
     @if (removable()) {
       <button type="button" class="ru-chip-x ru-touch" [attr.aria-label]="removeLabel()" (click)="remove()">
         <ru-icon [icon]="x" />
@@ -97,7 +97,7 @@ export type RuChipVariant = 'sunken' | 'tint';
         border-radius: 50%;
         font-size: 14px;
       }
-      .ru-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .ru-chip-label { min-width: 0; }
       .ru-chip-x {
         position: relative;
         display: inline-grid;
@@ -118,7 +118,9 @@ export type RuChipVariant = 'sunken' | 'tint';
       }
       /* A 24px pointer target around the 20px mark (WCAG 2.5.8), same as the hit-area mixin. */
       .ru-chip-x::before { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; translate: -50% -50%; }
-      .ru-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
+      @media (hover: hover) and (pointer: fine) {
+        .ru-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
+      }
       .ru-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     `,
   ],
@@ -150,7 +152,8 @@ export class RuChip {
       done();
       return;
     }
-    foldChip(this.host, this.motion.ms(RU_DURATION.enter)).finished.then(done, done);
+    // Leaving is quicker than arriving.
+    foldChip(this.host, this.motion.ms(RU_DURATION.move)).finished.then(done, done);
   }
 
   /** Keyboard removal keeps focus in the list: on the next chip's remove button, else the previous one. */

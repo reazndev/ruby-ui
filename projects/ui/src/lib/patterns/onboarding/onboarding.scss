@@ -1,3 +1,5 @@
+@use '../../../../styles/interactions';
+
 // Onboarding checklist.
 .ru-onboarding {
   display: block;
@@ -44,25 +46,32 @@
   list-style: none;
 }
 
+// A row: its hover fill reaches a little past the icon and title, which stay where they were.
 .ru-ob-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  box-sizing: border-box;
+  width: calc(100% + 16px);
   min-height: 40px;
-  padding: 0;
+  margin-inline: -8px;
+  padding: 0 8px;
   border: 0;
+  border-radius: 8px;
   background: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: background-color var(--t-hover) var(--ease-out), interactions.$push-transition;
+  @include interactions.still-on-hover;
 
+  &#{interactions.$hover},
+  &#{interactions.$press} { background-color: var(--hover-fill); }
   &[data-disabled] { cursor: default; }
   &:focus-visible {
     outline: var(--focus-width) solid var(--focus);
     outline-offset: var(--focus-offset);
-    border-radius: 8px;
   }
 }
 

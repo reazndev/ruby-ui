@@ -1,20 +1,30 @@
 /*
  * The peek carousel's motion: a native scroller with snap and momentum for touch, a mouse drag
- * with a coast on release, eased moves for buttons and keys, and a live blur while the row
- * travels fast. Cards are centred; neighbours shrink and dim with their distance (`--peek`).
+ * with a coast on release and a rubber band past either end, eased moves for buttons and keys,
+ * and a live blur while the row travels fast. Cards are centred; neighbours shrink and dim with
+ * their distance (`--peek`).
  */
+import { dragVelocity, rubberBand, tween } from '../foundations/motion/drag';
 import { RU_DURATION } from '../foundations/motion/motion';
-import { easeIo, easeOut } from '../foundations/motion/easing';
+import { Easing, easeIo, easeOut } from '../foundations/motion/easing';
+import { lastModality, trackModality } from '../foundations/interactions/modality';
 import type { CarouselEngine, CarouselHost } from './carousel';
 import { LiveBlur, liveBlur } from './live-blur';
 
 /** How far (ms) a released drag coasts on its velocity before it snaps. */
 const COAST = 170;
 
+/** How far a drag past either end may pull the row, as a share of the track's width. */
+const STRETCH = 0.3;
+
 export class PeekTrack implements CarouselEngine {
   /** The index the scroll position belongs to, so outside writes to the index can be told apart. */
   private shown: number;
-  private tween = 0;
+  /** Cancels the running scroll tween; null while none runs. */
+  private stopScroll: (() => void) | null = null;
+  private stopStretch: (() => void) | null = null;
+  /** How far (px) the slides are pulled past the end of the row. */
+  private stretch = 0;
   private frame = 0;
   private lastX: number;
   private lastT = 0;
@@ -24,6 +34,7 @@ export class PeekTrack implements CarouselEngine {
 
   constructor(private readonly host: CarouselHost) {
     const track = host.stage;
+    trackModality();
     this.blur = liveBlur(track);
     this.shown = host.index();
     track.scrollLeft = this.snapLeft(this.shown);
@@ -38,7 +49,10 @@ export class PeekTrack implements CarouselEngine {
     const distance = Math.abs(to - this.nearest(this.host.stage.scrollLeft));
     this.shown = to;
     this.host.settle(to);
-    this.scrollTo(this.snapLeft(to), this.host.motion.ms(RU_DURATION.move * (1.3 + 0.2 * Math.min(3, distance))), easeIo);
+    // A held arrow key repeats faster than a long move lands: keys take short moves, and a move
+    // that takes over a running one keeps going instead of braking to zero speed first.
+    const base = lastModality() === 'keyboard' ? RU_DURATION.move : RU_DURATION.move * (1.3 + 0.2 * Math.min(3, distance));
+    this.scrollTo(this.snapLeft(to), this.host.motion.ms(base), this.stopScroll ? easeOut : easeIo);
   }
 
   sync(index: number): void {
@@ -47,33 +61,45 @@ export class PeekTrack implements CarouselEngine {
 
   destroy(): void {
     this.listeners.abort();
-    cancelAnimationFrame(this.tween);
+    this.stopScroll?.();
+    this.stopStretch?.();
     cancelAnimationFrame(this.frame);
     this.blur.destroy();
     this.host.slides().forEach((s) => s.el.style.removeProperty('--peek'));
+    this.host.stage.style.removeProperty('--stretch');
   }
 
   /** Mouse drag; touch and pens scroll natively. */
   private onPointerDown(event: PointerEvent): void {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     const track = this.host.stage;
+    const id = event.pointerId;
     const startX = event.clientX;
     const startScroll = track.scrollLeft;
     let samples: [number, number][] = [[event.timeStamp, event.clientX]];
     let moved = false;
-    cancelAnimationFrame(this.tween);
+    this.stopScroll?.();
+    this.stopScroll = null;
+    track.removeAttribute('data-moving');
     const move = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
       const dx = e.clientX - startX;
       if (!moved && Math.abs(dx) < 4) return;
       if (!moved) {
         moved = true;
-        track.setPointerCapture(e.pointerId);
+        track.setPointerCapture(id);
         track.setAttribute('data-dragging', '');
+        this.stopStretch?.();
       }
-      track.scrollLeft = startScroll - dx;
+      // The browser stops the scroll at either end; what is left over stretches the row.
+      const want = startScroll - dx;
+      const left = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, want));
+      track.scrollLeft = left;
+      this.setStretch(rubberBand(left - want, track.clientWidth * STRETCH));
       samples = [...samples, [e.timeStamp, e.clientX] as [number, number]].filter(([t]) => e.timeStamp - t < 90);
     };
-    const up = () => {
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
       track.removeEventListener('pointermove', move);
       track.removeEventListener('pointerup', up);
       track.removeEventListener('pointercancel', up);
@@ -82,9 +108,8 @@ export class PeekTrack implements CarouselEngine {
       const swallow = (e: Event) => e.stopPropagation();
       track.addEventListener('click', swallow, { capture: true, once: true });
       setTimeout(() => track.removeEventListener('click', swallow, { capture: true }));
-      const [t0, x0] = samples[0];
-      const [t1, x1] = samples[samples.length - 1];
-      const scrollVelocity = t1 > t0 ? -(x1 - x0) / (t1 - t0) : 0;
+      this.releaseStretch();
+      const scrollVelocity = -dragVelocity(samples);
       let target = this.nearest(track.scrollLeft + scrollVelocity * COAST);
       const from = this.nearest(startScroll);
       if (target === from && Math.abs(scrollVelocity) > 0.35) target = from + Math.sign(scrollVelocity);
@@ -111,7 +136,7 @@ export class PeekTrack implements CarouselEngine {
     this.lastX = x;
     this.lastT = now;
     this.update();
-    if (!this.tween && !track.hasAttribute('data-dragging')) {
+    if (!this.stopScroll && !track.hasAttribute('data-dragging')) {
       const i = this.nearest(x);
       if (i !== this.host.index()) {
         this.shown = i;
@@ -146,27 +171,34 @@ export class PeekTrack implements CarouselEngine {
   }
 
   /** Tweens scrollLeft with snapping paused; at Instant it jumps. */
-  private scrollTo(left: number, duration: number, ease: (t: number) => number): void {
+  private scrollTo(left: number, duration: number, ease: Easing): void {
     const track = this.host.stage;
-    cancelAnimationFrame(this.tween);
-    this.tween = 0;
-    if (!duration) {
-      track.scrollLeft = left;
-      return;
-    }
+    this.stopScroll?.();
+    this.stopScroll = null;
     const from = track.scrollLeft;
-    const t0 = performance.now();
-    track.setAttribute('data-moving', '');
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / duration);
-      track.scrollLeft = from + (left - from) * ease(t);
-      if (t < 1) {
-        this.tween = requestAnimationFrame(step);
-        return;
-      }
-      this.tween = 0;
-      track.removeAttribute('data-moving');
-    };
-    this.tween = requestAnimationFrame(step);
+    if (duration) track.setAttribute('data-moving', '');
+    const stop = tween(
+      duration,
+      ease,
+      (p) => (track.scrollLeft = from + (left - from) * p),
+      () => {
+        this.stopScroll = null;
+        track.removeAttribute('data-moving');
+      },
+    );
+    if (duration) this.stopScroll = stop;
+  }
+
+  private setStretch(px: number): void {
+    this.stretch = px;
+    if (px) this.host.stage.style.setProperty('--stretch', `${px.toFixed(2)}px`);
+    else this.host.stage.style.removeProperty('--stretch');
+  }
+
+  /** Eases a stretched row back to its end. */
+  private releaseStretch(): void {
+    const from = this.stretch;
+    if (!from) return;
+    this.stopStretch = tween(this.host.motion.ms(RU_DURATION.enter), easeOut, (p) => this.setStretch(from * (1 - p)), () => (this.stopStretch = null));
   }
 }

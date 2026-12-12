@@ -6,6 +6,7 @@
 @use 'theme';
 @use 'shape';
 @use 'interactions';
+@use 'text';
 @use '@angular/cdk' as cdk;
 
 @include fonts.faces;
@@ -19,6 +20,7 @@
 @include shape.engine;
 @include interactions.interactions;
 @include interactions.indicator;
+@include text.text;
 
 // The CDK live announcer (used by the sliding number and the announcer service) needs this rule,
 // or every announcement shows as text at the end of <body>.

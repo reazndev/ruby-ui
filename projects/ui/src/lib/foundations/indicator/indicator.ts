@@ -2,6 +2,7 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, 
 import { RU_DURATION, RuMotion } from '../motion/motion';
 import { motionBlur } from '../motion/effects';
 import { layoutSize } from '../shape/box';
+import { lastModality, trackModality } from '../interactions/modality';
 
 /**
  * A thumb that springs to the active item's box: the shared indicator of segmented controls, tabs,
@@ -13,8 +14,9 @@ import { layoutSize } from '../shape/box';
  *   </div>
  *
  * The thumb is absolutely positioned in its offset parent and takes the item's position and size.
- * It snaps without animation on first layout and on resize, springs when the item changes, and
- * blurs along its path while travelling. Style it like any surface (`ruShape`, `ruLayer`).
+ * It snaps without animation on first layout, on resize, when it reappears after being empty and
+ * when the keyboard moved it (a held arrow key must not trail). Otherwise it slides to the new
+ * item and blurs along its path while travelling. Empty, it fades out. Style it like any surface (`ruShape`, `ruLayer`).
  */
 @Directive({
   selector: '[ruIndicator]',
@@ -33,6 +35,7 @@ export class RuIndicator {
   private frame = 0;
 
   constructor() {
+    trackModality();
     afterNextRender(() => {
       // Resizes snap a frame later: writing the thumb's size inside the callback would resize a
       // shaped thumb's own observer in the same pass ("ResizeObserver loop completed…").
@@ -65,6 +68,8 @@ export class RuIndicator {
     const track = this.thumb.offsetParent as HTMLElement | null;
     if (!item || !track || !item.isConnected) {
       this.thumb.toggleAttribute('data-empty', true);
+      // Forget the spot, so the thumb reappears where the pointer is instead of sliding over.
+      this.at = null;
       return;
     }
     const t = track.getBoundingClientRect();
@@ -79,7 +84,7 @@ export class RuIndicator {
     // Resize callbacks also fire when nothing moved (e.g. on observe); don't cut a running spring.
     const at = this.at;
     if (at && [x - at.x, y - at.y, w - at.w, h - at.h].every((d) => Math.abs(d) < 0.5)) return;
-    const moving = animate && !!this.at && this.motion.factor() > 0;
+    const moving = animate && !!this.at && this.motion.factor() > 0 && lastModality() === 'pointer';
     if (moving && this.at) {
       const dx = x - this.at.x;
       const dy = y - this.at.y;

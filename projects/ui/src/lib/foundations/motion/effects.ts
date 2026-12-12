@@ -75,3 +75,17 @@ export function originFrom(trigger: Element, popup: HTMLElement): void {
   const sy = p.height / popup.offsetHeight || 1;
   popup.style.transformOrigin = `${(t.left + t.width / 2 - p.left) / sx}px ${(t.top + t.height / 2 - p.top) / sy}px`;
 }
+
+/**
+ * Writes where a running animation has got to into the element's inline style, so a cut-short
+ * animation can hand over without a jump. Skips animations that are not running, and elements that
+ * are not rendered, where the browser would throw.
+ */
+export function commitRunning(animation: Animation): void {
+  if (animation.playState !== 'running') return;
+  try {
+    animation.commitStyles();
+  } catch {
+    // Not rendered (display: none or detached): there is nothing on screen to hold.
+  }
+}

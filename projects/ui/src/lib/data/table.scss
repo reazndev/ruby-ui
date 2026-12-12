@@ -1,6 +1,8 @@
 // Table. Unencapsulated (CDK renders the cells), every rule under .ru-table.
 // Cells and rows use plain CSS corners; the panel and the header well go through the shape engine.
 
+@use '../../../styles/interactions';
+
 .ru-table {
   --row-h: calc(44px * var(--density));
   --head-h: calc(36px * var(--density));
@@ -109,9 +111,12 @@
     opacity: 0;
     transition: opacity var(--t-hover) var(--ease-out);
   }
-  &:is(:hover, :focus-visible, [data-active]) { color: var(--fg); }
-  &:hover { background: var(--hover-fill); }
-  &:is(:hover, :focus-visible) ru-icon { opacity: 0.6; }
+  &:is(:focus-visible, [data-active]) { color: var(--fg); }
+  &:focus-visible ru-icon { opacity: 0.6; }
+  @include interactions.hover {
+    &:hover { color: var(--fg); background: var(--hover-fill); }
+    &:hover ru-icon { opacity: 0.6; }
+  }
   &[data-active] ru-icon { opacity: 1; }
 }
 

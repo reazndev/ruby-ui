@@ -32,6 +32,10 @@ $bar-height: 56px;
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
   font-weight: 700;
   font-size: 15px;
   color: var(--fg);
@@ -70,13 +74,7 @@ $bar-height: 56px;
   background: var(--page);
 }
 
-.bar-brand {
-  margin-right: auto;
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--fg);
-  text-decoration: none;
-}
+.bar .brand { margin-right: auto; }
 
 .variants {
   overflow-x: auto;
@@ -127,7 +125,7 @@ $bar-height: 56px;
     backdrop-filter: blur(14px) saturate(1.2);
     box-shadow: 0 1px 0 var(--row-line);
   }
-  .bar-brand { margin-right: 4px; }
+  .bar .brand { margin-right: 4px; }
   .content { padding: 0; }
 }
 

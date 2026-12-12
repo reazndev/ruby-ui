@@ -1,3 +1,4 @@
+@use '../../../styles/interactions';
 // Combobox and multi-select fields. The field surface itself is ru-field (a −1 pill).
 .ru-combobox,
 .ru-multi-select {
@@ -24,9 +25,12 @@
   color: var(--fg-3);
   font-size: 15px;
   cursor: pointer;
-  transition: background-color var(--t-hover) var(--ease-out);
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
+  @include interactions.push;
 
-  &:hover {
+  &#{interactions.$hover} {
     background: var(--hover-fill);
   }
 }

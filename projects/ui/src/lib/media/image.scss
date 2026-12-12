@@ -29,3 +29,12 @@
     transform: none;
   }
 }
+
+// The skeleton stays under the photo until the photo has faded all the way in, so the shimmer never
+// pops off over a bare field.
+.ru-image-skeleton-out {
+  animation: ru-image-skeleton-hold var(--t-enter) linear forwards;
+}
+@keyframes ru-image-skeleton-hold {
+  to { opacity: 1; }
+}

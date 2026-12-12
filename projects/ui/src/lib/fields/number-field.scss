@@ -136,6 +136,12 @@
       --s-drop: var(--p1-drop-hover);
     }
   }
+  // Press sinks the shared pill; the segments keep still on it, like a button group's.
+  &:has(.ru-nf-seg[data-press]:not([data-disabled])) .ru-fuse-surface {
+    --s-drop: drop-shadow(0 0 0 transparent);
+    --s-hl: transparent;
+    --s-inset: var(--n1-inset);
+  }
 }
 
 .ru-nf-seg {
@@ -152,6 +158,6 @@
     transition: opacity var(--t-hover) var(--ease-out);
   }
   & + &::before { border-radius: 6px calc(var(--btn-h) / 2) calc(var(--btn-h) / 2) 6px; }
-  &[data-hover]:not([data-disabled])::before { opacity: 1; }
+  &:is([data-hover], [data-press]):not([data-disabled])::before { opacity: 1; }
   > ru-icon { position: relative; }
 }

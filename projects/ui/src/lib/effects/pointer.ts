@@ -15,14 +15,21 @@ function listen(
   });
 }
 
+/**
+ * The inline list replaces the element's own transitions, so it carries the push (`scale`, motion
+ * rule 6) too, as `interactions.$push-transition` writes it; without it an interactive card would
+ * snap in and out on hover and press.
+ */
+const PUSH = 'scale var(--t-move) var(--ease-out)';
+
 /** Moves `el` with a quick follow while tracking, and springs it back on release. */
 function follow(el: HTMLElement, motion: RuMotion, transform: string): void {
-  el.style.transition = `transform ${motion.ms(RU_DURATION.hover)}ms ${RU_EASE.out}`;
+  el.style.transition = `transform ${motion.ms(RU_DURATION.hover)}ms ${RU_EASE.out}, ${PUSH}`;
   el.style.transform = transform;
 }
 
 function release(el: HTMLElement, motion: RuMotion): void {
-  el.style.transition = `transform ${motion.ms(RU_DURATION.morph * 1.4)}ms ${motion.spring}`;
+  el.style.transition = `transform ${motion.ms(RU_DURATION.morph * 1.4)}ms ${motion.spring}, ${PUSH}`;
   el.style.transform = '';
 }
 

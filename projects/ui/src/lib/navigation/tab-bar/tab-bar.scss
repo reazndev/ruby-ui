@@ -1,4 +1,5 @@
 @use '../../../../styles/shape';
+@use '../../../../styles/text';
 
 .ru-tab-bar {
   display: block;
@@ -38,6 +39,8 @@
 
   &[data-hot] { color: var(--fg-2); }
   &[data-active] { color: var(--fg); }
+  // The label sits over the sliding pill, so the item never pushes; a press darkens its icon well.
+  &[data-press]:not([data-disabled]) .ru-tb-icon { background-color: var(--selected-fill); }
 }
 
 .ru-tb-icon {
@@ -48,6 +51,7 @@
   height: 28px;
   border-radius: var(--r);
   font-size: 20px;
+  transition: background-color var(--t-hover) var(--ease-out);
 }
 
 .ru-tb-badge {
@@ -71,12 +75,15 @@
   line-height: 16px;
   text-align: center;
 }
+.ru-tb-badge-in { animation: ru-tb-badge var(--t-enter) var(--ease-spring); }
+.ru-tb-badge-out { animation: ru-tb-badge var(--t-hover) var(--ease-out) reverse forwards; }
+@keyframes ru-tb-badge {
+  from { opacity: 0; scale: 0.6; }
+}
 
 .ru-tb-label {
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 
 .ru-tb-thumb {

@@ -14,6 +14,7 @@ import { RuCollapsible, RuCollapsibleContent, RuCollapsibleTrigger } from '../..
 import { RuProgress } from '../../display/progress';
 import { RuContentSwap } from '../../effects/content-swap';
 import { RuSlidingNumber } from '../../effects/sliding-number';
+import { RuInteractive } from '../../foundations/interactions';
 import { RuIcon, ruCircle, ruCircleCheck } from '../../icons';
 import { RuSurface } from '../../layout/surface';
 import { RuStepTrack, RuStepTrackStep } from '../../navigation/stepper/step-track';
@@ -45,7 +46,7 @@ const NONE = '';
  */
 @Component({
   selector: 'ru-onboarding-checklist',
-  imports: [RuSurface, RuStepTrack, RuIcon, RuButton, RuProgress, RuSlidingNumber, RuContentSwap, RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent],
+  imports: [RuSurface, RuStepTrack, RuIcon, RuButton, RuProgress, RuSlidingNumber, RuContentSwap, RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuInteractive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ru-onboarding', '[attr.data-look]': 'look()' },

@@ -11,7 +11,8 @@ related: [copy-button, button, calendar, text-loop, animate-height]
 # Content swap
 
 Swaps the content of one slot when `key` changes. The old content leaves and the new content arrives
-in the direction of travel, and the slot's width follows.
+in the direction of travel, and the slot's width follows. A fast run of swaps keeps only the
+latest old content on screen, and it leaves from wherever it was in its own entrance.
 
 ## Use it when / not when
 
