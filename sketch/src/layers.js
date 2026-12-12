@@ -37,7 +37,7 @@ const light = {
 
 const dark = {
     '--ink': '0 0 0',
-    '--n1-ring': `${black(.5, 'ring')}`, '--n1-hl': 'transparent', '--n1-shade': 'transparent',
+    '--n1-ring': `${black(.2, 'ring')}`, '--n1-hl': 'transparent', '--n1-shade': 'transparent',
     '--g0-top': '#161513', '--g0-bot': '#161513', '--g0-ring': 'rgb(255 255 255 / calc(.055 * var(--ring)))', '--g0-hl': 'transparent', '--g0-shade': 'transparent', '--g0-inset': 'transparent', '--g0-drop': 'drop-shadow(0 0 0 transparent)',
     '--p1-top': 'color-mix(in oklab, #201e1c, #343230 calc(var(--grad) * 50%))', '--p1-bot': '#1d1b19', '--p1-ring': 'rgb(255 255 255 / calc(.06 * var(--ring)))', '--p1-hl': `${white(.09)}`, '--p1-shade': `${black(.3)}`, '--p1-inset': 'transparent',
     '--p1-drop': `drop-shadow(0 0 .5px ${black(.9, 'ring')}) drop-shadow(0 1px 2px ${black(.45)}) drop-shadow(0 3px 6px ${black(.3)})`,

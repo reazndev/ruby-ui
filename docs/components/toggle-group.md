@@ -12,7 +12,7 @@ related: [segmented-control, toggle-button, checkbox, multi-select, chip]
 # Toggle group
 
 A −1 tray of `ruToggle` options that holds an array of picks; picked neighbours fuse into one
-raised pill that stretches and splits as they change.
+quiet pill that stretches and splits as they change.
 
 ## Use it when / not when
 

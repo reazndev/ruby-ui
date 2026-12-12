@@ -9,10 +9,10 @@ export type RuLayerLevel = -2 | -1 | 0 | 1;
 
 /**
  * Which +1 paint to use: `float` for popups, toasts and other floating surfaces, `control` for
- * knobs, thumbs and keys (`--p1-*`), `primary` for the ruby primary fill (`--pri-*`). Ignored on
- * other layers.
+ * knobs you drag (`--p1-*`), `quiet` for a flat tint (secondary buttons, selection thumbs, keys),
+ * `primary` for the ruby primary fill (`--pri-*`). Ignored on other layers.
  */
-export type RuPaint = 'float' | 'control' | 'primary';
+export type RuPaint = 'float' | 'control' | 'quiet' | 'primary';
 
 /**
  * Sets the `--s-*` paint variables for a layer, including hover and pressed paint (applied when the

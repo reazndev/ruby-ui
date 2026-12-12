@@ -4,9 +4,159 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "field-kbd": {
-    "id": "5c84bed",
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "choice-segmented": {
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "nav-tabs": {
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "choice-toggle-group": {
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "act-toolbar": {
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "field-otp": {
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "fb-skeleton": {
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "act-button": {
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "shape": {
+    "id": "4b78bf3",
+    "date": "2026-12-12",
+    "title": "Flat keycaps and selection thumbs, softer field outline"
+  },
+  "pixel-shader": {
+    "id": "0a66839",
+    "date": "2026-12-12",
+    "title": "Pixel shaders: eighteen looks, one GLSL function each"
+  },
+  "data-code": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "fuse": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "icons": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "interactions": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "act-button-group": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "ai-composer": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "choice-checkbox": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "disp-accordion": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "fb-toast": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "field-input": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "field-number": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "lay-card": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "pick-calendar": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "pick-color": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "show-dock": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "sig-gallery": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "sig-roster": {
+    "id": "515204a",
+    "date": "2026-12-12",
+    "title": "Push buttons in instead of moving them; brighter pillow fill"
+  },
+  "fx-sliding-number": {
+    "id": "a0ba56b",
+    "date": "2026-12-10",
+    "title": "Merge number flow into sliding number"
+  },
+  "blk-pricing": {
+    "id": "a0ba56b",
+    "date": "2026-12-10",
+    "title": "Merge number flow into sliding number"
+  },
+  "show2-preloaders": {
+    "id": "a0ba56b",
+    "date": "2026-12-10",
+    "title": "Merge number flow into sliding number"
+  },
+  "pixel-living-ascii": {
+    "id": "7209d6b",
     "date": "2026-12-11",
-    "title": "Centre key letters by their caps"
+    "title": "Add Living ASCII pixel effect"
   },
   "ovl-menu": {
     "id": "1d32315",
@@ -48,11 +198,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Drop the wide shadow under popups"
   },
-  "fb-toast": {
-    "id": "026c068",
-    "date": "2026-12-11",
-    "title": "Drop the wide shadow under popups"
-  },
   "pick-select": {
     "id": "026c068",
     "date": "2026-12-11",
@@ -62,11 +207,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "026c068",
     "date": "2026-12-11",
     "title": "Drop the wide shadow under popups"
-  },
-  "disp-accordion": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
   },
   "act-action-bar": {
     "id": "e18c47b",
@@ -108,27 +248,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "act-button-group": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "act-button": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pick-calendar": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "blk-cta": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "lay-card": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -138,17 +258,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "data-code": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "disp-collapsible": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pick-color": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -183,11 +293,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "show-dock": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "show-island": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -198,17 +303,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "sig-gallery": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "blk-bento": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "field-input": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -223,17 +318,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "fuse": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "blk-hero": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "sig-roster": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -278,11 +363,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "ai-composer": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "show-morph-dialog": {
     "id": "e18c47b",
     "date": "2026-12-11",
@@ -308,17 +388,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "fb-skeleton": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "nav-pagination": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "blk-pricing": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -329,11 +399,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Sink cards and panels, raise only what floats"
   },
   "pat-save-bar": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "choice-segmented": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -398,17 +463,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
-  "nav-tabs": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
   "pat-appearance": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "act-toolbar": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
@@ -422,16 +477,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
-  },
-  "field-otp": {
-    "id": "f894dbc",
-    "date": "2026-12-10",
-    "title": "Close OTP cells into a bar while a code is checked, and fix narrow cells"
-  },
-  "icons": {
-    "id": "8dd6eab",
-    "date": "2026-12-10",
-    "title": "One Icons page for demos and the full set"
   },
   "fx-view-transitions": {
     "id": "a8334e8",
@@ -463,25 +508,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-10",
     "title": "The dot-matrix family is gone"
   },
-  "show2-preloaders": {
-    "id": "ef28d50",
-    "date": "2026-12-10",
-    "title": "The dot-matrix family is gone"
-  },
-  "shape": {
-    "id": "92b0215",
-    "date": "2026-12-02",
-    "title": "Shapes match their box exactly"
-  },
   "sliding-indicator": {
     "id": "92b0215",
     "date": "2026-12-02",
     "title": "Shapes match their box exactly"
-  },
-  "fx-sliding-number": {
-    "id": "04fae39",
-    "date": "2026-12-02",
-    "title": "Fixes from the responsive audit"
   },
   "disp-description-list": {
     "id": "04fae39",
@@ -492,16 +522,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "04fae39",
     "date": "2026-12-02",
     "title": "Fixes from the responsive audit"
-  },
-  "choice-toggle-group": {
-    "id": "27fb520",
-    "date": "2026-12-02",
-    "title": "Segmented: focus from outside lands on the picked option"
-  },
-  "field-number": {
-    "id": "c1ce012",
-    "date": "2026-12-01",
-    "title": "Controls inside tracks and rows no longer sink on hover"
   },
   "media-compare": {
     "id": "c1ce012",

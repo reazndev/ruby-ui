@@ -83,7 +83,7 @@ import { RuOtp } from '@reazndev/ruby-ui';
 - The hidden input has `autocomplete="one-time-code"`, so paste and SMS autofill work.
 - `aria-label` defaults to "One-time code"; give a specific name when the form has more than one.
 - `aria-invalid` is set while `invalid` is true.
-- The raised thumb slides to the cell the next character goes in, with a spring. A filled cell
+- The quiet thumb slides to the cell the next character goes in, with a spring. A filled cell
   pops in with a spring.
 - While `busy`, the cells slide toward the middle until they touch and one well replaces theirs,
   with the skeleton's light sweep across it. Transforms only, so nothing around the cells moves.
