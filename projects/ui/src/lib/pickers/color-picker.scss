@@ -77,7 +77,7 @@
       0 0 0 calc(var(--focus-width) + 1px) var(--focus);
   }
   &:active {
-    transform: translate(-50%, -50%) scale(1.12);
+    transform: translate(-50%, -50%) scale(var(--push));
   }
 }
 .ru-color-slider .ru-color-thumb {

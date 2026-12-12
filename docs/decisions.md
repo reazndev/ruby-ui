@@ -12,7 +12,7 @@
 | Inverted corners | Core shape, drawn by the engine |
 | Depth | Lowkey 3D on every component. Superseded on 2026-12-11: lowered first, four layers −2, −1, 0, +1. −1 is the default surface, −2 is automatic for a well inside a −1, and +1 is only for floats, knobs and primary buttons (float and raised merged) |
 | Nesting | Superseded on 2026-12-11: cards are −1 wells, and wells inside them sink to −2 on their own |
-| Hover | Brighten and sink 0.5px; press 1px down |
+| Hover | Brighten and push in (eased scale); press pushes further. Nothing moves up or down |
 | Motion | One global speed; origin, direction, motion blur and no-dead-zone rules (see motion.md) |
 | Toast | Notched-badge version |
 | Overlay engine | ng-primitives' floating-ui positioning for every floating element; CDK only for a11y, layout, scroll lock, drag-drop, table, tree, stepper |

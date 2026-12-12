@@ -130,7 +130,7 @@ interface BoxItem {
       color: var(--fg-2);
       font: 500 13px/1 var(--font);
       cursor: pointer;
-      transition: color var(--t-hover) var(--ease-out);
+      transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out);
     }
     .box:is([data-hover], [aria-pressed='true']) {
       color: var(--fg);
@@ -154,7 +154,7 @@ interface BoxItem {
       color: var(--fg-2);
       font: 500 13px/1 var(--font);
       cursor: pointer;
-      transition: color var(--t-hover) var(--ease-out);
+      transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out);
     }
     .seg[data-hover] {
       color: var(--fg);

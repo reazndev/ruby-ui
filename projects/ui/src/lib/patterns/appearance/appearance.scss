@@ -79,9 +79,13 @@
   height: 74px;
   border-radius: 12px;
   box-shadow: 0 0 0 1px var(--row-line);
-  transition: transform var(--t-press) var(--ease-out);
+  transition: scale var(--t-move) var(--ease-out);
 
-  .ru-app-tile:active & { transform: translateY(1px); }
+  // The preview pushes in under the press (motion rule 6), easing in at hover speed.
+  .ru-app-tile:active & {
+    scale: var(--push);
+    transition-duration: var(--t-hover);
+  }
 }
 // A tiny window, themed by its own data-theme.
 .ru-app-win {

@@ -169,7 +169,7 @@ const CURVES = [
         </div>
       </sc-section>
 
-      <sc-section title="6 · Hover sinks, press goes down">
+      <sc-section title="6 · Push in, never move">
         <div class="rule-demo">
           <div class="row">
             <button ruButton variant="primary">Primary</button>

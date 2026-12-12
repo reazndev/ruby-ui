@@ -42,10 +42,7 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
       --s-top: var(--seg-hover);
       --s-bot: var(--seg-hover);
       --s-inset: var(--n1-inset);
-      .ru-btn-body { transform: translateY(0.5px); }
     }
-    // Segments share one pill surface, so they must not translate vertically out of it.
-    &:is([data-hover], [data-hot], [data-press]):not([data-disabled]) { transform: none; }
     &:is(:focus-visible, [data-focus-visible]) { z-index: 1; }
 
     // Seam: a hairline with a highlight on its right, inset from the top and bottom.

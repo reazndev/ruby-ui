@@ -17,6 +17,11 @@ $knobs: (
   // Reading text (rows, cells, body) is lighter than control labels, so controls read as controls.
   'weight-content': 400,
   'glass': 0,
+  // Push-in (motion rule 6): how far hover and press push a control back, as a scale. Large
+  // surfaces (cards, rows) push less, or the move reads as a jolt.
+  'push-hover': 0.985,
+  'push': 0.955,
+  'push-surface': 0.99,
 );
 
 // Motion. Every duration is a base value times --speed (see docs/motion.md and RU_DURATION).

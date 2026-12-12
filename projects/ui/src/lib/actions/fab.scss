@@ -1,3 +1,5 @@
+@use '../../../styles/interactions';
+
 // Floating action button: the primary pillow lifted to the float shadow, fixed bottom right.
 // Redefines --pri-drop instead of --s-drop so hover tightens and press clears the shadow normally.
 .ru-fab.ru-btn {
@@ -13,7 +15,8 @@
   transition:
     transform var(--t-enter) var(--ease-spring),
     opacity var(--t-hover) var(--ease-out),
-    padding var(--t-move) var(--ease-io);
+    padding var(--t-move) var(--ease-io),
+    interactions.$push-transition;
 
   // Grid column 1fr -> 0fr collapses from the exact label width on frame 1 (no max-width dead zone).
   .ru-fab-slot {

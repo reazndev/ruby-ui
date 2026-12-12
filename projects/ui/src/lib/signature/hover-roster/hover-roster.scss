@@ -33,7 +33,7 @@
   }
   // Faces already answer hover (grow in tray, fan with ring-bite cuts in stack, dot in display).
   &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
-    transform: none;
+    scale: none;
   }
 }
 

@@ -30,38 +30,38 @@ const EDGE_PADDING = 8;
 /** The part of floating-ui's middleware state that `restingOffset` reads. */
 interface OffsetState {
   readonly placement: string;
-  readonly elements: { readonly reference: unknown; readonly floating: HTMLElement };
+  readonly elements: { readonly reference: unknown };
+  readonly rects: { readonly reference: { readonly width: number; readonly height: number } };
 }
 
 /**
- * The translate a trigger's hover sink or press adds on top of its layout position (motion rule 6),
- * or 0 for a virtual reference (a context menu at the pointer).
+ * How far a trigger is pushed in (motion rule 6): its `scale`, or 1 at rest and for a virtual
+ * reference (a context menu at the pointer).
  */
-function sinkOf(reference: unknown): [number, number] {
-  if (!(reference instanceof Element) || !reference.classList.contains('ru-interactive')) return [0, 0];
-  const transform = getComputedStyle(reference).transform;
-  if (!transform || transform === 'none') return [0, 0];
-  const m = new DOMMatrixReadOnly(transform);
-  return [m.e, m.f];
+function pushOf(reference: unknown): number {
+  if (!(reference instanceof Element) || !reference.classList.contains('ru-interactive')) return 1;
+  return parseFloat(getComputedStyle(reference).scale) || 1;
 }
 
 /**
  * A floating-ui `offset` that places the float against the trigger at rest. floating-ui measures
- * the trigger with its transform, and `autoUpdate` re-places the float whenever the trigger moves,
- * so without this a float opened by a click lands against the pressed trigger and then jumps by
- * half a pixel once the press settles into the hover sink.
+ * the trigger pushed in (scaled about its centre), and `autoUpdate` re-places the float whenever
+ * the trigger changes, so without this a float opened by a click lands against the pressed trigger
+ * and then jumps once the push eases out. A start-aligned float under a wide button would jump
+ * sideways by several pixels.
  */
 export function restingOffset(gap: number): number {
-  const offset = ({ placement, elements }: OffsetState) => {
-    const [tx, ty] = sinkOf(elements.reference);
-    if (!tx && !ty) return gap;
-    const side = placement.split('-')[0];
+  const offset = ({ placement, elements, rects }: OffsetState) => {
+    const s = pushOf(elements.reference);
+    if (s === 1) return gap;
+    const [side, align] = placement.split('-');
     const vertical = side === 'top' || side === 'bottom';
-    // floating-ui adds mainAxis away from the trigger and negates crossAxis on top/bottom in RTL.
-    const main = side === 'bottom' ? -ty : side === 'top' ? ty : side === 'right' ? -tx : tx;
-    let cross = vertical ? -tx : -ty;
-    if (vertical && getComputedStyle(elements.floating).direction === 'rtl') cross = -cross;
-    return { mainAxis: gap + main, crossAxis: cross };
+    // How far each edge moved in: half the size the push took away.
+    const inMain = ((vertical ? rects.reference.height : rects.reference.width) / s) * (1 - s) / 2;
+    const inCross = ((vertical ? rects.reference.width : rects.reference.height) / s) * (1 - s) / 2;
+    // RTL mirrors both start/end and the cross axis, so the signs hold in either direction.
+    const cross = align === 'start' ? -inCross : align === 'end' ? inCross : 0;
+    return { mainAxis: gap + inMain, crossAxis: cross };
   };
   // ng-primitives types `offset` as a number or options, but hands it to floating-ui untouched,
   // and floating-ui accepts a function of its state.

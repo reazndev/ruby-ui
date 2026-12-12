@@ -91,11 +91,6 @@
   color: var(--pri-fg);
   font-size: 20px;
   cursor: pointer;
-
-  // The button stays vertically aligned with the pinched bar.
-  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
-    transform: none;
-  }
 }
 
 // Neutral: one material; the button is the droplet that leaves the bar.

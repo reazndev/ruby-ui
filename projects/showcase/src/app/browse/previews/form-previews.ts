@@ -221,7 +221,7 @@ export class PasswordPreview {
   }
 }
 
-/** Both fields step their values; the digits roll and the pressed button goes down. */
+/** Both fields step their values; the digits roll and the pressed button pushes in. */
 @Component({
   selector: 'sc-number-preview',
   imports: [RuNumberField],

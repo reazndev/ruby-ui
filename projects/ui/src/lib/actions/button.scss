@@ -1,4 +1,5 @@
 @use '../../../styles/interactions';
+@use '../../../styles/shape';
 
 // Buttons (`ruButton`, `ruIconButton`, and every button-like action built on them).
 // Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
@@ -7,16 +8,23 @@
 // compete with it.
 
 $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
+// Danger has no deep or bright extras like ruby, so its pillow mixes toward black and the red scale.
+$danger-deep: color-mix(in oklab, var(--red-800), #000 45%);
+$danger-bright: var(--red-700);
 
 // Pillow cap: redefines the primary bundle, so a primary button group's surface wears it too.
 .ru-btn[data-variant='primary'],
 .ru-btn-group[data-variant='primary'] {
-  --pri-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 36%));
-  --pri-bot: color-mix(in oklab, var(--ruby-700), #000 22%);
+  --pri-top: #{shape.pillow-top(var(--ruby-700))};
+  --pri-body: #{shape.pillow-body(var(--ruby-700), var(--ruby-bright))};
+  --pri-bot: #{shape.pillow-bot(var(--ruby-700), var(--ruby-deep))};
   --pri-hl: rgb(255 255 255 / calc(0.6 * var(--hl)));
-  --pri-shade: rgb(0 0 0 / calc(0.3 * var(--depth)));
-  --pri-hover-top: color-mix(in oklab, var(--ruby-700), #fff calc(var(--grad) * 36% + 10%));
-  --pri-hover-bot: color-mix(in oklab, var(--ruby-700), #000 16%);
+  // The pillow keeps the edge light on top only; a dark inner edge at the bottom reads as a rim.
+  --pri-shade: transparent;
+  --pri-hover-shade: transparent;
+  --pri-hover-top: #{shape.pillow-top(var(--ruby-700), $hover: true)};
+  --pri-hover-body: #{shape.pillow-body(var(--ruby-700), var(--ruby-bright), $hover: true)};
+  --pri-hover-bot: #{shape.pillow-bot(var(--ruby-700), var(--ruby-deep), $hover: true)};
   --pri-hover-hl: rgb(255 255 255 / calc(0.75 * var(--hl)));
   --pri-drop: drop-shadow(0 2px 2px rgb(var(--pri-ink) / calc(0.22 * var(--depth))))
     drop-shadow(0 8px 14px rgb(var(--pri-ink) / calc(0.26 * var(--depth))));
@@ -50,7 +58,7 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   transition:
     color var(--t-hover) var(--ease-out),
     opacity var(--t-hover) var(--ease-out),
-    transform var(--t-move) var(--ease-spring);
+    interactions.$push-transition;
 
   ru-icon { font-size: 16px; }
   &:not([data-layer]) { background: none; }
@@ -68,17 +76,19 @@ $hover: ':is([data-hover], [data-hot]):not([data-disabled])';
   }
   &[data-variant='danger'] {
     --danger: var(--danger-solid);
-    --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 34%));
-    --s-bot: color-mix(in oklab, var(--danger), #000 20%);
+    --s-top: #{shape.pillow-top(var(--danger))};
+    --s-body: #{shape.pillow-body(var(--danger), $danger-bright)};
+    --s-bot: #{shape.pillow-bot(var(--danger), $danger-deep)};
     --s-ring: color-mix(in oklab, var(--danger), #000 24%);
     --s-hl: rgb(255 255 255 / calc(0.6 * var(--hl)));
-    --s-shade: rgb(0 0 0 / calc(0.28 * var(--depth)));
+    --s-shade: transparent;
     --s-drop: drop-shadow(0 1px 1px color-mix(in oklab, var(--danger) calc(36% * var(--depth)), transparent))
       drop-shadow(0 3px 6px color-mix(in oklab, var(--danger) calc(30% * var(--depth)), transparent));
     color: var(--danger-on);
     &#{$hover} {
-      --s-top: color-mix(in oklab, var(--danger), #fff calc(var(--grad) * 34% + 10%));
-      --s-bot: color-mix(in oklab, var(--danger), #000 14%);
+      --s-top: #{shape.pillow-top(var(--danger), $hover: true)};
+      --s-body: #{shape.pillow-body(var(--danger), $danger-bright, $hover: true)};
+      --s-bot: #{shape.pillow-bot(var(--danger), $danger-deep, $hover: true)};
       --s-hl: rgb(255 255 255 / calc(0.75 * var(--hl)));
     }
     &[data-press]:not([data-disabled]) {

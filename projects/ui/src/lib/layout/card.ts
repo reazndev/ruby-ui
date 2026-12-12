@@ -44,7 +44,7 @@ function toCardLayer(value: unknown): -1 | 0 {
  *     <button ruCardAction …>+</button>     corner action: the card notches around it
  *   </ru-card>
  *
- *   <a ruCard interactive href="…">…</a>   clickable: hover tightens the shadow, press goes down
+ *   <a ruCard interactive href="…">…</a>   clickable: hover tightens the shadow, press pushes in
  *
  * `notch` picks the corner for the action (default top-right). `notchTarget` notches around an
  * element outside the card instead, e.g. a hub button shared by bento cards.

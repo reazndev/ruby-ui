@@ -62,11 +62,10 @@
 /* States */
 .v-tile:hover { --s-drop: var(--p1-drop-hover); }
 
-/* Buttons: hover shines and lifts, press sinks. */
-.btn { transition: color var(--t-hover) var(--ease-out), transform var(--t-move) var(--ease-spring); }
-/* Hover sinks a touch toward the surface and brightens; press goes all the way down. */
-.btn:is(:hover, [data-hot]):not(:disabled) { transform: translateY(.5px); }
-.btn:active:not(:disabled) { transform: translateY(1px) scale(.985); transition-duration: var(--t-press); }
+/* Buttons: hover shines and pushes in a little, press pushes further (motion rule 6). */
+.btn { transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out); }
+.btn:is(:hover, [data-hot]):not(:disabled) { scale: .985; }
+.btn:active:not(:disabled) { scale: .955; transition-duration: var(--t-hover); }
 /* Secondary: a quiet flat fill, the same as the library's. */
 .btn-secondary { --s-top: color-mix(in oklab, var(--fg) 7%, transparent); --s-bot: color-mix(in oklab, var(--fg) 7%, transparent); }
 .btn-secondary:is(:hover, [data-hot]):not(:disabled) { --s-top: color-mix(in oklab, var(--fg) 11%, transparent); --s-bot: color-mix(in oklab, var(--fg) 11%, transparent); }

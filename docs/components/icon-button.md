@@ -90,7 +90,7 @@ import { RuIconButton, ruPlus } from '@reazndev/ruby-ui';
   ng-primitives.
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. The spinner is the icon size, so the
   button keeps its width.
-- Motion: hover brightens and sinks 0.5px, press moves 1px down, the spinner crossfades with the
+- Motion: hover brightens and pushes the button back a little, press pushes it further, the spinner crossfades with the
   icon. All durations follow the global speed.
 
 ## Gotchas

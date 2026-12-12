@@ -117,11 +117,8 @@ time since the trigger under each frame.
     over the morph duration (`sketch/src/shared.js:223`, `sketch/src/base.css:431`). It settles in
     502 ms at Default. The library slides with no scale and settles in 354 ms (enter duration).
     Adding `scale(.96)` to the start frame would bring back the grow.
-11. **Press has no scale.** The sketch presses with `translateY(1px) scale(.985)`
-    (`sketch/src/shape.css:65`). The library only moves 1px down
-    (`projects/ui/styles/_interactions.scss:18`). AGENTS.md motion rule 6 only asks for "1px
-    down", so this is a judgment call. The scale is what makes a press feel squeezed rather than
-    shifted.
+11. **Press is a push.** Both the sketch and the library press with `scale` only (0.955, motion
+    rule 6); neither moves up or down.
 12. **Showcase only: the field gaps are 16px.** The demo's `.col` class
     (`projects/showcase/src/app/pages/field-shared/field.ts:10`, `gap: 16px`) overrides the library's
     correct 6px form-field gap (`projects/ui/src/lib/fields/form-field.scss:4`). Measured gaps were
@@ -163,7 +160,7 @@ time since the trigger under each frame.
 | Area | Sketch | Library |
 | --- | --- | --- |
 | Primary button paint (top, bottom, highlight, shade, ring, drop) | `oklab(.494 .151 .074)` → `#a50f18`, hl .196, drop .18 and .17 | identical |
-| Button hover sink and press | `translateY(.5px)` and `translateY(1px)` | identical (scale aside, see 11) |
+| Button hover and press push | `scale` 0.985 and 0.955 | identical (sketch pushes on press only, see 11) |
 | Segmented thumb settle, Default / Slow | 268 / 488 ms | 276 / 491 ms |
 | Segmented thumb blur peak | 1.6 | 1.59 / 1.6 |
 | Action-bar tooltip settle, Default / Slow | 316 / 529 ms | 320 / 538 ms |

@@ -59,7 +59,11 @@
   padding: 0 4px;
   box-sizing: border-box;
   border-radius: var(--r);
-  background: linear-gradient(var(--pri-top), var(--pri-bot));
+  background: linear-gradient(
+    #{shape.pillow-top(var(--ruby-700))},
+    #{shape.pillow-body(var(--ruby-700), var(--ruby-bright))},
+    #{shape.pillow-bot(var(--ruby-700), var(--ruby-deep))}
+  );
   box-shadow: 0 0 0 2px var(--surface);
   color: var(--pri-fg);
   font-size: 10px;

@@ -53,9 +53,9 @@ node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector]
 3. **Motion blur:** travelling things get a subtle directional blur (SVG `feGaussianBlur` on one axis).
 4. **Easing:** item-to-item moves ease in and out; entering and reacting use ease-out or the spring.
 5. **No dead zones:** in toolbars, menus and tab bars the nearest item is always hovered.
-6. **Hover sinks, press goes down:** hover brightens and sinks 0.5px with a tighter shadow; press
-   moves 1px down. Nothing lifts on hover. Only buttons and button-sized controls sink; cards and
-   other large surfaces keep still on hover.
+6. **Push in, never move:** nothing moves up or down on hover or press. Hover brightens and pushes
+   the whole control back a little (an eased `scale`); press pushes further and drops the shadow,
+   like a finger pushing a physical button. Cards and other large surfaces push only on press.
 7. **Popups stay on top** of sibling surfaces.
 8. **One global speed:** Instant plus three speeds; every duration is a base value times `--speed`.
    `prefers-reduced-motion` starts at Instant.

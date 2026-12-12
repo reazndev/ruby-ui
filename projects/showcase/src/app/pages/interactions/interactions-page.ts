@@ -8,7 +8,7 @@ import { NotchDemo } from '../shape/shape-page';
   imports: [SC_KIT, RuShape, RuLayer, RuInteractive, RuHoverZone, NotchDemo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Interactions" lede="Hover sinks half a pixel, press goes down, focus follows the outline.">
+    <sc-page title="Interactions" lede="Hover and press push the control in, focus follows the outline.">
       <sc-section title="Hover, press, focus">
         <button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="control">Save</button>
         <button class="pill" ruShape ruInteractive ruLayer="1" ruPaint="primary">Publish</button>
@@ -47,7 +47,7 @@ import { NotchDemo } from '../shape/shape-page';
       border-radius: var(--r);
       color: var(--fg-3);
       font-weight: 600;
-      transition: color var(--t-hover) var(--ease-out);
+      transition: color var(--t-hover) var(--ease-out), scale var(--t-move) var(--ease-out);
     }
     .ghost:is([data-hover], [data-hot]) {
       --s-top: var(--hover-fill);

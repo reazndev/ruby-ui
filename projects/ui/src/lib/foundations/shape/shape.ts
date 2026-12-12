@@ -109,6 +109,7 @@ function buildSurface(): Surface {
     svg('defs', {}, [
       svg('linearGradient', { id: `${id}f`, x1: '0', y1: '0', x2: '0', y2: '1' }, [
         svg('stop', { class: 's-top', offset: '0' }),
+        svg('stop', { class: 's-body', offset: '.5' }),
         svg('stop', { class: 's-bot', offset: '1' }),
       ]),
       svg('linearGradient', { id: `${id}e`, x1: '0', y1: '0', x2: '0', y2: '1' }, [

@@ -26,8 +26,6 @@ const SCSS = `
     --notch-gap: 6px;
     padding: 16px 20px;
     border-radius: var(--r-card);
-    transition: transform calc(260ms * var(--speed)) ease-out;
-    &:hover { transform: translateY(0.5px); }
   }
 `;
 
