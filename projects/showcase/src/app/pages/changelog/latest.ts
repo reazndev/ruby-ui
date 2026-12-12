@@ -4,14 +4,14 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "nav-sidebar": {
-    "id": "a888af1",
+    "id": "49f37e5",
     "date": "2026-12-12",
-    "title": "Keep the sidebar's selection on the picked item after scrolling"
+    "title": "Keep sidebar selection and keyboard focus on visible links"
   },
   "sliding-indicator": {
-    "id": "a888af1",
+    "id": "49f37e5",
     "date": "2026-12-12",
-    "title": "Keep the sidebar's selection on the picked item after scrolling"
+    "title": "Keep sidebar selection and keyboard focus on visible links"
   },
   "disp-accordion": {
     "id": "100a1db",
