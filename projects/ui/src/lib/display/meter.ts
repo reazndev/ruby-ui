@@ -38,6 +38,7 @@ export type RubyMeterVariant = 'bar' | 'gauge';
     class: 'ruby-meter',
     '[attr.data-variant]': 'variant()',
     '[attr.data-level]': 'level()',
+    '[attr.data-empty]': 'fraction() === 0 ? "" : null',
     '[style.--p]': 'fraction()',
   },
   styleUrl: './meter.scss',

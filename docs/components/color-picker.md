@@ -73,6 +73,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 
 ## Accessibility and motion
 
+- The trigger keeps its focus ring while the color panel is open.
 - Area and hue slider take arrows (Shift for bigger steps) and drag. Swatches are one tab stop with
   arrow keys.
 - The trigger is named "Color" plus its hex code, automatically. The hex field is "Hex color".

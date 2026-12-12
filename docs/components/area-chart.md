@@ -41,7 +41,7 @@ import { RubyAreaChart, RubyCardImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-area-chart` | `labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required` |
+| `ruby-area-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required` |
 <!-- api:end -->
 
 ## Options

@@ -4,12 +4,10 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterRenderEffect,
-  booleanAttribute,
   computed,
   inject,
   input,
   model,
-  signal,
   untracked,
   viewChild,
   viewChildren,
@@ -19,7 +17,7 @@ import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { rubyPlus } from '../icons/icons';
-import { RUBY_COMBO_IMPORTS } from '../pickers/combo-parts';
+import { RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
 import { RubyPickOption, rankOptions } from '../pickers/option';
 import { RubyAnnouncer } from '../services/announcer';
 
@@ -53,8 +51,8 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="disabled()"
-      ngpComboboxDropdownPlacement="bottom-start"
-      [ngpComboboxDropdownOffset]="6"
+      [ngpComboboxDropdownPlacement]="placement"
+      [ngpComboboxDropdownOffset]="offset"
     >
       <div class="ruby-tag-track">
         @for (tag of value(); track tag) {
@@ -79,34 +77,18 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
         @if (shown().length) {
-          <div class="ruby-float-surface ruby-pick-surface" rubyShape rubyLayer="1">
-            <ruby-option-list
-              [active]="cb.activeDescendantManager.id()"
-              (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
-            >
-              @for (o of shown(); track o.value) {
-                <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value">
-                  <ruby-option-content [option]="o" [query]="query()" />
-                </div>
-              }
-            </ruby-option-list>
-          </div>
+          <div rubyComboPanel [combo]="cb" [rows]="shown()" [query]="query()"></div>
         }
       </div>
     </ruby-field>
   `,
   styleUrls: ['./tag-input.scss', '../pickers/combobox.scss', '../pickers/pick-panel.scss', '../pickers/multi-select.scss'],
 })
-export class RubyTagInput {
+export class RubyTagInput extends RubyChipField<string> {
   readonly value = model<string[]>([]);
   /** Known tags offered while typing. Tags already added are left out. */
   readonly suggestions = input<readonly string[]>([]);
   readonly placeholder = input('Add tag');
-  readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
-  readonly disabled = input(false, { transform: booleanAttribute });
-
-  protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
-  protected readonly query = signal('');
 
   /** The matching suggestions, best first, then the typed text as a new tag. */
   protected readonly shown = computed<RubyPickOption<string>[]>(() => {
@@ -124,12 +106,12 @@ export class RubyTagInput {
 
   private readonly combobox = viewChild.required(NgpCombobox);
   private readonly inputEl = viewChild.required('input', { read: ElementRef<HTMLInputElement> });
-  private readonly chips = viewChildren(RubyChip);
   private readonly chipEls = viewChildren(RubyChip, { read: ElementRef<HTMLElement> });
   private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(RubyAnnouncer);
 
   constructor() {
+    super();
     // While typing, the best match is active so Enter takes it; with nothing to offer, the list closes.
     afterRenderEffect(() => {
       const shown = this.shown();
@@ -156,8 +138,9 @@ export class RubyTagInput {
     }
   }
 
-  protected drop(tag: string): void {
-    this.value.update((list) => list.filter((t) => t !== tag));
+  protected override drop(tag: string): void {
+    if (this.disabled()) return;
+    super.drop(tag);
     this.announcer.polite(`Removed ${tag}`);
   }
 
@@ -193,14 +176,6 @@ export class RubyTagInput {
     event.preventDefault();
     this.add(this.query());
     this.clearQuery();
-  }
-
-  protected back(): void {
-    if (this.query()) return;
-    const chips = this.chips();
-    // Chips render a frame after the value changes; until then drop the value without the exit.
-    if (chips.length === this.value().length && chips.length) chips[chips.length - 1].remove();
-    else this.value.update((list) => list.slice(0, -1));
   }
 
   private clearQuery(): void {

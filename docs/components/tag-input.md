@@ -39,7 +39,7 @@ protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-tag-input` | `[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'`<br>`aria-label: string \| undefined = undefined`<br>`disabled: boolean = false` |
+| `ruby-tag-input` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'` |
 <!-- api:end -->
 
 ## Options
@@ -84,6 +84,7 @@ There are no variants. Inputs and what the user can do:
 
 ## Accessibility and motion
 
+- The disabled field keeps its tags visible and prevents removal by pointer or Backspace.
 - Keyboard for the suggestion list (arrows, Enter) comes from ng-primitives' combobox in multiple
   mode. The active suggestion is the one Enter takes.
 - The input needs `aria-label`. Without it, the input has no name.

@@ -88,6 +88,7 @@ import { RubyFieldImports } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- The number field shares this focus ring. An invalid control keeps its error border on hover.
 - The native input or textarea provides typing, keyboard and form behaviour; nothing to add.
 - A click anywhere on the pill focuses the control.
 - An invalid, touched control turns its ring red. Pair it with a message so the reason is in text.

@@ -11,8 +11,8 @@ import {
 import { NgpButton } from 'ng-primitives/button';
 import { RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape';
-import { RubyIcon, RubyIconData } from '../icons';
-import { LEADING_ICON_HOST, RubyButtonSurface } from './button-surface';
+import { RubyIconData } from '../icons';
+import { LEADING_ICON_HOST, RubyButtonBody, RubyButtonSurface } from './button-surface';
 
 /** How long the confirm step waits for the second press at Instant speed. */
 const CONFIRM_WINDOW_MS = 3000;
@@ -27,7 +27,7 @@ const CONFIRM_WINDOW_MS = 3000;
 @Component({
   selector: 'button[rubyHoldButton]',
   exportAs: 'rubyHoldButton',
-  imports: [RubyIcon],
+  imports: [RubyButtonBody],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RubyShape],
@@ -50,10 +50,7 @@ const CONFIRM_WINDOW_MS = 3000;
     '(blur)': 'cancel(); arming.set(false)',
   },
   template: `
-    <span class="ruby-btn-body">
-      @if (icon(); as i) {
-        <ruby-icon [icon]="i" />
-      }
+    <span rubyButtonBody [icon]="icon()">
       <span class="ruby-hold-label">
         <span class="ruby-hold-idle ruby-btn-label"><ng-content /></span>
         @if (motion.instant()) {
@@ -62,7 +59,7 @@ const CONFIRM_WINDOW_MS = 3000;
       </span>
     </span>
   `,
-  styleUrls: ['./button.scss', './hold-button.scss'],
+  styleUrl: './hold-button.scss',
 })
 export class RubyHoldButton extends RubyButtonSurface {
   /** Hold time at speed ×1, in ms; scales with the motion speed. */
@@ -73,7 +70,8 @@ export class RubyHoldButton extends RubyButtonSurface {
   readonly confirm = output<void>();
 
   protected readonly motion = inject(RubyMotion);
-  protected readonly variant = () => 'danger' as const;
+  protected readonly ngp = inject(NgpButton);
+  protected readonly faceVariant = () => 'danger' as const;
   protected readonly holding = signal(false);
   protected readonly full = signal(false);
   protected readonly arming = signal(false);

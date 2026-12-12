@@ -11,7 +11,8 @@ import {
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { RubyShape } from '../foundations/shape';
-import { RubyIcon, RubyIconData } from '../icons';
+import { RubyIconData } from '../icons';
+import { RubyButtonBody, RubyButtonFace } from './button-surface';
 
 /** Scroll distance before the button reacts, so small jitters don't toggle it. */
 const SCROLL_SLOP = 6;
@@ -27,34 +28,34 @@ const SCROLL_SLOP = 6;
  */
 @Component({
   selector: 'button[rubyFab]',
-  imports: [RubyIcon],
+  imports: [RubyButtonBody],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RubyShape],
   host: {
-    class: 'ruby-btn ruby-interactive ruby-fab',
+    class: 'ruby-fab',
     type: 'button',
-    'data-layer': '1',
-    'data-paint': 'primary',
-    'data-variant': 'primary',
     '[attr.data-tucked]': 'tucked() ? "" : null',
   },
   template: `
-    <span class="ruby-btn-body">
-      <ruby-icon [icon]="icon()" />
+    <span rubyButtonBody [icon]="icon()">
       <span class="ruby-fab-slot"><span class="ruby-fab-label ruby-btn-label"><ng-content /></span></span>
     </span>
   `,
-  styleUrls: ['./button.scss', './fab.scss'],
+  styleUrl: './fab.scss',
 })
-export class RubyFab {
+export class RubyFab extends RubyButtonFace {
   readonly icon = input.required<RubyIconData>();
   /** The element that scrolls; the window when null. */
   readonly scrollTarget = input<HTMLElement | null>(null);
   /** Folded into a circle; updated automatically as `scrollTarget` scrolls. */
   readonly tucked = model(false);
 
+  protected readonly size = () => null;
+  protected readonly faceVariant = () => 'primary' as const;
+
   constructor() {
+    super();
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     effect((onCleanup) => {
       const el = this.scrollTarget();

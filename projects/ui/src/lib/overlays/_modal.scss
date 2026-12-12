@@ -1,0 +1,33 @@
+@mixin backdrop($shown: data-enter, $blur: null, $exit: var(--t-hover)) {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--scrim);
+  @if $blur {
+    -webkit-backdrop-filter: blur($blur) saturate(1.1);
+    backdrop-filter: blur($blur) saturate(1.1);
+  }
+  opacity: 0;
+  transition: opacity var(--t-enter) var(--ease-out);
+  &[#{$shown}] { opacity: 1; }
+  &[data-exit] {
+    opacity: 0;
+    transition-duration: $exit;
+  }
+}
+
+@mixin scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+// Leave room inside the scroller for the last control's focus ring and shadow.
+@mixin body($bottom: 4px) {
+  @include scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: -4px -4px (-$bottom);
+  padding: 4px 4px $bottom;
+}

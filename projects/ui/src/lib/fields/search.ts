@@ -3,8 +3,9 @@ import { NgpButton } from 'ng-primitives/button';
 import { NgpSearch, NgpSearchClear } from 'ng-primitives/search';
 import { RubyField, RubyInput } from './field';
 import { RubyShape } from '../foundations/shape';
-import { RubyIcon, rubyX } from '../icons';
+import { rubyX } from '../icons';
 import { matchesShortcut } from './shortcut';
+import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
 
 /**
  * Turns a `ruby-field` into a search field (ng-primitives search): Escape clears it, and the clear
@@ -53,24 +54,23 @@ export class RubySearch {
  */
 @Component({
   selector: 'button[rubySearchClear]',
-  imports: [RubyIcon],
+  imports: [RubyButtonBody],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpButton, NgpSearchClear, RubyShape],
   host: {
-    class: 'ruby-btn ruby-btn-only-icon ruby-interactive ruby-search-clear',
+    class: 'ruby-btn-only-icon ruby-search-clear',
     type: 'button',
-    'data-variant': 'ghost',
-    'data-size': 'sm',
     'data-round': '',
     '[attr.aria-label]': 'label()',
     '(mousedown)': '$event.preventDefault()',
     '(click)': 'search?.focus()',
   },
-  template: `<span class="ruby-btn-body"><ruby-icon [icon]="icon" /></span>`,
-  styleUrl: '../actions/button.scss',
+  template: `<span rubyButtonBody [icon]="icon"></span>`,
 })
-export class RubySearchClear {
+export class RubySearchClear extends RubyButtonFace {
+  protected readonly size = () => 'sm' as const;
+  protected readonly faceVariant = () => 'ghost' as const;
   readonly label = input('Clear search', { alias: 'aria-label' });
   protected readonly icon = rubyX;
   protected readonly search = inject(RubySearch, { optional: true });

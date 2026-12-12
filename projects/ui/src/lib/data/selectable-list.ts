@@ -14,6 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ngpListbox, ngpListboxOption, provideListboxOptionState, provideListboxState } from 'ng-primitives/listbox';
+import { RubyCheckMark } from '../choice/check-mark';
 import { RubyFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions/hover-zone';
 
@@ -168,6 +169,7 @@ export class RubySelectableList<T = unknown> {
  */
 @Component({
   selector: '[rubyOption]',
+  imports: [RubyCheckMark],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxOptionState()],
@@ -176,9 +178,7 @@ export class RubySelectableList<T = unknown> {
   template: `
     @if (list.look() === 'check') {
       <!-- Single select gets a bare check mark: a box would promise more than one pick. -->
-      <span class="ruby-option-check" [attr.data-mark]="list.multiple() ? null : ''" aria-hidden="true">
-        <svg viewBox="0 0 16 16" focusable="false"><path pathLength="1" d="M4.6 8.4 7 10.8 11.4 5.6" /></svg>
-      </span>
+      <ruby-check-mark [checked]="state.selected()" [bare]="!list.multiple()" />
     }
     <ng-content select="[rubyOptionLead]" />
     <span #label class="ruby-option-label"><ng-content /></span>

@@ -79,6 +79,7 @@ import { RubyFab, rubyPencil } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- The icon and label press in together. The larger icon keeps its size as the label folds away.
 - Give it an `aria-label` when it has no text.
 - Folding only hides the label visually. The text stays in the accessible name.
 - The label sits level with the center of the icon. It folds away on scroll down and returns on scroll up.

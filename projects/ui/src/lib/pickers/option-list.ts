@@ -15,11 +15,11 @@ import {
 } from '@angular/core';
 import { RubyIndicator } from '../foundations/indicator';
 import { HoverZone, hoverZone } from '../foundations/interactions';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyCheckMark } from '../choice/check-mark';
+import { RubyShape } from '../foundations/shape';
 import { RubyIcon } from '../icons/icon';
 import { RubyScrollArea } from '../layout/scroll-area';
 import { RUBY_SCROLL_FADE } from '../layout/scroll-fade';
-import { rubyCheck, rubyMinus } from '../icons/icons';
 import { RubyPickOption } from './option';
 
 /**
@@ -161,12 +161,11 @@ export class RubyOptionEmpty {}
 export type RubyOptionMark = 'check' | 'box' | 'none';
 
 /**
- * The inside of one option row: icon, label, hint and the selection mark. The mark morphs from a
- * dash into a check (ruby-icon), so selecting draws the check instead of popping it in.
+ * The inside of one option row: icon, label, hint and the selection mark. The row owns selection and the mark draws the check.
  */
 @Component({
   selector: 'ruby-option-content',
-  imports: [RubyIcon, RubyShape, RubyLayer],
+  imports: [RubyIcon, RubyCheckMark],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -176,7 +175,7 @@ export type RubyOptionMark = 'check' | 'box' | 'none';
   },
   template: `
     @if (mark() === 'box') {
-      <span class="ruby-option-box" rubyShape rubyLayer="-1"><ruby-icon [icon]="selected() ? check : dash" /></span>
+      <ruby-check-mark [checked]="selected()" />
     }
     @if (option().icon; as icon) {
       <ruby-icon class="ruby-option-icon" [icon]="icon" />
@@ -188,7 +187,7 @@ export type RubyOptionMark = 'check' | 'box' | 'none';
       <span class="ruby-option-hint">{{ hint }}</span>
     }
     @if (mark() === 'check') {
-      <ruby-icon class="ruby-option-check" [icon]="selected() ? check : dash" />
+      <ruby-check-mark [checked]="selected()" [bare]="true" />
     }
   `,
   styleUrl: './option-list.scss',
@@ -201,9 +200,6 @@ export class RubyOptionContent {
   readonly query = input('');
 
   protected readonly parts = computed(() => matchParts(this.option().label, this.query()));
-
-  protected readonly check = rubyCheck;
-  protected readonly dash = rubyMinus;
 }
 
 /** Splits a label into runs that match the query's letters in order (greedy) and runs that don't. */

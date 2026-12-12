@@ -1,0 +1,37 @@
+@use '../../../styles/interactions';
+
+@mixin field($padding) {
+  @include interactions.touch-target;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: var(--h-md);
+  padding: $padding;
+  border: 0;
+  border-radius: var(--r);
+  color: var(--fg);
+  font: var(--weight) 14px var(--font);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:is(:focus-visible, [data-focus-visible], [data-ruby-open], [data-open]) {
+    --s-focus: 1;
+    outline: none;
+  }
+  &:is(:disabled, [data-disabled]) {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+
+@mixin value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

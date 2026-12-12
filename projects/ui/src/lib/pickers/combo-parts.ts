@@ -1,4 +1,8 @@
 import {
+  ChangeDetectionStrategy, Component, Directive, ElementRef, ModelSignal,
+  booleanAttribute, input, signal, viewChild, viewChildren,
+} from '@angular/core';
+import {
   NgpCombobox,
   NgpComboboxButton,
   NgpComboboxDropdown,
@@ -6,28 +10,79 @@ import {
   NgpComboboxOption,
   NgpComboboxPortal,
 } from 'ng-primitives/combobox';
+import { RubyChip } from '../display/chip';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyField } from '../fields/field';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyShape } from '../foundations/shape';
 import { RubyIcon } from '../icons/icon';
-import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
+import { RubyPickOption } from './option';
+import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook } from './option-list';
 import { RubyPickFloat } from './pick-float';
 
-/** The parts every combobox-like picker imports. */
+@Directive()
+export abstract class RubyComboField {
+  readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
+  readonly disabled = input(false, { transform: booleanAttribute });
+  protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
+  protected readonly query = signal('');
+  protected readonly placement = 'bottom-start';
+  protected readonly offset = 6;
+}
+
+@Directive()
+export abstract class RubyChipField<T> extends RubyComboField {
+  abstract readonly value: ModelSignal<T[]>;
+  private readonly chips = viewChildren(RubyChip);
+
+  protected drop(value: T): void {
+    if (this.disabled()) return;
+    this.value.update((list) => list.filter((v) => v !== value));
+  }
+
+  protected back(): void {
+    if (this.disabled() || this.query()) return;
+    const chips = this.chips();
+    // A second Backspace can arrive before Angular renders the previous change.
+    if (chips.length && chips.length === this.value().length) chips[chips.length - 1].remove();
+    else this.value.update((list) => list.slice(0, -1));
+  }
+}
+
+/** Keep the options inside the combobox portal so ng-primitives owns focus and selection. */
+@Component({
+  selector: 'div[rubyComboPanel]',
+  imports: [RubyOptionList, RubyOptionContent, RubyOptionEmpty, NgpComboboxOption, RubyAutoSkeleton],
+  hostDirectives: [RubyShape],
+  host: { class: 'ruby-float-surface ruby-pick-surface', 'data-layer': '1' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ruby-option-list
+      [rubySkeleton]="loading()"
+      [look]="look()"
+      [active]="combo().activeDescendantManager.id()"
+      (activate)="combo().activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
+    >
+      @for (o of rows(); track o.value) {
+        <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
+          <ruby-option-content [option]="o" [selected]="selection().includes(o.value)" [query]="query()" [mark]="boxes() ? 'box' : 'check'" />
+        </div>
+      } @empty {
+        <ruby-option-empty />
+      }
+    </ruby-option-list>
+  `,
+})
+export class RubyComboPanel<T> {
+  readonly combo = input.required<NgpCombobox>();
+  readonly rows = input.required<readonly RubyPickOption<T>[]>();
+  readonly selection = input<readonly (T | undefined)[]>([]);
+  readonly query = input('');
+  readonly loading = input(false);
+  readonly boxes = input(false);
+  readonly look = input<RubyOptionLook>('pill');
+}
+
 export const RUBY_COMBO_IMPORTS = [
-  RubyField,
-  RubyIcon,
-  RubyShape,
-  RubyLayer,
-  NgpCombobox,
-  NgpComboboxInput,
-  NgpComboboxButton,
-  NgpComboboxPortal,
-  NgpComboboxDropdown,
-  NgpComboboxOption,
-  RubyOptionList,
-  RubyOptionContent,
-  RubyOptionEmpty,
-  RubyPickFloat,
-  RubyAutoSkeleton,
+  RubyField, RubyIcon, NgpCombobox, NgpComboboxInput, NgpComboboxButton,
+  NgpComboboxPortal, NgpComboboxDropdown, RubyPickFloat, RubyComboPanel,
 ] as const;

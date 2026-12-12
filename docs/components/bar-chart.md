@@ -44,7 +44,7 @@ sessions = [420, 510, 480, 530, 390];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-bar-chart` | `labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`layout: 'grouped' \| 'stacked' = 'grouped'`<br>`focus: number = –` |
+| `ruby-bar-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required`<br>`orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`layout: 'grouped' \| 'stacked' = 'grouped'`<br>`focus: number = –` |
 <!-- api:end -->
 
 ## Options

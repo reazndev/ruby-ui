@@ -106,6 +106,7 @@ this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
 
 ## Accessibility and motion
 
+- When the content is tall, the body scrolls inside the dialog. Leave room at its edges for focus rings.
 - Focus trap, Escape, focus return and outside clicks come from ng-primitives. Page scroll is
   locked with the CDK block strategy, so the scrollbar stays and nothing shifts.
 - `rubyDialogTitle` and `rubyDialogDescription` name and describe the dialog. Always give it a title.

@@ -44,7 +44,7 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-combobox` | `options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`loading: boolean = false` |
+| `ruby-combobox` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -77,6 +77,7 @@ There is one look. Behaviour is set by inputs:
 
 ## Accessibility and motion
 
+- On touchscreens the chevron has a 40px hit area. The visible field keeps its usual height.
 - Arrows, Home/End, Enter and Escape come from ng-primitives. The chevron button is out of the tab
   order and labelled "Show suggestions".
 - While typing, the best match is active, so Enter picks it. With no match, Enter does nothing.

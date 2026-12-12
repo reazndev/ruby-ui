@@ -86,6 +86,7 @@ A command's `hint` is short text on the right ("Page", a count). Its `shortcut` 
 
 ## Accessibility and motion
 
+- Scrolling to either end of the results keeps the page behind the menu still.
 - Focus stays in the search field. The list is an active-descendant listbox: arrow keys move the highlight (wrapping), Enter runs the highlighted command.
 - Escape clears the query, goes back a page, or closes the palette.
 - The dialog traps focus and returns it to the trigger on close. While open, its keys take priority over the page's hotkeys.

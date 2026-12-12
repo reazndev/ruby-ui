@@ -92,6 +92,7 @@ import { RubyDrawerImports, RubyButtonImports, rubyMapPin } from '@reazndev/ruby
 
 ## Accessibility and motion
 
+- The content scrolls inside the drawer. The last action has enough space for its focus ring.
 - The drawer is a dialog: focus trap, Escape and focus return come from ng-primitives.
 - The drag is pointer and touch only. Keyboard users close it with Escape. Don't make a snap point
   the only way to reach something.

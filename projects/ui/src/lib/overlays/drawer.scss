@@ -1,27 +1,18 @@
+@use 'modal';
 @use 'scroll-lock';
 
 @include scroll-lock.rules;
 
 .ruby-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
+  @include modal.backdrop($exit: var(--t-move));
   display: flex;
   align-items: flex-end;
   justify-content: center;
   background: color-mix(in oklab, var(--scrim) calc(100% * var(--drawer-shown, 1)), transparent);
-  opacity: 0;
   transition:
     opacity var(--t-enter) var(--ease-out),
     background-color var(--t-morph) var(--ease-out);
 
-  &[data-enter] {
-    opacity: 1;
-  }
-  &[data-exit] {
-    opacity: 0;
-    transition-duration: var(--t-move);
-  }
   &[data-side='right'] {
     align-items: stretch;
     justify-content: flex-end;
@@ -71,16 +62,8 @@
   cursor: grab;
 }
 .ruby-drawer-content {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  @include modal.body(8px);
   user-select: text;
-  // Room for focus rings and the drop shadow of a button at the end, which the scroller would clip.
-  margin: -4px -4px -8px;
-  padding: 4px 4px 8px;
 }
 
 // Bottom sheet: below the top snap point the finger moves the sheet and the content holds still.

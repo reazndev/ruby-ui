@@ -1,3 +1,4 @@
+@use 'field-surface';
 // Text field surface (`ruby-field`) and the native controls inside it. Unencapsulated because the
 // controls are the user's own projected elements.
 @use '../../../styles/interactions';
@@ -5,39 +6,13 @@
 .ruby-field {
   --pad: 12px;
   --icon-gap: 8px;
-  position: relative;
-  display: flex;
-  align-items: center;
+  @include field-surface.frame;
   gap: var(--icon-gap);
-  box-sizing: border-box;
-  min-width: 0;
-  height: var(--h-md);
   padding: 0 var(--pad);
-  border-radius: var(--r);
-  color: var(--fg);
-  cursor: text;
 
-  > ruby-icon {
-    font-size: 16px;
-    color: var(--fg-3);
-    transition: color var(--t-hover) var(--ease-out);
-  }
-  &:focus-within > ruby-icon:first-of-type { color: var(--fg-2); }
-
-  // A trailing button sits closer to the end so it looks centred in the pill's round cap.
+  // Keep the last control concentric with the end of the field.
   &:has(> :is(button, .ruby-kbd):last-child) { padding-right: 5px; }
   &:has(> .ruby-kbd:last-child) { padding-right: 8px; }
-
-  &[data-hover]:where(:not(:has(> :is(.ruby-input, .ruby-textarea):disabled))) { --s-ring: var(--n1-hover-ring); }
-  &:focus-within { --s-focus: 1; }
-  &:has([aria-invalid='true']) {
-    --s-ring: var(--danger-line);
-    --focus: var(--danger);
-  }
-  &:has(> :is(.ruby-input, .ruby-textarea):disabled) {
-    opacity: var(--disabled-opacity);
-    cursor: not-allowed;
-  }
 
   // Multi-line: 20px corners, top-aligned items, height follows the textarea. A
   // `.ruby-field-footer` takes its own row below the text (actions, a counter).

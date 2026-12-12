@@ -45,6 +45,7 @@ export function rangeFraction(value: number | null, min: number, max: number): n
   host: {
     class: 'ruby-progress',
     '[attr.data-variant]': 'variant()',
+    '[attr.data-empty]': 'fraction() === 0 ? "" : null',
     '[style.--p]': 'fraction() ?? 0',
     '[style.--size.px]': 'variant() === "ring" ? size() : null',
   },

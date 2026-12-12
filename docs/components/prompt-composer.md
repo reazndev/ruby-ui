@@ -88,6 +88,7 @@ import { RubyPromptComposerImports, RubyButtonImports, rubyPaperclip } from '@re
 
 ## Accessibility and motion
 
+- The microphone uses a ghost button at rest. While dictating, the level bars appear beside the icon on a quiet background.
 - The text box is labelled by `label` (default "Prompt"). Set it when a page has more than one composer.
 - Send is a labelled button, disabled while the text is empty. While streaming it becomes "Stop".
 - Enter sends, Shift+Enter adds a line. Enter does nothing while streaming and during IME composition.

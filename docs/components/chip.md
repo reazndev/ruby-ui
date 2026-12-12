@@ -82,6 +82,7 @@ import { RubyChip } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- Setting `removable` to false during removal cancels the animation and keeps the chip in place.
 - The remove control is a real button with the `removeLabel` name. Keyboard removal moves focus to the
   next chip's remove button, else the previous one. With no neighbour, focus is not moved.
 - A non-removable chip is plain text: no role, no focus.

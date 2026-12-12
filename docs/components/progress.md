@@ -76,6 +76,7 @@ import { RubyProgress } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- At the minimum value both the bar and ring are empty. Pass `null` for an indeterminate animation.
 - ARIA comes from ng-primitives: `role="progressbar"` with the value, min and max. Indeterminate
   state is handled there too.
 - Give every instance an accessible name with `aria-label`. The showcase and `ruby-stat` always do.

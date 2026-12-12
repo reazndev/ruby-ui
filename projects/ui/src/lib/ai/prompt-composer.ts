@@ -16,9 +16,8 @@ import {
 } from '@angular/core';
 import { NgpPromptComposer, NgpPromptComposerDictation, NgpPromptComposerInput, injectPromptComposerState } from 'ng-primitives/ai';
 import { RubyShape } from '../foundations/shape';
-import { RubyIcon } from '../icons';
 import { RubyAnimateHeight } from '../effects/animate-height';
-import { RubyIconButton } from '../actions/button';
+import { RubyButton, RubyIconButton } from '../actions/button';
 import { RubyTextarea } from '../fields/field';
 import { cornerNotchShape } from '../layout/kinds';
 import { rubyArrowUp, rubyMic, rubySquare } from '../icons';
@@ -67,7 +66,7 @@ const NOTCH = cornerNotchShape('bottom-right');
 @Component({
   selector: 'ruby-prompt-composer',
   exportAs: 'rubyPromptComposer',
-  imports: [NgpPromptComposerInput, NgpPromptComposerDictation, RubyTextarea, RubyShape, RubyIcon, RubyIconButton, RubyAnimateHeight],
+  imports: [NgpPromptComposerInput, NgpPromptComposerDictation, RubyTextarea, RubyShape, RubyButton, RubyIconButton, RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] }, RubyShape],
@@ -105,25 +104,20 @@ const NOTCH = cornerNotchShape('bottom-right');
       @if (dictation() && composer().dictationSupported) {
         <button
           #mic
-          class="ruby-btn ruby-interactive ruby-btn-only-icon ruby-composer-mic"
+          rubyButton
+          class="ruby-btn-only-icon ruby-composer-mic"
           ngpPromptComposerDictation
           [ngpPromptComposerDictationLanguage]="dictationLanguage()"
-          rubyShape
           data-round
-          data-size="md"
-          [attr.data-variant]="composer().isDictating() ? 'secondary' : 'ghost'"
-          [attr.data-paint]="composer().isDictating() ? 'quiet' : null"
-          [attr.data-layer]="composer().isDictating() ? 1 : null"
+          [iconEnd]="micIcon"
+          [variant]="composer().isDictating() ? 'secondary' : 'ghost'"
           [attr.aria-label]="composer().isDictating() ? 'Stop dictation' : 'Dictate'"
           [attr.aria-pressed]="composer().isDictating()"
         >
-          <span class="ruby-btn-body">
-            <span class="ruby-composer-level" aria-hidden="true">
-              @for (bar of bars; track bar) {
-                <span></span>
-              }
-            </span>
-            <ruby-icon [icon]="micIcon" />
+          <span class="ruby-composer-level" aria-hidden="true">
+            @for (bar of bars; track bar) {
+              <span></span>
+            }
           </span>
         </button>
       }

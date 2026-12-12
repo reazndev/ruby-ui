@@ -1,13 +1,7 @@
 @use 'track';
 
 .ruby-progress {
-  --track-h: 8px;
-  --fill: var(--ruby-700);
-  position: relative;
-  display: block;
-  min-width: 48px;
-  height: var(--track-h);
-  border-radius: var(--r);
+  @include track.frame;
 }
 
 // Bar
@@ -16,16 +10,9 @@
   overflow: hidden;
 }
 .ruby-progress-fill {
-  @include track.fill;
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: max(var(--track-h), calc(var(--p) * 100%));
-  border-radius: inherit;
-  transition: width var(--t-morph) var(--ease-spring);
+  @include track.bar;
 }
-.ruby-progress[data-variant='bar']:not([data-indeterminate]):not([data-progressing]):not([data-complete]) .ruby-progress-fill {
-  opacity: 0;
-}
+
 // Indeterminate: a short fill travels the track. With no speed it rests in the middle.
 .ruby-progress[data-indeterminate] .ruby-progress-fill {
   width: 34%;
@@ -57,16 +44,10 @@
 }
 .ruby-ring-track { stroke: var(--n1-bot); filter: drop-shadow(0 1px 0 var(--n1-ring)); }
 .ruby-ring-fill {
-  stroke: var(--fill);
+  @include track.arc;
   stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--p) * 100);
-  filter: drop-shadow(0 1px 1px rgb(var(--ink) / calc(0.25 * var(--depth))));
-  transition: stroke-dashoffset var(--t-morph) var(--ease-spring);
 }
-.ruby-progress[data-variant='ring']:not([data-indeterminate]):not([data-progressing]):not([data-complete]) .ruby-ring-fill {
-  opacity: 0;
-}
+
 .ruby-progress[data-variant='ring'][data-indeterminate] .ruby-progress-ring {
   animation: ruby-progress-spin calc(var(--t-morph) * 2.4) linear infinite;
 }
@@ -82,3 +63,5 @@
   letter-spacing: -0.02em;
   color: var(--fg);
 }
+
+.ruby-progress[data-empty] :is(.ruby-progress-fill, .ruby-ring-fill) { opacity: 0; }

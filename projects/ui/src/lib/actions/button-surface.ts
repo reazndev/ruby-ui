@@ -1,5 +1,5 @@
-import { Directive, inject, input } from '@angular/core';
-import { NgpButton } from 'ng-primitives/button';
+import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, input } from '@angular/core';
+import { RubyIcon, RubyIconData } from '../icons';
 
 export type RubyButtonVariant = 'primary' | 'secondary' | 'float' | 'ghost' | 'danger';
 export type RubyButtonSize = 'sm' | 'md' | 'lg';
@@ -21,7 +21,6 @@ export const buttonPaint = (variant: RubyButtonVariant): string | null => PAINT[
 
 export const BUTTON_SURFACE_HOST = {
   class: 'ruby-btn ruby-interactive',
-  '[attr.data-variant]': 'variant()',
   '[attr.data-size]': 'size()',
   '[attr.data-layer]': 'paint() ? 1 : null',
   '[attr.data-paint]': 'paint()',
@@ -31,14 +30,48 @@ export const LEADING_ICON_HOST = {
   '[attr.data-icon]': 'icon() ? "" : null',
 };
 
-/** The face and hit area are the same whether the action loads or waits for a hold. */
-@Directive({ host: BUTTON_SURFACE_HOST })
-export abstract class RubyButtonSurface {
-  readonly size = input<RubyButtonSize>('md');
-  protected readonly ngp = inject(NgpButton);
-  protected abstract readonly variant: () => RubyButtonVariant;
+/** The native control owns keyboard behavior. The face only chooses the paint and size. */
+@Directive({
+  host: {
+    ...BUTTON_SURFACE_HOST,
+    '[attr.data-variant]': 'faceVariant()',
+  },
+})
+export abstract class RubyButtonFace {
+  protected abstract readonly size: () => RubyButtonSize | null;
+  protected abstract readonly faceVariant: () => RubyButtonVariant | 'selected';
 
   protected paint(): string | null {
-    return buttonPaint(this.variant());
+    const variant = this.faceVariant();
+    return variant === 'selected' ? 'control' : buttonPaint(variant);
   }
+}
+
+@Directive()
+export abstract class RubyButtonSurface extends RubyButtonFace {
+  readonly size = input<RubyButtonSize>('md');
+}
+
+/** Icon placement and label alignment stay the same when an action swaps its content. */
+@Component({
+  selector: 'span[rubyButtonBody]',
+  imports: [RubyIcon],
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './button.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'ruby-btn-body',
+    '[attr.data-leading]': 'icon() ? "" : null',
+    '[attr.data-trailing]': 'iconEnd() ? "" : null',
+  },
+  template: `
+    @if (icon(); as i) { <ruby-icon [icon]="i" [morph]="morph()" /> }
+    <span class="ruby-btn-label"><ng-content /></span>
+    @if (iconEnd(); as i) { <ruby-icon [icon]="i" /> }
+  `,
+})
+export class RubyButtonBody {
+  readonly icon = input<RubyIconData | null>(null);
+  readonly iconEnd = input<RubyIconData | null>(null);
+  readonly morph = input<'ease' | 'spring'>('ease');
 }

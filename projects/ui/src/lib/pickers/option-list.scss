@@ -1,5 +1,4 @@
 @use '../../../styles/interactions';
-@use '../../../styles/shape';
 
 // Option lists shared by listbox, select, combobox and multi-select. Unencapsulated: the option
 // rows are the consumers' own elements (they carry the ng-primitives option directive).
@@ -24,7 +23,7 @@
   gap: 1px;
 }
 
-.ruby-option {
+:where(.ruby-option-track) .ruby-option {
   @include interactions.touch-target;
   position: relative;
   z-index: 1;
@@ -60,7 +59,7 @@
 .ruby-option-content[data-checked] .ruby-option-icon {
   color: var(--fg-2);
 }
-.ruby-option-label {
+.ruby-option-content > .ruby-option-label {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -74,50 +73,6 @@
   color: var(--fg-3);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-}
-
-// The check draws itself out of a dash (ruby-icon morph) while it fades in.
-.ruby-option-check {
-  font-size: 16px;
-  color: var(--fg);
-  --icon-stroke: var(--icon-stroke-mark);
-  opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity var(--t-hover) var(--ease-out),
-    transform var(--t-move) var(--ease-spring);
-}
-.ruby-option-content[data-checked] .ruby-option-check {
-  opacity: 1;
-  transform: none;
-}
-
-// A −1 box that fills ruby when checked; the dash inside morphs into the check.
-.ruby-option-box {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  color: var(--pri-fg);
-  font-size: 14px;
-  --icon-stroke: var(--icon-stroke-mark);
-
-  > ruby-icon {
-    position: relative;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity var(--t-hover) var(--ease-out);
-  }
-}
-.ruby-option-content[data-checked] .ruby-option-box {
-  @include shape.paint('pri');
-
-  > ruby-icon {
-    opacity: 1;
-  }
 }
 
 // The one highlight (rubyIndicator). Paint per look; `thumb` sinks into a −1 pill.

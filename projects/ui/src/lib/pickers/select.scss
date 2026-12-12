@@ -1,38 +1,11 @@
-@use '../../../styles/interactions';
+@use 'trigger';
 // The select trigger: a −1 field with a chevron, like a text field.
 .ruby-select {
-  @include interactions.touch-target;
-  position: relative;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  @include trigger.field(0 10px 0 14px);
   min-width: 160px;
-  max-width: 100%;
-  height: var(--h-md);
-  padding: 0 10px 0 14px;
-  border-radius: var(--r);
-  color: var(--fg);
-  font: var(--weight) 14px var(--font);
-  cursor: pointer;
-  outline: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-
-  &[data-focus-visible] {
-    --s-focus: 1;
-  }
-  &[data-disabled] {
-    opacity: var(--disabled-opacity);
-    cursor: not-allowed;
-  }
 }
 .ruby-select-value {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include trigger.value;
 }
 .ruby-select-placeholder {
   color: var(--fg-3);

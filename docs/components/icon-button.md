@@ -84,6 +84,7 @@ import { RubyButtonImports, rubyPlus } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- The icon stays centered in the square or circle. Adding a label to a copy button switches it to the spacing of a regular button.
 - `aria-label` is a required input: Angular will not compile the template without it. The name is
   the only label, so it must say what the button does.
 - Focus ring, pressed state and `disabled` (also `disabled="soft"`, as on Button) come from

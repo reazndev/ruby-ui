@@ -45,7 +45,7 @@ requests = [120, 180, 150, 210, 190];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-line-chart` | `labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required` |
+| `ruby-line-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required` |
 <!-- api:end -->
 
 ## Options

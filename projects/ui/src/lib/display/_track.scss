@@ -9,3 +9,34 @@
 @mixin fill {
   @include shape.solid-cap-css(var(--fill));
 }
+
+@mixin frame {
+  --track-h: 8px;
+  --fill: var(--ruby-700);
+  position: relative;
+  display: block;
+  min-width: 48px;
+  height: var(--track-h);
+  border-radius: var(--r);
+}
+
+@mixin bar($levels: false) {
+  @include fill;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(var(--track-h), calc(var(--p) * 100%));
+  border-radius: inherit;
+  $move: width var(--t-morph) var(--ease-spring);
+  @if $levels { transition: $move, background var(--t-hover) var(--ease-out); }
+  @else { transition: $move; }
+}
+
+@mixin arc($levels: false) {
+  stroke: var(--fill);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p) * 100);
+  filter: drop-shadow(0 1px 1px rgb(var(--ink) / calc(0.25 * var(--depth))));
+  $move: stroke-dashoffset var(--t-morph) var(--ease-spring);
+  @if $levels { transition: $move, stroke var(--t-hover) var(--ease-out); }
+  @else { transition: $move; }
+}

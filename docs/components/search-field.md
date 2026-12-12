@@ -77,6 +77,7 @@ import { RubySearchImports } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- The clear button uses the same centered icon and touch target as a small round [icon button](icon-button.md).
 - Escape clears the text (ng-primitives). While there is text, Escape is claimed by the field, so it
   does not also close a dialog around it.
 - The clear button never takes focus: pressing it keeps the caret in the input for the next query.

@@ -1,3 +1,4 @@
+@use 'field-surface';
 // Number field: a −1 well with raised step buttons. `split` puts one round button at each end;
 // `start` and `end` fuse both into one raised pill (shape engine group kind) with a hairline seam.
 @use '../../../styles/interactions';
@@ -12,31 +13,9 @@
   // Room between the well's edge and a raised button.
   --inset: 3px;
   --btn-h: calc(var(--h-md) - 2 * var(--inset));
-  position: relative;
-  display: flex;
-  align-items: center;
+  @include field-surface.frame;
   gap: 8px;
-  box-sizing: border-box;
-  height: var(--h-md);
   padding: 0 var(--inset);
-  border-radius: var(--r);
-  color: var(--fg);
-  cursor: text;
-
-  > ruby-icon { flex: none; font-size: 16px; color: var(--fg-3); }
-
-  @media (hover: hover) {
-    &:hover:where(:not(:has(.ruby-nf-input:disabled))) { --s-ring: var(--n1-hover-ring); }
-  }
-  &:focus-within { --s-focus: 1; }
-  &:has([aria-invalid='true']) {
-    --s-ring: var(--danger-line);
-    --focus: var(--danger);
-  }
-  &:has(.ruby-nf-input:disabled) {
-    opacity: var(--disabled-opacity);
-    cursor: not-allowed;
-  }
 }
 
 .ruby-nf-value {

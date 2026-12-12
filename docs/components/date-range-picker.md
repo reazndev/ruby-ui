@@ -72,6 +72,7 @@ to = signal<Date | undefined>(undefined);
 
 ## Accessibility and motion
 
+- The field trigger keeps its focus ring while the calendar is open and has a minimum touch target height of 40px.
 - The grid and keys are the calendar's: arrows, PageUp/PageDown and Enter from ng-primitives.
 - The presets form a group named "Quick ranges".
 - The band previews the range while the end is open. The ends are ruby discs.

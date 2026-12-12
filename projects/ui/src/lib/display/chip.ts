@@ -139,7 +139,7 @@ export class RubyChip {
 
   /** Plays the chip out, then emits `removed`. */
   remove(): void {
-    if (this.leaving) return;
+    if (this.leaving || !this.removable()) return;
     this.leaving = true;
     const hadFocus = this.host.contains(document.activeElement);
     const done = () => {
@@ -150,7 +150,16 @@ export class RubyChip {
       done();
       return;
     }
-    foldChip(this.host, this.motion.ms(RUBY_DURATION.enter)).finished.then(done, done);
+    const fold = foldChip(this.host, this.motion.ms(RUBY_DURATION.enter));
+    const finish = () => {
+      if (this.removable()) return done();
+      // The field became disabled during the fold. Keep its value and restore the chip.
+      fold.cancel();
+      this.host.style.removeProperty('pointer-events');
+      this.host.style.removeProperty('overflow');
+      this.leaving = false;
+    };
+    fold.finished.then(finish, finish);
   }
 
   /** Keyboard removal keeps focus in the list: on the next chip's remove button, else the previous one. */

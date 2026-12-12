@@ -17,8 +17,8 @@ import {
 import { NgpButton } from 'ng-primitives/button';
 import { RubyShape } from '../foundations/shape';
 import { RubyContentSwap } from '../effects';
-import { RubyIcon, rubyCheck, rubyCopy } from '../icons';
-import { RubyButtonSize, RubyButtonVariant, buttonPaint } from './button';
+import { rubyCheck, rubyCopy } from '../icons';
+import { RubyButtonBody, RubyButtonSurface, RubyButtonVariant } from './button-surface';
 
 /** How long the check stays before the icon morphs back. Feedback time, not motion: not scaled. */
 const COPIED_MS = 1600;
@@ -37,24 +37,19 @@ const COPIED_MS = 1600;
 @Component({
   selector: 'button[rubyCopyButton]',
   exportAs: 'rubyCopyButton',
-  imports: [RubyIcon, RubyContentSwap],
+  imports: [RubyButtonBody, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled'] }, RubyShape],
   host: {
-    class: 'ruby-btn ruby-interactive ruby-copy',
+    class: 'ruby-copy',
     type: 'button',
     '[class.ruby-btn-only-icon]': '!hasText()',
-    '[attr.data-variant]': 'paintVariant()',
-    '[attr.data-size]': 'size()',
-    '[attr.data-layer]': 'paint() ? 1 : null',
-    '[attr.data-paint]': 'paint()',
     '[attr.data-copied]': 'copied() ? "" : null',
     '(click)': 'copy()',
   },
   template: `
-    <span class="ruby-btn-body">
-      <ruby-icon [icon]="copied() ? check : copyIcon" morph="spring" />
+    <span rubyButtonBody [icon]="copied() ? check : copyIcon" morph="spring">
       <ruby-content-swap class="ruby-copy-label" [key]="copied()" axis="y" [direction]="copied() ? 1 : -1">
         <span #text class="ruby-btn-label" [hidden]="copied()"><ng-content /></span>
         @if (copied()) {
@@ -63,13 +58,12 @@ const COPIED_MS = 1600;
       </ruby-content-swap>
     </span>
   `,
-  styleUrls: ['./button.scss', './copy-button.scss'],
+  styleUrl: './copy-button.scss',
 })
-export class RubyCopyButton {
+export class RubyCopyButton extends RubyButtonSurface {
   readonly value = input.required<string>();
   /** Overrides the paint the content picks: ghost when icon-only, secondary (quiet) with text. */
   readonly variant = input<Extract<RubyButtonVariant, 'ghost' | 'secondary'> | null>(null);
-  readonly size = input<RubyButtonSize>('md');
   /** Announced to screen readers after copying. */
   readonly announce = input('Copied');
   /** The label shown while copied, when the button has text. */
@@ -78,8 +72,7 @@ export class RubyCopyButton {
 
   readonly copied = signal(false);
   protected readonly hasText = signal(false);
-  protected readonly paintVariant = computed(() => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'));
-  protected readonly paint = computed(() => buttonPaint(this.paintVariant()));
+  protected readonly faceVariant = computed(() => this.variant() ?? (this.hasText() ? 'secondary' : 'ghost'));
   protected readonly check = rubyCheck;
   protected readonly copyIcon = rubyCopy;
 
@@ -89,6 +82,7 @@ export class RubyCopyButton {
   private timer?: ReturnType<typeof setTimeout>;
 
   constructor() {
+    super();
     afterNextRender(() => this.hasText.set(!!this.text().nativeElement.textContent?.trim()));
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }

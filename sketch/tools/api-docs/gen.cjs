@@ -18,12 +18,15 @@ for (const c of out) {
 }
 const { typeOf, defOf, hostIO } = require('./members.cjs');
 const esc = s => s.replace(/\|/g, '\\|');
+function inheritedMembers(c) {
+  const base = byCls[c.ext.match(/extends (Ruby\w+)/)?.[1]];
+  if (!base) return c.members;
+  const own = new Set(c.members.map((m) => m.name));
+  return [...inheritedMembers(base).filter((m) => !own.has(m.name)), ...c.members];
+}
 function apiCell(cls) {
   const c = byCls[cls]; if (!c) throw new Error('missing ' + cls);
-  let members = [...c.members];
-  // inherit from base class in same file set
-  const base = (c.ext.match(/extends (Ruby\w+)/) || [])[1];
-  if (base && byCls[base]) members = [...byCls[base].members.filter(b => !members.find(m => m.name === b.name)), ...members];
+  const members = inheritedMembers(c);
   const parts = [];
   for (const m of members) {
     const alias = (m.args.join(',').match(/alias: '([^']+)'/) || [])[1];

@@ -71,6 +71,7 @@ import { RubyCheckbox } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- The mark also appears in selectable rows. Only the standalone checkbox owns a separate focus target.
 - Keyboard (Space), checked state and the mixed state for indeterminate come from ng-primitives.
 - The text content is the accessible name. Don't add a `rubyLabel`; there is no label element to link.
 - The whole element is the hit target, not just the box.

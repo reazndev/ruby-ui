@@ -76,6 +76,7 @@ due = signal<Date | undefined>(undefined);
 
 ## Accessibility and motion
 
+- The field trigger has a minimum touch target height of 40px, including when it opens a sheet.
 - The popover is the calendar: arrows, PageUp/PageDown and Enter pick a day, as on the calendar.
 - The calendar opens focused on the picked day. Picking a day or a preset closes the popover and
   returns focus to the trigger.

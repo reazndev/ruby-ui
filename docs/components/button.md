@@ -40,7 +40,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[rubyButton], a[rubyButton]` as rubyButton | `variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'secondary'`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`icon: RubyIconData \| null = null`<br>`iconEnd: RubyIconData \| null = null`<br>from primitive: disabled, loading |
+| `button[rubyButton], a[rubyButton]` as rubyButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`variant: 'primary' \| 'secondary' \| 'float' \| 'ghost' \| 'danger' = 'secondary'`<br>`type: 'button' \| 'submit' \| 'reset' = 'button'`<br>`icon: RubyIconData \| null = null`<br>`iconEnd: RubyIconData \| null = null`<br>from primitive: disabled, loading |
 <!-- api:end -->
 
 ## Options
@@ -90,6 +90,7 @@ import { RubyButtonImports } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- Copy, toggle and hold buttons use the same spacing between the leading icon and the label.
 - Keyboard, focus ring and pressed state come from ng-primitives; nothing to add.
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. Announce the result yourself (for
   example with a toast or the live announcer) if it is not visible.

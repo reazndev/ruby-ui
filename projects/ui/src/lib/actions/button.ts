@@ -15,9 +15,9 @@ import { NgpButton } from 'ng-primitives/button';
 import { motionBlur } from '../foundations/motion/effects';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape';
-import { RubyIcon, RubyIconData } from '../icons';
+import { RubyIconData } from '../icons';
 import { RubySpinner } from '../feedback/spinner';
-import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RubyButtonSize, RubyButtonSurface, RubyButtonVariant } from './button-surface';
+import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RubyButtonBody, RubyButtonSize, RubyButtonSurface, RubyButtonVariant } from './button-surface';
 
 export { buttonPaint } from './button-surface';
 export type { RubyButtonSize, RubyButtonVariant } from './button-surface';
@@ -31,7 +31,11 @@ const LOADING_BUTTON_HOST = {
 };
 
 /** All host bindings for consumers that compose their own loading buttons. */
-export const RUBY_BUTTON_HOST = { ...BUTTON_SURFACE_HOST, ...LOADING_BUTTON_HOST };
+export const RUBY_BUTTON_HOST = {
+  ...BUTTON_SURFACE_HOST,
+  ...LOADING_BUTTON_HOST,
+  '[attr.data-variant]': 'variant()',
+};
 
 // Both slots stay in the grid so the label keeps the button's width and accessible name.
 function swapLoading(host: HTMLElement, pending: boolean, duration: number): Animation[] {
@@ -56,6 +60,8 @@ export abstract class RubyButtonBase extends RubyButtonSurface {
   /** `type` on a <button>; ignored on links. */
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
+  protected readonly faceVariant = () => this.variant();
+  protected readonly ngp = inject(NgpButton);
   protected readonly isButton = inject(HOST_TAG_NAME) === 'button';
 
   constructor() {
@@ -111,7 +117,7 @@ export abstract class RubyButtonBase extends RubyButtonSurface {
 @Component({
   selector: 'button[rubyButton], a[rubyButton]',
   exportAs: 'rubyButton',
-  imports: [RubyIcon, RubySpinner],
+  imports: [RubyButtonBody, RubySpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RubyShape],
@@ -120,18 +126,9 @@ export abstract class RubyButtonBase extends RubyButtonSurface {
     '[attr.data-icon-end]': 'iconEnd() ? "" : null',
   },
   template: `
-    <span class="ruby-btn-body">
-      @if (icon(); as i) {
-        <ruby-icon [icon]="i" />
-      }
-      <span class="ruby-btn-label"><ng-content /></span>
-      @if (iconEnd(); as i) {
-        <ruby-icon [icon]="i" />
-      }
-    </span>
+    <span rubyButtonBody [icon]="icon()" [iconEnd]="iconEnd()"><ng-content /></span>
     <span class="ruby-btn-spinner" aria-hidden="true"><ruby-spinner [size]="spinnerSize()" /></span>
   `,
-  styleUrl: './button.scss',
 })
 export class RubyButton extends RubyButtonBase {
   /** Leading icon. */
@@ -151,7 +148,7 @@ export class RubyButton extends RubyButtonBase {
 @Component({
   selector: 'button[rubyIconButton], a[rubyIconButton]',
   exportAs: 'rubyIconButton',
-  imports: [RubyIcon, RubySpinner],
+  imports: [RubyButtonBody, RubySpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RubyShape],
@@ -161,10 +158,9 @@ export class RubyButton extends RubyButtonBase {
     '[attr.aria-label]': 'label()',
   },
   template: `
-    <span class="ruby-btn-body"><ruby-icon [icon]="icon()" /></span>
+    <span rubyButtonBody [icon]="icon()"></span>
     <span class="ruby-btn-spinner" aria-hidden="true"><ruby-spinner [size]="spinnerSize()" /></span>
   `,
-  styleUrl: './button.scss',
 })
 export class RubyIconButton extends RubyButtonBase {
   override readonly variant = input<RubyButtonVariant>('ghost');

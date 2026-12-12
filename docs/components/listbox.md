@@ -83,6 +83,7 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 
 ## Accessibility and motion
 
+- Selection marks are decorative. Keyboard focus stays on the listbox.
 - Arrows, Home/End, type-ahead, Enter and Space come from ng-primitives; nothing to add.
 - Name the list yourself with `aria-label` (or `aria-labelledby`). It has no default name.
 - The highlight follows the pointer to the nearest row, so gaps between rows are never dead.

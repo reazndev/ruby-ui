@@ -22,8 +22,14 @@ const SAMPLE_LABELS = ['Sample row', 'Longer sample', 'Sample', 'A sample row', 
  * and clicks skip them while they show; each value is a fresh symbol, so it is a unique track key
  * and never matches a real value (a sample never shows as picked, not even next to an empty one).
  */
-export function loadingOptions<T>(): RubyPickOption<T>[] {
+function loadingOptions<T>(): RubyPickOption<T>[] {
   return skeletonSamples(SAMPLE_LABELS.length, (i) => ({ value: Symbol('loading') as unknown as T, label: SAMPLE_LABELS[i], disabled: true }));
+}
+
+/** Loading rows never take part in filtering or selection. */
+export function optionRows<T>(options: readonly RubyPickOption<T>[], query: string, loading: boolean) {
+  if (loading) return loadingOptions<T>();
+  return query ? rankOptions(options, query) : options;
 }
 
 /** The options that match `query`, best first (cmdk ranking). An empty query keeps the order. */

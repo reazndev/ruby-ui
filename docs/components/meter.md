@@ -77,6 +77,7 @@ import { RubyMeter } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- At the minimum value the bar and gauge show only the track. The first positive fraction reveals the fill.
 - ARIA comes from ng-primitives (`role="meter"` with value, min and max). Give each instance an
   `aria-label`; the showcase does.
 - Colour is not the only cue: tick marks show the thresholds and the text says the value. Add a

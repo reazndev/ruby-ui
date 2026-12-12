@@ -94,6 +94,7 @@ activate(id: string) {
 
 ## Accessibility and motion
 
+- The check and box use the same drawing as the [checkbox](checkbox.md). The mark adds no tab stop.
 - The primitive owns the keyboard, the active option and `role="option"`. Do not add key handlers to
   the list.
 - A press in a gap between rows does not move focus out of the list.

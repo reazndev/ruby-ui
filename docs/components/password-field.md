@@ -91,6 +91,7 @@ half. The hint then reads "Seems fairly, pretty or very secure." It is a hint, n
 
 ## Accessibility and motion
 
+- The eye uses the same spacing as a leading icon in a small [button](button.md).
 - The toggle's label and announcements come from ng-primitives. The visible Show/Hide word is
   hidden from screen readers. While the input is empty the toggle is hidden and out of the tab order.
 - The bars are hidden from screen readers. The hint is a `rubyDescription`, so inside a

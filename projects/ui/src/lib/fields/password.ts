@@ -17,8 +17,9 @@ import { RubyContentSwap } from '../effects/content-swap';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RubyField } from './field';
 import { RubyShape } from '../foundations/shape';
-import { RubyIcon, rubyEye, rubyEyeOff } from '../icons';
+import { rubyEye, rubyEyeOff } from '../icons';
 import { RubyDescription } from './form-field';
+import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
 
 /**
  * Turns a `ruby-field` into a password field (ng-primitives password). Visibility resets to hidden
@@ -72,19 +73,16 @@ export class RubyPasswordInput implements DoCheck {
  */
 @Component({
   selector: 'button[rubyPasswordToggle]',
-  imports: [RubyIcon, RubyContentSwap],
+  imports: [RubyButtonBody, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpButton, NgpPasswordToggle, RubyShape],
   host: {
-    class: 'ruby-btn ruby-interactive ruby-password-toggle',
-    'data-variant': 'ghost',
-    'data-size': 'sm',
+    class: 'ruby-password-toggle',
     '[attr.data-empty]': 'filled() ? null : ""',
   },
   template: `
-    <span class="ruby-btn-body">
-      <ruby-icon [icon]="visible() ? eyeOff : eye" />
+    <span rubyButtonBody [icon]="visible() ? eyeOff : eye">
       <!-- Both words stay in the grid, unseen, so it keeps the wider one's width and the eye
            never slides while the word swaps. -->
       <span class="ruby-password-word" aria-hidden="true">
@@ -96,9 +94,11 @@ export class RubyPasswordInput implements DoCheck {
       </span>
     </span>
   `,
-  styleUrls: ['../actions/button.scss', './password-toggle.scss'],
+  styleUrl: './password-toggle.scss',
 })
-export class RubyPasswordToggle {
+export class RubyPasswordToggle extends RubyButtonFace {
+  protected readonly size = () => 'sm' as const;
+  protected readonly faceVariant = () => 'ghost' as const;
   private readonly password = injectPasswordState();
   private readonly field = inject(RubyPassword, { optional: true });
   protected readonly visible = computed(() => this.password().visible());

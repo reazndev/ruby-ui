@@ -100,8 +100,11 @@ $hover: interactions.$hover;
 
   &[data-size='sm'] { --h: var(--h-sm); --pad: 10px; --btn-gap: 6px; font-size: 13px; }
   &[data-size='lg'] { --h: var(--h-lg); --pad: 18px; font-size: 15px; }
-  &[data-icon] { padding-left: calc(var(--pad) - 2px); }
-  &[data-icon-end] { padding-right: calc(var(--pad) - 2px); }
+  // Use the icons actually rendered, including those supplied by specialized actions.
+  &:where([data-size]:not(.ruby-btn-only-icon)) {
+    &:has(> :where(.ruby-btn-body)[data-leading]) { padding-left: calc(var(--pad) - 2px); }
+    &:has(> :where(.ruby-btn-body)[data-trailing]) { padding-right: calc(var(--pad) - 2px); }
+  }
 
   &#{shape.$pillow} { color: var(--pri-fg); }
   &[data-variant='ghost'] {

@@ -1,3 +1,4 @@
+@use 'trigger';
 @use '../../../styles/interactions';
 // Color picker: area, hue slider, hex field and swatches. The area and track are CSS gradients
 // from ng-primitives (--ngp-color-*), set in a −1 well with an inner shadow.
@@ -205,18 +206,7 @@
 
 // The popover trigger: a −1 field with the color and its code.
 .ruby-color-trigger {
-  position: relative;
-  @include interactions.touch-target;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--h-md);
-  padding: 0 14px 0 8px;
-  border: 0;
-  border-radius: var(--r);
-  color: var(--fg);
-  font: var(--weight) 14px var(--font);
-  cursor: pointer;
+  @include trigger.field(0 14px 0 8px);
 }
 
 // Tabular figures cover only the digits; Figtree's A–F differ in width (F is 7.7px, C is 10.1px

@@ -40,7 +40,7 @@ import { RubyHoldButton, rubyTrash2 } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[rubyHoldButton]` as rubyHoldButton | `duration: number = 1200`<br>`icon: RubyIconData \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`confirmLabel: string = 'Confirm'`<br>`(confirm): void`<br>from primitive: disabled |
+| `button[rubyHoldButton]` as rubyHoldButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`duration: number = 1200`<br>`icon: RubyIconData \| null = null`<br>`confirmLabel: string = 'Confirm'`<br>`(confirm): void`<br>from primitive: disabled |
 <!-- api:end -->
 
 ## Options

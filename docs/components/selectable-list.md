@@ -96,6 +96,7 @@ the selection is whatever it holds, so seed it to preselect.
 
 ## Accessibility and motion
 
+- A single choice shows a bare check. Multiple choices show boxes. Each row remains one keyboard target.
 - Keyboard comes from the ng-primitives listbox: arrows move, Space toggles, typeahead jumps.
   In multi mode, Shift+arrows extend, Ctrl/⌘+A selects all and Escape clears.
 - Click toggles a row; Shift-click selects from the last clicked row (in multi mode).

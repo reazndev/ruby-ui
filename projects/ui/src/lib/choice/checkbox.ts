@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, model } from '@angular/core';
 import { ngpCheckbox, provideCheckboxState } from 'ng-primitives/checkbox';
-import { RubyLayer } from '../foundations/shape/layer';
-import { RubyShape } from '../foundations/shape/shape';
+import { RubyCheckMark } from './check-mark';
 import { RubyFormControl, provideValueAccessor } from './form-control';
 import { nameFromWrappingLabel } from './wrapping-label';
 
@@ -18,17 +17,12 @@ import { nameFromWrappingLabel } from './wrapping-label';
  */
 @Component({
   selector: 'ruby-checkbox',
-  imports: [RubyShape, RubyLayer],
+  imports: [RubyCheckMark],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideCheckboxState(), provideValueAccessor(() => RubyCheckbox)],
   host: { class: 'ruby-checkbox' },
   template: `
-    <span class="box" rubyShape rubyLayer="-1">
-      <svg class="mark" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
-        <path class="tick" pathLength="1" d="M5 9.3 7.6 11.9 13 6.2" />
-        <path class="dash" pathLength="1" d="M5.5 9h7" />
-      </svg>
-    </span>
+    <ruby-check-mark class="box" [checked]="checked()" [indeterminate]="indeterminate()" />
     <span class="label"><ng-content /></span>
   `,
   styleUrl: './checkbox.scss',

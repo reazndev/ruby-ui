@@ -1,23 +1,9 @@
+@use 'modal';
 @use 'scroll-lock';
 
 // Scrim: a sibling behind the panel that dims and blurs the page.
 .ruby-dialog-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
-  background: var(--scrim);
-  -webkit-backdrop-filter: blur(6px) saturate(1.1);
-  backdrop-filter: blur(6px) saturate(1.1);
-  opacity: 0;
-  transition: opacity var(--t-enter) var(--ease-out);
-
-  &[data-on] {
-    opacity: 1;
-  }
-  &[data-exit] {
-    opacity: 0;
-    transition-duration: var(--t-hover);
-  }
+  @include modal.backdrop(data-on, 6px);
 }
 
 @include scroll-lock.rules;
@@ -65,15 +51,7 @@
   flex-direction: column;
 }
 .ruby-dialog-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  // Room for focus rings, which the scroller would otherwise clip.
-  margin: -4px;
-  padding: 4px;
+  @include modal.body;
 }
 .ruby-dialog-title {
   margin: 0;

@@ -29,7 +29,7 @@ import { RubySearch, RubySearchClear } from '../fields/search';
 import { RubyIcon } from '../icons/icon';
 import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
-import { RubyPickOption, isTypingKey, loadingOptions, rankOptions, typeahead } from './option';
+import { RubyPickOption, isTypingKey, optionRows, typeahead } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
 import { RubyPickFloat } from './pick-float';
 import { restingOffset } from '../overlays/float';
@@ -165,8 +165,7 @@ export class RubySelect<T> {
     const same = this.state().compareWith();
     return value === undefined || value === null ? null : (this.options().find((o) => same(o.value, value)) ?? null);
   });
-  protected readonly shown = computed(() => (this.search() ? rankOptions(this.options(), this.query()) : this.options()));
-  protected readonly rows = computed(() => (this.loading() ? loadingOptions<T>() : this.shown()));
+  protected readonly rows = computed(() => optionRows(this.options(), this.search() ? this.query() : '', this.loading()));
 
   constructor() {
     // A closed search list starts empty next time.

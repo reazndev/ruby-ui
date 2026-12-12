@@ -40,7 +40,7 @@ import { RubyCopyButton } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[rubyCopyButton]` as rubyCopyButton | `value: string = required`<br>`variant: 'ghost' \| 'secondary' \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled |
+| `button[rubyCopyButton]` as rubyCopyButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`value: string = required`<br>`variant: 'ghost' \| 'secondary' \| null = null`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled |
 <!-- api:end -->
 
 ## Options
@@ -85,6 +85,7 @@ import { RubyCopyButton } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- With a label, the copy icon uses the same size and left padding as a regular [button](button.md). An icon alone stays centered.
 - The copy goes through the CDK `Clipboard`. If it fails, the button shows no feedback, so do not
   assume the value reached the clipboard.
 - `announce` is spoken through the live announcer (polite). The check icon is not read.

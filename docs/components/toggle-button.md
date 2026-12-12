@@ -45,7 +45,7 @@ Bind with `[(selected)]` so clicks update your state.
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[rubyToggleButton]` as rubyToggleButton | `icon: RubyIconData \| null = null`<br>`iconOn: RubyIconData \| null = null`<br>`size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`iconOnly: boolean = false`<br>from primitive: selected, disabled<br>outputs from primitive: (selectedChange) |
+| `button[rubyToggleButton]` as rubyToggleButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`icon: RubyIconData \| null = null`<br>`iconOn: RubyIconData \| null = null`<br>`iconOnly: boolean = false`<br>from primitive: selected, disabled<br>outputs from primitive: (selectedChange) |
 <!-- api:end -->
 
 ## Options
@@ -84,6 +84,7 @@ Bind with `[(selected)]` so clicks update your state.
 
 ## Accessibility and motion
 
+- With a label, the leading icon uses regular [button](button.md) spacing in both states. Use `iconOnly` for a centered icon.
 - ng-primitives toggle gives `aria-pressed`, `data-selected`, keyboard activation and focus.
 - `iconOnly` needs an `aria-label`. Do not project text into an icon-only toggle.
 - Motion: the on state rises into the control cap; the icon morphs with ease-out when `iconOn` is

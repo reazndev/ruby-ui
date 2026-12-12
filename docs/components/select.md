@@ -82,6 +82,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 
 ## Accessibility and motion
 
+- The field keeps its focus ring while the list is open. On touchscreens the trigger has a minimum target height of 40px.
 - Enter, Space, arrows, Home/End and Escape come from ng-primitives; focus returns to the trigger on
   close.
 - Name the trigger with `aria-label`. With `search`, the list is named after it.

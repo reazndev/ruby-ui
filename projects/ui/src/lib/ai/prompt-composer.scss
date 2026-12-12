@@ -105,11 +105,7 @@
   min-width: var(--h);
   transition: color var(--t-hover) var(--ease-out), interactions.$push-transition;
 
-  .ruby-btn-body {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .ruby-btn-body { gap: 0; }
 }
 .ruby-composer-level {
   display: inline-flex;

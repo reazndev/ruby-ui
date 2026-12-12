@@ -1,3 +1,5 @@
+@use '../../overlays/modal';
+
 // Command menu. The panel is portaled into the body, so the styles are global and prefixed.
 
 .ruby-command-menu {
@@ -6,24 +8,11 @@
 
 // The palette sits near the top so the field never moves while the list grows and shrinks under it.
 .ruby-cmd-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
+  @include modal.backdrop($blur: 4px);
   display: grid;
   justify-items: center;
   align-items: start;
   padding: 14vh 16px 16px;
-  background: var(--scrim);
-  -webkit-backdrop-filter: blur(4px) saturate(1.1);
-  backdrop-filter: blur(4px) saturate(1.1);
-  opacity: 0;
-  transition: opacity var(--t-enter) var(--ease-out);
-
-  &[data-enter] { opacity: 1; }
-  &[data-exit] {
-    opacity: 0;
-    transition-duration: var(--t-hover);
-  }
 }
 
 .ruby-cmd {
@@ -101,8 +90,7 @@
 
 .ruby-cmd-list {
   max-height: var(--cmd-list-h);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  @include modal.scroll;
   scroll-padding: 8px;
   scrollbar-width: thin;
 }

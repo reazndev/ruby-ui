@@ -1,3 +1,4 @@
+@use 'trigger';
 @use '../../../styles/interactions';
 // Date and date range pickers: the triggers and the panel inside the popover or sheet.
 .ruby-date-picker {
@@ -13,41 +14,12 @@
 
 // The field trigger: a −1 field with a chevron, like the select.
 .ruby-date-field {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-sizing: border-box;
+  @include trigger.field(0 14px 0 12px);
   width: 220px;
-  max-width: 100%;
-  height: var(--h-md);
-  padding: 0 14px 0 12px;
-  border: 0;
-  border-radius: var(--r);
-  color: var(--fg);
-  font: var(--weight) 14px var(--font);
   text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-
-  &:focus-visible,
-  &[data-ruby-open],
-  &[data-open] {
-    --s-focus: 1;
-  }
-  &:focus-visible {
-    outline: none;
-  }
-  &:disabled {
-    opacity: var(--disabled-opacity);
-    cursor: not-allowed;
-  }
 }
 .ruby-date-text {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include trigger.value;
 }
 .ruby-date-placeholder {
   color: var(--fg-3);

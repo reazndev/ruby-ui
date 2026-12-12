@@ -90,6 +90,7 @@ import { RubyNumberField } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- Focus anywhere inside the field highlights the whole control. An invalid value keeps its error border on hover.
 - Arrow keys step; Shift and Page keys take large steps; Home and End go to the bounds
   (ng-primitives).
 - Pass `aria-label` when there is no `rubyLabel`. Translate `decreaseLabel` and `increaseLabel`.
