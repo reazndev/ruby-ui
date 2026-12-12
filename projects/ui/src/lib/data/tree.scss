@@ -1,5 +1,8 @@
 // Tree. Rows use plain CSS corners (many small elements); indent guides are 1px lines.
 
+@use '../../../styles/interactions';
+@use '../../../styles/text';
+
 .ru-tree {
   --row-h: calc(32px * var(--density));
   --row-r: 8px;
@@ -38,9 +41,11 @@
   user-select: none;
   transition:
     background-color var(--t-hover) var(--ease-out),
-    color var(--t-hover) var(--ease-out);
+    color var(--t-hover) var(--ease-out),
+    interactions.$push-transition;
 
-  &:hover { background-color: var(--hover-fill); color: var(--fg); }
+  @include interactions.hover { &:hover { background-color: var(--hover-fill); color: var(--fg); } }
+  @include interactions.still-on-hover;
 }
 
 .ru-tree-node[data-selected] > .ru-tree-row {
@@ -75,9 +80,7 @@
 
 .ru-tree-label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 
 .ru-tree-meta {
@@ -121,6 +124,8 @@
   background: var(--guide);
   transition: background-color var(--t-hover) var(--ease-out);
 }
-.ru-tree-node:has(> .ru-tree-row:hover) > .ru-tree-group::before {
-  background: color-mix(in oklab, var(--fg-3) 60%, transparent);
+@include interactions.hover {
+  .ru-tree-node:has(> .ru-tree-row:hover) > .ru-tree-group::before {
+    background: color-mix(in oklab, var(--fg-3) 60%, transparent);
+  }
 }

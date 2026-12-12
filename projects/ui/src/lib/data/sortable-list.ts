@@ -201,10 +201,15 @@ export class RuSortableList<T> {
     return new Map(this.elements().map((el) => [el, el.getBoundingClientRect().top]));
   }
 
-  /** FLIP: every item that moved slides from its old place to its new one, blurred on the way. */
+  /**
+   * FLIP: every item that moved slides from where it was drawn (mid-glide included) to its new
+   * place, blurred on the way. Running glides are cancelled first, so the new places are read at rest.
+   */
   private glide(before: Map<HTMLElement, number>): void {
+    const elements = this.elements();
+    elements.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
     if (this.motion.instant()) return;
-    this.elements().forEach((el) => {
+    elements.forEach((el) => {
       const dy = (before.get(el) ?? el.getBoundingClientRect().top) - el.getBoundingClientRect().top;
       if (Math.abs(dy) < 1) return;
       const duration = this.motion.ms(RU_DURATION.move);

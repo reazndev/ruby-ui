@@ -55,6 +55,9 @@
   }
 }
 
+// The number glides on its own when the window of pages moves; the button stays in its slot.
+.ru-page-num { display: block; }
+
 .ru-page-step {
   width: var(--page-h);
   color: var(--fg-2);

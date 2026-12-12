@@ -88,8 +88,10 @@ readonly sections: RuTocItem[] = [
 ## Accessibility and motion
 
 - The list is a `nav` named by `label`. The current entry gets `aria-current="location"`.
-- Links are real anchors to `#id`. Clicking one scrolls the heading to the top of the scroll area
-  (smoothly, or instantly at Instant speed) and the thumb slides to it.
+- Links are real anchors to `#id`. Clicking one moves the thumb straight to it and scrolls the
+  heading to the top of the scroll area (smoothly, or instantly at Instant speed). The thumb stays
+  on the clicked entry until that scroll ends.
+- Long entries fade out at the edge instead of ending in "…".
 - The current section is the last heading that has passed the top third of the scroll area. At the
   bottom of the page the last entry is current, so the final section can be reached.
 - Hover moves to the nearest link, with no dead zones between links.

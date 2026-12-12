@@ -243,9 +243,12 @@ export class RuNavMenu {
 
   /** Runs when the open item changes, before the DOM updates. */
   private change(next: string | null): void {
-    const prev = this.shown();
-    const wasOpen = this.viewport().nativeElement.hasAttribute('data-open');
     if (next === null) return;
+    const prev = this.shown();
+    const vp = this.viewport().nativeElement;
+    // A panel still fading out counts as open, so reopening it turns the fade around instead of
+    // growing it again from nothing.
+    const wasOpen = vp.hasAttribute('data-open') || parseFloat(getComputedStyle(vp).opacity) > 0;
     const keys = this.items().map((i) => i.key());
     const dir = Math.sign(keys.indexOf(next) - keys.indexOf(prev ?? ''));
     const swap = wasOpen && prev !== null && prev !== next && !this.motion.instant();

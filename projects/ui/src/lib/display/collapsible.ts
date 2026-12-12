@@ -58,12 +58,16 @@ export const RU_DISCLOSURE_STYLES = `
     outline: none;
     transition: background-color var(--t-hover) var(--ease-out);
   }
-  :where(.ru-collapsible-trigger:hover:not([data-disabled])) { background-color: var(--hover-fill); }
   :where(.ru-collapsible-trigger) > .ru-chevron {
     color: var(--fg-3);
     transition-property: rotate, color;
   }
-  :where(.ru-collapsible-trigger:is(:hover, [data-open])) > .ru-chevron { color: var(--fg); }
+  :where(.ru-collapsible-trigger[data-open]) > .ru-chevron { color: var(--fg); }
+  /* Touch screens keep a tapped element hovered, so only a fine pointer paints hover. */
+  @media (hover: hover) and (pointer: fine) {
+    :where(.ru-collapsible-trigger:hover:not([data-disabled])) { background-color: var(--hover-fill); }
+    :where(.ru-collapsible-trigger:hover) > .ru-chevron { color: var(--fg); }
+  }
   :where(.ru-collapsible-trigger:focus-visible) {
     outline: var(--focus-width) solid var(--focus);
     outline-offset: var(--focus-offset);

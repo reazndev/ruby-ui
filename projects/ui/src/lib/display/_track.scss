@@ -9,3 +9,17 @@
 @mixin fill {
   @include shape.solid-cap-css(var(--fill));
 }
+
+// A full-width fill slid in from the left to `--p`, so it moves on the compositor instead of
+// laying out every frame. The well clips it, which keeps the round leading cap. A sliver the size
+// of the track's height always shows.
+@mixin slide {
+  @include fill;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  translate: calc(max(var(--track-h), var(--p) * 100%) - 100%) 0;
+  transition:
+    translate var(--t-morph) var(--ease-spring),
+    opacity var(--t-hover) var(--ease-out);
+}

@@ -1,4 +1,5 @@
 @use '../../../../styles/shape';
+@use '../../../../styles/text';
 
 .ru-breadcrumbs {
   --crumb-h: var(--h-sm);
@@ -50,7 +51,10 @@
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out);
 
-  > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  > span {
+    min-width: 0;
+    @include text.truncate;
+  }
   ru-icon { flex: none; font-size: 14px; }
   &[data-hot] { color: var(--fg); }
 }
@@ -59,8 +63,7 @@
   padding: 0 12px;
   color: var(--fg);
   cursor: default;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @include text.truncate;
 }
 
 .ru-crumb-more { padding: 0 6px; }

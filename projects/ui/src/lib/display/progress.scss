@@ -16,19 +16,16 @@
   overflow: hidden;
 }
 .ru-progress-fill {
-  @include track.fill;
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: max(var(--track-h), calc(var(--p) * 100%));
-  border-radius: inherit;
-  transition: width var(--t-morph) var(--ease-spring);
+  @include track.slide;
 }
 .ru-progress[data-variant='bar']:not([data-indeterminate]):not([data-progressing]):not([data-complete]) .ru-progress-fill {
   opacity: 0;
 }
 // Indeterminate: a short fill travels the track. With no speed it rests in the middle.
 .ru-progress[data-indeterminate] .ru-progress-fill {
+  inset: 0 auto 0 0;
   width: 34%;
+  translate: none;
   transform: translateX(97%);
   animation: ru-progress-travel calc(var(--t-morph) * 3.4) var(--ease-io) infinite;
 }

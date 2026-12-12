@@ -90,7 +90,8 @@ readonly destinations: RuTabBarItem[] = [
 - The bar has a label (`label`, "Main" by default). A badge adds its count to the item's name, so
   "Alerts (3)" is read out.
 - Motion: the pill slides behind the selected icon. The hover pill follows the pointer to the
-  nearest item, so there are no dead zones between items.
+  nearest item, so there are no dead zones between items. A pressed item darkens its icon well, and
+  a badge pops in and out. Long labels fade out at the edge instead of ending in "…".
 
 ## Gotchas
 
