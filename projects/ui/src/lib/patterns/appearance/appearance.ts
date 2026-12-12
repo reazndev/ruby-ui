@@ -9,7 +9,7 @@ import { RuInteractive } from '../../foundations/interactions';
 import { RU_SPEEDS, RuMotion } from '../../foundations/motion/motion';
 import { RuShape } from '../../foundations/shape';
 import { RuTheme, RuThemeMode } from '../../foundations/theme/theme';
-import { RuIcon, RuIconData, ruMonitor, ruMoon, ruSun } from '../../icons';
+import { RuIcon, RuIconData, ruMoon, ruSun } from '../../icons';
 import { RuSurface } from '../../layout/surface';
 
 /**
@@ -27,7 +27,6 @@ interface ThemeOption {
 let nextId = 0;
 
 const THEMES: readonly ThemeOption[] = [
-  { mode: 'system', label: 'System', icon: ruMonitor },
   { mode: 'light', label: 'Light', icon: ruSun },
   { mode: 'dark', label: 'Dark', icon: ruMoon },
 ];
