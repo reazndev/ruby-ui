@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "choice-segmented": {
+    "id": "bfeaf57",
+    "date": "2026-12-12",
+    "title": "Keep the focus ring on cut segmented options"
+  },
+  "choice-toggle-group": {
+    "id": "bfeaf57",
+    "date": "2026-12-12",
+    "title": "Keep the focus ring on cut segmented options"
+  },
   "pat-command-menu": {
     "id": "7dc18a0",
     "date": "2026-12-12",
@@ -353,11 +363,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Smooth out buttons, toggles and fields"
   },
-  "choice-segmented": {
-    "id": "2d42593",
-    "date": "2026-12-12",
-    "title": "Smooth out buttons, toggles and fields"
-  },
   "choice-slider": {
     "id": "2d42593",
     "date": "2026-12-12",
@@ -449,11 +454,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Group related demos and retire Dynamic Island and Feature Card"
   },
   "field-kbd": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
-  "choice-toggle-group": {
     "id": "4b78bf3",
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
