@@ -199,8 +199,9 @@ export class RuCursor {
   private retarget(): void {
     const now = performance.now();
     const goal = this.goal();
-    // The caret holds still on its field: a short move. Everything else follows on the move spring.
-    const follow = this.motion.ms(this.state === 'caret' ? RU_DURATION.hover : RU_DURATION.move);
+    // The idle dot is the only pointer on screen, so any lag reads as input latency: it tracks 1:1.
+    // The caret holds still on its field: a short move. Snapped states follow on the move tween.
+    const follow = this.state === 'idle' ? 0 : this.motion.ms(this.state === 'caret' ? RU_DURATION.hover : RU_DURATION.move);
     const grow = this.motion.ms(RU_DURATION.morph);
     const set = (s: RuSpring, v: number, d: number) => Math.abs(s.target - v) > 0.01 && s.to(v, d, now);
     set(this.x, goal.x, follow);

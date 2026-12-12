@@ -12,7 +12,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { BlockScrollStrategy } from 'ng-primitives/portal';
-import { RU_BOUNCE } from '../../foundations/motion/motion';
+import { dragVelocity, rubberBand, tween } from '../../foundations/motion/drag';
+import { easeOut } from '../../foundations/motion/easing';
+import { RU_BOUNCE, RU_DURATION, RuMotion } from '../../foundations/motion/motion';
 import { RuInteractive } from '../../foundations/interactions/interactive';
 import { RuLayer } from '../../foundations/shape/layer';
 import { RuShape } from '../../foundations/shape/shape';
@@ -32,6 +34,9 @@ const CONTENT_AT = 0.6;
 const SHEET_BELOW = 640;
 const SHEET_TOP = 12;
 const MARGIN = 24;
+/** A sheet dragged down this share of its height, or flicked faster than FLICK px/ms, closes. */
+const DISMISS_AT = 0.3;
+const FLICK = 0.5;
 let uid = 0;
 
 /** A shared part (cover, title, meta): where it sits on the card and where it lands in the dialog. */
@@ -95,6 +100,7 @@ interface Flight {
           tabindex="-1"
           [attr.aria-labelledby]="titleId"
           (keydown.escape)="open.set(false)"
+          (pointerdown)="drag($event)"
         >
           <div class="ru-md-clip">
             <div class="ru-md-inner">
@@ -131,8 +137,15 @@ export class RuMorphDialog {
   private readonly shape = viewChild('shell', { read: RuShape });
   private readonly doc = inject(DOCUMENT);
   private readonly scroll = new BlockScrollStrategy(inject(ViewportRuler), this.doc);
+  private readonly motion = inject(RuMotion);
   private root: HTMLElement | null = null;
   private flights: Flight[] = [];
+  /** How far (px) the sheet is dragged down from its place; negative is a stretch upwards. */
+  private drop = 0;
+  /** The scrim's share left by the drag, held while a dismissed sheet folds back. */
+  private dropFade = 1;
+  private dragging = false;
+  private stopDrop: (() => void) | null = null;
 
   protected readonly layer = injectMorphLayer({
     layer: () => this.overlay(),
@@ -148,6 +161,13 @@ export class RuMorphDialog {
       this.root = root;
       this.scroll.enable();
     },
+    // A sheet reopened while it was folding back starts from its place, not from the drag.
+    opening: () => {
+      this.stopDrop?.();
+      this.dropFade = 1;
+      this.drop = 0;
+      this.shell()?.style.removeProperty('translate');
+    },
     opened: () => this.root?.setAttribute('data-settled', ''),
     closing: (root) => {
       root.removeAttribute('data-settled');
@@ -155,8 +175,11 @@ export class RuMorphDialog {
     },
     detached: () => {
       this.scroll.disable();
+      this.stopDrop?.();
       this.root = null;
       this.flights = [];
+      this.drop = 0;
+      this.dropFade = 1;
     },
   });
 
@@ -208,8 +231,70 @@ export class RuMorphDialog {
       : { x: (vw - width) / 2, y: (vh - height) / 2, width, height, radii: [r, r, r, r] };
   }
 
+  /**
+   * Below 640px the open sheet follows a drag down from its cover (one pointer). Past 30% of its
+   * height, or on a downward flick, it closes from where it was let go; otherwise it eases back.
+   * Upwards it only stretches a little.
+   */
+  protected drag(event: PointerEvent): void {
+    const root = this.root;
+    const shell = event.currentTarget as HTMLElement;
+    const onCover = (event.target as Element).closest('.ru-md-cover');
+    if (event.button !== 0 || this.dragging || !onCover || !root?.matches('[data-sheet][data-settled]')) return;
+    const id = event.pointerId;
+    const y0 = event.clientY;
+    const height = shell.offsetHeight;
+    let samples: [number, number][] = [[event.timeStamp, y0]];
+    this.dragging = true;
+    this.stopDrop?.();
+    shell.setPointerCapture(id);
+    const move = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      const dy = e.clientY - y0;
+      this.setDrop(dy > 0 ? dy : rubberBand(dy, SHEET_TOP));
+      samples = [...samples, [e.timeStamp, e.clientY] as [number, number]].filter(([t]) => e.timeStamp - t < 90);
+    };
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      shell.removeEventListener('pointermove', move);
+      shell.removeEventListener('pointerup', up);
+      shell.removeEventListener('pointercancel', up);
+      this.dragging = false;
+      if (e.type === 'pointerup' && this.drop > 0 && (this.drop > height * DISMISS_AT || dragVelocity(samples) > FLICK)) {
+        this.dropFade = this.scrimLeft(this.drop, height);
+        this.open.set(false);
+        return;
+      }
+      const from = this.drop;
+      this.stopDrop = tween(this.motion.ms(RU_DURATION.enter), easeOut, (p) => this.setDrop(from * (1 - p)), () => (this.stopDrop = null));
+    };
+    shell.addEventListener('pointermove', move);
+    shell.addEventListener('pointerup', up);
+    shell.addEventListener('pointercancel', up);
+  }
+
+  /** The scrim fades as the sheet goes down, reaching 0 a sheet's height away. */
+  private scrimLeft(drop: number, height: number): number {
+    return 1 - Math.min(1, Math.max(0, drop) / height);
+  }
+
+  private setDrop(px: number): void {
+    this.drop = px;
+    const shell = this.shell();
+    if (!shell) return;
+    shell.style.translate = px ? `0 ${px}px` : '';
+    this.root!.style.setProperty('--md-scrim', `${this.scrimLeft(px, shell.offsetHeight)}`);
+  }
+
+  private shell(): HTMLElement | null {
+    return this.root?.querySelector<HTMLElement>('.ru-md-shell') ?? null;
+  }
+
   private frame(p: number, box: RuBox, from: RuBox, to: RuBox): void {
-    this.root?.style.setProperty('--md-scrim', `${Math.min(1, Math.max(0, p))}`);
+    const shown = Math.min(1, Math.max(0, p));
+    this.root?.style.setProperty('--md-scrim', `${shown * this.dropFade}`);
+    // A sheet let go mid-drag folds back from where it was: the drag shrinks to nothing on the way.
+    if (this.drop) this.shell()!.style.translate = `0 ${this.drop * shown}px`;
     this.flights.forEach((f) => {
       // Each part travels from its place on the card to its place in the dialog. It hangs from the
       // shell's top-left corner, so it is written relative to where the shell is this frame.

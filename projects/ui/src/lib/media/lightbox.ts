@@ -154,6 +154,8 @@ export class RuLightboxView {
   private smooth = 0.6;
   private stop: (() => void) | null = null;
   private dragged = false;
+  /** The pointer that owns the current drag; other fingers are left to the browser's pinch zoom. */
+  private pointer: number | null = null;
 
   constructor() {
     afterNextRender(() => {
@@ -209,8 +211,13 @@ export class RuLightboxView {
     this.data.index.set((this.data.index() + dir + n) % n);
     this.hideThumb(this.current(), true);
     el.style.transform = '';
-    // The new photo may have another aspect; place it once its size is known.
-    const fit = () => this.place(this.fitBox(this.current()), 1);
+    // The new photo may have another aspect; once its size is known, the frame eases to it with
+    // the slide instead of snapping.
+    const fit = () => {
+      const [from, to] = [this.placedBox(), this.fitBox(this.current())];
+      if (Math.abs(from.w - to.w) < 1 && Math.abs(from.h - to.h) < 1) this.place(to, 1);
+      else this.morph(from, to, [1, 1]);
+    };
     if (el.complete) requestAnimationFrame(fit);
     el.addEventListener('load', fit, { once: true });
   }
@@ -231,7 +238,8 @@ export class RuLightboxView {
 
   /** A vertical swipe dismisses; a sideways swipe pages through a group. */
   protected onPointerDown(event: PointerEvent): void {
-    if (event.button !== 0 || (event.target as HTMLElement).closest('button, .ru-lightbox-pager')) return;
+    if (event.button !== 0 || this.pointer !== null || (event.target as HTMLElement).closest('button, .ru-lightbox-pager')) return;
+    const id = (this.pointer = event.pointerId);
     const stage = event.currentTarget as HTMLElement;
     const el = this.img().nativeElement;
     const backdrop = this.backdrop().nativeElement;
@@ -241,6 +249,7 @@ export class RuLightboxView {
     let [dx, dy] = [0, 0];
     this.dragged = false;
     const move = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
       [dx, dy] = [e.clientX - x0, e.clientY - y0];
       if (!axis) {
         if (Math.hypot(dx, dy) < 6) return;
@@ -257,7 +266,9 @@ export class RuLightboxView {
       el.style.transform = `translate(${dx * 0.6}px, ${dy}px) scale(${s})`;
       backdrop.style.opacity = `${1 - Math.min(1, Math.abs(dy) / (window.innerHeight * 0.45))}`;
     };
-    const up = () => {
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== id) return;
+      this.pointer = null;
       stage.removeEventListener('pointermove', move);
       stage.removeEventListener('pointerup', up);
       stage.removeEventListener('pointercancel', up);
@@ -276,12 +287,15 @@ export class RuLightboxView {
         this.page(dx < 0 ? 1 : -1, dx);
         return;
       }
-      // Not far enough: spring back.
+      // Not far enough: the photo and the backdrop ease back together.
       const duration = this.motion.ms(RU_DURATION.enter);
       const from = el.style.transform;
+      const fade = backdrop.style.opacity || '1';
       el.style.transform = '';
       backdrop.style.opacity = '1';
-      if (duration) el.animate([{ transform: from }, { transform: 'none' }], { duration, easing: this.motion.spring });
+      if (!duration) return;
+      el.animate([{ transform: from }, { transform: 'none' }], { duration, easing: this.motion.spring });
+      backdrop.animate([{ opacity: fade }, { opacity: 1 }], { duration, easing: this.motion.spring });
     };
     stage.addEventListener('pointermove', move);
     stage.addEventListener('pointerup', up);
@@ -344,6 +358,12 @@ export class RuLightboxView {
     Object.assign(el.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.w}px`, height: `${box.h}px` });
     el.style.clipPath = box.r > 0.5 ? roundedClip(box.w, box.h, box.r, this.smooth) : '';
     this.backdrop().nativeElement.style.opacity = `${Math.max(0, Math.min(1, fade))}`;
+  }
+
+  /** Where the photo is placed now, before any drag or slide transform. */
+  private placedBox(): Box {
+    const el = this.img().nativeElement;
+    return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, r: 0 };
   }
 
   private thumbBox(item: RuLightbox): Box {

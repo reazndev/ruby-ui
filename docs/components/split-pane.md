@@ -87,9 +87,11 @@ import { RuSplitPane } from '@reazndev/ruby-ui';
   panes have a meaning, such as `Resize sidebar`.
 - Keys: arrows step 2%, Shift with an arrow steps 10%, Home and End go to the limits (the first and
   last stop when `snaps` is set). Enter or a double-click returns to the size the pane started at.
-- Pointer: hovering shows a grip that follows the pointer. Dragging shows the split in percent.
+- Pointer: hovering shows a grip that stays under the pointer. Dragging shows the split in percent.
+  On touch screens the grip shows only while dragging.
 - Motion: while dragging there is no transition. On release the start pane slides to a snap stop at
-  the morph speed.
+  the morph speed, and Enter or a double-click slides it back the same way. Arrow, Home and End
+  steps ease out at the move speed, so a held key keeps up.
 
 ## Gotchas
 

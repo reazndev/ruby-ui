@@ -28,8 +28,8 @@ const clock = (s: number) => {
 /**
  * A video with a poster and minimal controls: play, a scrubber, time, sound and full screen on a +1
  * pill that floats over the bottom and fades away while the video plays and the pointer rests. The
- * play button morphs between play and pause. Clicking the picture plays and pauses; the scrubber is
- * an ng-primitives slider (arrow keys seek).
+ * play button morphs between play and pause. Clicking the picture plays and pauses (on touch, the
+ * first tap on hidden controls shows them); the scrubber is an ng-primitives slider (arrow keys seek).
  *
  *   <ru-video src="clip.webm" poster="clip.jpg" label="Product tour" ratio="16/10" />
  */
@@ -57,7 +57,8 @@ const clock = (s: number) => {
         playsinline
         preload="metadata"
         [attr.aria-label]="label()"
-        (click)="toggle()"
+        (pointerdown)="tapWakes = $event.pointerType !== 'mouse' && playing() && idle()"
+        (click)="tapWakes ? wake() : toggle()"
         (play)="playing.set(true); wake()"
         (pause)="playing.set(false); idle.set(false)"
         (timeupdate)="time.set(video.currentTime)"
@@ -120,6 +121,11 @@ export class RuVideo {
   private readonly videoRef = viewChild.required<ElementRef<HTMLVideoElement>>('video');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private timer: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * A touch screen has no pointer to rest, so the controls come back only on a tap. The first tap
+   * on a playing, idle video shows them instead of pausing it.
+   */
+  protected tapWakes = false;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));

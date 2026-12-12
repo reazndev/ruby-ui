@@ -3,6 +3,7 @@
  * (either side) and it flies out and tucks in at the back; the previous card comes back over the
  * top the same way. Hovering fans the deck out like a hand.
  */
+import { dragVelocity } from '../foundations/motion/drag';
 import { RU_DURATION } from '../foundations/motion/motion';
 import { motionBlur } from '../foundations/motion/effects';
 import type { CarouselEngine, CarouselHost } from './carousel';
@@ -92,6 +93,13 @@ export class DeckStack implements CarouselEngine {
               { transform: out, zIndex: n + 1, opacity: 1, offset: 0.5 },
               { transform: rest(0, this.fanned), zIndex: n + 1, opacity: 1 },
             ];
+      // A quick second step catches the card mid-flight: it leaves from where it is drawn now
+      // instead of jumping back to the start of its keyframes.
+      if (card.getAnimations().length) {
+        const now = getComputedStyle(card);
+        keyframes[0] = { ...keyframes[0], transform: now.transform, opacity: Number(now.opacity) };
+        card.getAnimations().forEach((a) => a.cancel());
+      }
       card.animate(keyframes, { duration, easing: this.host.motion.spring });
       motionBlur(card, duration * 0.7, 1.8, 'x');
     }
@@ -125,9 +133,7 @@ export class DeckStack implements CarouselEngine {
       if (!this.dragging) return;
       this.dragging = false;
       card.removeAttribute('data-dragging');
-      const [t0, a] = samples[0];
-      const [t1, b] = samples[samples.length - 1];
-      const v = t1 > t0 ? (b - a) / (t1 - t0) : 0;
+      const v = dragVelocity(samples);
       if (Math.abs(dx) > card.offsetWidth * 0.25 || Math.abs(v) > 0.5) this.step(1, dx < 0 ? -1 : 1, dragged(dx));
       else card.style.transform = rest(0, this.fanned);
     };
