@@ -20,6 +20,10 @@ Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
 
 ## Browsing components
 
+Try the controls directly on the homepage. Select a component name to open its full demo.
+Press `/` to search and Enter to open the first result.
+On phones the search field stays above the grid. Click the npm command at the bottom to copy it.
+
 Core groups related controls under one entry. Use the switcher above a demo to see other versions.
 Showpieces includes full examples such as the landing page and sign-up flow, plus Hover roster.
 Experimental collects motion and pixel effects. The sidebar lists Foundations separately.

@@ -56,7 +56,7 @@ function revealAt(box: Rect, from: RuSkeletonFrom, width: number, height: number
  * Sample items for content that does not exist yet, so a list or table can lay out its rows while
  * loading. Each sample's text sets the length of its bar.
  *
- *   rows = computed(() => this.data() ?? skeletonSamples(5, (i) => ({ name: 'Mara Ruiz', role: 'Design engineer' })));
+ *   rows = computed(() => this.data() ?? skeletonSamples(5, (i) => ({ name: 'Deniz Wiker', role: 'Design engineer' })));
  */
 export function skeletonSamples<T>(count: number, sample: T | ((index: number) => T)): T[] {
   return Array.from({ length: count }, (_, i) => (typeof sample === 'function' ? (sample as (index: number) => T)(i) : sample));

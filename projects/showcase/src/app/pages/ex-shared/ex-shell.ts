@@ -25,8 +25,8 @@ const PROJECTS = [
   imports: [RU_SIDEBAR, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-sidebar class="app" label="Acme">
-      <span ruSidebarHeader class="brand"><i></i>Acme</span>
+    <ru-sidebar class="app" label="Ruby Labs">
+      <span ruSidebarHeader class="brand"><i></i>Ruby Labs</span>
       <ru-sidebar-section>
         @for (n of nav; track n.label) {
           @if (n.path) {

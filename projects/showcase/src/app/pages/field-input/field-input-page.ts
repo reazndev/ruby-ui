@@ -14,11 +14,12 @@ import {
   ruMail,
   ruX,
 } from '@reazndev/ruby-ui';
+import { OWNER } from '../demo-people';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 /** An email control that is already touched and invalid, to show the error state. */
 const badEmail = () => {
-  const control = new FormControl('ada@', Validators.email);
+  const control = new FormControl(OWNER.id + '@', Validators.email);
   control.markAsTouched();
   return control;
 };
@@ -167,8 +168,8 @@ export class FieldInputPage {
     { title: 'Floating label: states', variant: 'floating', error: badEmail() },
   ];
   protected readonly states = [
-    { cap: 'Empty', label: 'Name', placeholder: 'Ada Lovelace' },
-    { cap: 'Filled', label: 'Name', value: 'Ada Lovelace' },
+    { cap: 'Empty', label: 'Name', placeholder: OWNER.name },
+    { cap: 'Filled', label: 'Name', value: OWNER.name },
     { cap: 'Leading and trailing', label: 'Share link', value: 'ruby.design/s/k3f9', icon: ruLink, button: ruCopy, readonly: true },
     { cap: 'Trailing only', label: 'Tag', placeholder: 'design-system', button: ruX },
     { cap: 'Long label', label: 'Billing contact email for invoices and receipts', placeholder: 'billing@company.com', icon: ruMail, button: ruX },

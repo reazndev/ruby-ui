@@ -73,7 +73,7 @@ import { RU_MENU, RuIcon, RuKbd, ruCopy } from '@reazndev/ruby-ui';
 </ng-template>
 
 <!-- A locked row keeps the trigger but turns the menu off -->
-<div class="row" [ruContextMenuTrigger]="rowMenu" [ruContextMenuTriggerDisabled]="locked()">Aurora</div>
+<div class="row" [ruContextMenuTrigger]="rowMenu" [ruContextMenuTriggerDisabled]="locked()">Pesto</div>
 ```
 
 ## Design advice

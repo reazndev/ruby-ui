@@ -23,6 +23,7 @@ import {
   ruRefreshCw,
   ruTrash2,
 } from '@reazndev/ruby-ui';
+import { OWNER } from '../demo-people';
 import { ScExShell } from '../ex-shared/ex-shell';
 
 interface Prefs {
@@ -38,8 +39,8 @@ interface Prefs {
 }
 
 const SAVED: Prefs = {
-  name: 'Ada Lovelace',
-  email: 'ada@acme.dev',
+  name: OWNER.name,
+  email: OWNER.email,
   photo: null,
   model: 'sonnet',
   weekStart: 'mon',
@@ -144,7 +145,7 @@ const MODELS: RuPickOption[] = [
 
     <ng-template #confirm>
       <ru-dialog role="alertdialog" tone="danger">
-        <h2 ruDialogTitle>Delete Acme?</h2>
+        <h2 ruDialogTitle>Delete Ruby Labs?</h2>
         <p ruDialogDescription>6 keys and 90 days of usage go with it. This can't be undone.</p>
         <footer ruDialogActions>
           <button ruButton variant="ghost" ruDialogClose>Cancel</button>

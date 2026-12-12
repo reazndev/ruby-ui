@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   RuActionBar,
   RuButton,
@@ -37,17 +38,7 @@ import {
   ruUndo2,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
-import { hot, pointAt, pointer, press } from './sim';
 
-/** Shows one of `els` hovered (and pressed when `down`), or none. */
-function point(els: readonly ElementRef<HTMLElement>[], i: number | null, down = false): void {
-  els.forEach((el, j) => {
-    hot(el.nativeElement, i === j);
-    press(el.nativeElement, down && i === j);
-  });
-}
-
-/** The ghost squares light up under a passing pointer; the secondary circle loads. */
 @Component({
   selector: 'sc-icon-button-preview',
   imports: [RuIconButton],
@@ -55,11 +46,11 @@ function point(els: readonly ElementRef<HTMLElement>[], i: number | null, down =
   template: `
     <div class="row">
       @for (i of ghosts; track i.label) {
-        <button #ghost ruIconButton [icon]="i.icon" [aria-label]="i.label"></button>
+        <button ruIconButton [icon]="i.icon" [aria-label]="i.label"></button>
       }
     </div>
     <div class="row">
-      <button ruIconButton variant="secondary" round [icon]="share" aria-label="Share" [loading]="loading()"></button>
+      <button ruIconButton variant="secondary" round [icon]="share" aria-label="Share"></button>
       <button ruIconButton variant="primary" round [icon]="plus" aria-label="New"></button>
     </div>
   `,
@@ -74,65 +65,42 @@ export class IconButtonPreview {
   ];
   protected readonly share = ruShare;
   protected readonly plus = ruPlus;
-  protected readonly loading = signal(false);
-  private readonly items = viewChildren('ghost', { read: ElementRef });
-
-  constructor() {
-    const at = (i: number | null, down = false) => () => {
-      point(this.items(), i, down);
-      return down ? 400 : 900;
-    };
-    previewLoop([
-      () => {
-        at(null)();
-        this.loading.set(false);
-      },
-      at(0),
-      at(1),
-      at(1, true),
-      at(2),
-      at(3),
-      () => {
-        at(null)();
-        this.loading.set(true);
-        return 1800;
-      },
-    ]);
-  }
 }
 
-/** A pointer runs along the joined segments and presses one. */
 @Component({
   selector: 'sc-button-group-preview',
   imports: [RuButtonGroup, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-button-group aria-label="Align">
-      <button #seg ruButton size="sm" [icon]="left">Left</button>
-      <button #seg ruButton size="sm" [icon]="center">Center</button>
-      <button #seg ruButton size="sm" [icon]="right">Right</button>
+      @for (option of options; track option.label; let i = $index) {
+        <button ruButton size="sm" [icon]="option.icon" [attr.aria-pressed]="alignment() === i" (click)="alignment.set(i)">
+          {{ option.label }}
+        </button>
+      }
     </ru-button-group>
-    <ru-button-group variant="primary" aria-label="Page">
-      <button #seg ruButton [icon]="prev">Back</button>
-      <button #seg ruButton [iconEnd]="next">Next</button>
+    <ru-button-group variant="primary" aria-label="Change alignment">
+      <button ruButton [icon]="prev" (click)="move(-1)">Back</button>
+      <button ruButton [iconEnd]="next" (click)="move(1)">Next</button>
     </ru-button-group>
   `,
-  styles: ':host { display: grid; justify-items: center; gap: 14px; }',
+  styles: `
+    :host { display: grid; justify-items: center; gap: 14px; }
+    button[aria-pressed="true"] { color: var(--accent-fg); }
+  `,
 })
 export class ButtonGroupPreview {
-  protected readonly left = ruAlignLeft;
-  protected readonly center = ruAlignCenter;
-  protected readonly right = ruAlignRight;
+  protected readonly options = [
+    { icon: ruAlignLeft, label: 'Left' },
+    { icon: ruAlignCenter, label: 'Center' },
+    { icon: ruAlignRight, label: 'Right' },
+  ];
+  protected readonly alignment = signal(0);
   protected readonly prev = ruChevronLeft;
   protected readonly next = ruChevronRight;
-  private readonly segs = viewChildren('seg', { read: ElementRef });
 
-  constructor() {
-    const at = (i: number | null, down = false) => () => {
-      point(this.segs(), i, down);
-      return down ? 400 : 900;
-    };
-    previewLoop([at(null), at(0), at(1), at(1, true), at(2), at(4), at(4, true), at(3)]);
+  protected move(step: number): void {
+    this.alignment.update((i) => (i + step + this.options.length) % this.options.length);
   }
 }
 
@@ -194,27 +162,16 @@ export class ToggleButtonPreview {
     code { font: 500 12px ui-monospace, monospace; color: var(--fg-2); white-space: nowrap; }
   `,
 })
-export class CopyButtonPreview {
-  private readonly buttons = viewChildren(RuCopyButton);
-
-  constructor() {
-    // Sets the copied state directly: a preview never writes to the user's clipboard.
-    const copied = (i: number | null) => () => {
-      this.buttons().forEach((b, j) => b.copied.set(i === j));
-      return i === null ? 1000 : 1800;
-    };
-    previewLoop([copied(null), copied(0), copied(null), copied(1)]);
-  }
-}
+export class CopyButtonPreview {}
 
 /** The faint underline darkens to full ink as if hovered, first inline, then on the external link. */
 @Component({
   selector: 'sc-link-preview',
-  imports: [RuLink],
+  imports: [RuLink, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p>Read the <a ruLink [style.--link-line]="lit() === 0 ? 'currentColor' : null">changelog</a> first.</p>
-    <a ruLink external [style.--link-line]="lit() === 1 ? 'currentColor' : null">Angular docs</a>
+    <p>Read the <a ruLink routerLink="/changelog" [style.--link-line]="lit() === 0 ? 'currentColor' : null">changelog</a> first.</p>
+    <a ruLink external href="https://angular.dev" [style.--link-line]="lit() === 1 ? 'currentColor' : null">Angular docs</a>
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 12px; font-size: 14px; }
@@ -241,7 +198,7 @@ export class LinkPreview {
       }
       <ru-toolbar-separator />
       @for (a of aligns; track a.label; let i = $index) {
-        <button ruToggleButton ruToolbarItem iconOnly [icon]="a.icon" [aria-label]="a.label" [selected]="align() === i"></button>
+        <button ruToggleButton ruToolbarItem iconOnly [icon]="a.icon" [aria-label]="a.label" [selected]="align() === i" (selectedChange)="align.set(i)"></button>
       }
     </ru-toolbar>
   `,
@@ -295,16 +252,6 @@ export class ActionBarPreview {
   protected readonly archive = ruArchive;
   protected readonly snooze = ruClock;
   protected readonly trash = ruTrash2;
-  private readonly bar = viewChild.required(RuActionBar, { read: ElementRef });
-  private readonly items = viewChildren(RuToolbarItem, { read: ElementRef });
-
-  constructor() {
-    const at = (i: number | null) => () => {
-      pointAt(this.bar().nativeElement, i === null ? null : this.items()[i].nativeElement);
-      return 1100;
-    };
-    previewLoop([at(null), at(1), at(2), at(3), at(2), at(1)]);
-  }
 }
 
 /** Held, the fill sweeps across; let go early and it drains; held to the end, it deletes. */
@@ -318,25 +265,6 @@ export class HoldButtonPreview {
   protected readonly trash = ruTrash2;
   protected readonly check = ruCheck;
   protected readonly done = signal(false);
-  private readonly button = viewChild.required(RuHoldButton, { read: ElementRef });
-
-  constructor() {
-    const send = (type: string, hold: number) => () => {
-      pointer(this.button().nativeElement, type);
-      return hold;
-    };
-    previewLoop([
-      () => {
-        this.done.set(false);
-        return 1200;
-      },
-      send('pointerdown', 550),
-      send('pointerup', 900),
-      // Longer than the hold time, which scales with the same speed factor as this step.
-      send('pointerdown', 1400),
-      send('pointerup', 1800),
-    ]);
-  }
 }
 
 /** The floating button folds into a circle as the feed scrolls down and unfolds on the way up. */

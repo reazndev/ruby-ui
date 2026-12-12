@@ -1,67 +1,100 @@
 :host {
-  display: block;
-}
-
-.browse {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 28px 24px 96px;
+  --hero-height: clamp(224px, 31svh, 320px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: calc(100dvh - 16px);
   container-type: inline-size;
 }
 
-// The group filters scroll sideways on narrow screens instead of wrapping.
-.groups {
-  margin: 0 -24px;
-  padding: 2px 24px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
-
-  ru-segmented { min-width: max-content; }
-  button { font-size: 13px; }
-}
-
 .count {
-  margin: 16px 2px 12px;
-  font-size: 12px;
   color: var(--fg-3);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
-// Bento: live previews are three rows tall (wide ones two columns), the rest one compact row.
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
-  grid-auto-rows: 68px;
-  grid-auto-flow: row dense;
-  gap: 12px;
+ru-segmented button { font-size: 13px; }
 
-  sc-browse-card[data-size='tall'], sc-browse-card[data-size='wide'] { grid-row: span 4; }
+// Stick within the gallery so the pill stays centred even when the sidebar becomes a drawer.
+.dock {
+  grid-area: 2 / 1;
+  align-self: end;
+  position: sticky;
+  z-index: var(--z-sticky);
+  bottom: 0;
+  padding: 28px 0 max(22px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--page) 96%);
+  pointer-events: none;
 }
 
-@container (min-width: 560px) {
-  .grid.showpieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid:not(.showpieces) sc-browse-card[data-size='wide'] { grid-column: span 2; }
-}
-
-@container (max-width: 559px) {
-  .grid sc-browse-card:is([data-size='tall'], [data-size='wide']) { grid-row: span 3; }
-}
-
-.empty {
-  grid-column: 1 / -1;
-  grid-row: span 3;
+.install {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: var(--fg-2);
-  font-size: 14px;
-  p { margin: 0; }
+  width: max-content;
+  margin: auto;
+  padding: 6px;
+  border-radius: var(--r);
+  pointer-events: auto;
+  --s-drop: var(--f1-drop-lift);
+
+  code, [ruCopyButton]::before {
+    font: 500 var(--command-size, 14px)/1 var(--font-mono, ui-monospace, monospace);
+  }
+
+  // Keep the command's width, including the icon and gap, while the label reads "Copied".
+  [ruCopyButton]::before {
+    content: attr(aria-description);
+    visibility: hidden;
+    grid-area: 1 / 1;
+    padding-inline-start: 26px;
+  }
 }
 
-@media (max-width: 640px) {
-  .browse { padding: 20px 16px 72px; }
-  .groups { margin: 0 -16px; padding: 2px 16px; }
+.grid {
+  grid-area: 2 / 1;
+  // Keep previews with open controls below the sticky install button.
+  isolation: isolate;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 304px;
+  padding-bottom: 100px;
+  border-top: 1px solid var(--row-line);
+  overflow: clip;
+
+  sc-browse-card {
+    border-bottom: 1px solid var(--row-line);
+    border-right: 1px solid var(--row-line);
+    margin-right: -1px;
+  }
+}
+
+// Reserve two rows above the dock. The rest of the catalog includes taller demos such as calendars.
+@container (min-width: 736px) {
+  .grid.core { grid-template-rows: repeat(2, clamp(190px, (100svh - var(--hero-height) - 104px) / 2, 300px)); }
+}
+
+@container (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (max-width: 767px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (max-width: 575px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid.core { grid-template-rows: repeat(2, clamp(180px, 30svh, 260px)); }
+}
+
+@media (max-width: 759.98px) {
+  :host { min-height: calc(100dvh - 56px); }
+}
+
+@media (max-width: 639.98px) {
+  .dock { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .install {
+    padding: 5px;
+    --command-size: 13px;
+  }
 }

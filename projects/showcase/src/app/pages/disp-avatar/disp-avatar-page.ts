@@ -1,23 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RuAvatar, RuAvatarGroup, RuAvatarPerson, RuAvatarStatus } from '@reazndev/ruby-ui';
+import { TEAM } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
-const NAMES = [
-  'Ada Lovelace',
-  'Linus Park',
-  'Mia Chen',
-  'Noor Haddad',
-  'Theo Grant',
-  'Mara Ruiz',
-  'Ian Okafor',
-  'Lena Brandt',
-  'Tomás Vidal',
-  'Sam Ortiz',
-  'Yuki Mori',
-  'Ravi Shah',
-];
-const PHOTOS: Record<string, string> = { 'Linus Park': 'demo/pixel-orbs.jpg', 'Noor Haddad': 'demo/pixel-dunes.jpg' };
-const CREW: RuAvatarPerson[] = NAMES.map((name) => ({ name, src: PHOTOS[name] }));
+const PHOTOS: Record<number, string> = { 1: 'demo/pixel-orbs.jpg', 3: 'demo/pixel-dunes.jpg' };
+const CREW: RuAvatarPerson[] = TEAM.slice(0, 12).map(({ name }, i) => ({ name, src: PHOTOS[i] }));
+const STATUSES: RuAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'online'];
 
 @Component({
   selector: 'sc-disp-avatar-page',
@@ -36,7 +24,7 @@ const CREW: RuAvatarPerson[] = NAMES.map((name) => ({ name, src: PHOTOS[name] })
 
       <sc-section title="Sizes">
         @for (s of sizes; track s) {
-          <ru-avatar name="Mia Chen" status="online" [size]="s" />
+          <ru-avatar [name]="people[2].name" status="online" [size]="s" />
         }
       </sc-section>
 
@@ -73,13 +61,7 @@ const CREW: RuAvatarPerson[] = NAMES.map((name) => ({ name, src: PHOTOS[name] })
   styles: [DISP_STYLES, `.groups { display: grid; justify-items: start; gap: 48px; width: 100%; padding-top: 36px; }`],
 })
 export class DispAvatarPage {
-  protected readonly people: (RuAvatarPerson & { status: RuAvatarStatus })[] = [
-    { name: 'Ada Lovelace', status: 'online' },
-    { name: 'Linus Park', src: PHOTOS['Linus Park'], status: 'away' },
-    { name: 'Mia Chen', status: 'busy' },
-    { name: 'Noor Haddad', src: PHOTOS['Noor Haddad'], status: 'offline' },
-    { name: 'Theo Grant', status: 'online' },
-  ];
+  protected readonly people = STATUSES.map((status, i) => ({ ...CREW[i], status }));
   protected readonly crew = CREW;
   protected readonly sizes = [24, 32, 40, 56, 72];
   protected readonly counts = [2, 5, 12];

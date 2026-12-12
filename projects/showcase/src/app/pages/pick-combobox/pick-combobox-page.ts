@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RuCombobox, RuSwitch } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { PEOPLE } from '../pick-shared/data';
 
@@ -41,7 +42,7 @@ import { PEOPLE } from '../pick-shared/data';
 })
 export class PickComboboxPage {
   protected readonly people = PEOPLE;
-  protected readonly owner = signal<string | undefined>('grace-hopper');
+  protected readonly owner = signal<string | undefined>(REVIEWER.id);
   protected readonly empty = signal<string | undefined>(undefined);
   protected readonly loading = signal(false);
   protected readonly disabled = signal(false);

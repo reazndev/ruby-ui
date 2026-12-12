@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RuAutoSkeleton, RuCard, RuDescriptionLayout, RuDescriptionList, RuDescriptionSurface } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 
 interface Pair {
@@ -78,7 +79,7 @@ const PAIRS: Pair[] = [
       <sc-section title="Long values and one pair">
         <ru-description-list class="demo">
           <div><dt>Webhook</dt><dd>https://hooks.example.com/workspaces/ruby-labs/deployments/production</dd></div>
-          <div><dt>Owner</dt><dd>Mara Ruiz, Design engineering, Lisbon office</dd></div>
+          <div><dt>Owner</dt><dd>{{ reviewer.name }}, Design engineering, Lisbon office</dd></div>
         </ru-description-list>
         <ru-description-list class="demo">
           <div><dt>Status</dt><dd>Active</dd></div>
@@ -89,6 +90,7 @@ const PAIRS: Pair[] = [
   styles: [DISP_STYLES],
 })
 export class DispDescriptionListPage {
+  protected readonly reviewer = REVIEWER;
   protected readonly pairs = PAIRS;
   protected readonly layout = signal<RuDescriptionLayout>('rows');
   protected readonly surface = signal<RuDescriptionSurface>('well');

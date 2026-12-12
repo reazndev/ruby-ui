@@ -90,7 +90,7 @@ import { RU_MENU, RuButton, RuIcon, RuKbd, ruChevronDown, ruCopy, ruPencil, ruTr
 
 <ng-template #moveTo>
   <ru-menu>
-    <button ruMenuItem><ru-icon [icon]="folder" />Aurora</button>
+    <button ruMenuItem><ru-icon [icon]="folder" />Pesto</button>
     <button ruMenuItem><ru-icon [icon]="folder" />Billing</button>
   </ru-menu>
 </ng-template>

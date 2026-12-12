@@ -1,32 +1,52 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { RuButton, ruCheck, ruPlus } from '@reazndev/ruby-ui';
-import { previewLoop } from '../preview';
 
-/** A primary button deploys: rest, loading, done; a quiet button sits beside it. */
 @Component({
-  selector: 'sc-button-preview',
+  selector: 'sc-deploy-button',
   imports: [RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button ruButton>Cancel</button>
-    <button ruButton variant="primary" [icon]="done() ? check : plus" [loading]="loading()">{{ done() ? 'Deployed' : 'Deploy' }}</button>
+    <button ruButton variant="primary" (click)="deploy()" [icon]="done() ? check : plus" [loading]="loading()">
+      {{ done() ? 'Deployed' : 'Deploy' }}
+    </button>
   `,
-  styles: ':host { display: flex; gap: 8px; }',
 })
-export class ButtonPreview {
+export class DeployButton {
   protected readonly plus = ruPlus;
   protected readonly check = ruCheck;
   protected readonly loading = signal(false);
   protected readonly done = signal(false);
 
+  private timer?: ReturnType<typeof setTimeout>;
+
   constructor() {
-    previewLoop([
-      () => this.done.set(false),
-      () => this.loading.set(true),
-      () => {
-        this.loading.set(false);
-        this.done.set(true);
-      },
-    ]);
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
+  protected deploy(): void {
+    this.cancel();
+    this.loading.set(true);
+    this.timer = setTimeout(() => {
+      this.loading.set(false);
+      this.done.set(true);
+    }, 1000);
+  }
+
+  cancel(): void {
+    clearTimeout(this.timer);
+    this.loading.set(false);
+    this.done.set(false);
   }
 }
+
+@Component({
+  selector: 'sc-button-preview',
+  imports: [RuButton, DeployButton],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <button ruButton (click)="deploy.cancel()">Cancel</button>
+    <sc-deploy-button #deploy />
+  `,
+  styles: ':host { display: flex; gap: 8px; }',
+})
+export class ButtonPreview {}

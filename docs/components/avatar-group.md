@@ -28,8 +28,8 @@ import { RuAvatarGroup, RuAvatarPerson } from '@reazndev/ruby-ui';
 // imports: [RuAvatarGroup]
 
 protected readonly team: RuAvatarPerson[] = [
-  { name: 'Ada Lovelace' },
-  { name: 'Linus Park', src: '/linus.jpg', status: 'away' },
+  { name: 'Tess Ruby' },
+  { name: 'Deniz Wiker', src: '/deniz.jpg', status: 'away' },
 ];
 ```
 

@@ -181,10 +181,6 @@ export class DockPreview {
   }
 }
 
-/**
- * A miniature of the closed card in both options. Opening it is a real modal with a page scroll
- * lock, which a preview must not start.
- */
 @Component({
   selector: 'sc-morph-dialog-preview',
   imports: [RuMorphDialog, RuButton, RuContentSwap],

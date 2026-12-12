@@ -67,7 +67,7 @@ import { RuChip } from '@reazndev/ruby-ui';
 }
 
 <!-- A person as the leading mark -->
-<ru-chip><ru-avatar ruLead name="Ada Lovelace" [size]="20" />Ada</ru-chip>
+<ru-chip><ru-avatar ruLead name="Tess Ruby" [size]="20" />Tess</ru-chip>
 
 <!-- Read-only status: tint, not removable -->
 <ru-chip variant="tint" tone="success">Ready</ru-chip>

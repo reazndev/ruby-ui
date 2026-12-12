@@ -19,7 +19,7 @@ const SLACK = 6;
  * back as soon as you scroll up, so content gets the full screen. Keyboard focus inside it always shows it.
  *
  *   <ru-top-bar [scrollTarget]="scroller">
- *     <span>Acme</span> <nav>…</nav>
+ *     <span>Ruby Labs</span> <nav>…</nav>
  *   </ru-top-bar>
  */
 @Component({

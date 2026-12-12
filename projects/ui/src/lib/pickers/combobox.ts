@@ -20,7 +20,7 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
 /**
  * A text field with a list of suggestions that narrows as you type, on ng-primitives combobox
  * (arrows, Home/End, Enter, Escape). Suggestions are ranked with cmdk's command score, so
- * "gh" finds "Grace Hopper", and the letters that matched are bold.
+ * "dw" finds "Deniz Wiker", and the letters that matched are bold.
  *
  *   <ru-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
  */

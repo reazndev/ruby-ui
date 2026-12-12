@@ -32,6 +32,7 @@ import {
   ruZap,
   skeletonSamples,
 } from '@reazndev/ruby-ui';
+import { GUEST, REVIEWER, TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 
 interface Person extends RuAvatarPerson {
@@ -47,10 +48,10 @@ interface Deploy {
 }
 
 const PEOPLE: Person[] = [
-  { name: 'Mara Ruiz', role: 'Design engineer', seen: '2m' },
-  { name: 'Ian Okafor', role: 'Platform', seen: '1h' },
-  { name: 'Lena Brandt', role: 'Product design', seen: '3h' },
-  { name: 'Tomás Vidal', role: 'Support lead', seen: '1d' },
+  { name: REVIEWER.name, role: 'Design engineer', seen: '2m' },
+  { name: GUEST.name, role: 'Platform', seen: '1h' },
+  { name: TEAM[3].name, role: 'Product design', seen: '3h' },
+  { name: TEAM[4].name, role: 'Support lead', seen: '1d' },
 ];
 
 const DEPLOYS: Deploy[] = [
@@ -266,9 +267,9 @@ const FAST_MS = 80;
         <div class="grid">
           <ru-card class="profile" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
             <div class="head">
-              <ru-avatar name="Mara Ruiz" [size]="44" status="online" />
+              <ru-avatar [name]="reviewer.name" [size]="44" status="online" />
               <div class="who">
-                <b>Mara Ruiz</b>
+                <b>{{ reviewer.name }}</b>
                 <small>Design engineer, Ruby Labs</small>
               </div>
             </div>
@@ -303,7 +304,7 @@ const FAST_MS = 80;
           <ru-card class="crew">
             <div class="avatars" [ruSkeleton]="loading()" [ruSkeletonDelay]="delay()" [ruSkeletonMinDuration]="minDuration()" [ruSkeletonFrom]="from()">
               <ru-avatar-group [people]="people()" [total]="12" [size]="32" />
-              <span>Mara, Ian and 10 others are viewing</span>
+              <span>{{ reviewer.first }}, {{ guest.first }} and 10 others are viewing</span>
             </div>
           </ru-card>
 
@@ -418,6 +419,8 @@ const FAST_MS = 80;
   `,
 })
 export class FbSkeletonPage {
+  protected readonly guest = GUEST;
+  protected readonly reviewer = REVIEWER;
   protected readonly loading = signal(true);
   protected readonly hold = signal(false);
   protected readonly delay = signal(150);

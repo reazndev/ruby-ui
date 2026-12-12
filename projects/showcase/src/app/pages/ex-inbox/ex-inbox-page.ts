@@ -27,6 +27,7 @@ import {
   ruMessageSquare,
   ruPaperclip,
 } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../demo-people';
 import { DEMO_SHORT } from '../ai-shared/ai';
 import { ChatDemo } from '../ai-shared/chat-demo';
 import { ScExShell } from '../ex-shared/ex-shell';
@@ -35,7 +36,7 @@ import { CONVERSATIONS, Conversation } from './inbox-data';
 /** Rows the list lays out while it loads; their text sets the bone lengths. */
 const SAMPLES = skeletonSamples(5, (i): Conversation => ({
   id: `sample-${i}`,
-  name: 'Mara Ruiz',
+  name: REVIEWER.name,
   preview: 'A short line from the last message',
   ago: 5,
   unread: 0,

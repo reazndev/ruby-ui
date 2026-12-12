@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RuAvatar, RuChip, RuChipVariant, RuTone, ruRotateCcw } from '@reazndev/ruby-ui';
+import { OWNER, REVIEWER } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 const TAGS: { label: string; tone: RuTone }[] = [
@@ -37,8 +38,8 @@ const TAGS: { label: string; tone: RuTone }[] = [
       </sc-versions>
 
       <sc-section title="With avatar">
-        <ru-chip><ru-avatar ruLead name="Ada Lovelace" [size]="20" />Ada</ru-chip>
-        <ru-chip variant="tint"><ru-avatar ruLead name="Linus Park" [size]="20" />Linus</ru-chip>
+        <ru-chip><ru-avatar ruLead [name]="owner.name" [size]="20" />{{ owner.first }}</ru-chip>
+        <ru-chip variant="tint"><ru-avatar ruLead [name]="reviewer.name" [size]="20" />{{ reviewer.first }}</ru-chip>
       </sc-section>
     </sc-page>
   `,
@@ -50,6 +51,8 @@ const TAGS: { label: string; tone: RuTone }[] = [
   ],
 })
 export class DispChipPage {
+  protected readonly reviewer = REVIEWER;
+  protected readonly owner = OWNER;
   protected readonly versions: { name: string; label: string; variant: RuChipVariant }[] = [
     { name: 'sunken', label: 'Sunken pill · default', variant: 'sunken' },
     { name: 'tint', label: 'Tone tint', variant: 'tint' },

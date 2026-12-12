@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RuAvatar, RuOption, RuSelectableList, RuSelectableLook, RuSwitch } from '@reazndev/ruby-ui';
+import { GUEST, OWNER, REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { FILES } from '../data-shared/demo-data';
 
@@ -62,11 +63,11 @@ const VERSIONS: { name: string; label: string; look: RuSelectableLook; picked: s
 export class DataSelectableListPage {
   protected readonly files = FILES;
   protected readonly people = [
-    { id: 'ada', name: 'Ada Lovelace', role: 'Owner' },
-    { id: 'grace', name: 'Grace Hopper', role: 'Reviewer' },
-    { id: 'alan', name: 'Alan Turing', role: 'Guest' },
+    { ...OWNER, role: 'Owner' },
+    { ...REVIEWER, role: 'Reviewer' },
+    { ...GUEST, role: 'Guest' },
   ];
-  protected readonly person = signal(['grace']);
+  protected readonly person = signal([REVIEWER.id]);
   protected readonly withDisabled = signal(['a']);
   protected readonly multiple = signal(true);
   protected readonly played = signal(['a', 'b']);

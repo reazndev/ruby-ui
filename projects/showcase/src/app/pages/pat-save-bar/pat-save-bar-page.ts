@@ -8,7 +8,7 @@ interface Prefs {
   readonly mentions: boolean;
 }
 
-const SAVED: Prefs = { name: 'Acme', digest: true, mentions: false };
+const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
 
 @Component({
   selector: 'sc-pat-save-bar-page',

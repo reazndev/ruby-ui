@@ -82,7 +82,7 @@ import { RU_DIALOG, RuButton, ruPencil } from '@reazndev/ruby-ui';
 
 <ng-template #confirm>
   <ru-dialog role="alertdialog" tone="danger">
-    <h2 ruDialogTitle>Delete Aurora?</h2>
+    <h2 ruDialogTitle>Delete Pesto?</h2>
     <p ruDialogDescription>Its 48 issues and files go with it. This can't be undone.</p>
     <footer ruDialogActions>
       <button ruButton variant="ghost" ruDialogClose>Cancel</button>
@@ -99,7 +99,7 @@ this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
 
 ## Design advice
 
-- Name the consequence in the title ("Delete Aurora?") and the detail in the description.
+- Name the consequence in the title ("Delete Pesto?") and the detail in the description.
 - One primary action per dialog, last in `ruDialogActions`, on the right. Cancel is `ghost`.
 - Use `danger` on the button that destroys, and only in an alert dialog.
 - Keep the content short. Long content scrolls inside the panel and the actions stay in view.

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   RuAmountCurrency,
@@ -33,6 +33,7 @@ import {
   ruAtSign,
   ruSearch,
 } from '@reazndev/ruby-ui';
+import { GUEST } from '../../pages/demo-people';
 import { previewLoop, typing } from '../preview';
 import { press, typeInto } from './sim';
 
@@ -44,7 +45,7 @@ import { press, typeInto } from './sim';
   template: `
     <label class="field" ruShape ruLayer="-1">
       <ru-icon [icon]="at" />
-      <input #input ruSmoothCaret="smear" value="smooth caret" aria-label="Caret" tabindex="-1" />
+      <input #input ruSmoothCaret="smear" value="smooth caret" aria-label="Caret" />
     </label>
   `,
   styles: `
@@ -69,7 +70,7 @@ export class CaretPreview {
   imports: [RuRadioGroup, RuRadio],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-radio-group [value]="digest()" aria-label="Digest">
+    <ru-radio-group [(value)]="digest" aria-label="Digest">
       @for (o of options; track o.value) {
         <ru-radio [value]="o.value">{{ o.label }}</ru-radio>
       }
@@ -83,7 +84,7 @@ export class RadioPreview {
     { value: 'week', label: 'Weekly' },
     { value: 'month', label: 'Monthly' },
   ];
-  protected readonly digest = signal('week');
+  protected readonly digest = signal<string | null>('week');
 
   constructor() {
     previewLoop(['week', 'month', 'day'].map((v) => () => this.digest.set(v)), 1800);
@@ -95,7 +96,7 @@ export class RadioPreview {
   selector: 'sc-rating-preview',
   imports: [RuRating],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-rating [value]="stars()" aria-label="Rating" />`,
+  template: `<ru-rating [(value)]="stars" aria-label="Rating" />`,
   styles: ':host { zoom: 1.5; }',
 })
 export class RatingPreview {
@@ -126,7 +127,7 @@ export class RatingPreview {
 })
 export class FormFieldPreview {
   protected readonly at = ruAtSign;
-  protected readonly email = new FormControl('mia@ruby.dev', { nonNullable: true, validators: [Validators.email] });
+  protected readonly email = new FormControl(GUEST.email, { nonNullable: true, validators: [Validators.email] });
 
   constructor() {
     const set = (v: string) => {
@@ -134,13 +135,13 @@ export class FormFieldPreview {
       if (v) this.email.markAsDirty();
       else this.email.markAsPristine();
     };
-    const steps = typing('mia@ruby.dev', set, 130);
+    const steps = typing(GUEST.email, set, 130);
     // Pause on the unfinished address so the error has time to read.
-    steps[2] = () => {
-      set('mia');
+    steps[GUEST.id.length - 1] = () => {
+      set(GUEST.id);
       return 1800;
     };
-    previewLoop([() => set('mia@ruby.dev'), () => set(''), ...steps]);
+    previewLoop([() => set(GUEST.email), () => set(''), ...steps]);
   }
 }
 
@@ -149,7 +150,7 @@ export class FormFieldPreview {
   selector: 'sc-textarea-preview',
   imports: [RuField, RuTextarea],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-field><textarea #area ruTextarea rows="1" placeholder="What changed?" [value]="notes.join('\\n')" aria-label="Description" tabindex="-1"></textarea></ru-field>`,
+  template: `<ru-field><textarea #area ruTextarea rows="1" placeholder="What changed?" [value]="notes.join('\\n')" aria-label="Description"></textarea></ru-field>`,
   styles: ':host { min-width: 0; width: min(100%, 230px); }',
 })
 export class TextareaPreview {
@@ -174,8 +175,8 @@ export class TextareaPreview {
   template: `
     <ru-field ruSearch>
       <ru-icon [icon]="search" />
-      <input #input ruInput type="search" value="segmented" placeholder="Search" aria-label="Search" tabindex="-1" />
-      <button ruSearchClear tabindex="-1"></button>
+      <input #input ruInput type="search" value="segmented" placeholder="Search" aria-label="Search" />
+      <button ruSearchClear></button>
       <ru-kbd keys="mod+k" />
     </ru-field>
   `,
@@ -200,8 +201,8 @@ export class SearchPreview {
     <ru-form-field>
       <label ruLabel>New password</label>
       <ru-field ruPassword [visible]="shown()">
-        <input ruPasswordInput type="password" [value]="pw()" tabindex="-1" />
-        <button ruPasswordToggle tabindex="-1"></button>
+        <input ruPasswordInput #password type="password" [value]="pw()" (input)="pw.set(password.value)" />
+        <button ruPasswordToggle></button>
       </ru-field>
       <ru-password-strength [value]="pw()" />
     </ru-form-field>
@@ -221,94 +222,41 @@ export class PasswordPreview {
   }
 }
 
-/** Both fields step their values; the digits roll and the pressed button pushes in. */
 @Component({
   selector: 'sc-number-preview',
   imports: [RuNumberField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-number-field [value]="qty()" [min]="0" [max]="99" aria-label="Quantity" />
-    <ru-number-field buttons="end" [value]="opacity()" [min]="0" [max]="100" aria-label="Opacity" />
+    <ru-number-field [(value)]="qty" [min]="0" [max]="99" aria-label="Quantity" />
+    <ru-number-field buttons="end" [(value)]="opacity" [min]="0" [max]="100" aria-label="Opacity" />
   `,
   styles: ':host { display: grid; gap: 12px; min-width: 0; width: min(100%, 180px); }',
 })
 export class NumberPreview {
   protected readonly qty = signal(2);
   protected readonly opacity = signal(80);
-  private readonly fields = viewChildren(RuNumberField, { read: ElementRef });
 
   constructor() {
-    const buttons = () => this.fields().flatMap((f) => [...f.nativeElement.querySelectorAll('[ngpNumberFieldDecrement], [ngpNumberFieldIncrement]')]);
-    const release = () => {
-      buttons().forEach((b) => press(b, false));
-      return 1000;
-    };
-    // Presses the field's decrease (0) or increase (1) button while the value steps.
-    const bump = (field: number, up: boolean, value: () => void) => () => {
-      press(this.fields()[field].nativeElement.querySelector(up ? '[ngpNumberFieldIncrement]' : '[ngpNumberFieldDecrement]'));
-      value();
-      return 260;
-    };
-    previewLoop([
-      () => {
-        release();
-        this.qty.set(2);
-        this.opacity.set(80);
-      },
-      bump(0, true, () => this.qty.set(3)),
-      release,
-      bump(0, true, () => this.qty.set(4)),
-      release,
-      bump(1, true, () => this.opacity.set(90)),
-      release,
-      bump(0, false, () => this.qty.set(3)),
-      release,
-      bump(1, true, () => this.opacity.set(100)),
-      release,
-    ], 1200);
+    previewLoop([2, 3, 4, 3].map((n) => () => this.qty.set(n)));
   }
 }
 
-/** A file is dragged over the well, dropped, uploads and turns into a check. */
 @Component({
   selector: 'sc-upload-preview',
   imports: [RuDropzone, RuFileItem, RuFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-dropzone variant="row" />
+    <ru-dropzone variant="row" (selected)="file.set($event?.item(0) ?? null)" />
     <ru-file-list>
-      @if (progress() !== null) {
-        <ru-file-item name="brief.pdf" [size]="482000" [progress]="progress()" />
+      @if (file(); as item) {
+        <ru-file-item [name]="item.name" [size]="item.size" (remove)="file.set(null)" />
       }
     </ru-file-list>
   `,
   styles: ':host { display: grid; align-content: start; gap: 10px; min-width: 0; width: min(100%, 250px); min-height: 112px; }',
 })
 export class UploadPreview {
-  protected readonly progress = signal<number | null>(1);
-  private readonly zone = viewChild.required(RuDropzone, { read: ElementRef });
-
-  constructor() {
-    const drag = (type: string) => this.zone().nativeElement.dispatchEvent(new DragEvent(type, { bubbles: true }));
-    previewLoop([
-      () => this.progress.set(1),
-      () => {
-        this.progress.set(null);
-        return 900;
-      },
-      () => drag('dragenter'),
-      () => {
-        drag('dragleave');
-        this.progress.set(0.05);
-        return 900;
-      },
-      () => this.progress.set(0.4),
-      () => {
-        this.progress.set(0.85);
-        return 900;
-      },
-    ], 1300);
-  }
+  protected readonly file = signal<Pick<File, 'name' | 'size'> | null>({ name: 'brief.pdf', size: 482000 });
 }
 
 /** A billing group of fields fills in. */
@@ -320,11 +268,11 @@ export class UploadPreview {
     <ru-fieldset legend="Billing" hint="Shown on every invoice.">
       <ru-form-field>
         <label ruLabel>Company</label>
-        <ru-field><input ruInput [value]="company()" placeholder="Company name" tabindex="-1" /></ru-field>
+        <ru-field><input ruInput [value]="company()" placeholder="Company name" /></ru-field>
       </ru-form-field>
       <ru-form-field>
         <label ruLabel>VAT number</label>
-        <ru-field><input ruInput [value]="vat()" placeholder="CH-123.456.789" tabindex="-1" /></ru-field>
+        <ru-field><input ruInput [value]="vat()" placeholder="CH-123.456.789" /></ru-field>
       </ru-form-field>
     </ru-fieldset>
   `,
@@ -398,7 +346,7 @@ const USD: RuAmountCurrency = { code: 'USD', symbol: '$', rate: 1, balance: 920,
   selector: 'sc-amount-preview',
   imports: [RuAmountField],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-amount-field [pair]="pair()" [amount]="amount()" />`,
+  template: `<ru-amount-field [(pair)]="pair" [(amount)]="amount" />`,
   styles: ':host { width: 340px; zoom: 0.66; }',
 })
 export class AmountPreview {
@@ -424,7 +372,7 @@ export class AmountPreview {
   selector: 'sc-tag-input-preview',
   imports: [RuTagInput],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-tag-input [value]="tags()" aria-label="Tags" />`,
+  template: `<ru-tag-input [(value)]="tags" aria-label="Tags" />`,
   styles: ':host { min-width: 0; width: min(100%, 250px); }',
 })
 export class TagInputPreview {

@@ -34,7 +34,7 @@ import { RU_DIALOG, RuButton, RuDrawer, ruMapPin } from '@reazndev/ruby-ui';
 <button ruButton [icon]="mapPin" [ruDialogTrigger]="details">Details</button>
 
 <ng-template #details>
-  <ru-drawer [snapPoints]="[0.45, 1]" label="Studio Aurora">
+  <ru-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
     <p>Opening hours, rooms and the price for each one.</p>
     <div class="row end"><button ruButton variant="primary" ruDialogClose>Book</button></div>
   </ru-drawer>

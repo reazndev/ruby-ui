@@ -27,7 +27,7 @@ of travel. Three looks: a display name, a tray and a fanning stack.
 import { RuAutoSkeleton, RuRoster, RuRosterPerson } from '@reazndev/ruby-ui';
 // imports: [RuRoster] (add RuAutoSkeleton for [ruSkeleton])
 
-team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/people/theo.jpg' }];
+team: RuRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '/people/deniz.jpg' }];
 ```
 
 ```html

@@ -1,14 +1,16 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   DitherAlgorithm,
   RuAscii,
   RuDither,
   RuField,
+  RuGradient,
   RuIcon,
   RuInput,
   RuKbd,
   RuListbox,
   RuSearch,
+  rankOptions,
   ruFileText,
   ruZap,
   ruSearch,
@@ -64,10 +66,10 @@ export class AsciiPreview {
   template: `
     <ru-field ruSearch>
       <ru-icon [icon]="searchIcon" />
-      <input ruInput type="search" placeholder="Type a command" aria-label="Command" [value]="query()" />
+      <input #search ruInput type="search" placeholder="Type a command" aria-label="Command" [value]="query()" (input)="query.set(search.value)" />
       <ru-kbd keys="mod+k" />
     </ru-field>
-    <ru-listbox [options]="options" [value]="[picked()]" aria-label="Commands" />
+    <ru-listbox [options]="matches()" [value]="[picked()]" aria-label="Commands" />
   `,
   styles: ':host { display: grid; gap: 8px; width: min(100%, 280px); font-size: 13px; }',
 })
@@ -80,6 +82,7 @@ export class CommandMenuPreview {
     { value: 'settings', label: 'Settings', icon: ruSettings },
   ];
   protected readonly query = signal('');
+  protected readonly matches = computed(() => rankOptions(this.options, this.query()));
   protected readonly picked = signal('deploy');
 
   constructor() {
@@ -95,3 +98,12 @@ export class CommandMenuPreview {
     ]);
   }
 }
+
+@Component({
+  selector: 'sc-gradient-preview',
+  imports: [RuGradient],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<canvas ruGradient [resolution]="0.5"></canvas>`,
+  styles: ':host { position: absolute; inset: 0; } canvas { display: block; width: 100%; height: 100%; }',
+})
+export class GradientPreview {}

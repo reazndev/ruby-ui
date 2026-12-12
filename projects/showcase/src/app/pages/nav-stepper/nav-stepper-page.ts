@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RU_STEPPER, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
@@ -64,7 +65,7 @@ export class NavStepperPage {
   );
   protected readonly steps = [
     { label: 'Account', text: 'Pick a name for the workspace.', rows: [] },
-    { label: 'Team', text: 'Invite the people you work with.', rows: ['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Katherine Johnson', 'Linus Torvalds', 'Margaret Hamilton'] },
+    { label: 'Team', text: 'Invite the people you work with.', rows: TEAM.slice(0, 6).map((p) => p.name) },
     { label: 'Plan', text: 'Choose a plan that fits.', rows: [] },
     { label: 'Review', text: 'Check the details and finish.', rows: [] },
   ];

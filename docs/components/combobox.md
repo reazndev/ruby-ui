@@ -12,7 +12,7 @@ related: [select, multi-select, listbox, chip]
 # Combobox
 
 A text field with a filtered list of suggestions, on the ng-primitives combobox. Suggestions are
-ranked with cmdk's command score, so "gh" finds "Grace Hopper", and the matching letters are bold.
+ranked with cmdk's command score, so "dw" finds "Deniz Wiker", and the matching letters are bold.
 
 ## Use it when / not when
 
@@ -29,8 +29,8 @@ import { RuCombobox, RuPickOption } from '@reazndev/ruby-ui';
 // imports: [RuCombobox]
 
 people: RuPickOption<string>[] = [
-  { value: 'grace-hopper', label: 'Grace Hopper', keywords: ['gh', 'compiler'] },
-  { value: 'ada-lovelace', label: 'Ada Lovelace' },
+  { value: 'deniz', label: 'Deniz Wiker', keywords: ['dw', 'reviewer'] },
+  { value: 'tess', label: 'Tess Ruby' },
 ];
 owner = signal<string | undefined>(undefined);
 ```
@@ -70,7 +70,7 @@ There is one look. Behaviour is set by inputs:
 
 - Use a combobox when the user knows what they are looking for. For a short static list, a select
   is faster to scan.
-- Add `keywords` for aliases and old names the label does not contain ("gh" for Grace Hopper).
+- Add `keywords` for aliases and old names the label does not contain ("dw" for Deniz Wiker).
 - Keep the picked label as the field's text: after a pick the field shows it, so the user sees the
   value without opening the list.
 - The field is a −1 well. It reads on the ground and in a card.

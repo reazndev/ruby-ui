@@ -28,8 +28,8 @@ block heading.
 import { RuLogoStrip, RuQuotes, RuLogo, RuQuote, ruHouse } from '@reazndev/ruby-ui';
 // imports: [RuLogoStrip, RuQuotes]
 
-clients: RuLogo[] = [{ label: 'Ruby Labs' }, { label: 'Northwind', icon: ruHouse }];
-quotes: RuQuote[] = [{ text: 'It just works.', name: 'Ada Lovelace', role: 'CTO, Analytical' }];
+clients: RuLogo[] = [{ label: 'Ruby Labs' }, { label: 'Riso 13', icon: ruHouse }];
+quotes: RuQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, Gleis 7' }];
 ```
 
 ```html

@@ -22,9 +22,9 @@ import { previewLoop } from '../preview';
   imports: [RuCheckbox],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-checkbox [checked]="all()" [indeterminate]="some()">All files</ru-checkbox>
+    <ru-checkbox [checked]="all()" [indeterminate]="some()" (checkedChange)="pick($event)">All files</ru-checkbox>
     @for (file of files; track file; let i = $index) {
-      <ru-checkbox class="child" [checked]="picked()[i]">{{ file }}</ru-checkbox>
+      <ru-checkbox class="child" [checked]="picked()[i]" (checkedChange)="pick($event, i)">{{ file }}</ru-checkbox>
     }
   `,
   styles: ':host { display: grid; gap: 10px; } .child { margin-left: 26px; }',
@@ -34,6 +34,10 @@ export class CheckboxPreview {
   protected readonly picked = signal([false, false, false]);
   protected readonly all = computed(() => this.picked().every(Boolean));
   protected readonly some = computed(() => !this.all() && this.picked().some(Boolean));
+
+  protected pick(checked: boolean, index?: number): void {
+    this.picked.update((files) => files.map((value, i) => index === undefined || index === i ? checked : value));
+  }
 
   constructor() {
     previewLoop([
@@ -51,7 +55,7 @@ export class CheckboxPreview {
   imports: [RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-segmented [value]="range()" aria-label="Range">
+    <ru-segmented [(value)]="range" aria-label="Range">
       @for (r of ranges; track r) {
         <button [ruToggle]="r">{{ r }}</button>
       }
@@ -60,7 +64,7 @@ export class CheckboxPreview {
 })
 export class SegmentedPreview {
   protected readonly ranges = ['Day', 'Week', 'Month', 'Year'];
-  protected readonly range = signal('Week');
+  protected readonly range = signal<string | null>('Week');
 
   constructor() {
     previewLoop(['Week', 'Month', 'Day', 'Year'].map((r) => () => this.range.set(r)));
@@ -73,12 +77,12 @@ export class SegmentedPreview {
   imports: [RuToggleGroup, RuToggle, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-toggle-group [value]="format()" aria-label="Format">
+    <ru-toggle-group [(value)]="format" aria-label="Format">
       @for (m of marks; track m.value) {
         <button [ruToggle]="m.value" [attr.aria-label]="m.value"><ru-icon [icon]="m.icon" /></button>
       }
     </ru-toggle-group>
-    <ru-toggle-group [value]="align()" aria-label="Align">
+    <ru-toggle-group [(value)]="align" aria-label="Align">
       @for (a of aligns; track a.value) {
         <button [ruToggle]="a.value" [attr.aria-label]="a.value"><ru-icon [icon]="a.icon" /></button>
       }
@@ -121,8 +125,8 @@ export class ToggleGroupPreview {
   imports: [RuSlider, RuRangeSlider],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-slider [value]="volume()" label="Volume" />
-    <ru-range-slider [value]="price()" label="Price" />
+    <ru-slider [(value)]="volume" label="Volume" />
+    <ru-range-slider [(value)]="price" label="Price" />
   `,
   styles: ':host { display: grid; gap: 20px; width: min(100%, 240px); }',
 })

@@ -66,7 +66,7 @@ readonly ruBell = ruBell;
 ```html
 <!-- Page scroll: follow the window -->
 <ru-top-bar>
-  <span>Acme</span>
+  <span>Ruby Labs</span>
   <button ruIconButton round [icon]="ruBell" aria-label="Notifications"></button>
 </ru-top-bar>
 

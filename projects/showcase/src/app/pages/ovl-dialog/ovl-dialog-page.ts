@@ -45,7 +45,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       <ru-dialog>
         <h2 ruDialogTitle>Rename project</h2>
         <p ruDialogDescription>The new name shows up for everyone on the team.</p>
-        <div class="name">Aurora redesign</div>
+        <div class="name">Pesto redesign</div>
         @if (long()) {
           @for (p of notes; track $index) {
             <p class="muted">{{ p }}</p>
@@ -60,7 +60,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
     <ng-template #confirm>
       <ru-dialog role="alertdialog" [tone]="tone()">
-        <h2 ruDialogTitle>Delete Aurora?</h2>
+        <h2 ruDialogTitle>Delete Pesto?</h2>
         <p ruDialogDescription>Its 48 issues and files go with it. This can't be undone.</p>
         <footer ruDialogActions>
           <button ruButton variant="ghost" ruDialogClose>Cancel</button>

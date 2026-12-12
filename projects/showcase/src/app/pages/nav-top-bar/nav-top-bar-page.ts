@@ -14,7 +14,7 @@ import { SC_KIT } from '../../kit/kit';
         </div>
         <div #scroller class="screen">
           <ru-top-bar [scrollTarget]="scroller" [hideOnScroll]="hideOnScroll()">
-            <span class="brand"><i></i>Acme</span>
+            <span class="brand"><i></i>Ruby Labs</span>
             <span class="grow"></span>
             <button ruIconButton round [icon]="ruSearch" aria-label="Search"></button>
             <button ruIconButton round [icon]="ruBell" aria-label="Notifications"></button>
@@ -29,7 +29,7 @@ import { SC_KIT } from '../../kit/kit';
       <sc-section title="Always shown">
         <div #scrollerStatic class="screen">
           <ru-top-bar [scrollTarget]="scrollerStatic" [hideOnScroll]="false">
-            <span class="brand"><i></i>Acme</span>
+            <span class="brand"><i></i>Ruby Labs</span>
             <span class="grow"></span>
             <button ruIconButton round [icon]="ruSearch" aria-label="Search"></button>
             <button ruIconButton round [icon]="ruBell" aria-label="Notifications"></button>

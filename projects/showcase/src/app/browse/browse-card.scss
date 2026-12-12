@@ -1,81 +1,56 @@
-// Browse card: a card (−1) holding a deeper stage (−2) with the live preview, the name
-// under it, and an arrow in the bottom-right corner that the card notches around.
 sc-browse-card {
   display: block;
   min-width: 0;
+  padding: 6px;
 
   > .tile {
-    --card-pad: 8px 8px 12px;
-    --card-gap: 2px;
-    --card-action: 32px;
+    --card-pad: 4px 4px 12px;
+    --card-gap: 8px;
     height: 100%;
+  }
+
+  > .tile > .ru-card-surface {
+    --s-ring: transparent;
   }
 
   .stage {
     position: relative;
     flex: 1;
     min-height: 0;
-    margin-bottom: 10px;
-    border-radius: calc(var(--r-card) - 8px);
     overflow: hidden;
   }
+
+  // Keep keyboard focus clear of the sticky install button.
+  :focus { scroll-margin-bottom: 100px; }
 
   .play {
     position: absolute;
     inset: 0;
     display: grid;
-    // One column no wider than the stage, and previews may shrink into it: a field's input has a
-    // min-content width that would otherwise push the preview past the card edge.
-    grid-template-columns: minmax(0, 1fr);
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
-    padding: 16px;
+    padding: 12px;
 
     > * { min-width: 0; }
-
     &[hidden] { display: none; }
   }
 
-  .name {
-    padding: 0 40px 0 8px;
+  > .tile > .ru-card-surface > .name {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 12px;
+    margin-block: -11px;
+    color: var(--fg-3);
     font-size: 14px;
-    font-weight: 600;
-    color: var(--fg);
-    overflow-wrap: anywhere;
+    font-weight: 550;
+    text-decoration: none;
+
+    ru-icon { font-size: 15px; }
+    &:focus-visible { color: var(--accent-fg); }
   }
 
-  .group {
-    padding: 0 40px 0 8px;
-    font-size: 12px;
-    color: var(--fg-3);
-  }
-
-  .go {
-    display: grid;
-    place-items: center;
-    width: var(--card-action);
-    height: var(--card-action);
-    border-radius: 50%;
-    color: var(--fg-3);
-    font-size: 15px;
-    transition: color var(--t-hover) var(--ease-out);
-  }
-  > .tile:is([data-hover], [data-focus-visible]) .go { color: var(--accent-fg); }
-}
-
-// Pages without a live preview: a small glyph well beside the name.
-sc-browse-card[data-size='compact'] {
-  > .tile { --card-pad: 8px; }
-  .ru-card-surface {
-    display: grid;
-    grid-template: 'stage name' auto 'stage group' auto / 52px minmax(0, 1fr);
-    align-content: center;
-    column-gap: 4px;
-    row-gap: 2px;
-  }
-  .stage { grid-area: stage; height: 52px; margin: 0; border-radius: calc(var(--r-card) - 8px); }
-  .play { padding: 0; }
-  // Quiet glyphs: the live previews carry the colour.
-  .glyph { font-size: 22px; color: var(--fg-3); }
-  .name { grid-area: name; align-self: end; }
-  .group { grid-area: group; align-self: start; }
+  .play > .loading { width: 36%; height: var(--h-md); }
+  .play > .glyph { font-size: 32px; color: var(--fg-3); }
 }

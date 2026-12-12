@@ -55,7 +55,7 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
     </sc-page>
 
     <ng-template #snapping>
-      <ru-drawer [snapPoints]="[0.45, 1]" label="Studio Aurora">
+      <ru-drawer [snapPoints]="[0.45, 1]" label="Studio Pesto">
         <ng-container *ngTemplateOutlet="studio" />
         <!-- Here, not in the shared template: ruDialogClose finds its drawer where it is written. -->
         <div class="row end"><button ruButton variant="primary" ruDialogClose>Book</button></div>
@@ -74,7 +74,7 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
     </ng-template>
 
     <ng-template #live>
-      <ru-drawer [side]="side()" [snapPoints]="snapPoints()" label="Studio Aurora">
+      <ru-drawer [side]="side()" [snapPoints]="snapPoints()" label="Studio Pesto">
         <ng-container *ngTemplateOutlet="studio" />
         <!-- Here, not in the shared template: ruDialogClose finds its drawer where it is written. -->
         <div class="row end"><button ruButton variant="primary" ruDialogClose>Book</button></div>
@@ -93,7 +93,7 @@ const SNAPS = { full: [1], half: [0.45, 1], thirds: [0.3, 0.6, 1] } as const;
     </ng-template>
 
     <ng-template #studio>
-      <p class="title">Studio Aurora</p>
+      <p class="title">Studio Pesto</p>
       <p class="muted">Drag up for the full sheet, down to close.</p>
       @for (r of rows; track r.label) {
         <div class="item"><ru-icon [icon]="r.icon" /><span>{{ r.label }}</span></div>

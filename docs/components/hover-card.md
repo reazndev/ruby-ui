@@ -31,11 +31,11 @@ import { RuHoverCard, RuHoverCardTrigger } from '@reazndev/ruby-ui';
 ```
 
 ```html
-<a href="/people/mira" [ruHoverCardTrigger]="profile">&#64;mira</a>
+<a href="/people/deniz" [ruHoverCardTrigger]="profile">&#64;deniz</a>
 
 <ng-template #profile>
   <ru-hover-card>
-    <p class="title">Mira Holt</p>
+    <p class="title">Deniz Wiker</p>
     <p class="muted">Design engineer</p>
   </ru-hover-card>
 </ng-template>
@@ -63,10 +63,10 @@ import { RuHoverCard, RuHoverCardTrigger } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Mention with the arrow -->
-<p>Reviewed by <a href="/people/mira" [ruHoverCardTrigger]="profile">&#64;mira</a> today.</p>
+<p>Reviewed by <a href="/people/deniz" [ruHoverCardTrigger]="profile">&#64;deniz</a> today.</p>
 
 <!-- Avatar: an icon-free trigger needs a name for screen readers -->
-<button class="avatar" [attr.aria-label]="'Mira Holt, bottom'" [ruHoverCardTrigger]="profile" ruHoverCardTriggerPlacement="bottom">MH</button>
+<button class="avatar" [attr.aria-label]="'Deniz Wiker, bottom'" [ruHoverCardTrigger]="profile" ruHoverCardTriggerPlacement="bottom">DW</button>
 
 <!-- Link preview, no arrow -->
 <a href="/motion" [ruHoverCardTrigger]="preview">Motion rules</a>

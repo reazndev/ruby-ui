@@ -35,7 +35,7 @@ export class InputPreview {
   selector: 'sc-otp-preview',
   imports: [RuOtp],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-otp [value]="code()" />`,
+  template: `<ru-otp [(value)]="code" />`,
   styles: ':host { zoom: 0.8; }',
 })
 export class OtpPreview {
@@ -72,12 +72,12 @@ export class SelectPreview {
   selector: 'sc-calendar-preview',
   imports: [RuCalendar],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-calendar [date]="date()" />`,
+  template: `<ru-calendar [(date)]="date" />`,
   styles: ':host { zoom: 0.78; }',
 })
 export class CalendarPreview {
   private readonly start = new Date(2026, 10, 12);
-  protected readonly date = signal(this.start);
+  protected readonly date = signal<Date | undefined>(this.start);
 
   constructor() {
     previewLoop([0, 2, 8, 9, 23].map((days) => () => this.date.set(new Date(2026, 10, 12 + days))));

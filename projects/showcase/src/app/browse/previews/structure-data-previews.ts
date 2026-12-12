@@ -13,7 +13,6 @@ import {
   RuMetaItem,
   RuMeter,
   RuRoster,
-  RuRosterPerson,
   RuSort,
   RuSparkline,
   RuStat,
@@ -29,6 +28,7 @@ import {
   ruZap,
   ruUser,
 } from '@reazndev/ruby-ui';
+import { GUEST, REVIEWER, TEAM } from '../../pages/demo-people';
 import { previewLoop, typing } from '../preview';
 
 /** The pointer moves along the team: the ruby dot springs to each face and the name rolls. */
@@ -39,7 +39,7 @@ import { previewLoop, typing } from '../preview';
   template: `<ru-roster [people]="team" label="Team" />`,
 })
 export class RosterPreview {
-  protected readonly team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind' }, { name: 'Ines Okafor' }, { name: 'Jun Park' }];
+  protected readonly team = TEAM.slice(0, 4);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   constructor() {
@@ -207,8 +207,8 @@ export class MetaPreview {
   protected readonly user = ruUser;
   protected readonly message = ruMessageSquare;
   private readonly issues = [
-    { title: 'Ship the notch card', when: '2h ago', branch: 'main', who: 'Mira', comments: 4 },
-    { title: 'Table sorting', when: 'Yesterday', branch: 'sort', who: 'Theo', comments: 11 },
+    { title: 'Ship the notch card', when: '2h ago', branch: 'main', who: REVIEWER.first, comments: 4 },
+    { title: 'Table sorting', when: 'Yesterday', branch: 'sort', who: GUEST.first, comments: 11 },
   ];
   protected readonly issue = signal(this.issues[0]);
 
@@ -229,11 +229,17 @@ interface Job {
   imports: [RuTable, RuCell, RuStatusDot],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-table [data]="rows" [columns]="columns" density="compact" selectable [selection]="picked()" [sort]="sort()">
+    <ru-table [data]="rows" [columns]="columns" density="compact" selectable [(selection)]="picked" [(sort)]="sort">
       <ng-template ruCell="status" let-row><span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
     </ru-table>
   `,
-  styles: ':host { width: min(100%, 520px); font-size: 13px; } .status { display: inline-flex; align-items: center; gap: 6px; }',
+  styles: `
+    :host { width: min(100%, 520px); container-type: inline-size; }
+    .status { display: inline-flex; align-items: center; gap: 6px; }
+    @container (max-width: 270px) {
+      ru-table.ru-table[data-density] { --cell-x: 4px; }
+    }
+  `,
 })
 export class TablePreview {
   protected readonly rows: Job[] = [
@@ -248,7 +254,7 @@ export class TablePreview {
     { key: 'cost', label: 'Cost', numeric: true, sortable: true },
   ];
   protected readonly sort = signal<RuSort | null>(null);
-  protected readonly picked = signal<Job[]>([]);
+  protected readonly picked = signal<readonly Job[]>([]);
 
   constructor() {
     previewLoop([
@@ -342,9 +348,9 @@ export class TimelinePreview {
   private readonly now = Date.now();
   private readonly events = [
     { text: 'Deployed to production', icon: ruZap, at: this.now - 2 * MINUTE },
-    { text: 'Mira approved', icon: ruUser, at: this.now - 40 * MINUTE },
+    { text: `${REVIEWER.first} approved`, icon: ruUser, at: this.now - 40 * MINUTE },
     { text: 'Branch sort pushed', icon: ruGitBranch, at: this.now - 3 * 60 * MINUTE },
-    { text: 'Theo commented', icon: ruMessageSquare, at: this.now - 26 * 60 * MINUTE },
+    { text: `${GUEST.first} commented`, icon: ruMessageSquare, at: this.now - 26 * 60 * MINUTE },
   ];
   /** How many of the newest events have arrived; the list shows the three latest. */
   private readonly arrived = signal(1);

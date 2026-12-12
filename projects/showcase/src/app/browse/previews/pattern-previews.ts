@@ -6,7 +6,6 @@ import {
   RU_SETTINGS,
   RuAppearanceSettings,
   RuAuthStep,
-  RuAuthSurface,
   RuButton,
   RuContentSwap,
   RuIcon,
@@ -31,10 +30,10 @@ import { MUTED } from './muted';
   template: `
     <ru-settings-section heading="Notifications">
       <ru-settings-row label="Email" description="A daily digest.">
-        <ru-switch [checked]="email()" />
+        <ru-switch [(checked)]="email" />
       </ru-settings-row>
       <ru-settings-row label="Desktop" description="Mentions only.">
-        <ru-switch [checked]="desktop()" />
+        <ru-switch [(checked)]="desktop" />
       </ru-settings-row>
     </ru-settings-section>
   `,
@@ -96,7 +95,7 @@ export class PageHeaderPreview {
   }
 }
 
-/** A setting changes, the save bar rises, saves, and sinks away. */
+/** Save and discard only affect this preview. */
 @Component({
   selector: 'sc-save-bar-preview',
   imports: [RU_SETTINGS, RuSwitch, RuSaveBar],
@@ -105,35 +104,16 @@ export class PageHeaderPreview {
   template: `
     <ru-settings-section heading="Workspace">
       <ru-settings-row label="Daily digest">
-        <ru-switch aria-label="Daily digest" [checked]="digest()" />
+        <ru-switch aria-label="Daily digest" [(checked)]="digest" />
       </ru-settings-row>
     </ru-settings-section>
-    <ru-save-bar [dirty]="dirty()" [saving]="saving()" />
+    <ru-save-bar [dirty]="digest() !== saved()" (save)="saved.set(digest())" (discard)="digest.set(saved())" />
   `,
   styles: ':host { display: grid; align-content: start; gap: 12px; width: min(100%, 320px); min-height: 150px; zoom: 0.82; }',
 })
 export class SaveBarPreview {
   protected readonly digest = signal(false);
-  protected readonly dirty = signal(false);
-  protected readonly saving = signal(false);
-
-  constructor() {
-    previewLoop([
-      () => {
-        this.saving.set(false);
-        this.dirty.set(false);
-      },
-      () => {
-        this.digest.set(!this.digest());
-        this.dirty.set(true);
-        return 2600;
-      },
-      () => {
-        this.saving.set(true);
-        return 1100;
-      },
-    ]);
-  }
+  protected readonly saved = signal(false);
 }
 
 const EMPTY = [
@@ -179,42 +159,35 @@ const STEPS: RuOnboardingStep[] = [
   selector: 'sc-onboarding-preview',
   imports: [RuOnboardingChecklist],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-onboarding-checklist [steps]="steps()" />`,
+  template: `<ru-onboarding-checklist [steps]="steps()" (start)="complete($event)" />`,
   styles: ':host { align-self: center; }',
 })
 export class OnboardingPreview {
-  private readonly done = signal(1);
-  protected readonly steps = computed(() => STEPS.map((s, i) => ({ ...s, done: i < this.done() })));
+  protected readonly steps = signal(STEPS);
 
   constructor() {
     fitWidth(360, 0.66);
-    previewLoop([1, 2, 3, 4].map((n) => () => this.done.set(n)));
+    previewLoop([1, 2, 3, 4].map((n) => () => this.steps.set(STEPS.map((step, i) => ({ ...step, done: i < n })))));
+  }
+
+  protected complete(selected: RuOnboardingStep): void {
+    this.steps.update((steps) => steps.map((step) => step === selected ? { ...step, done: true } : step));
   }
 }
 
-/** The form sends a code and slides to the next step, then shows in a well. */
 @Component({
   selector: 'sc-auth-preview',
   imports: [RU_AUTH_FORM],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-auth-form [surface]="surface()" [step]="step()" [pending]="pending()"></ru-auth-form>
+    <ru-auth-form surface="bare" [(step)]="step" (requestCode)="step.set('code')" (verify)="step.set('details')" />
   `,
-  styles: ':host { align-self: center; }',
 })
 export class AuthPreview {
-  protected readonly surface = signal<RuAuthSurface>('bare');
   protected readonly step = signal<RuAuthStep>('details');
-  protected readonly pending = signal(false);
 
   constructor() {
     fitWidth(340, 0.64);
-    const show = (surface: RuAuthSurface, step: RuAuthStep, pending = false) => () => {
-      this.surface.set(surface);
-      this.step.set(step);
-      this.pending.set(pending);
-    };
-    previewLoop([show('bare', 'details'), show('bare', 'details', true), show('bare', 'code'), show('lowered', 'details')]);
   }
 }
 

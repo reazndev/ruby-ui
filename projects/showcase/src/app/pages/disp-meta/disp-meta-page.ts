@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RuMeta, RuMetaItem, RuRelativeTimePipe, ruClock, ruGitBranch, ruMessageCircle, ruUser } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../demo-people';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
@@ -14,7 +15,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ru-meta>
             <span ruMetaItem [icon]="ruClock">{{ updated | ruRelativeTime }}</span>
             <span ruMetaItem [icon]="ruGitBranch">main</span>
-            <span ruMetaItem [icon]="ruUser">Mira</span>
+            <span ruMetaItem [icon]="ruUser">{{ reviewer.first }}</span>
             <span ruMetaItem [icon]="ruMessage">4</span>
           </ru-meta>
         </div>
@@ -26,7 +27,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
           <ru-meta>
             <span ruMetaItem [icon]="ruClock">Updated {{ updated | ruRelativeTime }}</span>
             <span ruMetaItem [icon]="ruGitBranch">feature/sort-columns</span>
-            <span ruMetaItem [icon]="ruUser">Mira</span>
+            <span ruMetaItem [icon]="ruUser">{{ reviewer.first }}</span>
           </ru-meta>
         </div>
       </sc-section>
@@ -43,6 +44,7 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   styles: [LAY_STYLES, `.item { display: grid; gap: 6px; } .narrow { width: 200px; }`],
 })
 export class DispMetaPage {
+  protected readonly reviewer = REVIEWER;
   private readonly now = Date.now();
   protected readonly updated = this.now - 2 * 3600_000;
   protected readonly times = [this.now - 20_000, this.now - 5 * 60_000, this.now - 26 * 3600_000, this.now - 9 * 86_400_000, this.now + 3 * 86_400_000];

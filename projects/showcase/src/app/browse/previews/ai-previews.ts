@@ -124,7 +124,6 @@ const REPLY = 'Raise the user bubble one step; answers sit on the ground.';
     `
     ru-thread { width: calc(100% - 28px); height: calc(100% - 28px); }
     ru-streaming-text { font-size: 14px; }
-    /* Actions show on hover; the inert preview shows them for good. */
     ru-message.shown > ru-message-actions { opacity: 1; }
   `,
   ],

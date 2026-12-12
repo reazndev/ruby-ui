@@ -4,29 +4,23 @@ import {
   RuBefore,
   RuCarousel,
   RuCompare,
-  RuContentSwap,
   RuExpandGallery,
   RuGalleryItem,
   RuIcon,
-  RuIconButton,
   RuImage,
-  RuLayer,
+  RuLightbox,
+  RuLightboxGroup,
   RuMarquee,
   RuPinchPlayer,
-  RuShape,
   RuShowcaseFrame,
   RuSlide,
-  RuSlidingNumber,
   RuSwitch,
   RuVideo,
   ruBox,
-  ruChevronLeft,
-  ruChevronRight,
   ruLayers,
   ruPalette,
   ruSparkles,
   ruType,
-  ruX,
   ruZap,
 } from '@reazndev/ruby-ui';
 import { PreviewState, previewLoop } from '../preview';
@@ -42,7 +36,7 @@ const COVERS = [1, 3, 6, 2, 4, 8].map((n, i) => ({
   selector: 'sc-gallery-preview',
   imports: [RuExpandGallery],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-expand-gallery orientation="horizontal" [items]="items" [active]="active()" />`,
+  template: `<ru-expand-gallery orientation="horizontal" [items]="items" [(active)]="active" />`,
   styles: ':host { position: absolute; inset: 14px; } ru-expand-gallery { --gallery-h: 100%; height: 100%; }',
 })
 export class GalleryPreview {
@@ -62,7 +56,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
   selector: 'sc-player-preview',
   imports: [RuPinchPlayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-pinch-player [playing]="playing()" [progress]="seconds() / length" [time]="time()" />`,
+  template: `<ru-pinch-player [(playing)]="playing" [progress]="seconds() / length" [time]="time()" />`,
   styles: ':host { display: flex; justify-content: center; width: 100%; } ru-pinch-player { --bar: 140px; }',
 })
 export class PlayerPreview {
@@ -72,20 +66,12 @@ export class PlayerPreview {
   protected readonly time = computed(() => clock(this.seconds()));
 
   constructor() {
-    // The clock runs fast, so the progress line visibly moves within one card loop.
-    const tick = () => {
-      this.seconds.update((s) => s + 5);
-      return 700;
-    };
-    previewLoop([
-      () => this.playing.set(false),
-      () => {
-        this.seconds.set(84);
-        this.playing.set(true);
-        return 900;
-      },
-      ...Array.from({ length: 6 }, () => tick),
-    ]);
+    const state = inject(PreviewState);
+    effect((cleanup) => {
+      if (!this.playing() || !state.visible()) return;
+      const timer = setInterval(() => this.seconds.update((s) => (s + 1) % LENGTH), 1000);
+      cleanup(() => clearInterval(timer));
+    });
   }
 }
 
@@ -120,7 +106,7 @@ export class ImagePreview {
   imports: [RuCarousel, RuImage, RuSlide],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-carousel class="fit" label="Covers" [index]="index()">
+    <ru-carousel class="fit" label="Covers" [(index)]="index">
       @for (c of covers; track c.src) {
         <ru-image ruSlide [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
       }
@@ -144,74 +130,27 @@ export class CarouselPreview {
   }
 }
 
-/**
- * A miniature of the lightbox, which is a full-screen modal: a thumbnail grows into the dark
- * viewer, pages to the next photo, and folds back into the thumbnail it now shows.
- */
 @Component({
   selector: 'sc-lightbox-preview',
-  imports: [RuImage, RuIconButton, RuSlidingNumber, RuShape, RuLayer, RuContentSwap],
+  imports: [RuImage, RuLightbox, RuLightboxGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="thumbs">
-      @for (c of covers; track c.src; let i = $index) {
-        <ru-image class="thumb" [class.away]="open() && index() === i" [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
+    <div class="thumbs" ruLightboxGroup>
+      @for (c of covers; track c.src) {
+        <button ruLightbox [attr.aria-label]="'Open ' + c.alt">
+          <ru-image [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
+        </button>
       }
-    </div>
-    <div class="viewer" data-theme="dark" [class.open]="open()" [style.transform-origin]="origin()">
-      <ru-content-swap class="photo" [key]="index()" distance="40px">
-        <img [src]="covers[index()].src" alt="" />
-      </ru-content-swap>
-      <button class="close" ruIconButton round variant="float" size="sm" [icon]="icons.close" aria-label="Close"></button>
-      <div class="pager" ruShape ruLayer="1">
-        <button ruIconButton round size="sm" [icon]="icons.prev" aria-label="Previous image"></button>
-        <span class="count"><ru-sliding-number [value]="index() + 1" /><span>/ {{ covers.length }}</span></span>
-        <button ruIconButton round size="sm" [icon]="icons.next" aria-label="Next image"></button>
-      </div>
     </div>
   `,
   styles: `
-    :host { position: absolute; inset: 0; display: grid; place-items: center; }
     .thumbs { display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; --r-card: 12px; }
-    .thumb { transition: opacity var(--t-hover) var(--ease-out); }
-    .thumb.away { opacity: 0; }
-    .viewer {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: var(--page);
-      container-type: size;
-      opacity: 0;
-      scale: 0.24;
-      transition: opacity var(--t-enter) var(--ease-out), scale var(--t-morph) var(--ease-spring);
-    }
-    .viewer.open { opacity: 1; scale: 1; }
-    .photo img { display: block; height: 62cqh; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
-    .close { position: absolute; top: 8px; right: 8px; }
-    .pager { position: absolute; bottom: 8px; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: var(--r); }
-    .count { display: inline-flex; gap: 4px; padding: 0 6px; font-size: 12px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+    button { padding: 0; border: 0; background: none; border-radius: var(--r-card); cursor: zoom-in; }
+    button:focus-visible ru-image ::ng-deep [data-shape] { --s-focus: 1; }
   `,
 })
 export class LightboxPreview {
   protected readonly covers = COVERS.slice(0, 3);
-  protected readonly icons = { close: ruX, prev: ruChevronLeft, next: ruChevronRight };
-  protected readonly open = signal(false);
-  protected readonly index = signal(1);
-  /** The viewer grows from, and folds back into, the thumbnail it shows. */
-  protected readonly origin = computed(() => `calc(50% + ${(this.index() - 1) * 72}px) 50%`);
-
-  constructor() {
-    previewLoop([
-      () => {
-        this.open.set(false);
-        this.index.set(1);
-      },
-      () => this.open.set(true),
-      () => this.index.set(2),
-      () => this.open.set(false),
-    ]);
-  }
 }
 
 /** The split glides to each new position; both tiles stay notched around the handle. */
@@ -220,19 +159,13 @@ export class LightboxPreview {
   imports: [RuCompare, RuBefore, RuAfter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-compare label="Colour grade" [value]="split()">
+    <ru-compare label="Colour grade" [(value)]="split">
       <img ruBefore src="media/dunes-before.jpg" alt="Before: flat grey" />
       <img ruAfter src="demo/pixel-dunes.jpg" alt="After: graded" />
     </ru-compare>
   `,
   styles: `
     :host { width: min(100%, 240px); }
-    /* The compare jumps when its value is set from outside; the preview lets it glide instead. */
-    ru-compare ::ng-deep :is(.ru-compare-before, .ru-compare-after, .ru-compare-img, .ru-compare-handle) {
-      transition-property: left, right, translate;
-      transition-duration: var(--t-morph);
-      transition-timing-function: var(--ease-io);
-    }
   `,
 })
 export class ComparePreview {
@@ -297,7 +230,13 @@ export class MarqueePreview {
   imports: [RuVideo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-video src="demo/pixel-loop.webm" poster="demo/pixel-ring.jpg" label="Glass ring loop" ratio="16/10" />`,
-  styles: ':host { width: min(100%, 260px); }',
+  styles: `
+    :host { width: min(100%, 260px); container-type: inline-size; }
+    @container (max-width: 255px) {
+      :host ::ng-deep .ru-video-time > span { display: none; }
+      :host ::ng-deep .ru-video-scrub { min-width: 0; }
+    }
+  `,
 })
 export class VideoPreview {
   private readonly video = viewChild.required(RuVideo);
@@ -311,7 +250,7 @@ export class VideoPreview {
     previewLoop([set(false), set(true)]);
     const state = inject(PreviewState);
     effect(() => {
-      if (!state.playing()) this.host.querySelector('video')?.pause();
+      if (!state.visible()) this.host.querySelector('video')?.pause();
     });
   }
 }
@@ -328,7 +267,7 @@ const SOURCE = `<ru-switch
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-showcase-frame [code]="source" filename="settings.html">
-      <ru-switch [checked]="on()">Sync</ru-switch>
+      <ru-switch [(checked)]="on">Sync</ru-switch>
     </ru-showcase-frame>
   `,
   styles: `
@@ -339,21 +278,4 @@ const SOURCE = `<ru-switch
 export class ShowcaseFramePreview {
   protected readonly source = SOURCE;
   protected readonly on = signal(true);
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-
-  constructor() {
-    // The frame keeps its tab to itself, so the preview presses the tab buttons. The click must not
-    // bubble: the whole card is a link.
-    const show = (tab: 'preview' | 'code') => {
-      this.host.querySelector(`[ruTab][value="${tab}"]`)?.dispatchEvent(new MouseEvent('click'));
-    };
-    previewLoop([
-      () => {
-        show('preview');
-        this.on.set(true);
-      },
-      () => this.on.set(false),
-      () => show('code'),
-    ]);
-  }
 }

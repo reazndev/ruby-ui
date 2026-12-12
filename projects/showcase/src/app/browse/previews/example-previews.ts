@@ -25,7 +25,7 @@ import { MUTED } from './muted';
   imports: [RuSegmented, RuToggle, RuCard, RuStat, RuBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-segmented [value]="range()" aria-label="Range">
+    <ru-segmented [value]="range()" (valueChange)="range.set($event ?? range())" aria-label="Range">
       @for (r of ranges; track r.id) {
         <button [ruToggle]="r.id">{{ r.label }}</button>
       }
@@ -62,7 +62,7 @@ export class DashboardPreview {
   }));
 
   constructor() {
-    fitWidth(620, 0.85);
+    fitWidth(620, 0.7);
     previewLoop((['7d', '30d', '90d'] as const).map((r) => () => this.range.set(r)));
   }
 }
@@ -73,7 +73,7 @@ export class DashboardPreview {
   imports: [RuSelectableList, RuOption, RuAvatar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-selectable-list look="thumb" [multiple]="false" [value]="[picked()]" aria-label="Conversations">
+    <ru-selectable-list look="thumb" [multiple]="false" [(value)]="picked" aria-label="Conversations">
       @for (c of conversations; track c.id) {
         <div ruOption [value]="c.id">
           <ru-avatar ruOptionLead [name]="c.name" [size]="28" [status]="c.status" />
@@ -87,10 +87,10 @@ export class DashboardPreview {
 })
 export class InboxPreview {
   protected readonly conversations = CONVERSATIONS.slice(0, 3);
-  protected readonly picked = signal(this.conversations[0].id);
+  protected readonly picked = signal([this.conversations[0].id]);
 
   constructor() {
-    previewLoop([0, 1, 2, 1].map((i) => () => this.picked.set(this.conversations[i].id)));
+    previewLoop([0, 1, 2, 1].map((i) => () => this.picked.set([this.conversations[i].id])));
   }
 }
 
@@ -103,19 +103,19 @@ export class InboxPreview {
   template: `
     <ru-settings-section heading="Workspace">
       <ru-settings-row label="Week starts on">
-        <ru-segmented [value]="week()" aria-label="Week starts on">
+        <ru-segmented [value]="week()" (valueChange)="week.set($event ?? week())" aria-label="Week starts on">
           <button ruToggle="mon">Monday</button>
           <button ruToggle="sun">Sunday</button>
         </ru-segmented>
       </ru-settings-row>
       <ru-settings-row label="Monthly limit" [description]="limit() + ' €'">
-        <ru-slider class="limit" [min]="20" [max]="500" [step]="10" label="Monthly limit" [value]="limit()" />
+        <ru-slider class="limit" [min]="20" [max]="500" [step]="10" label="Monthly limit" [(value)]="limit" />
       </ru-settings-row>
       <ru-settings-row label="Daily digest">
-        <ru-switch aria-label="Daily digest" [checked]="digest()" />
+        <ru-switch aria-label="Daily digest" [(checked)]="digest" />
       </ru-settings-row>
     </ru-settings-section>
-    <ru-save-bar [dirty]="dirty()" />
+    <ru-save-bar [dirty]="dirty()" (save)="saved.set(settings())" (discard)="discard()" />
   `,
   styles: `
     :host { display: grid; align-content: start; gap: 12px; }
@@ -126,23 +126,21 @@ export class SettingsExamplePreview {
   protected readonly week = signal<'mon' | 'sun'>('mon');
   protected readonly limit = signal(120);
   protected readonly digest = signal(true);
-  protected readonly dirty = signal(false);
+  protected readonly settings = computed(() => ({ week: this.week(), limit: this.limit(), digest: this.digest() }));
+  protected readonly saved = signal(this.settings());
+  protected readonly dirty = computed(() => {
+    const { week, limit, digest } = this.saved();
+    return this.week() !== week || this.limit() !== limit || this.digest() !== digest;
+  });
 
   constructor() {
     fitWidth(470, 0.6);
-    previewLoop([
-      () => {
-        this.week.set('mon');
-        this.limit.set(120);
-        this.digest.set(true);
-        this.dirty.set(false);
-      },
-      () => {
-        this.week.set('sun');
-        this.dirty.set(true);
-      },
-      () => this.limit.set(320),
-      () => this.digest.set(false),
-    ]);
+  }
+
+  protected discard(): void {
+    const { week, limit, digest } = this.saved();
+    this.week.set(week);
+    this.limit.set(limit);
+    this.digest.set(digest);
   }
 }

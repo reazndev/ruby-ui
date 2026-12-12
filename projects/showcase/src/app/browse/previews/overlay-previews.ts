@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   RuButton,
   RuIcon,
@@ -22,16 +22,16 @@ import {
   ruPencil,
   ruTrash2,
 } from '@reazndev/ruby-ui';
-import { InStage } from '../in-stage';
+import { GUEST } from '../../pages/demo-people';
 import { previewLoop } from '../preview';
 
 /** The Actions menu grows out of its button, then closes. */
 @Component({
   selector: 'sc-menu-preview',
-  imports: [RuButton, RuMenu, RuMenuItem, RuMenuTrigger, RuIcon, InStage],
+  imports: [RuButton, RuMenu, RuMenuItem, RuMenuTrigger, RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button ruButton scInStage [iconEnd]="chevron" [ruMenuTrigger]="menu">Actions</button>
+    <button ruButton [iconEnd]="chevron" [ruMenuTrigger]="menu">Actions</button>
     <ng-template #menu>
       <ru-menu>
         <button ruMenuItem><ru-icon [icon]="pencil" />Rename</button>
@@ -41,7 +41,6 @@ import { previewLoop } from '../preview';
       </ru-menu>
     </ng-template>
   `,
-  styles: ':host { align-self: start; margin-top: 12px; }',
 })
 export class MenuPreview {
   protected readonly chevron = ruChevronDown;
@@ -49,26 +48,21 @@ export class MenuPreview {
   protected readonly copy = ruCopy;
   protected readonly folder = ruFolder;
   protected readonly trash = ruTrash2;
-  private readonly trigger = viewChild.required(InStage);
-
-  constructor() {
-    previewLoop([() => this.trigger().hide(), () => this.trigger().show()]);
-  }
 }
 
 /** The tooltip glides from button to button along a toolbar. */
 @Component({
   selector: 'sc-tooltip-preview',
-  imports: [RuIconButton, RuTooltipTrigger, RuShape, RuLayer, InStage],
+  imports: [RuIconButton, RuTooltipTrigger, RuShape, RuLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="tray" ruShape ruLayer="-1">
       @for (t of tools; track t.label) {
-        <button ruIconButton scInStage [icon]="t.icon" [aria-label]="t.label" [ruTooltip]="t.label" ruTooltipPlacement="bottom"></button>
+        <button ruIconButton [icon]="t.icon" [aria-label]="t.label" [ruTooltip]="t.label" ruTooltipPlacement="bottom"></button>
       }
     </div>
   `,
-  styles: ':host { align-self: start; margin-top: 28px; } .tray { display: flex; gap: 2px; padding: 4px; border-radius: var(--r); }',
+  styles: '.tray { display: flex; gap: 2px; padding: 4px; border-radius: var(--r); }',
 })
 export class TooltipPreview {
   protected readonly tools = [
@@ -76,15 +70,6 @@ export class TooltipPreview {
     { label: 'Italic', icon: ruItalic },
     { label: 'Link', icon: ruLink },
   ];
-  private readonly triggers = viewChildren(InStage);
-
-  constructor() {
-    const point = (i: number | null) => () => {
-      this.triggers().forEach((t, j) => (j === i ? t.show() : t.hide()));
-      return 1400;
-    };
-    previewLoop([point(null), point(0), point(1), point(2)]);
-  }
 }
 
 /** Toasts arrive one at a time: success, failure, a quiet note. */
@@ -103,7 +88,7 @@ export class ToastPreview {
   private readonly toasts: { status: RuToastStatus; heading: string }[] = [
     { status: 'success', heading: 'Deployed to production' },
     { status: 'danger', heading: 'Build failed with 2 errors' },
-    { status: 'neutral', heading: 'Invite sent to mia@ruby.dev' },
+    { status: 'neutral', heading: `Invite sent to ${GUEST.email}` },
   ];
   protected readonly shown = signal([{ ...this.toasts[0], key: 0 }]);
 
@@ -123,7 +108,7 @@ export class ToastPreview {
     <ng-template #menu>
       <ru-menu>
         @for (a of actions; track a) {
-          <button ruMenuItem>{{ a }}</button>
+          <button ruMenuItem (click)="action.set(a)">{{ a }}</button>
         }
       </ru-menu>
     </ng-template>

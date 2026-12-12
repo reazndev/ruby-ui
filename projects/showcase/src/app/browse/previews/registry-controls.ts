@@ -41,8 +41,8 @@ export const CONTROLS_PREVIEWS: Record<string, PreviewEntry> = {
   'pick-listbox': { load: () => picker().then((m) => m.ListboxPreview) },
   'pick-combobox': { load: () => picker().then((m) => m.ComboboxPreview) },
   'pick-multi-select': { load: () => picker().then((m) => m.MultiSelectPreview) },
-  'pick-date-picker': { load: () => picker().then((m) => m.DatePickerPreview), size: 'wide' },
-  'pick-date-range': { load: () => picker().then((m) => m.DateRangePreview), size: 'wide' },
+  'pick-date-picker': { load: () => picker().then((m) => m.DatePickerPreview) },
+  'pick-date-range': { load: () => picker().then((m) => m.DateRangePreview) },
   'pick-time-field': { load: () => picker().then((m) => m.TimeFieldPreview) },
-  'pick-color': { load: () => picker().then((m) => m.ColorPreview), size: 'wide' },
+  'pick-color': { load: () => picker().then((m) => m.ColorPreview) },
 };

@@ -38,8 +38,8 @@ const squareNotch = cornerNotchShape('bottom-right');
  * squares. Everything inside (photo, initials) is clipped to the same outline, so a cut shows what
  * lies behind it.
  *
- *   <ru-avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
- *   <ru-avatar name="Linus" shape="square" [size]="48" />
+ *   <ru-avatar name="Tess Ruby" src="/tess.jpg" status="online" />
+ *   <ru-avatar name="Deniz" shape="square" [size]="48" />
  *   <ru-avatar label="+4" />                       a count in the same shape
  */
 @Component({

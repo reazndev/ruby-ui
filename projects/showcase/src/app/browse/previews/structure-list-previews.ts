@@ -59,7 +59,7 @@ export class CollapsiblePreview {
   template: `
     <ru-list>
       @for (n of rows; track n.title; let i = $index) {
-        <button ruListItem [selected]="selected() === i"><ru-icon ruLead [icon]="n.icon" />{{ n.title }}<span ruMeta>{{ n.count }}</span></button>
+        <button ruListItem [selected]="selected() === i" (click)="selected.set(i)"><ru-icon ruLead [icon]="n.icon" />{{ n.title }}<span ruMeta>{{ n.count }}</span></button>
       }
     </ru-list>
   `,
@@ -119,7 +119,7 @@ export class DescriptionListPreview {
   imports: [RuSelectableList, RuOption],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-selectable-list [value]="picked()" aria-label="Files">
+    <ru-selectable-list [(value)]="picked" aria-label="Files">
       @for (f of files; track f.id) {
         <div ruOption [value]="f.id">{{ f.name }}<span ruMeta>{{ f.size }}</span></div>
       }
@@ -178,13 +178,12 @@ export class VirtualListPreview {
   }
 }
 
-/** A folder opens with its indent guide, a file inside is picked, the folder closes again. */
 @Component({
   selector: 'sc-tree-preview',
   imports: [RuTree],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ru-tree [nodes]="files" aria-label="Files" />`,
-  styles: ':host { width: min(100%, 240px); align-self: start; font-size: 13px; }',
+  styles: ':host { width: min(100%, 240px); align-self: start; max-height: 100%; overflow: auto; font-size: 13px; }',
 })
 export class TreePreview {
   protected readonly files: RuTreeNode[] = [
@@ -198,16 +197,6 @@ export class TreePreview {
     { label: 'README.md' },
     { label: 'package.json' },
   ];
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-
-  constructor() {
-    // Rows take clicks only, like a user's; the event does not bubble to the card's link.
-    const click = (label: string) => () => {
-      const rows = [...this.host.querySelectorAll<HTMLElement>('.ru-tree-row')];
-      rows.find((r) => r.querySelector('.ru-tree-label')?.textContent === label)?.dispatchEvent(new MouseEvent('click'));
-    };
-    previewLoop([click('README.md'), click('src'), click('styles'), click('shape.scss'), click('styles'), click('src')]);
-  }
 }
 
 /** Tasks swap places as their priority changes. */
@@ -216,7 +205,7 @@ export class TreePreview {
   imports: [RuSortableList, RuSortableItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-sortable-list [items]="tasks()" [label]="title">
+    <ru-sortable-list [(items)]="tasks" [label]="title">
       <ng-template ruSortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
     </ru-sortable-list>
   `,

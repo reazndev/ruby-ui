@@ -34,7 +34,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
             <p class="muted">Anyone with the link can view.</p>
           </div>
           <div class="row link">
-            <span class="url">ruby.design/p/aurora</span>
+            <span class="url">ruby.design/p/pesto</span>
             <button ruIconButton [icon]="copy" aria-label="Copy link" variant="secondary"></button>
           </div>
         </div>

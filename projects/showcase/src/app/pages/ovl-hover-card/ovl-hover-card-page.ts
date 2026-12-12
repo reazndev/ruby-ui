@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RuHoverCard, RuHoverCardTrigger, RuIcon, ruCalendar, ruExternalLink } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
@@ -11,7 +12,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     <sc-page title="Hover card" lede="A preview that grows from a link or avatar while the pointer rests on it.">
       <sc-versions>
         <sc-version name="Arrow" label="arrow, default">
-          <p class="line">Reviewed by <a href="#" class="mention" (click)="$event.preventDefault()" [ruHoverCardTrigger]="profile">&#64;mira</a> today.</p>
+          <p class="line">Reviewed by <a href="#" class="mention" (click)="$event.preventDefault()" [ruHoverCardTrigger]="profile">&#64;{{ reviewer.id }}</a> today.</p>
         </sc-version>
         <sc-version name="Plain" label='[arrow]="false"'>
           <p class="line">Read the <a href="#" class="mention" (click)="$event.preventDefault()" [ruHoverCardTrigger]="preview">motion notes</a>.</p>
@@ -21,7 +22,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
       <sc-section title="Placements">
         <div class="row">
           @for (side of sides; track side) {
-            <button class="avatar" [attr.aria-label]="'Mira Holt, ' + side" [ruHoverCardTrigger]="profile" [ruHoverCardTriggerPlacement]="side">MH</button>
+            <button class="avatar" [attr.aria-label]="reviewer.name + ', ' + side" [ruHoverCardTrigger]="profile" [ruHoverCardTriggerPlacement]="side">{{ reviewer.initials }}</button>
           }
         </div>
       </sc-section>
@@ -30,9 +31,9 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
     <ng-template #profile>
       <ru-hover-card>
         <div class="who">
-          <span class="avatar big">MH</span>
+          <span class="avatar big">{{ reviewer.initials }}</span>
           <div>
-            <p class="title">Mira Holt</p>
+            <p class="title">{{ reviewer.name }}</p>
             <p class="muted">Design engineer</p>
           </div>
         </div>
@@ -65,6 +66,7 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
   `,
 })
 export class OvlHoverCardPage {
+  protected readonly reviewer = REVIEWER;
   protected readonly sides = ['top', 'right', 'bottom', 'left'] as const;
   protected readonly calendar = ruCalendar;
   protected readonly external = ruExternalLink;

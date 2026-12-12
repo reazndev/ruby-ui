@@ -14,9 +14,8 @@ import {
   RuTabs,
   ruPlus,
 } from '@reazndev/ruby-ui';
+import { TEAM } from '../../pages/demo-people';
 import { previewLoop } from '../preview';
-
-const PEOPLE = ['Mia Chen', 'Ada Lovelace', 'Sam Ortiz', 'Noor Haddad', 'Lea Brandt'].map((name) => ({ name }));
 
 /** The active tab melts into its panel through two concave corners and moves along. */
 @Component({
@@ -24,7 +23,7 @@ const PEOPLE = ['Mia Chen', 'Ada Lovelace', 'Sam Ortiz', 'Noor Haddad', 'Lea Bra
   imports: [RuTabs, RuTabList, RuTab, RuTabPanel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-tabs [value]="tab()">
+    <ru-tabs [(value)]="tab">
       <ru-tab-list aria-label="Files">
         @for (t of tabs; track t.name) {
           <button ruTab [value]="t.name">{{ t.name }}</button>
@@ -95,7 +94,7 @@ export class AccordionPreview {
   `,
 })
 export class AvatarPreview {
-  protected readonly people = PEOPLE;
+  protected readonly people = TEAM.slice(0, 5);
   protected readonly count = signal(3);
 
   constructor() {
@@ -147,7 +146,7 @@ export class SlidingNumberPreview {
     <ru-card>
       <div ruCardHeader>Credits</div>
       <ru-sliding-number class="num" [value]="credits()" />
-      <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="plus" aria-label="Add credits"></button>
+      <button ruCardAction ruIconButton round variant="secondary" size="lg" [icon]="plus" aria-label="Add credits" (click)="credits.update(addCredits)"></button>
     </ru-card>
   `,
   styles: ':host { width: min(100%, 220px); } .num { font-size: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }',
@@ -155,6 +154,7 @@ export class SlidingNumberPreview {
 export class NotchCardPreview {
   protected readonly plus = ruPlus;
   protected readonly credits = signal(1250);
+  protected readonly addCredits = (value: number) => value + 250;
 
   constructor() {
     previewLoop([1250, 1500, 1750, 2000].map((v) => () => this.credits.set(v)));

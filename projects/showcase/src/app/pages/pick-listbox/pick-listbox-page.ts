@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RuListbox, RuListboxLook, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
 
@@ -70,7 +71,7 @@ export class PickListboxPage {
   protected readonly status = signal(['progress']);
   protected readonly status2 = signal(['todo']);
   protected readonly picked = signal(['bug', 'design']);
-  protected readonly person = signal(['grace-hopper']);
+  protected readonly person = signal([REVIEWER.id]);
 
   protected readonly tweakedOne = signal<string[]>([]);
   protected readonly tweakedMany = signal<string[]>([]);

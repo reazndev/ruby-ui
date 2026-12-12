@@ -42,6 +42,7 @@ import {
   ruRefreshCw,
   ruSearch,
 } from '@reazndev/ruby-ui';
+import { OWNER } from '../demo-people';
 import { Router } from '@angular/router';
 import { ScExShell } from '../ex-shared/ex-shell';
 import { EX_RANGES, ExRange, KEYS, Key, exCommands } from './dashboard-data';
@@ -90,7 +91,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
         </button>
         <span class="grow"></span>
         <button ruIconButton round [icon]="icons.bell" aria-label="Notifications" (click)="say('No new notifications')"></button>
-        <ru-avatar name="Ada Lovelace" [size]="30" status="online" />
+        <ru-avatar [name]="owner.name" [size]="30" status="online" />
       </ru-top-bar>
 
       <div class="screen">
@@ -203,6 +204,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
   `,
 })
 export class ExDashboardPage {
+  protected readonly owner = OWNER;
   private readonly toaster = inject(RuToaster);
   private readonly router = inject(Router);
   protected readonly icons = {

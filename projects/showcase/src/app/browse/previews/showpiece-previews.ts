@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   RuAttachment,
-  RuButton,
+  RuCopyButton,
   RuIconButton,
   RuLineChart,
   RuMorphPopover,
   RuPromptComposer,
-  ruCopy,
   ruLink,
   ruMail,
   ruMessageCircle,
@@ -18,7 +17,7 @@ import { previewLoop } from '../preview';
 /** The Share button grows into its popover and folds back. */
 @Component({
   selector: 'sc-morph-popover-preview',
-  imports: [RuMorphPopover, RuButton, RuIconButton],
+  imports: [RuMorphPopover, RuCopyButton, RuIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-morph-popover label="Share" [icon]="share" [open]="open()">
@@ -28,20 +27,19 @@ import { previewLoop } from '../preview';
           <button ruIconButton round variant="secondary" [icon]="message" aria-label="Message"></button>
           <button ruIconButton round variant="secondary" [icon]="link" aria-label="Link"></button>
         </div>
-        <button ruButton size="sm" variant="primary" [icon]="copy">Copy link</button>
+        <button ruCopyButton size="sm" value="https://ruby.design/p/pesto">Copy link</button>
       </div>
     </ru-morph-popover>
   `,
   // The card opens from the trigger's left edge and grows right: start the trigger at the left of a
   // box as wide as the open card, so the open card stays inside the preview stage.
-  styles: ':host { width: 300px; display: flex; } .share { display: grid; gap: 12px; padding: 4px; } .targets { display: flex; gap: 8px; }',
+  styles: ':host { width: min(100%, 300px); display: flex; } .share { display: grid; gap: 12px; padding: 4px; } .targets { display: flex; gap: 8px; }',
 })
 export class MorphPopoverPreview {
   protected readonly share = ruShare;
   protected readonly mail = ruMail;
   protected readonly message = ruMessageCircle;
   protected readonly link = ruLink;
-  protected readonly copy = ruCopy;
   protected readonly open = signal(false);
 
   constructor() {
@@ -55,11 +53,11 @@ export class MorphPopoverPreview {
   imports: [RuPromptComposer, RuAttachment, RuIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-prompt-composer [streaming]="streaming()">
+    <ru-prompt-composer [streaming]="streaming()" (send)="streaming.set(true)" (stop)="streaming.set(false)">
       @if (attached()) {
-        <ru-attachment name="brief.pdf" />
+        <ru-attachment name="brief.pdf" (removed)="attached.set(false)" />
       }
-      <button ruIconButton round [icon]="clip" aria-label="Attach a file"></button>
+      <button ruIconButton round [icon]="clip" aria-label="Attach a file" (click)="attached.set(true)"></button>
     </ru-prompt-composer>
   `,
   styles: ':host { width: min(100%, 340px); }',

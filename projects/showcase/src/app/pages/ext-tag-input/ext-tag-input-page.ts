@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RuSwitch, RuTagInput } from '@reazndev/ruby-ui';
+import { TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 
 const KNOWN = ['angular', 'design', 'motion', 'tokens', 'a11y', 'icons', 'shape', 'docs', 'release', 'bug', 'perf'];
@@ -40,6 +41,6 @@ export class ExtTagInputPage {
   protected readonly tags = signal(['design', 'motion']);
   protected readonly suggest = signal(true);
   protected readonly off = signal(false);
-  protected readonly many = signal(['ada@ruby.dev', 'grace@ruby.dev', 'linus@ruby.dev', 'margaret@ruby.dev']);
+  protected readonly many = signal(TEAM.slice(0, 4).map((p) => p.email));
   protected readonly empty = signal<string[]>([]);
 }

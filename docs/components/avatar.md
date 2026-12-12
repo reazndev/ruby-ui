@@ -29,8 +29,8 @@ import { RuAvatar } from '@reazndev/ruby-ui';
 ```
 
 ```html
-<ru-avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
-<ru-avatar name="Linus" shape="square" [size]="48" />
+<ru-avatar name="Tess Ruby" src="/tess.jpg" status="online" />
+<ru-avatar name="Deniz" shape="square" [size]="48" />
 ```
 
 ## API
@@ -66,7 +66,7 @@ import { RuAvatar } from '@reazndev/ruby-ui';
 }
 
 <!-- Square, for the same content in a dense layout -->
-<ru-avatar name="Linus Park" shape="square" [size]="48" />
+<ru-avatar name="Deniz Wiker" shape="square" [size]="48" />
 
 <!-- A count in the same shape -->
 <ru-avatar label="+4" />
@@ -83,7 +83,7 @@ import { RuAvatar } from '@reazndev/ruby-ui';
 ## Accessibility and motion
 
 - The avatar is `role="img"` with an `aria-label` built from the name and the status, such as
-  "Ada Lovelace, online". The dot itself is hidden from screen readers.
+  "Tess Ruby, online". The dot itself is hidden from screen readers.
 - The photo has an empty `alt`; the name carries the meaning.
 - Without a `name` or `label` there is no accessible name.
 - The avatar has no motion of its own. Inside a group, it fans out; see [avatar-group](avatar-group.md).

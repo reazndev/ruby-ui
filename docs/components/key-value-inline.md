@@ -15,7 +15,7 @@ A wrapping row of short metadata items, each led by an optional icon and separat
 
 ## Use it when / not when
 
-- Use it for a few short facts about one thing: "Updated 2h ago · main · Mira".
+- Use it for a few short facts about one thing: "Updated 2h ago · main · Deniz".
 - Many labelled pairs, or pairs that must line up: [description-list](description-list.md).
 - A dated event history: [timeline](timeline.md).
 - A count or a single number with a trend: [stat](stat.md) or [sparkline](sparkline.md).
@@ -59,7 +59,7 @@ There is one look. Each item chooses its own lead:
   <ru-meta>
     <span ruMetaItem [icon]="ruClock">{{ updated | ruRelativeTime }}</span>
     <span ruMetaItem [icon]="ruGitBranch">main</span>
-    <span ruMetaItem [icon]="ruUser">Mira</span>
+    <span ruMetaItem [icon]="ruUser">Deniz</span>
   </ru-meta>
 </div>
 

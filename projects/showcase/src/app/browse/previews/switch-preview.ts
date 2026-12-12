@@ -8,8 +8,8 @@ import { previewLoop } from '../preview';
   imports: [RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-switch [checked]="deploy()">Auto-deploy</ru-switch>
-    <ru-switch [checked]="comments()">Comments</ru-switch>
+    <ru-switch [(checked)]="deploy">Auto-deploy</ru-switch>
+    <ru-switch [(checked)]="comments">Comments</ru-switch>
   `,
   styles: ':host { display: grid; gap: 14px; }',
 })

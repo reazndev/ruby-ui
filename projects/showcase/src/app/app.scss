@@ -23,7 +23,7 @@ $bar-height: 56px;
     border-radius: 50%;
     background: var(--accent);
   }
-  &:not([data-mobile]) .ru-side {
+  &:not([data-mobile]) > .ru-side-frame > .ru-side {
     position: sticky;
     top: 0;
     align-self: flex-start;
@@ -32,6 +32,10 @@ $bar-height: 56px;
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
   font-weight: 700;
   font-size: 15px;
   color: var(--fg);
@@ -44,7 +48,7 @@ $bar-height: 56px;
 .side-links { display: flex; gap: 16px; padding: 0 10px; }
 .side-links a { color: var(--fg-3); }
 
-.drawer-controls {
+.side-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -70,13 +74,7 @@ $bar-height: 56px;
   background: var(--page);
 }
 
-.bar-brand {
-  margin-right: auto;
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--fg);
-  text-decoration: none;
-}
+.bar .brand { margin-right: auto; padding-right: 6px; }
 
 .variants {
   overflow-x: auto;
@@ -114,44 +112,9 @@ $bar-height: 56px;
 }
 .content:focus { outline: none; }
 
-// Browse page: full width under a slim bar that floats over the hero.
 :host(.home) {
-  .bar {
-    position: fixed;
-    inset: 0 0 auto;
-    justify-content: flex-start;
-    height: 52px;
-    padding: 0 20px;
-    // Nearly opaque: the hero under it is dark in both themes, and a thinner light bar turns gray.
-    background: color-mix(in oklab, var(--page) 92%, transparent);
-    backdrop-filter: blur(14px) saturate(1.2);
-    box-shadow: 0 1px 0 var(--row-line);
-  }
-  .bar-brand { margin-right: 4px; }
+  .shell { --ru-panel-pad-x: 0; --ru-panel-pad-y: 0; }
   .content { padding: 0; }
-}
-
-.search-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--h-sm);
-  margin-right: auto;
-  padding: 0 4px 0 10px;
-  border: 0;
-  border-radius: var(--r);
-  background: none;
-  color: var(--fg-3);
-  font: 500 13px/1 var(--font);
-  cursor: pointer;
-  transition: color var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out);
-
-  &:hover { color: var(--fg-2); background: var(--hover-fill); }
-  &:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-}
-
-:host(.home.narrow) {
-  .bar { padding: 0 12px; gap: 6px; }
-  .search-hint span, .search-hint ru-kbd { display: none; }
-  .search-hint { width: var(--h-sm); padding: 0; justify-content: center; }
+  .bar .filter { flex: 1; min-width: 0; }
+  .side-controls > button { margin-left: auto; }
 }

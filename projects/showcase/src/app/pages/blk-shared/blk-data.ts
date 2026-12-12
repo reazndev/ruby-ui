@@ -34,22 +34,22 @@ export const TIERS: readonly RuPriceTier[] = [
 ];
 
 export const LOGOS: readonly RuLogo[] = [
-  { label: 'Boxwell', icon: ruBox },
-  { label: 'Stackline', icon: ruLayers },
-  { label: 'Voltage', icon: ruZap },
-  { label: 'Orbit', icon: ruGlobe },
-  { label: 'Northway', icon: ruCompass },
-  { label: 'Nimbus', icon: ruCloud },
-  { label: 'Hue', icon: ruPalette },
+  { label: 'Parcel Club', icon: ruBox },
+  { label: 'Riso 13', icon: ruLayers },
+  { label: 'Socket 9', icon: ruZap },
+  { label: 'Radio Miso', icon: ruGlobe },
+  { label: 'Gleis 7', icon: ruCompass },
+  { label: 'Puddle', icon: ruCloud },
+  { label: 'Wet Paint', icon: ruPalette },
 ];
 
 export const QUOTES: readonly RuQuote[] = [
-  { name: 'Mara Lind', role: 'Design lead, Stackline', text: 'The corners alone sold it. Our app finally feels like one thing.' },
-  { name: 'Theo Park', role: 'Founder, Orbit', text: 'We shipped the landing page in an afternoon and spent the rest tweaking the timing.' },
-  { name: 'Ines Duarte', role: 'Engineer, Voltage', text: 'Keyboard and screen readers just work. I stopped writing ARIA by hand.' },
-  { name: 'Sam Okafor', role: 'Designer, Hue', text: 'Slow motion mode is how I review every animation now.' },
-  { name: 'Lea Brandt', role: 'Studio owner', text: 'Clients point at the dot loaders before anything else.' },
-  { name: 'Jun Ito', role: 'CTO, Northway', text: 'Tokens all the way down, so our brand colour was one line.' },
+  { name: 'Carolyn Rhodes', role: 'Design lead, Riso 13', text: 'The corners alone sold it. Our app finally feels like one thing.' },
+  { name: 'Filipe Lacroix', role: 'Founder, Radio Miso', text: 'We shipped the landing page in an afternoon and spent the rest tweaking the timing.' },
+  { name: 'Noémie Morin', role: 'Engineer, Socket 9', text: 'Keyboard and screen readers just work. I stopped writing ARIA by hand.' },
+  { name: 'Janne Hovd', role: 'Designer, Wet Paint', text: 'Slow motion mode is how I review every animation now.' },
+  { name: 'Kathy Crawford', role: 'Studio owner', text: 'Clients point at the dot loaders before anything else.' },
+  { name: 'Viraj Bharanya', role: 'CTO, Gleis 7', text: 'Tokens all the way down, so our brand colour was one line.' },
 ];
 
 export const FAQ: readonly RuFaqItem[] = [

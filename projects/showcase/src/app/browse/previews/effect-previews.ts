@@ -23,6 +23,7 @@ import {
   ruCopy,
   ruSparkles,
 } from '@reazndev/ruby-ui';
+import { GUEST } from '../../pages/demo-people';
 import { PreviewState, previewLoop } from '../preview';
 
 
@@ -219,7 +220,7 @@ const ORDERS = [
       <div class="note" ruShape ruLayer="-1" ruLayout>
         <ru-icon [icon]="bell" />
         @if (open()) {
-          <span><b>3 new</b> · Mia mentioned you</span>
+          <span><b>3 new</b> · {{ guest.first }} mentioned you</span>
         } @else {
           <b>3</b>
         }
@@ -238,6 +239,7 @@ const ORDERS = [
   `,
 })
 export class LayoutPreview {
+  protected readonly guest = GUEST;
   protected readonly bell = ruBell;
   protected readonly chips = signal(ORDERS[0]);
   protected readonly open = signal(false);

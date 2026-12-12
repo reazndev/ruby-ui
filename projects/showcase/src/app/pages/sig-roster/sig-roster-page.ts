@@ -1,19 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuAutoSkeleton, RuRoster, RuRosterPerson } from '@reazndev/ruby-ui';
+import { RuAutoSkeleton, RuRoster } from '@reazndev/ruby-ui';
+import { TEAM } from '../demo-people';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
-
-const TEAM: RuRosterPerson[] = [
-  { name: 'Mara Quist' },
-  { name: 'Theo Lind' },
-  { name: 'Ines Okafor' },
-  { name: 'Jun Park' },
-  { name: 'Rhea Solano' },
-  { name: 'Ezra Bell' },
-  { name: 'Noor Haddad' },
-  { name: 'Felix Brandt' },
-  { name: 'Ayo Mensah' },
-  { name: 'Lena Voss' },
-];
 
 @Component({
   selector: 'sc-sig-roster-page',
@@ -51,6 +39,6 @@ export class SigRosterPage {
   protected readonly loading = signal(false);
   protected readonly people = computed(() => {
     const team = TEAM.slice(0, this.count());
-    return this.longName() ? [{ name: 'Maximiliane van der Oyelaran-Whitford' }, ...team.slice(1)] : team;
+    return this.longName() ? [{ name: 'Montserrat Garrido de la Fuente' }, ...team.slice(1)] : team;
   });
 }

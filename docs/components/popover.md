@@ -71,7 +71,7 @@ import { RuButton, RuPopover, RuPopoverTrigger, ruShare } from '@reazndev/ruby-u
   <ru-popover>
     <p class="title">Share project</p>
     <div class="row">
-      <span>ruby.design/p/aurora</span>
+      <span>ruby.design/p/pesto</span>
       <button ruIconButton variant="secondary" [icon]="copy" aria-label="Copy link"></button>
     </div>
   </ru-popover>

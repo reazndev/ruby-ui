@@ -17,13 +17,15 @@ import {
   ruInbox,
   ruPlus,
 } from '@reazndev/ruby-ui';
+import { REVIEWER } from '../../pages/demo-people';
 import { previewLoop } from '../preview';
+import { DeployButton } from './button-preview';
 import { FIT } from './fit';
 
 /** The arc runs at three sizes; a button swaps its label for the spinner while it saves. */
 @Component({
   selector: 'sc-spinner-preview',
-  imports: [RuSpinner, RuButton],
+  imports: [RuSpinner, DeployButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="sizes">
@@ -31,7 +33,7 @@ import { FIT } from './fit';
       <ru-spinner [size]="24" />
       <ru-spinner [size]="36" class="accent" />
     </div>
-    <button ruButton variant="primary" [loading]="saving()">Deploy</button>
+    <sc-deploy-button />
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 22px; }
@@ -39,13 +41,7 @@ import { FIT } from './fit';
     .accent { color: var(--accent-fg); }
   `,
 })
-export class SpinnerPreview {
-  protected readonly saving = signal(false);
-
-  constructor() {
-    previewLoop([() => this.saving.set(false), () => this.saving.set(true)]);
-  }
-}
+export class SpinnerPreview {}
 
 const BANNERS: { status: RuStatus; text: string }[] = [
   { status: 'warning', text: 'Billing fails Friday.' },
@@ -129,9 +125,9 @@ export class AlertPreview {
   template: `
     <ru-card class="fit" [ruSkeleton]="loading()">
       <div class="head">
-        <ru-avatar name="Mara Ruiz" [size]="40" />
+        <ru-avatar [name]="reviewer.name" [size]="40" />
         <div class="who">
-          <b>Mara Ruiz</b>
+          <b>{{ reviewer.name }}</b>
           <small>Design engineer</small>
         </div>
       </div>
@@ -156,6 +152,7 @@ export class AlertPreview {
   ],
 })
 export class SkeletonPreview {
+  protected readonly reviewer = REVIEWER;
   protected readonly loading = signal(false);
 
   constructor() {

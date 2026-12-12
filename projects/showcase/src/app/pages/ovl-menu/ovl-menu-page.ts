@@ -55,7 +55,7 @@ import { SC_KIT } from '../../kit/kit';
 
     <ng-template #moveTo>
       <ru-menu>
-        <button ruMenuItem><ru-icon [icon]="folder" />Aurora</button>
+        <button ruMenuItem><ru-icon [icon]="folder" />Pesto</button>
         <button ruMenuItem><ru-icon [icon]="folder" />Billing</button>
         <button ruMenuItem><ru-icon [icon]="folder" />Design system</button>
       </ru-menu>
@@ -88,7 +88,7 @@ import { SC_KIT } from '../../kit/kit';
 
     <ng-template #folders>
       <ru-menu>
-        <button ruMenuItem><ru-icon [icon]="folder" />Aurora</button>
+        <button ruMenuItem><ru-icon [icon]="folder" />Pesto</button>
         <button ruMenuItem [ruSubmenuTrigger]="years" ruSubmenuTriggerPlacement="left-start">
           <ru-icon [icon]="chevronLeft" />Archive
         </button>

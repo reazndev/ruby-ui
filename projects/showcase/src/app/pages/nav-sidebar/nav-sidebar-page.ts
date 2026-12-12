@@ -17,7 +17,7 @@ import { SC_KIT } from '../../kit/kit';
           </ru-segmented>
         </div>
         <ru-sidebar class="demo" [(collapsed)]="collapsed" [mobile]="mobile()" label="Workspace">
-          <span ruSidebarHeader class="brand"><i></i>Acme</span>
+          <span ruSidebarHeader class="brand"><i></i>Ruby Labs</span>
           <ru-sidebar-section>
             @for (i of top; track i.label) {
               <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="go($event, i.label)"></a>
@@ -37,7 +37,7 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Collapsed to a rail">
         <ru-sidebar class="demo" [collapsed]="true" mobile="rail" label="Workspace rail">
-          <span ruSidebarHeader class="brand"><i></i>Acme</span>
+          <span ruSidebarHeader class="brand"><i></i>Ruby Labs</span>
           <ru-sidebar-section>
             @for (i of top; track i.label) {
               <a ruSidebarItem href="#" [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="go($event, i.label)"></a>

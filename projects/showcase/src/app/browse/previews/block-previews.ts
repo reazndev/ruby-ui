@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   RuBlockLayout,
   RuButton,
@@ -43,30 +43,29 @@ export class HeroPreview {
   }
 }
 
-/** A whole landing page glides past: hero, logos, pricing, the closing band and the footer. */
+/** The miniature scrolls independently of the gallery. */
 @Component({
   selector: 'sc-landing-preview',
   imports: [ScHeroDemo, RuLogoStrip, RuPricing, RuCtaBand, RuSiteFooter, RuButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page" [style.translate]="'0 ' + -offset() + 'px'">
-      <sc-hero-demo #section />
+    <div class="page">
+      <sc-hero-demo />
       <ru-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
-      <ru-pricing #section eyebrow="Pricing" heading="Pick a plan" [tiers]="tiers" />
-      <ru-cta-band #section heading="Start building today" lede="Free while you try it.">
+      <ru-pricing eyebrow="Pricing" heading="Pick a plan" [tiers]="tiers" />
+      <ru-cta-band heading="Start building today" lede="Free while you try it.">
         <button ruButton variant="primary" size="lg" [iconEnd]="arrow">Get started</button>
       </ru-cta-band>
-      <ru-site-footer #section [columns]="footer" note="© 2026 Ruby Labs" />
+      <ru-site-footer [columns]="footer" note="© 2026 Ruby Labs" />
     </div>
   `,
   styles: `
-    :host { align-self: start; }
+    :host { align-self: stretch; min-height: 0; overflow-y: auto; }
     .page {
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 72px;
-      transition: translate calc(var(--t-morph) * 2.4) var(--ease-io);
     }
   `,
 })
@@ -75,13 +74,8 @@ export class LandingPreview {
   protected readonly tiers = TIERS;
   protected readonly footer = FOOTER;
   protected readonly arrow = ruArrowRight;
-  protected readonly offset = signal(0);
-  private readonly sections = viewChildren('section', { read: ElementRef<HTMLElement> });
-
   constructor() {
     fitWidth(1040, 0.5);
-    const show = (i: number) => () => this.offset.set(i ? this.sections()[i].nativeElement.offsetTop : 0);
-    previewLoop([0, 1, 2, 3].map(show), 2600);
   }
 }
 
@@ -121,7 +115,6 @@ export class PricingPreview {
   }
 }
 
-/** Questions open one after another and split away from the stack, as a click would open them. */
 @Component({
   selector: 'sc-faq-preview',
   imports: [RuFaq],
@@ -134,10 +127,6 @@ export class FaqPreview {
 
   constructor() {
     fitWidth(1040, 0.5);
-    const host: HTMLElement = inject(ElementRef).nativeElement;
-    // A click that does not bubble: the card around the preview is a link and must not hear it.
-    const toggle = (i: number) => () => void host.querySelectorAll('.ru-split-trigger')[i]?.dispatchEvent(new MouseEvent('click', { bubbles: false }));
-    previewLoop([toggle(2), toggle(0), toggle(1), toggle(2)]);
   }
 }
 
