@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "nav-sidebar": {
+    "id": "a888af1",
+    "date": "2026-12-12",
+    "title": "Keep the sidebar's selection on the picked item after scrolling"
+  },
+  "sliding-indicator": {
+    "id": "a888af1",
+    "date": "2026-12-12",
+    "title": "Keep the sidebar's selection on the picked item after scrolling"
+  },
   "disp-accordion": {
     "id": "100a1db",
     "date": "2026-12-12",
@@ -14,11 +24,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Ease animations to their targets without bouncing"
   },
   "choice-segmented": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "sliding-indicator": {
     "id": "100a1db",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
@@ -449,11 +454,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Sink cards and panels, raise only what floats"
   },
   "media-showcase-frame": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "nav-sidebar": {
     "id": "e18c47b",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
