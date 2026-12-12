@@ -12,9 +12,9 @@ import {
   RubyLink,
   RubyShape,
   RubyToggleButton,
-  RubyToolbar,
+  RubySeparator,
+  RubyToolbarImports,
   RubyToolbarItem,
-  RubyToolbarSeparator,
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
@@ -189,14 +189,14 @@ export class LinkPreview {
 /** Selected toggles that sit side by side fuse into one raised run and split again. */
 @Component({
   selector: 'sc-toolbar-preview',
-  imports: [RubyToolbar, RubyToolbarItem, RubyToolbarSeparator, RubyToggleButton],
+  imports: [RubyToolbarImports, RubySeparator, RubyToggleButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-toolbar aria-label="Format">
       @for (m of marks; track m.label; let i = $index) {
         <button rubyToggleButton rubyToolbarItem iconOnly [icon]="m.icon" [aria-label]="m.label" [selected]="marked()[i]"></button>
       }
-      <ruby-toolbar-separator />
+      <ruby-separator orientation="vertical" />
       @for (a of aligns; track a.label; let i = $index) {
         <button rubyToggleButton rubyToolbarItem iconOnly [icon]="a.icon" [aria-label]="a.label" [selected]="align() === i" (selectedChange)="align.set(i)"></button>
       }

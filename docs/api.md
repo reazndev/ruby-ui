@@ -56,7 +56,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Toggle button | `button[rubyToggleButton]` as rubyToggleButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`icon: RubyIconData \| null = null`<br>`iconOn: RubyIconData \| null = null`<br>`iconOnly: boolean = false`<br>from primitive: selected, disabled<br>outputs from primitive: (selectedChange) | `<button rubyToggleButton [(selected)]="bold" [icon]="rubyBold" aria-label="Bold"></button>` |
 | Copy button | `button[rubyCopyButton]` as rubyCopyButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`value: string = required`<br>`variant: 'ghost' \| 'secondary' \| null = null`<br>`announce: string = 'Copied'`<br>`copiedLabel: string = 'Copied'`<br>`(copiedChange): boolean`<br>from primitive: disabled | `<button rubyCopyButton [value]="url" aria-label="Copy link"></button>` |
 | Action bar | `ruby-action-bar` | – | `<ruby-action-bar aria-label="Message">` |
-| Toolbar | `ruby-toolbar`<br>`[rubyToolbarItem]`<br>`ruby-toolbar-separator` | **RubyToolbar**<br>`surface: 'well' \| 'none' = 'well'`<br>from primitive: orientation<br>**RubyToolbarItem**<br>from primitive: rubyToolbarItemDisabled | `<ruby-toolbar aria-label="Format">` |
+| Toolbar | `ruby-toolbar`<br>`[rubyToolbarItem]` | **RubyToolbar**<br>`surface: 'well' \| 'none' = 'well'`<br>from primitive: orientation<br>**RubyToolbarItem**<br>from primitive: rubyToolbarItemDisabled | `<ruby-toolbar aria-label="Format">` |
 | Link | `a[rubyLink]` | `external: boolean = false` | `<a rubyLink href="/changelog">Changelog</a>` |
 | Hold-to-confirm button | `button[rubyHoldButton]` as rubyHoldButton | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`duration: number = 1200`<br>`icon: RubyIconData \| null = null`<br>`confirmLabel: string = 'Confirm'`<br>`(confirm): void`<br>from primitive: disabled | `<button rubyHoldButton [icon]="rubyTrash2" (confirm)="delete()">Delete</button>` |
 | Floating action button | `button[rubyFab]` | `icon: RubyIconData = required`<br>`scrollTarget: HTMLElement \| null = null`<br>`[(tucked)]: boolean = false`<br>from primitive: disabled | `<button rubyFab [icon]="rubyPencil" [scrollTarget]="feed">Compose</button>` |
@@ -119,7 +119,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Tabs (joined, pill) | `ruby-tabs`<br>`ruby-tab-list`<br>`[rubyTab]`<br>`[rubyTabPanel]` | **RubyTabs**<br>`variant: 'well' \| 'pill' \| 'ghost' = 'well'`<br>`fill: boolean = false`<br>from primitive: value, activateOnFocus<br>outputs from primitive: (valueChange)<br>**RubyTab**<br>from primitive: value, disabled<br>**RubyTabPanel**<br>from primitive: value | `<ruby-tabs [(value)]="tab">` |
 | Navigation menu | `ruby-nav-menu`<br>`ruby-nav-item`<br>`ng-template[rubyNavContent]`<br>`[rubyNavLink]`<br>`[rubyNavScope]` as rubyNavScope | **RubyNavMenu**<br>`variant: 'slide' \| 'morph' = 'slide'`<br>from primitive: value<br>outputs from primitive: (valueChange)<br>**RubyNavItem**<br>`label: string = required`<br>`value: string = –`<br>`href: string = –`<br>`current: boolean = false`<br>`disabled: boolean = false`<br>**RubyNavLink**<br>from primitive: current<br>**RubyNavScope**<br>`rubyNavScope: RubyNavItem \| null = required` | `<ruby-nav-menu aria-label="Main">` |
 | Sidebar | `ruby-sidebar`<br>`ruby-sidebar-section`<br>`a[rubySidebarItem], button[rubySidebarItem]`<br>`[rubySidebarTrigger]` | **RubySidebar**<br>`[(collapsed)]: boolean = false`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`[(open)]: boolean = false`<br>**RubySidebarSection**<br>`label: string = –`<br>`[(open)]: boolean = true`<br>**RubySidebarItem**<br>`label: string = required`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false` | `<ruby-sidebar [(collapsed)]="collapsed">` |
-| Top bar | `ruby-top-bar` | `scrollTarget: HTMLElement \| null = null`<br>`hideOnScroll: boolean = true` | `<ruby-top-bar [scrollTarget]="scroller">` |
 | Breadcrumbs | `ruby-breadcrumbs` | `items: readonly RubyCrumb[] = required`<br>`max: number = 4`<br>`label: string = 'Breadcrumb'`<br>`(navigate): RubyCrumb` | `<ruby-breadcrumbs [items]="[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/p' }, { label: 'Ruby' }]" />` |
 | Pagination | `ruby-pagination` | `size: number = 7`<br>`label: string = 'Pagination'`<br>from primitive: page, pageCount, disabled<br>outputs from primitive: (pageChange) | `<ruby-pagination [(page)]="page" [pageCount]="12" />` |
 | Stepper | `ruby-stepper`<br>`ruby-step` | **RubyStepper**<br>`label: string = 'Steps'`<br>`controls: boolean = true`<br>`backLabel: string = 'Back'`<br>`nextLabel: string = 'Continue'`<br>`finishLabel: string = 'Finish'`<br>`(finish): void` | `<ruby-stepper (finish)="save()">` |
@@ -155,7 +154,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Code block | `ruby-code-block`<br>`ruby-code-frame`<br>`[rubyCodeTokens]` | **RubyCodeBlock**<br>`code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true`<br>**RubyCodeFrame**<br>`filename: string = –`<br>`copy: string = –`<br>**RubyCodeTokens**<br>`rubyCodeTokens: readonly RubyToken[] = required` | `<ruby-code-block lang="ts" filename="clamp.ts" [code]="source" />` |
 | Diff view | `ruby-diff` | `diff: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`view: 'unified' \| 'split' = 'unified'` | `<ruby-diff lang="ts" filename="clamp.ts" [diff]="patch" view="split" />` |
 | Timeline | `ruby-timeline`<br>`ruby-timeline-item` | **RubyTimeline**<br>`look: 'badges' \| 'rail' = 'badges'`<br>from primitive: step, loading, rubySkeletonDelay, rubySkeletonMinDuration, rubySkeletonFrom<br>**RubyTimelineItem**<br>`time: RubyTimeInput = required`<br>`icon: RubyIconData = –` | `<ruby-timeline [loading]="!events()">` |
-| Key-value inline | `ruby-meta`<br>`[rubyMetaItem]` | **RubyMetaItem**<br>`icon: RubyIconData = –` | `<ruby-meta>` |
 | Relative time | `rubyRelativeTime` | – | `{{ updatedAt \| rubyRelativeTime }}` |
 | Sparkline | `ruby-sparkline` | `values: readonly number[] = required` | `<ruby-sparkline [values]="daily" aria-label="Tokens per day, up 12%" />` |
 | Hover roster | `ruby-roster`<br>`ruby-letter-roll` | **RubyRoster**<br>`people: readonly RubyRosterPerson[] = required`<br>`variant: 'display' \| 'tray' \| 'stack' = 'display'`<br>`label: string = ''`<br>`max: number = Infinity`<br>`(picked): RubyRosterPerson`<br>**RubyLetterRoll**<br>`text: string = required`<br>`direction: number = 1` | `<ruby-roster [people]="team" variant="stack" label="Design" [max]="5" (picked)="open($event)" />` |
@@ -164,13 +162,12 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 
 | Component | Selector | Inputs, models, outputs | Example |
 |---|---|---|---|
-| Surface and well | `[rubySurface]`<br>`[rubyWell], ruby-well` | **RubySurface**<br>from primitive: shape, shapeTarget, rubySurface, paint<br>**RubyWell**<br>from primitive: shape, shapeTarget | `<div rubySurface="-1">panel</div>` |
+| Surface and well | `[rubySurface]` | from primitive: shape, shapeTarget, rubySurface, paint | `<div rubySurface="-1">panel</div>` |
 | Card and notch card | `ruby-card, [rubyCard]`<br>`[rubyCardAction]` | **RubyCard**<br>`layer: -1 \| 0 = -1`<br>`interactive: boolean = false`<br>`notch: 'top-left' \| 'top-right' \| 'bottom-right' \| 'bottom-left' = 'top-right'`<br>`notchTarget: HTMLElement \| null = null` | `<ruby-card>` |
 | Stack, cluster, grid | `ruby-stack`<br>`ruby-cluster`<br>`ruby-grid` | **RubyStack**<br>`gap: 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 = 4`<br>`align: 'stretch' \| 'start' \| 'center' \| 'end' = 'stretch'`<br>**RubyCluster**<br>`gap: 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 = 3`<br>`align: 'start' \| 'center' \| 'end' \| 'baseline' = 'center'`<br>`justify: 'start' \| 'center' \| 'end' \| 'space-between' = 'start'`<br>**RubyGrid**<br>`gap: 0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 = 4`<br>`min: string = '240px'` | `<ruby-stack gap="5">…</ruby-stack>` |
 | Separator | `ruby-separator` | from primitive: orientation | `<ruby-separator />` |
 | Scroll area | `ruby-scroll-area` | `orientation: 'vertical' \| 'horizontal' = 'vertical'`<br>`edge: 'none' \| 'fade' \| 'blur' = 'fade'`<br>`focusable: boolean = true` | `<ruby-scroll-area style="height: 240px">…long content…</ruby-scroll-area>` |
 | Scroll fade | `[rubyScrollFade]` as rubyScrollFade | `rubyScrollFade: 'x' \| 'y' = 'x'`<br>`rubyScrollFadeMask: boolean = true` | `<div class="scroller" rubyScrollFade="y">…</div>` |
-| Bento grid | `ruby-bento`<br>`[rubyBentoItem]` | **RubyBento**<br>`columns: number = 4`<br>`rowHeight: string = '136px'`<br>**RubyBentoItem**<br>`cols: number = 1`<br>`rows: number = 1` | `<ruby-bento>` |
 | Aspect frame | `ruby-aspect-frame` | `ratio: string \| number = '7/5'`<br>from primitive: shape, shapeTarget | `<ruby-aspect-frame ratio="7/5"><img src="…" alt="…" /></ruby-aspect-frame>` |
 | Section | `ruby-section` | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` | `<ruby-section heading="Billing" description="Plan, seats and invoices.">…</ruby-section>` |
 | Split pane | `ruby-split-pane` | `[(size)]: number = 50`<br>`orientation: 'horizontal' \| 'vertical' = 'horizontal'`<br>`min: number = 120`<br>`snaps: readonly number[] = []`<br>`ticks: 'start' \| 'end' \| 'none' = 'end'`<br>`aria-label: string = 'Resize panes'` | `<ruby-split-pane [(size)]="split" [min]="160" [snaps]="[25, 50, 75]">` |
@@ -186,7 +183,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Skeleton | `ruby-skeleton` | `shape: 'text' \| 'pill' \| 'card' \| 'circle' = 'text'` | `<ruby-skeleton shape="circle" />` |
 | Auto skeleton | `[rubySkeleton]` as rubySkeleton | `rubySkeleton: boolean = false`<br>`rubySkeletonDelay: number = 150`<br>`rubySkeletonMinDuration: number = 400`<br>`rubySkeletonFrom: 'top' \| 'bottom' \| 'left' \| 'right' \| 'center' = 'top'` | `<section [rubySkeleton]="loading()">…</section>` |
 | Status dot | `ruby-status-dot` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'neutral'`<br>`pulse: boolean = false`<br>`label: string = –` | `<ruby-status-dot status="success" /> Ready` |
-| Empty state block | `ruby-empty-state` | `icon: RubyIconData = required`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` | `<ruby-empty-state [icon]="rubyInbox" text="No issues yet">` |
+| Empty state block | `ruby-empty-state` | `icon: RubyIconData = –`<br>`text: string = required`<br>`variant: 'badge' \| 'well' \| 'row' = 'well'` | `<ruby-empty-state [icon]="rubyInbox" text="No issues yet">` |
 
 ## Media
 
@@ -198,7 +195,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Lightbox | `[rubyLightbox]` as rubyLightbox<br>`[rubyLightboxGroup]`<br>`ruby-lightbox-view` | **RubyLightbox**<br>`rubyLightbox: string = ''` | `<button rubyLightbox="full.jpg" aria-label="Open dunes"><ruby-image src="thumb.jpg" alt="Dunes" /></button>` |
 | Compare slider | `ruby-compare`<br>`[rubyBefore]`<br>`[rubyAfter]` | **RubyCompare**<br>`label: string = 'Compare'`<br>`ratio: string \| number = '3/2'`<br>`[(value)]: number = 50` | `<ruby-compare [(value)]="split" label="Colour grade">` |
 | Marquee | `ruby-marquee` | `look: 'strip' \| 'rail' \| 'tray' = 'strip'`<br>`speed: number = 40`<br>`reverse: boolean = false` | `<ruby-marquee speed="40"><span>Linear</span><span>Figma</span>…</ruby-marquee>` |
-| Showcase frame | `ruby-showcase-frame` | `look: 'tabs' \| 'drawer' \| 'split' = 'tabs'`<br>`code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'html'`<br>`filename: string = –` | `<ruby-showcase-frame [code]="source" lang="html"><button rubyButton>Save</button></ruby-showcase-frame>` |
 | Expand gallery | `ruby-expand-gallery` | `items: readonly RubyGalleryItem[] = required`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`[(active)]: number = 0`<br>`(opened): RubyGalleryItem` | `<ruby-expand-gallery [items]="covers" (opened)="open($event)" />` |
 | Pinch-off player | `ruby-pinch-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` | `<ruby-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />` |
 
@@ -248,8 +244,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 |---|---|---|---|
 | Command menu | `ruby-command-menu` as rubyCommandMenu<br>`[rubyCommandTrigger]`<br>`[rubyCommandOption]` | **RubyCommandMenu**<br>`commands: readonly RubyCommand[] = required`<br>`placeholder: string = 'Search'`<br>`shortcut: string = ''`<br>`recents: number = 4`<br>`storageKey: string = 'ru-command-recent'`<br>`(ran): RubyCommand`<br>**RubyCommandTrigger**<br>`rubyCommandTrigger: RubyCommandMenu = required`<br>**RubyCommandOption**<br>`rubyCommandOption: RubyCommandHit = required` | `<ruby-command-menu #cmd [commands]="commands" shortcut="mod+k" />` |
 | Settings | `ruby-settings-section`<br>`ruby-settings-row` | **RubySettingsSection**<br>`heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`loading: boolean = false`<br>**RubySettingsRow**<br>`label: string = required`<br>`description: string = –` | `<ruby-settings-section heading="Notifications" description="Where we reach you.">` |
-| Page header | `ruby-page-header`<br>`[rubyPageAction]` | **RubyPageHeader**<br>`heading: string = required`<br>`description: string = –`<br>`menu: TemplateRef<any> \| null = null` | `<ruby-page-header heading="Issues" description="Everything assigned to the team." [menu]="more">` |
-| State view (empty, error, not found) | `ruby-state-view` | `heading: string = required`<br>`code: string = ''`<br>`alert: boolean = false` | `<ruby-state-view heading="No issues yet">` |
 | Onboarding checklist | `ruby-onboarding-checklist` | `heading: string = 'Get started'`<br>`steps: readonly RubyOnboardingStep[] = required`<br>`look: 'ring' \| 'list' = 'ring'`<br>`(start): RubyOnboardingStep` | `<ruby-onboarding-checklist heading="Get started" [steps]="steps()" (start)="run($event)" />` |
 | Auth form | `ruby-auth-form`<br>`[rubyAuthBrand]` | **RubyAuthForm**<br>`[(mode)]: 'sign-in' \| 'sign-up' = 'sign-in'`<br>`[(step)]: 'details' \| 'code' = 'details'`<br>`surface: 'bare' \| 'lowered' = 'bare'`<br>`pending: boolean = false`<br>`error: string \| null = null`<br>`codeLength: number = 6`<br>`(requestCode): RubyAuthDetails`<br>`(verify): { email: string; code: string }` | `<ruby-auth-form [(step)]="step" [pending]="busy()" (requestCode)="send($event)" (verify)="check($event)" />` |
 | Save bar | `ruby-save-bar` | `dirty: boolean = false`<br>`saving: boolean = false`<br>`note: string = 'Unsaved changes'`<br>`confirmDiscard: boolean = true`<br>`(save): void`<br>`(discard): void` | `<ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="discard()" />` |
@@ -275,7 +269,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Project grid | `ruby-project-grid` | `projects: readonly RubyProject[] = required`<br>`look: 'gallery' \| 'covers' \| 'index' = 'gallery'`<br>`cardWidth: string = –`<br>`filters: boolean = true`<br>`linkLabel: string = 'Open project'`<br>`[(picked)]: string[] = []` | `<ruby-project-grid heading="Selected work" [projects]="work" look="covers" />` |
 | Pricing | `ruby-pricing`<br>`ruby-price-tier` | **RubyPricing**<br>`tiers: readonly RubyPriceTier[] = required`<br>`currency: string = 'EUR'`<br>`yearlyNote: string = ''`<br>`[(period)]: 'month' \| 'year' = 'month'`<br>`(choose): RubyPriceTier`<br>**RubyPriceTierCard**<br>`tier: RubyPriceTier = required`<br>`period: 'month' \| 'year' = 'month'`<br>`currency: string = 'EUR'`<br>`(choose): void` | `<ruby-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period" yearlyNote="−20%" (choose)="start($event)" />` |
 | Logos and quotes | `ruby-logo-strip`<br>`ruby-quotes` | **RubyLogoStrip**<br>`logos: readonly RubyLogo[] = required`<br>`speed: number = 32`<br>**RubyQuotes**<br>`quotes: readonly RubyQuote[] = required`<br>`speed: number = 24` | `<ruby-logo-strip eyebrow="Trusted by" [logos]="clients" />` |
-| FAQ | `ruby-faq` | `items: readonly RubyFaqItem[] = required`<br>`[(value)]: number \| null = null` | `<ruby-faq heading="Questions" [items]="faq" />` |
 | Call to action | `ruby-cta-band` | `look: 'ripple' \| 'ruby' = 'ripple'` | `<ruby-cta-band heading="Start building" lede="Free while you try it.">` |
 | Footer | `ruby-site-footer` | `columns: readonly RubyFooterColumn[] = []`<br>`note: string = ''`<br>`layout: 'stacked' \| 'aside' = 'aside'` | `<ruby-site-footer [columns]="links" note="© 2026 Ruby Labs">` |
 
@@ -295,7 +288,6 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 |---|---|
 | `RubyAccordionImports` | `RubyAccordion`, `RubyAccordionItem` |
 | `RubyAuthFormImports` | `RubyAuthForm`, `RubyAuthBrand` |
-| `RubyBentoImports` | `RubyBento`, `RubyBentoItem` |
 | `RubyButtonImports` | `RubyButton`, `RubyIconButton` |
 | `RubyCalendarImports` | `RubyCalendar`, `RubyRangeCalendar` |
 | `RubyCardImports` | `RubyCard`, `RubyCardAction` |
@@ -315,10 +307,8 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | `RubyListImports` | `RubyList`, `RubyListItem` |
 | `RubyMenuImports` | `RubyMenuTrigger`, `RubySubmenuTrigger`, `RubyContextMenuTrigger`, `RubyMenu`, `RubyContextMenu`, `RubyMenuItem`, `RubyMenuItemCheckbox`, `RubyMenuItemRadioGroup`, `RubyMenuItemRadio` |
 | `RubyMessageImports` | `RubyMessage`, `RubyMessageActions`, `RubyMessageButtons` |
-| `RubyMetaImports` | `RubyMeta`, `RubyMetaItem` |
 | `RubyNavMenuImports` | `RubyNavMenu`, `RubyNavItem`, `RubyNavContent`, `RubyNavLink`, `RubyNavScope` |
 | `RubyOptionListImports` | `RubyOptionList`, `RubyOptionContent`, `RubyOptionEmpty` |
-| `RubyPageHeaderImports` | `RubyPageHeader`, `RubyPageAction` |
 | `RubyPasswordImports` | `RubyPassword`, `RubyField`, `RubyPasswordInput`, `RubyPasswordToggle`, `RubyPasswordStrength` |
 | `RubyPopoverImports` | `RubyPopover`, `RubyPopoverTrigger` |
 | `RubyPricingImports` | `RubyPricing`, `RubyPriceTierCard` |
@@ -334,12 +324,11 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | `RubyStackImports` | `RubyStack`, `RubyCluster`, `RubyGrid` |
 | `RubyStepperImports` | `RubyStepper`, `RubyStep` |
 | `RubySuggestionsImports` | `RubySuggestions`, `RubySuggestion` |
-| `RubySurfaceImports` | `RubySurface`, `RubyWell` |
 | `RubyTableImports` | `RubyTable`, `RubyCell` |
 | `RubyTabsImports` | `RubyTabs`, `RubyTabList`, `RubyTab`, `RubyTabPanel` |
 | `RubyTimelineImports` | `RubyTimeline`, `RubyTimelineItem` |
 | `RubyToggleGroupImports` | `RubyToggleGroup`, `RubyToggle` |
-| `RubyToolbarImports` | `RubyToolbar`, `RubyToolbarItem`, `RubyToolbarSeparator` |
+| `RubyToolbarImports` | `RubyToolbar`, `RubyToolbarItem` |
 | `RubyViewTransitionImports` | `RubyRouteTransition`, `RubyTransitionName` |
 | `RubyVirtualListImports` | `RubyVirtualList`, `RubyVirtualItem` |
 

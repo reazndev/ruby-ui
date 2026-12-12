@@ -68,15 +68,6 @@ export function injectBarHotItem(onHot?: (item: HTMLElement | null, prev: HTMLEl
 })
 export class RubyToolbarItem {}
 
-/** A thin divider between groups of toolbar items. */
-@Component({
-  selector: 'ruby-toolbar-separator',
-  template: '',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { role: 'separator', class: 'ruby-toolbar-separator', '[attr.aria-orientation]': '"vertical"' },
-})
-export class RubyToolbarSeparator {}
-
 /** The surface under a bar: a −1 well, or nothing for a bare row. */
 export type RubyBarSurface = 'well' | 'none';
 
@@ -89,7 +80,7 @@ const LAYER: Record<RubyBarSurface, RubyLayerLevel | null> = { well: -1, none: n
  *
  *   <ruby-toolbar aria-label="Format">
  *     <button rubyIconButton rubyToolbarItem [icon]="rubyBold" aria-label="Bold"></button>
- *     <ruby-toolbar-separator />
+ *     <ruby-separator orientation="vertical" />
  *     <button rubyButton rubyToolbarItem variant="ghost">Insert</button>
  *   </ruby-toolbar>
  */
@@ -123,4 +114,4 @@ export class RubyToolbar {
   }
 }
 
-export const RubyToolbarImports = [RubyToolbar, RubyToolbarItem, RubyToolbarSeparator] as const;
+export const RubyToolbarImports = [RubyToolbar, RubyToolbarItem] as const;

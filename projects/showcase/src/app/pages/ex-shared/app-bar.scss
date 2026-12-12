@@ -1,0 +1,16 @@
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  margin-bottom: 8px;
+  padding: 10px 10px 0;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.5vw, 10px);
+  height: calc(48px * var(--density));
+  padding: 0 8px;
+  border-radius: var(--r);
+}

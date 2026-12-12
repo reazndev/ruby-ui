@@ -6,7 +6,7 @@ selectors: [ruby-pricing, ruby-price-tier]
 showcase: /blk-pricing
 summary: A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans
 layer: 0 (tiers on the ground); the badged tier is −1
-related: [block-frame, faq, call-to-action]
+related: [block-frame, accordion, call-to-action]
 ---
 
 # Pricing

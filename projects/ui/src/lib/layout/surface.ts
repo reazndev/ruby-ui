@@ -32,29 +32,3 @@ const SHAPE_INPUTS = ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'];
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RubySurface {}
-
-/**
- * A sunken area (layer −1) for panels, grouped controls, trays and empty drop targets. A well
- * inside another well sits one step deeper (−2) on its own. Raised knobs inside it are fine.
- *
- *   <div rubyWell>…</div>
- *   <div rubyWell class="tray">…pill buttons…</div>   (set border-radius in CSS for a pill tray)
- */
-@Component({
-  selector: '[rubyWell], ruby-well',
-  template: '<ng-content />',
-  hostDirectives: [{ directive: RubyShape, inputs: SHAPE_INPUTS }],
-  host: { class: 'ruby-well', 'data-layer': '-1' },
-  styles: `
-    :where(.ruby-well) {
-      display: block;
-      padding: 6px;
-      border-radius: var(--r-card);
-    }
-  `,
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
-export class RubyWell {}
-
-export const RubySurfaceImports = [RubySurface, RubyWell] as const;

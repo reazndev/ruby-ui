@@ -17,7 +17,7 @@ A ⌘K palette for the whole app: one search field, grouped commands, nested pag
 
 - Use it once per app shell as the "go anywhere, do anything" search. Triggers anywhere open it.
 - Picking one value in a form: [combobox](combobox.md) or [select](select.md).
-- The actions of one page or row: [menu](menu.md) or [page-header](page-header.md).
+- The actions of one page or row: [menu](menu.md).
 - Shortcuts that work on the page without opening a palette: [hotkey](hotkey.md).
 
 ## Quick start

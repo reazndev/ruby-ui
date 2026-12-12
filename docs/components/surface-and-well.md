@@ -1,22 +1,22 @@
 ---
 name: Surface and well
 group: Layout and surfaces
-classes: [RubySurface, RubyWell]
-selectors: [[rubySurface], [rubyWell], ruby-well]
+classes: [RubySurface]
+selectors: [[rubySurface]]
 showcase: /lay-surface
 summary: A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits
-layer: −2 to +1 for `rubySurface` (you set it); `rubyWell` is −1
+layer: −2 to +1
 related: [card-and-notch-card, aspect-frame, stack-cluster-grid, scroll-area]
 ---
 
 # Surface and well
 
-A layered box drawn by the shape engine with G2 corners. `rubySurface` puts it on any layer, `rubyWell` is the sunken tray.
+A layered box drawn by the shape engine with G2 corners. Set `rubySurface="-1"` to make a well.
 
 ## Use it when / not when
 
 - Use `rubySurface` for a custom panel or tile that no component covers, on the layer it belongs to.
-- Use `rubyWell` for a tray that groups controls, a code or preview area, or an empty drop target.
+- Use a well for a tray that groups controls, a code or preview area, or an empty drop target.
 - A panel with a header, footer or corner action: [card-and-notch-card](card-and-notch-card.md).
 - Spacing items without a box: [stack-cluster-grid](stack-cluster-grid.md).
 - A photo or video in a shaped box: [aspect-frame](aspect-frame.md) or [shape-clip](shape-clip.md).
@@ -24,13 +24,13 @@ A layered box drawn by the shape engine with G2 corners. `rubySurface` puts it o
 ## Quick start
 
 ```ts
-import { RubySurfaceImports } from '@reazndev/ruby-ui';
-// imports: [RubySurfaceImports]
+import { RubySurface } from '@reazndev/ruby-ui';
+// imports: [RubySurface]
 ```
 
 ```html
 <div [rubySurface]="-1" class="panel">Panel</div>
-<div rubyWell class="drop">Drop files here</div>
+<div rubySurface="-1" class="drop">Drop files here</div>
 ```
 
 ## API
@@ -38,8 +38,7 @@ import { RubySurfaceImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[rubySurface]` (RubySurface) | from primitive: shape, shapeTarget, rubySurface, paint |
-| `[rubyWell], ruby-well` (RubyWell) | from primitive: shape, shapeTarget |
+| `[rubySurface]` | from primitive: shape, shapeTarget, rubySurface, paint |
 <!-- api:end -->
 
 ## Options
@@ -52,19 +51,19 @@ import { RubySurfaceImports } from '@reazndev/ruby-ui';
 | `control` | Raised control cap | Knobs and thumbs |
 | `primary` | Ruby fill | One highlighted surface; set the text to `--pri-fg` yourself |
 
-`rubyWell` has no inputs. It is −1 with 6px padding, and −2 inside another −1.
+A well inside a −1 surface steps down to −2 automatically. Set the padding in CSS.
 
 ## Patterns
 
 ```html
 <!-- Tray of controls: the tray is -1, the ghost buttons paint on hover -->
-<div rubyWell class="tray">
+<div rubySurface="-1" class="tray">
   <button rubyButton variant="ghost">Bold</button>
   <button rubyButton variant="ghost">Italic</button>
 </div>
 
 <!-- Drop target: a well with an icon and a label -->
-<div rubyWell class="drop">
+<div rubySurface="-1" class="drop">
   <ruby-icon [icon]="upload" />
   <span>Drop files</span>
 </div>
@@ -73,7 +72,7 @@ import { RubySurfaceImports } from '@reazndev/ruby-ui';
 <div [rubySurface]="1" class="popover">…</div>
 ```
 
-Set your own layout in CSS: `.tray { display: flex; gap: 4px; border-radius: var(--r); }`.
+Set your own layout in CSS: `.tray { display: flex; padding: 6px; gap: 4px; border-radius: var(--r); }`.
 
 ## Design advice
 
@@ -95,4 +94,4 @@ Set your own layout in CSS: `.tray { display: flex; gap: 4px; border-radius: var
 
 - A bare `rubySurface` attribute (no value) is layer 0, not an error. Always bind the layer.
 - `paint` is ignored on every layer except +1.
-- The well's 6px padding and `--r-card` radius are defaults. Override them in CSS for a pill tray.
+- The default radius is `--r-card`. Use `--r` for a pill tray.

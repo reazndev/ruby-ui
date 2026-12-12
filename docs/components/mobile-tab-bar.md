@@ -6,7 +6,7 @@ selectors: [ruby-tab-bar]
 showcase: /nav-tab-bar
 summary: Bottom bar of three to five top-level places for a phone app; reach for it when the app has a few main screens and no sidebar
 layer: "+1 (float bar), −1 (pill behind the active icon)"
-related: [tabs, sidebar, top-bar, navigation-menu]
+related: [tabs, sidebar, navigation-menu]
 ---
 
 # Mobile tab bar
@@ -18,7 +18,7 @@ a sliding pill, and each item has a label.
 
 - A phone app with three to five main screens the user moves between constantly (Home, Search,
   Messages, Profile).
-- Wider screens: [sidebar](sidebar.md) or [top-bar](top-bar.md) with [navigation-menu](navigation-menu.md).
+- Wider screens: [sidebar](sidebar.md) or a header with [navigation-menu](navigation-menu.md).
 - Views of one page: [tabs](tabs.md).
 - More than five destinations: group them in a sidebar drawer.
 

@@ -1,15 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
+  RubyAccordionImports,
+  RubyBlock,
   RubyButton,
   RubyCtaBand,
-  RubyFaq,
   RubyLogoStrip,
   RubyPricing,
   RubyPricingPeriod,
   RubyProjectGrid,
   RubyQuotes,
   RubySiteFooter,
-  RubyTopBar,
+  RubySurface,
   rubyArrowRight,
 } from '@reazndev/ruby-ui';
 import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../blk-shared/blk-data';
@@ -19,28 +20,31 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
 @Component({
   selector: 'sc-blk-landing-page',
   imports: [
-    RubyTopBar,
+    RubySurface,
     RubyButton,
     RubyLogoStrip,
     RubyProjectGrid,
     RubyQuotes,
     RubyPricing,
-    RubyFaq,
+    RubyAccordionImports,
+    RubyBlock,
     RubyCtaBand,
     RubySiteFooter,
     ScHeroDemo,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-top-bar class="bar">
-      <a class="brand" href="#top"><i></i>Ruby</a>
-      <span class="grow"></span>
-      <nav class="links" aria-label="Sections">
-        <a rubyButton variant="ghost" size="sm" href="#work">Work</a>
-        <a rubyButton variant="ghost" size="sm" href="#pricing">Pricing</a>
-      </nav>
-      <a rubyButton variant="primary" size="sm" href="#pricing">Get started</a>
-    </ruby-top-bar>
+    <header class="app-bar" #bar [class.hidden]="hidden()" (window:scroll)="scroll(bar)" (focusin)="hidden.set(false)">
+      <div class="bar-row" rubySurface="1">
+        <a class="brand" href="#top"><i></i>Ruby</a>
+        <span class="grow"></span>
+        <nav class="links" aria-label="Sections">
+          <a rubyButton variant="ghost" size="sm" href="#work">Work</a>
+          <a rubyButton variant="ghost" size="sm" href="#pricing">Pricing</a>
+        </nav>
+        <a rubyButton variant="primary" size="sm" href="#pricing">Get started</a>
+      </div>
+    </header>
 
     <main class="page" id="top">
       <sc-hero-demo />
@@ -52,7 +56,13 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
 
       <ruby-pricing id="pricing" eyebrow="Pricing" heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [(period)]="period" yearlyNote="−20%" />
 
-      <ruby-faq layout="aside" heading="Questions" lede="Short answers to what people ask first." [items]="faq" />
+      <ruby-block id="questions" layout="aside" heading="Questions" lede="Short answers to what people ask first.">
+        <ruby-accordion>
+          @for (item of faq; track item.question; let i = $index) {
+            <ruby-accordion-item [value]="i" [title]="item.question">{{ item.answer }}</ruby-accordion-item>
+          }
+        </ruby-accordion>
+      </ruby-block>
 
       <ruby-cta-band heading="Start building today" lede="Free while you try it. No card needed.">
         <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
@@ -63,9 +73,13 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
       </ruby-site-footer>
     </main>
   `,
+  styleUrl: '../ex-shared/app-bar.scss',
   styles: `
     :host { display: block; max-width: 1120px; margin-inline: auto; }
-    .bar { margin-bottom: 8px; }
+    .app-bar { transition: transform var(--t-enter) var(--ease-out); }
+    .app-bar.hidden { transform: translateY(calc(-100% - 4px)) scale(0.96); transition-timing-function: var(--ease-io); }
+    .bar-row { padding-left: 18px; }
+    ruby-accordion { display: block; width: min(100%, 640px); margin-inline: auto; }
     .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: 15px; color: var(--fg); text-decoration: none; }
     .brand i { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(var(--pri-top), var(--pri-bot)); }
     .grow { flex: 1; }
@@ -87,4 +101,18 @@ export class BlkLandingPage {
   protected readonly footer = FOOTER;
   protected readonly period = signal<RubyPricingPeriod>('month');
   protected readonly arrow = rubyArrowRight;
+  protected readonly hidden = signal(false);
+  private anchor = 0;
+
+  protected scroll(bar: HTMLElement): void {
+    const y = window.scrollY;
+    if (y <= bar.offsetHeight || bar.matches(':focus-within')) {
+      this.hidden.set(false);
+    } else if (Math.abs(y - this.anchor) > 6) {
+      this.hidden.set(y > this.anchor);
+    } else {
+      return;
+    }
+    this.anchor = y;
+  }
 }

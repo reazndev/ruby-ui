@@ -6,7 +6,7 @@ selectors: [ruby-save-bar]
 showcase: /pat-save-bar
 summary: A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step
 layer: +1 pill
-related: [settings, button, hotkey, page-header]
+related: [settings, button, hotkey]
 ---
 
 # Save bar
@@ -17,7 +17,7 @@ A floating pill at the bottom of a scroll container that shows while there are u
 
 - A long form or settings page where several changes are saved together.
 - Controls that save as soon as they change (each switch saves itself): no bar.
-- A save button for the page as a whole: a [page-header](page-header.md) action is enough when the page is short.
+- On a short page, put a single Save button beside the heading.
 - A standing warning about something elsewhere: [banner](banner.md).
 
 ## Quick start

@@ -6,7 +6,7 @@ selectors: [ruby-progressive-blur]
 showcase: /fx-progressive-blur
 summary: A backdrop blur that deepens toward one edge of a scroll area or section, so content fades out under a bar or edge without a hard line
 layer: none
-related: [scroll-area, scroll-fade, top-bar]
+related: [scroll-area, scroll-fade]
 ---
 # Progressive blur
 

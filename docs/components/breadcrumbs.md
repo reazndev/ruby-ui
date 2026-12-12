@@ -6,7 +6,7 @@ selectors: [ruby-breadcrumbs]
 showcase: /nav-breadcrumbs
 summary: The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies
 layer: "−1 (tray), +1 (current page pill)"
-related: [navigation-menu, sidebar, tabs, top-bar, menu]
+related: [navigation-menu, sidebar, tabs, menu]
 ---
 
 # Breadcrumbs

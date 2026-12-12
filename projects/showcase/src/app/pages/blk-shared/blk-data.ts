@@ -1,5 +1,4 @@
 import {
-  RubyFaqItem,
   RubyFooterColumn,
   RubyLogo,
   RubyPriceTier,
@@ -52,7 +51,7 @@ export const QUOTES: readonly RubyQuote[] = [
   { name: 'Viraj Bharanya', role: 'CTO, Gleis 7', text: 'Tokens all the way down, so our brand colour was one line.' },
 ];
 
-export const FAQ: readonly RubyFaqItem[] = [
+export const FAQ = [
   { question: 'Can I use it in a commercial project?', answer: 'Yes. Every plan includes a commercial licence for the projects it covers.' },
   { question: 'Does it work without JavaScript?', answer: 'Surfaces fall back to CSS corners and paint until the shape engine runs, so pages render on the server.' },
   { question: 'How do I change the brand colour?', answer: 'Set the accent tokens once; every control, mark and focus ring follows.' },

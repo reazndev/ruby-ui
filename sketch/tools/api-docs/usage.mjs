@@ -59,9 +59,6 @@ ${menu}`,
   <button rubySuggestion="List the open questions">Open questions</button>
 </ruby-suggestions>`,
   'blk-cta': '<ruby-cta-band heading="Start building today"><button rubyButton>Get started</button></ruby-cta-band>',
-  'blk-faq': `<ruby-faq heading="Questions"
-  [items]="[{ question: 'Can I cancel?', answer: 'Yes, at any time.' }]"
-/>`,
   'blk-footer': `<ruby-site-footer [columns]="[
   { heading: 'Product', links: [{ label: 'Pricing', href: '/pricing' }] }
 ]" />`,
@@ -139,7 +136,6 @@ ${menu}`,
   <button rubyListItem>Profile</button>
   <button rubyListItem>Billing</button>
 </ruby-list>`,
-  'disp-meta': '<ruby-meta><span>2 hours ago</span><span>4 comments</span></ruby-meta>',
   'disp-meter': '<ruby-meter [value]="64" aria-label="Storage used" />',
   'disp-progress': '<ruby-progress [value]="60" aria-label="Upload" />',
   'disp-stat': '<ruby-stat label="Revenue" [value]="12480" />',
@@ -198,10 +194,6 @@ ${menu}`,
   icons: '<ruby-icon [icon]="rubyPlus" />',
   interactions: '<button rubyShape rubyInteractive rubyLayer="1" rubyPaint="control">Save</button>',
   'lay-aspect-frame': '<ruby-aspect-frame ratio="4/5"><img src="sig/cover-2.jpg" alt="Dunes" /></ruby-aspect-frame>',
-  'lay-bento': `<ruby-bento>
-  <ruby-card rubyBentoItem>Projects</ruby-card>
-  <ruby-card rubyBentoItem>Activity</ruby-card>
-</ruby-bento>`,
   'lay-card': `<ruby-card>
   <div rubyCardHeader>Usage</div>
   <span>12,480 of 20,000 credits</span>
@@ -228,9 +220,6 @@ ${menu}`,
   <img src="sig/cover-2.jpg" alt="Dunes" />
 </button>`,
   'media-marquee': '<ruby-marquee><span>Design</span><span>Engineering</span></ruby-marquee>',
-  'media-showcase-frame': `<ruby-showcase-frame code="&lt;button rubyButton&gt;Save&lt;/button&gt;">
-  <button rubyButton>Save</button>
-</ruby-showcase-frame>`,
   'media-video': '<ruby-video src="demo/pixel-loop.webm" label="Dunes" />',
   motion: `<ruby-segmented aria-label="Motion speed" [value]="motion.speed()"
   (valueChange)="motion.setSpeed($event ?? 2)">
@@ -270,7 +259,6 @@ ${menu}`,
 </ruby-tabs>`,
   'nav-toc': `<ruby-toc [items]="[{ id: 'usage', label: 'Usage' }]" />
 <h2 id="usage">Usage</h2>`,
-  'nav-top-bar': '<ruby-top-bar>Projects</ruby-top-bar>',
   'ovl-context-menu': `<div [rubyContextMenuTrigger]="actions">Right-click here</div>
 <ng-template #actions>
   <ruby-context-menu>
@@ -303,11 +291,9 @@ ${menu}`,
   'pat-auth': '<ruby-auth-form />',
   'pat-command-menu': `<button rubyButton [rubyCommandTrigger]="menu">Search</button>
 <ruby-command-menu #menu [commands]="[{ id: 'new', label: 'New file' }]" />`,
-  'pat-empty-state': '<ruby-state-view heading="No issues yet" />',
   'pat-onboarding': `<ruby-onboarding-checklist [steps]="[
   { id: 'profile', title: 'Add a profile photo', done: false }
 ]" />`,
-  'pat-page-header': '<ruby-page-header heading="Issues" description="Everything assigned to you." />',
   'pat-save-bar': '<ruby-save-bar [dirty]="true" note="Unsaved preferences" />',
   'pat-settings': `<ruby-settings-section heading="Notifications">
   <ruby-settings-row label="Email"><ruby-switch /></ruby-settings-row>
@@ -409,7 +395,6 @@ const variants = {
     Settings: first['disp-list'].replace('<ruby-list>', '<ruby-list look="tray">'),
     'Long text and one row': '<ruby-list><button rubyListItem>Account and billing preferences</button></ruby-list>',
   },
-  'disp-meta': { 'Narrow: items wrap as a group': first['disp-meta'].replace('<ruby-meta>', '<ruby-meta style="max-width: 120px">') },
   'disp-stat': { Settings: '<ruby-stat label="Revenue" [value]="12480" [trend]="12" />' },
   'ext-split-pane': { Nested: `<ruby-split-pane>
   <div rubyStart>Files</div>

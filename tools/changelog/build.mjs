@@ -38,7 +38,9 @@ const guides = fs
     return { key: f.slice(0, -3), name: field('name'), path: field('showcase') ?? null, classes: list('classes') };
   })
   .filter((g) => g.name);
-const guideByKey = new Map(guides.map((g) => [g.key, g]));
+// Keep historical component labels when their showcase pages no longer exist.
+const retired = Object.entries(notes.retired).map(([key, name]) => ({ key, name, path: null }));
+const guideByKey = new Map([...retired, ...guides].map((g) => [g.key, g]));
 const guideByClass = new Map(guides.flatMap((g) => g.classes.map((c) => [c, g])));
 const guidesByPage = Map.groupBy(guides.filter((g) => g.path), (g) => g.path.slice(1));
 
@@ -167,7 +169,7 @@ if (report) process.exit(0);
 
 const used = new Set(entries.flatMap((e) => e.components));
 const components = Object.fromEntries(
-  guides.filter((g) => used.has(g.key)).sort((a, b) => a.name.localeCompare(b.name)).map((g) => [g.key, { name: g.name, path: g.path }]),
+  [...guideByKey.values()].filter((g) => used.has(g.key)).sort((a, b) => a.name.localeCompare(b.name)).map((g) => [g.key, { name: g.name, path: g.path }]),
 );
 fs.writeFileSync(path.join(root, 'projects/showcase/public/changelog.json'), JSON.stringify({ components, entries }) + '\n');
 

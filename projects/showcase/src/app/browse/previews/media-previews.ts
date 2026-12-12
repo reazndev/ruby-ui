@@ -12,9 +12,7 @@ import {
   RubyLightboxGroup,
   RubyMarquee,
   RubyPinchPlayer,
-  RubyShowcaseFrame,
   RubySlide,
-  RubySwitch,
   RubyVideo,
   rubyBox,
   rubyLayers,
@@ -253,29 +251,4 @@ export class VideoPreview {
       if (!state.visible()) this.host.querySelector('video')?.pause();
     });
   }
-}
-
-const SOURCE = `<ruby-switch
-  [(checked)]="sync">
-  Sync
-</ruby-switch>`;
-
-/** A live component on the frame's stage, its source one tab away. */
-@Component({
-  selector: 'sc-showcase-frame-preview',
-  imports: [RubyShowcaseFrame, RubySwitch],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ruby-showcase-frame [code]="source" filename="settings.html">
-      <ruby-switch [(checked)]="on">Sync</ruby-switch>
-    </ruby-showcase-frame>
-  `,
-  styles: `
-    :host { width: min(100%, 260px); }
-    :host ::ng-deep .ruby-showcase-frame[data-look] .ruby-tab-panel:is(.ruby-sf-stage, .ruby-sf-code) { min-height: 0; height: 104px; overflow: hidden; }
-  `,
-})
-export class ShowcaseFramePreview {
-  protected readonly source = SOURCE;
-  protected readonly on = signal(true);
 }

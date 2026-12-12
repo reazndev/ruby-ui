@@ -16,16 +16,12 @@
   &[data-surface='none'] { padding: 0; }
 }
 
-.ruby-toolbar-separator {
-  flex: none;
+.ruby-toolbar > .ruby-separator {
   align-self: center;
-  width: 1px;
-  height: 18px;
-  margin: 0 4px;
   border-radius: 1px;
-  background: var(--row-line);
 
-  [data-orientation='vertical'] > & { width: 18px; height: 1px; margin: 4px 0; }
+  &[data-orientation='vertical'] { height: 18px; margin: 0 4px; }
+  &[data-orientation='horizontal'] { width: 18px; margin: 4px 0; }
 }
 
 // Raised items hand their paint to the fused surface (`ruby-fuse`). Their own shape keeps the focus

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { routes } from '../app.routes';
 import { catalogPages, FAMILIES, FAMILY_BY_PATH } from './catalog';
 import { PAGES } from './registry';
 
@@ -7,6 +8,14 @@ describe('Showcase catalog', () => {
     const paths = PAGES.map((page) => page.path);
     expect(new Set(paths).size).toBe(paths.length);
     expect(FAMILIES.flatMap((family) => family.demos.map((demo) => demo.path)).sort()).toEqual(paths.sort());
+  });
+
+  it('redirects old demo URLs directly to a current page', () => {
+    for (const { path, redirectTo } of routes) {
+      if (path === '**' || typeof redirectTo !== 'string') continue;
+      const target = redirectTo.replace(/^\//, '').split('#')[0];
+      expect(FAMILY_BY_PATH.has(target), `${path} → ${target}`).toBe(true);
+    }
   });
 
   it('keeps related demos out of the main list and opens them directly from search', () => {

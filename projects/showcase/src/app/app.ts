@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet, ViewportScroller } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -274,6 +274,11 @@ export class App {
   constructor() {
     // Created at start so a palette picked on an earlier visit applies before the popover opens.
     inject(SitePalette);
+    // Router fragment jumps bypass the document's scroll padding.
+    inject(ViewportScroller).setOffset(() => {
+      const root = this.host.ownerDocument.documentElement;
+      return [0, this.showBar() ? parseFloat(getComputedStyle(root).scrollPaddingTop) || 0 : 0];
+    });
     effect(() => !this.narrow() && this.drawerOpen.set(false));
 
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => {

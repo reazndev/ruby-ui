@@ -6,7 +6,7 @@ selectors: [ruby-stack, ruby-cluster, ruby-grid]
 showcase: /lay-stack
 summary: Spacing-only layout for a column, a wrapping row and an auto-fitting grid on one spacing scale; reach for it instead of hand-written flex and grid CSS
 layer: none
-related: [section, bento-grid, card-and-notch-card, separator]
+related: [section, card-and-notch-card, separator]
 ---
 
 # Stack, cluster, grid
@@ -18,7 +18,7 @@ Three layout elements with no box of their own: a column, a wrapping row and a r
 - A column of items with even gaps (fields, rows, steps): `ruby-stack`.
 - Chips, tags or buttons that wrap: `ruby-cluster`.
 - Equal cards that reflow by their minimum width: `ruby-grid`.
-- Tiles of different sizes: [bento-grid](bento-grid.md).
+- For mixed sizes, use CSS Grid and set `grid-column: span 2` on wide tiles only when the container fits two columns.
 - A heading with content: [section](section.md).
 - Two areas the user resizes: [split-pane](split-pane.md).
 - One fixed gap between two siblings: a `--space-*` margin in your own CSS is fine.

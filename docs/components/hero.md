@@ -18,7 +18,7 @@ copy, and the copy enters in order: eyebrow, title, lede, actions.
 
 - The first screen of a landing or product page.
 - Not for a section further down: use [block-frame](block-frame.md) with its heading.
-- Not for an app's page header with a back button and actions: use [page-header](page-header.md).
+- For an app page, put the heading and actions in a `<header>`.
 - Not for a closing band: [call-to-action](call-to-action.md).
 
 ## Quick start

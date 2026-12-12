@@ -33,11 +33,11 @@ export const RUBY_BLOCK_OPTIONS = {
 /**
  * A page section for sites: an optional eyebrow, a display heading and a lede, then the content.
  * The heading parts enter in sequence and the content rises in the first time the block scrolls
- * into view. Every other block (pricing, FAQ, project grid) is built on it, and any content can go
+ * into view. Every other block (pricing, project grid) is built on it, and any content can go
  * inside one.
  *
  *   <ruby-block eyebrow="Features" heading="Small parts" layout="aside">
- *     <ruby-bento>…</ruby-bento>
+ *     <ruby-grid>…</ruby-grid>
  *   </ruby-block>
  *
  * Extra content for the heading (a button under an aside heading) goes in `[rubyBlockHead]`. The

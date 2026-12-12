@@ -9,4 +9,3 @@ export * from './avatar-group';
 export * from './stat';
 export * from './progress';
 export * from './meter';
-export * from './meta';

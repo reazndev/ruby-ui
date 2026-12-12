@@ -6,7 +6,7 @@ selectors: [ruby-project-grid]
 showcase: /blk-projects
 summary: A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page
 layer: −1 cards; the open dialog is +1
-related: [block-frame, bento-grid, morphing-dialog, expand-gallery]
+related: [block-frame, stack-cluster-grid, morphing-dialog, expand-gallery]
 ---
 
 # Project grid
@@ -19,7 +19,7 @@ its card.
 
 - A portfolio or case-study index on a landing page: covers, titles, tags and a link.
 - Not for a catalogue with prices and stock, or a dense data index: use a [table](table.md).
-- Not for a bento of feature cards with live demos: [bento-grid](bento-grid.md).
+- For feature cards with live demos, lay out the cards in a [grid](stack-cluster-grid.md).
 
 ## Quick start
 

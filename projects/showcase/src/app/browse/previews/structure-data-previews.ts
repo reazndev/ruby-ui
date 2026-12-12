@@ -9,8 +9,6 @@ import {
   RubyDiffLayout,
   RubyDiffView,
   RubyIcon,
-  RubyMeta,
-  RubyMetaItem,
   RubyMeter,
   RubyRoster,
   RubySort,
@@ -22,7 +20,6 @@ import {
   RubyTimelineItem,
   RubyTone,
   rubyBell,
-  rubyClock,
   rubyGitBranch,
   rubyMessageSquare,
   rubyZap,
@@ -182,38 +179,6 @@ export class MeterPreview {
 
   constructor() {
     previewLoop([8, 12, 16, 19, 10].map((v) => () => this.used.set(v)));
-  }
-}
-
-/** Inline metadata led by icons, for one issue and then the next. */
-@Component({
-  selector: 'sc-meta-preview',
-  imports: [RubyMeta, RubyMetaItem],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <span class="t">{{ issue().title }}</span>
-    <ruby-meta>
-      <span rubyMetaItem [icon]="clock">{{ issue().when }}</span>
-      <span rubyMetaItem [icon]="branch">{{ issue().branch }}</span>
-      <span rubyMetaItem [icon]="user">{{ issue().who }}</span>
-      <span rubyMetaItem [icon]="message">{{ issue().comments }}</span>
-    </ruby-meta>
-  `,
-  styles: ':host { display: grid; gap: 6px; width: min(100%, 230px); font-size: 13px; } .t { font-weight: 600; }',
-})
-export class MetaPreview {
-  protected readonly clock = rubyClock;
-  protected readonly branch = rubyGitBranch;
-  protected readonly user = rubyUser;
-  protected readonly message = rubyMessageSquare;
-  private readonly issues = [
-    { title: 'Ship the notch card', when: '2h ago', branch: 'main', who: REVIEWER.first, comments: 4 },
-    { title: 'Table sorting', when: 'Yesterday', branch: 'sort', who: GUEST.first, comments: 11 },
-  ];
-  protected readonly issue = signal(this.issues[0]);
-
-  constructor() {
-    previewLoop(this.issues.map((i) => () => this.issue.set(i)));
   }
 }
 

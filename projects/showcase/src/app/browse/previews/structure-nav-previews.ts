@@ -3,7 +3,6 @@ import {
   RubyBreadcrumbs,
   RubyCrumb,
   RubyIcon,
-  RubyIconButton,
   RubyNavContent,
   RubyNavItem,
   RubyNavLink,
@@ -18,7 +17,6 @@ import {
   RubyTabBarItem,
   RubyToc,
   RubyTocItem,
-  RubyTopBar,
   rubyBell,
   rubyBookmark,
   rubyBox,
@@ -27,7 +25,6 @@ import {
   rubyHouse,
   rubyInbox,
   rubyLayers,
-  rubySearch,
   rubyTerminal,
   rubyUser,
   rubyUsers,
@@ -143,41 +140,6 @@ export class SidebarPreview {
       () => this.collapsed.set(true),
       () => this.active.set('Projects'),
     ]);
-  }
-}
-
-/** A page scrolls under the floating pill: it hides on the way down and comes back on the way up. */
-@Component({
-  selector: 'sc-top-bar-preview',
-  imports: [RubyTopBar, RubyIconButton],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div #page class="page">
-      <ruby-top-bar [scrollTarget]="page">
-        <b>Ruby Labs</b>
-        <button rubyIconButton size="sm" [icon]="search" aria-label="Search"></button>
-      </ruby-top-bar>
-      @for (w of lines; track $index) {
-        <span class="line" [style.width.%]="w"></span>
-      }
-    </div>
-  `,
-  styles: `
-    :host { position: absolute; inset: 0; }
-    .page { display: grid; align-content: start; gap: 14px; height: 100%; padding: 0 14px 14px; box-sizing: border-box; overflow-y: auto; font-size: 13px; }
-    ruby-top-bar { margin-bottom: 4px; }
-    ruby-top-bar button { margin-left: auto; }
-    .line { height: 8px; border-radius: 4px; background: var(--fg-3); opacity: 0.3; }
-  `,
-})
-export class TopBarPreview {
-  protected readonly search = rubySearch;
-  protected readonly lines = Array.from({ length: 24 }, (_, i) => 40 + ((i * 37) % 55));
-  private readonly page = viewChild.required<ElementRef<HTMLElement>>('page');
-
-  constructor() {
-    const scroll = (top: number) => () => this.page().nativeElement.scrollTo({ top, behavior: 'smooth' });
-    previewLoop([scroll(0), scroll(180), scroll(320), scroll(200), scroll(0)]);
   }
 }
 

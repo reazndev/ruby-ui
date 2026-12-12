@@ -6,7 +6,7 @@ selectors: [ruby-sidebar, ruby-sidebar-section, a[rubySidebarItem], button[rubyS
 showcase: /nav-sidebar
 summary: App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell
 layer: "−1 (chrome), 0 (main panel), +1 (active item)"
-related: [top-bar, navigation-menu, tabs, breadcrumbs, mobile-tab-bar]
+related: [navigation-menu, tabs, breadcrumbs, mobile-tab-bar]
 ---
 
 # Sidebar
@@ -19,7 +19,7 @@ drawer on phones, next to the main content.
 - The main navigation of an app with several destinations that stay visible (Inbox, Calendar, Projects).
 - A marketing site or a short header menu: [navigation-menu](navigation-menu.md).
 - Switching views inside one page: [tabs](tabs.md).
-- A sticky header for the main content: [top-bar](top-bar.md) sits inside the main panel.
+- Place a sticky `<header>` inside the main panel for page actions.
 - Phones with only three to five top-level places: [mobile-tab-bar](mobile-tab-bar.md).
 
 ## Quick start

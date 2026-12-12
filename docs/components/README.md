@@ -61,7 +61,7 @@ confused with.
 | Confirm a result that needs no answer | [toast-card](toast-card.md) | [banner](banner.md) |
 | A notice that applies to the whole page or panel | [banner](banner.md) | [inline-alert](inline-alert.md) |
 | A problem or note about one part of the content | [inline-alert](inline-alert.md) | [toast-card](toast-card.md) (it disappears) |
-| A list, table or panel with nothing in it | [empty-state-block](empty-state-block.md) | [state-view](state-view.md) (whole page, errors, not found) |
+| A list, table or panel with nothing in it | [empty-state-block](empty-state-block.md) | a full page with its own heading and recovery action |
 | A state next to a label (online, failed) | [status-dot](status-dot.md) | [badge](badge.md) (counts and short words) |
 | A count or a short status word | [badge](badge.md) | [chip](chip.md) (tags and filters the user adds or removes) |
 
@@ -129,7 +129,7 @@ confused with.
 | [Toggle button](toggle-button.md) | `button[rubyToggleButton]` | A button that stays pressed, for persistent on/off state such as Bold or Mute |
 | [Copy button](copy-button.md) | `button[rubyCopyButton]` | A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens |
 | [Action bar](action-bar.md) | `ruby-action-bar` | A tray of item actions with one tooltip that slides to the hovered or focused action, for message and item actions |
-| [Toolbar](toolbar.md) | `ruby-toolbar`, `[rubyToolbarItem]`, `ruby-toolbar-separator` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars |
+| [Toolbar](toolbar.md) | `ruby-toolbar`, `[rubyToolbarItem]` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars |
 | [Link](link.md) | `a[rubyLink]` | An inline text link with a faint underline that darkens on hover, for navigation inside running text |
 | [Hold-to-confirm button](hold-to-confirm-button.md) | `button[rubyHoldButton]` | A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog |
 | [Floating action button](floating-action-button.md) | `button[rubyFab]` | A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed |
@@ -192,7 +192,6 @@ confused with.
 | [Tabs (joined, pill)](tabs.md) | `ruby-tabs`, `ruby-tab-list`, `[rubyTab]`, `[rubyTabPanel]` | Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them |
 | [Navigation menu](navigation-menu.md) | `ruby-nav-menu`, `ruby-nav-item`, `ng-template[rubyNavContent]`, `[rubyNavLink]`, `[rubyNavScope]` | Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links |
 | [Sidebar](sidebar.md) | `ruby-sidebar`, `ruby-sidebar-section`, `a[rubySidebarItem], button[rubySidebarItem]`, `[rubySidebarTrigger]` | App sidebar with sections and an active item, beside the main content; reach for it for the main navigation of an app shell |
-| [Top bar](top-bar.md) | `ruby-top-bar` | Sticky floating header that hides while the user scrolls down and returns on scroll up; reach for it over long scrolling content |
 | [Breadcrumbs](breadcrumbs.md) | `ruby-breadcrumbs` | The path from the top of the app down to the current page, with the middle folded into a menu when it runs long; reach for it in deep hierarchies |
 | [Pagination](pagination.md) | `ruby-pagination` | Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data |
 | [Stepper](stepper.md) | `ruby-stepper`, `ruby-step` | Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps |
@@ -228,7 +227,6 @@ confused with.
 | [Code block](code-block.md) | `ruby-code-block`, `ruby-code-frame`, `[rubyCodeTokens]` | Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy |
 | [Diff view](diff-view.md) | `ruby-diff` | Added and removed lines with line-number gutters, unified or side by side; reach for it to show a change to code |
 | [Timeline](timeline.md) | `ruby-timeline`, `ruby-timeline-item` | A vertical list of dated events joined by a connector line; reach for it for an activity log or a history of changes |
-| [Key-value inline](key-value-inline.md) | `ruby-meta`, `[rubyMetaItem]` | A row of inline metadata with each item led by an optional icon, such as a time, a branch and an author; reach for it under a title or in a list row |
 | [Relative time](relative-time.md) | `rubyRelativeTime` | A pipe that formats a date as "2h ago" or "in 3 days" and keeps values from the last day ticking; reach for it for any time that reads better relative |
 | [Sparkline](sparkline.md) | `ruby-sparkline` | A tiny smooth trend line with a soft fill and an end dot; reach for it next to a number to show its direction over time |
 | [Hover roster](hover-roster.md) | `ruby-roster`, `ruby-letter-roll` | An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter |
@@ -237,13 +235,12 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
-| [Surface and well](surface-and-well.md) | `[rubySurface]`, `[rubyWell], ruby-well` | A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits |
+| [Surface and well](surface-and-well.md) | `[rubySurface]` | A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits |
 | [Card and notch card](card-and-notch-card.md) | `ruby-card, [rubyCard]`, `[rubyCardAction]` | A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content |
 | [Stack, cluster, grid](stack-cluster-grid.md) | `ruby-stack`, `ruby-cluster`, `ruby-grid` | Spacing-only layout for a column, a wrapping row and an auto-fitting grid on one spacing scale; reach for it instead of hand-written flex and grid CSS |
 | [Separator](separator.md) | `ruby-separator` | A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate |
 | [Scroll area](scroll-area.md) | `ruby-scroll-area` | A scroll container with a thin overlay thumb that shows while scrolling and an edge fade where more content hides; reach for it for any bounded panel or list that scrolls |
 | [Scroll fade](scroll-fade.md) | `[rubyScrollFade]` | A directive that masks the edges of any scroller where more content hides; reach for it on a scroller you style yourself when you don't need the full scroll area |
-| [Bento grid](bento-grid.md) | `ruby-bento`, `[rubyBentoItem]` | A grid of cards with column and row spans that folds to two and then one column as the container narrows; reach for it for dashboard or project tiles of different sizes |
 | [Aspect frame](aspect-frame.md) | `ruby-aspect-frame` | A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video |
 | [Section](section.md) | `ruby-section` | A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel |
 | [Split pane](split-pane.md) | `ruby-split-pane` | Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors |
@@ -259,7 +256,7 @@ confused with.
 | [Skeleton](skeleton.md) | `ruby-skeleton` | A hand-placed loading block with the corner radius of the content it stands in for; use it for placeholders with no markup yet, and auto-skeleton for real content |
 | [Auto skeleton](auto-skeleton.md) | `[rubySkeleton]` | A directive that turns real loading content into its own skeleton, drawing bones over each line, image and control; use it as the default loading state for any region that loads data |
 | [Status dot](status-dot.md) | `ruby-status-dot` | A small colored dot in a tinted ring for a state such as online, building or failed, shown next to a text label |
-| [Empty state block](empty-state-block.md) | `ruby-empty-state` | An icon, one line and one optional action for an empty list, table or panel; use it inside a component, and state view for a whole page |
+| [Empty state block](empty-state-block.md) | `ruby-empty-state` | A short message with an optional icon and action for an empty list, panel or page |
 
 ### Media
 
@@ -271,7 +268,6 @@ confused with.
 | [Lightbox](lightbox.md) | `[rubyLightbox]`, `[rubyLightboxGroup]`, `ruby-lightbox-view` | Opens a thumbnail's photo full screen and morphs it back on close; use it for any image that should open larger, with a group to page through |
 | [Compare slider](compare-slider.md) | `ruby-compare`, `[rubyBefore]`, `[rubyAfter]` | Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side |
 | [Marquee](marquee.md) | `ruby-marquee` | A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers |
-| [Showcase frame](showcase-frame.md) | `ruby-showcase-frame` | A stage that shows a live component with its source a tab or a button away; use it for docs pages and examples |
 | [Expand gallery](expand-gallery.md) | `ruby-expand-gallery` | A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus |
 | [Pinch-off player](pinch-off-player.md) | `ruby-pinch-player` | A play button that grows into a mini player bar and pinches back into the button; use it for a compact clip or track player in a card, row or toolbar |
 
@@ -321,12 +317,10 @@ confused with.
 |---|---|---|
 | [Command menu](command-menu.md) | `ruby-command-menu`, `[rubyCommandTrigger]`, `[rubyCommandOption]` | A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything |
 | [Settings](settings.md) | `ruby-settings-section`, `ruby-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page |
-| [Page header](page-header.md) | `ruby-page-header`, `[rubyPageAction]` | The title, an optional description, one primary action and an overflow menu at the top of a page; reach for it on every page that has a heading |
-| [State view (empty, error, not found)](state-view.md) | `ruby-state-view` | A one-line empty, error or not-found view with one optional action, for a panel or a whole page; reach for it when a view has nothing to show |
 | [Onboarding checklist](onboarding-checklist.md) | `ruby-onboarding-checklist` | A first-use checklist with progress on a card, showing the next step and its action; reach for it on a home screen for a new account with setup steps |
 | [Auth form](auth-form.md) | `ruby-auth-form`, `[rubyAuthBrand]` | Sign in and sign up with an emailed one-time code, on a bare or sunken surface; reach for it on a login page that uses email codes instead of passwords |
 | [Save bar](save-bar.md) | `ruby-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
-| [Theme and motion settings](theme-and-motion-settings.md) | `ruby-appearance-settings` | Theme (system, light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
+| [Theme and motion settings](theme-and-motion-settings.md) | `ruby-appearance-settings` | Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
 
 ### Showpieces
 
@@ -348,7 +342,6 @@ confused with.
 | [Project grid](project-grid.md) | `ruby-project-grid` | A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page |
 | [Pricing](pricing.md) | `ruby-pricing`, `ruby-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
 | [Logos and quotes](logos-and-quotes.md) | `ruby-logo-strip`, `ruby-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
-| [FAQ](faq.md) | `ruby-faq` | A centred accordion of questions and answers with one open at a time; reach for it on a landing or support page where visitors need short answers |
 | [Call to action](call-to-action.md) | `ruby-cta-band` | A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page |
 | [Footer](footer.md) | `ruby-site-footer` | The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site |
 

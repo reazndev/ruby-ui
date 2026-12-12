@@ -4,7 +4,6 @@ import {
   RubyButton,
   RubyCtaBand,
   RubyCtaLook,
-  RubyFaq,
   RubyLogoStrip,
   RubyPricing,
   RubyPricingPeriod,
@@ -13,7 +12,7 @@ import {
   RubySiteFooter,
   rubyArrowRight,
 } from '@reazndev/ruby-ui';
-import { FAQ, FOOTER, LOGOS, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
+import { FOOTER, LOGOS, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
@@ -112,21 +111,6 @@ export class PricingPreview {
   constructor() {
     fitWidth(1040, 0.5);
     previewLoop((['month', 'year'] as const).map((p) => () => this.period.set(p)));
-  }
-}
-
-@Component({
-  selector: 'sc-faq-preview',
-  imports: [RubyFaq],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-faq heading="Questions" [items]="faq" />`,
-  styles: ':host { align-self: start; }',
-})
-export class FaqPreview {
-  protected readonly faq = FAQ.slice(0, 4);
-
-  constructor() {
-    fitWidth(1040, 0.5);
   }
 }
 

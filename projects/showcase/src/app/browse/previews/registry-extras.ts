@@ -20,9 +20,7 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
   'fx-progressive-blur': { load: () => effect().then((m) => m.ProgressiveBlurPreview) },
 
   'pat-settings': { load: () => pattern().then((m) => m.SettingsPreview) },
-  'pat-page-header': { load: () => pattern().then((m) => m.PageHeaderPreview) },
   'pat-save-bar': { load: () => pattern().then((m) => m.SaveBarPreview) },
-  'pat-empty-state': { load: () => pattern().then((m) => m.EmptyStatePreview) },
   'pat-onboarding': { load: () => pattern().then((m) => m.OnboardingPreview) },
   'pat-auth': { load: () => pattern().then((m) => m.AuthPreview) },
   'pat-appearance': { load: () => pattern().then((m) => m.AppearancePreview) },
@@ -41,7 +39,6 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
   'blk-hero': { load: () => block().then((m) => m.HeroPreview) },
   'blk-projects': { load: () => block().then((m) => m.ProjectsPreview) },
   'blk-pricing': { load: () => block().then((m) => m.PricingPreview) },
-  'blk-faq': { load: () => block().then((m) => m.FaqPreview) },
   'blk-cta': { load: () => block().then((m) => m.CtaPreview) },
   'blk-footer': { load: () => block().then((m) => m.FooterPreview) },
 
