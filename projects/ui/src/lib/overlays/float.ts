@@ -2,6 +2,7 @@ import { DestroyRef, ElementRef, InjectionToken, Provider, ValueProvider, afterR
 import { injectOverlay } from 'ng-primitives/portal';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { originFrom } from '../foundations/motion/effects';
+import { easeOut } from '../foundations/motion/easing';
 
 /** App-wide settings for every floating element (menus, popovers, tooltips, hover cards). */
 export interface RuOverlayConfig {
@@ -23,6 +24,9 @@ const RU_OVERLAY_CONFIG = new InjectionToken<RuOverlayConfig>('RuOverlayConfig',
 export function provideRuOverlays(config: RuOverlayConfig): Provider {
   return { provide: RU_OVERLAY_CONFIG, useValue: config };
 }
+
+/** The scale `ru-float-out` (_float.scss) shrinks to. */
+const EXIT_SCALE = 0.96;
 
 /** Space floating-ui keeps between a shifted float and the screen edge. */
 const EDGE_PADDING = 8;
@@ -134,12 +138,32 @@ export function floatMotion(options: FloatMotionOptions = {}): void {
     ];
   });
 
-  // A close during the entrance hands over to the CSS exit from wherever the entrance got to.
+  let closingSince: number | null = null;
   afterRenderEffect(() => {
-    if (!overlay.isClosing()) return;
-    running.forEach((a) => a.commitStyles?.());
-    running.forEach((a) => a.cancel());
-    running = [];
+    if (overlay.isClosing()) {
+      // A close during the entrance hands over to the CSS exit from wherever the entrance got to.
+      running.forEach((a) => a.commitStyles?.());
+      running.forEach((a) => a.cancel());
+      running = [];
+      closingSince = performance.now();
+      return;
+    }
+    if (closingSince === null) return;
+    // Reopened during the exit: ng-primitives cancels the exit, which would jump the float back to
+    // full size. It rises again from where the exit had got to.
+    const exit = motion.ms(RU_DURATION.hover);
+    const p = exit ? easeOut(Math.min(1, (performance.now() - closingSince) / exit)) : 0;
+    closingSince = null;
+    if (!p) return;
+    running = [
+      host.animate(
+        [
+          { opacity: 1 - p, transform: `scale(${1 - (1 - EXIT_SCALE) * p})` },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: exit, easing: RU_EASE.out },
+      ),
+    ];
   });
 
   inject(DestroyRef).onDestroy(() => running.forEach((a) => a.cancel()));

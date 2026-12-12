@@ -1,4 +1,5 @@
 @use '../../../styles/interactions';
+@use '../../../styles/text';
 // The select trigger: a −1 field with a chevron, like a text field.
 .ru-select {
   @include interactions.touch-target;
@@ -30,9 +31,7 @@
 .ru-select-value {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include text.truncate;
 }
 .ru-select-placeholder {
   color: var(--fg-3);

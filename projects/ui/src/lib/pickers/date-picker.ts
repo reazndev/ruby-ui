@@ -92,9 +92,9 @@ export type RuDatePickerLook = 'presets' | 'field' | 'segments';
       <ru-field class="ru-date-segments">
         <ru-segments [specs]="specs()" [values]="parts()" (valuesChange)="typed($event)" [disabled]="isDisabled()" />
         @if (narrow()) {
-          <button type="button" class="ru-date-open" aria-label="Open calendar" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ru-date-open" ruInteractive [ruInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [ruDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
         } @else {
-          <button type="button" class="ru-date-open" aria-label="Open calendar" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ru-date-open" ruInteractive [ruInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [ruPopoverTrigger]="pop" ruPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
         }
       </ru-field>
     } @else if (look() === 'presets') {

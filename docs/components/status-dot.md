@@ -78,7 +78,7 @@ import { RuStatusDot } from '@reazndev/ruby-ui';
 
 - Without `label` the dot is `aria-hidden`, so the text next to it must say the state.
 - With `label` it is `role="img"` with that name.
-- The pulse arc runs at the global speed. At Instant, and when reduced motion starts the speed at
+- The pulse arc runs at the global speed. When `pulse` turns off, the arc stops and fades out. At Instant, and when reduced motion starts the speed at
   Instant, `pulse` has no effect and the dot is still.
 - Color changes ease over the morph duration.
 

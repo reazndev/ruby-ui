@@ -465,7 +465,7 @@ export class RuAutoSkeleton {
     const pieces = revealPieces(this.host, layer);
     const colors = pieces.map((p) => (p.block ? '' : getComputedStyle(p.el).color));
     this.setState('reveal');
-    pieces.forEach((piece, i) => {
+    const arrivals = pieces.map((piece, i) => {
       const options = { duration: enter, delay: spread * revealAt(piece.box, from, width, height), easing: RU_EASE.out, fill: 'backwards' as const };
       const keyframes = piece.block
         ? [{ opacity: 0, filter: `blur(${BLOCK_BLUR}px)` }, { opacity: 1, filter: 'blur(0px)' }]
@@ -474,14 +474,18 @@ export class RuAutoSkeleton {
             { offset: 0.25, color: 'transparent', textShadow: `0 0 ${TEXT_BLUR}px ${colors[i]}` },
             { color: colors[i], textShadow: `0 0 0 transparent` },
           ];
-      this.track(piece.el.animate(keyframes, options));
+      const animation = piece.el.animate(keyframes, options);
+      this.track(animation);
+      return animation;
     });
     // A soft front passes over the bones in step with the pieces: a bone starts to go as its piece
     // starts to come in, and is gone in a hover's time, while the piece eases in behind it.
     const fade = this.motion.ms(RU_DURATION.hover);
     const front = this.sweepFront(layer, from, width, height, spread, fade);
     this.track(front);
-    front.finished.then(() => this.finish(), () => {});
+    // Finish only once the last piece has eased in: finishing cancels whatever is still running.
+    // A cancel (loading again) rejects, and the new state owns the region.
+    Promise.all([front, ...arrivals].map((a) => a.finished)).then(() => this.finish(), () => {});
   }
 
   /**

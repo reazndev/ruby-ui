@@ -92,6 +92,8 @@ export class RuDrawer {
   private readonly ref = injectDialogRef();
   private readonly injector = inject(Injector);
   private readonly snapIndex = signal(0);
+  /** The one pointer that owns the press; a second finger is ignored until it lets go. */
+  private pointer: number | null = null;
   /** At the top snap point the sheet only goes down. */
   private readonly atTop = computed(() => this.snapIndex() >= this.snapPoints().length - 1);
 
@@ -132,7 +134,7 @@ export class RuDrawer {
   }
 
   protected press(e: PointerEvent): void {
-    if (e.button !== 0 || (e.target as Element).closest(NO_DRAG)) return;
+    if (!e.isPrimary || this.pointer !== null || e.button !== 0 || (e.target as Element).closest(NO_DRAG)) return;
     const panel = this.panel().nativeElement;
     const scroller = (e.target as Element).closest('.ru-drawer-content');
     if (scroller && scroller.scrollTop > 0) return;
@@ -140,12 +142,16 @@ export class RuDrawer {
     const start = axis(e);
     const from = this.offset();
     let samples: { t: number; at: number }[] = [{ t: e.timeStamp, at: start }];
+    this.pointer = e.pointerId;
 
     const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== this.pointer) return;
       const delta = axis(ev) - start;
       if (!this.dragging()) {
         if (Math.abs(delta) < DRAG_SLOP) return;
         this.dragging.set(true);
+        // Captured only once it drags: capturing on press would retarget a tap's click to the panel.
+        if (panel.isConnected) panel.setPointerCapture(ev.pointerId);
       }
       const raw = from + delta;
       // Past fully open the panel resists, like pulling a rubber band.
@@ -154,7 +160,9 @@ export class RuDrawer {
     };
     // The finger leaves the panel as soon as it drags, so follow it on the window.
     const win = panel.ownerDocument.defaultView ?? window;
-    const up = () => {
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== this.pointer) return;
+      this.pointer = null;
       win.removeEventListener('pointermove', move);
       win.removeEventListener('pointerup', up);
       win.removeEventListener('pointercancel', up);
