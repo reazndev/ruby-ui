@@ -6,7 +6,7 @@ selectors: [ru-block]
 showcase: /blk-landing
 summary: The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section
 layer: none
-related: [hero, feature-card, pricing, faq, call-to-action, footer]
+related: [hero, pricing, faq, call-to-action, footer]
 ---
 
 # Block frame

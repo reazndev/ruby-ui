@@ -49,7 +49,7 @@ import { ShowcasePage } from '../pages/registry';
 import { watchInView } from './in-view';
 import { PreviewEntry, PreviewState } from './preview';
 
-/** A line icon per sidebar group, for cards without a live preview. */
+/** A line icon per category, for cards without a live preview. */
 const GROUP_GLYPHS: Record<string, RuIconData> = {
   Foundations: ruSun,
   Icons: ruStar,
@@ -68,7 +68,7 @@ const GROUP_GLYPHS: Record<string, RuIconData> = {
   Effects: ruMoon,
   Patterns: ruUser,
   Showpieces: ruMusic,
-  Examples: ruLock,
+  Experimental: ruLock,
   Blocks: ruX,
   Charts: ruChartColumn,
 };
@@ -99,7 +99,9 @@ const GROUP_GLYPHS: Record<string, RuIconData> = {
         </div>
       </div>
       <span class="name">{{ page().title }}</span>
-      <span class="group">{{ page().group }}</span>
+      @if (page().group !== 'Showpieces' && page().group !== 'Experimental') {
+        <span class="group">{{ page().group }}</span>
+      }
       <span ruCardAction class="go" aria-hidden="true"><ru-icon [icon]="arrow" /></span>
     </a>
   `,

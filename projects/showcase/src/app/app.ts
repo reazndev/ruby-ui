@@ -28,6 +28,7 @@ import {
   RuPopoverTrigger,
   RuSearch,
   RuSearchClear,
+  RuScrollFade,
   RuSegmented,
   RuSidebar,
   RuTheme,
@@ -44,18 +45,20 @@ import { filter, map } from 'rxjs';
 import { BROWSE_SEARCH_ID } from './browse/search-id';
 import { isRecent } from './pages/changelog/changelog-data';
 import { LATEST_CHANGES } from './pages/changelog/latest';
-import { PAGES, PAGE_GROUPS, ShowcasePage } from './pages/registry';
+import { COLLECTIONS, FAMILY_BY_PATH, catalogPages } from './pages/catalog';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
 
-const COLLAPSED_KEY = 'sc-collapsed';
+const COLLAPSED_KEY = 'sc-collapsed-collections';
 
 function loadCollapsed(): string[] {
   try {
-    return JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? '[]');
+    const saved = localStorage.getItem(COLLAPSED_KEY);
+    if (saved) return JSON.parse(saved);
   } catch {
-    return [];
+    // Storage can be unavailable in private browsing.
   }
+  return [...COLLECTIONS, 'Foundations'];
 }
 
 function isEditable(target: EventTarget | null): boolean {
@@ -70,6 +73,7 @@ function isEditable(target: EventTarget | null): boolean {
     RouterLink,
     NgTemplateOutlet,
     RU_SIDEBAR,
+    RuScrollFade,
     RuSegmented,
     RuToggle,
     RuIcon,
@@ -121,7 +125,7 @@ function isEditable(target: EventTarget | null): boolean {
                 ruSidebarItem
                 [routerLink]="'/' + page.path"
                 [label]="page.title"
-                [active]="page.path === current()"
+                [active]="page.path === (query().trim() ? current() : family()?.page?.path)"
                 [attr.data-updated]="recentChanges.has(page.path) ? '' : null"
                 [attr.aria-label]="recentChanges.has(page.path) ? page.title + ', updated recently' : null"
               ></a>
@@ -178,7 +182,20 @@ function isEditable(target: EventTarget | null): boolean {
           ruPopoverTriggerPlacement="bottom-end"
         ></button>
       </header>
-      <main id="sc-main" class="content" tabindex="-1"><router-outlet /></main>
+      <main id="sc-main" class="content" tabindex="-1">
+        @if (family(); as active) {
+          @if (active.demos.length > 1) {
+            <div class="variants" ruScrollFade>
+              <ru-segmented [value]="current()" (valueChange)="openDemo($event)" aria-label="Related demos">
+                @for (demo of active.demos; track demo.path) {
+                  <button [ruToggle]="demo.path">{{ demo.title }}</button>
+                }
+              </ru-segmented>
+            </div>
+          }
+        }
+        <router-outlet />
+      </main>
     </ng-template>
 
     <ng-template #palettePanel>
@@ -217,10 +234,6 @@ export class App {
   protected readonly menuIcon = ruMenu;
   protected readonly paletteIcon = ruPalette;
 
-  private readonly groups = PAGE_GROUPS.map((name) => ({ name, pages: PAGES.filter((p) => p.group === name) })).filter(
-    (g) => g.pages.length,
-  );
-
   /** Pages with a changelog entry from the last two weeks get a dot in the sidebar. */
   protected readonly recentChanges = new Set(
     Object.entries(LATEST_CHANGES)
@@ -241,17 +254,22 @@ export class App {
   );
   /** The browse page runs full width with a slim bar; every other page sits in the sidebar shell. */
   protected readonly home = computed(() => this.current() === '');
-  protected readonly firstComponent = PAGES.find((p) => p.group === 'Actions')?.path ?? '';
+  protected readonly firstComponent = catalogPages('').find((item) => item.collection === 'Core')!.page.path;
+  protected readonly family = computed(() => FAMILY_BY_PATH.get(this.current().split('/')[0]));
   protected readonly narrow = inject(RuBreakpoints).isNarrowShell;
 
-  /** Groups whose name or page titles match the filter, holding only the matching pages. */
   protected readonly shownGroups = computed(() => {
-    const q = this.query().trim().toLowerCase();
-    if (!q) return this.groups;
-    return this.groups
-      .map((g) => (g.name.toLowerCase().includes(q) ? g : { ...g, pages: g.pages.filter((p) => p.title.toLowerCase().includes(q)) }))
-      .filter((g) => g.pages.length);
+    const items = catalogPages(this.query());
+    return ['Start', ...COLLECTIONS, 'Foundations'].map((name) => ({
+      name,
+      pages: items.filter((item) => item.collection === name).map((item) => item.page)
+        .sort((a, b) => name === 'Start' ? 0 : a.title.localeCompare(b.title)),
+    })).filter((group) => group.pages.length);
   });
+
+  protected openDemo(path: string | null): void {
+    if (path) void this.router.navigateByUrl('/' + path);
+  }
 
   private readonly sidebar = viewChild(RuSidebar);
   private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filter');
@@ -334,10 +352,19 @@ export class App {
 
   /** Expands the active page's group and scrolls its link into view in the sidebar. */
   private revealActive(): void {
-    const group = PAGES.find((p: ShowcasePage) => p.path === this.current())?.group;
+    const group = this.family()?.collection;
     if (group && this.collapsed().includes(group)) this.setGroupOpen(group, true);
-    afterNextRender(() => this.host.querySelector('.ru-side-item[data-active]')?.scrollIntoView({ block: 'nearest' }), {
-      injector: this.injector,
-    });
+    afterNextRender(() => {
+      this.host.querySelector('.ru-side-item[data-active]')?.scrollIntoView({ block: 'nearest' });
+      const strip = this.host.querySelector<HTMLElement>('.variants');
+      const selected = strip?.querySelector<HTMLElement>('[data-selected]');
+      if (strip && selected) {
+        const item = selected.getBoundingClientRect();
+        const box = strip.getBoundingClientRect();
+        if (item.left < box.left || item.right > box.right) {
+          strip.scrollLeft += item.left - box.left - (box.width - item.width) / 2;
+        }
+      }
+    }, { injector: this.injector });
   }
 }

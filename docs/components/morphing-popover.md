@@ -6,12 +6,12 @@ selectors: [ru-morph-popover]
 showcase: /show-morph-popover
 summary: A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list
 layer: trigger as its button, card +1
-related: [morphing-dialog, popover, dynamic-island]
+related: [morphing-dialog, popover]
 ---
 
 # Morphing popover
 
-A pill or round button that springs open into a card anchored at its own corner, with the content
+A pill or round button that eases open into a card anchored at its own corner, with the content
 fading in after the shape has grown.
 
 ## Use it when / not when
@@ -94,7 +94,7 @@ import { RuMorphPopover, ruShare } from '@reazndev/ruby-ui';
 - Focus moves into the card and is trapped (CDK). Escape, an outside pointer press or the close
   button fold it back and return focus to the trigger.
 - Give icon-only content its own labels (`aria-label` on each icon button), as the showcase does.
-- Motion: the shell springs from the trigger's box to the card (corner radius goes from pill to the
+- Motion: the shell slides from the trigger's box to the card (corner radius goes from pill to the
   card radius), the content fades in at 55% of the way, and the close runs back along the same
   path with the content leaving first. Everything scales with the global speed; at Instant the
   card appears at once.

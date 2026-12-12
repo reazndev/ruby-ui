@@ -208,14 +208,14 @@ export class RuTagInput {
     this.inputEl().nativeElement.value = '';
   }
 
-  /** A short sideways shake on the chip that already holds this tag. */
+  /** Highlight the existing chip when a tag repeats. */
   private nudge(index: number): void {
     const el = this.chipEls()[index]?.nativeElement;
     if (!el || this.motion.instant()) return;
     el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     el.animate(
-      [{ transform: 'none' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(-2px)' }, { transform: 'none' }],
-      { duration: this.motion.ms(RU_DURATION.morph), easing: RU_EASE.io },
+      [{ opacity: 0.5 }, { opacity: 1 }],
+      { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out },
     );
   }
 }

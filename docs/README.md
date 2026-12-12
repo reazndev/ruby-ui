@@ -18,11 +18,21 @@ Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
 [consistency-review.md](consistency-review.md), [mobile-review.md](mobile-review.md),
 [sketch-parity.md](sketch-parity.md).
 
+## Browsing components
+
+Core groups related controls under one entry. Use the switcher above a demo to see other versions.
+Showpieces includes full examples such as the landing page and sign-up flow, plus Hover roster.
+Experimental collects motion and pixel effects. The sidebar lists Foundations separately.
+Search covers all collections and opens matching variants directly.
+
+Each demo keeps its route in `projects/showcase/src/app/pages/registry.ts`. List related paths
+in the main page's `variants` array, in switcher order. The first page determines the collection.
+
 ## Where things stand
 
 The picks in `picks.md` are applied: every component has its chosen version, and where several
 were kept they are named options with a default. Run `npm start` and open
-http://localhost:4200/review to check each pick request against a live preview.
+http://localhost:4200 to browse the live examples.
 
 `api.md` is generated from the `input()`, `model()` and `output()` declarations. After changing
 inputs, run `node sketch/tools/api-docs/extract.cjs && node sketch/tools/api-docs/gen.cjs`. The same

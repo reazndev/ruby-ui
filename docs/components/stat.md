@@ -84,8 +84,8 @@ protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency
 - The trend's direction is an icon only. Screen readers hear the size of the change, not its sign.
   If the sign matters, say it in the text (for example "up 12.4% vs last week").
 - The goal bar is a progressbar labelled "Goal"; the goal line is visible text.
-- Motion: the value rolls to a new number, the arrow turns on a spring when the direction flips, and
-  the goal bar springs to its value. The global speed applies.
+- Motion: the value rolls to a new number, the arrow turns with ease-out when the direction flips, and
+  the goal bar slides to its value. The global speed applies.
 
 ## Gotchas
 

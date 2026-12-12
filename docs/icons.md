@@ -141,7 +141,7 @@ Instant (speed 0, and the default under `prefers-reduced-motion`) the icon swaps
 | `draw` | Appearing, it draws on from its start. Vanishing, it draws off back into its start. Uses ease-out on and ease-in-out off in every style. |
 | `grow` | Appearing, it grows from its middle (the middle anchor of an open stroke, the centre of a closed one). Vanishing, it shrinks into it. |
 
-Only strokes that stay may overshoot: appearing and vanishing strokes use ease-in-out (ease-out
+All strokes stop at their targets. Appearing and vanishing strokes use ease-in-out (ease-out
 for drawing on) in every style, since a stroke that shrank past nothing would turn inside out.
 Growing strokes fade by size and drawn strokes fade over the last quarter of their length, so
 neither lingers as a dot. A drawn stroke starts appearing at 35% of the morph and a vanishing
@@ -154,8 +154,8 @@ elements, twice the strokes of an icon.
 | `morph` | Curve | Strokes left over | Timing |
 | --- | --- | --- | --- |
 | `ease` | ease-in-out | grow and shrink | all at once |
-| `spring` | the calm spring (`RuMotion.spring`) | grow and shrink | all at once |
-| `stagger` | the bouncy spring (`RuMotion.bouncy`, about 10% overshoot) | draw on and off | each stroke 12% of the morph after the one before (at most 24%); 1.25 × the duration |
+| `spring` | ease-out | grow and shrink | all at once |
+| `stagger` | ease-out | draw on and off | each stroke 12% of the morph after the one before (at most 24%); 1.25 × the duration |
 
 `stagger` is the Skiper99 look: strokes pass their target and settle, the second stroke starts a
 beat later, and new strokes draw on.
@@ -205,10 +205,10 @@ every change morphs (in the `stagger` style by default).
 | `idle` | `icon` | none |
 | `busy` | loader-circle, spinning one turn per `ms(800)` | When it ends, the spinner keeps turning to the next full turn at least half a turn away, starting at the speed it spun at, so it lands upright without a jerk. |
 | `done` | check | pops as it lands |
-| `error` | x | shakes (−15°, +5°, −2°, rest) |
+| `error` | x | tilts once and eases upright |
 
-`play()` runs a one-off reaction: `ring` (a damped swing about the top), `fly` (out to the top
-right, back in from the bottom left), `spin` (one turn), `pop` (squash and overshoot) or `shake`.
+`play()` runs a one-off reaction: `ring` (a single tilt about the top), `fly` (out to the top
+right, back in from the bottom left), `spin` (one turn), `pop` (grow to full size) or `shake`.
 By default it follows the icon: bell rings, send flies, refresh-cw and rotate-cw spin, and
 anything else pops. Reactions animate the host and the spinner animates the inner icon, so they
 combine. All of it scales with the motion speed and does nothing at Instant.

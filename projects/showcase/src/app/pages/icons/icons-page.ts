@@ -231,8 +231,8 @@ const SOURCES: readonly { key: RuIconSource; label: string; short: string }[] = 
               <ru-slider [(value)]="stroke" [min]="0.5" [max]="3" [step]="0.25" label="Stroke" />
               <span aria-hidden="true">Morph</span>
               <ru-segmented aria-label="Morph style" [value]="morph()" (valueChange)="$event && morph.set($any($event))">
-                <button ruToggle="ease">Ease</button>
-                <button ruToggle="spring">Spring</button>
+                <button ruToggle="ease">Ease in and out</button>
+                <button ruToggle="spring">Ease out</button>
                 <button ruToggle="stagger">Stagger</button>
               </ru-segmented>
             </div>

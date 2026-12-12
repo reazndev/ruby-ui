@@ -6,7 +6,7 @@ selectors: [[ruTilt], [ruSpotlight]]
 showcase: /fx-pointer
 summary: Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen
 layer: none
-related: [feature-card, project-grid, shape, in-view-and-stagger]
+related: [project-grid, shape, in-view-and-stagger]
 ---
 # Tilt, spotlight, magnetic
 
@@ -76,7 +76,7 @@ import { RuSpotlight, RuTilt } from '@reazndev/ruby-ui';
 
 - Both effects are decoration. Nothing in them conveys state, so no ARIA is added.
 - Touch input is ignored. Pen counts as a pointer.
-- Tilt follows the pointer on a quick ease-out and springs back when it leaves.
+- Tilt follows the pointer on a quick ease-out and eases back when it leaves.
 - The spotlight fades in over the hover duration.
 - At Instant tilt does not move. The spotlight still follows the pointer and appears at once.
 

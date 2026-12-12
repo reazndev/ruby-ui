@@ -1,6 +1,5 @@
 // Theme-independent tokens: knobs, type, motion, focus and the z-index scale.
 // Values are the Linear preset (docs/design.md). Colors and paint live in _theme.scss.
-@use 'sass:math';
 @use 'sass:list';
 
 // Knobs. Radius, smoothing and depth stay tokens so the look can change later.
@@ -49,29 +48,9 @@ $z: (
   'toast': 60,
 );
 
-// A damped spring sampled into CSS linear(): the same curve as springEasing() in spring.ts,
-// so CSS transitions and the Web Animations API share one spring.
-@function spring($bounce: 0.12) {
-  $z: math.max(0.08, 1 - $bounce);
-  $w: 9;
-  @if $z < 1 {
-    $w: math.div(6.6, $z);
-  }
-  $wd: $w * math.sqrt(math.max(0, 1 - $z * $z));
-  $points: ();
-  @for $i from 0 through 48 {
-    $t: math.div($i, 48);
-    $p: 1;
-    @if $i < 48 {
-      @if $z >= 1 {
-        $p: 1 - (1 + $w * $t) * math.pow(math.$e, -$w * $t);
-      } @else {
-        $p: 1 - math.pow(math.$e, -$z * $w * $t) * (math.cos($wd * $t) + math.div($z * $w, $wd) * math.sin($wd * $t));
-      }
-    }
-    $points: list.append($points, math.div(math.round($p * 10000), 10000), $separator: comma);
-  }
-  @return linear(#{$points});
+// Keep the public Sass helper for styles that still call tokens.spring().
+@function spring($bounce: 0) {
+  @return var(--ease-out);
 }
 
 @mixin emit($map, $prefix: '') {
@@ -91,14 +70,9 @@ $z: (
   }
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  // Calm spring for thumbs, menus and toasts; bouncy spring (~10% overshoot) for toggles and the
-  // accordion. Same bounces as RU_BOUNCE in spring.ts.
+  // Compatibility aliases for existing component and application styles.
   --ease-spring: var(--ease-out);
   --ease-bounce: var(--ease-out);
-  @supports (transition-timing-function: linear(0, 1)) {
-    --ease-spring: #{spring(0.12)};
-    --ease-bounce: #{spring(0.42)};
-  }
 
   @each $value in $space {
     --space-#{list.index($space, $value) - 1}: #{$value};

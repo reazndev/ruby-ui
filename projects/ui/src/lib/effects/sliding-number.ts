@@ -81,8 +81,8 @@ function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
  * A formatted number whose digits roll to each new value. Any `Intl.NumberFormat` options work
  * (currency, percent, compact, units, sign display): digits keep their place around the decimal
  * point, digits entering or leaving grow and shrink the width, and symbols (K → M, + → −)
- * cross-fade in place. A column springs from wherever it is with the speed it has, so a fast
- * counter keeps rolling smoothly. Tabular figures; screen readers get the formatted value, and
+ * cross-fade in place. Each column rolls from its current position to the next digit.
+ * Tabular figures; screen readers get the formatted value, and
  * changes are announced politely. At Instant the new value shows immediately.
  *
  *   <ru-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />

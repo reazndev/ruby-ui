@@ -1,27 +1,19 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChildren } from '@angular/core';
 import {
-  RuBento,
-  RuBentoItem,
-  RuBlock,
   RuBlockLayout,
   RuButton,
   RuCtaBand,
   RuCtaLook,
-  RuSpinner,
   RuFaq,
-  RuFeatureCard,
   RuLogoStrip,
   RuPricing,
   RuPricingPeriod,
   RuProjectGrid,
   RuProjectGridLook,
-  RuQuotes,
   RuSiteFooter,
-  RuSlidingNumber,
-  RuSwitch,
   ruArrowRight,
 } from '@reazndev/ruby-ui';
-import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../../pages/blk-shared/blk-data';
+import { FAQ, FOOTER, LOGOS, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
@@ -93,53 +85,6 @@ export class LandingPreview {
   }
 }
 
-/** A feature bento whose demos play: a number slides, a switch flips, a spinner waits. */
-@Component({
-  selector: 'sc-bento-preview',
-  imports: [RuBlock, RuBento, RuBentoItem, RuFeatureCard, RuSlidingNumber, RuSwitch, RuSpinner],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-block eyebrow="Features" heading="Small parts you feel everywhere" [layout]="layout()">
-      <ru-bento rowHeight="210px" [columns]="3">
-        <ru-feature-card ruBentoItem [rows]="2" heading="Numbers that slide" text="Each digit rolls on its own.">
-          <ru-sliding-number class="big" [value]="stars()" />
-        </ru-feature-card>
-        <ru-feature-card ruBentoItem [cols]="2" heading="Springs, not toggles" text="Thumbs land with a little give.">
-          <ru-switch [checked]="on()">Auto-deploy</ru-switch>
-        </ru-feature-card>
-        <ru-feature-card ruBentoItem [cols]="2" heading="Quiet loading" text="A spinner that waits calmly.">
-          <ru-spinner [size]="28" />
-        </ru-feature-card>
-      </ru-bento>
-    </ru-block>
-  `,
-  styles: `
-    :host { align-self: start; }
-    .big { font-size: 64px; font-weight: 650; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-  `,
-})
-export class BentoPreview {
-  protected readonly layout = signal<RuBlockLayout>('stacked');
-  protected readonly stars = signal(2481);
-  protected readonly on = signal(true);
-
-  constructor() {
-    fitWidth(1040, 0.5);
-    previewLoop([
-      () => {
-        this.stars.set(2481);
-        this.on.set(true);
-        this.layout.set('stacked');
-      },
-      () => this.stars.set(2496),
-      () => this.on.set(false),
-      () => this.stars.set(2510),
-      () => this.layout.set('aside'),
-      () => this.on.set(true),
-    ]);
-  }
-}
-
 /** The project grid in its three looks: expand gallery, tilt covers and index rows. */
 @Component({
   selector: 'sc-projects-preview',
@@ -173,24 +118,6 @@ export class PricingPreview {
   constructor() {
     fitWidth(1040, 0.5);
     previewLoop((['month', 'year'] as const).map((p) => () => this.period.set(p)));
-  }
-}
-
-/** The quote rail drifts by itself; the heading moves between stacked and aside. */
-@Component({
-  selector: 'sc-social-preview',
-  imports: [RuQuotes],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-quotes eyebrow="Kind words" heading="Teams ship with it" [layout]="layout()" [quotes]="quotes" />`,
-  styles: ':host { align-self: start; }',
-})
-export class SocialPreview {
-  protected readonly quotes = QUOTES;
-  protected readonly layout = signal<RuBlockLayout>('stacked');
-
-  constructor() {
-    fitWidth(1040, 0.5);
-    previewLoop(layouts((l) => this.layout.set(l)), 3200);
   }
 }
 

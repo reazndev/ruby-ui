@@ -107,7 +107,7 @@ ref.update({ title: 'Deployed', status: 'success' });
 - The toast region is a polite live region. `danger` is announced assertively.
 - Keyboard focus inside a toast opens the stack and pauses the timers, so every message can be read
   (WCAG 2.2.1). Hover does the same.
-- Motion: a new toast enters from its edge on the spring, with a short blur. Older toasts tuck behind
+- Motion: a new toast enters from its edge with ease-out, with a short blur. Older toasts tuck behind
   the newest one. A toast leaves toward its edge, or along the swipe.
 - The dismiss button sits at the end of the pill, shows on hover or focus and is labelled "Dismiss". It keeps its space while hidden, so nothing shifts.
 

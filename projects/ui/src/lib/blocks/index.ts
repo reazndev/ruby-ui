@@ -1,6 +1,5 @@
 export * from './block';
 export * from './hero';
-export * from './feature-card';
 export * from './project-grid';
 export * from './pricing';
 export * from './quotes';

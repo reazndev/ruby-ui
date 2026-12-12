@@ -40,9 +40,7 @@ sc-browse-card {
     font-size: 14px;
     font-weight: 600;
     color: var(--fg);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
 
   .group {

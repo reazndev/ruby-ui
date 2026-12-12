@@ -83,7 +83,7 @@ No inputs. What moves:
 ## Accessibility and motion
 
 - Order changes are silent to screen readers. Announce a change that matters.
-- Motion: the spring on the calm curve, over the morph duration. The motion blur peaks at 1.2 px on
+- Motion: ease-out over the morph duration. The motion blur peaks at 1.2 px on
   text and 1.8 px on bare surfaces.
 - A window resize applies at once. At Instant nothing animates.
 

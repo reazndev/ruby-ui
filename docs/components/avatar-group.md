@@ -82,7 +82,7 @@ protected readonly team: RuAvatarPerson[] = [
 - Each avatar has a tooltip with the person's name; the "+n" avatar reads "n more".
 - Keyboard focus fans the stack. A click's focus does not.
 - The component sets no name for the group: give it an `aria-label`, such as "Assignees".
-- Motion: the stack fans on a spring, one avatar a beat after the other, and the tooltip glides
+- Motion: the stack fans with ease-out, one avatar a beat after the other, and the tooltip glides
   between them. The global speed applies.
 
 ## Gotchas

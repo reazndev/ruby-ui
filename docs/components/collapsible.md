@@ -51,7 +51,7 @@ import { RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon, ruCh
 - `[(open)]`: two-way open state. Leave it unbound for an uncontrolled collapsible.
 - `defaultOpen`: starts open without binding state.
 - `disabled`: the trigger dims and stops toggling.
-- `.ru-chevron`: give an icon inside the trigger this class and it turns over with the spring
+- `.ru-chevron`: give an icon inside the trigger this class and it turns over with ease-out
   when open. It is a class, not an input.
 
 ## Patterns
@@ -87,7 +87,7 @@ import { RuCollapsible, RuCollapsibleTrigger, RuCollapsibleContent, RuIcon, ruCh
   ng-primitives. Use a real `<button>` as the trigger.
 - Closed content is hidden with `until-found`, so browser find-in-page can still open it.
 - Motion: height animates with `ruAnimateHeight`, the content fades and unblurs on open and
-  blurs out on close, the chevron turns with the spring. All of it follows the global speed and
+  blurs out on close, the chevron turns with ease-out. All of it follows the global speed and
   is instant at speed 0.
 
 ## Gotchas

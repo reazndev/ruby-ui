@@ -73,7 +73,7 @@ activate(id: string) {
 - `ru-option-list` `rest`: the option the highlight rests on while the list is quiet.
 - `ru-option-content` `mark`: `check` (trailing check, single choice), `box` (leading box, several),
   `none`. `query` bolds the matching letters of the label.
-- `ru-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a quiet thumb springs
+- `ru-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a quiet thumb slides
   to the focused segment). It is two-way bound through `values`.
 
 ## Patterns
@@ -90,14 +90,14 @@ activate(id: string) {
 
 - Keep one highlight per list. Do not add per-row fills on top of it.
 - Use `tint` where rows show checkboxes (the multi-select `count` look); `pill` for single-choice lists and chip-style multi-select.
-- Do not style the highlight yourself. It springs and follows the pointer; a custom fill fights that.
+- Do not style the highlight yourself. It follows the pointer; a custom fill fights that.
 
 ## Accessibility and motion
 
 - The primitive owns the keyboard, the active option and `role="option"`. Do not add key handlers to
   the list.
 - A press in a gap between rows does not move focus out of the list.
-- The highlight springs to the active option and follows the pointer to the nearest row, so the
+- The highlight slides to the active option and follows the pointer to the nearest row, so the
   gaps between rows are never dead.
 - Near the edge the list scrolls the active option clear of the fade, but not while the pointer
   is moving.

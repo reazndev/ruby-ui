@@ -17,7 +17,7 @@ const APPS: RuDockItem[] = [
   imports: [SC_KIT, RuDock],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Dock" lede="Icons swell toward the pointer; a click launches with a hop.">
+    <sc-page title="Dock" lede="Icons grow as the pointer approaches.">
       <sc-section>
         <ru-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
       </sc-section>

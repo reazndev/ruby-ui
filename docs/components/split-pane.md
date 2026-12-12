@@ -88,7 +88,7 @@ import { RuSplitPane } from '@reazndev/ruby-ui';
 - Keys: arrows step 2%, Shift with an arrow steps 10%, Home and End go to the limits (the first and
   last stop when `snaps` is set). Enter or a double-click returns to the size the pane started at.
 - Pointer: hovering shows a grip that follows the pointer. Dragging shows the split in percent.
-- Motion: while dragging there is no transition. On release the start pane springs to a snap stop at
+- Motion: while dragging there is no transition. On release the start pane slides to a snap stop at
   the morph speed.
 
 ## Gotchas

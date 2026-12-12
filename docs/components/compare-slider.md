@@ -84,7 +84,7 @@ import { RuAfter, RuBefore, RuCompare } from '@reazndev/ruby-ui';
 - Set `label` on the handle. The default "Compare" says nothing about the photos.
 - Both images need `alt`; the before and after are both in the reading order.
 - Pointer: drag anywhere on the photo. On touch, a horizontal drag moves the handle and a vertical one scrolls the page.
-- Motion: a click or key press glides the split with a calm spring, retargeted mid-glide without a jump. Dragging follows the pointer exactly. The notch around the handle follows it. At Instant it jumps.
+- Motion: a click or key press glides the split with ease-out, retargeted mid-glide without a jump. Dragging follows the pointer exactly. The notch around the handle follows it. At Instant it jumps.
 
 ## Gotchas
 

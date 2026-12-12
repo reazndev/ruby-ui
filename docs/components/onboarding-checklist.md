@@ -11,7 +11,7 @@ related: [progress, step-track, stepper, banner, toast-card]
 
 # Onboarding checklist
 
-A first-use card: a heading, a done count and a list of setup steps. The next step is open with its action, and a finished step checks off with a spring.
+A first-use card: a heading, a done count and a list of setup steps. The next step is open with its action, and a finished step checks off.
 
 ## Use it when / not when
 
@@ -79,7 +79,7 @@ onInvited() {
 
 - The count reads "x of y done". The ring is labelled "Setup progress"; the step track is labelled "Steps" and names each step, with ", done" when finished.
 - In the list look each step is a collapsible button: Enter and Space open it. Finished steps cannot be collapsed.
-- Motion: only steps that turn done during the session play the check. The mark pops with a spring, the progress and count move, and the next step comes up with a content swap. Steps done at first render do not animate.
+- Motion: only steps that turn done during the session play the check. The mark pops into place, the progress and count move, and the next step comes up with a content swap. Steps done at first render do not animate.
 
 ## Gotchas
 

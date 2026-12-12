@@ -85,7 +85,7 @@ The legend sits beside the ring, not above it.
 
 - Screen readers get the summary and a data table with each slice's value.
 - Pointer or arrow focus moves the active slice; the centre and the other slices update.
-- On first view the arcs grow in on the calm spring; the centre number slides when it changes. At
+- On first view the arcs grow in with ease-out; the centre number slides when it changes. At
   Instant everything appears at once.
 
 ## Gotchas

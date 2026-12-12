@@ -76,8 +76,8 @@ function runOutline(run: readonly Span[], top: number, bottom: number, join: num
  * Joined group: the targets merged into outlines. Boxes that touch become one outline, with
  * straight joins where widths match and concave `--join-radius` (8px) corners where they step.
  * Boxes apart get their own outlines, and the corners facing a gap round off as it opens, reaching
- * each box's own radius at `--split-gap` (10px) and overshooting a little past it. So a component
- * animates only the gaps, and the corners follow on the same spring. Stacks vertically or side by
+ * each box's own radius at `--split-gap` (10px). A component
+ * animates only the gaps, and the corners follow the same curve. Stacks vertically or side by
  * side, whichever way the boxes spread. Used by the split accordion and joined button groups.
  */
 export const groupShape: ShapeKind = (ctx) => {
@@ -86,7 +86,7 @@ export const groupShape: ShapeKind = (ctx) => {
   const parts = ctx.targets.map((b) => toSpan(b, swap)).sort((a, b) => a.y0 - b.y0);
   const split = Math.max(1, ctx.length('--split-gap', 10));
   const join = ctx.length('--join-radius', 8);
-  const rounding = (gap: number) => Math.min(1.25, Math.max(0, gap / split));
+  const rounding = (gap: number) => Math.min(1, Math.max(0, gap / split));
   const runs = parts.reduce<Span[][]>((acc, part, i) => {
     if (i && part.y0 - parts[i - 1].y1 <= JOIN) acc[acc.length - 1].push(part);
     else acc.push([part]);
@@ -103,8 +103,7 @@ export const groupShape: ShapeKind = (ctx) => {
  * Bridge: the first two targets joined by a neck with concave corners, a smooth waist. `--neck` is
  * the neck's width (default half the narrower box); below 0.5px the bridge snaps into two outlines.
  * The waist curves fill the gap between the boxes (`--neck-radius`, default half the gap). Boxes
- * that touch merge as in a group. For a pinch-off, spring `--neck` with `RuShape.animateTo()` to a
- * little below 0 (say −12), so the bounce can't rejoin the halves after they snap.
+ * that touch merge as in a group. For a pinch-off, animate `--neck` to zero with `RuShape.animateTo()`.
  */
 export const bridgeShape: ShapeKind = (ctx) => {
   if (ctx.targets.length < 2) return groupShape(ctx);

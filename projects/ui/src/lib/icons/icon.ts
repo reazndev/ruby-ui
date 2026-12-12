@@ -12,17 +12,16 @@ import {
   untracked,
   viewChildren,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { cubicBezierEasing, linearEasing } from './easing';
+import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { easeIo, easeOut } from '../foundations/motion/easing';
 import { RU_ICON_STROKES, RuIconData, RuIconDrawing, RuIconSource } from './format';
 import { hintFor } from './hints';
 import { RuIconSet, iconDrawing } from './icon-set';
 import { MorphStyle, Shape, iconShape, morphFrame, pathData, planMorph } from './morph';
 
-const easeIo = cubicBezierEasing(RU_EASE.io);
 /** Path elements: a morph can split strokes (eye to eye-off), so it may draw more than an icon has. */
 const SLOTS = Array.from({ length: RU_ICON_STROKES * 2 }, (_, i) => i);
-/** The stagger style runs a little longer, so the delayed strokes still get the whole spring. */
+/** The stagger style runs a little longer, so the delayed strokes still finish their motion. */
 const STAGGER_STRETCH = 1.25;
 
 /**
@@ -88,9 +87,8 @@ const STAGGER_STRETCH = 1.25;
 export class RuIcon {
   readonly icon = input.required<RuIconData>();
   /**
-   * How a change of `icon` moves: `ease` on the ease-in-out curve; `spring` overshoots a little
-   * and settles; `stagger` springs with a bounce, starts each stroke a beat after the one before
-   * and draws new strokes on.
+   * `ease` uses ease-in-out. The legacy `spring` style uses ease-out.
+   * `stagger` eases out each stroke with a short delay between strokes.
    */
   readonly morph = input<MorphStyle>('ease');
   /** Draws the icon inside a raised circle, 2em across. */
@@ -106,8 +104,6 @@ export class RuIcon {
 
   private readonly motion = inject(RuMotion);
   private readonly strokes = viewChildren<ElementRef<SVGPathElement>>('stroke');
-  private readonly springEase = linearEasing(this.motion.spring);
-  private readonly bouncyEase = linearEasing(this.motion.bouncy);
   protected readonly slots = SLOTS;
 
   /** The icon at rest. It changes only when a morph ends, so bindings never fight the animation. */
@@ -153,8 +149,7 @@ export class RuIcon {
         ? hintFor(from.icon.name, icon.name)
         : undefined;
     const morph = planMorph(this.current, target, style, hint);
-    const ease =
-      style === 'spring' ? this.springEase : style === 'stagger' ? this.bouncyEase : easeIo;
+    const ease = style === 'ease' ? easeIo : easeOut;
     const length = style === 'stagger' ? duration * STAGGER_STRETCH : duration;
     this.resting = undefined;
     const start = performance.now();

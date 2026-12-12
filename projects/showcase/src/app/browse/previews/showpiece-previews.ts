@@ -2,72 +2,18 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import {
   RuAttachment,
   RuButton,
-  RuProgress,
-  RuIcon,
   RuIconButton,
-  RuIsland,
-  RuIslandState,
   RuLineChart,
   RuMorphPopover,
   RuPromptComposer,
-  RuWaveform,
   ruCopy,
   ruLink,
   ruMail,
   ruMessageCircle,
   ruPaperclip,
-  ruPhone,
   ruShare,
-  ruUpload,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
-
-/** The island hangs from the top edge and morphs between a call, an upload and rest. */
-@Component({
-  selector: 'sc-island-preview',
-  imports: [RuIsland, RuIslandState, RuIcon, RuWaveform, RuProgress],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-island [state]="state()">
-      <ng-template ruIslandState="live">
-        <span class="row"><ru-icon class="ok" [icon]="phone" /><span class="time">0:42</span><ru-waveform class="ok" [bars]="5" /></span>
-      </ng-template>
-      <ng-template ruIslandState="progress">
-        <span class="row">
-          <ru-progress variant="ring" [value]="upload()" [size]="27" aria-label="Upload" />
-          <span>Uploading</span>
-          <span class="time">{{ upload() }}%</span>
-        </span>
-      </ng-template>
-    </ru-island>
-  `,
-  styles: `
-    :host { position: absolute; inset: 0 0 auto; display: flex; justify-content: center; }
-    .row { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; white-space: nowrap; }
-    .time { font-variant-numeric: tabular-nums; opacity: 0.7; }
-    .ok { color: var(--success); }
-    .rec { color: var(--danger); }
-  `,
-})
-export class IslandPreview {
-  protected readonly phone = ruPhone;
-  protected readonly uploadIcon = ruUpload;
-  protected readonly state = signal('idle');
-  protected readonly upload = signal(24);
-
-  constructor() {
-    previewLoop([
-      () => this.state.set('idle'),
-      () => this.state.set('live'),
-      () => {
-        this.upload.set(24);
-        this.state.set('progress');
-        return 1100;
-      },
-      () => this.upload.set(68),
-    ]);
-  }
-}
 
 /** The Share button grows into its popover and folds back. */
 @Component({

@@ -15,11 +15,9 @@ import {
   RuSaveBar,
   RuStateView,
   RuSwitch,
-  ruArrowLeft,
   ruCopy,
   ruDownload,
   ruPlus,
-  ruRotateCw,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
@@ -166,50 +164,6 @@ export class EmptyStatePreview {
 
   constructor() {
     previewLoop(EMPTY.map((_, i) => () => this.index.set(i)));
-  }
-}
-
-/** Retry spins, the line says it is trying, and the load fails again. */
-@Component({
-  selector: 'sc-error-state-preview',
-  imports: [RuStateView, RuButton],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-state-view [heading]="busy() ? 'Trying again' : 'Couldn’t load issues'">
-      <button ruButton size="sm" [icon]="retry" [loading]="busy()">Retry</button>
-    </ru-state-view>
-  `,
-  styles: ':host { width: min(100%, 260px); }',
-})
-export class ErrorStatePreview {
-  protected readonly retry = ruRotateCw;
-  protected readonly busy = signal(false);
-
-  constructor() {
-    previewLoop([() => this.busy.set(false), () => {
-      this.busy.set(true);
-      return 1600;
-    }]);
-  }
-}
-
-/** A miniature of the whole 404 page: it is a page, not something that moves. */
-@Component({
-  selector: 'sc-not-found-preview',
-  imports: [RuStateView, RuButton],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ru-state-view code="404" heading="This page doesn’t exist">
-      <button ruButton [icon]="back">Go home</button>
-    </ru-state-view>
-  `,
-  styles: ':host { align-self: center; }',
-})
-export class NotFoundPreview {
-  protected readonly back = ruArrowLeft;
-
-  constructor() {
-    fitWidth(420, 0.6);
   }
 }
 

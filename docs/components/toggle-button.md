@@ -56,7 +56,7 @@ Bind with `[(selected)]` so clicks update your state.
 | On: raised +1 control cap, full ink | The state is set. Adjacent on toggles in a toolbar fuse into one shape |
 
 - `iconOnly`: a square icon button. Give it an `aria-label`.
-- `icon` with `iconOn`: while selected the icon morphs on the spring to `iconOn`. Without `iconOn`
+- `icon` with `iconOn`: while selected the icon morphs with ease-out to `iconOn`. Without `iconOn`
   it keeps `icon`.
 - `size`: `sm`, `md` (default), `lg`.
 
@@ -85,7 +85,7 @@ Bind with `[(selected)]` so clicks update your state.
 
 - ng-primitives toggle gives `aria-pressed`, `data-selected`, keyboard activation and focus.
 - `iconOnly` needs an `aria-label`. Do not project text into an icon-only toggle.
-- Motion: the on state rises into the control cap; the icon morphs on the spring when `iconOn` is
+- Motion: the on state rises into the control cap; the icon morphs with ease-out when `iconOn` is
   set; hover and press follow the Button rules.
 
 ## Gotchas

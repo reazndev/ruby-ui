@@ -47,7 +47,7 @@ import { RuOtp } from '@reazndev/ruby-ui';
 | `group` | 3 | Characters per group, with a gap between groups. `0` for one unbroken row |
 | `pattern` | `[0-9]` | A regex that one character must match. Numeric pattern gives a numeric keypad; any other gives text |
 | `placeholder` | empty | Shown in the empty cells |
-| `invalid` | false | Shows the cells in the danger colour and shakes them once, for a rejected code |
+| `invalid` | false | Shows the cells in the danger colour for a rejected code |
 | `busy` | false | The code is being checked: the cells close into one bar with a sweeping light and take no input |
 | `disabled` | false | Locks the cells |
 
@@ -74,7 +74,7 @@ import { RuOtp } from '@reazndev/ruby-ui';
 - Use the default 6 cells in groups of 3 for a 6-digit code, so it reads as one code.
 - Pair `invalid` with a message: colour alone does not say what went wrong.
 - Set `busy` and `invalid` in the same change when a check fails, so the bar opens back into
-  cells as they shake.
+  cells in the danger colour.
 - After a rejected code, clear `value` so the user types the next attempt from the first cell.
 
 ## Accessibility and motion
@@ -83,8 +83,7 @@ import { RuOtp } from '@reazndev/ruby-ui';
 - The hidden input has `autocomplete="one-time-code"`, so paste and SMS autofill work.
 - `aria-label` defaults to "One-time code"; give a specific name when the form has more than one.
 - `aria-invalid` is set while `invalid` is true.
-- The quiet thumb slides to the cell the next character goes in, with a spring. A filled cell
-  pops in with a spring.
+- The quiet thumb slides to the cell the next character goes in. A filled cell grows to full size.
 - While `busy`, the cells slide toward the middle until they touch and one well replaces theirs,
   with the skeleton's light sweep across it. Transforms only, so nothing around the cells moves.
   The hidden input turns `readonly`, so it keeps focus and the next try can start at once, and
@@ -94,6 +93,6 @@ import { RuOtp } from '@reazndev/ruby-ui';
 
 - `(complete)` fires once every cell is filled, including after a paste of the whole code.
 - `pattern` tests one character at a time, not the whole string.
-- `invalid` only changes the colour and shakes the cells. It does not mark a form control invalid; use a form field's
+- `invalid` only changes the colour. It does not mark a form control invalid; use a form field's
   `ruError` for that.
 - `group="0"` draws no gaps; any other value draws a gap before every that many cells.

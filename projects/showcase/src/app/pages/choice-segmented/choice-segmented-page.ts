@@ -10,7 +10,7 @@ import { ScReadout } from '../choice-shared/readout';
   imports: [SC_KIT, RuSegmented, RuToggle, RuSwitch, RuIcon, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Segmented control" lede="Pick one; the thumb springs to it.">
+    <sc-page title="Segmented control" lede="The thumb slides to the selected option.">
       <sc-section title="Text">
         <ru-segmented value="week" aria-label="Range">
           @for (r of ranges; track r) {

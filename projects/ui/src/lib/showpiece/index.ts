@@ -4,7 +4,4 @@ export * from './preloader';
 export * from './morph/morph';
 export * from './morph/morph-popover';
 export * from './morph/morph-dialog';
-export * from './island/island';
-export * from './island/island-kinds';
-export * from './island/waveform';
 export * from './dock/dock';

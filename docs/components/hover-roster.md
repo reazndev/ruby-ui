@@ -47,7 +47,7 @@ team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/
 
 | Variant | Looks like | Use it for |
 |---|---|---|
-| `display` (default) | A hero-sized name that rolls, with a ruby dot that springs to the hot avatar | A header or section where one name at a time is the point |
+| `display` (default) | A hero-sized name that rolls, with a ruby dot that slides to the hot avatar | A header or section where one name at a time is the point |
 | `tray` | Round-square avatars in a −1 well; the hot one grows and the name rolls below | Dense panels, sidebars, cards with several people |
 | `stack` | Overlapping circles that fan apart on hover, with a tooltip that slides between them | Rows and cards where the faces should read as a group |
 
@@ -82,7 +82,7 @@ team: RuRosterPerson[] = [{ name: 'Mara Quist' }, { name: 'Theo Lind', image: '/
 - Arrow keys move between avatars (roving focus). Focus shows the name the same way hover does.
 - The rolling name is decorative. The group's `label` names the group for screen readers.
 - The `+N` chip is an image labelled "N more"; it is not a button.
-- Motion: the name rolls in the direction of travel. The display dot springs to the hot avatar. The
+- Motion: the name rolls in the direction of travel. The display dot slides to the hot avatar. The
   stack fans out, and the tooltip slides between avatars with a light blur. The tray's hot avatar grows.
 
 ## Gotchas

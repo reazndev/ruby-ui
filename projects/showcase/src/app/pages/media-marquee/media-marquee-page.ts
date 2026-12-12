@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuImage, RuMarquee, RuSegmented, RuSwitch, RuToggle, ruBox, ruLayers, ruPalette, ruSparkles, ruType, ruZap } from '@reazndev/ruby-ui';
+import { RuBlockAlign, RuBlockLayout, RuImage, RuLogoStrip, RuMarquee, RuQuotes, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { LOGOS, QUOTES } from '../blk-shared/blk-data';
+import { ScBlockSettings } from '../blk-shared/blk-settings';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({
   selector: 'sc-media-marquee-page',
-  imports: [MEDIA_IMPORTS, RuMarquee, RuImage, RuSegmented, RuToggle, RuSwitch],
+  imports: [MEDIA_IMPORTS, RuLogoStrip, RuQuotes, ScBlockSettings, RuMarquee, RuImage, RuSegmented, RuToggle, RuSwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Marquee" lede="A looping row. Point at it to ease it to a stop; at Instant it holds still.">
@@ -14,16 +16,12 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
           <button [ruToggle]="1">Normal</button>
           <button [ruToggle]="2">Fast</button>
         </ru-segmented>
-        <ru-switch [(checked)]="reverse">Reverse</ru-switch>
       </div>
+      <sc-block-settings [(layout)]="layout" [(align)]="align" />
+      <ru-logo-strip eyebrow="Trusted by teams at" [layout]="layout()" [align]="align()" [speed]="36 * pace()" [logos]="logos" />
+      <ru-quotes heading="Teams ship with it" [layout]="layout()" [align]="align()" [speed]="28 * pace()" [quotes]="quotes" />
+      <ru-switch class="reverse" [(checked)]="reverse">Reverse rails and ticker</ru-switch>
       <sc-versions>
-        <sc-version name="strip" label="Logo strip (default)">
-          <ru-marquee class="wide" [speed]="36 * pace()" [reverse]="reverse()">
-            @for (l of logos; track l.word) {
-              <span class="logo"><ru-icon [icon]="l.icon" />{{ l.word }}</span>
-            }
-          </ru-marquee>
-        </sc-version>
         <sc-version name="rail" label="Card rail">
           <div class="rows">
             <ru-marquee class="wide" look="rail" [speed]="28 * pace()" [reverse]="reverse()">
@@ -52,9 +50,7 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
     MEDIA_STYLES,
     `
       .wide { width: 100%; }
-      .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-      .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 650; letter-spacing: -0.01em; color: var(--fg-3); white-space: nowrap; }
-      .logo ru-icon { font-size: 20px; }
+      .reverse { align-self: flex-start; }
       .rows { display: flex; flex-direction: column; gap: 10px; width: 100%; }
       .card { width: 116px; --r-card: 14px; }
       .tick { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--fg-2); white-space: nowrap; }
@@ -67,14 +63,10 @@ export class MediaMarqueePage {
   protected readonly pace = signal(1);
   protected readonly reverse = signal(false);
   protected readonly covers = COVERS;
-  protected readonly logos = [
-    { icon: ruBox, word: 'Shapes' },
-    { icon: ruZap, word: 'Motion' },
-    { icon: ruLayers, word: 'Layers' },
-    { icon: ruPalette, word: 'Tokens' },
-    { icon: ruType, word: 'Figtree' },
-    { icon: ruSparkles, word: 'Effects' },
-  ];
+  protected readonly logos = LOGOS;
+  protected readonly quotes = QUOTES;
+  protected readonly layout = signal<RuBlockLayout>('stacked');
+  protected readonly align = signal<RuBlockAlign>('center');
   protected readonly ticks = [
     { label: 'Build', value: '1.2s', color: 'var(--success)' },
     { label: 'Bundle', value: '48 kB', color: 'var(--info)' },

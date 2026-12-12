@@ -89,7 +89,7 @@ readonly destinations: RuTabBarItem[] = [
 - The bar is a tab list: arrow keys, Home and End move between items; the selected item is marked.
 - The bar has a label (`label`, "Main" by default). A badge adds its count to the item's name, so
   "Alerts (3)" is read out.
-- Motion: the pill springs behind the selected icon. The hover pill follows the pointer to the
+- Motion: the pill slides behind the selected icon. The hover pill follows the pointer to the
   nearest item, so there are no dead zones between items.
 
 ## Gotchas

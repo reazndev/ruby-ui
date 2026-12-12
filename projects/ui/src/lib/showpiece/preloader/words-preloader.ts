@@ -1,3 +1,4 @@
+import { easeOut } from '../../foundations/motion/easing';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { motionBlur } from '../../foundations/motion/effects';
-import { RU_BOUNCE, RU_DURATION, springCurve } from '../../foundations/motion/motion';
+import { RU_DURATION } from '../../foundations/motion/motion';
 import { RuPreloader } from './preloader';
 
 const HELLO = ['Hello', 'Bonjour', 'Ciao', 'Hallo', 'Hola', 'Olá', 'Hej', 'Ahoj'];
@@ -19,7 +20,7 @@ const HELLO = ['Hello', 'Bonjour', 'Ciao', 'Hallo', 'Hola', 'Olá', 'Hej', 'Ahoj
 const FIRST = 620;
 const EACH = 150;
 const LAST = 240;
-const ease = springCurve(RU_BOUNCE.calm);
+
 
 /**
  * A full-cover preloader that greets with a sequence of words, then lifts away like a curtain whose
@@ -89,7 +90,7 @@ export class RuWordsPreloader extends RuPreloader {
     const start = performance.now();
     const frame = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      this.draw(ease(t));
+      this.draw(easeOut(t));
       if (t < 1) this.raf = requestAnimationFrame(frame);
     };
     this.raf = requestAnimationFrame(frame);
@@ -101,7 +102,7 @@ export class RuWordsPreloader extends RuPreloader {
     this.draw(0);
   }
 
-  /** Draws the panel and places the word at exit progress `e` (0 covered, 1 gone; may overshoot). */
+  /** Draws the panel and places the word at exit progress `e` (0 covered, 1 gone). */
   private draw(e: number): void {
     const W = this.host.clientWidth;
     const H = this.host.clientHeight;

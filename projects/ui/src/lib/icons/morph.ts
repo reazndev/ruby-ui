@@ -1,5 +1,4 @@
-import { RU_EASE } from '../foundations/motion/motion';
-import { Easing, cubicBezierEasing } from './easing';
+import { Easing, easeIo, easeOut } from '../foundations/motion/easing';
 import { RU_ICON_POINTS, RU_ICON_STROKES, RuIconDrawing, decodeStrokes } from './format';
 
 /** The drawn part of a stroke, as fractions of its length: [start, end]. */
@@ -476,22 +475,16 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const DRAWN_FADE = 0.25;
 const mix = (a: number, b: number, e: number) => a + (b - a) * e;
 
-// Only strokes that stay may overshoot. One that shrinks past nothing would turn inside out and
-// flicker back, and a pen doesn't bounce; so appearing and vanishing keep these curves in every
-// style, and the old strokes are still leaving while the new ones arrive.
-const drawOn = cubicBezierEasing(RU_EASE.out);
-const steady = cubicBezierEasing(RU_EASE.io);
-
 /**
  * One frame of a morph at linear progress `t`, each track eased by `ease` over its own part of
- * the timeline (the ease may overshoot, for the spring). A stroke that grows or shrinks fades by
+ * the timeline. A stroke that grows or shrinks fades by
  * its size, one that draws on or off by its drawn length, so neither lingers as a dot.
  */
 export function morphFrame(morph: Morph, t: number, ease: Easing): Shape {
   return morph.map((track): Stroke => {
     const { from, to, alphaFrom, alphaTo, trimFrom, trimTo, turn } = track;
     const curve =
-      track.role === 'stay' ? ease : track.drawn && track.role === 'appear' ? drawOn : steady;
+      track.role === 'stay' ? ease : track.drawn && track.role === 'appear' ? easeOut : easeIo;
     const e = curve(clamp01((t - track.start) / (track.end - track.start)));
     const trim: Trim = [
       clamp01(mix(trimFrom[0], trimTo[0], e)),
