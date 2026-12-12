@@ -1,8 +1,8 @@
 ---
 name: Key-value inline
 group: Data display
-classes: [RuMeta, RuMetaItem]
-selectors: [ru-meta, [ruMetaItem]]
+classes: [RubyMeta, RubyMetaItem]
+selectors: [ruby-meta, [rubyMetaItem]]
 showcase: /disp-meta
 summary: A row of inline metadata with each item led by an optional icon, such as a time, a branch and an author; reach for it under a title or in a list row
 layer: none
@@ -15,7 +15,7 @@ A wrapping row of short metadata items, each led by an optional icon and separat
 
 ## Use it when / not when
 
-- Use it for a few short facts about one thing: "Updated 2h ago · main · Mira".
+- Use it for a few short facts about one thing: "Updated 2h ago · main · Deniz".
 - Many labelled pairs, or pairs that must line up: [description-list](description-list.md).
 - A dated event history: [timeline](timeline.md).
 - A count or a single number with a trend: [stat](stat.md) or [sparkline](sparkline.md).
@@ -23,15 +23,15 @@ A wrapping row of short metadata items, each led by an optional icon and separat
 ## Quick start
 
 ```ts
-import { RuMeta, RuMetaItem, RuRelativeTimePipe, ruClock, ruGitBranch } from '@reazndev/ruby-ui';
-// imports: [RuMeta, RuMetaItem, RuRelativeTimePipe]
+import { RubyMetaImports, RubyRelativeTimePipe, rubyClock, rubyGitBranch } from '@reazndev/ruby-ui';
+// imports: [RubyMetaImports, RubyRelativeTimePipe]
 ```
 
 ```html
-<ru-meta>
-  <span ruMetaItem [icon]="ruClock">{{ updated | ruRelativeTime }}</span>
-  <span ruMetaItem [icon]="ruGitBranch">main</span>
-</ru-meta>
+<ruby-meta>
+  <span rubyMetaItem [icon]="rubyClock">{{ updated | rubyRelativeTime }}</span>
+  <span rubyMetaItem [icon]="rubyGitBranch">main</span>
+</ruby-meta>
 ```
 
 ## API
@@ -39,8 +39,8 @@ import { RuMeta, RuMetaItem, RuRelativeTimePipe, ruClock, ruGitBranch } from '@r
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-meta` (RuMeta) | – |
-| `[ruMetaItem]` (RuMetaItem) | `icon: RuIconData = –` |
+| `ruby-meta` (RubyMeta) | – |
+| `[rubyMetaItem]` (RubyMetaItem) | `icon: RubyIconData = –` |
 <!-- api:end -->
 
 ## Options
@@ -56,18 +56,18 @@ There is one look. Each item chooses its own lead:
 <!-- Under a title, in a card or list row -->
 <div class="row">
   <span class="title">Ship the notch card</span>
-  <ru-meta>
-    <span ruMetaItem [icon]="ruClock">{{ updated | ruRelativeTime }}</span>
-    <span ruMetaItem [icon]="ruGitBranch">main</span>
-    <span ruMetaItem [icon]="ruUser">Mira</span>
-  </ru-meta>
+  <ruby-meta>
+    <span rubyMetaItem [icon]="rubyClock">{{ updated | rubyRelativeTime }}</span>
+    <span rubyMetaItem [icon]="rubyGitBranch">main</span>
+    <span rubyMetaItem [icon]="rubyUser">Deniz</span>
+  </ruby-meta>
 </div>
 
 <!-- Plain text items, no icons -->
-<ru-meta>
-  <span ruMetaItem>Draft</span>
-  <span ruMetaItem>3 comments</span>
-</ru-meta>
+<ruby-meta>
+  <span rubyMetaItem>Draft</span>
+  <span rubyMetaItem>3 comments</span>
+</ruby-meta>
 ```
 
 ## Design advice
@@ -85,8 +85,8 @@ There is one look. Each item chooses its own lead:
 
 ## Gotchas
 
-- Every item must be an element with `ruMetaItem`. A bare text node gets no icon and no spacing.
-- `ru-meta` has no inputs; the icon is set per item on `[ruMetaItem]`.
+- Every item must be an element with `rubyMetaItem`. A bare text node gets no icon and no spacing.
+- `ruby-meta` has no inputs; the icon is set per item on `[rubyMetaItem]`.
 - Items do not truncate. Long text runs past the edge; shorten it or cut it yourself before it reaches
   the row.
-- Pipe times through `ruRelativeTime` ([relative-time](relative-time.md)); a raw date prints as a full timestamp.
+- Pipe times through `rubyRelativeTime` ([relative-time](relative-time.md)); a raw date prints as a full timestamp.

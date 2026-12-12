@@ -14,12 +14,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgpDialog, NgpDialogOverlay, injectDialogRef } from 'ng-primitives/dialog';
-import { RuLayer, RuShape, handleShape } from '../foundations/shape';
-import { RuScrollFade } from '../layout/scroll-fade';
+import { RubyLayer, RubyShape, handleShape } from '../foundations/shape';
+import { RubyDialogActions, RubyDialogClose, RubyDialogDescription, RubyDialogTitle, RubyDialogTrigger } from './dialog';
+import { RubyScrollFade } from '../layout/scroll-fade';
 import { NO_DRAG } from '../foundations/motion/drag';
 
 /** Where the drawer comes from. `bottom` is attached to the edge; `right` floats with a margin. */
-export type RuDrawerSide = 'bottom' | 'right';
+export type RubyDrawerSide = 'bottom' | 'right';
 
 /** Pointer travel before a press on the panel becomes a drag, so taps on buttons still work. */
 const DRAG_SLOP = 6;
@@ -28,22 +29,22 @@ const FLICK = 0.45;
 
 /**
  * A sheet that follows the finger and snaps, reimplementing Vaul's drag on top of the ng-primitives
- * dialog (focus trap, Escape, focus return). Open it with `[ruDialogTrigger]`.
+ * dialog (focus trap, Escape, focus return). Open it with `[rubyDialogTrigger]`.
  *
- *   <ng-template #sheet><ru-drawer [snapPoints]="[0.5, 1]">…</ru-drawer></ng-template>
+ *   <ng-template #sheet><ruby-drawer [snapPoints]="[0.5, 1]">…</ruby-drawer></ng-template>
  *
  * Snap points are visible fractions of the panel, smallest first; 1 is fully open. Dragging past
  * the lowest point (or flicking down from it) closes the drawer. The handle is a −1 pill with a
  * bump on the side it can go: down when fully open; a plain pill when it can go both ways.
  */
 @Component({
-  selector: 'ru-drawer',
-  imports: [NgpDialog, RuShape, RuLayer, RuScrollFade],
+  selector: 'ruby-drawer',
+  imports: [NgpDialog, RubyShape, RubyLayer, RubyScrollFade],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpDialogOverlay],
   host: {
-    class: 'ru-drawer-backdrop',
+    class: 'ruby-drawer-backdrop',
     '[attr.data-side]': 'side()',
     '[attr.data-dragging]': 'dragging() ? "" : null',
     '[style.--drawer-shown]': 'shown()',
@@ -51,27 +52,27 @@ const FLICK = 0.45;
   template: `
     <div
       #panel
-      class="ru-drawer"
+      class="ruby-drawer"
       ngpDialog
-      ruShape
-      ruLayer="1"
+      rubyShape
+      rubyLayer="1"
       [attr.aria-label]="label() ?? null"
       [style.--drawer-offset.px]="offset()"
       [attr.data-expanded]="offset() < 1 ? '' : null"
       (pointerdown)="press($event)"
     >
       @if (side() === 'bottom') {
-        <span #handle class="ru-drawer-handle" [ruShape]="handleKind" ruLayer="-1" aria-hidden="true"></span>
+        <span #handle class="ruby-drawer-handle" [rubyShape]="handleKind" rubyLayer="-1" aria-hidden="true"></span>
       }
-      <div class="ru-drawer-content" ruScrollFade="y"><ng-content /></div>
+      <div class="ruby-drawer-content" rubyScrollFade="y"><ng-content /></div>
     </div>
   `,
   styleUrl: './drawer.scss',
 })
-export class RuDrawer {
-  readonly side = input<RuDrawerSide>('bottom');
+export class RubyDrawer {
+  readonly side = input<RubyDrawerSide>('bottom');
   readonly snapPoints = input<readonly number[]>([1]);
-  /** The dialog's name when the content has no `ruDialogTitle`. One of the two is required. */
+  /** The dialog's name when the content has no `rubyDialogTitle`. One of the two is required. */
   readonly label = input<string>();
 
   /** How far the panel is pushed back from fully open, in px. */
@@ -88,7 +89,7 @@ export class RuDrawer {
 
   protected readonly handleKind = handleShape;
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
-  private readonly handle = viewChild('handle', { read: RuShape });
+  private readonly handle = viewChild('handle', { read: RubyShape });
   private readonly ref = injectDialogRef();
   private readonly injector = inject(Injector);
   private readonly snapIndex = signal(0);
@@ -141,7 +142,7 @@ export class RuDrawer {
   protected press(e: PointerEvent): void {
     if (!e.isPrimary || this.pointer !== null || e.button !== 0 || (e.target as Element).closest(NO_DRAG)) return;
     const panel = this.panel().nativeElement;
-    const scroller = (e.target as Element).closest('.ru-drawer-content');
+    const scroller = (e.target as Element).closest('.ruby-drawer-content');
     if (scroller && scroller.scrollTop > 0) return;
     const axis = (ev: PointerEvent) => (this.vertical ? ev.clientY : ev.clientX);
     const start = axis(e);
@@ -218,3 +219,12 @@ export class RuDrawer {
     this.offset.set(target);
   }
 }
+
+export const RubyDrawerImports = [
+  RubyDrawer,
+  RubyDialogTrigger,
+  RubyDialogTitle,
+  RubyDialogDescription,
+  RubyDialogActions,
+  RubyDialogClose,
+] as const;

@@ -5,10 +5,19 @@ const files = [];
 (function walk(d){ for (const f of fs.readdirSync(d)) { const p = path.join(d,f); if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.ts') && !p.endsWith('.spec.ts')) files.push(p); } })(root);
 const aliases = {};
 const out = [];
+const groups = {};
 for (const file of files.sort()) {
   const src = ts.createSourceFile(file, fs.readFileSync(file,'utf8'), ts.ScriptTarget.Latest, true);
   const t = (n) => n ? n.getText(src).replace(/\s+/g,' ') : '';
   ts.forEachChild(src, function visit(node) {
+    if (ts.isVariableStatement(node) && node.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) {
+      for (const decl of node.declarationList.declarations) {
+        if (!/^Ruby\w+Imports$/.test(decl.name.text)) continue;
+        const array = decl.initializer.expression ?? decl.initializer;
+        if (!ts.isArrayLiteralExpression(array)) throw new Error('Expected an import array for ' + decl.name.text);
+        groups[decl.name.text] = array.elements.map(t);
+      }
+    }
     if (ts.isTypeAliasDeclaration(node)) aliases[node.name.text] = t(node.type);
     if (ts.isClassDeclaration(node) && node.name) {
       const decs = ts.getDecorators ? (ts.getDecorators(node) || []) : (node.decorators || []);
@@ -19,7 +28,13 @@ for (const file of files.sort()) {
         const arg = d.expression.arguments[0];
         if (arg && ts.isObjectLiteralExpression(arg)) for (const p of arg.properties) if (ts.isPropertyAssignment(p)) {
           const k = t(p.name); if (['selector','exportAs','name','providedIn'].includes(k)) meta[k] = t(p.initializer);
-          if (k === 'hostDirectives') meta.hostDirectives = t(p.initializer).slice(0,300);
+          if (k === 'hostDirectives') {
+            meta.hostDirectives = t(p.initializer).replace(/(inputs|outputs): (\w+)/g, (raw, key, name) => {
+              const list = src.statements.filter(ts.isVariableStatement)
+                .flatMap((s) => [...s.declarationList.declarations]).find((d) => t(d.name) === name)?.initializer;
+              return list && ts.isArrayLiteralExpression(list) ? key + ': ' + t(list) : raw;
+            });
+          }
         }
       }
       const members = [];
@@ -32,14 +47,14 @@ for (const file of files.sort()) {
         if (!/^(input|model|output|outputFromObservable)!?$/.test(fn) && !/^(input|model)\.required$/.test(callee)) continue;
         const typeArgs = (init.typeArguments||[]).map(t).join(', ');
         const args = init.arguments.map(t);
-        members.push({ name: t(m.name), fn, type: typeArgs, args, doc: (ts.getJSDocCommentsAndTags(m)||[]).map(j=>t(j)).join(' ').replace(/\/\*\*|\*\//g,'').replace(/\s*\*\s*/g,' ').trim().slice(0,160) });
+        members.push({ name: t(m.name), fn, type: typeArgs, args, doc: (ts.getJSDocCommentsAndTags(m)||[]).map(j=>t(j)).join(' ').replace(/\/\*\*|\*\//g,'').replace(/\s*\*\s*/g,' ').trim() });
       }
       // Injectable services: list public methods briefly
       if (kind || members.length) out.push({ file: path.relative(root,file), cls: node.name.text, kind, meta, members, exported: !!(node.modifiers||[]).find(x=>x.kind===ts.SyntaxKind.ExportKeyword), ext: node.heritageClauses ? t(node.heritageClauses[0]) : '' });
     }
   });
 }
-fs.writeFileSync(require('path').join(__dirname, 'api.json'), JSON.stringify({out, aliases}, null, 1));
+fs.writeFileSync(require('path').join(__dirname, 'api.json'), JSON.stringify({out, aliases, groups}, null, 1));
 // readable dump
 let s = '';
 for (const c of out) {

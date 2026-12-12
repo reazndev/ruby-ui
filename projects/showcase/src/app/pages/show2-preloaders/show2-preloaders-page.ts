@@ -1,33 +1,33 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
-  RuCounterPreloader,
-  RuCounterPreloaderVariant,
-  RuPreloader,
-  RuShapeClip,
-  RuWordsPreloader,
-  ruRotateCcw,
+  RubyCounterPreloader,
+  RubyCounterPreloaderVariant,
+  RubyPreloader,
+  RubyShapeClip,
+  RubyWordsPreloader,
+  rubyRotateCcw,
 } from '@reazndev/ruby-ui';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 @Component({
   selector: 'sc-show2-preloaders-page',
-  imports: [SHOW2_IMPORTS, NgTemplateOutlet, RuShapeClip, RuWordsPreloader, RuCounterPreloader],
+  imports: [SHOW2_IMPORTS, NgTemplateOutlet, RubyShapeClip, RubyWordsPreloader, RubyCounterPreloader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-template #mock let-pre let-i="i">
-      <span class="cover" ruShape><img ruShapeClip [src]="'sig/cover-' + (i + 2) + '.jpg'" alt="" /></span>
+      <span class="cover" rubyShape><img rubyShapeClip [src]="'sig/cover-' + (i + 2) + '.jpg'" alt="" /></span>
       <div class="foot">
         <b>Ruby Labs</b>
-        <button ruIconButton round size="sm" [icon]="replayIcon" aria-label="Replay" (click)="replay(pre)"></button>
+        <button rubyIconButton round size="sm" [icon]="replayIcon" aria-label="Replay" (click)="replay(pre)"></button>
       </div>
     </ng-template>
 
     <sc-page title="Preloaders" lede="Cover a page while it loads, then reveal it. Each takes progress and emits done; Instant skips them.">
       <sc-section title="Words">
-        <div class="page" ruShape ruLayer="-1">
+        <div class="page" rubyShape rubyLayer="-1">
           <ng-container *ngTemplateOutlet="mock; context: { $implicit: words, i: 0 }" />
-          <ru-words-preloader #words ruShapeClip />
+          <ruby-words-preloader #words rubyShapeClip />
         </div>
       </sc-section>
 
@@ -35,9 +35,9 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
         <sc-versions id="counter">
           @for (v of counters; track v.variant; let i = $index) {
             <sc-version [name]="v.variant" [label]="v.label">
-              <div class="page" ruShape ruLayer="-1">
+              <div class="page" rubyShape rubyLayer="-1">
                 <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i }" />
-                <ru-counter-preloader #pre ruShapeClip [variant]="v.variant" />
+                <ruby-counter-preloader #pre rubyShapeClip [variant]="v.variant" />
               </div>
             </sc-version>
           }
@@ -77,15 +77,15 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
   `,
 })
 export class Show2PreloadersPage {
-  protected readonly replayIcon = ruRotateCcw;
+  protected readonly replayIcon = rubyRotateCcw;
 
-  protected readonly counters: { label: string; variant: RuCounterPreloaderVariant }[] = [
+  protected readonly counters: { label: string; variant: RubyCounterPreloaderVariant }[] = [
     { label: 'Corner count (default)', variant: 'corner' },
     { label: 'Ring iris', variant: 'ring' },
     { label: 'Rising fill', variant: 'rise' },
   ];
 
-  protected replay(pre: RuPreloader): void {
+  protected replay(pre: RubyPreloader): void {
     pre.play();
   }
 }

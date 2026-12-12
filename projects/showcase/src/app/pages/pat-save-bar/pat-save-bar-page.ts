@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RU_SETTINGS, RuField, RuInput, RuSaveBar, RuSwitch, RuToaster } from '@reazndev/ruby-ui';
+import { RubySettingsImports, RubyField, RubyInput, RubySaveBar, RubySwitch, RubyToaster } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Prefs {
@@ -8,31 +8,31 @@ interface Prefs {
   readonly mentions: boolean;
 }
 
-const SAVED: Prefs = { name: 'Acme', digest: true, mentions: false };
+const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
 
 @Component({
   selector: 'sc-pat-save-bar-page',
-  imports: [SC_KIT, RU_SETTINGS, RuField, RuInput, RuSaveBar, RuSwitch],
+  imports: [SC_KIT, RubySettingsImports, RubyField, RubyInput, RubySaveBar, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Save bar" lede="Change a setting. ⌘S saves, Esc twice discards.">
-      <sc-section title="Live">
-        <ru-switch [(checked)]="confirm">Ask before discarding</ru-switch>
-      </sc-section>
-      <sc-section title="Floating pill">
+      <sc-section>
+        <div class="controls">
+          <ruby-switch [(checked)]="confirm">Ask before discarding</ruby-switch>
+        </div>
         <div class="scroller">
-          <ru-settings-section heading="Workspace">
-            <ru-settings-row label="Name">
-              <ru-field class="text"><input ruInput aria-label="Name" [value]="draft().name" (input)="set('name', $any($event.target).value)" /></ru-field>
-            </ru-settings-row>
-            <ru-settings-row label="Daily digest" description="Usage and spend, every morning.">
-              <ru-switch aria-label="Daily digest" [checked]="draft().digest" (checkedChange)="set('digest', $event)" />
-            </ru-settings-row>
-            <ru-settings-row label="Mentions">
-              <ru-switch aria-label="Mentions" [checked]="draft().mentions" (checkedChange)="set('mentions', $event)" />
-            </ru-settings-row>
-          </ru-settings-section>
-          <ru-save-bar [confirmDiscard]="confirm()" [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="draft.set(saved())" />
+          <ruby-settings-section heading="Workspace">
+            <ruby-settings-row label="Name">
+              <ruby-field class="text"><input rubyInput aria-label="Name" [value]="draft().name" (input)="set('name', $any($event.target).value)" /></ruby-field>
+            </ruby-settings-row>
+            <ruby-settings-row label="Daily digest" description="Usage and spend, every morning.">
+              <ruby-switch aria-label="Daily digest" [checked]="draft().digest" (checkedChange)="set('digest', $event)" />
+            </ruby-settings-row>
+            <ruby-settings-row label="Mentions">
+              <ruby-switch aria-label="Mentions" [checked]="draft().mentions" (checkedChange)="set('mentions', $event)" />
+            </ruby-settings-row>
+          </ruby-settings-section>
+          <ruby-save-bar [confirmDiscard]="confirm()" [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="draft.set(saved())" />
         </div>
       </sc-section>
     </sc-page>
@@ -43,7 +43,7 @@ const SAVED: Prefs = { name: 'Acme', digest: true, mentions: false };
   `,
 })
 export class PatSaveBarPage {
-  private readonly toaster = inject(RuToaster);
+  private readonly toaster = inject(RubyToaster);
   protected readonly saved = signal(SAVED);
   protected readonly draft = signal(SAVED);
   protected readonly saving = signal(false);

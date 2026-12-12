@@ -14,22 +14,22 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../motion/motion';
-import { RuShapeAnimator } from '../shape/animator';
+import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../motion/motion';
+import { RubyShapeAnimator } from '../shape/animator';
 import { layoutSize } from '../shape/box';
 import { groupShape } from '../shape/joins';
 import { ShapeBox, ShapeKind } from '../shape/kinds';
-import { RuPaint } from '../shape/layer';
-import { RuShape } from '../shape/shape';
+import { RubyPaint } from '../shape/layer';
+import { RubyShape } from '../shape/shape';
 
 /** Paint presets for a fused surface: any +1 layer paint, `well` (−1), `tint` (`--selected-fill`), or `none` for CSS. */
-export type RuFusePaint = RuPaint | 'well' | 'tint' | 'none';
+export type RubyFusePaint = RubyPaint | 'well' | 'tint' | 'none';
 
 /** Where a run with no neighbours on grows from: its own centre, or its leading edge like a meter. */
-export type RuFuseOrigin = 'centre' | 'start';
+export type RubyFuseOrigin = 'centre' | 'start';
 
 /** Axis along which items fuse; `auto` infers row or column from the items' positions. */
-export type RuFuseOrientation = 'auto' | 'horizontal' | 'vertical';
+export type RubyFuseOrientation = 'auto' | 'horizontal' | 'vertical';
 
 type ElementInput = HTMLElement | ElementRef<HTMLElement> | null | undefined;
 
@@ -72,11 +72,11 @@ interface Seam {
  * touching so `runs()` merges them into one box.
  */
 class Footprint {
-  readonly aStart: RuSpring;
-  readonly aEnd: RuSpring;
-  readonly bStart: RuSpring;
-  readonly bEnd: RuSpring;
-  readonly crossInset: RuSpring;
+  readonly aStart: RubySpring;
+  readonly aEnd: RubySpring;
+  readonly bStart: RubySpring;
+  readonly bEnd: RubySpring;
+  readonly crossInset: RubySpring;
   wasOn: boolean;
   leaving = false;
 
@@ -89,11 +89,11 @@ class Footprint {
     inset: number,
     wasOn: boolean,
   ) {
-    this.aStart = new RuSpring(a0, RU_BOUNCE.calm);
-    this.aEnd = new RuSpring(a1, RU_BOUNCE.calm);
-    this.bStart = new RuSpring(b0, RU_BOUNCE.calm);
-    this.bEnd = new RuSpring(b1, RU_BOUNCE.calm);
-    this.crossInset = new RuSpring(inset, RU_BOUNCE.calm);
+    this.aStart = new RubySpring(a0, RUBY_BOUNCE.calm);
+    this.aEnd = new RubySpring(a1, RUBY_BOUNCE.calm);
+    this.bStart = new RubySpring(b0, RUBY_BOUNCE.calm);
+    this.bEnd = new RubySpring(b1, RUBY_BOUNCE.calm);
+    this.crossInset = new RubySpring(inset, RUBY_BOUNCE.calm);
     this.wasOn = wasOn;
   }
 
@@ -168,7 +168,7 @@ function foldPoint(
   right: number | null,
   run: Span,
   edgeInset: number,
-  origin: RuFuseOrigin,
+  origin: RubyFuseOrigin,
 ): Fold {
   const mid = (i + j) / 2;
   if (left !== null && right !== null) {
@@ -287,34 +287,34 @@ function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
  * the centre; a lone item blooms from its own centre. Sub-pixel measurements strip each item's own
  * translate and push-in scale so hover and press never drag the surface.
  *
- * Put `<ru-fuse>` inside the positioned container that holds the items:
+ * Put `<ruby-fuse>` inside the positioned container that holds the items:
  *
- *   <ru-fuse [items]="items()" [on]="picked()" />
- *   <ru-fuse [items]="pills()" [on]="filled()" paint="primary" />
- *   <ru-fuse items="[ruToolbarItem]" on="[data-layer='1'][data-paint='control']:not([data-disabled])" [maxGap]="1" />
- *   <ru-fuse [items]="rows()" [on]="selected()" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
- *   <ru-fuse [items]="[dec, inc]" seam />
+ *   <ruby-fuse [items]="items()" [on]="picked()" />
+ *   <ruby-fuse [items]="pills()" [on]="filled()" paint="primary" />
+ *   <ruby-fuse items="[rubyToolbarItem]" on="[data-layer='1'][data-paint='control']:not([data-disabled])" [maxGap]="1" />
+ *   <ruby-fuse [items]="rows()" [on]="selected()" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
+ *   <ruby-fuse [items]="[dec, inc]" seam />
  *
  * CSS knobs (all optional, inherited): `--fuse-radius` (default: each item's `border-radius`),
  * `--fuse-inset` (cross-axis inset while growing from a neighbour, default `0px`),
  * `--fuse-seam-inset` (default `8px`), `--split-gap` (default `6px`), `--join-radius` (default `8px`).
  */
 @Component({
-  selector: 'ru-fuse',
-  imports: [RuShape],
+  selector: 'ruby-fuse',
+  imports: [RubyShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-fuse',
+    class: 'ruby-fuse',
     'aria-hidden': 'true',
     '[attr.data-fuse-paint]': 'paint()',
   },
   template: `
-    <span #surface class="ru-fuse-surface" [ruShape]="kind" [attr.data-layer]="layer()" [attr.data-paint]="paintAttr()"></span>
+    <span #surface class="ruby-fuse-surface" [rubyShape]="kind" [attr.data-layer]="layer()" [attr.data-paint]="paintAttr()"></span>
     @if (seam()) {
       @for (s of seams(); track $index) {
         <span
-          class="ru-fuse-seam"
+          class="ruby-fuse-seam"
           [attr.data-vertical]="s.vertical ? '' : null"
           [style.left.px]="s.vertical ? s.cross : s.pos"
           [style.top.px]="s.vertical ? s.pos : s.cross"
@@ -325,13 +325,13 @@ function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
     }
   `,
   styles: `
-    .ru-fuse {
+    .ruby-fuse {
       --split-gap: 6px;
       position: absolute;
       inset: 0;
       pointer-events: none;
     }
-    .ru-fuse-surface {
+    .ruby-fuse-surface {
       position: absolute;
       inset: 0;
       border-radius: 0;
@@ -339,29 +339,29 @@ function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
       box-shadow: none;
       pointer-events: none;
     }
-    .ru-fuse-surface:not([data-shaped]) {
+    .ruby-fuse-surface:not([data-shaped]) {
       visibility: hidden;
     }
-    .ru-fuse[data-fuse-paint='tint'] > .ru-fuse-surface {
+    .ruby-fuse[data-fuse-paint='tint'] > .ruby-fuse-surface {
       --s-top: var(--selected-fill);
       --s-bot: var(--selected-fill);
     }
-    .ru-fuse-seam {
+    .ruby-fuse-seam {
       position: absolute;
       pointer-events: none;
     }
-    .ru-fuse-seam::before {
+    .ruby-fuse-seam::before {
       content: '';
       position: absolute;
       background: var(--row-line);
     }
-    .ru-fuse-seam:not([data-vertical])::before {
+    .ruby-fuse-seam:not([data-vertical])::before {
       left: -0.5px;
       top: var(--fuse-seam-inset, 8px);
       bottom: var(--fuse-seam-inset, 8px);
       width: 1px;
     }
-    .ru-fuse-seam[data-vertical]::before {
+    .ruby-fuse-seam[data-vertical]::before {
       top: -0.5px;
       left: var(--fuse-seam-inset, 8px);
       right: var(--fuse-seam-inset, 8px);
@@ -369,23 +369,23 @@ function sameSlots(a: readonly Slot[], b: readonly Slot[]): boolean {
     }
   `,
 })
-export class RuFuse {
+export class RubyFuse {
   /** Items in order: element array or CSS selector queried inside the parent container. */
   readonly items = input<readonly ElementInput[] | string>([]);
   /** Which items are on: boolean array, CSS selector matched per item, or null for all on. */
   readonly on = input<readonly boolean[] | string | null>(null);
   /** Surface paint: `+1` layer paint (`control`, `quiet`, `float`, `primary`), `well`, `tint`, or `none`. */
-  readonly paint = input<RuFusePaint>('control');
+  readonly paint = input<RubyFusePaint>('control');
   /** Stacking axis; `auto` detects horizontal vs vertical from the items' layout. */
-  readonly orientation = input<RuFuseOrientation>('auto');
+  readonly orientation = input<RubyFuseOrientation>('auto');
   /** Maximum gap (px) between consecutive items that may fuse. `Infinity` bridges layout gaps. */
   readonly maxGap = input<number>(Infinity);
   /** Draws a 1px `--row-line` divider between fused neighbours. */
   readonly seam = input(false, { transform: booleanAttribute });
   /** Where a run with no neighbours on grows from and folds back to. */
-  readonly origin = input<RuFuseOrigin>('centre');
-  /** Base spring duration in ms at speed ×1 (scaled by `RuMotion`). */
-  readonly duration = input<number>(RU_DURATION.move);
+  readonly origin = input<RubyFuseOrigin>('centre');
+  /** Base spring duration in ms at speed ×1 (scaled by `RubyMotion`). */
+  readonly duration = input<number>(RUBY_DURATION.move);
 
   protected readonly layer = computed(() => {
     const p = this.paint();
@@ -397,9 +397,9 @@ export class RuFuse {
   });
 
   private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
-  private readonly surface = viewChild.required('surface', { read: RuShape });
-  private readonly animator = inject(RuShapeAnimator);
-  private readonly motion = inject(RuMotion);
+  private readonly surface = viewChild.required('surface', { read: RubyShape });
+  private readonly animator = inject(RubyShapeAnimator);
+  private readonly motion = inject(RubyMotion);
 
   private readonly prints = new Map<HTMLElement, Footprint>();
   private boxes: ShapeBox[] = [];

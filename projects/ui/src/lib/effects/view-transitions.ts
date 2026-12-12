@@ -11,15 +11,15 @@ import {
   ViewTransitionsFeature,
   withViewTransitions,
 } from '@angular/router';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { motionBlurFilter } from '../foundations/motion/effects';
 import { loadEffectStyles } from './styles';
 
 /** Which way swapped route content travels (motion rule 2). `none` cross-fades in place. */
-export type RuRouteDirection = 'forward' | 'back' | 'none';
+export type RubyRouteDirection = 'forward' | 'back' | 'none';
 
 /** The `view-transition-name` of the region whose route content swaps. */
-const ROUTE_NAME = 'ru-route';
+const ROUTE_NAME = 'ruby-route';
 /** A click counts as the origin of a navigation that starts within this many ms. */
 const ARM_MS = 1000;
 
@@ -61,18 +61,18 @@ function childrenOf(route: Route | null | undefined, root: Route[]): Route[] | u
   return route.children ?? (route as { _loadedRoutes?: Route[] })._loadedRoutes;
 }
 
-const nameOf = (key: string) => `ru-vt-${key.replace(/[^\w-]/g, '_')}`;
+const nameOf = (key: string) => `ruby-vt-${key.replace(/[^\w-]/g, '_')}`;
 
 /**
- * Runs the library's view transitions for router navigations (`withRuViewTransitions()`): picks
+ * Runs the library's view transitions for router navigations (`withRubyViewTransitions()`): picks
  * the direction, names the swapping region and the shared elements, and starts the motion blur.
- * Components talk to it through `ruRouteTransition` and `ruTransitionName`.
+ * Components talk to it through `rubyRouteTransition` and `rubyTransitionName`.
  */
 @Injectable({ providedIn: 'root' })
-export class RuViewTransitions {
+export class RubyViewTransitions {
   private readonly doc = inject(DOCUMENT);
   private readonly router = inject(Router);
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly regions = new Set<Region>();
   private readonly holders = new Set<Holder>();
   /** The shared element the user clicked, until the navigation it starts picks it up. */
@@ -158,9 +158,9 @@ export class RuViewTransitions {
       this.last = { key, from: fromPath, to: toPath };
     }
 
-    html.dataset['ruVt'] = direction;
-    html.dataset['ruVtAxis'] = region?.axis() ?? 'x';
-    if (region) html.dataset['ruVtRegion'] = '';
+    html.dataset['rubyVt'] = direction;
+    html.dataset['rubyVtAxis'] = region?.axis() ?? 'x';
+    if (region) html.dataset['rubyVtRegion'] = '';
 
     transition.ready
       .then(() => this.run === run && this.blur(run, region))
@@ -172,7 +172,7 @@ export class RuViewTransitions {
    * Direction of travel: deeper or shallower URLs first, then the order of sibling routes in the
    * router config (tabs declared left to right), then history (back and forward buttons).
    */
-  private direction(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[], level: number): RuRouteDirection {
+  private direction(before: ActivatedRouteSnapshot[], after: ActivatedRouteSnapshot[], level: number): RubyRouteDirection {
     const a = segments(before);
     const b = segments(after);
     const prefix = (short: string[], long: string[]) => short.length < long.length && short.every((s, i) => s === long[i]);
@@ -200,7 +200,7 @@ export class RuViewTransitions {
       });
       if (url) html.style.setProperty(prop, url);
     };
-    if (region && html.dataset['ruVt'] !== 'none') set('--ru-vt-route-blur', this.motion.ms(RU_DURATION.move), region.axis());
+    if (region && html.dataset['rubyVt'] !== 'none') set('--ruby-vt-route-blur', this.motion.ms(RUBY_DURATION.move), region.axis());
 
     const [key, a] = [...run.from][0] ?? [];
     const twin = key && [...this.holders].find((h) => h.key() === key && h.el.style.viewTransitionName === nameOf(key));
@@ -208,7 +208,7 @@ export class RuViewTransitions {
     const b = twin.el.getBoundingClientRect();
     const dx = Math.abs(b.x + b.width / 2 - (a.x + a.width / 2));
     const dy = Math.abs(b.y + b.height / 2 - (a.y + a.height / 2));
-    if (dx + dy > 1) set('--ru-vt-morph-blur', this.motion.ms(RU_DURATION.morph), dx > dy ? 'x' : 'y');
+    if (dx + dy > 1) set('--ruby-vt-morph-blur', this.motion.ms(RUBY_DURATION.morph), dx > dy ? 'x' : 'y');
   }
 
   private name(el: HTMLElement, name: string, run: Run): void {
@@ -224,9 +224,9 @@ export class RuViewTransitions {
     if (this.run !== run) return;
     this.run = undefined;
     const html = this.doc.documentElement;
-    delete html.dataset['ruVt'];
-    delete html.dataset['ruVtAxis'];
-    delete html.dataset['ruVtRegion'];
+    delete html.dataset['rubyVt'];
+    delete html.dataset['rubyVtAxis'];
+    delete html.dataset['rubyVtRegion'];
   }
 
   private historyIndex(): number | undefined {
@@ -237,16 +237,16 @@ export class RuViewTransitions {
 
 /**
  * Router feature: Angular's `withViewTransitions()` with the library's motion. Route content slides
- * in the direction of travel inside the `ruRouteTransition` region, `ruTransitionName` elements
+ * in the direction of travel inside the `rubyRouteTransition` region, `rubyTransitionName` elements
  * morph between pages, durations follow the global speed, and Instant (or reduced motion) skips
  * the transition. Browsers without view transitions swap as before.
  *
- *   provideRouter(routes, withRuViewTransitions())
+ *   provideRouter(routes, withRubyViewTransitions())
  */
-export function withRuViewTransitions(): ViewTransitionsFeature {
+export function withRubyViewTransitions(): ViewTransitionsFeature {
   return withViewTransitions({
     skipInitialTransition: true,
-    onViewTransitionCreated: (info) => inject(RuViewTransitions).start(info),
+    onViewTransitionCreated: (info) => inject(RubyViewTransitions).start(info),
   });
 }
 
@@ -255,17 +255,17 @@ export function withRuViewTransitions(): ViewTransitionsFeature {
  * slides in the direction of travel along `axis`; the rest of the page swaps at once. With nested
  * outlets, the region nearest the route that changed is the one that moves.
  *
- *   <main ruRouteTransition><router-outlet /></main>
+ *   <main rubyRouteTransition><router-outlet /></main>
  */
-@Directive({ selector: '[ruRouteTransition]' })
-export class RuRouteTransition {
+@Directive({ selector: '[rubyRouteTransition]' })
+export class RubyRouteTransition {
   /** Axis of travel: `x` for tab-like siblings, `y` for a vertical list of pages. */
-  readonly axis = input<'x' | 'y', 'x' | 'y' | ''>('x', { alias: 'ruRouteTransition', transform: (v) => v || 'x' });
+  readonly axis = input<'x' | 'y', 'x' | 'y' | ''>('x', { alias: 'rubyRouteTransition', transform: (v) => v || 'x' });
 
   constructor() {
     const el: HTMLElement = inject(ElementRef).nativeElement;
     const level = inject(ActivatedRoute).pathFromRoot.length;
-    inject(DestroyRef).onDestroy(inject(RuViewTransitions).addRegion({ el, level, axis: this.axis }));
+    inject(DestroyRef).onDestroy(inject(RubyViewTransitions).addRegion({ el, level, axis: this.axis }));
   }
 }
 
@@ -275,13 +275,13 @@ export class RuRouteTransition {
  * transition, so keys may repeat across pages. The element the user clicked is the one that
  * morphs, and going back morphs the pair in reverse.
  *
- *   <a ruTransitionName="project-{{ p.id }}" [routerLink]="p.id">…</a>
+ *   <a rubyTransitionName="project-{{ p.id }}" [routerLink]="p.id">…</a>
  */
-@Directive({ selector: '[ruTransitionName]' })
-export class RuTransitionName implements OnInit {
+@Directive({ selector: '[rubyTransitionName]' })
+export class RubyTransitionName implements OnInit {
   /** Key shared by the matching elements on both pages. */
-  readonly key = input.required<string>({ alias: 'ruTransitionName' });
-  private readonly transitions = inject(RuViewTransitions);
+  readonly key = input.required<string>({ alias: 'rubyTransitionName' });
+  private readonly transitions = inject(RubyViewTransitions);
   private readonly destroyRef = inject(DestroyRef);
   private readonly holder: Holder = { el: inject(ElementRef).nativeElement, key: this.key };
 
@@ -297,3 +297,5 @@ export class RuTransitionName implements OnInit {
     this.destroyRef.onDestroy(this.transitions.addHolder(this.holder));
   }
 }
+
+export const RubyViewTransitionImports = [RubyRouteTransition, RubyTransitionName] as const;

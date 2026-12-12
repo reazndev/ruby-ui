@@ -1,20 +1,21 @@
+@use 'trigger';
 @use '../../../styles/interactions';
 // Color picker: area, hue slider, hex field and swatches. The area and track are CSS gradients
 // from ng-primitives (--ngp-color-*), set in a −1 well with an inner shadow.
-.ru-color-picker {
+.ruby-color-picker {
   display: inline-block;
   vertical-align: top;
 }
 
-.ru-color-card {
+.ruby-color-card {
   padding: 12px;
   border-radius: var(--r-card);
 }
-.ru-color-pop .ru-float-surface {
+.ruby-color-pop .ruby-float-surface {
   padding: 12px;
 }
 
-.ru-color-panel {
+.ruby-color-panel {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -28,7 +29,7 @@
     inset 0 0 0 1px rgb(0 0 0 / calc(0.07 * var(--ring)));
 }
 
-.ru-color-area {
+.ruby-color-area {
   position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 12px;
@@ -38,13 +39,13 @@
   @include well;
 }
 
-.ru-color-slider {
+.ruby-color-slider {
   position: relative;
   height: 14px;
   touch-action: none;
   cursor: pointer;
 }
-.ru-color-track {
+.ruby-color-track {
   position: absolute;
   inset: 0;
   border-radius: 999px;
@@ -53,7 +54,7 @@
 }
 
 // One thumb style for area and slider: a white ring that shows the color under it, raised.
-.ru-color-thumb {
+.ruby-color-thumb {
   position: absolute;
   z-index: 1;
   box-sizing: border-box;
@@ -61,7 +62,7 @@
   height: 18px;
   border: 3px solid #fff;
   border-radius: 50%;
-  background: var(--ru-color);
+  background: var(--ruby-color);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / calc(0.14 * var(--ring))),
     0 2px 6px rgb(0 0 0 / calc(0.3 * var(--depth)));
@@ -80,38 +81,38 @@
     transform: translate(-50%, -50%) scale(var(--push));
   }
 }
-.ru-color-slider .ru-color-thumb {
+.ruby-color-slider .ruby-color-thumb {
   top: 50%;
   background: transparent;
 }
 
-.ru-color-hex {
+.ruby-color-hex {
   gap: 8px;
   padding-left: 8px;
   font-variant-numeric: tabular-nums;
 
-  .ru-input {
+  .ruby-input {
     font-family: var(--font);
     text-transform: uppercase;
   }
 }
-.ru-color-dot {
+.ruby-color-dot {
   flex: none;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--ru-color);
+  background: var(--ruby-color);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / calc(0.36 * var(--hl))),
     inset 0 0 0 1px rgb(0 0 0 / calc(0.1 * var(--ring)));
 }
 
-.ru-color-swatches {
+.ruby-color-swatches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(24px, 1fr));
   gap: 6px;
 }
-.ru-color-swatch {
+.ruby-color-swatch {
   @include interactions.touch-target(before);
   position: relative;
   display: grid;
@@ -152,7 +153,7 @@
     box-shadow: 0 0 0 2px var(--focus);
   }
 }
-.ru-color-custom {
+.ruby-color-custom {
   background: linear-gradient(var(--n1-top), var(--n1-bot));
   box-shadow:
     inset 0 1px 2px var(--n1-inset),
@@ -160,16 +161,16 @@
   color: var(--fg-2);
   font-size: 14px;
 
-  ru-icon {
+  ruby-icon {
     transition: transform var(--t-move) var(--ease-spring);
   }
-  &[aria-expanded='true'] ru-icon {
+  &[aria-expanded='true'] ruby-icon {
     transform: rotate(45deg);
   }
 }
 
 // The mixer (area, hue, hex). In the `swatches` look it comes after the swatches and unfolds.
-.ru-color-mixer {
+.ruby-color-mixer {
   display: grid;
   grid-template-rows: 0fr;
   margin-bottom: -12px;
@@ -182,7 +183,7 @@
     margin-bottom: 0;
   }
 }
-.ru-color-picker[data-look='swatches'] .ru-color-mixer {
+.ruby-color-picker[data-look='swatches'] .ruby-color-mixer {
   order: 1;
   margin: -12px 0 0;
 
@@ -190,7 +191,7 @@
     margin: 0;
   }
 }
-.ru-color-mixer-clip {
+.ruby-color-mixer-clip {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -200,31 +201,20 @@
   overflow-clip-margin: 8px;
   transition: opacity var(--t-hover) var(--ease-out);
 
-  .ru-color-mixer:not([data-open]) > & {
+  .ruby-color-mixer:not([data-open]) > & {
     opacity: 0;
   }
 }
 
 // The popover trigger: a −1 field with the color and its code.
-.ru-color-trigger {
-  position: relative;
-  @include interactions.touch-target;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--h-md);
-  padding: 0 14px 0 8px;
-  border: 0;
-  border-radius: var(--r);
-  color: var(--fg);
-  font: var(--weight) 14px var(--font);
-  cursor: pointer;
+.ruby-color-trigger {
+  @include trigger.field(0 14px 0 8px);
 }
 
 // Tabular figures cover only the digits; Figtree's A–F differ in width (F is 7.7px, C is 10.1px
 // at 14px). Each character gets the same cell, so neither the box nor the letters move while the
 // color is dragged.
-.ru-color-code {
+.ruby-color-code {
   display: inline-flex;
   font-variant-numeric: tabular-nums;
 

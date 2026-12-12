@@ -1,33 +1,33 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuInView, RuSegmented, RuStagger, RuToggle, ruRotateCcw } from '@reazndev/ruby-ui';
+import { RubyInView, RubySegmented, RubyStagger, RubyToggle, rubyRotateCcw } from '@reazndev/ruby-ui';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-in-view-page',
-  imports: [FX_IMPORTS, RuInView, RuStagger, RuSegmented, RuToggle],
+  imports: [FX_IMPORTS, RubyInView, RubyStagger, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="In view and stagger" lede="Entrances run once, when scrolled into view.">
       <div class="fx-controls">
-        <button ruButton variant="secondary" [icon]="ruRotateCcw" (click)="run.set(run() + 1)">Replay</button>
-        <ru-segmented aria-label="Stagger step" [value]="'' + step()" (valueChange)="$event && setStep(+$event)">
-          <button ruToggle="25">25 ms</button>
-          <button ruToggle="50">50 ms</button>
-          <button ruToggle="100">100 ms</button>
-        </ru-segmented>
+        <button rubyButton variant="secondary" [icon]="rubyRotateCcw" (click)="run.set(run() + 1)">Replay</button>
+        <ruby-segmented aria-label="Stagger step" [value]="'' + step()" (valueChange)="$event && setStep(+$event)">
+          <button rubyToggle="25">25 ms</button>
+          <button rubyToggle="50">50 ms</button>
+          <button rubyToggle="100">100 ms</button>
+        </ruby-segmented>
       </div>
 
       <sc-section>
         @for (r of [run()]; track 'run:' + r) {
           <div class="scroller" tabindex="0" aria-label="Entrance demo">
             <p class="hint fx-muted">Scroll</p>
-            <div class="fx-card hero" ruShape ruLayer="-1" ruInView>
+            <div class="fx-card hero" rubyShape rubyLayer="-1" rubyInView>
               <b>Release 0.4</b>
               <span class="fx-muted">Shape engine, tokens and motion.</span>
             </div>
-            <ul class="list" ruStagger [ruStaggerStep]="step()">
+            <ul class="list" rubyStagger [rubyStaggerStep]="step()">
               @for (item of items; track item) {
-                <li class="fx-card" ruShape ruLayer="-1">{{ item }}</li>
+                <li class="fx-card" rubyShape rubyLayer="-1">{{ item }}</li>
               }
             </ul>
           </div>
@@ -58,7 +58,7 @@ export class FxInViewPage {
   protected readonly run = signal(0);
   protected readonly step = signal(50);
   protected readonly items = ['Tokens', 'Shape engine', 'Motion', 'Icons', 'Effects'];
-  protected readonly ruRotateCcw = ruRotateCcw;
+  protected readonly rubyRotateCcw = rubyRotateCcw;
 
   protected setStep(ms: number): void {
     this.step.set(ms);

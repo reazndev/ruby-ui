@@ -4,7 +4,7 @@
 
 | Decision | Choice |
 | --- | --- |
-| Name, package, prefix | `ruby-ui`, `@reazndev/ruby-ui`, `ru-` |
+| Name, package, prefix | `ruby-ui`, `@reazndev/ruby-ui`, `ruby-` |
 | Stack | Angular 22, standalone, signals, SCSS; ng-primitives 0.132 + Angular CDK 22 for behavior |
 | Workspace | Angular CLI: library `projects/ui` + app `projects/showcase` (no Nx, no Storybook yet) |
 | Style | The Linear base only: pill controls, 20px cards, Linear colors, ruby primary |
@@ -43,22 +43,22 @@
 | Picks | Every component has its picked version. Losing versions, their inputs and the version-switch classes are deleted; the `/picks` page and the ★ inputs are gone. `picks.md` is the record. |
 | Kept options | Where several versions were kept they are named options of one component (`look="tray"`, not `look="B"`), on a shared base, never a second copy. The picked version is the default. |
 | Button paint | `secondary` (the default) is the quiet neutral fill everywhere; `primary` and `danger` wear the pillow cap and are the call to action; `raised` is the +1 control cap for triggers, toolbars and icon buttons on a tray. Use these names, not new paints. |
-| Fused shapes | One primitive, `ru-fuse` in `foundations/fuse`, fuses neighbouring "on" items with concave joins (toggle group, rating, toolbar, selectable list, number field, table pills). Do not hand-roll fused groups with `groupShape`. |
+| Fused shapes | One primitive, `ruby-fuse` in `foundations/fuse`, fuses neighbouring "on" items with concave joins (toggle group, rating, toolbar, selectable list, number field, table pills). Do not hand-roll fused groups with `groupShape`. |
 | Submenus | An open submenu is part of the parent menu's surface, joined with a concave corner. On phones it opens under its row inside the menu. |
-| Accordion | One accordion: `ru-accordion` with `look` stack (default), tray or compact, on the split-stack engine. The separate split accordion is gone. |
-| Key-value inline | One component (`ru-meta`) and one page (`/disp-meta`). |
-| Loading | The auto skeleton (`[ruSkeleton]`) is the default loading state. Components that load take `loading` and forward it; write no per-component skeleton markup. |
-| Instant navigation | `provideRuInstantNav()` is the prefetch layer: a preloading strategy that hands Angular's own route loaders to a document-wide link watcher (viewport in idle time, hover/focus/press). Optional, on by default once provided; the showcase uses it. Data prefetch is opt-in per route (`ruPrefetch` + `RuNavCache`), and pages render at once with `[ruSkeleton]` instead of blocking on resolvers. |
-| Scroll fade | One directive, `[ruScrollFade]` in `layout`, fades scroll edges everywhere (scroll area, option lists, tab rows, dialogs, drawers). |
-| Overlay settings | `provideRuOverlays({ scrollBehavior })` sets what open floats do on page scroll for its part of the app. Menus and other triggers read it instead of replacing it with their own config; unset, menus block and context menus close. Floats keep 8px from the screen edge. |
+| Accordion | One accordion: `ruby-accordion` with `look` stack (default), tray or compact, on the split-stack engine. The separate split accordion is gone. |
+| Key-value inline | One component (`ruby-meta`) and one page (`/disp-meta`). |
+| Loading | The auto skeleton (`[rubySkeleton]`) is the default loading state. Components that load take `loading` and forward it; write no per-component skeleton markup. |
+| Instant navigation | `provideRubyInstantNav()` is the prefetch layer: a preloading strategy that hands Angular's own route loaders to a document-wide link watcher (viewport in idle time, hover/focus/press). Optional, on by default once provided; the showcase uses it. Data prefetch is opt-in per route (`rubyPrefetch` + `RubyNavCache`), and pages render at once with `[rubySkeleton]` instead of blocking on resolvers. |
+| Scroll fade | One directive, `[rubyScrollFade]` in `layout`, fades scroll edges everywhere (scroll area, option lists, tab rows, dialogs, drawers). |
+| Overlay settings | `provideRubyOverlays({ scrollBehavior })` sets what open floats do on page scroll for its part of the app. Menus and other triggers read it instead of replacing it with their own config; unset, menus block and context menus close. Floats keep 8px from the screen edge. |
 | Week start | Calendars and date pickers start on Monday. An app-level `provideDatePickerConfig({ firstDayOfWeek })` wins, and each calendar also takes a `firstDayOfWeek` input. |
-| Touch targets | On coarse pointers every control's hit area is at least 40px through the shared `touch-target` mixin or the `ru-touch` class, without changing its look. |
+| Touch targets | On coarse pointers every control's hit area is at least 40px through the shared `touch-target` mixin or the `ruby-touch` class, without changing its look. |
 | Off screen | Canvases, marquees, text loops and other loops pause off screen and in hidden tabs. Showcase previews return to their resting state when their card leaves view. |
 | Text selection | `::selection` uses the `--selection-bg` / `--selection-fg` tokens (ruby tint), set per theme. |
 | Screen readers and rolling numbers | A sliding number announces by default; turn `announce` off where a slider, spinbutton or divider already exposes the value. The slider's `valueText` sets what is read. |
 | Curves | Sparkline and charts share the charts' monotone curve; the separate `smoothLinePath` export was removed. |
 | Status colours | Set A (green, amber, blue, tomato-red danger) is the only set. |
-| Cut | Glyph widgets, device mockup, `ru-deck` (merged into the carousel as `look="deck"`), split accordion, the dot headline block, magnetic hover, the icon `draw` morph style and the duplicate key-value page. |
+| Cut | Glyph widgets, device mockup, `ruby-deck` (merged into the carousel as `look="deck"`), split accordion, the dot headline block, magnetic hover, the icon `draw` morph style and the duplicate key-value page. |
 | Blocks | Every block with a heading takes `layout` stacked or aside. Blocks stay thin and are built only from library pieces. |
 
 An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/Projects/ruby-ui-old`.

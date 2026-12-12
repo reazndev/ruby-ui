@@ -1,12 +1,12 @@
 ---
 name: Text scramble
 group: Effects
-classes: [RuTextScramble]
-selectors: [ru-text-scramble]
+classes: [RubyTextScramble]
+selectors: [ruby-text-scramble]
 showcase: /fx-text-scramble
 summary: Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes
 layer: none
-related: [text-reveal, text-loop, number-flow]
+related: [text-reveal, text-loop, sliding-number]
 ---
 # Text scramble
 
@@ -25,12 +25,12 @@ character settles at its own moment.
 ## Quick start
 
 ```ts
-import { RuTextScramble } from '@reazndev/ruby-ui';
-// imports: [RuTextScramble]
+import { RubyTextScramble } from '@reazndev/ruby-ui';
+// imports: [RubyTextScramble]
 ```
 
 ```html
-<ru-text-scramble [text]="title()" />
+<ruby-text-scramble [text]="title()" />
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuTextScramble } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-text-scramble` | `text: string = required` |
+| `ruby-text-scramble` | `text: string = required` |
 <!-- api:end -->
 
 ## Options
@@ -50,10 +50,10 @@ Glyphs are mid-width letters and digits, so scrambled characters stay close to t
 
 ```html
 <!-- Heading on load -->
-<h1><ru-text-scramble text="Ruby UI" /></h1>
+<h1><ruby-text-scramble text="Ruby UI" /></h1>
 
 <!-- A label that replays when its state changes -->
-<ru-text-scramble class="line" [text]="line()" />
+<ruby-text-scramble class="line" [text]="line()" />
 ```
 
 ## Design advice

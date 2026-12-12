@@ -21,12 +21,12 @@ import {
   NgpPaginationPrevious,
   injectPaginationState,
 } from 'ng-primitives/pagination';
-import { RuShape } from '../../foundations/shape/shape';
-import { RuIndicator } from '../../foundations/indicator/indicator';
+import { RubyShape } from '../../foundations/shape/shape';
+import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { HoverZone, hoverZone } from '../../foundations/interactions/hover-zone';
-import { RuIcon } from '../../icons/icon';
-import { ruChevronLeft, ruChevronRight } from '../../icons/icons';
-import { RU_DURATION, RU_EASE, RuMotion } from '../../foundations/motion/motion';
+import { RubyIcon } from '../../icons/icon';
+import { rubyChevronLeft, rubyChevronRight } from '../../icons/icons';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { lastModality, trackModality } from '../../foundations/interactions/modality';
 
@@ -52,11 +52,11 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
  * arrows included (no dead zones). When the window of pages moves, the numbers glide to their new
  * slots and the pages coming into view slide in from the side they come from.
  *
- *   <ru-pagination [(page)]="page" [pageCount]="12" />
+ *   <ruby-pagination [(page)]="page" [pageCount]="12" />
  */
 @Component({
-  selector: 'ru-pagination',
-  imports: [NgpPaginationButton, NgpPaginationNext, NgpPaginationPrevious, RuShape, RuIndicator, RuIcon],
+  selector: 'ruby-pagination',
+  imports: [NgpPaginationButton, NgpPaginationNext, NgpPaginationPrevious, RubyShape, RubyIndicator, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './pagination.scss',
@@ -68,31 +68,31 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
     },
   ],
   template: `
-    <div #pages class="ru-pages" ruShape>
-      <span class="ru-pages-hover" [ruIndicator]="hot()"></span>
-      <span class="ru-pages-thumb" ruShape [ruIndicator]="currentEl()"></span>
-      <button class="ru-page ru-page-step" ngpPaginationPrevious aria-label="Previous page"><ru-icon [icon]="prev" /></button>
+    <div #pages class="ruby-pages" rubyShape>
+      <span class="ruby-pages-hover" [rubyIndicator]="hot()"></span>
+      <span class="ruby-pages-thumb" rubyShape [rubyIndicator]="currentEl()"></span>
+      <button class="ruby-page ruby-page-step" ngpPaginationPrevious aria-label="Previous page"><ruby-icon [icon]="prev" /></button>
       @for (slot of slots(); track slot ?? 'gap' + $index) {
         @if (slot === null) {
-          <span class="ru-page-gap" aria-hidden="true">…</span>
+          <span class="ruby-page-gap" aria-hidden="true">…</span>
         } @else {
-          <button #num class="ru-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">
-            <span class="ru-page-num">{{ slot }}</span>
+          <button #num class="ruby-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">
+            <span class="ruby-page-num">{{ slot }}</span>
           </button>
         }
       }
-      <button class="ru-page ru-page-step" ngpPaginationNext aria-label="Next page"><ru-icon [icon]="next" /></button>
+      <button class="ruby-page ruby-page-step" ngpPaginationNext aria-label="Next page"><ruby-icon [icon]="next" /></button>
     </div>
   `,
-  host: { class: 'ru-pagination', role: 'navigation', '[attr.aria-label]': 'label()', '[style.--page-digits]': 'digits()' },
+  host: { class: 'ruby-pagination', role: 'navigation', '[attr.aria-label]': 'label()', '[style.--page-digits]': 'digits()' },
 })
-export class RuPagination {
+export class RubyPagination {
   /** Most page slots shown, gaps included. */
   readonly size = input(7);
   readonly label = input('Pagination');
 
-  protected readonly prev = ruChevronLeft;
-  protected readonly next = ruChevronRight;
+  protected readonly prev = rubyChevronLeft;
+  protected readonly next = rubyChevronRight;
   private readonly state = injectPaginationState();
   protected readonly page = computed(() => this.state().page());
   protected readonly count = computed(() => Math.max(1, this.state().pageCount()));
@@ -113,7 +113,7 @@ export class RuPagination {
   protected readonly hot = signal<HTMLElement | null>(null);
   private readonly pages = viewChild.required<ElementRef<HTMLElement>>('pages');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   /** Each number's slot at the last render, to glide from when the window moves. */
   private readonly slotOf = new WeakMap<HTMLElement, number>();
   private shownPage = 0;
@@ -123,13 +123,13 @@ export class RuPagination {
     const destroyRef = inject(DestroyRef);
     let zone: HoverZone | null = null;
     afterNextRender(() => {
-      zone = hoverZone(this.pages().nativeElement, '.ru-page', (item) => this.hot.set(item));
+      zone = hoverZone(this.pages().nativeElement, '.ruby-page', (item) => this.hot.set(item));
       const parent = this.host.parentElement ?? this.host;
       const tray = this.pages().nativeElement;
       // Fits as many page slots as the parent has room for, measured from the rendered slots.
       const checkWidth = () => {
-        const num = tray.querySelector<HTMLElement>('.ru-page:not(.ru-page-step)');
-        const step = tray.querySelector<HTMLElement>('.ru-page-step');
+        const num = tray.querySelector<HTMLElement>('.ruby-page:not(.ruby-page-step)');
+        const step = tray.querySelector<HTMLElement>('.ruby-page-step');
         const avail = parent.clientWidth;
         if (!avail || !num || !step) return;
         const css = getComputedStyle(tray);
@@ -169,7 +169,7 @@ export class RuPagination {
     const dir = Math.sign(page - this.shownPage);
     const animate = this.shownPage > 0 && dir !== 0 && !this.motion.instant() && lastModality() === 'pointer';
     this.shownPage = page;
-    const duration = this.motion.ms(RU_DURATION.move);
+    const duration = this.motion.ms(RUBY_DURATION.move);
     for (const { nativeElement: button } of this.nums()) {
       const label = button.firstElementChild as HTMLElement;
       const was = this.slotOf.get(button);
@@ -180,11 +180,11 @@ export class RuPagination {
       if (!animate) continue;
       if (was === undefined) {
         const from = dir * (button.offsetWidth + (parseFloat(getComputedStyle(button.parentElement!).columnGap) || 0));
-        label.animate([{ transform: `translateX(${from}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration, easing: RU_EASE.io });
+        label.animate([{ transform: `translateX(${from}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration, easing: RUBY_EASE.io });
       } else {
         const from = was + drawn - now;
         if (Math.abs(from) < 1) continue;
-        label.animate([{ transform: `translateX(${from}px)` }, { transform: 'none' }], { duration, easing: RU_EASE.io });
+        label.animate([{ transform: `translateX(${from}px)` }, { transform: 'none' }], { duration, easing: RUBY_EASE.io });
       }
       motionBlur(label, duration, 1.2, 'x');
     }

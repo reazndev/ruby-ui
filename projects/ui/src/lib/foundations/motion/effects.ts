@@ -1,6 +1,6 @@
 /*
  * Framework-free motion helpers shared by every component (docs/motion.md).
- * Durations passed in are already scaled by the global speed (RuMotion.ms()); 0 means Instant.
+ * Durations passed in are already scaled by the global speed (RubyMotion.ms()); 0 means Instant.
  */
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -39,7 +39,7 @@ export function motionBlur(el: HTMLElement, duration: number, amount: number, ax
 export function motionBlurFilter(doc: Document, duration: number, amount: number, axis: 'x' | 'y', done?: () => void): string | null {
   const view = doc.defaultView;
   if (!duration || amount < 0.3 || !view) return null;
-  const id = `ru-mb${++blurId}`;
+  const id = `ruby-mb${++blurId}`;
   const filter = doc.createElementNS(SVG, 'filter');
   Object.entries({ id, x: '-30%', y: '-30%', width: '160%', height: '160%', 'color-interpolation-filters': 'sRGB' }).forEach(
     ([k, v]) => filter.setAttribute(k, v),

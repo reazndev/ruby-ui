@@ -1,23 +1,23 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuPassword, RuPasswordInput, RuPasswordStrength, RuPasswordToggle, RuSwitch } from '@reazndev/ruby-ui';
+import { RubyPassword, RubyPasswordInput, RubyPasswordStrength, RubyPasswordToggle, RubySwitch } from '@reazndev/ruby-ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 @Component({
   selector: 'sc-field-password-page',
-  imports: [FIELD_IMPORTS, RuPassword, RuPasswordInput, RuPasswordToggle, RuPasswordStrength, RuSwitch],
+  imports: [FIELD_IMPORTS, RubyPassword, RubyPasswordInput, RubyPasswordToggle, RubyPasswordStrength, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Password field" lede="The eye morphs into the crossed eye and back. The meter counts down to the minimum, then rates the password.">
       <sc-section>
         <div class="controls">
-          <ru-switch [(checked)]="meter">Strength meter</ru-switch>
-          <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+          <ruby-switch [(checked)]="meter">Strength meter</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ru-form-field class="col">
-          <label ruLabel>New password</label>
-          <ru-field ruPassword>
+        <ruby-form-field class="col">
+          <label rubyLabel>New password</label>
+          <ruby-field rubyPassword>
             <input
-              ruPasswordInput
+              rubyPasswordInput
               type="password"
               autocomplete="new-password"
               placeholder="12 characters or more"
@@ -25,12 +25,12 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
               [disabled]="disabled()"
               (input)="pw.set($any($event.target).value)"
             />
-            <button ruPasswordToggle></button>
-          </ru-field>
+            <button rubyPasswordToggle></button>
+          </ruby-field>
           @if (meter()) {
-            <ru-password-strength [value]="pw()" />
+            <ruby-password-strength [value]="pw()" />
           }
-        </ru-form-field>
+        </ruby-form-field>
       </sc-section>
 
       <sc-section title="Strength">
@@ -38,7 +38,7 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
           @for (s of samples; track s) {
             <div class="state">
               <span class="cap">{{ s }}</span>
-              <ru-password-strength [value]="s" />
+              <ruby-password-strength [value]="s" />
             </div>
           }
         </div>

@@ -3,16 +3,16 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, model, out
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
-import { RuHoverZone } from '../../foundations/interactions/hover-zone';
-import { RuInteractive } from '../../foundations/interactions/interactive';
-import { RuLayer } from '../../foundations/shape/layer';
-import { RuShape } from '../../foundations/shape/shape';
+import { RubyHoverZone } from '../../foundations/interactions/hover-zone';
+import { RubyInteractive } from '../../foundations/interactions/interactive';
+import { RubyLayer } from '../../foundations/shape/layer';
+import { RubyShape } from '../../foundations/shape/shape';
 import { notchShape } from '../../foundations/shape/kinds';
-import { RuIcon } from '../../icons/icon';
-import { ruArrowUpRight } from '../../icons/icons';
-import { RuShapeClip } from '../shape-clip/shape-clip';
+import { RubyIcon } from '../../icons/icon';
+import { rubyArrowUpRight } from '../../icons/icons';
+import { RubyShapeClip } from '../shape-clip/shape-clip';
 
-export interface RuGalleryItem {
+export interface RubyGalleryItem {
   readonly src: string;
   /** Describes the image; it is the strip's accessible name. */
   readonly alt: string;
@@ -21,7 +21,7 @@ export interface RuGalleryItem {
 }
 
 /** `auto` is horizontal on wide screens and vertical below 640px. */
-export type RuGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
+export type RubyGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
 
 /**
  * A row of image strips; the one under the pointer (or keyboard focus) widens while the others
@@ -29,29 +29,29 @@ export type RuGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
  * the wide strip, Enter or a click opens it. On touch the first tap widens a strip and the second
  * opens it. Media is clipped to the strip's G2 outline.
  *
- *   <ru-expand-gallery [items]="covers" (opened)="open($event)" />
+ *   <ruby-expand-gallery [items]="covers" (opened)="open($event)" />
  */
 @Component({
-  selector: 'ru-expand-gallery',
-  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RuHoverZone, RuInteractive, RuShape, RuLayer, RuShapeClip, RuIcon],
+  selector: 'ruby-expand-gallery',
+  imports: [NgpRovingFocusGroup, NgpRovingFocusItem, RubyHoverZone, RubyInteractive, RubyShape, RubyLayer, RubyShapeClip, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
       class="strips"
       ngpRovingFocusGroup
       [ngpRovingFocusGroupOrientation]="vertical() ? 'vertical' : 'horizontal'"
-      ruHoverZone=".strip"
-      (ruHoverZoneChange)="$event && active.set(+$event.dataset['i']!)"
+      rubyHoverZone=".strip"
+      (rubyHoverZoneChange)="$event && active.set(+$event.dataset['i']!)"
     >
       @for (item of items(); track item.src; let i = $index) {
         <button
           type="button"
           class="strip"
           ngpRovingFocusItem
-          ruInteractive
-          [ruShape]="notch"
-          [ruShapeTarget]="badge"
-          ruLayer="-1"
+          rubyInteractive
+          [rubyShape]="notch"
+          [rubyShapeTarget]="badge"
+          rubyLayer="-1"
           [attr.data-i]="i"
           [attr.data-active]="active() === i ? '' : null"
           [attr.aria-label]="item.alt"
@@ -59,12 +59,12 @@ export type RuGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
           (focus)="active.set(i)"
           (click)="activate(i, item)"
         >
-          <img ruShapeClip [src]="item.src" alt="" draggable="false" />
-          <span class="scrim" ruShapeClip></span>
-          <span class="sheen" ruShapeClip></span>
+          <img rubyShapeClip [src]="item.src" alt="" draggable="false" />
+          <span class="scrim" rubyShapeClip></span>
+          <span class="sheen" rubyShapeClip></span>
           <span class="label">{{ item.label ?? number(i) }}</span>
-          <span #badge class="badge" ruShape ruLayer="1" ruPaint="control">
-            <ru-icon [icon]="ruArrowUpRight" />
+          <span #badge class="badge" rubyShape rubyLayer="1" rubyPaint="control">
+            <ruby-icon [icon]="rubyArrowUpRight" />
           </span>
         </button>
       }
@@ -72,16 +72,16 @@ export type RuGalleryOrientation = 'auto' | 'horizontal' | 'vertical';
   `,
   styleUrl: './expand-gallery.scss',
   host: {
-    class: 'ru-expand-gallery',
+    class: 'ruby-expand-gallery',
     '[attr.data-orientation]': 'vertical() ? "vertical" : "horizontal"',
   },
 })
-export class RuExpandGallery {
-  readonly items = input.required<readonly RuGalleryItem[]>();
-  readonly orientation = input<RuGalleryOrientation>('auto');
+export class RubyExpandGallery {
+  readonly items = input.required<readonly RubyGalleryItem[]>();
+  readonly orientation = input<RubyGalleryOrientation>('auto');
   /** Index of the wide strip. */
   readonly active = model(0);
-  readonly opened = output<RuGalleryItem>();
+  readonly opened = output<RubyGalleryItem>();
 
   private readonly narrow = toSignal(
     inject(BreakpointObserver)
@@ -95,14 +95,14 @@ export class RuExpandGallery {
   });
 
   protected readonly notch = notchShape;
-  protected readonly ruArrowUpRight = ruArrowUpRight;
+  protected readonly rubyArrowUpRight = rubyArrowUpRight;
 
   protected number(i: number): string {
     return String(i + 1).padStart(2, '0');
   }
 
   /** The wide strip opens; a narrow one (tapped on touch) widens first. */
-  protected activate(i: number, item: RuGalleryItem): void {
+  protected activate(i: number, item: RubyGalleryItem): void {
     if (this.active() === i) this.opened.emit(item);
     else this.active.set(i);
   }

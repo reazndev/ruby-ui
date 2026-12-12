@@ -13,24 +13,26 @@ import {
 } from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
 import { NgpPassword, NgpPasswordInput, NgpPasswordToggle, injectPasswordState } from 'ng-primitives/password';
-import { RuContentSwap } from '../effects/content-swap';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { RuShape } from '../foundations/shape';
-import { RuIcon, ruEye, ruEyeOff } from '../icons';
-import { RuDescription } from './form-field';
-import { RuScrollFade } from '../layout/scroll-fade';
+import { RubyContentSwap } from '../effects/content-swap';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RubyField } from './field';
+import { RubyShape } from '../foundations/shape';
+import { rubyEye, rubyEyeOff } from '../icons';
+import { RubyDescription } from './form-field';
+import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
+import { RubyScrollFade } from '../layout/scroll-fade';
 
 /**
- * Turns a `ru-field` into a password field (ng-primitives password). Visibility resets to hidden
+ * Turns a `ruby-field` into a password field (ng-primitives password). Visibility resets to hidden
  * when the form submits.
  *
- *   <ru-field ruPassword>
- *     <input ruPasswordInput type="password" formControlName="password" />
- *     <button ruPasswordToggle></button>
- *   </ru-field>
+ *   <ruby-field rubyPassword>
+ *     <input rubyPasswordInput type="password" formControlName="password" />
+ *     <button rubyPasswordToggle></button>
+ *   </ruby-field>
  */
 @Directive({
-  selector: 'ru-field[ruPassword]',
+  selector: 'ruby-field[rubyPassword]',
   hostDirectives: [
     {
       directive: NgpPassword,
@@ -38,22 +40,22 @@ import { RuScrollFade } from '../layout/scroll-fade';
       outputs: ['ngpPasswordVisibleChange: visibleChange'],
     },
   ],
-  host: { class: 'ru-password' },
+  host: { class: 'ruby-password' },
 })
-export class RuPassword {
+export class RubyPassword {
   /** Whether the input holds any text. The toggle has nothing to reveal until it does. */
   readonly filled = signal(false);
 }
 
 /** The password input. Keep `type="password"` in the markup so it renders masked from the start. */
 @Directive({
-  selector: 'input[ruPasswordInput]',
-  hostDirectives: [{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }, RuScrollFade],
-  host: { class: 'ru-input', '(input)': 'sync()' },
+  selector: 'input[rubyPasswordInput]',
+  hostDirectives: [{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }, RubyScrollFade],
+  host: { class: 'ruby-input', '(input)': 'sync()' },
 })
-export class RuPasswordInput implements DoCheck {
+export class RubyPasswordInput implements DoCheck {
   private readonly element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
-  private readonly password = inject(RuPassword, { optional: true });
+  private readonly password = inject(RubyPassword, { optional: true });
 
   // Also on every check, so values written by forms or bindings count, not only typing.
   ngDoCheck(): void {
@@ -71,41 +73,40 @@ export class RuPasswordInput implements DoCheck {
  * Labels and announcements come from ng-primitives.
  */
 @Component({
-  selector: 'button[ruPasswordToggle]',
-  imports: [RuIcon, RuContentSwap],
+  selector: 'button[rubyPasswordToggle]',
+  imports: [RubyButtonBody, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [NgpButton, NgpPasswordToggle, RuShape],
+  hostDirectives: [NgpButton, NgpPasswordToggle, RubyShape],
   host: {
-    class: 'ru-btn ru-interactive ru-password-toggle',
-    'data-variant': 'ghost',
-    'data-size': 'sm',
+    class: 'ruby-password-toggle',
     '[attr.data-empty]': 'filled() ? null : ""',
   },
   template: `
-    <span class="ru-btn-body">
-      <ru-icon [icon]="visible() ? eyeOff : eye" />
+    <span rubyButtonBody [icon]="visible() ? eyeOff : eye">
       <!-- Both words stay in the grid, unseen, so it keeps the wider one's width and the eye
            never slides while the word swaps. -->
-      <span class="ru-password-word" aria-hidden="true">
+      <span class="ruby-password-word" aria-hidden="true">
         <span>{{ words.show }}</span>
         <span>{{ words.hide }}</span>
-        <ru-content-swap [key]="visible()" [direction]="0"
-          ><span class="ru-password-label">{{ visible() ? words.hide : words.show }}</span></ru-content-swap
+        <ruby-content-swap [key]="visible()" [direction]="0"
+          ><span class="ruby-password-label">{{ visible() ? words.hide : words.show }}</span></ruby-content-swap
         >
       </span>
     </span>
   `,
-  styleUrls: ['../actions/button.scss', './password-toggle.scss'],
+  styleUrl: './password-toggle.scss',
 })
-export class RuPasswordToggle {
+export class RubyPasswordToggle extends RubyButtonFace {
+  protected readonly size = () => 'sm' as const;
+  protected readonly faceVariant = () => 'ghost' as const;
   private readonly password = injectPasswordState();
-  private readonly field = inject(RuPassword, { optional: true });
+  private readonly field = inject(RubyPassword, { optional: true });
   protected readonly visible = computed(() => this.password().visible());
   protected readonly filled = computed(() => this.field?.filled() ?? true);
   protected readonly words = { show: 'Show', hide: 'Hide' } as const;
-  protected readonly eye = ruEye;
-  protected readonly eyeOff = ruEyeOff;
+  protected readonly eye = rubyEye;
+  protected readonly eyeOff = rubyEyeOff;
 }
 
 /** The length that fills the last bar. */
@@ -134,39 +135,39 @@ const RATINGS = ['fairly', 'pretty', 'very'] as const;
 /**
  * A three-bar strength meter for a new password: the first bar counts up to the minimum length,
  * the other two show extra strength. The hint counts down the characters still missing, then rates
- * the password. Inside a `ru-form-field` the hint describes the input and gives way to an error.
+ * the password. Inside a `ruby-form-field` the hint describes the input and gives way to an error.
  *
- *   <ru-password-strength [value]="password.value()" [minLength]="12" />
+ *   <ruby-password-strength [value]="password.value()" [minLength]="12" />
  */
 @Component({
-  selector: 'ru-password-strength',
-  imports: [RuDescription, RuSlidingNumber, RuContentSwap],
+  selector: 'ruby-password-strength',
+  imports: [RubyDescription, RubySlidingNumber, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-strength', '[attr.data-met]': 'missing() ? null : ""' },
+  host: { class: 'ruby-strength', '[attr.data-met]': 'missing() ? null : ""' },
   template: `
     <!-- Visual only: the hint already tells a screen reader where the password stands. -->
-    <div class="ru-strength-bars" aria-hidden="true" [style.--ru-strength-level]="level()">
+    <div class="ruby-strength-bars" aria-hidden="true" [style.--ruby-strength-level]="level()">
       @for (fill of fills(); track $index) {
-        <span class="ru-strength-bar" [style.--i]="$index"></span>
+        <span class="ruby-strength-bar" [style.--i]="$index"></span>
       }
     </div>
     <!-- Spaces sit inside the expressions: Angular drops whitespace next to an element. -->
-    <p ruDescription class="ru-strength-hint">
+    <p rubyDescription class="ruby-strength-hint">
       @if (missing()) {
-        {{ 'At least ' }}<ru-sliding-number [value]="missing()" [announce]="false" />{{
+        {{ 'At least ' }}<ruby-sliding-number [value]="missing()" [announce]="false" />{{
           missing() === 1 ? ' more character.' : ' more characters.'
         }}
       } @else {
-        {{ 'Seems ' }}<ru-content-swap axis="y" [key]="rating()" [direction]="ratingStep()">{{
+        {{ 'Seems ' }}<ruby-content-swap axis="y" [key]="rating()" [direction]="ratingStep()">{{
           rating()
-        }}</ru-content-swap>{{ ' secure.' }}
+        }}</ruby-content-swap>{{ ' secure.' }}
       }
     </p>
   `,
   styleUrl: './password.scss',
 })
-export class RuPasswordStrength {
+export class RubyPasswordStrength {
   readonly value = input<string | null | undefined>('');
   /** The shortest password the form accepts. Pass the same value its validator uses. */
   readonly minLength = input(12);
@@ -184,3 +185,5 @@ export class RuPasswordStrength {
     computation: (next, previous) => Math.sign(next - (previous?.source ?? 0)) || 1,
   });
 }
+
+export const RubyPasswordImports = [RubyPassword, RubyField, RubyPasswordInput, RubyPasswordToggle, RubyPasswordStrength] as const;

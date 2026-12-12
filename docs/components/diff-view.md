@@ -1,8 +1,8 @@
 ---
 name: Diff view
 group: Data display
-classes: [RuDiffView]
-selectors: [ru-diff]
+classes: [RubyDiffView]
+selectors: [ruby-diff]
 showcase: /data-diff
 summary: Added and removed lines with line-number gutters, unified or side by side; reach for it to show a change to code
 layer: −1 (the code well it shares with the code block)
@@ -13,6 +13,8 @@ related: [code-block, copy-button]
 
 Added and removed lines in the code block's −1 well, with gutters and a +/− mark on each changed row.
 
+The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--font-mono` to use your own typeface.
+
 ## Use it when / not when
 
 - Use it to show a change: a patch in a review, a before and after, an edit to a config file.
@@ -22,12 +24,12 @@ Added and removed lines in the code block's −1 well, with gutters and a +/− 
 ## Quick start
 
 ```ts
-import { RuDiffView } from '@reazndev/ruby-ui';
-// imports: [RuDiffView]
+import { RubyDiffView } from '@reazndev/ruby-ui';
+// imports: [RubyDiffView]
 ```
 
 ```html
-<ru-diff lang="ts" filename="clamp.ts" [diff]="patch" view="split" />
+<ruby-diff lang="ts" filename="clamp.ts" [diff]="patch" view="split" />
 ```
 
 ## API
@@ -35,7 +37,7 @@ import { RuDiffView } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-diff` | `diff: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`view: 'unified' \| 'split' = 'unified'` |
+| `ruby-diff` | `diff: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`view: 'unified' \| 'split' = 'unified'` |
 <!-- api:end -->
 
 ## Options
@@ -52,10 +54,10 @@ import { RuDiffView } from '@reazndev/ruby-ui';
 
 ```html
 <!-- A review of one file -->
-<ru-diff filename="clamp.ts" [diff]="patch" />
+<ruby-diff filename="clamp.ts" [diff]="patch" />
 
 <!-- Side by side, with the view chosen by the reader -->
-<ru-diff [diff]="patch" [view]="view()" />
+<ruby-diff [diff]="patch" [view]="view()" />
 ```
 
 ```ts

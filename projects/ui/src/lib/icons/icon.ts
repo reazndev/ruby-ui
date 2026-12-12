@@ -12,15 +12,15 @@ import {
   untracked,
   viewChildren,
 } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { easeIo, easeOut } from '../foundations/motion/easing';
-import { RU_ICON_STROKES, RuIconData, RuIconDrawing, RuIconSource } from './format';
+import { RUBY_ICON_STROKES, RubyIconData, RubyIconDrawing, RubyIconSource } from './format';
 import { hintFor } from './hints';
-import { RuIconSet, iconDrawing } from './icon-set';
+import { RubyIconSet, iconDrawing } from './icon-set';
 import { MorphStyle, Shape, iconShape, morphFrame, pathData, planMorph } from './morph';
 
 /** Path elements: a morph can split strokes (eye to eye-off), so it may draw more than an icon has. */
-const SLOTS = Array.from({ length: RU_ICON_STROKES * 2 }, (_, i) => i);
+const SLOTS = Array.from({ length: RUBY_ICON_STROKES * 2 }, (_, i) => i);
 /** The stagger style runs a little longer, so the delayed strokes still finish their motion. */
 const STAGGER_STRETCH = 1.25;
 
@@ -28,17 +28,17 @@ const STAGGER_STRETCH = 1.25;
  * A stroke icon from the ruby-ui set, 1em square and drawn in `currentColor`. When `icon`
  * changes, the strokes morph point by point into the new icon at the global motion speed.
  *
- *   <ru-icon [icon]="ruCheck" />
- *   <ru-icon [icon]="open() ? ruX : ruMenu" morph="stagger" />
- *   <ru-icon [icon]="ruBell" badge />
+ *   <ruby-icon [icon]="rubyCheck" />
+ *   <ruby-icon [icon]="open() ? rubyX : rubyMenu" morph="stagger" />
+ *   <ruby-icon [icon]="rubyBell" badge />
  *
  * Each icon has a Lucide and a Hugeicons drawing where both sets have it. `set` picks one;
- * without it the app-wide `RuIconSet` decides, and an icon missing from a set falls back to the
+ * without it the app-wide `RubyIconSet` decides, and an icon missing from a set falls back to the
  * other. Stroke width comes from `--icon-stroke` (default 1.5 in the 24-unit box). Decorative:
  * give the surrounding control its accessible name.
  */
 @Component({
-  selector: 'ru-icon',
+  selector: 'ruby-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <svg viewBox="0 0 24 24" focusable="false">
@@ -66,7 +66,7 @@ const STAGGER_STRETCH = 1.25;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    :host(.ru-icon-badge) {
+    :host(.ruby-icon-badge) {
       box-sizing: content-box;
       padding: 0.5em;
       border-radius: 50%;
@@ -80,12 +80,12 @@ const STAGGER_STRETCH = 1.25;
   `,
   host: {
     'aria-hidden': 'true',
-    '[class.ru-icon-badge]': 'badge()',
+    '[class.ruby-icon-badge]': 'badge()',
     '[attr.data-source]': 'drawing().source',
   },
 })
-export class RuIcon {
-  readonly icon = input.required<RuIconData>();
+export class RubyIcon {
+  readonly icon = input.required<RubyIconData>();
   /**
    * `ease` uses ease-in-out. The legacy `spring` style uses ease-out.
    * `stagger` eases out each stroke with a short delay between strokes.
@@ -93,21 +93,21 @@ export class RuIcon {
   readonly morph = input<MorphStyle>('ease');
   /** Draws the icon inside a raised circle, 2em across. */
   readonly badge = input(false, { transform: booleanAttribute });
-  /** The icon set to draw from. Unset, the app-wide `RuIconSet` decides. */
-  readonly set = input<RuIconSource>();
+  /** The icon set to draw from. Unset, the app-wide `RubyIconSet` decides. */
+  readonly set = input<RubyIconSource>();
 
-  private readonly iconSet = inject(RuIconSet);
+  private readonly iconSet = inject(RubyIconSet);
   /** The drawing on its way to the screen; `data-source` on the host names where it is from. */
   protected readonly drawing = computed(() =>
     iconDrawing(this.icon(), this.set() ?? this.iconSet.set()),
   );
 
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly strokes = viewChildren<ElementRef<SVGPathElement>>('stroke');
   protected readonly slots = SLOTS;
 
   /** The icon at rest. It changes only when a morph ends, so bindings never fight the animation. */
-  private readonly shown = signal<RuIconDrawing | undefined>(undefined);
+  private readonly shown = signal<RubyIconDrawing | undefined>(undefined);
   protected readonly paths = computed(() => {
     const icon = this.shown();
     return icon ? iconShape(icon).map((s) => (s.alpha ? pathData(s.pts) : null)) : [];
@@ -116,7 +116,7 @@ export class RuIcon {
   /** What is on screen right now: the resting icon or the latest morph frame. */
   private current: Shape | undefined;
   /** The icon on screen when no morph is running, which is when hints apply. */
-  private resting: { icon: RuIconData; drawing: RuIconDrawing } | undefined;
+  private resting: { icon: RubyIconData; drawing: RubyIconDrawing } | undefined;
   private frame = 0;
 
   constructor() {
@@ -128,10 +128,10 @@ export class RuIcon {
     inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
   }
 
-  private show(icon: RuIconData, drawing: RuIconDrawing): void {
+  private show(icon: RubyIconData, drawing: RubyIconDrawing): void {
     cancelAnimationFrame(this.frame);
     const target = iconShape(drawing);
-    const duration = this.motion.ms(RU_DURATION.morph);
+    const duration = this.motion.ms(RUBY_DURATION.morph);
     if (
       !this.current ||
       !duration ||
@@ -162,7 +162,7 @@ export class RuIcon {
     this.frame = requestAnimationFrame(tick);
   }
 
-  private settle(icon: RuIconData, drawing: RuIconDrawing): void {
+  private settle(icon: RubyIconData, drawing: RubyIconDrawing): void {
     this.resting = { icon, drawing };
     this.current = iconShape(drawing);
     this.draw(this.current);

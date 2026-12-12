@@ -10,51 +10,51 @@ import {
 } from '@angular/core';
 import { provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { ngpToggleGroup, provideToggleGroupState } from 'ng-primitives/toggle-group';
-import { RuIndicator } from '../foundations/indicator/indicator';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { RuFormControl, provideValueAccessor } from './form-control';
+import { RubyIndicator } from '../foundations/indicator/indicator';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyFormControl, provideValueAccessor } from './form-control';
 import { nearestHover } from './group';
-import { RU_TOGGLE_HOST, RuToggle, RuToggleHost } from './toggle';
+import { RUBY_TOGGLE_HOST, RubyToggle, RubyToggleHost } from './toggle';
 
 /**
- * Pick one of a few options with a sliding thumb. Options are `ruToggle` buttons:
+ * Pick one of a few options with a sliding thumb. Options are `rubyToggle` buttons:
  *
- *   <ru-segmented [(value)]="range" aria-label="Range">
- *     <button ruToggle="day">Day</button>
- *     <button ruToggle="week">Week</button>
- *   </ru-segmented>
+ *   <ruby-segmented [(value)]="range" aria-label="Range">
+ *     <button rubyToggle="day">Day</button>
+ *     <button rubyToggle="week">Week</button>
+ *   </ruby-segmented>
  *
  * Track −1, a raised neutral thumb (the shared sliding indicator) that springs to the picked
  * option, nearest-option hover. Works with signal forms (`value` model), reactive and template
  * forms. Behaviour, roving focus and ARIA come from ng-primitives' toggle group in single mode.
  */
 @Component({
-  selector: 'ru-segmented',
-  imports: [RuIndicator, RuShape, RuLayer],
-  hostDirectives: [RuShape],
+  selector: 'ruby-segmented',
+  imports: [RubyIndicator, RubyShape, RubyLayer],
+  hostDirectives: [RubyShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [
     provideToggleGroupState(),
     provideRovingFocusGroupState({ inherit: true }),
-    provideValueAccessor(() => RuSegmented),
-    { provide: RU_TOGGLE_HOST, useExisting: forwardRef(() => RuSegmented) },
+    provideValueAccessor(() => RubySegmented),
+    { provide: RUBY_TOGGLE_HOST, useExisting: forwardRef(() => RubySegmented) },
   ],
-  host: { class: 'ru-segmented ru-toggles', 'data-layer': '-1' },
+  host: { class: 'ruby-segmented ruby-toggles', 'data-layer': '-1' },
   template: `
-    <span class="ru-toggles-thumb" [ruIndicator]="active()" ruShape ruLayer="1" ruPaint="quiet"></span>
+    <span class="ruby-toggles-thumb" [rubyIndicator]="active()" rubyShape rubyLayer="1" rubyPaint="quiet"></span>
     <ng-content />
   `,
   styleUrl: './toggles.scss',
 })
-export class RuSegmented<T = unknown> extends RuFormControl<T | null> implements RuToggleHost {
+export class RubySegmented<T = unknown> extends RubyFormControl<T | null> implements RubyToggleHost {
   readonly value = model<T | null>(null);
 
   protected readonly control = this.value;
   protected readonly empty = null;
 
-  private readonly toggles = contentChildren(RuToggle, { descendants: true });
+  private readonly toggles = contentChildren(RubyToggle, { descendants: true });
   protected readonly active = computed(() => this.toggles().find((t) => t.selected())?.element ?? null);
 
   constructor() {
@@ -69,8 +69,10 @@ export class RuSegmented<T = unknown> extends RuFormControl<T | null> implements
       disabled: this.isDisabled,
       onValueChange: (value) => this.commit(value[0] ?? null),
     });
-    nearestHover('.ru-toggle-item');
+    nearestHover('.ruby-toggle-item');
   }
 
   readonly selectOnFocus = true;
 }
+
+export const RubySegmentedImports = [RubySegmented, RubyToggle] as const;

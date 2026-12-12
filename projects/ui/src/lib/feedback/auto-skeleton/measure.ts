@@ -29,18 +29,18 @@ export interface RevealPiece {
 }
 
 /** Attribute that leaves an element and everything in it as it is while loading. */
-export const SKIP_ATTR = 'ruSkeletonSkip';
+export const SKIP_ATTR = 'rubySkeletonSkip';
 /** Attribute that draws an element as one bone; a value sets its corner radius (`50%`, `6px`). */
-export const BONE_ATTR = 'ruBone';
+export const BONE_ATTR = 'rubyBone';
 /** Set on elements drawn as one block while loading, so CSS can hide their own paint. */
-export const COVERED_ATTR = 'data-ru-bone';
+export const COVERED_ATTR = 'data-ruby-bone';
 
-const MEDIA = new Set(['img', 'svg', 'video', 'canvas', 'picture', 'iframe', 'object', 'ru-icon']);
+const MEDIA = new Set(['img', 'svg', 'video', 'canvas', 'picture', 'iframe', 'object', 'ruby-icon']);
 const CONTROLS = new Set(['input', 'textarea', 'select', 'progress', 'meter']);
 /** Table parts are always read inside: a painted header cell is a cell, not a control. */
 const TABLE_PARTS = new Set(['table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td']);
 /** The shape engine's paint and focus ring: part of their parent's surface, never content. */
-const PAINT_LAYERS = new Set(['ru-shape', 'ru-shape-ring']);
+const PAINT_LAYERS = new Set(['ruby-shape', 'ruby-shape-ring']);
 /** A painted box holding one label is a control up to this height; taller, it is a tile to read inside. */
 const CONTROL_MAX_HEIGHT = 64;
 /** Icons up to this size get round bones; a bare glyph has no corners of its own. */
@@ -174,7 +174,7 @@ function radiiOf(cs: CSSStyleDeclaration, width: number, height: number): [numbe
   return [r(cs.borderTopLeftRadius), r(cs.borderTopRightRadius), r(cs.borderBottomRightRadius), r(cs.borderBottomLeftRadius)];
 }
 
-/** Corners for a block: the `ruBone` value, its own radius, a same-sized parent's radius, or round for an icon. */
+/** Corners for a block: the `rubyBone` value, its own radius, a same-sized parent's radius, or round for an icon. */
 function blockRadii(el: Element, cs: CSSStyleDeclaration, rect: DOMRect): [number, number, number, number] {
   const side = Math.min(rect.width, rect.height);
   const asked = el.getAttribute(BONE_ATTR);
@@ -244,9 +244,9 @@ function clipWithin(from: Element, root: Element): Rect | null {
 /** Nearest block/cell/number-group ancestor so separate flex/grid/table cells never merge into one bar. */
 function textGroup(el: Element | null): Element | null {
   for (let cur = el; cur; cur = cur.parentElement) {
-    if (cur.classList.contains('ru-num-cells')) return cur;
+    if (cur.classList.contains('ruby-num-cells')) return cur;
     const d = getComputedStyle(cur).display;
-    if (d !== 'inline' && d !== 'contents' && !cur.classList.contains('ru-num-strip') && !cur.classList.contains('ru-num-dg') && !cur.classList.contains('ru-num-ch')) {
+    if (d !== 'inline' && d !== 'contents' && !cur.classList.contains('ruby-num-strip') && !cur.classList.contains('ruby-num-dg') && !cur.classList.contains('ruby-num-ch')) {
       return cur;
     }
   }

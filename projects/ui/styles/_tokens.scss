@@ -23,7 +23,7 @@ $knobs: (
   'push-surface': 0.99,
 );
 
-// Motion. Every duration is a base value times --speed (see docs/motion.md and RU_DURATION).
+// Motion. Every duration is a base value times --speed (see docs/motion.md and RUBY_DURATION).
 $durations: (
   'press': 90ms,
   'hover': 150ms,
@@ -31,7 +31,7 @@ $durations: (
   'enter': 320ms,
   'morph': 480ms,
 );
-// Index = the value of data-speed on <html>, as in RU_SPEEDS.
+// Index = the value of data-speed on <html>, as in RUBY_SPEEDS.
 $speeds: (0, 0.55, 0.875, 1.35);
 
 // Spacing scale, as --space-0 … --space-8. Gaps multiply it by --density.
@@ -62,6 +62,7 @@ $z: (
 @mixin root {
   --off: 0 0 #0000;
   --font: 'Figtree Round', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Paper Mono', ui-monospace, monospace;
   @include emit($knobs);
 
   --speed: #{list.nth($speeds, 3)}; // Default, until the motion service writes data-speed

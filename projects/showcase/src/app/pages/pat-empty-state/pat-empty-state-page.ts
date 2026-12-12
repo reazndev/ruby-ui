@@ -1,54 +1,54 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RuButton, RuStateView, RuToaster, ruArrowLeft, ruPlus, ruRotateCw } from '@reazndev/ruby-ui';
+import { RubyButton, RubyStateView, RubyToaster, rubyArrowLeft, rubyPlus, rubyRotateCw } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-pat-empty-state-page',
-  imports: [SC_KIT, RuStateView, RuButton, RouterLink],
+  imports: [SC_KIT, RubyStateView, RubyButton, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="State view" lede="Show an empty panel, a failed request or a missing page.">
       <sc-section title="Empty with an action">
-        <ru-state-view heading="No issues yet">
-          <button ruButton size="sm" [icon]="plus" (click)="toaster.show('New issue')">New issue</button>
-        </ru-state-view>
+        <ruby-state-view heading="No issues yet">
+          <button rubyButton size="sm" [icon]="plus" (click)="toaster.show('New issue')">New issue</button>
+        </ruby-state-view>
       </sc-section>
       <sc-section title="Line only">
-        <ru-state-view heading="Nothing archived" />
+        <ruby-state-view heading="Nothing archived" />
       </sc-section>
       <sc-section title="Wrapped action">
-        <ru-state-view class="narrow" heading="No issues match these filters">
-          <button ruButton size="sm" (click)="toaster.show('Filters cleared')">Clear filters</button>
-        </ru-state-view>
+        <ruby-state-view class="narrow" heading="No issues match these filters">
+          <button rubyButton size="sm" (click)="toaster.show('Filters cleared')">Clear filters</button>
+        </ruby-state-view>
       </sc-section>
       <sc-section title="Retry">
-        <ru-state-view alert [heading]="busy() ? 'Trying again' : 'Could not load issues'">
-          <button ruButton size="sm" [icon]="retryIcon" [loading]="busy()" (click)="retry()">Retry</button>
-        </ru-state-view>
+        <ruby-state-view alert [heading]="busy() ? 'Trying again' : 'Could not load issues'">
+          <button rubyButton size="sm" [icon]="retryIcon" [loading]="busy()" (click)="retry()">Retry</button>
+        </ruby-state-view>
       </sc-section>
       <sc-section title="Retry disabled">
-        <ru-state-view alert heading="You are offline">
-          <button ruButton size="sm" [icon]="retryIcon" disabled>Retry</button>
-        </ru-state-view>
+        <ruby-state-view alert heading="You are offline">
+          <button rubyButton size="sm" [icon]="retryIcon" disabled>Retry</button>
+        </ruby-state-view>
       </sc-section>
       <sc-section title="Page not found">
-        <ru-state-view code="404" heading="This page does not exist">
-          <a ruButton [icon]="back" routerLink="/">Go home</a>
-        </ru-state-view>
+        <ruby-state-view code="404" heading="This page does not exist">
+          <a rubyButton [icon]="back" routerLink="/">Go home</a>
+        </ruby-state-view>
       </sc-section>
     </sc-page>
   `,
   styles: `
-    ru-state-view { width: 100%; }
+    ruby-state-view { width: 100%; }
     .narrow { width: min(260px, 100%); }
   `,
 })
 export class PatEmptyStatePage {
-  protected readonly toaster = inject(RuToaster);
-  protected readonly plus = ruPlus;
-  protected readonly back = ruArrowLeft;
-  protected readonly retryIcon = ruRotateCw;
+  protected readonly toaster = inject(RubyToaster);
+  protected readonly plus = rubyPlus;
+  protected readonly back = rubyArrowLeft;
+  protected readonly retryIcon = rubyRotateCw;
   protected readonly busy = signal(false);
 
   /** The demo never recovers: it tries for a moment and fails again. */

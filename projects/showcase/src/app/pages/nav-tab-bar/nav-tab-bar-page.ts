@@ -1,26 +1,26 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuSegmented, RuSwitch, RuTabBar, RuTabBarItem, RuToggle, ruBell, ruHouse, ruMessageCircle, ruSearch, ruUser } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyTabBar, RubyTabBarItem, RubyToggle, rubyBell, rubyHouse, rubyMessageCircle, rubySearch, rubyUser } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-nav-tab-bar-page',
-  imports: [SC_KIT, RuTabBar, RuSegmented, RuSwitch, RuToggle],
+  imports: [SC_KIT, RubyTabBar, RubySegmented, RubySwitch, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Mobile tab bar" lede="Three to five destinations at the bottom of a phone.">
       <sc-section title="Interactive">
         <div class="controls">
-          <ru-segmented [value]="String(count())" (valueChange)="pickCount($event)" aria-label="Destinations">
-            <button ruToggle="3">3 items</button>
-            <button ruToggle="4">4 items</button>
-            <button ruToggle="5">5 items</button>
-          </ru-segmented>
-          <ru-switch [(checked)]="showBadge">Badge</ru-switch>
+          <ruby-segmented [value]="String(count())" (valueChange)="pickCount($event)" aria-label="Destinations">
+            <button rubyToggle="3">3 items</button>
+            <button rubyToggle="4">4 items</button>
+            <button rubyToggle="5">5 items</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="showBadge">Badge</ruby-switch>
         </div>
-        <div class="phone"><ru-tab-bar [items]="shown()" [(value)]="tab" /></div>
+        <div class="phone"><ruby-tab-bar [items]="shown()" [(value)]="tab" /></div>
       </sc-section>
       <sc-section title="Three destinations">
-        <div class="phone"><ru-tab-bar [items]="all.slice(0, 3)" value="search" /></div>
+        <div class="phone"><ruby-tab-bar [items]="all.slice(0, 3)" value="search" /></div>
       </sc-section>
     </sc-page>
   `,
@@ -34,12 +34,12 @@ export class NavTabBarPage {
   protected readonly count = signal(5);
   protected readonly showBadge = signal(true);
   protected readonly tab = signal('home');
-  protected readonly all: RuTabBarItem[] = [
-    { value: 'home', label: 'Home', icon: ruHouse },
-    { value: 'search', label: 'Search', icon: ruSearch },
-    { value: 'inbox', label: 'Messages', icon: ruMessageCircle, badge: 3 },
-    { value: 'alerts', label: 'Alerts', icon: ruBell },
-    { value: 'me', label: 'Profile', icon: ruUser },
+  protected readonly all: RubyTabBarItem[] = [
+    { value: 'home', label: 'Home', icon: rubyHouse },
+    { value: 'search', label: 'Search', icon: rubySearch },
+    { value: 'inbox', label: 'Messages', icon: rubyMessageCircle, badge: 3 },
+    { value: 'alerts', label: 'Alerts', icon: rubyBell },
+    { value: 'me', label: 'Profile', icon: rubyUser },
   ];
   protected readonly shown = computed(() =>
     this.all.slice(0, this.count()).map((i) => (this.showBadge() ? i : { ...i, badge: undefined })),

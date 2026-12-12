@@ -1,8 +1,8 @@
 ---
 name: Sliding number
 group: Effects
-classes: [RuSlidingNumber]
-selectors: [ru-sliding-number]
+classes: [RubySlidingNumber]
+selectors: [ruby-sliding-number]
 showcase: /fx-sliding-number
 summary: A formatted number whose digits roll to each new value while signs and symbols cross-fade in place, for stats, counters, prices and readouts that change while the user watches
 layer: none
@@ -23,12 +23,12 @@ A formatted number whose digits roll to each new value, with tabular figures and
 ## Quick start
 
 ```ts
-import { RuSlidingNumber } from '@reazndev/ruby-ui';
-// imports: [RuSlidingNumber]
+import { RubySlidingNumber } from '@reazndev/ruby-ui';
+// imports: [RubySlidingNumber]
 ```
 
 ```html
-<ru-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />
+<ruby-sliding-number [value]="credits()" [format]="{ style: 'currency', currency: 'EUR' }" />
 ```
 
 ## API
@@ -36,7 +36,7 @@ import { RuSlidingNumber } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-sliding-number` | `value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`locale: string = inject(LOCALE_ID)`<br>`direction: number = –`<br>`max: number = –`<br>`announce: boolean = true` |
+| `ruby-sliding-number` | `value: number = required`<br>`format: Intl.NumberFormatOptions = –`<br>`locale: string = inject(LOCALE_ID)`<br>`direction: number = –`<br>`max: number = –`<br>`announce: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -53,17 +53,17 @@ import { RuSlidingNumber } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Currency and percent side by side -->
-<ru-sliding-number [value]="revenue()" [format]="{ style: 'currency', currency: 'EUR' }" />
-<ru-sliding-number [value]="share()" [format]="{ style: 'percent', maximumFractionDigits: 0 }" />
+<ruby-sliding-number [value]="revenue()" [format]="{ style: 'currency', currency: 'EUR' }" />
+<ruby-sliding-number [value]="share()" [format]="{ style: 'percent', maximumFractionDigits: 0 }" />
 
 <!-- Clock minutes that wrap from 59 to 00 -->
-<ru-sliding-number [value]="minutes()" [max]="59" [format]="{ minimumIntegerDigits: 2 }" />
+<ruby-sliding-number [value]="minutes()" [max]="59" [format]="{ minimumIntegerDigits: 2 }" />
 
 <!-- A change that crosses zero: the sign cross-fades from + to − -->
-<ru-sliding-number [value]="delta()" [format]="{ style: 'percent', signDisplay: 'exceptZero' }" />
+<ruby-sliding-number [value]="delta()" [format]="{ style: 'percent', signDisplay: 'exceptZero' }" />
 
 <!-- A readout next to a control that already announces its value -->
-<ru-sliding-number [value]="fraction()" [format]="{ style: 'percent' }" [announce]="false" />
+<ruby-sliding-number [value]="fraction()" [format]="{ style: 'percent' }" [announce]="false" />
 ```
 
 ## Design advice

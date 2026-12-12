@@ -1,8 +1,8 @@
 ---
 name: Hover zone
 group: Foundations
-classes: [RuHoverZone]
-selectors: [[ruHoverZone]]
+classes: [RubyHoverZone]
+selectors: [[rubyHoverZone]]
 showcase: /sliding-indicator
 summary: Nearest-item hover for toolbars, menus and tab bars, so the gaps between items never leave nothing hovered
 layer: none
@@ -26,12 +26,12 @@ between items never leaves nothing highlighted.
 ## Quick start
 
 ```ts
-import { RuHoverZone } from '@reazndev/ruby-ui';
-// imports: [RuHoverZone]
+import { RubyHoverZone } from '@reazndev/ruby-ui';
+// imports: [RubyHoverZone]
 ```
 
 ```html
-<div class="row" ruHoverZone="button" (ruHoverZoneChange)="tip($event)">
+<div class="row" rubyHoverZone="button" (rubyHoverZoneChange)="tip($event)">
   <button>Bold</button>
   <button>Italic</button>
 </div>
@@ -42,15 +42,15 @@ import { RuHoverZone } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruHoverZone]` as ruHoverZone | `ruHoverZone: string = required`<br>`(ruHoverZoneChange): HTMLElement \| null` |
+| `[rubyHoverZone]` as rubyHoverZone | `rubyHoverZone: string = required`<br>`(rubyHoverZoneChange): HTMLElement \| null` |
 <!-- api:end -->
 
 ## Options
 
 | Member | Type | What it does |
 |---|---|---|
-| `ruHoverZone` | CSS selector (required) | The candidate items inside the host. Read at each event, so a changed value applies. |
-| `(ruHoverZoneChange)` | `HTMLElement \| null` | The hot item, or null when the pointer leaves the group. Emits on change only. |
+| `rubyHoverZone` | CSS selector (required) | The candidate items inside the host. Read at each event, so a changed value applies. |
+| `(rubyHoverZoneChange)` | `HTMLElement \| null` | The hot item, or null when the pointer leaves the group. Emits on change only. |
 | `set(item)` | method | Sets the hot item by hand, for example to follow keyboard focus. |
 | `hoverZone()` | function | The same logic without Angular, for plain DOM. |
 
@@ -58,14 +58,14 @@ import { RuHoverZone } from '@reazndev/ruby-ui';
 
 ```html
 <!-- A hot item drives a shared highlight: a second indicator follows the pointer -->
-<div class="tabs" ruHoverZone="button" (ruHoverZoneChange)="hot.set($event)">
-  <span class="hover" [ruIndicator]="hot()"></span>
+<div class="tabs" rubyHoverZone="button" (rubyHoverZoneChange)="hot.set($event)">
+  <span class="hover" [rubyIndicator]="hot()"></span>
   <button>Overview</button>
   <button>Usage</button>
 </div>
 
 <!-- Hover roster: a list of items where the hot one is shown elsewhere -->
-<div class="row" ruShape ruHoverZone=".item" (ruHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)">
+<div class="row" rubyShape rubyHoverZone=".item" (rubyHoverZoneChange)="hovered.set($event ? +$event.dataset['i']! : null)">
   …
 </div>
 ```
@@ -96,3 +96,4 @@ protected readonly hot = signal<HTMLElement | null>(null);
 - It listens to pointer moves and leaves only. If items move under a still pointer (scroll, an
   animation), the hot item updates on the next move.
 - Touch pointers are ignored, so tapping does not mark an item hot.
+- Removing a hovered group clears its marker without emitting another `rubyHoverZoneChange`.

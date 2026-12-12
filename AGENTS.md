@@ -1,6 +1,6 @@
 # AGENTS.md
 
-ruby-ui is an Angular 22 + SCSS component library (`@reazndev/ruby-ui`, selector prefix `ru`). Behavior
+ruby-ui is an Angular 22 + SCSS component library (`@reazndev/ruby-ui`, selector prefix `ruby`). Behavior
 and accessibility come from ng-primitives and the Angular CDK; we write the visuals and the motion.
 The look is decided and lives in the sketch (`sketch/`), which is the reference for every component.
 

@@ -13,16 +13,16 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpRovingFocusGroup, NgpRovingFocusItem } from 'ng-primitives/roving-focus';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
-import { RuShapeAnimator } from '../foundations/shape/animator';
-import { RuTooltipTrigger } from '../overlays/tooltip';
-import { RuAvatar, RuAvatarStatus } from './avatar';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubyShapeAnimator } from '../foundations/shape/animator';
+import { RubyTooltipTrigger } from '../overlays/tooltip';
+import { RubyAvatar, RubyAvatarStatus } from './avatar';
 
-export interface RuAvatarPerson {
+export interface RubyAvatarPerson {
   readonly name: string;
   /** Photo URL. Without one the avatar shows initials on the person's hue. */
   readonly src?: string;
-  readonly status?: RuAvatarStatus | null;
+  readonly status?: RubyAvatarStatus | null;
 }
 
 /** Stagger between avatars as a stack fans (the 12ms in the shared fan mixin, styles/_fan.scss). */
@@ -36,17 +36,17 @@ export const FAN_STAGGER = 12;
  * container: when there is no room for full gaps the avatars only part as far as it allows. The
  * nearest avatar is always the hovered one, and arrow keys move between avatars.
  *
- *   <ru-avatar-group [people]="team.slice(0, 4)" [total]="team.length" [size]="32" />
+ *   <ruby-avatar-group [people]="team.slice(0, 4)" [total]="team.length" [size]="32" />
  */
 @Component({
-  selector: 'ru-avatar-group',
-  imports: [RuAvatar, RuTooltipTrigger, NgpRovingFocusGroup, NgpRovingFocusItem],
+  selector: 'ruby-avatar-group',
+  imports: [RubyAvatar, RubyTooltipTrigger, NgpRovingFocusGroup, NgpRovingFocusItem],
   template: `
-    <div class="ru-avatar-group-row" ngpRovingFocusGroup ngpRovingFocusGroupOrientation="horizontal">
+    <div class="ruby-avatar-group-row" ngpRovingFocusGroup ngpRovingFocusGroupOrientation="horizontal">
       @for (p of people(); track p.name; let i = $index) {
-        <ru-avatar
+        <ruby-avatar
           ngpRovingFocusItem
-          [ruTooltip]="p.name"
+          [rubyTooltip]="p.name"
           [name]="p.name"
           [src]="p.src"
           [status]="p.status ?? null"
@@ -55,9 +55,9 @@ export const FAN_STAGGER = 12;
         />
       }
       @if (rest() > 0) {
-        <ru-avatar
+        <ruby-avatar
           ngpRovingFocusItem
-          [ruTooltip]="restName()"
+          [rubyTooltip]="restName()"
           [name]="restName()"
           [label]="'+' + rest()"
           [size]="size()"
@@ -67,7 +67,7 @@ export const FAN_STAGGER = 12;
     </div>
   `,
   host: {
-    class: 'ru-avatar-group',
+    class: 'ruby-avatar-group',
     role: 'group',
     '[attr.data-open]': 'open() ? "" : null',
     '[style.--group-size.px]': 'size()',
@@ -81,8 +81,8 @@ export const FAN_STAGGER = 12;
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuAvatarGroup {
-  readonly people = input<readonly RuAvatarPerson[]>([]);
+export class RubyAvatarGroup {
+  readonly people = input<readonly RubyAvatarPerson[]>([]);
   /** Everyone in the group; the difference to the people shown becomes the "+n" count. */
   readonly total = input(0, { transform: numberAttribute });
   readonly size = input(36, { transform: numberAttribute });
@@ -96,9 +96,9 @@ export class RuAvatarGroup {
   protected readonly fanGap = signal(0);
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly avatars = viewChildren(RuAvatar);
-  private readonly animator = inject(RuShapeAnimator);
-  private readonly motion = inject(RuMotion);
+  private readonly avatars = viewChildren(RubyAvatar);
+  private readonly animator = inject(RubyShapeAnimator);
+  private readonly motion = inject(RubyMotion);
 
   constructor() {
     afterRenderEffect(() => {
@@ -112,7 +112,7 @@ export class RuAvatarGroup {
       untracked(() => {
         const count = this.avatars().length;
         stop?.();
-        const end = performance.now() + this.motion.ms(RU_DURATION.move + FAN_STAGGER * count) + 60;
+        const end = performance.now() + this.motion.ms(RUBY_DURATION.move + FAN_STAGGER * count) + 60;
         stop = this.animator.drive(
           (now) => now < end,
           () => this.avatars().map((a) => a.outline()),

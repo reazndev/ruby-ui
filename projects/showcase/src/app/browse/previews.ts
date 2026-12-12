@@ -11,11 +11,7 @@ const overlay = () => import('./previews/overlay-previews');
 const showpiece = () => import('./previews/showpiece-previews');
 const pixel = () => import('./previews/pixel-previews');
 
-/**
- * Live previews for the browse grid, by page path (see pages/registry.ts). Pages without an entry
- * get a still card. To add one: write a component in previews/ that calls `previewLoop`, then add
- * a line here. Keep previews on default inputs; each file loads lazily with its first card.
- */
+/** Page paths map to lazy imports. Cards without a preview show their category icon. */
 export const PREVIEWS: Record<string, PreviewEntry> = {
   'act-button': { load: () => import('./previews/button-preview').then((m) => m.ButtonPreview) },
   'act-split-button': { load: () => overlay().then((m) => m.SplitButtonPreview) },
@@ -37,12 +33,13 @@ export const PREVIEWS: Record<string, PreviewEntry> = {
   'disp-avatar': { load: () => display().then((m) => m.AvatarPreview) },
   'disp-progress': { load: () => display().then((m) => m.ProgressPreview) },
   'fx-sliding-number': { load: () => display().then((m) => m.SlidingNumberPreview) },
-  'pixel-dither': { load: () => pixel().then((m) => m.DitherPreview), size: 'wide' },
-  'pixel-ascii': { load: () => pixel().then((m) => m.AsciiPreview), size: 'wide' },
+  'pixel-dither': { load: () => pixel().then((m) => m.DitherPreview) },
+  'pixel-gradient': { load: () => pixel().then((m) => m.GradientPreview) },
+  'pixel-ascii': { load: () => pixel().then((m) => m.AsciiPreview) },
   'pat-command-menu': { load: () => pixel().then((m) => m.CommandMenuPreview) },
-  'chart-line': { load: () => showpiece().then((m) => m.LineChartPreview), size: 'wide' },
-  'show-morph-popover': { load: () => showpiece().then((m) => m.MorphPopoverPreview), size: 'wide' },
-  'ai-composer': { load: () => showpiece().then((m) => m.ComposerPreview), size: 'wide' },
+  'chart-line': { load: () => showpiece().then((m) => m.LineChartPreview) },
+  'show-morph-popover': { load: () => showpiece().then((m) => m.MorphPopoverPreview) },
+  'ai-composer': { load: () => showpiece().then((m) => m.ComposerPreview) },
   ...CONTROLS_PREVIEWS,
   ...STRUCTURE_PREVIEWS,
   ...SURFACES_PREVIEWS,

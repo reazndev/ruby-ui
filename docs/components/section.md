@@ -1,8 +1,8 @@
 ---
 name: Section
 group: Layout and surfaces
-classes: [RuSection]
-selectors: [ru-section]
+classes: [RubySection]
+selectors: [ruby-section]
 showcase: /lay-section
 summary: A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel
 layer: none
@@ -23,14 +23,14 @@ A titled group: an `h2` heading, an optional one-line description and the conten
 ## Quick start
 
 ```ts
-import { RuCard, RuSection } from '@reazndev/ruby-ui';
-// imports: [RuCard, RuSection]
+import { RubyCardImports, RubySection } from '@reazndev/ruby-ui';
+// imports: [RubyCardImports, RubySection]
 ```
 
 ```html
-<ru-section heading="Billing" description="Plan, seats and invoices.">
-  <ru-card>…</ru-card>
-</ru-section>
+<ruby-section heading="Billing" description="Plan, seats and invoices.">
+  <ruby-card>…</ruby-card>
+</ruby-section>
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuCard, RuSection } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-section` | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` |
+| `ruby-section` | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`size: 'md' \| 'sm' = 'md'` |
 <!-- api:end -->
 
 ## Options
@@ -56,15 +56,15 @@ CSS: `--sec-gap` is the space between heading and content.
 
 ```html
 <!-- Page: sections one step apart -->
-<ru-stack gap="6">
-  <ru-section heading="Profile">…</ru-section>
-  <ru-section heading="Security">…</ru-section>
-</ru-stack>
+<ruby-stack gap="6">
+  <ruby-section heading="Profile">…</ruby-section>
+  <ruby-section heading="Security">…</ruby-section>
+</ruby-stack>
 
 <!-- Settings page: aside headings, with a smaller group inside -->
-<ru-section heading="Notifications" layout="aside" description="Choose what reaches you.">
-  <ru-section heading="Email" size="sm">…</ru-section>
-</ru-section>
+<ruby-section heading="Notifications" layout="aside" description="Choose what reaches you.">
+  <ruby-section heading="Email" size="sm">…</ruby-section>
+</ruby-section>
 ```
 
 ## Design advice

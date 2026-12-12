@@ -1,102 +1,138 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { formatDate } from '../pages/changelog/changelog-data';
 import { LATEST_CHANGES } from '../pages/changelog/latest';
+import { ScDocApi } from './doc-api';
+import { ScDocExample } from './doc-example';
+import { DocContent } from './doc-content';
 
-/**
- * Showcase page layout. Use one per page:
- *
- *   <sc-page title="Text input" lede="One short line.">
- *     <sc-versions>
- *       <sc-version name="Well" label="default">…demo…</sc-version>
- *       <sc-version name="Floating label" label="option">…demo…</sc-version>
- *     </sc-versions>
- *     <sc-section title="States">…</sc-section>
- *   </sc-page>
- */
 @Component({
   selector: 'sc-page',
-  imports: [RouterLink],
+  imports: [RouterLink, ScDocApi],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header>
       <h1>{{ title() }}</h1>
-      @if (lede()) {
-        <p>{{ lede() }}</p>
-      }
-      @if (change; as c) {
-        <a class="updated" routerLink="/changelog" [fragment]="c.id">
-          Updated {{ c.label }}: {{ c.title }} <span aria-hidden="true">→</span>
-        </a>
-      }
+      @if (lede()) { <p>{{ lede() }}</p> }
     </header>
     <ng-content />
+    @let api = doc()?.api;
+    @if (api && api.length) {
+      <section class="api">
+        <h2>API reference</h2>
+        <sc-doc-api [groups]="api" />
+      </section>
+    }
+    @if (reference.error()) {
+      <p role="status">The examples are still interactive. <button (click)="reference.reload()">Retry loading code and API</button></p>
+    }
+    @if (change; as c) {
+      <a class="updated" routerLink="/changelog" [fragment]="c.id">Updated {{ c.label }} · {{ c.title }} <span aria-hidden="true">↗</span></a>
+    }
   `,
   styles: `
-    :host { display: flex; flex-direction: column; gap: 40px; max-width: 1180px; }
-    h1 { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -0.02em; }
-    p { margin: 6px 0 0; color: var(--fg-2); font-size: 14px; }
-    .updated {
-      display: inline-block;
-      margin-top: 10px;
-      color: var(--fg-3);
-      font-size: 13px;
-      text-decoration: none;
-      transition: color var(--t-hover) var(--ease-out);
-    }
+    :host { display: flex; flex-direction: column; gap: 44px; min-width: 0; max-width: var(--doc-width); margin-inline: auto; }
+    header { margin-bottom: -16px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(30px, 3vw, 38px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+    h2 { margin-bottom: 24px; font-size: 26px; font-weight: 650; letter-spacing: -0.025em; }
+    p { margin-top: 9px; color: var(--fg-2); font-size: 16px; line-height: 1.55; max-width: 72ch; }
+    .api { min-width: 0; }
+    .updated { align-self: flex-start; color: var(--fg-3); font-size: 13px; text-decoration: none; }
     .updated:hover { color: var(--fg); }
-    .updated:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+    .updated:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+    :host ::ng-deep > :is(sc-section, sc-versions):first-of-type { --preview-height: 276px; }
+    @media (max-width: 600px) {
+      :host { gap: 36px; }
+      p { font-size: 15px; }
+    }
   `,
 })
 export class ScPage {
   readonly title = input.required<string>();
   readonly lede = input<string>();
+  private readonly path = inject(ActivatedRoute).snapshot.routeConfig?.path ?? '';
+  private readonly content = inject(DocContent);
+  readonly reference = this.content.reference;
+  readonly doc = this.content.doc;
 
-  /** This page's newest changelog entry, looked up by the route that shows the page. */
   protected readonly change = (() => {
-    const latest = LATEST_CHANGES[inject(ActivatedRoute).snapshot.routeConfig?.path ?? ''];
+    const latest = LATEST_CHANGES[this.path];
     return latest && { ...latest, label: formatDate(latest.date, true) };
   })();
 }
 
-/** A titled block on a page. */
+/** The build extracts the contents of each section from the page template. */
 @Component({
   selector: 'sc-section',
+  imports: [ScDocExample],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (title()) {
-      <h2>{{ title() }}</h2>
+      <header>
+        <h2>{{ title() }}</h2>
+        @if (description()) { <p>{{ description() }}</p> }
+      </header>
     }
-    <div class="body"><ng-content /></div>
+    <ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls" />
+    <sc-doc-example [source]="source()">
+      <div class="body"><ng-content /></div>
+    </sc-doc-example>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; gap: 14px; }
-    h2 { margin: 0; font-size: 13px; font-weight: 600; color: var(--fg-3); }
-    .body { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    :host { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
+    h2 { margin: 0; font-size: 22px; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em; }
+    p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--fg-2); }
+    :host ::ng-deep > :is(.controls, .sig-controls, .tweak-controls, .ai-controls) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      min-width: 0;
+      margin: 0;
+    }
+    .body { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+    .body ::ng-deep > ruby-accordion { width: min(100%, 480px); }
   `,
 })
 export class ScSection {
   readonly title = input<string>();
+  readonly description = input<string>();
+  private readonly page = inject(ScPage, { optional: true });
+  protected readonly source = computed(() => {
+    const examples = this.page?.doc()?.examples;
+    return examples?.[this.title() ?? ''] ?? examples?.['*'];
+  });
 }
 
-/** Grid of the options a component keeps, one `sc-version` tile each. `id` becomes the element id. */
 @Component({
   selector: 'sc-versions',
+  imports: [ScDocExample, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.id]': 'id()' },
-  template: `<ng-content />`,
+  template: `
+    <ng-template #grid><div class="grid"><ng-content /></div></ng-template>
+    @if (nested) {
+      <ng-container [ngTemplateOutlet]="grid" />
+    } @else {
+      <sc-doc-example [source]="page?.doc()?.examples?.['@versions']">
+        <ng-container [ngTemplateOutlet]="grid" />
+      </sc-doc-example>
+    }
+  `,
   styles: `
-    :host { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+    :host { display: block; width: 100%; min-width: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px; }
+    :host(:is(.stack, .wide, .one)) .grid { grid-template-columns: minmax(0, 1fr); }
   `,
 })
 export class ScVersions {
   readonly id = input<string>();
+  protected readonly nested = inject(ScSection, { optional: true });
+  protected readonly page = inject(ScPage, { optional: true });
 }
 
-/**
- * One option: its name, a short label, and a stage that holds the live demo. The stage sizes to
- * its content; `--stage-pad` overrides its padding.
- */
 @Component({
   selector: 'sc-version',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -105,22 +141,10 @@ export class ScVersions {
     <div class="stage"><ng-content /></div>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .label { min-height: 28px; display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--fg-3); }
-    .label b { color: var(--fg); font-weight: 650; }
-    .stage {
-      flex: 1;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      min-height: 140px;
-      padding: var(--stage-pad, 20px 16px);
-      box-sizing: border-box;
-      border-radius: var(--r-card, 20px);
-      box-shadow: inset 0 0 0 1px var(--row-line);
-    }
+    :host { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--fg-3); }
+    .label b { color: var(--fg); font-weight: 600; }
+    .stage { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; min-width: 0; padding: var(--stage-pad, 0); }
   `,
 })
 export class ScVersion {

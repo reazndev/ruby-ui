@@ -1,98 +1,56 @@
 :host {
   position: relative;
   display: grid;
-  min-height: clamp(540px, 82vh, 780px);
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--page);
-  color: var(--fg);
-}
-
-.backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  canvas, .fx { position: absolute; inset: 0; }
-
-  // The ASCII glyphs are monospace (docs/decisions.md: ASCII renderers need a monospace font).
-  .fx { font-family: var(--font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace); }
-}
-
-.content {
-  align-self: start;
-  justify-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  width: min(100%, 600px);
+  place-content: center;
+  justify-items: center;
+  min-height: var(--hero-height);
+  padding: 20px 0;
   box-sizing: border-box;
-  padding: clamp(112px, 18vh, 168px) 16px 24px;
+  isolation: isolate;
+}
+
+h1 {
+  margin: 0;
+  font-size: min(4.4cqi, 6svh, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 650;
   text-align: center;
 }
 
-.headline {
-  margin: 0 0 8px;
-  font-size: clamp(36px, 6.4vw, 64px);
-  font-weight: 650;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+h1 span {
+  display: block;
+  color: var(--accent-fg);
+  font-size: 1.24em;
 }
 
-// Letters animate one by one but lines break only at the spaces: the run does not wrap, the
-// spaces do.
-.letters {
-  white-space: nowrap;
-  > span { display: inline-block; }
-  > .gap { display: inline; white-space: normal; }
-}
-
-.sr {
+.gears {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  font-family: var(--font-ascii);
 
-.install {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: var(--h-lg);
-  padding: 0 4px 0 16px;
-  border-radius: var(--r);
+  canvas { display: block; width: 100%; height: 100%; opacity: 0; }
 
-  code {
-    font: 500 14px/1 var(--font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
-    color: var(--fg-2);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 44% 94%, var(--page) 52%, transparent 98%);
   }
 }
 
-.search {
-  width: min(100%, 440px);
-}
-
-.switcher {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
+.collections {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 8px;
-
-  .row { display: flex; align-items: center; gap: 8px; }
-  ru-segmented button { font-size: 12px; }
+  padding-top: clamp(20px, 3svh, 32px);
 }
 
-@media (max-width: 640px) {
-  :host { min-height: 600px; }
-  .switcher {
-    left: 16px;
-    align-items: center;
-  }
+@container (max-width: 735px) {
+  :host { min-height: 192px; }
+  h1 { font-size: min(6.5cqi, 32px); }
+  .gears::after { background: radial-gradient(ellipse 53% 66%, var(--page) 68%, transparent); }
 }

@@ -1,8 +1,8 @@
-import { RuButton, RuIcon, RuIconButton } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIcon, RubyIconButton } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the Media pages. */
-export const MEDIA_IMPORTS = [SC_KIT, RuIcon, RuButton, RuIconButton] as const;
+export const MEDIA_IMPORTS = [SC_KIT, RubyIcon, RubyButton, RubyIconButton] as const;
 
 export interface DemoPhoto {
   readonly src: string;

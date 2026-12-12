@@ -1,44 +1,44 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, signal } from '@angular/core';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon, RuIconData, ruDelete } from '../icons';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyIcon, RubyIconData, rubyDelete } from '../icons';
 import { eventKeyName, isApplePlatform, shortcutKeys, shortcutLabels, shortcutSpoken } from './shortcut';
 
 /**
  * A keyboard shortcut hint: one quiet keycap per key. `mod` shows ⌘ on Apple platforms and Ctrl
  * elsewhere. Each key pushes in while the user holds it, so the hint answers the keyboard.
  *
- *   <ru-kbd keys="mod+k" />
- *   <ru-kbd keys="mod+k" platform="apple" />          always ⌘
+ *   <ruby-kbd keys="mod+k" />
+ *   <ruby-kbd keys="mod+k" platform="apple" />          always ⌘
  */
 /** Keys whose font glyph reads poorly; they draw from the icon set instead. */
-const KEY_ICONS: Record<string, RuIconData> = { backspace: ruDelete };
+const KEY_ICONS: Record<string, RubyIconData> = { backspace: rubyDelete };
 
 @Component({
-  selector: 'ru-kbd',
-  imports: [RuShape, RuLayer, RuIcon],
+  selector: 'ruby-kbd',
+  imports: [RubyShape, RubyLayer, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-kbd',
+    class: 'ruby-kbd',
     '(document:keydown)': 'press($event, true)',
     '(document:keyup)': 'press($event, false)',
     '(window:blur)': 'held.set([])',
   },
   template: `
-    <span class="ru-kbd-spoken">{{ spoken() }}</span>
+    <span class="ruby-kbd-spoken">{{ spoken() }}</span>
     @for (key of keys(); track $index) {
-      <kbd class="ru-kbd-key" ruShape ruLayer="1" ruPaint="quiet" aria-hidden="true" [attr.data-press]="held().includes(key.name) ? '' : null">
+      <kbd class="ruby-kbd-key" rubyShape rubyLayer="1" rubyPaint="quiet" aria-hidden="true" [attr.data-press]="held().includes(key.name) ? '' : null">
         @if (key.icon; as icon) {
-          <ru-icon [icon]="icon" />
+          <ruby-icon [icon]="icon" />
         } @else {
-          <span class="ru-kbd-label">{{ key.label }}</span>
+          <span class="ruby-kbd-label">{{ key.label }}</span>
         }
       </kbd>
     }
   `,
   styleUrl: './kbd.scss',
 })
-export class RuKbd {
+export class RubyKbd {
   /** The shortcut, e.g. `mod+k`, `shift+enter`, `esc`. */
   readonly shortcut = input.required<string>({ alias: 'keys' });
   /** Which symbols to show; `auto` detects the platform. */

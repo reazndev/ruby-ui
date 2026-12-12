@@ -1,10 +1,10 @@
 import { Directive, Signal, booleanAttribute, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
-import { RuShapeAnimator } from '../foundations/shape/animator';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RubyShapeAnimator } from '../foundations/shape/animator';
 import { ChartPoint } from './paths';
 import {
   ChartTick,
-  RuChartLabel,
+  RubyChartLabel,
   axisFormat,
   categoryTicks,
   isTimeAxis,
@@ -25,9 +25,9 @@ import { easeOut } from '../foundations/motion/easing';
  * - `empty`: a quiet "No data" over the empty frame (also shown when there are no values).
  * - `error`: an alert line over the empty frame, with the chart's projected content (a retry button).
  */
-export type RuChartState = 'ready' | 'loading' | 'empty' | 'error';
+export type RubyChartState = 'ready' | 'loading' | 'empty' | 'error';
 
-export interface RuChartSeries {
+export interface RubyChartSeries {
   readonly name: string;
   readonly values: readonly number[];
   /**
@@ -69,13 +69,13 @@ export const chartColor = (slot: number) => `var(--chart-${((((slot - 1) % 8) + 
 
 /**
  * What every chart shares: state, size, first-view and motion clock, the legend's hidden series,
- * and the hooks the frame (`ru-chart-frame`) reads to draw axes, the crosshair, the tooltip, the
+ * and the hooks the frame (`ruby-chart-frame`) reads to draw axes, the crosshair, the tooltip, the
  * legend and the data table.
  */
 @Directive()
-export abstract class RuChartBase {
+export abstract class RubyChartBase {
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
-  readonly state = input<RuChartState>('ready');
+  readonly state = input<RubyChartState>('ready');
   /** Sparkline size: no axes, legend or padding, 120 × 32 by default. */
   readonly mini = input(false, { transform: booleanAttribute });
   /** How values read in tooltips, labels and the data table. */
@@ -91,8 +91,8 @@ export abstract class RuChartBase {
   readonly smooth = signal(0.6);
   readonly hidden = signal<ReadonlySet<string>>(new Set());
 
-  protected readonly motion = inject(RuMotion);
-  private readonly animator = inject(RuShapeAnimator);
+  protected readonly motion = inject(RubyMotion);
+  private readonly animator = inject(RubyShapeAnimator);
   /** Ticks every frame while something moves. */
   protected readonly clock = signal(0);
   private until = 0;
@@ -164,9 +164,9 @@ export abstract class RuChartBase {
  * every value, tick and label on the calm spring.
  */
 @Directive()
-export abstract class RuCartesianChart extends RuChartBase {
-  readonly labels = input.required<readonly RuChartLabel[]>();
-  readonly series = input.required<readonly RuChartSeries[]>();
+export abstract class RubyCartesianChart extends RubyChartBase {
+  readonly labels = input.required<readonly RubyChartLabel[]>();
+  readonly series = input.required<readonly RubyChartSeries[]>();
 
   /** Bars grow from the baseline; lines reveal left to right. */
   protected abstract readonly grow: boolean;
@@ -295,17 +295,17 @@ export abstract class RuCartesianChart extends RuChartBase {
       this.alphas.set(alpha, now, 0);
       if (this.grow) {
         const n = Math.max(1, to[0]?.length ?? 1);
-        this.values.set(to, now, ms(RU_DURATION.morph * 1.2), { from: to.map((r) => r.map(() => 0)), stagger: ms(Math.min(28, 360 / n)) });
+        this.values.set(to, now, ms(RUBY_DURATION.morph * 1.2), { from: to.map((r) => r.map(() => 0)), stagger: ms(Math.min(28, 360 / n)) });
         this.reveal.set([[1]], now, 0);
       } else {
         this.values.set(to, now, 0);
-        this.reveal.set([[1]], now, ms(RU_DURATION.morph * 1.4), { from: [[0]] });
+        this.reveal.set([[1]], now, ms(RUBY_DURATION.morph * 1.4), { from: [[0]] });
       }
     } else {
-      this.values.set(to, now, ms(RU_DURATION.morph), { from });
-      this.bounds.set([[min, max]], now, ms(RU_DURATION.morph));
-      this.span.set(span, now, morphSpan ? ms(RU_DURATION.morph) : 0);
-      this.alphas.set(alpha, now, ms(RU_DURATION.enter));
+      this.values.set(to, now, ms(RUBY_DURATION.morph), { from });
+      this.bounds.set([[min, max]], now, ms(RUBY_DURATION.morph));
+      this.span.set(span, now, morphSpan ? ms(RUBY_DURATION.morph) : 0);
+      this.alphas.set(alpha, now, ms(RUBY_DURATION.enter));
     }
     this.play(Math.max(this.values.end, this.bounds.end, this.span.end, this.alphas.end, this.reveal.end));
   }

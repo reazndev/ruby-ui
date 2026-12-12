@@ -14,23 +14,23 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpSlider, NgpSliderThumb, NgpSliderTrack } from 'ng-primitives/slider';
-import { RuInteractive } from '../foundations/interactions/interactive';
-import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
-import { RU_BOUNCE, RuSpring } from '../foundations/motion/spring';
+import { RubyInteractive } from '../foundations/interactions/interactive';
+import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
+import { RUBY_BOUNCE, RubySpring } from '../foundations/motion/spring';
 import { edgeNotchShape } from '../foundations/shape/joins';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { RuIcon } from '../icons/icon';
-import { ruGripVertical } from '../icons/icons';
-import { RuShapeClip } from '../signature/shape-clip/shape-clip';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyIcon } from '../icons/icon';
+import { rubyGripVertical } from '../icons/icons';
+import { RubyShapeClip } from '../signature/shape-clip/shape-clip';
 
-/** The "before" media of `ru-compare`. */
-@Directive({ selector: '[ruBefore]', host: { class: 'ru-compare-img' } })
-export class RuBefore {}
+/** The "before" media of `ruby-compare`. */
+@Directive({ selector: '[rubyBefore]', host: { class: 'ruby-compare-img' } })
+export class RubyBefore {}
 
-/** The "after" media of `ru-compare`. */
-@Directive({ selector: '[ruAfter]', host: { class: 'ru-compare-img' } })
-export class RuAfter {}
+/** The "after" media of `ruby-compare`. */
+@Directive({ selector: '[rubyAfter]', host: { class: 'ruby-compare-img' } })
+export class RubyAfter {}
 
 /**
  * Drag the handle (or anywhere on the photo) to compare a before and an after image. The two
@@ -38,24 +38,24 @@ export class RuAfter {}
  * inverted-corner notch, so the handle sits in a socket. Arrow keys, Home and End move the
  * handle; dragging, keys and ARIA come from ng-primitives' slider.
  *
- *   <ru-compare [(value)]="split" label="Colour grade">
- *     <img ruBefore src="raw.jpg" alt="Before" />
- *     <img ruAfter src="graded.jpg" alt="After" />
- *   </ru-compare>
+ *   <ruby-compare [(value)]="split" label="Colour grade">
+ *     <img rubyBefore src="raw.jpg" alt="Before" />
+ *     <img rubyAfter src="graded.jpg" alt="After" />
+ *   </ruby-compare>
  */
 @Component({
-  selector: 'ru-compare',
-  imports: [NgpSlider, NgpSliderTrack, NgpSliderThumb, RuShape, RuShapeClip, RuLayer, RuInteractive, RuIcon],
+  selector: 'ruby-compare',
+  imports: [NgpSlider, NgpSliderTrack, NgpSliderThumb, RubyShape, RubyShapeClip, RubyLayer, RubyInteractive, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-compare',
+    class: 'ruby-compare',
     '[style.aspect-ratio]': 'ratio()',
     '[style.--pos]': 'shown()',
   },
   template: `
     <div
-      class="ru-compare-track"
+      class="ruby-compare-track"
       ngpSlider
       ngpSliderTrack
       [ngpSliderValue]="value()"
@@ -66,20 +66,20 @@ export class RuAfter {}
       (pointercancel)="pressed = dragging = false"
       ngpSliderStep="1"
     >
-      <div class="ru-compare-layer ru-compare-after" [ruShape]="kind" [ruShapeTarget]="grip">
-        <div class="ru-compare-media" ruShapeClip><ng-content select="[ruAfter]" /></div>
+      <div class="ruby-compare-layer ruby-compare-after" [rubyShape]="kind" [rubyShapeTarget]="grip">
+        <div class="ruby-compare-media" rubyShapeClip><ng-content select="[rubyAfter]" /></div>
       </div>
-      <div class="ru-compare-layer ru-compare-before" [ruShape]="kind" [ruShapeTarget]="grip">
-        <div class="ru-compare-media" ruShapeClip><ng-content select="[ruBefore]" /></div>
+      <div class="ruby-compare-layer ruby-compare-before" [rubyShape]="kind" [rubyShapeTarget]="grip">
+        <div class="ruby-compare-media" rubyShapeClip><ng-content select="[rubyBefore]" /></div>
       </div>
-      <span #grip class="ru-compare-handle" ngpSliderThumb ruInteractive ruShape ruLayer="1" ruPaint="control" [attr.aria-label]="label()">
-        <ru-icon [icon]="gripIcon" />
+      <span #grip class="ruby-compare-handle" ngpSliderThumb rubyInteractive rubyShape rubyLayer="1" rubyPaint="control" [attr.aria-label]="label()">
+        <ruby-icon [icon]="gripIcon" />
       </span>
     </div>
   `,
   styleUrl: './compare.scss',
 })
-export class RuCompare {
+export class RubyCompare {
   /** Accessible name of the handle. */
   readonly label = input<string>('Compare');
   /** CSS aspect ratio of the frame. */
@@ -87,7 +87,7 @@ export class RuCompare {
   /** How much of the before image shows, 0–100. */
   readonly value = model(50);
 
-  protected readonly gripIcon = ruGripVertical;
+  protected readonly gripIcon = rubyGripVertical;
   protected readonly kind = edgeNotchShape;
   /** Where the split is drawn: it springs to `value`, except under a dragging pointer. */
   protected readonly shown = signal(this.value());
@@ -95,9 +95,9 @@ export class RuCompare {
   protected pressed = false;
   protected dragging = false;
 
-  private readonly layers = viewChildren(RuShape);
-  private readonly motion = inject(RuMotion);
-  private readonly spring = new RuSpring(this.value(), RU_BOUNCE.calm);
+  private readonly layers = viewChildren(RubyShape);
+  private readonly motion = inject(RubyMotion);
+  private readonly spring = new RubySpring(this.value(), RUBY_BOUNCE.calm);
   private frame = 0;
 
   constructor() {
@@ -119,7 +119,7 @@ export class RuCompare {
   private glide(to: number, jump: boolean): void {
     cancelAnimationFrame(this.frame);
     const now = performance.now();
-    this.spring.to(to, jump || this.dragging ? 0 : this.motion.ms(RU_DURATION.move), now);
+    this.spring.to(to, jump || this.dragging ? 0 : this.motion.ms(RUBY_DURATION.move), now);
     const step = (t: number) => {
       this.shown.set(this.spring.at(t));
       if (!this.spring.settled(t)) this.frame = requestAnimationFrame(step);
@@ -127,3 +127,5 @@ export class RuCompare {
     step(now);
   }
 }
+
+export const RubyCompareImports = [RubyCompare, RubyBefore, RubyAfter] as const;

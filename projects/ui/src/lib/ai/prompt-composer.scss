@@ -2,14 +2,14 @@
 
 // Prompt composer: the host is the tray (tray layout) or a plain wrapper; the frame carries the
 // −1 surface, the text, the tools and the send button.
-.ru-composer {
+.ruby-composer {
   position: relative;
   display: block;
   box-sizing: border-box;
   min-width: 0;
 }
 
-.ru-composer-frame {
+.ruby-composer-frame {
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -18,15 +18,15 @@
   color: var(--fg);
   cursor: text;
 }
-.ru-composer:focus-within .ru-composer-frame {
+.ruby-composer:focus-within .ruby-composer-frame {
   --s-ring: var(--p1-hover-ring);
 }
-// The text box draws no outline of its own, so the frame shows the focus ring, as ru-field does.
-.ru-composer:has(.ru-composer-text:focus-visible) .ru-composer-frame {
+// The text box draws no outline of its own, so the frame shows the focus ring, as ruby-field does.
+.ruby-composer:has(.ruby-composer-text:focus-visible) .ruby-composer-frame {
   --s-focus: 1;
 }
 
-.ru-composer-text {
+.ruby-composer-text {
   box-sizing: border-box;
   display: block;
   width: 100%;
@@ -50,14 +50,14 @@
 }
 
 // The files row folds to nothing when empty (its height animates), so its spacing is padding.
-.ru-composer-files {
+.ruby-composer-files {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   min-width: 0;
 }
 
-.ru-composer-tools {
+.ruby-composer-tools {
   display: flex;
   align-items: center;
   gap: 2px;
@@ -69,13 +69,13 @@
 }
 
 // The model picker (look="quiet") is slimmed to sit among the tool buttons.
-.ru-composer-tools .ru-select {
+.ruby-composer-tools .ruby-select {
   min-width: 0;
   padding: 0 8px 0 10px;
   font-size: 13px;
 }
 
-.ru-composer-send ru-icon {
+.ruby-composer-send ruby-icon {
   --icon-stroke: 2;
   transition: scale var(--t-morph) var(--ease-spring);
 
@@ -85,7 +85,7 @@
   }
 }
 // Stop is a small filled square; the fill comes in once the arrow has morphed into it.
-.ru-composer[data-streaming] .ru-composer-send ru-icon {
+.ruby-composer[data-streaming] .ruby-composer-send ruby-icon {
   scale: 0.72;
 
   svg {
@@ -95,8 +95,8 @@
 }
 
 // Dictation: the mic is a ghost circle; while it listens it grows into a quiet pill with a level
-// meter beside the mic. The bars read --ru-level-N, written each frame by watchMicLevel.
-.ru-composer-mic {
+// meter beside the mic. The bars read --ruby-level-N, written each frame by watchMicLevel.
+.ruby-composer-mic {
   grid-area: mic;
   align-self: center;
   // A pill radius, so the circle stays round at rest and the ends stay round as it widens.
@@ -109,13 +109,9 @@
     padding-inline var(--t-morph) var(--ease-spring),
     interactions.$push-transition;
 
-  .ru-btn-body {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .ruby-btn-body { gap: 0; }
 }
-.ru-composer-level {
+.ruby-composer-level {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -139,64 +135,64 @@
     transform: scaleY(calc(0.2 + var(--v, 0) * 0.8));
   }
   @for $i from 0 through 4 {
-    span:nth-child(#{$i + 1}) { --v: var(--ru-level-#{$i}, 0); }
+    span:nth-child(#{$i + 1}) { --v: var(--ruby-level-#{$i}, 0); }
   }
 }
-.ru-composer[data-dictating] {
-  .ru-composer-mic {
+.ruby-composer[data-dictating] {
+  .ruby-composer-mic {
     color: var(--accent-fg);
     padding-inline: 10px 8px;
   }
-  .ru-composer-level {
+  .ruby-composer-level {
     max-width: 40px;
     margin-right: 6px;
     opacity: 1;
   }
   // The card's ring takes the accent while listening, so the whole composer says "recording".
-  .ru-composer-frame { --s-ring: color-mix(in srgb, var(--accent-fg) 45%, transparent); }
+  .ruby-composer-frame { --s-ring: color-mix(in srgb, var(--accent-fg) 45%, transparent); }
 }
 
 // Files dragged over the composer: the card lights its focus ring as the drop target.
-.ru-composer[data-drop] .ru-composer-frame {
+.ruby-composer[data-drop] .ruby-composer-frame {
   --s-focus: 1;
 }
 
 // Tray: a −1 card that sinks one step deeper in the −1 tray; the send button sits in the card's bottom-right notch.
-.ru-composer[data-look='tray'] {
+.ruby-composer[data-look='tray'] {
   padding: 6px;
   border-radius: calc(var(--r-card) + 6px);
 
-  .ru-composer-frame {
+  .ruby-composer-frame {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: 'files files' 'text text' 'tools mic';
     padding: 14px 16px 8px;
     // Room the notched send button takes from the bottom row.
     --notch-room: calc(var(--h, 40px) + var(--notch-gap, 6px) + 4px);
   }
-  .ru-composer-files {
+  .ruby-composer-files {
     grid-area: files;
     margin: 0 -6px;
     &:not(:empty) { padding-bottom: 8px; }
   }
-  .ru-composer-text {
+  .ruby-composer-text {
     grid-area: text;
     min-height: 44px;
   }
-  .ru-composer-tools {
+  .ruby-composer-tools {
     grid-area: tools;
     min-height: 34px;
     margin: 8px 0 0 -8px;
   }
-  .ru-composer-mic {
+  .ruby-composer-mic {
     margin-top: 8px;
     // Keep clear of the notch.
     margin-right: var(--notch-room);
   }
   // Without a mic the tools keep clear of the notch themselves.
-  .ru-composer-frame:not(:has(.ru-composer-mic)) .ru-composer-tools {
+  .ruby-composer-frame:not(:has(.ruby-composer-mic)) .ruby-composer-tools {
     padding-right: var(--notch-room);
   }
-  .ru-composer-send {
+  .ruby-composer-send {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -205,8 +201,8 @@
 
 // Pill: one row, bottom-aligned, so tools and send stay put as the text grows. The
 // radius is half the one-line height, so one line reads as a pill and more lines as a card.
-.ru-composer[data-look='pill'] {
-  .ru-composer-frame {
+.ruby-composer[data-look='pill'] {
+  .ruby-composer-frame {
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     grid-template-areas: 'files files files files' 'tools text mic send';
     align-items: end;
@@ -214,22 +210,22 @@
     padding: 6px;
     border-radius: calc(var(--r-card) + 4px);
   }
-  .ru-composer-files {
+  .ruby-composer-files {
     grid-area: files;
     &:not(:empty) { padding: 2px 2px 8px; }
   }
-  .ru-composer-tools {
+  .ruby-composer-tools {
     grid-area: tools;
     height: var(--h-md);
   }
-  .ru-composer-text {
+  .ruby-composer-text {
     grid-area: text;
     padding: 7px 4px;
   }
-  .ru-composer-frame:has(.ru-composer-tools:empty) .ru-composer-text {
+  .ruby-composer-frame:has(.ruby-composer-tools:empty) .ruby-composer-text {
     padding-left: 12px;
   }
-  .ru-composer-send {
+  .ruby-composer-send {
     grid-area: send;
   }
 }

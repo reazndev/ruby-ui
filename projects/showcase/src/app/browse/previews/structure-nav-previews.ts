@@ -1,77 +1,81 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild } from '@angular/core';
 import {
-  RuBreadcrumbs,
-  RuCrumb,
-  RuIcon,
-  RuIconButton,
-  RuNavContent,
-  RuNavItem,
-  RuNavLink,
-  RuNavMenu,
-  RuPagination,
-  RuSidebar,
-  RuSidebarItem,
-  RuSidebarSection,
-  RuStep,
-  RuStepper,
-  RuTabBar,
-  RuTabBarItem,
-  RuToc,
-  RuTocItem,
-  RuTopBar,
-  ruBell,
-  ruBookmark,
-  ruBox,
-  ruFileText,
-  ruFolder,
-  ruHouse,
-  ruInbox,
-  ruLayers,
-  ruSearch,
-  ruTerminal,
-  ruUser,
-  ruUsers,
-  ruZap,
+  RubyBreadcrumbs,
+  RubyCrumb,
+  RubyIcon,
+  RubyIconButton,
+  RubyNavContent,
+  RubyNavItem,
+  RubyNavLink,
+  RubyNavMenu,
+  RubyPagination,
+  RubySidebar,
+  RubySidebarItem,
+  RubySidebarSection,
+  RubyStep,
+  RubyStepper,
+  RubyTabBar,
+  RubyTabBarItem,
+  RubyToc,
+  RubyTocItem,
+  RubyTopBar,
+  rubyBell,
+  rubyBookmark,
+  rubyBox,
+  rubyFileText,
+  rubyFolder,
+  rubyHouse,
+  rubyInbox,
+  rubyLayers,
+  rubySearch,
+  rubyTerminal,
+  rubyUser,
+  rubyUsers,
+  rubyZap,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
-/**
- * The one panel slides and resizes from Products to Docs, swapping its content in the direction of
- * travel. It is driven by trigger clicks: setting `[value]` flips the chevron but shows no panel.
- */
 @Component({
   selector: 'sc-nav-menu-preview',
-  imports: [RuNavMenu, RuNavItem, RuNavContent, RuNavLink, RuIcon],
+  imports: [RubyNavMenu, RubyNavItem, RubyNavContent, RubyNavLink, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-nav-menu aria-label="Main">
-      <ru-nav-item label="Products">
-        <ng-template ruNavContent>
+    <ruby-nav-menu aria-label="Main">
+      <ruby-nav-item label="Products">
+        <ng-template rubyNavContent>
           <div class="grid">
             @for (p of products; track p.title) {
-              <a ruNavLink>
-                <ru-icon [icon]="p.icon" />
+              <a rubyNavLink>
+                <ruby-icon [icon]="p.icon" />
                 <span class="text"><b>{{ p.title }}</b><small>{{ p.text }}</small></span>
               </a>
             }
           </div>
         </ng-template>
-      </ru-nav-item>
-      <ru-nav-item label="Docs">
-        <ng-template ruNavContent>
+      </ruby-nav-item>
+      <ruby-nav-item label="Docs">
+        <ng-template rubyNavContent>
           <div class="col">
             @for (d of docs; track d.title) {
-              <a ruNavLink><ru-icon [icon]="d.icon" />{{ d.title }}</a>
+              <a rubyNavLink><ruby-icon [icon]="d.icon" />{{ d.title }}</a>
             }
           </div>
         </ng-template>
-      </ru-nav-item>
-      <ru-nav-item label="Pricing" href="#" />
-    </ru-nav-menu>
+      </ruby-nav-item>
+      <ruby-nav-item label="Pricing" href="#" (click)="$event.preventDefault()" />
+    </ruby-nav-menu>
   `,
   styles: `
-    :host { align-self: start; font-size: 13px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 168px); gap: 2px; }
+    :host { width: 100%; align-self: start; margin-top: 32px; container-type: inline-size; }
+    ruby-nav-menu { width: 100%; }
+    :host ::ng-deep .ruby-nav-list { justify-content: center; }
+    :host ::ng-deep .ruby-nav-viewport { transform: translateX(clamp(0px, var(--x, 0px), 100cqi - 100%)); }
+    .grid { display: grid; grid-template-columns: repeat(2, min(168px, 50cqi - 9px)); gap: 2px; }
+    @container (max-width: 305px) {
+      :host ::ng-deep .ruby-nav-trigger { padding-inline: 7px; }
+      .grid a { gap: 5px; padding-inline: 5px; }
+      .text small { display: none; }
+    }
     .col { display: grid; gap: 2px; width: 150px; }
     .text { display: grid; }
     small { color: var(--fg-2); font-size: 11px; }
@@ -79,56 +83,41 @@ import { previewLoop } from '../preview';
 })
 export class NavMenuPreview {
   protected readonly products = [
-    { title: 'Sites', text: 'Ship static pages', icon: ruLayers },
-    { title: 'Functions', text: 'Code at the edge', icon: ruZap },
-    { title: 'Storage', text: 'Files and blobs', icon: ruBox },
-    { title: 'Terminal', text: 'A shell in the tab', icon: ruTerminal },
+    { title: 'Sites', text: 'Ship static pages', icon: rubyLayers },
+    { title: 'Functions', text: 'Code at the edge', icon: rubyZap },
+    { title: 'Storage', text: 'Files and blobs', icon: rubyBox },
+    { title: 'Terminal', text: 'A shell in the tab', icon: rubyTerminal },
   ];
   protected readonly docs = [
-    { title: 'Guides', icon: ruBookmark },
-    { title: 'Reference', icon: ruFileText },
+    { title: 'Guides', icon: rubyBookmark },
+    { title: 'Reference', icon: rubyFileText },
   ];
-  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private open: string | null = null;
-
-  constructor() {
-    previewLoop([null, 'Products', 'Docs', 'Products'].map((label) => () => this.show(label)));
-  }
-
-  private show(label: string | null): void {
-    const target = label ?? this.open;
-    if (target === null || (label !== null && label === this.open)) return;
-    const triggers = [...this.host.querySelectorAll<HTMLElement>(".ru-nav-trigger")];
-    // Not bubbling: the card around the preview is a link.
-    triggers.find((t) => t.textContent?.trim() === target)?.dispatchEvent(new MouseEvent('click', { cancelable: true }));
-    this.open = label;
-  }
 }
 
 /** The sunken active item slides down the list, then the sidebar folds to its icon rail and back. */
 @Component({
   selector: 'sc-sidebar-preview',
-  imports: [RuSidebar, RuSidebarSection, RuSidebarItem],
+  imports: [RubySidebar, RubySidebarSection, RubySidebarItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-sidebar [collapsed]="collapsed()" mobile="rail" label="Workspace">
-      <span ruSidebarHeader class="brand">Acme</span>
-      <ru-sidebar-section>
+    <ruby-sidebar [(collapsed)]="collapsed" mobile="rail" label="Workspace">
+      <span rubySidebarHeader class="brand">Ruby Labs</span>
+      <ruby-sidebar-section>
         @for (i of items; track i.label) {
-          <button ruSidebarItem [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label"></button>
+          <button rubySidebarItem [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="active.set(i.label)"></button>
         }
-      </ru-sidebar-section>
-      <div ruSidebarMain class="main">
+      </ruby-sidebar-section>
+      <div rubySidebarMain class="main">
         <b>{{ active() }}</b>
         <span class="line" style="width: 80%"></span>
         <span class="line" style="width: 55%"></span>
         <span class="line" style="width: 68%"></span>
       </div>
-    </ru-sidebar>
+    </ruby-sidebar>
   `,
   styles: `
     :host { position: absolute; inset: 10px; }
-    ru-sidebar { height: 100%; font-size: 13px; }
+    ruby-sidebar { --side-w: 146px; height: 100%; font-size: 13px; }
     .brand { font-weight: 650; }
     .main { display: grid; align-content: start; gap: 10px; padding: 14px; }
     .line { height: 6px; border-radius: 3px; background: var(--fg-3); opacity: 0.3; }
@@ -136,9 +125,9 @@ export class NavMenuPreview {
 })
 export class SidebarPreview {
   protected readonly items = [
-    { label: 'Inbox', icon: ruInbox, badge: 4 },
-    { label: 'Projects', icon: ruFolder, badge: undefined },
-    { label: 'Team', icon: ruUsers, badge: undefined },
+    { label: 'Inbox', icon: rubyInbox, badge: 4 },
+    { label: 'Projects', icon: rubyFolder, badge: undefined },
+    { label: 'Team', icon: rubyUsers, badge: undefined },
   ];
   protected readonly active = signal('Inbox');
   protected readonly collapsed = signal(false);
@@ -160,14 +149,14 @@ export class SidebarPreview {
 /** A page scrolls under the floating pill: it hides on the way down and comes back on the way up. */
 @Component({
   selector: 'sc-top-bar-preview',
-  imports: [RuTopBar, RuIconButton],
+  imports: [RubyTopBar, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div #page class="page">
-      <ru-top-bar [scrollTarget]="page">
-        <b>Acme</b>
-        <button ruIconButton size="sm" [icon]="search" aria-label="Search"></button>
-      </ru-top-bar>
+      <ruby-top-bar [scrollTarget]="page">
+        <b>Ruby Labs</b>
+        <button rubyIconButton size="sm" [icon]="search" aria-label="Search"></button>
+      </ruby-top-bar>
       @for (w of lines; track $index) {
         <span class="line" [style.width.%]="w"></span>
       }
@@ -175,14 +164,14 @@ export class SidebarPreview {
   `,
   styles: `
     :host { position: absolute; inset: 0; }
-    .page { display: grid; align-content: start; gap: 14px; height: 100%; padding: 0 14px 14px; box-sizing: border-box; overflow: hidden; font-size: 13px; }
-    ru-top-bar { margin-bottom: 4px; }
-    ru-top-bar button { margin-left: auto; }
+    .page { display: grid; align-content: start; gap: 14px; height: 100%; padding: 0 14px 14px; box-sizing: border-box; overflow-y: auto; font-size: 13px; }
+    ruby-top-bar { margin-bottom: 4px; }
+    ruby-top-bar button { margin-left: auto; }
     .line { height: 8px; border-radius: 4px; background: var(--fg-3); opacity: 0.3; }
   `,
 })
 export class TopBarPreview {
-  protected readonly search = ruSearch;
+  protected readonly search = rubySearch;
   protected readonly lines = Array.from({ length: 24 }, (_, i) => 40 + ((i * 37) % 55));
   private readonly page = viewChild.required<ElementRef<HTMLElement>>('page');
 
@@ -195,14 +184,14 @@ export class TopBarPreview {
 /** Each step deeper slides a new crumb in from the right; past four the middle folds into a menu. */
 @Component({
   selector: 'sc-breadcrumbs-preview',
-  imports: [RuBreadcrumbs],
+  imports: [RubyBreadcrumbs],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-breadcrumbs [items]="crumbs()" />`,
+  template: `<ruby-breadcrumbs [items]="crumbs()" (navigate)="depth.set(path.indexOf($event) + 1)" />`,
   styles: ':host { font-size: 13px; }',
 })
 export class BreadcrumbsPreview {
-  private readonly path: RuCrumb[] = [{ label: 'Home', icon: ruHouse }, { label: 'Ruby' }, { label: 'Docs' }, { label: 'Motion' }, { label: 'Blur' }];
-  private readonly depth = signal(2);
+  protected readonly path: RubyCrumb[] = [{ label: 'Home', icon: rubyHouse }, { label: 'Ruby' }, { label: 'Docs' }, { label: 'Motion' }, { label: 'Blur' }];
+  protected readonly depth = signal(2);
   protected readonly crumbs = computed(() => this.path.slice(0, this.depth()));
 
   constructor() {
@@ -213,9 +202,9 @@ export class BreadcrumbsPreview {
 /** The current page slides along the tray; the ends fold into ellipses as it travels. */
 @Component({
   selector: 'sc-pagination-preview',
-  imports: [RuPagination],
+  imports: [RubyPagination],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-pagination [pageCount]="12" [size]="5" [page]="page()" />`,
+  template: `<ruby-pagination [pageCount]="12" [size]="5" [(page)]="page" />`,
 })
 export class PaginationPreview {
   protected readonly page = signal(1);
@@ -228,14 +217,14 @@ export class PaginationPreview {
 /** Grooves fill one by one; Back arrives once and Continue turns into Finish in place. */
 @Component({
   selector: 'sc-stepper-preview',
-  imports: [RuStepper, RuStep],
+  imports: [RubyStepper, RubyStep],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-stepper [selectedIndex]="step()">
+    <ruby-stepper [(selectedIndex)]="step" (finish)="step.set(0)">
       @for (s of steps; track s.label) {
-        <ru-step [label]="s.label"><p>{{ s.text }}</p></ru-step>
+        <ruby-step [label]="s.label"><p>{{ s.text }}</p></ruby-step>
       }
-    </ru-stepper>
+    </ruby-stepper>
   `,
   styles: ':host { width: min(100%, 260px); font-size: 13px; } p { margin: 0; color: var(--fg-2); }',
 })
@@ -255,16 +244,16 @@ export class StepperPreview {
 /** The −1 pill slides behind the active icon along the bar. */
 @Component({
   selector: 'sc-tab-bar-preview',
-  imports: [RuTabBar],
+  imports: [RubyTabBar],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-tab-bar [items]="items" [value]="tab()" />`,
+  template: `<ruby-tab-bar [items]="items" [(value)]="tab" />`,
   styles: ':host { width: min(100%, 260px); }',
 })
 export class TabBarPreview {
-  protected readonly items: RuTabBarItem[] = [
-    { value: 'home', label: 'Home', icon: ruHouse },
-    { value: 'alerts', label: 'Alerts', icon: ruBell, badge: 3 },
-    { value: 'me', label: 'Profile', icon: ruUser },
+  protected readonly items: RubyTabBarItem[] = [
+    { value: 'home', label: 'Home', icon: rubyHouse },
+    { value: 'alerts', label: 'Alerts', icon: rubyBell, badge: 3 },
+    { value: 'me', label: 'Profile', icon: rubyUser },
   ];
   protected readonly tab = signal('home');
 
@@ -276,7 +265,7 @@ export class TabBarPreview {
 /** A short article scrolls; the ruby thumb follows the section passing the top third. */
 @Component({
   selector: 'sc-toc-preview',
-  imports: [RuToc],
+  imports: [RubyToc],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div #article class="article">
@@ -287,18 +276,18 @@ export class TabBarPreview {
         }
       }
     </div>
-    <ru-toc [items]="sections" [scrollRoot]="article" />
+    <ruby-toc [items]="sections" [scrollRoot]="article" />
   `,
   styles: `
     :host { position: absolute; inset: 16px; display: grid; grid-template: minmax(0, 1fr) / 1fr auto; gap: 14px; font-size: 12px; }
-    .article { display: grid; align-content: start; gap: 7px; overflow: hidden; padding-bottom: 120px; }
+    .article { display: grid; align-content: start; gap: 7px; overflow: auto; padding-bottom: 120px; }
     .h { margin: 6px 0 0; font-weight: 650; color: var(--fg); }
     .line { height: 6px; border-radius: 3px; background: var(--fg-3); opacity: 0.3; }
-    ru-toc { align-self: start; }
+    ruby-toc { align-self: start; }
   `,
 })
 export class TocPreview {
-  protected readonly sections: RuTocItem[] = [
+  protected readonly sections: RubyTocItem[] = [
     { id: 'sc-toc-preview-origin', label: 'Origin' },
     { id: 'sc-toc-preview-direction', label: 'Direction' },
     { id: 'sc-toc-preview-blur', label: 'Blur', level: 2 },

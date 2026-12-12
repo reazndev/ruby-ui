@@ -6,18 +6,18 @@ interface Entry {
 }
 
 /**
- * A small promise cache shared by a route's `ruPrefetch` hook and the page it opens, so data asked
+ * A small promise cache shared by a route's `rubyPrefetch` hook and the page it opens, so data asked
  * for on hover is already there (or on its way) when the page renders. Same key, same promise:
  * in-flight requests are shared, failed ones are dropped so the next call retries.
  *
- *   // route:  data: { ruPrefetch: ({ params }) => inject(Users).load(params['id']) }
+ *   // route:  data: { rubyPrefetch: ({ params }) => inject(Users).load(params['id']) }
  *   // service:
  *   load(id: string) {
  *     return this.cache.get(`user:${id}`, () => firstValueFrom(this.http.get<User>(`/api/users/${id}`)));
  *   }
  */
 @Injectable({ providedIn: 'root' })
-export class RuNavCache {
+export class RubyNavCache {
   private readonly entries = new Map<string, Entry>();
 
   /** The cached promise for `key` while it is younger than `maxAge` ms, otherwise a fresh `load()`. */

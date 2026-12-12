@@ -1,7 +1,7 @@
 @use '../../../../styles/interactions';
 
 // Onboarding checklist.
-.ru-onboarding {
+.ruby-onboarding {
   display: block;
   width: 100%;
   max-width: 400px;
@@ -9,7 +9,7 @@
   font: 400 14px/1.45 var(--font);
 }
 
-.ru-ob {
+.ruby-ob {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -18,27 +18,27 @@
   border-radius: var(--r-card);
 }
 
-.ru-ob-head {
+.ruby-ob-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
-.ru-ob-heading {
+.ruby-ob-heading {
   margin: 0;
   font: 650 15px/1.3 var(--font);
   letter-spacing: -0.01em;
 }
-.ru-ob-count {
+.ruby-ob-count {
   display: inline-flex;
   color: var(--fg-3);
   font: 600 13px var(--font);
   font-variant-numeric: tabular-nums;
 
-  ru-sliding-number { color: var(--fg); }
+  ruby-sliding-number { color: var(--fg); }
 }
 
-.ru-ob-steps {
+.ruby-ob-steps {
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -47,7 +47,7 @@
 }
 
 // A row: its hover fill reaches a little past the icon and title, which stay where they were.
-.ru-ob-row {
+.ruby-ob-row {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -75,19 +75,19 @@
   }
 }
 
-.ru-ob-title {
+.ruby-ob-title {
   font-weight: 550;
   transition: color var(--t-move) var(--ease-out);
 }
-.ru-ob-step[data-done] .ru-ob-title { color: var(--fg-3); }
-.ru-ob-desc {
+.ruby-ob-step[data-done] .ruby-ob-title { color: var(--fg-3); }
+.ruby-ob-desc {
   margin: 0;
   color: var(--fg-2);
   font-size: 13px;
   text-wrap: pretty;
 }
 
-.ru-ob-detail {
+.ruby-ob-detail {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -96,36 +96,36 @@
 }
 
 // List: a circle that morphs into a check when the step turns done.
-.ru-ob-check {
+.ruby-ob-check {
   flex: none;
   font-size: 20px;
   color: var(--fg-3);
   transition: color var(--t-move) var(--ease-out);
   --icon-stroke: 1.75;
 
-  .ru-ob-step[data-done] & { color: var(--fg); }
-  .ru-ob-step[data-fresh] & { animation: ru-ob-pop var(--t-enter) var(--ease-out); }
+  .ruby-ob-step[data-done] & { color: var(--fg); }
+  .ruby-ob-step[data-fresh] & { animation: ruby-ob-pop var(--t-enter) var(--ease-out); }
 }
-@keyframes ru-ob-pop {
+@keyframes ruby-ob-pop {
   from { transform: scale(0.85); }
 }
-.ru-ob-step + .ru-ob-step {
+.ruby-ob-step + .ruby-ob-step {
   border-top: 1px solid var(--row-line);
 }
 
 // Ring: the next step beside a ring, one bar per step below.
-.ru-ob-ring {
+.ruby-ob-ring {
   display: flex;
   align-items: center;
   gap: 16px;
   min-height: 88px;
 }
-.ru-ob-next.ru-content-swap {
+.ruby-ob-next.ruby-content-swap {
   flex: 1;
   min-width: 0;
 
-  > .ru-swap-body,
-  > .ru-swap-ghost {
+  > .ruby-swap-body,
+  > .ruby-swap-ghost {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;

@@ -1,10 +1,10 @@
 // Selectable list. Rows are numerous, so they use plain CSS corners. The selection is one shaped
-// fill behind every row: `ru-fuse` merges neighbouring selected rows.
+// fill behind every row: `ruby-fuse` merges neighbouring selected rows.
 
 @use '../../../styles/interactions';
 @use '../../../styles/text';
 
-.ru-selectable {
+.ruby-selectable {
   --row-h: calc(38px * var(--density));
   --row-r: 10px;
   --row-gap: 2px;
@@ -19,8 +19,10 @@
   outline: none;
 }
 
-// Scoped under the list: the pickers' option rows share the `.ru-option` class.
-.ru-selectable .ru-option {
+// Scoped under the list: the pickers' option rows share the `.ruby-option` class.
+.ruby-selectable .ruby-option {
+  @include interactions.touch-target;
+  --box: 16px;
   position: relative;
   display: flex;
   align-items: center;
@@ -40,15 +42,15 @@
   // A press deepens the row's own fill instead.
   &#{interactions.$press}:not([data-selected]) { background-color: var(--selected-fill); }
 
-  &:has(> .ru-option-check) { padding-left: 10px; }
+  &:has(> ruby-check-mark) { padding-left: 10px; }
   &:is([data-hot], [data-active], [data-selected]) { color: var(--fg); }
 
-  > [ruOptionLead] { position: relative; flex: none; }
+  > [rubyOptionLead] { position: relative; flex: none; }
   // data-active is only set while the list has focus, so arrows always show where they are.
   &:is([data-hot], [data-active]):not([data-selected]) { background-color: var(--hover-fill); }
   &[data-disabled] { opacity: var(--disabled-opacity); cursor: default; }
 
-  > [ruMeta] {
+  > [rubyMeta] {
     flex: none;
     color: var(--fg-3);
     font-size: 12px;
@@ -56,11 +58,11 @@
     white-space: nowrap;
   }
   // The selected tint darkens the row, so its quiet text steps up one level to keep 4.5:1.
-  &[data-selected] > [ruMeta],
-  &[data-selected] [ruOptionHint] { color: var(--fg-2); }
+  &[data-selected] > [rubyMeta],
+  &[data-selected] [rubyOptionHint] { color: var(--fg-2); }
 }
 
-.ru-selectable .ru-option-label {
+.ruby-selectable .ruby-option-label {
   position: relative;
   flex: 1;
   min-width: 0;
@@ -68,73 +70,23 @@
 
   // Two lines: a title and a quieter second line, each cut with a fade. The lines cut themselves,
   // so the box around them does not.
-  &:has(> [ruOptionHint]) {
+  &:has(> [rubyOptionHint]) {
     display: grid;
     padding-block: 6px;
     animation: none;
     mask-image: none;
   }
-  > [ruOptionLabel], > [ruOptionHint] { @include text.truncate; }
-  > [ruOptionHint] { color: var(--fg-3); font-size: 12px; }
+  > [rubyOptionLabel], > [rubyOptionHint] { @include text.truncate; }
+  > [rubyOptionHint] { color: var(--fg-3); font-size: 12px; }
 }
 
 // Over the tint, a hovered selected row deepens it; the sunken pill already reads as the selected state.
-.ru-selectable[data-look='check'] .ru-option[data-selected]:is([data-hot], [data-active]) {
+.ruby-selectable[data-look='check'] .ruby-option[data-selected]:is([data-hot], [data-active]) {
   background-color: var(--hover-fill);
 }
 
 // The active row carries the keyboard focus ring; the list itself shows none.
-.ru-selectable[data-focus-visible] .ru-option[data-active] {
+.ruby-selectable[data-focus-visible] .ruby-option[data-active] {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: calc(-1 * var(--focus-width));
 }
-
-// Check: a check box per row; the check draws in when selected.
-.ru-option-check {
-  display: grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 5px;
-  background: linear-gradient(var(--n1-top), var(--n1-bot));
-  box-shadow:
-    inset 0 0 0 1px var(--choice-ring),
-    inset 0 1px 2px var(--n1-inset);
-  color: var(--pri-fg);
-  transition:
-    background var(--t-hover) var(--ease-out),
-    box-shadow var(--t-hover) var(--ease-out);
-
-  svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset var(--t-move) var(--ease-out);
-  }
-}
-.ru-option-check { flex: none; }
-.ru-option[data-selected] > .ru-option-check {
-  background: linear-gradient(var(--pri-top), var(--pri-bot));
-  box-shadow:
-    inset 0 0 0 1px var(--pri-ring),
-    inset 0 1px 0 var(--pri-hl);
-
-  path { stroke-dashoffset: 0; }
-}
-// Single select: a bare check mark draws in, with no box around it.
-.ru-option-check[data-mark],
-.ru-option[data-selected] > .ru-option-check[data-mark] {
-  background: none;
-  box-shadow: none;
-  color: var(--fg);
-  svg { stroke-width: 2.2; }
-}
-

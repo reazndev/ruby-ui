@@ -1,7 +1,7 @@
 @use '../../../../styles/shape';
 @use '../../../../styles/interactions';
 
-.ru-pagination {
+.ruby-pagination {
   // The tray (3px padding) is one control height, like the segmented control.
   --page-h: calc(var(--h-md) - 6px);
   // Numbers and gaps share one slot width, so the tray never resizes when the window of pages moves.
@@ -15,7 +15,7 @@
 }
 
 // One −1 tray holds the arrows and the numbers; the current page sinks one step deeper.
-.ru-pages {
+.ruby-pages {
   @include shape.paint('n1');
   position: relative;
   display: flex;
@@ -26,7 +26,7 @@
   border-radius: var(--r);
 }
 
-.ru-page {
+.ruby-page {
   position: relative;
   z-index: 1;
   display: grid;
@@ -56,15 +56,15 @@
 }
 
 // The number glides on its own when the window of pages moves; the button stays in its slot.
-.ru-page-num { display: block; }
+.ruby-page-num { display: block; }
 
-.ru-page-step {
+.ruby-page-step {
   width: var(--page-h);
   color: var(--fg-2);
   font-size: 15px;
 }
 
-.ru-page-gap {
+.ruby-page-gap {
   display: grid;
   flex: none;
   place-items: center;
@@ -73,7 +73,7 @@
   font-size: 13px;
 }
 
-.ru-pages-hover {
+.ruby-pages-hover {
   z-index: 0;
   border-radius: var(--r);
   background: var(--hover-fill);
@@ -81,10 +81,10 @@
   &[data-empty] { visibility: visible; opacity: 0; }
 }
 
-.ru-pages-thumb {
+.ruby-pages-thumb {
   @include shape.paint('n1');
   z-index: 0;
   border-radius: var(--r);
 
-  .ru-pagination[data-disabled] & { opacity: var(--disabled-opacity); }
+  .ruby-pagination[data-disabled] & { opacity: var(--disabled-opacity); }
 }

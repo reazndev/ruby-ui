@@ -1,10 +1,10 @@
 // Segmented control and toggle group: one look for both. Global (not encapsulated) because the
-// options are projected buttons; every selector starts with a `ru-` class.
+// options are projected buttons; every selector starts with a `ruby-` class.
 
 @use '../../../styles/interactions';
 @use '../../../styles/text';
 
-.ru-toggles {
+.ruby-toggles {
   // Items fill the tray minus its padding, so the tray is one control height.
   --item-h: calc(var(--h-md) - 6px);
   position: relative;
@@ -22,7 +22,7 @@
   }
 }
 
-.ru-toggle-item {
+.ruby-toggle-item {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -47,34 +47,32 @@
   }
   // The label sits over a separate thumb (segmented) or fused pill (toggle group) that does not
   // push, so pushing the label alone would shrink the text inside its surface.
-  &.ru-interactive:is([data-hover], [data-hot], [data-press]):not([data-disabled]) {
-    scale: none;
-  }
+  @include interactions.still;
   // A disabled tray dims as a whole; a disabled option dims on its own.
-  .ru-toggles:not([data-disabled]) &[data-disabled] {
+  .ruby-toggles:not([data-disabled]) &[data-disabled] {
     opacity: var(--disabled-opacity);
   }
   &[data-disabled] {
     cursor: not-allowed;
   }
-  &:has(> .ru-toggle-label:empty) {
+  &:has(> .ruby-toggle-label:empty) {
     padding: 0;
   }
-  ru-icon {
+  ruby-icon {
     font-size: 16px;
   }
 }
 
-.ru-toggles-thumb {
+.ruby-toggles-thumb {
   border-radius: var(--r);
 }
 
 // Options get a 40px target on touch screens; the tray stays one control height.
-.ru-toggle-item {
+.ruby-toggle-item {
   @include interactions.touch-target(before);
 }
 
-.ru-toggle-label {
+.ruby-toggle-label {
   min-width: 0;
   &:empty { display: none; }
 }
@@ -82,10 +80,10 @@
 // In a segmented control that outgrows its container, options shrink and their labels fade out at
 // the end. `safe` keeps a long label start-aligned, so it is cut on one side only, the faded one.
 // The fade sits on the label: on the button, its mask would also clip the focus ring.
-.ru-segmented .ru-toggle-item {
+.ruby-segmented .ruby-toggle-item {
   flex-shrink: 1;
   justify-content: safe center;
 }
-.ru-segmented .ru-toggle-label {
+.ruby-segmented .ruby-toggle-label {
   @include text.truncate;
 }

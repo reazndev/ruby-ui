@@ -1,6 +1,6 @@
 @use 'step-seg';
 
-.ru-step-track {
+.ruby-step-track {
   display: flex;
   gap: 6px;
   min-width: 0;
@@ -9,7 +9,7 @@
   list-style: none;
 }
 
-.ru-step-seg {
+.ruby-step-seg {
   @include step-seg.seg;
   height: 4px;
 }

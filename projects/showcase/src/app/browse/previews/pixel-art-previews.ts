@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { AsciiPatternName, PixelFxMode, RuAsciiArt, RuPixelFx } from '@reazndev/ruby-ui';
+import { AsciiPatternName, PixelFxMode, RubyAsciiArt, RubyPixelFx } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 const BLEED = ':host { position: absolute; inset: 0; } figure { position: absolute; inset: 0; margin: 0; } img { width: 100%; height: 100%; object-fit: cover; display: block; }';
@@ -13,10 +13,10 @@ const ARTS: { pattern: AsciiPatternName; cell: number; color: string | readonly 
 /** Generative characters: a noise field, a spinning torus, then a wave loader. The canvas pauses off screen. */
 @Component({
   selector: 'sc-ascii-art-preview',
-  imports: [RuAsciiArt],
+  imports: [RubyAsciiArt],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-ascii-art class="art" [pattern]="art().pattern" [cell]="art().cell" [color]="art().color" [label]="art().label" />`,
-  styles: ':host { position: absolute; inset: 0; } .art { position: absolute; inset: 0; font-family: var(--font-mono, ui-monospace, monospace); }',
+  template: `<ruby-ascii-art class="art" [pattern]="art().pattern" [cell]="art().cell" [color]="art().color" [label]="art().label" />`,
+  styles: ':host { position: absolute; inset: 0; } .art { position: absolute; inset: 0; font-family: var(--font-ascii); }',
 })
 export class AsciiArtPreview {
   protected readonly art = signal(ARTS[0]);
@@ -38,9 +38,9 @@ const MODES: { mode: PixelFxMode; cell: number }[] = [
 /** The same photo through a cycle of shader looks. */
 @Component({
   selector: 'sc-shader-preview',
-  imports: [RuPixelFx],
+  imports: [RubyPixelFx],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<figure [ruPixelFx]="fx().mode" [cell]="fx().cell" [pointer]="false"><img src="demo/pixel-ring.jpg" alt="" width="800" height="800" /></figure>`,
+  template: `<figure [rubyPixelFx]="fx().mode" [cell]="fx().cell" [pointer]="false"><img src="demo/pixel-ring.jpg" alt="" width="800" height="800" /></figure>`,
   styles: BLEED,
 })
 export class ShaderPreview {

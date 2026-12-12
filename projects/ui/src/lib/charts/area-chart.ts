@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, forwardRef } from '@angular/core';
-import { RuCartesianChart, RuChartBase, chartColor } from './chart';
-import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
-import { RuChartFrame } from './frame';
+import { RubyCartesianChart, RubyChartBase, chartColor } from './chart';
+import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
+import { RubyChartFrame } from './frame';
 import { areaPath, linePath } from './paths';
 
 let uid = 0;
@@ -11,18 +11,18 @@ let uid = 0;
  * others. Hover or arrow keys move a crosshair that snaps to the nearest point; the legend toggles
  * series.
  *
- *   <ru-area-chart [labels]="days" [series]="byModel" aria-label="Tokens by model" />
+ *   <ruby-area-chart [labels]="days" [series]="byModel" aria-label="Tokens by model" />
  */
 @Component({
-  selector: 'ru-area-chart',
-  imports: [RuChartFrame, RuAutoSkeleton],
+  selector: 'ruby-area-chart',
+  imports: [RubyChartFrame, RubyAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [{ provide: RuChartBase, useExisting: forwardRef(() => RuAreaChart) }],
-  host: { class: 'ru-chart', '[attr.data-mini]': 'mini() || null' },
+  providers: [{ provide: RubyChartBase, useExisting: forwardRef(() => RubyAreaChart) }],
+  host: { class: 'ruby-chart', '[attr.data-mini]': 'mini() || null' },
   template: `
-    <ru-chart-frame [ruSkeleton]="bones()">
-      <svg:g ruChartMarks class="ru-chart-marks" [attr.clip-path]="'url(#' + id + '-clip)'">
+    <ruby-chart-frame [rubySkeleton]="bones()">
+      <svg:g rubyChartMarks class="ruby-chart-marks" [attr.clip-path]="'url(#' + id + '-clip)'">
         <svg:defs>
           <svg:clipPath [attr.id]="id + '-clip'">
             <svg:rect [attr.x]="drawIn().x" y="0" [attr.width]="drawIn().w" [attr.height]="drawIn().h" />
@@ -35,24 +35,24 @@ let uid = 0;
           }
         </svg:defs>
         @for (s of bands(); track s.name) {
-          <svg:path class="ru-chart-band-fill" [attr.d]="s.area" [attr.fill]="'url(#' + id + '-fill-' + s.slot + ')'" [style.opacity]="s.alpha" />
+          <svg:path class="ruby-chart-band-fill" [attr.d]="s.area" [attr.fill]="'url(#' + id + '-fill-' + s.slot + ')'" [style.opacity]="s.alpha" />
         }
         @for (s of bands(); track s.name) {
-          <svg:path class="ru-chart-line" [attr.d]="s.line" [style.--c]="s.color" [style.opacity]="s.alpha" />
+          <svg:path class="ruby-chart-line" [attr.d]="s.line" [style.--c]="s.color" [style.opacity]="s.alpha" />
         }
       </svg:g>
       <ng-content />
-    </ru-chart-frame>
+    </ruby-chart-frame>
   `,
 })
-export class RuAreaChart extends RuCartesianChart {
+export class RubyAreaChart extends RubyCartesianChart {
   readonly kind = 'Area chart';
   readonly key = 'box';
   readonly hover = 'x';
   protected readonly grow = false;
   protected readonly banded = false;
   readonly stacked = computed(() => false);
-  protected readonly id = `ru-area-${++uid}`;
+  protected readonly id = `ruby-area-${++uid}`;
 
   protected readonly bands = computed(() =>
     this.lines().map((l) => ({

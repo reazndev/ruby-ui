@@ -7,12 +7,14 @@ import { ScDemoChat } from '../ai-shared/demo-chat';
   imports: [AI_IMPORTS, ScDemoChat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Chat" lede="Thread, message, reasoning, tool calls and composer on a fake model stream.">
-      <sc-demo-chat class="chat" steps suggestions autoplay="And for the composer?" />
+    <sc-page title="Chat" lede="Try a conversation with a simulated response and tool calls.">
+      <sc-section>
+        <sc-demo-chat class="chat" steps suggestions autoplay="And for the composer?" />
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .chat { height: min(720px, calc(100dvh - 180px)); min-height: 480px; max-width: 760px; }
+    .chat { width: 100%; height: min(720px, calc(100dvh - 180px)); min-height: 480px; max-width: 760px; }
   `,
 })
 export class AiChatPage {}

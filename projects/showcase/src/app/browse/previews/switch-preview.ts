@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuSwitch } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
 /** Two settings flip in turn. */
 @Component({
   selector: 'sc-switch-preview',
-  imports: [RuSwitch],
+  imports: [RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-switch [checked]="deploy()">Auto-deploy</ru-switch>
-    <ru-switch [checked]="comments()">Comments</ru-switch>
+    <ruby-switch [(checked)]="deploy">Auto-deploy</ruby-switch>
+    <ruby-switch [(checked)]="comments">Comments</ruby-switch>
   `,
   styles: ':host { display: grid; gap: 14px; }',
 })

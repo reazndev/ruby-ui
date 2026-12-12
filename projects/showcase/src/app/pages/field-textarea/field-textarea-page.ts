@@ -1,60 +1,60 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuIconButton, RuSegmented, RuSwitch, RuTextarea, RuToggle, ruArrowUp, ruAtSign, ruPaperclip } from '@reazndev/ruby-ui';
+import { RubyIconButton, RubySegmented, RubySwitch, RubyTextarea, RubyToggle, rubyArrowUp, rubyAtSign, rubyPaperclip } from '@reazndev/ruby-ui';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 @Component({
   selector: 'sc-field-textarea-page',
-  imports: [FIELD_IMPORTS, RuTextarea, RuIconButton, RuSegmented, RuSwitch, RuToggle],
+  imports: [FIELD_IMPORTS, RubyTextarea, RubyIconButton, RubySegmented, RubySwitch, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Textarea" lede="Grows with its text. 20px corners instead of a pill.">
       <sc-section title="Playground">
         <div class="controls">
-          <ru-segmented [(value)]="rows" aria-label="Minimum rows">
-            <button [ruToggle]="1">1 row</button>
-            <button [ruToggle]="2">2 rows</button>
-            <button [ruToggle]="4">4 rows</button>
-          </ru-segmented>
-          <ru-switch [(checked)]="footer">Footer</ru-switch>
-          <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+          <ruby-segmented [(value)]="rows" aria-label="Minimum rows">
+            <button [rubyToggle]="1">1 row</button>
+            <button [rubyToggle]="2">2 rows</button>
+            <button [rubyToggle]="4">4 rows</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="footer">Footer</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ru-form-field class="col">
-          <label ruLabel>Notes</label>
-          <ru-field>
-            <textarea ruTextarea [rows]="rows()" [disabled]="disabled()" placeholder="Type, then press Enter for a new line"></textarea>
+        <ruby-form-field class="col">
+          <label rubyLabel>Notes</label>
+          <ruby-field>
+            <textarea rubyTextarea [rows]="rows()" [disabled]="disabled()" placeholder="Type, then press Enter for a new line"></textarea>
             @if (footer()) {
-              <div class="ru-field-footer">
-                <button ruIconButton size="sm" round [icon]="ruPaperclip" aria-label="Attach file" [disabled]="disabled()"></button>
-                <button ruIconButton variant="primary" size="sm" round [icon]="ruArrowUp" aria-label="Send" class="send" [disabled]="disabled()"></button>
+              <div class="ruby-field-footer">
+                <button rubyIconButton size="sm" round [icon]="rubyPaperclip" aria-label="Attach file" [disabled]="disabled()"></button>
+                <button rubyIconButton variant="primary" size="sm" round [icon]="rubyArrowUp" aria-label="Send" class="send" [disabled]="disabled()"></button>
               </div>
             }
-          </ru-field>
-        </ru-form-field>
+          </ruby-field>
+        </ruby-form-field>
       </sc-section>
 
       <sc-versions>
         <sc-version name="well" label="Growing well, default">
-          <ru-form-field class="col">
-            <label ruLabel>Description</label>
-            <ru-field>
-              <textarea ruTextarea rows="2" placeholder="What changed?">Moves the toast stack above sheets.</textarea>
-            </ru-field>
-            <p ruDescription>Markdown works here.</p>
-          </ru-form-field>
+          <ruby-form-field class="col">
+            <label rubyLabel>Description</label>
+            <ruby-field>
+              <textarea rubyTextarea rows="2" placeholder="What changed?">Moves the toast stack above sheets.</textarea>
+            </ruby-field>
+            <p rubyDescription>Markdown works here.</p>
+          </ruby-form-field>
         </sc-version>
         <sc-version name="composer" label="Footer row with actions">
-          <ru-form-field class="col">
-            <label ruLabel class="sr">Comment</label>
-            <ru-field>
-              <textarea ruTextarea rows="2" placeholder="Leave a comment" (input)="comment.set($any($event.target).value)"></textarea>
-              <div class="ru-field-footer">
-                <button ruIconButton size="sm" round [icon]="ruPaperclip" aria-label="Attach file"></button>
-                <button ruIconButton size="sm" round [icon]="ruAtSign" aria-label="Mention someone"></button>
+          <ruby-form-field class="col">
+            <label rubyLabel class="sr">Comment</label>
+            <ruby-field>
+              <textarea rubyTextarea rows="2" placeholder="Leave a comment" (input)="comment.set($any($event.target).value)"></textarea>
+              <div class="ruby-field-footer">
+                <button rubyIconButton size="sm" round [icon]="rubyPaperclip" aria-label="Attach file"></button>
+                <button rubyIconButton size="sm" round [icon]="rubyAtSign" aria-label="Mention someone"></button>
                 <span class="count" [class.over]="comment().length > max">{{ max - comment().length }}</span>
-                <button ruIconButton variant="primary" size="sm" round [icon]="ruArrowUp" aria-label="Send" [disabled]="!comment().trim()"></button>
+                <button rubyIconButton variant="primary" size="sm" round [icon]="rubyArrowUp" aria-label="Send" [disabled]="!comment().trim()"></button>
               </div>
-            </ru-field>
-          </ru-form-field>
+            </ruby-field>
+          </ruby-form-field>
         </sc-version>
       </sc-versions>
 
@@ -62,17 +62,17 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
         <div class="states">
           <div class="state">
             <span class="cap">Empty</span>
-            <ru-field><textarea ruTextarea rows="3" placeholder="Write something" aria-label="Empty"></textarea></ru-field>
+            <ruby-field><textarea rubyTextarea rows="3" placeholder="Write something" aria-label="Empty"></textarea></ruby-field>
           </div>
           <div class="state">
             <span class="cap">Capped at 5 lines</span>
-            <ru-field>
-              <textarea ruTextarea class="capped" aria-label="Capped">{{ long }}</textarea>
-            </ru-field>
+            <ruby-field>
+              <textarea rubyTextarea class="capped" aria-label="Capped">{{ long }}</textarea>
+            </ruby-field>
           </div>
           <div class="state">
             <span class="cap">Disabled</span>
-            <ru-field><textarea ruTextarea rows="2" disabled aria-label="Disabled">Locked while the review runs.</textarea></ru-field>
+            <ruby-field><textarea rubyTextarea rows="2" disabled aria-label="Disabled">Locked while the review runs.</textarea></ruby-field>
           </div>
         </div>
       </sc-section>
@@ -96,7 +96,7 @@ export class FieldTextareaPage {
   protected readonly footer = signal(false);
   protected readonly disabled = signal(false);
   protected readonly long = Array.from({ length: 8 }, (_, i) => `Line ${i + 1} of the release notes.`).join('\n');
-  protected readonly ruPaperclip = ruPaperclip;
-  protected readonly ruAtSign = ruAtSign;
-  protected readonly ruArrowUp = ruArrowUp;
+  protected readonly rubyPaperclip = rubyPaperclip;
+  protected readonly rubyAtSign = rubyAtSign;
+  protected readonly rubyArrowUp = rubyArrowUp;
 }

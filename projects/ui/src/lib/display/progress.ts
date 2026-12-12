@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, input, numberAttribute } from '@angular/core';
 import { ngpProgress } from 'ng-primitives/progress';
-import { RuSlidingNumber } from '../effects/sliding-number';
+import { RubySlidingNumber } from '../effects/sliding-number';
 
 /**
  * - `bar`: a −1 well track with a raised ruby fill that springs to each value.
  * - `ring`: a circular track with a ruby arc; `showValue` puts the percent in the middle.
  */
-export type RuProgressVariant = 'bar' | 'ring';
+export type RubyProgressVariant = 'bar' | 'ring';
 
 const nullableNumber = (v: unknown) => (v === null || v === undefined || v === '' ? null : numberAttribute(v, 0));
 
@@ -20,31 +20,32 @@ export function rangeFraction(value: number | null, min: number, max: number): n
  * A linear or circular progress indicator. `value` null means indeterminate: a shimmer travels
  * along the track (static at Instant). ARIA comes from the ng-primitives progress.
  *
- *   <ru-progress [value]="42" aria-label="Upload" />
- *   <ru-progress variant="ring" [value]="done()" [max]="total()" showValue />
+ *   <ruby-progress [value]="42" aria-label="Upload" />
+ *   <ruby-progress variant="ring" [value]="done()" [max]="total()" showValue />
  */
 @Component({
-  selector: 'ru-progress',
-  imports: [RuSlidingNumber],
+  selector: 'ruby-progress',
+  imports: [RubySlidingNumber],
   template: `
     @switch (variant()) {
       @case ('ring') {
-        <svg class="ru-progress-ring" viewBox="0 0 48 48" aria-hidden="true">
-          <circle class="ru-ring-track" cx="24" cy="24" r="20" pathLength="100" />
-          <circle class="ru-ring-fill" cx="24" cy="24" r="20" pathLength="100" />
+        <svg class="ruby-progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="ruby-ring-track" cx="24" cy="24" r="20" pathLength="100" />
+          <circle class="ruby-ring-fill" cx="24" cy="24" r="20" pathLength="100" />
         </svg>
         @if (showValue() && fraction() !== null) {
-          <ru-sliding-number class="ru-progress-value" [value]="fraction()!" [format]="percent" aria-hidden="true" />
+          <ruby-sliding-number class="ruby-progress-value" [value]="fraction()!" [format]="percent" aria-hidden="true" />
         }
       }
       @default {
-        <span class="ru-progress-fill"></span>
+        <span class="ruby-progress-fill"></span>
       }
     }
   `,
   host: {
-    class: 'ru-progress',
+    class: 'ruby-progress',
     '[attr.data-variant]': 'variant()',
+    '[attr.data-empty]': 'fraction() === 0 ? "" : null',
     '[style.--p]': 'fraction() ?? 0',
     '[style.--size.px]': 'variant() === "ring" ? size() : null',
   },
@@ -52,11 +53,11 @@ export function rangeFraction(value: number | null, min: number, max: number): n
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuProgress {
+export class RubyProgress {
   readonly value = input<number | null, unknown>(null, { transform: nullableNumber });
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
-  readonly variant = input<RuProgressVariant>('bar');
+  readonly variant = input<RubyProgressVariant>('bar');
   /** Diameter of the `ring` variant in px. */
   readonly size = input(48, { transform: numberAttribute });
   readonly showValue = input(false, { transform: booleanAttribute });

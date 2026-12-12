@@ -1,17 +1,17 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RuBlockLayout,
-  RuButton,
-  RuCtaBand,
-  RuCtaLook,
-  RuFaq,
-  RuLogoStrip,
-  RuPricing,
-  RuPricingPeriod,
-  RuProjectGrid,
-  RuProjectGridLook,
-  RuSiteFooter,
-  ruArrowRight,
+  RubyBlockLayout,
+  RubyButton,
+  RubyCtaBand,
+  RubyCtaLook,
+  RubyFaq,
+  RubyLogoStrip,
+  RubyPricing,
+  RubyPricingPeriod,
+  RubyProjectGrid,
+  RubyProjectGridLook,
+  RubySiteFooter,
+  rubyArrowRight,
 } from '@reazndev/ruby-ui';
 import { FAQ, FOOTER, LOGOS, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
@@ -24,8 +24,8 @@ import { fitWidth } from './fit';
  */
 
 /** Steps that flip a block's heading between stacked and aside (R-block-heading). */
-function layouts(set: (layout: RuBlockLayout) => void, first: RuBlockLayout = 'stacked') {
-  const other: RuBlockLayout = first === 'stacked' ? 'aside' : 'stacked';
+function layouts(set: (layout: RubyBlockLayout) => void, first: RubyBlockLayout = 'stacked') {
+  const other: RubyBlockLayout = first === 'stacked' ? 'aside' : 'stacked';
   return [() => set(first), () => set(other)];
 }
 
@@ -43,30 +43,29 @@ export class HeroPreview {
   }
 }
 
-/** A whole landing page glides past: hero, logos, pricing, the closing band and the footer. */
+/** The miniature scrolls independently of the gallery. */
 @Component({
   selector: 'sc-landing-preview',
-  imports: [ScHeroDemo, RuLogoStrip, RuPricing, RuCtaBand, RuSiteFooter, RuButton],
+  imports: [ScHeroDemo, RubyLogoStrip, RubyPricing, RubyCtaBand, RubySiteFooter, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page" [style.translate]="'0 ' + -offset() + 'px'">
-      <sc-hero-demo #section />
-      <ru-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
-      <ru-pricing #section eyebrow="Pricing" heading="Pick a plan" [tiers]="tiers" />
-      <ru-cta-band #section heading="Start building today" lede="Free while you try it.">
-        <button ruButton variant="primary" size="lg" [iconEnd]="arrow">Get started</button>
-      </ru-cta-band>
-      <ru-site-footer #section [columns]="footer" note="© 2026 Ruby Labs" />
+    <div class="page">
+      <sc-hero-demo />
+      <ruby-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
+      <ruby-pricing eyebrow="Pricing" heading="Pick a plan" [tiers]="tiers" />
+      <ruby-cta-band heading="Start building today" lede="Free while you try it.">
+        <button rubyButton variant="primary" size="lg" [iconEnd]="arrow">Get started</button>
+      </ruby-cta-band>
+      <ruby-site-footer [columns]="footer" note="© 2026 Ruby Labs" />
     </div>
   `,
   styles: `
-    :host { align-self: start; }
+    :host { align-self: stretch; min-height: 0; overflow-y: auto; }
     .page {
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 72px;
-      transition: translate calc(var(--t-morph) * 2.4) var(--ease-io);
     }
   `,
 })
@@ -74,28 +73,23 @@ export class LandingPreview {
   protected readonly logos = LOGOS;
   protected readonly tiers = TIERS;
   protected readonly footer = FOOTER;
-  protected readonly arrow = ruArrowRight;
-  protected readonly offset = signal(0);
-  private readonly sections = viewChildren('section', { read: ElementRef<HTMLElement> });
-
+  protected readonly arrow = rubyArrowRight;
   constructor() {
     fitWidth(1040, 0.5);
-    const show = (i: number) => () => this.offset.set(i ? this.sections()[i].nativeElement.offsetTop : 0);
-    previewLoop([0, 1, 2, 3].map(show), 2600);
   }
 }
 
 /** The project grid in its three looks: expand gallery, tilt covers and index rows. */
 @Component({
   selector: 'sc-projects-preview',
-  imports: [RuProjectGrid],
+  imports: [RubyProjectGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-project-grid heading="Selected work" [projects]="projects" [look]="look()" />`,
+  template: `<ruby-project-grid heading="Selected work" [projects]="projects" [look]="look()" />`,
   styles: ':host { align-self: start; }',
 })
 export class ProjectsPreview {
   protected readonly projects = PROJECTS;
-  protected readonly look = signal<RuProjectGridLook>('gallery');
+  protected readonly look = signal<RubyProjectGridLook>('gallery');
 
   constructor() {
     fitWidth(1040, 0.5);
@@ -106,14 +100,14 @@ export class ProjectsPreview {
 /** The period switches between monthly and yearly; the prices roll. */
 @Component({
   selector: 'sc-pricing-preview',
-  imports: [RuPricing],
+  imports: [RubyPricing],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-pricing heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [period]="period()" yearlyNote="−20%" />`,
+  template: `<ruby-pricing heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [period]="period()" yearlyNote="−20%" />`,
   styles: ':host { align-self: start; }',
 })
 export class PricingPreview {
   protected readonly tiers = TIERS;
-  protected readonly period = signal<RuPricingPeriod>('month');
+  protected readonly period = signal<RubyPricingPeriod>('month');
 
   constructor() {
     fitWidth(1040, 0.5);
@@ -121,12 +115,11 @@ export class PricingPreview {
   }
 }
 
-/** Questions open one after another and split away from the stack, as a click would open them. */
 @Component({
   selector: 'sc-faq-preview',
-  imports: [RuFaq],
+  imports: [RubyFaq],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-faq heading="Questions" [items]="faq" />`,
+  template: `<ruby-faq heading="Questions" [items]="faq" />`,
   styles: ':host { align-self: start; }',
 })
 export class FaqPreview {
@@ -134,28 +127,24 @@ export class FaqPreview {
 
   constructor() {
     fitWidth(1040, 0.5);
-    const host: HTMLElement = inject(ElementRef).nativeElement;
-    // A click that does not bubble: the card around the preview is a link and must not hear it.
-    const toggle = (i: number) => () => void host.querySelectorAll('.ru-split-trigger')[i]?.dispatchEvent(new MouseEvent('click', { bubbles: false }));
-    previewLoop([toggle(2), toggle(0), toggle(1), toggle(2)]);
   }
 }
 
 /** The closing band in both looks: the dot ripple and the ruby band. */
 @Component({
   selector: 'sc-cta-preview',
-  imports: [RuCtaBand, RuButton],
+  imports: [RubyCtaBand, RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-cta-band heading="Start building today" lede="Free while you try it. No card needed." [look]="look()">
-      <button ruButton [variant]="look() === 'ruby' ? 'secondary' : 'primary'" size="lg" [iconEnd]="arrow">Get started</button>
-    </ru-cta-band>
+    <ruby-cta-band heading="Start building today" lede="Free while you try it. No card needed." [look]="look()">
+      <button rubyButton [variant]="look() === 'ruby' ? 'secondary' : 'primary'" size="lg" [iconEnd]="arrow">Get started</button>
+    </ruby-cta-band>
   `,
   styles: ':host { align-self: center; }',
 })
 export class CtaPreview {
-  protected readonly arrow = ruArrowRight;
-  protected readonly look = signal<RuCtaLook>('ripple');
+  protected readonly arrow = rubyArrowRight;
+  protected readonly look = signal<RubyCtaLook>('ripple');
 
   constructor() {
     fitWidth(1040, 0.5);
@@ -166,12 +155,12 @@ export class CtaPreview {
 /** The footer's columns sit beside the brand, then under it. */
 @Component({
   selector: 'sc-footer-preview',
-  imports: [RuSiteFooter],
+  imports: [RubySiteFooter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-site-footer [columns]="columns" note="© 2026 Ruby Labs" [layout]="layout()">
-      <span ruFooterBrand class="brand"><i></i>Ruby</span>
-    </ru-site-footer>
+    <ruby-site-footer [columns]="columns" note="© 2026 Ruby Labs" [layout]="layout()">
+      <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+    </ruby-site-footer>
   `,
   styles: `
     :host { align-self: start; }
@@ -181,7 +170,7 @@ export class CtaPreview {
 })
 export class FooterPreview {
   protected readonly columns = FOOTER;
-  protected readonly layout = signal<RuBlockLayout>('aside');
+  protected readonly layout = signal<RubyBlockLayout>('aside');
 
   constructor() {
     fitWidth(1040, 0.5);

@@ -13,36 +13,36 @@ const COLORS: Record<string, string | readonly string[]> = { ink: '--fg-2', ruby
     <sc-page title="ASCII art" lede="Generative character animation for loaders and hero art.">
       <sc-versions>
         <sc-version name="Noise field" label="default">
-          <ru-ascii-art class="art" label="Drifting noise" />
+          <ruby-ascii-art class="art" label="Drifting noise" />
         </sc-version>
         <sc-version name="Spinning torus" label='pattern="torus"'>
-          <ru-ascii-art class="art" pattern="torus" cell="11" [color]="heat" label="A spinning ring" />
+          <ruby-ascii-art class="art" pattern="torus" cell="11" [color]="heat" label="A spinning ring" />
         </sc-version>
         <sc-version name="Wave loader" label='pattern="wave"'>
           <div class="loaders">
-            <ru-ascii-art class="wave lg" pattern="wave" cell="14" color="--ruby-900" label="Loading" />
-            <ru-ascii-art class="wave md" pattern="wave" cell="12" color="--fg-2" label="Loading" />
-            <span class="inline"><ru-ascii-art class="wave sm" pattern="wave" cell="10" color="--fg-3" label="Loading" />Syncing</span>
+            <ruby-ascii-art class="wave lg" pattern="wave" cell="14" color="--ruby-900" label="Loading" />
+            <ruby-ascii-art class="wave md" pattern="wave" cell="12" color="--fg-2" label="Loading" />
+            <span class="inline"><ruby-ascii-art class="wave sm" pattern="wave" cell="10" color="--fg-3" label="Loading" />Syncing</span>
           </div>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Tweak">
+        <div class="tweak-controls">
+          <ruby-segmented [value]="pattern()" (valueChange)="pattern.set($event ?? 'noise')" aria-label="Pattern">
+            <button rubyToggle="noise">Noise</button>
+            <button rubyToggle="torus">Torus</button>
+            <button rubyToggle="wave">Wave</button>
+          </ruby-segmented>
+          <ruby-segmented [value]="colorName()" (valueChange)="colorName.set($event ?? 'heat')" aria-label="Color">
+            <button rubyToggle="heat">Heat</button>
+            <button rubyToggle="ink">Ink</button>
+            <button rubyToggle="ruby">Ruby</button>
+          </ruby-segmented>
+          <sc-tweak-slider label="Cell" [min]="6" [max]="18" [(value)]="cell" />
+        </div>
         <div class="tweak">
-          <ru-ascii-art class="art" [pattern]="pattern()" [cell]="cell()" [color]="color()" label="Tweakable pattern" />
-          <div class="tweak-controls">
-            <ru-segmented [value]="pattern()" (valueChange)="pattern.set($event ?? 'noise')" aria-label="Pattern">
-              <button ruToggle="noise">Noise</button>
-              <button ruToggle="torus">Torus</button>
-              <button ruToggle="wave">Wave</button>
-            </ru-segmented>
-            <ru-segmented [value]="colorName()" (valueChange)="colorName.set($event ?? 'heat')" aria-label="Color">
-              <button ruToggle="heat">Heat</button>
-              <button ruToggle="ink">Ink</button>
-              <button ruToggle="ruby">Ruby</button>
-            </ru-segmented>
-            <sc-tweak-slider label="Cell" [min]="6" [max]="18" [(value)]="cell" />
-          </div>
+          <ruby-ascii-art class="art" [pattern]="pattern()" [cell]="cell()" [color]="color()" label="Tweakable pattern" />
         </div>
       </sc-section>
     </sc-page>

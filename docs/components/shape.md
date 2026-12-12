@@ -1,17 +1,17 @@
 ---
 name: Shape
 group: Foundations
-classes: [RuShape]
-selectors: [[ruShape]]
+classes: [RubyShape]
+selectors: [[rubyShape]]
 showcase: /shape
 summary: The shape engine that draws a surface with G2 and inverted corners, for notched cards, joined items and any custom shaped element
-layer: none (paint comes from ruLayer)
+layer: none (paint comes from rubyLayer)
 related: [layer, interactive, fuse, sliding-indicator, card-and-notch-card, shape-clip]
 ---
 
 # Shape
 
-The shape engine behind every shaped element: `ruShape` draws one SVG outline with G2 corners and
+The shape engine behind every shaped element: `rubyShape` draws one SVG outline with G2 corners and
 inverted (concave) joins, so cards, notches and joined items look the same in every browser.
 
 ## Use it when / not when
@@ -26,13 +26,13 @@ inverted (concave) joins, so cards, notches and joined items look the same in ev
 ## Quick start
 
 ```ts
-import { RuLayer, RuShape } from '@reazndev/ruby-ui';
-// imports: [RuShape, RuLayer]
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+// imports: [RubyShape, RubyLayer]
 ```
 
 ```html
-<div class="card" ruShape ruLayer="1">Card</div>
-<span class="pill" ruShape ruLayer="1" ruPaint="control">Save</span>
+<div class="card" rubyShape rubyLayer="1">Card</div>
+<span class="pill" rubyShape rubyLayer="1" rubyPaint="control">Save</span>
 ```
 
 ## API
@@ -40,7 +40,7 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruShape]` as ruShape | `ruShape: ShapeKind \| string \| null \| undefined = ''`<br>`ruShapeTarget: ElementInput = null`<br>`ruShapeTargets: readonly ElementInput[] = []` |
+| `[rubyShape]` as rubyShape | `rubyShape: ShapeKind \| string \| null \| undefined = ''`<br>`rubyShapeTarget: ElementInput = null`<br>`rubyShapeTargets: readonly ElementInput[] = []` |
 <!-- api:end -->
 
 ## Options
@@ -48,29 +48,29 @@ import { RuLayer, RuShape } from '@reazndev/ruby-ui';
 | Kind | Outline | Pass it with | CSS knobs |
 |---|---|---|---|
 | none (default) | Rounded rectangle with the element's own radii | nothing | `border-*-radius`, `--smooth` |
-| `notchShape` | Card cut around a corner button | `ruShapeTarget` | `--notch-gap` (6px), `--notch-shoulder` (10px) |
-| `tabsShape` | Panel joined to the active tab | `ruShapeTarget` (the tab) | `--tab-join` (10px) |
-| `badgeNotchShape` | Card cut around an icon badge | `ruShapeTarget` | `--notch-gap` (5px), `--notch-shoulder` (8px) |
-| `edgeNotchShape` | Edge cut around a round button | `ruShapeTarget` | `--notch-gap` (6px), `--notch-shoulder` (10px) |
-| `groupShape` | Neighbouring boxes joined into one surface | `ruShapeTargets` | `--join-radius` (8px), `--split-gap` (10px) |
-| `bridgeShape` | Two boxes joined by a neck that can pinch off | `ruShapeTargets` | `--neck`, `--neck-radius` |
+| `notchShape` | Card cut around a corner button | `rubyShapeTarget` | `--notch-gap` (6px), `--notch-shoulder` (10px) |
+| `tabsShape` | Panel joined to the active tab | `rubyShapeTarget` (the tab) | `--tab-join` (10px) |
+| `badgeNotchShape` | Card cut around an icon badge | `rubyShapeTarget` | `--notch-gap` (5px), `--notch-shoulder` (8px) |
+| `edgeNotchShape` | Edge cut around a round button | `rubyShapeTarget` | `--notch-gap` (6px), `--notch-shoulder` (10px) |
+| `groupShape` | Neighbouring boxes joined into one surface | `rubyShapeTargets` | `--join-radius` (8px), `--split-gap` (10px) |
+| `bridgeShape` | Two boxes joined by a neck that can pinch off | `rubyShapeTargets` | `--neck`, `--neck-radius` |
 
-- Kinds are functions, imported where used. For a string name (`ruShape="notch"`), register them
+- Kinds are functions, imported where used. For a string name (`rubyShape="notch"`), register them
   first with `provideShapeKinds({ notch: notchShape })`.
 - `--smooth` sets corner smoothing: 0.6 is G2 (the theme value), 0 is plain G1 arcs.
 
 ## Patterns
 
 ```ts
-import { RuInteractive, RuLayer, RuShape, notchShape } from '@reazndev/ruby-ui';
-// imports: [RuShape, RuLayer, RuInteractive]
+import { RubyInteractive, RubyLayer, RubyShape, notchShape } from '@reazndev/ruby-ui';
+// imports: [RubyShape, RubyLayer, RubyInteractive]
 protected readonly notch = notchShape;
 ```
 
 ```html
 <!-- Card notched around its corner button; the button is the target -->
-<div class="card" [ruShape]="notch" [ruShapeTarget]="btn" ruLayer="1">Credits</div>
-<button #btn class="corner" ruShape ruInteractive ruLayer="1" ruPaint="control" aria-label="Add">+</button>
+<div class="card" [rubyShape]="notch" [rubyShapeTarget]="btn" rubyLayer="1">Credits</div>
+<button #btn class="corner" rubyShape rubyInteractive rubyLayer="1" rubyPaint="control" aria-label="Add">+</button>
 ```
 
 ```ts
@@ -80,7 +80,7 @@ protected readonly pills = viewChildren<ElementRef<HTMLElement>>('pill');
 ```
 
 ```html
-<div class="group" [ruShape]="joined" [ruShapeTargets]="pills()" ruLayer="1">
+<div class="group" [rubyShape]="joined" [rubyShapeTargets]="pills()" rubyLayer="1">
   <span #pill class="pill">Day</span>
   <span #pill class="pill">Week</span>
 </div>
@@ -88,7 +88,7 @@ protected readonly pills = viewChildren<ElementRef<HTMLElement>>('pill');
 
 ```ts
 // Animate a kind's length: the bridge pinches off
-readonly shape = viewChild.required(RuShape);
+readonly shape = viewChild.required(RubyShape);
 pinch() { this.shape().animateTo({ '--neck': -12 }); }
 ```
 

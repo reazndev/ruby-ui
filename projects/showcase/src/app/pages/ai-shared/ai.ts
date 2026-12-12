@@ -1,9 +1,9 @@
 import { DestroyRef, inject } from '@angular/core';
-import { RuButton, RuIcon, RuIconButton } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIcon, RubyIconButton } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the AI pages. */
-export const AI_IMPORTS = [SC_KIT, RuIcon, RuButton, RuIconButton] as const;
+export const AI_IMPORTS = [SC_KIT, RubyIcon, RubyButton, RubyIconButton] as const;
 
 export const DEMO_ANSWER = `Ground the composer on a **−1 tray** and raise the card one step, so the send button can sit in the notch.
 
@@ -12,7 +12,7 @@ export const DEMO_ANSWER = `Ground the composer on a **−1 tray** and raise the
 - While an answer streams, send turns into stop.
 
 \`\`\`html
-<ru-prompt-composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" />
+<ruby-prompt-composer [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" />
 \`\`\`
 
 That keeps one primary action on screen at all times.`;

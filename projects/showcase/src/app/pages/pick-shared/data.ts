@@ -1,33 +1,20 @@
-import { RuPickOption, ruCircle, ruCircleCheck, ruCircleX, ruClock, ruLoaderCircle } from '@reazndev/ruby-ui';
+import { RubyPickOption, rubyCircle, rubyCircleCheck, rubyCircleX, rubyClock, rubyLoaderCircle } from '@reazndev/ruby-ui';
+import { TEAM } from '../demo-people';
 
 /** Demo data shared by the picker pages. */
-export const STATUSES: RuPickOption<string>[] = [
-  { value: 'backlog', label: 'Backlog', icon: ruCircle, hint: '12' },
-  { value: 'todo', label: 'Todo', icon: ruClock, hint: '8' },
-  { value: 'progress', label: 'In progress', icon: ruLoaderCircle, hint: '5' },
-  { value: 'done', label: 'Done', icon: ruCircleCheck, hint: '31' },
-  { value: 'canceled', label: 'Canceled', icon: ruCircleX, hint: '2', disabled: true },
+export const STATUSES: RubyPickOption<string>[] = [
+  { value: 'backlog', label: 'Backlog', icon: rubyCircle, hint: '12' },
+  { value: 'todo', label: 'Todo', icon: rubyClock, hint: '8' },
+  { value: 'progress', label: 'In progress', icon: rubyLoaderCircle, hint: '5' },
+  { value: 'done', label: 'Done', icon: rubyCircleCheck, hint: '31' },
+  { value: 'canceled', label: 'Canceled', icon: rubyCircleX, hint: '2', disabled: true },
 ];
 
-export const PEOPLE: RuPickOption<string>[] = [
-  'Ada Lovelace',
-  'Alan Turing',
-  'Barbara Liskov',
-  'Claude Shannon',
-  'Donald Knuth',
-  'Edsger Dijkstra',
-  'Frances Allen',
-  'Grace Hopper',
-  'Hedy Lamarr',
-  'John McCarthy',
-  'Katherine Johnson',
-  'Linus Torvalds',
-  'Margaret Hamilton',
-  'Radia Perlman',
-  'Tim Berners-Lee',
-].map((name) => ({ value: name.toLowerCase().replace(/\W+/g, '-'), label: name }));
+export const PEOPLE: RubyPickOption<string>[] = TEAM
+  .map(({ id, name }) => ({ value: id, label: name }))
+  .sort((a, b) => a.label.localeCompare(b.label));
 
-export const LABELS: RuPickOption<string>[] = [
+export const LABELS: RubyPickOption<string>[] = [
   { value: 'bug', label: 'Bug', keywords: ['defect', 'broken'] },
   { value: 'feature', label: 'Feature', keywords: ['new'] },
   { value: 'design', label: 'Design', keywords: ['ui', 'visual'] },

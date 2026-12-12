@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input, numberAttribute } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { loadEffectStyles } from './styles';
 
 /** Pointer effects follow a mouse or pen only; touch and Instant leave the element still. */
@@ -23,28 +23,28 @@ function listen(
 const PUSH = 'scale var(--t-move) var(--ease-out)';
 
 /** Moves `el` with a quick follow while tracking, and springs it back on release. */
-function follow(el: HTMLElement, motion: RuMotion, transform: string): void {
-  el.style.transition = `transform ${motion.ms(RU_DURATION.hover)}ms ${RU_EASE.out}, ${PUSH}`;
+function follow(el: HTMLElement, motion: RubyMotion, transform: string): void {
+  el.style.transition = `transform ${motion.ms(RUBY_DURATION.hover)}ms ${RUBY_EASE.out}, ${PUSH}`;
   el.style.transform = transform;
 }
 
-function release(el: HTMLElement, motion: RuMotion): void {
-  el.style.transition = `transform ${motion.ms(RU_DURATION.morph * 1.4)}ms ${motion.spring}, ${PUSH}`;
+function release(el: HTMLElement, motion: RubyMotion): void {
+  el.style.transition = `transform ${motion.ms(RUBY_DURATION.morph * 1.4)}ms ${motion.spring}, ${PUSH}`;
   el.style.transform = '';
 }
 
 /**
- * Tilts the host in 3D toward the pointer, up to `ruTilt` degrees (default 8).
+ * Tilts the host in 3D toward the pointer, up to `rubyTilt` degrees (default 8).
  *
- *   <div ruTilt>…</div>
+ *   <div rubyTilt>…</div>
  */
-@Directive({ selector: '[ruTilt]' })
-export class RuTilt {
-  readonly max = input(8, { alias: 'ruTilt', transform: (v: unknown) => numberAttribute(v, 8) });
+@Directive({ selector: '[rubyTilt]' })
+export class RubyTilt {
+  readonly max = input(8, { alias: 'rubyTilt', transform: (v: unknown) => numberAttribute(v, 8) });
 
   constructor() {
     const el: HTMLElement = inject(ElementRef).nativeElement;
-    const motion = inject(RuMotion);
+    const motion = inject(RubyMotion);
     listen(el, {
       pointermove: (e) => {
         if (e.pointerType === 'touch' || motion.instant() || !this.max()) return;
@@ -63,13 +63,13 @@ export class RuTilt {
  * highlight at its centre. Built from a low share of `--fg` and the surface's `--s-hl`, so it
  * works on any layer in both themes.
  *
- *   <div ruShape ruLayer="1" ruSpotlight>…</div>
+ *   <div rubyShape rubyLayer="1" rubySpotlight>…</div>
  */
 @Directive({
-  selector: '[ruSpotlight]',
-  host: { class: 'ru-spotlight' },
+  selector: '[rubySpotlight]',
+  host: { class: 'ruby-spotlight' },
 })
-export class RuSpotlight {
+export class RubySpotlight {
   constructor() {
     loadEffectStyles();
     const el: HTMLElement = inject(ElementRef).nativeElement;
@@ -77,8 +77,8 @@ export class RuSpotlight {
       pointermove: (e) => {
         if (e.pointerType === 'touch') return;
         const r = el.getBoundingClientRect();
-        el.style.setProperty('--ru-spot-x', `${e.clientX - r.left}px`);
-        el.style.setProperty('--ru-spot-y', `${e.clientY - r.top}px`);
+        el.style.setProperty('--ruby-spot-x', `${e.clientX - r.left}px`);
+        el.style.setProperty('--ruby-spot-y', `${e.clientY - r.top}px`);
         el.dataset['spot'] = '';
       },
       pointerleave: () => delete el.dataset['spot'],

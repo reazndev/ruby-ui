@@ -1,25 +1,25 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuStreamingText, ruRotateCcw } from '@reazndev/ruby-ui';
+import { RubyStreamingText, rubyRotateCcw } from '@reazndev/ruby-ui';
 import { AI_IMPORTS, DEMO_ANSWER, FakeStream, fakeStream, streamsOfPage } from '../ai-shared/ai';
 
 @Component({
   selector: 'sc-ai-streaming-page',
-  imports: [AI_IMPORTS, RuStreamingText],
+  imports: [AI_IMPORTS, RubyStreamingText],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Streaming text" lede="New words come in from a soft blur, one by one; words on screen never move or re-render.">
       <sc-section title="Streaming">
+        <div class="ai-controls">
+          <button rubyButton variant="primary" [icon]="replay" (click)="play()">Replay</button>
+        </div>
         <div class="lane">
-          <div class="ai-controls">
-            <button ruButton variant="primary" [icon]="replay" (click)="play()">Replay</button>
-          </div>
-          <ru-streaming-text [text]="text()" [streaming]="streaming()" />
+          <ruby-streaming-text [text]="text()" [streaming]="streaming()" />
         </div>
       </sc-section>
 
       <sc-section title="Already there">
         <div class="lane">
-          <ru-streaming-text [text]="answer" />
+          <ruby-streaming-text [text]="answer" />
         </div>
       </sc-section>
     </sc-page>
@@ -30,7 +30,7 @@ import { AI_IMPORTS, DEMO_ANSWER, FakeStream, fakeStream, streamsOfPage } from '
   `,
 })
 export class AiStreamingPage {
-  protected readonly replay = ruRotateCcw;
+  protected readonly replay = rubyRotateCcw;
   protected readonly answer = DEMO_ANSWER;
   protected readonly text = signal('');
   protected readonly streaming = signal(false);

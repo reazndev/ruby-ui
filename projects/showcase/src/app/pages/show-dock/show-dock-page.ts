@@ -1,25 +1,25 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuDock, RuDockItem, ruCalendar, ruHouse, ruImage, ruMail, ruMessageCircle, ruMusic, ruSettings } from '@reazndev/ruby-ui';
+import { RubyDock, RubyDockItem, rubyCalendar, rubyHouse, rubyImage, rubyMail, rubyMessageCircle, rubyMusic, rubySettings } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
-const APPS: RuDockItem[] = [
-  { id: 'home', label: 'Home', icon: ruHouse },
-  { id: 'mail', label: 'Mail', icon: ruMail, running: true },
-  { id: 'messages', label: 'Messages', icon: ruMessageCircle },
-  { id: 'calendar', label: 'Calendar', icon: ruCalendar },
-  { id: 'music', label: 'Music', icon: ruMusic, running: true },
-  { id: 'photos', label: 'Photos', icon: ruImage },
-  { id: 'settings', label: 'Settings', icon: ruSettings },
+const APPS: RubyDockItem[] = [
+  { id: 'home', label: 'Home', icon: rubyHouse },
+  { id: 'mail', label: 'Mail', icon: rubyMail, running: true },
+  { id: 'messages', label: 'Messages', icon: rubyMessageCircle },
+  { id: 'calendar', label: 'Calendar', icon: rubyCalendar },
+  { id: 'music', label: 'Music', icon: rubyMusic, running: true },
+  { id: 'photos', label: 'Photos', icon: rubyImage },
+  { id: 'settings', label: 'Settings', icon: rubySettings },
 ];
 
 @Component({
   selector: 'sc-show-dock-page',
-  imports: [SC_KIT, RuDock],
+  imports: [SC_KIT, RubyDock],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Dock" lede="Icons grow as the pointer approaches.">
       <sc-section>
-        <ru-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
+        <ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
       </sc-section>
     </sc-page>
   `,
@@ -28,7 +28,7 @@ const APPS: RuDockItem[] = [
 export class ShowDockPage {
   protected readonly apps = signal(APPS);
 
-  protected launch(item: RuDockItem): void {
+  protected launch(item: RubyDockItem): void {
     this.apps.update((apps) => apps.map((a) => (a.id === item.id ? { ...a, running: true } : a)));
   }
 }

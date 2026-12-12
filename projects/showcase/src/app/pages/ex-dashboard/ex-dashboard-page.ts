@@ -1,47 +1,48 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import {
-  RU_COMMAND_MENU,
-  RU_MENU,
-  RU_PAGE_HEADER,
-  RuAlert,
-  RuAvatar,
-  RuButton,
-  RuCard,
-  RuCell,
-  RuColumn,
-  RuDonutChart,
-  RuBarChart,
-  RuEmptyState,
-  RuField,
-  RuIcon,
-  RuIconButton,
-  RuInput,
-  RuKbd,
-  RuMotion,
-  RuSearch,
-  RuSearchClear,
-  RuSegmented,
-  RuAutoSkeleton,
-  RuSidebarTrigger,
-  RuSort,
-  RuStat,
-  RuStatusDot,
-  RuTable,
-  RuTheme,
-  RuToaster,
-  RuToggle,
-  RuTopBar,
-  ruArchive,
-  ruBell,
-  ruDownload,
-  ruLink,
-  ruMenu,
-  ruPause,
-  ruPlus,
-  ruRefreshCw,
-  ruSearch,
+  RubyCommandMenuImports,
+  RubyMenuImports,
+  RubyPageHeaderImports,
+  RubyAlert,
+  RubyAvatar,
+  RubyButton,
+  RubyCard,
+  RubyCell,
+  RubyColumn,
+  RubyDonutChart,
+  RubyBarChart,
+  RubyEmptyState,
+  RubyField,
+  RubyIcon,
+  RubyIconButton,
+  RubyInput,
+  RubyKbd,
+  RubyMotion,
+  RubySearch,
+  RubySearchClear,
+  RubySegmented,
+  RubyAutoSkeleton,
+  RubySidebarTrigger,
+  RubySort,
+  RubyStat,
+  RubyStatusDot,
+  RubyTable,
+  RubyTheme,
+  RubyToaster,
+  RubyToggle,
+  RubyTopBar,
+  rubyArchive,
+  rubyBell,
+  rubyDownload,
+  rubyLink,
+  rubyMenu,
+  rubyPause,
+  rubyPlus,
+  rubyRefreshCw,
+  rubySearch,
 } from '@reazndev/ruby-ui';
+import { OWNER } from '../demo-people';
 import { Router } from '@angular/router';
 import { ScExShell } from '../ex-shared/ex-shell';
 import { EX_RANGES, ExRange, KEYS, Key, exCommands } from './dashboard-data';
@@ -52,130 +53,130 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
   selector: 'sc-ex-dashboard-page',
   imports: [
     ScExShell,
-    RU_COMMAND_MENU,
-    RU_MENU,
-    RU_PAGE_HEADER,
-    RuAlert,
-    RuAvatar,
-    RuButton,
-    RuCard,
-    RuCell,
-    RuDonutChart,
-    RuBarChart,
-    RuEmptyState,
-    RuField,
-    RuIcon,
-    RuIconButton,
-    RuInput,
-    RuKbd,
-    RuSearch,
-    RuSearchClear,
-    RuSegmented,
-    RuSidebarTrigger,
-    RuAutoSkeleton,
-    RuStat,
-    RuStatusDot,
-    RuTable,
-    RuToggle,
-    RuTopBar,
+    RubyCommandMenuImports,
+    RubyMenuImports,
+    RubyPageHeaderImports,
+    RubyAlert,
+    RubyAvatar,
+    RubyButton,
+    RubyCard,
+    RubyCell,
+    RubyDonutChart,
+    RubyBarChart,
+    RubyEmptyState,
+    RubyField,
+    RubyIcon,
+    RubyIconButton,
+    RubyInput,
+    RubyKbd,
+    RubySearch,
+    RubySearchClear,
+    RubySegmented,
+    RubySidebarTrigger,
+    RubyAutoSkeleton,
+    RubyStat,
+    RubyStatusDot,
+    RubyTable,
+    RubyToggle,
+    RubyTopBar,
     DecimalPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-ex-shell active="Overview">
-      <ru-top-bar [hideOnScroll]="false">
-        <button ruIconButton ruSidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
-        <button ruButton variant="ghost" class="find" [icon]="icons.search" [ruCommandTrigger]="cmd">
-          Search<ru-kbd keys="mod+k" />
+      <ruby-top-bar [hideOnScroll]="false">
+        <button rubyIconButton rubySidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
+        <button rubyButton variant="ghost" class="find" [icon]="icons.search" [rubyCommandTrigger]="cmd">
+          Search<ruby-kbd keys="mod+k" />
         </button>
         <span class="grow"></span>
-        <button ruIconButton round [icon]="icons.bell" aria-label="Notifications" (click)="say('No new notifications')"></button>
-        <ru-avatar name="Ada Lovelace" [size]="30" status="online" />
-      </ru-top-bar>
+        <button rubyIconButton round [icon]="icons.bell" aria-label="Notifications" (click)="say('No new notifications')"></button>
+        <ruby-avatar [name]="owner.name" [size]="30" status="online" />
+      </ruby-top-bar>
 
       <div class="screen">
-        <ru-page-header heading="Usage" [menu]="more">
-          <button ruButton variant="primary" ruPageAction [icon]="icons.plus" (click)="newKey()">New key</button>
-        </ru-page-header>
+        <ruby-page-header heading="Usage" [menu]="more">
+          <button rubyButton variant="primary" rubyPageAction [icon]="icons.plus" (click)="newKey()">New key</button>
+        </ruby-page-header>
 
         <div class="toolbar">
-          <ru-segmented [value]="range()" (valueChange)="pick($event)" aria-label="Range">
+          <ruby-segmented [value]="range()" (valueChange)="pick($event)" aria-label="Range">
             @for (r of ranges; track r.id) {
-              <button [ruToggle]="r.id">{{ r.label }}</button>
+              <button [rubyToggle]="r.id">{{ r.label }}</button>
             }
-          </ru-segmented>
-          <button ruIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="loading()" (click)="load()"></button>
+          </ruby-segmented>
+          <button rubyIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="loading()" (click)="load()"></button>
         </div>
 
         <div class="stats">
-          <ru-card><ru-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" [ruSkeleton]="loading()" /></ru-card>
-          <ru-card><ru-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" [ruSkeleton]="loading()" /></ru-card>
-          <ru-card><ru-stat label="Sessions" [value]="totals().sessions" [trend]="-totals().trend / 3" [ruSkeleton]="loading()" /></ru-card>
+          <ruby-card><ruby-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><ruby-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><ruby-stat label="Sessions" [value]="totals().sessions" [trend]="-totals().trend / 3" [rubySkeleton]="loading()" /></ruby-card>
         </div>
 
         <div class="charts">
-          <ru-card class="chart" [ruSkeleton]="loading()">
+          <ruby-card class="chart" [rubySkeleton]="loading()">
             <div class="chart-head">
-              <span class="label" ruSkeletonSkip>Requests per day</span>
+              <span class="label" rubySkeletonSkip>Requests per day</span>
               @if (!failed()) {
                 <span class="value">{{ chartValue() | number }}</span>
               }
             </div>
             @if (failed()) {
-              <ru-alert status="danger" heading="Couldn't load requests">
-                <button ruButton size="sm" ruAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
-              </ru-alert>
+              <ruby-alert status="danger" heading="Couldn't load requests">
+                <button rubyButton size="sm" rubyAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
+              </ruby-alert>
             } @else {
-              <ru-bar-chart [labels]="dayLabels()" [series]="[{ name: 'Requests', values: days() }]" [(active)]="day" aria-label="Requests per day" />
+              <ruby-bar-chart [labels]="dayLabels()" [series]="[{ name: 'Requests', values: days() }]" [(active)]="day" aria-label="Requests per day" />
             }
-          </ru-card>
+          </ruby-card>
           <!-- The donut keeps its own ring-shaped loading look; a bone would be a square. -->
-          <ru-card class="chart">
+          <ruby-card class="chart">
             <span class="label">Tokens by model</span>
             @if (failed()) {
-              <ru-alert status="danger" heading="Couldn't load tokens">
-                <button ruButton size="sm" ruAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
-              </ru-alert>
+              <ruby-alert status="danger" heading="Couldn't load tokens">
+                <button rubyButton size="sm" rubyAlertAction [icon]="icons.retry" (click)="retry()">Retry</button>
+              </ruby-alert>
             } @else {
-              <ru-donut-chart [slices]="byModel()" [state]="loading() ? 'loading' : 'ready'" [format]="compact" label="Tokens" aria-label="Tokens by model" />
+              <ruby-donut-chart [slices]="byModel()" [state]="loading() ? 'loading' : 'ready'" [format]="compact" label="Tokens" aria-label="Tokens by model" />
             }
-          </ru-card>
+          </ruby-card>
         </div>
 
         <section class="keys">
           <div class="keys-head">
             <h2>Keys</h2>
             @if (selection().length) {
-              <button ruButton size="sm" [icon]="icons.pause" (click)="pause()">Pause {{ selection().length }}</button>
+              <button rubyButton size="sm" [icon]="icons.pause" (click)="pause()">Pause {{ selection().length }}</button>
             }
-            <ru-field ruSearch="/" class="filter">
-              <input ruInput type="search" placeholder="Filter" aria-label="Filter keys" [value]="query()" (input)="query.set($any($event.target).value)" />
-              <button ruSearchClear (click)="query.set('')"></button>
-            </ru-field>
+            <ruby-field rubySearch="/" class="filter">
+              <input rubyInput type="search" placeholder="Filter" aria-label="Filter keys" [value]="query()" (input)="query.set($any($event.target).value)" />
+              <button rubySearchClear (click)="query.set('')"></button>
+            </ruby-field>
           </div>
           @if (rows().length) {
-            <ru-table [data]="rows()" [columns]="columns" [loading]="loading()" selectable narrow="stack" [trackBy]="byId" [(selection)]="selection" [(sort)]="sort">
-              <ng-template ruCell="status" let-row><span class="status"><ru-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
-              <ng-template ruCell="cost" let-row>{{ row.cost | number: '1.2-2' }} €</ng-template>
-            </ru-table>
+            <ruby-table [data]="rows()" [columns]="columns" [loading]="loading()" selectable narrow="stack" [trackBy]="byId" [(selection)]="selection" [(sort)]="sort">
+              <ng-template rubyCell="status" let-row><span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span></ng-template>
+              <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }} €</ng-template>
+            </ruby-table>
           } @else {
-            <ru-empty-state [icon]="icons.search" text="No keys match">
-              <button ruButton variant="ghost" size="sm" (click)="query.set('')">Clear filter</button>
-            </ru-empty-state>
+            <ruby-empty-state [icon]="icons.search" text="No keys match">
+              <button rubyButton variant="ghost" size="sm" (click)="query.set('')">Clear filter</button>
+            </ruby-empty-state>
           }
         </section>
       </div>
     </sc-ex-shell>
 
-    <ru-command-menu #cmd [commands]="commands" shortcut="mod+k" storageKey="sc-ex-cmd" />
+    <ruby-command-menu #cmd [commands]="commands" shortcut="mod+k" storageKey="sc-ex-cmd" />
 
     <ng-template #more>
-      <ru-menu>
-        <button ruMenuItem (click)="exportCsv()"><ru-icon [icon]="icons.download" />Export CSV</button>
-        <button ruMenuItem (click)="say('Copied link')"><ru-icon [icon]="icons.link" />Copy link</button>
+      <ruby-menu>
+        <button rubyMenuItem (click)="exportCsv()"><ruby-icon [icon]="icons.download" />Export CSV</button>
+        <button rubyMenuItem (click)="say('Copied link')"><ruby-icon [icon]="icons.link" />Copy link</button>
         <hr />
-        <button ruMenuItem (click)="say('Archived')"><ru-icon [icon]="icons.archive" />Archive</button>
-      </ru-menu>
+        <button rubyMenuItem (click)="say('Archived')"><ruby-icon [icon]="icons.archive" />Archive</button>
+      </ruby-menu>
     </ng-template>
   `,
   styles: `
@@ -197,30 +198,31 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     .status { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-2); }
     @media (max-width: 759.98px) {
       .find { padding-inline: 10px; }
-      .find ru-kbd { display: none; }
+      .find ruby-kbd { display: none; }
       .filter { width: 100%; }
     }
   `,
 })
 export class ExDashboardPage {
-  private readonly toaster = inject(RuToaster);
+  protected readonly owner = OWNER;
+  private readonly toaster = inject(RubyToaster);
   private readonly router = inject(Router);
   protected readonly icons = {
-    search: ruSearch,
-    menu: ruMenu,
-    bell: ruBell,
-    plus: ruPlus,
-    pause: ruPause,
-    retry: ruRefreshCw,
-    reload: ruRefreshCw,
-    download: ruDownload,
-    link: ruLink,
-    archive: ruArchive,
+    search: rubySearch,
+    menu: rubyMenu,
+    bell: rubyBell,
+    plus: rubyPlus,
+    pause: rubyPause,
+    retry: rubyRefreshCw,
+    reload: rubyRefreshCw,
+    download: rubyDownload,
+    link: rubyLink,
+    archive: rubyArchive,
   };
   protected readonly ranges = EX_RANGES;
   protected readonly compact: Intl.NumberFormatOptions = { notation: 'compact', maximumFractionDigits: 1 };
   protected readonly eur: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 };
-  protected readonly commands = exCommands(inject(RuTheme), inject(RuMotion), {
+  protected readonly commands = exCommands(inject(RubyTheme), inject(RubyMotion), {
     newKey: () => this.newKey(),
     exportCsv: () => this.exportCsv(),
     range: (r) => this.pick(r),
@@ -233,7 +235,7 @@ export class ExDashboardPage {
   protected readonly keys = signal<readonly Key[]>(KEYS);
   protected readonly query = signal('');
   protected readonly selection = signal<readonly Key[]>([]);
-  protected readonly sort = signal<RuSort | null>({ key: 'tokens', dir: 'desc' });
+  protected readonly sort = signal<RubySort | null>({ key: 'tokens', dir: 'desc' });
   protected readonly day = signal<number | null>(null);
 
   private readonly scale = computed(() => EX_RANGES.find((r) => r.id === this.range())!.scale);
@@ -266,7 +268,7 @@ export class ExDashboardPage {
     };
   });
 
-  protected readonly columns: RuColumn<Key>[] = [
+  protected readonly columns: RubyColumn<Key>[] = [
     { key: 'name', label: 'Key', sortable: true },
     { key: 'model', label: 'Model' },
     { key: 'status', label: 'Status', sortable: true },

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon, RuIconData } from '../icons';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyIcon, RubyIconData } from '../icons';
 
 /**
  * - `well`: the icon, the line and the action stacked and centered inside a −1 well, for an empty
@@ -8,22 +8,22 @@ import { RuIcon, RuIconData } from '../icons';
  * - `badge`: the same stack on the ground, the icon in a raised disc.
  * - `row`: icon, line and action on one line, for an empty list inside a card.
  */
-export type RuEmptyStateVariant = 'badge' | 'well' | 'row';
+export type RubyEmptyStateVariant = 'badge' | 'well' | 'row';
 
 /**
  * What an empty list shows: one icon, one line and one action (projected).
  *
- *   <ru-empty-state [icon]="ruInbox" text="No issues yet">
- *     <button ruButton variant="primary" [icon]="ruPlus">New issue</button>
- *   </ru-empty-state>
+ *   <ruby-empty-state [icon]="rubyInbox" text="No issues yet">
+ *     <button rubyButton variant="primary" [icon]="rubyPlus">New issue</button>
+ *   </ruby-empty-state>
  */
 @Component({
-  selector: 'ru-empty-state',
-  imports: [RuIcon, RuShape, RuLayer],
+  selector: 'ruby-empty-state',
+  imports: [RubyIcon, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="box" ruShape [ruLayer]="variant() === 'well' ? -1 : 0">
-      <ru-icon class="icon" [icon]="icon()" [badge]="variant() !== 'well'" />
+    <div class="box" rubyShape [rubyLayer]="variant() === 'well' ? -1 : 0">
+      <ruby-icon class="icon" [icon]="icon()" [badge]="variant() !== 'well'" />
       <p class="text">{{ text() }}</p>
       <span class="action"><ng-content /></span>
     </div>
@@ -31,8 +31,8 @@ export type RuEmptyStateVariant = 'badge' | 'well' | 'row';
   styleUrl: './empty-state.scss',
   host: { '[attr.data-variant]': 'variant()' },
 })
-export class RuEmptyState {
-  readonly icon = input.required<RuIconData>();
+export class RubyEmptyState {
+  readonly icon = input.required<RubyIconData>();
   readonly text = input.required<string>();
-  readonly variant = input<RuEmptyStateVariant>('well');
+  readonly variant = input<RubyEmptyStateVariant>('well');
 }

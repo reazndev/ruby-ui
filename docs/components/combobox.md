@@ -1,8 +1,8 @@
 ---
 name: Combobox
 group: Pickers
-classes: [RuCombobox]
-selectors: [ru-combobox]
+classes: [RubyCombobox]
+selectors: [ruby-combobox]
 showcase: /pick-combobox
 summary: A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched
 layer: −1 field, +1 suggestion panel
@@ -12,7 +12,7 @@ related: [select, multi-select, listbox, chip]
 # Combobox
 
 A text field with a filtered list of suggestions, on the ng-primitives combobox. Suggestions are
-ranked with cmdk's command score, so "gh" finds "Grace Hopper", and the matching letters are bold.
+ranked with cmdk's command score, so "dw" finds "Deniz Wiker", and the matching letters are bold.
 
 ## Use it when / not when
 
@@ -25,18 +25,18 @@ ranked with cmdk's command score, so "gh" finds "Grace Hopper", and the matching
 ## Quick start
 
 ```ts
-import { RuCombobox, RuPickOption } from '@reazndev/ruby-ui';
-// imports: [RuCombobox]
+import { RubyCombobox, RubyPickOption } from '@reazndev/ruby-ui';
+// imports: [RubyCombobox]
 
-people: RuPickOption<string>[] = [
-  { value: 'grace-hopper', label: 'Grace Hopper', keywords: ['gh', 'compiler'] },
-  { value: 'ada-lovelace', label: 'Ada Lovelace' },
+people: RubyPickOption<string>[] = [
+  { value: 'deniz', label: 'Deniz Wiker', keywords: ['dw', 'reviewer'] },
+  { value: 'tess', label: 'Tess Ruby' },
 ];
 owner = signal<string | undefined>(undefined);
 ```
 
 ```html
-<ru-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
+<ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
 ```
 
 ## API
@@ -44,7 +44,7 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-combobox` | `options: readonly RuPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`loading: boolean = false` |
+| `ruby-combobox` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -60,23 +60,24 @@ There is one look. Behaviour is set by inputs:
 
 ```html
 <!-- Assignee picker -->
-<ru-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
+<ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
 
 <!-- Remote results: show skeleton rows while the request runs -->
-<ru-combobox [options]="results()" [loading]="searching()" placeholder="Search people" aria-label="Owner" />
+<ruby-combobox [options]="results()" [loading]="searching()" placeholder="Search people" aria-label="Owner" />
 ```
 
 ## Design advice
 
 - Use a combobox when the user knows what they are looking for. For a short static list, a select
   is faster to scan.
-- Add `keywords` for aliases and old names the label does not contain ("gh" for Grace Hopper).
+- Add `keywords` for aliases and old names the label does not contain ("dw" for Deniz Wiker).
 - Keep the picked label as the field's text: after a pick the field shows it, so the user sees the
   value without opening the list.
 - The field is a −1 well. It reads on the ground and in a card.
 
 ## Accessibility and motion
 
+- On touchscreens the chevron has a 40px hit area. The visible field keeps its usual height.
 - Arrows, Home/End, Enter and Escape come from ng-primitives. The chevron button is out of the tab
   order and labelled "Show suggestions".
 - While typing, the best match is active, so Enter picks it. With no match, Enter does nothing.

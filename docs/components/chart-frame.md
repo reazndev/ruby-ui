@@ -1,8 +1,8 @@
 ---
 name: Chart frame
 group: Charts
-classes: [RuChartFrame]
-selectors: [ru-chart-frame]
+classes: [RubyChartFrame]
+selectors: [ruby-chart-frame]
 showcase: /chart-states
 summary: The shared chart shell (legend, axes, tooltip, keyboard focus, and the loading, empty and error states) that the built-in charts draw inside; not a chart you place yourself
 layer: none
@@ -19,24 +19,24 @@ error states. You use it through the charts, not directly.
 
 - Use a chart for showing data: [line-chart](line-chart.md), [area-chart](area-chart.md),
   [bar-chart](bar-chart.md) or [donut-chart](donut-chart.md).
-- The frame is not exported. `RuChartFrame` is not in the public API (`charts/index.ts` exports only
-  the four charts), so `import { RuChartFrame } from '@reazndev/ruby-ui'` does not work.
+- The frame is not exported. `RubyChartFrame` is not in the public API (`charts/index.ts` exports only
+  the four charts), so `import { RubyChartFrame } from '@reazndev/ruby-ui'` does not work.
 - Building a new chart kind inside the library is the only case that uses the frame directly. It reads
-  its state from `RuChartBase`, which each chart provides.
+  its state from `RubyChartBase`, which each chart provides.
 
 ## Quick start
 
 There is no frame to place. The chart's `state` input drives the frame:
 
 ```ts
-import { RuButton, RuLineChart, ruRefreshCw } from '@reazndev/ruby-ui';
-// imports: [RuLineChart, RuButton]
+import { RubyButtonImports, RubyLineChart, rubyRefreshCw } from '@reazndev/ruby-ui';
+// imports: [RubyLineChart, RubyButtonImports]
 ```
 
 ```html
-<ru-line-chart [state]="state()" [labels]="days" [series]="series()" aria-label="Requests per day">
-  <button ruButton size="sm" variant="secondary" [icon]="ruRefreshCw" (click)="reload()">Retry</button>
-</ru-line-chart>
+<ruby-line-chart [state]="state()" [labels]="days" [series]="series()" aria-label="Requests per day">
+  <button rubyButton size="sm" variant="secondary" [icon]="rubyRefreshCw" (click)="reload()">Retry</button>
+</ruby-line-chart>
 ```
 
 ## API
@@ -44,7 +44,7 @@ import { RuButton, RuLineChart, ruRefreshCw } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-chart-frame` | – |
+| `ruby-chart-frame` | – |
 <!-- api:end -->
 
 ## Options
@@ -65,10 +65,10 @@ crosshair or band, and the keyboard focus.
 
 ```html
 <!-- Refetch: keep the chart on screen, dim it while loading -->
-<ru-area-chart [state]="refetching() ? 'loading' : 'ready'" [labels]="days" [series]="area" aria-label="Tokens per day by model" />
+<ruby-area-chart [state]="refetching() ? 'loading' : 'ready'" [labels]="days" [series]="area" aria-label="Tokens per day by model" />
 
 <!-- Empty result -->
-<ru-line-chart state="empty" [labels]="[]" [series]="[]" aria-label="Requests per day" />
+<ruby-line-chart state="empty" [labels]="[]" [series]="[]" aria-label="Requests per day" />
 ```
 
 ## Design advice

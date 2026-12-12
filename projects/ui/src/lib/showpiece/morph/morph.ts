@@ -13,11 +13,11 @@ import {
   untracked,
 } from '@angular/core';
 import { NgpPortal, createPortal } from 'ng-primitives/portal';
-import { RU_BOUNCE, RU_DURATION, RuMotion, RuSpring } from '../../foundations/motion/motion';
-import { RuDrawable, RuShapeAnimator } from '../../foundations/shape/animator';
+import { RUBY_BOUNCE, RUBY_DURATION, RubyMotion, RubySpring } from '../../foundations/motion/motion';
+import { RubyDrawable, RubyShapeAnimator } from '../../foundations/shape/animator';
 
 /** A box in viewport pixels with its four corner radii (top-left, top-right, bottom-right, bottom-left). */
-export interface RuBox {
+export interface RubyBox {
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -28,23 +28,23 @@ export interface RuBox {
 const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 
 /** The element's viewport box, with one radius on every corner (default: its computed top-left radius). */
-export function boxOf(el: Element, radius?: number): RuBox {
+export function boxOf(el: Element, radius?: number): RubyBox {
   const r = el.getBoundingClientRect();
   const R = radius ?? Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
   return { x: r.left, y: r.top, width: r.width, height: r.height, radii: [R, R, R, R] };
 }
 
 /** The box `p` of the way from `a` to `b`. Sizes and radii never go negative. */
-export function mixBox(a: RuBox, b: RuBox, p: number): RuBox {
+export function mixBox(a: RubyBox, b: RubyBox, p: number): RubyBox {
   const width = Math.max(0, mix(a.width, b.width, p));
   const height = Math.max(0, mix(a.height, b.height, p));
   const cap = Math.min(width, height) / 2;
-  const radii = a.radii.map((r, i) => Math.min(cap, Math.max(0, mix(r, b.radii[i], p)))) as unknown as RuBox['radii'];
+  const radii = a.radii.map((r, i) => Math.min(cap, Math.max(0, mix(r, b.radii[i], p)))) as unknown as RubyBox['radii'];
   return { x: mix(a.x, b.x, p), y: mix(a.y, b.y, p), width, height, radii };
 }
 
 /** `box` relative to `origin`'s top-left corner. */
-export function boxIn(box: RuBox, origin: RuBox): RuBox {
+export function boxIn(box: RubyBox, origin: RubyBox): RubyBox {
   return { ...box, x: box.x - origin.x, y: box.y - origin.y };
 }
 
@@ -52,7 +52,7 @@ export function boxIn(box: RuBox, origin: RuBox): RuBox {
  * Writes a box as `left/top/width/height/border-radius`. The shape engine reads the radius back,
  * so a shaped element keeps its G2 corners at every size along the way.
  */
-export function placeBox(el: HTMLElement, box: RuBox): void {
+export function placeBox(el: HTMLElement, box: RubyBox): void {
   const s = el.style;
   s.left = `${box.x}px`;
   s.top = `${box.y}px`;
@@ -69,10 +69,10 @@ export function placeBox(el: HTMLElement, box: RuBox): void {
  *   private readonly morph = injectMorph();
  *   this.morph.to(1, (p) => placeBox(shell, mixBox(from, to, p)), () => [shape], () => focus());
  */
-export function injectMorph(bounce: number = RU_BOUNCE.bouncy, base: number = RU_DURATION.morph) {
-  const animator = inject(RuShapeAnimator);
-  const motion = inject(RuMotion);
-  const spring = new RuSpring(0, bounce);
+export function injectMorph(bounce: number = RUBY_BOUNCE.bouncy, base: number = RUBY_DURATION.morph) {
+  const animator = inject(RubyShapeAnimator);
+  const motion = inject(RubyMotion);
+  const spring = new RubySpring(0, bounce);
   let stop: (() => void) | null = null;
   let settle: (() => void) | null = null;
 
@@ -86,7 +86,7 @@ export function injectMorph(bounce: number = RU_BOUNCE.bouncy, base: number = RU
      * Springs to `target`. `frame(p)` writes styles every frame (writes only), then `shapes()` redraw
      * in the same batch; `done` runs once the spring rests. A new call replaces the frame and done.
      */
-    to(target: number, frame: (p: number) => void, shapes: () => Iterable<RuDrawable>, done?: () => void): void {
+    to(target: number, frame: (p: number) => void, shapes: () => Iterable<RubyDrawable>, done?: () => void): void {
       spring.to(target, motion.ms(base), performance.now());
       settle = done ?? null;
       stop?.();
@@ -110,13 +110,13 @@ export function injectMorph(bounce: number = RU_BOUNCE.bouncy, base: number = RU
   };
 }
 
-export type RuMorph = ReturnType<typeof injectMorph>;
+export type RubyMorph = ReturnType<typeof injectMorph>;
 
 /** How long (ms) an open surface keeps following its trigger after a resize. */
 const FOLLOW_RESIZE = 500;
 
 /** What a trigger that morphs into a portaled surface supplies to `injectMorphLayer`. */
-export interface RuMorphLayerConfig {
+export interface RubyMorphLayerConfig {
   /** The layer portaled into <body> while it is out. Its first element is the layer's root. */
   readonly layer: () => TemplateRef<unknown>;
   /** The element the surface grows out of and folds back into. */
@@ -129,11 +129,11 @@ export interface RuMorphLayerConfig {
    * Lays the open surface out and returns its viewport box; `from` is the trigger's box. Runs on
    * every open and on resize, so it must not depend on where a frame left things.
    */
-  readonly measure: (root: HTMLElement, from: RuBox) => RuBox;
+  readonly measure: (root: HTMLElement, from: RubyBox) => RubyBox;
   /** Shapes redrawn after each frame. */
-  readonly shapes: () => Iterable<RuDrawable>;
+  readonly shapes: () => Iterable<RubyDrawable>;
   /** Extra writes after the surface is placed at `box`, progress `p` of the way from `from` to `to`. */
-  readonly frame?: (p: number, box: RuBox, from: RuBox, to: RuBox) => void;
+  readonly frame?: (p: number, box: RubyBox, from: RubyBox, to: RubyBox) => void;
   /** Share of the way open at which the content shows (`data-on` on the root). */
   readonly contentAt?: number;
   readonly bounce?: number;
@@ -167,11 +167,11 @@ export interface RuMorphLayerConfig {
  *   });
  *   // template: [class.away]="layer.shown()" hides the trigger while the layer is out.
  */
-export function injectMorphLayer(config: RuMorphLayerConfig) {
+export function injectMorphLayer(config: RubyMorphLayerConfig) {
   const doc = inject(DOCUMENT);
   const vcr = inject(ViewContainerRef);
   const injector = inject(Injector);
-  const motion = inject(RuMotion);
+  const motion = inject(RubyMotion);
   const traps = inject(FocusTrapFactory);
   const morph = injectMorph(config.bounce);
   const contentAt = config.contentAt ?? 0.55;
@@ -180,8 +180,8 @@ export function injectMorphLayer(config: RuMorphLayerConfig) {
   let portal: NgpPortal | null = null;
   let root: HTMLElement | null = null;
   let trap: FocusTrap | null = null;
-  let from: RuBox | null = null;
-  let to: RuBox | null = null;
+  let from: RubyBox | null = null;
+  let to: RubyBox | null = null;
   let closing: ReturnType<typeof setTimeout> | undefined;
 
   const surface = (r: HTMLElement) => config.surface?.(r) ?? r;
@@ -223,7 +223,7 @@ export function injectMorphLayer(config: RuMorphLayerConfig) {
   const hide = (): void => {
     if (!root) return;
     // With nothing shown yet (closed mid-open) there is nothing to wait for.
-    const wait = root.hasAttribute('data-on') ? motion.ms(RU_DURATION.hover * 0.6) : 0;
+    const wait = root.hasAttribute('data-on') ? motion.ms(RUBY_DURATION.hover * 0.6) : 0;
     root.removeAttribute('data-on');
     config.closing?.(root);
     clearTimeout(closing);
@@ -294,4 +294,4 @@ export function injectMorphLayer(config: RuMorphLayerConfig) {
   };
 }
 
-export type RuMorphLayer = ReturnType<typeof injectMorphLayer>;
+export type RubyMorphLayer = ReturnType<typeof injectMorphLayer>;

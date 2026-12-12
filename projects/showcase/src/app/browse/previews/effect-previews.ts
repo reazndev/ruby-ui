@@ -1,38 +1,39 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
-  RuAnimateHeight,
-  RuButton,
-  RuContentSwap,
-  RuIcon,
-  RuIconButton,
-  RuLayer,
-  RuLayout,
-  RuProgressiveBlur,
-  RuShape,
-  RuSpotlight,
-  RuStagger,
-  RuTextLoop,
-  RuTextReveal,
-  RuTextScramble,
-  RuTextShimmer,
-  ruArrowUpRight,
-  ruBell,
-  ruCheck,
-  ruChevronLeft,
-  ruChevronRight,
-  ruCopy,
-  ruSparkles,
+  RubyAnimateHeight,
+  RubyButton,
+  RubyContentSwap,
+  RubyIcon,
+  RubyIconButton,
+  RubyLayer,
+  RubyLayout,
+  RubyProgressiveBlur,
+  RubyShape,
+  RubySpotlight,
+  RubyStagger,
+  RubyTextLoop,
+  RubyTextReveal,
+  RubyTextScramble,
+  RubyTextShimmer,
+  rubyArrowUpRight,
+  rubyBell,
+  rubyCheck,
+  rubyChevronLeft,
+  rubyChevronRight,
+  rubyCopy,
+  rubySparkles,
 } from '@reazndev/ruby-ui';
+import { GUEST } from '../../pages/demo-people';
 import { PreviewState, previewLoop } from '../preview';
 
 
 /** Rows come and go; the card's height follows instead of jumping. */
 @Component({
   selector: 'sc-animate-height-preview',
-  imports: [RuShape, RuLayer, RuAnimateHeight],
+  imports: [RubyShape, RubyLayer, RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="fx-card" ruShape ruLayer="-1" ruAnimateHeight>
+    <div class="fx-card" rubyShape rubyLayer="-1" rubyAnimateHeight>
       @for (row of rows.slice(0, count()); track row) {
         <div class="row">{{ row }}</div>
       }
@@ -60,22 +61,22 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 /** A copy button swaps its label up and down; the month slides in the direction of travel. */
 @Component({
   selector: 'sc-content-swap-preview',
-  imports: [RuButton, RuIconButton, RuIcon, RuContentSwap],
+  imports: [RubyButton, RubyIconButton, RubyIcon, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button ruButton>
-      <ru-content-swap axis="y" [key]="copied()" [direction]="copied() ? 1 : -1">
+    <button rubyButton>
+      <ruby-content-swap axis="y" [key]="copied()" [direction]="copied() ? 1 : -1">
         @if (copied()) {
-          <span class="label"><ru-icon [icon]="check" />Copied</span>
+          <span class="label"><ruby-icon [icon]="check" />Copied</span>
         } @else {
-          <span class="label"><ru-icon [icon]="copy" />Copy link</span>
+          <span class="label"><ruby-icon [icon]="copy" />Copy link</span>
         }
-      </ru-content-swap>
+      </ruby-content-swap>
     </button>
     <div class="pager">
-      <button ruIconButton round [icon]="prev" aria-label="Previous month"></button>
-      <ru-content-swap class="month" [key]="month()" [direction]="dir()">{{ months[month()] }}</ru-content-swap>
-      <button ruIconButton round [icon]="next" aria-label="Next month"></button>
+      <button rubyIconButton round [icon]="prev" aria-label="Previous month"></button>
+      <ruby-content-swap class="month" [key]="month()" [direction]="dir()">{{ months[month()] }}</ruby-content-swap>
+      <button rubyIconButton round [icon]="next" aria-label="Next month"></button>
     </div>
   `,
   styles: `
@@ -87,10 +88,10 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 })
 export class ContentSwapPreview {
   protected readonly months = MONTHS;
-  protected readonly copy = ruCopy;
-  protected readonly check = ruCheck;
-  protected readonly prev = ruChevronLeft;
-  protected readonly next = ruChevronRight;
+  protected readonly copy = rubyCopy;
+  protected readonly check = rubyCheck;
+  protected readonly prev = rubyChevronLeft;
+  protected readonly next = rubyChevronRight;
   protected readonly copied = signal(false);
   protected readonly month = signal(10);
   protected readonly dir = signal(1);
@@ -111,13 +112,13 @@ export class ContentSwapPreview {
  */
 @Component({
   selector: 'sc-text-loop-preview',
-  imports: [RuTextLoop],
+  imports: [RubyTextLoop],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p>
       Feels
       @if (playing()) {
-        <ru-text-loop class="word" [words]="words" />
+        <ruby-text-loop class="word" [words]="words" />
       } @else {
         <span class="word">{{ words[0] }}</span>
       }
@@ -136,14 +137,14 @@ export class TextLoopPreview {
 /** A working label sweeps with light while what it says changes. */
 @Component({
   selector: 'sc-text-shimmer-preview',
-  imports: [RuIcon, RuTextShimmer, RuContentSwap, RuShape, RuLayer],
+  imports: [RubyIcon, RubyTextShimmer, RubyContentSwap, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="status">
-      <ru-icon class="fx-muted" [icon]="sparkles" />
-      <ru-content-swap axis="y" [key]="label()"><span ruTextShimmer>{{ label() }}</span></ru-content-swap>
+      <ruby-icon class="fx-muted" [icon]="sparkles" />
+      <ruby-content-swap axis="y" [key]="label()"><span rubyTextShimmer>{{ label() }}</span></ruby-content-swap>
     </span>
-    <div class="fx-card" ruShape ruLayer="-1"><span ruTextShimmer>Searching 14 files…</span></div>
+    <div class="fx-card" rubyShape rubyLayer="-1"><span rubyTextShimmer>Searching 14 files…</span></div>
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
@@ -153,7 +154,7 @@ export class TextLoopPreview {
   `,
 })
 export class TextShimmerPreview {
-  protected readonly sparkles = ruSparkles;
+  protected readonly sparkles = rubySparkles;
   protected readonly label = signal('Thinking');
 
   constructor() {
@@ -164,13 +165,13 @@ export class TextShimmerPreview {
 /** Rows rise in one after another; the list mounts again for each run. */
 @Component({
   selector: 'sc-in-view-preview',
-  imports: [RuShape, RuLayer, RuStagger],
+  imports: [RubyShape, RubyLayer, RubyStagger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (r of [run()]; track 'run:' + r) {
-      <ul ruStagger [ruStaggerStep]="step()">
+      <ul rubyStagger [rubyStaggerStep]="step()">
         @for (item of items; track item) {
-          <li class="fx-card" ruShape ruLayer="-1">{{ item }}</li>
+          <li class="fx-card" rubyShape rubyLayer="-1">{{ item }}</li>
         }
       </ul>
     }
@@ -207,19 +208,19 @@ const ORDERS = [
 /** Chips glide to their new places; the note grows and moves across. */
 @Component({
   selector: 'sc-layout-preview',
-  imports: [RuShape, RuLayer, RuLayout, RuIcon],
+  imports: [RubyShape, RubyLayer, RubyLayout, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="chips">
       @for (chip of chips(); track chip) {
-        <span class="chip" ruShape ruLayer="-1" ruLayout>{{ chip }}</span>
+        <span class="chip" rubyShape rubyLayer="-1" rubyLayout>{{ chip }}</span>
       }
     </div>
     <div class="dock" [class.open]="open()">
-      <div class="note" ruShape ruLayer="-1" ruLayout>
-        <ru-icon [icon]="bell" />
+      <div class="note" rubyShape rubyLayer="-1" rubyLayout>
+        <ruby-icon [icon]="bell" />
         @if (open()) {
-          <span><b>3 new</b> · Mia mentioned you</span>
+          <span><b>3 new</b> · {{ guest.first }} mentioned you</span>
         } @else {
           <b>3</b>
         }
@@ -233,12 +234,13 @@ const ORDERS = [
     .dock { display: flex; justify-content: flex-end; }
     .dock.open { justify-content: flex-start; }
     .note { box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: var(--r-card); font-size: 13px; }
-    .note ru-icon { flex: none; color: var(--accent-fg); font-size: 15px; }
+    .note ruby-icon { flex: none; color: var(--accent-fg); font-size: 15px; }
     .note span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   `,
 })
 export class LayoutPreview {
-  protected readonly bell = ruBell;
+  protected readonly guest = GUEST;
+  protected readonly bell = rubyBell;
   protected readonly chips = signal(ORDERS[0]);
   protected readonly open = signal(false);
 
@@ -261,12 +263,12 @@ const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live']
 /** A status line scrambles into each new message; a sentence reveals word by word under it. */
 @Component({
   selector: 'sc-text-scramble-preview',
-  imports: [RuTextScramble, RuTextReveal],
+  imports: [RubyTextScramble, RubyTextReveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-text-scramble class="line" [text]="lines[index()]" />
+    <ruby-text-scramble class="line" [text]="lines[index()]" />
     @for (r of [index()]; track 'run:' + r) {
-      <ru-text-reveal class="quote" text="Text that arrives instead of appearing." />
+      <ruby-text-reveal class="quote" text="Text that arrives instead of appearing." />
     }
   `,
   styles: `
@@ -290,41 +292,41 @@ export class TextScramblePreview {
  */
 @Component({
   selector: 'sc-spotlight-preview',
-  imports: [RuShape, RuLayer, RuSpotlight, RuIcon],
+  imports: [RubyShape, RubyLayer, RubySpotlight, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article
       class="fx-card"
-      ruShape
-      ruLayer="-1"
-      ruSpotlight
-      [style.--ru-spot-x]="spot()?.x"
-      [style.--ru-spot-y]="spot()?.y"
+      rubyShape
+      rubyLayer="-1"
+      rubySpotlight
+      [style.--ruby-spot-x]="spot()?.x"
+      [style.--ruby-spot-y]="spot()?.y"
       [attr.data-spot]="spot() ? '' : null"
     >
       <b>Ruby Labs</b>
       <span class="fx-muted">Design system and motion.</span>
-      <span class="link">Open <ru-icon [icon]="arrow" /></span>
+      <span class="link">Open <ruby-icon [icon]="arrow" /></span>
     </article>
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
-    @property --ru-spot-x { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
-    @property --ru-spot-y { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
+    @property --ruby-spot-x { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
+    @property --ruby-spot-y { syntax: '<length-percentage>'; inherits: true; initial-value: 50%; }
     :host { width: min(100%, 230px); }
     .fx-card {
       min-height: 130px;
       justify-content: flex-end;
       gap: 6px;
       transition:
-        --ru-spot-x calc(var(--t-morph) * 2) var(--ease-io),
-        --ru-spot-y calc(var(--t-morph) * 2) var(--ease-io);
+        --ruby-spot-x calc(var(--t-morph) * 2) var(--ease-io),
+        --ruby-spot-y calc(var(--t-morph) * 2) var(--ease-io);
     }
     .link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-fg); font-weight: 500; }
   `,
 })
 export class SpotlightPreview {
-  protected readonly arrow = ruArrowUpRight;
+  protected readonly arrow = rubyArrowUpRight;
   protected readonly spot = signal<{ x: string; y: string } | null>(null);
 
   constructor() {
@@ -349,19 +351,19 @@ const NOTES = [
 /** A list glides under top and bottom blurs that deepen and ease off. */
 @Component({
   selector: 'sc-progressive-blur-preview',
-  imports: [RuShape, RuLayer, RuProgressiveBlur],
+  imports: [RubyShape, RubyLayer, RubyProgressiveBlur],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="list" [style.translate]="'0 ' + offset() + 'px'">
       @for (n of notes; track n[0]) {
-        <div class="fx-card" ruShape ruLayer="-1">
+        <div class="fx-card" rubyShape rubyLayer="-1">
           <b>{{ n[0] }}</b>
           <span class="fx-muted">{{ n[1] }}</span>
         </div>
       }
     </div>
-    <ru-progressive-blur side="top" [blur]="blur()" />
-    <ru-progressive-blur side="bottom" [blur]="blur()" />
+    <ruby-progressive-blur side="top" [blur]="blur()" />
+    <ruby-progressive-blur side="bottom" [blur]="blur()" />
   `,
   styleUrls: ['../../pages/fx-shared/fx.scss'],
   styles: `
@@ -374,7 +376,7 @@ const NOTES = [
       transition: translate calc(var(--t-morph) * 2) var(--ease-io);
     }
     .fx-card { gap: 2px; padding: 10px 14px; font-size: 13px; }
-    ru-progressive-blur { --ru-blur-size: 56px; }
+    ruby-progressive-blur { --ruby-blur-size: 56px; }
   `,
 })
 export class ProgressiveBlurPreview {

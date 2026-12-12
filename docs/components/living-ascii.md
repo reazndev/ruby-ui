@@ -1,8 +1,8 @@
 ---
 name: Living ASCII
 group: Pixel effects
-classes: [RuLivingAscii]
-selectors: [[ruLivingAscii]]
+classes: [RubyLivingAscii]
+selectors: [[rubyLivingAscii]]
 showcase: /pixel-living-ascii
 summary: A directive that rebuilds the still picture inside its host as swaying strands and draws them as stroke glyphs that turn with the strands; use it for grass, fur, hair or reeds, not for hard-edged subjects
 layer: none
@@ -30,13 +30,13 @@ the raw WebGL2 the other pixel effects use. The showcase grass picture comes fro
 ## Quick start
 
 ```ts
-import { RuLivingAscii } from '@reazndev/ruby-ui';
-// imports: [RuLivingAscii]
+import { RubyLivingAscii } from '@reazndev/ruby-ui';
+// imports: [RubyLivingAscii]
 ```
 
 ```html
 <!-- Give the figure a size, and let the image fill it (see Dither, Patterns) -->
-<figure ruLivingAscii class="fill">
+<figure rubyLivingAscii class="fill">
   <img src="meadow.jpg" alt="A meadow of tall grass" width="640" height="1050" />
 </figure>
 ```
@@ -46,14 +46,14 @@ import { RuLivingAscii } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruLivingAscii]` | `ruLivingAscii: 'ascii' \| 'strands' = 'ascii'`<br>`wind: number \| 'auto' = 'auto'`<br>`sway: number = 1`<br>`pointer: boolean = true` |
+| `[rubyLivingAscii]` | `rubyLivingAscii: 'ascii' \| 'strands' = 'ascii'`<br>`wind: number \| 'auto' = 'auto'`<br>`sway: number = 1`<br>`pointer: boolean = true` |
 <!-- api:end -->
 
 ## Options
 
 | Input | Values | Use it for |
 |---|---|---|
-| `ruLivingAscii` (the mode, as the attribute value) | `ascii` (default): stroke glyphs. `strands`: the swaying strands alone, graded like film | `strands` when the picture should stay a picture |
+| `rubyLivingAscii` (the mode, as the attribute value) | `ascii` (default): stroke glyphs. `strands`: the swaying strands alone, graded like film | `strands` when the picture should stay a picture |
 | `wind` | `auto` (default): follows the texture's own main direction. Or degrees: 0 blows right, 90 up | Degrees when the texture has no clear direction, or for a set mood |
 | `sway` | 1 (default) is the tuned amount. 0 holds the strands at rest; 2 is a gale | 0.5 to 0.8 for a calm backdrop behind content |
 | `pointer` | `true` (default): the pointer brushes through the strands, which lean along its motion and away from it at rest | `[pointer]="false"` for a still backdrop |
@@ -62,12 +62,12 @@ import { RuLivingAscii } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Calm hero: lighter sway, wind set by hand -->
-<figure ruLivingAscii wind="20" sway="0.6" [pointer]="false" class="fill">
+<figure rubyLivingAscii wind="20" sway="0.6" [pointer]="false" class="fill">
   <img src="dunes.jpg" alt="Dunes under a low sun" width="960" height="640" />
 </figure>
 
 <!-- The strands without the glyph layer -->
-<figure ruLivingAscii="strands" class="fill">
+<figure rubyLivingAscii="strands" class="fill">
   <img src="meadow.jpg" alt="A meadow of tall grass" width="640" height="1050" />
 </figure>
 ```

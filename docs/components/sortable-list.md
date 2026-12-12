@@ -1,8 +1,8 @@
 ---
 name: Sortable list
 group: Disclosure and lists
-classes: [RuSortableList, RuSortableItem]
-selectors: [ru-sortable-list, ng-template[ruSortableItem]]
+classes: [RubySortableList, RubySortableItem]
+selectors: [ruby-sortable-list, ng-template[rubySortableItem]]
 showcase: /data-sortable-list
 summary: A list whose items the user reorders by dragging a grip or with the arrow keys, for priorities, queues and task order
 layer: +1 (cards look), −1 tray (rows look), +1 float for the item being dragged
@@ -25,16 +25,16 @@ and End keys to move the item, with the others sliding out of its way.
 ## Quick start
 
 ```ts
-import { RuSortableItem, RuSortableList } from '@reazndev/ruby-ui';
-// imports: [RuSortableList, RuSortableItem]
+import { RubySortableListImports } from '@reazndev/ruby-ui';
+// imports: [RubySortableListImports]
 ```
 
 ```html
-<ru-sortable-list [(items)]="tasks" [label]="taskName">
-  <ng-template ruSortableItem let-task>
+<ruby-sortable-list [(items)]="tasks" [label]="taskName">
+  <ng-template rubySortableItem let-task>
     <span class="row">{{ task.title }}<span class="due">{{ task.due }}</span></span>
   </ng-template>
-</ru-sortable-list>
+</ruby-sortable-list>
 ```
 
 ```ts
@@ -46,8 +46,8 @@ taskName = (task: Task) => task.title;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-sortable-list` (RuSortableList) | `[(items)]: T[] = required`<br>`look: 'cards' \| 'rows' = 'cards'`<br>`label: (item: T) => string = (item) => String(item)` |
-| `ng-template[ruSortableItem]` (RuSortableItem) | – |
+| `ruby-sortable-list` (RubySortableList) | `[(items)]: T[] = required`<br>`look: 'cards' \| 'rows' = 'cards'`<br>`label: (item: T) => string = (item) => String(item)` |
+| `ng-template[rubySortableItem]` (RubySortableItem) | – |
 <!-- api:end -->
 
 ## Options
@@ -63,20 +63,20 @@ Either way, the dragged item lifts to the top layer and slides into its slot.
 
 ```html
 <!-- Reorder a playlist; the label names each grip for screen readers -->
-<ru-sortable-list [(items)]="queue" [label]="songTitle">
-  <ng-template ruSortableItem let-song>{{ song.title }}</ng-template>
-</ru-sortable-list>
+<ruby-sortable-list [(items)]="queue" [label]="songTitle">
+  <ng-template rubySortableItem let-song>{{ song.title }}</ng-template>
+</ruby-sortable-list>
 
 <!-- Tray rows inside a settings panel -->
-<ru-sortable-list look="rows" [(items)]="steps" [label]="stepName">
-  <ng-template ruSortableItem let-step let-i="index">{{ i + 1 }}. {{ step.name }}</ng-template>
-</ru-sortable-list>
+<ruby-sortable-list look="rows" [(items)]="steps" [label]="stepName">
+  <ng-template rubySortableItem let-step let-i="index">{{ i + 1 }}. {{ step.name }}</ng-template>
+</ruby-sortable-list>
 
 <!-- Empty state -->
-<ru-sortable-list [(items)]="tasks" [label]="taskName">
-  <ru-empty-state text="Add a task to start" />
-  <ng-template ruSortableItem let-task>{{ task.title }}</ng-template>
-</ru-sortable-list>
+<ruby-sortable-list [(items)]="tasks" [label]="taskName">
+  <ruby-empty-state text="Add a task to start" />
+  <ng-template rubySortableItem let-task>{{ task.title }}</ng-template>
+</ruby-sortable-list>
 ```
 
 ## Design advice
@@ -109,5 +109,5 @@ Either way, the dragged item lifts to the top layer and slides into its slot.
 - `track` uses item identity. Use the same object references across updates, or rows are rebuilt.
 - The list draws the card (`cards` look) or the tray (`rows` look) itself; the item template only
   draws the content.
-- With no items the list shows an `ru-empty-state`: yours if you project one, otherwise the default
+- With no items the list shows an `ruby-empty-state`: yours if you project one, otherwise the default
   "Nothing to sort yet".

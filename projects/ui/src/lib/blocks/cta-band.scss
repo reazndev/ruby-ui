@@ -1,9 +1,9 @@
-.ru-cta-band {
+.ruby-cta-band {
   display: block;
   container-type: inline-size;
 }
 
-.ru-cta-surface {
+.ruby-cta-surface {
   position: relative;
   box-sizing: border-box;
   padding: 56px 28px;
@@ -11,16 +11,16 @@
 }
 
 @container (min-width: 720px) {
-  .ru-cta-surface { padding-inline: 40px; }
+  .ruby-cta-surface { padding-inline: 40px; }
 }
 
 // Above the dot grid.
-.ru-cta-block {
+.ruby-cta-block {
   position: relative;
   --block-gap: 22px;
 }
 
-.ru-cta-actions {
+.ruby-cta-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: var(--block-align);
@@ -30,8 +30,8 @@
 // Aside: the actions sit on the right, level with the heading. The query names the block's own
 // parts: the body is a size container, so anything inside it would query the body instead.
 @container (min-width: 760px) {
-  .ru-cta-band .ru-cta-block[data-layout='aside'] > .ru-block-inner { align-items: center; }
-  .ru-cta-block[data-layout='aside'] > .ru-block-inner > .ru-block-body {
+  .ruby-cta-band .ruby-cta-block[data-layout='aside'] > .ruby-block-inner { align-items: center; }
+  .ruby-cta-block[data-layout='aside'] > .ruby-block-inner > .ruby-block-body {
     display: flex;
     justify-content: flex-end;
   }
@@ -39,7 +39,7 @@
 
 // ── Ripple: a dot grid that clears under the copy ───────────────────────────
 
-.ru-cta-grid {
+.ruby-cta-grid {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -51,15 +51,15 @@
 
 // ── Ruby: light text on the ruby fill ───────────────────────────────────────
 
-.ru-cta-band[data-look='ruby'] .ru-cta-surface {
+.ruby-cta-band[data-look='ruby'] .ruby-cta-surface {
   color: var(--ruby-on);
 
-  :is(.ru-block-heading, .ru-block-eyebrow) { color: var(--ruby-on); }
-  .ru-block-lede { color: color-mix(in oklab, var(--ruby-on) 78%, transparent); }
+  :is(.ruby-block-heading, .ruby-block-eyebrow) { color: var(--ruby-on); }
+  .ruby-block-lede { color: color-mix(in oklab, var(--ruby-on) 78%, transparent); }
 
   // The quiet button tints with the text color, which on ruby reads as a dark smear: here it is
   // a light pill with ruby text, the one bright thing on the band.
-  .ru-cta-actions .ru-btn[data-paint='quiet'] {
+  .ruby-cta-actions .ruby-btn[data-paint='quiet'] {
     --quiet-fill: var(--ruby-on);
     --quiet-fill-hover: color-mix(in oklab, var(--ruby-on) 88%, var(--ruby-800));
     color: var(--ruby-800);

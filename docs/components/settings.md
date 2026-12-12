@@ -1,8 +1,8 @@
 ---
 name: Settings
 group: Page-level patterns
-classes: [RuSettingsSection, RuSettingsRow]
-selectors: [ru-settings-section, ru-settings-row]
+classes: [RubySettingsSection, RubySettingsRow]
+selectors: [ruby-settings-section, ruby-settings-row]
 showcase: /pat-settings
 summary: A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page
 layer: −1 card
@@ -23,22 +23,22 @@ A settings group: a heading and description above one card of rows, each row a l
 ## Quick start
 
 ```ts
-import { RuSettingsRow, RuSettingsSection, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
-// imports: [RuSettingsSection, RuSettingsRow, RuSwitch, RuSegmented, RuToggle]
+import { RubySettingsImports, RubySegmentedImports, RubySwitch } from '@reazndev/ruby-ui';
+// imports: [RubySettingsImports, RubySwitch, RubySegmentedImports]
 ```
 
 ```html
-<ru-settings-section heading="Notifications" description="Where we reach you.">
-  <ru-settings-row label="Email" description="A daily digest.">
-    <ru-switch [(checked)]="mail" />
-  </ru-settings-row>
-  <ru-settings-row label="Density">
-    <ru-segmented [(value)]="density" aria-label="Density">
-      <button ruToggle="compact">Compact</button>
-      <button ruToggle="comfy">Comfy</button>
-    </ru-segmented>
-  </ru-settings-row>
-</ru-settings-section>
+<ruby-settings-section heading="Notifications" description="Where we reach you.">
+  <ruby-settings-row label="Email" description="A daily digest.">
+    <ruby-switch [(checked)]="mail" />
+  </ruby-settings-row>
+  <ruby-settings-row label="Density">
+    <ruby-segmented [(value)]="density" aria-label="Density">
+      <button rubyToggle="compact">Compact</button>
+      <button rubyToggle="comfy">Comfy</button>
+    </ruby-segmented>
+  </ruby-settings-row>
+</ruby-settings-section>
 ```
 
 ## API
@@ -46,8 +46,8 @@ import { RuSettingsRow, RuSettingsSection, RuSegmented, RuSwitch, RuToggle } fro
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-settings-section` (RuSettingsSection) | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`loading: boolean = false` |
-| `ru-settings-row` (RuSettingsRow) | `label: string = required`<br>`description: string = –` |
+| `ruby-settings-section` (RubySettingsSection) | `heading: string = required`<br>`description: string = –`<br>`layout: 'stacked' \| 'aside' = 'stacked'`<br>`loading: boolean = false` |
+| `ruby-settings-row` (RubySettingsRow) | `label: string = required`<br>`description: string = –` |
 <!-- api:end -->
 
 ## Options
@@ -62,23 +62,23 @@ import { RuSettingsRow, RuSettingsSection, RuSegmented, RuSwitch, RuToggle } fro
 
 ```html
 <!-- Loading: the controls become skeleton bones while preferences load -->
-<ru-settings-section heading="Notifications" [loading]="loading()">
-  <ru-settings-row label="Email" description="A daily digest."><ru-switch [(checked)]="mail" /></ru-settings-row>
-</ru-settings-section>
+<ruby-settings-section heading="Notifications" [loading]="loading()">
+  <ruby-settings-row label="Email" description="A daily digest."><ruby-switch [(checked)]="mail" /></ruby-settings-row>
+</ruby-settings-section>
 ```
 
 ```html
 <!-- Aside layout on a wide page: the heading takes the left column -->
-<ru-settings-section heading="Security" description="Sign-in and sessions." layout="aside">
-  <ru-settings-row label="Two-step sign-in"><ru-switch [(checked)]="twoStep" /></ru-settings-row>
-</ru-settings-section>
+<ruby-settings-section heading="Security" description="Sign-in and sessions." layout="aside">
+  <ruby-settings-row label="Two-step sign-in"><ruby-switch [(checked)]="twoStep" /></ruby-settings-row>
+</ruby-settings-section>
 ```
 
 ```html
 <!-- An action as the control -->
-<ru-settings-row label="Export" description="Every issue as CSV.">
-  <button ruButton size="sm">Export</button>
-</ru-settings-row>
+<ruby-settings-row label="Export" description="Every issue as CSV.">
+  <button rubyButton size="sm">Export</button>
+</ruby-settings-row>
 ```
 
 ## Design advice

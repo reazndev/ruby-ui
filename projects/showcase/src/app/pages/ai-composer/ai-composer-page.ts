@@ -1,20 +1,22 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuAttachment, RuModelPicker, RuPromptComposer, RuSegmented, RuToggle, ruPaperclip } from '@reazndev/ruby-ui';
+import { RubyAttachment, RubyModelPicker, RubyPromptComposer, RubySegmented, RubyToggle, rubyPaperclip } from '@reazndev/ruby-ui';
 import { AI_IMPORTS } from '../ai-shared/ai';
 import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
 
 @Component({
   selector: 'sc-ai-composer-page',
-  imports: [AI_IMPORTS, ScDemoChat, RuPromptComposer, RuAttachment, RuModelPicker, RuSegmented, RuToggle],
+  imports: [AI_IMPORTS, ScDemoChat, RubyPromptComposer, RubyAttachment, RubyModelPicker, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Prompt composer" lede="Enter sends, Shift+Enter adds a line. Send morphs into stop while it streams.">
       <sc-section title="Auto: tray when wide, pill below 440px (default)">
+        <div class="controls">
+          <ruby-segmented [value]="width()" (valueChange)="width.set($event ?? 640)" aria-label="Container width">
+            <button [rubyToggle]="360">360px</button>
+            <button [rubyToggle]="640">640px</button>
+          </ruby-segmented>
+        </div>
         <div class="auto">
-          <ru-segmented [value]="width()" (valueChange)="width.set($event ?? 640)" aria-label="Container width">
-            <button [ruToggle]="360">360px</button>
-            <button [ruToggle]="640">640px</button>
-          </ru-segmented>
           <sc-demo-chat class="demo resizes" [style.width.px]="width()" />
         </div>
       </sc-section>
@@ -26,29 +28,29 @@ import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
 
       <sc-section title="Dictating">
         <div class="states">
-          <ru-prompt-composer look="tray" class="dictating">
-            <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file"></button>
-            <ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
-          </ru-prompt-composer>
-          <ru-prompt-composer look="pill" class="dictating">
-            <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file"></button>
-          </ru-prompt-composer>
+          <ruby-prompt-composer look="tray" class="dictating">
+            <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file"></button>
+            <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+          </ruby-prompt-composer>
+          <ruby-prompt-composer look="pill" class="dictating">
+            <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file"></button>
+          </ruby-prompt-composer>
         </div>
       </sc-section>
 
       <sc-section title="Attached and streaming">
         <div class="states">
-          <ru-prompt-composer look="tray" streaming>
+          <ruby-prompt-composer look="tray" streaming>
             @for (f of files(); track f) {
-              <ru-attachment [name]="f" (removed)="drop(f)" />
+              <ruby-attachment [name]="f" (removed)="drop(f)" />
             }
-            <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file" (click)="add()"></button>
-            <ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
-          </ru-prompt-composer>
-          <ru-prompt-composer look="pill" streaming>
-            <ru-attachment name="screenshot.png" />
-            <button ruIconButton round [icon]="ruPaperclip" aria-label="Attach a file"></button>
-          </ru-prompt-composer>
+            <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file" (click)="add()"></button>
+            <ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+          </ruby-prompt-composer>
+          <ruby-prompt-composer look="pill" streaming>
+            <ruby-attachment name="screenshot.png" />
+            <button rubyIconButton round [icon]="rubyPaperclip" aria-label="Attach a file"></button>
+          </ruby-prompt-composer>
         </div>
       </sc-section>
     </sc-page>
@@ -67,7 +69,7 @@ export class AiComposerPage {
   protected readonly efforts = EFFORTS;
   protected readonly effort = signal('high');
   protected readonly files = signal(['brief.pdf', 'composer.ts']);
-  protected readonly ruPaperclip = ruPaperclip;
+  protected readonly rubyPaperclip = rubyPaperclip;
   private n = 0;
 
   protected add(): void {

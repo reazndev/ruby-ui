@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
-import { RuDropzone, RuDropzoneVariant, RuFileItem, RuFileList, RuSegmented, RuSwitch, RuToggle } from '@reazndev/ruby-ui';
+import { RubyDropzone, RubyDropzoneVariant, RubyFileItem, RubyFileList, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface DemoFile {
@@ -20,20 +20,20 @@ const seed = (): DemoFile[] => [
 /** A dropzone plus a file list whose uploads advance on a timer (demo data). */
 @Component({
   selector: 'sc-upload-demo',
-  imports: [RuDropzone, RuFileItem, RuFileList],
+  imports: [RubyDropzone, RubyFileItem, RubyFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-dropzone [variant]="variant()" [multiple]="multiple()" [disabled]="disabled()" (selected)="add($event)" />
-    <ru-file-list>
+    <ruby-dropzone [variant]="variant()" [multiple]="multiple()" [disabled]="disabled()" (selected)="add($event)" />
+    <ruby-file-list>
       @for (f of files(); track f.id) {
-        <ru-file-item [name]="f.name" [size]="f.size" [progress]="f.progress" [error]="f.error" (remove)="remove(f.id)" />
+        <ruby-file-item [name]="f.name" [size]="f.size" [progress]="f.progress" [error]="f.error" (remove)="remove(f.id)" />
       }
-    </ru-file-list>
+    </ruby-file-list>
   `,
   styles: `:host { display: grid; gap: 12px; width: 100%; max-width: 360px; }`,
 })
 export class UploadDemo {
-  readonly variant = input<RuDropzoneVariant>('well');
+  readonly variant = input<RubyDropzoneVariant>('well');
   readonly multiple = input(true);
   readonly disabled = input(false);
   protected readonly files = signal(seed());
@@ -61,7 +61,7 @@ export class UploadDemo {
 
 @Component({
   selector: 'sc-field-upload-page',
-  imports: [SC_KIT, UploadDemo, RuDropzone, RuSegmented, RuSwitch, RuToggle],
+  imports: [SC_KIT, UploadDemo, RubyDropzone, RubySegmented, RubySwitch, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .col { width: 100%; max-width: 360px; }
@@ -71,12 +71,12 @@ export class UploadDemo {
     <sc-page title="File upload" lede="Drop, paste or pick. A well that marches a dashed ring while files hover it.">
       <sc-section title="Playground">
         <div class="controls">
-          <ru-segmented [(value)]="variant" aria-label="Look">
-            <button ruToggle="well">Well</button>
-            <button ruToggle="row">Row</button>
-          </ru-segmented>
-          <ru-switch [(checked)]="multiple">Multiple</ru-switch>
-          <ru-switch [(checked)]="disabled">Disabled</ru-switch>
+          <ruby-segmented [(value)]="variant" aria-label="Look">
+            <button rubyToggle="well">Well</button>
+            <button rubyToggle="row">Row</button>
+          </ruby-segmented>
+          <ruby-switch [(checked)]="multiple">Multiple</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <sc-upload-demo [variant]="variant()" [multiple]="multiple()" [disabled]="disabled()" />
       </sc-section>
@@ -90,14 +90,14 @@ export class UploadDemo {
         </sc-version>
       </sc-versions>
       <sc-section title="Disabled">
-        <ru-dropzone class="col" disabled />
-        <ru-dropzone class="col" variant="row" disabled />
+        <ruby-dropzone class="col" disabled />
+        <ruby-dropzone class="col" variant="row" disabled />
       </sc-section>
     </sc-page>
   `,
 })
 export class FieldUploadPage {
-  protected readonly variant = signal<RuDropzoneVariant>('well');
+  protected readonly variant = signal<RubyDropzoneVariant>('well');
   protected readonly multiple = signal(true);
   protected readonly disabled = signal(false);
 }

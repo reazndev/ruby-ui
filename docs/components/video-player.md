@@ -1,8 +1,8 @@
 ---
 name: Video player
 group: Media
-classes: [RuVideo]
-selectors: [ru-video]
+classes: [RubyVideo]
+selectors: [ruby-video]
 showcase: /media-video
 summary: A video with a poster and minimal controls on a floating pill; use it for product tours, demos and short loops on a page
 layer: +1 (the controls pill)
@@ -24,12 +24,12 @@ A `<video>` with a poster, a +1 control pill (play, scrubber, time, sound, full 
 ## Quick start
 
 ```ts
-import { RuVideo } from '@reazndev/ruby-ui';
-// imports: [RuVideo]
+import { RubyVideo } from '@reazndev/ruby-ui';
+// imports: [RubyVideo]
 ```
 
 ```html
-<ru-video src="clip.webm" poster="clip.jpg" label="Product tour" ratio="16/10" />
+<ruby-video src="clip.webm" poster="clip.jpg" label="Product tour" ratio="16/10" />
 ```
 
 ## API
@@ -37,7 +37,7 @@ import { RuVideo } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-video` | `src: string = required`<br>`poster: string = ''`<br>`label: string = required`<br>`ratio: string \| number = '16/9'`<br>`loop: boolean = true` |
+| `ruby-video` | `src: string = required`<br>`poster: string = ''`<br>`label: string = required`<br>`ratio: string \| number = '16/9'`<br>`loop: boolean = true` |
 <!-- api:end -->
 
 ## Options
@@ -56,11 +56,11 @@ The clip starts paused and muted. The sound button turns the sound on.
 
 ```html
 <!-- Product tour: plays once and stops on the last frame -->
-<ru-video src="tour.webm" poster="tour.jpg" label="Product tour" [loop]="false" />
+<ruby-video src="tour.webm" poster="tour.jpg" label="Product tour" [loop]="false" />
 
 <!-- Demo inside a card -->
 <div class="card">
-  <ru-video src="dashboard.webm" poster="dashboard.jpg" label="Dashboard demo" ratio="4/3" />
+  <ruby-video src="dashboard.webm" poster="dashboard.jpg" label="Dashboard demo" ratio="4/3" />
 </div>
 ```
 

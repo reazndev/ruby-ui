@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
 
 /** Where a step stands: reached (`done`), the one in progress (`current`), or still ahead (`next`). */
-export type RuStepState = 'done' | 'current' | 'next';
+export type RubyStepState = 'done' | 'current' | 'next';
 
-export interface RuStepTrackStep {
-  readonly state: RuStepState;
+export interface RubyStepTrackStep {
+  readonly state: RubyStepState;
   /** Read by screen readers, as in "Invite your team, done". */
   readonly label?: string;
 }
@@ -13,20 +13,20 @@ export interface RuStepTrackStep {
  * The stepper's row of grooves on its own, for progress that is not a stepper (an onboarding
  * checklist). Each step's groove fills with ruby on the spring once it is done or current.
  *
- *   <ru-step-track [steps]="[{ state: 'done' }, { state: 'current' }, { state: 'next' }]" />
+ *   <ruby-step-track [steps]="[{ state: 'done' }, { state: 'current' }, { state: 'next' }]" />
  */
 @Component({
-  selector: 'ru-step-track',
+  selector: 'ruby-step-track',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-step-track', role: 'list' },
+  host: { class: 'ruby-step-track', role: 'list' },
   template: `
     @for (step of steps(); track $index) {
-      <span class="ru-step-seg" role="listitem" [attr.data-state]="step.state" [attr.aria-label]="step.label ?? null"></span>
+      <span class="ruby-step-seg" role="listitem" [attr.data-state]="step.state" [attr.aria-label]="step.label ?? null"></span>
     }
   `,
   styleUrl: './step-track.scss',
 })
-export class RuStepTrack {
-  readonly steps = input.required<readonly RuStepTrackStep[]>();
+export class RubyStepTrack {
+  readonly steps = input.required<readonly RubyStepTrackStep[]>();
 }

@@ -1,8 +1,8 @@
 ---
 name: Step track
 group: Navigation
-classes: [RuStepTrack]
-selectors: [ru-step-track]
+classes: [RubyStepTrack]
+selectors: [ruby-step-track]
 showcase: /pat-onboarding
 summary: A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is
 layer: "−1 (grooves), ruby fill"
@@ -24,10 +24,10 @@ the step is done or current. It shows progress; it does not navigate.
 ## Quick start
 
 ```ts
-import { RuStepTrack, RuStepTrackStep } from '@reazndev/ruby-ui';
-// imports: [RuStepTrack]
+import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui';
+// imports: [RubyStepTrack]
 
-readonly steps: RuStepTrackStep[] = [
+readonly steps: RubyStepTrackStep[] = [
   { state: 'done', label: 'Account' },
   { state: 'current', label: 'Team' },
   { state: 'next', label: 'Plan' },
@@ -35,7 +35,7 @@ readonly steps: RuStepTrackStep[] = [
 ```
 
 ```html
-<ru-step-track [steps]="steps" aria-label="Setup progress" />
+<ruby-step-track [steps]="steps" aria-label="Setup progress" />
 ```
 
 ## API
@@ -43,7 +43,7 @@ readonly steps: RuStepTrackStep[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-step-track` | `steps: readonly RuStepTrackStep[] = required` |
+| `ruby-step-track` | `steps: readonly RubyStepTrackStep[] = required` |
 <!-- api:end -->
 
 ## Options
@@ -61,7 +61,7 @@ readonly steps: RuStepTrackStep[] = [
 
 ```ts
 // Derive the states from the index of the step in progress
-readonly track = computed<RuStepTrackStep[]>(() =>
+readonly track = computed<RubyStepTrackStep[]>(() =>
   this.names.map((label, i) => ({
     label,
     state: i < this.current() ? 'done' : i === this.current() ? 'current' : 'next',
@@ -71,7 +71,7 @@ readonly track = computed<RuStepTrackStep[]>(() =>
 
 ```html
 <!-- Track above a checklist, with the count as text -->
-<ru-step-track [steps]="track()" aria-label="Setup progress" />
+<ruby-step-track [steps]="track()" aria-label="Setup progress" />
 <p>{{ current() + 1 }} of {{ names.length }}</p>
 ```
 

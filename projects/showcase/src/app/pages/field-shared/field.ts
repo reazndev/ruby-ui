@@ -1,9 +1,9 @@
 import { ReactiveFormsModule } from '@angular/forms';
-import { RuDescription, RuError, RuField, RuFormField, RuIcon, RuInput, RuLabel } from '@reazndev/ruby-ui';
+import { RubyDescription, RubyError, RubyField, RubyFormField, RubyIcon, RubyInput, RubyLabel } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the text-entry pages: the page kit, forms and the field building blocks. */
-export const FIELD_IMPORTS = [SC_KIT, ReactiveFormsModule, RuFormField, RuLabel, RuDescription, RuError, RuField, RuInput, RuIcon] as const;
+export const FIELD_IMPORTS = [SC_KIT, ReactiveFormsModule, RubyFormField, RubyLabel, RubyDescription, RubyError, RubyField, RubyInput, RubyIcon] as const;
 
 /** Shared demo styles: a column of fields, a captioned state grid and a visually hidden label. */
 export const FIELD_STYLES = `

@@ -1,0 +1,47 @@
+@use 'choice';
+
+:host {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--box, 18px);
+  height: var(--box, 18px);
+  border-radius: min(var(--r), calc(var(--box, 18px) / 3));
+  color: var(--pri-fg);
+  --s-ring: var(--choice-ring);
+}
+:host(:not([data-bare]):is([data-checked], [data-indeterminate])) {
+  @include choice.ruby-paint;
+  --s-inset: transparent;
+  --s-drop: var(--pri-drop);
+}
+:host([data-bare]) {
+  --s-ring: transparent;
+  color: var(--fg);
+  .mark { stroke-width: 2.4; }
+}
+
+// The check and the dash draw on (dash offset over a unit path length), after the fill starts.
+.mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tick,
+.dash {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--t-press) var(--ease-out);
+}
+:host([data-checked]:not([data-indeterminate])) .tick,
+:host([data-indeterminate]) .dash {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--t-enter) var(--ease-out) calc(var(--t-press) * 0.6);
+}

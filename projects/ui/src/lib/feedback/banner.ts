@@ -12,11 +12,11 @@ import {
   untracked,
 } from '@angular/core';
 import { InteractivityChecker } from '@angular/cdk/a11y';
-import { RuIconButton } from '../actions';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon, RuIconData, ruX } from '../icons';
-import { RU_STATUS_ICON, RuStatus } from './status';
+import { RubyIconButton } from '../actions';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyIcon, RubyIconData, rubyX } from '../icons';
+import { RUBY_STATUS_ICON, RubyStatus } from './status';
 
 /**
  * When a banner sits in a flex column or grid with a row gap, hiding it also drops one gap.
@@ -44,22 +44,22 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
  * A message across the top of a page or panel: a −1 card with the status in a small disc.
  * Dismissing collapses its height, so the content below moves up instead of jumping. `open` is two-way; setting it back to true opens it again.
  *
- *   <ru-banner status="warning" dismissible>
+ *   <ruby-banner status="warning" dismissible>
  *     Billing fails in 3 days.
- *     <button ruButton size="sm" ruBannerAction>Update card</button>
- *   </ru-banner>
+ *     <button rubyButton size="sm" rubyBannerAction>Update card</button>
+ *   </ruby-banner>
  */
 @Component({
-  selector: 'ru-banner',
-  imports: [RuIcon, RuIconButton, RuShape, RuLayer],
+  selector: 'ruby-banner',
+  imports: [RubyIcon, RubyIconButton, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="bar" ruShape ruLayer="-1">
-      <span class="icon"><ru-icon [icon]="shownIcon()" /></span>
+    <div class="bar" rubyShape rubyLayer="-1">
+      <span class="icon"><ruby-icon [icon]="shownIcon()" /></span>
       <div class="text"><ng-content /></div>
-      <span class="action"><ng-content select="[ruBannerAction]" /></span>
+      <span class="action"><ng-content select="[rubyBannerAction]" /></span>
       @if (dismissible()) {
-        <button ruIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss()"></button>
+        <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss()"></button>
       }
     </div>
   `,
@@ -69,18 +69,18 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
     '[attr.data-status]': 'status()',
   },
 })
-export class RuBanner {
-  readonly status = input<RuStatus>('info');
+export class RubyBanner {
+  readonly status = input<RubyStatus>('info');
   /** Replaces the status icon. */
-  readonly icon = input<RuIconData>();
+  readonly icon = input<RubyIconData>();
   readonly dismissible = input(false, { transform: booleanAttribute });
   readonly open = model(true);
 
-  protected readonly shownIcon = computed(() => this.icon() ?? RU_STATUS_ICON[this.status()]);
-  protected readonly closeIcon = ruX;
+  protected readonly shownIcon = computed(() => this.icon() ?? RUBY_STATUS_ICON[this.status()]);
+  protected readonly closeIcon = rubyX;
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly checker = inject(InteractivityChecker);
   private anim?: Animation;
   private shown: boolean | undefined;
@@ -133,14 +133,14 @@ export class RuBanner {
     const full = frame(base, `${this.host.offsetHeight}px`, '1');
     const gap = collapseGap(this.host);
     const gone = { height: '0px', marginTop: `${gap.top}px`, marginBottom: `${gap.bottom}px`, opacity: '0' };
-    const duration = this.motion.ms(RU_DURATION.move);
+    const duration = this.motion.ms(RUBY_DURATION.move);
     if (!duration) {
       this.host.hidden = !open;
       return;
     }
     this.host.style.overflowX = 'visible';
     this.host.style.overflowY = 'clip';
-    this.anim = this.host.animate(open ? [start ?? gone, full] : [start ?? full, gone], { duration, easing: RU_EASE.out });
+    this.anim = this.host.animate(open ? [start ?? gone, full] : [start ?? full, gone], { duration, easing: RUBY_EASE.out });
     this.anim.onfinish = () => {
       this.host.hidden = !open;
       this.host.style.overflowX = '';

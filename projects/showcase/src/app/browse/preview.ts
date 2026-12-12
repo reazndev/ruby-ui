@@ -1,23 +1,19 @@
-import { Injectable, Signal, Type, effect, inject, signal, untracked } from '@angular/core';
-import { RuMotion } from '@reazndev/ruby-ui';
+import { Injectable, Type, computed, effect, inject, signal, untracked } from '@angular/core';
+import { RubyMotion } from '@reazndev/ruby-ui';
 
-/**
- * The preview contract. A preview is a small standalone component that shows one component in
- * motion inside a browse card. The card provides `PreviewState`; the preview calls `previewLoop`
- * from its constructor with the states to cycle through. Register it in `previews.ts`.
- */
+/** Each gallery entry loads its own standalone preview on demand. */
 export interface PreviewEntry {
   load: () => Promise<Type<unknown>>;
-  /** Card size in the bento: `wide` spans two columns. Default: one column. */
-  size?: 'wide';
 }
 
 /** Provided by each browse card. `playing` is true while the card is on screen and motion is on. */
 @Injectable()
 export class PreviewState {
-  readonly playing = signal(false);
-  /** The card's stage: overlays in a preview attach here instead of the page body. */
-  readonly stage = signal<HTMLElement | null>(null);
+  private readonly motion = inject(RubyMotion);
+  readonly visible = signal(false);
+  readonly playing = computed(() => this.visible() && !this.motion.instant());
+  readonly hovered = signal(false);
+  readonly interacted = signal(false);
 }
 
 /** One state change. Returns how long the new state stays, in ms at speed ×1, or nothing for the default. */
@@ -27,19 +23,16 @@ export type PreviewStep = () => number | void;
 export const PREVIEW_HOLD = 2200;
 
 /**
- * Runs `steps` in a loop while the card plays: step 1 after one hold, then step 2, …, then step 0
- * again. Step 0 is the resting state the preview shows first. A step may return its own hold in ms
- * (typing runs faster than a toggle). Holds stretch with slow speeds so every move finishes; at
- * Instant, or off screen, the loop stands still where it is.
- * Call from an injection context (a preview's constructor).
+ * Begin at step zero and cycle while visible. Hover pauses the loop. Once someone uses a
+ * control, leave their choice alone, even if they scroll away and come back.
  */
 export function previewLoop(steps: readonly PreviewStep[], hold = PREVIEW_HOLD): void {
   const state = inject(PreviewState);
-  const motion = inject(RuMotion);
+  const motion = inject(RubyMotion);
   let index = 0;
   effect((onCleanup) => {
+    if (state.interacted() || state.hovered()) return;
     if (!state.playing()) {
-      // Back to rest when the card leaves view, so nothing (such as a portaled popover) stays open.
       if (index !== 0) {
         index = 0;
         untracked(() => steps[0]());
@@ -61,9 +54,4 @@ export function typing(text: string, set: (value: string) => void, perLetter = 9
     set(text.slice(0, i + 1));
     return i === text.length - 1 ? PREVIEW_HOLD : perLetter;
   });
-}
-
-/** The card's stage element, for overlays that must open inside the card. */
-export function previewStage(): Signal<HTMLElement | null> {
-  return inject(PreviewState).stage;
 }

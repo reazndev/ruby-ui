@@ -11,15 +11,15 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { RuProgressiveBlur } from '../effects/progressive-blur';
-import { RuScrollFade } from './scroll-fade';
+import { RubyProgressiveBlur } from '../effects/progressive-blur';
+import { RubyScrollFade } from './scroll-fade';
 
 /**
  * - `none`: content runs to the edge.
  * - `fade` (default): content fades out toward an edge that has more to scroll.
  * - `blur`: the fade plus a progressive blur over that edge.
  */
-export type RuScrollEdge = 'none' | 'fade' | 'blur';
+export type RubyScrollEdge = 'none' | 'fade' | 'blur';
 
 /** How long the thumb stays after the last scroll, in ms. Not motion, so it ignores the speed. */
 const IDLE = 900;
@@ -29,31 +29,31 @@ const IDLE = 900;
  * over the track, and fades away when idle. The thumb can be dragged. Native scrolling, so wheel,
  * touch and keyboard (the viewport is focusable) all work.
  *
- *   <ru-scroll-area style="height: 240px">…long content…</ru-scroll-area>
- *   <ru-scroll-area edge="blur">…</ru-scroll-area>   fade plus a progressive blur; `none` for no fade
+ *   <ruby-scroll-area style="height: 240px">…long content…</ruby-scroll-area>
+ *   <ruby-scroll-area edge="blur">…</ruby-scroll-area>   fade plus a progressive blur; `none` for no fade
  */
 @Component({
-  selector: 'ru-scroll-area',
-  imports: [RuProgressiveBlur, RuScrollFade],
+  selector: 'ruby-scroll-area',
+  imports: [RubyProgressiveBlur, RubyScrollFade],
   template: `
     <div
       #viewport
-      class="ru-scroll-viewport"
-      [ruScrollFade]="vertical() ? 'y' : 'x'"
-      [ruScrollFadeMask]="edge() !== 'none'"
+      class="ruby-scroll-viewport"
+      [rubyScrollFade]="vertical() ? 'y' : 'x'"
+      [rubyScrollFadeMask]="edge() !== 'none'"
       [attr.tabindex]="focusable() ? 0 : -1"
       [attr.data-axis]="orientation()"
     >
       <ng-content />
     </div>
     @if (edge() === 'blur') {
-      <ru-progressive-blur [side]="vertical() ? 'top' : 'left'" [blur]="6" />
-      <ru-progressive-blur [side]="vertical() ? 'bottom' : 'right'" [blur]="6" />
+      <ruby-progressive-blur [side]="vertical() ? 'top' : 'left'" [blur]="6" />
+      <ruby-progressive-blur [side]="vertical() ? 'bottom' : 'right'" [blur]="6" />
     }
-    <div #track class="ru-scroll-track" aria-hidden="true"><span #thumb class="ru-scroll-thumb"></span></div>
+    <div #track class="ruby-scroll-track" aria-hidden="true"><span #thumb class="ruby-scroll-thumb"></span></div>
   `,
   host: {
-    class: 'ru-scroll-area',
+    class: 'ruby-scroll-area',
     '[attr.data-orientation]': 'orientation()',
     '[attr.data-edge]': 'edge()',
     // Read only for the blur edge, so plain scrolling never runs change detection.
@@ -64,9 +64,9 @@ const IDLE = 900;
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuScrollArea {
+export class RubyScrollArea {
   readonly orientation = input<'vertical' | 'horizontal'>('vertical');
-  readonly edge = input<RuScrollEdge>('fade');
+  readonly edge = input<RubyScrollEdge>('fade');
   /**
    * Off when something else owns the keyboard (a listbox moving its active option), so the
    * viewport is no tab stop. -1, not none: Chrome makes a scroller without focusable children a
@@ -75,7 +75,7 @@ export class RuScrollArea {
   readonly focusable = input(true, { transform: booleanAttribute });
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  protected readonly fade = viewChild(RuScrollFade);
+  protected readonly fade = viewChild(RubyScrollFade);
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly thumb = viewChild.required<ElementRef<HTMLElement>>('thumb');

@@ -1,8 +1,8 @@
 ---
 name: Tag input
 group: Form controls
-classes: [RuTagInput]
-selectors: [ru-tag-input]
+classes: [RubyTagInput]
+selectors: [ruby-tag-input]
 showcase: /ext-tag-input
 summary: Enter a list of free-text tags as removable chips, with optional suggestions while typing
 layer: −1 (field and chips)
@@ -24,14 +24,14 @@ types, and can offer known tags as suggestions.
 ## Quick start
 
 ```ts
-import { RuTagInput } from '@reazndev/ruby-ui';
-// imports: [RuTagInput]
+import { RubyTagInput } from '@reazndev/ruby-ui';
+// imports: [RubyTagInput]
 protected readonly tags = signal(['design', 'motion']);
 protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];
 ```
 
 ```html
-<ru-tag-input [(value)]="tags" [suggestions]="known" placeholder="Add tag" aria-label="Tags" />
+<ruby-tag-input [(value)]="tags" [suggestions]="known" placeholder="Add tag" aria-label="Tags" />
 ```
 
 ## API
@@ -39,7 +39,7 @@ protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-tag-input` | `[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'`<br>`aria-label: string \| undefined = undefined`<br>`disabled: boolean = false` |
+| `ruby-tag-input` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'` |
 <!-- api:end -->
 
 ## Options
@@ -65,13 +65,13 @@ There are no variants. Inputs and what the user can do:
 
 ```html
 <!-- Recipients: a specific placeholder, no suggestions -->
-<ru-tag-input [(value)]="recipients" placeholder="Add email" aria-label="Recipients" />
+<ruby-tag-input [(value)]="recipients" placeholder="Add email" aria-label="Recipients" />
 
 <!-- Suggestions switched by a setting -->
-<ru-tag-input [(value)]="tags" [suggestions]="suggest() ? known : []" aria-label="Tags" />
+<ruby-tag-input [(value)]="tags" [suggestions]="suggest() ? known : []" aria-label="Tags" />
 
 <!-- Read-only in a locked state -->
-<ru-tag-input [value]="tags()" disabled aria-label="Tags" />
+<ruby-tag-input [value]="tags()" disabled aria-label="Tags" />
 ```
 
 ## Design advice
@@ -84,6 +84,7 @@ There are no variants. Inputs and what the user can do:
 
 ## Accessibility and motion
 
+- The disabled field keeps its tags visible and prevents removal by pointer or Backspace.
 - Keyboard for the suggestion list (arrows, Enter) comes from ng-primitives' combobox in multiple
   mode. The active suggestion is the one Enter takes.
 - The input needs `aria-label`. Without it, the input has no name.

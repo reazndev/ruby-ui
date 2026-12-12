@@ -1,55 +1,104 @@
-import { ChangeDetectionStrategy, Component, Directive, HOST_TAG_NAME, ViewEncapsulation, booleanAttribute, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  HOST_TAG_NAME,
+  ViewEncapsulation,
+  afterRenderEffect,
+  booleanAttribute,
+  inject,
+  input,
+} from '@angular/core';
 import { NgpButton } from 'ng-primitives/button';
-import { RuShape } from '../foundations/shape';
-import { RuIcon, RuIconData } from '../icons';
-import { RuSpinner } from '../feedback/spinner';
+import { motionBlur } from '../foundations/motion/effects';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape';
+import { RubyIconData } from '../icons';
+import { RubySpinner } from '../feedback/spinner';
+import { BUTTON_SURFACE_HOST, LEADING_ICON_HOST, RubyButtonBody, RubyButtonSize, RubyButtonSurface, RubyButtonVariant } from './button-surface';
 
-export type RuButtonVariant = 'primary' | 'secondary' | 'float' | 'ghost' | 'danger';
-export type RuButtonSize = 'sm' | 'md' | 'lg';
-
-/**
- * Paint per variant, shared by every button-like component: primary and danger wear the pillow
- * cap, secondary is the quiet neutral fill, float is the +1 popup paint for controls over photos and
- * video, ghost has no layer and only fills on hover.
- */
-const PAINT: Record<RuButtonVariant, string | null> = {
-  primary: 'primary',
-  secondary: 'quiet',
-  float: 'float',
-  ghost: null,
-  danger: 'danger',
-};
-
-export const buttonPaint = (variant: RuButtonVariant): string | null => PAINT[variant];
+export { buttonPaint } from './button-surface';
+export type { RubyButtonSize, RubyButtonVariant } from './button-surface';
 
 /** Spinner size per button size: the icon size, so loading never changes the width. */
-const SPINNER_SIZE: Record<RuButtonSize, number> = { sm: 14, md: 16, lg: 18 };
+const SPINNER_SIZE: Record<RubyButtonSize, number> = { sm: 14, md: 16, lg: 18 };
 
-/** Host bindings shared by every button-like component in this folder. */
-export const RU_BUTTON_HOST = {
-  class: 'ru-btn ru-interactive',
-  '[attr.data-variant]': 'variant()',
-  '[attr.data-size]': 'size()',
-  '[attr.data-layer]': 'paint() ? 1 : null',
-  '[attr.data-paint]': 'paint()',
+const LOADING_BUTTON_HOST = {
   '[attr.type]': 'isButton ? type() : null',
   '[attr.aria-busy]': 'ngp.pending() || null',
 };
 
-/** Inputs shared by RuButton and RuIconButton. */
-@Directive()
-export abstract class RuButtonBase {
+/** All host bindings for consumers that compose their own loading buttons. */
+export const RUBY_BUTTON_HOST = {
+  ...BUTTON_SURFACE_HOST,
+  ...LOADING_BUTTON_HOST,
+  '[attr.data-variant]': 'variant()',
+};
+
+// Both slots stay in the grid so the label keeps the button's width and accessible name.
+function swapLoading(host: HTMLElement, pending: boolean, duration: number): Animation[] {
+  const body = host.querySelector<HTMLElement>(':scope > .ruby-btn-body')!;
+  const spinner = host.querySelector<HTMLElement>(':scope > .ruby-btn-spinner')!;
+  const [outgoing, incoming] = pending ? [body, spinner] : [spinner, body];
+  const center = { opacity: 1, transform: 'none' };
+  const timing = { duration, easing: RUBY_EASE.io };
+  motionBlur(outgoing, duration, 1.2, 'y');
+  motionBlur(incoming, duration, 1.2, 'y');
+  return [
+    outgoing.animate([center, { opacity: 0, transform: 'translateY(-6px) scale(0.92)' }], timing),
+    incoming.animate([{ opacity: 0, transform: 'translateY(6px) scale(0.92)' }, center], timing),
+  ];
+}
+
+/** Inputs shared by RubyButton and RubyIconButton. */
+@Directive({ host: LOADING_BUTTON_HOST })
+export abstract class RubyButtonBase extends RubyButtonSurface {
   /** primary = ruby pillow cap, secondary = quiet fill, float = popup paint over media, ghost = hover fill only, danger = red pillow cap. */
-  readonly variant = input<RuButtonVariant>('secondary');
-  readonly size = input<RuButtonSize>('md');
+  readonly variant = input<RubyButtonVariant>('secondary');
   /** `type` on a <button>; ignored on links. */
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
+  protected readonly faceVariant = () => this.variant();
   protected readonly ngp = inject(NgpButton);
   protected readonly isButton = inject(HOST_TAG_NAME) === 'button';
-  protected paint(): string | null {
-    return buttonPaint(this.variant());
+
+  constructor() {
+    super();
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const motion = inject(RubyMotion);
+    let shown: boolean | undefined;
+    let running: Animation[] | undefined;
+
+    const cancel = () => {
+      running?.forEach((animation) => animation.cancel());
+      running = undefined;
+    };
+
+    // Finish the upward pass if a fast request ends while the spinner is entering.
+    const sync = () => {
+      const pending = this.ngp.pending();
+      if (shown === undefined || motion.instant()) {
+        cancel();
+        shown = pending;
+        return;
+      }
+      if (running || shown === pending) return;
+
+      shown = pending;
+      const swap = swapLoading(host, pending, motion.ms(RUBY_DURATION.move));
+      running = swap;
+      Promise.allSettled(swap.map((animation) => animation.finished)).then(() => {
+        if (running !== swap) return;
+        running = undefined;
+        sync();
+      });
+    };
+    afterRenderEffect({ write: sync });
+    inject(DestroyRef).onDestroy(cancel);
   }
+
   protected spinnerSize(): number {
     return SPINNER_SIZE[this.size()];
   }
@@ -58,77 +107,67 @@ export abstract class RuButtonBase {
 /**
  * A pill button on ng-primitives button, drawn by the shape engine.
  *
- *   <button ruButton variant="primary" [icon]="ruPlus">New issue</button>
- *   <a ruButton variant="ghost" href="/docs" [iconEnd]="ruArrowRight">Docs</a>
- *   <button ruButton [loading]="saving()">Save</button>
+ *   <button rubyButton variant="primary" [icon]="rubyPlus">New issue</button>
+ *   <a rubyButton variant="ghost" href="/docs" [iconEnd]="rubyArrowRight">Docs</a>
+ *   <button rubyButton [loading]="saving()">Save</button>
  *
  * `loading` swaps the content for a spinner without changing the width; the button stays
  * focusable but ignores clicks (ng-primitives pending). `disabled` also accepts `'soft'`.
  */
 @Component({
-  selector: 'button[ruButton], a[ruButton]',
-  exportAs: 'ruButton',
-  imports: [RuIcon, RuSpinner],
+  selector: 'button[rubyButton], a[rubyButton]',
+  exportAs: 'rubyButton',
+  imports: [RubyButtonBody, RubySpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RuShape],
+  hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RubyShape],
   host: {
-    ...RU_BUTTON_HOST,
-    '[attr.data-icon]': 'icon() ? "" : null',
+    ...LEADING_ICON_HOST,
     '[attr.data-icon-end]': 'iconEnd() ? "" : null',
   },
   template: `
-    <span class="ru-btn-body">
-      @if (icon(); as i) {
-        <ru-icon [icon]="i" />
-      }
-      <ng-content />
-      @if (iconEnd(); as i) {
-        <ru-icon [icon]="i" />
-      }
-    </span>
-    <span class="ru-btn-spinner" aria-hidden="true"><ru-spinner [size]="spinnerSize()" /></span>
+    <span rubyButtonBody [icon]="icon()" [iconEnd]="iconEnd()"><ng-content /></span>
+    <span class="ruby-btn-spinner" aria-hidden="true"><ruby-spinner [size]="spinnerSize()" /></span>
   `,
-  styleUrl: './button.scss',
 })
-export class RuButton extends RuButtonBase {
+export class RubyButton extends RubyButtonBase {
   /** Leading icon. */
-  readonly icon = input<RuIconData | null>(null);
+  readonly icon = input<RubyIconData | null>(null);
   /** Trailing icon. */
-  readonly iconEnd = input<RuIconData | null>(null);
+  readonly iconEnd = input<RubyIconData | null>(null);
 }
 
 /**
  * A button with only an icon. The accessible name is required; pair it with a tooltip.
  *
- *   <button ruIconButton [icon]="ruCopy" aria-label="Copy link"></button>
- *   <button ruIconButton [icon]="ruPlus" aria-label="New" variant="primary" round></button>
+ *   <button rubyIconButton [icon]="rubyCopy" aria-label="Copy link"></button>
+ *   <button rubyIconButton [icon]="rubyPlus" aria-label="New" variant="primary" round></button>
  *
  * A ghost G2 square by default; `round` makes it a circle, and `variant` paints it like any button.
  */
 @Component({
-  selector: 'button[ruIconButton], a[ruIconButton]',
-  exportAs: 'ruIconButton',
-  imports: [RuIcon, RuSpinner],
+  selector: 'button[rubyIconButton], a[rubyIconButton]',
+  exportAs: 'rubyIconButton',
+  imports: [RubyButtonBody, RubySpinner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RuShape],
+  hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RubyShape],
   host: {
-    ...RU_BUTTON_HOST,
-    class: 'ru-btn ru-interactive ru-btn-only-icon',
+    class: 'ruby-btn-only-icon',
     '[attr.data-round]': 'round() ? "" : null',
     '[attr.aria-label]': 'label()',
   },
   template: `
-    <span class="ru-btn-body"><ru-icon [icon]="icon()" /></span>
-    <span class="ru-btn-spinner" aria-hidden="true"><ru-spinner [size]="spinnerSize()" /></span>
+    <span rubyButtonBody [icon]="icon()"></span>
+    <span class="ruby-btn-spinner" aria-hidden="true"><ruby-spinner [size]="spinnerSize()" /></span>
   `,
-  styleUrl: './button.scss',
 })
-export class RuIconButton extends RuButtonBase {
-  override readonly variant = input<RuButtonVariant>('ghost');
-  readonly icon = input.required<RuIconData>();
+export class RubyIconButton extends RubyButtonBase {
+  override readonly variant = input<RubyButtonVariant>('ghost');
+  readonly icon = input.required<RubyIconData>();
   readonly label = input.required<string>({ alias: 'aria-label' });
   /** A circle instead of a G2 square. */
   readonly round = input(false, { transform: booleanAttribute });
 }
+
+export const RubyButtonImports = [RubyButton, RubyIconButton] as const;

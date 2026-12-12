@@ -1,34 +1,34 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
 import {
-  RuAspectFrame,
-  RuBento,
-  RuBentoItem,
-  RuCard,
-  RuChip,
-  RuCluster,
-  RuContentSwap,
-  RuDescriptionList,
-  RuIcon,
-  RuIconButton,
-  RuLayout,
-  RuScrollArea,
-  RuScrollEdge,
-  RuSection,
-  RuSeparator,
-  RuSlidingNumber,
-  RuSplitPane,
-  RuStack,
-  RuSurface,
-  RuShape,
+  RubyAspectFrame,
+  RubyBento,
+  RubyBentoItem,
+  RubyCard,
+  RubyChip,
+  RubyCluster,
+  RubyContentSwap,
+  RubyDescriptionList,
+  RubyIcon,
+  RubyIconButton,
+  RubyLayout,
+  RubyScrollArea,
+  RubyScrollEdge,
+  RubySection,
+  RubySeparator,
+  RubySlidingNumber,
+  RubySplitPane,
+  RubyStack,
+  RubySurface,
+  RubyShape,
   notchShape,
-  ruBold,
-  ruExpand,
-  ruFileText,
-  ruFolder,
-  ruItalic,
-  ruLink,
-  ruSparkles,
-  ruUnderline,
+  rubyBold,
+  rubyExpand,
+  rubyFileText,
+  rubyFolder,
+  rubyItalic,
+  rubyLink,
+  rubySparkles,
+  rubyUnderline,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 import { FIT } from './fit';
@@ -43,13 +43,13 @@ const LAYERS = [
 /** One box climbs the four layers; its label moves the way it travels. */
 @Component({
   selector: 'sc-surface-preview',
-  imports: [RuSurface, RuContentSwap],
+  imports: [RubySurface, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="tile" [ruSurface]="layer().n">
-      <ru-content-swap [key]="layer().n" [direction]="dir()" axis="y">
+    <div class="tile" [rubySurface]="layer().n">
+      <ruby-content-swap [key]="layer().n" [direction]="dir()" axis="y">
         <span class="label"><b>{{ layer().n > 0 ? '+' + layer().n : layer().n }}</b>{{ layer().name }}</span>
-      </ru-content-swap>
+      </ruby-content-swap>
     </div>
   `,
   styles: `
@@ -76,20 +76,20 @@ export class SurfacePreview {
 /** The density knob scales every gap; stack and cluster reflow with it. */
 @Component({
   selector: 'sc-stack-preview',
-  imports: [RuStack, RuCluster, RuChip, RuLayout],
+  imports: [RubyStack, RubyCluster, RubyChip, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="all" [style.--density]="density()">
-      <ru-stack gap="3">
+      <ruby-stack gap="3">
         @for (w of bars; track $index) {
-          <span class="bar" ruLayout [style.width.%]="w"></span>
+          <span class="bar" rubyLayout [style.width.%]="w"></span>
         }
-      </ru-stack>
-      <ru-cluster gap="2">
+      </ruby-stack>
+      <ruby-cluster gap="2">
         @for (t of tags; track t) {
-          <ru-chip variant="sunken" ruLayout>{{ t }}</ru-chip>
+          <ruby-chip variant="sunken" rubyLayout>{{ t }}</ruby-chip>
         }
-      </ru-cluster>
+      </ruby-cluster>
     </div>
   `,
   styles: `
@@ -111,37 +111,37 @@ export class StackPreview {
 /** A hairline between a heading and its line, and one between two toolbar groups. */
 @Component({
   selector: 'sc-separator-preview',
-  imports: [RuCard, RuSeparator, RuIconButton, RuContentSwap],
+  imports: [RubyCard, RubySeparator, RubyIconButton, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-card>
-      <ru-content-swap [key]="topic().title" axis="y">
+    <ruby-card>
+      <ruby-content-swap [key]="topic().title" axis="y">
         <span class="t">{{ topic().title }}</span>
-      </ru-content-swap>
-      <ru-separator />
-      <ru-content-swap [key]="topic().line" axis="y">
+      </ruby-content-swap>
+      <ruby-separator />
+      <ruby-content-swap [key]="topic().line" axis="y">
         <span class="m">{{ topic().line }}</span>
-      </ru-content-swap>
-    </ru-card>
+      </ruby-content-swap>
+    </ruby-card>
     <div class="tools">
-      <button ruIconButton [icon]="icons.bold" aria-label="Bold"></button>
-      <button ruIconButton [icon]="icons.italic" aria-label="Italic"></button>
-      <ru-separator orientation="vertical" />
-      <button ruIconButton [icon]="icons.underline" aria-label="Underline"></button>
-      <button ruIconButton [icon]="icons.link" aria-label="Link"></button>
+      <button rubyIconButton [icon]="icons.bold" aria-label="Bold"></button>
+      <button rubyIconButton [icon]="icons.italic" aria-label="Italic"></button>
+      <ruby-separator orientation="vertical" />
+      <button rubyIconButton [icon]="icons.underline" aria-label="Underline"></button>
+      <button rubyIconButton [icon]="icons.link" aria-label="Link"></button>
     </div>
   `,
   styles: `
     :host { display: grid; justify-items: center; gap: 14px; width: min(100%, 240px); }
-    ru-card { width: 100%; }
+    ruby-card { width: 100%; }
     .t { font-size: 15px; font-weight: 600; color: var(--fg); }
     .m { font-size: 13px; color: var(--fg-2); }
     .tools { display: flex; align-items: center; gap: 2px; height: 34px; }
-    .tools ru-separator { margin: 6px; }
+    .tools ruby-separator { margin: 6px; }
   `,
 })
 export class SeparatorPreview {
-  protected readonly icons = { bold: ruBold, italic: ruItalic, underline: ruUnderline, link: ruLink };
+  protected readonly icons = { bold: rubyBold, italic: rubyItalic, underline: rubyUnderline, link: rubyLink };
   private readonly topics = [
     { title: 'Notifications', line: 'Mentions and replies' },
     { title: 'Security', line: 'Two-factor is on' },
@@ -158,16 +158,16 @@ const FOLDERS = ['Inbox', 'Drafts', 'Sent', 'Archive', 'Design review', 'Roadmap
 /** The list scrolls by itself; the edges fade (then blur) only where there is more. */
 @Component({
   selector: 'sc-scroll-area-preview',
-  imports: [RuCard, RuScrollArea],
+  imports: [RubyCard, RubyScrollArea],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-card class="box">
-      <ru-scroll-area class="area" [edge]="edge()">
+    <ruby-card class="box">
+      <ruby-scroll-area class="area" [edge]="edge()">
         @for (f of folders; track f; let i = $index) {
           <div class="r"><span>{{ f }}</span><span class="n">{{ (i * 7 + 3) % 40 }}</span></div>
         }
-      </ru-scroll-area>
-    </ru-card>
+      </ruby-scroll-area>
+    </ruby-card>
   `,
   styles: `
     :host { width: min(100%, 230px); }
@@ -180,13 +180,13 @@ const FOLDERS = ['Inbox', 'Drafts', 'Sent', 'Archive', 'Design review', 'Roadmap
 })
 export class ScrollAreaPreview {
   protected readonly folders = FOLDERS;
-  protected readonly edge = signal<RuScrollEdge>('fade');
+  protected readonly edge = signal<RubyScrollEdge>('fade');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
 
   constructor() {
-    const scroll = (to: 'top' | 'middle' | 'end', edge: RuScrollEdge) => () => {
+    const scroll = (to: 'top' | 'middle' | 'end', edge: RubyScrollEdge) => () => {
       this.edge.set(edge);
-      const vp = this.host.querySelector<HTMLElement>('.ru-scroll-viewport');
+      const vp = this.host.querySelector<HTMLElement>('.ruby-scroll-viewport');
       if (!vp) return;
       const max = vp.scrollHeight - vp.clientHeight;
       vp.scrollTo({ top: to === 'top' ? 0 : to === 'end' ? max : max / 2, behavior: 'smooth' });
@@ -211,34 +211,34 @@ const ARRANGEMENTS: Arrangement[] = [
 /** Cards trade spans and places; each glides to its new cell. */
 @Component({
   selector: 'sc-bento-preview',
-  imports: [RuBento, RuBentoItem, RuCard, RuIcon, RuSlidingNumber, RuLayout],
+  imports: [RubyBento, RubyBentoItem, RubyCard, RubyIcon, RubySlidingNumber, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-bento [columns]="2" rowHeight="calc((100cqh - 12px) / 2)">
-      <ru-card ruBentoItem ruLayout [cols]="a().hero[0]" [rows]="a().hero[1]" [style.order]="a().order.indexOf('hero')">
-        <div ruCardHeader><ru-icon [icon]="sparkles" /> Projects</div>
+    <ruby-bento [columns]="2" rowHeight="calc((100cqh - 12px) / 2)">
+      <ruby-card rubyBentoItem rubyLayout [cols]="a().hero[0]" [rows]="a().hero[1]" [style.order]="a().order.indexOf('hero')">
+        <div rubyCardHeader><ruby-icon [icon]="sparkles" /> Projects</div>
         <span class="hero">Ruby UI</span>
-      </ru-card>
-      <ru-card ruBentoItem ruLayout [style.order]="a().order.indexOf('stars')">
-        <div ruCardHeader>Stars</div>
-        <ru-sliding-number class="num" [value]="stars()" />
-      </ru-card>
-      <ru-card ruBentoItem ruLayout layer="0" [style.order]="a().order.indexOf('issues')">
-        <div ruCardHeader>Issues</div>
+      </ruby-card>
+      <ruby-card rubyBentoItem rubyLayout [style.order]="a().order.indexOf('stars')">
+        <div rubyCardHeader>Stars</div>
+        <ruby-sliding-number class="num" [value]="stars()" />
+      </ruby-card>
+      <ruby-card rubyBentoItem rubyLayout layer="0" [style.order]="a().order.indexOf('issues')">
+        <div rubyCardHeader>Issues</div>
         <span class="num">14</span>
-      </ru-card>
-    </ru-bento>
+      </ruby-card>
+    </ruby-bento>
   `,
   styles: `
     :host { position: absolute; inset: 14px; container-type: size; }
-    ru-bento { height: 100%; }
-    ru-card { --card-pad: 10px 12px; --card-gap: 2px; font-size: 13px; }
+    ruby-bento { height: 100%; }
+    ruby-card { --card-pad: 10px 12px; --card-gap: 2px; font-size: 13px; }
     .hero { margin-top: auto; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
     .num { font-size: 20px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   `,
 })
 export class BentoPreview {
-  protected readonly sparkles = ruSparkles;
+  protected readonly sparkles = rubySparkles;
   private readonly index = signal(0);
   protected readonly a = computed(() => ARRANGEMENTS[this.index()]);
   protected readonly stars = signal(2481);
@@ -259,26 +259,26 @@ const PHOTOS = ['demo/pixel-dunes.jpg', 'demo/pixel-orbs.jpg', 'demo/pixel-ring.
 /** The frame resizes to each ratio without stretching its corners; the last adds a notched action. */
 @Component({
   selector: 'sc-aspect-frame-preview',
-  imports: [RuAspectFrame, RuIconButton, RuLayout],
+  imports: [RubyAspectFrame, RubyIconButton, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-aspect-frame ruLayout [ratio]="ratio()" [shape]="notched() ? notch : undefined" [shapeTarget]="notched() ? open : null">
+    <ruby-aspect-frame rubyLayout [ratio]="ratio()" [shape]="notched() ? notch : undefined" [shapeTarget]="notched() ? open : null">
       <img [src]="photo()" alt="" />
-      <span #open ruFrameAction class="act" [class.on]="notched()">
-        <button ruIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
+      <span #open rubyFrameAction class="act" [class.on]="notched()">
+        <button rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
       </span>
-    </ru-aspect-frame>
+    </ruby-aspect-frame>
   `,
   styles: `
     :host { display: grid; place-items: center; height: 100%; }
-    ru-aspect-frame { height: min(112px, 100%); --r-card: 18px; }
+    ruby-aspect-frame { height: min(112px, 100%); --r-card: 18px; }
     .act { display: grid; border-radius: 50%; opacity: 0; transform: scale(0.6); transition: opacity var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-spring); }
     .act.on { opacity: 1; transform: none; }
   `,
 })
 export class AspectFramePreview {
   protected readonly notch = notchShape;
-  protected readonly expand = ruExpand;
+  protected readonly expand = rubyExpand;
   private readonly step = signal(0);
   protected readonly ratio = computed(() => RATIOS[this.step() % RATIOS.length]);
   protected readonly photo = computed(() => PHOTOS[this.step() % PHOTOS.length]);
@@ -292,30 +292,30 @@ export class AspectFramePreview {
 /** A stacked section: heading, one line and its content, which updates in place. */
 @Component({
   selector: 'sc-section-preview',
-  imports: [RuSection, RuCard, RuDescriptionList, RuSlidingNumber, RuContentSwap],
+  imports: [RubySection, RubyCard, RubyDescriptionList, RubySlidingNumber, RubyContentSwap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ru-section class="fit" heading="Billing" description="Plan, seats and invoices.">
-      <ru-card>
-        <ru-description-list surface="none">
+    <ruby-section class="fit" heading="Billing" description="Plan, seats and invoices.">
+      <ruby-card>
+        <ruby-description-list surface="none">
           <div>
             <dt>Plan</dt>
-            <dd><ru-content-swap [key]="plan()">{{ plan() }}</ru-content-swap></dd>
+            <dd><ruby-content-swap [key]="plan()">{{ plan() }}</ruby-content-swap></dd>
           </div>
           <div>
             <dt>Seats</dt>
-            <dd><ru-sliding-number [value]="seats()" /> of 25</dd>
+            <dd><ruby-sliding-number [value]="seats()" /> of 25</dd>
           </div>
-        </ru-description-list>
-      </ru-card>
-    </ru-section>
+        </ruby-description-list>
+      </ruby-card>
+    </ruby-section>
   `,
   styles: [
     FIT,
     `
-    ru-section { width: min(100% - 32px, 250px); --sec-gap: 12px; }
-    ru-section ::ng-deep h2 { font-size: 18px; }
-    ru-section ::ng-deep .ru-section-head p { font-size: 13px; }
+    ruby-section { width: min(100% - 32px, 250px); --sec-gap: 12px; }
+    ruby-section ::ng-deep h2 { font-size: 18px; }
+    ruby-section ::ng-deep .ruby-section-head p { font-size: 13px; }
   `,
   ],
 })
@@ -341,23 +341,23 @@ const FILES = ['button.ts', 'chip.ts', 'field.scss', 'shape.ts', 'motion.ts'];
 /** The divider springs between snap points; the tick it lands on lights up. */
 @Component({
   selector: 'sc-split-pane-preview',
-  imports: [RuSplitPane, RuShape, RuIcon],
+  imports: [RubySplitPane, RubyShape, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="frame" ruShape data-layer="-1">
-      <ru-split-pane [size]="size()" [min]="72" [snaps]="snaps">
-        <div ruStart class="pane">
+    <div class="frame" rubyShape data-layer="-1">
+      <ruby-split-pane [size]="size()" [min]="72" [snaps]="snaps">
+        <div rubyStart class="pane">
           <ul class="files">
             @for (f of files; track f) {
-              <li><ru-icon [icon]="folder" /> {{ f }}</li>
+              <li><ruby-icon [icon]="folder" /> {{ f }}</li>
             }
           </ul>
         </div>
-        <div ruEnd class="pane doc">
-          <ru-icon [icon]="file" />
+        <div rubyEnd class="pane doc">
+          <ruby-icon [icon]="file" />
           <p>Both sides keep their minimum size, also when the window shrinks.</p>
         </div>
-      </ru-split-pane>
+      </ruby-split-pane>
     </div>
   `,
   styles: `
@@ -366,16 +366,16 @@ const FILES = ['button.ts', 'chip.ts', 'field.scss', 'shape.ts', 'motion.ts'];
     .pane { box-sizing: border-box; padding: 12px; overflow: hidden; }
     .files { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
     .files li { display: flex; align-items: center; gap: 8px; height: 26px; color: var(--fg-2); font-size: 13px; white-space: nowrap; overflow: hidden; }
-    .files ru-icon { flex: none; color: var(--fg-3); font-size: 15px; }
+    .files ruby-icon { flex: none; color: var(--fg-3); font-size: 15px; }
     .doc { display: flex; flex-direction: column; gap: 8px; color: var(--fg-2); font-size: 13px; line-height: 1.5; }
-    .doc ru-icon { color: var(--fg-3); font-size: 17px; }
+    .doc ruby-icon { color: var(--fg-3); font-size: 17px; }
     .doc p { margin: 0; }
   `,
 })
 export class SplitPanePreview {
   protected readonly files = FILES;
-  protected readonly folder = ruFolder;
-  protected readonly file = ruFileText;
+  protected readonly folder = rubyFolder;
+  protected readonly file = rubyFileText;
   protected readonly snaps = [25, 50, 75];
   protected readonly size = signal(34);
 

@@ -1,8 +1,8 @@
 ---
 name: Theme and motion settings
 group: Page-level patterns
-classes: [RuAppearanceSettings]
-selectors: [ru-appearance-settings]
+classes: [RubyAppearanceSettings]
+selectors: [ruby-appearance-settings]
 showcase: /pat-appearance
 summary: Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
 layer: −1 panel (compact look); tiles sit on the ground
@@ -23,13 +23,13 @@ The app's appearance controls. They are wired to the theme and motion services, 
 ## Quick start
 
 ```ts
-import { RuAppearanceSettings } from '@reazndev/ruby-ui';
-// imports: [RuAppearanceSettings]
+import { RubyAppearanceSettings } from '@reazndev/ruby-ui';
+// imports: [RubyAppearanceSettings]
 ```
 
 ```html
-<ru-appearance-settings />
-<ru-appearance-settings look="compact" />
+<ruby-appearance-settings />
+<ruby-appearance-settings look="compact" />
 ```
 
 ## API
@@ -37,7 +37,7 @@ import { RuAppearanceSettings } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-appearance-settings` | `look: 'tiles' \| 'compact' = 'tiles'` |
+| `ruby-appearance-settings` | `look: 'tiles' \| 'compact' = 'tiles'` |
 <!-- api:end -->
 
 ## Options
@@ -47,27 +47,27 @@ import { RuAppearanceSettings } from '@reazndev/ruby-ui';
 | `tiles` (default) | Two theme previews, each drawn in its own theme, a sliding ring on the picked one, and a motion segmented control with a slider | Preferences pages |
 | `compact` | A small −1 panel: an icon theme switch and a speed slider | Menus and popovers |
 
-Under the hood: `RuTheme` holds the theme (`light` or `dark`). It starts from the device setting and follows it until the user picks the other theme, which it stores under `ru-theme`. There is no separate "System" choice: picking the device's own theme goes back to following the device. `RuMotion` holds the speed index and stores it under `ru-speed`.
+Under the hood: `RubyTheme` holds the theme (`light` or `dark`). It starts from the device setting and follows it until the user picks the other theme, which it stores under `ru-theme`. There is no separate "System" choice: picking the device's own theme goes back to following the device. `RubyMotion` holds the speed index and stores it under `ru-speed`.
 
 ## Patterns
 
 ```ts
 // Read or set the same state from your own code
-readonly theme = inject(RuTheme);
-readonly motion = inject(RuMotion);
+readonly theme = inject(RubyTheme);
+readonly motion = inject(RubyMotion);
 
 goDark() {
   this.theme.mode.set('dark');
 }
 
 setInstant() {
-  this.motion.setSpeed(0); // index into RU_SPEEDS: 0 is Instant
+  this.motion.setSpeed(0); // index into RUBY_SPEEDS: 0 is Instant
 }
 ```
 
 ```html
 <!-- Compact look inside a popover opened from the user's avatar -->
-<ru-appearance-settings look="compact" />
+<ruby-appearance-settings look="compact" />
 ```
 
 ## Design advice

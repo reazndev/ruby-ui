@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { LivingAsciiMode, RuLivingAscii } from '@reazndev/ruby-ui';
+import { LivingAsciiMode, RubyLivingAscii } from '@reazndev/ruby-ui';
 import { DEMO, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
 
 const WINDS = ['auto', '0', '45', '90', '135', '180'] as const;
@@ -14,50 +14,50 @@ const WIND_LABELS: Record<(typeof WINDS)[number], string> = {
 
 @Component({
   selector: 'sc-pixel-living-ascii-page',
-  imports: [PIXEL_IMPORTS, RuLivingAscii],
+  imports: [PIXEL_IMPORTS, RubyLivingAscii],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Living ASCII" lede="A still picture rebuilt as swaying strands, drawn as strokes that turn with the strands.">
       <sc-versions>
         <sc-version name="Grass" label="default">
-          <ru-aspect-frame ratio="4/5">
-            <figure class="px-media" ruLivingAscii>
+          <ruby-aspect-frame ratio="4/5">
+            <figure class="px-media" rubyLivingAscii>
               <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
             </figure>
-          </ru-aspect-frame>
+          </ruby-aspect-frame>
         </sc-version>
-        <sc-version name="Strands" label='ruLivingAscii="strands"'>
-          <ru-aspect-frame ratio="4/5">
-            <figure class="px-media" ruLivingAscii="strands">
+        <sc-version name="Strands" label='rubyLivingAscii="strands"'>
+          <ruby-aspect-frame ratio="4/5">
+            <figure class="px-media" rubyLivingAscii="strands">
               <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
             </figure>
-          </ru-aspect-frame>
+          </ruby-aspect-frame>
         </sc-version>
         <sc-version name="Dunes" label='wind="20" sway="0.6"'>
-          <ru-aspect-frame ratio="3/2">
-            <figure class="px-media" ruLivingAscii wind="20" sway="0.6">
+          <ruby-aspect-frame ratio="3/2">
+            <figure class="px-media" rubyLivingAscii wind="20" sway="0.6">
               <img [src]="demo.dunes" alt="Dunes under a low sun" width="960" height="640" />
             </figure>
-          </ru-aspect-frame>
+          </ruby-aspect-frame>
         </sc-version>
       </sc-versions>
 
       <sc-section title="Tweak">
+        <div class="tweak-controls">
+          <ruby-segmented [value]="mode()" (valueChange)="mode.set($event ?? 'ascii')" aria-label="Mode">
+            <button rubyToggle="ascii">ASCII</button>
+            <button rubyToggle="strands">Strands</button>
+          </ruby-segmented>
+          <sc-tweak-slider label="Sway" [min]="0" [max]="2" [step]="0.1" [(value)]="sway" />
+          <ruby-select [options]="windOptions" [value]="windName()" (valueChange)="windName.set($event ?? 'auto')" aria-label="Wind" />
+          <ruby-switch [(checked)]="pointer">Pointer brushes</ruby-switch>
+        </div>
         <div class="tweak">
-          <ru-aspect-frame ratio="3/2">
-            <figure class="px-media" [ruLivingAscii]="mode()" [wind]="wind()" [sway]="sway()" [pointer]="pointer()">
+          <ruby-aspect-frame ratio="3/2">
+            <figure class="px-media" [rubyLivingAscii]="mode()" [wind]="wind()" [sway]="sway()" [pointer]="pointer()">
               <img [src]="demo.grass" alt="A meadow of tall grass" width="640" height="1050" />
             </figure>
-          </ru-aspect-frame>
-          <div class="tweak-controls">
-            <ru-segmented [value]="mode()" (valueChange)="mode.set($event ?? 'ascii')" aria-label="Mode">
-              <button ruToggle="ascii">ASCII</button>
-              <button ruToggle="strands">Strands</button>
-            </ru-segmented>
-            <sc-tweak-slider label="Sway" [min]="0" [max]="2" [step]="0.1" [(value)]="sway" />
-            <ru-select [options]="windOptions" [value]="windName()" (valueChange)="windName.set($event ?? 'auto')" aria-label="Wind" />
-            <ru-switch [(checked)]="pointer">Pointer brushes</ru-switch>
-          </div>
+          </ruby-aspect-frame>
         </div>
       </sc-section>
     </sc-page>

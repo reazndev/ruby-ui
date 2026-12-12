@@ -1,8 +1,8 @@
 ---
 name: Carousel
 group: Media
-classes: [RuCarousel, RuSlide]
-selectors: [ru-carousel, [ruSlide]]
+classes: [RubyCarousel, RubySlide]
+selectors: [ruby-carousel, [rubySlide]]
 showcase: /media-carousel
 summary: A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place
 layer: −1 (dot tray), +1 (buttons and thumb)
@@ -25,15 +25,15 @@ A set of slides in one place, moved by swipe, drag, arrow keys or buttons, in a 
 ## Quick start
 
 ```ts
-import { RuCarousel, RuImage, RuSlide } from '@reazndev/ruby-ui';
-// imports: [RuCarousel, RuImage, RuSlide]
+import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui';
+// imports: [RubyCarouselImports, RubyImage]
 ```
 
 ```html
-<ru-carousel label="Projects" [(index)]="i">
-  <ru-image ruSlide src="a.jpg" alt="Dunes" ratio="4/5" />
-  <ru-image ruSlide src="b.jpg" alt="Orbs" ratio="4/5" />
-</ru-carousel>
+<ruby-carousel label="Projects" [(index)]="i">
+  <ruby-image rubySlide src="a.jpg" alt="Dunes" ratio="4/5" />
+  <ruby-image rubySlide src="b.jpg" alt="Orbs" ratio="4/5" />
+</ruby-carousel>
 ```
 
 ## API
@@ -41,8 +41,8 @@ import { RuCarousel, RuImage, RuSlide } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-carousel` (RuCarousel) | `look: 'peek' \| 'deck' = 'peek'`<br>`label: string = required`<br>`[(index)]: number = 0` |
-| `[ruSlide]` (RuSlide) | – |
+| `ruby-carousel` (RubyCarousel) | `look: 'peek' \| 'deck' = 'peek'`<br>`label: string = required`<br>`[(index)]: number = 0` |
+| `[rubySlide]` (RubySlide) | – |
 <!-- api:end -->
 
 ## Options
@@ -60,18 +60,18 @@ import { RuCarousel, RuImage, RuSlide } from '@reazndev/ruby-ui';
 
 ```html
 <!-- Two-way index: a button jumps back to the first slide -->
-<ru-carousel label="Covers" [(index)]="current">
+<ruby-carousel label="Covers" [(index)]="current">
   @for (c of covers; track c.src) {
-    <ru-image ruSlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
+    <ruby-image rubySlide [src]="c.src" [alt]="c.alt" ratio="4/5" />
   }
-</ru-carousel>
-<button ruButton variant="ghost" (click)="current.set(0)">Back to first</button>
+</ruby-carousel>
+<button rubyButton variant="ghost" (click)="current.set(0)">Back to first</button>
 
 <!-- Deck of hero cards -->
-<ru-carousel look="deck" label="Featured">
-  <article ruSlide class="card">…</article>
-  <article ruSlide class="card">…</article>
-</ru-carousel>
+<ruby-carousel look="deck" label="Featured">
+  <article rubySlide class="card">…</article>
+  <article rubySlide class="card">…</article>
+</ruby-carousel>
 ```
 
 `current` is a `signal(0)` in the component.
@@ -92,7 +92,7 @@ import { RuCarousel, RuImage, RuSlide } from '@reazndev/ruby-ui';
 
 ## Gotchas
 
-- `ruSlide` must sit directly inside `ru-carousel`. A wrapper `div` hides the slide from the count.
+- `rubySlide` must sit directly inside `ruby-carousel`. A wrapper `div` hides the slide from the count.
 - `label` is required; the component does not render without it.
 - `deck` loops, so Next on the last slide goes to the first. `peek` stops, and its buttons disable at the ends.
 - Slides cannot be dragged as images; the track blocks native image drag on purpose.

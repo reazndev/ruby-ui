@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RuLayer, RuLayerLevel, RuShape } from '@reazndev/ruby-ui';
+import { RubyLayer, RubyLayerLevel, RubyShape } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
 interface Tile {
-  layer: RuLayerLevel;
+  layer: RubyLayerLevel;
   name: string;
   label: string;
   /** Shows the cap paint that knobs use on the same layer. */
@@ -19,7 +19,7 @@ const TILES: Tile[] = [
 
 @Component({
   selector: 'sc-layers-page',
-  imports: [SC_KIT, RuShape, RuLayer],
+  imports: [SC_KIT, RubyShape, RubyLayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Layers" lede="Four layers, from a well inside a card to a floating popup. A −1 inside a −1 sinks to −2 on its own.">
@@ -28,11 +28,11 @@ const TILES: Tile[] = [
           <div class="board" [attr.data-theme]="theme">
             <div class="tiles">
               @for (t of tiles; track $index) {
-                <div class="tile" ruShape [ruLayer]="t.layer">
+                <div class="tile" rubyShape [rubyLayer]="t.layer">
                   <b>
                     {{ t.name }}
                     @if (t.knob) {
-                      <i class="knob" ruShape ruLayer="1" ruPaint="control"></i>
+                      <i class="knob" rubyShape rubyLayer="1" rubyPaint="control"></i>
                     }
                   </b>
                   <span>{{ t.label }}</span>
@@ -40,14 +40,14 @@ const TILES: Tile[] = [
               }
             </div>
             <div class="nest">
-              <div class="tray" ruShape ruLayer="-1">
+              <div class="tray" rubyShape rubyLayer="-1">
                 @for (b of ['Cut', 'Copy', 'Paste']; track b) {
-                  <span class="chip" ruShape ruLayer="1" ruPaint="control">{{ b }}</span>
+                  <span class="chip" rubyShape rubyLayer="1" rubyPaint="control">{{ b }}</span>
                 }
               </div>
-              <div class="card" ruShape ruLayer="-1">
-                <div class="field" ruShape ruLayer="-1">Search</div>
-                <span class="chip primary" ruShape ruLayer="1" ruPaint="primary">Go</span>
+              <div class="card" rubyShape rubyLayer="-1">
+                <div class="field" rubyShape rubyLayer="-1">Search</div>
+                <span class="chip primary" rubyShape rubyLayer="1" rubyPaint="primary">Go</span>
               </div>
             </div>
           </div>

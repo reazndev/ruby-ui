@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed } from '@angular/core';
 import { NgpDescription, NgpError, NgpFormField, NgpLabel, injectErrorState, injectFormFieldState } from 'ng-primitives/form-field';
-import { RuAnimateHeight } from '../effects/animate-height';
+import { RubyAnimateHeight } from '../effects/animate-height';
 
 /**
  * Wires a label, a control, help text and error messages together: ids, `for`,
@@ -9,60 +9,60 @@ import { RuAnimateHeight } from '../effects/animate-height';
  * An error replaces the help text once the control is touched or dirty, and the message area
  * animates its height.
  *
- *   <ru-form-field>
- *     <label ruLabel>Email</label>
- *     <ru-field><input ruInput type="email" [formControl]="email" /></ru-field>
- *     <p ruDescription>We never share it.</p>
- *     <p ruError="required">Enter your email.</p>
- *     <p ruError="email">That is not an email address.</p>
- *   </ru-form-field>
+ *   <ruby-form-field>
+ *     <label rubyLabel>Email</label>
+ *     <ruby-field><input rubyInput type="email" [formControl]="email" /></ruby-field>
+ *     <p rubyDescription>We never share it.</p>
+ *     <p rubyError="required">Enter your email.</p>
+ *     <p rubyError="email">That is not an email address.</p>
+ *   </ruby-form-field>
  */
 @Component({
-  selector: 'ru-form-field',
-  imports: [RuAnimateHeight],
+  selector: 'ruby-form-field',
+  imports: [RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpFormField],
-  host: { class: 'ru-form-field' },
+  host: { class: 'ruby-form-field' },
   template: `
     <ng-content />
-    <div class="ru-form-field-messages" ruAnimateHeight aria-live="polite">
-      <ng-content select="[ruDescription], [ruError]" />
+    <div class="ruby-form-field-messages" rubyAnimateHeight aria-live="polite">
+      <ng-content select="[rubyDescription], [rubyError]" />
     </div>
   `,
   styleUrl: './form-field.scss',
 })
-export class RuFormField {}
+export class RubyFormField {}
 
 /** The field's label. Gets `for` pointing at the control. */
 @Directive({
-  selector: '[ruLabel]',
+  selector: '[rubyLabel]',
   hostDirectives: [{ directive: NgpLabel, inputs: ['id'] }],
-  host: { class: 'ru-label' },
+  host: { class: 'ruby-label' },
 })
-export class RuLabel {}
+export class RubyLabel {}
 
 /** Help text, read after the label. Hidden while an error shows. */
 @Directive({
-  selector: '[ruDescription]',
+  selector: '[rubyDescription]',
   hostDirectives: [{ directive: NgpDescription, inputs: ['id'] }],
-  host: { class: 'ru-description' },
+  host: { class: 'ruby-description' },
 })
-export class RuDescription {}
+export class RubyDescription {}
 
 /**
- * An error message. `ruError="required"` shows only for that validator; a bare `ruError` shows for
+ * An error message. `rubyError="required"` shows only for that validator; a bare `rubyError` shows for
  * any error. It shows once the control is touched or dirty, never on a fresh form.
  */
 @Directive({
-  selector: '[ruError]',
-  hostDirectives: [{ directive: NgpError, inputs: ['id', 'ngpErrorValidator: ruError'] }],
+  selector: '[rubyError]',
+  hostDirectives: [{ directive: NgpError, inputs: ['id', 'ngpErrorValidator: rubyError'] }],
   host: {
-    class: 'ru-error',
+    class: 'ruby-error',
     '[attr.data-shown]': 'shown() ? "" : null',
   },
 })
-export class RuError {
+export class RubyError {
   private readonly error = injectErrorState();
   private readonly field = injectFormFieldState({ optional: true });
 
@@ -71,3 +71,5 @@ export class RuError {
     return this.error().hasError() && !!(field?.touched() || field?.dirty());
   });
 }
+
+export const RubyFormFieldImports = [RubyFormField, RubyLabel, RubyDescription, RubyError] as const;

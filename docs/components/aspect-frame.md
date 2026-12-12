@@ -1,8 +1,8 @@
 ---
 name: Aspect frame
 group: Layout and surfaces
-classes: [RuAspectFrame]
-selectors: [ru-aspect-frame]
+classes: [RubyAspectFrame]
+selectors: [ruby-aspect-frame]
 showcase: /lay-aspect-frame
 summary: A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video
 layer: −1 (field) behind the media
@@ -23,14 +23,14 @@ A box that holds media at a fixed ratio and clips it to the same G2 outline as t
 ## Quick start
 
 ```ts
-import { RuAspectFrame } from '@reazndev/ruby-ui';
-// imports: [RuAspectFrame]
+import { RubyAspectFrame } from '@reazndev/ruby-ui';
+// imports: [RubyAspectFrame]
 ```
 
 ```html
-<ru-aspect-frame ratio="16/9">
+<ruby-aspect-frame ratio="16/9">
   <img src="cover.jpg" alt="Project cover" />
-</ru-aspect-frame>
+</ruby-aspect-frame>
 ```
 
 ## API
@@ -38,7 +38,7 @@ import { RuAspectFrame } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-aspect-frame` | `ratio: string \| number = '7/5'`<br>from primitive: shape, shapeTarget |
+| `ruby-aspect-frame` | `ratio: string \| number = '7/5'`<br>from primitive: shape, shapeTarget |
 <!-- api:end -->
 
 ## Options
@@ -50,23 +50,23 @@ import { RuAspectFrame } from '@reazndev/ruby-ui';
 | `shapeTarget` | none | The action element the shape cuts around |
 
 Two looks: the plain G2 frame (default), and a notched frame where `shape` and `shapeTarget` point at
-a `ruFrameAction` element.
+a `rubyFrameAction` element.
 
 ## Patterns
 
 ```html
 <!-- Notched frame: the action sits in the cut, outside the clip -->
-<ru-aspect-frame ratio="7/5" [shape]="notch" [shapeTarget]="open">
+<ruby-aspect-frame ratio="7/5" [shape]="notch" [shapeTarget]="open">
   <img src="orbs.jpg" alt="Orbs" />
-  <span #open ruFrameAction>
-    <button ruIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
+  <span #open rubyFrameAction>
+    <button rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
   </span>
-</ru-aspect-frame>
+</ruby-aspect-frame>
 
 <!-- Video in a 16:9 frame -->
-<ru-aspect-frame ratio="16/9">
+<ruby-aspect-frame ratio="16/9">
   <video src="clip.mp4" controls></video>
-</ru-aspect-frame>
+</ruby-aspect-frame>
 ```
 
 In the component: `protected readonly notch = notchShape;` (imported from `@reazndev/ruby-ui`).
@@ -87,10 +87,10 @@ In the component: `protected readonly notch = notchShape;` (imported from `@reaz
 
 ## Gotchas
 
-- The action must be marked `ruFrameAction`. The frame projects it outside the clip, so it is not cut.
+- The action must be marked `rubyFrameAction`. The frame projects it outside the clip, so it is not cut.
 - Only `img`, `video`, `picture`, `canvas` and `iframe` are sized to fill the frame. Other children are
   not stretched.
 - `notchShape` cuts only the top-right corner. For another corner use `cornerNotchShape('top-left')`
-  and so on, and place the action in that corner with CSS, because `ruFrameAction` is positioned
+  and so on, and place the action in that corner with CSS, because `rubyFrameAction` is positioned
   top-right by default.
 - Without a `shapeTarget` the notch draws as a plain rectangle.

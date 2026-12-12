@@ -1,8 +1,8 @@
 ---
 name: Selectable list
 group: Disclosure and lists
-classes: [RuSelectableList, RuOption]
-selectors: [ru-selectable-list, [ruOption]]
+classes: [RubySelectableList, RubyOption]
+selectors: [ruby-selectable-list, [rubyOption]]
 showcase: /data-selectable-list
 summary: A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline
 layer: none (check look, a selected tint), −1 selected rows (thumb look)
@@ -27,16 +27,16 @@ ng-primitives listbox, with neighbouring selected rows fused into one shape.
 ## Quick start
 
 ```ts
-import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
-// imports: [RuSelectableList, RuOption]
+import { RubySelectableListImports } from '@reazndev/ruby-ui';
+// imports: [RubySelectableListImports]
 ```
 
 ```html
-<ru-selectable-list [(value)]="picked" aria-label="Files">
+<ruby-selectable-list [(value)]="picked" aria-label="Files">
   @for (f of files; track f.id) {
-    <div ruOption [value]="f.id">{{ f.name }}<span ruMeta>{{ f.size }}</span></div>
+    <div rubyOption [value]="f.id">{{ f.name }}<span rubyMeta>{{ f.size }}</span></div>
   }
-</ru-selectable-list>
+</ruby-selectable-list>
 ```
 
 ## API
@@ -44,8 +44,8 @@ import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-selectable-list` (RuSelectableList) | `[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'check' \| 'thumb' = 'check'` |
-| `[ruOption]` (RuOption) | `value: T = required`<br>`disabled: boolean = false` |
+| `ruby-selectable-list` (RubySelectableList) | `[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'check' \| 'thumb' = 'check'` |
+| `[rubyOption]` (RubyOption) | `value: T = required`<br>`disabled: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -57,29 +57,29 @@ import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
 
 - `multiple` (default true). `[multiple]="false"` gives single select: one row at a time, and a
   bare check mark instead of a box, since a box would promise more than one pick.
-- `disabled` on `ruOption` keeps the row visible but skips it for clicks, Shift-click ranges and
+- `disabled` on `rubyOption` keeps the row visible but skips it for clicks, Shift-click ranges and
   select-all.
 
 ## Patterns
 
 ```html
 <!-- Single pick with two lines per row -->
-<ru-selectable-list [multiple]="false" [(value)]="owner" aria-label="Owner">
+<ruby-selectable-list [multiple]="false" [(value)]="owner" aria-label="Owner">
   @for (p of people; track p.id) {
-    <div ruOption [value]="p.id">
-      <ru-avatar ruOptionLead [name]="p.name" [size]="28" />
-      <span ruOptionLabel>{{ p.name }}</span>
-      <span ruOptionHint>{{ p.role }}</span>
+    <div rubyOption [value]="p.id">
+      <ruby-avatar rubyOptionLead [name]="p.name" [size]="28" />
+      <span rubyOptionLabel>{{ p.name }}</span>
+      <span rubyOptionHint>{{ p.role }}</span>
     </div>
   }
-</ru-selectable-list>
+</ruby-selectable-list>
 
 <!-- Thumb look, with a locked row -->
-<ru-selectable-list look="thumb" [(value)]="picked" aria-label="Files">
+<ruby-selectable-list look="thumb" [(value)]="picked" aria-label="Files">
   @for (f of files; track f.id) {
-    <div ruOption [value]="f.id" [disabled]="f.locked">{{ f.name }}</div>
+    <div rubyOption [value]="f.id" [disabled]="f.locked">{{ f.name }}</div>
   }
-</ru-selectable-list>
+</ruby-selectable-list>
 ```
 
 Set `value` to plain ids (`string[]`), not option objects. The `value` array is the source of truth:
@@ -90,17 +90,18 @@ the selection is whatever it holds, so seed it to preselect.
 - Use `check` for bulk work and `thumb` when the picked row should be read at a glance.
 - Put the selection's consequence next to the list (a count, a button "Delete 3"), not only
   inside it.
-- Keep row labels to one line; use `ruOptionHint` for the second line instead of wrapping.
-- Use `ruMeta` for a quiet trailing value (size, date). Don't put controls inside rows.
+- Keep row labels to one line; use `rubyOptionHint` for the second line instead of wrapping.
+- Use `rubyMeta` for a quiet trailing value (size, date). Don't put controls inside rows.
 - Give the list a size: the showcase uses a max width so rows don't stretch across a page.
 
 ## Accessibility and motion
 
+- A single choice shows a bare check. Multiple choices show boxes. Each row remains one keyboard target.
 - Keyboard comes from the ng-primitives listbox: arrows move, Space toggles, typeahead jumps.
   In multi mode, Shift+arrows extend, Ctrl/⌘+A selects all and Escape clears.
 - Click toggles a row; Shift-click selects from the last clicked row (in multi mode).
 - Each option gets `aria-selected`; the list needs a name, so pass `aria-label` (or
-  `aria-labelledby`) on `ru-selectable-list`.
+  `aria-labelledby`) on `ruby-selectable-list`.
 - Motion: the hover fill follows the pointer with no dead zones, and neighbouring selected rows
   fuse or split as selections change. A pressed row deepens its fill instead of pushing, so it stays
   with the fused selection. Long labels and hints fade out at the edge instead of ending in "…".
@@ -108,7 +109,7 @@ the selection is whatever it holds, so seed it to preselect.
 
 ## Gotchas
 
-- `ruOption` injects its parent list, so every option must sit inside `ru-selectable-list`.
+- `rubyOption` injects its parent list, so every option must sit inside `ruby-selectable-list`.
 - `value` is `T[]` even in single mode; read `value()[0]` for the single pick.
-- A two-line row needs `ruOptionLabel` on the title. Typeahead and the accessible name read only
+- A two-line row needs `rubyOptionLabel` on the title. Typeahead and the accessible name read only
   that label, never the lead or meta.

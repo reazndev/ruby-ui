@@ -1,20 +1,20 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBlockLayout, RuSiteFooter } from '@reazndev/ruby-ui';
+import { RubyBlockLayout, RubySiteFooter } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { FOOTER } from '../blk-shared/blk-data';
 import { ScBlockSettings } from '../blk-shared/blk-settings';
 
 @Component({
   selector: 'sc-blk-footer-page',
-  imports: [SC_KIT, RuSiteFooter, ScBlockSettings],
+  imports: [SC_KIT, RubySiteFooter, ScBlockSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Footer" lede="Link columns, a note, and the theme and speed controls for the whole site.">
       <sc-block-settings [(layout)]="layout" [alignable]="false" />
       <sc-section title="Columns">
-        <ru-site-footer class="wide" [columns]="columns" note="© 2026 Ruby Labs" [layout]="layout()">
-          <span ruFooterBrand class="brand"><i></i>Ruby</span>
-        </ru-site-footer>
+        <ruby-site-footer class="wide" [columns]="columns" note="© 2026 Ruby Labs" [layout]="layout()">
+          <span rubyFooterBrand class="brand"><i></i>Ruby</span>
+        </ruby-site-footer>
       </sc-section>
     </sc-page>
   `,
@@ -26,5 +26,5 @@ import { ScBlockSettings } from '../blk-shared/blk-settings';
 })
 export class BlkFooterPage {
   protected readonly columns = FOOTER;
-  protected readonly layout = signal<RuBlockLayout>('aside');
+  protected readonly layout = signal<RubyBlockLayout>('aside');
 }

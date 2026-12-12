@@ -1,8 +1,8 @@
 ---
 name: Streaming text
 group: AI
-classes: [RuStreamingText]
-selectors: [ru-streaming-text]
+classes: [RubyStreamingText]
+selectors: [ruby-streaming-text]
 showcase: /ai-streaming
 summary: Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token
 layer: none
@@ -23,12 +23,12 @@ Text that grows while a model answers: each new word blurs in once, words alread
 ## Quick start
 
 ```ts
-import { RuStreamingText } from '@reazndev/ruby-ui';
-// imports: [RuStreamingText]
+import { RubyStreamingText } from '@reazndev/ruby-ui';
+// imports: [RubyStreamingText]
 ```
 
 ```html
-<ru-streaming-text [text]="answer()" [streaming]="busy()" />
+<ruby-streaming-text [text]="answer()" [streaming]="busy()" />
 ```
 
 ## API
@@ -36,7 +36,7 @@ import { RuStreamingText } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-streaming-text` | `text: string = required`<br>`streaming: boolean = false` |
+| `ruby-streaming-text` | `text: string = required`<br>`streaming: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -52,15 +52,15 @@ There is no look option. Code blocks inside an answer use [code-block](code-bloc
 
 ```html
 <!-- Thinking first, then the answer -->
-<ru-reasoning [running]="thinking()">
-  <ru-streaming-text [text]="thoughts()" [streaming]="thinking()" />
-</ru-reasoning>
-<ru-streaming-text [text]="answer()" [streaming]="streaming() && !thinking()" />
+<ruby-reasoning [running]="thinking()">
+  <ruby-streaming-text [text]="thoughts()" [streaming]="thinking()" />
+</ruby-reasoning>
+<ruby-streaming-text [text]="answer()" [streaming]="streaming() && !thinking()" />
 ```
 
 ```html
 <!-- Stored history: no streaming, so every word shows at once -->
-<ru-streaming-text [text]="savedAnswer" />
+<ruby-streaming-text [text]="savedAnswer" />
 ```
 
 ## Design advice

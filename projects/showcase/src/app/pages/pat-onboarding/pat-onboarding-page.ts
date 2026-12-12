@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuButton, RuOnboardingChecklist, RuOnboardingLook, RuOnboardingStep, RuSegmented, RuToggle, ruRotateCcw } from '@reazndev/ruby-ui';
+import { RubyButton, RubyOnboardingChecklist, RubyOnboardingLook, RubyOnboardingStep, RubySegmented, RubyToggle, rubyRotateCcw } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
-const STEPS: RuOnboardingStep[] = [
+const STEPS: RubyOnboardingStep[] = [
   { id: 'project', title: 'Create a project', description: 'A home for the team’s issues.', action: 'Create project', done: true },
   { id: 'invite', title: 'Invite your team', description: 'Work moves faster together.', action: 'Invite people', done: false },
   { id: 'github', title: 'Connect GitHub', description: 'Link pull requests to issues.', action: 'Connect', done: false },
@@ -13,34 +13,34 @@ const STEPS: RuOnboardingStep[] = [
 
 @Component({
   selector: 'sc-pat-onboarding-page',
-  imports: [SC_KIT, RuOnboardingChecklist, RuButton, RuSegmented, RuToggle],
+  imports: [SC_KIT, RubyOnboardingChecklist, RubyButton, RubySegmented, RubyToggle],
   styles: `.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Onboarding checklist" lede="First-use steps with progress.">
-      <sc-section title="Live">
+      <sc-section>
         <div class="controls">
-          <ru-segmented [value]="count()" (valueChange)="setCount($event)" aria-label="Steps">
+          <ruby-segmented [value]="count()" (valueChange)="setCount($event)" aria-label="Steps">
             @for (n of counts; track n) {
-              <button [ruToggle]="n">{{ n }} {{ n === 1 ? "step" : "steps" }}</button>
+              <button [rubyToggle]="n">{{ n }} {{ n === 1 ? "step" : "steps" }}</button>
             }
-          </ru-segmented>
-          <button ruButton variant="ghost" size="sm" [icon]="reset" (click)="restart()">Reset</button>
+          </ruby-segmented>
+          <button rubyButton variant="ghost" size="sm" [icon]="reset" (click)="restart()">Reset</button>
         </div>
+        <sc-versions>
+          @for (v of looks; track v.look; let i = $index) {
+            <sc-version [name]="v.look" [label]="v.label">
+              <ruby-onboarding-checklist [look]="v.look" [steps]="steps[i]()" (start)="complete(i, $event)" />
+            </sc-version>
+          }
+        </sc-versions>
       </sc-section>
-      <sc-versions>
-        @for (v of looks; track v.look; let i = $index) {
-          <sc-version [name]="v.look" [label]="v.label">
-            <ru-onboarding-checklist [look]="v.look" [steps]="steps[i]()" (start)="complete(i, $event)" />
-          </sc-version>
-        }
-      </sc-versions>
     </sc-page>
   `,
 })
 export class PatOnboardingPage {
-  protected readonly reset = ruRotateCcw;
-  protected readonly looks: { look: RuOnboardingLook; label: string }[] = [
+  protected readonly reset = rubyRotateCcw;
+  protected readonly looks: { look: RubyOnboardingLook; label: string }[] = [
     { look: 'ring', label: 'Ring and next step, default' },
     { look: 'list', label: 'Checklist card' },
   ];
@@ -49,7 +49,7 @@ export class PatOnboardingPage {
   protected readonly steps = this.looks.map(() => signal(STEPS.slice(0, 4)));
 
   /** The demo finishes a step a moment after its action is pressed. */
-  protected complete(i: number, step: RuOnboardingStep): void {
+  protected complete(i: number, step: RubyOnboardingStep): void {
     setTimeout(() => this.steps[i].update((list) => list.map((s) => (s.id === step.id ? { ...s, done: true } : s))), 500);
   }
 

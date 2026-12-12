@@ -1,8 +1,8 @@
 ---
 name: Animate height
 group: Effects
-classes: [RuAnimateHeight]
-selectors: [[ruAnimateHeight]]
+classes: [RubyAnimateHeight]
+selectors: [[rubyAnimateHeight]]
 showcase: /fx-animate-height
 summary: Eases a box's height to its new size when its children are added, removed or resized, and fades new children in, for messages, banners and expanding content
 layer: none
@@ -24,12 +24,12 @@ fades new children in.
 ## Quick start
 
 ```ts
-import { RuAnimateHeight } from '@reazndev/ruby-ui';
-// imports: [RuAnimateHeight]
+import { RubyAnimateHeight } from '@reazndev/ruby-ui';
+// imports: [RubyAnimateHeight]
 ```
 
 ```html
-<div ruAnimateHeight>
+<div rubyAnimateHeight>
   @if (error()) {
     <p class="error">That address is taken</p>
   }
@@ -41,7 +41,7 @@ import { RuAnimateHeight } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruAnimateHeight]` | – |
+| `[rubyAnimateHeight]` | – |
 <!-- api:end -->
 
 ## Options
@@ -58,14 +58,14 @@ No inputs. What the directive does for each change:
 
 ```html
 <!-- Field messages: the wrapper animates, the message appears inside it -->
-<div class="messages" ruAnimateHeight aria-live="polite">
+<div class="messages" rubyAnimateHeight aria-live="polite">
   @if (error()) {
     <p>{{ error() }}</p>
   }
 </div>
 
 <!-- Card that grows with its rows -->
-<div class="card" ruShape ruLayer="1" ruAnimateHeight>
+<div class="card" rubyShape rubyLayer="1" rubyAnimateHeight>
   @for (row of rows(); track row.id) {
     <div class="row">{{ row.label }}</div>
   }
@@ -95,5 +95,5 @@ No inputs. What the directive does for each change:
 
 - Only direct children are watched for resizing. Deeper changes still reach it through DOM
   mutations and the child's own size.
-- A child with its own CSS transition or its own `ruAnimateHeight` moves itself; the host follows.
+- A child with its own CSS transition or its own `rubyAnimateHeight` moves itself; the host follows.
 - Set no `height` in CSS on the host.

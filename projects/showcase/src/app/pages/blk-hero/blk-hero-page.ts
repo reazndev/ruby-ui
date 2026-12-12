@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuBlockAlign } from '@reazndev/ruby-ui';
+import { RubyBlockAlign } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 import { ScHeroDemo } from '../blk-shared/blk-demos';
 import { ScBlockSettings } from '../blk-shared/blk-settings';
@@ -21,5 +21,5 @@ import { ScBlockSettings } from '../blk-shared/blk-settings';
   `,
 })
 export class BlkHeroPage {
-  protected readonly align = signal<RuBlockAlign>('center');
+  protected readonly align = signal<RubyBlockAlign>('center');
 }

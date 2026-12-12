@@ -1,8 +1,8 @@
 ---
 name: Shape clip
 group: Layout and surfaces
-classes: [RuShapeClip]
-selectors: [[ruShapeClip]]
+classes: [RubyShapeClip]
+selectors: [[rubyShapeClip]]
 showcase: /show2-cursor
 summary: A directive that clips a child, usually an image or video, to the G2 outline of the nearest shaped element; reach for it when you draw your own shaped box that holds media
 layer: none
@@ -11,7 +11,7 @@ related: [aspect-frame, surface-and-well, card-and-notch-card]
 
 # Shape clip
 
-A directive that clips its element to the outline of the nearest `ruShape` box, so media takes the same corners and notches as the box.
+A directive that clips its element to the outline of the nearest `rubyShape` box, so media takes the same corners and notches as the box.
 
 ## Use it when / not when
 
@@ -23,13 +23,13 @@ A directive that clips its element to the outline of the nearest `ruShape` box, 
 ## Quick start
 
 ```ts
-import { RuLayer, RuShape, RuShapeClip } from '@reazndev/ruby-ui';
-// imports: [RuLayer, RuShape, RuShapeClip]
+import { RubyLayer, RubyShape, RubyShapeClip } from '@reazndev/ruby-ui';
+// imports: [RubyLayer, RubyShape, RubyShapeClip]
 ```
 
 ```html
-<figure ruShape ruLayer="-1" class="cover">
-  <img ruShapeClip src="cover.jpg" alt="Project cover" />
+<figure rubyShape rubyLayer="-1" class="cover">
+  <img rubyShapeClip src="cover.jpg" alt="Project cover" />
 </figure>
 ```
 
@@ -43,21 +43,21 @@ import { RuLayer, RuShape, RuShapeClip } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruShapeClip]` | – |
+| `[rubyShapeClip]` | – |
 <!-- api:end -->
 
 ## Options
 
-No inputs. The clip reads the outline of the nearest `[ruShape]` ancestor. Choose the corners and
-notches with `ruShape` (its `kind` and `target`), and the paint with `ruLayer`.
+No inputs. The clip reads the outline of the nearest `[rubyShape]` ancestor. Choose the corners and
+notches with `rubyShape` (its `kind` and `target`), and the paint with `rubyLayer`.
 
 ## Patterns
 
 ```html
 <!-- Notched cover: the action sits in the cut, outside the clip -->
-<figure ruShape [ruShape]="notch" [ruShapeTarget]="open" ruLayer="-1" class="cover">
-  <img ruShapeClip src="cover.jpg" alt="Project cover" />
-  <button #open ruIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
+<figure rubyShape [rubyShape]="notch" [rubyShapeTarget]="open" rubyLayer="-1" class="cover">
+  <img rubyShapeClip src="cover.jpg" alt="Project cover" />
+  <button #open rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
 </figure>
 ```
 

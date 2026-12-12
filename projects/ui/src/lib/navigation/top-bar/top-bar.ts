@@ -9,7 +9,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { RuShape } from '../../foundations/shape/shape';
+import { RubyShape } from '../../foundations/shape/shape';
 
 /** How far (px) the content must scroll in one direction before the bar hides or shows. */
 const SLACK = 6;
@@ -18,24 +18,24 @@ const SLACK = 6;
  * A sticky +1 pill that floats inset from the edges. It hides while you scroll down and comes
  * back as soon as you scroll up, so content gets the full screen. Keyboard focus inside it always shows it.
  *
- *   <ru-top-bar [scrollTarget]="scroller">
- *     <span>Acme</span> <nav>…</nav>
- *   </ru-top-bar>
+ *   <ruby-top-bar [scrollTarget]="scroller">
+ *     <span>Ruby Labs</span> <nav>…</nav>
+ *   </ruby-top-bar>
  */
 @Component({
-  selector: 'ru-top-bar',
-  imports: [RuShape],
+  selector: 'ruby-top-bar',
+  imports: [RubyShape],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './top-bar.scss',
-  template: `<div class="ru-top-bar-row" ruShape><ng-content /></div>`,
+  template: `<div class="ruby-top-bar-row" rubyShape><ng-content /></div>`,
   host: {
-    class: 'ru-top-bar',
+    class: 'ruby-top-bar',
     '[attr.data-hidden]': 'hidden() ? "" : null',
     '(focusin)': 'hidden.set(false)',
   },
 })
-export class RuTopBar {
+export class RubyTopBar {
   /** The element that scrolls; the window when empty. */
   readonly scrollTarget = input<HTMLElement | null>(null);
   readonly hideOnScroll = input(true, { transform: booleanAttribute });

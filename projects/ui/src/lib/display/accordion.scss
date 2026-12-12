@@ -1,7 +1,9 @@
+@use '../../../styles/interactions';
+
 // Accordion. At rest these rules hold the layout (gaps, heights, chevrons); while a
 // spring runs the component writes inline styles per frame and clears them when it settles.
 
-.ru-accordion {
+.ruby-accordion {
   // --split-gap is read by both the group shape (corners) and the spring (margins).
   --split-gap: 10px;
   --r-item: var(--r-card);
@@ -29,7 +31,7 @@
   }
 }
 
-.ru-accordion-stack {
+.ruby-accordion-stack {
   display: flex;
   flex-direction: column;
   border-radius: var(--r-card);
@@ -39,29 +41,29 @@
   }
 }
 
-.ru-accordion-item {
+.ruby-accordion-item {
   position: relative;
   display: block;
   border-radius: var(--r-item);
 
   // An open item stands apart from both neighbours. "Preceded by an item", not :first-child: the
   // shape engine's <svg> is the stack's first child.
-  .ru-accordion-item ~ &:is([data-open], [data-open] + *) {
+  .ruby-accordion-item ~ &:is([data-open], [data-open] + *) {
     margin-top: var(--split-gap);
   }
 }
 
-.ru-accordion-head,
-.ru-accordion-content {
+.ruby-accordion-head,
+.ruby-accordion-content {
   position: relative;
 }
 
-.ru-accordion-head {
+.ruby-accordion-head {
   margin: 0;
   padding: var(--inset);
 }
 
-.ru-accordion-trigger {
+.ruby-accordion-trigger {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -83,43 +85,40 @@
     --s-bot: var(--hover-fill);
   }
   // A wide row: it pushes in only when pressed, and less than a button (motion rule 6).
-  transition: scale var(--t-move) var(--ease-out);
-  &:active:not([data-disabled]) {
-    scale: var(--push-surface);
-    transition-duration: var(--t-hover);
-  }
+  transition: interactions.$push-transition;
+  @include interactions.push($on-hover: null, $on-press: ':active:not([data-disabled])', $depth: var(--push-surface));
   &[data-disabled] {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 }
 
-.ru-accordion-lead {
+.ruby-accordion-lead {
   font-size: 16px;
   color: var(--fg-2);
 }
 
-.ru-accordion-title {
+.ruby-accordion-title {
   flex: 1;
   min-width: 0;
   // Questions in an FAQ run long: titles wrap instead of hiding words.
   overflow-wrap: anywhere;
 }
 
-.ru-accordion-chevron {
+.ruby-accordion-chevron {
   font-size: 14px;
   color: var(--fg-3);
   transition: color var(--t-hover) var(--ease-out);
 
-  .ru-accordion-item[data-open] & {
+  .ruby-accordion-item[data-open] & {
     color: var(--fg-2);
   }
-  .ru-accordion:not([data-look='compact']) .ru-accordion-item[data-open] & {
+  .ruby-accordion:not([data-look='compact']) .ruby-accordion-item[data-open] & {
     rotate: 180deg;
   }
 }
 
-.ru-accordion-content {
+.ruby-accordion-content {
   overflow: clip;
 
   &:not([data-open]) {
@@ -127,7 +126,7 @@
   }
 }
 
-.ru-accordion-body {
+.ruby-accordion-body {
   // Lines up with the title: inset, trigger padding, icon, gap.
   padding: 0 calc(var(--inset) + 16px) 14px calc(var(--inset) + 12px + var(--lead-w) + 10px);
   color: var(--fg-2);
@@ -140,14 +139,14 @@
 }
 
 // Tray: the open item's sunken card, behind its row.
-.ru-accordion-card {
+.ruby-accordion-card {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   opacity: 0;
   pointer-events: none;
 
-  .ru-accordion-item[data-open] > & {
+  .ruby-accordion-item[data-open] > & {
     opacity: 1;
   }
 }

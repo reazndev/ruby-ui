@@ -1,8 +1,8 @@
 ---
 name: Amount field
 group: Form controls
-classes: [RuAmountField, RuAutoFit]
-selectors: [ru-amount-field, [ruAutoFit]]
+classes: [RubyAmountField, RubyAutoFit]
+selectors: [ruby-amount-field, [rubyAutoFit]]
 showcase: /sig-amount
 summary: Enter an amount in one currency and see it converted to another, with a swap button that exchanges the two
 layer: −1 (well and cards variants)
@@ -25,17 +25,17 @@ value on the other, and a swap button that sends both across to each other's pla
 ## Quick start
 
 ```ts
-import { RuAmountCurrency, RuAmountField } from '@reazndev/ruby-ui';
-// imports: [RuAmountField]
-const EUR: RuAmountCurrency = { code: 'EUR', symbol: '€', rate: 1.08, balance: 2480, hue: 'indigo' };
-const USD: RuAmountCurrency = { code: 'USD', symbol: '$', rate: 1, balance: 920, hue: 'green' };
+import { RubyAmountCurrency, RubyAmountField } from '@reazndev/ruby-ui';
+// imports: [RubyAmountField]
+const EUR: RubyAmountCurrency = { code: 'EUR', symbol: '€', rate: 1.08, balance: 2480, hue: 'indigo' };
+const USD: RubyAmountCurrency = { code: 'USD', symbol: '$', rate: 1, balance: 920, hue: 'green' };
 
-protected readonly pair = signal<readonly [RuAmountCurrency, RuAmountCurrency]>([EUR, USD]);
+protected readonly pair = signal<readonly [RubyAmountCurrency, RubyAmountCurrency]>([EUR, USD]);
 protected readonly amount = signal<number | null>(1280);
 ```
 
 ```html
-<ru-amount-field [(pair)]="pair" [(amount)]="amount" />
+<ruby-amount-field [(pair)]="pair" [(amount)]="amount" />
 ```
 
 ## API
@@ -43,8 +43,8 @@ protected readonly amount = signal<number | null>(1280);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-amount-field` (RuAmountField) | `[(pair)]: readonly [RuAmountCurrency, RuAmountCurrency] = required`<br>`[(amount)]: number \| null = null`<br>`variant: 'well' \| 'cards' = 'well'`<br>`decimals: number = 2`<br>`locale: string = inject(LOCALE_ID)` |
-| `[ruAutoFit]` (RuAutoFit) | `ruAutoFit: string = required`<br>`ruAutoFitMax: number = 44`<br>`ruAutoFitMin: number = 18` |
+| `ruby-amount-field` (RubyAmountField) | `[(pair)]: readonly [RubyAmountCurrency, RubyAmountCurrency] = required`<br>`[(amount)]: number \| null = null`<br>`variant: 'well' \| 'cards' = 'well'`<br>`decimals: number = 2`<br>`locale: string = inject(LOCALE_ID)` |
+| `[rubyAutoFit]` (RubyAutoFit) | `rubyAutoFit: string = required`<br>`rubyAutoFitMax: number = 44`<br>`rubyAutoFitMin: number = 18` |
 <!-- api:end -->
 
 ## Options
@@ -71,15 +71,15 @@ Each currency is an object:
 
 ```html
 <!-- Balance-aware converter -->
-<ru-amount-field variant="cards" [(pair)]="pair" [(amount)]="amount" />
+<ruby-amount-field variant="cards" [(pair)]="pair" [(amount)]="amount" />
 
 <!-- German format, no decimals -->
-<ru-amount-field [(pair)]="pair" [(amount)]="amount" locale="de-DE" [decimals]="0" />
+<ruby-amount-field [(pair)]="pair" [(amount)]="amount" locale="de-DE" [decimals]="0" />
 ```
 
 ```html
 <!-- Auto-fit any single line of text: the font shrinks to stay on one line -->
-<span class="title" [ruAutoFit]="title()" [ruAutoFitMax]="40" [ruAutoFitMin]="16">{{ title() }}</span>
+<span class="title" [rubyAutoFit]="title()" [rubyAutoFitMax]="40" [rubyAutoFitMin]="16">{{ title() }}</span>
 ```
 
 ## Design advice
@@ -109,5 +109,5 @@ Each currency is an object:
 - `pair` is required. Bind it and `amount` two-way (`[(pair)]`, `[(amount)]`), so swap and typing
   update your state.
 - `amount` is `null` while the field is empty, not `0`.
-- `[ruAutoFit]` is used inside the amount field for the big figure. It fits any text in its
+- `[rubyAutoFit]` is used inside the amount field for the big figure. It fits any text in its
   parent, or an input itself, and is exported for other single-line text.

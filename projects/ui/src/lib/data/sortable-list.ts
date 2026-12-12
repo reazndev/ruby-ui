@@ -27,11 +27,11 @@ import {
   untracked,
 } from '@angular/core';
 import { motionBlur } from '../foundations/motion/effects';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { RuEmptyState } from '../feedback/empty-state';
-import { RuIcon, ruGripVertical, ruInbox } from '../icons';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyEmptyState } from '../feedback/empty-state';
+import { RubyIcon, rubyGripVertical, rubyInbox } from '../icons';
 
 let uid = 0;
 
@@ -40,11 +40,11 @@ let uid = 0;
  * - `rows`: flat rows in a recessed (−1) tray.
  * Either way the dragged item lifts to +1 and springs into its slot.
  */
-export type RuSortableLook = 'cards' | 'rows';
+export type RubySortableLook = 'cards' | 'rows';
 
 /** The content of each item; the item is the implicit context. */
-@Directive({ selector: 'ng-template[ruSortableItem]' })
-export class RuSortableItem<T = unknown> {
+@Directive({ selector: 'ng-template[rubySortableItem]' })
+export class RubySortableItem<T = unknown> {
   readonly template = inject<TemplateRef<{ $implicit: T; index: number }>>(TemplateRef);
 }
 
@@ -52,58 +52,58 @@ export class RuSortableItem<T = unknown> {
  * Reorder items by dragging their grip, on the CDK drag-drop. Escape during a drag sends the item
  * back to its place. With the grip focused, ArrowUp and ArrowDown move the item one place, Home and
  * End move it to the top or bottom, and each move announces its new position. With no items it
- * shows an empty state; project your own `ru-empty-state` to change it.
+ * shows an empty state; project your own `ruby-empty-state` to change it.
  *
- *   <ru-sortable-list [(items)]="tasks" [label]="taskLabel">
- *     <ng-template ruSortableItem let-task>{{ task.title }}</ng-template>
- *   </ru-sortable-list>
+ *   <ruby-sortable-list [(items)]="tasks" [label]="taskLabel">
+ *     <ng-template rubySortableItem let-task>{{ task.title }}</ng-template>
+ *   </ruby-sortable-list>
  */
 @Component({
-  selector: 'ru-sortable-list',
-  imports: [CdkDropList, CdkDrag, CdkDragHandle, CdkDragPreview, CdkDragPlaceholder, NgTemplateOutlet, RuShape, RuLayer, RuIcon, RuEmptyState],
+  selector: 'ruby-sortable-list',
+  imports: [CdkDropList, CdkDrag, CdkDragHandle, CdkDragPreview, CdkDragPlaceholder, NgTemplateOutlet, RubyShape, RubyLayer, RubyIcon, RubyEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-sortable', '[attr.data-look]': 'look()', '(document:keydown.escape)': 'cancelDrag()' },
+  host: { class: 'ruby-sortable', '[attr.data-look]': 'look()', '(document:keydown.escape)': 'cancelDrag()' },
   template: `
     @if (!items().length) {
-      <ng-content select="ru-empty-state"><ru-empty-state [icon]="emptyIcon" text="Nothing to sort yet" /></ng-content>
+      <ng-content select="ruby-empty-state"><ruby-empty-state [icon]="emptyIcon" text="Nothing to sort yet" /></ng-content>
     } @else {
-      <div class="ru-sortable-list" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
+      <div class="ruby-sortable-list" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
         @if (look() === 'rows') {
-          <span class="ru-sortable-tray" ruShape ruLayer="-1" aria-hidden="true"></span>
+          <span class="ruby-sortable-tray" rubyShape rubyLayer="-1" aria-hidden="true"></span>
         }
         @for (item of items(); track item; let i = $index) {
           <div
-            class="ru-sortable-item"
+            class="ruby-sortable-item"
             cdkDrag
             cdkDragLockAxis="y"
-            cdkDragBoundary=".ru-sortable-list"
+            cdkDragBoundary=".ruby-sortable-list"
             cdkDragPreviewContainer="parent"
             (cdkDragStarted)="onDragStart($event)"
             (cdkDragEnded)="pickup = null"
           >
             @if (look() === 'cards') {
-              <span class="ru-sortable-card" ruShape ruLayer="1" ruPaint="control" aria-hidden="true"></span>
+              <span class="ruby-sortable-card" rubyShape rubyLayer="1" rubyPaint="control" aria-hidden="true"></span>
             }
             <button
               type="button"
-              class="ru-sortable-grip"
+              class="ruby-sortable-grip"
               cdkDragHandle
               [attr.aria-label]="'Move ' + label()(item)"
               [attr.aria-describedby]="hintId"
               (keydown)="onKey($event, i)"
             >
-              <ru-icon [icon]="grip" />
+              <ruby-icon [icon]="grip" />
             </button>
-            <div class="ru-sortable-body">
+            <div class="ruby-sortable-body">
               <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
             </div>
-            <div *cdkDragPlaceholder class="ru-sortable-slot" ruShape ruLayer="-1"></div>
+            <div *cdkDragPlaceholder class="ruby-sortable-slot" rubyShape rubyLayer="-1"></div>
             <ng-template cdkDragPreview [matchSize]="true">
-              <div class="ru-sortable-preview">
-                <div class="ru-sortable-item ru-sortable-lifted" ruShape ruLayer="1">
-                  <span class="ru-sortable-grip"><ru-icon [icon]="grip" /></span>
-                  <div class="ru-sortable-body">
+              <div class="ruby-sortable-preview">
+                <div class="ruby-sortable-item ruby-sortable-lifted" rubyShape rubyLayer="1">
+                  <span class="ruby-sortable-grip"><ruby-icon [icon]="grip" /></span>
+                  <div class="ruby-sortable-body">
                     <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
                   </div>
                 </div>
@@ -117,19 +117,19 @@ export class RuSortableItem<T = unknown> {
   `,
   styleUrl: './sortable-list.scss',
 })
-export class RuSortableList<T> {
+export class RubySortableList<T> {
   readonly items = model.required<T[]>();
-  readonly look = input<RuSortableLook>('cards');
+  readonly look = input<RubySortableLook>('cards');
   /** The item's name, for the grip's label and the move announcement. */
   readonly label = input<(item: T) => string>((item) => String(item));
 
-  protected readonly grip = ruGripVertical;
-  protected readonly emptyIcon = ruInbox;
-  protected readonly hintId = `ru-sortable-hint-${++uid}`;
-  protected readonly content = contentChild(RuSortableItem);
+  protected readonly grip = rubyGripVertical;
+  protected readonly emptyIcon = rubyInbox;
+  protected readonly hintId = `ruby-sortable-hint-${++uid}`;
+  protected readonly content = contentChild(RubySortableItem);
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private readonly announcer = inject(LiveAnnouncer);
   private readonly injector = inject(Injector);
   /** Where the pointer picked the item up, while a mouse drag runs. */
@@ -183,7 +183,7 @@ export class RuSortableList<T> {
     if (to === index || to < 0 || to > last) return;
     event.preventDefault();
     this.move(index, to);
-    afterNextRender(() => this.elements()[to]?.querySelector<HTMLElement>('.ru-sortable-grip')?.focus(), { injector: this.injector });
+    afterNextRender(() => this.elements()[to]?.querySelector<HTMLElement>('.ruby-sortable-grip')?.focus(), { injector: this.injector });
     this.announcer.announce(`${this.label()(this.items()[to])}, position ${to + 1} of ${this.items().length}`);
   }
 
@@ -194,7 +194,7 @@ export class RuSortableList<T> {
   }
 
   private elements(): HTMLElement[] {
-    return [...this.host.querySelectorAll<HTMLElement>('.ru-sortable-list > .ru-sortable-item')];
+    return [...this.host.querySelectorAll<HTMLElement>('.ruby-sortable-list > .ruby-sortable-item')];
   }
 
   private rects(): Map<HTMLElement, number> {
@@ -212,9 +212,11 @@ export class RuSortableList<T> {
     elements.forEach((el) => {
       const dy = (before.get(el) ?? el.getBoundingClientRect().top) - el.getBoundingClientRect().top;
       if (Math.abs(dy) < 1) return;
-      const duration = this.motion.ms(RU_DURATION.move);
-      el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration, easing: RU_EASE.io });
+      const duration = this.motion.ms(RUBY_DURATION.move);
+      el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration, easing: RUBY_EASE.io });
       motionBlur(el, duration, 1.2, 'y');
     });
   }
 }
+
+export const RubySortableListImports = [RubySortableList, RubySortableItem] as const;

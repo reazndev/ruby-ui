@@ -5,7 +5,7 @@
  * their distance (`--peek`).
  */
 import { dragVelocity, rubberBand, tween } from '../foundations/motion/drag';
-import { RU_DURATION } from '../foundations/motion/motion';
+import { RUBY_DURATION } from '../foundations/motion/motion';
 import { Easing, easeIo, easeOut } from '../foundations/motion/easing';
 import { lastModality, trackModality } from '../foundations/interactions/modality';
 import type { CarouselEngine, CarouselHost } from './carousel';
@@ -51,7 +51,7 @@ export class PeekTrack implements CarouselEngine {
     this.host.settle(to);
     // A held arrow key repeats faster than a long move lands: keys take short moves, and a move
     // that takes over a running one keeps going instead of braking to zero speed first.
-    const base = lastModality() === 'keyboard' ? RU_DURATION.move : RU_DURATION.move * (1.3 + 0.2 * Math.min(3, distance));
+    const base = lastModality() === 'keyboard' ? RUBY_DURATION.move : RUBY_DURATION.move * (1.3 + 0.2 * Math.min(3, distance));
     this.scrollTo(this.snapLeft(to), this.host.motion.ms(base), this.stopScroll ? easeOut : easeIo);
   }
 
@@ -116,7 +116,7 @@ export class PeekTrack implements CarouselEngine {
       target = Math.max(0, Math.min(this.host.slides().length - 1, target));
       this.shown = target;
       this.host.settle(target);
-      this.scrollTo(this.snapLeft(target), this.host.motion.ms(RU_DURATION.enter * 1.2), easeOut);
+      this.scrollTo(this.snapLeft(target), this.host.motion.ms(RUBY_DURATION.enter * 1.2), easeOut);
       // Snapping comes back only once the coast holds it off; the layout reads above would
       // otherwise let the browser snap the row in one jump.
       track.removeAttribute('data-dragging');
@@ -199,6 +199,6 @@ export class PeekTrack implements CarouselEngine {
   private releaseStretch(): void {
     const from = this.stretch;
     if (!from) return;
-    this.stopStretch = tween(this.host.motion.ms(RU_DURATION.enter), easeOut, (p) => this.setStretch(from * (1 - p)), () => (this.stopStretch = null));
+    this.stopStretch = tween(this.host.motion.ms(RUBY_DURATION.enter), easeOut, (p) => this.setStretch(from * (1 - p)), () => (this.stopStretch = null));
   }
 }

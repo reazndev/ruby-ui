@@ -1,97 +1,122 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RU_ACCORDION,
-  RuAccordionLook,
-  RuIconData,
-  ruBell,
-  ruCalendar,
-  ruCreditCard,
-  ruDatabase,
-  ruLock,
-  ruUsers,
+  RubyAccordionImports,
+  RubyAccordionLook,
+  RubyIconData,
+  rubyBell,
+  rubyCalendar,
+  rubyCreditCard,
+  rubyDatabase,
+  rubyLock,
+  rubyUsers,
 } from '@reazndev/ruby-ui';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 interface Row {
   value: string;
   title: string;
-  icon: RuIconData;
+  icon: RubyIconData;
   body: string;
 }
 
 const ROWS: Row[] = [
-  { value: 'schedule', title: 'Schedule', icon: ruCalendar, body: 'Timelines, reminders and conflict checks.' },
-  { value: 'payments', title: 'Payments', icon: ruCreditCard, body: 'Cards, invoices and refunds in one place.' },
-  { value: 'alerts', title: 'Alerts', icon: ruBell, body: 'Choose what pings you and when.' },
-  { value: 'storage', title: 'Storage', icon: ruDatabase, body: '18 GB of 50 GB used.' },
-  { value: 'team', title: 'Team', icon: ruUsers, body: 'Invite people and set their roles.' },
+  { value: 'schedule', title: 'Schedule', icon: rubyCalendar, body: 'Timelines, reminders and conflict checks.' },
+  { value: 'payments', title: 'Payments', icon: rubyCreditCard, body: 'Cards, invoices and refunds in one place.' },
+  { value: 'alerts', title: 'Alerts', icon: rubyBell, body: 'Choose what pings you and when.' },
+  { value: 'storage', title: 'Storage', icon: rubyDatabase, body: '18 GB of 50 GB used.' },
+  { value: 'team', title: 'Team', icon: rubyUsers, body: 'Invite people and set their roles.' },
 ];
 
 @Component({
   selector: 'sc-disp-accordion-page',
-  imports: [DISP_IMPORTS, RU_ACCORDION],
+  imports: [DISP_IMPORTS, RubyAccordionImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Accordion" lede="Opening an item separates the cards and rounds their corners.">
-      <sc-versions>
-        @for (v of looks; track v.look) {
-          <sc-version [name]="v.look" [label]="v.label">
-            <ru-accordion class="demo" [look]="v.look" [value]="v.open">
-              @for (row of rows; track row.value) {
-                <ru-accordion-item [value]="row.value" [title]="row.title" [icon]="row.icon">{{ row.body }}</ru-accordion-item>
-              }
-            </ru-accordion>
-          </sc-version>
-        }
-      </sc-versions>
+    <sc-page title="Accordion" lede="Group related content into sections people can open and close.">
+      <sc-section>
+        <ruby-accordion value="shipping">
+          <ruby-accordion-item value="shipping" title="When will my order arrive?">
+            Orders ship within two business days. Standard delivery takes three to five business days.
+          </ruby-accordion-item>
+          <ruby-accordion-item value="returns" title="How do I return an item?">
+            Start a return within 30 days of delivery. We email a prepaid label after your request.
+          </ruby-accordion-item>
+          <ruby-accordion-item value="refunds" title="When will I get my refund?">
+            Refunds go back to your original payment method within five business days after we receive the return.
+          </ruby-accordion-item>
+        </ruby-accordion>
+      </sc-section>
 
-      <sc-section title="Settings">
-        <div class="stack">
-          <div class="controls">
-            <label class="ctrl">
-              <span>Look</span>
-              <ru-segmented [value]="look()" (valueChange)="look.set($event ?? 'stack')" aria-label="Look">
-                @for (v of looks; track v.look) {
-                  <button [ruToggle]="v.look">{{ v.look }}</button>
-                }
-              </ru-segmented>
-            </label>
-            <label class="ctrl">
-              <span>Type</span>
-              <ru-segmented [value]="type()" (valueChange)="type.set($event ?? 'single')" aria-label="Type">
-                <button ruToggle="single">single</button>
-                <button ruToggle="multiple">multiple</button>
-              </ru-segmented>
-            </label>
-            <ru-switch [checked]="icons()" (checkedChange)="icons.set($event)">Icons</ru-switch>
-            <ru-switch [checked]="disabled()" (checkedChange)="disabled.set($event)">Disabled</ru-switch>
-          </div>
-          @for (t of [type()]; track 'run:' + t) {
-            <ru-accordion class="demo" [look]="look()" [type]="t" [disabled]="disabled()">
-              @for (row of rows; track row.value) {
-                <ru-accordion-item [value]="row.value" [title]="row.title" [icon]="icons() ? row.icon : undefined">{{ row.body }}</ru-accordion-item>
+      <sc-section title="Keep several answers open" description="Set type to multiple so readers can compare answers without closing the first one.">
+        <ruby-accordion type="multiple" [value]="['delivery', 'pickup']">
+          <ruby-accordion-item value="delivery" title="Home delivery">Choose a delivery window at checkout.</ruby-accordion-item>
+          <ruby-accordion-item value="pickup" title="Store pickup">Pickup is free and ready within two hours.</ruby-accordion-item>
+          <ruby-accordion-item value="express" title="Express delivery">Order before noon for next-day delivery.</ruby-accordion-item>
+        </ruby-accordion>
+      </sc-section>
+
+      <sc-section title="Disable an item" description="Lock an item while keeping the rest of the list available.">
+        <ruby-accordion>
+          <ruby-accordion-item value="standard" title="Standard returns">Return eligible items within 30 days.</ruby-accordion-item>
+          <ruby-accordion-item value="final-sale" title="Final sale" disabled>Final sale items cannot be returned.</ruby-accordion-item>
+          <ruby-accordion-item value="damaged" title="Damaged items">Contact support within seven days for a replacement.</ruby-accordion-item>
+        </ruby-accordion>
+      </sc-section>
+
+      <sc-section title="Group rows in a tray" description="The tray look places related options inside one recessed well.">
+        <ruby-accordion look="tray" type="multiple" [value]="['email']">
+          <ruby-accordion-item value="email" title="Email updates">Get dispatch and delivery updates by email.</ruby-accordion-item>
+          <ruby-accordion-item value="text" title="Text updates">Get a text when your parcel is out for delivery.</ruby-accordion-item>
+          <ruby-accordion-item value="phone" title="Call me">Ask the carrier to call before delivery.</ruby-accordion-item>
+        </ruby-accordion>
+      </sc-section>
+
+      <sc-section title="Use the compact look" description="Compact rows fit longer lists in a smaller space.">
+        <ruby-accordion look="compact" value="billing">
+          <ruby-accordion-item value="billing" title="Billing address">Change the address before your order ships.</ruby-accordion-item>
+          <ruby-accordion-item value="payment" title="Payment methods">Update your card in account settings.</ruby-accordion-item>
+          <ruby-accordion-item value="receipt" title="Receipts">Download a receipt from your order history.</ruby-accordion-item>
+        </ruby-accordion>
+      </sc-section>
+
+      <sc-section title="Add an icon to every item" description="Icons help readers scan a short list of distinct topics.">
+        <ruby-accordion>
+          <ruby-accordion-item value="card" title="Card payment" [icon]="creditCard">Visa and Mastercard are accepted.</ruby-accordion-item>
+          <ruby-accordion-item value="business" title="Business account" [icon]="users">Invoice payments are available for business accounts.</ruby-accordion-item>
+          <ruby-accordion-item value="updates" title="Order updates" [icon]="bell">Get dispatch and delivery updates by email.</ruby-accordion-item>
+        </ruby-accordion>
+      </sc-section>
+
+      <sc-section title="Settings" description="Change the accordion options and try them together.">
+        <div class="controls">
+          <label class="ctrl">
+            <span>Look</span>
+            <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'stack')" aria-label="Look">
+              @for (v of looks; track v) {
+                <button [rubyToggle]="v">{{ v }}</button>
               }
-              <ru-accordion-item value="vault" title="Vault" [icon]="icons() ? lock : undefined" disabled>Locked by your admin.</ru-accordion-item>
-            </ru-accordion>
+            </ruby-segmented>
+          </label>
+          <label class="ctrl">
+            <span>Type</span>
+            <ruby-segmented [value]="type()" (valueChange)="type.set($event ?? 'single')" aria-label="Type">
+              <button rubyToggle="single">single</button>
+              <button rubyToggle="multiple">multiple</button>
+            </ruby-segmented>
+          </label>
+          <ruby-switch [checked]="icons()" (checkedChange)="icons.set($event)">Icons</ruby-switch>
+          <ruby-switch [checked]="disabled()" (checkedChange)="disabled.set($event)">Disabled</ruby-switch>
+        </div>
+        <div class="stack">
+          @for (t of [type()]; track 'run:' + t) {
+            <ruby-accordion class="demo" [look]="look()" [type]="t" [disabled]="disabled()">
+              @for (row of rows; track row.value) {
+                <ruby-accordion-item [value]="row.value" [title]="row.title" [icon]="icons() ? row.icon : undefined">{{ row.body }}</ruby-accordion-item>
+              }
+              <ruby-accordion-item value="vault" title="Vault" [icon]="icons() ? lock : undefined" disabled>Locked by your admin.</ruby-accordion-item>
+            </ruby-accordion>
           }
         </div>
-      </sc-section>
-
-      <sc-section title="Several open">
-        <ru-accordion class="demo" type="multiple" [value]="['payments', 'alerts']">
-          @for (row of rows; track row.value) {
-            <ru-accordion-item [value]="row.value" [title]="row.title" [icon]="row.icon">{{ row.body }}</ru-accordion-item>
-          }
-        </ru-accordion>
-      </sc-section>
-
-      <sc-section title="Long text and one item">
-        <ru-accordion class="demo" value="long">
-          <ru-accordion-item value="long" title="What happens to my projects when the subscription of the workspace ends?">
-            Projects stay readable for ninety days. Exports keep working, new deploys stop, and every member keeps their
-            history. Renew any time within those ninety days and nothing is lost.
-          </ru-accordion-item>
-        </ru-accordion>
       </sc-section>
     </sc-page>
   `,
@@ -99,13 +124,12 @@ const ROWS: Row[] = [
 })
 export class DispAccordionPage {
   protected readonly rows = ROWS;
-  protected readonly lock = ruLock;
-  protected readonly looks: { look: RuAccordionLook; label: string; open: string }[] = [
-    { look: 'stack', label: 'Split stack · default', open: 'payments' },
-    { look: 'tray', label: 'Tray', open: 'alerts' },
-    { look: 'compact', label: 'Compact morph', open: 'schedule' },
-  ];
-  protected readonly look = signal<RuAccordionLook>('stack');
+  protected readonly lock = rubyLock;
+  protected readonly creditCard = rubyCreditCard;
+  protected readonly users = rubyUsers;
+  protected readonly bell = rubyBell;
+  protected readonly looks: RubyAccordionLook[] = ['stack', 'tray', 'compact'];
+  protected readonly look = signal<RubyAccordionLook>('stack');
   protected readonly type = signal<'single' | 'multiple'>('single');
   protected readonly icons = signal(true);
   protected readonly disabled = signal(false);

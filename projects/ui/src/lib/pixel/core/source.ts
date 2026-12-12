@@ -6,7 +6,7 @@ export type PixelSource = HTMLImageElement | HTMLVideoElement | HTMLCanvasElemen
 
 /** The media element an effect reads: the first img/video/canvas child of the host. */
 export const findSource = (host: HTMLElement): PixelSource | null =>
-  host.querySelector<PixelSource>(':scope > img, :scope > video, :scope > canvas:not(.ru-pixel-canvas)');
+  host.querySelector<PixelSource>(':scope > img, :scope > video, :scope > canvas:not(.ruby-pixel-canvas)');
 
 export function sourceSize(src: PixelSource): readonly [number, number] {
   if (src instanceof HTMLImageElement) return [src.naturalWidth, src.naturalHeight];
@@ -25,14 +25,14 @@ export const sourceFailed = (src: PixelSource): boolean =>
  * A canvas that draws a still frame sets this attribute, so effects reading it stop polling, and
  * dispatches `PIXEL_SOURCE_CHANGE` when it draws a new one.
  */
-export const PIXEL_STILL_ATTR = 'data-ru-still';
-export const PIXEL_SOURCE_CHANGE = 'ru-pixels';
+export const PIXEL_STILL_ATTR = 'data-ruby-still';
+export const PIXEL_SOURCE_CHANGE = 'ruby-pixels';
 
 /**
  * A canvas that dispatches `PIXEL_SOURCE_CHANGE` for every frame it draws sets this attribute, so
  * effects reading it copy its pixels on that event instead of on every frame.
  */
-export const PIXEL_PUSH_ATTR = 'data-ru-push';
+export const PIXEL_PUSH_ATTR = 'data-ruby-push';
 
 /** True when the source changes by itself: a playing video or a canvas that is not still. */
 export const sourceLive = (src: PixelSource): boolean =>

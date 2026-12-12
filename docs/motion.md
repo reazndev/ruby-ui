@@ -4,7 +4,7 @@
 
 One global setting: Instant plus three speeds. Every duration is a base value times `--speed`, so
 all components keep the same feel at every speed. `prefers-reduced-motion` starts at Instant and
-beats a stored speed until the user picks one with `RuMotion.setSpeed()` in the current session.
+beats a stored speed until the user picks one with `RubyMotion.setSpeed()` in the current session.
 
 | Speed | Multiplier | Press | Hover | Move | Enter | Morph |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -23,11 +23,11 @@ Tokens: `--t-press --t-hover --t-move --t-enter --t-morph`. JavaScript uses `ms(
 | `--ease-io` | `cubic-bezier(.65, 0, .35, 1)` | Moving from one item to another |
 | `--ease-drawer` | `cubic-bezier(.32, .72, 0, 1)` | Drawers and sheets sliding in |
 
-Every move stops at its target. If the target changes mid-move, `RuSpring` starts the next
+Every move stops at its target. If the target changes mid-move, `RubySpring` starts the next
 ease-out from the current position. It discards the old velocity so the move can reverse at once.
 
 The legacy tokens `--ease-spring` and `--ease-bounce` both use `--ease-out`. The SCSS
-`spring()` function, `RuMotion.spring`, `RuMotion.bouncy`, `springEasing()` and `springCurve()`
+`spring()` function, `RubyMotion.spring`, `RubyMotion.bouncy`, `springEasing()` and `springCurve()`
 use the same curve. Existing bounce arguments have no effect.
 
 ## Rules for every component
@@ -45,12 +45,17 @@ use the same curve. Existing bounce arguments have no effect.
    held arrow key must never trail behind a sliding highlight.
 5. **No dead zones.** In toolbars, menus and tab bars the nearest item is always hovered
    (`hoverZone`). Gaps stay visible; only hit detection changes.
-6. **Push in, never move.** Nothing moves up or down on hover or press. Hover brightens, tightens
-   the shadow and pushes the whole control back a little (`scale: var(--push-hover)`, 0.985);
-   press pushes it further (`--push`, 0.955), drops the shadow and adds an inner shadow. Pushing
-   eases in at hover speed and eases back out at move speed. The push is the `scale` property, so
-   it never fights a component's own `transform`; a control with its own `transition` list adds
-   `interactions.$push-transition` to it. Cards, rows and dropzones push only on press, and less
+6. **Push in, never move.** Nothing moves up or down on hover or press. The button face, label,
+   icon, spinner and hold fill scale together on hover (`--push-hover`, 0.985) and press
+   (`--push`, 0.955). The focus ring and hit area stay fixed so the pointer can rest on the edge.
+   `interactions.push` keeps the scaling element on the same layer at rest with `will-change: scale`.
+   That keeps text from snapping to a different pixel when the animation ends. Use
+   `interactions.still` on a stationary host. Buttons apply the hint to the label and icon
+   together inside that host.
+   Hover tightens the shadow. Pressing replaces it with an inner shadow.
+   The press eases in at hover speed and back out at move speed. It uses
+   `scale` so it can run alongside a component's own `transform`. Controls with a `transition` list
+   add `interactions.$push-transition` to it. Cards, rows and dropzones push only on press, and less
    (`--push-surface`, 0.99, via `still-on-hover`). Controls whose label sits over a separate
    surface (segmented options, dock icons, gallery strips, roster faces) do not push at all
    (`still`). Floats and fused surfaces measure their trigger or items at rest, so a push never
@@ -58,7 +63,7 @@ use the same curve. Existing bounce arguments have no effect.
 7. **Popups stay on top.** A surface holding an open popup rises above its siblings.
 8. **Instant works.** At speed 0 every state change is immediate and nothing breaks.
 9. **Staggers stay short.** A group's last item starts within 360 ms at speed ×1
-   (`RU_STAGGER_BUDGET`, `staggerStep()`); long groups close the gap between items.
+   (`RUBY_STAGGER_BUDGET`, `staggerStep()`); long groups close the gap between items.
 10. **Off screen stops.** Canvases, marquees, text loops and other script-driven loops pause when they
    leave the viewport or the tab is hidden. Pure CSS loops such as the text shimmer are left to the
    browser. The showcase's live previews return to their resting state when

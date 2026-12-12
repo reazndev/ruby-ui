@@ -1,12 +1,12 @@
 @use 'type';
 
 // The host is the size container; the inner element lays out against it.
-.ru-hero {
+.ruby-hero {
   display: block;
   container-type: inline-size;
 }
 
-.ru-hero-inner {
+.ruby-hero-inner {
   position: relative;
   display: grid;
   align-items: center;
@@ -16,14 +16,14 @@
   border-radius: var(--r-card);
 }
 
-.ru-hero-stage {
+.ruby-hero-stage {
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
 
 // The art fades out toward the middle, so the copy reads on the stage's own paint.
-.ru-hero-art {
+.ruby-hero-art {
   position: absolute;
   inset: 0;
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 45%, #000 100%);
@@ -37,7 +37,7 @@
   }
 }
 
-.ru-hero-copy {
+.ruby-hero-copy {
   position: relative;
   z-index: var(--z-raised);
   display: flex;
@@ -50,20 +50,20 @@
 }
 
 // Start: the copy lines up on the start edge and the art clears behind it instead of the middle.
-.ru-hero[data-align='start'] {
-  .ru-hero-inner { justify-items: start; padding-inline: clamp(24px, 6cqi, 64px); }
-  .ru-hero-art {
+.ruby-hero[data-align='start'] {
+  .ruby-hero-inner { justify-items: start; padding-inline: clamp(24px, 6cqi, 64px); }
+  .ruby-hero-art {
     -webkit-mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, transparent 40%, #000 100%);
     mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, transparent 40%, #000 100%);
   }
-  .ru-hero-copy { align-items: flex-start; text-align: start; }
-  [ruHeroActions] { justify-content: flex-start; }
+  .ruby-hero-copy { align-items: flex-start; text-align: start; }
+  [rubyHeroActions] { justify-content: flex-start; }
 }
 
-[ruHeroEyebrow] { @include type.eyebrow; }
-[ruHeroTitle] { @include type.display(40px, 76px); }
-[ruHeroLede] { @include type.lede; }
-[ruHeroActions] {
+[rubyHeroEyebrow] { @include type.eyebrow; }
+[rubyHeroTitle] { @include type.display(40px, 76px); }
+[rubyHeroLede] { @include type.lede; }
+[rubyHeroActions] {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

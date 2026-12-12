@@ -4,7 +4,7 @@
 // takes no space while nothing is dirty; while the bar shows it adds its height below the content,
 // so the bar never covers the last row and nothing above it moves. The space goes only once the bar
 // has sunk out.
-.ru-save-bar {
+.ruby-save-bar {
   position: sticky;
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: var(--z-sticky);
@@ -24,7 +24,7 @@
 }
 
 // Hidden, the body is display: none, so it adds no scrollable space below the content.
-.ru-save-bar-body {
+.ruby-save-bar-body {
   box-sizing: border-box;
   display: none;
   align-items: center;
@@ -60,7 +60,7 @@
   }
 }
 
-.ru-save-bar-note {
+.ruby-save-bar-note {
   flex: 1;
   min-width: 0;
   margin-right: 8px;

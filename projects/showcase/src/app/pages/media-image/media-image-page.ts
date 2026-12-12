@@ -1,40 +1,40 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RuAutoSkeleton, RuImage, RuSegmented, RuToggle, ruRotateCcw, skeletonSamples } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton, RubyImage, RubySegmented, RubyToggle, rubyRotateCcw, skeletonSamples } from '@reazndev/ruby-ui';
 import { COVERS, DemoPhoto, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/media';
 
 const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
 
 @Component({
   selector: 'sc-media-image-page',
-  imports: [MEDIA_IMPORTS, RuImage, RuAutoSkeleton, RuSegmented, RuToggle],
+  imports: [MEDIA_IMPORTS, RubyImage, RubyAutoSkeleton, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Image" lede="G2-clipped photos. A skeleton holds the frame while they load, then the photo settles in.">
       <sc-section title="Loading to loaded">
+        <div class="row controls">
+          <ruby-segmented [value]="ratio()" (valueChange)="ratio.set($event ?? '3/2')" aria-label="Ratio">
+            <button rubyToggle="1">1:1</button>
+            <button rubyToggle="4/5">4:5</button>
+            <button rubyToggle="3/2">3:2</button>
+          </ruby-segmented>
+          <button rubyButton variant="ghost" size="sm" [icon]="replay" (click)="reload()">Reload</button>
+        </div>
         <div class="col">
-          <ru-image class="demo" [src]="shown()" [alt]="photo.alt" [ratio]="ratio()" />
-          <div class="row">
-            <ru-segmented [value]="ratio()" (valueChange)="ratio.set($event ?? '3/2')" aria-label="Ratio">
-              <button ruToggle="1">1:1</button>
-              <button ruToggle="4/5">4:5</button>
-              <button ruToggle="3/2">3:2</button>
-            </ru-segmented>
-            <button ruButton variant="ghost" size="sm" [icon]="replay" (click)="reload()">Reload</button>
-          </div>
+          <ruby-image class="demo" [src]="shown()" [alt]="photo.alt" [ratio]="ratio()" />
         </div>
       </sc-section>
 
       <sc-section title="Grid">
         <div class="col">
-          <div class="grid" [ruSkeleton]="loading()">
+          <div class="grid" [rubySkeleton]="loading()">
             @for (c of covers(); track $index) {
               <figure>
-                <ru-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
+                <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" />
                 <figcaption>{{ c.alt }}</figcaption>
               </figure>
             }
           </div>
-          <button ruButton variant="ghost" size="sm" [icon]="replay" (click)="reloadGrid()">Reload</button>
+          <button rubyButton variant="ghost" size="sm" [icon]="replay" (click)="reloadGrid()">Reload</button>
         </div>
       </sc-section>
     </sc-page>
@@ -50,7 +50,7 @@ const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };
   ],
 })
 export class MediaImagePage {
-  protected readonly replay = ruRotateCcw;
+  protected readonly replay = rubyRotateCcw;
   protected readonly photo = SCENES[2];
   protected readonly shown = signal(this.photo.src);
   protected readonly ratio = signal('3/2');

@@ -3,19 +3,19 @@ import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, input
 const span = (max: number) => (v: unknown) => Math.max(1, Math.min(max, Math.round(numberAttribute(v, 1))));
 
 /**
- * One cell of a bento grid, spanning `cols` columns and `rows` rows. Put a `ru-card` in it, or
- * make the cell the card: `<ru-card ruBentoItem cols="2">`.
+ * One cell of a bento grid, spanning `cols` columns and `rows` rows. Put a `ruby-card` in it, or
+ * make the cell the card: `<ruby-card rubyBentoItem cols="2">`.
  */
 @Directive({
-  selector: '[ruBentoItem]',
+  selector: '[rubyBentoItem]',
   host: {
-    class: 'ru-bento-item',
+    class: 'ruby-bento-item',
     '[attr.data-cols]': 'cols()',
     '[style.--cols]': 'cols()',
     '[style.--rows]': 'rows()',
   },
 })
-export class RuBentoItem {
+export class RubyBentoItem {
   readonly cols = input(1, { transform: span(4) });
   readonly rows = input(1, { transform: span(4) });
 }
@@ -23,25 +23,25 @@ export class RuBentoItem {
 /**
  * A grid of cards with mixed spans. Four columns (or `columns`) fold to two below 640px of
  * container width, wider cells folding with them, and to one below 300px. Two columns never fold.
- * Cards can notch into their neighbours with `ru-card`'s `notchTarget` pointing at a shared hub.
+ * Cards can notch into their neighbours with `ruby-card`'s `notchTarget` pointing at a shared hub.
  *
- *   <ru-bento>
- *     <ru-card ruBentoItem cols="2" rows="2">…</ru-card>
- *     <ru-card ruBentoItem>…</ru-card>
- *   </ru-bento>
+ *   <ruby-bento>
+ *     <ruby-card rubyBentoItem cols="2" rows="2">…</ruby-card>
+ *     <ruby-card rubyBentoItem>…</ruby-card>
+ *   </ruby-bento>
  */
 @Component({
-  selector: 'ru-bento',
-  template: '<div class="ru-bento-grid"><ng-content /></div>',
+  selector: 'ruby-bento',
+  template: '<div class="ruby-bento-grid"><ng-content /></div>',
   host: {
-    class: 'ru-bento',
+    class: 'ruby-bento',
     '[attr.data-columns]': 'columns()',
     '[style.--bento-cols]': 'columns()',
     '[style.--row]': 'rowHeight()',
   },
   styles: `
-    .ru-bento { display: block; container-type: inline-size; }
-    .ru-bento-grid {
+    .ruby-bento { display: block; container-type: inline-size; }
+    .ruby-bento-grid {
       --cols-n: var(--bento-cols);
       position: relative;
       display: grid;
@@ -50,25 +50,27 @@ export class RuBentoItem {
       grid-auto-flow: dense;
       gap: calc(var(--space-4, 12px) * var(--density, 1));
     }
-    .ru-bento-item {
+    .ruby-bento-item {
       grid-column: span var(--cols, 1);
       grid-row: span var(--rows, 1);
       min-width: 0;
     }
     @container (max-width: 640px) {
-      .ru-bento:not([data-columns='1'], [data-columns='2']) .ru-bento-grid { --cols-n: 2; }
-      .ru-bento:not([data-columns='1'], [data-columns='2']) .ru-bento-item:is([data-cols='3'], [data-cols='4']) { grid-column: span 2; }
+      .ruby-bento:not([data-columns='1'], [data-columns='2']) .ruby-bento-grid { --cols-n: 2; }
+      .ruby-bento:not([data-columns='1'], [data-columns='2']) .ruby-bento-item:is([data-cols='3'], [data-cols='4']) { grid-column: span 2; }
     }
     @container (max-width: 300px) {
-      .ru-bento:not([data-columns='1'], [data-columns='2']) .ru-bento-grid { --cols-n: 1; }
-      .ru-bento:not([data-columns='1'], [data-columns='2']) .ru-bento-item { grid-column: span 1; }
+      .ruby-bento:not([data-columns='1'], [data-columns='2']) .ruby-bento-grid { --cols-n: 1; }
+      .ruby-bento:not([data-columns='1'], [data-columns='2']) .ruby-bento-item { grid-column: span 1; }
     }
   `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuBento {
+export class RubyBento {
   readonly columns = input(4, { transform: span(4) });
   /** Height of one row track. */
   readonly rowHeight = input('136px');
 }
+
+export const RubyBentoImports = [RubyBento, RubyBentoItem] as const;

@@ -1,8 +1,8 @@
 ---
 name: Model picker
 group: AI
-classes: [RuModelPicker]
-selectors: [ru-model-picker]
+classes: [RubyModelPicker]
+selectors: [ruby-model-picker]
 showcase: /ai-composer
 summary: One quiet trigger that picks a chat's model and its effort level; reach for it in the prompt composer's tools
 layer: ghost trigger; +1 popover holding the model list and an effort segmented control
@@ -22,14 +22,14 @@ A quiet text trigger, "Deep" plus a small gauge that fills one bar per effort le
 ## Quick start
 
 ```ts
-import { RuModelPicker, RuPickOption } from '@reazndev/ruby-ui';
-// imports: [RuModelPicker]
+import { RubyModelPicker, RubyPickOption } from '@reazndev/ruby-ui';
+// imports: [RubyModelPicker]
 
-models: RuPickOption[] = [
+models: RubyPickOption[] = [
   { value: 'swift', label: 'Swift', hint: 'Fast' },
   { value: 'deep', label: 'Deep', hint: 'Balanced' },
 ];
-efforts: RuPickOption[] = [
+efforts: RubyPickOption[] = [
   { value: 'low', label: 'Low' },
   { value: 'high', label: 'High' },
 ];
@@ -38,7 +38,7 @@ effort = signal('high');
 ```
 
 ```html
-<ru-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
+<ruby-model-picker [models]="models" [(model)]="model" [efforts]="efforts" [(effort)]="effort" />
 ```
 
 ## API
@@ -46,12 +46,12 @@ effort = signal('high');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-model-picker` | `models: readonly RuPickOption<M>[] = required`<br>`[(model)]: M \| null = null`<br>`efforts: readonly RuPickOption<E>[] = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'` |
+| `ruby-model-picker` | `models: readonly RubyPickOption<M>[] = required`<br>`[(model)]: M \| null = null`<br>`efforts: readonly RubyPickOption<E>[] = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'` |
 <!-- api:end -->
 
 ## Options
 
-- `models` (required): the models, as `RuPickOption`s. `hint` shows as quiet trailing text, a short tag such as "Fast".
+- `models` (required): the models, as `RubyPickOption`s. `hint` shows as quiet trailing text, a short tag such as "Fast".
 - `efforts`: effort levels, lowest first. Leave it empty for models without an effort setting; the gauge and the effort row then do not show.
 - `label` (default "Model"): accessible name of the trigger and the list. `placeholder` shows while no model is picked.
 
@@ -59,7 +59,7 @@ effort = signal('high');
 
 ```html
 <!-- Efforts depend on the model: pass none for a model that has no effort setting -->
-<ru-model-picker [models]="models" [(model)]="model" [efforts]="model() === 'swift' ? [] : efforts" [(effort)]="effort" />
+<ruby-model-picker [models]="models" [(model)]="model" [efforts]="model() === 'swift' ? [] : efforts" [(effort)]="effort" />
 ```
 
 ## Design advice

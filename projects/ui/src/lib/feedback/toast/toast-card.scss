@@ -19,7 +19,7 @@
   align-items: flex-start;
   gap: 12px;
   min-height: 48px;
-  height: var(--ru-toast-h, auto);
+  height: var(--ruby-toast-h, auto);
   box-sizing: border-box;
   padding: 6px 8px 6px 18px;
   border-radius: 24px;
@@ -53,29 +53,29 @@
 // their own transitions, so they only take the opacity.
 .glyph,
 .text {
-  opacity: var(--ru-toast-content, 1);
+  opacity: var(--ruby-toast-content, 1);
   transition: opacity var(--t-hover) var(--ease-out), color var(--t-morph) var(--ease-out);
 }
-.action { flex: none; opacity: var(--ru-toast-content, 1); }
+.action { flex: none; opacity: var(--ruby-toast-content, 1); }
 .action,
-button.close.ru-btn { margin-top: calc((var(--row) - var(--h)) / 2); }
+button.close.ruby-btn { margin-top: calc((var(--row) - var(--h)) / 2); }
 
 // The dismiss button keeps its place at the end, so nothing moves when it shows on hover or focus.
-button.close.ru-btn {
+button.close.ruby-btn {
   flex: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--t-hover) var(--ease-out), interactions.$push-transition;
 }
 @mixin close-shown {
-  opacity: var(--ru-toast-content, 1);
+  opacity: var(--ruby-toast-content, 1);
   pointer-events: auto;
 }
-button.close.ru-btn:focus-visible { @include close-shown; }
+button.close.ruby-btn:focus-visible { @include close-shown; }
 @include interactions.hover {
-  :host(:hover) button.close.ru-btn { @include close-shown; }
+  :host(:hover) button.close.ruby-btn { @include close-shown; }
 }
 // Touch has no hover to reveal it, so the button stays in view.
 @media (pointer: coarse) {
-  button.close.ru-btn { @include close-shown; }
+  button.close.ruby-btn { @include close-shown; }
 }

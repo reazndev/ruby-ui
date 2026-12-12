@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuReasoning, RuStreamingText, RuToolCall, RuToolStatus, ruRotateCcw } from '@reazndev/ruby-ui';
+import { RubyReasoning, RubyStreamingText, RubyToolCall, RubyToolStatus, rubyRotateCcw } from '@reazndev/ruby-ui';
 import { AI_IMPORTS, DEMO_THOUGHTS, FakeStream, fakeStream, streamsOfPage, wait } from '../ai-shared/ai';
 
 const TOOLS = ['Read design.md', 'Searched components', 'Ran the build'];
@@ -7,31 +7,31 @@ const METAS = ['0.9s', '4 results', '12.4s'];
 
 @Component({
   selector: 'sc-ai-reasoning-page',
-  imports: [AI_IMPORTS, RuReasoning, RuStreamingText, RuToolCall],
+  imports: [AI_IMPORTS, RubyReasoning, RubyStreamingText, RubyToolCall],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Reasoning and tool calls" lede="A collapsible thinking section with a dot scanner, and one row per tool call.">
       <div class="ai-controls">
-        <button ruButton variant="primary" [icon]="replay" (click)="play()">Replay</button>
+        <button rubyButton variant="primary" [icon]="replay" (click)="play()">Replay</button>
       </div>
 
       <sc-section title="Reasoning">
         <div class="lane">
-          <ru-reasoning [running]="thinking()" [open]="true">
-            <ru-streaming-text [text]="thoughts()" [streaming]="thinking()" />
-          </ru-reasoning>
+          <ruby-reasoning [running]="thinking()" [open]="true">
+            <ruby-streaming-text [text]="thoughts()" [streaming]="thinking()" />
+          </ruby-reasoning>
         </div>
         <div class="lane">
-          <ru-reasoning [running]="false" [seconds]="4">
-            <ru-streaming-text [text]="allThoughts" />
-          </ru-reasoning>
+          <ruby-reasoning [running]="false" [seconds]="4">
+            <ruby-streaming-text [text]="allThoughts" />
+          </ruby-reasoning>
         </div>
       </sc-section>
 
       <sc-section title="Tool calls">
         <div class="lane tools">
           @for (t of tools; track $index) {
-            <ru-tool-call [status]="statuses()[$index]">{{ t }} <span ruToolMeta>{{ statuses()[$index] === 'running' ? '' : metas[$index] }}</span></ru-tool-call>
+            <ruby-tool-call [status]="statuses()[$index]">{{ t }} <span rubyToolMeta>{{ statuses()[$index] === 'running' ? '' : metas[$index] }}</span></ruby-tool-call>
           }
         </div>
       </sc-section>
@@ -44,13 +44,13 @@ const METAS = ['0.9s', '4 results', '12.4s'];
   `,
 })
 export class AiReasoningPage {
-  protected readonly replay = ruRotateCcw;
+  protected readonly replay = rubyRotateCcw;
   protected readonly tools = TOOLS;
   protected readonly metas = METAS;
   protected readonly allThoughts = DEMO_THOUGHTS;
   protected readonly thinking = signal(false);
   protected readonly thoughts = signal('');
-  protected readonly statuses = signal<RuToolStatus[]>(TOOLS.map(() => 'running'));
+  protected readonly statuses = signal<RubyToolStatus[]>(TOOLS.map(() => 'running'));
   private readonly track = streamsOfPage();
   private stream?: FakeStream;
   private run = 0;

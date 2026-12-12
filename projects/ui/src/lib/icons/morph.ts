@@ -1,28 +1,28 @@
 import { Easing, easeIo, easeOut } from '../foundations/motion/easing';
-import { RU_ICON_POINTS, RU_ICON_STROKES, RuIconDrawing, decodeStrokes } from './format';
+import { RUBY_ICON_POINTS, RUBY_ICON_STROKES, RubyIconDrawing, decodeStrokes } from './format';
 
 /** The drawn part of a stroke, as fractions of its length: [start, end]. */
 export type Trim = readonly [number, number];
 const WHOLE: Trim = [0, 1];
 
-/** One drawn stroke: RU_ICON_POINTS points as a flat [x, y, …] list, its opacity and drawn part. */
+/** One drawn stroke: RUBY_ICON_POINTS points as a flat [x, y, …] list, its opacity and drawn part. */
 export interface Stroke {
   readonly pts: Float64Array;
   readonly alpha: number;
   readonly trim: Trim;
 }
 
-/** An icon or a morph frame: always RU_ICON_STROKES strokes. Empty strokes have alpha 0. */
+/** An icon or a morph frame: always RUBY_ICON_STROKES strokes. Empty strokes have alpha 0. */
 export type Shape = readonly Stroke[];
 
-const EMPTY: Stroke = { pts: new Float64Array(RU_ICON_POINTS * 2), alpha: 0, trim: WHOLE };
-const shapes = new WeakMap<RuIconDrawing, Shape>();
+const EMPTY: Stroke = { pts: new Float64Array(RUBY_ICON_POINTS * 2), alpha: 0, trim: WHOLE };
+const shapes = new WeakMap<RubyIconDrawing, Shape>();
 
-export function iconShape(icon: RuIconDrawing): Shape {
+export function iconShape(icon: RubyIconDrawing): Shape {
   let shape = shapes.get(icon);
   if (!shape) {
     const used = decodeStrokes(icon.data);
-    shape = Array.from({ length: RU_ICON_STROKES }, (_, i) =>
+    shape = Array.from({ length: RUBY_ICON_STROKES }, (_, i) =>
       used[i] ? { pts: used[i], alpha: 1, trim: WHOLE } : EMPTY,
     );
     shapes.set(icon, shape);
@@ -64,7 +64,7 @@ function collapsePoint(pts: Float64Array): [number, number] {
   return [x / n, y / n];
 }
 
-const collapsed = ([x, y]: [number, number], length = RU_ICON_POINTS * 2) =>
+const collapsed = ([x, y]: [number, number], length = RUBY_ICON_POINTS * 2) =>
   Float64Array.from({ length }, (_, i) => (i % 2 ? y : x));
 
 function reversed(pts: Float64Array): Float64Array {
@@ -267,7 +267,7 @@ function onCurve(container: Float64Array, piece: Float64Array): { pts: Float64Ar
 /** How a stroke gets from one icon to the other. See docs/icons.md, "Morph hints". */
 export type StrokeMove = 'move' | 'turn' | 'trim' | 'draw' | 'grow';
 
-/** The morph styles of `ru-icon`. */
+/** The morph styles of `ruby-icon`. */
 export type MorphStyle = 'ease' | 'spring' | 'stagger';
 
 /** A rigid move: rotate and scale about the stroke's centre while the centre travels. */

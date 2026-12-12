@@ -1,21 +1,21 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, input, numberAttribute } from '@angular/core';
-import { RuAvatar } from '../display/avatar';
-import { RuIconData } from '../icons/format';
-import { RuIcon } from '../icons/icon';
-import { RuCard } from '../layout/card';
-import { RuMarquee } from '../media/marquee';
-import { RU_BLOCK_OPTIONS, RuBlock, RuBlockOptions } from './block';
+import { RubyAvatar } from '../display/avatar';
+import { RubyIconData } from '../icons/format';
+import { RubyIcon } from '../icons/icon';
+import { RubyCard } from '../layout/card';
+import { RubyMarquee } from '../media/marquee';
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 
-export interface RuQuote {
+export interface RubyQuote {
   readonly text: string;
   readonly name: string;
   readonly role: string;
   readonly avatar?: string;
 }
 
-export interface RuLogo {
+export interface RubyLogo {
   readonly label: string;
-  readonly icon?: RuIconData;
+  readonly icon?: RubyIconData;
 }
 
 /**
@@ -23,81 +23,81 @@ export interface RuLogo {
  * Instant it holds still. Takes the shared block heading; an `eyebrow` alone ("Trusted by") reads
  * well beside it with `layout="aside"`.
  *
- *   <ru-logo-strip eyebrow="Trusted by" [logos]="clients" />
+ *   <ruby-logo-strip eyebrow="Trusted by" [logos]="clients" />
  */
 @Component({
-  selector: 'ru-logo-strip',
-  imports: [RuBlock, RuMarquee, RuIcon],
+  selector: 'ruby-logo-strip',
+  imports: [RubyBlock, RubyMarquee, RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [RU_BLOCK_OPTIONS],
-  host: { class: 'ru-logo-strip' },
+  hostDirectives: [RUBY_BLOCK_OPTIONS],
+  host: { class: 'ruby-logo-strip' },
   template: `
-    <ru-block [options]="options">
-      <ng-container ngProjectAs="[ruBlockHead]"><ng-content select="[ruBlockHead]" /></ng-container>
-      <ru-marquee [speed]="speed()">
+    <ruby-block [options]="options">
+      <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
+      <ruby-marquee [speed]="speed()">
         @for (logo of logos(); track logo.label) {
-          <span class="ru-logo">
+          <span class="ruby-logo">
             @if (logo.icon) {
-              <ru-icon [icon]="logo.icon" />
+              <ruby-icon [icon]="logo.icon" />
             }
             {{ logo.label }}
           </span>
         }
-      </ru-marquee>
-    </ru-block>
+      </ruby-marquee>
+    </ruby-block>
   `,
   styleUrl: './quotes.scss',
 })
-export class RuLogoStrip {
-  readonly logos = input.required<readonly RuLogo[]>();
+export class RubyLogoStrip {
+  readonly logos = input.required<readonly RubyLogo[]>();
   readonly speed = input(32, { transform: numberAttribute });
 
-  protected readonly options = inject(RuBlockOptions);
+  protected readonly options = inject(RubyBlockOptions);
 }
 
 /**
  * Testimonials: quote cards in two rows that loop in opposite directions. Pointing at a row eases
  * it to a stop. Takes the shared block heading.
  *
- *   <ru-quotes heading="Teams ship with it" [quotes]="quotes" />
+ *   <ruby-quotes heading="Teams ship with it" [quotes]="quotes" />
  */
 @Component({
-  selector: 'ru-quotes',
-  imports: [RuBlock, RuMarquee, RuAvatar, RuCard],
+  selector: 'ruby-quotes',
+  imports: [RubyBlock, RubyMarquee, RubyAvatar, RubyCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [RU_BLOCK_OPTIONS],
-  host: { class: 'ru-quotes' },
+  hostDirectives: [RUBY_BLOCK_OPTIONS],
+  host: { class: 'ruby-quotes' },
   template: `
-    <ru-block [options]="options">
-      <ng-container ngProjectAs="[ruBlockHead]"><ng-content select="[ruBlockHead]" /></ng-container>
-      <div class="ru-quotes-rows">
+    <ruby-block [options]="options">
+      <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
+      <div class="ruby-quotes-rows">
         @for (row of rows(); track $index) {
-          <ru-marquee class="ru-quotes-row" [speed]="speed()" [reverse]="$odd">
+          <ruby-marquee class="ruby-quotes-row" [speed]="speed()" [reverse]="$odd">
             @for (q of row; track q.name) {
-              <ru-card class="ru-quote-card">
+              <ruby-card class="ruby-quote-card">
                 <figure>
                   <blockquote>{{ q.text }}</blockquote>
                   <figcaption>
-                    <ru-avatar [name]="q.name" [src]="q.avatar" [size]="28" />
+                    <ruby-avatar [name]="q.name" [src]="q.avatar" [size]="28" />
                     <span><b>{{ q.name }}</b>{{ q.role }}</span>
                   </figcaption>
                 </figure>
-              </ru-card>
+              </ruby-card>
             }
-          </ru-marquee>
+          </ruby-marquee>
         }
       </div>
-    </ru-block>
+    </ruby-block>
   `,
   styleUrl: './quotes.scss',
 })
-export class RuQuotes {
-  readonly quotes = input.required<readonly RuQuote[]>();
+export class RubyQuotes {
+  readonly quotes = input.required<readonly RubyQuote[]>();
   readonly speed = input(24, { transform: numberAttribute });
 
-  protected readonly options = inject(RuBlockOptions);
+  protected readonly options = inject(RubyBlockOptions);
   /** Two rows, each long enough to loop. */
   protected readonly rows = computed(() => {
     const q = this.quotes();

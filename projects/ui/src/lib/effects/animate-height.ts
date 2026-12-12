@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 
 /**
  * Held for the whole tween. Only the height moves, so only y clips, and the clip edge sits a focus
@@ -16,7 +16,7 @@ function heightTween(el: HTMLElement): Keyframe {
 const isShapeAttr = (r: MutationRecord) =>
   r.type === 'attributes' &&
   r.target instanceof SVGElement &&
-  (r.target.tagName.toLowerCase() !== 'svg' || !!r.target.closest('.ru-shape, .ru-shape-ring'));
+  (r.target.tagName.toLowerCase() !== 'svg' || !!r.target.closest('.ruby-shape, .ruby-shape-ring'));
 
 /**
  * An attribute that ended the batch with the value it started with. ng-primitives rewrites its size
@@ -29,7 +29,7 @@ const isUndone = (r: MutationRecord, batch: MutationRecord[]) =>
     (r.target as Element).getAttribute(r.attributeName!);
 
 /** A removed child, cloned so it can fade out where it was while the space closes. */
-const GHOST = 'ru-leave-ghost';
+const GHOST = 'ruby-leave-ghost';
 const isGhost = (n: Node) => n instanceof Element && n.classList.contains(GHOST);
 const onlyGhosts = (r: MutationRecord) =>
   r.type === 'childList' && [...r.addedNodes, ...r.removedNodes].every((n) => isGhost(n));
@@ -47,12 +47,12 @@ interface Box {
  * children fade out in place while the space closes over them. Width changes
  * (a window resize) apply at once. At Instant nothing animates.
  *
- *   <div ruAnimateHeight>@if (error()) { <p>{{ error() }}</p> }</div>
+ *   <div rubyAnimateHeight>@if (error()) { <p>{{ error() }}</p> }</div>
  */
-@Directive({ selector: '[ruAnimateHeight]' })
-export class RuAnimateHeight {
+@Directive({ selector: '[rubyAnimateHeight]' })
+export class RubyAnimateHeight {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private height = 0;
   private width = 0;
   private anim?: Animation;
@@ -79,7 +79,7 @@ export class RuAnimateHeight {
       });
       const watch = (nodes: Iterable<Node>) => {
         for (const n of nodes) {
-          if (!(n instanceof Element) || n.matches('.ru-shape, .ru-shape-ring')) continue;
+          if (!(n instanceof Element) || n.matches('.ruby-shape, .ruby-shape-ring')) continue;
           if (getComputedStyle(n).display === 'contents') watch(n.children);
           else resize.observe(n);
         }
@@ -142,7 +142,7 @@ export class RuAnimateHeight {
         { height: `${from}px`, ...hold },
         { height: `${height}px`, ...hold },
       ],
-      { duration: this.motion.ms(RU_DURATION.move), easing: RU_EASE.out },
+      { duration: this.motion.ms(RUBY_DURATION.move), easing: RUBY_EASE.out },
     );
   }
 
@@ -191,8 +191,8 @@ export class RuAnimateHeight {
       this.host.append(ghost);
       ghost
         .animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(2px)' }], {
-          duration: this.motion.ms(RU_DURATION.hover),
-          easing: RU_EASE.out,
+          duration: this.motion.ms(RUBY_DURATION.hover),
+          easing: RUBY_EASE.out,
           fill: 'forwards',
         })
         .finished.then(() => ghost.remove(), () => ghost.remove());
@@ -209,7 +209,7 @@ export class RuAnimateHeight {
             { opacity: 0, transform: 'translateY(-4px)', filter: 'blur(2px)' },
             { opacity: 1, transform: 'none', filter: 'blur(0)' },
           ],
-          { duration: this.motion.ms(RU_DURATION.enter), easing: RU_EASE.out },
+          { duration: this.motion.ms(RUBY_DURATION.enter), easing: RUBY_EASE.out },
         ),
       );
   }

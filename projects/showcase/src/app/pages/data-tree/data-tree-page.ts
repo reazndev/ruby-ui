@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RuTree, RuTreeNode, ruFileText, ruImage, ruCode } from '@reazndev/ruby-ui';
+import { RubyTree, RubyTreeNode, rubyFileText, rubyImage, rubyCode } from '@reazndev/ruby-ui';
 import { SC_KIT } from '../../kit/kit';
 
-const FILES: RuTreeNode[] = [
+const FILES: RubyTreeNode[] = [
   {
     label: 'projects',
     open: true,
@@ -11,37 +11,37 @@ const FILES: RuTreeNode[] = [
         label: 'ui',
         open: true,
         children: [
-          { label: 'public-api.ts', icon: ruCode, meta: '2 KB' },
+          { label: 'public-api.ts', icon: rubyCode, meta: '2 KB' },
           {
             label: 'lib',
             open: true,
             children: [
-              { label: 'table.ts', icon: ruCode, meta: '6 KB' },
-              { label: 'tree.ts', icon: ruCode, meta: '4 KB' },
-              { label: 'code.scss', icon: ruCode, meta: '5 KB' },
+              { label: 'table.ts', icon: rubyCode, meta: '6 KB' },
+              { label: 'tree.ts', icon: rubyCode, meta: '4 KB' },
+              { label: 'code.scss', icon: rubyCode, meta: '5 KB' },
             ],
           },
-          { label: 'styles', children: [{ label: 'tokens.scss', icon: ruCode }, { label: 'theme.scss', icon: ruCode }] },
+          { label: 'styles', children: [{ label: 'tokens.scss', icon: rubyCode }, { label: 'theme.scss', icon: rubyCode }] },
         ],
       },
-      { label: 'showcase', children: [{ label: 'main.ts', icon: ruCode }, { label: 'logo.png', icon: ruImage }] },
+      { label: 'showcase', children: [{ label: 'main.ts', icon: rubyCode }, { label: 'logo.png', icon: rubyImage }] },
     ],
   },
-  { label: 'docs', children: [{ label: 'design.md', icon: ruFileText }, { label: 'motion.md', icon: ruFileText }] },
-  { label: 'README.md', icon: ruFileText, meta: '1 KB' },
+  { label: 'docs', children: [{ label: 'design.md', icon: rubyFileText }, { label: 'motion.md', icon: rubyFileText }] },
+  { label: 'README.md', icon: rubyFileText, meta: '1 KB' },
 ];
 
 @Component({
   selector: 'sc-data-tree-page',
-  imports: [SC_KIT, RuTree],
+  imports: [SC_KIT, RubyTree],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Tree" lede="Folders open with arrows or a click.">
       <sc-section title="Indent guides">
-        <ru-tree class="demo" [nodes]="files" [(selected)]="a" aria-label="Files" />
+        <ruby-tree class="demo" [nodes]="files" [(selected)]="a" aria-label="Files" />
       </sc-section>
       <sc-section title="Nothing selected, folders closed">
-        <ru-tree class="demo" [nodes]="closed" [(selected)]="b" aria-label="Closed files" />
+        <ruby-tree class="demo" [nodes]="closed" [(selected)]="b" aria-label="Closed files" />
       </sc-section>
     </sc-page>
   `,
@@ -50,6 +50,6 @@ const FILES: RuTreeNode[] = [
 export class DataTreePage {
   protected readonly files = FILES;
   protected readonly closed = FILES.map(({ open, ...node }) => node);
-  protected readonly a = signal<RuTreeNode | null>(FILES[0].children![0].children![1].children![0]);
-  protected readonly b = signal<RuTreeNode | null>(null);
+  protected readonly a = signal<RubyTreeNode | null>(FILES[0].children![0].children![1].children![0]);
+  protected readonly b = signal<RubyTreeNode | null>(null);
 }

@@ -11,21 +11,21 @@ import {
 
 /** Holds the global CSS of every effect. Never rendered; creating it registers the styles. */
 @Component({
-  selector: 'ru-effects-styles',
+  selector: 'ruby-effects-styles',
   template: '',
   styleUrl: './effects.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class RuEffectsStyles {}
+class RubyEffectsStyles {}
 
 @Injectable({ providedIn: 'root' })
-class RuEffectsStyleLoader {
+class RubyEffectsStyleLoader {
   private readonly injector = inject(EnvironmentInjector);
-  private ref?: ComponentRef<RuEffectsStyles>;
+  private ref?: ComponentRef<RubyEffectsStyles>;
 
   load(): void {
-    this.ref ??= createComponent(RuEffectsStyles, { environmentInjector: this.injector });
+    this.ref ??= createComponent(RubyEffectsStyles, { environmentInjector: this.injector });
   }
 }
 
@@ -34,5 +34,5 @@ class RuEffectsStyleLoader {
  * calls this from its constructor (the same trick the CDK uses for its own structural CSS).
  */
 export function loadEffectStyles(): void {
-  inject(RuEffectsStyleLoader).load();
+  inject(RubyEffectsStyleLoader).load();
 }

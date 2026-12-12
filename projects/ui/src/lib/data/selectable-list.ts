@@ -14,7 +14,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { ngpListbox, ngpListboxOption, provideListboxOptionState, provideListboxState } from 'ng-primitives/listbox';
-import { RuFuse } from '../foundations/fuse';
+import { RubyCheckMark } from '../choice/check-mark';
+import { RubyFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions/hover-zone';
 
 /**
@@ -23,40 +24,40 @@ import { hoverZone } from '../foundations/interactions/hover-zone';
  * - `check`: a small check box leads each row; selected rows share one accent tint.
  * - `thumb`: selected rows share one sunken pill.
  */
-export type RuSelectableLook = 'check' | 'thumb';
+export type RubySelectableLook = 'check' | 'thumb';
 
 /**
  * A list with keyboard selection and multi-select, on ng-primitives' listbox.
  *
- *   <ru-selectable-list [(value)]="picked" aria-label="Files">
- *     @for (f of files; track f.id) { <div ruOption [value]="f.id">{{ f.name }}</div> }
- *   </ru-selectable-list>
+ *   <ruby-selectable-list [(value)]="picked" aria-label="Files">
+ *     @for (f of files; track f.id) { <div rubyOption [value]="f.id">{{ f.name }}</div> }
+ *   </ruby-selectable-list>
  *
  * Click toggles a row, Shift-click selects the range from the last clicked row, arrows move,
  * Shift+arrows extend, Space toggles, Ctrl/⌘+A selects all and Escape clears. Neighbouring
- * selected rows fuse behind the list via `ru-fuse`.
+ * selected rows fuse behind the list via `ruby-fuse`.
  */
 @Component({
-  selector: 'ru-selectable-list',
-  imports: [RuFuse],
+  selector: 'ruby-selectable-list',
+  imports: [RubyFuse],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxState()],
   host: {
-    class: 'ru-selectable',
+    class: 'ruby-selectable',
     '[attr.data-look]': 'look()',
     '(keydown)': 'onKeydown($event)',
   },
   template: `
-    <ru-fuse [items]="rows()" [on]="selected()" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
+    <ruby-fuse [items]="rows()" [on]="selected()" [paint]="look() === 'thumb' ? 'well' : 'tint'" />
     <ng-content />
   `,
   styleUrl: './selectable-list.scss',
 })
-export class RuSelectableList<T = unknown> {
+export class RubySelectableList<T = unknown> {
   readonly value = model<T[]>([]);
   readonly multiple = input(true, { transform: booleanAttribute });
-  readonly look = input<RuSelectableLook>('check');
+  readonly look = input<RubySelectableLook>('check');
 
   private readonly listbox = ngpListbox<T>({
     mode: computed(() => (this.multiple() ? 'multiple' : 'single')),
@@ -64,7 +65,7 @@ export class RuSelectableList<T = unknown> {
     onValueChange: (v) => this.value.set(v),
   });
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly options = contentChildren(RuOption, { descendants: true });
+  private readonly options = contentChildren(RubyOption, { descendants: true });
   protected readonly rows = computed(() => this.options().map((o) => o.host));
   protected readonly selected = computed(() => this.options().map((o) => o.state.selected()));
   /** A range runs from the anchor; `base` is what was selected before the range started. */
@@ -74,7 +75,7 @@ export class RuSelectableList<T = unknown> {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const zone = hoverZone(this.host, '.ru-option');
+      const zone = hoverZone(this.host, '.ruby-option');
       // Capture phase, so a Shift-click selects the range before the option toggles itself.
       const click = (e: MouseEvent) => this.onClick(e);
       this.host.addEventListener('click', click, { capture: true });
@@ -85,7 +86,7 @@ export class RuSelectableList<T = unknown> {
     });
   }
 
-  private optionAt(el: Element | null): RuOption<T> | undefined {
+  private optionAt(el: Element | null): RubyOption<T> | undefined {
     return el ? this.options().find((o) => o.host === el) : undefined;
   }
 
@@ -119,7 +120,7 @@ export class RuSelectableList<T = unknown> {
   }
 
   private onClick(event: MouseEvent): void {
-    const option = this.optionAt((event.target as Element).closest('.ru-option'));
+    const option = this.optionAt((event.target as Element).closest('.ruby-option'));
     if (!option || option.disabled() || !this.multiple()) return;
     if (event.shiftKey && this.anchor !== undefined) {
       event.stopPropagation();
@@ -155,40 +156,39 @@ export class RuSelectableList<T = unknown> {
 }
 
 /**
- * One row of a selectable list. `[ruOptionLead]` (an avatar or icon) sits before the label and
- * `[ruMeta]` on the right. For a two-line row, mark the title `[ruOptionLabel]` and the second
- * line `[ruOptionHint]`. Typeahead matches the `[ruOptionLabel]` text, or the whole label when
+ * One row of a selectable list. `[rubyOptionLead]` (an avatar or icon) sits before the label and
+ * `[rubyMeta]` on the right. For a two-line row, mark the title `[rubyOptionLabel]` and the second
+ * line `[rubyOptionHint]`. Typeahead matches the `[rubyOptionLabel]` text, or the whole label when
  * there is none, never the lead or the meta.
  *
- *   <div ruOption [value]="file.id">{{ file.name }} <span ruMeta>2 KB</span></div>
- *   <div ruOption [value]="c.id">
- *     <ru-avatar ruOptionLead [name]="c.name" />
- *     <span ruOptionLabel>{{ c.name }}</span><span ruOptionHint>{{ c.preview }}</span>
+ *   <div rubyOption [value]="file.id">{{ file.name }} <span rubyMeta>2 KB</span></div>
+ *   <div rubyOption [value]="c.id">
+ *     <ruby-avatar rubyOptionLead [name]="c.name" />
+ *     <span rubyOptionLabel>{{ c.name }}</span><span rubyOptionHint>{{ c.preview }}</span>
  *   </div>
  */
 @Component({
-  selector: '[ruOption]',
+  selector: '[rubyOption]',
+  imports: [RubyCheckMark],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [provideListboxOptionState()],
   // ng-primitives sets no aria-selected; some readers only say "not selected" when it is explicit.
-  host: { class: 'ru-option', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
+  host: { class: 'ruby-option', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
   template: `
     @if (list.look() === 'check') {
       <!-- Single select gets a bare check mark: a box would promise more than one pick. -->
-      <span class="ru-option-check" [attr.data-mark]="list.multiple() ? null : ''" aria-hidden="true">
-        <svg viewBox="0 0 16 16" focusable="false"><path pathLength="1" d="M4.6 8.4 7 10.8 11.4 5.6" /></svg>
-      </span>
+      <ruby-check-mark [checked]="state.selected()" [bare]="!list.multiple()" />
     }
-    <ng-content select="[ruOptionLead]" />
-    <span #label class="ru-option-label"><ng-content /></span>
-    <ng-content select="[ruMeta]" />
+    <ng-content select="[rubyOptionLead]" />
+    <span #label class="ruby-option-label"><ng-content /></span>
+    <ng-content select="[rubyMeta]" />
   `,
 })
-export class RuOption<T = unknown> {
+export class RubyOption<T = unknown> {
   readonly value = input.required<T>();
   readonly disabled = input(false, { transform: booleanAttribute });
-  protected readonly list: RuSelectableList<T> = inject(RuSelectableList);
+  protected readonly list: RubySelectableList<T> = inject(RubySelectableList);
   private readonly label = viewChild.required<ElementRef<HTMLElement>>('label');
   /** @internal */
   readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -199,7 +199,9 @@ export class RuOption<T = unknown> {
     // ng-primitives reads the whole row's text; the lead (avatar initials) and meta would pollute it.
     this.state.getLabel = () => {
       const label = this.label().nativeElement;
-      return (label.querySelector('[ruOptionLabel]') ?? label).textContent?.trim() ?? '';
+      return (label.querySelector('[rubyOptionLabel]') ?? label).textContent?.trim() ?? '';
     };
   }
 }
+
+export const RubySelectableListImports = [RubySelectableList, RubyOption] as const;

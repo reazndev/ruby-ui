@@ -24,10 +24,10 @@ import {
   provideRangeSliderState,
   provideSliderState,
 } from 'ng-primitives/slider';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { RuFormControl, provideValueAccessor } from './form-control';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyFormControl, provideValueAccessor } from './form-control';
 
 /** Space kept between the value and a grip or the end of the fill. */
 const GAP = 6;
@@ -50,7 +50,7 @@ interface Metrics {
     '(keyup)': 'repeating.set(false)',
   },
 })
-export abstract class RuSliderBase<T> extends RuFormControl<T> {
+export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   readonly min = input(0, { transform: numberAttribute });
   readonly max = input(100, { transform: numberAttribute });
   readonly step = input(1, { transform: numberAttribute });
@@ -143,27 +143,27 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
  * rolls as it changes, white over the fill and grey over the well; when the fill is too short to
  * hold it, the value moves out beside the fill. Press anywhere on the bar and drag:
  *
- *   <ru-slider [(value)]="volume" label="Volume" />
- *   <ru-slider min="0" max="10" formControlName="level" label="Level" />
+ *   <ruby-slider [(value)]="volume" label="Volume" />
+ *   <ruby-slider min="0" max="10" formControlName="level" label="Level" />
  *
  * Track −1, ruby fill +1. Works with signal forms (`value` model), reactive and template forms.
  * Dragging, keys and ARIA come from ng-primitives' slider.
  */
 @Component({
-  selector: 'ru-slider',
-  imports: [NgpSliderTrack, NgpSliderRange, NgpSliderThumb, RuShape, RuLayer, RuSlidingNumber],
+  selector: 'ruby-slider',
+  imports: [NgpSliderTrack, NgpSliderRange, NgpSliderThumb, RubyShape, RubyLayer, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideSliderState(), provideValueAccessor(() => RuSlider)],
-  host: { class: 'ru-slider', '[style.--readout-x]': 'readoutX()' },
+  providers: [provideSliderState(), provideValueAccessor(() => RubySlider)],
+  host: { class: 'ruby-slider', '[style.--readout-x]': 'readoutX()' },
   template: `
-    <div class="well" ruShape ruLayer="-1">
+    <div class="well" rubyShape rubyLayer="-1">
       <div #track class="track" ngpSliderTrack (pointerdown)="pressTrack($event)">
         <span class="readout" data-measure aria-hidden="true">
-          <ru-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+          <ruby-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
         </span>
-        <div class="fill" ngpSliderRange ruShape ruLayer="1" ruPaint="primary">
+        <div class="fill" ngpSliderRange rubyShape rubyLayer="1" rubyPaint="primary">
           <span class="readout" aria-hidden="true">
-            <ru-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+            <ruby-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
           </span>
         </div>
         <span
@@ -179,7 +179,7 @@ export abstract class RuSliderBase<T> extends RuFormControl<T> {
   `,
   styleUrl: './slider.scss',
 })
-export class RuSlider extends RuSliderBase<number> {
+export class RubySlider extends RubySliderBase<number> {
   readonly value = model(0);
 
   protected readonly control = this.value;
@@ -211,24 +211,24 @@ export class RuSlider extends RuSliderBase<number> {
  * shows its value in a tip over its grip while it is hovered, focused or dragged; when the ends
  * are too close for two tips, one tip shows both values:
  *
- *   <ru-range-slider [(value)]="price" min="0" max="500" step="10" label="Price" />
+ *   <ruby-range-slider [(value)]="price" min="0" max="500" step="10" label="Price" />
  */
 @Component({
-  selector: 'ru-range-slider',
-  imports: [NgpRangeSliderTrack, NgpRangeSliderThumb, RuShape, RuLayer, RuSlidingNumber],
+  selector: 'ruby-range-slider',
+  imports: [NgpRangeSliderTrack, NgpRangeSliderThumb, RubyShape, RubyLayer, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideRangeSliderState(), provideValueAccessor(() => RuRangeSlider)],
+  providers: [provideRangeSliderState(), provideValueAccessor(() => RubyRangeSlider)],
   host: {
-    class: 'ru-slider ru-range-slider',
+    class: 'ruby-slider ruby-range-slider',
     '[attr.data-merged]': 'merged() ? "" : null',
     '[style.--low]': 'percent(value()[0])',
     '[style.--high]': 'percent(value()[1])',
     '[style.--both-x]': 'bothX()',
   },
   template: `
-    <div class="well" ruShape ruLayer="-1">
+    <div class="well" rubyShape rubyLayer="-1">
       <div #track class="track" ngpRangeSliderTrack (pointerdown)="pressTrack($event)">
-        <div class="fill" ruShape ruLayer="1" ruPaint="primary"></div>
+        <div class="fill" rubyShape rubyLayer="1" rubyPaint="primary"></div>
         @for (end of ends; track end.index) {
           <span
             class="thumb"
@@ -241,21 +241,21 @@ export class RuSlider extends RuSliderBase<number> {
             (ngpRangeSliderThumbDragEnd)="dragEnd()"
           >
             <span class="tip" data-measure aria-hidden="true">
-              <ru-sliding-number [value]="value()[end.index]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+              <ruby-sliding-number [value]="value()[end.index]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
             </span>
           </span>
         }
         <span class="tip both" data-measure aria-hidden="true">
-          <ru-sliding-number [value]="value()[0]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+          <ruby-sliding-number [value]="value()[0]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
           –
-          <ru-sliding-number [value]="value()[1]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
+          <ruby-sliding-number [value]="value()[1]" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
         </span>
       </div>
     </div>
   `,
   styleUrl: './slider.scss',
 })
-export class RuRangeSlider extends RuSliderBase<[number, number]> {
+export class RubyRangeSlider extends RubySliderBase<[number, number]> {
   readonly value = model<[number, number]>([0, 100]);
 
   protected readonly control = this.value;
@@ -306,3 +306,5 @@ export class RuRangeSlider extends RuSliderBase<[number, number]> {
     });
   }
 }
+
+export const RubySliderImports = [RubySlider, RubyRangeSlider] as const;

@@ -1,8 +1,8 @@
 ---
 name: Line chart
 group: Charts
-classes: [RuLineChart]
-selectors: [ru-line-chart]
+classes: [RubyLineChart]
+selectors: [ruby-line-chart]
 showcase: /chart-line
 summary: A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat
 layer: none
@@ -26,18 +26,18 @@ crosshair that snaps to the nearest point, and the legend toggles series.
 ## Quick start
 
 ```ts
-import { RuCard, RuLineChart } from '@reazndev/ruby-ui';
-// imports: [RuCard, RuLineChart]
+import { RubyCardImports, RubyLineChart } from '@reazndev/ruby-ui';
+// imports: [RubyCardImports, RubyLineChart]
 
 labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 requests = [120, 180, 150, 210, 190];
 ```
 
 ```html
-<ru-card>
+<ruby-card>
   <span>Requests</span>
-  <ru-line-chart [labels]="labels" [series]="[{ name: 'Requests', values: requests }]" aria-label="Requests per day" />
-</ru-card>
+  <ruby-line-chart [labels]="labels" [series]="[{ name: 'Requests', values: requests }]" aria-label="Requests per day" />
+</ruby-card>
 ```
 
 ## API
@@ -45,7 +45,7 @@ requests = [120, 180, 150, 210, 190];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-line-chart` | `labels: readonly RuChartLabel[] = required`<br>`series: readonly RuChartSeries[] = required` |
+| `ruby-line-chart` | `aria-label: string \| undefined = undefined`<br>`state: 'ready' \| 'loading' \| 'empty' \| 'error' = 'ready'`<br>`mini: boolean = false`<br>`format: Intl.NumberFormatOptions = –`<br>`[(active)]: number \| null = null`<br>`labels: readonly RubyChartLabel[] = required`<br>`series: readonly RubyChartSeries[] = required` |
 <!-- api:end -->
 
 ## Options
@@ -67,13 +67,13 @@ Only the first visible series gets the faint fill. Lines stay bare so they don't
 
 ```html
 <!-- Dates make a time axis; a new range morphs it -->
-<ru-line-chart [labels]="dates()" [series]="series()" aria-label="Requests per day" />
+<ruby-line-chart [labels]="dates()" [series]="series()" aria-label="Requests per day" />
 
 <!-- Compact numbers on the axis and in the tooltip -->
-<ru-line-chart [labels]="labels" [series]="series" [format]="{ notation: 'compact' }" aria-label="Tokens per day" />
+<ruby-line-chart [labels]="labels" [series]="series" [format]="{ notation: 'compact' }" aria-label="Tokens per day" />
 
 <!-- Sparkline inside a stat -->
-<ru-line-chart mini [labels]="labels" [series]="[{ name: 'Latency', values: latency }]" aria-label="Latency trend" />
+<ruby-line-chart mini [labels]="labels" [series]="[{ name: 'Latency', values: latency }]" aria-label="Latency trend" />
 ```
 
 ## Design advice

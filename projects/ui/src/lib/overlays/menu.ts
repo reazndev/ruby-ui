@@ -26,60 +26,60 @@ import {
   provideMenuConfig,
 } from 'ng-primitives/menu';
 import { NgpPlacement, injectOverlay } from 'ng-primitives/portal';
-import { RuIndicator } from '../foundations/indicator';
+import { RubyIndicator } from '../foundations/indicator';
 import { hoverZone } from '../foundations/interactions';
-import { RU_BOUNCE, RU_DURATION, RU_EASE, RuMotion, RuSpring } from '../foundations/motion/motion';
-import { RuLayer, RuShape, RuShapeAnimator, ShapeKind } from '../foundations/shape';
-import { RuBreakpoints } from '../services/breakpoints';
-import { RuIcon } from '../icons/icon';
-import { ruCheck } from '../icons/icons';
+import { RUBY_BOUNCE, RUBY_DURATION, RUBY_EASE, RubyMotion, RubySpring } from '../foundations/motion/motion';
+import { RubyLayer, RubyShape, RubyShapeAnimator, ShapeKind } from '../foundations/shape';
+import { RubyBreakpoints } from '../services/breakpoints';
+import { RubyIcon } from '../icons/icon';
+import { rubyCheck } from '../icons/icons';
 import { floatConfig, floatMotion } from './float';
 import { FusedPart, fusedPart, fusedShape } from './menu-fuse';
 
 /**
  * Opens a menu from this element (click, Enter, Space, ArrowDown).
  *
- *   <button [ruMenuTrigger]="menu">Options</button>
- *   <ng-template #menu><ru-menu>…items…</ru-menu></ng-template>
+ *   <button [rubyMenuTrigger]="menu">Options</button>
+ *   <ng-template #menu><ruby-menu>…items…</ruby-menu></ng-template>
  */
 @Directive({
-  selector: '[ruMenuTrigger]',
-  exportAs: 'ruMenuTrigger',
+  selector: '[rubyMenuTrigger]',
+  exportAs: 'rubyMenuTrigger',
   providers: [floatConfig(provideMenuConfig, { offset: 6 })],
   hostDirectives: [
     {
       directive: NgpMenuTrigger,
       inputs: [
-        'ngpMenuTrigger: ruMenuTrigger',
-        'ngpMenuTriggerPlacement: ruMenuTriggerPlacement',
-        'ngpMenuTriggerOffset: ruMenuTriggerOffset',
-        'ngpMenuTriggerDisabled: ruMenuTriggerDisabled',
-        'ngpMenuTriggerContext: ruMenuTriggerContext',
+        'ngpMenuTrigger: rubyMenuTrigger',
+        'ngpMenuTriggerPlacement: rubyMenuTriggerPlacement',
+        'ngpMenuTriggerOffset: rubyMenuTriggerOffset',
+        'ngpMenuTriggerDisabled: rubyMenuTriggerDisabled',
+        'ngpMenuTriggerContext: rubyMenuTriggerContext',
       ],
     },
   ],
 })
-export class RuMenuTrigger {}
+export class RubyMenuTrigger {}
 
 /**
- * Opens a submenu from a menu item on hover intent, ArrowRight or Enter. Put it next to `ruMenuItem`.
+ * Opens a submenu from a menu item on hover intent, ArrowRight or Enter. Put it next to `rubyMenuItem`.
  * The submenu sits flush against the menu with its first row level with this one, so the two
- * surfaces fuse into one (see `ru-menu`). On phones (below the `mobile` breakpoint) it opens under
+ * surfaces fuse into one (see `ruby-menu`). On phones (below the `mobile` breakpoint) it opens under
  * its row instead, inside the menu, which makes room for it.
  */
 @Directive({
-  selector: '[ruSubmenuTrigger]',
-  hostDirectives: [{ directive: NgpSubmenuTrigger, inputs: ['ngpSubmenuTrigger: ruSubmenuTrigger'] }],
-  host: { class: 'ru-menu-sub' },
+  selector: '[rubySubmenuTrigger]',
+  hostDirectives: [{ directive: NgpSubmenuTrigger, inputs: ['ngpSubmenuTrigger: rubySubmenuTrigger'] }],
+  host: { class: 'ruby-menu-sub' },
 })
-export class RuSubmenuTrigger {
+export class RubySubmenuTrigger {
   /** The side the submenu opens on, from a desktop width up. */
-  readonly placement = input<NgpPlacement>('right-start', { alias: 'ruSubmenuTriggerPlacement' });
+  readonly placement = input<NgpPlacement>('right-start', { alias: 'rubySubmenuTriggerPlacement' });
 
   constructor() {
     const state = injectSubmenuTriggerState();
     const row: HTMLElement = inject(ElementRef).nativeElement;
-    const inline = inject(RuBreakpoints).isMobile;
+    const inline = inject(RubyBreakpoints).isMobile;
     afterRenderEffect(() => {
       if (inline()) {
         state().setPlacement('bottom-start');
@@ -90,7 +90,7 @@ export class RuSubmenuTrigger {
       // The row is inset by the menu's padding; step out by as much so the panels touch, and along
       // by as much so the submenu's first row (or last, when floating-ui aligns it to the end) lines
       // up with this one.
-      const surface = row.closest('.ru-float-surface');
+      const surface = row.closest('.ruby-float-surface');
       if (!surface) return;
       const pad = getComputedStyle(surface);
       state().setPlacement(this.placement());
@@ -102,22 +102,22 @@ export class RuSubmenuTrigger {
 
 /** Opens a context menu on right-click or long press, at the pointer. */
 @Directive({
-  selector: '[ruContextMenuTrigger]',
+  selector: '[rubyContextMenuTrigger]',
   providers: [floatConfig(provideContextMenuConfig, { offset: 2 })],
   hostDirectives: [
     {
       directive: NgpContextMenuTrigger,
       inputs: [
-        'ngpContextMenuTrigger: ruContextMenuTrigger',
-        'ngpContextMenuTriggerDisabled: ruContextMenuTriggerDisabled',
-        'ngpContextMenuTriggerContext: ruContextMenuTriggerContext',
+        'ngpContextMenuTrigger: rubyContextMenuTrigger',
+        'ngpContextMenuTriggerDisabled: rubyContextMenuTriggerDisabled',
+        'ngpContextMenuTriggerContext: rubyContextMenuTriggerContext',
       ],
     },
   ],
 })
-export class RuContextMenuTrigger {}
+export class RubyContextMenuTrigger {}
 
-const ITEMS = '.ru-menu-item';
+const ITEMS = '.ruby-menu-item';
 
 /** A submenu opened inside its parent's surface, in the gap its row makes under itself. */
 interface InlineRoom {
@@ -127,39 +127,39 @@ interface InlineRoom {
   /** The gaps its own open submenus add to it. */
   nested: number;
   /** 0 closed … 1 open. */
-  readonly spring: RuSpring;
+  readonly spring: RubySpring;
   stop: () => void;
 }
 
 /**
- * The panel logic shared by `ru-menu` and `ru-context-menu`: one highlight that follows the pointer
+ * The panel logic shared by `ruby-menu` and `ruby-context-menu`: one highlight that follows the pointer
  * (nearest item, so gaps are never dead) and keyboard focus, and springs between items; and the
  * fused surface, where every open submenu grows out of the root menu's shape instead of floating
  * as a second card.
  */
 @Directive()
-abstract class RuMenuPanel {
+abstract class RubyMenuPanel {
   /** The highlighted item. */
   protected readonly active = signal<HTMLElement | null>(null);
   /** The surface's outline: this panel, plus the submenus fused into it when this is the root. */
   protected readonly surfaceShape: ShapeKind = (ctx) => fusedShape(ctx, this.surfaceEl().nativeElement, this.parts);
 
-  private readonly surface = viewChild.required('surface', { read: RuShape });
+  private readonly surface = viewChild.required('surface', { read: RubyShape });
   private readonly surfaceEl = viewChild.required<ElementRef<HTMLElement>>('surface');
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
   private readonly overlay = injectOverlay();
-  private readonly motion = inject(RuMotion);
-  private readonly animator = inject(RuShapeAnimator);
+  private readonly motion = inject(RubyMotion);
+  private readonly animator = inject(RubyShapeAnimator);
   private readonly focusMonitor = inject(FocusMonitor);
-  private readonly inline = inject(RuBreakpoints).isMobile;
-  private readonly parent = inject(RuMenuPanel, { optional: true, skipSelf: true });
+  private readonly inline = inject(RubyBreakpoints).isMobile;
+  private readonly parent = inject(RubyMenuPanel, { optional: true, skipSelf: true });
   /** Phones: the gap this submenu fills under its row in the parent (see `openInline`). */
   private room: InlineRoom | null = null;
   /** Replays the rows' arrival when a submenu grows back after a cancelled close. */
   private arrival: (() => void) | null = null;
   /** The menu whose surface draws the whole chain of open submenus. */
-  private readonly root: RuMenuPanel = this.parent?.root ?? this;
+  private readonly root: RubyMenuPanel = this.parent?.root ?? this;
   /** Submenus fused into this (root) panel, open or folding away. */
   private readonly parts: FusedPart[] = [];
 
@@ -185,10 +185,10 @@ abstract class RuMenuPanel {
     afterRenderEffect(() => {
       if (this.overlay.isClosing() === closing) return;
       closing = !closing;
-      focusWasInside = closing && !!host.ownerDocument.activeElement?.closest('.ru-menu');
+      focusWasInside = closing && !!host.ownerDocument.activeElement?.closest('.ruby-menu');
       if (part) this.root.fold(part, closing);
       if (closing) return this.closeInline();
-      if (this.room) this.slideRoom(1, RU_DURATION.enter);
+      if (this.room) this.slideRoom(1, RUBY_DURATION.enter);
     });
     // The exit's fade ends the moment ng-primitives drops data-exit, so the rows arrive again as
     // the surface grows back; observed rather than an effect, which would show them for a frame.
@@ -274,8 +274,8 @@ abstract class RuMenuPanel {
     host.setAttribute('data-fused', '');
     host.setAttribute('data-inline', '');
     host.style.setProperty('--menu-inline-width', `${row.offsetWidth}px`);
-    this.room = { row, height: host.offsetHeight, nested: 0, spring: new RuSpring(0, RU_BOUNCE.calm), stop: () => {} };
-    this.slideRoom(1, RU_DURATION.enter);
+    this.room = { row, height: host.offsetHeight, nested: 0, spring: new RubySpring(0, RUBY_BOUNCE.calm), stop: () => {} };
+    this.slideRoom(1, RUBY_DURATION.enter);
     this.arrival = () => this.arrive(row, 'translateY(-6px)');
     this.arrival();
     return true;
@@ -285,7 +285,7 @@ abstract class RuMenuPanel {
   private closeInline(): void {
     const room = this.room;
     if (!room || room.spring.target === 0 || this.root.overlay.isClosing()) return;
-    this.slideRoom(0, RU_DURATION.move, () => room.row.style.removeProperty('margin-bottom'));
+    this.slideRoom(0, RUBY_DURATION.move, () => room.row.style.removeProperty('margin-bottom'));
   }
 
   private slideRoom(target: number, base: number, done?: () => void): void {
@@ -326,7 +326,7 @@ abstract class RuMenuPanel {
   private arrive(trigger: HTMLElement, offset: string): void {
     if (this.motion.instant()) return;
     const from = trigger.getBoundingClientRect();
-    const duration = this.motion.ms(RU_DURATION.enter);
+    const duration = this.motion.ms(RUBY_DURATION.enter);
     [...this.surfaceEl().nativeElement.children]
       .filter((el) => !(el instanceof SVGElement))
       .forEach((el) => {
@@ -335,7 +335,7 @@ abstract class RuMenuPanel {
         el.animate([{ opacity: 0, transform: offset }, { opacity: 1, transform: 'none' }], {
           duration: duration * 0.6,
           delay: duration * Math.min(0.6, 0.25 + 0.12 * rows),
-          easing: RU_EASE.out,
+          easing: RUBY_EASE.out,
           fill: 'backwards',
         });
       });
@@ -347,7 +347,7 @@ abstract class RuMenuPanel {
     this.parts.push(part);
     const shape = this.surface();
     shape.setVars({ [part.progress]: 0 });
-    shape.animateTo({ [part.progress]: 1 }, { duration: RU_DURATION.enter, bounce: RU_BOUNCE.calm });
+    shape.animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter, bounce: RUBY_BOUNCE.calm });
     // Draw the first frame now: the submenu's own paint is already off.
     shape.redraw();
     return part;
@@ -363,7 +363,7 @@ abstract class RuMenuPanel {
     part.folding = away;
     const shape = this.surface();
     if (!away) {
-      shape.animateTo({ [part.progress]: 1 }, { duration: RU_DURATION.enter, bounce: RU_BOUNCE.calm });
+      shape.animateTo({ [part.progress]: 1 }, { duration: RUBY_DURATION.enter, bounce: RUBY_BOUNCE.calm });
       return;
     }
     const forget = () => {
@@ -378,14 +378,14 @@ abstract class RuMenuPanel {
       shape.redraw();
       return;
     }
-    shape.animateTo({ [part.progress]: 0 }, { duration: RU_DURATION.move, bounce: 0 }).then(forget);
+    shape.animateTo({ [part.progress]: 0 }, { duration: RUBY_DURATION.move, bounce: 0 }).then(forget);
   }
 }
 
 const PANEL_TEMPLATE = `
-  <div #surface class="ru-float-surface ru-menu-surface" [ruShape]="surfaceShape" ruLayer="1">
+  <div #surface class="ruby-float-surface ruby-menu-surface" [rubyShape]="surfaceShape" rubyLayer="1">
     @if (active(); as item) {
-      <span class="ru-menu-highlight" [ruIndicator]="item" ruShape></span>
+      <span class="ruby-menu-highlight" [rubyIndicator]="item" rubyShape></span>
     }
     <ng-content />
   </div>
@@ -400,63 +400,63 @@ const PANEL_TEMPLATE = `
  * It works on either side and wherever floating-ui shifts the submenu; a submenu that has to
  * overlap the menu (no room on either side) floats as its own card.
  *
- *   <ru-menu>
- *     <button ruMenuItem><ru-icon [icon]="ruCopy" />Copy<ru-kbd keys="mod+c" /></button>
+ *   <ruby-menu>
+ *     <button rubyMenuItem><ruby-icon [icon]="rubyCopy" />Copy<ruby-kbd keys="mod+c" /></button>
  *     <hr />
- *     <button ruMenuItem [ruSubmenuTrigger]="more">More<ru-icon [icon]="ruChevronRight" /></button>
- *   </ru-menu>
+ *     <button rubyMenuItem [rubySubmenuTrigger]="more">More<ruby-icon [icon]="rubyChevronRight" /></button>
+ *   </ruby-menu>
  */
 @Component({
-  selector: 'ru-menu',
-  imports: [RuShape, RuLayer, RuIndicator],
+  selector: 'ruby-menu',
+  imports: [RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpMenu],
-  providers: [{ provide: RuMenuPanel, useExisting: RuMenu }],
-  host: { class: 'ru-menu ru-float' },
+  providers: [{ provide: RubyMenuPanel, useExisting: RubyMenu }],
+  host: { class: 'ruby-menu ruby-float' },
   template: PANEL_TEMPLATE,
   styleUrl: './menu.scss',
 })
-export class RuMenu extends RuMenuPanel {
+export class RubyMenu extends RubyMenuPanel {
   constructor() {
     super();
     this.setup(true);
   }
 }
 
-/** The panel of a context menu. It grows from the pointer; items, submenus and looks are the same as `ru-menu`. */
+/** The panel of a context menu. It grows from the pointer; items, submenus and looks are the same as `ruby-menu`. */
 @Component({
-  selector: 'ru-context-menu',
-  imports: [RuShape, RuLayer, RuIndicator],
+  selector: 'ruby-context-menu',
+  imports: [RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [NgpContextMenu],
-  providers: [{ provide: RuMenuPanel, useExisting: RuContextMenu }],
-  host: { class: 'ru-menu ru-float' },
+  providers: [{ provide: RubyMenuPanel, useExisting: RubyContextMenu }],
+  host: { class: 'ruby-menu ruby-float' },
   template: PANEL_TEMPLATE,
   styleUrl: './menu.scss',
 })
-export class RuContextMenu extends RuMenuPanel {
+export class RubyContextMenu extends RubyMenuPanel {
   constructor() {
     super();
     this.setup(false);
   }
 }
 
-/** A menu row. Put an `ru-icon` first and an `ru-kbd` last; they line up. */
+/** A menu row. Put an `ruby-icon` first and an `ruby-kbd` last; they line up. */
 @Directive({
-  selector: '[ruMenuItem]',
+  selector: '[rubyMenuItem]',
   hostDirectives: [
     { directive: NgpMenuItem, inputs: ['ngpMenuItemDisabled: disabled', 'ngpMenuItemCloseOnSelect: closeOnSelect'] },
   ],
-  host: { class: 'ru-menu-item' },
+  host: { class: 'ruby-menu-item' },
 })
-export class RuMenuItem {}
+export class RubyMenuItem {}
 
 /** A menu row that toggles. `[(checked)]`; the menu stays open. */
 @Component({
-  selector: '[ruMenuItemCheckbox]',
-  imports: [RuIcon],
+  selector: '[rubyMenuItemCheckbox]',
+  imports: [RubyIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
     {
@@ -465,16 +465,16 @@ export class RuMenuItem {}
       outputs: ['ngpMenuItemCheckboxCheckedChange: checkedChange'],
     },
   ],
-  host: { class: 'ru-menu-item ru-menu-checkable' },
-  template: `<span class="ru-menu-check"><ru-icon [icon]="check" /></span><ng-content />`,
+  host: { class: 'ruby-menu-item ruby-menu-checkable' },
+  template: `<span class="ruby-menu-check"><ruby-icon [icon]="check" /></span><ng-content />`,
 })
-export class RuMenuItemCheckbox {
-  protected readonly check = ruCheck;
+export class RubyMenuItemCheckbox {
+  protected readonly check = rubyCheck;
 }
 
 /** A group of radio rows. `[(value)]`. */
 @Directive({
-  selector: '[ruMenuItemRadioGroup]',
+  selector: '[rubyMenuItemRadioGroup]',
   hostDirectives: [
     {
       directive: NgpMenuItemRadioGroup,
@@ -483,26 +483,26 @@ export class RuMenuItemCheckbox {
     },
   ],
 })
-export class RuMenuItemRadioGroup {}
+export class RubyMenuItemRadioGroup {}
 
-/** One choice in a `ruMenuItemRadioGroup`. */
+/** One choice in a `rubyMenuItemRadioGroup`. */
 @Component({
-  selector: '[ruMenuItemRadio]',
+  selector: '[rubyMenuItemRadio]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: NgpMenuItemRadio, inputs: ['ngpMenuItemRadioValue: value', 'ngpMenuItemRadioDisabled: disabled'] }],
-  host: { class: 'ru-menu-item ru-menu-checkable' },
-  template: `<span class="ru-menu-check ru-menu-dot"></span><ng-content />`,
+  host: { class: 'ruby-menu-item ruby-menu-checkable' },
+  template: `<span class="ruby-menu-check ruby-menu-dot"></span><ng-content />`,
 })
-export class RuMenuItemRadio {}
+export class RubyMenuItemRadio {}
 
-export const RU_MENU = [
-  RuMenuTrigger,
-  RuSubmenuTrigger,
-  RuContextMenuTrigger,
-  RuMenu,
-  RuContextMenu,
-  RuMenuItem,
-  RuMenuItemCheckbox,
-  RuMenuItemRadioGroup,
-  RuMenuItemRadio,
+export const RubyMenuImports = [
+  RubyMenuTrigger,
+  RubySubmenuTrigger,
+  RubyContextMenuTrigger,
+  RubyMenu,
+  RubyContextMenu,
+  RubyMenuItem,
+  RubyMenuItemCheckbox,
+  RubyMenuItemRadioGroup,
+  RubyMenuItemRadio,
 ] as const;

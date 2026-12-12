@@ -1,7 +1,7 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { Injectable, inject } from '@angular/core';
 
-export type RuPoliteness = 'polite' | 'assertive';
+export type RubyPoliteness = 'polite' | 'assertive';
 
 /** A repeat of the same message inside this window is dropped. */
 const REPEAT_MS = 1000;
@@ -15,7 +15,7 @@ const REPEAT_MS = 1000;
  *   announcer.assertive('Upload failed');
  */
 @Injectable({ providedIn: 'root' })
-export class RuAnnouncer {
+export class RubyAnnouncer {
   private readonly live = inject(LiveAnnouncer);
   private last = { key: '', at: 0 };
 
@@ -27,7 +27,7 @@ export class RuAnnouncer {
     return this.announce(message, 'assertive');
   }
 
-  announce(message: string, politeness: RuPoliteness = 'polite'): Promise<void> {
+  announce(message: string, politeness: RubyPoliteness = 'polite'): Promise<void> {
     const key = `${politeness}:${message}`;
     const now = Date.now();
     if (!message || (key === this.last.key && now - this.last.at < REPEAT_MS)) return Promise.resolve();

@@ -10,19 +10,19 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { RuButton } from '../actions/button';
-import { RuSegmented } from '../choice/segmented';
-import { RuToggle } from '../choice/toggle';
-import { RuStagger } from '../effects/in-view';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
+import { RubyButton } from '../actions/button';
+import { RubySegmented } from '../choice/segmented';
+import { RubyToggle } from '../choice/toggle';
+import { RubyStagger } from '../effects/in-view';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
 import { edgeNotchShape } from '../foundations/shape/joins';
-import { RuIcon } from '../icons/icon';
-import { ruCheck } from '../icons/icons';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { RU_BLOCK_OPTIONS, RuBlock, RuBlockOptions } from './block';
+import { RubyIcon } from '../icons/icon';
+import { rubyCheck } from '../icons/icons';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
 
-export interface RuPriceTier {
+export interface RubyPriceTier {
   readonly name: string;
   /** Price per month when billed monthly. */
   readonly monthly: number;
@@ -36,51 +36,51 @@ export interface RuPriceTier {
   readonly badge?: string;
 }
 
-export type RuPricingPeriod = 'month' | 'year';
+export type RubyPricingPeriod = 'month' | 'year';
 
 /**
  * One pricing tier: on the ground, or a −1 card with its badge on the middle of the top edge,
  * half outside, and the edge cut around it with flared walls.
  */
 @Component({
-  selector: 'ru-price-tier',
-  imports: [RuShape, RuLayer, RuButton, RuIcon, RuSlidingNumber],
+  selector: 'ruby-price-tier',
+  imports: [RubyShape, RubyLayer, RubyButton, RubyIcon, RubySlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-price-tier' },
+  host: { class: 'ruby-price-tier' },
   template: `
-    <div class="ru-price-surface" [ruShape]="edge" [ruShapeTarget]="badge()?.nativeElement" [ruLayer]="tier().badge ? -1 : 0">
-      <div class="ru-price-head">
-        <h3 class="ru-price-name">{{ tier().name }}</h3>
+    <div class="ruby-price-surface" [rubyShape]="edge" [rubyShapeTarget]="badge()?.nativeElement" [rubyLayer]="tier().badge ? -1 : 0">
+      <div class="ruby-price-head">
+        <h3 class="ruby-price-name">{{ tier().name }}</h3>
         @if (tier().blurb) {
-          <p class="ru-price-blurb">{{ tier().blurb }}</p>
+          <p class="ruby-price-blurb">{{ tier().blurb }}</p>
         }
       </div>
-      <p class="ru-price-amount">
-        <ru-sliding-number [value]="price()" [format]="format()" [announce]="false" />
-        <span class="ru-price-per">/ mo</span>
+      <p class="ruby-price-amount">
+        <ruby-sliding-number [value]="price()" [format]="format()" [announce]="false" />
+        <span class="ruby-price-per">/ mo</span>
       </p>
-      <button ruButton class="ru-price-cta" [variant]="tier().badge ? 'primary' : 'secondary'" (click)="choose.emit()">
+      <button rubyButton class="ruby-price-cta" [variant]="tier().badge ? 'primary' : 'secondary'" (click)="choose.emit()">
         {{ tier().cta }}
       </button>
-      <ul class="ru-price-features">
+      <ul class="ruby-price-features">
         @for (f of tier().features; track f) {
-          <li><ru-icon [icon]="check" />{{ f }}</li>
+          <li><ruby-icon [icon]="check" />{{ f }}</li>
         }
       </ul>
     </div>
     @if (tier().badge) {
-      <span #badge class="ru-price-badge" ruShape ruLayer="1" ruPaint="primary">{{ tier().badge }}</span>
+      <span #badge class="ruby-price-badge" rubyShape rubyLayer="1" rubyPaint="primary">{{ tier().badge }}</span>
     }
   `,
 })
-export class RuPriceTierCard {
-  readonly tier = input.required<RuPriceTier>();
-  readonly period = input<RuPricingPeriod>('month');
+export class RubyPriceTierCard {
+  readonly tier = input.required<RubyPriceTier>();
+  readonly period = input<RubyPricingPeriod>('month');
   readonly currency = input('EUR');
   readonly choose = output<void>();
 
-  protected readonly check = ruCheck;
+  protected readonly check = rubyCheck;
   protected readonly edge = edgeNotchShape;
   protected readonly badge = viewChild<ElementRef<HTMLElement>>('badge');
   protected readonly price = computed(() => (this.period() === 'year' ? this.tier().yearly : this.tier().monthly));
@@ -96,45 +96,47 @@ export class RuPriceTierCard {
  * `badge` is a −1 card cut around it, the others stay on the ground (0). Takes the shared
  * block heading (`heading`, `eyebrow`, `lede`, `layout`, `align`).
  *
- *   <ru-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period" yearlyNote="−20%" (choose)="start($event)" />
+ *   <ruby-pricing heading="Pick a plan" [tiers]="tiers" [(period)]="period" yearlyNote="−20%" (choose)="start($event)" />
  */
 @Component({
-  selector: 'ru-pricing',
-  imports: [RuBlock, RuSegmented, RuToggle, RuStagger, RuPriceTierCard],
+  selector: 'ruby-pricing',
+  imports: [RubyBlock, RubySegmented, RubyToggle, RubyStagger, RubyPriceTierCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  hostDirectives: [RU_BLOCK_OPTIONS],
-  host: { class: 'ru-pricing' },
+  hostDirectives: [RUBY_BLOCK_OPTIONS],
+  host: { class: 'ruby-pricing' },
   template: `
-    <ru-block [options]="options">
-      <ng-container ngProjectAs="[ruBlockHead]"><ng-content select="[ruBlockHead]" /></ng-container>
-      <div class="ru-pricing-body">
-        <ru-segmented class="ru-pricing-period" [(value)]="period" aria-label="Billing period">
-          <button ruToggle="month">Monthly</button>
-          <button ruToggle="year">
+    <ruby-block [options]="options">
+      <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
+      <div class="ruby-pricing-body">
+        <ruby-segmented class="ruby-pricing-period" [(value)]="period" aria-label="Billing period">
+          <button rubyToggle="month">Monthly</button>
+          <button rubyToggle="year">
             Yearly
             @if (yearlyNote()) {
-              <span class="ru-pricing-note">{{ yearlyNote() }}</span>
+              <span class="ruby-pricing-note">{{ yearlyNote() }}</span>
             }
           </button>
-        </ru-segmented>
-        <div class="ru-pricing-tiers" ruStagger [ruStaggerStep]="70">
+        </ruby-segmented>
+        <div class="ruby-pricing-tiers" rubyStagger [rubyStaggerStep]="70">
           @for (t of tiers(); track t.name) {
-            <ru-price-tier [tier]="t" [period]="period()" [currency]="currency()" (choose)="choose.emit(t)" />
+            <ruby-price-tier [tier]="t" [period]="period()" [currency]="currency()" (choose)="choose.emit(t)" />
           }
         </div>
       </div>
-    </ru-block>
+    </ruby-block>
   `,
   styleUrl: './pricing.scss',
 })
-export class RuPricing {
-  readonly tiers = input.required<readonly RuPriceTier[]>();
+export class RubyPricing {
+  readonly tiers = input.required<readonly RubyPriceTier[]>();
   readonly currency = input('EUR');
   /** A short note on the yearly option, such as "−20%". */
   readonly yearlyNote = input('');
-  readonly period = model<RuPricingPeriod>('month');
-  readonly choose = output<RuPriceTier>();
+  readonly period = model<RubyPricingPeriod>('month');
+  readonly choose = output<RubyPriceTier>();
 
-  protected readonly options = inject(RuBlockOptions);
+  protected readonly options = inject(RubyBlockOptions);
 }
+
+export const RubyPricingImports = [RubyPricing, RubyPriceTierCard] as const;

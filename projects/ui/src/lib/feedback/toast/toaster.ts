@@ -1,70 +1,70 @@
 import { DOCUMENT, Injectable, InjectionToken, Provider, inject } from '@angular/core';
 import { NgpToastConfig, NgpToastManager, NgpToastRef, provideToastConfig } from 'ng-primitives/toast';
-import { RuAnnouncer } from '../../services/announcer';
-import { RuToast, RuToastContext } from './toast';
-import { RuToastStatus } from './toast-card';
+import { RubyAnnouncer } from '../../services/announcer';
+import { RubyToast, RubyToastContext } from './toast';
+import { RubyToastStatus } from './toast-card';
 
 /** What a toast says. */
-export interface RuToastData {
+export interface RubyToastData {
   /** One short line, such as "Link copied". */
   title: string;
-  status?: RuToastStatus;
+  status?: RubyToastStatus;
   /** One action; running it also dismisses the toast. */
   action?: { label: string; run: () => void };
 }
 
-export interface RuToastOptions extends RuToastData {
-  placement?: RuToastPlacement;
+export interface RubyToastOptions extends RubyToastData {
+  placement?: RubyToastPlacement;
   /** Time on screen in ms. Loading toasts stay until they are updated. */
   duration?: number;
 }
 
-export interface RuToastRef {
+export interface RubyToastRef {
   dismiss(): void;
   /** Changes the toast in place; its glyph morphs to the new status and its timer restarts. */
-  update(data: Partial<RuToastData>): void;
+  update(data: Partial<RubyToastData>): void;
 }
 
 /** Messages for `promise()`. Success and error can read the result or the error. */
-export interface RuToastPromiseMessages<T> {
-  loading: string | RuToastData;
-  success: string | RuToastData | ((value: T) => string | RuToastData);
-  error: string | RuToastData | ((error: unknown) => string | RuToastData);
+export interface RubyToastPromiseMessages<T> {
+  loading: string | RubyToastData;
+  success: string | RubyToastData | ((value: T) => string | RubyToastData);
+  error: string | RubyToastData | ((error: unknown) => string | RubyToastData);
 }
 
-export interface RuToasterDefaults {
-  placement: RuToastPlacement;
+export interface RubyToasterDefaults {
+  placement: RubyToastPlacement;
   duration: number;
 }
 
 /** Where the stack sits: `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center` or `bottom-end`. */
-export type RuToastPlacement = NgpToastConfig['placement'];
+export type RubyToastPlacement = NgpToastConfig['placement'];
 type SwipeDirection = NgpToastConfig['swipeDirections'][number];
 
-const DEFAULTS: RuToasterDefaults = { placement: 'bottom-end', duration: 4000 };
+const DEFAULTS: RubyToasterDefaults = { placement: 'bottom-end', duration: 4000 };
 /** A toast with an action stays at least this long, so keyboard and screen-reader users can reach it. */
 const ACTION_MIN_DURATION = 10_000;
 
-export const RU_TOASTER_DEFAULTS = new InjectionToken<RuToasterDefaults>('RU_TOASTER_DEFAULTS', {
+export const RUBY_TOASTER_DEFAULTS = new InjectionToken<RubyToasterDefaults>('RUBY_TOASTER_DEFAULTS', {
   factory: () => DEFAULTS,
 });
 
 /**
  * Toaster defaults for the app: the stack sits at `--z-toast`, 24px from the edges, three deep.
  *
- *   providers: [provideRuToaster({ placement: 'top-center' })]
+ *   providers: [provideRubyToaster({ placement: 'top-center' })]
  */
-export function provideRuToaster(defaults: Partial<RuToasterDefaults> = {}): Provider[] {
+export function provideRubyToaster(defaults: Partial<RubyToasterDefaults> = {}): Provider[] {
   return [
     ...provideToastConfig({ zIndex: 60, gap: 12, maxToasts: 3, offsetTop: 24, offsetBottom: 24, offsetLeft: 24, offsetRight: 24 }),
-    { provide: RU_TOASTER_DEFAULTS, useValue: { ...DEFAULTS, ...defaults } },
+    { provide: RUBY_TOASTER_DEFAULTS, useValue: { ...DEFAULTS, ...defaults } },
   ];
 }
 
-const asData = (v: string | RuToastData): RuToastData => (typeof v === 'string' ? { title: v } : v);
+const asData = (v: string | RubyToastData): RubyToastData => (typeof v === 'string' ? { title: v } : v);
 
 /** Swipe out toward the edges the stack touches. */
-function swipeDirections(placement: RuToastPlacement): SwipeDirection[] {
+function swipeDirections(placement: RubyToastPlacement): SwipeDirection[] {
   const [y, x] = placement.split('-');
   const side: SwipeDirection | null = x === 'end' ? 'right' : x === 'start' ? 'left' : null;
   return [y as SwipeDirection, ...(side ? [side] : [])];
@@ -79,18 +79,18 @@ function swipeDirections(placement: RuToastPlacement): SwipeDirection[] {
  *   toaster.promise(save(), { loading: 'Saving', success: 'Saved', error: 'Could not save' });
  */
 @Injectable({ providedIn: 'root' })
-export class RuToaster {
+export class RubyToaster {
   private readonly manager = inject(NgpToastManager);
-  private readonly defaults = inject(RU_TOASTER_DEFAULTS);
-  private readonly announcer = inject(RuAnnouncer);
+  private readonly defaults = inject(RUBY_TOASTER_DEFAULTS);
+  private readonly announcer = inject(RubyAnnouncer);
   private readonly doc = inject(DOCUMENT);
 
-  show(input: string | RuToastOptions): RuToastRef {
-    const { placement = this.defaults.placement, duration: asked, ...data } = asData(input) as RuToastOptions;
+  show(input: string | RubyToastOptions): RubyToastRef {
+    const { placement = this.defaults.placement, duration: asked, ...data } = asData(input) as RubyToastOptions;
     const duration = asked ?? (data.action ? Math.max(this.defaults.duration, ACTION_MIN_DURATION) : this.defaults.duration);
     const loading = data.status === 'loading';
-    let context: RuToastContext = { data };
-    const ref: NgpToastRef<RuToastContext> = this.manager.show(RuToast, {
+    let context: RubyToastContext = { data };
+    const ref: NgpToastRef<RubyToastContext> = this.manager.show(RubyToast, {
       context,
       placement,
       duration,
@@ -112,7 +112,7 @@ export class RuToaster {
   }
 
   /** The toast regions are polite; a failure interrupts the screen reader as well. */
-  private announceDanger(data: RuToastData): void {
+  private announceDanger(data: RubyToastData): void {
     if (data.status === 'danger') void this.announcer.assertive(data.title);
   }
 
@@ -122,10 +122,10 @@ export class RuToaster {
   }
 
   /** A loading toast that turns into success or error when the task settles. Returns the task. */
-  promise<T>(task: Promise<T>, messages: RuToastPromiseMessages<T>, options: Omit<RuToastOptions, keyof RuToastData> = {}): Promise<T> {
+  promise<T>(task: Promise<T>, messages: RubyToastPromiseMessages<T>, options: Omit<RubyToastOptions, keyof RubyToastData> = {}): Promise<T> {
     const ref = this.show({ ...options, status: 'loading', ...asData(messages.loading) });
-    const settle = <V>(message: RuToastPromiseMessages<T>['success' | 'error'], value: V, status: RuToastStatus) => {
-      const resolved = typeof message === 'function' ? (message as (v: V) => string | RuToastData)(value) : message;
+    const settle = <V>(message: RubyToastPromiseMessages<T>['success' | 'error'], value: V, status: RubyToastStatus) => {
+      const resolved = typeof message === 'function' ? (message as (v: V) => string | RubyToastData)(value) : message;
       ref.update({ status, ...asData(resolved) });
     };
     task.then(

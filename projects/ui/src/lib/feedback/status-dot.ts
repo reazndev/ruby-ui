@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, inject, input } from '@angular/core';
-import { RuMotion } from '../foundations/motion/motion';
-import { RuStatus } from './status';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyStatus } from './status';
 
 /**
  * A colored dot inside a tinted ring, for states like online, building and failed. `pulse` marks
  * work in progress: an arc runs around the ring.
  * Decorative next to a text label; give it `label` when it stands alone. Still at Instant.
  *
- *   <ru-status-dot status="success" /> Ready
- *   <ru-status-dot status="warning" pulse label="Building" />
+ *   <ruby-status-dot status="success" /> Ready
+ *   <ruby-status-dot status="warning" pulse label="Building" />
  */
 @Component({
-  selector: 'ru-status-dot',
+  selector: 'ruby-status-dot',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<span class="dot"></span>`,
   styleUrl: './status-dot.scss',
@@ -23,11 +23,11 @@ import { RuStatus } from './status';
     '[attr.aria-hidden]': 'label() ? null : "true"',
   },
 })
-export class RuStatusDot {
-  readonly status = input<RuStatus>('neutral');
+export class RubyStatusDot {
+  readonly status = input<RubyStatus>('neutral');
   /** Work in progress: the dot moves. */
   readonly pulse = input(false, { transform: booleanAttribute });
   readonly label = input<string>();
 
-  protected readonly motion = inject(RuMotion);
+  protected readonly motion = inject(RubyMotion);
 }

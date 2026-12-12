@@ -1,31 +1,30 @@
 @use '../../../styles/interactions';
-@use '../../../styles/shape';
 @use '../../../styles/text';
 
 // Option lists shared by listbox, select, combobox and multi-select. Unencapsulated: the option
 // rows are the consumers' own elements (they carry the ng-primitives option directive).
 
 // The list scrolls in the library scroll area, whose edges fade while more rows lie past them.
-.ru-option-list {
+.ruby-option-list {
   display: flex;
   flex-direction: column;
   min-height: 0;
   --opt-h: var(--h-row);
   --opt-r: var(--row-r);
 
-  > .ru-scroll-area {
+  > .ruby-scroll-area {
     flex: 1 1 auto;
   }
 }
 
-.ru-option-track {
+.ruby-option-track {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 1px;
 }
 
-.ru-option {
+:where(.ruby-option-track) .ruby-option {
   @include interactions.touch-target;
   position: relative;
   z-index: 1;
@@ -49,108 +48,64 @@
   }
 }
 
-.ru-option-content {
+.ruby-option-content {
   display: contents;
 }
-.ru-option-icon {
+.ruby-option-icon {
   font-size: 16px;
   color: var(--fg-3);
   transition: color var(--t-hover) var(--ease-out);
 }
-.ru-option:is([data-active], [data-hot]) .ru-option-icon,
-.ru-option-content[data-checked] .ru-option-icon {
+.ruby-option:is([data-active], [data-hot]) .ruby-option-icon,
+.ruby-option-content[data-checked] .ruby-option-icon {
   color: var(--fg-2);
 }
-.ru-option-label {
+.ruby-option-content > .ruby-option-label {
   flex: 1;
   min-width: 0;
   @include text.truncate;
 }
-.ru-option-content[data-checked] .ru-option-label {
+.ruby-option-content[data-checked] .ruby-option-label {
   font-weight: var(--weight);
 }
-.ru-option-hint {
+.ruby-option-hint {
   color: var(--fg-3);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
-// The check draws itself out of a dash (ru-icon morph) while it fades in.
-.ru-option-check {
-  font-size: 16px;
-  color: var(--fg);
-  --icon-stroke: var(--icon-stroke-mark);
-  opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity var(--t-hover) var(--ease-out),
-    transform var(--t-move) var(--ease-spring);
-}
-.ru-option-content[data-checked] .ru-option-check {
-  opacity: 1;
-  transform: none;
-}
-
-// A −1 box that fills ruby when checked; the dash inside morphs into the check.
-.ru-option-box {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  color: var(--pri-fg);
-  font-size: 14px;
-  --icon-stroke: var(--icon-stroke-mark);
-
-  > ru-icon {
-    position: relative;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity var(--t-hover) var(--ease-out);
-  }
-}
-.ru-option-content[data-checked] .ru-option-box {
-  @include shape.paint('pri');
-
-  > ru-icon {
-    opacity: 1;
-  }
-}
-
-// The one highlight (ruIndicator). Paint per look; `thumb` sinks into a −1 pill.
-.ru-option-highlight {
+// The one highlight (rubyIndicator). Paint per look; `thumb` sinks into a −1 pill.
+.ruby-option-highlight {
   z-index: 0;
   border-radius: var(--opt-r);
-  animation: ru-option-highlight-in var(--t-hover) var(--ease-out);
+  animation: ruby-option-highlight-in var(--t-hover) var(--ease-out);
 }
-.ru-option-list:not([data-look='thumb']) .ru-option-highlight {
+.ruby-option-list:not([data-look='thumb']) .ruby-option-highlight {
   --s-top: var(--hover-fill);
   --s-bot: var(--hover-fill);
 }
-@keyframes ru-option-highlight-in {
+@keyframes ruby-option-highlight-in {
   from {
     opacity: 0;
   }
 }
 
 
-.ru-option-list[data-look='tint'] .ru-option-highlight {
+.ruby-option-list[data-look='tint'] .ruby-option-highlight {
   --s-top: var(--selected-fill);
   --s-bot: var(--selected-fill);
 }
 
 // Letters that matched the query (combobox `marks`).
-.ru-option-hit {
+.ruby-option-hit {
   color: var(--fg);
   font-weight: 650;
 }
-.ru-option-content[data-marked] .ru-option-label {
+.ruby-option-content[data-marked] .ruby-option-label {
   color: var(--fg-2);
 }
 
-.ru-option-empty {
+.ruby-option-empty {
   display: block;
   padding: 14px 10px;
   color: var(--fg-3);

@@ -14,14 +14,14 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { RuIconButton } from '../actions/button';
-import { RuSlidingNumber } from '../effects/sliding-number';
-import { RuMotion } from '../foundations/motion/motion';
-import { RuIndicator } from '../foundations/indicator/indicator';
+import { RubyIconButton } from '../actions/button';
+import { RubySlidingNumber } from '../effects/sliding-number';
+import { RubyMotion } from '../foundations/motion/motion';
+import { RubyIndicator } from '../foundations/indicator/indicator';
 import { hoverZone } from '../foundations/interactions/hover-zone';
-import { RuLayer } from '../foundations/shape/layer';
-import { RuShape } from '../foundations/shape/shape';
-import { ruChevronLeft, ruChevronRight } from '../icons/icons';
+import { RubyLayer } from '../foundations/shape/layer';
+import { RubyShape } from '../foundations/shape/shape';
+import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
 import { DeckStack } from './carousel-deck';
 import { PeekTrack } from './carousel-peek';
 
@@ -32,14 +32,14 @@ import { PeekTrack } from './carousel-peek';
  * - `deck`: a stacked deck of cards that fans out on hover; the top card is thrown to the back
  *   and the count rolls. Loops.
  */
-export type RuCarouselLook = 'peek' | 'deck';
+export type RubyCarouselLook = 'peek' | 'deck';
 
-/** One slide. Put it directly inside `ru-carousel`. */
+/** One slide. Put it directly inside `ruby-carousel`. */
 @Directive({
-  selector: '[ruSlide]',
-  host: { class: 'ru-slide', role: 'group', 'aria-roledescription': 'slide' },
+  selector: '[rubySlide]',
+  host: { class: 'ruby-slide', role: 'group', 'aria-roledescription': 'slide' },
 })
-export class RuSlide {
+export class RubySlide {
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
 }
 
@@ -47,8 +47,8 @@ export class RuSlide {
 export interface CarouselHost {
   /** The element the slides sit in. */
   readonly stage: HTMLElement;
-  readonly motion: RuMotion;
-  slides(): readonly RuSlide[];
+  readonly motion: RubyMotion;
+  slides(): readonly RubySlide[];
   index(): number;
   /** Records a new active slide; the engine has already started moving to it. */
   settle(index: number): void;
@@ -63,7 +63,7 @@ export interface CarouselEngine {
   destroy(): void;
 }
 
-const ENGINES: Record<RuCarouselLook, new (host: CarouselHost) => CarouselEngine> = { peek: PeekTrack, deck: DeckStack };
+const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngine> = { peek: PeekTrack, deck: DeckStack };
 
 /**
  * A carousel of slides. Arrow keys, Home and End move by one slide, and the buttons and the
@@ -71,33 +71,33 @@ const ENGINES: Record<RuCarouselLook, new (host: CarouselHost) => CarouselEngine
  * scrolling row (`peek`, touch scrolls natively with snap and momentum, a mouse drags with a coast,
  * slides blur while they travel fast) or a deck of cards (`deck`, drag or swipe the top card away).
  *
- *   <ru-carousel label="Projects" [(index)]="i">
- *     <ru-image ruSlide src="…" alt="…" />
+ *   <ruby-carousel label="Projects" [(index)]="i">
+ *     <ruby-image rubySlide src="…" alt="…" />
  *     …
- *   </ru-carousel>
- *   <ru-carousel look="deck" label="Covers">…</ru-carousel>
+ *   </ruby-carousel>
+ *   <ruby-carousel look="deck" label="Covers">…</ruby-carousel>
  */
 @Component({
-  selector: 'ru-carousel',
-  imports: [RuIconButton, RuSlidingNumber, RuShape, RuLayer, RuIndicator],
+  selector: 'ruby-carousel',
+  imports: [RubyIconButton, RubySlidingNumber, RubyShape, RubyLayer, RubyIndicator],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-carousel',
+    class: 'ruby-carousel',
     role: 'region',
     'aria-roledescription': 'carousel',
     '[attr.aria-label]': 'label()',
     '[attr.data-look]': 'look()',
   },
   template: `
-    <div class="ru-carousel-viewport">
-      <div #stage class="ru-carousel-track" tabindex="0" aria-live="polite" (keydown)="onKey($event)" (dragstart)="$event.preventDefault()">
+    <div class="ruby-carousel-viewport">
+      <div #stage class="ruby-carousel-track" tabindex="0" aria-live="polite" (keydown)="onKey($event)" (dragstart)="$event.preventDefault()">
         <ng-content />
       </div>
     </div>
-    <div class="ru-carousel-bar">
+    <div class="ruby-carousel-bar">
       <button
-        ruIconButton
+        rubyIconButton
         round
         size="sm"
         variant="float"
@@ -107,13 +107,13 @@ const ENGINES: Record<RuCarouselLook, new (host: CarouselHost) => CarouselEngine
         (click)="go(index() - 1)"
       ></button>
       @if (look() === 'peek') {
-        <div #dots class="ru-carousel-dots" ruShape ruLayer="-1">
-          <span class="ru-carousel-thumb" ruShape ruLayer="1" ruPaint="control" [ruIndicator]="activeDot()"></span>
+        <div #dots class="ruby-carousel-dots" rubyShape rubyLayer="-1">
+          <span class="ruby-carousel-thumb" rubyShape rubyLayer="1" rubyPaint="control" [rubyIndicator]="activeDot()"></span>
           @for (s of slides(); track s; let i = $index) {
             <button
               #dot
               type="button"
-              class="ru-carousel-dot"
+              class="ruby-carousel-dot"
               [attr.aria-label]="'Slide ' + (i + 1)"
               [attr.aria-current]="i === index() || null"
               [attr.data-active]="i === index() || null"
@@ -122,10 +122,10 @@ const ENGINES: Record<RuCarouselLook, new (host: CarouselHost) => CarouselEngine
           }
         </div>
       } @else {
-        <span class="ru-carousel-count"><ru-sliding-number [value]="index() + 1" /><span>/ {{ slides().length }}</span></span>
+        <span class="ruby-carousel-count"><ruby-sliding-number [value]="index() + 1" /><span>/ {{ slides().length }}</span></span>
       }
       <button
-        ruIconButton
+        rubyIconButton
         round
         size="sm"
         variant="float"
@@ -138,23 +138,23 @@ const ENGINES: Record<RuCarouselLook, new (host: CarouselHost) => CarouselEngine
   `,
   styleUrl: './carousel.scss',
 })
-export class RuCarousel {
-  readonly look = input<RuCarouselLook>('peek');
+export class RubyCarousel {
+  readonly look = input<RubyCarouselLook>('peek');
   /** Accessible name of the carousel. */
   readonly label = input.required<string>();
   /** The active slide. */
   readonly index = model(0);
 
-  protected readonly prevIcon = ruChevronLeft;
-  protected readonly nextIcon = ruChevronRight;
-  protected readonly slides = contentChildren(RuSlide);
+  protected readonly prevIcon = rubyChevronLeft;
+  protected readonly nextIcon = rubyChevronRight;
+  protected readonly slides = contentChildren(RubySlide);
   /** The deck goes round; the row stops at its ends. */
   protected readonly loops = computed(() => this.look() === 'deck');
   private readonly dotEls = viewChildren<ElementRef<HTMLElement>>('dot');
   protected readonly activeDot = computed(() => this.dotEls()[this.index()]?.nativeElement ?? null);
   private readonly dots = viewChild<ElementRef<HTMLElement>>('dots');
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private engine: CarouselEngine | null = null;
 
   constructor() {
@@ -183,7 +183,7 @@ export class RuCarousel {
     afterRenderEffect((onCleanup) => {
       const dots = this.dots()?.nativeElement;
       if (!dots) return;
-      const zone = hoverZone(dots, '.ru-carousel-dot');
+      const zone = hoverZone(dots, '.ruby-carousel-dot');
       onCleanup(() => zone.destroy());
     });
   }
@@ -206,3 +206,5 @@ export class RuCarousel {
     this.go(keys[event.key]);
   }
 }
+
+export const RubyCarouselImports = [RubyCarousel, RubySlide] as const;

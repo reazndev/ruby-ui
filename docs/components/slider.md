@@ -1,8 +1,8 @@
 ---
 name: Slider
 group: Form controls
-classes: [RuSlider, RuRangeSlider]
-selectors: [ru-slider, ru-range-slider]
+classes: [RubySlider, RubyRangeSlider]
+selectors: [ruby-slider, ruby-range-slider]
 showcase: /choice-slider
 summary: Pick a number or a range by dragging along a bar, with the value shown on the bar itself
 layer: −1 (well), +1 (ruby fill)
@@ -11,7 +11,7 @@ related: [number-field, rating, compare-slider]
 
 # Slider
 
-A tall −1 well with a ruby fill and a grip; `ru-slider` picks one number, `ru-range-slider` picks
+A tall −1 well with a ruby fill and a grip; `ruby-slider` picks one number, `ruby-range-slider` picks
 a low and a high.
 
 ## Use it when / not when
@@ -26,15 +26,15 @@ a low and a high.
 ## Quick start
 
 ```ts
-import { RuRangeSlider, RuSlider } from '@reazndev/ruby-ui';
-// imports: [RuSlider, RuRangeSlider]
+import { RubySliderImports } from '@reazndev/ruby-ui';
+// imports: [RubySliderImports]
 protected readonly volume = signal(40);
 protected readonly price = signal<[number, number]>([20, 70]);
 ```
 
 ```html
-<ru-slider [(value)]="volume" label="Volume" />
-<ru-range-slider [(value)]="price" min="0" max="500" step="10" label="Price" />
+<ruby-slider [(value)]="volume" label="Volume" />
+<ruby-range-slider [(value)]="price" min="0" max="500" step="10" label="Price" />
 ```
 
 ## API
@@ -42,16 +42,16 @@ protected readonly price = signal<[number, number]>([20, 70]);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-slider` (RuSlider) | `min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: number = 0` |
-| `ru-range-slider` (RuRangeSlider) | `min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: [number, number] = [0, 100]` |
+| `ruby-slider` (RubySlider) | `disabled: boolean = false`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: number = 0` |
+| `ruby-range-slider` (RubyRangeSlider) | `disabled: boolean = false`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: [number, number] = [0, 100]` |
 <!-- api:end -->
 
 ## Options
 
 | Component | Value | Look |
 |---|---|---|
-| `ru-slider` (default) | `number` | One bar. The fill ends in a grip. The number sits inside the bar, or beside the fill when the fill is too short to hold it. |
-| `ru-range-slider` | `[number, number]` | Two grips on one bar. Each grip shows its value in a tip while hovered, focused or dragged. When the grips are close, one tip shows both values. |
+| `ruby-slider` (default) | `number` | One bar. The fill ends in a grip. The number sits inside the bar, or beside the fill when the fill is too short to hold it. |
+| `ruby-range-slider` | `[number, number]` | Two grips on one bar. Each grip shows its value in a tip while hovered, focused or dragged. When the grips are close, one tip shows both values. |
 
 - `min`, `max`, `step`: the range and what a drag or key moves by.
 - `valueText`: a function that gives screen readers the words for a value, such as "60 percent".
@@ -62,14 +62,14 @@ protected readonly price = signal<[number, number]>([20, 70]);
 
 ```html
 <!-- Spoken as words, not a bare number -->
-<ru-slider [(value)]="amount" [valueText]="percentText" label="Amount" />
+<ruby-slider [(value)]="amount" [valueText]="percentText" label="Amount" />
 
 <!-- Reactive form -->
-<ru-slider formControlName="level" min="0" max="10" label="Level" />
-<ru-range-slider formControlName="price" min="0" max="500" step="10" label="Price" />
+<ruby-slider formControlName="level" min="0" max="10" label="Level" />
+<ruby-range-slider formControlName="price" min="0" max="500" step="10" label="Price" />
 
 <!-- Locked, for a value the user can see but not change -->
-<ru-slider [value]="40" disabled label="Locked" />
+<ruby-slider [value]="40" disabled label="Locked" />
 ```
 
 ```ts
@@ -78,7 +78,7 @@ protected readonly percentText = (v: number) => `${v} percent`;
 
 ## Design advice
 
-- Use `ru-slider` for one value and `ru-range-slider` for a span such as price or date range
+- Use `ruby-slider` for one value and `ruby-range-slider` for a span such as price or date range
   limits. Don't use two single sliders for a range.
 - Pick a `step` that matches what the user cares about. A step of 1 on 0 to 1000 is fiddly to drag.
 - Give it a real `min` and `max`. The bar is a fraction of that span, so an unbounded value does
@@ -100,6 +100,6 @@ protected readonly percentText = (v: number) => `${v} percent`;
 ## Gotchas
 
 - Pass `label`. Without it the grips have no accessible name.
-- `ru-range-slider` defaults its value to `[0, 100]` whatever `min` and `max` are. Set `value`
+- `ruby-range-slider` defaults its value to `[0, 100]` whatever `min` and `max` are. Set `value`
   explicitly, inside your `min` and `max`.
 - `value` for a range is a tuple: `[low, high]`, not an array of grips.

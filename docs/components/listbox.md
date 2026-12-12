@@ -1,8 +1,8 @@
 ---
 name: Listbox
 group: Pickers
-classes: [RuListbox]
-selectors: [ru-listbox]
+classes: [RubyListbox]
+selectors: [ruby-listbox]
 showcase: /pick-listbox
 summary: A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once
 layer: −1 well with a sunken thumb (`thumb`) or a soft fill (`pill`), none when `bare`
@@ -27,10 +27,10 @@ that slides between rows and follows the pointer.
 ## Quick start
 
 ```ts
-import { RuListbox, RuPickOption } from '@reazndev/ruby-ui';
-// imports: [RuListbox]
+import { RubyListbox, RubyPickOption } from '@reazndev/ruby-ui';
+// imports: [RubyListbox]
 
-statuses: RuPickOption<string>[] = [
+statuses: RubyPickOption<string>[] = [
   { value: 'todo', label: 'Todo', hint: '8' },
   { value: 'progress', label: 'In progress', hint: '5' },
 ];
@@ -38,8 +38,8 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 ```
 
 ```html
-<ru-listbox [options]="statuses" [(value)]="status" aria-label="Status" />
-<ru-listbox mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
+<ruby-listbox [options]="statuses" [(value)]="status" aria-label="Status" />
+<ruby-listbox mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
 ```
 
 ## API
@@ -47,7 +47,7 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-listbox` | `options: readonly RuPickOption<T>[] = required`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>outputs from primitive: (valueChange) |
+| `ruby-listbox` | `options: readonly RubyPickOption<T>[] = required`<br>`look: 'thumb' \| 'pill' = 'thumb'`<br>`bare: boolean = false`<br>from primitive: id, value, mode, disabled, compareWith<br>outputs from primitive: (valueChange) |
 <!-- api:end -->
 
 ## Options
@@ -65,13 +65,13 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 
 ```html
 <!-- Single choice in a settings panel -->
-<ru-listbox [options]="people" [(value)]="owner" aria-label="Owner" />
+<ruby-listbox [options]="people" [(value)]="owner" aria-label="Owner" />
 
 <!-- Several choices, soft look -->
-<ru-listbox look="pill" mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
+<ruby-listbox look="pill" mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
 
 <!-- Read-only: shows the value and cannot change -->
-<ru-listbox disabled [options]="statuses" [value]="status()" aria-label="Status" />
+<ruby-listbox disabled [options]="statuses" [value]="status()" aria-label="Status" />
 ```
 
 ## Design advice
@@ -83,6 +83,7 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 
 ## Accessibility and motion
 
+- Selection marks are decorative. Keyboard focus stays on the listbox.
 - Arrows, Home/End, type-ahead, Enter and Space come from ng-primitives; nothing to add.
 - Name the list yourself with `aria-label` (or `aria-labelledby`). It has no default name.
 - The highlight follows the pointer to the nearest row, so gaps between rows are never dead.

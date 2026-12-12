@@ -8,11 +8,11 @@ import {
   input,
   output,
 } from '@angular/core';
-import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
-import { RuShape } from '../foundations/shape/shape';
-import { RuIcon } from '../icons/icon';
-import { ruX } from '../icons/icons';
-import { RU_TONE_STYLES, RuTone } from './badge';
+import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
+import { RubyShape } from '../foundations/shape/shape';
+import { RubyIcon } from '../icons/icon';
+import { rubyX } from '../icons/icons';
+import { RUBY_TONE_STYLES, RubyTone } from './badge';
 
 /**
  * Folds a chip away to zero width with its gap pulled in, so the chips after it slide along in
@@ -27,7 +27,7 @@ export function foldChip(chip: HTMLElement, duration: number): Animation {
       { width: `${width}px`, marginRight: '0px', opacity: 1, transform: 'none', filter: 'blur(0)' },
       { width: '0px', paddingLeft: '0px', paddingRight: '0px', marginRight: `${-gap}px`, opacity: 0, transform: 'scale(0.85)', filter: 'blur(1.2px)' },
     ],
-    { duration, easing: RU_EASE.out, fill: 'forwards' },
+    { duration, easing: RUBY_EASE.out, fill: 'forwards' },
   );
 }
 
@@ -35,39 +35,39 @@ export function foldChip(chip: HTMLElement, duration: number): Animation {
  * - `sunken`: a −1 field pill, quiet; the default.
  * - `tint`: a tinted pill in a tone, with an optional leading dot or avatar.
  */
-export type RuChipVariant = 'sunken' | 'tint';
+export type RubyChipVariant = 'sunken' | 'tint';
 
 /**
  * A compact pill label. `removable` adds a remove button; pressing it plays the chip out
  * (width, fade, slight shrink and blur) and then emits `removed`, so the parent drops it from its
  * list afterwards. At Instant it emits at once.
  *
- *   <ru-chip variant="tint" tone="info" removable (removed)="drop(tag)">{{ tag }}</ru-chip>
+ *   <ruby-chip variant="tint" tone="info" removable (removed)="drop(tag)">{{ tag }}</ruby-chip>
  */
 @Component({
-  selector: 'ru-chip',
-  imports: [RuIcon],
+  selector: 'ruby-chip',
+  imports: [RubyIcon],
   template: `
-    <ng-content select="[ruLead]" />
-    <span class="ru-chip-label ru-truncate"><ng-content /></span>
+    <ng-content select="[rubyLead]" />
+    <span class="ruby-chip-label ruby-truncate"><ng-content /></span>
     @if (removable()) {
-      <button type="button" class="ru-chip-x ru-touch" [attr.aria-label]="removeLabel()" (click)="remove()">
-        <ru-icon [icon]="x" />
+      <button type="button" class="ruby-chip-x ruby-touch" [attr.aria-label]="removeLabel()" (click)="remove()">
+        <ruby-icon [icon]="x" />
       </button>
     }
   `,
-  hostDirectives: [RuShape],
+  hostDirectives: [RubyShape],
   host: {
-    class: 'ru-chip',
+    class: 'ruby-chip',
     '[attr.data-variant]': 'variant()',
     '[attr.data-tone]': 'tone()',
     '[attr.data-layer]': 'variant() === "sunken" ? -1 : null',
     '[attr.data-removable]': 'removable() ? "" : null',
   },
   styles: [
-    RU_TONE_STYLES,
+    RUBY_TONE_STYLES,
     `
-      .ru-chip {
+      .ruby-chip {
         box-sizing: border-box;
         display: inline-flex;
         align-items: center;
@@ -80,16 +80,16 @@ export type RuChipVariant = 'sunken' | 'tint';
         white-space: nowrap;
         vertical-align: middle;
       }
-      .ru-chip[data-removable] { padding-right: 4px; }
-      .ru-chip:has(> [ruLead]) { padding-left: 4px; }
-      .ru-chip[data-variant='sunken'] { color: var(--fg-2); }
-      .ru-chip[data-variant='tint'] {
+      .ruby-chip[data-removable] { padding-right: 4px; }
+      .ruby-chip:has(> [rubyLead]) { padding-left: 4px; }
+      .ruby-chip[data-variant='sunken'] { color: var(--fg-2); }
+      .ruby-chip[data-variant='tint'] {
         --s-top: var(--t-bg);
         --s-bot: var(--t-bg);
         --s-ring: color-mix(in oklab, var(--t-fg) 14%, transparent);
         color: var(--t-fg);
       }
-      .ru-chip > [ruLead] {
+      .ruby-chip > [rubyLead] {
         display: inline-grid;
         place-items: center;
         width: calc(20px * var(--density));
@@ -97,8 +97,8 @@ export type RuChipVariant = 'sunken' | 'tint';
         border-radius: 50%;
         font-size: 14px;
       }
-      .ru-chip-label { min-width: 0; }
-      .ru-chip-x {
+      .ruby-chip-label { min-width: 0; }
+      .ruby-chip-x {
         position: relative;
         display: inline-grid;
         place-items: center;
@@ -117,31 +117,31 @@ export type RuChipVariant = 'sunken' | 'tint';
           background-color var(--t-hover) var(--ease-out);
       }
       /* A 24px pointer target around the 20px mark (WCAG 2.5.8), same as the hit-area mixin. */
-      .ru-chip-x::before { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; translate: -50% -50%; }
+      .ruby-chip-x::before { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; translate: -50% -50%; }
       @media (hover: hover) and (pointer: fine) {
-        .ru-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
+        .ruby-chip-x:hover { opacity: 1; background-color: var(--hover-fill); }
       }
-      .ru-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+      .ruby-chip-x:focus-visible { opacity: 1; outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     `,
   ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class RuChip {
-  readonly variant = input<RuChipVariant>('sunken');
-  readonly tone = input<RuTone>('neutral');
+export class RubyChip {
+  readonly variant = input<RubyChipVariant>('sunken');
+  readonly tone = input<RubyTone>('neutral');
   readonly removable = input(false, { transform: booleanAttribute });
   readonly removeLabel = input('Remove');
   readonly removed = output<void>();
 
-  protected readonly x = ruX;
+  protected readonly x = rubyX;
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
-  private readonly motion = inject(RuMotion);
+  private readonly motion = inject(RubyMotion);
   private leaving = false;
 
   /** Plays the chip out, then emits `removed`. */
   remove(): void {
-    if (this.leaving) return;
+    if (this.leaving || !this.removable()) return;
     this.leaving = true;
     const hadFocus = this.host.contains(document.activeElement);
     const done = () => {
@@ -152,15 +152,23 @@ export class RuChip {
       done();
       return;
     }
-    // Leaving is quicker than arriving.
-    foldChip(this.host, this.motion.ms(RU_DURATION.move)).finished.then(done, done);
+    const fold = foldChip(this.host, this.motion.ms(RUBY_DURATION.move));
+    const finish = () => {
+      if (this.removable()) return done();
+      // The field became disabled during the fold. Keep its value and restore the chip.
+      fold.cancel();
+      this.host.style.removeProperty('pointer-events');
+      this.host.style.removeProperty('overflow');
+      this.leaving = false;
+    };
+    fold.finished.then(finish, finish);
   }
 
   /** Keyboard removal keeps focus in the list: on the next chip's remove button, else the previous one. */
   private focusNeighbour(): void {
     const sibling = (el: Element | null, step: (e: Element) => Element | null): HTMLElement | null => {
       for (let e = el && step(el); e; e = step(e)) {
-        const x = e.matches('.ru-chip') ? e.querySelector<HTMLElement>('.ru-chip-x') : null;
+        const x = e.matches('.ruby-chip') ? e.querySelector<HTMLElement>('.ruby-chip-x') : null;
         if (x) return x;
       }
       return null;

@@ -1,3 +1,3 @@
-import type { RuIconData } from '../format';
+import type { RubyIconData } from '../format';
 
-export const ruMinusSign: RuIconData = { name: 'minus-sign', hugeicons: { source: 'hugeicons', ref: 'minus-sign', data: 'MgZANBZANjZAOEZAOlZAPHZAPoZAQJZAQrZARMZARtZASPZASwZATRZATzZAUUZAU1ZAVXZAV4ZAWZZAW7ZAXcZAX9ZAYfZAZAZAZhZAaDZAakZAbFZAbnZAcIZAcpZAdLZAdsZAeNZAevZAfQZAfxZAgTZAg0ZAhVZAh3ZAiYZAi5ZAjbZAj8ZAkdZAk_ZAlgZA' } };
+export const rubyMinusSign: RubyIconData = { name: 'minus-sign', hugeicons: { source: 'hugeicons', ref: 'minus-sign', data: 'MgZANBZANjZAOEZAOlZAPHZAPoZAQJZAQrZARMZARtZASPZASwZATRZATzZAUUZAU1ZAVXZAV4ZAWZZAW7ZAXcZAX9ZAYfZAZAZAZhZAaDZAakZAbFZAbnZAcIZAcpZAdLZAdsZAeNZAevZAfQZAfxZAgTZAg0ZAhVZAh3ZAiYZAi5ZAjbZAj8ZAkdZAk_ZAlgZA' } };

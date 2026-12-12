@@ -1,8 +1,8 @@
 ---
 name: Floating action button
 group: Actions
-classes: [RuFab]
-selectors: [button[ruFab]]
+classes: [RubyFab]
+selectors: [button[rubyFab]]
 showcase: /act-fab
 summary: A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
 layer: +1 ruby cap with the float shadow
@@ -24,14 +24,14 @@ into a round icon; scroll up and it unfolds.
 ## Quick start
 
 ```ts
-import { RuFab, ruPencil } from '@reazndev/ruby-ui';
-// imports: [RuFab]
-// in the class: protected readonly pencil = ruPencil;
+import { RubyFab, rubyPencil } from '@reazndev/ruby-ui';
+// imports: [RubyFab]
+// in the class: protected readonly pencil = rubyPencil;
 ```
 
 ```html
 <div class="feed" #feed>...</div>
-<button ruFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
+<button rubyFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
 ```
 
 ## API
@@ -39,7 +39,7 @@ import { RuFab, ruPencil } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `button[ruFab]` | `icon: RuIconData = required`<br>`scrollTarget: HTMLElement \| null = null`<br>`[(tucked)]: boolean = false`<br>from primitive: disabled |
+| `button[rubyFab]` | `icon: RubyIconData = required`<br>`scrollTarget: HTMLElement \| null = null`<br>`[(tucked)]: boolean = false`<br>from primitive: disabled |
 <!-- api:end -->
 
 ## Options
@@ -59,13 +59,13 @@ import { RuFab, ruPencil } from '@reazndev/ruby-ui';
 ```html
 <!-- Feed as the scroll target -->
 <div class="feed" #feed>...</div>
-<button ruFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
+<button rubyFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
 
 <!-- Icon only: always a circle -->
-<button ruFab [icon]="plus" aria-label="New"></button>
+<button rubyFab [icon]="plus" aria-label="New"></button>
 
 <!-- Fold from your own state -->
-<button ruFab [icon]="pencil" [(tucked)]="tucked">Compose</button>
+<button rubyFab [icon]="pencil" [(tucked)]="tucked">Compose</button>
 ```
 
 ## Design advice
@@ -79,15 +79,16 @@ import { RuFab, ruPencil } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
+- The icon and label press in together. The larger icon keeps its size as the label folds away.
 - Give it an `aria-label` when it has no text.
 - Folding only hides the label visually. The text stays in the accessible name.
-- Motion: the label collapses and the pill becomes a circle with ease-out. It unfolds on scroll up.
-  Speed follows the global setting.
+- The label sits level with the center of the icon. It folds away on scroll down and returns on scroll up.
+- The face, icon and label scale together on hover and press. The highlight expands on hover.
 
 ## Gotchas
 
 - `icon` is required. There is no variant input; the button is always primary.
 - Position comes from CSS: `position: fixed`, 20px from the right and bottom, above the content.
-  To move it, override `.ru-fab` in CSS. The showcase's phone frame sets `position: absolute`.
+  To move it, override `.ruby-fab` in CSS. The showcase's phone frame sets `position: absolute`.
 - `scrollTarget` must be the element that scrolls. If the feed is inside a container and you leave
   it `null`, the fold never reacts.

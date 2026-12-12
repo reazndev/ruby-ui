@@ -1,4 +1,4 @@
-.ru-showcase-frame {
+.ruby-showcase-frame {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -8,7 +8,7 @@
 }
 
 // The stage centres the live component on the −1 surface.
-.ru-sf-stage {
+.ruby-sf-stage {
   position: relative;
   box-sizing: border-box;
   display: flex;
@@ -21,19 +21,19 @@
   border-radius: var(--r-card);
 }
 
-.ru-showcase-frame[data-look='tabs'] {
-  .ru-tab-panel.ru-sf-stage { min-height: 180px; }
-  .ru-sf-code .ru-code-block { display: block; }
+.ruby-showcase-frame[data-look='tabs'] {
+  .ruby-tab-panel.ruby-sf-stage { min-height: 180px; }
+  .ruby-sf-code .ruby-code-block { display: block; }
 }
 
 // The drawer has no gap above it: the space is padding inside the code, so it opens and closes
 // with the drawer's height instead of popping.
-.ru-showcase-frame[data-look='drawer'] {
+.ruby-showcase-frame[data-look='drawer'] {
   gap: 0;
   --notch-gap: 6px;
   --notch-shoulder: 12px;
-  .ru-sf-stage { padding-bottom: 48px; }
-  .ru-sf-toggle {
+  .ruby-sf-stage { padding-bottom: 48px; }
+  .ruby-sf-toggle {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -41,16 +41,16 @@
     border-radius: var(--r);
   }
 }
-// Positioned so the closing code fades out in place (ruAnimateHeight's leave ghost).
-.ru-sf-drawer { position: relative; }
-.ru-sf-drawer-code { padding-top: 8px; }
+// Positioned so the closing code fades out in place (rubyAnimateHeight's leave ghost).
+.ruby-sf-drawer { position: relative; }
+.ruby-sf-drawer-code { padding-top: 8px; }
 
-.ru-sf-split {
+.ruby-sf-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 @container (min-width: 640px) {
-  .ru-sf-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ruby-sf-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 

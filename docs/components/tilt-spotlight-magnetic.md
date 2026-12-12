@@ -1,8 +1,8 @@
 ---
 name: Tilt, spotlight, magnetic
 group: Effects
-classes: [RuTilt, RuSpotlight]
-selectors: [[ruTilt], [ruSpotlight]]
+classes: [RubyTilt, RubySpotlight]
+selectors: [[rubyTilt], [rubySpotlight]]
 showcase: /fx-pointer
 summary: Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen
 layer: none
@@ -10,7 +10,7 @@ related: [project-grid, shape, in-view-and-stagger]
 ---
 # Tilt, spotlight, magnetic
 
-Two pointer effects for surfaces. `ruTilt` tilts the element toward the pointer, and `ruSpotlight`
+Two pointer effects for surfaces. `rubyTilt` tilts the element toward the pointer, and `rubySpotlight`
 draws a soft light that follows it. Magnetic hover was cut, so this guide covers tilt and spotlight.
 
 ## Use it when / not when
@@ -25,12 +25,12 @@ draws a soft light that follows it. Magnetic hover was cut, so this guide covers
 ## Quick start
 
 ```ts
-import { RuSpotlight, RuTilt } from '@reazndev/ruby-ui';
-// imports: [RuTilt, RuSpotlight]
+import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui';
+// imports: [RubyTilt, RubySpotlight]
 ```
 
 ```html
-<article class="card" ruShape ruLayer="1" ruSpotlight [ruTilt]="3">…</article>
+<article class="card" rubyShape rubyLayer="1" rubySpotlight [rubyTilt]="3">…</article>
 ```
 
 ## API
@@ -38,37 +38,37 @@ import { RuSpotlight, RuTilt } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `[ruTilt]` (RuTilt) | `ruTilt: number = 8` |
-| `[ruSpotlight]` (RuSpotlight) | – |
+| `[rubyTilt]` (RubyTilt) | `rubyTilt: number = 8` |
+| `[rubySpotlight]` (RubySpotlight) | – |
 <!-- api:end -->
 
 ## Options
 
 | Input | Use it for |
 |---|---|
-| `[ruTilt]` | Largest tilt in degrees. Default 8. `0` turns tilt off. The project grid uses 3 for its cover look. |
-| `ruSpotlight` | No input. Glow size is the `--ru-spot-size` custom property on the host, default 220px. |
+| `[rubyTilt]` | Largest tilt in degrees. Default 8. `0` turns tilt off. The project grid uses 3 for its cover look. |
+| `rubySpotlight` | No input. Glow size is the `--ruby-spot-size` custom property on the host, default 220px. |
 
 ## Patterns
 
 ```html
 <!-- Spotlight only: a project card -->
-<article class="fx-card project" ruShape ruLayer="1" ruSpotlight>
+<article class="fx-card project" rubyShape rubyLayer="1" rubySpotlight>
   <b>Ruby Labs</b>
   <span class="fx-muted">Design system and motion for a tactile product.</span>
 </article>
 
 <!-- A larger glow -->
-<article class="card" ruShape ruLayer="1" ruSpotlight style="--ru-spot-size: 320px">…</article>
+<article class="card" rubyShape rubyLayer="1" rubySpotlight style="--ruby-spot-size: 320px">…</article>
 
 <!-- Tilt that depends on the card style -->
-<article class="card" ruShape ruLayer="1" ruSpotlight [ruTilt]="look() === 'covers' ? 3 : 0">…</article>
+<article class="card" rubyShape rubyLayer="1" rubySpotlight [rubyTilt]="look() === 'covers' ? 3 : 0">…</article>
 ```
 
 ## Design advice
 
 - Keep tilt small: 3 to 8 degrees. The default 8 is strong for a card that also holds text.
-- Use the spotlight on a shape (`ruShape` with a `ruLayer`). Its highlight comes from the surface.
+- Use the spotlight on a shape (`rubyShape` with a `rubyLayer`). Its highlight comes from the surface.
 - Use both effects on a few featured cards, not on every card in a grid.
 - Do not add a hover lift on top. Hover sinks, it does not lift.
 

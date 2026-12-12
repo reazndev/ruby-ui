@@ -1,8 +1,8 @@
 ---
 name: Calendar
 group: Pickers
-classes: [RuCalendar, RuRangeCalendar]
-selectors: [ru-calendar, ru-range-calendar]
+classes: [RubyCalendar, RubyRangeCalendar]
+selectors: [ruby-calendar, ruby-range-calendar]
 showcase: /pick-calendar
 summary: A month or week grid for picking one date, or a start and end date; reach for it when the date is the whole question, inline or in a popover
 layer: −1 card (none when `bare`)
@@ -24,8 +24,8 @@ range band. Use it directly on a page, or inside a popover or sheet with `bare`.
 ## Quick start
 
 ```ts
-import { RuCalendar, RuRangeCalendar } from '@reazndev/ruby-ui';
-// imports: [RuCalendar, RuRangeCalendar]
+import { RubyCalendarImports } from '@reazndev/ruby-ui';
+// imports: [RubyCalendarImports]
 
 due = signal<Date | undefined>(undefined);
 from = signal<Date | undefined>(undefined);
@@ -33,9 +33,9 @@ to = signal<Date | undefined>(undefined);
 ```
 
 ```html
-<ru-calendar [(date)]="due" />
-<ru-calendar view="week" [(date)]="due" />
-<ru-range-calendar [(startDate)]="from" [(endDate)]="to" />
+<ruby-calendar [(date)]="due" />
+<ruby-calendar view="week" [(date)]="due" />
+<ruby-range-calendar [(startDate)]="from" [(endDate)]="to" />
 ```
 
 ## API
@@ -43,8 +43,8 @@ to = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-calendar` (RuCalendar) | `view: 'month' \| 'week' = 'month'`<br>`bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: date, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek |
-| `ru-range-calendar` (RuRangeCalendar) | `bare: boolean = false`<br>`autofocus: boolean = false` |
+| `ruby-calendar` (RubyCalendar) | `view: 'month' \| 'week' = 'month'`<br>`bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: date, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>outputs from primitive: (dateChange), (focusedDateChange) |
+| `ruby-range-calendar` (RubyRangeCalendar) | `bare: boolean = false`<br>`autofocus: boolean = false`<br>from primitive: startDate, endDate, min, max, disabled, dateDisabled, focusedDate, firstDayOfWeek<br>outputs from primitive: (startDateChange), (endDateChange), (focusedDateChange) |
 <!-- api:end -->
 
 ## Options
@@ -59,7 +59,7 @@ to = signal<Date | undefined>(undefined);
 | `min`, `max`, `disabled` | Bounds and a disabled state (from the primitive) |
 | `dateDisabled` | A function that returns true for days to block |
 
-`ru-range-calendar` has `bare` and `autofocus` only. Its ends are ruby discs joined by a tinted band.
+`ruby-range-calendar` has `bare` and `autofocus` only. Its ends are ruby discs joined by a tinted band.
 
 ## Patterns
 
@@ -69,10 +69,10 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 ```
 
 ```html
-<ru-calendar [dateDisabled]="isWeekend" [min]="today" [(date)]="workday" />
+<ruby-calendar [dateDisabled]="isWeekend" [min]="today" [(date)]="workday" />
 
 <!-- Sunday-first, for a region that starts the week on Sunday -->
-<ru-calendar [firstDayOfWeek]="7" [(date)]="due" />
+<ruby-calendar [firstDayOfWeek]="7" [(date)]="due" />
 ```
 
 ## Design advice
@@ -88,7 +88,8 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
   ng-primitives.
 - The focused day is the picked day (or the range start), not today.
 - Buttons are named "Previous month", "Next month", "Previous week" and "Next week".
-- The weekday row is hidden from assistive tech; each day button carries its date.
+- The weekday row is hidden from assistive tech. Each day button carries its date.
+- The number stays centered as the day button shrinks on hover and press.
 - Motion: a month or week slides in the direction of travel with a motion blur. Under reduced motion
   it is instant. The ruby disc springs in only on the day the user picks, not when a month swap shows
   a day that was already picked.
@@ -97,7 +98,7 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 ## Gotchas
 
 - `firstDayOfWeek` is a number, not a weekday name. `7` is Sunday.
-- `ru-range-calendar` takes `startDate` and `endDate`. The date range picker uses `start` and `end`.
-- `ru-range-calendar` has no `view` input; the week strip is for the single-date calendar only.
+- `ruby-range-calendar` takes `startDate` and `endDate`. The date range picker uses `start` and `end`.
+- `ruby-range-calendar` has no `view` input; the week strip is for the single-date calendar only.
 - The calendar is a card. Put it on the ground or in a dialog, not on another card.
 

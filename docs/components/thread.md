@@ -1,8 +1,8 @@
 ---
 name: Thread
 group: AI
-classes: [RuThread]
-selectors: [ru-thread]
+classes: [RubyThread]
+selectors: [ruby-thread]
 showcase: /ai-message
 summary: A scrolling chat list that sticks to the newest message while an answer streams, with a footer slot for the composer; reach for it as the frame of any chat view
 layer: +1 (jump-to-latest button only)
@@ -15,7 +15,7 @@ A chat's message list on the ng-primitives thread: it follows the stream, lets g
 
 ## Use it when / not when
 
-- Use it as the whole chat pane. Messages go straight inside; the composer goes in the `ruThreadFooter` slot.
+- Use it as the whole chat pane. Messages go straight inside; the composer goes in the `rubyThreadFooter` slot.
 - A single answer with no list: [streaming-text](streaming-text.md) alone.
 - A static list of records or rows: [list](list.md) or [table](table.md).
 - Long lists of records that need virtual scrolling: [virtual-list](virtual-list.md).
@@ -23,21 +23,21 @@ A chat's message list on the ng-primitives thread: it follows the stream, lets g
 ## Quick start
 
 ```ts
-import { RuMessage, RuMessageActions, RuPromptComposer, RuThread } from '@reazndev/ruby-ui';
-// imports: [RuThread, RuMessage, RuMessageActions, RuPromptComposer]
+import { RubyMessageImports, RubyPromptComposerImports, RubyThread } from '@reazndev/ruby-ui';
+// imports: [RubyThread, RubyMessageImports, RubyPromptComposerImports]
 ```
 
 ```html
 <!-- The thread fills its parent: give the parent a height -->
-<ru-thread class="chat">
+<ruby-thread class="chat">
   @for (m of messages(); track m.id) {
-    <ru-message [from]="m.from" [streaming]="m.streaming">
+    <ruby-message [from]="m.from" [streaming]="m.streaming">
       {{ m.text }}
-      <ru-message-actions [text]="m.text" (retry)="retry(m.id)" />
-    </ru-message>
+      <ruby-message-actions [text]="m.text" (retry)="retry(m.id)" />
+    </ruby-message>
   }
-  <ru-prompt-composer ruThreadFooter [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" />
-</ru-thread>
+  <ruby-prompt-composer rubyThreadFooter [streaming]="busy()" (send)="ask($event)" (stop)="cancel()" />
+</ruby-thread>
 ```
 
 ## API
@@ -45,7 +45,7 @@ import { RuMessage, RuMessageActions, RuPromptComposer, RuThread } from '@reaznd
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-thread` as ruThread | – |
+| `ruby-thread` as rubyThread | – |
 <!-- api:end -->
 
 ## Options
@@ -56,19 +56,19 @@ No options. The look comes from [message](message.md) and the composer.
 
 ```html
 <!-- Empty chat: starter prompts and the composer share the footer slot -->
-<ru-thread>
+<ruby-thread>
   @for (m of messages(); track m.id) {
-    <ru-message [from]="m.from">{{ m.text }}</ru-message>
+    <ruby-message [from]="m.from">{{ m.text }}</ruby-message>
   }
-  <div ruThreadFooter class="foot">
+  <div rubyThreadFooter class="foot">
     @if (!messages().length) {
-      <ru-suggestions>
-        <button ruSuggestion="Summarize this thread in five bullets">Summarize</button>
-      </ru-suggestions>
+      <ruby-suggestions>
+        <button rubySuggestion="Summarize this thread in five bullets">Summarize</button>
+      </ruby-suggestions>
     }
-    <ru-prompt-composer (send)="ask($event)" />
+    <ruby-prompt-composer (send)="ask($event)" />
   </div>
-</ru-thread>
+</ruby-thread>
 ```
 
 ```css
@@ -79,7 +79,7 @@ No options. The look comes from [message](message.md) and the composer.
 ## Design advice
 
 - One thread per view. Its height is the view's height; let the messages scroll inside it, not the page.
-- Put the composer in `ruThreadFooter` so it stays under the list while messages scroll.
+- Put the composer in `rubyThreadFooter` so it stays under the list while messages scroll.
 - Do not wrap messages in extra cards. The assistant answer sits on the ground at full width; the user bubble is the only shape.
 - Keep the spacing between messages to the thread's own gap. Do not add dividers between turns.
 
@@ -92,5 +92,5 @@ No options. The look comes from [message](message.md) and the composer.
 ## Gotchas
 
 - Without a height the thread grows with its content and never scrolls. Give the thread, or a parent it fills, a height.
-- Anything that is not marked `ruThreadFooter` goes into the scrolling list. Mark the composer and suggestions as footer.
-- Outside a thread a `ru-message` does not keep the newest message in view; always put messages inside a thread.
+- Anything that is not marked `rubyThreadFooter` goes into the scrolling list. Mark the composer and suggestions as footer.
+- Outside a thread a `ruby-message` does not keep the newest message in view; always put messages inside a thread.

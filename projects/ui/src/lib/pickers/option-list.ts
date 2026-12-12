@@ -13,21 +13,21 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { RuIndicator } from '../foundations/indicator';
+import { RubyIndicator } from '../foundations/indicator';
 import { HoverZone, hoverZone } from '../foundations/interactions';
-import { RuLayer, RuShape } from '../foundations/shape';
-import { RuIcon } from '../icons/icon';
-import { RuScrollArea } from '../layout/scroll-area';
-import { RU_SCROLL_FADE } from '../layout/scroll-fade';
-import { ruCheck, ruMinus } from '../icons/icons';
-import { RuPickOption } from './option';
+import { RubyCheckMark } from '../choice/check-mark';
+import { RubyShape } from '../foundations/shape';
+import { RubyIcon } from '../icons/icon';
+import { RubyScrollArea } from '../layout/scroll-area';
+import { RUBY_SCROLL_FADE } from '../layout/scroll-fade';
+import { RubyPickOption } from './option';
 
 /**
  * - `pill`: a soft fill that springs between rows (menus, popovers).
  * - `thumb`: a sunken pill that springs between rows.
  * - `tint`: a faint neutral tint, for lists that show checkboxes.
  */
-export type RuOptionLook = 'pill' | 'thumb' | 'tint';
+export type RubyOptionLook = 'pill' | 'thumb' | 'tint';
 
 const OPTION = '[role="option"]';
 
@@ -37,41 +37,41 @@ const OPTION = '[role="option"]';
  * primitive (listbox, select, combobox) owns which option is active; this list shows it and asks
  * the primitive to activate what the pointer is over.
  *
- *   <ru-option-list [active]="activeId()" (activate)="activateById($event)">
- *     <div ngpSelectOption …><ru-option-content [option]="o" [selected]="…" /></div>
- *   </ru-option-list>
+ *   <ruby-option-list [active]="activeId()" (activate)="activateById($event)">
+ *     <div ngpSelectOption …><ruby-option-content [option]="o" [selected]="…" /></div>
+ *   </ruby-option-list>
  */
 @Component({
-  selector: 'ru-option-list',
-  imports: [RuIndicator, RuShape, RuScrollArea],
+  selector: 'ruby-option-list',
+  imports: [RubyIndicator, RubyShape, RubyScrollArea],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-option-list',
+    class: 'ruby-option-list',
     '[attr.data-look]': 'look()',
     '(pointermove)': 'moved()',
     '(pointerenter)': 'pointer.set(true)',
     '(pointerleave)': 'pointer.set(false)',
   },
   template: `
-    <ru-scroll-area edge="fade" [focusable]="false">
-      <div class="ru-option-track">
+    <ruby-scroll-area edge="fade" [focusable]="false">
+      <div class="ruby-option-track">
         <span
-          class="ru-option-highlight"
-          [ruIndicator]="highlight()"
-          ruShape
+          class="ruby-option-highlight"
+          [rubyIndicator]="highlight()"
+          rubyShape
           [attr.data-layer]="look() === 'thumb' ? -1 : null"
         ></span>
         <ng-content />
       </div>
-    </ru-scroll-area>
+    </ruby-scroll-area>
   `,
   styleUrl: './option-list.scss',
 })
-export class RuOptionList {
+export class RubyOptionList {
   /** Id of the primitive's active option. */
   readonly active = input<string | null | undefined>(null);
-  readonly look = input<RuOptionLook>('pill');
+  readonly look = input<RubyOptionLook>('pill');
   /**
    * Hide the highlight unless the pointer is inside. Lists in the page pass `!focused`; lists in a
    * popup are always engaged while open.
@@ -94,7 +94,7 @@ export class RuOptionList {
 
   constructor() {
     afterNextRender(() => {
-      this.viewport = this.host.querySelector<HTMLElement>('.ru-scroll-viewport');
+      this.viewport = this.host.querySelector<HTMLElement>('.ruby-scroll-viewport');
       // The primitive owns the keyboard: a press in a gap between rows must not focus the viewport.
       this.viewport?.addEventListener('mousedown', (e) => {
         if (!(e.target as Element).closest(OPTION)) e.preventDefault();
@@ -139,71 +139,67 @@ export class RuOptionList {
     const vp = this.viewport;
     if (!vp || vp.scrollHeight <= vp.clientHeight || performance.now() - this.movedAt < 200) return;
     const [o, v] = [option.getBoundingClientRect(), vp.getBoundingClientRect()];
-    if (o.top < v.top + RU_SCROLL_FADE) vp.scrollTop -= v.top + RU_SCROLL_FADE - o.top;
-    else if (o.bottom > v.bottom - RU_SCROLL_FADE) vp.scrollTop += o.bottom - (v.bottom - RU_SCROLL_FADE);
+    if (o.top < v.top + RUBY_SCROLL_FADE) vp.scrollTop -= v.top + RUBY_SCROLL_FADE - o.top;
+    else if (o.bottom > v.bottom - RUBY_SCROLL_FADE) vp.scrollTop += o.bottom - (v.bottom - RUBY_SCROLL_FADE);
   }
 }
 
 /** The quiet line a filtered list shows when nothing matches. */
 @Component({
-  selector: 'ru-option-empty',
+  selector: 'ruby-option-empty',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'ru-option-empty', role: 'status' },
+  host: { class: 'ruby-option-empty', role: 'status' },
   template: `No results`,
 })
-export class RuOptionEmpty {}
+export class RubyOptionEmpty {}
 
 /**
  * - `check`: a trailing check on the selected option (single choice).
  * - `box`: a leading box that fills ruby when selected (several choices).
  */
-export type RuOptionMark = 'check' | 'box' | 'none';
+export type RubyOptionMark = 'check' | 'box' | 'none';
 
 /**
- * The inside of one option row: icon, label, hint and the selection mark. The mark morphs from a
- * dash into a check (ru-icon), so selecting draws the check instead of popping it in.
+ * The inside of one option row: icon, label, hint and the selection mark. The row owns selection and the mark draws the check.
  */
 @Component({
-  selector: 'ru-option-content',
-  imports: [RuIcon, RuShape, RuLayer],
+  selector: 'ruby-option-content',
+  imports: [RubyIcon, RubyCheckMark],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'ru-option-content',
+    class: 'ruby-option-content',
     '[attr.data-checked]': 'selected() ? "" : null',
     '[attr.data-marked]': 'query() ? "" : null',
   },
   template: `
     @if (mark() === 'box') {
-      <span class="ru-option-box" ruShape ruLayer="-1"><ru-icon [icon]="selected() ? check : dash" /></span>
+      <ruby-check-mark [checked]="selected()" />
     }
     @if (option().icon; as icon) {
-      <ru-icon class="ru-option-icon" [icon]="icon" />
+      <ruby-icon class="ruby-option-icon" [icon]="icon" />
     }
-    <span class="ru-option-label"
-      >@for (part of parts(); track $index) {<span [class.ru-option-hit]="part.hit">{{ part.text }}</span>}</span
+    <span class="ruby-option-label"
+      >@for (part of parts(); track $index) {<span [class.ruby-option-hit]="part.hit">{{ part.text }}</span>}</span
     >
     @if (option().hint; as hint) {
-      <span class="ru-option-hint">{{ hint }}</span>
+      <span class="ruby-option-hint">{{ hint }}</span>
     }
     @if (mark() === 'check') {
-      <ru-icon class="ru-option-check" [icon]="selected() ? check : dash" />
+      <ruby-check-mark [checked]="selected()" [bare]="true" />
     }
   `,
   styleUrl: './option-list.scss',
 })
-export class RuOptionContent {
-  readonly option = input.required<RuPickOption<unknown>>();
+export class RubyOptionContent {
+  readonly option = input.required<RubyPickOption<unknown>>();
   readonly selected = input(false);
-  readonly mark = input<RuOptionMark>('check');
+  readonly mark = input<RubyOptionMark>('check');
   /** Bolds the letters of the label that match this query. */
   readonly query = input('');
 
   protected readonly parts = computed(() => matchParts(this.option().label, this.query()));
-
-  protected readonly check = ruCheck;
-  protected readonly dash = ruMinus;
 }
 
 /** Splits a label into runs that match the query's letters in order (greedy) and runs that don't. */
@@ -228,3 +224,5 @@ function matchParts(label: string, query: string): { text: string; hit: boolean 
     return runs;
   }, []);
 }
+
+export const RubyOptionListImports = [RubyOptionList, RubyOptionContent, RubyOptionEmpty] as const;
