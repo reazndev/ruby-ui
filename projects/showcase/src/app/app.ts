@@ -22,6 +22,7 @@ import {
   RuIcon,
   RuIconButton,
   RuInput,
+  RuInteractive,
   RuKbd,
   RuMotion,
   RuPopover,
@@ -30,12 +31,12 @@ import {
   RuSearchClear,
   RuScrollFade,
   RuSegmented,
+  RuShape,
   RuSidebar,
   RuTheme,
   RuThemeMode,
   RuToggle,
   ruMenu,
-  ruMonitor,
   ruMoon,
   ruPalette,
   ruSearch,
@@ -86,6 +87,8 @@ function isEditable(target: EventTarget | null): boolean {
     RuButton,
     RuPopover,
     RuPopoverTrigger,
+    RuShape,
+    RuInteractive,
     SitePaletteForm,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -169,22 +172,17 @@ function isEditable(target: EventTarget | null): boolean {
             <ng-container [ngTemplateOutlet]="speedControl" />
             <ng-container [ngTemplateOutlet]="themeControl" />
           }
+          <ng-container [ngTemplateOutlet]="paletteTrigger" />
           <a ruButton size="sm" variant="primary" [routerLink]="'/' + firstComponent">Components</a>
         } @else if (narrow()) {
           <button ruIconButton round ruSidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
           <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
+          <ng-container [ngTemplateOutlet]="paletteTrigger" />
         } @else {
           <ng-container [ngTemplateOutlet]="speedControl" />
           <ng-container [ngTemplateOutlet]="themeControl" />
+          <ng-container [ngTemplateOutlet]="paletteTrigger" />
         }
-        <button
-          ruIconButton
-          round
-          [icon]="paletteIcon"
-          aria-label="Colors from a site"
-          [ruPopoverTrigger]="palettePanel"
-          ruPopoverTriggerPlacement="bottom-end"
-        ></button>
       </header>
       <main id="sc-main" class="content" tabindex="-1">
         @if (family(); as active) {
@@ -202,6 +200,21 @@ function isEditable(target: EventTarget | null): boolean {
       </main>
     </ng-template>
 
+    <ng-template #paletteTrigger>
+      <button
+        class="palette-field"
+        type="button"
+        ruShape
+        data-layer="-1"
+        ruInteractive
+        aria-label="Try your site's colors"
+        [ruPopoverTrigger]="palettePanel"
+        ruPopoverTriggerPlacement="bottom-end"
+      >
+        <ru-icon [icon]="paletteIcon" />
+        <span>Try your site's colors</span>
+      </button>
+    </ng-template>
     <ng-template #palettePanel>
       <ru-popover><sc-site-palette-form /></ru-popover>
     </ng-template>
@@ -230,7 +243,6 @@ export class App {
 
   protected readonly speeds = RU_SPEEDS;
   protected readonly modes = [
-    { value: 'system', label: 'System', icon: ruMonitor },
     { value: 'light', label: 'Light', icon: ruSun },
     { value: 'dark', label: 'Dark', icon: ruMoon },
   ] as const;

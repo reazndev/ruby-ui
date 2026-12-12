@@ -18,13 +18,11 @@
         <label #tile class="ru-app-tile" ruInteractive [attr.data-mode]="t.mode">
           <input type="radio" [name]="name" [value]="t.mode" [checked]="theme.mode() === t.mode" (change)="theme.mode.set(t.mode)" />
           <span class="ru-app-preview" aria-hidden="true">
-            @for (half of t.mode === 'system' ? ['light', 'dark'] : [t.mode]; track half) {
-              <span class="ru-app-win" [attr.data-theme]="half">
-                <span class="ru-app-bar"></span>
-                <span class="ru-app-card" ruShape data-layer="-1"><i></i><i></i></span>
-                <span class="ru-app-btn"></span>
-              </span>
-            }
+            <span class="ru-app-win" [attr.data-theme]="t.mode">
+              <span class="ru-app-bar"></span>
+              <span class="ru-app-card" ruShape data-layer="-1"><i></i><i></i></span>
+              <span class="ru-app-btn"></span>
+            </span>
           </span>
           <span class="ru-app-name"><ru-icon [icon]="t.icon" />{{ t.label }}</span>
         </label>
