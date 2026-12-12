@@ -110,6 +110,17 @@
   .ru-btn-body {
     min-width: 0;
     justify-content: safe center;
+  }
+  // Only the name fades. It is a block so Firefox, which cannot fade, shows its "…" instead of a
+  // hard cut; every box around it may shrink below its text.
+  ru-content-swap {
+    min-width: 0;
+    grid-template-columns: minmax(0, auto);
+  }
+  .ru-swap-body {
+    display: block;
+    justify-self: stretch;
+    min-width: 0;
     @include text.truncate;
   }
 }
