@@ -195,9 +195,9 @@ export class BrowseHero {
    * we drive dot radius from a high-contrast neutral ramp while drawing every dot in --ruby-bright;
    * in light mode sampled ruby already spans dark-to-light cleanly.
    */
-  protected readonly halftoneColor = computed(() => (this.theme.resolved() === 'dark' ? '--ruby-bright' : 'sampled'));
+  protected readonly halftoneColor = computed(() => (this.theme.mode() === 'dark' ? '--ruby-bright' : 'sampled'));
   protected readonly halftoneSource = computed<readonly string[]>(() =>
-    this.theme.resolved() === 'dark'
+    this.theme.mode() === 'dark'
       ? ['--page', '--gray-600', '--gray-700', '--gray-900', '--fg']
       : ['--page', '--ruby-deep', '--ruby-800', '--ruby-700', '--ruby-bright'],
   );

@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "pat-appearance": {
+    "id": "bff9b3d",
+    "date": "2026-12-12",
+    "title": "Drop the System theme choice"
+  },
   "pat-command-menu": {
     "id": "eadff68",
     "date": "2026-12-12",
@@ -154,11 +159,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Animate filtering, form switches and chat messages"
   },
   "ai-suggestions": {
-    "id": "262b110",
-    "date": "2026-12-12",
-    "title": "Animate filtering, form switches and chat messages"
-  },
-  "pat-appearance": {
     "id": "262b110",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"

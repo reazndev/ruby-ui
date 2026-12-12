@@ -4,7 +4,7 @@ group: Page-level patterns
 classes: [RuAppearanceSettings]
 selectors: [ru-appearance-settings]
 showcase: /pat-appearance
-summary: Theme (system, light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
+summary: Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu
 layer: −1 panel (compact look); tiles sit on the ground
 related: [settings, segmented-control, slider, toggle-button, popover]
 ---
@@ -44,10 +44,10 @@ import { RuAppearanceSettings } from '@reazndev/ruby-ui';
 
 | `look` | Looks like | Use it for |
 |---|---|---|
-| `tiles` (default) | Three theme previews, each drawn in its own theme, a sliding ring on the picked one, and a motion segmented control with a slider | Preferences pages |
+| `tiles` (default) | Two theme previews, each drawn in its own theme, a sliding ring on the picked one, and a motion segmented control with a slider | Preferences pages |
 | `compact` | A small −1 panel: an icon theme switch and a speed slider | Menus and popovers |
 
-Under the hood: `RuTheme` holds the theme mode (`system`, `light`, `dark`) and stores it under `ru-theme`. `RuMotion` holds the speed index and stores it under `ru-speed`.
+Under the hood: `RuTheme` holds the theme (`light` or `dark`). It starts from the device setting and follows it until the user picks the other theme, which it stores under `ru-theme`. There is no separate "System" choice: picking the device's own theme goes back to following the device. `RuMotion` holds the speed index and stores it under `ru-speed`.
 
 ## Patterns
 

@@ -14,7 +14,6 @@ import {
   ruInbox,
   ruLink,
   ruListChecks,
-  ruMonitor,
   ruMoon,
   ruPalette,
   ruSettings,
@@ -36,7 +35,6 @@ export function demoCommands(theme: RuTheme, motion: RuMotion, say: (text: strin
   ];
   const project = (id: string, label: string): RuCommand => ({ id, label, icon: ruFolder, actions: linkActions(label), run: () => say(label) });
   const themes: [RuThemeMode, string, typeof ruSun][] = [
-    ['system', 'System', ruMonitor],
     ['light', 'Light', ruSun],
     ['dark', 'Dark', ruMoon],
   ];
