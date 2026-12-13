@@ -79,7 +79,7 @@ function sectionId(title: string): string {
      * time. Both stick at --margin-top, where the first TOC label lines up with the title's cap height.
      */
     :host { --margin-top: 22px; }
-    .margin { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
+    .margin { position: absolute; inset-block: 0; left: calc(100% + var(--margin-gap)); width: var(--margin-width); }
     ruby-toc {
       position: sticky;
       top: var(--margin-top);
@@ -224,7 +224,7 @@ export class ScPage {
     /* Wide windows have room for the controls in the margin beside the column. */
     @media ${WIDE} {
       .layout { position: relative; }
-      .aside { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
+      .aside { position: absolute; inset-block: 0; left: calc(100% + var(--margin-gap)); width: 160px; }
       .aside ::ng-deep > .controls { position: sticky; top: var(--margin-top); flex-direction: column; align-items: stretch; gap: 14px; }
       .aside ::ng-deep > .controls > ruby-switch { display: flex; }
     }
