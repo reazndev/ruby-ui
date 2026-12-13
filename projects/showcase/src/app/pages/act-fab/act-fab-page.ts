@@ -59,7 +59,7 @@ import { SC_KIT } from '../../kit/kit';
     </sc-page>
   `,
   styles: `
-    .col { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
     .phone { position: relative; width: 260px; max-width: 100%; height: 380px; overflow: hidden; border-radius: 28px; background: var(--g0-top); box-shadow: inset 0 0 0 1px var(--row-line); }
     .feed { height: 100%; overflow-y: auto; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
     .post { flex: none; height: 84px; border-radius: 16px; background: var(--n1-top); box-shadow: inset 0 0 0 1px var(--n1-ring); }

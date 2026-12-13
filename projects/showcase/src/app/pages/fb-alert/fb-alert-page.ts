@@ -57,7 +57,7 @@ import { SC_KIT } from '../../kit/kit';
     </sc-page>
   `,
   styles: `
-    .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
+    .stack { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
     .stack ruby-alert:not([data-variant='compact']) { width: 100%; }
     .live-box { width: 100%; max-width: 560px; }
   `,

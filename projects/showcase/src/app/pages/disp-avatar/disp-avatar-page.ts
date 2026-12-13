@@ -76,7 +76,7 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
       </sc-section>
     </sc-page>
   `,
-  styles: [DISP_STYLES, `.groups { display: grid; justify-items: start; gap: 48px; width: 100%; padding-top: 36px; }`],
+  styles: [DISP_STYLES, `.groups { display: grid; justify-items: center; gap: 48px; width: 100%; padding-top: 36px; }`],
 })
 export class DispAvatarPage {
   protected readonly people = STATUSES.map((status, i) => ({ ...CREW[i], status }));
