@@ -4,9 +4,14 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "code-block": {
-    "id": "2510953",
+    "id": "6a7cf35",
     "date": "2026-12-13",
-    "title": "Center the copy button on one-line code blocks"
+    "title": "Show the language logo in the code file tab"
+  },
+  "diff-view": {
+    "id": "6a7cf35",
+    "date": "2026-12-13",
+    "title": "Show the language logo in the code file tab"
   },
   "sidebar": {
     "id": "73e9f31",
@@ -239,11 +244,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "toggle-group": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "diff-view": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
