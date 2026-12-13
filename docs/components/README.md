@@ -129,7 +129,7 @@ confused with.
 | [Toggle button](toggle-button.md) | `button[ruToggleButton]` | A button that stays pressed, for persistent on/off state such as Bold or Mute |
 | [Copy button](copy-button.md) | `button[ruCopyButton]` | A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens |
 | [Action bar](action-bar.md) | `ru-action-bar` | A tray of item actions with one tooltip that slides to the hovered or focused action, for message and item actions |
-| [Toolbar](toolbar.md) | `ru-toolbar`, `[ruToolbarItem]`, `ru-toolbar-separator` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars |
+| [Toolbar](toolbar.md) | `ru-toolbar`, `[ruToolbarItem]`, `ru-toolbar-separator`, `ru-toolbar-group`, `button[ruToolbarToggle]` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape and groups pick one or many, for editor and format bars |
 | [Link](link.md) | `a[ruLink]` | An inline text link with a faint underline that darkens on hover, for navigation inside running text |
 | [Hold-to-confirm button](hold-to-confirm-button.md) | `button[ruHoldButton]` | A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog |
 | [Floating action button](floating-action-button.md) | `button[ruFab]` | A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed |

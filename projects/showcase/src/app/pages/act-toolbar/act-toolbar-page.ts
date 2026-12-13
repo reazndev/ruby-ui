@@ -7,8 +7,10 @@ import {
   RuToggle,
   RuToggleButton,
   RuToolbar,
+  RuToolbarGroup,
   RuToolbarItem,
   RuToolbarSeparator,
+  RuToolbarToggle,
   ruAlignCenter,
   ruAlignLeft,
   ruAlignRight,
@@ -23,10 +25,10 @@ import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-toolbar-page',
-  imports: [SC_KIT, RuToolbar, RuToolbarItem, RuToolbarSeparator, RuIconButton, RuToggleButton, RuButton, RuSegmented, RuToggle],
+  imports: [SC_KIT, RuToolbar, RuToolbarGroup, RuToolbarToggle, RuToolbarItem, RuToolbarSeparator, RuIconButton, RuToggleButton, RuButton, RuSegmented, RuToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Selected toggles side by side fuse into one shape.">
+    <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Selected toggles side by side fuse into one shape. A group holds one value: marks pick any number, alignment picks one.">
       <sc-section title="Format: toggle neighbours to fuse and split them">
         <div class="controls">
           <ru-segmented [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface">
@@ -39,13 +41,17 @@ import { SC_KIT } from '../../kit/kit';
           </ru-segmented>
         </div>
         <ru-toolbar aria-label="Format" [surface]="surface()" [orientation]="orientation()">
-          @for (t of marks; track t.label) {
-            <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
-          }
+          <ru-toolbar-group type="multiple" [(value)]="marked" aria-label="Marks">
+            @for (t of marks; track t.value) {
+              <button [ruToolbarToggle]="t.value" iconOnly [icon]="t.icon" [aria-label]="t.label"></button>
+            }
+          </ru-toolbar-group>
           <ru-toolbar-separator />
-          @for (t of aligns; track t.label) {
-            <button ruToggleButton ruToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
-          }
+          <ru-toolbar-group type="single" [(value)]="align" aria-label="Align">
+            @for (t of aligns; track t.value) {
+              <button [ruToolbarToggle]="t.value" iconOnly [icon]="t.icon" [aria-label]="t.label"></button>
+            }
+          </ru-toolbar-group>
           <ru-toolbar-separator />
           <button ruIconButton ruToolbarItem [icon]="link" aria-label="Link"></button>
           <button ruIconButton ruToolbarItem [icon]="code" aria-label="Code"></button>
@@ -79,15 +85,17 @@ import { SC_KIT } from '../../kit/kit';
 })
 export class ActToolbarPage {
   protected readonly marks = [
-    { icon: ruBold, label: 'Bold', on: signal(true) },
-    { icon: ruItalic, label: 'Italic', on: signal(true) },
-    { icon: ruUnderline, label: 'Underline', on: signal(false) },
+    { icon: ruBold, label: 'Bold', value: 'bold' },
+    { icon: ruItalic, label: 'Italic', value: 'italic' },
+    { icon: ruUnderline, label: 'Underline', value: 'underline' },
   ];
+  protected readonly marked = signal(['bold', 'italic']);
   protected readonly aligns = [
-    { icon: ruAlignLeft, label: 'Align left', on: signal(true) },
-    { icon: ruAlignCenter, label: 'Align center', on: signal(false) },
-    { icon: ruAlignRight, label: 'Align right', on: signal(false) },
+    { icon: ruAlignLeft, label: 'Align left', value: 'left' },
+    { icon: ruAlignCenter, label: 'Align center', value: 'center' },
+    { icon: ruAlignRight, label: 'Align right', value: 'right' },
   ];
+  protected readonly align = signal(['left']);
   protected readonly tools = [
     { icon: ruList, label: 'List', on: signal(true) },
     { icon: ruLink, label: 'Link', on: signal(true) },

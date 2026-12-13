@@ -12,8 +12,10 @@ import {
   RuShape,
   RuToggleButton,
   RuToolbar,
+  RuToolbarGroup,
   RuToolbarItem,
   RuToolbarSeparator,
+  RuToolbarToggle,
   ruAlignCenter,
   ruAlignLeft,
   ruAlignRight,
@@ -232,7 +234,7 @@ export class LinkPreview {
 /** Selected toggles that sit side by side fuse into one raised run and split again. */
 @Component({
   selector: 'sc-toolbar-preview',
-  imports: [RuToolbar, RuToolbarItem, RuToolbarSeparator, RuToggleButton],
+  imports: [RuToolbar, RuToolbarGroup, RuToolbarToggle, RuToolbarItem, RuToolbarSeparator, RuToggleButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ru-toolbar aria-label="Format">
@@ -240,9 +242,11 @@ export class LinkPreview {
         <button ruToggleButton ruToolbarItem iconOnly [icon]="m.icon" [aria-label]="m.label" [selected]="marked()[i]"></button>
       }
       <ru-toolbar-separator />
-      @for (a of aligns; track a.label; let i = $index) {
-        <button ruToggleButton ruToolbarItem iconOnly [icon]="a.icon" [aria-label]="a.label" [selected]="align() === i"></button>
-      }
+      <ru-toolbar-group type="single" [(value)]="align" aria-label="Align">
+        @for (a of aligns; track a.label) {
+          <button [ruToolbarToggle]="a.label" iconOnly [icon]="a.icon" [aria-label]="a.label"></button>
+        }
+      </ru-toolbar-group>
     </ru-toolbar>
   `,
 })
@@ -258,19 +262,19 @@ export class ToolbarPreview {
     { icon: ruAlignRight, label: 'Right' },
   ];
   protected readonly marked = signal([true, false, false]);
-  protected readonly align = signal(0);
+  protected readonly align = signal(['Left']);
 
   constructor() {
     previewLoop([
       () => {
         this.marked.set([true, false, false]);
-        this.align.set(0);
+        this.align.set(['Left']);
       },
       () => this.marked.set([true, true, false]),
       () => this.marked.set([true, true, true]),
-      () => this.align.set(1),
+      () => this.align.set(['Center']),
       () => this.marked.set([true, false, true]),
-      () => this.align.set(2),
+      () => this.align.set(['Right']),
     ]);
   }
 }

@@ -15,8 +15,8 @@ import { RuFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions';
 import { RuShape, type RuLayerLevel } from '../foundations/shape';
 
-/** Items of a toolbar or action bar. */
-export const RU_TOOLBAR_ITEM = '[ruToolbarItem]';
+/** Items of a toolbar or action bar. A group's toggles are items too. */
+export const RU_TOOLBAR_ITEM = '[ruToolbarItem], .ru-toolbar-toggle';
 const RU_FUSED_ITEM = "[data-layer='1'][data-paint='control']:not([data-disabled])";
 
 /**

@@ -1,10 +1,11 @@
 export * from './button';
 export * from './button-group';
 export * from './split-button';
-export * from './toggle-button';
+export { RuToggleButton } from './toggle-button';
 export * from './copy-button';
 export * from './link';
 export * from './toolbar';
+export * from './toolbar-group';
 export * from './action-bar';
 export * from './hold-button';
 export * from './fab';

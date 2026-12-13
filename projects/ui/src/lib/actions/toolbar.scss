@@ -5,16 +5,23 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  --tray-pad: 4px;
   gap: 2px;
-  padding: 4px;
-  border-radius: calc(var(--r) + 4px);
+  padding: var(--tray-pad);
+  // Concentric with the items: their corner plus the padding around them.
+  border-radius: calc(var(--r-icon) + var(--tray-pad));
   max-width: 100%;
 
   &[data-orientation='vertical'] { flex-direction: column; }
   // Items touch, so raised neighbours fuse. A gap set here ends every run.
   &:is(ru-toolbar) { gap: 0; }
   &[data-surface='none'] { padding: 0; }
+  // An action bar leads with a text action, which is a pill, so its tray stays a pill.
+  &.ru-action-bar { border-radius: calc(var(--r) + var(--tray-pad)); }
 }
+
+// A group is no box: its items stay in the bar's row and fused runs.
+.ru-toolbar-group { display: contents; }
 
 .ru-toolbar-separator {
   flex: none;
@@ -28,10 +35,14 @@
   [data-orientation='vertical'] > & { width: 18px; height: 1px; margin: 4px 0; }
 }
 
+// A toggle goes from a ghost to a fused segment when it is picked, and fused segments keep still.
+// Keeping it still in both states stops its icon from jumping as it fuses or splits.
+ru-toolbar .ru-toggle:not([data-disabled]) { @include interactions.still; }
+
 // Raised items hand their paint to the fused surface (`ru-fuse`). Their own shape keeps the focus
 // ring and tints the segment on hover and press. The fused surface does not push, so the item
 // keeps still too and answers with paint only.
-ru-toolbar [ruToolbarItem]:is([data-layer='1'][data-paint='control']):not([data-disabled]) {
+ru-toolbar :is([ruToolbarItem], .ru-toolbar-toggle):is([data-layer='1'][data-paint='control']):not([data-disabled]) {
   @include interactions.still;
   --s-top: transparent;
   --s-bot: transparent;

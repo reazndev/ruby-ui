@@ -19,7 +19,7 @@ module.exports = [
  ['Toggle button', ['RuToggleButton'], []],
  ['Copy button', ['RuCopyButton'], []],
  ['Action bar', ['RuActionBar'], []],
- ['Toolbar', ['RuToolbar', 'RuToolbarItem', 'RuToolbarSeparator'], []],
+ ['Toolbar', ['RuToolbar', 'RuToolbarItem', 'RuToolbarSeparator', 'RuToolbarGroup', 'RuToolbarToggle'], []],
  ['Link', ['RuLink'], []],
  ['Hold-to-confirm button', ['RuHoldButton'], []],
  ['Floating action button', ['RuFab'], []],
