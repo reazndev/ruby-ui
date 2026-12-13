@@ -74,11 +74,16 @@ function sectionId(title: string): string {
   `,
   styles: `
     :host { position: relative; display: flex; flex-direction: column; gap: 44px; min-width: 0; max-width: var(--doc-width); margin-inline: auto; }
-    /* The margin beside the column, shared with playground controls (ScSection .aside): one at a time. */
+    /*
+     * The margin beside the column, shared with playground controls (ScSection .aside): one at a
+     * time. Both stick at --margin-top, where the first TOC label lines up with the title's cap height.
+     */
+    :host { --margin-top: 78px; }
     .margin { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
     ruby-toc {
       position: sticky;
-      top: 96px;
+      top: var(--margin-top);
+      margin-top: -2px;
       transition: opacity var(--t-enter) var(--ease-out), translate var(--t-enter) var(--ease-out), visibility 0s;
     }
     /* Steps aside the way the page travels: up while scrolling down, down while scrolling up. */
@@ -226,7 +231,7 @@ export class ScPage {
     @media ${WIDE} {
       .layout { position: relative; }
       .aside { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
-      .aside ::ng-deep > .controls { position: sticky; top: 96px; flex-direction: column; align-items: stretch; gap: 14px; }
+      .aside ::ng-deep > .controls { position: sticky; top: var(--margin-top); flex-direction: column; align-items: stretch; gap: 14px; }
       .aside ::ng-deep > .controls > ruby-switch { display: flex; }
     }
   `,
