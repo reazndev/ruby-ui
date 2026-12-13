@@ -131,7 +131,7 @@ export class ChipPreview {
 
 /** Revenue rolls to each new total and the trend flips between up and down. */
 @Component({
-  selector: 'app-stat-preview',
+  selector: 'sc-stat-preview',
   imports: [RubyCard, ScStat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `

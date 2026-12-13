@@ -242,7 +242,7 @@ export type RubySidebarMobile = 'drawer' | 'rail';
           }
         </div>
         <ng-content select="[rubySidebarTop]" />
-        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- delegated clicks from the links inside, which are focusable -->
+        <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- delegated clicks from the links inside, which are focusable -->
         <nav
           class="ruby-side-nav"
           rubyScrollFade="y"

@@ -48,6 +48,9 @@ module.exports = defineConfig([
     },
   },
   { files: ['projects/showcase/**/*.ts'], rules: selectors('sc') },
+  // Blocks that readers copy into their own app use Angular's default `app` prefix, so the
+  // snippets never show a showcase-only `sc-` tag (docs:check enforces that).
+  { files: ['projects/showcase/src/app/pages/blocks/**/*.ts'], rules: selectors(['sc', 'app']) },
   {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
