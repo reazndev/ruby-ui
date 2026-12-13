@@ -1,6 +1,7 @@
 // Code block, diff view and their shared −1 well (ruby-code-frame). Unencapsulated, ruby-code-* names.
 // Rows are numerous, so they use plain CSS corners; only the well goes through the shape engine.
 @use '../../../styles/tokens';
+@use '../../../styles/text';
 //
 // Public knobs (docs/restyling.md): --ruby-code-block-padding, -radius, -font-size, and for diffs
 // --ruby-diff-view-radius, -font-size. Each is only read, with today's value as the fallback, so an
@@ -51,6 +52,15 @@
     color: var(--fg-3);
   }
 }
+// Brand logos fill their whole grid, so they run smaller than the line icon to look the same size.
+.ruby-code-lang {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: var(--fg-3);
+}
+// Centred on the capitals, like a button label: Figtree's line box sits the letters off-centre.
+.ruby-code-name-text { @include text.center-label; }
 
 // Tucked into the well's corner, so its corners stay concentric with the well's.
 .ruby-code-well > .ruby-code-copy {
