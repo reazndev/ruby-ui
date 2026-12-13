@@ -10,10 +10,22 @@ export interface DemoPhoto {
   readonly alt: string;
 }
 
-/** Portrait covers (4:5), generated for the showcase. */
-export const COVERS: readonly DemoPhoto[] = [1, 3, 6, 2, 4, 8].map((n, i) => ({
+/** Alt text of `sig/cover-1.jpg` to `sig/cover-8.jpg`, Unsplash photos (see docs/research/demo-photos.md). */
+export const COVER_ALTS = [
+  'Dolomite ridge at sunrise',
+  'Peak above the clouds',
+  'Snow peak at dusk',
+  'Pine forest in fog',
+  'Sunset over a sea of clouds',
+  'Glacier lake in a valley',
+  'Mountain road through pines',
+  'Hills fading into haze',
+] as const;
+
+/** Portrait covers (4:5). */
+export const COVERS: readonly DemoPhoto[] = [1, 3, 6, 2, 4, 8].map((n) => ({
   src: `sig/cover-${n}.jpg`,
-  alt: ['Red glow', 'Sunset disc', 'Rings', 'Stripes', 'Dot grid', 'Ruby line'][i],
+  alt: COVER_ALTS[n - 1],
 }));
 
 /** Landscape renders (3:2 and 16:10). */
@@ -21,8 +33,8 @@ export const SCENES: readonly DemoPhoto[] = [
   { src: 'demo/pixel-dunes.jpg', alt: 'Dunes at dusk' },
   { src: 'demo/pixel-orbs.jpg', alt: 'Three orbs' },
   { src: 'demo/pixel-ring.jpg', alt: 'Glass ring' },
-  { src: 'media/wide-3.jpg', alt: 'Sunset disc' },
-  { src: 'media/wide-6.jpg', alt: 'Rings' },
+  { src: 'media/wide-3.jpg', alt: 'Alpine valley' },
+  { src: 'media/wide-6.jpg', alt: 'Snow peak over golden grass' },
 ];
 
 /** Demo copy styles shared by the Media pages. */
