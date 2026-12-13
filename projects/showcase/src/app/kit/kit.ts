@@ -16,7 +16,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui';
+import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
 import { map } from 'rxjs';
 import { LATEST_CHANGES } from '../pages/changelog/latest';
 import { ScDocApi } from './doc-api';

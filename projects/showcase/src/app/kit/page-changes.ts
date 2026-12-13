@@ -1,15 +1,10 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  RubyButton,
-  RubyCell,
-  RubyCollapsibleImports,
-  RubyColumn,
-  RubyEmptyState,
-  RubyIcon,
-  RubyTable,
-  rubyChevronDown,
-} from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyCell, RubyColumn, RubyTable } from '@reazndev/ruby-ui/data';
+import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
+import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 import { formatDate, loadChangelog } from '../pages/changelog/changelog-data';
 import { ChangeEntry, Changelog } from '../pages/changelog/changelog-types';
 
