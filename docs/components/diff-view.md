@@ -37,7 +37,7 @@ import { RubyDiffView } from '@reazndev/ruby-ui/data';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-diff` | `diff: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`view: 'unified' \| 'split' = 'unified'` |
+| `ruby-diff` | `diff: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`languageIcon: boolean = true`<br>`view: 'unified' \| 'split' = 'unified'` |
 <!-- api:end -->
 
 ## Options
@@ -48,7 +48,7 @@ import { RubyDiffView } from '@reazndev/ruby-ui/data';
 | `split` | Old file left, new file right, rows paired | Rewrites where both sides matter |
 
 - `split` falls back to `unified` below 560px of width, measured on the component itself.
-- `lang` and `filename` work as on the [code block](code-block.md).
+- `lang`, `filename` and `languageIcon` work as on the [code block](code-block.md).
 
 ## Patterns
 

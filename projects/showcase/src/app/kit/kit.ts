@@ -74,8 +74,8 @@ function sectionId(title: string): string {
      * The margin beside the column. The TOC sticks at --margin-top, where its first label lines up
      * with the title's cap height; playground controls (ScSection .aside) stick --toc-space below it.
      */
-    :host { --margin-top: 78px; }
-    .margin { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
+    :host { --margin-top: 22px; }
+    .margin { position: absolute; inset-block: 0; left: calc(100% + var(--margin-gap)); width: var(--margin-width); }
     ruby-toc {
       position: sticky;
       top: var(--margin-top);
@@ -179,7 +179,7 @@ export class ScPage {
     /* Wide windows have room for the controls in the margin beside the column. */
     @media ${WIDE} {
       .layout { position: relative; }
-      .aside { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 180px; }
+      .aside { position: absolute; inset-block: 0; left: calc(100% + var(--margin-gap)); width: 180px; }
       .aside ::ng-deep > .controls { position: sticky; top: calc(var(--margin-top) + var(--toc-space, 0px)); flex-direction: column; align-items: stretch; gap: 14px; }
       .aside ::ng-deep > .controls > :is(ruby-switch, .ctrl) { display: flex; justify-content: space-between; }
     }

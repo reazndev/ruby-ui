@@ -17,8 +17,9 @@ const RAIL_X = { 1: 4, 2: 14 } as const;
 const JOG = 5;
 
 /**
- * The rail's path through the links, and the length along it at which each link's straight run
- * ends. A change of level bends the path into an S between the two links.
+ * The rail's path through the links, and the length along it at each link's vertical centre, where
+ * the fill stops so the dot sits beside the label. A change of level bends the path into an S
+ * between the two links.
  */
 export function tocRailPath(stops: readonly TocRailStop[]): { d: string; ends: number[] } {
   let d = '';
@@ -39,8 +40,9 @@ export function tocRailPath(stops: readonly TocRailStop[]): { d: string; ends: n
       length += sCurveLength(at, [x, top]);
     }
     d += ` L${x} ${bottom}`;
+    const centre = Math.min(bottom, Math.max(top, (stop.top + stop.bottom) / 2));
+    ends.push(length + centre - top);
     length += bottom - top;
-    ends.push(length);
     at = [x, bottom];
   }
   return { d, ends };
@@ -68,7 +70,7 @@ function sCurveLength([x0, y0]: [number, number], [x1, y1]: [number, number]): n
 
 /**
  * The progress rail of `ruby-toc`: a muted track through every link, a ruby fill from the top to
- * the end of the current link, and a dot at the end of the fill. The fill eases between links;
+ * the centre of the current link, and a dot at the end of the fill. The fill eases between links;
  * it snaps on first layout, on resize and when the keyboard moved it.
  */
 @Directive({
@@ -78,7 +80,7 @@ function sCurveLength([x0, y0]: [number, number], [x1, y1]: [number, number]): n
 export class RubyTocRail {
   /** The links, in order, with their levels. */
   readonly links = input.required<readonly { el: HTMLElement; level: 1 | 2 }[]>({ alias: 'rubyTocRail' });
-  /** Index of the current link; the fill ends there. */
+  /** Index of the current link; the fill ends beside its label. */
   readonly current = input(-1);
 
   private readonly svg: SVGSVGElement = inject(ElementRef).nativeElement;

@@ -60,7 +60,7 @@ readonly sections: RubyTocItem[] = [
 - `items`: one entry per heading, with `id` (the heading's `id` in the page), `label` and `level`
   (1 for a section, 2 for a subsection; subsections are indented and set smaller).
 - `scrollRoot`: the element that scrolls, when the article scrolls inside its own container. Leave it
-  empty to follow the window.
+  empty to follow the sidebar's main panel while it scrolls around the TOC, or the window otherwise.
 - `label` (default `On this page`): names the navigation landmark.
 - `look` (default `thumb`): `thumb` slides a ruby thumb to the current link. `progress` fills the rail
   in ruby from the top to the end of the current link, with a dot at the end of the fill. The rail
@@ -123,7 +123,7 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 - Every `id` in `items` must exist as an element `id` in the page. A missing heading makes the link do
   nothing and the entry never becomes current.
-- When the article scrolls inside a container, pass `scrollRoot`. Otherwise the TOC listens to the
-  window and never updates.
+- When the article scrolls inside a container other than the sidebar's panel, pass `scrollRoot`.
+  Otherwise the TOC listens to the window and never updates.
 - `items` is read as a whole. Pass a new array when the headings change; mutating one in place does not
   update the list.

@@ -18,7 +18,12 @@ export const RUBY_SCROLL_FADE = 28;
 @Directive({
   selector: '[rubyScrollFade]',
   exportAs: 'rubyScrollFade',
-  host: { '[style.mask-image]': 'mask()' },
+  host: {
+    '[style.mask-image]': 'mask()?.image',
+    '[style.mask-size]': 'mask()?.size',
+    '[style.mask-position]': 'mask()?.position',
+    '[style.mask-repeat]': 'mask() ? "no-repeat" : null',
+  },
 })
 export class RubyScrollFade {
   readonly axis = input<'x' | 'y', 'x' | 'y' | ''>('x', { alias: 'rubyScrollFade', transform: (v) => v || 'x' });
@@ -29,11 +34,22 @@ export class RubyScrollFade {
   readonly start = signal(0);
   readonly end = signal(0);
 
-  protected readonly mask = computed(() =>
-    this.masked()
-      ? `linear-gradient(to ${this.axis() === 'x' ? 'right' : 'bottom'}, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent)`
-      : null,
-  );
+  /** A classic scrollbar sits on the left in a right-to-left vertical scroller. */
+  private readonly gutterLeft = signal(false);
+
+  /**
+   * Two layers: the fade over the content, and a solid one over the scrollbar's gutter (written to
+   * `--fade-gutter`) so the scrollbar never fades with the content. Overlay scrollbars take no room.
+   */
+  protected readonly mask = computed(() => {
+    if (!this.masked()) return null;
+    const x = this.axis() === 'x';
+    const gutter = 'var(--fade-gutter, 0px)';
+    const fade = `linear-gradient(to ${x ? 'right' : 'bottom'}, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent)`;
+    if (x) return { image: `${fade}, linear-gradient(#000 0 0)`, size: `100% calc(100% - ${gutter}), 100% ${gutter}`, position: 'left top, left bottom' };
+    const [content, bar] = this.gutterLeft() ? ['right', 'left'] : ['left', 'right'];
+    return { image: `${fade}, linear-gradient(#000 0 0)`, size: `calc(100% - ${gutter}) 100%, ${gutter} 100%`, position: `${content} top, ${bar} top` };
+  });
 
   constructor() {
     const el: HTMLElement = inject(ElementRef).nativeElement;
@@ -74,18 +90,36 @@ export class RubyScrollFade {
         update();
       });
     }
+    // Measured on resize only: reading styles on every scroll would cost a layout per frame.
+    let gutterSeen = -1;
+    const measureGutter = () => {
+      const cs = getComputedStyle(el);
+      const gutter = this.axis() === 'x'
+        ? el.offsetHeight - el.clientHeight - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth)
+        : el.offsetWidth - el.clientWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+      const px = Math.max(0, Math.round(gutter));
+      if (px !== gutterSeen) {
+        gutterSeen = px;
+        el.style.setProperty('--fade-gutter', `${px}px`);
+      }
+      this.gutterLeft.set(cs.direction === 'rtl');
+    };
+    const resized = () => {
+      measureGutter();
+      update();
+    };
     afterNextRender(() => {
-      const resize = new ResizeObserver(update);
+      const resize = new ResizeObserver(resized);
       const observe = () => [el, ...el.children].forEach((c) => resize.observe(c));
       observe();
       const mutations = new MutationObserver(() => {
         observe();
-        update();
+        resized();
       });
       mutations.observe(el, { childList: true });
       el.addEventListener('scroll', update, { passive: true });
       for (const type of ['input', 'focus', 'blur']) el.addEventListener(type, later);
-      update();
+      resized();
       destroyRef.onDestroy(() => {
         resize.disconnect();
         mutations.disconnect();

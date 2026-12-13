@@ -37,7 +37,7 @@ export class RubyCodeTokens {
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-code-block' },
   template: `
-    <ruby-code-frame [filename]="filename()" [copy]="copyable() ? source() : undefined">
+    <ruby-code-frame [filename]="filename()" [languageIcon]="languageIcon()" [copy]="copyable() ? source() : undefined">
       <pre class="ruby-code" [attr.data-numbers]="lineNumbers() ? '' : null"><code>@for (line of lines(); track $index) {<span class="ruby-code-line"><span class="ruby-code-no" aria-hidden="true">{{ $index + 1 }}</span><span class="ruby-code-text" [rubyCodeTokens]="line"></span></span>}</code></pre>
     </ruby-code-frame>
   `,
@@ -46,6 +46,8 @@ export class RubyCodeBlock {
   readonly code = input.required<string>();
   readonly lang = input<RubyCodeLang>('ts');
   readonly filename = input<string>();
+  /** Shows the language's logo in the file tab, picked from `filename`. */
+  readonly languageIcon = input(true, { transform: booleanAttribute });
   readonly lineNumbers = input(true, { transform: booleanAttribute });
   readonly copyable = input(true, { transform: booleanAttribute });
 

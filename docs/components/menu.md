@@ -113,6 +113,8 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 - One highlight pill slides between rows. The nearest row is always hovered, so gaps between
   rows are never dead. Keyboard focus moves the highlight too, at once, so a held arrow key does
   not trail. Pressing a row deepens the highlight.
+- A radio group has no mark: the picked row's label is bold, and the highlight starts on it when
+  the menu opens. Screen readers hear the checked state from `aria-checked`.
 - A submenu opens on hover intent, ArrowRight or Enter. Below the `mobile` breakpoint (640px) it
   opens inline under its row instead.
 - Motion: the menu grows from its trigger. An open submenu grows out of its row and joins the
@@ -122,6 +124,7 @@ import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 
 | Variable | Changes | Default |
 |---|---|---|
+| `--ruby-menu-min-width` | Narrowest the surface gets; `0` fits it to its rows | 224px |
 | `--ruby-menu-padding` | Padding around the rows | 4px |
 | `--ruby-menu-radius` | Corner radius of the surface; the G2 shape follows it | `--r-float` (14px) |
 | `--ruby-menu-row-height` | Height of a row | `--h-row` (32px) |

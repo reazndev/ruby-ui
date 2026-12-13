@@ -43,6 +43,7 @@ import { motionBlur } from '../../foundations/motion/effects';
 import { NO_DRAG, dragVelocity, rubberBand } from '../../foundations/motion/drag';
 import { RubyBreakpoints } from '../../services/breakpoints';
 import { RubyScrollLock } from '../../services/scroll-lock';
+import { RubyScrollRoot } from '../../services/scroll-root';
 import { RubyScrollFade } from '../../layout/scroll-fade';
 import { sidebarSearch } from './sidebar-search';
 import { injectRubyLabels } from '../../services/labels';
@@ -186,6 +187,17 @@ interface RubySidebarSwipe {
 export type RubySidebarMobile = 'drawer' | 'rail';
 
 /**
+ * What scrolls when the main content is taller than the screen:
+ * - `panel`: the main panel scrolls inside a still frame, so its gap and corners stay in view.
+ *   The sidebar fills its container, up to the screen's height. Pair it with
+ *   `provideRubyPanelScrolling()` so the router scrolls the panel.
+ * - `page`: the window scrolls and the panel grows with its content.
+ *
+ * The phone drawer always scrolls the page.
+ */
+export type RubySidebarScroll = 'panel' | 'page';
+
+/**
  * An app sidebar with sections, a sunken active item that slides between items and a collapse toggle, next to the main
  * content. Arrow keys, Home and End move between items (ng-primitives roving focus).
  *
@@ -201,6 +213,7 @@ export type RubySidebarMobile = 'drawer' | 'rail';
  *       <a rubySidebarItem label="Inbox" [icon]="rubyInbox" badge="4" active></a>
  *     </ruby-sidebar-section>
  *     <div rubySidebarFooter>…</div>
+ *     <header rubySidebarBar>…</header>
  *     <div rubySidebarMain>
  *       <button rubyIconButton rubySidebarTrigger [icon]="rubyMenu" aria-label="Open navigation"></button>
  *       …
@@ -283,7 +296,16 @@ export type RubySidebarMobile = 'drawer' | 'rail';
         </nav>
         <ng-content select="[rubySidebarFooter]" />
       </aside>
-      <div class="ruby-side-main" rubyShape><ng-content select="[rubySidebarMain]" /></div>
+      <div class="ruby-side-main" rubyShape>
+        <ng-content select="[rubySidebarBar]" />
+        <div
+          #scroller
+          class="ruby-side-scroll"
+          rubyScrollFade="y"
+          [rubyScrollFadeMask]="panelScroll()">
+          <ng-content select="[rubySidebarMain]" />
+        </div>
+      </div>
     </div>
   `,
   host: {
@@ -292,6 +314,7 @@ export type RubySidebarMobile = 'drawer' | 'rail';
     '[attr.data-mobile]': 'narrow() ? mobile() : null',
     '[attr.data-open]': 'drawerOpen() ? "" : null',
     '[attr.data-swiping]': 'swipe() ? "" : null',
+    '[attr.data-scroll]': 'panelScroll() ? "panel" : null',
     '(ruby-sidebar-open)': 'openFrom($event)',
   },
 })
@@ -308,6 +331,7 @@ export class RubySidebar {
   /** @internal */
   readonly search = computed(() => this.query().trim() ? sidebarSearch(this.query()) : null);
   readonly mobile = input<RubySidebarMobile>('drawer');
+  readonly scroll = input<RubySidebarScroll>('panel');
   /** Whether the phone drawer is open. */
   readonly open = model(false);
 
@@ -322,6 +346,8 @@ export class RubySidebar {
   private readonly aside = viewChild.required<ElementRef<HTMLElement>>('aside');
   protected readonly drawer = computed(() => this.narrow() && this.mobile() === 'drawer');
   protected readonly drawerOpen = computed(() => this.drawer() && this.open());
+  protected readonly panelScroll = computed(() => this.scroll() === 'panel' && !this.drawer());
+  private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
   protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
   protected readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsible() && this.collapsed()));
@@ -356,6 +382,16 @@ export class RubySidebar {
       }
     });
     inject(DestroyRef).onDestroy(() => this.endPress?.());
+    // Tells the router and the table of contents which element scrolls the page content. A
+    // sidebar nested in another one's panel, such as a demo, scrolls only its own content.
+    const scrollRoot = inject(RubyScrollRoot);
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    effect((onCleanup) => {
+      if (!this.panelScroll() || host.parentElement?.closest('.ruby-side-scroll')) return;
+      const panel = this.scroller().nativeElement;
+      scrollRoot.panel.set(panel);
+      onCleanup(() => scrollRoot.panel.update((current) => (current === panel ? null : current)));
+    });
     // Leaving the phone layout closes the drawer, so it doesn't pop open when the window narrows again.
     effect(() => {
       if (!this.drawer()) untracked(() => this.open.set(false));

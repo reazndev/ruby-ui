@@ -26,7 +26,7 @@ const PROJECTS = [
   imports: [RubySidebarImports, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-sidebar class="app" label="Ruby Labs">
+    <ruby-sidebar class="app" label="Ruby Labs" scroll="page">
       <span rubySidebarHeader class="brand"><i></i>Ruby Labs</span>
       <ruby-sidebar-section>
         @for (n of nav; track n.label) {
