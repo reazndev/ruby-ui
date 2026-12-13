@@ -239,12 +239,58 @@
 
 .ruby-side-main {
   @include shape.paint('g0');
+  --main-r: max(0px, calc(var(--r-card) - var(--side-pad)));
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-width: 0;
   box-sizing: border-box;
   margin: var(--side-pad) var(--side-pad) var(--side-pad) 4px;
+  border-radius: var(--main-r);
+}
+
+// Page actions above the content. The panel's content scrolls under it, so its scrollbar and top
+// fade start below the bar; while the page scrolls instead, it sticks to the top of the screen.
+.ruby-side-main > [rubySidebarBar] {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  flex: none;
+  // Clear of the panel's ring, like the scroller below.
+  margin: 1px 1px 0;
+}
+
+.ruby-side-scroll {
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  // Half the panel's 2px ring falls inside it; content stays clear so it can't cover the ring.
+  margin: 1px;
   padding: var(--ruby-panel-pad-y) var(--ruby-panel-pad-x);
-  border-radius: max(0px, calc(var(--r-card) - var(--side-pad)));
+}
+
+// Panel scroll: the frame stays still and only the panel's content moves. The sidebar fills its
+// container up to the screen's height, and the panel's rounded corners clip the content and the
+// scrollbar. Zero specificity, so an app's own height wins.
+:where(.ruby-sidebar[data-scroll='panel']) {
+  height: 100%;
+  max-height: 100dvh;
+}
+.ruby-sidebar[data-scroll='panel'] {
+  display: flex;
+  flex-direction: column;
+  > .ruby-side-frame { flex: 1; min-height: 0; }
+  // Children only, so a page-scroll sidebar nested in the panel keeps its own behaviour.
+  > .ruby-side-frame > .ruby-side-main > .ruby-side-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: max(0px, calc(var(--main-r) - 1px));
+  }
+  // Under a bar the scroller's top edge meets the bar, not the panel's corners.
+  > .ruby-side-frame > .ruby-side-main > [rubySidebarBar] + .ruby-side-scroll {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
 }
 
 // Collapsed to an icon rail: labels, counts and headings fade out; toggle and icons align on center.
@@ -292,6 +338,8 @@
     @include shape.paint('g0');
     --s-ring: transparent;
   }
+  // No ring to keep clear of: the bar and content reach the screen's edges.
+  .ruby-side-main > :is([rubySidebarBar], .ruby-side-scroll) { margin: 0; }
 
   .ruby-side {
     @include shape.paint('f1');

@@ -65,7 +65,8 @@ protected readonly sort = signal<RubySort | null>(null);
 - `narrow`: below 520px wide, `scroll` (default) scrolls sideways with faded edges; `stack` turns each
   row into label and value blocks. Use `stack` when few columns matter on a phone.
 - `selectable`: adds a checkbox column. `selection` holds the selected row objects; the header box
-  selects all rows or clears them.
+  selects all rows or clears them. A click anywhere on a row selects it too, except on a link,
+  button or field inside the row, or at the end of a text selection.
 - `sort`: `{ key, dir }`. A header click cycles ascending, descending, none. Only columns with
   `sortable: true` respond.
 - `loading`: draws skeleton bones over the rows. The `--table-max-h` CSS variable caps the height and
@@ -89,6 +90,14 @@ protected readonly sort = signal<RubySort | null>(null);
 
 <!-- Empty: project your own state, else "No rows yet" shows -->
 <ruby-table [data]="[]" [columns]="cols"><ruby-empty-state text="No orders match" /></ruby-table>
+
+<!-- A row that opens something: stretch its one link over the row, so the row's hover, the
+     cursor and the click all belong to the link -->
+<ng-template rubyCell="title" let-row><a class="row-link" [routerLink]="row.url">{{ row.title }}</a></ng-template>
+
+// .ruby-table-row { position: relative; cursor: pointer; }
+// .row-link::after { content: ''; position: absolute; inset: 0; }
+// .ruby-table-row[data-hot] .row-link { color: var(--fg); }
 ```
 
 ## Design advice

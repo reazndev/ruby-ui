@@ -89,6 +89,11 @@ protected readonly hot = signal<HTMLElement | null>(null);
   a live region.
 - Motion rule 5: the nearest item is always hovered, and gaps stay visible. The hot item sinks
   like any hovered item.
+- What lights up also reacts. In a gap beside an item that acts (a link, button, option, menu
+  item, tab or tree item) the group shows the pointer cursor, and a press that starts and ends in
+  the gap clicks the hot item. Separators and decorative layers count as gap.
+- Content in the group that is not an item, such as an open accordion panel, a menu label or the
+  current breadcrumb, is not a gap: nothing is hot while the pointer is over it.
 
 ## Gotchas
 

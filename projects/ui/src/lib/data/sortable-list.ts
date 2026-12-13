@@ -96,7 +96,8 @@ export class RubySortableItem<T = unknown> {
             >
               <ruby-icon [icon]="grip" />
             </button>
-            <div class="ruby-sortable-body">
+            <!-- Rows light up as a whole on hover, so with a mouse the whole row picks up. -->
+            <div class="ruby-sortable-body" cdkDragHandle [cdkDragHandleDisabled]="look() !== 'rows' || !finePointer">
               <ng-container *ngTemplateOutlet="content()?.template ?? null; context: { $implicit: item, index: i }" />
             </div>
             <div *cdkDragPlaceholder class="ruby-sortable-slot" rubyShape rubyLayer="-1"></div>
@@ -132,6 +133,8 @@ export class RubySortableList<T> {
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly motion = inject(RubyMotion);
+  /** Same query as the `interactions.hover` mixin: rows show hover only with a mouse. */
+  protected readonly finePointer = !!this.host.ownerDocument.defaultView?.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
   private readonly announcer = inject(LiveAnnouncer);
   private readonly injector = inject(Injector);
   /** Where the pointer picked the item up, while a mouse drag runs. */

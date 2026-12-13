@@ -41,8 +41,8 @@ import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-code-block` (RubyCodeBlock) | `code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true` |
-| `ruby-code-frame` (RubyCodeFrame) | `filename: string = –`<br>`copy: string = –` |
+| `ruby-code-block` (RubyCodeBlock) | `code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'ts'`<br>`filename: string = –`<br>`languageIcon: boolean = true`<br>`lineNumbers: boolean = true`<br>`copyable: boolean = true` |
+| `ruby-code-frame` (RubyCodeFrame) | `filename: string = –`<br>`copy: string = –`<br>`languageIcon: boolean = true` |
 | `[rubyCodeTokens]` (RubyCodeTokens) | `rubyCodeTokens: readonly RubyToken[] = required` |
 <!-- api:end -->
 
@@ -51,6 +51,7 @@ import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 | Setting | Effect | Use it for |
 |---|---|---|
 | `filename="…"` | Adds a file name tab joined to the well | Source and config files |
+| `languageIcon` (default on) | Shows the language's logo in its brand color in the file tab, picked from the extension. Unknown types and `false` show a plain file icon | Turn off for a quieter tab |
 | `lineNumbers` (default on) | Numbers each line; the numbers are hidden from screen readers | Code the reader discusses by line. Turn off for one-line commands |
 | `copyable` (default on) | Copy button that copies the dedented source | Commands and snippets people paste |
 | `lang` | `ts` (default), `html`, `scss`, `json`, `bash`, `text` | Pick the language that matches the code. `text` has no highlighting |
@@ -114,4 +115,8 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 - Indentation is normalised: the indent shared by every line is removed, and tabs become two spaces.
 - The copy button copies the dedented source, not the raw string you passed in.
 - The highlighter is a small built-in one, not a full parser. Unusual syntax can be colored loosely.
+- Language logos cover common types: TypeScript, JavaScript, HTML, CSS, Sass, JSON, Bash, Python,
+  Markdown, YAML, Go, Rust, Java, Ruby, PHP, Swift, Kotlin, C, C++, Svelte, Vue, GraphQL and
+  Dockerfile. They come from Simple Icons (CC0) and are trademarks of their owners. The logo follows
+  the file name, not `lang`.
 - Both `copyable` and `lineNumbers` default to on. Turn one off with `[lineNumbers]="false"` or the static `lineNumbers="false"`.
