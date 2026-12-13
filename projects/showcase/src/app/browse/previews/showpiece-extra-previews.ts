@@ -1,19 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyContentSwap } from '@reazndev/ruby-ui/effects';
 import {
-  RubyButton,
-  RubyContentSwap,
-  RubyCounterPreloader,
-  RubyCounterPreloaderVariant,
-  RubyCursorTrail,
-  RubyCursorTrailVariant,
-  RubyDock,
-  RubyDockItem,
   RubyIcon,
-  RubyLayer,
-  RubyMorphDialog,
-  RubyMorphDialogVariant,
-  RubyShape,
-  RubyShapeClip,
   rubyHeart,
   rubyHouse,
   rubyImage,
@@ -24,7 +14,18 @@ import {
   rubySparkles,
   rubyStar,
   rubyZap,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import {
+  RubyCounterPreloader,
+  RubyCounterPreloaderVariant,
+  RubyCursorTrail,
+  RubyCursorTrailVariant,
+  RubyDock,
+  RubyDockItem,
+  RubyMorphDialog,
+  RubyMorphDialogVariant,
+} from '@reazndev/ruby-ui/showpiece';
+import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
 import { PreviewStep, previewLoop } from '../preview';
 
 /** Sends a mouse move to `el` at a point given as fractions of its box, as a pointer would. */

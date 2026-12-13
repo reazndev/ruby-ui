@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyLink, RubySwitch } from '@reazndev/ruby-ui';
+import { RubyLink } from '@reazndev/ruby-ui/actions';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

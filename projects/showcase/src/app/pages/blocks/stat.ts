@@ -7,7 +7,9 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { RubySlidingNumber, RubyIcon, rubyArrowUpRight, RubyProgress } from '@reazndev/ruby-ui';
+import { RubyProgress } from '@reazndev/ruby-ui/display';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubyIcon, rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
 
 const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 1 };
 

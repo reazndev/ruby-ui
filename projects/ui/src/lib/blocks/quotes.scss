@@ -1,3 +1,7 @@
+// Public knobs (docs/restyling.md): --ruby-logos-and-quotes-width, -padding, -gap, -font-size for
+// the quote cards. Each is only read, with today's value as the fallback, so an unset knob changes
+// nothing.
+
 // ── Logo strip ──────────────────────────────────────────────────────────────
 
 .ruby-logo-strip {
@@ -26,19 +30,19 @@
 .ruby-quotes-rows {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ruby-logos-and-quotes-gap, 14px);
 }
 
 .ruby-quotes-row {
-  --marquee-gap: 14px;
+  --marquee-gap: var(--ruby-logos-and-quotes-gap, 14px);
   --marquee-fade: 48px;
   // Room for the cards' drop shadows inside the marquee's clip.
   padding-block: 4px 10px;
 }
 
 .ruby-quote-card {
-  --card-pad: 18px 18px 16px;
-  width: 300px;
+  --card-pad: var(--ruby-logos-and-quotes-padding, 18px 18px 16px);
+  width: var(--ruby-logos-and-quotes-width, 300px);
   min-height: 140px;
   white-space: normal;
 
@@ -52,7 +56,7 @@
   }
   blockquote {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--ruby-logos-and-quotes-font-size, 14px);
     line-height: 1.5;
     color: var(--fg);
   }

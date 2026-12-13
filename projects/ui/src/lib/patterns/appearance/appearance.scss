@@ -1,6 +1,10 @@
 @use '../../../../styles/interactions';
 
 // Theme and motion settings.
+//
+// Public knobs (docs/restyling.md): --ruby-theme-and-motion-settings-radius, -padding, -gap for the
+// compact panel. Each is only read, with today's value as the fallback, so an unset knob changes
+// nothing.
 .ruby-appearance {
   display: block;
   container-type: inline-size;
@@ -14,11 +18,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ruby-theme-and-motion-settings-gap, 14px);
   box-sizing: border-box;
   width: min(300px, 100%);
-  padding: 16px 16px 20px;
-  border-radius: var(--r-card);
+  padding: var(--ruby-theme-and-motion-settings-padding, 16px 16px 20px);
+  border-radius: var(--ruby-theme-and-motion-settings-radius, var(--r-card));
 }
 .ruby-app-line {
   display: flex;

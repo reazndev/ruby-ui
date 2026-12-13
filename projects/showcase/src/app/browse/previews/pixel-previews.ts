@@ -1,22 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubyField, RubyInput, RubyKbd, RubySearch } from '@reazndev/ruby-ui/fields';
+import { RubyGradient } from '@reazndev/ruby-ui/gradient';
 import {
-  DitherAlgorithm,
-  RubyAscii,
-  RubyDither,
-  RubyField,
-  RubyGradient,
   RubyIcon,
-  RubyInput,
-  RubyKbd,
-  RubyListbox,
-  RubySearch,
-  rankOptions,
   rubyFileText,
   rubyZap,
   rubySearch,
   rubySettings,
   rubyUserPlus,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyListbox, rankOptions } from '@reazndev/ruby-ui/pickers';
+import { DitherAlgorithm, RubyAscii, RubyDither } from '@reazndev/ruby-ui/pixel';
 import { previewLoop, typing } from '../preview';
 
 const MEDIA = ':host { position: absolute; inset: 0; } figure { position: absolute; inset: 0; margin: 0; } img { width: 100%; height: 100%; object-fit: cover; display: block; }';

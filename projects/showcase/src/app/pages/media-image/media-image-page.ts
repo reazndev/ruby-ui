@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyImage, RubySegmented, RubyToggle, rubyRotateCcw, skeletonSamples } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+import { RubyImage } from '@reazndev/ruby-ui/media';
 import { COVERS, DemoPhoto, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/media';
 
 const SAMPLE: DemoPhoto = { src: '', alt: 'Cover name' };

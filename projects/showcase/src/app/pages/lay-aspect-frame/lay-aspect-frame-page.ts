@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAspectFrame, RubySegmented, RubyToggle, notchShape, rubyExpand } from '@reazndev/ruby-ui';
+import { notchShape } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { rubyExpand } from '@reazndev/ruby-ui/icons';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

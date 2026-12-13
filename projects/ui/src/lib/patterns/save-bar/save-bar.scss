@@ -4,6 +4,9 @@
 // takes no space while nothing is dirty; while the bar shows it adds its height below the content,
 // so the bar never covers the last row and nothing above it moves. The space goes only once the bar
 // has sunk out.
+//
+// Public knobs (docs/restyling.md): --ruby-save-bar-radius, -padding, -gap, -font-size. Each is
+// only read, with today's value as the fallback, so an unset knob changes nothing.
 .ruby-save-bar {
   position: sticky;
   bottom: max(16px, env(safe-area-inset-bottom));
@@ -28,13 +31,13 @@
   box-sizing: border-box;
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: var(--ruby-save-bar-gap, 6px);
   max-width: 100%;
   --tray-pad: 6px;
-  padding: var(--tray-pad) var(--tray-pad) var(--tray-pad) 18px;
-  border-radius: calc(var(--r) + var(--tray-pad));
+  padding: var(--ruby-save-bar-padding, var(--tray-pad) var(--tray-pad) var(--tray-pad) 18px);
+  border-radius: var(--ruby-save-bar-radius, calc(var(--r) + var(--tray-pad)));
   color: var(--fg);
-  font: 400 13px/1.3 var(--font);
+  font: 400 var(--ruby-save-bar-font-size, 13px)/1.3 var(--font);
   // Sinks back out to the bottom edge, then leaves the layout.
   opacity: 0;
   transform: translateY(calc(100% + 16px)) scale(0.96);

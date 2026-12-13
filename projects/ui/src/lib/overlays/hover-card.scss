@@ -3,8 +3,9 @@
 @include float.keyframes;
 @include float.surface-rules;
 
+// Public knobs (docs/restyling.md): --ruby-hover-card-width, -padding, -radius.
 .ruby-hover-card .ruby-float-surface {
-  width: min(300px, calc(100vw - 24px));
-  padding: 16px;
-  border-radius: var(--r-float);
+  width: min(var(--ruby-hover-card-width, 300px), calc(100vw - 24px));
+  padding: var(--ruby-hover-card-padding, 16px);
+  border-radius: var(--ruby-hover-card-radius, var(--r-float));
 }

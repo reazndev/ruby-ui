@@ -1,5 +1,8 @@
 @use '../../../styles/shape';
 
+// Public knob (docs/restyling.md): --ruby-avatar-radius, the corner of the square shape. It is only
+// read, with today's value as the fallback; circles stay round.
+
 .ruby-avatar {
   --dot: max(8px, round(calc(var(--size) * 0.28), 1px));
   position: relative;
@@ -43,7 +46,7 @@
 }
 .ruby-avatar[data-shape-kind='square'] > .ruby-avatar-body {
   --notch-shoulder: calc(var(--size) * 0.12);
-  border-radius: calc(var(--size) * 0.3);
+  border-radius: var(--ruby-avatar-radius, calc(var(--size) * 0.3));
 }
 
 .ruby-avatar-initials {

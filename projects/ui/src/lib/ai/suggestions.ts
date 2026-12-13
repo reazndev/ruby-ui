@@ -20,7 +20,9 @@ import { RubyStagger } from '../effects/in-view';
   hostDirectives: [{ directive: RubyStagger, inputs: ['rubyStaggerStep: step'] }],
   host: { class: 'ruby-suggestions', role: 'group' },
   styles: `
-    .ruby-suggestions { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    /* Public knobs (docs/restyling.md): --ruby-suggestions-height, -padding, -radius, -gap,
+       -font-size. Each is only read, with today's value as the fallback. */
+    .ruby-suggestions { display: flex; flex-wrap: wrap; gap: var(--ruby-suggestions-gap, 8px); min-width: 0; }
 
     .ruby-suggestion {
       position: relative;
@@ -29,18 +31,18 @@ import { RubyStagger } from '../effects/in-view';
       align-items: center;
       gap: 8px;
       min-width: 0;
-      height: var(--h-md);
-      padding: 0 14px;
+      height: var(--ruby-suggestions-height, var(--h-md));
+      padding: 0 var(--ruby-suggestions-padding, 14px);
       border: 0;
-      border-radius: var(--r);
+      border-radius: var(--ruby-suggestions-radius, var(--r));
       background: none;
       color: var(--fg);
-      font: var(--weight) 13px/1.35 var(--font);
+      font: var(--weight) var(--ruby-suggestions-font-size, 13px)/1.35 var(--font);
       white-space: nowrap;
       cursor: pointer;
       outline: none;
     }
-    .ruby-suggestion:has(> ruby-icon) { padding-left: 11px; }
+    .ruby-suggestion:has(> ruby-icon) { padding-left: calc(var(--ruby-suggestions-padding, 14px) - 3px); }
     .ruby-suggestion[data-focus-visible] { --s-focus: 1; }
     .ruby-suggestion > ruby-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
     .ruby-suggestion:is([data-hover], [data-focus-visible]) > ruby-icon { color: var(--fg); }

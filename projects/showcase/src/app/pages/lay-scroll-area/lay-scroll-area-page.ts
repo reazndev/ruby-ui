@@ -1,6 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyCard, RubyChip, RubyScrollArea, RubyScrollEdge, RubySegmented, RubySurface, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyChip } from '@reazndev/ruby-ui/display';
+import { RubyCard, RubyScrollArea, RubyScrollEdge, RubySurface } from '@reazndev/ruby-ui/layout';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 const ROWS = [

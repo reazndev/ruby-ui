@@ -22,7 +22,7 @@ until progress reaches 1, exit, then `(done)`.
 ## Quick start
 
 ```ts
-import { RubyCounterPreloader } from '@reazndev/ruby-ui';
+import { RubyCounterPreloader } from '@reazndev/ruby-ui/showpiece';
 // imports: [RubyCounterPreloader]
 ```
 
@@ -79,6 +79,15 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 - Motion: the intro and exit scale with the global speed. At Instant there is no motion: with no
   bound progress it emits `done` at once, otherwise it stays still until progress reaches 1.
 - The exit leaves a motion blur on the moving element; it is part of the look, not configurable.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-preloaders-color` | Color of the panel | `--page` |
+| `--ruby-preloaders-font-size` | Size of the word or the count, in every variant | Scales with the box: 28 to 64px (words), 44 to 128px (corner, rise), 28 to 52px (ring) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

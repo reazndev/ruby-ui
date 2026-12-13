@@ -27,21 +27,23 @@
 }
 
 // A block placed by hand.
+//
+// Public knobs (docs/restyling.md): --ruby-skeleton-radius (every shape but the circle).
 .ruby-skeleton {
   display: block;
   position: relative;
   width: 100%;
   height: 12px;
-  border-radius: 6px;
+  border-radius: var(--ruby-skeleton-radius, 6px);
 
   &[data-form='pill'] {
     width: 96px;
     height: var(--h-md);
-    border-radius: var(--r);
+    border-radius: var(--ruby-skeleton-radius, var(--r));
   }
   &[data-form='card'] {
     height: 120px;
-    border-radius: var(--r-card);
+    border-radius: var(--ruby-skeleton-radius, var(--r-card));
   }
   &[data-form='circle'] {
     width: 40px;

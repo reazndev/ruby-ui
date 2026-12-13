@@ -29,6 +29,7 @@ import { rubyChevronLeft, rubyChevronRight } from '../../icons/icons';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../../foundations/motion/motion';
 import { motionBlur } from '../../foundations/motion/effects';
 import { lastModality, trackModality } from '../../foundations/interactions/modality';
+import { injectRubyLabels } from '../../services/labels';
 
 /** A page slot: a page number, or a gap (null) where pages are skipped. */
 type Slot = number | null;
@@ -71,25 +72,26 @@ function pageWindow(page: number, count: number, size: number): Slot[] {
     <div #pages class="ruby-pages" rubyShape>
       <span class="ruby-pages-hover" [rubyIndicator]="hot()"></span>
       <span class="ruby-pages-thumb" rubyShape [rubyIndicator]="currentEl()"></span>
-      <button class="ruby-page ruby-page-step" ngpPaginationPrevious aria-label="Previous page"><ruby-icon [icon]="prev" /></button>
+      <button class="ruby-page ruby-page-step" ngpPaginationPrevious [attr.aria-label]="labels.previousPage"><ruby-icon [icon]="prev" /></button>
       @for (slot of slots(); track slot ?? 'gap' + $index) {
         @if (slot === null) {
           <span class="ruby-page-gap" aria-hidden="true">…</span>
         } @else {
-          <button #num class="ruby-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="'Page ' + slot">
+          <button #num class="ruby-page" ngpPaginationButton [ngpPaginationButtonPage]="slot" [attr.data-page]="slot" [attr.aria-label]="labels.page(slot)">
             <span class="ruby-page-num">{{ slot }}</span>
           </button>
         }
       }
-      <button class="ruby-page ruby-page-step" ngpPaginationNext aria-label="Next page"><ruby-icon [icon]="next" /></button>
+      <button class="ruby-page ruby-page-step" ngpPaginationNext [attr.aria-label]="labels.nextPage"><ruby-icon [icon]="next" /></button>
     </div>
   `,
   host: { class: 'ruby-pagination', role: 'navigation', '[attr.aria-label]': 'label()', '[style.--page-digits]': 'digits()' },
 })
 export class RubyPagination {
+  protected readonly labels = injectRubyLabels();
   /** Most page slots shown, gaps included. */
   readonly size = input(7);
-  readonly label = input('Pagination');
+  readonly label = input(this.labels.pagination);
 
   protected readonly prev = rubyChevronLeft;
   protected readonly next = rubyChevronRight;

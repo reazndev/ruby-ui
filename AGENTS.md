@@ -12,7 +12,7 @@ Read `docs/README.md` first. To use or compose components, start at `docs/compon
 
 | Path | What it is |
 | --- | --- |
-| `projects/ui` | The library (`@reazndev/ruby-ui`). Export every public piece from `src/public-api.ts`. |
+| `projects/ui` | The library (`@reazndev/ruby-ui`). Each folder of `src/lib` is an entry point (`@reazndev/ruby-ui/<folder>`): export every public piece from its `index.ts`. The root (`src/public-api.ts`) exports only the foundations. |
 | `projects/showcase` | App that shows the components. `npm start` serves it. |
 | `tools/` | Generators: color and layer tokens (`tokens/`), API docs (`api-docs/`), changelog, icons, favicon, screenshots. |
 | `docs/` | Design rules, motion rules, references, decisions and the v1 component list. |
@@ -22,6 +22,7 @@ Commands:
 ```bash
 npm start                      # ng serve showcase at http://localhost:4200
 npx ng build ui                # build the library
+npm run lint                   # ESLint (angular-eslint, typed) on the library and showcase
 node tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector] [setup js]
                                # Playwright screenshot; DPR=2 env for zoom
 ```

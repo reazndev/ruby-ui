@@ -16,6 +16,9 @@
     "paths": {
       "@reazndev/ruby-ui": [
         "./projects/ui/src/public-api.ts"
+      ],
+      "@reazndev/ruby-ui/*": [
+        "./projects/ui/src/lib/*/index.ts"
       ]
     }
   },

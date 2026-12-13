@@ -8,6 +8,7 @@ import { RubyShape } from '../foundations/shape/shape';
 import { rubyInbox } from '../icons';
 import { sampleRows, sampleText } from './placeholder';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `well`: rows sit in one recessed (−1) well whose top and bottom edges fade while it scrolls.
@@ -58,13 +59,14 @@ export class RubyVirtualItem<T = unknown> {
       </cdk-virtual-scroll-viewport>
     } @else {
       <div class="ruby-vlist-empty">
-        <ng-content select="ruby-empty-state"><ruby-empty-state variant="row" [icon]="emptyIcon" text="Nothing here yet" /></ng-content>
+        <ng-content select="ruby-empty-state"><ruby-empty-state variant="row" [icon]="emptyIcon" [text]="labels.nothingHere" /></ng-content>
       </div>
     }
   `,
   styleUrl: './virtual-list.scss',
 })
 export class RubyVirtualList<T> {
+  protected readonly labels = injectRubyLabels();
   readonly items = input.required<readonly T[]>();
   /** Row height in px. */
   readonly itemSize = input(36);

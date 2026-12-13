@@ -24,7 +24,7 @@ control, and its text is the label.
 ## Quick start
 
 ```ts
-import { RubyCheckbox } from '@reazndev/ruby-ui';
+import { RubyCheckbox } from '@reazndev/ruby-ui/choice';
 // imports: [RubyCheckbox]
 ```
 
@@ -37,7 +37,7 @@ import { RubyCheckbox } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-checkbox` | `disabled: boolean = false`<br>`[(checked)]: boolean = false`<br>`[(indeterminate)]: boolean = false`<br>`required: boolean = false` |
+| `ruby-checkbox` | `disabled: boolean = false`<br>`(touch): void`<br>`[(checked)]: boolean = false`<br>`[(indeterminate)]: boolean = false`<br>`required: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -76,6 +76,17 @@ import { RubyCheckbox } from '@reazndev/ruby-ui';
 - The text content is the accessible name. Don't add a `rubyLabel`; there is no label element to link.
 - The whole element is the hit target, not just the box.
 - The tick (and the dash) draws in as the box turns ruby. The draw scales with the global speed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-checkbox-size` | Width and height of the box | 18px |
+| `--ruby-checkbox-radius` | Corner radius of the box, also in option and selectable lists | `min(--r, size / 3)` (6px) |
+| `--ruby-checkbox-gap` | Space between box and label | 10px |
+| `--ruby-checkbox-font-size` | Label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

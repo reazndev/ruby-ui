@@ -1,5 +1,7 @@
 @use '../../../styles/interactions';
 @use '../../../styles/tokens';
+// Public knob (docs/restyling.md): --ruby-combobox-width. Autocomplete and multi-select set
+// --pick-width from their own knobs in their own files.
 // Shared by free text, single selection and multiple selection.
 .ruby-autocomplete,
 .ruby-combobox,
@@ -13,6 +15,7 @@
     width: 100%;
   }
 }
+.ruby-combobox { --pick-width: var(--ruby-combobox-width, 260px); }
 
 // While the list is open its highlighted row shows where focus is, and the well would cover the
 // ring's lower half (it tucks under the field), so the field drops its ring.

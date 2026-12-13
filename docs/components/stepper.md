@@ -25,7 +25,7 @@ goes on, a "2 of 4 · Team" caption, and Back and Continue under the content.
 ## Quick start
 
 ```ts
-import { RubyStepperImports } from '@reazndev/ruby-ui';
+import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyStepperImports]
 ```
 

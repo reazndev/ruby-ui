@@ -3,6 +3,10 @@
 
 // Buttons (`rubyButton`, `rubyIconButton`, and every button-like action built on them).
 // Unencapsulated so the variant paint can be reused by split buttons, groups and toggles.
+//
+// Public knobs (docs/restyling.md): --ruby-button-height, -padding, -gap, -radius, -font-size,
+// and --ruby-icon-button-size, -radius, -icon-size. Each is only read, with today's value as
+// the fallback, so an unset knob changes nothing and a set one wins at every size.
 
 $hover: interactions.$hover;
 
@@ -62,9 +66,9 @@ $hover: interactions.$hover;
 }
 
 .ruby-btn {
-  --h: var(--h-md);
-  --pad: 14px;
-  --btn-gap: 8px;
+  --h: var(--ruby-button-height, var(--h-md));
+  --pad: var(--ruby-button-padding, 14px);
+  --btn-gap: var(--ruby-button-gap, 8px);
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -73,9 +77,9 @@ $hover: interactions.$hover;
   min-width: var(--h);
   padding: 0 var(--pad);
   border: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-button-radius, var(--r));
   color: var(--fg);
-  font: var(--weight) 14px/1 var(--font);
+  font: var(--weight) var(--ruby-button-font-size, 14px)/1 var(--font);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -98,8 +102,17 @@ $hover: interactions.$hover;
   &[data-size]:not(.ruby-btn-only-icon) { --icon-stroke: var(--icon-stroke-mark); }
   &:not([data-layer]) { background: none; }
 
-  &[data-size='sm'] { --h: var(--h-sm); --pad: 10px; --btn-gap: 6px; font-size: 13px; }
-  &[data-size='lg'] { --h: var(--h-lg); --pad: 18px; font-size: 15px; }
+  &[data-size='sm'] {
+    --h: var(--ruby-button-height, var(--h-sm));
+    --pad: var(--ruby-button-padding, 10px);
+    --btn-gap: var(--ruby-button-gap, 6px);
+    font-size: var(--ruby-button-font-size, 13px);
+  }
+  &[data-size='lg'] {
+    --h: var(--ruby-button-height, var(--h-lg));
+    --pad: var(--ruby-button-padding, 18px);
+    font-size: var(--ruby-button-font-size, 15px);
+  }
   // Use the icons actually rendered, including those supplied by specialized actions.
   &:where([data-size]:not(.ruby-btn-only-icon)) {
     &:has(> :where(.ruby-btn-body)[data-leading]) { padding-left: calc(var(--pad) - 2px); }
@@ -160,14 +173,16 @@ $hover: interactions.$hover;
 
 // Icon-only: square with G2 corners, or a circle.
 .ruby-btn-only-icon {
-  --r-btn: var(--r-icon);
+  --r-btn: var(--ruby-icon-button-radius, var(--r-icon));
   padding: 0;
-  width: var(--h);
+  height: var(--ruby-icon-button-size, var(--h));
+  min-width: var(--ruby-icon-button-size, var(--h));
+  width: var(--ruby-icon-button-size, var(--h));
   border-radius: var(--r-btn);
   color: var(--fg-3);
-  ruby-icon { font-size: 18px; }
-  &[data-size='sm'] ruby-icon { font-size: 16px; }
-  &[data-size='lg'] ruby-icon { font-size: 20px; }
+  ruby-icon { font-size: var(--ruby-icon-button-icon-size, 18px); }
+  &[data-size='sm'] ruby-icon { font-size: var(--ruby-icon-button-icon-size, 16px); }
+  &[data-size='lg'] ruby-icon { font-size: var(--ruby-icon-button-icon-size, 20px); }
   &[data-round] { border-radius: 50%; }
   &[data-variant='ghost'] { color: var(--fg-3); }
   &:is([data-variant='secondary'], [data-variant='selected'], [data-variant='float']) { color: var(--fg-2); }

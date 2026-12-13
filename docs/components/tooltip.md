@@ -26,7 +26,9 @@ optional second line.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyTooltipTrigger, rubyArchive } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyArchive } from '@reazndev/ruby-ui/icons';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyButtonImports, RubyTooltipTrigger]
 ```
 
@@ -93,6 +95,18 @@ import { RubyButtonImports, RubyTooltipTrigger, rubyArchive } from '@reazndev/ru
   previous trigger in the direction the pointer travelled, and the label swaps in the same
   motion. Hovered again while it fades out, it grows back from where the exit got to. At Instant it
   is immediate and does not glide.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-tooltip-padding-x` | Left and right padding | 10px (12px with a description) |
+| `--ruby-tooltip-padding-y` | Top and bottom padding, and the end padding beside a shortcut | 5px (8px with a description) |
+| `--ruby-tooltip-radius` | Corner radius; the G2 shape follows it | `--r-tip` (10px), `--r-float` (14px) with a description |
+| `--ruby-tooltip-font-size` | Text size | 12px |
+
+Set them on `:root`. The tooltip opens in an overlay, so a container around the trigger does not
+reach it. See [Restyling](../restyling.md).
 
 ## Gotchas
 

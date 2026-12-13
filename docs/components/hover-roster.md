@@ -24,7 +24,8 @@ of travel. Three looks: a display name, a tray and a fanning stack.
 ## Quick start
 
 ```ts
-import { RubyAutoSkeleton, RubyRoster, RubyRosterPerson } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyRoster, RubyRosterPerson } from '@reazndev/ruby-ui/signature';
 // imports: [RubyRoster] (add RubyAutoSkeleton for [rubySkeleton])
 
 team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image: '/people/deniz.jpg' }];
@@ -86,6 +87,16 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 - The name rolls in the direction of travel. The display dot slides to the hovered avatar.
   The stack fans out and the tooltip slides between avatars. In the tray, the hovered avatar
   grows and stays enlarged during a press.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-hover-roster-size` | Avatar size, in every variant | 30px (display), 32px (tray), 40px (stack) |
+| `--ruby-hover-roster-gap` | Space between avatars; in `stack`, the space once fanned out | 10px (display), 6px (tray, stack) |
+| `--ruby-hover-roster-radius` | Corner radius of the avatars in `tray`; the well follows it. `display` and `stack` stay circles | 11px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

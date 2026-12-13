@@ -26,7 +26,8 @@ selected node.
 
 ```ts
 import { signal } from '@angular/core';
-import { RubyTree, RubyTreeNode, rubyFileText } from '@reazndev/ruby-ui';
+import { RubyTree, RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { rubyFileText } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTree]
 ```
 
@@ -91,6 +92,16 @@ The tree has one look. The node data sets each row:
 - Motion: opening animates the height at the global speed, and an indent guide runs down each
   open folder. Instant drops both. Rows push in a little when pressed, and long labels fade out at
   the edge instead of ending in "…".
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-tree-row-height` | Row height | 32px; 40px on touch screens |
+| `--ruby-tree-row-radius` | Row corner radius | 8px |
+| `--ruby-tree-font-size` | Label size | 13px |
+
+On touch screens rows stay at least 40px tall. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

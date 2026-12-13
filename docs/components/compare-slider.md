@@ -24,7 +24,7 @@ Two images on one frame, split by a handle the user drags, clicks or moves with 
 ## Quick start
 
 ```ts
-import { RubyCompareImports } from '@reazndev/ruby-ui';
+import { RubyCompareImports } from '@reazndev/ruby-ui/media';
 // imports: [RubyCompareImports]
 // protected readonly split = signal(50);
 ```
@@ -85,6 +85,15 @@ import { RubyCompareImports } from '@reazndev/ruby-ui';
 - Both images need `alt`; the before and after are both in the reading order.
 - Pointer: drag anywhere on the photo. On touch, a horizontal drag moves the handle and a vertical one scrolls the page.
 - Motion: a click or key press glides the split with ease-out, retargeted mid-glide without a jump. Dragging follows the pointer exactly. The notch around the handle follows it. At Instant it jumps.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-compare-slider-radius` | Corner radius of the frame; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-compare-slider-gap` | Gap between the two tiles, where the handle sits | 8px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

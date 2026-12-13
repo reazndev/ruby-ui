@@ -1,15 +1,17 @@
 @use 'choice';
 
-@include choice.host;
+// Public knobs (docs/restyling.md): --ruby-switch-width, -height, -padding, -radius, -gap, -font-size.
+
+@include choice.host(switch);
 @include choice.label;
 
 // Geometry: track width/height, inner padding, knob size. --x is the knob's travel when on;
 // --stretch widens the knob on press, toward the side it is not on.
 :host {
-  --tw: 46px;
-  --th: 26px;
-  --pad: 3px;
-  --track-r: min(var(--r), calc(var(--th) / 2));
+  --tw: var(--ruby-switch-width, 46px);
+  --th: var(--ruby-switch-height, 26px);
+  --pad: var(--ruby-switch-padding, 3px);
+  --track-r: min(var(--ruby-switch-radius, var(--r)), calc(var(--th) / 2));
   --kh: calc(var(--th) - 2 * var(--pad));
   --kw: var(--kh);
   --stretch: 0px;
@@ -17,7 +19,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ruby-switch-gap, 12px);
   min-height: 24px;
   vertical-align: middle;
 }

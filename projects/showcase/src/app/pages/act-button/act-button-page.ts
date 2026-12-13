@@ -1,12 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  RubyButton,
-  RubyLayer,
-  RubyShape,
-  rubyArrowRight,
-  rubyTrash2,
-  rubyUpload,
-} from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { rubyArrowRight, rubyTrash2, rubyUpload } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

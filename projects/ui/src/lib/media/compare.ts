@@ -23,6 +23,7 @@ import { RubyShape } from '../foundations/shape/shape';
 import { RubyIcon } from '../icons/icon';
 import { rubyGripVertical } from '../icons/icons';
 import { RubyShapeClip } from '../signature/shape-clip/shape-clip';
+import { injectRubyLabels } from '../services/labels';
 
 /** The "before" media of `ruby-compare`. */
 @Directive({ selector: '[rubyBefore]', host: { class: 'ruby-compare-img' } })
@@ -80,8 +81,9 @@ export class RubyAfter {}
   styleUrl: './compare.scss',
 })
 export class RubyCompare {
+  private readonly t = injectRubyLabels();
   /** Accessible name of the handle. */
-  readonly label = input<string>('Compare');
+  readonly label = input<string>(this.t.compare);
   /** CSS aspect ratio of the frame. */
   readonly ratio = input<string | number>('3/2');
   /** How much of the before image shows, 0–100. */

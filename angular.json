@@ -37,6 +37,10 @@
           "options": {
             "tsConfig": "projects/ui/tsconfig.spec.json"
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": { "lintFilePatterns": ["projects/ui/**/*.ts"] }
         }
       }
     },
@@ -110,6 +114,10 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": { "lintFilePatterns": ["projects/showcase/**/*.ts"] }
         }
       }
     }

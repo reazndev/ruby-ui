@@ -1,17 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubyCopyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyAttachment, RubyPromptComposer } from '@reazndev/ruby-ui/ai';
+import { RubyLineChart } from '@reazndev/ruby-ui/charts';
 import {
-  RubyAttachment,
-  RubyCopyButton,
-  RubyIconButton,
-  RubyLineChart,
-  RubyMorphPopover,
-  RubyPromptComposer,
   rubyLink,
   rubyMail,
   rubyMessageCircle,
   rubyPaperclip,
   rubyShare,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyMorphPopover } from '@reazndev/ruby-ui/showpiece';
 import { previewLoop } from '../preview';
 
 /** The Share button grows into its popover and folds back. */

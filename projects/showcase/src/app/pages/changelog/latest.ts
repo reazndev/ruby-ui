@@ -3,492 +3,712 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "button-group": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "button": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "copy-button": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "floating-action-button": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "hold-button": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "icon-button": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "link": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "split-button": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "toggle-button": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "toolbar": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "prompt-composer": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "reasoning": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "streaming-text": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "call-to-action": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "footer": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "hero": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "landing": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "pricing": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "project-grid": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "area-chart": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "bar-chart": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "donut-chart": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "line-chart": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "chart-states": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "checkbox": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "radio-group": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "rating": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "segmented-control": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "slider": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "switch": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "toggle-group": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "code-block": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "diff-view": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "selectable-list": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "sortable-list": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "sparkline": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "table": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "timeline": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "tree": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "virtual-list": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "accordion": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "avatar": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "badge": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "chip": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "collapsible": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "description-list": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "list": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "meter": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "progress": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "inbox": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "split-pane": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "tag-input": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "inline-alert": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "banner": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "empty-state": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "skeleton": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "spinner": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "status-dot": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "toast": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "fieldset": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "form-field": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "input": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "kbd": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "number-field": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "otp-input": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "password-field": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "search-field": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "file-upload": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "fuse": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "animate-height": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "content-swap": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "in-view": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "layout-transition": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "spotlight": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "progressive-blur": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "sliding-number": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "text-loop": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "text-scramble": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "text-shimmer": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "view-transitions": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "icons": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "aspect-frame": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "card": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "scroll-area": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "section": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "separator": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "stack": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "surface": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "carousel": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "compare-slider": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "image": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "lightbox": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "marquee": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "video-player": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "breadcrumbs": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "navigation-menu": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "pagination": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "sidebar": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "stepper": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "tabs": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "table-of-contents": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "context-menu": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "dialog": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "drawer": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "hover-card": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "menu": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "popover": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "tooltip": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "appearance": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "command-menu": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "save-bar": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "settings-section": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "autocomplete": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "calendar": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "color-picker": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "combobox": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "date-picker": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "date-range-picker": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "listbox": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "multi-select": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "select": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "time-field": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "ascii-art": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "ascii": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "dither": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "gradient": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "living-ascii": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "shaders": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "shape": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "dock": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "morphing-dialog": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "morphing-popover": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "cursor": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "preloaders": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "smooth-caret": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "gallery": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "player": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "hover-roster": {
+    "id": "17823ec7",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
   "step-track": {
     "id": "bbdbaf2c",
     "date": "2026-12-13",
     "title": "Remove the onboarding checklist example and give the step track its own page"
   },
-  "skeleton": {
-    "id": "ab1b7c98",
+  "message": {
+    "id": "6c933f42",
     "date": "2026-12-13",
-    "title": "Remove check marks and check boxes from option lists"
-  },
-  "select": {
-    "id": "ab1b7c98",
-    "date": "2026-12-13",
-    "title": "Remove check marks and check boxes from option lists"
-  },
-  "combobox": {
-    "id": "ab1b7c98",
-    "date": "2026-12-13",
-    "title": "Remove check marks and check boxes from option lists"
-  },
-  "multi-select": {
-    "id": "ab1b7c98",
-    "date": "2026-12-13",
-    "title": "Remove check marks and check boxes from option lists"
-  },
-  "listbox": {
-    "id": "ab1b7c98",
-    "date": "2026-12-13",
-    "title": "Remove check marks and check boxes from option lists"
-  },
-  "selectable-list": {
-    "id": "ab1b7c98",
-    "date": "2026-12-13",
-    "title": "Remove check marks and check boxes from option lists"
-  },
-  "command-menu": {
-    "id": "ab1b7c98",
-    "date": "2026-12-13",
-    "title": "Remove check marks and check boxes from option lists"
-  },
-  "autocomplete": {
-    "id": "ab1b7c98",
-    "date": "2026-12-13",
-    "title": "Remove check marks and check boxes from option lists"
-  },
-  "tag-input": {
-    "id": "be9e817c",
-    "date": "2026-12-13",
-    "title": "Slide select and combobox lists out from under their trigger"
-  },
-  "player": {
-    "id": "267ca357",
-    "date": "2026-12-13",
-    "title": "Rename the pinch-off player to the slide-out player"
-  },
-  "preloaders": {
-    "id": "0b44579a",
-    "date": "2026-12-13",
-    "title": "Remove the words preloader"
-  },
-  "toolbar": {
-    "id": "af6c560c",
-    "date": "2026-12-13",
-    "title": "Group toolbar toggles that share one value"
-  },
-  "toggle-button": {
-    "id": "af6c560c",
-    "date": "2026-12-13",
-    "title": "Group toolbar toggles that share one value"
-  },
-  "button": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "prompt-composer": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "slider": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "switch": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "sortable-list": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "table": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "tree": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "virtual-list": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "accordion": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "list": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "toast": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "input": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "number-field": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "carousel": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "lightbox": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "breadcrumbs": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "pagination": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "sidebar": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "tabs": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "menu": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "save-bar": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "calendar": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "color-picker": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "date-picker": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "dock": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "hover-roster": {
-    "id": "b7d018a3",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "otp-input": {
-    "id": "9d545295",
-    "date": "2026-12-13",
-    "title": "Return the code highlight to the first box after a reset"
-  },
-  "popover": {
-    "id": "b85b8aab",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "date-range-picker": {
-    "id": "b85b8aab",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "chip": {
-    "id": "e4accc14",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "code-block": {
-    "id": "e4accc14",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "segmented-control": {
-    "id": "e4accc14",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
+    "title": "Restyle any component with --ruby-* variables"
   },
   "suggestions": {
-    "id": "e4accc14",
+    "id": "6c933f42",
     "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "time-field": {
-    "id": "e4accc14",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "animate-height": {
-    "id": "5812dc54",
-    "date": "2026-12-13",
-    "title": "Add autocomplete with an attached suggestion tray"
-  },
-  "icon-button": {
-    "id": "b4e17b20",
-    "date": "2026-12-13",
-    "title": "Keep keyboard focus outlines aligned as buttons press in"
-  },
-  "surface": {
-    "id": "9897adbf",
-    "date": "2026-12-12",
-    "title": "Remove nine components that existing controls can replace"
-  },
-  "checkbox": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "copy-button": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "dialog": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "drawer": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "floating-action-button": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "hold-button": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "meter": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "password-field": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "progress": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "search-field": {
-    "id": "bdd0c2e4",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "area-chart": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "ascii-art": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "ascii": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "aspect-frame": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "avatar": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "badge": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "banner": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "bar-chart": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "landing": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "button-group": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "call-to-action": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "card": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "chart-states": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "collapsible": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "compare-slider": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "content-swap": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "context-menu": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "cursor": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "description-list": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "diff-view": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "dither": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "donut-chart": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "empty-state": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "gallery": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "fieldset": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "file-upload": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "footer": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "form-field": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "fuse": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "gradient": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "hero": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "hover-card": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
+    "title": "Restyle any component with --ruby-* variables"
   },
   "sliding-indicator": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "icons": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "image": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "in-view": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "inline-alert": {
     "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -498,227 +718,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "kbd": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "layers": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "layout-transition": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "line-chart": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "link": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "living-ascii": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "marquee": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "message": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "morphing-dialog": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "morphing-popover": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "navigation-menu": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pricing": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "progressive-blur": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "project-grid": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "radio-group": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "rating": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "reasoning": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "inbox": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "scroll-area": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "section": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "separator": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "settings-section": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "shaders": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "shape": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "sliding-number": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "smooth-caret": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "sparkline": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "spinner": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "split-button": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "split-pane": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "stack": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "status-dot": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "stepper": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "streaming-text": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "table-of-contents": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "text-loop": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "text-scramble": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "text-shimmer": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "appearance": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "spotlight": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "timeline": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "toggle-group": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "tooltip": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "video-player": {
-    "id": "012022b8",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "view-transitions": {
     "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"

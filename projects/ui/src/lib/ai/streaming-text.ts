@@ -5,6 +5,7 @@ import { RubyAnnouncer } from '../services/announcer';
 import { RubyCodeBlock } from '../data/code-block';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { parseAnswer } from './markdown';
+import { injectRubyLabels } from '../services/labels';
 
 /** Gap between two words of one burst, so a burst flows in instead of popping (ms at speed ×1). */
 const WORD_STEP = 24;
@@ -80,18 +81,20 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
     }
   `,
   styles: `
+    /* Public knobs (docs/restyling.md): --ruby-streaming-text-font-size, -gap. Each is only read,
+       with today's value as the fallback. */
     .ruby-stream {
       --stream-reveal: calc(var(--t-enter) * 1.6);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ruby-streaming-text-gap, 10px);
       min-width: 0;
       color: var(--fg);
-      font: 400 15px/1.6 var(--font);
+      font: 400 var(--ruby-streaming-text-font-size, 15px)/1.6 var(--font);
       overflow-wrap: anywhere;
     }
     .ruby-stream > :is(p, h4, ul, ol) { margin: 0; }
-    .ruby-stream > h4 { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; margin-top: 4px; }
+    .ruby-stream > h4 { font-size: var(--ruby-streaming-text-font-size, 15px); font-weight: 650; letter-spacing: -0.01em; margin-top: 4px; }
     .ruby-stream > :is(ul, ol) { display: flex; flex-direction: column; gap: 4px; padding-left: 22px; }
     .ruby-stream-li::marker { color: var(--fg-3); }
     .ruby-stream strong { font-weight: 650; }
@@ -114,6 +117,7 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
   `,
 })
 export class RubyStreamingText {
+  private readonly labels = injectRubyLabels();
   /** Everything received so far. It may grow on every token. */
   readonly text = input.required<string>();
   /** While on, new words reveal; turn it off when the stream ends. */
@@ -139,7 +143,7 @@ export class RubyStreamingText {
     effect(() => {
       const streaming = this.streaming();
       untracked(() => {
-        if (was && !streaming) void announcer.polite('Reply ready');
+        if (was && !streaming) void announcer.polite(this.labels.replyReady);
         was = streaming;
       });
     });

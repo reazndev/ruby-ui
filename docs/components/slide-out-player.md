@@ -23,7 +23,7 @@ A play button that opens into a mini player: a sunken bar slides out from under 
 ## Quick start
 
 ```ts
-import { RubySlideOutPlayer } from '@reazndev/ruby-ui';
+import { RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
 // imports: [RubySlideOutPlayer]
 protected readonly playing = signal(false);
 ```
@@ -49,7 +49,7 @@ protected readonly playing = signal(false);
 | `progress` | `0` | Position from 0 to 1, drawn in the bar. |
 | `time` | `''` | Elapsed label in the bar, such as `1:24`. |
 
-Size is set with CSS variables on the element, not inputs: `--size` (button and bar height, 48px) and `--bar` (bar length beside the button, 220px). Both can change at any time, open or closed, and the bar follows; in a narrower container the bar shrinks to fit. The showcase sets the bar with `[style.--bar.px]="300"`.
+Size is set with CSS variables, not inputs: see [Restyling](#restyling). Both can change at any time, open or closed, and the bar follows; in a narrower container the bar shrinks to fit.
 
 ## Patterns
 
@@ -76,6 +76,15 @@ Size is set with CSS variables on the element, not inputs: `--size` (button and 
 - It names itself: the label flips between Play and Pause and `aria-pressed` carries the state. Do not add a label of your own.
 - The bar and the time are `aria-hidden`. Progress is visual only; give the position in text elsewhere if it matters.
 - Motion: play slides the bar out from under the button with a spring, and the content appears once it is open. Play morphs into pause. Pause hides the content first, then draws the bar back under the button. At Instant it jumps.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-slide-out-player-size` | Width and height of the button, and the height of the bar | 48px |
+| `--ruby-slide-out-player-width` | Length of the open bar beside the button | 220px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

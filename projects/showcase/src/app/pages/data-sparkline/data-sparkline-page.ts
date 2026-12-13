@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyButton, RubySparkline } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySparkline } from '@reazndev/ruby-ui/data';
 import { SC_KIT } from '../../kit/kit';
 
 const SERIES = [

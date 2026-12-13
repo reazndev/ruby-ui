@@ -1,3 +1,4 @@
+// Public knobs (docs/restyling.md): --ruby-toolbar-padding, -radius. The items read the button knobs.
 @use '../../../styles/interactions';
 
 .ruby-toolbar {
@@ -5,9 +6,9 @@
   display: inline-flex;
   align-items: center;
   --tray-pad: 4px;
-  padding: var(--tray-pad);
+  padding: var(--ruby-toolbar-padding, var(--tray-pad));
   // Concentric with the items: their corner plus the padding around them.
-  border-radius: calc(var(--r-icon) + var(--tray-pad));
+  border-radius: var(--ruby-toolbar-radius, calc(var(--r-icon) + var(--tray-pad)));
   max-width: 100%;
 
   &[data-orientation='vertical'] { flex-direction: column; }

@@ -21,6 +21,7 @@ import { RubyIcon } from '../icons/icon';
 import { RubyScrollArea } from '../layout/scroll-area';
 import { RUBY_SCROLL_FADE } from '../layout/scroll-fade';
 import { RubyPickOption } from './option';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `pill`: a soft fill that springs between rows (menus, popovers).
@@ -157,10 +158,11 @@ export class RubyOptionList {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-option-empty', role: 'status' },
-  template: `{{ text() ?? 'No results' }}`,
+  template: `{{ text() ?? labels.noResults }}`,
 })
 export class RubyOptionEmpty {
   readonly text = input<string | null>(null);
+  protected readonly labels = injectRubyLabels();
 }
 
 /**

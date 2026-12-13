@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySidebarImports, RubyIconButton, RubySegmented, RubySidebarMobile, RubySwitch, RubyToggle, rubyCalendar, rubyFolder, rubyHouse, rubyInbox, rubyLayers, rubyMenu, rubySettings, rubyStar, rubyUsers } from '@reazndev/ruby-ui';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { rubyCalendar, rubyFolder, rubyHouse, rubyInbox, rubyLayers, rubyMenu, rubySettings, rubyStar, rubyUsers } from '@reazndev/ruby-ui/icons';
+import { RubySidebarImports, RubySidebarMobile } from '@reazndev/ruby-ui/navigation';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

@@ -24,7 +24,7 @@ the appearance controls (theme and motion speed), which apply to the whole site 
 ## Quick start
 
 ```ts
-import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui';
+import { RubySiteFooter, RubyFooterColumn } from '@reazndev/ruby-ui/blocks';
 // imports: [RubySiteFooter]
 
 columns: RubyFooterColumn[] = [
@@ -81,6 +81,15 @@ columns: RubyFooterColumn[] = [
 - The appearance controls change the theme and motion speed for the whole site and remember the
   choice. Motion speed set to Instant turns off motion everywhere, including the other blocks.
 - No motion of its own beyond the appearance controls.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-footer-gap` | Space between link columns | `28px 24px` |
+| `--ruby-footer-font-size` | Link size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

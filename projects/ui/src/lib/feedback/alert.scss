@@ -1,8 +1,10 @@
 @use 'status';
 
+// Public knobs (docs/restyling.md): --ruby-inline-alert-font-size here; -gap and -radius in notice.scss.
+
 :host {
   display: block;
-  font-size: 13px;
+  font-size: var(--ruby-inline-alert-font-size, 13px);
   line-height: 1.45;
   color: var(--fg-2);
   @include status.vars;

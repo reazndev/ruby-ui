@@ -22,6 +22,7 @@ import { RubySkeletonStyleLoader } from '../feedback/skeleton-styles';
 import { RubyIndicator } from '../foundations/indicator';
 import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer, RubyShape } from '../foundations/shape';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * A one-time code input on ng-primitives input-otp: one hidden native input (autocomplete
@@ -72,6 +73,7 @@ import { RubyLayer, RubyShape } from '../foundations/shape';
   styleUrl: './otp.scss',
 })
 export class RubyOtp implements ControlValueAccessor {
+  private readonly t = injectRubyLabels();
   readonly value = model('');
   /** Number of characters. */
   readonly length = input(6, { transform: numberAttribute });
@@ -86,7 +88,7 @@ export class RubyOtp implements ControlValueAccessor {
   readonly invalid = input(false, { transform: booleanAttribute });
   /** The code is being checked: the cells close into one bar with a sweeping light and take no input. */
   readonly busy = input(false, { transform: booleanAttribute });
-  readonly ariaLabel = input('One-time code', { alias: 'aria-label' });
+  readonly ariaLabel = input(this.t.oneTimeCode, { alias: 'aria-label' });
   /** Emits the code once every cell is filled. */
   readonly complete = output<string>();
 

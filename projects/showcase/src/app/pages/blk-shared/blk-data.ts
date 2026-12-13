@@ -4,6 +4,8 @@ import {
   RubyPriceTier,
   RubyProject,
   RubyQuote,
+} from '@reazndev/ruby-ui/blocks';
+import {
   rubyBox,
   rubyCloud,
   rubyCompass,
@@ -11,7 +13,7 @@ import {
   rubyLayers,
   rubyPalette,
   rubyZap,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 
 /** Demo content shared by the block pages and the landing page. */
 

@@ -1,4 +1,5 @@
-import { RubyPickOption, rubyCircle, rubyCircleCheck, rubyCircleX, rubyClock, rubyLoaderCircle } from '@reazndev/ruby-ui';
+import { rubyCircle, rubyCircleCheck, rubyCircleX, rubyClock, rubyLoaderCircle } from '@reazndev/ruby-ui/icons';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { TEAM } from '../demo-people';
 
 /** Demo data shared by the picker pages. */

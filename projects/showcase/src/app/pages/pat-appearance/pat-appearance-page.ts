@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyAppearanceLook, RubyAppearanceSettings } from '@reazndev/ruby-ui';
+import { RubyAppearanceLook, RubyAppearanceSettings } from '@reazndev/ruby-ui/patterns';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

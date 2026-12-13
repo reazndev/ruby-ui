@@ -1,10 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyButtonSize, RubyToggleButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import {
-  RubyButtonSize,
-  RubySegmented,
-  RubySwitch,
-  RubyToggle,
-  RubyToggleButton,
   rubyBell,
   rubyBellOff,
   rubyBold,
@@ -12,7 +9,7 @@ import {
   rubyEyeOff,
   rubyItalic,
   rubyUnderline,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

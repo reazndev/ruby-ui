@@ -1,4 +1,4 @@
-import { sidebarSearch } from '@reazndev/ruby-ui';
+import { sidebarSearch } from '@reazndev/ruby-ui/navigation';
 import { PAGES, PAGE_GROUPS, ShowcasePage } from './registry';
 
 export const COLLECTIONS = ['Core', 'Showpieces', 'Experimental'] as const;

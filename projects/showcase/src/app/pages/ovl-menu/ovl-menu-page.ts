@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
-  RubyMenuImports,
-  RubyButton,
   RubyIcon,
-  RubyIconButton,
-  RubyKbd,
   rubyArchive,
   rubyChevronDown,
   rubyChevronLeft,
@@ -16,7 +14,8 @@ import {
   rubyPencil,
   rubyStar,
   rubyTrash2,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

@@ -2,6 +2,8 @@
 @use '../../../styles/text';
 // Number field: a −1 well with raised step buttons. `split` puts one round button at each end;
 // `start` and `end` fuse both into one raised pill (shape engine group kind) with a hairline seam.
+//
+// Public knobs (docs/restyling.md): --ruby-number-field-height, -padding, -gap, -radius, -font-size.
 @use '../../../styles/interactions';
 
 .ruby-number-field {
@@ -10,15 +12,15 @@
 }
 
 .ruby-nf {
-  --pad: 12px;
+  --pad: var(--ruby-number-field-padding, 12px);
   // Room between the well's edge and a raised button.
   --inset: 3px;
-  --btn-h: calc(var(--h-md) - 2 * var(--inset));
+  --btn-h: calc(var(--ruby-number-field-height, var(--h-md)) - 2 * var(--inset));
   // Concentric with the well: a circle while --r makes the well a pill. Capped at half the button
   // height so the seam corners below keep their size.
-  --btn-r: max(0px, min(calc(var(--r) - var(--inset)), calc(var(--btn-h) / 2)));
-  @include field-surface.frame;
-  gap: 8px;
+  --btn-r: max(0px, min(calc(var(--ruby-number-field-radius, var(--r)) - var(--inset)), calc(var(--btn-h) / 2)));
+  @include field-surface.frame(number-field);
+  gap: var(--ruby-number-field-gap, 8px);
   padding: 0 var(--inset);
 }
 
@@ -36,7 +38,7 @@
 .ruby-nf-roll {
   box-sizing: border-box;
   padding-block-start: text.$cap-inset;
-  font: 500 14px/1.4 var(--font);
+  font: 500 var(--ruby-number-field-font-size, 14px)/1.4 var(--font);
   font-variant-numeric: tabular-nums;
 }
 

@@ -25,7 +25,7 @@ A photo in a fixed-ratio frame with G2 corners, a skeleton while it loads and a 
 ## Quick start
 
 ```ts
-import { RubyImage } from '@reazndev/ruby-ui';
+import { RubyImage } from '@reazndev/ruby-ui/media';
 // imports: [RubyImage]
 ```
 
@@ -83,6 +83,14 @@ Extra content (a caption, a badge) goes in the default slot and is laid over the
 - `alt` is required. Describe what the photo shows; pass `""` for decoration so it is skipped.
 - Nothing else to wire up: loading and the skeleton are internal.
 - Motion: while loading the skeleton shows. On load the photo fades in over the skeleton and settles from 104% over the enter duration; the skeleton goes once the photo covers it. Changing `src` brings the skeleton back until the new photo loads. At Instant it appears at once.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-image-radius` | Corner radius; the G2 shape follows it | `--r-card` (20px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

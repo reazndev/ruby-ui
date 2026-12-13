@@ -27,7 +27,7 @@ well fades at the top and bottom edges while it scrolls.
 ## Quick start
 
 ```ts
-import { RubyVirtualListImports } from '@reazndev/ruby-ui';
+import { RubyVirtualListImports } from '@reazndev/ruby-ui/data';
 // imports: [RubyVirtualListImports]
 ```
 
@@ -100,6 +100,16 @@ import { RubyVirtualListImports } from '@reazndev/ruby-ui';
 - Motion: the hover fill follows the pointer over rows, at the hover speed. The well's edges fade
   while it scrolls.
 - Loading draws skeleton bones over sample rows, with the global delay and minimum duration.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-virtual-list-row-radius` | Row corner radius in the well look | 8px |
+| `--ruby-virtual-list-padding` | Left and right padding of each row | 12px |
+| `--ruby-virtual-list-font-size` | Row text size | 13px |
+
+Row height is the `itemSize` input, because the scroller measures with it. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

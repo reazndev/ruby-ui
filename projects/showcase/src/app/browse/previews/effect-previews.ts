@@ -1,20 +1,20 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import {
   RubyAnimateHeight,
-  RubyButton,
   RubyContentSwap,
-  RubyIcon,
-  RubyIconButton,
-  RubyLayer,
   RubyLayout,
   RubyProgressiveBlur,
-  RubyShape,
   RubySpotlight,
   RubyStagger,
   RubyTextLoop,
   RubyTextReveal,
   RubyTextScramble,
   RubyTextShimmer,
+} from '@reazndev/ruby-ui/effects';
+import {
+  RubyIcon,
   rubyArrowUpRight,
   rubyBell,
   rubyCheck,
@@ -22,7 +22,7 @@ import {
   rubyChevronRight,
   rubyCopy,
   rubySparkles,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { GUEST } from '../../pages/demo-people';
 import { PreviewState, previewLoop } from '../preview';
 

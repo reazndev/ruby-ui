@@ -23,6 +23,7 @@ import { cornerNotchShape } from '../layout/kinds';
 import { rubyArrowUp, rubyMic, rubySquare } from '../icons';
 import { RubyAttachment } from './attachment';
 import { watchMicLevel } from './mic-level';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `tray`: a −1 card that sinks one step deeper in a −1 tray; the send button sits in a notch
@@ -83,6 +84,7 @@ const NOTCH = cornerNotchShape('bottom-right');
     '(drop)': 'onDrop($event)',
   },
   template: `
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- pointer shortcut to the textarea, which is in the tab order -->
     <div
       class="ruby-composer-frame"
       [rubyShape]="layout() === 'tray' ? notch : ''"
@@ -111,7 +113,7 @@ const NOTCH = cornerNotchShape('bottom-right');
           data-round
           [iconEnd]="micIcon"
           [variant]="composer().isDictating() ? 'secondary' : 'ghost'"
-          [attr.aria-label]="composer().isDictating() ? 'Stop dictation' : 'Dictate'"
+          [attr.aria-label]="composer().isDictating() ? labels.stopDictation : labels.dictate"
           [attr.aria-pressed]="composer().isDictating()"
         >
           <span class="ruby-composer-level" aria-hidden="true">
@@ -129,7 +131,7 @@ const NOTCH = cornerNotchShape('bottom-right');
         variant="primary"
         [size]="layout() === 'tray' ? 'lg' : 'md'"
         [icon]="streaming() ? stopIcon : sendIcon"
-        [aria-label]="streaming() ? 'Stop' : 'Send'"
+        [aria-label]="streaming() ? labels.stop : labels.send"
         [disabled]="!streaming() && !composer().hasPrompt()"
         (click)="onSendClick()"
       ></button>
@@ -138,13 +140,14 @@ const NOTCH = cornerNotchShape('bottom-right');
   styleUrl: './prompt-composer.scss',
 })
 export class RubyPromptComposer {
+  protected readonly labels = injectRubyLabels();
   /** `auto` follows the composer's width; `tray` or `pill` holds that layout at any width. */
   readonly look = input<RubyComposerLayout | 'auto'>('auto');
   /** An answer is streaming: send becomes stop and Enter does nothing. */
   readonly streaming = input(false, { transform: booleanAttribute });
-  readonly placeholder = input('Ask anything');
+  readonly placeholder = input(this.labels.promptPlaceholder);
   /** Accessible name of the text box. */
-  readonly label = input('Prompt');
+  readonly label = input(this.labels.prompt);
   readonly stop = output<void>();
   /** Show the mic button where the browser can transcribe speech. */
   readonly dictation = input(true, { transform: booleanAttribute });

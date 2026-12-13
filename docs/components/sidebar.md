@@ -26,7 +26,9 @@ On touch screens, page links and section toggles each have at least 40 px of hei
 ## Quick start
 
 ```ts
-import { RubySidebarImports, RubyButtonImports, rubyInbox, rubyMenu } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyInbox, rubyMenu } from '@reazndev/ruby-ui/icons';
+import { RubySidebarImports } from '@reazndev/ruby-ui/navigation';
 // imports: [RubySidebarImports, RubyButtonImports]
 
 readonly rubyInbox = rubyInbox;
@@ -162,6 +164,17 @@ To filter a second list with the same rules, import `sidebarSearch` and call
 - One highlight follows the pointer between links. The current page stays marked as you hover.
 - The selection marker follows the selected row as sections above it fold or expand.
 - The drawer follows a swipe. Sections can reverse direction midway through a fold. Labels fade in as the sidebar expands, and long labels fade at the edge.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-sidebar-width` | Expanded width | 224px |
+| `--ruby-sidebar-row-height` | Item height, also in the phone drawer | 34px; `--h-lg` (40px) in the drawer |
+| `--ruby-sidebar-row-radius` | Item corner radius; the active pill follows it | 11px |
+| `--ruby-sidebar-font-size` | Item label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

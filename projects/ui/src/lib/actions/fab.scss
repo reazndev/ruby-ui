@@ -2,15 +2,18 @@
 
 // Floating action button: the primary pillow lifted to the float shadow, fixed bottom right.
 // Redefines --pri-drop instead of --s-drop so hover tightens and press clears the shadow normally.
+//
+// Public knobs (docs/restyling.md): --ruby-floating-action-button-height, -padding, -font-size,
+// -icon-size.
 .ruby-fab.ruby-btn {
-  --h: 52px;
-  --pad: 18px;
+  --h: var(--ruby-floating-action-button-height, 52px);
+  --pad: var(--ruby-floating-action-button-padding, 18px);
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: var(--z-sticky);
-  font-size: 15px;
-  ruby-icon { font-size: 22px; flex: none; }
+  font-size: var(--ruby-floating-action-button-font-size, 15px);
+  ruby-icon { font-size: var(--ruby-floating-action-button-icon-size, 22px); flex: none; }
   &[data-variant='primary'] { --pri-drop: var(--f1-drop); }
   // Tucking changes the real width (padding, label column) because the shape engine draws the
   // pill from the element's box; a scale would distort its round ends.
@@ -36,7 +39,7 @@
 
   // Tucked: the label folds away and the pill becomes a circle.
   &[data-tucked] {
-    padding: 0 calc((var(--h) - 22px) / 2);
+    padding: 0 calc((var(--h) - var(--ruby-floating-action-button-icon-size, 22px)) / 2);
     .ruby-fab-slot { grid-template-columns: 0fr; opacity: 0; }
     .ruby-btn-body { gap: 0; }
   }

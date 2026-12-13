@@ -63,6 +63,16 @@
 
 An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/Projects/ruby-ui-old`.
 
+## Made (2026-12-13, library quality)
+
+| Decision | Choice |
+| --- | --- |
+| Entry points | One per folder of `projects/ui/src/lib` (`@reazndev/ruby-ui/actions`, `/pickers`, …), listed in the `exports` map of `projects/ui/package.json`. The root keeps only the foundations. The builder bundles all entries in one pass with shared chunks, so services stay singletons. |
+| Forms | Value controls (select, combobox, multi-select, tag input and the existing fields) work with reactive, template and signal forms through the shared `RubyFormControl` base. |
+| Labels | Every built-in string comes from one `RubyLabels` object; `provideRubyLabels()` overrides any part of it. |
+| Restyling | Each component reads `--ruby-<component>-<knob>` variables for size and color, with today's value as the fallback. The variables are public API; other custom properties stay internal. |
+| Lint | angular-eslint with typed rules, one root `eslint.config.js`; CI runs lint, tests, both builds and the docs check on every pull request. |
+
 ## Open questions
 
 1. **v1 scope:** keep all 157 rows in `components-v1.md` or drop the 38 P2 rows (→ 119)?

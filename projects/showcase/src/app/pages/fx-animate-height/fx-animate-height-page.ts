@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAnimateHeight, rubyCircleAlert, rubyMinus, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
+import { rubyCircleAlert, rubyMinus, rubyPlus } from '@reazndev/ruby-ui/icons';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 const ROWS = ['Design review', 'Ship tokens', 'Port the toast', 'Shape engine docs', 'Motion audit', 'Icon morphs'];

@@ -2,6 +2,7 @@ import { AnimationCallbackEvent, ChangeDetectionStrategy, Component, ElementRef,
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyChip, foldChip } from '../display/chip';
 import { RubyIcon, RubyIconData, rubyCode, rubyFileText, rubyImage } from '../icons';
+import { injectRubyLabels } from '../services/labels';
 
 const KIND_ICONS: [RegExp, RubyIconData][] = [
   [/\.(png|jpe?g|gif|webp|avif|svg|heic)$/i, rubyImage],
@@ -22,7 +23,7 @@ const KIND_ICONS: [RegExp, RubyIconData][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display: contents', '(animate.leave)': 'leave($event)' },
   template: `
-    <ruby-chip #chip class="ruby-attachment" variant="sunken" removable [removeLabel]="'Remove ' + name()" (removed)="removed.emit()">
+    <ruby-chip #chip class="ruby-attachment" variant="sunken" removable [removeLabel]="labels.removeItem(name())" (removed)="removed.emit()">
       <span rubyLead><ruby-icon [icon]="icon()" /></span>
       {{ name() }}
     </ruby-chip>
@@ -32,6 +33,7 @@ const KIND_ICONS: [RegExp, RubyIconData][] = [
   `,
 })
 export class RubyAttachment {
+  protected readonly labels = injectRubyLabels();
   readonly name = input.required<string>();
   readonly removed = output<void>();
 

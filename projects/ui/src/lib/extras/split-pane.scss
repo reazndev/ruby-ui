@@ -1,10 +1,12 @@
 // Split pane: two panes and a hairline divider. The start pane's size is a share of the space left
 // after the handle, clamped so neither pane drops under --split-min, also while the container
 // shrinks. Panes do not scroll themselves (that would clip their shadows); put a scroll area inside.
+//
+// Public knobs (docs/restyling.md): --ruby-split-pane-gap, -color.
 @use '../../../styles/interactions';
 
 .ruby-split {
-  --handle: 11px;
+  --handle: var(--ruby-split-pane-gap, 11px);
   position: relative;
   display: flex;
   width: 100%;
@@ -67,7 +69,7 @@
   &::before {
     content: '';
     position: absolute;
-    background: var(--row-line);
+    background: var(--ruby-split-pane-color, var(--row-line));
     transition: background-color var(--t-hover) var(--ease-out);
   }
   &:focus-visible::before {

@@ -9,7 +9,8 @@
     "test": "ng test",
     "docs:showcase": "node tools/api-docs/showcase.mjs",
     "docs:check": "npm run docs:showcase && node tools/api-docs/check-showcase.mjs",
-    "build:pages": "npm run docs:showcase && ng build showcase --base-href / && cp dist/showcase/browser/index.html dist/showcase/browser/404.html"
+    "build:pages": "npm run docs:showcase && ng build showcase --base-href / && cp dist/showcase/browser/index.html dist/showcase/browser/404.html",
+    "lint": "ng lint"
   },
   "private": true,
   "packageManager": "npm@12.2.3",
@@ -30,10 +31,14 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.14.0",
     "jsdom": "^31.0.0",
     "playwright-core": "^1.64.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
+    "typescript-eslint": "8.75.0",
     "vitest": "^5.0.0"
   },
   "license": "AGPL-3.0-or-later"

@@ -1,36 +1,33 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyCell, RubyCodeBlock, RubyColumn, RubyTable } from '@reazndev/ruby-ui/data';
 import {
-  RubyAutoSkeleton,
   RubyAvatar,
   RubyAvatarGroup,
   RubyAvatarPerson,
-  RubyButton,
-  RubyCard,
-  RubyCell,
-  RubyCodeBlock,
-  RubyColumn,
   RubyDescriptionList,
-  RubyImage,
-  RubyLineChart,
   RubyList,
   RubyListItem,
-  RubyOptionContent,
-  RubyOptionList,
-  RubyPickOption,
-  RubySegmented,
+} from '@reazndev/ruby-ui/display';
+import {
+  RubyAutoSkeleton,
   RubySkeleton,
   RubySkeletonFrom,
   RubyStatusDot,
-  RubySwitch,
-  RubyTable,
-  RubyToggle,
+  skeletonSamples,
+} from '@reazndev/ruby-ui/feedback';
+import {
   rubyGlobe,
   rubyRotateCw,
   rubyServer,
   rubyShield,
   rubyZap,
-  skeletonSamples,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
+import { RubyImage } from '@reazndev/ruby-ui/media';
+import { RubyOptionContent, RubyOptionList, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { ScStat } from '../blocks/stat';
 import { GUEST, REVIEWER, TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';

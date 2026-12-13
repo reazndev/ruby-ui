@@ -1,11 +1,13 @@
 @use 'choice';
 
-@include choice.host;
+// Public knobs (docs/restyling.md): --ruby-checkbox-size, -radius (check-mark.scss), -gap, -font-size.
+
+@include choice.host(checkbox);
 @include choice.label;
-@include choice.mark-row('.box', var(--box));
+@include choice.mark-row('.box', var(--box), '--ruby-checkbox-gap');
 
 :host {
-  --box: 18px;
+  --box: var(--ruby-checkbox-size, 18px);
   vertical-align: middle;
 }
 

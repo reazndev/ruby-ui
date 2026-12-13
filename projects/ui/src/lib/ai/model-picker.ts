@@ -8,6 +8,7 @@ import { rubyChevronDown } from '../icons';
 import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
 import { RubyListbox } from '../pickers/listbox';
 import { RubyPickOption } from '../pickers/option';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * Picks the model of a chat, and how hard it thinks (effort), from one quiet trigger in the
@@ -49,7 +50,7 @@ import { RubyPickOption } from '../pickers/option';
         <ruby-listbox autofocus bare look="pill" [options]="models()" [value]="[model()]" (valueChange)="pick($event)" [attr.aria-label]="label()" />
         @if (efforts().length) {
           <div class="ruby-model-effort">
-            <span class="ruby-model-effort-label" [id]="effortId">Effort</span>
+            <span class="ruby-model-effort-label" [id]="effortId">{{ labels.effort }}</span>
             <ruby-segmented [value]="effort()" (valueChange)="effort.set($event)" [attr.aria-labelledby]="effortId">
               @for (e of efforts(); track e.value) {
                 <button [rubyToggle]="e.value">{{ e.label }}</button>
@@ -63,14 +64,15 @@ import { RubyPickOption } from '../pickers/option';
   styleUrl: './model-picker.scss',
 })
 export class RubyModelPicker<M = string, E = string> {
+  protected readonly labels = injectRubyLabels();
   readonly models = input.required<readonly RubyPickOption<M>[]>();
   readonly model = model<M | null>(null);
   /** Effort levels, lowest first. Leave empty for models without an effort setting. */
   readonly efforts = input<readonly RubyPickOption<E>[]>([]);
   readonly effort = model<E | null>(null);
   /** Accessible name of the trigger and the model list. */
-  readonly label = input('Model');
-  readonly placeholder = input('Model');
+  readonly label = input(this.labels.model);
+  readonly placeholder = input(this.labels.model);
 
   protected readonly chevron = rubyChevronDown;
   protected readonly effortId = `ruby-model-effort-${nextId++}`;
@@ -80,7 +82,7 @@ export class RubyModelPicker<M = string, E = string> {
   protected readonly summary = computed(() => {
     const effort = this.efforts()[this.effortIndex()];
     const name = this.current()?.label ?? this.placeholder();
-    return effort ? `${name}, ${effort.label} effort` : name;
+    return effort ? this.labels.modelWithEffort(name, effort.label) : name;
   });
   private readonly trigger = viewChild.required(NgpPopoverTrigger);
 

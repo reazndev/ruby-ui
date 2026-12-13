@@ -26,7 +26,7 @@ color and melt back into it.
 ## Quick start
 
 ```ts
-import { RubyGradient } from '@reazndev/ruby-ui';
+import { RubyGradient } from '@reazndev/ruby-ui/gradient';
 // imports: [RubyGradient]
 ```
 

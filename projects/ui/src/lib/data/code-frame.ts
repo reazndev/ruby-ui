@@ -6,6 +6,7 @@ import { ShapeKind, rectShape } from '../foundations/shape/kinds';
 import { RubyIcon, rubyFile } from '../icons';
 import { fileTabShape } from './kinds';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * The −1 well that code blocks and diff views sit in: the file name is a tab joined to the well
@@ -25,15 +26,16 @@ import { RubyScrollFade } from '../layout/scroll-fade';
         <span class="ruby-code-name" #name><ruby-icon [icon]="fileIcon" />{{ filename() }}</span>
       }
       @if (copy() !== undefined) {
-        <button rubyCopyButton class="ruby-code-copy" size="sm" [value]="copy()!" aria-label="Copy code"></button>
+        <button rubyCopyButton class="ruby-code-copy" size="sm" [value]="copy()!" [attr.aria-label]="labels.copyCode"></button>
       }
       <!-- Chrome makes an overflowing body a Tab stop; the group name tells what that stop is. -->
-      <div class="ruby-code-body" rubyScrollFade role="group" [attr.aria-label]="filename() || 'Code'"><ng-content /></div>
+      <div class="ruby-code-body" rubyScrollFade role="group" [attr.aria-label]="filename() || labels.code"><ng-content /></div>
     </div>
   `,
   styleUrl: './code.scss',
 })
 export class RubyCodeFrame {
+  protected readonly labels = injectRubyLabels();
   readonly filename = input<string>();
   /** Text the copy button copies; leave unset for no copy button. */
   readonly copy = input<string>();

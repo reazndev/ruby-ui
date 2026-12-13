@@ -26,7 +26,8 @@ and an optional action.
 ## Quick start
 
 ```ts
-import { RubyAlert, RubyButtonImports } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyAlert } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyAlert, RubyButtonImports]
 ```
 
@@ -87,6 +88,16 @@ import { RubyAlert, RubyButtonImports } from '@reazndev/ruby-ui';
 - The component manages no focus. Move focus to the field the user must fix if that helps.
 - The alert has no motion of its own. Animate its appearance with the container, for example
   [animate-height](animate-height.md), if it needs one.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-inline-alert-gap` | Space between the icon, text and action | 14px (8px compact) |
+| `--ruby-inline-alert-radius` | Corner radius; the G2 shape follows it | `min(--r-card, 14px)`, `--r` (pill) compact |
+| `--ruby-inline-alert-font-size` | Text size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

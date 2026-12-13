@@ -1,19 +1,16 @@
 import { ChangeDetectionStrategy, Component, effect, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyFieldVariant, RubyKbd } from '@reazndev/ruby-ui/fields';
 import {
-  RubyFieldVariant,
-  RubyIconButton,
-  RubyKbd,
-  RubySegmented,
-  RubySwitch,
-  RubyToggle,
   rubyAtSign,
   rubyCopy,
   rubyFolder,
   rubyLink,
   rubyMail,
   rubyX,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { OWNER } from '../demo-people';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 

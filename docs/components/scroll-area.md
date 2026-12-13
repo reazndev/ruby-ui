@@ -25,7 +25,7 @@ A native scroll container with an overlay thumb, an edge fade and a focusable vi
 ## Quick start
 
 ```ts
-import { RubyScrollArea } from '@reazndev/ruby-ui';
+import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 // imports: [RubyScrollArea]
 ```
 

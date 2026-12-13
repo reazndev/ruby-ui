@@ -35,6 +35,29 @@
 }
 
 // ---------------------------------------------------------------------------------------------
+// Public knobs (docs/restyling.md): --ruby-<chart>-height and -gap for the line, area, bar and
+// donut charts, and --ruby-donut-chart-font-size. Each chart maps its own names onto the frame's
+// --chart-k-* ones; an unset knob leaves those invalid, so every rule below falls back to today's
+// value and nothing changes.
+// ---------------------------------------------------------------------------------------------
+ruby-line-chart {
+  --chart-k-height: var(--ruby-line-chart-height);
+  --chart-k-gap: var(--ruby-line-chart-gap);
+}
+ruby-area-chart {
+  --chart-k-height: var(--ruby-area-chart-height);
+  --chart-k-gap: var(--ruby-area-chart-gap);
+}
+ruby-bar-chart {
+  --chart-k-height: var(--ruby-bar-chart-height);
+  --chart-k-gap: var(--ruby-bar-chart-gap);
+}
+ruby-donut-chart {
+  --chart-k-height: var(--ruby-donut-chart-height);
+  --chart-k-gap: var(--ruby-donut-chart-gap);
+}
+
+// ---------------------------------------------------------------------------------------------
 // Layout
 // ---------------------------------------------------------------------------------------------
 .ruby-chart {
@@ -52,7 +75,7 @@
 .ruby-chart-frame {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--chart-k-gap, 8px);
   min-width: 0;
 }
 .ruby-chart-frame[data-legend='side'] > .ruby-chart-body {
@@ -62,13 +85,13 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
+  gap: var(--chart-k-gap, 12px 16px);
 }
 
 .ruby-chart-body {
   position: relative;
   min-width: 0;
-  height: var(--chart-h, 240px);
+  height: var(--chart-k-height, var(--chart-h, 240px));
   border-radius: 12px;
   outline: none;
   touch-action: pan-y;
@@ -81,10 +104,10 @@
   }
 }
 .ruby-donut .ruby-chart-body {
-  height: var(--chart-h, 200px);
+  height: var(--chart-k-height, var(--chart-h, 200px));
 }
 [data-mini] .ruby-chart-body {
-  height: var(--chart-h, 32px);
+  height: var(--chart-k-height, var(--chart-h, 32px));
   border-radius: 6px;
 }
 
@@ -209,7 +232,7 @@
 }
 .ruby-donut-value {
   color: var(--fg);
-  font-size: 26px;
+  font-size: var(--ruby-donut-chart-font-size, 26px);
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.1;

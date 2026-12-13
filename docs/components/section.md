@@ -23,7 +23,7 @@ A titled group: an `h2` heading, an optional one-line description and the conten
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubySection } from '@reazndev/ruby-ui';
+import { RubyCardImports, RubySection } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports, RubySection]
 ```
 
@@ -79,6 +79,15 @@ CSS: `--sec-gap` is the space between heading and content.
 
 - The heading is a real `h2`, so screen reader users get the outline.
 - No motion. Spacing follows the density knob.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-section-gap` | Space between the heading and the body | `--space-6` (24px), `--space-4` (12px) at `sm` |
+| `--ruby-section-title-font-size` | Heading size, at every size and layout | 22px, 16px (aside), 15px (`sm`) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

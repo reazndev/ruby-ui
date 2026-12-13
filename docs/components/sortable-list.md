@@ -25,7 +25,7 @@ and End keys to move the item, with the others sliding out of its way.
 ## Quick start
 
 ```ts
-import { RubySortableListImports } from '@reazndev/ruby-ui';
+import { RubySortableListImports } from '@reazndev/ruby-ui/data';
 // imports: [RubySortableListImports]
 ```
 
@@ -100,6 +100,17 @@ Either way, the dragged item lifts to the top layer and slides into its slot.
 - Drag is limited to the vertical axis and to the list's own box.
 - Motion: the moved item lifts to the top layer; the others glide to their new places with a short
   blur. Instant jumps them straight to place.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-sortable-list-row-height` | Minimum item height, in every look | 48px, 42px (rows) |
+| `--ruby-sortable-list-row-radius` | Item corner radius | 14px, 10px (rows) |
+| `--ruby-sortable-list-gap` | Space between items | 8px, 2px (rows) |
+| `--ruby-sortable-list-font-size` | Item text size, also while dragged | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

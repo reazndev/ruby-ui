@@ -5,13 +5,16 @@
 
 // Calendar: a month grid. Day cells use plain CSS circles and rounded squares (there are 42 of
 // them and circles stay round anyway); the card and the range band are drawn by the shape engine.
+//
+// Public knobs (docs/restyling.md): --ruby-calendar-radius, -padding (of the card), -day-size,
+// -font-size. The date picker's sheet reads -day-size too.
 
 .ruby-calendar {
   display: inline-block;
   box-sizing: border-box;
   max-width: 100%;
-  padding: 12px 12px 10px;
-  border-radius: var(--r-card);
+  padding: var(--ruby-calendar-padding, 12px) var(--ruby-calendar-padding, 12px) var(--ruby-calendar-padding, 10px);
+  border-radius: var(--ruby-calendar-radius, var(--r-card));
   vertical-align: top;
   outline: none;
 
@@ -32,12 +35,12 @@
 }
 
 .ruby-cal {
-  --day: #{tokens.dense(34px)};
+  --day: var(--ruby-calendar-day-size, #{tokens.dense(34px)});
   display: block;
   width: calc(var(--day) * 7 + 12px);
   max-width: 100%;
   color: var(--fg);
-  font: 400 13px var(--font);
+  font: 400 var(--ruby-calendar-font-size, 13px) var(--font);
 }
 
 .ruby-cal-head {

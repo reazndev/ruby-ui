@@ -3,14 +3,16 @@
 // One-time code cells. The real input is visually hidden by ng-primitives; the cells draw it.
 // Paint order inside the host: the −1 wells, then the raised thumb, then the characters.
 @use '../../../styles/tokens';
+//
+// Public knobs (docs/restyling.md): --ruby-otp-input-width, -height, -radius, -gap, -font-size.
 
 .ruby-otp {
-  --cell-w: #{tokens.dense(42px)};
-  --cell-h: #{tokens.dense(48px)};
-  --cell-r: 12px;
+  --cell-w: var(--ruby-otp-input-width, #{tokens.dense(42px)});
+  --cell-h: var(--ruby-otp-input-height, #{tokens.dense(48px)});
+  --cell-r: var(--ruby-otp-input-radius, 12px);
   // The thumb sits this far inside the cell's well.
   --thumb-inset: 4px;
-  --gap: 8px;
+  --gap: var(--ruby-otp-input-gap, 8px);
   --sep-w: 4px;
   // What the gaps and separators take up; `--gaps` and `--seps` are counts set by the component.
   --spread: calc(var(--gaps) * var(--gap) + var(--seps) * (var(--sep-w) + var(--gap)));
@@ -125,7 +127,7 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  font: 600 20px/1 var(--font);
+  font: 600 var(--ruby-otp-input-font-size, 20px)/1 var(--font);
   font-variant-numeric: tabular-nums;
 
   &:not([data-caret]) { padding-block-start: text.$cap-inset; }

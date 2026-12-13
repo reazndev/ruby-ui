@@ -28,7 +28,7 @@ either side and a loading state.
 ## Quick start
 
 ```ts
-import { RubyButtonImports } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 // imports: [RubyButtonImports]
 ```
 
@@ -101,6 +101,19 @@ import { RubyButtonImports } from '@reazndev/ruby-ui';
   On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
   and shifts the light to the lower rim.
   The label and spinner both enter from below and exit through the top. At Instant they swap in place.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-button-height` | Height, at every size | `--h-sm` / `--h-md` / `--h-lg` (28 / 34 / 40px) |
+| `--ruby-button-padding` | Left and right padding | 10 / 14 / 18px |
+| `--ruby-button-gap` | Space between icon and label | 6px (sm), 8px |
+| `--ruby-button-radius` | Corner radius; the G2 shape follows it | `--r` (pill) |
+| `--ruby-button-font-size` | Label size | 13 / 14 / 15px |
+
+Set them on one button, a container or `:root`. A set variable wins over `size`. For the primary
+color, change the brand palette instead: see [Restyling](../restyling.md).
 
 ## Gotchas
 

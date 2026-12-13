@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubySlidingNumber, RubySwitch, rubyMinus, rubyPlus, rubyShuffle } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { rubyMinus, rubyPlus, rubyShuffle } from '@reazndev/ruby-ui/icons';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({

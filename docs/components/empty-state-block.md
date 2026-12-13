@@ -25,7 +25,9 @@ stacked in a well or laid out in a row.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyEmptyState, rubyInbox, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyEmptyState } from '@reazndev/ruby-ui/feedback';
+import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyEmptyState, RubyButtonImports]
 ```
 
@@ -80,6 +82,17 @@ Only `text` is required. Pass `icon` for a symbol and project a button or link f
 - The text is a paragraph, not a heading. Put a heading above the block if the section needs one.
 - The projected action is an ordinary button and keeps its own keyboard behavior.
 - The block adds no motion. It appears with whatever renders it.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-empty-state-block-gap` | Space between the icon, text and action | 14px, 12px (well and row) |
+| `--ruby-empty-state-block-radius` | Corner radius of the well; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-empty-state-block-font-size` | Text size | 14px |
+| `--ruby-empty-state-block-icon-size` | Icon size | 20px, 28px (well), 16px (row) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

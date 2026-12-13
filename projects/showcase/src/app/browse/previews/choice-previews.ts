@@ -1,19 +1,21 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   RubyCheckbox,
-  RubyIcon,
   RubyRangeSlider,
   RubySegmented,
   RubySlider,
   RubyToggle,
   RubyToggleGroup,
+} from '@reazndev/ruby-ui/choice';
+import {
+  RubyIcon,
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
   rubyBold,
   rubyItalic,
   rubyUnderline,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { previewLoop } from '../preview';
 
 /** Files get checked one by one; the parent goes from empty to mixed to full. */

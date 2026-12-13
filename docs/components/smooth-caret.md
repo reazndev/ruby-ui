@@ -25,7 +25,7 @@ long moves and keeps up with fast typing. The input stays the real, accessible f
 ## Quick start
 
 ```ts
-import { RubySmoothCaret } from '@reazndev/ruby-ui';
+import { RubySmoothCaret } from '@reazndev/ruby-ui/signature';
 // imports: [RubySmoothCaret]
 ```
 

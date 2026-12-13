@@ -14,8 +14,10 @@ import {
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
 import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
+import { provideValueAccessor } from '../choice/form-control';
 import { RUBY_COMBO_IMPORTS, RubyComboField } from './combo-parts';
 import { RubyPickOption, optionRows } from './option';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * A text field with a list of suggestions that narrows as you type, on ng-primitives combobox
@@ -23,12 +25,15 @@ import { RubyPickOption, optionRows } from './option';
  * "dw" finds "Deniz Wiker", and the letters that matched are bold.
  *
  *   <ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
+ *   <ruby-combobox [options]="people" formControlName="owner" aria-label="Owner" />
+ *   <ruby-combobox [options]="people" [formField]="form.owner" aria-label="Owner" />
  */
 @Component({
   selector: 'ruby-combobox',
   imports: [RUBY_COMBO_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [provideValueAccessor(() => RubyCombobox)],
   host: { class: 'ruby-combobox' },
   template: `
     <ruby-field
@@ -38,7 +43,7 @@ import { RubyPickOption, optionRows } from './option';
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="pick($event)"
       (ngpComboboxOpenChange)="opened($event)"
-      [ngpComboboxDisabled]="disabled()"
+      [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement"
       [ngpComboboxDropdownOffset]="offset"
     >
@@ -55,7 +60,7 @@ import { RubyPickOption, optionRows } from './option';
         (click)="cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
-      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" aria-label="Show suggestions">
+      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" [attr.aria-label]="labels.showSuggestions">
         <ruby-icon [icon]="chevrons" />
       </button>
 
@@ -68,10 +73,13 @@ import { RubyPickOption, optionRows } from './option';
   `,
   styleUrls: ['./combobox.scss', './pick-panel.scss'],
 })
-export class RubyCombobox<T> extends RubyComboField {
+export class RubyCombobox<T> extends RubyComboField<T | undefined> {
+  protected readonly labels = injectRubyLabels();
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T | undefined>(undefined);
-  readonly placeholder = input('Search');
+  protected readonly control = this.value;
+  protected readonly empty = undefined;
+  readonly placeholder = input(this.labels.search);
   /** The options are on their way: the open list shows skeleton rows. */
   readonly loading = input(false, { transform: booleanAttribute });
 
@@ -118,7 +126,7 @@ export class RubyCombobox<T> extends RubyComboField {
   }
 
   protected pick(value: T): void {
-    this.value.set(value);
+    this.commit(value);
     this.typing.set(false);
     this.query.set('');
     this.selectLabel();

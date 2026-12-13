@@ -1,6 +1,10 @@
 @use 'type';
 
 // The host is the size container; the inner element lays out against it.
+//
+// Public knobs (docs/restyling.md): --ruby-hero-radius, -padding-x, -padding-y, -min-height,
+// -gap, -font-size. Each is only read, with today's value as the fallback, so an unset knob
+// changes nothing.
 .ruby-hero {
   display: block;
   container-type: inline-size;
@@ -11,9 +15,9 @@
   display: grid;
   align-items: center;
   justify-items: center;
-  min-height: clamp(420px, 56cqi, 600px);
-  padding: 56px 20px;
-  border-radius: var(--r-card);
+  min-height: var(--ruby-hero-min-height, clamp(420px, 56cqi, 600px));
+  padding: var(--ruby-hero-padding-y, 56px) var(--ruby-hero-padding-x, 20px);
+  border-radius: var(--ruby-hero-radius, var(--r-card));
 }
 
 .ruby-hero-stage {
@@ -43,7 +47,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: var(--ruby-hero-gap, 18px);
   min-width: 0;
   max-width: 680px;
   text-align: center;
@@ -51,7 +55,7 @@
 
 // Start: the copy lines up on the start edge and the art clears behind it instead of the middle.
 .ruby-hero[data-align='start'] {
-  .ruby-hero-inner { justify-items: start; padding-inline: clamp(24px, 6cqi, 64px); }
+  .ruby-hero-inner { justify-items: start; padding-inline: var(--ruby-hero-padding-x, clamp(24px, 6cqi, 64px)); }
   .ruby-hero-art {
     -webkit-mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, transparent 40%, #000 100%);
     mask-image: radial-gradient(ellipse 70% 80% at 20% 50%, transparent 40%, #000 100%);
@@ -61,7 +65,7 @@
 }
 
 [rubyHeroEyebrow] { @include type.eyebrow; }
-[rubyHeroTitle] { @include type.display(40px, 76px); }
+[rubyHeroTitle] { @include type.display(40px, 76px, --ruby-hero-font-size); }
 [rubyHeroLede] { @include type.lede; }
 [rubyHeroActions] {
   display: flex;

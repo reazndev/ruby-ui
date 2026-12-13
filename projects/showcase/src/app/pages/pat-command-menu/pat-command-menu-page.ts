@@ -1,5 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RubyCommandMenuImports, RubyButton, RubyHotkeys, RubyKbd, RubyMotion, RubySegmented, RubyTheme, RubyToaster, RubyToggle, injectHotkey, rubySearch } from '@reazndev/ruby-ui';
+import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { rubySearch } from '@reazndev/ruby-ui/icons';
+import { RubyCommandMenuImports, RubyHotkeys, injectHotkey } from '@reazndev/ruby-ui/patterns';
 import { SC_KIT } from '../../kit/kit';
 import { demoCommands } from './demo-commands';
 

@@ -1,4 +1,4 @@
-import { RUBY_ICON_POINTS, RubyIconData, RubyIconDrawing } from '@reazndev/ruby-ui';
+import { RUBY_ICON_POINTS, RubyIconData, RubyIconDrawing } from '@reazndev/ruby-ui/icons';
 
 let all: Promise<RubyIconData[]> | undefined;
 

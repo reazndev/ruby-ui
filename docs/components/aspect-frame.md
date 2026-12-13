@@ -23,7 +23,7 @@ A box that holds media at a fixed ratio and clips it to the same G2 outline as t
 ## Quick start
 
 ```ts
-import { RubyAspectFrame } from '@reazndev/ruby-ui';
+import { RubyAspectFrame } from '@reazndev/ruby-ui/layout';
 // imports: [RubyAspectFrame]
 ```
 
@@ -84,6 +84,14 @@ In the component: `protected readonly notch = notchShape;` (imported from `@reaz
 - The action is a real button, so it needs an `aria-label`.
 - Until the media loads, the field (−1) paint shows. There is no spinner.
 - No motion of its own. The clip follows the shape when the frame resizes, in the same frame.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-aspect-frame-radius` | Corner radius of the frame and its media | `--r-card` (20px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

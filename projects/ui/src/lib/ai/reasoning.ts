@@ -20,6 +20,7 @@ import { RubyTextShimmer } from '../effects/text-shimmer';
 import { RubyInteractive } from '../foundations/interactions';
 import { RubyIcon, rubyCheck, rubyChevronDown, rubyLoader, rubyLoaderCircle, rubyX } from '../icons';
 import { RubyAnnouncer } from '../services/announcer';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * A collapsible "Thinking" section above an answer. While `running` the label breathes; when it
@@ -41,9 +42,9 @@ import { RubyAnnouncer } from '../services/announcer';
       <button type="button" class="ruby-reasoning-trigger ruby-touch" rubyCollapsibleTrigger rubyInteractive>
         <ruby-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
-            <span rubyTextShimmer>Thinking</span>
+            <span rubyTextShimmer>{{ labels.thinking }}</span>
           } @else {
-            <span>Thought for {{ shownSeconds() }}s</span>
+            <span>{{ labels.thoughtFor(shownSeconds()) }}</span>
           }
         </ruby-content-swap>
         <ruby-icon class="ruby-chevron" [icon]="chevron" />
@@ -54,20 +55,22 @@ import { RubyAnnouncer } from '../services/announcer';
     </div>
   `,
   styles: `
+    /* Public knobs (docs/restyling.md): --ruby-reasoning-and-tool-call-height, -radius, -gap,
+       -font-size. Each is only read, with today's value as the fallback. */
     .ruby-reasoning { display: block; min-width: 0; }
     .ruby-reasoning-trigger {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      height: 28px;
+      gap: var(--ruby-reasoning-and-tool-call-gap, 8px);
+      height: var(--ruby-reasoning-and-tool-call-height, 28px);
       margin-left: -8px;
       padding: 0 8px;
       border: 0;
-      border-radius: var(--r);
+      border-radius: var(--ruby-reasoning-and-tool-call-radius, var(--r));
       background: transparent;
       color: var(--fg-2);
-      font: var(--weight) 13px/20px var(--font);
+      font: var(--weight) var(--ruby-reasoning-and-tool-call-font-size, 13px)/20px var(--font);
       cursor: pointer;
       transition:
         background-color var(--t-hover) var(--ease-out),
@@ -84,12 +87,13 @@ import { RubyAnnouncer } from '../services/announcer';
       padding: 2px 0 2px 14px;
       box-shadow: inset 2px 0 0 var(--row-line);
       color: var(--fg-2);
-      font-size: 13px;
+      font-size: var(--ruby-reasoning-and-tool-call-font-size, 13px);
     }
     .ruby-reasoning-body .ruby-stream { color: inherit; font-size: inherit; }
   `,
 })
 export class RubyReasoning {
+  protected readonly labels = injectRubyLabels();
   readonly running = input(false, { transform: booleanAttribute });
   /** How long it thought; measured from `running` when not given. */
   readonly seconds = input<number>();
@@ -143,15 +147,16 @@ const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
     <span class="ruby-tool-meta"><ng-content select="[rubyToolMeta]" /></span>
   `,
   styles: `
+    /* Public knobs: see RubyReasoning. */
     .ruby-tool-call {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ruby-reasoning-and-tool-call-gap, 10px);
       min-width: 0;
-      min-height: 28px;
+      min-height: var(--ruby-reasoning-and-tool-call-height, 28px);
       color: var(--fg-2);
-      font: var(--weight-content) 13px/1.3 var(--font);
+      font: var(--weight-content) var(--ruby-reasoning-and-tool-call-font-size, 13px)/1.3 var(--font);
     }
     .ruby-tool-icon {
       display: inline-grid;
@@ -175,6 +180,7 @@ const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
   `,
 })
 export class RubyToolCall {
+  private readonly labels = injectRubyLabels();
   readonly status = input<RubyToolStatus>('running');
 
   private readonly motion = inject(RubyMotion);
@@ -198,7 +204,7 @@ export class RubyToolCall {
           this.settle();
           // Only the icon changes, which the status role does not read out.
           const label = this.host.querySelector('.ruby-tool-label')?.textContent?.trim() ?? '';
-          void this.announcer.polite(`${status === 'error' ? 'Failed' : 'Done'}: ${label}`);
+          void this.announcer.polite(status === 'error' ? this.labels.toolFailed(label) : this.labels.toolDone(label));
         }
         was = status;
       });

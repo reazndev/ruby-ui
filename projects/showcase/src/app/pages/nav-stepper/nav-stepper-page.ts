@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyStepperImports, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyStepperImports } from '@reazndev/ruby-ui/navigation';
 import { TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 

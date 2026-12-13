@@ -27,7 +27,7 @@ splits the stack and rounds every corner it touches.
 ## Quick start
 
 ```ts
-import { RubyAccordionImports } from '@reazndev/ruby-ui';
+import { RubyAccordionImports } from '@reazndev/ruby-ui/display';
 // imports: [RubyAccordionImports]
 ```
 
@@ -100,6 +100,17 @@ import { RubyAccordionImports } from '@reazndev/ruby-ui';
 - Pressing the heading scales the title and chevron together. Hover only changes the background.
 - The body eases open at the morph speed, the chevron rotates, the body blurs in as it
   opens, and the neighbouring cards split apart. Instant turns all of it off.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-accordion-row-height` | Height of each header row, in every look | 44px, 38px (compact) |
+| `--ruby-accordion-radius` | Corner radius of each item; tray rows stay concentric | `--r-card` (20px), 14px (compact) |
+| `--ruby-accordion-gap` | Space around an open item | 10px, 5px (tray), 6px (compact) |
+| `--ruby-accordion-font-size` | Title size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

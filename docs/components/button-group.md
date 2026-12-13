@@ -25,7 +25,8 @@ segments with their own focus rings and seams.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyButtonGroup, rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-ui';
+import { RubyButtonImports, RubyButtonGroup } from '@reazndev/ruby-ui/actions';
+import { rubyAlignCenter, rubyAlignLeft, rubyAlignRight } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyButtonGroup]
 // in the class: protected readonly left = rubyAlignLeft; center = rubyAlignCenter; right = rubyAlignRight;
 ```
@@ -95,6 +96,16 @@ import { RubyButtonImports, RubyButtonGroup, rubyAlignCenter, rubyAlignLeft, rub
   for that.
 - Hover highlights one segment in a secondary group. In a primary group, the reflection expands
   across the shared face. The label and fill scale together on hover and press. The seams stay fixed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-button-group-radius` | Corner radius of the shared surface; the end segments follow it | `--r` (pill) |
+
+Set them on one element, a container or `:root`. The segments are buttons, so the
+[Button](button.md) variables set their height, padding and label size. See
+[Restyling](../restyling.md).
 
 ## Gotchas
 

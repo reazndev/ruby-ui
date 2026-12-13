@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { AsciiPatternName, PixelFxMode, RubyAsciiArt, RubyPixelFx } from '@reazndev/ruby-ui';
+import { AsciiPatternName, PixelFxMode, RubyAsciiArt, RubyPixelFx } from '@reazndev/ruby-ui/pixel';
 import { previewLoop } from '../preview';
 
 const BLEED = ':host { position: absolute; inset: 0; } figure { position: absolute; inset: 0; margin: 0; } img { width: 100%; height: 100%; object-fit: cover; display: block; }';

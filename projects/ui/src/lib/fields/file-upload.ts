@@ -18,6 +18,7 @@ import { RubyAnimateHeight } from '../effects/animate-height';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { RubyIcon, rubyCircleAlert, rubyCircleCheck, rubyFile, rubyUpload, rubyX } from '../icons';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `well`: a large −1 well with an icon and a line of text.
@@ -60,6 +61,7 @@ export type RubyDropzoneVariant = 'well' | 'row';
   styleUrl: './dropzone.scss',
 })
 export class RubyDropzone {
+  private readonly t = injectRubyLabels();
   /** Accepted types for the dialog and drops: `image/*`, `.pdf`, or a list. */
   readonly accept = input<string[] | undefined, string | string[] | undefined>(undefined, {
     transform: (v) => (typeof v === 'string' ? v.split(',').map((t) => t.trim()) : v),
@@ -69,7 +71,7 @@ export class RubyDropzone {
   readonly maxFileSize = input<number | undefined, unknown>(undefined, { transform: (v) => (v == null ? undefined : numberAttribute(v)) });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly variant = input<RubyDropzoneVariant>('well');
-  readonly label = input('Drop files or browse');
+  readonly label = input(this.t.dropFiles);
   readonly selected = output<FileList | null>();
   readonly rejected = output<NgpFileRejection[]>();
 
@@ -147,7 +149,7 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
         round
         variant="ghost"
         [icon]="x"
-        [aria-label]="'Remove ' + name()"
+        [aria-label]="labels.removeItem(name())"
         (click)="remove.emit()"
       ></button>
     </div>
@@ -155,6 +157,7 @@ export function formatFileSize(bytes: number, locale = 'en'): string {
   styleUrl: './file-item.scss',
 })
 export class RubyFileItem {
+  protected readonly labels = injectRubyLabels();
   readonly name = input.required<string>();
   /** Size in bytes. */
   readonly size = input<number>();

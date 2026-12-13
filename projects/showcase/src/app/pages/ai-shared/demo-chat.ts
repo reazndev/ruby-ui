@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, booleanAttribute, inject, input, signal } from '@angular/core';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import {
   RubyAttachment,
   RubyComposerLayout,
-  RubyIcon,
-  RubyIconButton,
   RubyMessage,
   RubyMessageActions,
   RubyMessageActionsLook,
   RubyModelPicker,
-  RubyPickOption,
   RubyPromptComposer,
   RubyReasoning,
   RubyStreamingText,
@@ -16,10 +14,9 @@ import {
   RubySuggestions,
   RubyThread,
   RubyToolCall,
-  rubyCode,
-  rubyLayers,
-  rubyPaperclip,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/ai';
+import { RubyIcon, rubyCode, rubyLayers, rubyPaperclip } from '@reazndev/ruby-ui/icons';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { DEMO_SHORT } from './ai';
 import { ChatDemo, DEMO_HISTORY, DemoMessage } from './chat-demo';
 

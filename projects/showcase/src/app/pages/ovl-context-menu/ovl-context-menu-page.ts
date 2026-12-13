@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyMenuImports, RubyIcon, RubyKbd, RubyLayer, RubyShape, rubyChevronRight, rubyCopy, rubyLayers, rubyShare, rubyTrash2 } from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyChevronRight, rubyCopy, rubyLayers, rubyShare, rubyTrash2 } from '@reazndev/ruby-ui/icons';
+import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

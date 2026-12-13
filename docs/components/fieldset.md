@@ -24,7 +24,7 @@ it adds no border or surface.
 ## Quick start
 
 ```ts
-import { RubyFieldset, RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui';
+import { RubyFieldset, RubyFormFieldImports, RubyFieldImports } from '@reazndev/ruby-ui/fields';
 // imports: [RubyFieldset, RubyFormFieldImports, RubyFieldImports]
 ```
 
@@ -96,6 +96,15 @@ There are no variants. Three inputs:
 - `disabled` uses the native fieldset behaviour: every native control inside is disabled for the
   pointer, the keyboard and assistive tech.
 - The component has no motion of its own. Disabled dims the title and hint to `--disabled-opacity`.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-fieldset-gap` | Space between the controls in the body | 16px |
+| `--ruby-fieldset-title-font-size` | Title size | 15px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

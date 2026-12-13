@@ -25,7 +25,7 @@ A `ruby-field` holds a native input or textarea in a recessed well.
 ## Quick start
 
 ```ts
-import { RubyFieldImports } from '@reazndev/ruby-ui';
+import { RubyFieldImports } from '@reazndev/ruby-ui/fields';
 // imports: [RubyFieldImports]
 ```
 
@@ -95,6 +95,19 @@ import { RubyFieldImports } from '@reazndev/ruby-ui';
 - An invalid, touched control keeps a red edge on focus and hover. Add a message that explains the error.
 - The textarea grows at the move speed. The floating label moves inside the field on focus or when filled. A label too long for
   the field fades out at the end.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-field-height` | Height of a single-line field, floating too | `--h-md` (34px), floating 48px |
+| `--ruby-field-padding` | Left and right padding | 12px, floating 18px, textarea 14px |
+| `--ruby-field-gap` | Space between icons, text and buttons | 8px |
+| `--ruby-field-radius` | Corner radius; the G2 shape follows it | `--r` (pill), textarea `--r-card` (20px) |
+| `--ruby-field-font-size` | Size of the value, placeholder and floating label | 14px |
+
+Set them on one element, a container or `:root`. Fields inside a combobox, multi-select or tag input
+read them too. See [Restyling](../restyling.md).
 
 ## Gotchas
 

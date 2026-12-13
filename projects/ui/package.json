@@ -28,6 +28,29 @@
   "license": "AGPL-3.0-or-later",
   "sideEffects": false,
   "exports": {
-    ".": "./src/public-api.ts"
+    ".": "./src/public-api.ts",
+    "./actions": "./src/lib/actions/index.ts",
+    "./ai": "./src/lib/ai/index.ts",
+    "./blocks": "./src/lib/blocks/index.ts",
+    "./charts": "./src/lib/charts/index.ts",
+    "./choice": "./src/lib/choice/index.ts",
+    "./data": "./src/lib/data/index.ts",
+    "./display": "./src/lib/display/index.ts",
+    "./effects": "./src/lib/effects/index.ts",
+    "./extras": "./src/lib/extras/index.ts",
+    "./feedback": "./src/lib/feedback/index.ts",
+    "./fields": "./src/lib/fields/index.ts",
+    "./gradient": "./src/lib/gradient/index.ts",
+    "./icons": "./src/lib/icons/index.ts",
+    "./layout": "./src/lib/layout/index.ts",
+    "./media": "./src/lib/media/index.ts",
+    "./navigation": "./src/lib/navigation/index.ts",
+    "./overlays": "./src/lib/overlays/index.ts",
+    "./patterns": "./src/lib/patterns/index.ts",
+    "./pickers": "./src/lib/pickers/index.ts",
+    "./pixel": "./src/lib/pixel/index.ts",
+    "./services": "./src/lib/services/index.ts",
+    "./showpiece": "./src/lib/showpiece/index.ts",
+    "./signature": "./src/lib/signature/index.ts"
   }
 }

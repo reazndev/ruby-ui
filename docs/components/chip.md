@@ -25,7 +25,7 @@ drops it.
 ## Quick start
 
 ```ts
-import { RubyChip } from '@reazndev/ruby-ui';
+import { RubyChip } from '@reazndev/ruby-ui/display';
 // imports: [RubyChip]
 // drop(tag) removes the tag from your list
 ```
@@ -88,6 +88,18 @@ import { RubyChip } from '@reazndev/ruby-ui';
 - A non-removable chip is plain text: no role, no focus.
 - Motion: removal folds the chip to zero width with a fade, a slight shrink and a blur, so the chips
   after it slide along. At Instant it removes at once. Durations follow the global speed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-chip-height` | Height | `--h-sm` (28px) |
+| `--ruby-chip-padding` | Left and right padding | 12px |
+| `--ruby-chip-gap` | Space between lead, label and remove button | 6px |
+| `--ruby-chip-radius` | Corner radius | `--r` (pill) |
+| `--ruby-chip-font-size` | Label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

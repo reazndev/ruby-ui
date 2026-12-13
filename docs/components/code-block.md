@@ -27,7 +27,7 @@ Long lines scroll beside the copy button so you can read the last character with
 ## Quick start
 
 ```ts
-import { RubyCodeBlock } from '@reazndev/ruby-ui';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 // imports: [RubyCodeBlock]
 ```
 
@@ -98,6 +98,16 @@ readonly source = `
 - The copy button is labelled "Copy code". Its focus ring and keyboard come from the button.
 - The body is a labelled group (the file name, or "Code"), so a keyboard user who tabs into a sideways scroll knows what the stop is.
 - Motion: the copy icon morphs into a check with ease-out and back. Nothing else moves.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-code-block-padding` | Left and right padding of each line; the right side adds 8px | 16px |
+| `--ruby-code-block-radius` | Well corner radius | `--r-card` minus 4px (16px) |
+| `--ruby-code-block-font-size` | Code size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

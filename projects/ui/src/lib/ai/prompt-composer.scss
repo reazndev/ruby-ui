@@ -2,6 +2,9 @@
 
 // Prompt composer: the host is the tray (tray layout) or a plain wrapper; the frame carries the
 // −1 surface, the text, the tools and the send button.
+//
+// Public knobs (docs/restyling.md): --ruby-prompt-composer-radius, -font-size. Each is only read,
+// with today's value as the fallback, so an unset knob changes nothing.
 .ruby-composer {
   position: relative;
   display: block;
@@ -14,7 +17,7 @@
   box-sizing: border-box;
   display: grid;
   min-width: 0;
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-prompt-composer-radius, var(--r-card));
   color: var(--fg);
   cursor: text;
 }
@@ -35,7 +38,7 @@
   outline: none;
   background: transparent;
   color: var(--fg);
-  font: 400 15px/22px var(--font);
+  font: 400 var(--ruby-prompt-composer-font-size, 15px)/22px var(--font);
   resize: none;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -157,7 +160,8 @@
 .ruby-composer[data-look='tray'] {
   --tray-pad: 6px;
   padding: var(--tray-pad);
-  border-radius: calc(var(--r-card) + var(--tray-pad));
+  // Concentric with the card inside it.
+  border-radius: calc(var(--ruby-prompt-composer-radius, var(--r-card)) + var(--tray-pad));
 
   .ruby-composer-frame {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -207,7 +211,7 @@
     align-items: end;
     column-gap: 6px;
     padding: var(--pill-pad);
-    border-radius: calc(var(--h-md) / 2 + var(--pill-pad));
+    border-radius: var(--ruby-prompt-composer-radius, calc(var(--h-md) / 2 + var(--pill-pad)));
   }
   .ruby-composer-files {
     grid-area: files;

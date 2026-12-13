@@ -45,6 +45,7 @@ import { RubyBreakpoints } from '../../services/breakpoints';
 import { RubyScrollLock } from '../../services/scroll-lock';
 import { RubyScrollFade } from '../../layout/scroll-fade';
 import { sidebarSearch } from './sidebar-search';
+import { injectRubyLabels } from '../../services/labels';
 
 /** A titled group of items that folds away (ng-primitives collapsible). */
 @Component({
@@ -220,6 +221,7 @@ export type RubySidebarMobile = 'drawer' | 'rail';
       @if (drawer()) {
         <div class="ruby-side-scrim" aria-hidden="true" [style.opacity]="scrimShown()" (click)="setOpen(false)"></div>
       }
+      <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- swipe-to-close gesture; Escape and the links cover the keyboard -->
       <aside
         #aside
         class="ruby-side"
@@ -234,12 +236,13 @@ export type RubySidebarMobile = 'drawer' | 'rail';
         <div class="ruby-side-top">
           <ng-content select="[rubySidebarHeader]" />
           @if (drawer()) {
-            <button rubyIconButton round size="lg" class="ruby-side-toggle" [icon]="close" aria-label="Close navigation" (click)="setOpen(false)"></button>
+            <button rubyIconButton round size="lg" class="ruby-side-toggle" [icon]="close" [aria-label]="labels.closeNavigation" (click)="setOpen(false)"></button>
           } @else if (collapsible() && !forcedRail()) {
-            <button rubyIconButton round size="sm" class="ruby-side-toggle" [icon]="panel" [aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())"></button>
+            <button rubyIconButton round size="sm" class="ruby-side-toggle" [icon]="panel" [aria-label]="collapsed() ? labels.expandSidebar : labels.collapseSidebar" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())"></button>
           }
         </div>
         <ng-content select="[rubySidebarTop]" />
+        <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- delegated clicks from the links inside, which are focusable -->
         <nav
           class="ruby-side-nav"
           rubyScrollFade="y"
@@ -274,12 +277,13 @@ export type RubySidebarMobile = 'drawer' | 'rail';
   },
 })
 export class RubySidebar {
+  protected readonly labels = injectRubyLabels();
   /** @internal */
   readonly focusGroup: ReturnType<typeof injectRovingFocusGroupState> = injectRovingFocusGroupState();
   readonly collapsed = model(false);
   /** Shows the collapse toggle on wide screens. Turn it off when the items have no icons, so the rail would be empty. */
   readonly collapsible = input(true, { transform: booleanAttribute });
-  readonly label = input('Sidebar');
+  readonly label = input(this.labels.sidebar);
   /** Filter by destination, related terms, keywords or section name. */
   readonly query = input('');
   /** @internal */

@@ -25,7 +25,7 @@ slides along a rail to it. Clicking a link scrolls to its heading.
 ## Quick start
 
 ```ts
-import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui';
+import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyToc]
 
 readonly sections: RubyTocItem[] = [
@@ -95,6 +95,16 @@ readonly sections: RubyTocItem[] = [
 - The current section is the last heading that has passed the top third of the scroll area. At the
   bottom of the page the last entry is current, so the final section can be reached.
 - Hover moves to the nearest link, with no dead zones between links.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-table-of-contents-padding` | Left and right padding of each link | 12px |
+| `--ruby-table-of-contents-radius` | Corner radius of links and the highlight | 10px |
+| `--ruby-table-of-contents-font-size` | Top-level link size; second-level links stay 12px | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import {
-  RubyCodeBlock, RubyCodeTokens, RubyCollapsibleImports, RubyIcon, RubyLayer,
-  RubyShape, highlightLines, rubyChevronDown,
-} from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyCodeBlock, RubyCodeTokens, highlightLines } from '@reazndev/ruby-ui/data';
+import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
+import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 
 export interface DocMember {
   name: string;

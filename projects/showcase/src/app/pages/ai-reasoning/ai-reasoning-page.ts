@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyReasoning, RubyStreamingText, RubyToolCall, RubyToolStatus, rubyRotateCcw } from '@reazndev/ruby-ui';
+import { RubyReasoning, RubyStreamingText, RubyToolCall, RubyToolStatus } from '@reazndev/ruby-ui/ai';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { AI_IMPORTS, DEMO_THOUGHTS, FakeStream, fakeStream, streamsOfPage, wait } from '../ai-shared/ai';
 
 const TOOLS = ['Read design.md', 'Searched components', 'Ran the build'];

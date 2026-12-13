@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyPaint, RubySegmented, RubySurface, RubyToggle, rubyUpload } from '@reazndev/ruby-ui';
+import { RubyPaint } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { rubyUpload } from '@reazndev/ruby-ui/icons';
+import { RubySurface } from '@reazndev/ruby-ui/layout';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

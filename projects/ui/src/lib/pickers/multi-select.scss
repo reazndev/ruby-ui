@@ -1,7 +1,9 @@
 // Multi-select: the field grows around its chips (`chips`), or shows a rolling count (`count`).
 @use '../../../styles/tokens';
+//
+// Public knobs (docs/restyling.md): --ruby-multi-select-width, -gap (between chips).
 .ruby-multi-select {
-  --pick-width: 300px;
+  --pick-width: var(--ruby-multi-select-width, 300px);
 }
 
 .ruby-multi-select[data-look='chips'] > .ruby-field {
@@ -10,7 +12,7 @@
   --tray-pad: 3px;
   --tray-r: min(calc(var(--r) + var(--tray-pad)), calc(var(--h-md) / 2));
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--ruby-multi-select-gap, 4px);
   height: auto;
   min-height: var(--h-md);
   padding: var(--tray-pad) 5px var(--tray-pad) var(--tray-pad);

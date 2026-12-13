@@ -166,7 +166,9 @@ abstract class AsciiBase {
   }
 
   protected abstract render(f: PixelFrame, themeChanged: boolean): boolean;
-  protected onPointer(_e: PointerEventInfo): void {}
+  protected onPointer(_e: PointerEventInfo): void {
+    // A hook for subclasses.
+  }
 
   /** Lays out the grid for a cell height in CSS px. Returns true when the grid changed. */
   protected grid(f: PixelFrame, cell: number, ramp: string): boolean {

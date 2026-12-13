@@ -25,7 +25,7 @@ a responsive grid of tiles.
 ## Quick start
 
 ```ts
-import { RubyDescriptionList } from '@reazndev/ruby-ui';
+import { RubyDescriptionList } from '@reazndev/ruby-ui/display';
 // imports: [RubyDescriptionList]
 ```
 
@@ -98,6 +98,16 @@ import { RubyDescriptionList } from '@reazndev/ruby-ui';
   Screen readers announce each label with its value. Nothing to add.
 - Keep the labels as `dt` and the values as `dd`; don't swap them for styled spans.
 - The list has no motion of its own. Its loading state draws skeleton bones in the same layout.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-description-list-padding` | Well padding: left and right in rows, all round in tiles | 16px |
+| `--ruby-description-list-radius` | Well corner radius | `--r-card` (20px) |
+| `--ruby-description-list-font-size` | Value size, in both layouts | 14px (rows), 18px (tiles) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 
