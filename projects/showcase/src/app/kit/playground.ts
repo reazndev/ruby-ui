@@ -4,7 +4,7 @@ export type PlaygroundValues = Readonly<Record<string, unknown>>;
 const BINDING = /(\s+)\[\(?([\w.-]+)\)?\]="(\w+)(?:\(\))?"/g;
 
 // A start tag with one attribute per line, as `local/attributes-per-line` wraps it.
-const WRAPPED_TAG = /^([ \t]*)<([\w-]+)((?:\n[ \t]+[^\s="/>]+(?:="[^"]*")?)+)(\/?>[^\n]*)$/gm;
+const WRAPPED_TAG = /^([ \t]*)<([\w-]+)((?:\n[ \t]+[^\s="/>]+(?:="[^"]*")?)+)(\s*\/?>[^\n]*)$/gm;
 
 // The same limits as `local/attributes-per-line` in eslint.config.js.
 const MAX_ATTRIBUTES = 3;

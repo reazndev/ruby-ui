@@ -25,4 +25,10 @@ describe('Playground code', () => {
     expect(playgroundCode(wrapped, { ...defaults, open: true, disabled: true }, defaults))
       .toBe('<div\n  rubyCollapsible\n  class="demo"\n  [open]="true"\n  [disabled]="true">\n  <p>Body</p>\n</div>');
   });
+
+  it('unwraps a self-closing tag', () => {
+    const wrapped = '<ruby-calendar\n  [(date)]="date"\n  [view]="view()"\n  [weekStartsOn]="first()"\n  [disabled]="disabled()" />';
+    const values = { view: 'month', first: 1, disabled: false };
+    expect(playgroundCode(wrapped, values, values)).toBe('<ruby-calendar [(date)]="date" />');
+  });
 });

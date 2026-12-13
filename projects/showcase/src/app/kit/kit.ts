@@ -3,11 +3,10 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   ElementRef,
-  afterNextRender,
   computed,
   contentChildren,
+  effect,
   forwardRef,
   inject,
   input,
@@ -27,6 +26,8 @@ import { PlaygroundValues, playgroundCode } from './playground';
 
 /** Wide windows have room beside the column for the TOC or a playground's controls. */
 const WIDE = '(min-width: 1600px)';
+/** Space between the TOC and the playground controls parked under it. */
+const TOC_GAP = 40;
 
 /** The anchor id of a section, from its title. */
 function sectionId(title: string): string {
@@ -39,20 +40,13 @@ function sectionId(title: string): string {
 @Component({
   selector: 'sc-page',
   // The title input would otherwise stay as a native title attribute: a tooltip over the whole page.
-  host: { '[attr.title]': 'null' },
+  host: { '[attr.title]': 'null', '[style.--toc-space.px]': 'tocSpace()' },
   imports: [ScDocApi, RubyToc, ScPageChanges],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (wide() && tocItems().length >= 2) {
       <div class="margin">
-        <ruby-toc
-          #toc
-          look="progress"
-          [items]="tocItems()"
-          [class.aside]="playgroundInMargin()"
-          [attr.data-travel]="travel()"
-          [attr.inert]="playgroundInMargin() ? '' : null"
-        />
+        <ruby-toc #toc look="progress" [items]="tocItems()" />
       </div>
     }
     <header>
@@ -77,8 +71,8 @@ function sectionId(title: string): string {
   styles: `
     :host { position: relative; display: flex; flex-direction: column; gap: 44px; min-width: 0; max-width: var(--doc-width); margin-inline: auto; }
     /*
-     * The margin beside the column, shared with playground controls (ScSection .aside): one at a
-     * time. Both stick at --margin-top, where the first TOC label lines up with the title's cap height.
+     * The margin beside the column. The TOC sticks at --margin-top, where its first label lines up
+     * with the title's cap height; playground controls (ScSection .aside) stick --toc-space below it.
      */
     :host { --margin-top: 78px; }
     .margin { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
@@ -86,16 +80,7 @@ function sectionId(title: string): string {
       position: sticky;
       top: var(--margin-top);
       margin-top: -2px;
-      transition: opacity var(--t-enter) var(--ease-out), translate var(--t-enter) var(--ease-out), visibility 0s;
     }
-    /* Steps aside the way the page travels: up while scrolling down, down while scrolling up. */
-    ruby-toc.aside {
-      opacity: 0;
-      visibility: hidden;
-      translate: 0 -12px;
-      transition: opacity var(--t-enter) var(--ease-out), translate var(--t-enter) var(--ease-out), visibility 0s var(--t-enter);
-    }
-    ruby-toc.aside[data-travel='down'] { translate: 0 12px; }
     header { margin-bottom: -16px; }
     h1, h2, p { margin: 0; }
     h1 { font-size: clamp(30px, 3vw, 38px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
@@ -131,50 +116,16 @@ export class ScPage {
     ...(this.doc()?.api?.length ? [{ id: this.apiId, label: this.apiTitle }] : []),
   ]);
   private readonly toc = viewChild('toc', { read: ElementRef<HTMLElement> });
-  private readonly playgrounds = new Set<HTMLElement>();
-  /** A playground's controls have the margin, so the TOC steps aside. */
-  protected readonly playgroundInMargin = signal(false);
-  /** Which way the page content last moved: up while scrolling down. */
-  protected readonly travel = signal<'up' | 'down'>('up');
+  /** The TOC's height plus the gap above playground controls, so they park under it. */
+  protected readonly tocSpace = signal(0);
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      let lastY = scrollY;
-      let frame = 0;
-      const check = () => {
-        frame = 0;
-        if (scrollY !== lastY) this.travel.set(scrollY > lastY ? 'up' : 'down');
-        lastY = scrollY;
-        this.playgroundInMargin.set(this.marginTaken());
-      };
-      const schedule = () => (frame ||= requestAnimationFrame(check));
-      addEventListener('scroll', schedule, { passive: true });
-      addEventListener('resize', schedule, { passive: true });
-      destroyRef.onDestroy(() => {
-        cancelAnimationFrame(frame);
-        removeEventListener('scroll', schedule);
-        removeEventListener('resize', schedule);
-      });
-    });
-  }
-
-  /** Lets a playground's controls claim the margin while its example is beside the TOC. */
-  trackPlayground(layout: HTMLElement): () => void {
-    this.playgrounds.add(layout);
-    return () => this.playgrounds.delete(layout);
-  }
-
-  private marginTaken(): boolean {
-    const toc = this.toc()?.nativeElement;
-    if (!toc) return false;
-    const { top, height } = toc.getBoundingClientRect();
-    // The TOC's spot while stuck, with a gap below so it leaves before the controls reach it.
-    const spotTop = parseFloat(getComputedStyle(toc).top) || top;
-    const spotBottom = spotTop + height + 48;
-    return [...this.playgrounds].some((layout) => {
-      const box = layout.getBoundingClientRect();
-      return box.top < spotBottom && box.bottom > spotTop;
+    effect((onCleanup) => {
+      const toc = this.toc()?.nativeElement;
+      if (!toc) return this.tocSpace.set(0);
+      const observer = new ResizeObserver(([entry]) => this.tocSpace.set(entry.borderBoxSize[0].blockSize + TOC_GAP));
+      observer.observe(toc);
+      onCleanup(() => observer.disconnect());
     });
   }
 
@@ -199,7 +150,7 @@ export class ScPage {
     }
     <ng-template #controls><ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls" /></ng-template>
     @if (!values()) { <ng-container [ngTemplateOutlet]="controls" /> }
-    <div #layout class="layout" [class.playground]="values()">
+    <div class="layout" [class.playground]="values()">
       <sc-doc-example [source]="source()">
         <div class="body"><ng-content /></div>
       </sc-doc-example>
@@ -228,8 +179,8 @@ export class ScPage {
     /* Wide windows have room for the controls in the margin beside the column. */
     @media ${WIDE} {
       .layout { position: relative; }
-      .aside { position: absolute; inset-block: 0; left: calc(100% + 24px); width: 180px; }
-      .aside ::ng-deep > .controls { position: sticky; top: var(--margin-top); flex-direction: column; align-items: stretch; gap: 14px; }
+      .aside { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 180px; }
+      .aside ::ng-deep > .controls { position: sticky; top: calc(var(--margin-top) + var(--toc-space, 0px)); flex-direction: column; align-items: stretch; gap: 14px; }
       .aside ::ng-deep > .controls > :is(ruby-switch, .ctrl) { display: flex; justify-content: space-between; }
     }
   `,
@@ -243,16 +194,8 @@ export class ScSection {
     return title ? sectionId(title) : null;
   });
   private readonly page = inject(ScPage, { optional: true });
-  private readonly layout = viewChild.required<ElementRef<HTMLElement>>('layout');
   private defaults?: PlaygroundValues;
 
-  constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      if (!this.values() || !this.page) return;
-      destroyRef.onDestroy(this.page.trackPlayground(this.layout().nativeElement));
-    });
-  }
   protected readonly source = computed(() => {
     const examples = this.page?.doc()?.examples;
     const example = examples?.[this.title() ?? ''] ?? examples?.['*'];
