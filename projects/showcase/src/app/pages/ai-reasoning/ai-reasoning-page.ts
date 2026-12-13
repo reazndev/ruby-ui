@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyReasoning, RubyStreamingText, RubyToolCall, RubyToolStatus } from '@reazndev/ruby-ui/ai';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { AI_IMPORTS, DEMO_THOUGHTS, FakeStream, fakeStream, streamsOfPage, wait } from '../ai-shared/ai';
 
 const TOOLS = ['Read design.md', 'Searched components', 'Ran the build'];
@@ -8,14 +10,10 @@ const METAS = ['0.9s', '4 results', '12.4s'];
 
 @Component({
   selector: 'sc-ai-reasoning-page',
-  imports: [AI_IMPORTS, RubyReasoning, RubyStreamingText, RubyToolCall],
+  imports: [AI_IMPORTS, RubyReasoning, RubyStreamingText, RubyToolCall, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Reasoning and tool calls" lede="A collapsible thinking section with a dot scanner, and one row per tool call.">
-      <div class="ai-controls">
-        <button rubyButton variant="primary" [icon]="replay" (click)="play()">Replay</button>
-      </div>
-
       <sc-section title="Reasoning">
         <div class="lane">
           <ruby-reasoning [running]="thinking()" [open]="true">
@@ -27,6 +25,7 @@ const METAS = ['0.9s', '4 results', '12.4s'];
             <ruby-streaming-text [text]="allThoughts" />
           </ruby-reasoning>
         </div>
+        <div><button rubyButton variant="primary" [icon]="replay" (click)="play()">Replay</button></div>
       </sc-section>
 
       <sc-section title="Tool calls">
@@ -36,10 +35,22 @@ const METAS = ['0.9s', '4 results', '12.4s'];
           }
         </div>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ running: running(), open: open(), seconds: seconds() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="running">Running</ruby-switch>
+          <ruby-switch [(checked)]="open">Open</ruby-switch>
+          <label class="ctrl">Seconds <ruby-select [options]="secondOptions" [value]="seconds()" (valueChange)="seconds.set($event ?? 4)" aria-label="Seconds" /></label>
+        </div>
+        <div class="lane">
+          <ruby-reasoning [running]="running()" [(open)]="open" [seconds]="seconds()">
+            <ruby-streaming-text text="Start with the layers, then the keyboard model." />
+          </ruby-reasoning>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .ai-controls { display: flex; gap: 8px; }
     .lane { width: 100%; max-width: 520px; align-self: flex-start; }
     .tools { display: flex; flex-direction: column; gap: 2px; }
   `,
@@ -49,6 +60,10 @@ export class AiReasoningPage {
   protected readonly tools = TOOLS;
   protected readonly metas = METAS;
   protected readonly allThoughts = DEMO_THOUGHTS;
+  protected readonly running = signal(false);
+  protected readonly open = signal(true);
+  protected readonly seconds = signal(4);
+  protected readonly secondOptions: RubyPickOption<number>[] = [2, 4, 12].map((value) => ({ value, label: `${value}s` }));
   protected readonly thinking = signal(false);
   protected readonly thoughts = signal('');
   protected readonly statuses = signal<RubyToolStatus[]>(TOOLS.map(() => 'running'));

@@ -1,15 +1,26 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyVideo } from '@reazndev/ruby-ui/media';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({
   selector: 'sc-media-video-page',
-  imports: [MEDIA_IMPORTS, RubyVideo],
+  imports: [MEDIA_IMPORTS, RubyVideo, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Video player" lede="Minimal controls on a floating pill; they fade while the video plays and the pointer rests.">
       <sc-section title="Player">
         <ruby-video class="demo wide" src="demo/pixel-loop.webm" poster="demo/pixel-ring.jpg" label="Glass ring loop" ratio="16/10" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ loop: loop(), ratio: ratio() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="loop">Loop</ruby-switch>
+          <label class="ctrl">Ratio <ruby-select [options]="ratioOptions" [value]="ratio()" (valueChange)="ratio.set($event ?? '16/9')" aria-label="Ratio" /></label>
+        </div>
+        <ruby-video class="demo wide" src="demo/pixel-loop.webm" label="Glass ring loop" [ratio]="ratio()" [loop]="loop()" />
       </sc-section>
     </sc-page>
   `,
@@ -17,7 +28,12 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
     MEDIA_STYLES,
     `
       .wide { max-width: 560px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; }
     `,
   ],
 })
-export class MediaVideoPage {}
+export class MediaVideoPage {
+  protected readonly loop = signal(true);
+  protected readonly ratio = signal('16/9');
+  protected readonly ratioOptions = pickOptions(['16/9', '16/10', '1']);
+}

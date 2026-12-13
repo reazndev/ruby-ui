@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   RubyIconData,
   rubyArchive,
@@ -14,7 +14,9 @@ import {
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
 import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
 interface Tool {
@@ -26,7 +28,7 @@ interface Tool {
 
 @Component({
   selector: 'sc-ovl-tooltip-page',
-  imports: [SC_KIT, RubyIconButton, RubyShape, RubyLayer, RubyTooltipTrigger, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyIconButton, RubyShape, RubyLayer, RubyTooltipTrigger, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Tooltip" lede="Inverted labels with a key hint. Moving between triggers is instant and the tooltip glides.">
@@ -70,26 +72,36 @@ interface Tool {
         </div>
       </sc-section>
 
-      <sc-section title="Live">
+      <sc-section title="Long text">
+        <div class="tray" rubyShape rubyLayer="-1">
+          <button
+            rubyIconButton
+            [icon]="send"
+            aria-label="Forward"
+            rubyTooltip="Forward to everyone on the thread, including people added later"
+            rubyTooltipKbd="f"
+            [rubyTooltipDescription]="longDescription"
+          ></button>
+        </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ placement: placement(), kbd: kbd(), description: description(), disabled: disabled() }">
         <div class="controls">
-          <ruby-segmented [value]="placement()" (valueChange)="placement.set($event ?? 'top')" aria-label="Placement">
-            @for (p of placements; track p) {
-              <button [rubyToggle]="p">{{ p }}</button>
-            }
-          </ruby-segmented>
-          <ruby-switch [(checked)]="withKbd">Key hint</ruby-switch>
-          <ruby-switch [(checked)]="withDescription">Description</ruby-switch>
-          <ruby-switch [(checked)]="longText">Long text</ruby-switch>
+          <label class="ctrl">Placement <ruby-select [options]="placementOptions" [value]="placement()" (valueChange)="placement.set($event ?? 'top')" aria-label="Placement" /></label>
+          <label class="ctrl">Key hint <ruby-select [options]="kbdOptions" [value]="kbd()" (valueChange)="kbd.set($event ?? 'f')" aria-label="Key hint" /></label>
+          <label class="ctrl">Description <ruby-select [options]="descriptionOptions" [value]="description()" (valueChange)="description.set($event ?? '')" aria-label="Description" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <div class="tray" rubyShape rubyLayer="-1">
           <button
             rubyIconButton
             [icon]="send"
             aria-label="Forward"
-            [rubyTooltip]="longText() ? 'Forward to everyone on the thread, including people added later' : 'Forward'"
-            [rubyTooltipKbd]="withKbd() ? 'f' : ''"
-            [rubyTooltipDescription]="withDescription() ? (longText() ? longDescription : 'Sends a copy with the attachments.') : ''"
+            rubyTooltip="Forward"
             [rubyTooltipPlacement]="placement()"
+            [rubyTooltipKbd]="kbd()"
+            [rubyTooltipDescription]="description()"
+            [rubyTooltipDisabled]="disabled()"
           ></button>
         </div>
       </sc-section>
@@ -98,15 +110,23 @@ interface Tool {
   styles: `
     ${OVL_STYLES}
     .tray { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; width: 100%; margin-bottom: 16px; }
   `,
 })
 export class OvlTooltipPage {
-  protected readonly placements = ['top', 'right', 'bottom', 'left'] as const;
-  protected readonly placement = signal<(typeof this.placements)[number]>('top');
-  protected readonly withKbd = signal(true);
-  protected readonly withDescription = signal(false);
-  protected readonly longText = signal(false);
+  protected readonly placement = signal<'top' | 'right' | 'bottom' | 'left'>('top');
+  protected readonly kbd = signal('f');
+  protected readonly description = signal('');
+  protected readonly disabled = signal(false);
+  protected readonly placementOptions = pickOptions(['top', 'right', 'bottom', 'left'] as const);
+  protected readonly kbdOptions: RubyPickOption<string>[] = [
+    { value: 'f', label: 'F' },
+    { value: 'mod+k', label: 'Mod K' },
+    { value: '', label: 'None' },
+  ];
+  protected readonly descriptionOptions: RubyPickOption<string>[] = [
+    { value: '', label: 'None' },
+    { value: 'Sends a copy with the attachments.', label: 'Short' },
+  ];
   protected readonly send = rubySend;
   protected readonly longDescription =
     'Sends a copy of the whole thread with its attachments. People you add later see it in their inbox, and replies come back to everyone.';

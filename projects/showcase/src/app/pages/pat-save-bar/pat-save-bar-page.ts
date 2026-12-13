@@ -20,9 +20,6 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
   template: `
     <sc-page title="Save bar" lede="Change a setting. ⌘S saves, Esc twice discards.">
       <sc-section>
-        <div class="controls">
-          <ruby-switch [(checked)]="confirm">Ask before discarding</ruby-switch>
-        </div>
         <div class="scroller">
           <ruby-settings-section heading="Workspace">
             <ruby-settings-row label="Name">
@@ -35,13 +32,25 @@ const SAVED: Prefs = { name: 'Ruby Labs', digest: true, mentions: false };
               <ruby-switch aria-label="Mentions" [checked]="draft().mentions" (checkedChange)="set('mentions', $event)" />
             </ruby-settings-row>
           </ruby-settings-section>
-          <ruby-save-bar [confirmDiscard]="confirm()" [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="draft.set(saved())" />
+          <ruby-save-bar [dirty]="dirty()" [saving]="saving()" (save)="save()" (discard)="draft.set(saved())" />
+        </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ barDirty: barDirty(), barSaving: barSaving(), barConfirm: barConfirm() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="barDirty">Dirty</ruby-switch>
+          <ruby-switch [(checked)]="barSaving">Saving</ruby-switch>
+          <ruby-switch [(checked)]="barConfirm">Ask before discarding</ruby-switch>
+        </div>
+        <div class="scroller short">
+          <ruby-save-bar [dirty]="barDirty()" [saving]="barSaving()" [confirmDiscard]="barConfirm()" (save)="barDirty.set(false)" (discard)="barDirty.set(false)" />
         </div>
       </sc-section>
     </sc-page>
   `,
   styles: `
     .scroller { box-sizing: border-box; width: min(560px, 100%); height: 340px; padding: 4px 4px 24px; overflow-y: auto; }
+    .short { height: 140px; }
     .text { width: 200px; max-width: 100%; }
   `,
 })
@@ -50,7 +59,9 @@ export class PatSaveBarPage {
   protected readonly saved = signal(SAVED);
   protected readonly draft = signal(SAVED);
   protected readonly saving = signal(false);
-  protected readonly confirm = signal(true);
+  protected readonly barDirty = signal(true);
+  protected readonly barSaving = signal(false);
+  protected readonly barConfirm = signal(true);
   protected readonly dirty = computed(() => JSON.stringify(this.saved()) !== JSON.stringify(this.draft()));
 
   protected set<K extends keyof Prefs>(key: K, value: Prefs[K]): void {

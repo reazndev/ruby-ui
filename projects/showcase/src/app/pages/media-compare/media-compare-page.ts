@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAfter, RubyBefore, RubyCompare } from '@reazndev/ruby-ui/media';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({
   selector: 'sc-media-compare-page',
-  imports: [MEDIA_IMPORTS, RubyCompare, RubyBefore, RubyAfter],
+  imports: [MEDIA_IMPORTS, RubyCompare, RubyBefore, RubyAfter, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Compare slider" lede="Drag the handle, or anywhere on the photo, to compare. Arrow keys, Home and End move it too.">
@@ -24,10 +26,25 @@ import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
           <img rubyAfter src="demo/pixel-orbs.jpg" alt="After: sharp" />
         </ruby-compare>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ value: value(), ratio: ratio() }">
+        <div class="controls">
+          <label class="ctrl">Value <ruby-select [options]="valueOptions" [value]="value()" (valueChange)="value.set($event ?? 50)" aria-label="Value" /></label>
+          <label class="ctrl">Ratio <ruby-select [options]="ratioOptions" [value]="ratio()" (valueChange)="ratio.set($event ?? '3/2')" aria-label="Ratio" /></label>
+        </div>
+        <ruby-compare class="demo" label="Colour grade" [ratio]="ratio()" [(value)]="value">
+          <img rubyBefore src="media/dunes-before.jpg" alt="Before: flat grey" />
+          <img rubyAfter src="demo/pixel-dunes.jpg" alt="After: graded" />
+        </ruby-compare>
+      </sc-section>
     </sc-page>
   `,
-  styles: [MEDIA_STYLES],
+  styles: [MEDIA_STYLES, `.controls { display: flex; flex-wrap: wrap; gap: 8px; }`],
 })
 export class MediaComparePage {
   protected readonly split = signal(40);
+  protected readonly value = signal(50);
+  protected readonly ratio = signal('3/2');
+  protected readonly valueOptions = [0, 25, 50, 75, 100].map((v) => ({ value: v, label: String(v) }));
+  protected readonly ratioOptions = pickOptions(['3/2', '1', '16/9']);
 }

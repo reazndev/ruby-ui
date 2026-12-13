@@ -30,11 +30,8 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Text">
-        <div class="controls">
-          <ruby-switch [(checked)]="daysDisabled">Disabled</ruby-switch>
-        </div>
         <div class="col">
-          <ruby-toggle-group [(value)]="picked" [disabled]="daysDisabled()" aria-label="Days">
+          <ruby-toggle-group [(value)]="picked" aria-label="Days">
             @for (d of days; track d) {
               <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
             }
@@ -68,6 +65,16 @@ import { ScReadout } from '../choice-shared/readout';
           <sc-readout [value]="value()" />
         </div>
       </sc-section>
+      <sc-section title="Playground" [values]="{ disabled: disabled() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-toggle-group [value]="['tue', 'wed']" [disabled]="disabled()" aria-label="Days">
+          @for (d of days; track d) {
+            <button [rubyToggle]="d.toLowerCase()">{{ d }}</button>
+          }
+        </ruby-toggle-group>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../choice-shared/choice.scss'],
@@ -81,7 +88,7 @@ export class ChoiceToggleGroupPage {
   ];
   protected readonly days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   protected readonly picked = signal(['mon', 'wed', 'thu']);
-  protected readonly daysDisabled = signal(false);
+  protected readonly disabled = signal(false);
   protected readonly aligns = [
     { value: 'left', icon: rubyAlignLeft },
     { value: 'center', icon: rubyAlignCenter },

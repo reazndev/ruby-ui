@@ -4,11 +4,13 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyIcon, rubyColumns2, rubyLayoutGrid, rubyLayoutList, rubyTable } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-segmented-page',
-  imports: [SC_KIT, RubySegmented, RubyToggle, RubySwitch, RubyIcon, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RubySegmented, RubyToggle, RubySwitch, RubySelect, RubyIcon, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Segmented control" lede="The thumb slides to the selected option.">
@@ -28,24 +30,20 @@ import { ScReadout } from '../choice-shared/readout';
         </ruby-segmented>
       </sc-section>
 
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-segmented [value]="count()" (valueChange)="count.set($event ?? 3)" aria-label="Number of options">
-            @for (n of counts; track n) {
-              <button [rubyToggle]="n">{{ n }}</button>
-            }
-          </ruby-segmented>
-          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <ruby-segmented value="1" [disabled]="off()" aria-label="Options">
-              @for (o of options.slice(0, count()); track o) {
-                <button [rubyToggle]="o">Option {{ o }}</button>
-              }
-            </ruby-segmented>
-          </div>
-        </div>
+      <sc-section title="Two options">
+        <ruby-segmented value="1" aria-label="Options">
+          @for (o of options.slice(0, 2); track o) {
+            <button [rubyToggle]="o">Option {{ o }}</button>
+          }
+        </ruby-segmented>
+      </sc-section>
+
+      <sc-section title="Five options">
+        <ruby-segmented value="1" aria-label="Options">
+          @for (o of options; track o) {
+            <button [rubyToggle]="o">Option {{ o }}</button>
+          }
+        </ruby-segmented>
       </sc-section>
 
       <sc-section title="Disabled">
@@ -73,6 +71,19 @@ import { ScReadout } from '../choice-shared/readout';
           <sc-readout [value]="value()" />
         </div>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ pick: pick(), off: off() }">
+        <div class="controls">
+          <label class="ctrl">Value <ruby-select [options]="rangeOptions" [value]="pick()" (valueChange)="pick.set($event ?? 'week')" aria-label="Value" /></label>
+          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
+        </div>
+        <ruby-segmented [(value)]="pick" [disabled]="off()" aria-label="Range">
+          <button rubyToggle="day">Day</button>
+          <button rubyToggle="week">Week</button>
+          <button rubyToggle="month">Month</button>
+          <button rubyToggle="year">Year</button>
+        </ruby-segmented>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../choice-shared/choice.scss'],
@@ -86,9 +97,9 @@ export class ChoiceSegmentedPage {
     { value: 'table', label: 'Table', icon: rubyTable },
   ];
 
-  protected readonly counts = [2, 3, 5];
   protected readonly options = ['1', '2', '3', '4', '5'];
-  protected readonly count = signal(3);
+  protected readonly pick = signal<string | null>('week');
+  protected readonly rangeOptions = pickOptions(['day', 'week', 'month', 'year']);
   protected readonly off = signal(false);
 
   protected readonly range = new FormControl('month');

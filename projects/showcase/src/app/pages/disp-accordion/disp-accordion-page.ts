@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAccordionImports, RubyAccordionLook } from '@reazndev/ruby-ui/display';
 import {
-  RubyIconData,
   rubyBell,
   rubyCalendar,
   rubyCreditCard,
@@ -9,26 +8,14 @@ import {
   rubyLock,
   rubyUsers,
 } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
-interface Row {
-  value: string;
-  title: string;
-  icon: RubyIconData;
-  body: string;
-}
-
-const ROWS: Row[] = [
-  { value: 'schedule', title: 'Schedule', icon: rubyCalendar, body: 'Timelines, reminders and conflict checks.' },
-  { value: 'payments', title: 'Payments', icon: rubyCreditCard, body: 'Cards, invoices and refunds in one place.' },
-  { value: 'alerts', title: 'Alerts', icon: rubyBell, body: 'Choose what pings you and when.' },
-  { value: 'storage', title: 'Storage', icon: rubyDatabase, body: '18 GB of 50 GB used.' },
-  { value: 'team', title: 'Team', icon: rubyUsers, body: 'Invite people and set their roles.' },
-];
 
 @Component({
   selector: 'sc-disp-accordion-page',
-  imports: [DISP_IMPORTS, RubyAccordionImports],
+  imports: [DISP_IMPORTS, RubyAccordionImports, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Accordion" lede="Group related content into sections people can open and close.">
@@ -86,50 +73,40 @@ const ROWS: Row[] = [
         </ruby-accordion>
       </sc-section>
 
-      <sc-section title="Settings" description="Change the accordion options and try them together.">
+      <sc-section title="Disable the whole accordion" description="Lock every item at once.">
+        <ruby-accordion disabled>
+          <ruby-accordion-item value="schedule" title="Schedule" [icon]="calendar">Timelines, reminders and conflict checks.</ruby-accordion-item>
+          <ruby-accordion-item value="storage" title="Storage" [icon]="database">18 GB of 50 GB used.</ruby-accordion-item>
+          <ruby-accordion-item value="vault" title="Vault" [icon]="lock">Locked by your admin.</ruby-accordion-item>
+        </ruby-accordion>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ look: look(), type: type(), disabled: disabled() }">
         <div class="controls">
-          <label class="ctrl">
-            <span>Look</span>
-            <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'stack')" aria-label="Look">
-              @for (v of looks; track v) {
-                <button [rubyToggle]="v">{{ v }}</button>
-              }
-            </ruby-segmented>
-          </label>
-          <label class="ctrl">
-            <span>Type</span>
-            <ruby-segmented [value]="type()" (valueChange)="type.set($event ?? 'single')" aria-label="Type">
-              <button rubyToggle="single">single</button>
-              <button rubyToggle="multiple">multiple</button>
-            </ruby-segmented>
-          </label>
-          <ruby-switch [checked]="icons()" (checkedChange)="icons.set($event)">Icons</ruby-switch>
-          <ruby-switch [checked]="disabled()" (checkedChange)="disabled.set($event)">Disabled</ruby-switch>
+          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'stack')" aria-label="Look" /></label>
+          <label class="ctrl">Type <ruby-select [options]="typeOptions" [value]="type()" (valueChange)="type.set($event ?? 'single')" aria-label="Type" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="stack">
-          @for (t of [type()]; track 'run:' + t) {
-            <ruby-accordion class="demo" [look]="look()" [type]="t" [disabled]="disabled()">
-              @for (row of rows; track row.value) {
-                <ruby-accordion-item [value]="row.value" [title]="row.title" [icon]="icons() ? row.icon : undefined">{{ row.body }}</ruby-accordion-item>
-              }
-              <ruby-accordion-item value="vault" title="Vault" [icon]="icons() ? lock : undefined" disabled>Locked by your admin.</ruby-accordion-item>
-            </ruby-accordion>
-          }
-        </div>
+        <ruby-accordion [look]="look()" [type]="type()" [disabled]="disabled()">
+          <ruby-accordion-item value="schedule" title="Schedule">Timelines, reminders and conflict checks.</ruby-accordion-item>
+          <ruby-accordion-item value="payments" title="Payments">Cards, invoices and refunds in one place.</ruby-accordion-item>
+          <ruby-accordion-item value="alerts" title="Alerts">Choose what pings you and when.</ruby-accordion-item>
+        </ruby-accordion>
       </sc-section>
     </sc-page>
   `,
   styles: [DISP_STYLES],
 })
 export class DispAccordionPage {
-  protected readonly rows = ROWS;
   protected readonly lock = rubyLock;
+  protected readonly calendar = rubyCalendar;
+  protected readonly database = rubyDatabase;
   protected readonly creditCard = rubyCreditCard;
   protected readonly users = rubyUsers;
   protected readonly bell = rubyBell;
-  protected readonly looks: RubyAccordionLook[] = ['stack', 'tray', 'compact'];
   protected readonly look = signal<RubyAccordionLook>('stack');
   protected readonly type = signal<'single' | 'multiple'>('single');
-  protected readonly icons = signal(true);
   protected readonly disabled = signal(false);
+  protected readonly lookOptions = pickOptions<RubyAccordionLook>(['stack', 'tray', 'compact']);
+  protected readonly typeOptions = pickOptions<'single' | 'multiple'>(['single', 'multiple']);
 }

@@ -1,42 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySelect, RubySelectLook } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 import { PEOPLE, STATUSES } from '../pick-shared/data';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-pick-select-page',
-  imports: [SC_KIT, RubySelect, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Select" lede="A pill that opens a list from where you clicked.">
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'field')" aria-label="Look">
-            <button rubyToggle="field">Field</button>
-            <button rubyToggle="quiet">Quiet</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="search">Search</ruby-switch>
-          <ruby-switch [(checked)]="long">Long list</ruby-switch>
-          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <ruby-select
-              [look]="look()"
-              [search]="search()"
-              [disabled]="disabled()"
-              [loading]="loading()"
-              [options]="long() ? people : statuses"
-              [(value)]="tweaked"
-              placeholder="Pick one"
-              aria-label="Demo"
-            />
-          </div>
-        </div>
-      </sc-section>
-
       <sc-section title="Default">
         <div class="col">
           <ruby-select [options]="statuses" [(value)]="status" aria-label="Status" />
@@ -67,6 +41,16 @@ import { PEOPLE, STATUSES } from '../pick-shared/data';
         <ruby-select disabled [options]="statuses" [value]="status()" aria-label="Status" />
         <ruby-select search disabled [options]="people" [value]="owner()" placeholder="Owner" aria-label="Owner" />
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ look: look(), search: search(), loading: loading(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'field')" aria-label="Look" /></label>
+          <ruby-switch [(checked)]="search">Search</ruby-switch>
+          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-select [look]="look()" [search]="search()" [loading]="loading()" [disabled]="disabled()" [options]="statuses" [(value)]="tweaked" placeholder="Pick one" aria-label="Status" />
+      </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
@@ -80,7 +64,7 @@ export class PickSelectPage {
   protected readonly tweaked = signal<string | undefined>(undefined);
   protected readonly look = signal<RubySelectLook>('field');
   protected readonly search = signal(false);
-  protected readonly long = signal(false);
+  protected readonly lookOptions = pickOptions<RubySelectLook>(['field', 'quiet']);
   protected readonly loading = signal(false);
   protected readonly disabled = signal(false);
 }

@@ -1,30 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyField, RubyInput, RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-field-kbd-page',
-  imports: [SC_KIT, RubyKbd, RubyField, RubyInput, RubySegmented, RubyToggle],
+  imports: [SC_KIT, RubyKbd, RubyField, RubyInput, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Kbd" lede="⌘ on Apple, Ctrl elsewhere. Keys go down while you hold them.">
-      <sc-section title="Playground">
-        <div class="controls">
-          <ruby-field class="keys-field">
-            <input rubyInput aria-label="Shortcut" [value]="keys()" (input)="keys.set($any($event.target).value)" />
-          </ruby-field>
-          <ruby-segmented [(value)]="platform" aria-label="Platform">
-            <button rubyToggle="auto">This device</button>
-            <button rubyToggle="apple">Apple</button>
-            <button rubyToggle="other">Other</button>
-          </ruby-segmented>
-        </div>
-        @if (keys().trim()) {
-          <ruby-kbd [keys]="keys()" [platform]="platform()" />
-        }
-      </sc-section>
-
       @for (p of platforms; track p.platform) {
         <sc-section [title]="p.title">
           <div class="keys">
@@ -38,11 +22,23 @@ import { SC_KIT } from '../../kit/kit';
       <sc-section title="Inline in text">
         <p class="prose">Press <ruby-kbd keys="mod+k" /> to search, or <ruby-kbd keys="shift+enter" /> for a new line without sending.</p>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ keys: keys(), platform: platform() }">
+        <div class="controls">
+          <label class="ctrl">Keys
+            <ruby-field class="keys-field">
+            <input rubyInput aria-label="Shortcut" [value]="keys()" (input)="keys.set($any($event.target).value)" />
+            </ruby-field>
+          </label>
+          <label class="ctrl">Platform <ruby-select [options]="platformOptions" [value]="platform()" (valueChange)="platform.set($event ?? 'auto')" aria-label="Platform" /></label>
+        </div>
+        <ruby-kbd [keys]="keys()" [platform]="platform()" />
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }
-    .keys-field { width: 180px; }
+    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
+    .keys-field { width: 150px; }
     .keys { display: flex; flex-wrap: wrap; gap: 14px 18px; }
     .prose { max-width: 48ch; margin: 0; color: var(--fg-2); font-size: 14px; line-height: 1.6; }
   `,
@@ -50,9 +46,15 @@ import { SC_KIT } from '../../kit/kit';
 export class FieldKbdPage {
   protected readonly keys = signal('mod+shift+p');
   protected readonly platform = signal<'auto' | 'apple' | 'other'>('auto');
+  protected readonly platformOptions: RubyPickOption<'auto' | 'apple' | 'other'>[] = [
+    { value: 'auto', label: 'This device' },
+    { value: 'apple', label: 'Apple' },
+    { value: 'other', label: 'Windows and Linux' },
+  ];
   protected readonly platforms = [
     { title: 'This device', platform: 'auto' },
     { title: 'Apple', platform: 'apple' },
+    { title: 'Windows and Linux', platform: 'other' },
   ] as const;
   protected readonly shortcuts = ['mod+k', 'shift+enter', 'mod+shift+p', 'esc', 'alt+up'];
 }

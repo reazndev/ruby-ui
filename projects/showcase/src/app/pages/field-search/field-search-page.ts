@@ -10,23 +10,6 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Search field" lede="Escape clears. The clear button takes the shortcut's place.">
-      <sc-section title="Playground">
-        <div class="controls">
-          <ruby-switch [(checked)]="shortcut">Shortcut</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="col">
-          <ruby-field [rubySearch]="shortcut() ? 'mod+k' : ''">
-            <ruby-icon [icon]="rubySearch" />
-            <input rubyInput type="search" placeholder="Find a component" aria-label="Find a component" [disabled]="disabled()" />
-            <button rubySearchClear></button>
-            @if (shortcut()) {
-              <ruby-kbd keys="mod+k" />
-            }
-          </ruby-field>
-        </div>
-      </sc-section>
-
       <sc-section title="States">
         <div class="states">
           <div class="state">
@@ -65,12 +48,25 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
           </div>
         </div>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ disabled: disabled() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <div class="col">
+          <ruby-field rubySearch="mod+k">
+            <ruby-icon [icon]="rubySearch" />
+            <input rubyInput type="search" placeholder="Find a component" aria-label="Find a component" [disabled]="disabled()" />
+            <button rubySearchClear></button>
+            <ruby-kbd keys="mod+k" />
+          </ruby-field>
+        </div>
+      </sc-section>
     </sc-page>
   `,
-  styles: [FIELD_STYLES, `.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }`],
+  styles: [FIELD_STYLES],
 })
 export class FieldSearchPage {
-  protected readonly shortcut = signal(true);
   protected readonly disabled = signal(false);
   protected readonly rubySearch = rubySearch;
 }

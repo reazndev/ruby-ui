@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAvatar, RubyChip, RubyChipVariant, RubyTone } from '@reazndev/ruby-ui/display';
-import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { OWNER, REVIEWER } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 const TAGS: { label: string; tone: RubyTone }[] = [
   { label: 'Design', tone: 'accent' },
@@ -14,20 +15,16 @@ const TAGS: { label: string; tone: RubyTone }[] = [
 
 @Component({
   selector: 'sc-disp-chip-page',
-  imports: [DISP_IMPORTS, RubyChip, RubyAvatar],
+  imports: [DISP_IMPORTS, RubyChip, RubyAvatar, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Chip" lede="A pill label. Removable chips play out before they go.">
-      <div class="controls">
-        <button rubyButton [icon]="rubyReset" (click)="reset()">Reset</button>
-        <ruby-switch [checked]="removable()" (checkedChange)="removable.set($event)">Removable</ruby-switch>
-      </div>
       <sc-versions>
         @for (v of versions; track v.name) {
           <sc-version [name]="v.name" [label]="v.label">
             <div class="chips">
               @for (t of tags()[v.name]; track t.label) {
-                <ruby-chip [variant]="v.variant" [tone]="t.tone" [removable]="removable()" [removeLabel]="'Remove ' + t.label" (removed)="drop(v.name, t.label)">
+                <ruby-chip [variant]="v.variant" [tone]="t.tone" removable [removeLabel]="'Remove ' + t.label" (removed)="drop(v.name, t.label)">
                   {{ t.label }}
                 </ruby-chip>
               } @empty {
@@ -38,9 +35,24 @@ const TAGS: { label: string; tone: RubyTone }[] = [
         }
       </sc-versions>
 
+      <sc-section title="Not removable">
+        @for (t of allTags; track t.label) {
+          <ruby-chip [tone]="t.tone">{{ t.label }}</ruby-chip>
+        }
+      </sc-section>
+
       <sc-section title="With avatar">
         <ruby-chip><ruby-avatar rubyLead [name]="owner.name" [size]="20" />{{ owner.first }}</ruby-chip>
         <ruby-chip variant="tint"><ruby-avatar rubyLead [name]="reviewer.name" [size]="20" />{{ reviewer.first }}</ruby-chip>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ variant: variant(), tone: tone(), removable: removable() }">
+        <div class="controls">
+          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'sunken')" aria-label="Variant" /></label>
+          <label class="ctrl">Tone <ruby-select [options]="toneOptions" [value]="tone()" (valueChange)="tone.set($event ?? 'neutral')" aria-label="Tone" /></label>
+          <ruby-switch [(checked)]="removable">Removable</ruby-switch>
+        </div>
+        <ruby-chip [variant]="variant()" [tone]="tone()" [removable]="removable()">Design</ruby-chip>
       </sc-section>
     </sc-page>
   `,
@@ -59,15 +71,15 @@ export class DispChipPage {
     { name: 'tint', label: 'Tone tint', variant: 'tint' },
   ];
   protected readonly tags = signal<Record<string, typeof TAGS>>(this.fresh());
-  protected readonly rubyReset = rubyRotateCcw;
-  protected readonly removable = signal(true);
+  protected readonly allTags = TAGS;
+  protected readonly variant = signal<RubyChipVariant>('sunken');
+  protected readonly tone = signal<RubyTone>('neutral');
+  protected readonly removable = signal(false);
+  protected readonly variantOptions = pickOptions<RubyChipVariant>(['sunken', 'tint']);
+  protected readonly toneOptions = pickOptions<RubyTone>(['neutral', 'accent', 'success', 'warning', 'info', 'danger']);
 
   protected drop(version: string, label: string): void {
     this.tags.update((all) => ({ ...all, [version]: all[version].filter((t) => t.label !== label) }));
-  }
-
-  protected reset(): void {
-    this.tags.set(this.fresh());
   }
 
   private fresh(): Record<string, typeof TAGS> {

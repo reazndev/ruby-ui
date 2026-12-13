@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubyLineChart } from '@reazndev/ruby-ui/charts';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyCell, RubyCodeBlock, RubyColumn, RubyTable } from '@reazndev/ruby-ui/data';
 import {
   RubyAvatar,
@@ -20,16 +20,15 @@ import {
 } from '@reazndev/ruby-ui/feedback';
 import {
   rubyGlobe,
-  rubyRotateCw,
   rubyServer,
   rubyShield,
-  rubyZap,
 } from '@reazndev/ruby-ui/icons';
 import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { RubyImage } from '@reazndev/ruby-ui/media';
-import { RubyOptionContent, RubyOptionList, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { RubyOptionContent, RubyOptionList, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { ScStat } from '../blocks/stat';
 import { GUEST, REVIEWER, TEAM } from '../demo-people';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { SC_KIT } from '../../kit/kit';
 
 interface Person extends RubyAvatarPerson {
@@ -197,7 +196,6 @@ const USAGE = [
 ];
 
 const FETCH_MS = 1600;
-const FAST_MS = 80;
 
 @Component({
   selector: 'sc-fb-skeleton-page',
@@ -217,52 +215,19 @@ const FAST_MS = 80;
     RubyListItem,
     RubyOptionContent,
     RubyOptionList,
-    RubySegmented,
+    RubySelect,
     RubySkeleton,
     ScStat,
     RubyStatusDot,
     RubySwitch,
     RubyTable,
-    RubyToggle,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Skeleton" lede="Loading content draws itself as bones of its own size and corners, so nothing moves when the data lands.">
       <sc-section title="Auto skeleton">
-        <div class="controls">
-          <button rubyButton variant="primary" [icon]="reloadIcon" [disabled]="hold()" (click)="reload(fetchMs)">Reload</button>
-          <button rubyButton [icon]="fastIcon" [disabled]="hold()" (click)="reload(fastMs)">Fast load (80 ms)</button>
-          <ruby-switch [checked]="hold()" (checkedChange)="setHold($event)">Hold loading</ruby-switch>
-          <label class="ctrl">
-            <span>Delay</span>
-            <ruby-segmented [value]="delay()" (valueChange)="delay.set($event ?? 150)" aria-label="Skeleton delay">
-              <button [rubyToggle]="0">0</button>
-              <button [rubyToggle]="150">150 ms</button>
-              <button [rubyToggle]="350">350 ms</button>
-            </ruby-segmented>
-          </label>
-          <label class="ctrl">
-            <span>Min</span>
-            <ruby-segmented [value]="minDuration()" (valueChange)="minDuration.set($event ?? 400)" aria-label="Minimum visible duration">
-              <button [rubyToggle]="0">0</button>
-              <button [rubyToggle]="400">400 ms</button>
-              <button [rubyToggle]="800">800 ms</button>
-            </ruby-segmented>
-          </label>
-          <label class="ctrl">
-            <span>From</span>
-            <ruby-segmented [value]="from()" (valueChange)="from.set($event ?? 'top')" aria-label="Reveal direction">
-              <button rubyToggle="top">Top</button>
-              <button rubyToggle="bottom">Bottom</button>
-              <button rubyToggle="left">Left</button>
-              <button rubyToggle="right">Right</button>
-              <button rubyToggle="center">Center</button>
-            </ruby-segmented>
-          </label>
-        </div>
-
         <div class="grid">
-          <ruby-card class="profile" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+          <ruby-card class="profile" [rubySkeleton]="loading()">
             <div class="head">
               <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
               <div class="who">
@@ -279,7 +244,7 @@ const FAST_MS = 80;
 
           <div class="stats">
             @for (s of stats; track s.label) {
-              <ruby-card [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+              <ruby-card [rubySkeleton]="loading()">
                 <app-stat [label]="s.label" [value]="s.value" [trend]="s.trend" />
               </ruby-card>
             }
@@ -287,7 +252,7 @@ const FAST_MS = 80;
 
           <ruby-card class="team">
             <span class="title" rubySkeletonSkip>Team</span>
-            <ruby-list [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+            <ruby-list [rubySkeleton]="loading()">
               @for (p of people(); track $index) {
                 <div rubyListItem role="listitem">
                   <ruby-avatar rubyLead [name]="p.name" [size]="28" />
@@ -299,19 +264,19 @@ const FAST_MS = 80;
           </ruby-card>
 
           <ruby-card class="crew">
-            <div class="avatars" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+            <div class="avatars" [rubySkeleton]="loading()">
               <ruby-avatar-group [people]="people()" [total]="12" [size]="32" />
               <span>{{ reviewer.first }}, {{ guest.first }} and 10 others are viewing</span>
             </div>
           </ruby-card>
 
-          <ruby-description-list class="details" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+          <ruby-description-list class="details" [rubySkeleton]="loading()">
             <div><dt>Plan</dt><dd>Pro</dd></div>
             <div><dt>Seats</dt><dd>12 / 20</dd></div>
             <div><dt>Region</dt><dd>eu-central-1</dd></div>
           </ruby-description-list>
 
-          <ruby-card class="media-card" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+          <ruby-card class="media-card" [rubySkeleton]="loading()">
             <ruby-image [src]="cover" alt="Abstract ruby landscape" ratio="16/9" [lazy]="false" />
             <div class="media-meta">
               <b>Release 2.4</b>
@@ -321,14 +286,14 @@ const FAST_MS = 80;
         </div>
 
         <div class="grid wide">
-          <ruby-card class="chart-card" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+          <ruby-card class="chart-card" [rubySkeleton]="loading()">
             <span class="title" rubySkeletonSkip>Requests</span>
             <ruby-line-chart class="chart" [labels]="chartLabels" [series]="chartSeries" aria-label="Requests per day" />
           </ruby-card>
 
           <ruby-card class="options-card">
             <span class="title" rubySkeletonSkip>Select options</span>
-            <ruby-option-list [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+            <ruby-option-list [rubySkeleton]="loading()">
               @for (o of regions(); track o.value) {
                 <div class="ruby-option" role="option" [attr.aria-selected]="o.value === 'fra'">
                   <ruby-option-content [option]="o" [selected]="o.value === 'fra'" />
@@ -337,7 +302,7 @@ const FAST_MS = 80;
             </ruby-option-list>
           </ruby-card>
 
-          <ruby-card class="type-card" [rubySkeleton]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+          <ruby-card class="type-card" [rubySkeleton]="loading()">
             <span class="t-36">36px Display</span>
             <span class="t-24">24px Heading</span>
             <span class="t-16">16px Lead line</span>
@@ -346,7 +311,7 @@ const FAST_MS = 80;
           </ruby-card>
         </div>
 
-        <ruby-table class="deploys" [data]="deploys()" [columns]="columns" [loading]="loading()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+        <ruby-table class="deploys" [data]="deploys()" [columns]="columns" [loading]="loading()">
           <ng-template rubyCell="status" let-row>
             <span class="status"><ruby-status-dot [status]="tone(row)" />{{ row.status }}</span>
           </ng-template>
@@ -377,11 +342,29 @@ const FAST_MS = 80;
           <ruby-skeleton shape="pill" />
         </ruby-card>
       </sc-section>
+      <sc-section title="Playground" [values]="{ held: held(), delay: delay(), minDuration: minDuration(), from: from() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="held">Loading</ruby-switch>
+          <label class="ctrl">Delay <ruby-select [options]="delayOptions" [value]="delay()" (valueChange)="delay.set($event ?? 150)" aria-label="Delay" /></label>
+          <label class="ctrl">Min duration <ruby-select [options]="minOptions" [value]="minDuration()" (valueChange)="minDuration.set($event ?? 400)" aria-label="Minimum duration" /></label>
+          <label class="ctrl">From <ruby-select [options]="fromOptions" [value]="from()" (valueChange)="from.set($event ?? 'top')" aria-label="Reveal direction" /></label>
+        </div>
+        <ruby-card class="blocks" [rubySkeleton]="held()" [rubySkeletonDelay]="delay()" [rubySkeletonMinDuration]="minDuration()" [rubySkeletonFrom]="from()">
+          <div class="head">
+            <ruby-avatar [name]="reviewer.name" [size]="44" status="online" />
+            <div class="who">
+              <b>{{ reviewer.name }}</b>
+              <small>Design engineer, Ruby Labs</small>
+            </div>
+          </div>
+          <p class="bio">Ships the shape engine and keeps the motion rules honest.</p>
+          <button rubyButton size="sm" variant="primary">Follow</button>
+        </ruby-card>
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; width: 100%; }
-    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
+    .bio { margin: 14px 0; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; width: 100%; align-items: start; }
     .head { display: flex; align-items: center; gap: 12px; width: 100%; }
     .who { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1; min-width: 0; }
@@ -419,14 +402,13 @@ export class FbSkeletonPage {
   protected readonly guest = GUEST;
   protected readonly reviewer = REVIEWER;
   protected readonly loading = signal(true);
-  protected readonly hold = signal(false);
+  protected readonly held = signal(false);
+  protected readonly delayOptions = [0, 150, 350].map((value) => ({ value, label: `${value} ms` }));
+  protected readonly minOptions = [0, 400, 800].map((value) => ({ value, label: `${value} ms` }));
+  protected readonly fromOptions = pickOptions<RubySkeletonFrom>(['top', 'bottom', 'left', 'right', 'center']);
   protected readonly delay = signal(150);
   protected readonly minDuration = signal(400);
   protected readonly from = signal<RubySkeletonFrom>('top');
-  protected readonly fetchMs = FETCH_MS;
-  protected readonly fastMs = FAST_MS;
-  protected readonly reloadIcon = rubyRotateCw;
-  protected readonly fastIcon = rubyZap;
   protected readonly cover = COVER_SVG;
   protected readonly chartLabels = CHART_LABELS;
   protected readonly chartSeries = CHART_SERIES;
@@ -456,31 +438,18 @@ export class FbSkeletonPage {
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    this.fetch(FETCH_MS);
+    this.fetch();
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
-  }
-
-  protected reload(ms: number): void {
-    this.loading.set(true);
-    this.fetch(ms);
-  }
-
-  protected setHold(hold: boolean): void {
-    this.hold.set(hold);
-    clearTimeout(this.timer);
-    this.loading.set(hold);
-    if (!hold) this.loaded.set(true);
   }
 
   protected tone(row: Deploy) {
     return row.status === 'Ready' ? 'success' : row.status === 'Building' ? 'warning' : 'danger';
   }
 
-  private fetch(ms: number): void {
-    clearTimeout(this.timer);
+  private fetch(): void {
     this.timer = setTimeout(() => {
       this.loaded.set(true);
       this.loading.set(false);
-    }, ms);
+    }, FETCH_MS);
   }
 }

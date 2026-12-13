@@ -278,11 +278,11 @@ const controlsOf = (section) => section.children.filter((node) => {
 });
 
 // A playground binds the preview to the values its controls write. The default example leaves
-// those bindings out; the showcase writes them back in as the controls change.
-const BINDING = /\s+\[\(?[\w.-]+\)?\]="(\w+)(?:\(\))?"/g;
-function playgroundDefault(section, html) {
-  const names = new Set(controlsOf(section).flatMap((node) => [...node.sourceSpan.toString().matchAll(BINDING)].map((m) => m[1])));
-  return html.replace(BINDING, (binding, name) => names.has(name) ? '' : binding);
+// those bindings out, except on required inputs; the showcase writes them back in as the controls change.
+const BINDING = /\s+\[\(?([\w.-]+)\)?\]="(\w+)(?:\(\))?"/g;
+function playgroundDefault(section, html, required) {
+  const names = new Set(controlsOf(section).flatMap((node) => [...node.sourceSpan.toString().matchAll(BINDING)].map((m) => m[2])));
+  return html.replace(BINDING, (binding, input, name) => names.has(name) && !required.has(input) ? '' : binding);
 }
 
 // Exclude the settings projected above the preview before tracing bindings and imports.
@@ -304,7 +304,7 @@ function previewMarkup(section, template) {
   return dedent(html);
 }
 
-async function examplesFor(route, { src, component, html: template }) {
+async function examplesFor(route, { src, component, html: template }, required = new Set()) {
   const file = src.fileName;
   const { nodes, errors } = parseTemplate(template, file);
   if (errors?.length) throw new Error(errors.join('\n'));
@@ -343,7 +343,7 @@ async function examplesFor(route, { src, component, html: template }) {
     const tags = new Set(html.match(/\bsc-[\w-]+(?=[\s/>])/g));
     const demo = tags.size === 1 && !/\bruby[-A-Z]/.test(html) ? demos.get([...tags][0]) : undefined;
     if (node.inputs.some((input) => input.name === 'values')) {
-      const plain = playgroundDefault(node, html);
+      const plain = playgroundDefault(node, html, required);
       examples[key] = { ...await exampleSource({ html: plain, src, component }), playground: html };
       continue;
     }
@@ -396,7 +396,8 @@ for (const [folder, page] of documents) {
   if (['home', 'changelog', 'installation'].includes(folder)) continue;
   const route = routeByFolder.get(folder);
   if (!route) throw new Error('Missing showcase route for ' + folder);
-  const examples = await examplesFor(folder, page);
+  const required = new Set(references[route]?.api?.flatMap((group) => group.members).filter((m) => m.required).map((m) => m.name));
+  const examples = await examplesFor(folder, page, required);
   if (!Object.keys(examples).length) continue;
   // Shown code follows the project's ESLint rules; docs:check fails on what --fix cannot repair.
   for (const example of Object.values(examples)) {

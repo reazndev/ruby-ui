@@ -11,16 +11,12 @@ import { SC_KIT } from '../../kit/kit';
   template: `
     <sc-page title="Floating action button" lede="Scroll the feed down to fold it to a circle, or toggle tucked directly.">
       <sc-section title="Folds to its icon on scroll down">
-        <div class="controls">
-          <ruby-switch [(checked)]="tucked">Tucked</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
         <div class="col">
           <div class="phone">
             <div class="feed" #feed>
               @for (p of posts; track p) { <div class="post"></div> }
             </div>
-            <button rubyFab [icon]="pencil" [scrollTarget]="feed" [(tucked)]="tucked" [disabled]="disabled()">Compose</button>
+            <button rubyFab [icon]="pencil" [scrollTarget]="feed">Compose</button>
           </div>
         </div>
       </sc-section>
@@ -28,6 +24,22 @@ import { SC_KIT } from '../../kit/kit';
       <sc-section title="Icon only">
         <div class="inline-stage">
           <button rubyFab class="static-fab" [icon]="plus" aria-label="New"></button>
+        </div>
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <div class="inline-stage">
+          <button rubyFab class="static-fab" [icon]="pencil" disabled>Compose</button>
+        </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ tucked: tucked(), disabled: disabled() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="tucked">Tucked</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <div class="inline-stage" #stage>
+          <button rubyFab class="static-fab" [icon]="pencil" [scrollTarget]="stage" [(tucked)]="tucked" [disabled]="disabled()">Compose</button>
         </div>
       </sc-section>
     </sc-page>
@@ -38,7 +50,6 @@ import { SC_KIT } from '../../kit/kit';
     .feed { height: 100%; overflow-y: auto; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
     .post { flex: none; height: 84px; border-radius: 16px; background: var(--n1-top); box-shadow: inset 0 0 0 1px var(--n1-ring); }
     .phone .ruby-fab.ruby-btn { position: absolute; right: 16px; bottom: 16px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .inline-stage { display: flex; align-items: center; min-height: 60px; }
     /* In flow, but still the containing block of its shape layer. */
     .static-fab.ruby-fab.ruby-btn { position: relative; right: auto; bottom: auto; }

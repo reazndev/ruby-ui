@@ -1,7 +1,7 @@
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import {
   RubyCell,
   RubyColumn,
@@ -11,68 +11,35 @@ import {
   RubyTableNarrow,
 } from '@reazndev/ruby-ui/data';
 import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
-import { rubyRotateCw } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 import { USAGE, Usage } from '../data-shared/demo-data';
-import { demoLoad } from '../data-shared/demo-load';
 
 const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as const;
 
 @Component({
   selector: 'sc-data-table-page',
-  imports: [SC_KIT, RubyTable, RubyCell, RubyStatusDot, RubyButton, RubySegmented, RubyToggle, RubySwitch, DecimalPipe, NgTemplateOutlet],
+  imports: [SC_KIT, RubyTable, RubyCell, RubyStatusDot, RubySelect, RubySwitch, DecimalPipe, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Table" lede="Sort, select, scroll.">
       <sc-versions class="wide">
         <sc-version name="Lines on ground" label='look="lines", default'>
-          <ng-container *ngTemplateOutlet="demo; context: { look: 'lines', density: 'regular', narrow: 'scroll', sel: pickedA, sort: sortA }" />
+          <ng-container *ngTemplateOutlet="lookTable; context: { look: 'lines', density: 'regular', narrow: 'scroll', sel: pickedA, sort: sortA }" />
         </sc-version>
         <sc-version name="Panel" label='look="panel"'>
-          <ng-container *ngTemplateOutlet="demo; context: { look: 'panel', density: 'regular', narrow: 'stack', sel: pickedB, sort: sortB }" />
+          <ng-container *ngTemplateOutlet="lookTable; context: { look: 'panel', density: 'regular', narrow: 'stack', sel: pickedB, sort: sortB }" />
         </sc-version>
         <sc-version name="Dense pills" label='look="pills"'>
-          <ng-container *ngTemplateOutlet="demo; context: { look: 'pills', density: 'compact', narrow: 'scroll', sel: pickedC, sort: sortC }" />
+          <ng-container *ngTemplateOutlet="lookTable; context: { look: 'pills', density: 'compact', narrow: 'scroll', sel: pickedC, sort: sortC }" />
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Try it">
-        <div class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'lines')" aria-label="Look">
-            <button rubyToggle="lines">Lines</button>
-            <button rubyToggle="panel">Panel</button>
-            <button rubyToggle="pills">Pills</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="density()" (valueChange)="density.set($event ?? 'regular')" aria-label="Density">
-            <button rubyToggle="regular">Regular</button>
-            <button rubyToggle="compact">Compact</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="narrow()" (valueChange)="narrow.set($event ?? 'scroll')" aria-label="Below 520px">
-            <button rubyToggle="scroll">Scroll</button>
-            <button rubyToggle="stack">Stack</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="load.rows()" (valueChange)="load.rows.set($event ?? 'data')" aria-label="Rows">
-            <button rubyToggle="data">Rows</button>
-            <button rubyToggle="empty">Empty</button>
-          </ruby-segmented>
-          <ruby-switch [checked]="selectable()" (checkedChange)="selectable.set($event)">Selectable</ruby-switch>
-          <button rubyButton [icon]="reloadIcon" [disabled]="load.loading()" (click)="load.reload()">Reload</button>
-        </div>
-        <ruby-table
-          class="demo"
-          [look]="look()"
-          [density]="density()"
-          [narrow]="narrow()"
-          [selectable]="selectable()"
-          [data]="load.items()"
-          [columns]="columns"
-          [loading]="load.loading()"
-          [(selection)]="pickedD"
-          [(sort)]="sortD"
-        >
-          <ng-template rubyCell="status" let-row><ng-container *ngTemplateOutlet="status; context: { $implicit: row }" /></ng-template>
-          <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
-        </ruby-table>
+      <sc-section title="Empty">
+        <ruby-table class="demo" [data]="[]" [columns]="columns" />
+      </sc-section>
+
+      <sc-section title="Loading">
+        <ruby-table class="demo" [data]="rows" [columns]="columns" loading />
       </sc-section>
 
       <sc-section title="Sticky header">
@@ -80,9 +47,18 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
           <ng-template rubyCell="cost" let-row>{{ row.cost | number: '1.2-2' }}</ng-template>
         </ruby-table>
       </sc-section>
+      <sc-section title="Playground" [values]="{ look: look(), density: density(), narrow: narrow(), selectable: selectable() }">
+        <div class="controls">
+          <label class="ctrl">Look <ruby-select [options]="looks" [value]="look()" (valueChange)="look.set($event ?? 'lines')" aria-label="Look" /></label>
+          <label class="ctrl">Density <ruby-select [options]="densities" [value]="density()" (valueChange)="density.set($event ?? 'regular')" aria-label="Density" /></label>
+          <label class="ctrl">Narrow <ruby-select [options]="narrows" [value]="narrow()" (valueChange)="narrow.set($event ?? 'scroll')" aria-label="Narrow" /></label>
+          <ruby-switch [(checked)]="selectable">Selectable</ruby-switch>
+        </div>
+        <ruby-table class="demo" [look]="look()" [density]="density()" [narrow]="narrow()" [selectable]="selectable()" [data]="rows" [columns]="columns" />
+      </sc-section>
     </sc-page>
 
-    <ng-template #demo let-look="look" let-density="density" let-narrow="narrow" let-sel="sel" let-sort="sort">
+    <ng-template #lookTable let-look="look" let-density="density" let-narrow="narrow" let-sel="sel" let-sort="sort">
       <ruby-table
         class="demo"
         [look]="look"
@@ -125,22 +101,21 @@ export class DataTablePage {
     { key: 'tokens', label: 'Tokens', numeric: true, sortable: true },
     { key: 'cost', label: 'Cost', numeric: true, sortable: true, value: (r) => r.cost },
   ];
-  protected readonly reloadIcon = rubyRotateCw;
 
   protected readonly pickedA = signal<readonly Usage[]>([USAGE[1]]);
   protected readonly pickedB = signal<readonly Usage[]>([]);
   protected readonly pickedC = signal<readonly Usage[]>([USAGE[2], USAGE[3]]);
-  protected readonly pickedD = signal<readonly Usage[]>([]);
   protected readonly sortA = signal<RubySort | null>({ key: 'tokens', dir: 'desc' });
   protected readonly sortB = signal<RubySort | null>(null);
   protected readonly sortC = signal<RubySort | null>(null);
-  protected readonly sortD = signal<RubySort | null>(null);
 
   protected readonly look = signal<RubyTableLook>('lines');
   protected readonly density = signal<'regular' | 'compact'>('regular');
   protected readonly narrow = signal<RubyTableNarrow>('scroll');
-  protected readonly selectable = signal(true);
-  protected readonly load = demoLoad(USAGE);
+  protected readonly selectable = signal(false);
+  protected readonly looks = (['lines', 'panel', 'pills'] as const).map((value) => ({ value, label: value }));
+  protected readonly densities = (['regular', 'compact'] as const).map((value) => ({ value, label: value }));
+  protected readonly narrows = (['scroll', 'stack'] as const).map((value) => ({ value, label: value }));
 
   protected tone(row: Usage) {
     return STATUS[row.status];

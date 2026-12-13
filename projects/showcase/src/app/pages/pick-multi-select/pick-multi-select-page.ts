@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { RubyMultiSelect, RubyMultiSelectLook } from '@reazndev/ruby-ui/pickers';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyMultiSelect, RubyMultiSelectLook, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 import { LABELS, PEOPLE } from '../pick-shared/data';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-pick-multi-select-page',
-  imports: [SC_KIT, RubyMultiSelect, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyMultiSelect, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Multi-select" lede="Pick several; chips come and go with motion.">
@@ -19,31 +20,6 @@ import { LABELS, PEOPLE } from '../pick-shared/data';
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'chips')" aria-label="Look">
-            <button rubyToggle="chips">Chips</button>
-            <button rubyToggle="count">Count</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="long">Long list</ruby-switch>
-          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <ruby-multi-select
-              [look]="look()"
-              [options]="long() ? people : labels"
-              [(value)]="tweaked"
-              [disabled]="disabled()"
-              [loading]="loading()"
-              placeholder="Add"
-              aria-label="Demo"
-            />
-          </div>
-        </div>
-      </sc-section>
-
       <sc-section title="Many picked">
         <ruby-multi-select [options]="labels" [(value)]="many" placeholder="Labels" aria-label="Labels" />
       </sc-section>
@@ -55,6 +31,19 @@ import { LABELS, PEOPLE } from '../pick-shared/data';
       <sc-section title="Disabled">
         <ruby-multi-select disabled [options]="labels" [value]="chips()" placeholder="Labels" aria-label="Labels" />
         <ruby-multi-select look="count" disabled [options]="labels" [value]="count()" placeholder="Labels" aria-label="Labels" />
+      </sc-section>
+
+      <sc-section title="Long list">
+        <ruby-multi-select [options]="people" [(value)]="owners" placeholder="Owners" aria-label="Owners" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ look: look(), loading: loading(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'chips')" aria-label="Look" /></label>
+          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-multi-select [look]="look()" [options]="labels" [(value)]="tweaked" [loading]="loading()" [disabled]="disabled()" placeholder="Add" aria-label="Labels" />
       </sc-section>
     </sc-page>
   `,
@@ -69,7 +58,8 @@ export class PickMultiSelectPage {
 
   protected readonly tweaked = signal<string[]>([]);
   protected readonly look = signal<RubyMultiSelectLook>('chips');
-  protected readonly long = signal(false);
+  protected readonly lookOptions = pickOptions<RubyMultiSelectLook>(['chips', 'count']);
+  protected readonly owners = signal<string[]>([]);
   protected readonly loading = signal(false);
   protected readonly disabled = signal(false);
 }

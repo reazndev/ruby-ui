@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
@@ -27,37 +27,6 @@ const badEmail = () => {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text input" lede="A −1 pill with a leading icon and a trailing slot.">
-      <sc-section title="Playground">
-        <div class="controls">
-          <ruby-segmented [(value)]="variant" aria-label="Look">
-            <button rubyToggle="well">Well</button>
-            <button rubyToggle="floating">Floating</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="icon">Icon</ruby-switch>
-          <ruby-switch [(checked)]="trailing">Button</ruby-switch>
-          <ruby-switch [(checked)]="invalid">Error</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <ruby-form-field class="col">
-          @if (variant() === 'well') {
-            <label rubyLabel>Email</label>
-          }
-          <ruby-field [variant]="variant()">
-            @if (icon()) {
-              <ruby-icon [icon]="rubyMail" />
-            }
-            @if (variant() === 'floating') {
-              <label rubyLabel>Email</label>
-            }
-            <input rubyInput type="email" placeholder="you@company.com" [formControl]="playground" />
-            @if (trailing()) {
-              <button rubyIconButton size="sm" round variant="ghost" [icon]="rubyX" aria-label="Clear email" (click)="playground.setValue('')"></button>
-            }
-          </ruby-field>
-          <p rubyError>Not an email address.</p>
-        </ruby-form-field>
-      </sc-section>
-
       <sc-versions>
         <sc-version name="well" label="Recessed well, default">
           <ruby-form-field class="col">
@@ -142,23 +111,30 @@ const badEmail = () => {
           </ruby-field>
         </div>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ disabled: disabled() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-form-field class="col">
+          <label rubyLabel>Email</label>
+          <ruby-field>
+            <ruby-icon [icon]="rubyMail" />
+            <input rubyInput type="email" placeholder="you@company.com" [disabled]="disabled()" />
+          </ruby-field>
+        </ruby-form-field>
+      </sc-section>
     </sc-page>
   `,
   styles: [
     FIELD_STYLES,
     `
-      .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; width: 100%; }
       .unit { color: var(--fg-3); font-size: 13px; }
     `,
   ],
 })
 export class FieldInputPage {
-  protected readonly variant = signal<RubyFieldVariant>('floating');
-  protected readonly icon = signal(true);
-  protected readonly trailing = signal(true);
-  protected readonly invalid = signal(false);
   protected readonly disabled = signal(false);
-  protected readonly playground = new FormControl('', () => (this.invalid() ? { email: true } : null));
 
   protected readonly variants: { title: string; variant: RubyFieldVariant; error: FormControl<string | null> }[] = [
     { title: 'Recessed well: states', variant: 'well', error: badEmail() },
@@ -180,13 +156,4 @@ export class FieldInputPage {
   protected readonly rubyLink = rubyLink;
   protected readonly rubyCopy = rubyCopy;
   protected readonly rubyX = rubyX;
-
-  constructor() {
-    effect(() => {
-      this.invalid();
-      this.playground.markAsTouched();
-      this.playground.updateValueAndValidity();
-    });
-    effect(() => (this.disabled() ? this.playground.disable() : this.playground.enable()));
-  }
 }

@@ -13,21 +13,6 @@ import { ScReadout } from '../choice-shared/readout';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Time field" lede="Hours and minutes you type or step with the arrows. Stepped digits roll.">
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-switch [(checked)]="hour12">12 hours</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <div class="col">
-              <ruby-time-field [hour12]="hour12()" [disabled]="disabled()" [(value)]="tweaked" aria-label="Start" />
-              <p class="note">{{ tweaked() ?? '—' }}</p>
-            </div>
-          </div>
-        </div>
-      </sc-section>
-
       <sc-section title="24 hours">
         <div class="col">
           <ruby-time-field [(value)]="a" aria-label="Start" />
@@ -49,12 +34,24 @@ import { ScReadout } from '../choice-shared/readout';
         </div>
       </sc-section>
 
+      <sc-section title="Disabled">
+        <ruby-time-field disabled [value]="'09:59'" aria-label="Start" />
+      </sc-section>
+
       <sc-section title="Form control">
         <div class="col">
           <ruby-time-field [formControl]="start" aria-label="Start" />
           <sc-readout [value]="value()" />
           <button rubyButton (click)="toggle()">{{ start.disabled ? 'Enable' : 'Disable' }}</button>
         </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ hour12: hour12(), disabled: disabled() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="hour12">12 hours</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-time-field [hour12]="hour12()" [disabled]="disabled()" [(value)]="tweaked" aria-label="Start" />
       </sc-section>
     </sc-page>
   `,

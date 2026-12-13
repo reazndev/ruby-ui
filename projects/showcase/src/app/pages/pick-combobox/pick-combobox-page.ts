@@ -11,18 +11,10 @@ import { PEOPLE } from '../pick-shared/data';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Combobox" lede="Type to narrow the list. Ranked like cmdk, with the matched letters in bold.">
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <div class="col">
-              <ruby-combobox [options]="people" [(value)]="owner" [disabled]="disabled()" [loading]="loading()" placeholder="Assign to" aria-label="Owner" />
-              <p class="note">{{ owner() ?? '—' }}</p>
-            </div>
-          </div>
+      <sc-section title="Default">
+        <div class="col">
+          <ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
+          <p class="note">{{ owner() ?? '—' }}</p>
         </div>
       </sc-section>
 
@@ -37,6 +29,14 @@ import { PEOPLE } from '../pick-shared/data';
       <sc-section title="Disabled">
         <ruby-combobox disabled [options]="people" [value]="owner()" placeholder="Assign to" aria-label="Owner" />
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ loading: loading(), disabled: disabled() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-combobox [options]="people" [(value)]="chosen" [loading]="loading()" [disabled]="disabled()" placeholder="Assign to" aria-label="Owner" />
+      </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
@@ -44,6 +44,7 @@ import { PEOPLE } from '../pick-shared/data';
 export class PickComboboxPage {
   protected readonly people = PEOPLE;
   protected readonly owner = signal<string | undefined>(REVIEWER.id);
+  protected readonly chosen = signal<string | undefined>(undefined);
   protected readonly empty = signal<string | undefined>(undefined);
   protected readonly loading = signal(false);
   protected readonly disabled = signal(false);

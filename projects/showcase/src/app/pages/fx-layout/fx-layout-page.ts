@@ -11,17 +11,23 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Layout transition" lede="Elements glide to their new place and size.">
-      <div class="fx-controls">
-        <button rubyButton variant="secondary" [icon]="rubyShuffle" (click)="shuffle()">Shuffle</button>
-        <button rubyButton variant="secondary" [icon]="rubyBell" (click)="open.set(!open())">Expand</button>
-      </div>
-
-      <sc-section>
+      <sc-section title="Reorder">
         <div class="demo">
+          <div class="actions">
+            <button rubyButton variant="secondary" [icon]="rubyShuffle" (click)="shuffle()">Shuffle</button>
+          </div>
           <div class="chips">
             @for (chip of chips(); track chip) {
               <span class="chip" rubyShape rubyLayer="-1" rubyLayout>{{ chip }}</span>
             }
+          </div>
+        </div>
+      </sc-section>
+
+      <sc-section title="Resize">
+        <div class="demo">
+          <div class="actions">
+            <button rubyButton variant="secondary" [icon]="rubyBell" (click)="open.set(!open())">Expand</button>
           </div>
           <div class="dock" [class.open]="open()">
             <div class="note" rubyShape rubyLayer="-1" rubyLayout>
@@ -40,7 +46,8 @@ const CHIPS = ['Design', 'Motion', 'Tokens', 'Icons', 'Shape', 'Docs', 'A11y'];
   styleUrls: ['../fx-shared/fx.scss'],
   styles: [
     `
-      .demo { display: flex; flex-direction: column; gap: 28px; width: 100%; }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .demo { display: flex; flex-direction: column; gap: 20px; width: 100%; }
       .chips { display: flex; flex-wrap: wrap; gap: 6px; }
       .chip { padding: 5px 12px; border-radius: var(--r); font-size: 13px; color: var(--fg-2); }
       .dock { display: flex; justify-content: flex-end; min-height: 64px; align-items: flex-start; }

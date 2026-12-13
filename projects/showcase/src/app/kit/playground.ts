@@ -9,12 +9,15 @@ function literal(input: string, value: unknown): string {
 
 /**
  * Writes the playground template with the current values in place of the bindings. A value that
- * still equals its starting value is left out, the way a reader would leave a default unset.
+ * still equals its starting value is left out, the way a reader would leave a default unset,
+ * unless its input is required.
  */
-export function playgroundCode(template: string, values: PlaygroundValues, defaults: PlaygroundValues): string {
+export function playgroundCode(
+  template: string, values: PlaygroundValues, defaults: PlaygroundValues, required: ReadonlySet<string> = new Set(),
+): string {
   return template.replace(BINDING, (binding, input: string, name: string) => {
     if (!(name in values)) return binding;
     const value = values[name];
-    return value === defaults[name] ? '' : literal(input, value);
+    return value === defaults[name] && !required.has(input) ? '' : literal(input, value);
   });
 }

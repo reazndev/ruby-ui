@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButtonSize, RubyHoldButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { rubyTrash2 } from '@reazndev/ruby-ui/icons';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-act-hold-button-page',
-  imports: [SC_KIT, RubyHoldButton, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyHoldButton, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Hold to confirm" lede="Hold until the sweep fills, then let go. At Instant speed it arms a second press.">
@@ -20,34 +22,13 @@ import { SC_KIT } from '../../kit/kit';
         <button rubyHoldButton disabled>Delete</button>
       </sc-section>
 
-      <sc-section title="Tweak">
+      <sc-section title="Playground" [values]="{ duration: duration(), size: size(), disabled: disabled() }">
         <div class="controls">
-          <ruby-segmented [value]="duration()" (valueChange)="duration.set($event ?? 1200)" aria-label="Duration">
-            <button [rubyToggle]="600">600 ms</button>
-            <button [rubyToggle]="1200">1200 ms</button>
-            <button [rubyToggle]="2000">2000 ms</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
-            <button rubyToggle="sm">Sm</button>
-            <button rubyToggle="md">Md</button>
-            <button rubyToggle="lg">Lg</button>
-          </ruby-segmented>
+          <label class="ctrl">Duration <ruby-select [options]="durationOptions" [value]="duration()" (valueChange)="duration.set($event ?? 1200)" aria-label="Duration" /></label>
+          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="tweak">
-          <div class="stage">
-            <button
-              rubyHoldButton
-              [duration]="duration()"
-              [size]="size()"
-              [disabled]="disabled()"
-              [icon]="trash"
-              (confirm)="done('Confirmed (' + duration() + 'ms)')"
-            >
-              Delete project
-            </button>
-          </div>
-        </div>
+        <button rubyHoldButton [duration]="duration()" [size]="size()" [disabled]="disabled()" [icon]="trash" (confirm)="done('Confirmed')">Delete project</button>
       </sc-section>
 
       <p class="log" aria-live="polite">{{ log() }}</p>
@@ -55,9 +36,6 @@ import { SC_KIT } from '../../kit/kit';
   `,
   styles: `
     .log { margin: 0; min-height: 1em; font-size: 12px; color: var(--fg-3); }
-    .tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-    .stage { display: flex; align-items: center; min-height: 44px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   `,
 })
 export class ActHoldButtonPage {
@@ -66,6 +44,8 @@ export class ActHoldButtonPage {
   protected readonly duration = signal(1200);
   protected readonly size = signal<RubyButtonSize>('md');
   protected readonly disabled = signal(false);
+  protected readonly durationOptions: RubyPickOption<number>[] = [600, 1200, 2000].map((value) => ({ value, label: `${value} ms` }));
+  protected readonly sizeOptions = pickOptions<RubyButtonSize>(['sm', 'md', 'lg']);
   private n = 0;
 
   protected done(what: string): void {

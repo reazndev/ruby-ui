@@ -20,15 +20,9 @@ import { ScReadout } from '../choice-shared/readout';
         </div>
       </sc-section>
 
-      <sc-section title="Playground">
-        <div class="controls">
-          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
-          <ruby-switch [(checked)]="long">Long label</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage rows">
-            <ruby-switch [(checked)]="on" [disabled]="off()">{{ long() ? longLabel : 'Auto-deploy' }}</ruby-switch>
-          </div>
+      <sc-section title="Long label">
+        <div class="rows">
+          <ruby-switch [checked]="true">{{ longLabel }}</ruby-switch>
         </div>
       </sc-section>
 
@@ -42,14 +36,21 @@ import { ScReadout } from '../choice-shared/readout';
           <sc-readout [value]="value()" />
         </div>
       </sc-section>
+      <sc-section title="Playground" [values]="{ disabled: disabled() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <div class="rows">
+          <ruby-switch [(checked)]="checked" [disabled]="disabled()">Auto-deploy</ruby-switch>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../choice-shared/choice.scss'],
 })
 export class ChoiceSwitchPage {
-  protected readonly on = signal(true);
-  protected readonly off = signal(false);
-  protected readonly long = signal(false);
+  protected readonly checked = signal(false);
+  protected readonly disabled = signal(false);
   protected readonly longLabel = 'Deploy every push to the main branch after checks pass';
 
   protected readonly sync = new FormControl(true);

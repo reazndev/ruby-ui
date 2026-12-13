@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RubySparkline } from '@reazndev/ruby-ui/data';
 import { SC_KIT } from '../../kit/kit';
 
@@ -11,13 +10,13 @@ const SERIES = [
 
 @Component({
   selector: 'sc-data-sparkline-page',
-  imports: [SC_KIT, RubySparkline, RubyButton],
+  imports: [SC_KIT, RubySparkline],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sparkline" lede="A trend in a line of text.">
       <sc-section title="Soft area">
         <div class="stats">
-          @for (s of stats(); track s.label) {
+          @for (s of stats; track s.label) {
             <div class="stat">
               <span class="label">{{ s.label }}</span>
               <span class="value">{{ s.value }}</span>
@@ -25,11 +24,10 @@ const SERIES = [
             </div>
           }
         </div>
-        <button rubyButton variant="secondary" (click)="shuffle()">Redraw</button>
       </sc-section>
       <sc-section title="Sizes">
-        <ruby-sparkline class="small" [values]="stats()[0].values" aria-label="Tokens trend, small" />
-        <ruby-sparkline class="large" [values]="stats()[2].values" aria-label="Sessions trend, large" />
+        <ruby-sparkline class="small" [values]="stats[0].values" aria-label="Tokens trend, small" />
+        <ruby-sparkline class="large" [values]="stats[2].values" aria-label="Sessions trend, large" />
       </sc-section>
     </sc-page>
   `,
@@ -44,17 +42,9 @@ const SERIES = [
   `,
 })
 export class DataSparklinePage {
-  private readonly series = signal(SERIES);
-  protected readonly stats = computed(() => {
-    const [a, b, c] = this.series();
-    return [
-      { label: 'Tokens', value: '1.4M', values: a, down: false },
-      { label: 'Latency', value: '220ms', values: b, down: true },
-      { label: 'Sessions', value: '106', values: c, down: false },
-    ];
-  });
-
-  protected shuffle(): void {
-    this.series.update((all) => all.map((s) => s.map((n) => Math.max(1, Math.round(n * (0.7 + Math.random() * 0.6))))));
-  }
+  protected readonly stats = [
+    { label: 'Tokens', value: '1.4M', values: SERIES[0], down: false },
+    { label: 'Latency', value: '220ms', values: SERIES[1], down: true },
+    { label: 'Sessions', value: '106', values: SERIES[2], down: false },
+  ];
 }

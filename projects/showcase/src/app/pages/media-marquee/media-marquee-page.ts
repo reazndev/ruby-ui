@@ -1,37 +1,43 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyBlockAlign, RubyBlockLayout, RubyLogoStrip, RubyQuotes } from '@reazndev/ruby-ui/blocks';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyLogoStrip, RubyQuotes } from '@reazndev/ruby-ui/blocks';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyImage, RubyMarquee } from '@reazndev/ruby-ui/media';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { LOGOS, QUOTES } from '../blk-shared/blk-data';
-import { ScBlockSettings } from '../blk-shared/blk-settings';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({
   selector: 'sc-media-marquee-page',
-  imports: [MEDIA_IMPORTS, RubyLogoStrip, RubyQuotes, ScBlockSettings, RubyMarquee, RubyImage, RubySegmented, RubyToggle, RubySwitch],
+  imports: [MEDIA_IMPORTS, RubyLogoStrip, RubyQuotes, RubyMarquee, RubyImage, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Marquee" lede="A looping row. Point at it to ease it to a stop; at Instant it holds still.">
-      <div class="controls">
-        <ruby-segmented [value]="pace()" (valueChange)="pace.set($event ?? 1)" aria-label="Speed">
-          <button [rubyToggle]="0.5">Slow</button>
-          <button [rubyToggle]="1">Normal</button>
-          <button [rubyToggle]="2">Fast</button>
-        </ruby-segmented>
-      </div>
-      <sc-block-settings [(layout)]="layout" [(align)]="align" />
-      <ruby-logo-strip eyebrow="Trusted by teams at" [layout]="layout()" [align]="align()" [speed]="36 * pace()" [logos]="logos" />
-      <ruby-quotes heading="Teams ship with it" [layout]="layout()" [align]="align()" [speed]="28 * pace()" [quotes]="quotes" />
-      <ruby-switch class="reverse" [(checked)]="reverse">Reverse rails and ticker</ruby-switch>
+      <sc-section title="Logo strip">
+        <ruby-logo-strip class="wide" eyebrow="Trusted by teams at" [logos]="logos" />
+      </sc-section>
+
+      <sc-section title="Logo strip, aside">
+        <ruby-logo-strip class="wide" eyebrow="Trusted by teams at" layout="aside" align="start" [logos]="logos" />
+      </sc-section>
+
+      <sc-section title="Quotes">
+        <ruby-quotes class="wide" heading="Teams ship with it" [quotes]="quotes" />
+      </sc-section>
+
+      <sc-section title="Quotes, aside">
+        <ruby-quotes class="wide" heading="Teams ship with it" layout="aside" align="start" [quotes]="quotes" />
+      </sc-section>
+
       <sc-versions>
         <sc-version name="rail" label="Card rail">
           <div class="rows">
-            <ruby-marquee class="wide" look="rail" [speed]="28 * pace()" [reverse]="reverse()">
+            <ruby-marquee class="wide" look="rail" [speed]="28">
               @for (c of covers; track c.src) {
                 <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
               }
             </ruby-marquee>
-            <ruby-marquee class="wide" look="rail" [speed]="28 * pace()" [reverse]="!reverse()">
+            <ruby-marquee class="wide" look="rail" [speed]="28" reverse>
               @for (c of covers.slice().reverse(); track c.src) {
                 <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
               }
@@ -39,20 +45,57 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
           </div>
         </sc-version>
         <sc-version name="tray" label="Ticker tray">
-          <ruby-marquee class="wide" look="tray" [speed]="44 * pace()" [reverse]="reverse()">
+          <ruby-marquee class="wide" look="tray" [speed]="44">
             @for (t of ticks; track t.label) {
               <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
             }
           </ruby-marquee>
         </sc-version>
       </sc-versions>
+
+      <sc-section title="Reverse">
+        <ruby-marquee class="wide" look="tray" reverse>
+          @for (t of ticks; track t.label) {
+            <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
+          }
+        </ruby-marquee>
+      </sc-section>
+
+      <sc-section title="Slow">
+        <ruby-marquee class="wide" look="tray" [speed]="15">
+          @for (t of ticks; track t.label) {
+            <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
+          }
+        </ruby-marquee>
+      </sc-section>
+
+      <sc-section title="Fast">
+        <ruby-marquee class="wide" look="tray" [speed]="100">
+          @for (t of ticks; track t.label) {
+            <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
+          }
+        </ruby-marquee>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ look: look(), speed: speed(), reverse: reverse() }">
+        <div class="controls">
+          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'strip')" aria-label="Look" /></label>
+          <label class="ctrl">Speed <ruby-select [options]="speedOptions" [value]="speed()" (valueChange)="speed.set($event ?? 40)" aria-label="Speed" /></label>
+          <ruby-switch [(checked)]="reverse">Reverse</ruby-switch>
+        </div>
+        <ruby-marquee class="wide" [look]="look()" [speed]="speed()" [reverse]="reverse()">
+          @for (t of ticks; track t.label) {
+            <span class="tick"><i [style.background]="t.color"></i>{{ t.label }}<b>{{ t.value }}</b></span>
+          }
+        </ruby-marquee>
+      </sc-section>
     </sc-page>
   `,
   styles: [
     MEDIA_STYLES,
     `
       .wide { width: 100%; }
-      .reverse { align-self: flex-start; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; }
       .rows { display: flex; flex-direction: column; gap: 10px; width: 100%; }
       .card { width: 116px; --r-card: 14px; }
       .tick { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--fg-2); white-space: nowrap; }
@@ -62,13 +105,14 @@ import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
   ],
 })
 export class MediaMarqueePage {
-  protected readonly pace = signal(1);
+  protected readonly look = signal<'strip' | 'rail' | 'tray'>('strip');
+  protected readonly speed = signal(40);
+  protected readonly lookOptions = pickOptions<'strip' | 'rail' | 'tray'>(['strip', 'rail', 'tray']);
+  protected readonly speedOptions = [15, 40, 100].map((value) => ({ value, label: String(value) }));
   protected readonly reverse = signal(false);
   protected readonly covers = COVERS;
   protected readonly logos = LOGOS;
   protected readonly quotes = QUOTES;
-  protected readonly layout = signal<RubyBlockLayout>('stacked');
-  protected readonly align = signal<RubyBlockAlign>('center');
   protected readonly ticks = [
     { label: 'Build', value: '1.2s', color: 'var(--success)' },
     { label: 'Bundle', value: '48 kB', color: 'var(--info)' },

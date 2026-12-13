@@ -1,23 +1,30 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
+import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-text-loop-page',
-  imports: [FX_IMPORTS, RubyTextLoop, RubySegmented, RubyToggle],
+  imports: [FX_IMPORTS, RubyTextLoop, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Text loop" lede="Words cycle in place; the width follows.">
-      <div class="fx-controls">
-        <ruby-segmented aria-label="Interval" [value]="'' + interval()" (valueChange)="$event && interval.set(+$event)">
-          <button rubyToggle="1400">1.4 s</button>
-          <button rubyToggle="2600">2.6 s</button>
-          <button rubyToggle="4000">4.0 s</button>
-        </ruby-segmented>
-      </div>
+      <sc-section title="Default">
+        <p class="line">Feels <ruby-text-loop class="word" [words]="words" /></p>
+      </sc-section>
 
-      <sc-section>
+      <sc-section title="Fast">
+        <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="1400" /></p>
+      </sc-section>
+
+      <sc-section title="Slow">
+        <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="4000" /></p>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ interval: interval() }">
+        <div class="controls">
+          <label class="ctrl">Interval <ruby-select [options]="intervalOptions" [value]="interval()" (valueChange)="interval.set($event ?? 2600)" aria-label="Interval" /></label>
+        </div>
         <p class="line">Feels <ruby-text-loop class="word" [words]="words" [interval]="interval()" /></p>
       </sc-section>
     </sc-page>
@@ -33,4 +40,5 @@ import { FX_IMPORTS } from '../fx-shared/fx';
 export class FxTextLoopPage {
   protected readonly words = ['tactile', 'quick', 'quiet', 'precise', 'yours'];
   protected readonly interval = signal(2600);
+  protected readonly intervalOptions: RubyPickOption<number>[] = [1400, 2600, 4000].map((value) => ({ value, label: `${value} ms` }));
 }

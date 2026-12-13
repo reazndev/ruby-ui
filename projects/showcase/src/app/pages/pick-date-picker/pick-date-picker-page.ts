@@ -3,16 +3,17 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { RubyDatePicker, RubyDatePickerLook } from '@reazndev/ruby-ui/pickers';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyDatePicker, RubyDatePickerLook, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 const today = new Date();
 
 @Component({
   selector: 'sc-pick-date-picker-page',
-  imports: [SC_KIT, RubyDatePicker, DatePipe, RubyButton, ReactiveFormsModule, ScReadout, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyDatePicker, DatePipe, RubyButton, ReactiveFormsModule, ScReadout, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Date picker" lede="A field that opens a calendar. A sheet on phones.">
@@ -37,24 +38,14 @@ const today = new Date();
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'presets')" aria-label="Look">
-            <button rubyToggle="presets">Presets</button>
-            <button rubyToggle="field">Field</button>
-            <button rubyToggle="segments">Segments</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on">
-            <button [rubyToggle]="1">Monday</button>
-            <button [rubyToggle]="7">Sunday</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <ruby-date-picker [look]="look()" [firstDayOfWeek]="firstDay()" [disabled]="disabled()" [(date)]="tweaked" aria-label="Due date" />
-          </div>
-        </div>
+      <sc-section title="Week starts on Sunday">
+        <ruby-date-picker [firstDayOfWeek]="7" [(date)]="sunday" placeholder="Due date" aria-label="Due date" />
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <ruby-date-picker disabled [date]="b()" aria-label="Due date" />
+        <ruby-date-picker look="field" disabled [date]="b()" aria-label="Due date" />
+        <ruby-date-picker look="segments" disabled [date]="c()" aria-label="Due date" />
       </sc-section>
 
       <sc-section title="Form control">
@@ -63,6 +54,15 @@ const today = new Date();
           <sc-readout [value]="value()" />
           <button rubyButton (click)="toggle()">{{ due.disabled ? 'Enable' : 'Disable' }}</button>
         </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ look: look(), firstDay: firstDay(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'presets')" aria-label="Look" /></label>
+          <label class="ctrl">First day <ruby-select [options]="dayOptions" [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-date-picker [look]="look()" [firstDayOfWeek]="firstDay()" [disabled]="disabled()" [(date)]="tweaked" placeholder="Due date" aria-label="Due date" />
       </sc-section>
     </sc-page>
   `,
@@ -73,6 +73,9 @@ export class PickDatePickerPage {
   protected readonly b = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3));
   protected readonly c = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate()));
 
+  protected readonly sunday = signal<Date | undefined>(undefined);
+  protected readonly lookOptions = pickOptions<RubyDatePickerLook>(['presets', 'field', 'segments']);
+  protected readonly dayOptions: RubyPickOption<1 | 7>[] = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
   protected readonly tweaked = signal<Date | undefined>(undefined);
   protected readonly look = signal<RubyDatePickerLook>('presets');
   protected readonly firstDay = signal<1 | 7>(1);

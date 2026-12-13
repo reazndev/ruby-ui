@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAvatar, RubyAvatarGroup, RubyAvatarPerson, RubyAvatarStatus } from '@reazndev/ruby-ui/display';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+
 import { TEAM } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 const PHOTOS: Record<number, string> = { 1: 'demo/pixel-orbs.jpg', 3: 'demo/pixel-dunes.jpg' };
 const CREW: RubyAvatarPerson[] = TEAM.slice(0, 12).map(({ name }, i) => ({ name, src: PHOTOS[i] }));
@@ -9,7 +12,7 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
 
 @Component({
   selector: 'sc-disp-avatar-page',
-  imports: [DISP_IMPORTS, RubyAvatar, RubyAvatarGroup],
+  imports: [DISP_IMPORTS, RubyAvatar, RubyAvatarGroup, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Avatar" lede="Picture or initials; the status dot sits in a cut-out.">
@@ -29,32 +32,30 @@ const STATUSES: RubyAvatarStatus[] = ['online', 'away', 'busy', 'offline', 'onli
       </sc-section>
 
       <sc-section title="Group: hover or tab in to fan out">
+        <div class="groups">
+          <ruby-avatar-group [people]="crew.slice(0, 5)" [total]="13" [size]="40" />
+        </div>
+      </sc-section>
+
+      <sc-section title="Group without a count">
+        <div class="groups">
+          <ruby-avatar-group [people]="crew.slice(0, 5)" [size]="40" />
+        </div>
+      </sc-section>
+
+      <sc-section title="Group sizes">
+        <div class="groups">
+          <ruby-avatar-group [people]="crew.slice(0, 2)" [size]="32" />
+          <ruby-avatar-group [people]="crew" [total]="40" [size]="28" />
+        </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ size: size(), shape: shape() }">
         <div class="controls">
-          <label class="ctrl">
-            <span>People</span>
-            <ruby-segmented [value]="count()" (valueChange)="count.set($event ?? 5)" aria-label="People">
-              @for (n of counts; track n) {
-                <button [rubyToggle]="n">{{ n }}</button>
-              }
-            </ruby-segmented>
-          </label>
-          <label class="ctrl">
-            <span>Size</span>
-            <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 40)" aria-label="Size">
-              @for (s of groupSizes; track s) {
-                <button [rubyToggle]="s">{{ s }}</button>
-              }
-            </ruby-segmented>
-          </label>
-          <ruby-switch [checked]="more()" (checkedChange)="more.set($event)">More count</ruby-switch>
+          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 36)" aria-label="Size" /></label>
+          <label class="ctrl">Shape <ruby-select [options]="shapeOptions" [value]="shape()" (valueChange)="shape.set($event ?? 'circle')" aria-label="Shape" /></label>
         </div>
-        <div class="stack">
-          <div class="groups">
-            <ruby-avatar-group [people]="shown()" [total]="more() ? shown().length + 8 : 0" [size]="size()" />
-            <ruby-avatar-group [people]="crew.slice(0, 2)" [size]="32" />
-            <ruby-avatar-group [people]="crew" [total]="40" [size]="28" />
-          </div>
-        </div>
+        <ruby-avatar name="Toni Ruby" [size]="size()" [shape]="shape()" />
       </sc-section>
     </sc-page>
   `,
@@ -64,10 +65,8 @@ export class DispAvatarPage {
   protected readonly people = STATUSES.map((status, i) => ({ ...CREW[i], status }));
   protected readonly crew = CREW;
   protected readonly sizes = [24, 32, 40, 56, 72];
-  protected readonly counts = [2, 5, 12];
-  protected readonly groupSizes = [24, 32, 40, 56];
-  protected readonly count = signal(5);
-  protected readonly size = signal(40);
-  protected readonly more = signal(true);
-  protected readonly shown = computed(() => CREW.slice(0, this.count()));
+  protected readonly size = signal(36);
+  protected readonly shape = signal<'circle' | 'square'>('circle');
+  protected readonly sizeOptions = [24, 32, 36, 44, 56, 72].map((value) => ({ value, label: `${value}` }));
+  protected readonly shapeOptions = pickOptions<'circle' | 'square'>(['circle', 'square']);
 }

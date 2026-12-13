@@ -1,13 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { RubyListbox, RubyListboxLook } from '@reazndev/ruby-ui/pickers';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyListbox, RubyListboxLook, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
+import { pickOptions } from '../pixel-shared/pixel-shared';
+
+type ListboxMode = 'single' | 'multiple';
 
 @Component({
   selector: 'sc-pick-listbox-page',
-  imports: [SC_KIT, RubyListbox, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyListbox, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Listbox" lede="One highlight slides between rows and follows the pointer.">
@@ -26,27 +29,6 @@ import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'thumb')" aria-label="Look">
-            <button rubyToggle="thumb">Thumb</button>
-            <button rubyToggle="pill">Pill</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="multiple">Several</ruby-switch>
-          <ruby-switch [(checked)]="long">Long list</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            @if (multiple()) {
-              <ruby-listbox class="wide" [look]="look()" mode="multiple" [disabled]="disabled()" [options]="long() ? people : labels" [(value)]="tweakedMany" aria-label="Demo" />
-            } @else {
-              <ruby-listbox class="wide" [look]="look()" [disabled]="disabled()" [options]="long() ? people : labels" [(value)]="tweakedOne" aria-label="Demo" />
-            }
-          </div>
-        </div>
-      </sc-section>
-
       <sc-section title="Several choices">
         <ruby-listbox class="wide" mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
         <ruby-listbox class="wide" look="pill" mode="multiple" [options]="labels" [(value)]="picked" aria-label="Labels" />
@@ -61,6 +43,15 @@ import { LABELS, PEOPLE, STATUSES } from '../pick-shared/data';
         <ruby-listbox class="wide" disabled [options]="statuses" [value]="status()" aria-label="Status" />
         <ruby-listbox class="wide" look="pill" disabled [options]="statuses" [value]="status2()" aria-label="Status" />
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ look: look(), mode: mode(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Look <ruby-select [options]="lookOptions" [value]="look()" (valueChange)="look.set($event ?? 'thumb')" aria-label="Look" /></label>
+          <label class="ctrl">Mode <ruby-select [options]="modeOptions" [value]="mode()" (valueChange)="mode.set($event ?? 'single')" aria-label="Mode" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-listbox class="wide" [look]="look()" [mode]="mode()" [disabled]="disabled()" [options]="labels" [(value)]="tweaked" aria-label="Labels" />
+      </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
@@ -74,10 +65,10 @@ export class PickListboxPage {
   protected readonly picked = signal(['bug', 'design']);
   protected readonly person = signal([REVIEWER.id]);
 
-  protected readonly tweakedOne = signal<string[]>([]);
-  protected readonly tweakedMany = signal<string[]>([]);
+  protected readonly tweaked = signal<string[]>([]);
   protected readonly look = signal<RubyListboxLook>('thumb');
-  protected readonly multiple = signal(false);
-  protected readonly long = signal(false);
+  protected readonly mode = signal<ListboxMode>('single');
+  protected readonly lookOptions = pickOptions<RubyListboxLook>(['thumb', 'pill']);
+  protected readonly modeOptions = pickOptions<ListboxMode>(['single', 'multiple']);
   protected readonly disabled = signal(false);
 }

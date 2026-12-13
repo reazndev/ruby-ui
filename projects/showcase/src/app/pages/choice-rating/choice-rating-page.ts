@@ -2,27 +2,16 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyRating, RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyNumberField } from '@reazndev/ruby-ui/fields';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 
 @Component({
   selector: 'sc-choice-rating-page',
-  imports: [SC_KIT, RubyRating, RubyNumberField, RubySwitch, ReactiveFormsModule, ScReadout],
+  imports: [SC_KIT, RubyRating, RubySwitch, RubySelect, ReactiveFormsModule, ScReadout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Rating" lede="The filled pills fuse into one; hover to preview and the pill stretches to follow.">
-      <sc-section title="Playground">
-        <div class="row controls">
-          <ruby-number-field class="count" [(value)]="count" [min]="1" [max]="12" aria-label="Count" />
-          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="col">
-          <ruby-rating [(value)]="score" [count]="count() ?? 5" [readonly]="readonly()" [disabled]="disabled()" aria-label="Playground rating" />
-        </div>
-      </sc-section>
-
       <sc-section title="Pill meter">
         <div class="col">
           <ruby-rating [value]="3" aria-label="Rating" />
@@ -37,19 +26,35 @@ import { ScReadout } from '../choice-shared/readout';
         </div>
       </sc-section>
 
+      <sc-section title="Custom count">
+        <div class="col">
+          <ruby-rating [value]="2" count="3" aria-label="Rating out of three" />
+          <ruby-rating [value]="7" count="10" aria-label="Rating out of ten" />
+        </div>
+      </sc-section>
+
       <sc-section title="Form control">
         <div class="col">
           <ruby-rating count="6" [formControl]="effort" aria-label="Effort" />
           <sc-readout [value]="value()" />
         </div>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ score: score(), count: count(), readonly: readonly(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Count <ruby-select [options]="countOptions" [value]="count()" (valueChange)="count.set($event ?? 5)" aria-label="Count" /></label>
+          <ruby-switch [(checked)]="readonly">Read only</ruby-switch>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-rating [(value)]="score" [count]="count()" [readonly]="readonly()" [disabled]="disabled()" aria-label="Rating" />
+      </sc-section>
     </sc-page>
   `,
   styleUrls: ['../choice-shared/choice.scss'],
-  styles: `.count { width: 140px; }`,
 })
 export class ChoiceRatingPage {
-  protected readonly count = signal<number | null>(5);
+  protected readonly count = signal(5)
+  protected readonly countOptions = [3, 5, 7, 10].map((value) => ({ value, label: String(value) }));
   protected readonly score = signal(3);
   protected readonly readonly = signal(false);
   protected readonly disabled = signal(false);

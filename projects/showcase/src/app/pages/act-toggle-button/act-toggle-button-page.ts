@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButtonSize, RubyToggleButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   rubyBell,
   rubyBellOff,
@@ -10,11 +10,13 @@ import {
   rubyItalic,
   rubyUnderline,
 } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-act-toggle-button-page',
-  imports: [SC_KIT, RubyToggleButton, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyToggleButton, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Toggle button" lede="Off is a ghost; on rises into a +1 control cap.">
@@ -32,42 +34,16 @@ import { SC_KIT } from '../../kit/kit';
         <button rubyToggleButton disabled [selected]="true" [icon]="eye">Hide</button>
       </sc-section>
 
-      <sc-section title="Tweak">
+      <sc-section title="Playground" [values]="{ selected: selected(), size: size(), iconOnly: iconOnly(), disabled: disabled() }">
         <div class="controls">
-          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
-            <button rubyToggle="sm">Sm</button>
-            <button rubyToggle="md">Md</button>
-            <button rubyToggle="lg">Lg</button>
-          </ruby-segmented>
+          <label class="ctrl">Size <ruby-select [options]="sizeOptions" [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size" /></label>
           <ruby-switch [(checked)]="selected">Selected</ruby-switch>
           <ruby-switch [(checked)]="iconOnly">Icon only</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="tweak">
-          <div class="stage">
-            <button
-              rubyToggleButton
-              [(selected)]="selected"
-              [size]="size()"
-              [iconOnly]="iconOnly()"
-              [disabled]="disabled()"
-              [icon]="bell"
-              [iconOn]="bellOff"
-              aria-label="Mute notifications"
-            >
-              @if (!iconOnly()) {
-                Mute
-              }
-            </button>
-          </div>
-        </div>
+        <button rubyToggleButton [(selected)]="selected" [size]="size()" [iconOnly]="iconOnly()" [disabled]="disabled()" [icon]="bell" [iconOn]="bellOff" aria-label="Mute notifications">Mute</button>
       </sc-section>
     </sc-page>
-  `,
-  styles: `
-    .tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-    .stage { display: flex; align-items: center; min-height: 44px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   `,
 })
 export class ActToggleButtonPage {
@@ -83,4 +59,5 @@ export class ActToggleButtonPage {
   protected readonly size = signal<RubyButtonSize>('md');
   protected readonly iconOnly = signal(false);
   protected readonly disabled = signal(false);
+  protected readonly sizeOptions = pickOptions<RubyButtonSize>(['sm', 'md', 'lg']);
 }

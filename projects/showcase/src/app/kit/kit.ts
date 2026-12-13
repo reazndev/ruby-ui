@@ -105,12 +105,14 @@ export class ScPage {
     .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .aside { order: -1; }
     .aside ::ng-deep > .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    /* A labelled control: <label class="ctrl">Size <ruby-select … /></label>. */
+    .aside ::ng-deep > .controls > .ctrl { display: inline-flex; align-items: center; gap: 10px; }
     /* Wide windows have room for the controls in the margin beside the column. */
     @media (min-width: 1600px) {
       .layout { position: relative; }
-      .aside { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
+      .aside { position: absolute; inset-block: 0; left: calc(100% + 24px); width: 180px; }
       .aside ::ng-deep > .controls { position: sticky; top: 96px; flex-direction: column; align-items: stretch; gap: 14px; }
-      .aside ::ng-deep > .controls > ruby-switch { display: flex; }
+      .aside ::ng-deep > .controls > :is(ruby-switch, .ctrl) { display: flex; justify-content: space-between; }
     }
   `,
 })
@@ -126,7 +128,8 @@ export class ScSection {
     const values = this.values();
     if (!values || !example?.playground) return example;
     this.defaults ??= values;
-    return { html: playgroundCode(example.playground, values, this.defaults), ts: example.ts };
+    const required = new Set(this.page?.doc()?.api?.flatMap((group) => group.members).filter((m) => m.required).map((m) => m.name));
+    return { html: playgroundCode(example.playground, values, this.defaults, required), ts: example.ts };
   });
 }
 

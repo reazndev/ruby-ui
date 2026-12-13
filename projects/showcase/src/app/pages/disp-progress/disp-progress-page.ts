@@ -1,48 +1,53 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyProgress } from '@reazndev/ruby-ui/display';
-import { rubyLoader, rubyMinus, rubyPlus } from '@reazndev/ruby-ui/icons';
+import { RubyProgress, RubyProgressVariant } from '@reazndev/ruby-ui/display';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-disp-progress-page',
-  imports: [LAY_IMPORTS, RubyProgress],
+  imports: [LAY_IMPORTS, RubyProgress, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Progress" lede="Track −1, ruby fill. No value means indeterminate.">
-      <div class="controls">
-        <button rubyIconButton round variant="secondary" [icon]="rubyMinus" aria-label="Less" (click)="step(-15)"></button>
-        <button rubyIconButton round variant="secondary" [icon]="rubyPlus" aria-label="More" (click)="step(15)"></button>
-        <button rubyButton [icon]="rubyLoader" [attr.aria-pressed]="value() === null" (click)="toggle()">Indeterminate</button>
-      </div>
-      <sc-versions>
-        <sc-version name="bar" label="Well bar · default">
-          <div class="demo col">
-            <ruby-progress [value]="value()" aria-label="Upload" />
-            <ruby-progress [value]="value()" aria-label="Upload" style="--track-h: 4px" />
-          </div>
-        </sc-version>
-        <sc-version name="ring" label="Ring">
-          <ruby-progress variant="ring" [value]="value()" [size]="72" showValue aria-label="Upload" />
-          <ruby-progress variant="ring" [value]="value()" [size]="28" aria-label="Upload" />
-        </sc-version>
-      </sc-versions>
+      <sc-section title="Bar">
+        <div class="col">
+          <ruby-progress [value]="45" aria-label="Upload" />
+          <ruby-progress [value]="45" aria-label="Upload" style="--track-h: 4px" />
+        </div>
+      </sc-section>
+
+      <sc-section title="Ring">
+        <ruby-progress variant="ring" [value]="45" [size]="72" showValue aria-label="Upload" />
+        <ruby-progress variant="ring" [value]="45" [size]="28" aria-label="Upload" />
+      </sc-section>
+
+      <sc-section title="Indeterminate">
+        <div class="col">
+          <ruby-progress aria-label="Upload" />
+        </div>
+        <ruby-progress variant="ring" [size]="28" aria-label="Upload" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ value: value(), variant: variant(), showValue: showValue() }">
+        <div class="controls">
+          <label class="ctrl">Value <ruby-select [options]="valueOptions" [value]="value()" (valueChange)="value.set($event ?? 45)" aria-label="Value" /></label>
+          <label class="ctrl">Variant <ruby-select [options]="variantOptions" [value]="variant()" (valueChange)="variant.set($event ?? 'bar')" aria-label="Variant" /></label>
+          <ruby-switch [(checked)]="showValue">Show value</ruby-switch>
+        </div>
+        <div class="col">
+          <ruby-progress [value]="value()" [variant]="variant()" [showValue]="showValue()" aria-label="Upload" />
+        </div>
+      </sc-section>
     </sc-page>
   `,
-  styles: [LAY_STYLES, `.col { display: grid; gap: 18px; }`],
+  styles: [LAY_STYLES, `.col { display: grid; gap: 18px; width: 320px; max-width: 100%; }`],
 })
 export class DispProgressPage {
-  protected readonly value = signal<number | null>(45);
-  private last = 45;
-  protected readonly rubyMinus = rubyMinus;
-  protected readonly rubyPlus = rubyPlus;
-  protected readonly rubyLoader = rubyLoader;
-
-  protected step(by: number): void {
-    this.last = Math.max(0, Math.min(100, (this.value() ?? this.last) + by));
-    this.value.set(this.last);
-  }
-
-  protected toggle(): void {
-    this.value.set(this.value() === null ? this.last : null);
-  }
+  protected readonly value = signal(45);
+  protected readonly variant = signal<RubyProgressVariant>('bar');
+  protected readonly showValue = signal(false);
+  protected readonly valueOptions = [0, 25, 45, 75, 100].map((value) => ({ value, label: String(value) }));
+  protected readonly variantOptions = pickOptions<RubyProgressVariant>(['bar', 'ring']);
 }

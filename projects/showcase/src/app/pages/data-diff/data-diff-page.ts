@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyDiffLayout, RubyDiffView } from '@reazndev/ruby-ui/data';
 import { SC_KIT } from '../../kit/kit';
 
@@ -18,7 +18,7 @@ const PATCH = `
 
 @Component({
   selector: 'sc-data-diff-page',
-  imports: [SC_KIT, RubyDiffView, RubySegmented, RubySwitch, RubyToggle],
+  imports: [SC_KIT, RubyDiffView, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Diff view" lede="What changed, line by line.">
@@ -28,15 +28,17 @@ const PATCH = `
       <sc-section title="Split">
         <ruby-diff class="demo" filename="clamp.ts" view="split" [diff]="patch" />
       </sc-section>
-      <sc-section title="Try it">
+      <sc-section title="Without a file name">
+        <ruby-diff class="demo" [diff]="patch" />
+      </sc-section>
+      <sc-section title="Playground" [values]="{ view: view() }">
         <div class="controls">
           <ruby-segmented [value]="view()" (valueChange)="view.set($event ?? 'unified')" aria-label="View">
             <button rubyToggle="unified">Unified</button>
             <button rubyToggle="split">Split</button>
           </ruby-segmented>
-          <ruby-switch [checked]="named()" (checkedChange)="named.set($event)">File name</ruby-switch>
         </div>
-        <ruby-diff class="demo" [filename]="named() ? 'clamp.ts' : undefined" [view]="view()" [diff]="patch" />
+        <ruby-diff class="demo" filename="clamp.ts" [view]="view()" [diff]="patch" />
       </sc-section>
     </sc-page>
   `,
@@ -47,6 +49,5 @@ const PATCH = `
 })
 export class DataDiffPage {
   protected readonly patch = PATCH;
-  protected readonly view = signal<RubyDiffLayout>('split');
-  protected readonly named = signal(true);
+  protected readonly view = signal<RubyDiffLayout>('unified');
 }

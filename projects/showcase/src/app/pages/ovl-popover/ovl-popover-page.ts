@@ -1,13 +1,16 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { rubyCopy, rubyLink, rubySettings, rubyShare, rubyUserPlus } from '@reazndev/ruby-ui/icons';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyPopover, RubyPopoverTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 
 @Component({
   selector: 'sc-ovl-popover-page',
-  imports: [SC_KIT, RubyButton, RubyIconButton, RubyPopover, RubyPopoverTrigger],
+  imports: [SC_KIT, RubyButton, RubyIconButton, RubyPopover, RubyPopoverTrigger, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Popover" lede="The panel opens from its trigger.">
@@ -25,6 +28,22 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
             <button rubyButton variant="ghost" [rubyPopoverTrigger]="sidePanel" [rubyPopoverTriggerPlacement]="side">{{ side }}</button>
           }
         </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Placement <ruby-select [options]="placementOptions" [value]="placement()" (valueChange)="placement.set($event ?? 'bottom')" aria-label="Placement" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <button rubyButton [rubyPopoverTrigger]="playPanel" [rubyPopoverTriggerPlacement]="placement()" [rubyPopoverTriggerDisabled]="disabled()">Share</button>
+        <ng-template #playPanel>
+          <ruby-popover>
+            <div class="stack">
+              <p class="title">Share project</p>
+              <p class="muted">Anyone with the link can view.</p>
+            </div>
+          </ruby-popover>
+        </ng-template>
       </sc-section>
     </sc-page>
 
@@ -63,6 +82,9 @@ import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 })
 export class OvlPopoverPage {
   protected readonly sides = ['top', 'right', 'bottom', 'left'] as const;
+  protected readonly placement = signal<(typeof this.sides)[number]>('bottom');
+  protected readonly disabled = signal(false);
+  protected readonly placementOptions = pickOptions(['top', 'right', 'bottom', 'left'] as const);
   protected readonly share = rubyShare;
   protected readonly settings = rubySettings;
   protected readonly invite = rubyUserPlus;

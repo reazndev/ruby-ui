@@ -1,3 +1,4 @@
+import type { NgpPlacement } from 'ng-primitives/portal';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
 import { RubyKbd } from '@reazndev/ruby-ui/fields';
@@ -15,12 +16,15 @@ import {
   rubyStar,
   rubyTrash2,
 } from '@reazndev/ruby-ui/icons';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-ovl-menu-page',
-  imports: [SC_KIT, RubyMenuImports, RubyButton, RubyIconButton, RubyIcon, RubyKbd],
+  imports: [SC_KIT, RubyMenuImports, RubyButton, RubyIconButton, RubyIcon, RubyKbd, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Menu" lede="The highlight follows the pointer to the nearest item. A submenu grows out of its row as part of the same surface.">
@@ -36,6 +40,22 @@ import { SC_KIT } from '../../kit/kit';
         <div class="end">
           <button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="leftward" rubyMenuTriggerPlacement="bottom-end">Move</button>
         </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Placement <ruby-select [options]="placementOptions" [value]="placement()" (valueChange)="placement.set($event ?? 'bottom-start')" aria-label="Placement" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <button rubyButton [iconEnd]="chevronDown" [rubyMenuTrigger]="playMenu" [rubyMenuTriggerPlacement]="placement()" [rubyMenuTriggerDisabled]="disabled()">Actions</button>
+        <ng-template #playMenu>
+          <ruby-menu>
+            <button rubyMenuItem><ruby-icon [icon]="pencil" />Rename</button>
+            <button rubyMenuItem><ruby-icon [icon]="copy" />Duplicate</button>
+            <hr />
+            <button rubyMenuItem danger><ruby-icon [icon]="trash" />Delete</button>
+          </ruby-menu>
+        </ng-template>
       </sc-section>
     </sc-page>
 
@@ -109,6 +129,9 @@ import { SC_KIT } from '../../kit/kit';
   `,
 })
 export class OvlMenuPage {
+  protected readonly placement = signal<NgpPlacement>('bottom-start');
+  protected readonly disabled = signal(false);
+  protected readonly placementOptions = pickOptions<NgpPlacement>(['top-start', 'top-end', 'bottom-start', 'bottom-end', 'right-start', 'left-start']);
   protected readonly starred = signal(true);
   protected readonly pinned = signal(false);
   protected readonly sort = signal('updated');

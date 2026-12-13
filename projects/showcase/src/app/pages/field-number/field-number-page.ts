@@ -1,12 +1,15 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySelect, RubyPickOption } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { RubyNumberField, RubyNumberFieldButtons } from '@reazndev/ruby-ui/fields';
 import { rubyUsers } from '@reazndev/ruby-ui/icons';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 @Component({
   selector: 'sc-field-number-page',
-  imports: [FIELD_IMPORTS, RubyNumberField],
+  imports: [FIELD_IMPORTS, RubyNumberField, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Number field" lede="Arrow keys step, Shift steps by ten. Digits roll.">
@@ -65,11 +68,21 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
           </div>
         </sc-section>
       }
+
+      <sc-section title="Playground" [values]="{ buttons: buttons(), step: step(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Buttons <ruby-select [options]="buttonOptions" [value]="buttons()" (valueChange)="buttons.set($event ?? 'split')" aria-label="Buttons" /></label>
+          <label class="ctrl">Step <ruby-select [options]="stepOptions" [value]="step()" (valueChange)="step.set($event ?? 1)" aria-label="Step" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-number-field [buttons]="buttons()" [step]="step()" [disabled]="disabled()" [(value)]="amount" [min]="0" aria-label="Amount" />
+      </sc-section>
     </sc-page>
   `,
   styles: [
     FIELD_STYLES,
     `
+      .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
       .narrow { max-width: 180px; }
       .unit { color: var(--fg-3); font-size: 13px; }
     `,
@@ -77,6 +90,12 @@ import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 })
 export class FieldNumberPage {
   protected readonly placements: RubyNumberFieldButtons[] = ['split', 'start', 'end'];
+  protected readonly buttons = signal<RubyNumberFieldButtons>('split');
+  protected readonly step = signal(1);
+  protected readonly disabled = signal(false);
+  protected readonly amount = signal<number | null>(8);
+  protected readonly buttonOptions = pickOptions(this.placements);
+  protected readonly stepOptions: RubyPickOption<number>[] = [1, 5, 10].map((value) => ({ value, label: String(value) }));
   protected readonly seats = signal<number | null>(12);
   protected readonly qty = signal<number | null>(2);
   protected readonly opacity = signal<number | null>(64);

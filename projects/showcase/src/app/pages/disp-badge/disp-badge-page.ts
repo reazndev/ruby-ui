@@ -1,24 +1,26 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
-import { rubyBell, rubyMinus, rubyPlus } from '@reazndev/ruby-ui/icons';
+import { rubyBell } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({
   selector: 'sc-disp-badge-page',
-  imports: [LAY_IMPORTS, RubyBadge],
+  imports: [LAY_IMPORTS, RubyBadge, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Badge" lede="A raised pill for a count or a status. Counts roll.">
-      <div class="controls">
-        <button rubyIconButton round variant="secondary" [icon]="rubyMinus" aria-label="Fewer" (click)="count.set(count() > 0 ? count() - 1 : 0)"></button>
-        <button rubyIconButton round variant="secondary" [icon]="rubyPlus" aria-label="More" (click)="count.set(count() + 1)"></button>
-        <button rubyButton (click)="count.set(count() + 40)">+40</button>
-      </div>
-
       <sc-section title="Counts">
         @for (t of tones; track t.tone) {
-          <ruby-badge [tone]="t.tone" [count]="count()" />
+          <ruby-badge [tone]="t.tone" [count]="8" />
         }
+      </sc-section>
+
+      <sc-section title="Large counts">
+        <ruby-badge tone="accent" [count]="99" />
+        <ruby-badge tone="accent" [count]="120" />
+        <ruby-badge tone="accent" [count]="120" [max]="999" />
       </sc-section>
 
       <sc-section title="Status">
@@ -28,8 +30,16 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
       </sc-section>
 
       <sc-section title="On an icon">
-        <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="count()" /></span>
-        <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="count() + 120" /></span>
+        <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="8" /></span>
+        <span class="bell"><ruby-icon [icon]="rubyBell" /><ruby-badge class="on-icon" tone="accent" [count]="128" /></span>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ tone: tone(), max: max() }">
+        <div class="controls">
+          <label class="ctrl">Tone <ruby-select [options]="toneOptions" [value]="tone()" (valueChange)="tone.set($event ?? 'neutral')" aria-label="Tone" /></label>
+          <label class="ctrl">Max <ruby-select [options]="maxOptions" [value]="max()" (valueChange)="max.set($event ?? 99)" aria-label="Max" /></label>
+        </div>
+        <ruby-badge [count]="120" [tone]="tone()" [max]="max()" />
       </sc-section>
     </sc-page>
   `,
@@ -42,7 +52,9 @@ import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
   ],
 })
 export class DispBadgePage {
-  protected readonly count = signal(8);
+  protected readonly tone = signal<RubyTone>('neutral');
+  protected readonly max = signal(99);
+  protected readonly maxOptions = [9, 99, 999].map((value) => ({ value, label: `${value}` }));
   protected readonly tones: { tone: RubyTone; label: string }[] = [
     { tone: 'neutral', label: 'Draft' },
     { tone: 'accent', label: 'New' },
@@ -51,7 +63,6 @@ export class DispBadgePage {
     { tone: 'info', label: 'Queued' },
     { tone: 'danger', label: 'Failed' },
   ];
+  protected readonly toneOptions = pickOptions<RubyTone>(['neutral', 'accent', 'success', 'warning', 'info', 'danger']);
   protected readonly rubyBell = rubyBell;
-  protected readonly rubyMinus = rubyMinus;
-  protected readonly rubyPlus = rubyPlus;
 }

@@ -1,22 +1,15 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyProgressiveBlur } from '@reazndev/ruby-ui/effects';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({
   selector: 'sc-fx-progressive-blur-page',
-  imports: [FX_IMPORTS, RubyProgressiveBlur, RubySegmented, RubyToggle],
+  imports: [FX_IMPORTS, RubyProgressiveBlur, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Progressive blur" lede="A blur that deepens toward any edge: top, bottom, left or right.">
-      <div class="fx-controls">
-        <ruby-segmented aria-label="Blur strength" [value]="'' + blur()" (valueChange)="$event && blur.set(+$event)">
-          <button rubyToggle="6">6 px</button>
-          <button rubyToggle="12">12 px</button>
-          <button rubyToggle="20">20 px</button>
-        </ruby-segmented>
-      </div>
-
       <sc-section title="Top and bottom">
         <div class="frame">
           <div class="scroll" tabindex="0" aria-label="Changelog">
@@ -27,8 +20,8 @@ import { FX_IMPORTS } from '../fx-shared/fx';
               </div>
             }
           </div>
-          <ruby-progressive-blur side="top" [blur]="blur()" />
-          <ruby-progressive-blur side="bottom" [blur]="blur()" />
+          <ruby-progressive-blur side="top" [blur]="12" />
+          <ruby-progressive-blur side="bottom" [blur]="12" />
         </div>
       </sc-section>
 
@@ -42,8 +35,41 @@ import { FX_IMPORTS } from '../fx-shared/fx';
               </div>
             }
           </div>
-          <ruby-progressive-blur side="left" [blur]="blur()" />
-          <ruby-progressive-blur side="right" [blur]="blur()" />
+          <ruby-progressive-blur side="left" [blur]="12" />
+          <ruby-progressive-blur side="right" [blur]="12" />
+        </div>
+      </sc-section>
+      <sc-section title="Strength">
+        @for (px of strengths; track px) {
+          <div class="frame small">
+            <div class="scroll" tabindex="0" [attr.aria-label]="px + ' px'">
+              @for (item of items.slice(0, 4); track $index) {
+                <div class="fx-card row" rubyShape rubyLayer="-1">
+                  <b>{{ item[0] }}</b>
+                </div>
+              }
+            </div>
+            <ruby-progressive-blur side="top" [blur]="px" />
+            <ruby-progressive-blur side="bottom" [blur]="px" />
+          </div>
+        }
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ side: side(), blur: blur() }">
+        <div class="controls">
+          <label class="ctrl">Side <ruby-select [options]="sideOptions" [value]="side()" (valueChange)="side.set($event ?? 'top')" aria-label="Side" /></label>
+          <label class="ctrl">Blur <ruby-select [options]="blurOptions" [value]="blur()" (valueChange)="blur.set($event ?? 12)" aria-label="Blur" /></label>
+        </div>
+        <div class="frame">
+          <div class="scroll" tabindex="0" aria-label="Changelog">
+            @for (item of items; track $index) {
+              <div class="fx-card row" rubyShape rubyLayer="-1">
+                <b>{{ item[0] }}</b>
+                <span class="fx-muted">{{ item[1] }}</span>
+              </div>
+            }
+          </div>
+          <ruby-progressive-blur [side]="side()" [blur]="blur()" />
         </div>
       </sc-section>
     </sc-page>
@@ -53,6 +79,7 @@ import { FX_IMPORTS } from '../fx-shared/fx';
     `
       .frame { position: relative; width: 100%; max-width: 280px; height: 260px; border-radius: var(--r-card); }
       .scroll { height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 40px 6px; box-sizing: border-box; scrollbar-width: none; }
+      .frame.small { max-width: 200px; height: 200px; }
       .row { padding: 12px 16px; }
       .frame ruby-progressive-blur { --ruby-blur-size: 72px; }
 
@@ -64,6 +91,10 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   ],
 })
 export class FxProgressiveBlurPage {
+  protected readonly strengths = [6, 12, 20];
+  protected readonly sideOptions = pickOptions(['top', 'bottom', 'left', 'right'] as const);
+  protected readonly blurOptions = this.strengths.map((value) => ({ value, label: `${value} px` }));
+  protected readonly side = signal<'top' | 'bottom' | 'left' | 'right'>('top');
   protected readonly blur = signal(12);
   protected readonly items = [
     ['Tokens', 'Four layers, two themes'],

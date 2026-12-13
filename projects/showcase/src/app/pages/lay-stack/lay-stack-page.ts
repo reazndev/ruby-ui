@@ -1,68 +1,98 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButtonGroup } from '@reazndev/ruby-ui/actions';
-import { RubySlider } from '@reazndev/ruby-ui/choice';
 import { RubyChip } from '@reazndev/ruby-ui/display';
 import { RubyCard, RubyCluster, RubyGrid, RubySpace, RubyStack } from '@reazndev/ruby-ui/layout';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
+
+type StackAlign = 'stretch' | 'start' | 'center' | 'end';
 
 @Component({
   selector: 'sc-lay-stack-page',
-  imports: [LAY_IMPORTS, RubyStack, RubyCluster, RubyGrid, RubyCard, RubyChip, RubyButtonGroup, RubySlider],
+  imports: [LAY_IMPORTS, RubyStack, RubyCluster, RubyGrid, RubyCard, RubyChip, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Stack, cluster, grid" lede="Spacing from one scale; the density knob scales every gap.">
-      <ruby-button-group aria-label="Density">
-        @for (d of densities; track d.v) {
-          <button rubyButton [attr.aria-pressed]="density() === d.v" (click)="density.set(d.v)">{{ d.name }}</button>
-        }
-      </ruby-button-group>
-      <ruby-slider class="gap" [(value)]="gap" [min]="0" [max]="8" label="gap" />
+      <sc-section title="Stack">
+        <ruby-stack class="col">
+          @for (i of [1, 2, 3]; track i) {
+            <div class="bar"></div>
+          }
+        </ruby-stack>
+      </sc-section>
 
-      <div class="all" [style.--density]="density()">
-        <sc-section title="Stack">
-          <ruby-stack [gap]="gap()" class="col">
+      <sc-section title="Cluster">
+        <ruby-cluster class="demo">
+          @for (t of tags; track t) {
+            <ruby-chip variant="sunken">{{ t }}</ruby-chip>
+          }
+        </ruby-cluster>
+      </sc-section>
+
+      <sc-section title="Grid">
+        <ruby-grid min="160px" class="demo-wide">
+          @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+            <ruby-card class="cell"><span class="s">{{ i }}</span></ruby-card>
+          }
+        </ruby-grid>
+      </sc-section>
+
+      <sc-section title="Gap">
+        @for (g of gaps; track g) {
+          <ruby-stack [gap]="g" class="col">
             @for (i of [1, 2, 3]; track i) {
               <div class="bar"></div>
             }
           </ruby-stack>
-        </sc-section>
+        }
+      </sc-section>
 
-        <sc-section title="Cluster">
-          <ruby-cluster [gap]="gap()" class="demo">
-            @for (t of tags; track t) {
-              <ruby-chip variant="sunken">{{ t }}</ruby-chip>
-            }
-          </ruby-cluster>
-        </sc-section>
+      <sc-section title="Density">
+        @for (d of densities; track d.name) {
+          <div class="dense" [style.--density]="d.v">
+            <span class="s">{{ d.name }}</span>
+            <ruby-stack class="col">
+              @for (i of [1, 2, 3]; track i) {
+                <div class="bar"></div>
+              }
+            </ruby-stack>
+          </div>
+        }
+      </sc-section>
 
-        <sc-section title="Grid">
-          <ruby-grid min="160px" [gap]="gap()" class="demo-wide">
-            @for (i of [1, 2, 3, 4, 5, 6]; track i) {
-              <ruby-card class="cell"><span class="s">{{ i }}</span></ruby-card>
-            }
-          </ruby-grid>
-        </sc-section>
-      </div>
+      <sc-section title="Playground" [values]="{ gap: gap(), align: align() }">
+        <div class="controls">
+          <label class="ctrl">Gap <ruby-select [options]="gapOptions" [value]="gap()" (valueChange)="gap.set($event ?? 4)" aria-label="Gap" /></label>
+          <label class="ctrl">Align <ruby-select [options]="alignOptions" [value]="align()" (valueChange)="align.set($event ?? 'stretch')" aria-label="Align" /></label>
+        </div>
+        <ruby-stack [gap]="gap()" [align]="align()" class="col">
+          @for (i of [1, 2, 3]; track i) {
+            <div class="bar"></div>
+          }
+        </ruby-stack>
+      </sc-section>
     </sc-page>
   `,
   styles: [
     LAY_STYLES,
     `
-      .all { display: flex; flex-direction: column; gap: 32px; }
       .col { width: 140px; }
-      .gap { width: 220px; }
-      .bar { height: 22px; border-radius: 8px; background: var(--l-n1-bg); box-shadow: var(--l-n1); }
+      .dense { display: flex; flex-direction: column; gap: 8px; }
+      .bar { width: 100%; height: 22px; border-radius: 8px; background: var(--l-n1-bg); box-shadow: var(--l-n1); }
       .cell { height: 72px; }
     `,
   ],
 })
 export class LayStackPage {
+  protected readonly gaps: readonly RubySpace[] = [1, 4, 8];
   protected readonly densities = [
     { name: 'Compact', v: 0.8 },
     { name: 'Default', v: 0.95 },
     { name: 'Roomy', v: 1.15 },
   ];
-  protected readonly density = signal(0.95);
   protected readonly gap = signal<RubySpace>(4);
+  protected readonly align = signal<StackAlign>('stretch');
+  protected readonly gapOptions = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((value) => ({ value: value as RubySpace, label: String(value) }));
+  protected readonly alignOptions = pickOptions<StackAlign>(['stretch', 'start', 'center', 'end']);
   protected readonly tags = ['Design', 'Motion', 'Shape', 'Tokens', 'Angular', 'Layers', 'G2'];
 }
