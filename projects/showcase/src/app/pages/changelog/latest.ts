@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "carousel": {
+    "id": "8e0cb59",
+    "date": "2026-12-13",
+    "title": "Drop deck cards down instead of throwing them aside"
+  },
   "menu": {
     "id": "9455838",
     "date": "2026-12-13",
@@ -484,11 +489,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Import components from one entry point per folder"
   },
   "surface": {
-    "id": "17823ec",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
-  "carousel": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
