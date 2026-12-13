@@ -180,9 +180,28 @@ export class ScPage {
     @media ${WIDE} {
       .layout { position: relative; }
       .aside { position: absolute; inset-block: 0; left: calc(100% + var(--margin-gap)); width: 180px; }
-      .aside ::ng-deep > .controls { position: sticky; top: calc(var(--margin-top) + var(--toc-space, 0px)); flex-direction: column; align-items: stretch; gap: 14px; }
+      .aside ::ng-deep > .controls {
+        position: sticky;
+        top: calc(var(--margin-top) + var(--toc-space, 0px));
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      /*
+       * At the end of its section the controls get pushed up toward the TOC. Their timeline's top
+       * edge is the spot they stick at, so they fade out in the gap and never cover the TOC. Without
+       * scroll timelines the animation would end at once and hide them, hence the @supports.
+       */
+      @supports (animation-timeline: view()) {
+        .aside ::ng-deep > .controls {
+          animation: sc-controls-leave linear both;
+          animation-timeline: view(block calc(var(--margin-top) + var(--toc-space, 0px)) auto);
+          animation-range: exit 0px exit 32px;
+        }
+      }
       .aside ::ng-deep > .controls > :is(ruby-switch, .ctrl) { display: flex; justify-content: space-between; }
     }
+    @keyframes sc-controls-leave { to { opacity: 0; visibility: hidden; } }
   `,
 })
 export class ScSection {
