@@ -1,0 +1,62 @@
+@use 'status';
+@use '../../../styles/text';
+
+:host {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
+  border-radius: min(var(--r-card), 14px);
+}
+.icon {
+  flex: none;
+  font-size: 16px;
+  color: var(--st-fg);
+  --icon-stroke: var(--icon-stroke-status);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.heading {
+  color: var(--fg);
+  font-weight: 600;
+}
+.action {
+  display: flex;
+  flex: none;
+  align-self: center;
+  &:empty { display: none; }
+}
+
+:host([data-variant='compact']) {
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 16px 4px 12px;
+  border-radius: var(--r);
+  &:has(.action:not(:empty)) { padding-right: 4px; }
+  .body { @include text.truncate; }
+}
+
+:host([data-variant='banner']) {
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: min(var(--r-card), 16px);
+  .text { padding-block: 4px; overflow-wrap: anywhere; }
+}
+
+.disc {
+  @include status.disc;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+  --icon-stroke: var(--icon-stroke-status);
+}

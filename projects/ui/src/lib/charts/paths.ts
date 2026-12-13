@@ -42,16 +42,19 @@ function segments(p: readonly ChartPoint[]): string {
     .join('');
 }
 
-export function linePath(p: readonly ChartPoint[]): string {
-  if (!p.length) return '';
-  return `M${f(p[0][0])},${f(p[0][1])}${segments(p)}`;
-}
+/** Reuse the curve for the stroke and its fill. Inline charts have a flat baseline. */
+export function lineMarks(top: readonly ChartPoint[], bottom: readonly ChartPoint[] | number) {
+  const end = top.at(-1);
+  if (!end) return { line: '', area: '', end };
+  const line = `M${f(top[0][0])},${f(top[0][1])}${segments(top)}`;
+  if (top.length === 1) return { line, area: '', end };
 
-/** A band between two lines over the same x positions (the lower one is often the baseline). */
-export function areaPath(top: readonly ChartPoint[], bottom: readonly ChartPoint[]): string {
-  if (top.length < 2) return '';
+  if (typeof bottom === 'number') {
+    return { line, area: `${line}L${f(end[0])},${bottom}L${f(top[0][0])},${bottom}Z`, end };
+  }
   const back = [...bottom].reverse();
-  return `${linePath(top)}L${f(back[0][0])},${f(back[0][1])}${segments(back)}Z`;
+  const area = `${line}L${f(back[0][0])},${f(back[0][1])}${segments(back)}Z`;
+  return { line, area, end };
 }
 
 /** Which edge of a bar holds the data value; that edge gets the rounded corners. */

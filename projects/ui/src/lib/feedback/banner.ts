@@ -4,7 +4,6 @@ import {
   DestroyRef,
   ElementRef,
   booleanAttribute,
-  computed,
   effect,
   inject,
   input,
@@ -14,9 +13,8 @@ import {
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { RubyIconButton } from '../actions';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
-import { RubyLayer, RubyShape } from '../foundations/shape';
-import { RubyIcon, RubyIconData, rubyX } from '../icons';
-import { RUBY_STATUS_ICON, RubyStatus } from './status';
+import { rubyX } from '../icons';
+import { RubyNotice, RubyNoticeBody } from './notice';
 
 /**
  * When a banner sits in a flex column or grid with a row gap, hiding it also drops one gap.
@@ -51,32 +49,28 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
  */
 @Component({
   selector: 'ruby-banner',
-  imports: [RubyIcon, RubyIconButton, RubyShape, RubyLayer],
+  imports: [RubyNoticeBody, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="bar" rubyShape rubyLayer="-1">
-      <span class="icon"><ruby-icon [icon]="shownIcon()" /></span>
-      <div class="text"><ng-content /></div>
-      <span class="action"><ng-content select="[rubyBannerAction]" /></span>
-      @if (dismissible()) {
-        <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss()"></button>
-      }
-    </div>
+    <ruby-notice-body [icon]="shownIcon()" variant="banner">
+      <ng-content />
+      <ng-container ngProjectAs="[rubyNoticeAction]"><ng-content select="[rubyBannerAction]" /></ng-container>
+      <ng-container ngProjectAs="[rubyNoticeClose]">
+        @if (dismissible()) {
+          <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss()"></button>
+        }
+      </ng-container>
+    </ruby-notice-body>
   `,
   styleUrl: './banner.scss',
   host: {
     '[attr.role]': 'status() === "danger" ? "alert" : "status"',
-    '[attr.data-status]': 'status()',
   },
 })
-export class RubyBanner {
-  readonly status = input<RubyStatus>('info');
-  /** Replaces the status icon. */
-  readonly icon = input<RubyIconData>();
+export class RubyBanner extends RubyNotice {
   readonly dismissible = input(false, { transform: booleanAttribute });
   readonly open = model(true);
 
-  protected readonly shownIcon = computed(() => this.icon() ?? RUBY_STATUS_ICON[this.status()]);
   protected readonly closeIcon = rubyX;
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -86,6 +80,7 @@ export class RubyBanner {
   private shown: boolean | undefined;
 
   constructor() {
+    super();
     effect(() => {
       const open = this.open();
       untracked(() => this.toggle(open));
