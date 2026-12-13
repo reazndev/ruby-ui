@@ -100,6 +100,16 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
   and Toggle rules, except that a fused item does not push on hover or press: it tints its segment,
   since the shared surface stays still.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-toolbar-padding` | Space between the tray edge and its items | 4px |
+| `--ruby-toolbar-radius` | Corner radius of the tray; the G2 shape follows it | `--r` + 4px (pill) |
+
+Set them on one element, a container or `:root`. The items are buttons, so the [Button](button.md)
+variables size them. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - The bar sets `gap: 0` so items touch. A CSS gap between items ends every fused run.

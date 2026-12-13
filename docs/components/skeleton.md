@@ -91,6 +91,14 @@ Pick the shape of the content that will replace it, so the swap keeps the same c
   `aria-busy="true"`, and name it with visible text or a [spinner](spinner.md) label.
 - The sweep runs at the global speed. At Instant it stays still (`data-still`).
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-skeleton-radius` | Corner radius of every shape but `circle` | 6px (text), `--r` (pill), `--r-card` (card) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - With no width or height it is invisible. Always size it in CSS or with `style`.

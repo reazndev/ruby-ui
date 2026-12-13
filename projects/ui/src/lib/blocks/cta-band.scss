@@ -1,3 +1,5 @@
+// Public knobs (docs/restyling.md): --ruby-call-to-action-radius, -padding-x, -padding-y, -gap.
+// Each is only read, with today's value as the fallback, so an unset knob changes nothing.
 .ruby-cta-band {
   display: block;
   container-type: inline-size;
@@ -6,17 +8,17 @@
 .ruby-cta-surface {
   position: relative;
   box-sizing: border-box;
-  padding: 56px 28px;
-  border-radius: var(--r-card);
+  padding: var(--ruby-call-to-action-padding-y, 56px) var(--ruby-call-to-action-padding-x, 28px);
+  border-radius: var(--ruby-call-to-action-radius, var(--r-card));
 }
 
 @container (min-width: 720px) {
-  .ruby-cta-surface { padding-inline: 40px; }
+  .ruby-cta-surface { padding-inline: var(--ruby-call-to-action-padding-x, 40px); }
 }
 
 .ruby-cta-block {
   position: relative;
-  --block-gap: 22px;
+  --block-gap: var(--ruby-call-to-action-gap, 22px);
 }
 
 .ruby-cta-actions {

@@ -39,17 +39,19 @@ export const RUBY_TONE_STYLES = `
   styles: [
     RUBY_TONE_STYLES,
     `
+      /* Public knobs (docs/restyling.md): --ruby-badge-height, -padding, -radius, -font-size. Each
+         is only read, with today's value as the fallback, so an unset knob changes nothing. */
       .ruby-badge {
         box-sizing: border-box;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 5px;
-        min-width: 20px;
-        height: 20px;
-        padding: 0 7px;
-        border-radius: var(--r);
-        font: 600 11px/1 var(--font);
+        min-width: var(--ruby-badge-height, 20px);
+        height: var(--ruby-badge-height, 20px);
+        padding: 0 var(--ruby-badge-padding, 7px);
+        border-radius: var(--ruby-badge-radius, var(--r));
+        font: 600 var(--ruby-badge-font-size, 11px)/1 var(--font);
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
         vertical-align: middle;

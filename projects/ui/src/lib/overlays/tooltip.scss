@@ -3,6 +3,8 @@
 @include float.keyframes;
 @include float.surface-rules;
 
+// Public knobs (docs/restyling.md): --ruby-tooltip-padding-x, -padding-y, -radius, -font-size. Next to
+// a shortcut the end padding matches the vertical one, so it reads -padding-y.
 .ruby-float.ruby-tooltip {
   z-index: var(--z-tooltip);
   pointer-events: none;
@@ -14,13 +16,13 @@
     --s-bot: color-mix(in oklab, var(--gray-1000) 92%, var(--gray-700));
     --s-hl: rgb(255 255 255 / calc(0.14 * var(--hl)));
     --s-drop: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.12 * var(--depth)))) drop-shadow(0 6px 10px rgb(0 0 0 / calc(0.22 * var(--depth))));
-    padding: 5px 10px;
-    border-radius: var(--r-tip);
+    padding: var(--ruby-tooltip-padding-y, 5px) var(--ruby-tooltip-padding-x, 10px);
+    border-radius: var(--ruby-tooltip-radius, var(--r-tip));
     color: var(--gray-100);
-    font: 500 12px/18px var(--font);
+    font: 500 var(--ruby-tooltip-font-size, 12px)/18px var(--font);
   }
   &:has(.ruby-kbd) .ruby-float-surface {
-    padding-right: 5px;
+    padding-right: var(--ruby-tooltip-padding-y, 5px);
   }
   // Key chips turn translucent on the inverted paint.
   .ruby-kbd-key {
@@ -64,11 +66,11 @@
 
 .ruby-tooltip-rich {
   .ruby-float-surface {
-    padding: 8px 12px;
-    border-radius: var(--r-float);
+    padding: var(--ruby-tooltip-padding-y, 8px) var(--ruby-tooltip-padding-x, 12px);
+    border-radius: var(--ruby-tooltip-radius, var(--r-float));
   }
   &:has(.ruby-kbd) .ruby-float-surface {
-    padding-right: 8px;
+    padding-right: var(--ruby-tooltip-padding-y, 8px);
   }
   .ruby-tooltip-body {
     align-items: flex-start;

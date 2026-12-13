@@ -1,17 +1,20 @@
 // Tag input: a field (ruby-field, a −1 pill) whose entries become chips. The field grows a row at a
 // time around its chips.
+//
+// Public knobs (docs/restyling.md): --ruby-tag-input-width, -height, -radius, -gap. The text
+// inside reads the field knobs.
 .ruby-tag-input {
   display: inline-block;
-  width: var(--tag-width, 320px);
+  width: var(--ruby-tag-input-width, var(--tag-width, 320px));
   max-width: 100%;
   vertical-align: top;
 
   > .ruby-field {
     width: 100%;
     height: auto;
-    min-height: var(--h-md);
+    min-height: var(--ruby-tag-input-height, var(--h-md));
     padding: 3px;
-    border-radius: calc(var(--h-md) / 2);
+    border-radius: var(--ruby-tag-input-radius, calc(var(--ruby-tag-input-height, var(--h-md)) / 2));
   }
   // The field's own disabled rule only sees a direct child input; ours sits in the track.
   > .ruby-field[data-disabled] {
@@ -27,12 +30,12 @@
   flex: 1;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: var(--ruby-tag-input-gap, 4px);
   min-width: 0;
   align-self: stretch;
 
   > :is(.ruby-input, .ruby-chip) {
-    height: calc(var(--h-md) - 6px);
+    height: calc(var(--ruby-tag-input-height, var(--h-md)) - 6px);
   }
   > .ruby-input {
     flex: 1 1 64px;

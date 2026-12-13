@@ -84,6 +84,15 @@ same options and pass them to their inner `ruby-block`.
 - The heading parts enter in sequence (stagger) and the content rises in the first time the block
   scrolls into view. Both scale with the global speed; at Instant everything shows at once.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-block-frame-gap` | Space between the heading and the content | `--space-7` (32px) × `--density` |
+| `--ruby-block-frame-font-size` | Heading size; replaces the fluid size | 28px to 44px with the block's width |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - The heading is an `h2`. The page's `h1` belongs in the [hero](hero.md) or the page header.

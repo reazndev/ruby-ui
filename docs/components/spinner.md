@@ -84,6 +84,14 @@ There are no variants. Set the look with `size` and `color`.
 - At Instant (and under reduced motion by default) it shows eight still dots, with falling opacity,
   instead of spinning.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-spinner-size` | Width and height; wins over `size` | the `size` input (16px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `size` is a number of pixels, not a CSS string: `[size]="20"`.

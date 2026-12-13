@@ -104,6 +104,18 @@ The Currency conversion example pairs a number field with a swap button and a [s
 - With `buttons="start"` or `"end"`, pressing a step button sinks the shared pill; the buttons
   themselves do not move.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-number-field-height` | Height; the step buttons follow it | `--h-md` (34px) |
+| `--ruby-number-field-padding` | Space beside the value when both buttons sit at one end | 12px |
+| `--ruby-number-field-gap` | Space between the value and the buttons | 8px |
+| `--ruby-number-field-radius` | Corner radius of the well; the G2 shape follows it | `--r` (pill) |
+| `--ruby-number-field-font-size` | Value size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - The value commits on blur, Enter or a step. Until then the typed text is what shows.

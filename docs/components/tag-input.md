@@ -93,6 +93,18 @@ There are no variants. Inputs and what the user can do:
   A tag that already exists briefly dims its chip instead of being added twice. Timings
   follow the global speed.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-tag-input-width` | Width | 320px |
+| `--ruby-tag-input-height` | Height of one row; chips and text follow it | `--h-md` (34px) |
+| `--ruby-tag-input-radius` | Corner radius of the field | half the height (pill) |
+| `--ruby-tag-input-gap` | Space between chips | 4px |
+
+Set them on one element, a container or `:root`. The text inside reads the [Field](field.md)
+variables. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form

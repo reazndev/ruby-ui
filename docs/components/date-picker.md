@@ -88,6 +88,20 @@ due = signal<Date | undefined>(undefined);
 - In the `field` look, the date and icon share a vertical centre and scale together on hover and press. The popover opens
   from the trigger. The month slides in the direction of travel.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-date-picker-height` | Height of the trigger | `--h-md` (34px) |
+| `--ruby-date-picker-padding` | Left and right padding of the trigger | 12px left, 14px right |
+| `--ruby-date-picker-gap` | Space between the trigger's icon, value and chevron | 8px |
+| `--ruby-date-picker-radius` | Corner radius of the trigger; the G2 shape follows it | `--r` (pill) |
+| `--ruby-date-picker-font-size` | Size of the trigger's text | 14px |
+| `--ruby-date-picker-width` | Width of the trigger | 220px |
+
+Set them on one element, a container or `:root`. The date range picker reads the same variables, and
+the days take the [calendar](calendar.md#restyling) variables. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - In `segments`, a date is set only when day, month and year are all there and valid. Editing a

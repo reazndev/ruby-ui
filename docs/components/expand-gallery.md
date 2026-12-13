@@ -84,6 +84,16 @@ protected readonly covers: RubyGalleryItem[] = [
 - Strips change width while their shared edges stay aligned, even during a press. The last strip
   stays wide when the pointer leaves. At Instant the widths change immediately.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-expand-gallery-height` | Height of the row, or of the stack when vertical | 380px (row), 520px (stack) |
+| `--ruby-expand-gallery-gap` | Space between strips | 6px |
+| `--ruby-expand-gallery-radius` | Corner radius of each strip; the G2 shape and the notch follow it | `--r-card` (20px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `opened` fires only from the wide strip. A click on a narrow strip only widens it.

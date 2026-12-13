@@ -79,6 +79,15 @@ The clip starts paused and muted. The sound button turns the sound on.
 - Motion: the play button morphs into pause. While playing, controls fade after about 1.8 seconds of rest and come back when the pointer moves or focus enters. Fade and morph follow the global speed; at Instant they switch at once.
 - There is no captions input. The `<video>` element is internal, so captions cannot be added through the component.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-video-player-radius` | Corner radius of the video; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-video-player-font-size` | Size of the time readout | 12px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - No `autoplay` input. The clip starts on the user's press.

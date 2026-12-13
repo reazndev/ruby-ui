@@ -2,8 +2,11 @@
 
 @include p.host;
 
+// Public knobs (docs/restyling.md): --ruby-preloaders-color, -font-size. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing.
+
 :host {
-  --ruby-pre-bg: var(--page);
+  --ruby-pre-bg: var(--ruby-preloaders-color, var(--page));
   --ruby-pre-fg: var(--fg);
   font-family: inherit;
 }
@@ -22,7 +25,7 @@
   display: grid;
   place-items: center;
   color: var(--ruby-pre-fg);
-  font-size: clamp(28px, 9cqw, 64px);
+  font-size: var(--ruby-preloaders-font-size, clamp(28px, 9cqw, 64px));
   font-weight: 600;
   letter-spacing: -0.02em;
   pointer-events: none;

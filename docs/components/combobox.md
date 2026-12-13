@@ -91,6 +91,16 @@ There is one look. Behaviour is set by inputs:
 - Motion: the list opens from the field; the highlight slides between suggestions; matching
   letters are bold. Durations follow the global speed.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-combobox-width` | Width of the field | 260px |
+
+Set them on one element, a container or `:root`. The field takes the [field](field.md) variables,
+and the panel and rows the [option list](option-list.md#restyling) variables. See
+[Restyling](../restyling.md).
+
 ## Gotchas
 
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form

@@ -42,13 +42,8 @@ import { RubyTextShimmer } from '@reazndev/ruby-ui';
 
 ## Options
 
-The directive has no inputs. Change the colours with two custom properties on the element, and keep
-them on tokens:
-
-| Property | Default | Meaning |
-|---|---|---|
-| `--ruby-shimmer-base` | `--fg-3` | The resting colour of the text. |
-| `--ruby-shimmer-peak` | `--fg` | The colour of the band as it passes. |
+The directive has no inputs. Change the colours under [Restyling](#restyling), and keep them on
+tokens.
 
 ## Patterns
 
@@ -77,6 +72,15 @@ them on tokens:
 - At Instant it stops and the label shows in its resting colour.
 - It is a CSS animation, so the browser skips it off screen; unlike the text loop it needs no
   observer. Still keep the number of shimmering labels in a long list small.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-shimmer-base` | Resting colour of the text | `--fg-3` |
+| `--ruby-shimmer-peak` | Colour of the band as it passes | `--fg` |
+
+Set them on the element itself; the directive sets its own defaults there. See [Restyling](../restyling.md).
 
 ## Gotchas
 

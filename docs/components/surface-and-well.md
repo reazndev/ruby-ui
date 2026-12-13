@@ -90,6 +90,16 @@ Set your own layout in CSS: `.tray { display: flex; padding: 6px; gap: 4px; bord
 - Nothing animates on its own. Hover and press paint only applies to an interactive element that
   also has a layer, as the card does.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-surface-radius` | Surface corner radius | `--r-card` (20px) |
+| `--ruby-well-radius` | Well corner radius | `--r-card` (20px) |
+| `--ruby-well-padding` | Padding inside a well | 6px |
+
+The guide covers two components, so each has its own prefix. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - A bare `rubySurface` attribute (no value) is layer 0, not an error. Always bind the layer.

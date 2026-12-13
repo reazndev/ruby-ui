@@ -87,6 +87,16 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
   The stack fans out and the tooltip slides between avatars. In the tray, the hovered avatar
   grows and stays enlarged during a press.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-hover-roster-size` | Avatar size, in every variant | 30px (display), 32px (tray), 40px (stack) |
+| `--ruby-hover-roster-gap` | Space between avatars; in `stack`, the space once fanned out | 10px (display), 6px (tray, stack) |
+| `--ruby-hover-roster-radius` | Corner radius of the avatars in `tray`; the well follows it. `display` and `stack` stay circles | 11px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `people` is tracked by `name`. Names must be unique or rows can be reused for the wrong person.

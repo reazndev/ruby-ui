@@ -1,6 +1,9 @@
 @use '../../../styles/interactions';
+
+// Public knobs (docs/restyling.md): --ruby-carousel-gap, -slide-width, -radius, -font-size.
+// Each is only read, with today's value as the fallback, so an unset knob changes nothing.
 .ruby-carousel {
-  --slide-gap: 12px;
+  --slide-gap: var(--ruby-carousel-gap, 12px);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -39,7 +42,7 @@
 // Peek: a scrolling row; cards centred, neighbours shrink and dim with their distance (--peek, 0 at rest).
 .ruby-carousel[data-look='peek'] .ruby-carousel-track {
   // The side padding lets the first and last cards centre; the block padding leaves room for the focus ring.
-  --slide-w: min(72cqw, 280px);
+  --slide-w: var(--ruby-carousel-slide-width, min(72cqw, 280px));
   display: flex;
   gap: var(--slide-gap);
   padding: 6px calc(50cqw - var(--slide-w) / 2);
@@ -71,7 +74,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px;
-  border-radius: var(--r);
+  border-radius: var(--ruby-carousel-radius, var(--r));
 }
 // Every dot keeps its width, so the thumb springs to a box that holds still; it reaches past the
 // active dot's cell into the gaps on both sides to read as a pill.
@@ -80,7 +83,7 @@
   box-sizing: content-box;
   margin-left: -6px;
   padding-inline: 6px;
-  border-radius: var(--r);
+  border-radius: var(--ruby-carousel-radius, var(--r));
 }
 .ruby-carousel-dot {
   @include interactions.hit-area($pseudo: after);
@@ -91,7 +94,7 @@
   height: 16px;
   padding: 0;
   border: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-carousel-radius, var(--r));
   background: none;
   cursor: pointer;
   &::before {
@@ -116,7 +119,7 @@
 
 // Deck: the slides stack in one grid cell; the engine places each card with a transform.
 .ruby-carousel[data-look='deck'] {
-  --deck-w: min(220px, 70%);
+  --deck-w: var(--ruby-carousel-slide-width, min(220px, 70%));
   gap: 18px;
 
   .ruby-carousel-track {
@@ -147,7 +150,7 @@
   justify-content: center;
   gap: 4px;
   min-width: 52px;
-  font-size: 13px;
+  font-size: var(--ruby-carousel-font-size, 13px);
   font-weight: var(--weight);
   font-variant-numeric: tabular-nums;
   color: var(--fg-2);

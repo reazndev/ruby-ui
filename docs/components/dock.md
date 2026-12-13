@@ -53,8 +53,6 @@ apps: RubyDockItem[] = [
   `running` (optional; shows a small dot under the icon).
 - `aria-label` on `ruby-dock` names the toolbar.
 - `(activate)` emits the item that was clicked or tapped.
-- CSS: `--dock-max` (icon size at rest, 44px; the swell grows from it), `--dock-gap` (6px),
-  `--dock-pad-x` (8px), `--dock-icon-r` (icon corner radius, 12px).
 
 ## Patterns
 
@@ -63,7 +61,7 @@ apps: RubyDockItem[] = [
 <ruby-dock [items]="apps()" aria-label="Apps" (activate)="launch($event)" />
 
 <!-- Smaller icons and tighter spacing -->
-<ruby-dock [items]="apps" aria-label="Apps" style="--dock-max: 36px; --dock-gap: 4px" />
+<ruby-dock [items]="apps" aria-label="Apps" style="--ruby-dock-size: 36px; --ruby-dock-gap: 4px" />
 ```
 
 ```ts
@@ -88,6 +86,18 @@ launch(item: RubyDockItem) {
 - Pointer swell is for mouse and pen only. On touch the icons stay at their usual size.
 - Icons grow with the pointer and keep their size when pressed. The tray widens to fit them.
   The tooltip slides between icons. At Instant the icons stay at their usual size.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-dock-size` | Icon size at rest; the swell grows from it | 44px |
+| `--ruby-dock-gap` | Space between icons | 6px |
+| `--ruby-dock-padding` | Left and right padding of the tray | 8px |
+| `--ruby-dock-radius` | Corner radius of the tray; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-dock-icon-radius` | Corner radius of each icon tile | 12px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

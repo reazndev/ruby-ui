@@ -3,6 +3,10 @@
 @use '../../../../styles/fan';
 
 // Avatar group. Sizes are custom properties so each variant (and an app) can tune them.
+//
+// Public knobs (docs/restyling.md): --ruby-hover-roster-size, -gap, -radius. Each is only read,
+// with today's value as the fallback, so an unset knob changes nothing and a set one wins in
+// every variant.
 :host {
   display: inline-flex;
   flex-direction: column;
@@ -81,12 +85,12 @@
 
 // Tray: round squares in a well; the hot one grows and pushes its neighbours aside.
 :host([data-variant='tray']) {
-  --size: 32px;
+  --size: var(--ruby-hover-roster-size, 32px);
   --grow: 56px;
-  --face-r: 11px;
+  --face-r: var(--ruby-hover-roster-radius, 11px);
 
   .row {
-    gap: 6px;
+    gap: var(--ruby-hover-roster-gap, 6px);
     padding: 6px;
     // Concentric with the faces: face radius plus the padding.
     border-radius: calc(var(--face-r) + 6px);
@@ -99,12 +103,12 @@
 
 // Stack: overlapping circles, each cut out of its neighbour, fanning apart on hover.
 :host([data-variant='stack']) {
-  --size: 40px;
+  --size: var(--ruby-hover-roster-size, 40px);
   --cut: 3px;
   // The ring between avatars, cut by the shape engine (ringBiteShape) instead of a painted ring.
   --notch-gap: var(--cut);
   --overlap: 14px;
-  --gap: 6px;
+  --gap: var(--ruby-hover-roster-gap, 6px);
   --face-r: 50%;
   padding-top: 40px;
 
@@ -155,13 +159,13 @@
 
 // Display: a hero name and a ruby dot that springs to the hot avatar.
 :host([data-variant='display']) {
-  --size: 30px;
+  --size: var(--ruby-hover-roster-size, 30px);
   --face-r: 50%;
   // The name fits itself to this width, so a long one shrinks instead of overflowing.
   width: 100%;
   gap: 22px;
 
-  .row { gap: 10px; }
+  .row { gap: var(--ruby-hover-roster-gap, 10px); }
   .row:has([data-active]) .item:not([data-active]) .face { opacity: 0.45; }
 
   .dot::after {

@@ -108,6 +108,17 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 - Labels stay still as the thumb slides to the selected option. On first layout and resize,
   the thumb moves into place immediately.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-segmented-control-height` | Height of the tray; the options fill it less 3px each side | `--h-md` (34px) |
+| `--ruby-segmented-control-padding` | Left and right padding of each option | 12px |
+| `--ruby-segmented-control-radius` | Corner radius of the options and thumb; the tray adds 3px | `--r` (pill) |
+| `--ruby-segmented-control-font-size` | Option label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `rubyToggle` only works inside `ruby-segmented` (or `ruby-toggle-group`). Anywhere else it throws, since

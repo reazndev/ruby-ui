@@ -92,6 +92,15 @@ Only the first visible series gets the faint fill. Lines stay bare so they don't
 - Lines reveal from left to right on first view, a little faster than a full morph. Data changes and legend toggles morph the points with
   ease-out. At Instant the chart appears at once.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-line-chart-height` | Plot height, also in `mini`; wins over `--chart-h` | `--chart-h`, else 240px (32px in `mini`) |
+| `--ruby-line-chart-gap` | Space between the legend and the plot | 8px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Missing values read as zero. Pad the `values` array yourself if a gap should show as a gap.

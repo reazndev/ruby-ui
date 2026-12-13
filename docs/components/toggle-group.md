@@ -108,6 +108,17 @@ There are no variants. The behaviour is fixed:
 - Labels stay still as adjacent selected options join into one pill. Turning an option off
   splits the pill. Timings follow the global speed.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-toggle-group-height` | Height of the tray; the options fill it less 3px each side | `--h-md` (34px) |
+| `--ruby-toggle-group-padding` | Left and right padding of each option | 12px |
+| `--ruby-toggle-group-radius` | Corner radius of the options and fused pill; the tray adds 3px | `--r` (pill) |
+| `--ruby-toggle-group-font-size` | Option label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `value` is an array. A form reset or a `null` becomes `[]`, never a single value.

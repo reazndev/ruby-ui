@@ -2,12 +2,15 @@
 
 // Dock. Widths and icon sizes are written every frame by dock.ts; the tray is centred in the host,
 // so it widens evenly on both sides and the page never moves.
+//
+// Public knobs (docs/restyling.md): --ruby-dock-size, -gap, -padding, -radius, -icon-radius.
+// Each is only read, with today's value as the fallback, so an unset knob changes nothing.
 
 .ruby-dock {
-  --dock-max: 44px;
-  --dock-gap: 6px;
-  --dock-pad-x: 8px;
-  --dock-icon-r: 12px;
+  --dock-max: var(--ruby-dock-size, 44px);
+  --dock-gap: var(--ruby-dock-gap, 6px);
+  --dock-pad-x: var(--ruby-dock-padding, 8px);
+  --dock-icon-r: var(--ruby-dock-icon-radius, 12px);
   display: flex;
   container-type: inline-size;
   justify-content: center;
@@ -24,7 +27,7 @@
   align-items: flex-end;
   gap: var(--dock-gap);
   padding: 8px var(--dock-pad-x);
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-dock-radius, var(--r-card));
 }
 
 .ruby-dock-item {

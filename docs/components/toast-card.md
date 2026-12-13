@@ -112,6 +112,18 @@ ref.update({ title: 'Deployed', status: 'success' });
   back. A toast leaves toward its edge, or along the swipe.
 - The dismiss button sits at the end of the pill, shows on hover or focus and is labelled "Dismiss". It keeps its space while hidden, so nothing shifts. On touch screens, which cannot hover, it always shows.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-toast-card-width` | Width of a toast in the stack | 356px |
+| `--ruby-toast-card-gap` | Space between the glyph, text and buttons | 12px |
+| `--ruby-toast-card-radius` | Corner radius; the G2 shape follows it | 24px |
+| `--ruby-toast-card-font-size` | Text size | 14px |
+
+Set them on one element, a container or `:root`. The toaster's stack opens in an overlay, so set
+them on `:root` for toasts. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Add `provideRubyToaster()` once in the app config. It sets the stack's gap, its three-toast limit

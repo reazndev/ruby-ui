@@ -114,6 +114,16 @@ For a stat card, put a [sliding number](sliding-number.md) inside the card. Add 
 - Hover brightens an `interactive` card. Pressing scales the card and its contents together.
   The text keeps its alignment on release.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-card-padding` | Padding around the slots | `--card-pad` (16px 18px 18px) |
+| `--ruby-card-gap` | Space between header, body and footer | `--card-gap` (12px) |
+| `--ruby-card-radius` | Corner radius; the G2 shape and the notch follow it | `--r-card` (20px) |
+
+The notch card is the same component, so these variables cover it too. `--notch-gap` and `--notch-shoulder` still tune the cut. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `layer` takes only -1 or 0; any other value becomes -1. For +1 use `[rubySurface]="1"` from

@@ -82,6 +82,15 @@ columns: RubyFooterColumn[] = [
   choice. Motion speed set to Instant turns off motion everywhere, including the other blocks.
 - No motion of its own beyond the appearance controls.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-footer-gap` | Space between link columns | `28px 24px` |
+| `--ruby-footer-font-size` | Link size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Without `rubyFooterBrand` the brand area is empty; the footer still renders the columns.

@@ -68,16 +68,18 @@ export type RubyChipVariant = 'sunken' | 'tint';
   styles: [
     RUBY_TONE_STYLES,
     `
+      /* Public knobs (docs/restyling.md): --ruby-chip-height, -padding, -gap, -radius, -font-size.
+         Each is only read, with today's value as the fallback, so an unset knob changes nothing. */
       .ruby-chip {
         box-sizing: border-box;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        height: var(--h-sm);
-        padding: 0 12px;
-        border-radius: var(--r);
+        gap: var(--ruby-chip-gap, 6px);
+        height: var(--ruby-chip-height, var(--h-sm));
+        padding: 0 var(--ruby-chip-padding, 12px);
+        border-radius: var(--ruby-chip-radius, var(--r));
         color: var(--fg);
-        font: var(--weight) 13px/1 var(--font);
+        font: var(--weight) var(--ruby-chip-font-size, 13px)/1 var(--font);
         white-space: nowrap;
         vertical-align: middle;
       }

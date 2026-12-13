@@ -81,6 +81,16 @@ There are no variants. The scale is set with inputs:
 - Motion: the fused fill grows from the left and eases as the value changes. On hover it pushes in a little and
   turns lighter until a value is picked. Timings follow the global speed.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-rating-pill-width` | Width of each pill | 22px |
+| `--ruby-rating-pill-height` | Height of each pill | 8px |
+| `--ruby-rating-radius` | Corner radius of the pills and the fill | `--r` (pill) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `value` is a number, and `0` is "no rating", not the lowest step.

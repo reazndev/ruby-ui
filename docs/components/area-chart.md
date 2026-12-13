@@ -79,6 +79,15 @@ The inputs are the same as [line-chart](line-chart.md): `labels`, `series`, `min
 - Same as the line chart: focusable plot, arrow keys, a summary sentence and a data table.
 - The washes and lines reveal from left to right on first view, then morph on data changes.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-area-chart-height` | Plot height, also in `mini`; wins over `--chart-h` | `--chart-h`, else 240px (32px in `mini`) |
+| `--ruby-area-chart-gap` | Space between the legend and the plot | 8px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Washes fill down to the bottom of the plot. The axis starts at zero for full charts, so the fill

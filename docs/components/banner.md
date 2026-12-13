@@ -94,6 +94,18 @@ import { RubyBanner, RubyButtonImports } from '@reazndev/ruby-ui';
 - Opening and dismissing animate the height with the content fading along. The content below moves
   up with it. At Instant the change is immediate.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-banner-height` | Minimum height | 52px |
+| `--ruby-banner-padding` | Left and right padding | 10px |
+| `--ruby-banner-gap` | Space between the icon, text and actions | 10px |
+| `--ruby-banner-radius` | Corner radius; the G2 shape follows it | `min(--r-card, 16px)` |
+| `--ruby-banner-font-size` | Text size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Content without `rubyBannerAction` lands in the text column. Only the element with that attribute

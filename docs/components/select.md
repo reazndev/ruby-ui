@@ -98,6 +98,19 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 - The value and chevron scale with the trigger. The panel opens from the trigger's resting
   position. One highlight slides between rows and a check appears on the selected row.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-select-height` | Height of the trigger | `--h-md` (34px) |
+| `--ruby-select-padding` | Left and right padding of the trigger | 14px left, 10px right |
+| `--ruby-select-gap` | Space between the trigger's icon, value and chevron | 8px |
+| `--ruby-select-radius` | Corner radius of the trigger; the G2 shape follows it | `--r` (pill) |
+| `--ruby-select-font-size` | Size of the trigger's text | 14px |
+
+Set them on one element, a container or `:root`. The list panel and its rows take the [option
+list](option-list.md#restyling) variables. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `value` is a single value, `undefined` for none. Use `signal<T | undefined>`.

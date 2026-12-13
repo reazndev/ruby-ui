@@ -1,5 +1,13 @@
 // Toolbar: a dark bubble above the bar that slides to the hot item and swaps its label in the direction
 // of travel. It jumps (no slide) when it appears.
+//
+// Public knobs (docs/restyling.md): --ruby-action-bar-padding, -radius, -tip-height, -tip-radius,
+// -tip-font-size. The tray is a toolbar, so it re-reads its padding and radius under its own names.
+.ruby-toolbar.ruby-action-bar {
+  padding: var(--ruby-action-bar-padding, 4px);
+  border-radius: var(--ruby-action-bar-radius, calc(var(--r) + 4px));
+}
+
 .ruby-action-tip {
   --s-top: var(--gray-1000);
   --s-bot: color-mix(in oklab, var(--gray-1000), var(--gray-800) 30%);
@@ -11,11 +19,11 @@
   z-index: var(--z-tooltip);
   display: flex;
   align-items: center;
-  height: 26px;
+  height: var(--ruby-action-bar-tip-height, 26px);
   padding: 0 6px 0 10px;
-  border-radius: 9px;
+  border-radius: var(--ruby-action-bar-tip-radius, 9px);
   color: var(--gray-100);
-  font-size: 12px;
+  font-size: var(--ruby-action-bar-tip-font-size, 12px);
   font-weight: 500;
   white-space: nowrap;
   pointer-events: none;

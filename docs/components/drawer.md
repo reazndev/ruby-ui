@@ -103,6 +103,18 @@ import { RubyDrawerImports, RubyButtonImports, rubyMapPin } from '@reazndev/ruby
   because the sheet can only go down. At a lower snap point it can go both ways, so the handle is
   a plain pill. The bump grows and shrinks with ease-out when the snap point changes.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-drawer-width` | Width of the sheet | 640px (bottom), 400px (right) |
+| `--ruby-drawer-padding` | Padding at the sides, and at the bottom of a bottom sheet | 20px |
+| `--ruby-drawer-gap` | Space between the content's children | 8px |
+| `--ruby-drawer-radius` | Corner radius; a bottom sheet rounds only its top corners | `--r-card` (20px) |
+
+Set them on the `ruby-drawer` element or on `:root`. It opens in an overlay, so a container around
+the trigger does not reach it. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Drags do not start in `input`, `textarea`, `select`, `contenteditable` or `data-no-drag`

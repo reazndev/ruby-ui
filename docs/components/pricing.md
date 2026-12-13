@@ -100,6 +100,17 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 - Motion: prices roll to the new value (number flow), tiers stagger in (70 ms at ×1), the badged
   tier sits on its own card. All scale with the global speed; at Instant the change is immediate.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-pricing-radius` | Corner radius of each tier card; the G2 shape and badge notch follow it | `--r-card` (20px) |
+| `--ruby-pricing-padding` | Padding inside each tier card | `24px 22px 22px` |
+| `--ruby-pricing-gap` | Space between tiers side by side | 16px |
+| `--ruby-pricing-font-size` | Size of the price | 40px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `tiers` is required, and every tier needs both `monthly` and `yearly` numbers.

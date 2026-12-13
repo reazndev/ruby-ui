@@ -1,16 +1,20 @@
 @use '../../../../styles/shape';
 @use '../../../../styles/interactions';
 
+// Public knobs (docs/restyling.md): --ruby-pagination-height (each page button), -radius, -font-size.
+// Each is only read, with today's value as the fallback, so an unset knob changes nothing and a set
+// one wins at every screen width.
+
 .ruby-pagination {
   // The tray (3px padding) is one control height, like the segmented control.
-  --page-h: calc(var(--h-md) - 6px);
+  --page-h: var(--ruby-pagination-height, calc(var(--h-md) - 6px));
   // Numbers and gaps share one slot width, so the tray never resizes when the window of pages moves.
   --page-w: max(var(--page-h), calc(var(--page-digits, 1) * 1ch + 12px));
   display: inline-flex;
   max-width: 100%;
 
   @media (max-width: 639.98px) {
-    --page-h: calc(var(--h-lg) - 6px);
+    --page-h: var(--ruby-pagination-height, calc(var(--h-lg) - 6px));
   }
 }
 
@@ -23,7 +27,7 @@
   gap: 2px;
   min-width: 0;
   padding: 3px;
-  border-radius: var(--r);
+  border-radius: var(--ruby-pagination-radius, var(--r));
 }
 
 .ruby-page {
@@ -37,10 +41,10 @@
   padding: 0;
   box-sizing: border-box;
   border: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-pagination-radius, var(--r));
   background: none;
   color: var(--fg-3);
-  font: var(--weight) 13px var(--font);
+  font: var(--weight) var(--ruby-pagination-font-size, 13px) var(--font);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out);
@@ -70,12 +74,12 @@
   place-items: center;
   width: var(--page-w);
   color: var(--fg-3);
-  font-size: 13px;
+  font-size: var(--ruby-pagination-font-size, 13px);
 }
 
 .ruby-pages-hover {
   z-index: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-pagination-radius, var(--r));
   background: var(--hover-fill);
   transition-property: transform, width, height, opacity;
   &[data-empty] { visibility: visible; opacity: 0; }
@@ -84,7 +88,7 @@
 .ruby-pages-thumb {
   @include shape.paint('n1');
   z-index: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-pagination-radius, var(--r));
 
   .ruby-pagination[data-disabled] & { opacity: var(--disabled-opacity); }
 }

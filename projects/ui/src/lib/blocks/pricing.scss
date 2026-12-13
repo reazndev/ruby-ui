@@ -1,5 +1,8 @@
 @use 'type';
 
+// Public knobs (docs/restyling.md): --ruby-pricing-radius, -padding, -gap, -font-size. Each is
+// only read, with today's value as the fallback, so an unset knob changes nothing.
+
 .ruby-pricing { display: block; }
 
 // The period switch lines up with the heading; the tiers take the full width.
@@ -22,7 +25,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
-  gap: 16px;
+  gap: var(--ruby-pricing-gap, 16px);
   // The badge hangs half above its card.
   row-gap: 28px;
   box-sizing: border-box;
@@ -43,7 +46,7 @@
   position: relative;
   display: block;
   min-width: 0;
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-pricing-radius, var(--r-card));
 }
 
 .ruby-price-surface {
@@ -52,7 +55,7 @@
   flex-direction: column;
   gap: 18px;
   height: 100%;
-  padding: 24px 22px 22px;
+  padding: var(--ruby-pricing-padding, 24px 22px 22px);
   border-radius: inherit;
 }
 
@@ -67,7 +70,7 @@
   margin: 0;
 
   .ruby-sliding-number {
-    font-size: 40px;
+    font-size: var(--ruby-pricing-font-size, 40px);
     font-weight: 650;
     letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;

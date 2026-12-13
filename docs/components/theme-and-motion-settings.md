@@ -84,6 +84,16 @@ setInstant() {
 - Motion: the ring slides between the theme tiles. A tile brightens on hover and pushes in a little when pressed. The speed name cross-fades when it changes. At Instant nothing moves.
 - Reduced motion starts at Instant until the user picks a speed in the session.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-theme-and-motion-settings-radius` | Corner radius of the compact panel; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-theme-and-motion-settings-padding` | Padding inside the compact panel | `16px 16px 20px` |
+| `--ruby-theme-and-motion-settings-gap` | Space between rows in the compact panel | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Changes apply at once and need no save step.

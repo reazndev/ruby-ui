@@ -77,6 +77,17 @@ import { RubyCheckbox } from '@reazndev/ruby-ui';
 - The whole element is the hit target, not just the box.
 - The tick (and the dash) draws in as the box turns ruby. The draw scales with the global speed.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-checkbox-size` | Width and height of the box | 18px |
+| `--ruby-checkbox-radius` | Corner radius of the box, also in option and selectable lists | `min(--r, size / 3)` (6px) |
+| `--ruby-checkbox-gap` | Space between box and label | 10px |
+| `--ruby-checkbox-font-size` | Label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - With one-way `[checked]`, the box cannot change on its own. Add `(checkedChange)` or use `[(checked)]`.

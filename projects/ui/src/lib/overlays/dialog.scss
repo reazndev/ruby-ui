@@ -8,12 +8,13 @@
 
 @include scroll-lock.rules;
 
+// Public knobs (docs/restyling.md): --ruby-dialog-and-alert-dialog-width, -padding, -radius, -gap.
 .ruby-dialog {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
   box-sizing: border-box;
-  width: min(440px, calc(100% - 32px));
+  width: min(var(--ruby-dialog-and-alert-dialog-width, 440px), calc(100% - 32px));
   height: fit-content;
   max-height: calc(100dvh - 32px);
   margin: auto;
@@ -45,13 +46,13 @@
   // Modal: the deeper float shadow, so a menu opened from it still separates.
   --s-drop: var(--f1-drop-lift);
   max-height: inherit;
-  padding: 22px;
-  border-radius: var(--r-card);
+  padding: var(--ruby-dialog-and-alert-dialog-padding, 22px);
+  border-radius: var(--ruby-dialog-and-alert-dialog-radius, var(--r-card));
   display: flex;
   flex-direction: column;
 }
 .ruby-dialog-body {
-  @include modal.body;
+  @include modal.body($gap: var(--ruby-dialog-and-alert-dialog-gap, 8px));
 }
 .ruby-dialog-title {
   margin: 0;

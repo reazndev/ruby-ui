@@ -89,6 +89,15 @@ No options. The look comes from [message](message.md) and the composer.
 - When the reader is scrolled up, the jump button appears. It is out of the tab order while the thread is at the bottom, and focus moves to the log if it was on the button.
 - Motion: new messages rise in (see [message](message.md)). The thread stays at the bottom while an answer grows. The jump button fades and rises in with ease-out. Jumping scrolls smoothly, or at once at Instant.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-thread-gap` | Space between messages | 14px |
+| `--ruby-thread-padding` | Padding around the messages | `12px 4px 16px` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Without a height the thread grows with its content and never scrolls. Give the thread, or a parent it fills, a height.

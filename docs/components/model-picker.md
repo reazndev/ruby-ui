@@ -77,6 +77,16 @@ effort = signal('high');
 - Without efforts, picking a model closes the panel. With efforts it stays open so both can be set; Escape or a click outside closes it.
 - The popover grows from the trigger, as every float does. A new model's name cross-fades into the trigger, and the trigger's width follows.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-model-picker-width` | Minimum width of the panel | 240px |
+| `--ruby-model-picker-padding` | Padding inside the panel | 6px |
+| `--ruby-model-picker-gap` | Space between the model list and the effort row | 8px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `model` and `effort` are plain values, not arrays, though the list inside is a listbox.

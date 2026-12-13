@@ -88,6 +88,17 @@ import { RubyBadge } from '@reazndev/ruby-ui';
 - Colour is not the only cue: status badges also carry a word.
 - Motion: counts roll to the new value and the global speed applies.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-badge-height` | Height and minimum width | 20px |
+| `--ruby-badge-padding` | Left and right padding | 7px |
+| `--ruby-badge-radius` | Corner radius | `--r` (pill) |
+| `--ruby-badge-font-size` | Label size | 11px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - A count of `0` still shows `0`. Pass `undefined` (for example `unread() || undefined`) to hide it.

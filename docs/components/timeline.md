@@ -93,6 +93,15 @@ import { RubyTimelineImports, rubyCheck } from '@reazndev/ruby-ui';
 - Motion: items enter one after another the first time the list scrolls into view. `step` sets the
   delay between items. The connector is static.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-timeline-gap` | Space between items | 20px (badges), 18px (rail) |
+| `--ruby-timeline-font-size` | Text size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `time` must be a valid date. An invalid value throws, because the item formats it with

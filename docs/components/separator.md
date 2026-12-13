@@ -75,6 +75,14 @@ Set the row in CSS: `.tools { display: flex; align-items: center; height: 34px; 
 - The primitive sets `role="separator"` and the orientation. Nothing to add.
 - No motion.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-separator-color` | Line color | `--row-line` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - A vertical separator has height only inside a row with a height. Give the row one.

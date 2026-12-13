@@ -95,6 +95,17 @@ isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
   a day that was already picked.
 - The range band previews the range to the day under the pointer while the end is open.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-calendar-day-size` | Width and height of a day, also in the date picker's sheet | 34px (40px in the sheet), times `--density` |
+| `--ruby-calendar-font-size` | Size of the day numbers | 13px |
+| `--ruby-calendar-padding` | Padding of the card | 12px (10px at the bottom) |
+| `--ruby-calendar-radius` | Corner radius of the card; the G2 shape follows it | `--r-card` (20px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `firstDayOfWeek` is a number, not a weekday name. `7` is Sunday.

@@ -87,6 +87,17 @@ picked = signal<string[]>(['bug']);
 - Motion: a new chip scales in and its neighbours glide over; a removed chip folds away. Under
   `count` the number rolls. Reduced motion starts at Instant.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-multi-select-width` | Width of the field | 300px |
+| `--ruby-multi-select-gap` | Space between chips in the `chips` look | 4px |
+
+Set them on one element, a container or `:root`. The field takes the [field](field.md) variables,
+and the panel and rows the [option list](option-list.md#restyling) variables. See
+[Restyling](../restyling.md).
+
 ## Gotchas
 
 - It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form

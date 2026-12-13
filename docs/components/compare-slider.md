@@ -86,6 +86,15 @@ import { RubyCompareImports } from '@reazndev/ruby-ui';
 - Pointer: drag anywhere on the photo. On touch, a horizontal drag moves the handle and a vertical one scrolls the page.
 - Motion: a click or key press glides the split with ease-out, retargeted mid-glide without a jump. Dragging follows the pointer exactly. The notch around the handle follows it. At Instant it jumps.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-compare-slider-radius` | Corner radius of the frame; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-compare-slider-gap` | Gap between the two tiles, where the handle sits | 8px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `value` is a percentage of the before image (0 to 100), not a fraction.

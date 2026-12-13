@@ -90,6 +90,17 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui';
 - The track is a polite live region, so slide changes are announced.
 - Motion: peek travels as a scrolling row with blur while it moves fast; a mouse drag coasts after release and stretches like a rubber band past either end, then eases back; touch scrolls natively with snapping. Held arrow keys take short moves that keep up with key repeat. Buttons and dots move the thumb in the direction of travel. The deck throws the top card to the back, or drags it away. At Instant every move jumps.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-carousel-gap` | Space between slides in the peek look | 12px |
+| `--ruby-carousel-slide-width` | Width of each slide (peek) or card (deck) | `min(72cqw, 280px)` / `min(220px, 70%)` |
+| `--ruby-carousel-radius` | Corner radius of the dot tray and its thumb | `--r` (pill) |
+| `--ruby-carousel-font-size` | Size of the slide counter | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `rubySlide` must sit directly inside `ruby-carousel`. A wrapper `div` hides the slide from the count.

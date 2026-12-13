@@ -90,6 +90,17 @@ import { RubyCollapsibleImports, RubyIcon, rubyChevronDown } from '@reazndev/rub
   blurs out on close, the chevron turns with ease-out. All of it follows the global speed and
   is instant at speed 0.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-collapsible-padding` | Left and right padding of the trigger; the label stays lined up with the content | 8px |
+| `--ruby-collapsible-gap` | Space between label and chevron | 6px |
+| `--ruby-collapsible-radius` | Trigger corner radius | `--r` (pill) |
+| `--ruby-collapsible-font-size` | Trigger label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `ruby-collapsible-content` clips its overflow, so focus rings and shadows of children at its edge

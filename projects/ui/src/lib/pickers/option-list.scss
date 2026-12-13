@@ -3,14 +3,17 @@
 
 // Option lists shared by listbox, select, combobox and multi-select. Unencapsulated: the option
 // rows are the consumers' own elements (they carry the ng-primitives option directive).
+//
+// Public knobs (docs/restyling.md): --ruby-option-list-row-height, -row-radius (the highlight
+// follows it). The panel knobs live in pick-panel.scss.
 
 // The list scrolls in the library scroll area, whose edges fade while more rows lie past them.
 .ruby-option-list {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  --opt-h: var(--h-row);
-  --opt-r: var(--row-r);
+  --opt-h: var(--ruby-option-list-row-height, var(--h-row));
+  --opt-r: var(--ruby-option-list-row-radius, var(--row-r));
 
   > .ruby-scroll-area {
     flex: 1 1 auto;

@@ -107,6 +107,18 @@ the selection is whatever it holds, so seed it to preselect.
   with the fused selection. Long labels and hints fade out at the edge instead of ending in "…".
   Instant turns the transitions off.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-selectable-list-row-height` | Minimum row height | 38px |
+| `--ruby-selectable-list-row-radius` | Row corner radius; the fused selection follows it | 10px |
+| `--ruby-selectable-list-padding` | Left and right padding of each row | 12px |
+| `--ruby-selectable-list-gap` | Space between rows | 2px |
+| `--ruby-selectable-list-font-size` | Label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `rubyOption` injects its parent list, so every option must sit inside `ruby-selectable-list`.

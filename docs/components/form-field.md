@@ -111,6 +111,16 @@ profile = form(this.model, (p) => {
 - The message area animates its height. An error drops in from the field above with a short blur,
   and the help text or error it replaces fades out in place.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-form-field-gap` | Space between label, control and message | 6px |
+| `--ruby-form-field-label-font-size` | Label size | 13px |
+| `--ruby-form-field-message-font-size` | Help text and error size | 12px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Errors are hidden until the control is touched or dirty. A form that is invalid on load shows no

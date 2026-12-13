@@ -1,5 +1,7 @@
 // The floating panel of select, combobox and multi-select: a +1 shaped surface on the shared float
 // rules (hidden until placed, springs in from the trigger, CSS exit).
+//
+// Public knobs (docs/restyling.md, option list guide): --ruby-option-list-panel-radius, -panel-padding.
 @use '../overlays/float';
 
 @include float.keyframes;
@@ -13,8 +15,8 @@
 .ruby-pick-surface {
   display: flex;
   flex-direction: column;
-  padding: 4px;
-  border-radius: var(--r-float);
+  padding: var(--ruby-option-list-panel-padding, 4px);
+  border-radius: var(--ruby-option-list-panel-radius, var(--r-float));
   max-height: min(340px, var(--ngp-select-available-height, 340px), var(--ngp-combobox-available-height, 340px));
 
   > .ruby-option-list {

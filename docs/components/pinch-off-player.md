@@ -49,7 +49,7 @@ protected readonly playing = signal(false);
 | `progress` | `0` | Position from 0 to 1, drawn in the bar. |
 | `time` | `''` | Elapsed label in the bar, such as `1:24`. |
 
-Size is set with CSS variables on the element, not inputs: `--size` (button, 48px), `--bar` (bar length, 220px) and `--gap` (16px). The showcase sets the bar with `[style.--bar.px]="300"`.
+Size is set with CSS variables, not inputs: see [Restyling](#restyling).
 
 ## Patterns
 
@@ -76,6 +76,16 @@ Size is set with CSS variables on the element, not inputs: `--size` (button, 48p
 - It names itself: the label flips between Play and Pause and `aria-pressed` carries the state. Do not add a label of your own.
 - The bar and the time are `aria-hidden`. Progress is visual only; give the position in text elsewhere if it matters.
 - Motion: play grows the bar out of the button, the content appears once it is open, and the neck thins and snaps as the bar pinches off. Play morphs into pause. Pause hides the content first, then folds the bar in. At Instant it jumps.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-pinch-off-player-size` | Width and height of the button, and the height of the bar | 48px |
+| `--ruby-pinch-off-player-width` | Length of the open bar | 220px |
+| `--ruby-pinch-off-player-gap` | Space between the bar and the button | 16px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

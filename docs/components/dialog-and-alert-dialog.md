@@ -114,6 +114,18 @@ this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
   fades in once there is room. Closed while it is still growing, it shrinks back from where it got
   to. At Instant it appears in place.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-dialog-and-alert-dialog-width` | Width of the dialog | 440px |
+| `--ruby-dialog-and-alert-dialog-padding` | Padding inside the surface | 22px |
+| `--ruby-dialog-and-alert-dialog-gap` | Space between the title, text and actions | 8px |
+| `--ruby-dialog-and-alert-dialog-radius` | Corner radius; the G2 shape follows it | `--r-card` (20px) |
+
+Set them on the `ruby-dialog` element or on `:root`. It opens in an overlay, so a container around
+the trigger does not reach it. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `rubyDialogClose` must sit in the same `<ng-template>` as its dialog. A shared fragment included

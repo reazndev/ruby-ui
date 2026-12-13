@@ -1,13 +1,16 @@
 // Selectable list. Rows are numerous, so they use plain CSS corners. The selection is one shaped
 // fill behind every row: `ruby-fuse` merges neighbouring selected rows.
+//
+// Public knobs (docs/restyling.md): --ruby-selectable-list-row-height, -row-radius, -gap, -padding,
+// -font-size. Each is only read, with today's value as the fallback, so an unset knob changes nothing.
 
 @use '../../../styles/interactions';
 @use '../../../styles/text';
 
 .ruby-selectable {
-  --row-h: calc(38px * var(--density));
-  --row-r: 10px;
-  --row-gap: 2px;
+  --row-h: var(--ruby-selectable-list-row-height, calc(38px * var(--density)));
+  --row-r: var(--ruby-selectable-list-row-radius, 10px);
+  --row-gap: var(--ruby-selectable-list-gap, 2px);
   // How far in from the sides a row starts growing out of its neighbour, giving concave shoulders.
   --fuse-inset: 8px;
   position: relative;
@@ -28,10 +31,10 @@
   align-items: center;
   gap: 10px;
   min-height: var(--row-h);
-  padding: 0 12px;
+  padding: 0 var(--ruby-selectable-list-padding, 12px);
   border-radius: var(--row-r);
   color: var(--fg-2);
-  font: var(--weight-content) 14px/1.3 var(--font);
+  font: var(--weight-content) var(--ruby-selectable-list-font-size, 14px)/1.3 var(--font);
   cursor: pointer;
   user-select: none;
   transition:

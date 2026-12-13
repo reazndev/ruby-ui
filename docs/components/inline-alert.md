@@ -88,6 +88,16 @@ import { RubyAlert, RubyButtonImports } from '@reazndev/ruby-ui';
 - The alert has no motion of its own. Animate its appearance with the container, for example
   [animate-height](animate-height.md), if it needs one.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-inline-alert-gap` | Space between the icon, text and action | 14px (8px compact) |
+| `--ruby-inline-alert-radius` | Corner radius; the G2 shape follows it | `min(--r-card, 14px)`, `--r` (pill) compact |
+| `--ruby-inline-alert-font-size` | Text size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `heading` is ignored in `compact`.

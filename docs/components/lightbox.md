@@ -88,6 +88,15 @@ import { RubyImage, RubyLightboxImports } from '@reazndev/ruby-ui';
 - A trigger with no text needs `aria-label`. The directive sets `aria-haspopup="dialog"`.
 - Motion: the photo slides from the thumbnail's position, size and corner radius together while the backdrop fades. Fast travel blurs along the longer axis. Pages slide sideways with blur. A vertical swipe or a click beside the photo closes it; a sideways swipe pages. A swipe too short to close eases the photo and the backdrop back together. Pages with a different aspect ease the frame to the new size. One finger drags; a second finger is ignored by the drag, and two fingers pinch-zoom the page. At Instant everything jumps.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-lightbox-radius` | Corner radius of the pager tray | `--r` (pill) |
+| `--ruby-lightbox-font-size` | Size of the photo counter | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Without an `img` inside the trigger and without a `rubyLightbox` value there is no photo to show.

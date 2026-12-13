@@ -88,6 +88,16 @@ The legend sits beside the ring, not above it.
 - On first view the arcs grow in with ease-out; the centre number slides when it changes. At
   Instant everything appears at once.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-donut-chart-height` | Plot height, also in `mini`; wins over `--chart-h` | `--chart-h`, else 200px (32px in `mini`) |
+| `--ruby-donut-chart-gap` | Space between the legend and the plot | 8px, `12px 16px` with the legend at the side |
+| `--ruby-donut-chart-font-size` | Size of the value in the middle | 26px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Slices with a value of 0 draw nothing. If no slice is above 0, the chart shows "No data".

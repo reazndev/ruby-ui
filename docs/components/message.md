@@ -87,6 +87,16 @@ import { RubyMessageImports, RubyStreamingText } from '@reazndev/ruby-ui';
 - While `streaming` is on, the message is `aria-busy` and its actions are hidden (not focusable) until the answer ends.
 - Motion: a message added after the thread opens rises in; a user's bubble grows from its bottom-right corner, near the composer. Messages already there when the thread opens do not animate. The actions fade in on hover; Copy shows a check after it copies. At Instant, messages appear at once.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-message-radius` | Corner radius of the user bubble; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-message-padding` | Padding inside the user bubble | `9px 15px 10px` |
+| `--ruby-message-font-size` | Text size of the user bubble | 14.5px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Set `streaming` on `ruby-message`, not only on the text: the message's streaming state is what hides its actions.

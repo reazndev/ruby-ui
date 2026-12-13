@@ -55,20 +55,22 @@ import { injectRubyLabels } from '../services/labels';
     </div>
   `,
   styles: `
+    /* Public knobs (docs/restyling.md): --ruby-reasoning-and-tool-call-height, -radius, -gap,
+       -font-size. Each is only read, with today's value as the fallback. */
     .ruby-reasoning { display: block; min-width: 0; }
     .ruby-reasoning-trigger {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      height: 28px;
+      gap: var(--ruby-reasoning-and-tool-call-gap, 8px);
+      height: var(--ruby-reasoning-and-tool-call-height, 28px);
       margin-left: -8px;
       padding: 0 8px;
       border: 0;
-      border-radius: var(--r);
+      border-radius: var(--ruby-reasoning-and-tool-call-radius, var(--r));
       background: transparent;
       color: var(--fg-2);
-      font: var(--weight) 13px/20px var(--font);
+      font: var(--weight) var(--ruby-reasoning-and-tool-call-font-size, 13px)/20px var(--font);
       cursor: pointer;
       transition:
         background-color var(--t-hover) var(--ease-out),
@@ -85,7 +87,7 @@ import { injectRubyLabels } from '../services/labels';
       padding: 2px 0 2px 14px;
       box-shadow: inset 2px 0 0 var(--row-line);
       color: var(--fg-2);
-      font-size: 13px;
+      font-size: var(--ruby-reasoning-and-tool-call-font-size, 13px);
     }
     .ruby-reasoning-body .ruby-stream { color: inherit; font-size: inherit; }
   `,
@@ -145,15 +147,16 @@ const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
     <span class="ruby-tool-meta"><ng-content select="[rubyToolMeta]" /></span>
   `,
   styles: `
+    /* Public knobs: see RubyReasoning. */
     .ruby-tool-call {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ruby-reasoning-and-tool-call-gap, 10px);
       min-width: 0;
-      min-height: 28px;
+      min-height: var(--ruby-reasoning-and-tool-call-height, 28px);
       color: var(--fg-2);
-      font: var(--weight-content) 13px/1.3 var(--font);
+      font: var(--weight-content) var(--ruby-reasoning-and-tool-call-font-size, 13px)/1.3 var(--font);
     }
     .ruby-tool-icon {
       display: inline-grid;

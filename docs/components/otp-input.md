@@ -89,6 +89,18 @@ import { RubyOtp } from '@reazndev/ruby-ui';
   The hidden input turns `readonly`, so it keeps focus and the next try can start at once, and
   the host sets `aria-busy`. The thumb returns once the cells are back in place.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-otp-input-width` | Preferred width of each cell | 42px |
+| `--ruby-otp-input-height` | Height of each cell | 48px |
+| `--ruby-otp-input-radius` | Corner radius of each cell; the thumb stays concentric | 12px |
+| `--ruby-otp-input-gap` | Space between cells | 8px |
+| `--ruby-otp-input-font-size` | Character size | 20px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `(complete)` fires once every cell is filled, including after a paste of the whole code.

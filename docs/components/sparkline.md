@@ -91,6 +91,16 @@ ruby-sparkline.down { color: var(--fg-3); }
   values, show the new shape at once. The draw takes twice the morph duration and scales with the
   global speed. At Instant the chart shows finished at once.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-sparkline-width` | Width | 96px |
+| `--ruby-sparkline-height` | Height | 28px |
+| `--ruby-sparkline-color` | Line, area and end dot color | `--accent-fg` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `values` is required. A single value draws only the end dot; an empty array draws nothing.

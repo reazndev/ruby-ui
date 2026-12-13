@@ -81,6 +81,17 @@ Only `text` is required. Pass `icon` for a symbol and project a button or link f
 - The projected action is an ordinary button and keeps its own keyboard behavior.
 - The block adds no motion. It appears with whatever renders it.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-empty-state-block-gap` | Space between the icon, text and action | 14px, 12px (well and row) |
+| `--ruby-empty-state-block-radius` | Corner radius of the well; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-empty-state-block-font-size` | Text size | 14px |
+| `--ruby-empty-state-block-icon-size` | Icon size | 20px, 28px (well), 16px (row) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `well` is recessed (−1), so it reads on the ground and on cards. `badge` and `row` paint nothing,

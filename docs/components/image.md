@@ -84,6 +84,14 @@ Extra content (a caption, a badge) goes in the default slot and is laid over the
 - Nothing else to wire up: loading and the skeleton are internal.
 - Motion: while loading the skeleton shows. On load the photo fades in over the skeleton and settles from 104% over the enter duration; the skeleton goes once the photo covers it. Changing `src` brings the skeleton back until the new photo loads. At Instant it appears at once.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-image-radius` | Corner radius; the G2 shape follows it | `--r-card` (20px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Changing `src` resets the frame to the skeleton. Do not swap `src` just to show the same photo again.

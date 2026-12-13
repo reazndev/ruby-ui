@@ -87,6 +87,16 @@ readonly pageCount = computed(() => Math.ceil(this.total() / this.perPage));
   glide to their new slots, so the page you clicked travels into place, and pages coming into view
   slide in from the side they come from. Keyboard moves land at once.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-pagination-height` | Height of each page button; the tray adds 3px around it | `--h-md` minus 6px (28px); `--h-lg` minus 6px on phones |
+| `--ruby-pagination-radius` | Corner radius of the tray, buttons and highlights | `--r` (pill) |
+| `--ruby-pagination-font-size` | Number size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Pages are numbered from 1; `page` is 1-based.

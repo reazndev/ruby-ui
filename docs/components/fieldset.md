@@ -97,6 +97,15 @@ There are no variants. Three inputs:
   pointer, the keyboard and assistive tech.
 - The component has no motion of its own. Disabled dims the title and hint to `--disabled-opacity`.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-fieldset-gap` | Space between the controls in the body | 16px |
+| `--ruby-fieldset-title-font-size` | Title size | 15px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `legend` must be plain text. It is rendered twice (once for screen readers, once as the title),

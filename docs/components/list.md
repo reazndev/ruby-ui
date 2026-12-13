@@ -109,6 +109,18 @@ import { RubyIcon, RubyListImports, rubyInbox, rubyStar } from '@reazndev/ruby-u
   slides to the new row, and link and button rows push in a little when pressed. Long titles fade
   out at the edge instead of ending in "…". Everything follows the global speed.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-list-row-height` | Minimum row height | 44px |
+| `--ruby-list-row-radius` | Row corner radius | 12px; `--r-card` minus 4px in the tray |
+| `--ruby-list-padding` | Left and right padding of each row | 12px |
+| `--ruby-list-gap` | Space between rows | 2px |
+| `--ruby-list-font-size` | Title size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `selected` is an input on each row, not on `ruby-list`. Keep exactly one row true for a single

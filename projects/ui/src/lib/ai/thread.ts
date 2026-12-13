@@ -59,6 +59,8 @@ import { injectRubyLabels } from '../services/labels';
     <ng-content select="[rubyThreadFooter]" />
   `,
   styles: `
+    /* Public knobs (docs/restyling.md): --ruby-thread-gap, -padding. Each is only read, with
+       today's value as the fallback. */
     .ruby-thread {
       display: flex;
       flex-direction: column;
@@ -77,8 +79,8 @@ import { injectRubyLabels } from '../services/labels';
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding: 12px 4px 16px;
+      gap: var(--ruby-thread-gap, 14px);
+      padding: var(--ruby-thread-padding, 12px 4px 16px);
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-width: thin;

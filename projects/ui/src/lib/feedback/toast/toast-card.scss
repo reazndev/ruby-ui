@@ -1,11 +1,13 @@
 @use '../status';
 @use '../../../../styles/interactions';
 
+// Public knobs (docs/restyling.md): --ruby-toast-card-radius, -gap, -font-size, and -width in
+// toast.scss. --ruby-toast-h and --ruby-toast-content are internal: the stack sets them.
 :host {
   display: block;
   position: relative;
   color: var(--fg);
-  font-size: 14px;
+  font-size: var(--ruby-toast-card-font-size, 14px);
   line-height: 1.35;
   @include status.vars;
 }
@@ -17,12 +19,12 @@
   --row: 36px;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--ruby-toast-card-gap, 12px);
   min-height: 48px;
   height: var(--ruby-toast-h, auto);
   box-sizing: border-box;
   padding: 6px 8px 6px 18px;
-  border-radius: 24px;
+  border-radius: var(--ruby-toast-card-radius, 24px);
   // Tucking behind the front toast and fanning out change the height with the stack's spring, so
   // the outline grows with the move instead of jumping. Browsers without size interpolation snap.
   interpolate-size: allow-keywords;

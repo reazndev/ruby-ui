@@ -114,6 +114,18 @@ async add(list: FileList | null) {
 - The component does not announce added files. Use the announcer service if the result matters
   to users who cannot see the list.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-file-upload-height` | Minimum height of the dropzone | 148px, row 44px |
+| `--ruby-file-upload-padding` | Dropzone padding (row: left and right) | 24px, row 18px |
+| `--ruby-file-upload-gap` | Space between icon and text | 8px, row 10px |
+| `--ruby-file-upload-radius` | Corner radius of the dropzone | `--r-card` (20px), row `--r` (pill) |
+| `--ruby-file-upload-font-size` | Dropzone text size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - The dropzone holds no files and uploads nothing. `selected` fires once per drop or pick; add the

@@ -81,18 +81,20 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
     }
   `,
   styles: `
+    /* Public knobs (docs/restyling.md): --ruby-streaming-text-font-size, -gap. Each is only read,
+       with today's value as the fallback. */
     .ruby-stream {
       --stream-reveal: calc(var(--t-enter) * 1.6);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ruby-streaming-text-gap, 10px);
       min-width: 0;
       color: var(--fg);
-      font: 400 15px/1.6 var(--font);
+      font: 400 var(--ruby-streaming-text-font-size, 15px)/1.6 var(--font);
       overflow-wrap: anywhere;
     }
     .ruby-stream > :is(p, h4, ul, ol) { margin: 0; }
-    .ruby-stream > h4 { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; margin-top: 4px; }
+    .ruby-stream > h4 { font-size: var(--ruby-streaming-text-font-size, 15px); font-weight: 650; letter-spacing: -0.01em; margin-top: 4px; }
     .ruby-stream > :is(ul, ol) { display: flex; flex-direction: column; gap: 4px; padding-left: 22px; }
     .ruby-stream-li::marker { color: var(--fg-3); }
     .ruby-stream strong { font-weight: 650; }

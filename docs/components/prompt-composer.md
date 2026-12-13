@@ -98,6 +98,15 @@ import { RubyPromptComposerImports, RubyButtonImports, rubyPaperclip } from '@re
 - The level meter asks for the microphone a second time through `getUserMedia` (the browser keeps one permission per site). If that is refused, dictation still works and the bars rest at their low height.
 - Motion: an attachment grows in from nothing when added and shrinks away when removed; `(removed)` fires after the shrink. An attachment you drop from your list (after sending, for example) shrinks away too. The send button morphs into stop. Dictating, the mic grows into a pill with five bars in one move; their heights follow the voice every frame through CSS variables, without change detection. The layout switches tray and pill by width.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-prompt-composer-radius` | Corner radius of the card; the tray stays concentric around it | `--r-card` (20px), `--r-card` + 4px for `pill` |
+| `--ruby-prompt-composer-font-size` | Size of the typed text | 15px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - The component keeps no file list. Render one `ruby-attachment` per file yourself; `(attach)` only reports pasted and dropped files, so the attach button needs its own file picker.

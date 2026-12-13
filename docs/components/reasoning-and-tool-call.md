@@ -97,6 +97,17 @@ import { RubyReasoning, RubyStreamingText, RubyToolCall } from '@reazndev/ruby-u
 - Motion: the reasoning trigger brightens on hover and pushes in when pressed. When thinking ends the label slides up to "Thought for Ns". A finished tool spinner slows down over the rest of its turn and morphs into the check or cross. At Instant nothing spins: a running tool shows a still loader icon, and the rest is immediate.
 - A tool label too long for its row fades out at the edge.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-reasoning-and-tool-call-height` | Height of the reasoning trigger and minimum height of a tool call | 28px |
+| `--ruby-reasoning-and-tool-call-radius` | Corner radius of the reasoning trigger | `--r` (pill) |
+| `--ruby-reasoning-and-tool-call-gap` | Space between icon and label | 8px (reasoning), 10px (tool call) |
+| `--ruby-reasoning-and-tool-call-font-size` | Text size of the trigger, the reasoning text and the tool call | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Reasoning is collapsed on first render. Pass `[(open)]` if the app controls it.

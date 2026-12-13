@@ -23,11 +23,11 @@
 }
 
 // Leave room inside the scroller for the last control's focus ring and shadow.
-@mixin body($bottom: 4px) {
+@mixin body($bottom: 4px, $gap: 8px) {
   @include scroll;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: $gap;
   margin: -4px -4px (-$bottom);
   padding: 4px 4px $bottom;
 }

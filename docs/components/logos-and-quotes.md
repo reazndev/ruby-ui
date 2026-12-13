@@ -86,6 +86,17 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
 - Motion: the rows loop at their speed and ease to a stop under the pointer; at Instant they hold
   still. All scale with the global speed.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-logos-and-quotes-width` | Width of each quote card | 300px |
+| `--ruby-logos-and-quotes-padding` | Padding inside each quote card | `18px 18px 16px` |
+| `--ruby-logos-and-quotes-gap` | Space between quote cards and between the two rows | 14px |
+| `--ruby-logos-and-quotes-font-size` | Size of the quote text | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Logos are labels, not images. A brand mark that must look like the logo needs its own

@@ -37,8 +37,9 @@ const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
       display: inline-grid;
       place-items: center;
       flex: none;
-      width: var(--size);
-      height: var(--size);
+      /* Public knob (docs/restyling.md): --ruby-spinner-size, which wins over the size input. */
+      width: var(--ruby-spinner-size, var(--size));
+      height: var(--ruby-spinner-size, var(--size));
       vertical-align: middle;
     }
     svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }

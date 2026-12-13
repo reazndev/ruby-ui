@@ -107,6 +107,16 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui';
   direction of travel. Coming back to a trigger while its panel is still fading out turns the fade
   around instead of growing the panel again.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-navigation-menu-height` | Trigger height | `--h-md` (34px); `--h-lg` (40px) on phones |
+| `--ruby-navigation-menu-radius` | Panel corner radius; links inside stay concentric | `--r-card` (20px) |
+| `--ruby-navigation-menu-font-size` | Trigger and link label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - An `ruby-nav-item` with `rubyNavContent` is a button trigger. Its `href` is ignored. Without content it

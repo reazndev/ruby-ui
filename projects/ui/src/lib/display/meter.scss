@@ -1,5 +1,8 @@
 @use 'track';
 
+// Public knobs (docs/restyling.md): --ruby-meter-height and -radius, for the bar. Each is only
+// read, with today's value as the fallback, so an unset knob changes nothing.
+
 // Registered so the fill eases from one level's colour to the next; gradients cannot.
 @property --ruby-meter-fill {
   syntax: '<color>';
@@ -8,7 +11,7 @@
 }
 
 .ruby-meter {
-  @include track.frame;
+  @include track.frame('meter');
   --ruby-meter-fill: var(--ruby-700);
   --fill: var(--ruby-meter-fill);
 

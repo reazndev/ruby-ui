@@ -57,6 +57,8 @@ export type RubyMessageFrom = 'user' | 'assistant';
     <ng-content select="ruby-message-actions" />
   `,
   styles: `
+    /* Public knobs (docs/restyling.md): --ruby-message-radius, -padding, -font-size for the user
+       bubble. Each is only read, with today's value as the fallback. */
     .ruby-message {
       position: relative;
       display: flex;
@@ -78,10 +80,10 @@ export type RubyMessageFrom = 'user' | 'assistant';
     .ruby-message[data-from='user'] { align-items: flex-end; transform-origin: bottom right; }
     .ruby-message[data-from='user'] > .ruby-message-body {
       max-width: min(82%, 560px);
-      padding: 9px 15px 10px;
-      border-radius: var(--r-card);
+      padding: var(--ruby-message-padding, 9px 15px 10px);
+      border-radius: var(--ruby-message-radius, var(--r-card));
       color: var(--fg);
-      font: 400 14.5px/1.55 var(--font);
+      font: 400 var(--ruby-message-font-size, 14.5px)/1.55 var(--font);
       overflow-wrap: anywhere;
     }
 

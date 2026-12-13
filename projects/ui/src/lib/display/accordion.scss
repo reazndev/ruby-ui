@@ -2,39 +2,43 @@
 
 // Accordion. At rest these rules hold the layout (gaps, heights, chevrons); while a
 // spring runs the component writes inline styles per frame and clears them when it settles.
+//
+// Public knobs (docs/restyling.md): --ruby-accordion-row-height, -radius, -gap, -font-size. Each is
+// only read, with today's value as the fallback, so an unset knob changes nothing and a set one
+// wins in every look.
 
 .ruby-accordion {
   // --split-gap is read by both the group shape (corners) and the spring (margins).
-  --split-gap: 10px;
-  --r-item: var(--r-card);
+  --split-gap: var(--ruby-accordion-gap, 10px);
+  --r-item: var(--ruby-accordion-radius, var(--r-card));
   --inset: 4px;
-  --row-h: calc(44px * var(--density));
+  --row-h: var(--ruby-accordion-row-height, calc(44px * var(--density)));
   --lead-w: 16px;
-  --title: 14px;
+  --title: var(--ruby-accordion-font-size, 14px);
   display: block;
   min-width: 0;
   color: var(--fg);
   font-family: var(--font);
 
   &[data-look='tray'] {
-    --split-gap: 5px;
+    --split-gap: var(--ruby-accordion-gap, 5px);
     --tray-pad: 5px;
-    --r-item: calc(var(--r-card) - var(--tray-pad));
+    --r-item: calc(var(--ruby-accordion-radius, var(--r-card)) - var(--tray-pad));
   }
 
   &[data-look='compact'] {
-    --split-gap: 6px;
-    --r-item: 14px;
+    --split-gap: var(--ruby-accordion-gap, 6px);
+    --r-item: var(--ruby-accordion-radius, 14px);
     --inset: 3px;
-    --row-h: calc(38px * var(--density));
-    --title: 14px;
+    --row-h: var(--ruby-accordion-row-height, calc(38px * var(--density)));
+    --title: var(--ruby-accordion-font-size, 14px);
   }
 }
 
 .ruby-accordion-stack {
   display: flex;
   flex-direction: column;
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-accordion-radius, var(--r-card));
 
   [data-look='tray'] > & {
     padding: var(--tray-pad);

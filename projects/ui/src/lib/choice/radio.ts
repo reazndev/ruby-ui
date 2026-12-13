@@ -27,8 +27,8 @@ import { nearestHover } from './group';
   host: { class: 'ruby-radio-group', '(keydown)': 'crossArrows($event)' },
   template: `<ng-content />`,
   styles: `
-    :host { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-    :host([data-orientation='horizontal']) { flex-direction: row; flex-wrap: wrap; gap: 12px 20px; }
+    :host { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ruby-radio-group-gap, 12px); }
+    :host([data-orientation='horizontal']) { flex-direction: row; flex-wrap: wrap; gap: var(--ruby-radio-group-gap, 12px 20px); }
   `,
 })
 export class RubyRadioGroup<T = unknown> extends RubyFormControl<T | null> {

@@ -92,6 +92,16 @@ The tree has one look. The node data sets each row:
   open folder. Instant drops both. Rows push in a little when pressed, and long labels fade out at
   the edge instead of ending in "…".
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-tree-row-height` | Row height | 32px; 40px on touch screens |
+| `--ruby-tree-row-radius` | Row corner radius | 8px |
+| `--ruby-tree-font-size` | Label size | 13px |
+
+On touch screens rows stay at least 40px tall. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `selected` is compared by object identity (`node === selected()`). If you rebuild `nodes` with

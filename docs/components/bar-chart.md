@@ -87,6 +87,15 @@ sessions = [420, 510, 480, 530, 390];
 - Bars grow in sequence from the baseline on first view, then morph when the data changes. At Instant
   they appear at once.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-bar-chart-height` | Plot height, also in `mini`; wins over `--chart-h` | `--chart-h`, else 240px (32px in `mini`) |
+| `--ruby-bar-chart-gap` | Space between the legend and the plot | 8px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Date labels on bars are category labels. Bars are not spaced by time.

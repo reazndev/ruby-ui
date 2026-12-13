@@ -90,6 +90,15 @@ readonly track = computed<RubyStepTrackStep[]>(() =>
 - Motion: a groove fills from the left with ease-out when its step becomes done or current, and
   empties at the same speed when the state goes back.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-step-track-height` | Groove thickness | 4px |
+| `--ruby-step-track-gap` | Space between segments | 6px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `done` and `current` look identical. A track alone does not show which step is in progress.

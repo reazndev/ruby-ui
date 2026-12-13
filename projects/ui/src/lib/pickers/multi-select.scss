@@ -1,11 +1,13 @@
 // Multi-select: the field grows around its chips (`chips`), or shows a rolling count (`count`).
+//
+// Public knobs (docs/restyling.md): --ruby-multi-select-width, -gap (between chips).
 .ruby-multi-select {
-  --pick-width: 300px;
+  --pick-width: var(--ruby-multi-select-width, 300px);
 }
 
 .ruby-multi-select[data-look='chips'] > .ruby-field {
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--ruby-multi-select-gap, 4px);
   height: auto;
   min-height: var(--h-md);
   padding: 3px 5px 3px 3px;

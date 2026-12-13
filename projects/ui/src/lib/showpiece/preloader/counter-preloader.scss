@@ -2,13 +2,17 @@
 
 @include p.host;
 
+// Public knobs (docs/restyling.md): --ruby-preloaders-color, -font-size. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing and a set one wins in every
+// variant.
+
 // Same length as the component's exitBase (morph × 1.6), so CSS and the done timer end together.
 $exit: calc(var(--t-morph) * 1.6);
 
 .panel {
   position: absolute;
   inset: 0;
-  background: var(--page);
+  background: var(--ruby-preloaders-color, var(--page));
   color: var(--fg);
   box-shadow: 0 8px 24px rgb(0 0 0 / calc(0.3 * var(--depth, 0.6)));
   transition:
@@ -17,7 +21,7 @@ $exit: calc(var(--t-morph) * 1.6);
 }
 
 .count {
-  font-size: clamp(44px, 22cqw, 128px);
+  font-size: var(--ruby-preloaders-font-size, clamp(44px, 22cqw, 128px));
   font-weight: 650;
   letter-spacing: -0.045em;
 }
@@ -84,7 +88,7 @@ $exit: calc(var(--t-morph) * 1.6);
   }
 
   .count {
-    font-size: clamp(28px, 12cqmin, 52px);
+    font-size: var(--ruby-preloaders-font-size, clamp(28px, 12cqmin, 52px));
     letter-spacing: -0.03em;
   }
 }

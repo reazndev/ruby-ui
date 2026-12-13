@@ -1,9 +1,12 @@
 // The player is the button plus a bar that grows out of it to the left. The button never moves,
 // so the motion starts where the user pressed (motion rule 1).
+//
+// Public knobs (docs/restyling.md): --ruby-pinch-off-player-size, -width, -gap. Each is only read,
+// with today's value as the fallback, so an unset knob changes nothing.
 :host {
-  --size: 48px;
-  --bar: 220px;
-  --gap: 16px;
+  --size: var(--ruby-pinch-off-player-size, 48px);
+  --bar: var(--ruby-pinch-off-player-width, 220px);
+  --gap: var(--ruby-pinch-off-player-gap, 16px);
   display: block;
   width: min(100%, calc(var(--bar) + var(--gap) + var(--size)));
   height: var(--size);

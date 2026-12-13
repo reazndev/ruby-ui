@@ -86,6 +86,15 @@ import { RubyMeter } from '@reazndev/ruby-ui';
 - Motion: the fill slides to the new value and the colour eases between the levels. The global speed
   applies.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-meter-height` | Bar thickness | 8px |
+| `--ruby-meter-radius` | Bar corner radius | `--r` (pill) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `showValue` only affects the gauge. The bar never prints the value.

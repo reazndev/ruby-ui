@@ -85,6 +85,15 @@ readonly patch = `
 - The `+` and `−` marks are real text, not only color.
 - Motion: none of its own. Switching `view` swaps the layout at once; the rows do not animate.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-diff-view-radius` | Well corner radius | `--r-card` minus 4px (16px) |
+| `--ruby-diff-view-font-size` | Code size, in both layouts | 13px |
+
+A diff does not read the code block variables. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `diff` must be a unified diff body. Without a hunk header, the line numbers start at 1.

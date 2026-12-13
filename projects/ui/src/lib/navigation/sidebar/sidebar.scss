@@ -2,11 +2,15 @@
 @use '../../../../styles/interactions';
 @use '../../../../styles/text';
 
+// Public knobs (docs/restyling.md): --ruby-sidebar-width (expanded), -row-height, -row-radius,
+// -font-size. Each is only read, with today's value as the fallback, so an unset knob changes
+// nothing and a set one wins in the phone drawer too.
+
 .ruby-sidebar {
-  --side-w: 224px;
+  --side-w: var(--ruby-sidebar-width, 224px);
   --side-rail: 58px;
-  --item-h: calc(34px * var(--density));
-  --item-r: 11px;
+  --item-h: var(--ruby-sidebar-row-height, calc(34px * var(--density)));
+  --item-r: var(--ruby-sidebar-row-radius, 11px);
   // The main panel's padding.
   --ruby-panel-pad-y: 18px;
   --ruby-panel-pad-x: 20px;
@@ -175,7 +179,7 @@
   border-radius: var(--item-r);
   background: none;
   color: var(--fg-2);
-  font: var(--weight) 13px var(--font);
+  font: var(--weight) var(--ruby-sidebar-font-size, 13px) var(--font);
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
@@ -272,7 +276,7 @@
 
 // Drawer (phones): the main panel is the whole screen; the sidebar is a +1 sheet from the left.
 .ruby-sidebar[data-mobile='drawer'] {
-  --item-h: var(--h-lg);
+  --item-h: var(--ruby-sidebar-row-height, var(--h-lg));
   --s-top: transparent;
   --s-bot: transparent;
   --s-ring: transparent;

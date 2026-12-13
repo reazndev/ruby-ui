@@ -96,6 +96,16 @@ readonly sections: RubyTocItem[] = [
   bottom of the page the last entry is current, so the final section can be reached.
 - Hover moves to the nearest link, with no dead zones between links.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-table-of-contents-padding` | Left and right padding of each link | 12px |
+| `--ruby-table-of-contents-radius` | Corner radius of links and the highlight | 10px |
+| `--ruby-table-of-contents-font-size` | Top-level link size; second-level links stay 12px | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Every `id` in `items` must exist as an element `id` in the page. A missing heading makes the link do

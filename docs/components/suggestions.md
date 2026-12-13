@@ -88,6 +88,18 @@ There are no look options; the pills are always −1.
   together. The icon and label scale with the pill on hover and press.
 - A label too long for its pill fades out at the edge.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-suggestions-height` | Height of each suggestion | `--h-md` (34px) |
+| `--ruby-suggestions-padding` | Left and right padding; 3px less on the icon side | 14px |
+| `--ruby-suggestions-radius` | Corner radius; the G2 shape follows it | `--r` (pill) |
+| `--ruby-suggestions-gap` | Space between suggestions | 8px |
+| `--ruby-suggestions-font-size` | Label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - A pick fills the composer of the `ruby-thread` it sits in. Put suggestions inside a thread with a composer, or they have nothing to fill.

@@ -82,6 +82,14 @@ import { RubyStatusDot } from '@reazndev/ruby-ui';
   Instant, `pulse` has no effect and the dot is still.
 - Color changes ease over the morph duration.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-status-dot-size` | Width and height of the ring; the dot inside stays 6px | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `pulse` without `label` is still decorative. Add `label` if the moving dot is the only state cue.

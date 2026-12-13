@@ -86,6 +86,16 @@ readonly crumbs: RubyCrumb[] = [
   pill follows the nearest crumb. Folding crumbs into the menu when space runs out does not animate.
   Long labels fade out at the edge instead of ending in "…".
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-breadcrumbs-height` | Height of each crumb; the tray adds 3px around it | `--h-sm` (28px); `--h-lg` minus 6px on phones |
+| `--ruby-breadcrumbs-radius` | Corner radius of the tray, crumbs and highlights | `--r` (pill) |
+| `--ruby-breadcrumbs-font-size` | Label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - The last item is always the current page, even if it has an `href`. It renders as text.

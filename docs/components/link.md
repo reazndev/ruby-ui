@@ -79,6 +79,14 @@ import { RubyLink } from '@reazndev/ruby-ui';
 - Motion: the underline and text colour ease on hover, on the hover timing. The arrow darkens with
   them.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-link-color` | Text color; the underline is a faint copy of it | `--fg` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Without `href` the element is not a link and cannot take focus.

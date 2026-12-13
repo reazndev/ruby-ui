@@ -82,6 +82,18 @@ Key tokens in `keys`, joined with `+`:
 - Keys react to any key press on the page, so the hint answers the keyboard even when focus is
   elsewhere.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-kbd-height` | Height and minimum width of each key | 22px |
+| `--ruby-kbd-padding` | Left and right padding of each key | 5px |
+| `--ruby-kbd-gap` | Space between keys | 3px |
+| `--ruby-kbd-radius` | Corner radius of each key | concentric with a `--h-md` field, at least 4px |
+| `--ruby-kbd-font-size` | Key label size | 11px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Kbd does not bind anything. Pair it with [hotkey](hotkey.md) or your own handler.

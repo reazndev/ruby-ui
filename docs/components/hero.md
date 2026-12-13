@@ -89,6 +89,19 @@ import { RubyHero, RubyAsciiArt, RubyTextLoop } from '@reazndev/ruby-ui';
   At Instant all copy shows at once.
 - Animated art (text loop, shader) pauses off screen and at Instant, per its own guide.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-hero-radius` | Corner radius of the stage; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-hero-padding-x` | Left and right padding | 20px, `clamp(24px, 6cqi, 64px)` with `align="start"` |
+| `--ruby-hero-padding-y` | Top and bottom padding | 56px |
+| `--ruby-hero-min-height` | Minimum height of the stage | `clamp(420px, 56cqi, 600px)` |
+| `--ruby-hero-gap` | Space between eyebrow, title, lede and actions | 18px |
+| `--ruby-hero-font-size` | Title size; replaces the fluid size | 40px to 76px with the hero's width |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Without `rubyHeroArt` there is no stage; the block is just the copy on the page ground.

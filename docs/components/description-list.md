@@ -99,6 +99,16 @@ import { RubyDescriptionList } from '@reazndev/ruby-ui';
 - Keep the labels as `dt` and the values as `dd`; don't swap them for styled spans.
 - The list has no motion of its own. Its loading state draws skeleton bones in the same layout.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-description-list-padding` | Well padding: left and right in rows, all round in tiles | 16px |
+| `--ruby-description-list-radius` | Well corner radius | `--r-card` (20px) |
+| `--ruby-description-list-font-size` | Value size, in both layouts | 14px (rows), 18px (tiles) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Wrap each `dt` and `dd` pair in a `div`. The component projects each child into the inner `<dl>`,

@@ -89,6 +89,18 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui';
 - The nearest option is hovered as the pointer moves between options (no dead zones).
 - The well turns ruby and the dot grows into place on pick.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-radio-group-size` | Width and height of each radio | 18px |
+| `--ruby-radio-group-radius` | Corner radius of each radio; the G2 shape follows it | `--r` (circle) |
+| `--ruby-radio-group-gap` | Space between options | 12px, horizontal 12px 20px (rows, columns) |
+| `--ruby-radio-group-label-gap` | Space between radio and label | 10px |
+| `--ruby-radio-group-font-size` | Label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Values are compared as typed. `value="1"` is the string "1"; `[value]="1"` is the number.

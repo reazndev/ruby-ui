@@ -85,6 +85,14 @@ In the component: `protected readonly notch = notchShape;` (imported from `@reaz
 - Until the media loads, the field (−1) paint shows. There is no spinner.
 - No motion of its own. The clip follows the shape when the frame resizes, in the same frame.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-aspect-frame-radius` | Corner radius of the frame and its media | `--r-card` (20px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - The action must be marked `rubyFrameAction`. The frame projects it outside the clip, so it is not cut.

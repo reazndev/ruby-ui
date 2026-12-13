@@ -93,6 +93,15 @@ import { RubySplitPane } from '@reazndev/ruby-ui';
   the morph speed, and Enter or a double-click slides it back the same way. Arrow, Home and End
   steps ease out at the move speed, so a held key keeps up.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-split-pane-gap` | Width of the handle, the space between the panes | 11px |
+| `--ruby-split-pane-color` | Color of the divider line at rest | `--row-line` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Panes do not scroll themselves. Put a scroll area inside each pane that overflows.

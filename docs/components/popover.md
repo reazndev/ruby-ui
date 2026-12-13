@@ -99,6 +99,16 @@ import { RubyButtonImports, RubyPopoverImports, rubyShare } from '@reazndev/ruby
   centre. Nothing comes from the page centre. Reopened while it is still fading out, it grows back
   from where the exit got to.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-popover-padding` | Padding inside the panel | 14px |
+| `--ruby-popover-radius` | Corner radius; the G2 shape follows it | `--r-float` (14px) |
+
+Set them on the `ruby-popover` element or on `:root`. It opens in an overlay, so a container around
+the trigger does not reach it. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - Positioning is ng-primitives' floating-ui. Don't place a popover with your own CSS or a fixed

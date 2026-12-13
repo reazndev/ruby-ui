@@ -99,6 +99,18 @@ protected readonly percentText = (v: number) => `${v} percent`;
   While dragging, or holding a key, the number jumps, so it never trails the pointer.
 - All timings follow the global speed. At Instant, the number jumps.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-slider-height` | Height of the bar | 30px |
+| `--ruby-slider-padding` | Space between the bar edge and the fill | 3px |
+| `--ruby-slider-radius` | Corner radius of the bar and the fill | `--r` (pill) |
+| `--ruby-slider-font-size` | Size of the value inside the bar | 13px |
+
+Set them on one element, a container or `:root`. They apply to the range slider too. See
+[Restyling](../restyling.md).
+
 ## Gotchas
 
 - Pass `label`. Without it the grips have no accessible name.
