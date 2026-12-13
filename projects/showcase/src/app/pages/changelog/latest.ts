@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "table-of-contents": {
+    "id": "e9e9ec7",
+    "date": "2026-12-13",
+    "title": "Add a progress look to the table of contents"
+  },
   "collapsible": {
     "id": "b4f9a85",
     "date": "2026-12-13",
@@ -639,11 +644,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "switch": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "table-of-contents": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
