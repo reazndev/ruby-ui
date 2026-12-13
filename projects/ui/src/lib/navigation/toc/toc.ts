@@ -18,6 +18,7 @@ import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { injectRubyLabels } from '../../services/labels';
 import { RubyTocRail } from './toc-rail';
+import { RubyScrollRoot } from '../../services/scroll-root';
 
 export interface RubyTocItem {
   /** The id of the heading in the page. */
@@ -76,7 +77,7 @@ export type RubyTocLook = 'thumb' | 'progress';
 export class RubyToc {
   private readonly t = injectRubyLabels();
   readonly items = input.required<readonly RubyTocItem[]>();
-  /** The element that scrolls; the window when empty. */
+  /** The element that scrolls. Empty: the sidebar's main panel while it scrolls around the table, otherwise the window. */
   readonly scrollRoot = input<HTMLElement | null>(null);
   readonly label = input(this.t.toc);
   readonly look = input<RubyTocLook>('thumb');
@@ -90,7 +91,13 @@ export class RubyToc {
     this.links().map((link, i) => ({ el: link.nativeElement, level: this.items()[i]?.level ?? 1 })),
   );
   private readonly motion = inject(RubyMotion);
-  private readonly doc = inject(ElementRef).nativeElement.ownerDocument as Document;
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly doc = this.host.ownerDocument;
+  private readonly panel = inject(RubyScrollRoot).panel;
+  private readonly root = computed(() => {
+    const panel = this.panel();
+    return this.scrollRoot() ?? (panel?.contains(this.host) ? panel : null);
+  });
   /** Set while a clicked link holds the thumb; ends the hold. */
   private release?: () => void;
 
@@ -102,7 +109,7 @@ export class RubyToc {
     });
     destroyRef.onDestroy(() => this.release?.());
     effect((onCleanup) => {
-      const root = this.scrollRoot();
+      const root = this.root();
       const items = this.items();
       const win = this.doc.defaultView;
       if (!win) return;
@@ -146,7 +153,7 @@ export class RubyToc {
    */
   private hold(): void {
     this.release?.();
-    const target: HTMLElement | Window | null = this.scrollRoot() ?? this.doc.defaultView;
+    const target: HTMLElement | Window | null = this.root() ?? this.doc.defaultView;
     if (!target) return;
     const events = ['scrollend', 'wheel', 'touchstart', 'keydown'];
     const release = () => {
