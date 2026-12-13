@@ -156,12 +156,12 @@ export class DockPreview {
   template: `
     <ruby-content-swap [key]="variant()" [direction]="0">
       @if (variant() === 'stack') {
-        <ruby-morph-dialog src="sig/cover-2.jpg" title="Dunes" meta="Pixel study · 2026"><button rubyButton>Open</button></ruby-morph-dialog>
+        <ruby-morph-dialog src="sig/cover-2.jpg" title="Above the clouds" meta="Photo series · 2026"><button rubyButton>Open</button></ruby-morph-dialog>
       } @else {
         <ruby-morph-dialog
           variant="split"
           src="sig/cover-5.jpg"
-          title="Night drive"
+          title="Sea of clouds"
           meta="Album · 12 tracks"><button rubyButton>Listen</button></ruby-morph-dialog>
       }
     </ruby-content-swap>

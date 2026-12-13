@@ -3,617 +3,112 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "date-picker": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "date-range-picker": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "color-picker": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "split-button": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "prompt-composer": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "select": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "combobox": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "multi-select": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "tag-input": {
-    "id": "5f40017",
-    "date": "2026-12-13",
-    "title": "Choose where pickers and menus open"
-  },
-  "button-group": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "copy-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "floating-action-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "hold-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "icon-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "link": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toggle-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toolbar": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "reasoning": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "streaming-text": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "call-to-action": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "footer": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "hero": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "pricing": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "project-grid": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "area-chart": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "bar-chart": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "donut-chart": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "line-chart": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "chart-states": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "checkbox": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "radio-group": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "rating": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "segmented-control": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "slider": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "switch": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toggle-group": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "code-block": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "diff-view": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "selectable-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "sortable-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "sparkline": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "table": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "timeline": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "virtual-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "accordion": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "avatar": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "badge": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "chip": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "description-list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "list": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "meter": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "progress": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "split-pane": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "inline-alert": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "banner": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "empty-state": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "skeleton": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "spinner": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "status-dot": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "toast": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "fieldset": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "input": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "kbd": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "number-field": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "otp-input": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "password-field": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "search-field": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "file-upload": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "fuse": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "animate-height": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "content-swap": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "in-view": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "layout-transition": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "progressive-blur": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "sliding-number": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "text-loop": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "text-scramble": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "text-shimmer": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "view-transitions": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "aspect-frame": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "card": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "scroll-area": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "section": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "stack": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "surface": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "carousel": {
-    "id": "42bea1a",
+    "id": "8e0cb59",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "compare-slider": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "image": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "marquee": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "video-player": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "breadcrumbs": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "navigation-menu": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "pagination": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "sidebar": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "step-track": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "stepper": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "tabs": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "table-of-contents": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "dialog": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "drawer": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "hover-card": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Drop deck cards down instead of throwing them aside"
   },
   "menu": {
-    "id": "42bea1a",
+    "id": "9455838",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Drop the dot from menu radio rows"
   },
-  "popover": {
-    "id": "42bea1a",
+  "table-of-contents": {
+    "id": "ae70724",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Line the progress dot up with the current link"
   },
-  "tooltip": {
-    "id": "42bea1a",
+  "code-block": {
+    "id": "c79d461",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Center code file names on their lowercase letters"
   },
-  "command-menu": {
-    "id": "42bea1a",
+  "diff-view": {
+    "id": "c79d461",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Center code file names on their lowercase letters"
   },
-  "save-bar": {
-    "id": "42bea1a",
+  "sidebar": {
+    "id": "73e9f31",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Scroll the sidebar's main panel inside a still frame"
   },
-  "settings-section": {
-    "id": "42bea1a",
+  "scroll-area": {
+    "id": "73e9f31",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Scroll the sidebar's main panel inside a still frame"
   },
-  "autocomplete": {
-    "id": "42bea1a",
+  "sortable-list": {
+    "id": "37a22c4",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Let whole rows react where whole rows light up"
   },
-  "calendar": {
-    "id": "42bea1a",
+  "checkbox": {
+    "id": "37a22c4",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Let whole rows react where whole rows light up"
   },
-  "listbox": {
-    "id": "42bea1a",
+  "switch": {
+    "id": "37a22c4",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Let whole rows react where whole rows light up"
   },
-  "time-field": {
-    "id": "42bea1a",
+  "radio-group": {
+    "id": "37a22c4",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Let whole rows react where whole rows light up"
   },
-  "ascii-art": {
-    "id": "42bea1a",
+  "table": {
+    "id": "37a22c4",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Let whole rows react where whole rows light up"
   },
-  "ascii": {
-    "id": "42bea1a",
+  "list": {
+    "id": "37a22c4",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Let whole rows react where whole rows light up"
   },
-  "dither": {
-    "id": "42bea1a",
+  "accordion": {
+    "id": "37a22c4",
     "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "gradient": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "living-ascii": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "shaders": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "smooth-caret": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "gallery": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "player": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "hover-roster": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
+    "title": "Let whole rows react where whole rows light up"
   },
   "sliding-indicator": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "toolbar": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "tabs": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "breadcrumbs": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "pagination": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "navigation-menu": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "skeleton": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "selectable-list": {
     "id": "79589a3",
     "date": "2026-12-13",
     "title": "Make the lit item in toolbars, menus and lists the one that reacts"
@@ -623,12 +118,147 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Make the lit item in toolbars, menus and lists the one that reacts"
   },
-  "collapsible": {
-    "id": "0760fe8",
+  "button-group": {
+    "id": "17823ec",
     "date": "2026-12-13",
-    "title": "Add a playground to the Collapsible docs"
+    "title": "Import components from one entry point per folder"
+  },
+  "button": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "copy-button": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "floating-action-button": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "hold-button": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "icon-button": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "link": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "split-button": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "toggle-button": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "prompt-composer": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "reasoning": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "streaming-text": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "call-to-action": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "footer": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "hero": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
   },
   "landing": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "pricing": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "project-grid": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "area-chart": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "bar-chart": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "donut-chart": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "line-chart": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "chart-states": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "rating": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "segmented-control": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "slider": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "toggle-group": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "sparkline": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "timeline": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -638,7 +268,92 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
+  "virtual-list": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "avatar": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "badge": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "chip": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "collapsible": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "description-list": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "meter": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "progress": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
   "inbox": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "split-pane": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "tag-input": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "inline-alert": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "banner": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "empty-state": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "spinner": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "status-dot": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "toast": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "fieldset": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -648,7 +363,97 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
+  "input": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "kbd": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "number-field": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "otp-input": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "password-field": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "search-field": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "file-upload": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "fuse": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "animate-height": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "content-swap": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "in-view": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "layout-transition": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
   "spotlight": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "progressive-blur": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "sliding-number": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "text-loop": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "text-scramble": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "text-shimmer": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "view-transitions": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -658,7 +463,42 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
+  "aspect-frame": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "card": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "section": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
   "separator": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "stack": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "surface": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "compare-slider": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "image": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -668,12 +508,147 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
+  "marquee": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "video-player": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "stepper": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
   "context-menu": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
+  "dialog": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "drawer": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "hover-card": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "popover": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "tooltip": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
   "appearance": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "command-menu": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "save-bar": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "settings-section": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "autocomplete": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "calendar": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "color-picker": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "combobox": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "date-picker": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "date-range-picker": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "listbox": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "multi-select": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "select": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "time-field": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "ascii-art": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "ascii": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "dither": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "gradient": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "living-ascii": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "shaders": {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
@@ -702,6 +677,31 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "17823ec",
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
+  },
+  "smooth-caret": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "gallery": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "player": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "hover-roster": {
+    "id": "17823ec",
+    "date": "2026-12-13",
+    "title": "Import components from one entry point per folder"
+  },
+  "step-track": {
+    "id": "bbdbaf2",
+    "date": "2026-12-13",
+    "title": "Remove the onboarding checklist example and give the step track its own page"
   },
   "message": {
     "id": "6c933f4",

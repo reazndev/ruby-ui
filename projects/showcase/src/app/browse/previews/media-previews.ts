@@ -22,12 +22,8 @@ import {
 } from '@reazndev/ruby-ui/media';
 import { RubyExpandGallery, RubyGalleryItem, RubySlideOutPlayer } from '@reazndev/ruby-ui/signature';
 import { PreviewState, previewLoop } from '../preview';
+import { COVERS } from '../../pages/media-shared/media';
 import { FIT } from './fit';
-
-const COVERS = [1, 3, 6, 2, 4, 8].map((n, i) => ({
-  src: `sig/cover-${n}.jpg`,
-  alt: ['Red glow', 'Sunset disc', 'Rings', 'Stripes', 'Dot grid', 'Ruby line'][i],
-}));
 
 /** The wide strip moves along the gallery as if the pointer swept across it. */
 @Component({
@@ -171,8 +167,8 @@ export class LightboxPreview {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-compare label="Colour grade" [(value)]="split">
-      <img rubyBefore src="media/dunes-before.jpg" alt="Before: flat grey" />
-      <img rubyAfter src="demo/pixel-dunes.jpg" alt="After: graded" />
+      <img rubyBefore src="media/lake-before.jpg" alt="Before: flat grey" />
+      <img rubyAfter src="media/lake-after.jpg" alt="After: graded" />
     </ruby-compare>
   `,
   styles: `

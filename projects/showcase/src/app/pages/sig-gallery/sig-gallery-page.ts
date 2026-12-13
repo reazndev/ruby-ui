@@ -2,10 +2,9 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubyExpandGallery, RubyGalleryItem, RubyGalleryOrientation } from '@reazndev/ruby-ui/signature';
+import { COVER_ALTS } from '../media-shared/media';
 import { pickOptions } from '../pixel-shared/pixel-shared';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
-
-const ALTS = ['Ruby orb', 'Teal stripes', 'Amber sun', 'Indigo dots', 'Pink and orange', 'Cyan rings', 'Green blobs', 'Ruby line'];
 
 @Component({
   selector: 'sc-sig-gallery-page',
@@ -51,7 +50,7 @@ const ALTS = ['Ruby orb', 'Teal stripes', 'Amber sun', 'Indigo dots', 'Pink and 
   `],
 })
 export class SigGalleryPage {
-  protected readonly covers: RubyGalleryItem[] = ALTS.map((alt, i) => ({ src: `sig/cover-${i + 1}.jpg`, alt }));
+  protected readonly covers: RubyGalleryItem[] = COVER_ALTS.map((alt, i) => ({ src: `sig/cover-${i + 1}.jpg`, alt }));
   protected readonly few = this.covers.slice(0, 3);
   protected readonly orientationOptions = pickOptions<RubyGalleryOrientation>(['auto', 'horizontal', 'vertical']);
   protected readonly orientation = signal<RubyGalleryOrientation>('auto');
