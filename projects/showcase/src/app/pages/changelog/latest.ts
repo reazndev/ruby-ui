@@ -4,14 +4,14 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "code-block": {
-    "id": "6a7cf35",
+    "id": "c79d461",
     "date": "2026-12-13",
-    "title": "Show the language logo in the code file tab"
+    "title": "Center code file names on their lowercase letters"
   },
   "diff-view": {
-    "id": "6a7cf35",
+    "id": "c79d461",
     "date": "2026-12-13",
-    "title": "Show the language logo in the code file tab"
+    "title": "Center code file names on their lowercase letters"
   },
   "sidebar": {
     "id": "73e9f31",
