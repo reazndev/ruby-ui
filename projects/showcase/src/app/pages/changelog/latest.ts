@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "table-of-contents": {
+    "id": "ae70724",
+    "date": "2026-12-13",
+    "title": "Line the progress dot up with the current link"
+  },
   "code-block": {
     "id": "c79d461",
     "date": "2026-12-13",
@@ -19,11 +24,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Scroll the sidebar's main panel inside a still frame"
   },
   "scroll-area": {
-    "id": "73e9f31",
-    "date": "2026-12-13",
-    "title": "Scroll the sidebar's main panel inside a still frame"
-  },
-  "table-of-contents": {
     "id": "73e9f31",
     "date": "2026-12-13",
     "title": "Scroll the sidebar's main panel inside a still frame"
