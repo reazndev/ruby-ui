@@ -3,723 +3,723 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
-  "otp-input": {
-    "id": "9d54529",
-    "date": "2026-12-13",
-    "title": "Return the code highlight to the first box after a reset"
-  },
-  "popover": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "color-picker": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "date-picker": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "date-range-picker": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "prompt-composer": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "menu": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "sidebar": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "select": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "slider": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
   "autocomplete": {
-    "id": "e4accc1",
+    "id": "af406e58",
     "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "chip": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "code-block": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "command-menu": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "input": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "number-field": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "skeleton": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "segmented-control": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "suggestions": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "tag-input": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "time-field": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
+    "title": "Translate and restyle the autocomplete and the toolbar tooltip"
   },
   "toolbar": {
-    "id": "1c06b94",
+    "id": "af406e58",
     "date": "2026-12-13",
-    "title": "Replace Action bar with Toolbar and move four components into examples"
-  },
-  "combobox": {
-    "id": "5812dc5",
-    "date": "2026-12-13",
-    "title": "Add autocomplete with an attached suggestion tray"
-  },
-  "multi-select": {
-    "id": "5812dc5",
-    "date": "2026-12-13",
-    "title": "Add autocomplete with an attached suggestion tray"
-  },
-  "animate-height": {
-    "id": "5812dc5",
-    "date": "2026-12-13",
-    "title": "Add autocomplete with an attached suggestion tray"
-  },
-  "button": {
-    "id": "b4e17b2",
-    "date": "2026-12-13",
-    "title": "Keep keyboard focus outlines aligned as buttons press in"
-  },
-  "icon-button": {
-    "id": "b4e17b2",
-    "date": "2026-12-13",
-    "title": "Keep keyboard focus outlines aligned as buttons press in"
+    "title": "Translate and restyle the autocomplete and the toolbar tooltip"
   },
   "surface": {
-    "id": "9897adb",
-    "date": "2026-12-12",
-    "title": "Remove nine components that existing controls can replace"
+    "id": "af406e58",
+    "date": "2026-12-13",
+    "title": "Translate and restyle the autocomplete and the toolbar tooltip"
+  },
+  "combobox": {
+    "id": "af406e58",
+    "date": "2026-12-13",
+    "title": "Translate and restyle the autocomplete and the toolbar tooltip"
+  },
+  "button-group": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "button": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "link": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "message": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "prompt-composer": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "reasoning": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "streaming-text": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "suggestions": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "hero": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "pricing": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
   },
   "checkbox": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
   },
-  "copy-button": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
+  "radio-group": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
   },
-  "dialog": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
+  "rating": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "slider": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "switch": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "selectable-list": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "sortable-list": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "sparkline": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "table": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "timeline": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "tree": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "virtual-list": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "accordion": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "avatar": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "badge": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "chip": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "collapsible": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "description-list": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "list": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "meter": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "progress": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "split-pane": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "tag-input": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "banner": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "skeleton": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "spinner": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "status-dot": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "toast": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "input": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "fieldset": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "form-field": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "kbd": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "number-field": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "aspect-frame": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "section": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "separator": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "carousel": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "image": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "lightbox": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "marquee": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "breadcrumbs": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "pagination": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "sidebar": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "onboarding-checklist": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "tabs": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
   },
   "drawer": {
-    "id": "bdd0c2e",
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "hover-card": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "menu": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "popover": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "tooltip": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "command-menu": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "save-bar": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "settings-section": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "calendar": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "color-picker": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "date-picker": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "listbox": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "multi-select": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "select": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "dock": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "gallery": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "hover-roster": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "copy-button": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "hold-button": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "split-button": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "project-grid": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "footer": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "area-chart": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "bar-chart": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "donut-chart": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "line-chart": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "chart-states": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "code-block": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "diff-view": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "file-upload": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "otp-input": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "password-field": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "search-field": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "compare-slider": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "video-player": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "dither": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "stepper": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "table-of-contents": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "appearance": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "date-range-picker": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "time-field": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "morphing-dialog": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "morphing-popover": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "preloaders": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "player": {
+    "id": "6210cd3f",
+    "date": "2026-12-13",
+    "title": "Translate built-in labels with provideRubyLabels"
+  },
+  "segmented-control": {
+    "id": "e4accc14",
+    "date": "2026-12-13",
+    "title": "Center field text and keep labels and code readable at larger zoom levels"
+  },
+  "animate-height": {
+    "id": "5812dc54",
+    "date": "2026-12-13",
+    "title": "Add autocomplete with an attached suggestion tray"
+  },
+  "icon-button": {
+    "id": "b4e17b20",
+    "date": "2026-12-13",
+    "title": "Keep keyboard focus outlines aligned as buttons press in"
+  },
+  "dialog": {
+    "id": "bdd0c2e4",
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
   },
   "floating-action-button": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "hold-button": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "listbox": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "meter": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "password-field": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "progress": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "search-field": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "selectable-list": {
-    "id": "bdd0c2e",
+    "id": "bdd0c2e4",
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
   },
   "toggle-button": {
-    "id": "bdd0c2e",
+    "id": "bdd0c2e4",
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
   },
-  "accordion": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "area-chart": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "ascii-art": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "ascii": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "aspect-frame": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "avatar": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "badge": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "banner": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "bar-chart": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "landing": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "breadcrumbs": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "button-group": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "calendar": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "call-to-action": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "card": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "carousel": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "chart-states": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "collapsible": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "compare-slider": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "content-swap": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "context-menu": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "cursor": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "description-list": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "diff-view": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "dither": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "dock": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "donut-chart": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "empty-state": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "gallery": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "fieldset": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "file-upload": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "footer": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "form-field": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "fuse": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "gradient": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "hero": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "hover-card": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "hover-roster": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "sliding-indicator": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "icons": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "image": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "in-view": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "inline-alert": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "interactions": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "kbd": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "layers": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "layout-transition": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "lightbox": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "line-chart": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "link": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "list": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "living-ascii": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "marquee": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "message": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "morphing-dialog": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "morphing-popover": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "navigation-menu": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pagination": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "player": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "preloaders": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pricing": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "progressive-blur": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "project-grid": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "radio-group": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "rating": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "reasoning": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "inbox": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "save-bar": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "scroll-area": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "section": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "separator": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "settings-section": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "shaders": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "shape": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "sliding-number": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "smooth-caret": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "sortable-list": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "sparkline": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "spinner": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "split-button": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "split-pane": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "stack": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "status-dot": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "onboarding-checklist": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "stepper": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "streaming-text": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "switch": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "table-of-contents": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "table": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "tabs": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "text-loop": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "text-scramble": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "text-shimmer": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "appearance": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "spotlight": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "timeline": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "toast": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "toggle-group": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "tooltip": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "tree": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "video-player": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
   "view-transitions": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "virtual-list": {
-    "id": "012022b",
+    "id": "012022b8",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   }
