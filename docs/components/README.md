@@ -129,7 +129,7 @@ confused with.
 | [Button group](button-group.md) | `ruby-button-group` | Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together |
 | [Toggle button](toggle-button.md) | `button[rubyToggleButton]` | A button that stays pressed, for persistent on/off state such as Bold or Mute |
 | [Copy button](copy-button.md) | `button[rubyCopyButton]` | A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens |
-| [Toolbar](toolbar.md) | `ruby-toolbar`, `[rubyToolbarItem]` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars |
+| [Toolbar](toolbar.md) | `ruby-toolbar`, `[rubyToolbarItem]`, `ruby-toolbar-group`, `button[rubyToolbarToggle]` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape and a group picks one value or several, for editor and format bars |
 | [Link](link.md) | `a[rubyLink]` | An inline text link with a faint underline that darkens on hover, for navigation inside running text |
 | [Hold-to-confirm button](hold-to-confirm-button.md) | `button[rubyHoldButton]` | A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog |
 | [Floating action button](floating-action-button.md) | `button[rubyFab]` | A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed |

@@ -4,13 +4,18 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 4px;
-  border-radius: calc(var(--r) + 4px);
+  --tray-pad: 4px;
+  padding: var(--tray-pad);
+  // Concentric with the items: their corner plus the padding around them.
+  border-radius: calc(var(--r-icon) + var(--tray-pad));
   max-width: 100%;
 
   &[data-orientation='vertical'] { flex-direction: column; }
   &[data-surface='none'] { padding: 0; }
 }
+
+// A group is no box: its items stay in the bar's row and fused runs.
+.ruby-toolbar-group { display: contents; }
 
 .ruby-toolbar > .ruby-separator {
   align-self: center;
@@ -23,7 +28,11 @@
 // Raised items hand their paint to the fused surface (`ruby-fuse`). Their own shape keeps the focus
 // ring and tints the segment on hover and press. The fused surface does not push, so the item
 // keeps still too and answers with paint only.
-ruby-toolbar [rubyToolbarItem]:is([data-layer='1'][data-paint='control']):not([data-disabled]) {
+// A toggle goes from a ghost to a fused segment when it is picked, and fused segments keep still.
+// Keeping it still in both states stops its icon from jumping as it fuses or splits.
+ruby-toolbar .ruby-toggle:not([data-disabled]) { @include interactions.still; }
+
+ruby-toolbar :is([rubyToolbarItem], .ruby-toolbar-toggle):is([data-layer='1'][data-paint='control']):not([data-disabled]) {
   @include interactions.still;
   --s-top: transparent;
   --s-bot: transparent;

@@ -18,7 +18,7 @@ module.exports = [
  ['Button group', ['RubyButtonGroup'], []],
  ['Toggle button', ['RubyToggleButton'], []],
  ['Copy button', ['RubyCopyButton'], []],
- ['Toolbar', ['RubyToolbar', 'RubyToolbarItem'], []],
+ ['Toolbar', ['RubyToolbar', 'RubyToolbarItem', 'RubyToolbarGroup', 'RubyToolbarToggle'], []],
  ['Link', ['RubyLink'], []],
  ['Hold-to-confirm button', ['RubyHoldButton'], []],
  ['Floating action button', ['RubyFab'], []],

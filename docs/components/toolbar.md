@@ -1,10 +1,10 @@
 ---
 name: Toolbar
 group: Actions
-classes: [RubyToolbar, RubyToolbarItem]
-selectors: [ruby-toolbar, [rubyToolbarItem]]
+classes: [RubyToolbar, RubyToolbarItem, RubyToolbarGroup, RubyToolbarToggle]
+selectors: [ruby-toolbar, [rubyToolbarItem], ruby-toolbar-group, button[rubyToolbarToggle]]
 showcase: /toolbar
-summary: A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars
+summary: A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape and a group picks one value or several, for editor and format bars
 layer: −1 (well, default) or none
 related: [icon-button, toggle-button, button, button-group, toggle-group]
 ---
@@ -12,7 +12,8 @@ related: [icon-button, toggle-button, button, button-group, toggle-group]
 # Toolbar
 
 A well of controls with one tab stop and arrow-key movement. Adjacent selected toggles fuse into
-one shape. A separator or a gap ends the run.
+one shape. A separator or a gap ends the run. A `ruby-toolbar-group` gives a set of toggles one
+value: pick one (alignment) or any number (marks).
 
 ## Use it when / not when
 
@@ -20,7 +21,8 @@ one shape. A separator or a gap ends the run.
 - For message actions, add `tooltips`. The tooltip follows the hovered or focused button.
 - Joined buttons that are not a keyboard tool row: [button-group](button-group.md).
 - A list of commands: [menu](menu.md).
-- One choice from several: [segmented-control](segmented-control.md).
+- One choice from several inside the bar, such as alignment: a `single` group.
+- One choice from several outside a toolbar: [segmented-control](segmented-control.md).
 
 ## Quick start
 
@@ -61,6 +63,16 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 - `rubyToolbarItemDisabled` takes an item out of the arrow-key ring. Also set `disabled` so it looks
   disabled.
 
+| `ruby-toolbar-group` input | Values | Use it for |
+|---|---|---|
+| `type` | `single` (default), `multiple` | `single`: one item on, like radio buttons; a picked item stays on when pressed again. `multiple`: any number on, each press turns one on or off |
+| `value` | an array of item values | The items that are on. A `single` group holds at most one, so read `value()[0]` |
+| `disabled` | boolean | Locks every item in the group |
+
+- Items in a group are `button[rubyToolbarToggle]="value"`. They take the same `icon`, `iconOn`,
+  `size` and `iconOnly` inputs as `rubyToggleButton` and look the same.
+- The group draws nothing. Put a separator on each side of it when it sits between other items.
+
 ## Patterns
 
 ```html
@@ -77,6 +89,12 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
   <button rubyToggleButton rubyToolbarItem iconOnly size="sm" [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
 </ruby-toolbar>
 
+<!-- Marks as one value: any number on -->
+<ruby-toolbar-group type="multiple" [(value)]="marks" aria-label="Marks">
+  <button rubyToolbarToggle="bold" iconOnly [icon]="bold" aria-label="Bold"></button>
+  <button rubyToolbarToggle="italic" iconOnly [icon]="italic" aria-label="Italic"></button>
+</ruby-toolbar-group>
+
 <!-- Selected toggles side by side fuse into one shape -->
 <ruby-toolbar aria-label="Style">
   <button rubyToggleButton rubyToolbarItem iconOnly [(selected)]="isBold" [icon]="bold" aria-label="Bold"></button>
@@ -88,20 +106,32 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 
 - One toolbar per editor or section. Group related items with separators.
 - Use ghost buttons and toggles. Selected toggles side by side fuse into one shape.
+- Options that exclude each other, such as alignment or list style, go in a `single` group, so the
+  bar never shows two of them on.
+- The tray's corners follow its icon items (`--r-icon` plus the padding), so the bar reads as a
+  rounded square, not a pill. Lower `--r` and both follow, with the same gap to the edge.
 - Keep one size inside a toolbar.
 - Mark every item. An unmarked button is outside the hover zone and the focus ring.
 
 ## Accessibility and motion
 
-- One tab stop for the whole bar. Arrow keys move between items (ng-primitives toolbar).
+- One tab stop for the whole bar. Arrow keys move between items (ng-primitives toolbar), across
+  group edges too: a group joins the bar's arrow-key ring instead of starting its own.
+- A `single` group reads as radio buttons (`role="radio"`, `aria-checked`); a `multiple` group as
+  pressed buttons (`aria-pressed`). Focus moves without picking; Enter or Space picks.
+- Give each group an `aria-label`.
 - Icon-only items need an `aria-label`.
 - The item nearest the pointer is hot, and keyboard focus moves the hot item too.
 - Motion: fused runs change shape as items turn on, off, reorder or leave. Each item follows the Button
-  and Toggle rules, except that a fused item does not push on hover or press: it tints its segment,
-  since the shared surface stays still.
+  and Toggle rules, except that toggles do not push on hover or press, on or off: they tint. The
+  fused surface stays still, and a toggle that pushed while off would jump as it joins a run.
 
 ## Gotchas
 
 - The bar sets `gap: 0` so items touch. A CSS gap between items ends every fused run.
 - Two selected toggles with a separator between them do not fuse.
 - With `tooltips`, label each icon button with `aria-label`. Add `aria-keyshortcuts` to show a shortcut. Leave space above a row or to the right of a column.
+- Do not add `rubyToolbarItem` to a `rubyToolbarToggle`. It is already an item, and a second marker
+  registers it twice in the arrow-key ring.
+- A `rubyToolbarToggle` outside a `ruby-toolbar-group` throws: it has no group to hold its value. Use
+  `rubyToggleButton` for a lone toggle.
