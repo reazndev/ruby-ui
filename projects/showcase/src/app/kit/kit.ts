@@ -15,14 +15,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui';
 import { map } from 'rxjs';
-import { formatDate } from '../pages/changelog/changelog-data';
 import { LATEST_CHANGES } from '../pages/changelog/latest';
 import { ScDocApi } from './doc-api';
 import { ScDocExample } from './doc-example';
 import { DocContent } from './doc-content';
+import { ScPageChanges } from './page-changes';
 import { PlaygroundValues, playgroundCode } from './playground';
 
 /** Wide windows have room beside the column for the TOC or a playground's controls. */
@@ -38,7 +38,7 @@ function sectionId(title: string): string {
 
 @Component({
   selector: 'sc-page',
-  imports: [RouterLink, ScDocApi, RubyToc],
+  imports: [ScDocApi, RubyToc, ScPageChanges],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (wide() && tocItems().length >= 2) {
@@ -69,7 +69,7 @@ function sectionId(title: string): string {
       <p role="status">The examples are still interactive. <button (click)="reference.reload()">Retry loading code and API</button></p>
     }
     @if (change; as c) {
-      <a class="updated" routerLink="/changelog" [fragment]="c.id">Updated {{ c.label }} · {{ c.title }} <span aria-hidden="true">↗</span></a>
+      <sc-page-changes [path]="path" [date]="c.date" />
     }
   `,
   styles: `
@@ -100,9 +100,6 @@ function sectionId(title: string): string {
     h2 { margin-bottom: 24px; font-size: 26px; font-weight: 650; letter-spacing: -0.025em; }
     p { margin-top: 9px; color: var(--fg-2); font-size: 16px; line-height: 1.55; max-width: 72ch; }
     .api { min-width: 0; }
-    .updated { align-self: flex-start; color: var(--fg-3); font-size: 13px; text-decoration: none; }
-    .updated:hover { color: var(--fg); }
-    .updated:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
     :host ::ng-deep > :is(sc-section, sc-versions):first-of-type { --preview-height: 276px; }
     @media (max-width: 600px) {
       :host { gap: 36px; }
@@ -113,7 +110,7 @@ function sectionId(title: string): string {
 export class ScPage {
   readonly title = input.required<string>();
   readonly lede = input<string>();
-  private readonly path = inject(ActivatedRoute).snapshot.routeConfig?.path ?? '';
+  protected readonly path = inject(ActivatedRoute).snapshot.routeConfig?.path ?? '';
   private readonly content = inject(DocContent);
   readonly reference = this.content.reference;
   readonly doc = this.content.doc;
@@ -179,10 +176,7 @@ export class ScPage {
     });
   }
 
-  protected readonly change = (() => {
-    const latest = LATEST_CHANGES[this.path];
-    return latest && { ...latest, label: formatDate(latest.date, true) };
-  })();
+  protected readonly change = LATEST_CHANGES[this.path];
 }
 
 /**
