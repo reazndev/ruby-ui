@@ -1,10 +1,11 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyDatePicker, RubyDatePickerLook, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 import { pickOptions } from '../pixel-shared/pixel-shared';
@@ -68,8 +69,18 @@ const today = new Date();
         </div>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look(), firstDay: firstDay(), disabled: disabled() }">
+      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), firstDay: firstDay(), disabled: disabled() }">
         <div class="controls">
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="aligns"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'start')"
+            aria-label="Align" /></label>
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -83,6 +94,7 @@ const today = new Date();
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-date-picker
+          [placement]="placement()"
           [look]="look()"
           [firstDayOfWeek]="firstDay()"
           [disabled]="disabled()"
@@ -95,6 +107,11 @@ const today = new Date();
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickDatePickerPage {
+  protected readonly sides = SIDE_OPTIONS;
+  protected readonly side = signal<ScSide>('bottom');
+  protected readonly aligns = ALIGN_OPTIONS;
+  protected readonly align = signal<ScAlign>('start');
+  protected readonly placement = computed(() => placementOf(this.side(), this.align()));
   protected readonly a = signal<Date | undefined>(undefined);
   protected readonly b = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3));
   protected readonly c = signal<Date | undefined>(new Date(today.getFullYear(), today.getMonth(), today.getDate()));

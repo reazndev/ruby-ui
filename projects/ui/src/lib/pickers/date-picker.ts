@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { transformToFirstDayOfWeekNumber } from 'ng-primitives/date-picker';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
+import type { NgpPlacement } from 'ng-primitives/portal';
 import { RubyButton } from '../actions/button';
 import { RubyList, RubyListItem } from '../display/list';
 import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
@@ -114,7 +115,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
             [attr.aria-label]="labels.openCalendar"
             [disabled]="isDisabled()"
             [rubyPopoverTrigger]="pop"
-            rubyPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
+            [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-end'"><ng-container [ngTemplateOutlet]="face" /></button>
         }
       </ruby-field>
     } @else if (look() === 'presets') {
@@ -130,7 +131,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-label]="label()"
           [disabled]="isDisabled()"
           [rubyPopoverTrigger]="pop"
-          rubyPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-start'"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     } @else {
       @if (narrow()) {
@@ -155,7 +156,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
           [attr.aria-label]="label()"
           [disabled]="isDisabled()"
           [rubyPopoverTrigger]="pop"
-          rubyPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyPopoverTriggerPlacement]="placement() ?? 'bottom-start'"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 
@@ -194,6 +195,11 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
   protected readonly labels = injectRubyLabels();
   readonly date = model<Date | undefined>(undefined);
   readonly look = input<RubyDatePickerLook>('presets');
+  /**
+   * Where the calendar opens: a side, plus `-start` or `-end` to align it there (centred without).
+   * Unset, it opens below, lined up with the calendar button in the `segments` look and the start otherwise.
+   */
+  readonly placement = input<NgpPlacement>();
   readonly placeholder = input(this.labels.pickDate);
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
@@ -312,7 +318,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           rubyButton
           [attr.aria-label]="label()"
           [rubyPopoverTrigger]="pop"
-          rubyPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyPopoverTriggerPlacement]="placement()"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     } @else {
       @if (narrow()) {
@@ -333,7 +339,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
           rubyLayer="-1"
           [attr.aria-label]="label()"
           [rubyPopoverTrigger]="pop"
-          rubyPopoverTriggerPlacement="bottom-start"><ng-container [ngTemplateOutlet]="face" /></button>
+          [rubyPopoverTriggerPlacement]="placement()"><ng-container [ngTemplateOutlet]="face" /></button>
       }
     }
 
@@ -376,6 +382,8 @@ export class RubyDateRangePicker {
   readonly start = model<Date | undefined>(undefined);
   readonly end = model<Date | undefined>(undefined);
   readonly look = input<RubyDateRangePickerLook>('presets');
+  /** Where the popup opens: a side, plus `-start` or `-end` to align it there (centred without). */
+  readonly placement = input<NgpPlacement>('bottom-start');
   readonly placeholder = input(this.labels.pickDates);
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */

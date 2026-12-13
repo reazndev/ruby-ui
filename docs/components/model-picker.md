@@ -49,7 +49,7 @@ effort = signal('high');
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-model-picker` | `models: readonly RubyPickOption<M>[] = required`<br>`[(model)]: M \| null = null`<br>`efforts: readonly RubyPickOption<E>[] = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'` |
+| `ruby-model-picker` | `models: readonly RubyPickOption<M>[] = required`<br>`[(model)]: M \| null = null`<br>`efforts: readonly RubyPickOption<E>[] = []`<br>`[(effort)]: E \| null = null`<br>`label: string = 'Model'`<br>`placeholder: string = 'Model'`<br>`placement: NgpPlacement = 'top-start'` |
 <!-- api:end -->
 
 ## Options
@@ -57,6 +57,7 @@ effort = signal('high');
 - `models` (required): the models, as `RubyPickOption`s. `hint` shows as quiet trailing text, a short tag such as "Fast".
 - `efforts`: effort levels, lowest first. Leave it empty for models without an effort setting; the gauge and the effort row then do not show.
 - `label` (default "Model"): accessible name of the trigger and the list. `placeholder` shows while no model is picked.
+- `placement` sets where the list opens: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Default `top-start`, above a composer.
 
 ## Patterns
 

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubyColorPicker, RubyColorPickerLook, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
 import { pickOptions } from '../pixel-shared/pixel-shared';
 
@@ -28,21 +29,36 @@ const BRAND = ['#a50f18', '#161513', '#eceae6', '#d97706'];
         <ruby-color-picker [swatches]="brandSwatches" [(value)]="brand" />
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look() }">
+      <sc-section title="Playground" [values]="{ placement: placement(), look: look() }">
         <div class="controls">
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="aligns"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'start')"
+            aria-label="Align" /></label>
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
             (valueChange)="look.set($event ?? 'popover')"
             aria-label="Look" /></label>
         </div>
-        <ruby-color-picker [look]="look()" [(value)]="tweaked" />
+        <ruby-color-picker [placement]="placement()" [look]="look()" [(value)]="tweaked" />
       </sc-section>
     </sc-page>
   `,
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickColorPage {
+  protected readonly sides = SIDE_OPTIONS;
+  protected readonly side = signal<ScSide>('bottom');
+  protected readonly aligns = ALIGN_OPTIONS;
+  protected readonly align = signal<ScAlign>('start');
+  protected readonly placement = computed(() => placementOf(this.side(), this.align()));
   protected readonly popover = signal('#a50f18');
   protected readonly inline = signal('#0d9488');
   protected readonly swatches = signal('#4f46e5');

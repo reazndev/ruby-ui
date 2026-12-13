@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubyButtonGroupVariant, RubyButtonSize, RubySplitButton } from '@reazndev/ruby-ui/actions';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyIcon, rubyCalendar, rubyGlobe, rubyZap } from '@reazndev/ruby-ui/icons';
 import { RubyMenu, RubyMenuItem } from '@reazndev/ruby-ui/overlays';
 import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
 import { pickOptions } from '../pixel-shared/pixel-shared';
 
@@ -25,8 +26,18 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
         <ruby-split-button variant="secondary" disabled [menu]="menu">Share</ruby-split-button>
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ variant: variant(), size: size(), disabled: disabled() }">
+      <sc-section title="Playground" [values]="{ placement: placement(), variant: variant(), size: size(), disabled: disabled() }">
         <div class="controls">
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="aligns"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'end')"
+            aria-label="Align" /></label>
           <label class="ctrl">Variant <ruby-select
             [options]="variantOptions"
             [value]="variant()"
@@ -40,6 +51,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-split-button
+          [placement]="placement()"
           [variant]="variant()"
           [size]="size()"
           [disabled]="disabled()"
@@ -63,6 +75,11 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
   `,
 })
 export class ActSplitButtonPage {
+  protected readonly sides = SIDE_OPTIONS;
+  protected readonly side = signal<ScSide>('bottom');
+  protected readonly aligns = ALIGN_OPTIONS;
+  protected readonly align = signal<ScAlign>('end');
+  protected readonly placement = computed(() => placementOf(this.side(), this.align()));
   protected readonly items = [
     { label: 'Deploy to production', icon: rubyZap },
     { label: 'Schedule deploy', icon: rubyCalendar },

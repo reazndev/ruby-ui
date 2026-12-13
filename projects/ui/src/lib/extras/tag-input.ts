@@ -55,7 +55,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="isDisabled()"
-      [ngpComboboxDropdownPlacement]="placement"
+      [ngpComboboxDropdownPlacement]="placement()"
       [ngpComboboxDropdownOffset]="offset"
     >
       <div class="ruby-tag-track">

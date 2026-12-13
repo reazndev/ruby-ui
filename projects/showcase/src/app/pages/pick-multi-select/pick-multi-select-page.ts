@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyMultiSelect, RubyMultiSelectLook, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { PICK_SIDE_OPTIONS, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
 import { LABELS, PEOPLE } from '../pick-shared/data';
 import { pickOptions } from '../pixel-shared/pixel-shared';
@@ -69,8 +70,13 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           aria-label="Owners" />
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look(), loading: loading(), disabled: disabled() }">
+      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), loading: loading(), disabled: disabled() }">
         <div class="controls">
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -80,6 +86,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-multi-select
+          [placement]="placement()"
           [look]="look()"
           [options]="labels"
           [(value)]="tweaked"
@@ -93,6 +100,9 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickMultiSelectPage {
+  protected readonly sides = PICK_SIDE_OPTIONS;
+  protected readonly side = signal<'top' | 'bottom'>('bottom');
+  protected readonly placement = computed(() => placementOf(this.side(), 'start'));
   protected readonly labels = LABELS;
   protected readonly people = PEOPLE;
   protected readonly chips = signal(['bug', 'design']);

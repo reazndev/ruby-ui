@@ -42,7 +42,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-color-picker` | `[(value)]: string = '#a50f18'`<br>`look: 'popover' \| 'inline' \| 'swatches' = 'popover'`<br>`swatches: readonly string[] = SWATCHES` |
+| `ruby-color-picker` | `[(value)]: string = '#a50f18'`<br>`look: 'popover' \| 'inline' \| 'swatches' = 'popover'`<br>`placement: NgpPlacement = 'bottom-start'`<br>`swatches: readonly string[] = SWATCHES` |
 <!-- api:end -->
 
 ## Options
@@ -54,6 +54,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 | `swatches` | Swatches first; a plus swatch unfolds the area and hue for a custom color | Palettes where most picks are brand colors |
 
 - `swatches` replaces the default ten swatches. Pass the brand palette as hex strings.
+- `placement` sets where the palette opens in the `popover` look: `top`, `bottom`, `left` or `right`, plus `-start` or `-end` to align it on that side (centred without). Default `bottom-start`.
 
 ## Patterns
 

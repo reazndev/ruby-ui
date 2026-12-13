@@ -50,7 +50,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="isDisabled()"
-      [ngpComboboxDropdownPlacement]="placement"
+      [ngpComboboxDropdownPlacement]="placement()"
       [ngpComboboxDropdownOffset]="offset"
     >
       @if (look() === 'chips') {

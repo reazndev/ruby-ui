@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubyDateRangePicker, RubyDateRangePickerLook, RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
+import { ALIGN_OPTIONS, SIDE_OPTIONS, ScAlign, ScSide, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
 import { pickOptions } from '../pixel-shared/pixel-shared';
 
@@ -40,8 +41,18 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
           aria-label="Dates" />
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look(), firstDay: firstDay() }">
+      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), firstDay: firstDay() }">
         <div class="controls">
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
+          <label class="ctrl">Align <ruby-select
+            [options]="aligns"
+            [value]="align()"
+            (valueChange)="align.set($event ?? 'start')"
+            aria-label="Align" /></label>
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -54,6 +65,7 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
             aria-label="Week starts on" /></label>
         </div>
         <ruby-date-range-picker
+          [placement]="placement()"
           [look]="look()"
           [firstDayOfWeek]="firstDay()"
           [(start)]="c1"
@@ -65,6 +77,11 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickDateRangePage {
+  protected readonly sides = SIDE_OPTIONS;
+  protected readonly side = signal<ScSide>('bottom');
+  protected readonly aligns = ALIGN_OPTIONS;
+  protected readonly align = signal<ScAlign>('start');
+  protected readonly placement = computed(() => placementOf(this.side(), this.align()));
   protected readonly a1 = signal<Date | undefined>(undefined);
   protected readonly a2 = signal<Date | undefined>(undefined);
   protected readonly b1 = signal<Date | undefined>(day(-2));

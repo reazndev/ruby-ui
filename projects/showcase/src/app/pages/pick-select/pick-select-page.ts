@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubySelect, RubySelectLook } from '@reazndev/ruby-ui/pickers';
+import { PICK_SIDE_OPTIONS, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
 import { PEOPLE, STATUSES } from '../pick-shared/data';
 import { pickOptions } from '../pixel-shared/pixel-shared';
@@ -69,8 +70,13 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           aria-label="Owner" />
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ look: look(), search: search(), loading: loading(), disabled: disabled() }">
+      <sc-section title="Playground" [values]="{ placement: placement(), look: look(), search: search(), loading: loading(), disabled: disabled() }">
         <div class="controls">
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
           <label class="ctrl">Look <ruby-select
             [options]="lookOptions"
             [value]="look()"
@@ -81,6 +87,7 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-select
+          [placement]="placement()"
           [look]="look()"
           [search]="search()"
           [loading]="loading()"
@@ -95,6 +102,9 @@ import { pickOptions } from '../pixel-shared/pixel-shared';
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickSelectPage {
+  protected readonly sides = PICK_SIDE_OPTIONS;
+  protected readonly side = signal<'top' | 'bottom'>('bottom');
+  protected readonly placement = computed(() => placementOf(this.side(), 'start'));
   protected readonly statuses = STATUSES;
   protected readonly people = PEOPLE;
   protected readonly status = signal<string | undefined>('progress');

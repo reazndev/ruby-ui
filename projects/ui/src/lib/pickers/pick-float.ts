@@ -10,6 +10,12 @@ import { restingOffset } from '../overlays/float';
  * The floating-ui offset of a pick panel: its near edge sits on the trigger's centre line, so the
  * trigger covers the panel's cut-out top (`cupShape`) and there is no gap between them.
  */
+/**
+ * Where a pick list opens: above or below its field. The list is as wide as the field, so the
+ * alignment shows only when the field is narrower than the list's minimum width.
+ */
+export type RubyPickPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end';
+
 export const PICK_OFFSET = restingOffset((trigger) => -trigger / 2);
 
 /** Motion rule 3: the rows riding the well's edge smear a little, as text does. */

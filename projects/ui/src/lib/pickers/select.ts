@@ -14,7 +14,6 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import type { NgpPlacement } from 'ng-primitives/portal';
 import {
   NgpSelectDropdown,
   NgpSelectInput,
@@ -34,7 +33,7 @@ import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
 import { RubyPickOption, isTypingKey, optionRows, typeahead } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
-import { PICK_OFFSET, RubyPickFloat } from './pick-float';
+import { PICK_OFFSET, RubyPickFloat, RubyPickPlacement } from './pick-float';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -157,7 +156,8 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   readonly value = model<T | undefined>(undefined);
   /** How two values are matched, for object values that are not the same instance. */
   readonly compareWith = input<(a: T | undefined, b: T | undefined) => boolean>(Object.is);
-  readonly placement = input<NgpPlacement>('bottom-start');
+  /** Above or below the trigger (see RubyPickPlacement). */
+  readonly placement = input<RubyPickPlacement>('bottom-start');
   readonly openChange = output<boolean>();
   readonly look = input<RubySelectLook>('field');
   readonly placeholder = input(this.t.selectPlaceholder);

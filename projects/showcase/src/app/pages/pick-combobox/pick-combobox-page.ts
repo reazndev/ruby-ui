@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
-import { RubyCombobox } from '@reazndev/ruby-ui/pickers';
+import { RubyCombobox, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { REVIEWER } from '../demo-people';
+import { PICK_SIDE_OPTIONS, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
 import { PEOPLE } from '../pick-shared/data';
 
 @Component({
   selector: 'sc-pick-combobox-page',
-  imports: [SC_KIT, RubyCombobox, RubySwitch],
+  imports: [RubySelect, SC_KIT, RubyCombobox, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Combobox" lede="Type to narrow the list. Ranked like cmdk, with the matched letters in bold.">
@@ -47,12 +48,18 @@ import { PEOPLE } from '../pick-shared/data';
           aria-label="Owner" />
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ loading: loading(), disabled: disabled() }">
+      <sc-section title="Playground" [values]="{ placement: placement(), loading: loading(), disabled: disabled() }">
         <div class="controls">
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
           <ruby-switch [(checked)]="loading">Loading</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
         <ruby-combobox
+          [placement]="placement()"
           [options]="people"
           [(value)]="chosen"
           [loading]="loading()"
@@ -65,6 +72,9 @@ import { PEOPLE } from '../pick-shared/data';
   styleUrl: '../pick-shared/pick.scss',
 })
 export class PickComboboxPage {
+  protected readonly sides = PICK_SIDE_OPTIONS;
+  protected readonly side = signal<'top' | 'bottom'>('bottom');
+  protected readonly placement = computed(() => placementOf(this.side(), 'start'));
   protected readonly people = PEOPLE;
   protected readonly owner = signal<string | undefined>(REVIEWER.id);
   protected readonly chosen = signal<string | undefined>(undefined);

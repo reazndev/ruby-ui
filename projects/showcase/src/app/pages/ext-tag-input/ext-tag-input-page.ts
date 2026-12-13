@@ -1,14 +1,16 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyTagInput } from '@reazndev/ruby-ui/extras';
 import { TEAM } from '../demo-people';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { PICK_SIDE_OPTIONS, placementOf } from '../../kit/placement';
 import { SC_KIT } from '../../kit/kit';
 
 const KNOWN = ['angular', 'design', 'motion', 'tokens', 'a11y', 'icons', 'shape', 'docs', 'release', 'bug', 'perf'];
 
 @Component({
   selector: 'sc-ext-tag-input-page',
-  imports: [SC_KIT, RubyTagInput, RubySwitch],
+  imports: [RubySelect, SC_KIT, RubyTagInput, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Tag input" lede="Type, then Enter or comma. Paste a list to split it.">
@@ -25,16 +27,28 @@ const KNOWN = ['angular', 'design', 'motion', 'tokens', 'a11y', 'icons', 'shape'
         <ruby-tag-input [value]="tags()" disabled aria-label="Tags" />
       </sc-section>
 
-      <sc-section title="Playground" [values]="{ disabled: disabled() }">
+      <sc-section title="Playground" [values]="{ placement: placement(), disabled: disabled() }">
         <div class="controls">
+          <label class="ctrl">Side <ruby-select
+            [options]="sides"
+            [value]="side()"
+            (valueChange)="side.set($event ?? 'bottom')"
+            aria-label="Side" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <ruby-tag-input [(value)]="tags" [disabled]="disabled()" aria-label="Tags" />
+        <ruby-tag-input
+          [placement]="placement()"
+          [(value)]="tags"
+          [disabled]="disabled()"
+          aria-label="Tags" />
       </sc-section>
     </sc-page>
   `,
 })
 export class ExtTagInputPage {
+  protected readonly sides = PICK_SIDE_OPTIONS;
+  protected readonly side = signal<'top' | 'bottom'>('bottom');
+  protected readonly placement = computed(() => placementOf(this.side(), 'start'));
   protected readonly known = KNOWN;
   protected readonly tags = signal(['design', 'motion']);
   protected readonly disabled = signal(false);

@@ -19,7 +19,7 @@ import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { RubyPickOption } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook } from './option-list';
-import { PICK_OFFSET, RubyPickFloat } from './pick-float';
+import { PICK_OFFSET, RubyPickFloat, RubyPickPlacement } from './pick-float';
 
 /** The combobox-based fields. `V` is the value: one option, or a list for the chip fields. */
 @Directive()
@@ -27,7 +27,8 @@ export abstract class RubyComboField<V> extends RubyFormControl<V> {
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
-  protected readonly placement = 'bottom-start';
+  /** Above or below the field (see RubyPickPlacement). */
+  readonly placement = input<RubyPickPlacement>('bottom-start');
   protected readonly offset = PICK_OFFSET;
   /** The panel's well, cut out under the field (see RubyPickFloat). */
   protected readonly cup = cupShape;

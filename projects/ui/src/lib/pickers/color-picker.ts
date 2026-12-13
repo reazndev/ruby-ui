@@ -12,6 +12,7 @@ import {
   model,
   signal,
 } from '@angular/core';
+import type { NgpPlacement } from 'ng-primitives/portal';
 import {
   Color,
   NgpColorArea,
@@ -150,7 +151,7 @@ const parse = (hex: string) => {
         rubyLayer="-1"
         [attr.aria-label]="labels.colorValue(code().join(''))"
         [rubyPopoverTrigger]="pop"
-        rubyPopoverTriggerPlacement="bottom-start">
+        [rubyPopoverTriggerPlacement]="placement()">
         <span class="ruby-color-dot" aria-hidden="true"></span>
         <span class="ruby-color-code" aria-hidden="true">@for (ch of code(); track $index) {<span>{{ ch }}</span>}</span>
       </button>
@@ -167,6 +168,8 @@ export class RubyColorPicker {
   protected readonly labels = injectRubyLabels();
   readonly value = model('#a50f18');
   readonly look = input<RubyColorPickerLook>('popover');
+  /** Where the palette opens: a side, plus `-start` or `-end` to align it there (centred without). */
+  readonly placement = input<NgpPlacement>('bottom-start');
   readonly swatches = input<readonly string[]>(SWATCHES);
 
   protected readonly plus = rubyPlus;

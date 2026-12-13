@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, model, viewChild } from '@angular/core';
 import { NgpPopoverTrigger } from 'ng-primitives/popover';
+import type { NgpPlacement } from 'ng-primitives/portal';
 import { RubyButton } from '../actions/button';
 import { RubySegmented } from '../choice/segmented';
 import { RubyToggle } from '../choice/toggle';
@@ -33,7 +34,7 @@ import { injectRubyLabels } from '../services/labels';
       class="ruby-model-trigger"
       [iconEnd]="chevron"
       [rubyPopoverTrigger]="panel"
-      rubyPopoverTriggerPlacement="top-start"
+      [rubyPopoverTriggerPlacement]="placement()"
       [attr.aria-label]="label() + ': ' + summary()"
     >
       <ruby-content-swap [key]="current()?.label" [direction]="0">{{ current()?.label ?? placeholder() }}</ruby-content-swap>
@@ -80,6 +81,8 @@ export class RubyModelPicker<M = string, E = string> {
   /** Accessible name of the trigger and the model list. */
   readonly label = input(this.labels.model);
   readonly placeholder = input(this.labels.model);
+  /** Where the list opens: a side, plus `-start` or `-end` to align it there (centred without). */
+  readonly placement = input<NgpPlacement>('top-start');
 
   protected readonly chevron = rubyChevronDown;
   protected readonly effortId = `ruby-model-effort-${nextId++}`;
