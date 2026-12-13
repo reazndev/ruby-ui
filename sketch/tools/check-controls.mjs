@@ -232,6 +232,28 @@ try {
     assert.ok(height >= 40, route);
   }
 
+  for (const [route, count] of [['slider', 3], ['select', 1]]) {
+    const preview = await demo(route, '.tweak');
+    const toggle = page.locator('sc-page ruby-switch').filter({ hasText: 'Disabled' });
+    for (const expected of [count, 0]) {
+      await toggle.click();
+      const tree = await preview.ariaSnapshot();
+      assert.equal(tree.match(/\[disabled\]/g)?.length ?? 0, expected, route);
+    }
+  }
+
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 844, height: 390 });
+  for (const selector of ['.ruby-date-range-picker button', '.ruby-color-trigger']) {
+    const route = selector.includes('date') ? 'date-range-picker' : 'color-picker';
+    await (await demo(route, selector)).tap();
+    const panel = page.locator('ruby-popover');
+    await panel.waitFor();
+    const rect = await panel.boundingBox();
+    assert.ok(rect.y >= 0 && rect.y + rect.height <= page.viewportSize().height, route);
+  }
+  await page.setViewportSize(viewport);
+
   for (const type of ['meter', 'progress']) {
     const bar = await demo(type, `.ruby-${type}[data-variant=bar]`);
     const less = page.locator('sc-page').getByRole('button', { name: 'Less', exact: true });

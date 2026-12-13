@@ -119,6 +119,9 @@
   align-items: center;
   gap: 4px;
   height: 26px;
+  @media (pointer: coarse) {
+    height: interactions.$touch-size;
+  }
   padding: 0 10px;
   border: 0;
   border-radius: var(--item-r);
@@ -164,6 +167,9 @@
   box-sizing: border-box;
   width: 100%;
   height: var(--item-h);
+  @media (pointer: coarse) {
+    min-height: interactions.$touch-size;
+  }
   padding: 0 10px 0 11px;
   border: 0;
   border-radius: var(--item-r);

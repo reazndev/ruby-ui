@@ -14,6 +14,8 @@ related: [calendar, date-range-picker, time-field, select]
 A trigger that opens a calendar in a popover, or in a bottom sheet on narrow screens, to pick one
 date. It works in reactive and template forms.
 
+On short screens the calendar scrolls inside the popover.
+
 ## Use it when / not when
 
 - Use it for one date in a form, toolbar or row of settings: due date, start date, birthday.

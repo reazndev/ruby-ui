@@ -13,6 +13,8 @@ related: [prompt-composer, listbox, segmented-control, popover]
 
 A quiet text trigger, "Deep" plus a small gauge that fills one bar per effort level, opening a popover with the model list and an effort row.
 
+On short screens the list and effort controls scroll inside the popover.
+
 ## Use it when / not when
 
 - Use it in the tools slot of a [prompt composer](prompt-composer.md) to choose the model and how hard it thinks.

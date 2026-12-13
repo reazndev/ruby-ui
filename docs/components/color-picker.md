@@ -14,6 +14,8 @@ related: [select, field, button]
 A color picker on the ng-primitives color: a saturation and brightness area, a hue slider, a hex field
 and swatches. The value is a hex string.
 
+On short screens you can scroll from the spectrum to the last swatch inside the popover.
+
 ## Use it when / not when
 
 - Use it when the user picks an arbitrary color: a theme accent, a label color, a brand tint.

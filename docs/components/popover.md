@@ -14,6 +14,8 @@ related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialo
 A +1 panel that opens from any trigger element and holds any content, placed by ng-primitives and
 opening from the trigger.
 
+When neither side of the trigger has enough room, the panel shifts into view. Tall content scrolls inside the panel.
+
 ## Use it when / not when
 
 - Use it for a small panel of content tied to one button: a share link, an invite, a short form,

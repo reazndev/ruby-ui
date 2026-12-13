@@ -14,6 +14,8 @@ related: [context-menu, popover, split-button, select, command-menu, button, ico
 A +1 dropdown of actions with one sliding highlight, icons, shortcuts, checkable rows and
 submenus that grow out of the same surface. An `ruby-kbd` in a row shows as quiet text, not keycaps.
 
+Menu rows are at least 40 px tall on touch screens.
+
 ## Use it when / not when
 
 - A button opens a list of actions: Rename, Duplicate, Delete.

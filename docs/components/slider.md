@@ -14,6 +14,8 @@ related: [number-field, rating, compare-slider]
 A tall −1 well with a ruby fill and a grip; `ruby-slider` picks one number, `ruby-range-slider` picks
 a low and a high.
 
+A disabled slider exposes its disabled state on each thumb, including both ends of a range.
+
 ## Use it when / not when
 
 - Use it for a value along a known range where roughly is good enough: volume, brightness, an

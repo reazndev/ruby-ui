@@ -14,6 +14,8 @@ related: [navigation-menu, tabs, breadcrumbs]
 A collapsible app sidebar with sections, a sunken active item that slides between items, and a
 drawer on phones, next to the main content.
 
+On touch screens, page links and section toggles each have at least 40 px of height.
+
 ## Use it when / not when
 
 - The main navigation of an app with several destinations that stay visible (Inbox, Calendar, Projects).

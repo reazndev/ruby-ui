@@ -14,6 +14,8 @@ related: [date-picker, calendar, select]
 A trigger that opens a range calendar: pick the start, then the end. A tinted band joins the two
 ends and previews the range under the pointer. Closes once both ends are set.
 
+In landscape the popover keeps the month controls and quick ranges in reach.
+
 ## Use it when / not when
 
 - Use it for a span of days: a report period, a booking, a date filter.

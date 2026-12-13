@@ -14,6 +14,8 @@ related: [listbox, combobox, multi-select, date-picker, segmented-control]
 A −1 field with a chevron that opens a +1 list to pick one value, on the ng-primitives select, with an optional
 search field and skeleton rows while options load.
 
+The combobox reports its disabled state to screen readers.
+
 ## Use it when / not when
 
 - Use it for one value from a list the user can scan: status, priority, owner, region.
