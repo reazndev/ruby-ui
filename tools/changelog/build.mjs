@@ -137,7 +137,8 @@ const entries = [
     components: [],
   },
   ...later.flatMap((c) => {
-    const note = notes.commits[c.short];
+    // Keys are short hashes; git lengthens %h as the repo grows, so match them as prefixes.
+    const note = Object.entries(notes.commits).find(([key]) => c.sha.startsWith(key))?.[1];
     const skip = note?.skip || c.changelog.toLowerCase() === 'skip' || (!note && !c.changelog && !c.files.some((f) => f.startsWith('projects/ui/')));
     const mapped = [...new Set(c.files.flatMap(guidesOf).map((g) => g.key))];
     if (report) console.log(`${skip ? '  skip' : typeOf(c).padStart(7)} ${c.short} ${c.date} #${c.pr ?? '-'} ${c.subject}\n${''.padStart(16)}${mapped.join(', ')}`);
