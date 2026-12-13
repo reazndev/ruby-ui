@@ -48,6 +48,8 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 |---|---|
 | `ruby-toolbar` (RubyToolbar) | `surface: 'well' \| 'none' = 'well'`<br>`tooltips: boolean = false`<br>from primitive: orientation |
 | `[rubyToolbarItem]` (RubyToolbarItem) | from primitive: rubyToolbarItemDisabled |
+| `ruby-toolbar-group` (RubyToolbarGroup) | `type: 'single' \| 'multiple' = 'single'`<br>`[(value)]: T[] = []`<br>`disabled: boolean = false` |
+| `button[rubyToolbarToggle]` as rubyToolbarToggle (RubyToolbarToggle) | `size: 'sm' \| 'md' \| 'lg' = 'md'`<br>`icon: RubyIconData \| null = null`<br>`iconOn: RubyIconData \| null = null`<br>`iconOnly: boolean = false`<br>from primitive: rubyToolbarToggle, disabled |
 <!-- api:end -->
 
 ## Options

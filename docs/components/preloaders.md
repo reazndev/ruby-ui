@@ -41,7 +41,7 @@ The host is `position: absolute; inset: 0` by default, so it covers its position
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-counter-preloader` (RubyCounterPreloader) | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` |
+| `ruby-counter-preloader` | `progress: number \| null = null`<br>`(done): void`<br>`variant: 'corner' \| 'ring' \| 'rise' = 'corner'` |
 <!-- api:end -->
 
 ## Options
