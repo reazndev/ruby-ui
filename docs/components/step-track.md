@@ -3,10 +3,10 @@ name: Step track
 group: Navigation
 classes: [RubyStepTrack]
 selectors: [ruby-step-track]
-showcase: /pat-onboarding
+showcase: /onboarding-checklist
 summary: A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is
 layer: "−1 (grooves), ruby fill"
-related: [stepper, onboarding-checklist, progress]
+related: [stepper, progress]
 ---
 
 # Step track
@@ -16,7 +16,7 @@ the step is done or current. It shows progress; it does not navigate.
 
 ## Use it when / not when
 
-- A setup or onboarding checklist where the steps are tasks, not screens: [onboarding-checklist](onboarding-checklist.md) uses it.
+- Use it for a checklist where each step represents a task.
 - A flow the user moves through with Back and Continue: [stepper](stepper.md).
 - Steps the user can click to jump to: [tabs](tabs.md) or [stepper](stepper.md).
 - A single percentage for one task: [progress](progress.md).
@@ -95,4 +95,4 @@ readonly track = computed<RubyStepTrackStep[]>(() =>
 - `done` and `current` look identical. A track alone does not show which step is in progress.
 - A step without a `label` is an unnamed list item, silent for screen readers.
 - The showcase has no page of its own for the track; it appears in the onboarding checklist page
-  (`/pat-onboarding`). The stepper's grooves look the same but are drawn by the stepper.
+  (`/onboarding-checklist`). The stepper's grooves look the same but are drawn by the stepper.

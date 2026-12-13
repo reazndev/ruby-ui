@@ -3,10 +3,10 @@ name: Donut chart
 group: Charts
 classes: [RubyDonutChart]
 selectors: [ruby-donut-chart]
-showcase: /chart-donut
+showcase: /donut-chart
 summary: A thin ring for a whole split into a few parts, with the total in the centre and a legend that lists each share; use it for six or fewer parts
 layer: none
-related: [bar-chart, line-chart, progress, meter, stat, chart-frame]
+related: [bar-chart, line-chart, progress, meter, chart-frame]
 ---
 
 # Donut chart

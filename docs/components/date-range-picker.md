@@ -3,7 +3,7 @@ name: Date range picker
 group: Pickers
 classes: [RubyDateRangePicker]
 selectors: [ruby-date-range-picker]
-showcase: /pick-date-range
+showcase: /date-range-picker
 summary: A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
 layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover
 related: [date-picker, calendar, select]
@@ -13,6 +13,8 @@ related: [date-picker, calendar, select]
 
 A trigger that opens a range calendar: pick the start, then the end. A tinted band joins the two
 ends and previews the range under the pointer. Closes once both ends are set.
+
+In landscape the popover keeps the month controls and quick ranges in reach.
 
 ## Use it when / not when
 
@@ -72,7 +74,7 @@ to = signal<Date | undefined>(undefined);
 
 ## Accessibility and motion
 
-- The field trigger keeps its focus ring while the calendar is open and has a minimum touch target height of 40px.
+- The field centres the range beside the calendar icon. It keeps its focus ring while open and has a minimum touch target height of 40px.
 - The grid and keys are the calendar's: arrows, PageUp/PageDown and Enter from ng-primitives.
 - The presets form a group named "Quick ranges".
 - The band previews the range while the end is open. The ends are ruby discs.

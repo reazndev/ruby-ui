@@ -3,7 +3,7 @@ name: Area chart
 group: Charts
 classes: [RubyAreaChart]
 selectors: [ruby-area-chart]
-showcase: /chart-area
+showcase: /area-chart
 summary: An area chart with a soft wash under each series, for volume over time where overlapping series are the point; use line-chart when exact values matter more
 layer: none
 related: [line-chart, bar-chart, donut-chart, chart-frame, auto-skeleton]

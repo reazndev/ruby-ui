@@ -30,6 +30,7 @@
 }
 
 @mixin value {
+  @include text.center-label;
   flex: 1;
   min-width: 0;
   @include text.truncate;

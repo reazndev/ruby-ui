@@ -53,6 +53,11 @@
 // A long value fades at the edge where it is cut (`rubyScrollFade` on the input).
 .ruby-input {
   height: 100%;
+  --cap-inset: #{text.$cap-inset};
+  padding-block-start: var(--cap-inset);
+
+  // Masked dots already sit on the centre line.
+  &[type='password']:not(:placeholder-shown) { --cap-inset: 0px; }
 }
 
 .ruby-field-footer {
@@ -96,6 +101,7 @@
   > :is(.ruby-label, .ruby-input) { grid-area: 1 / -2 / 2 / -1; }
 
   > .ruby-label {
+    @include text.center-label;
     justify-self: start;
     max-width: 100%;
     color: var(--fg-3);
@@ -113,7 +119,7 @@
   // The placeholder leaves fast so the returning label never lands on it.
   > .ruby-input::placeholder { opacity: 0; transition: opacity var(--t-press) var(--ease-out); }
   // Without a label inside there is nothing to float: the value stays centred.
-  &:has(> .ruby-label) > .ruby-input { padding-top: calc(2 * var(--float-shift)); }
+  &:has(> .ruby-label) > .ruby-input { padding-block-start: calc(2 * var(--float-shift) + var(--cap-inset)); }
   &:not(:has(> .ruby-label)) > .ruby-input::placeholder { opacity: 1; }
   // The placeholder waits until the floating label has left the value line.
   &:focus-within > .ruby-input::placeholder {

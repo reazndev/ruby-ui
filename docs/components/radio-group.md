@@ -3,7 +3,7 @@ name: Radio group
 group: Form controls
 classes: [RubyRadioGroup, RubyRadio]
 selectors: [ruby-radio-group, ruby-radio]
-showcase: /choice-radio
+showcase: /radio-group
 summary: A set of options where exactly one can be picked, with arrow-key focus, for choices the user should see all at once
 layer: −1 (each option's well)
 related: [checkbox, switch, segmented-control, select, fieldset]

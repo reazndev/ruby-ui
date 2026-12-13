@@ -3,7 +3,7 @@ name: Listbox
 group: Pickers
 classes: [RubyListbox]
 selectors: [ruby-listbox]
-showcase: /pick-listbox
+showcase: /listbox
 summary: A list of options that stays visible on the page, for picking one or several values; reach for it when every choice should be seen at once
 layer: −1 well with a sunken thumb (`thumb`) or a soft fill (`pill`), none when `bare`
 related: [select, combobox, multi-select, option-list, selectable-list, segmented-control]
@@ -21,7 +21,7 @@ that slides between rows and follows the pointer.
 - A value picked from a closed control in a form or toolbar: [select](select.md).
 - Long lists the user searches by typing: [combobox](combobox.md), or [select](select.md) with `search`.
 - Several values shown as removable chips in a field: [multi-select](multi-select.md).
-- Rows the user selects to act on (bulk edit, delete): [selectable-list](selectable-list.md).
+- Use [Selectable list](selectable-list.md) for custom rows, Shift ranges or Select all. Both controls return an array.
 - Two to four mutually exclusive views: [segmented-control](segmented-control.md).
 
 ## Quick start

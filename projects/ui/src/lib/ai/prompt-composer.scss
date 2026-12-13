@@ -18,12 +18,8 @@
   color: var(--fg);
   cursor: text;
 }
-.ruby-composer:focus-within .ruby-composer-frame {
-  --s-ring: var(--p1-hover-ring);
-}
-// The text box draws no outline of its own, so the frame shows the focus ring, as ruby-field does.
 .ruby-composer:has(.ruby-composer-text:focus-visible) .ruby-composer-frame {
-  --s-focus: 1;
+  @include interactions.field-focus;
 }
 
 .ruby-composer-text {

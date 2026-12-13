@@ -3,7 +3,7 @@ name: Suggestions
 group: AI
 classes: [RubySuggestions, RubySuggestion]
 selectors: [ruby-suggestions, button[rubySuggestion]]
-showcase: /ai-suggestions
+showcase: /suggestions
 summary: Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step
 layer: −1 pills
 related: [prompt-composer, thread, button, chip]
@@ -49,7 +49,7 @@ There are no look options; the pills are always −1.
 
 - The label is what the user sees (`<button>` content). Keep it to a word or two.
 - `rubySuggestion="…"` is the full prompt that goes into the composer.
-- A leading `<ruby-icon>` is optional; it takes the accent colour on hover and focus.
+- An optional leading `<ruby-icon>` lines up with the label and takes the accent colour on hover and focus.
 
 ## Patterns
 

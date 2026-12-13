@@ -123,7 +123,7 @@ function buildReferences() {
       if (!page.api.some((item) => item.selector === group.selector)) page.api.push(group);
     }
   }
-  result['field-textarea'] = structuredClone(result['field-input']);
+  result.textarea = structuredClone(result.input);
   return result;
 }
 

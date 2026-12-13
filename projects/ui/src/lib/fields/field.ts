@@ -27,7 +27,7 @@ export type RubyFieldVariant = 'well' | 'floating';
 /**
  * The surface of a text field: a shaped pill holding a native control plus optional leading icon
  * and trailing items (buttons, a Kbd hint, a unit). Put a `<textarea rubyTextarea>` inside for a
- * multi-line field with 20px corners. The focus ring follows the shape; an invalid, touched
+ * multi-line field with 20px corners. The edge changes color on focus. An invalid, touched
  * control turns it red. Clicking anywhere on the surface focuses the control.
  *
  *   <ruby-field>

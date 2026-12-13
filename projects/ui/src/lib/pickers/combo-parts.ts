@@ -17,7 +17,7 @@ import { RubyShape } from '../foundations/shape';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { RubyPickOption } from './option';
-import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook } from './option-list';
+import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook, RubyOptionMark } from './option-list';
 import { RubyPickFloat } from './pick-float';
 
 @Directive()
@@ -63,12 +63,13 @@ export abstract class RubyChipField<T> extends RubyComboField {
       [active]="combo().activeDescendantManager.id()"
       (activate)="combo().activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
     >
+      <!-- Ranking can move a row without changing its identity. Keep keyboard order in sync. -->
       @for (o of rows(); track o.value) {
-        <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
-          <ruby-option-content [option]="o" [selected]="selection().includes(o.value)" [query]="query()" [mark]="boxes() ? 'box' : 'check'" />
+        <div class="ruby-option" ngpComboboxOption [ngpComboboxOptionIndex]="$index" [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
+          <ruby-option-content [option]="o" [selected]="selection().includes(o.value)" [query]="query()" [mark]="mark()" />
         </div>
       } @empty {
-        <ruby-option-empty />
+        <ruby-option-empty [text]="emptyText()" />
       }
     </ruby-option-list>
   `,
@@ -79,11 +80,15 @@ export class RubyComboPanel<T> {
   readonly selection = input<readonly (T | undefined)[]>([]);
   readonly query = input('');
   readonly loading = input(false);
-  readonly boxes = input(false);
+  readonly mark = input<RubyOptionMark>('check');
+  readonly emptyText = input<string | null>(null);
   readonly look = input<RubyOptionLook>('pill');
 }
 
+export const RUBY_COMBO_INPUT_IMPORTS = [
+  RubyField, NgpCombobox, NgpComboboxInput, NgpComboboxPortal, NgpComboboxDropdown, RubyPickFloat, RubyComboPanel,
+] as const;
+
 export const RUBY_COMBO_IMPORTS = [
-  RubyField, RubyIcon, NgpCombobox, NgpComboboxInput, NgpComboboxButton,
-  NgpComboboxPortal, NgpComboboxDropdown, RubyPickFloat, RubyComboPanel, RubyInteractive,
+  RUBY_COMBO_INPUT_IMPORTS, RubyIcon, NgpComboboxButton, RubyInteractive,
 ] as const;

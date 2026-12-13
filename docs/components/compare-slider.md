@@ -3,7 +3,7 @@ name: Compare slider
 group: Media
 classes: [RubyCompare, RubyBefore, RubyAfter]
 selectors: [ruby-compare, [rubyBefore], [rubyAfter]]
-showcase: /media-compare
+showcase: /compare-slider
 summary: Two images on one frame split by a draggable handle, for before and after comparisons; use it when the difference is only visible side by side
 layer: +1 (the handle)
 related: [image, slider, lightbox, expand-gallery, carousel]

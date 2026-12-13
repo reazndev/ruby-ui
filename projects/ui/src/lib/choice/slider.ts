@@ -169,6 +169,7 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
         <span
           class="thumb"
           ngpSliderThumb
+          [attr.aria-disabled]="isDisabled() || null"
           [attr.aria-label]="label()"
           [attr.aria-valuetext]="valueText()?.(value())"
           (ngpSliderThumbDragStart)="dragStart()"
@@ -233,6 +234,7 @@ export class RubySlider extends RubySliderBase<number> {
           <span
             class="thumb"
             ngpRangeSliderThumb
+            [attr.aria-disabled]="isDisabled() || null"
             [attr.data-end]="end.name"
             [attr.data-upper]="end.index === 0 && upper() ? '' : null"
             [attr.aria-label]="label() ? label() + ' ' + end.name : end.name"

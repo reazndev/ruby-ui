@@ -1,4 +1,20 @@
 {
+  "retired": {
+    "action-bar": "Action bar",
+    "amount-field": "Amount field",
+    "auth-form": "Auth form",
+    "bento-grid": "Bento grid",
+    "faq": "FAQ",
+    "key-value-inline": "Key-value inline",
+    "mobile-tab-bar": "Mobile tab bar",
+    "motion-grid": "Motion grid",
+    "onboarding-checklist": "Onboarding checklist",
+    "page-header": "Page header",
+    "showcase-frame": "Showcase frame",
+    "stat": "Stat",
+    "state-view": "State view (empty, error, not found)",
+    "top-bar": "Top bar"
+  },
   "build": {
     "until": "2026-11-20",
     "title": "First build of the library",

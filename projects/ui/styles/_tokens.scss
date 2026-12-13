@@ -104,7 +104,7 @@ $z: (
   --icon-stroke-status: 2;
 
   --focus-width: 2px;
-  --focus-offset: 2px;
+  --focus-offset: 1px;
   @include emit($z, 'z-');
 }
 

@@ -4,7 +4,6 @@ import {
   RubyButton,
   RubyCtaBand,
   RubyCtaLook,
-  RubyFaq,
   RubyLogoStrip,
   RubyPricing,
   RubyPricingPeriod,
@@ -13,7 +12,7 @@ import {
   RubySiteFooter,
   rubyArrowRight,
 } from '@reazndev/ruby-ui';
-import { FAQ, FOOTER, LOGOS, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
+import { FOOTER, LOGOS, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
@@ -115,22 +114,7 @@ export class PricingPreview {
   }
 }
 
-@Component({
-  selector: 'sc-faq-preview',
-  imports: [RubyFaq],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-faq heading="Questions" [items]="faq" />`,
-  styles: ':host { align-self: start; }',
-})
-export class FaqPreview {
-  protected readonly faq = FAQ.slice(0, 4);
-
-  constructor() {
-    fitWidth(1040, 0.5);
-  }
-}
-
-/** The closing band in both looks: the dot ripple and the ruby band. */
+/** The closing band in both looks: the recessed band and the ruby band. */
 @Component({
   selector: 'sc-cta-preview',
   imports: [RubyCtaBand, RubyButton],
@@ -144,11 +128,11 @@ export class FaqPreview {
 })
 export class CtaPreview {
   protected readonly arrow = rubyArrowRight;
-  protected readonly look = signal<RubyCtaLook>('ripple');
+  protected readonly look = signal<RubyCtaLook>('well');
 
   constructor() {
     fitWidth(1040, 0.5);
-    previewLoop((['ripple', 'ruby'] as const).map((l) => () => this.look.set(l)), 3000);
+    previewLoop((['well', 'ruby'] as const).map((l) => () => this.look.set(l)), 3000);
   }
 }
 

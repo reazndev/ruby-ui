@@ -3,7 +3,7 @@ name: Image
 group: Media
 classes: [RubyImage]
 selectors: [ruby-image]
-showcase: /media-image
+showcase: /image
 summary: A photo at a fixed ratio with G2 corners and a skeleton while it loads; use it for every photo in a card, grid or row
 layer: none
 related: [video-player, carousel, lightbox, compare-slider, aspect-frame, skeleton]

@@ -61,6 +61,7 @@
   color: var(--fg-2);
 }
 .ruby-option-content > .ruby-option-label {
+  @include text.center-label;
   flex: 1;
   min-width: 0;
   @include text.truncate;
@@ -69,6 +70,7 @@
   font-weight: var(--weight);
 }
 .ruby-option-hint {
+  @include text.center-label;
   color: var(--fg-3);
   font-size: 12px;
   font-variant-numeric: tabular-nums;

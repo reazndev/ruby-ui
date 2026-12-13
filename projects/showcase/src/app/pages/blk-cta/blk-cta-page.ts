@@ -11,7 +11,7 @@ import { ScBlockSettings } from '../blk-shared/blk-settings';
     <sc-page title="Call to action" lede="The closing band of a page: one heading, one line, one primary action.">
       <sc-block-settings [(layout)]="layout" [(align)]="align" />
       <sc-versions class="stack">
-        <sc-version name="ripple" label="Dot ripple, default">
+        <sc-version name="well" label="Recessed band, default">
           <ruby-cta-band class="wide" heading="Start building today" lede="Free while you try it. No card needed." [layout]="layout()" [align]="align()">
             <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
           </ruby-cta-band>

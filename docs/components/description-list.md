@@ -3,10 +3,10 @@ name: Description list
 group: Disclosure and lists
 classes: [RubyDescriptionList]
 selectors: [ruby-description-list]
-showcase: /disp-description-list
+showcase: /description-list
 summary: Label and value pairs for details, settings and summaries, drawn as a well of rows or a grid of tiles
 layer: −1 (well surface), none (surface none)
-related: [accordion, table, card-and-notch-card, key-value-inline, settings]
+related: [accordion, table, card-and-notch-card, settings]
 ---
 
 # Description list
@@ -18,7 +18,7 @@ a responsive grid of tiles.
 
 - Use it for facts about one thing: an order, an account, a profile, a plan, a summary of a form.
 - Several items compared across the same columns: [table](table.md).
-- One pair inline in running text or a header: [key-value-inline](key-value-inline.md).
+- For one short pair in a header, use inline text.
 - Editable settings with inputs and labels: [settings](settings.md) or [field](field.md).
 - Sections that expand to hold more facts: [accordion](accordion.md).
 

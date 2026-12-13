@@ -3,7 +3,7 @@ name: Status dot
 group: Feedback and status
 classes: [RubyStatusDot]
 selectors: [ruby-status-dot]
-showcase: /fb-status-dot
+showcase: /status-dot
 summary: A small colored dot in a tinted ring for a state such as online, building or failed, shown next to a text label
 layer: none
 related: [banner, inline-alert, badge, chip, spinner, avatar]

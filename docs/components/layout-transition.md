@@ -3,7 +3,7 @@ name: Layout transition
 group: Effects
 classes: [RubyLayout]
 selectors: [[rubyLayout]]
-showcase: /fx-layout
+showcase: /layout-transition
 summary: Glides an element from its old box to its new one after any render that moves or resizes it, for reordered lists, chips and panels that grow in place
 layer: none
 related: [animate-height, content-swap, in-view-and-stagger, chip, tag-input, morphing-dialog]

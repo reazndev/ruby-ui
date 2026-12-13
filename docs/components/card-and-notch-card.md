@@ -3,10 +3,10 @@ name: Card and notch card
 group: Layout and surfaces
 classes: [RubyCard, RubyCardAction]
 selectors: [ruby-card, [rubyCard], [rubyCardAction]]
-showcase: /lay-card
+showcase: /card
 summary: A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content
 layer: −1 (default; `layer="0"` for ground)
-related: [surface-and-well, bento-grid, section, stack-cluster-grid]
+related: [surface-and-well, stack-cluster-grid, section]
 ---
 
 # Card and notch card
@@ -17,7 +17,7 @@ A 20px panel with header, body and footer slots. Put a `rubyCardAction` button i
 
 - A group of related content: a usage meter, a deploy status, a settings group.
 - A card whose main verb sits in a corner (add, open): `rubyCardAction`, which notches the card.
-- Mixed-size tiles on one grid: [bento-grid](bento-grid.md).
+- For mixed tile sizes, set the spans in CSS Grid.
 - A box with no header, footer or corner action (a custom tile, a tray): [surface-and-well](surface-and-well.md).
 - A floating panel such as a menu or dialog is not a card. It sits on +1.
 
@@ -77,6 +77,8 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
 
 ## Patterns
 
+For a stat card, put a [sliding number](sliding-number.md) inside the card. Add [progress](progress.md) when the value has a goal.
+
 ```html
 <!-- Clickable card: the whole card is the link -->
 <a rubyCard interactive href="/projects/ruby-ui">
@@ -87,7 +89,7 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
 <!-- Inset content inside a card uses a well, not another card -->
 <ruby-card>
   <div rubyCardHeader>Usage</div>
-  <div rubyWell>…meter…</div>
+  <div rubySurface="-1">…meter…</div>
 </ruby-card>
 
 <!-- Notch around a hub button that you place over the corner yourself -->
@@ -98,7 +100,7 @@ corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
 ## Design advice
 
 - Cards sink to −1 by default. A card or well inside a card steps down to −2 on its own.
-- Inset content goes in a [well](surface-and-well.md), not a second card.
+- For inset content, import [RubySurface](surface-and-well.md) and set `rubySurface="-1"`.
 - Use a corner action only for the card's main verb. Other actions go in the footer.
 - Keep the header to one line. A top corner action takes room from it.
 - Use `interactive` only when the whole card is the target. With several targets inside, leave it off.

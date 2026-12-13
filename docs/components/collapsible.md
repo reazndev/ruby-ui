@@ -3,7 +3,7 @@ name: Collapsible
 group: Disclosure and lists
 classes: [RubyCollapsible, RubyCollapsibleTrigger, RubyCollapsibleContent]
 selectors: [[rubyCollapsible], ruby-collapsible, [rubyCollapsibleTrigger], ruby-collapsible-content, [rubyCollapsibleContent]]
-showcase: /disp-collapsible
+showcase: /collapsible
 summary: One trigger that shows and hides a block of content with animated height; for a single optional section like "Advanced"
 layer: none (the trigger is an inline row with a hover fill)
 related: [accordion, animate-height, reasoning-and-tool-call, settings]

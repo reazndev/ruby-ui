@@ -3,7 +3,7 @@ name: Selectable list
 group: Disclosure and lists
 classes: [RubySelectableList, RubyOption]
 selectors: [ruby-selectable-list, [rubyOption]]
-showcase: /data-selectable-list
+showcase: /selectable-list
 summary: A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline
 layer: none (check look, a selected tint), −1 selected rows (thumb look)
 related: [list, listbox, multi-select, table, tree]

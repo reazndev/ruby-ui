@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import {
   RubyBarSurface,
   RubyButton,
@@ -6,9 +6,8 @@ import {
   RubySegmented,
   RubyToggle,
   RubyToggleButton,
-  RubyToolbar,
-  RubyToolbarItem,
-  RubyToolbarSeparator,
+  RubySeparator,
+  RubyToolbarImports,
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
@@ -23,7 +22,7 @@ import { SC_KIT } from '../../kit/kit';
 
 @Component({
   selector: 'sc-act-toolbar-page',
-  imports: [SC_KIT, RubyToolbar, RubyToolbarItem, RubyToolbarSeparator, RubyIconButton, RubyToggleButton, RubyButton, RubySegmented, RubyToggle],
+  imports: [SC_KIT, RubyToolbarImports, RubySeparator, RubyIconButton, RubyToggleButton, RubyButton, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Selected toggles side by side fuse into one shape.">
@@ -42,11 +41,11 @@ import { SC_KIT } from '../../kit/kit';
           @for (t of marks; track t.label) {
             <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
           }
-          <ruby-toolbar-separator />
+          <ruby-separator [orientation]="divider()" />
           @for (t of aligns; track t.label) {
             <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
           }
-          <ruby-toolbar-separator />
+          <ruby-separator [orientation]="divider()" />
           <button rubyIconButton rubyToolbarItem [icon]="link" aria-label="Link"></button>
           <button rubyIconButton rubyToolbarItem [icon]="code" aria-label="Code"></button>
         </ruby-toolbar>
@@ -58,9 +57,9 @@ import { SC_KIT } from '../../kit/kit';
             <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
           }
         </ruby-toolbar>
-        <ruby-toolbar surface="none" aria-label="Selection">
-          <button rubyButton rubyToolbarItem variant="ghost" size="sm">Comment</button>
-          <ruby-toolbar-separator />
+        <ruby-toolbar tooltips surface="none" aria-label="Selection">
+          <button rubyButton rubyToolbarItem variant="ghost" size="sm" aria-label="Comment">Comment</button>
+          <ruby-separator orientation="vertical" />
           <button rubyToggleButton rubyToolbarItem iconOnly size="sm" [icon]="bold" aria-label="Bold"></button>
           <button rubyToggleButton rubyToolbarItem iconOnly size="sm" [icon]="italic" aria-label="Italic"></button>
         </ruby-toolbar>
@@ -96,6 +95,7 @@ export class ActToolbarPage {
   protected readonly locked = signal(true);
   protected readonly surface = signal<RubyBarSurface>('well');
   protected readonly orientation = signal<'horizontal' | 'vertical'>('horizontal');
+  protected readonly divider = computed(() => this.orientation() === 'horizontal' ? 'vertical' : 'horizontal');
   protected readonly bold = rubyBold;
   protected readonly italic = rubyItalic;
   protected readonly underline = rubyUnderline;

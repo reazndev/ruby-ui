@@ -100,12 +100,18 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  // A fading highlight must not keep the old scroll range after filtering or folding.
+  overflow: clip;
+  overflow-clip-margin: 4px;
 }
+
+.ruby-side-item[data-filtered],
+.ruby-side-section[data-filtered] { display: none; }
 
 .ruby-side-section {
   display: flex;
   flex-direction: column;
-  & + & { margin-top: 8px; }
+  &:not([data-filtered]) ~ & { margin-top: 8px; }
 }
 
 .ruby-side-heading {
@@ -113,6 +119,9 @@
   align-items: center;
   gap: 4px;
   height: 26px;
+  @media (pointer: coarse) {
+    height: interactions.$touch-size;
+  }
   padding: 0 10px;
   border: 0;
   border-radius: var(--item-r);
@@ -158,6 +167,9 @@
   box-sizing: border-box;
   width: 100%;
   height: var(--item-h);
+  @media (pointer: coarse) {
+    min-height: interactions.$touch-size;
+  }
   padding: 0 10px 0 11px;
   border: 0;
   border-radius: var(--item-r);
@@ -175,13 +187,11 @@
   -webkit-tap-highlight-color: transparent;
   transition:
     color var(--t-hover) var(--ease-out),
-    background-color var(--t-hover) var(--ease-out),
     interactions.$push-transition;
   @include interactions.still-on-hover;
 
   ruby-icon { flex: none; font-size: 16px; color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
   &[data-hot] { color: var(--fg); }
-  &[data-hot]:not([data-active]) { background: var(--hover-fill); }
   &[data-active] { color: var(--fg); ruby-icon { color: var(--fg); } }
 }
 
@@ -206,8 +216,14 @@
   transition: opacity var(--t-hover) var(--ease-out) var(--side-reveal);
 }
 
-// The active item sinks into a pill on the chrome (selection is never raised); the content is a ground panel.
-.ruby-side-thumb { @include shape.paint('n1'); z-index: 0; border-radius: var(--item-r); }
+// Keep the active marker above the travelling hover fill.
+.ruby-side-hover,
+.ruby-side-thumb { z-index: 0; border-radius: var(--item-r); }
+.ruby-side-hover {
+  --s-top: var(--hover-fill);
+  --s-bot: var(--hover-fill);
+}
+.ruby-side-thumb { @include shape.paint('n1'); }
 
 // The thumb sits outside the folding body, so wait until its row is fully visible.
 .ruby-side-track:has(.ruby-side-body[data-enter] .ruby-side-item[data-active]) > .ruby-side-thumb {

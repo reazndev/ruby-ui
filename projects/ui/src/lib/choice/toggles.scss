@@ -85,5 +85,6 @@
   justify-content: safe center;
 }
 .ruby-segmented .ruby-toggle-label {
+  @include text.center-label;
   @include text.truncate;
 }

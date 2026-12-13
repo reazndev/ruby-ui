@@ -3,7 +3,7 @@ name: Inline alert
 group: Feedback and status
 classes: [RubyAlert]
 selectors: [ruby-alert]
-showcase: /fb-alert
+showcase: /inline-alert
 summary: A status message inside content, in a recessed field, for a problem or note about one part of the page; use banner for page-wide notices
 layer: -1 (a recessed field)
 related: [banner, toast-card, status-dot, empty-state-block, dialog-and-alert-dialog]
@@ -18,7 +18,7 @@ and an optional action.
 
 - Use it for a message about one part of the page: a form error, a warning about unsaved changes,
   a status line in a card.
-- A notice for the whole page or panel: [banner](banner.md).
+- For a page-wide message, [Banner](banner.md) adds dismissal and announces routine updates. Both controls use the same status icons.
 - A transient result of an action: [toast-card](toast-card.md).
 - A question that needs an answer before the user continues: [dialog-and-alert-dialog](dialog-and-alert-dialog.md).
 - Nothing to show yet: [empty-state-block](empty-state-block.md).
@@ -43,7 +43,7 @@ import { RubyAlert, RubyButtonImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-alert` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`variant: 'block' \| 'compact' = 'block'`<br>`heading: string = –`<br>`icon: RubyIconData = –` |
+| `ruby-alert` | `status: 'neutral' \| 'success' \| 'warning' \| 'info' \| 'danger' = 'info'`<br>`icon: RubyIconData = –`<br>`variant: 'block' \| 'compact' = 'block'`<br>`heading: string = –` |
 <!-- api:end -->
 
 ## Options

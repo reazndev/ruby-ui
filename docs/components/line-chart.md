@@ -3,7 +3,7 @@ name: Line chart
 group: Charts
 classes: [RubyLineChart]
 selectors: [ruby-line-chart]
-showcase: /chart-line
+showcase: /line-chart
 summary: A line chart for values over time or across ordered categories, with a faint fill under the first series; use it for trends, and mini for a sparkline in a stat
 layer: none
 related: [area-chart, bar-chart, donut-chart, sparkline, chart-frame, auto-skeleton]
@@ -21,7 +21,7 @@ crosshair that snaps to the nearest point, and the legend toggles series.
 - Volume that overlaps across series, where the wash matters more: [area-chart](area-chart.md).
 - Counts per category: [bar-chart](bar-chart.md).
 - Parts of one whole: [donut-chart](donut-chart.md).
-- A tiny trend inside a stat or table cell: `mini` (see Options), or [sparkline](sparkline.md).
+- Use `mini` to keep named series and chart colors in a small space. For one array in a table cell, use [Sparkline](sparkline.md).
 
 ## Quick start
 

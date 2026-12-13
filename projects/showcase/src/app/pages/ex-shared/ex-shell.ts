@@ -4,10 +4,10 @@ import { RubySidebarImports, rubyFolder, rubyHouse, rubyInbox, rubyLayers, rubyS
 
 /** The pages of the demo app. Each example screen marks its own one active. */
 const NAV = [
-  { label: 'Overview', icon: rubyHouse, path: '/ex-dashboard' },
-  { label: 'Inbox', icon: rubyInbox, path: '/ex-inbox', badge: 3 },
+  { label: 'Overview', icon: rubyHouse, path: '/dashboard' },
+  { label: 'Inbox', icon: rubyInbox, path: '/inbox', badge: 3 },
   { label: 'Team', icon: rubyUsers, path: null },
-  { label: 'Settings', icon: rubySettings, path: '/ex-settings' },
+  { label: 'Settings', icon: rubySettings, path: '/settings' },
 ] as const;
 
 const PROJECTS = [

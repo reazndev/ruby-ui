@@ -3,7 +3,7 @@ name: Command menu
 group: Page-level patterns
 classes: [RubyCommandMenu, RubyCommandTrigger, RubyCommandOption]
 selectors: [ruby-command-menu, [rubyCommandTrigger], [rubyCommandOption]]
-showcase: /pat-command-menu
+showcase: /command-menu
 summary: A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything
 layer: +1 palette
 related: [hotkey, kbd, menu, combobox, button]
@@ -17,7 +17,7 @@ A ⌘K palette for the whole app: one search field, grouped commands, nested pag
 
 - Use it once per app shell as the "go anywhere, do anything" search. Triggers anywhere open it.
 - Picking one value in a form: [combobox](combobox.md) or [select](select.md).
-- The actions of one page or row: [menu](menu.md) or [page-header](page-header.md).
+- The actions of one page or row: [menu](menu.md).
 - Shortcuts that work on the page without opening a palette: [hotkey](hotkey.md).
 
 ## Quick start
@@ -87,7 +87,7 @@ A command's `hint` is short text on the right ("Page", a count). Its `shortcut` 
 ## Accessibility and motion
 
 - Scrolling to either end of the results keeps the page behind the menu still.
-- Focus stays in the search field. The list is an active-descendant listbox: arrow keys move the highlight (wrapping), Enter runs the highlighted command.
+- The search field keeps focus and centres the query beside the search icon. Arrow keys move the highlight through the list and wrap at either end. Enter runs the highlighted command.
 - Escape clears the query, goes back a page, or closes the palette.
 - The dialog traps focus and returns it to the trigger on close. While open, its keys take priority over the page's hotkeys.
 - Motion: the palette grows from its trigger. Opened by its shortcut, or by `show()` without a trigger, it appears in place with a quick fade. The highlight slides between rows with the pointer and snaps with the arrow keys. Changing page animates the height, and the page name in the head slides in the direction of travel. Below 640px it is a full-height sheet that rises from the bottom. Drag its head down to close it: past 30% of its height or with a quick flick it closes, otherwise it eases back. At Instant, it all snaps.

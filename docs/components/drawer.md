@@ -3,7 +3,7 @@ name: Drawer
 group: Overlays
 classes: [RubyDrawer]
 selectors: [ruby-drawer]
-showcase: /ovl-drawer
+showcase: /drawer
 summary: A sheet from the bottom or right that follows the finger and snaps to points; reach for it on phones and for side panels such as filters
 layer: +1 (handle is −1)
 related: [dialog-and-alert-dialog, popover, morphing-dialog, sidebar]

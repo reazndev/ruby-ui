@@ -4,7 +4,7 @@ import { copyText, INSTALL, STYLES } from './doc-content';
 describe('Copy for AI', () => {
   it('includes all the matching guides and both example files without generation metadata', () => {
     const text = copyText('Avatar', [
-      '---\nname: Avatar\nshowcase: /disp-avatar\n---\n# Avatar\n<!-- api:start (generated) -->\nAPI table\n<!-- api:end -->',
+      '---\nname: Avatar\nshowcase: /avatar\n---\n# Avatar\n<!-- api:start (generated) -->\nAPI table\n<!-- api:end -->',
       '# Avatar group\nUse the group for a team.',
     ], { html: '<ruby-avatar />', ts: 'export class Example {}' });
 

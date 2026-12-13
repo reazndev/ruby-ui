@@ -3,7 +3,7 @@ name: Banner
 group: Feedback and status
 classes: [RubyBanner]
 selectors: [ruby-banner]
-showcase: /fb-banner
+showcase: /banner
 summary: A full-width notice across the top of a page or panel that applies to the whole view, with a status icon and optional action and dismiss
 layer: −1 (the bar is a recessed card)
 related: [inline-alert, toast-card, status-dot, empty-state-block]
@@ -18,7 +18,7 @@ optional action and an optional dismiss that collapses its height.
 
 - Use it for a notice that holds for the whole view: billing fails, scheduled maintenance, a
   domain is verified.
-- A message inside one form, card or section: [inline-alert](inline-alert.md).
+- For a message inside a form, card or section, [Inline alert](inline-alert.md) uses the same status icons and announces only danger alerts.
 - The result of an action that should fade away (Saved, Deleted): [toast-card](toast-card.md).
 - An empty list or panel: [empty-state-block](empty-state-block.md).
 - The live state of one thing (online, building): [status-dot](status-dot.md).

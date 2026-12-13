@@ -3,10 +3,10 @@ name: Progress
 group: Data display
 classes: [RubyProgress]
 selectors: [ruby-progress]
-showcase: /disp-progress
+showcase: /progress
 summary: A linear or ring progress indicator for a task with a known percent, or indeterminate when the length is unknown; reach for it while someone waits on work
 layer: −1 well (bar track); none for the ring
-related: [meter, spinner, skeleton, stat]
+related: [meter, spinner, skeleton]
 ---
 
 # Progress
@@ -79,7 +79,7 @@ import { RubyProgress } from '@reazndev/ruby-ui';
 - At the minimum value both the bar and ring are empty. Pass `null` for an indeterminate animation.
 - ARIA comes from ng-primitives: `role="progressbar"` with the value, min and max. Indeterminate
   state is handled there too.
-- Give every instance an accessible name with `aria-label`. The showcase and `ruby-stat` always do.
+- Give every instance an accessible name with `aria-label`.
 - The ring's percent text is hidden from screen readers; the progressbar still exposes the value.
 - Motion: the fill slides to each new value (and fades in from empty), the ring arc sweeps, and
   indeterminate shimmer loops.

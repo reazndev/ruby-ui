@@ -3,7 +3,7 @@ name: Badge
 group: Data display
 classes: [RubyBadge]
 selectors: [ruby-badge]
-showcase: /disp-badge
+showcase: /badge
 summary: A small raised pill for a count or a short status word, for showing how many or what state, not a label
 layer: +1 (raised gradient cap)
 related: [chip, status-dot, avatar, sliding-number]

@@ -3,7 +3,7 @@ name: Content swap
 group: Effects
 classes: [RubyContentSwap]
 selectors: [ruby-content-swap]
-showcase: /fx-content-swap
+showcase: /content-swap
 summary: Swaps one slot's content with a slide and blur when its key changes, for button labels, icons, month titles and panels that change state
 layer: none
 related: [copy-button, button, calendar, text-loop, animate-height]

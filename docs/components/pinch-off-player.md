@@ -3,7 +3,7 @@ name: Pinch-off player
 group: Media
 classes: [RubyPinchPlayer]
 selectors: [ruby-pinch-player]
-showcase: /sig-player
+showcase: /player
 summary: A play button that grows into a mini player bar and pinches back into the button; use it for a compact clip or track player in a card, row or toolbar
 layer: +1 (the bar; the primary button uses its own +1 cap)
 related: [video-player, button, toggle-button, progress]

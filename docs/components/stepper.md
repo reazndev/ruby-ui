@@ -3,7 +3,7 @@ name: Stepper
 group: Navigation
 classes: [RubyStepper, RubyStep]
 selectors: [ruby-stepper, ruby-step]
-showcase: /nav-stepper
+showcase: /stepper
 summary: Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps
 layer: "−1 (step grooves, ruby fill), +1 (Continue button)"
 related: [step-track, tabs, button, progress, dialog-and-alert-dialog]

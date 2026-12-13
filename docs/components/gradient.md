@@ -3,7 +3,7 @@ name: Gradient
 group: Pixel effects
 classes: [RubyGradient]
 selectors: [canvas[rubyGradient]]
-showcase: /pixel-gradient
+showcase: /gradient
 summary: An animated melt gradient of soft color folds on its own canvas, for a decorative backdrop behind a hero or a section; it can also be the source for a pixel effect
 layer: none
 related: [hero, dither, ascii, shaders, image]

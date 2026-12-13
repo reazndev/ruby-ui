@@ -9,10 +9,10 @@ import {
   RubySegmented,
   RubySelectableList,
   RubySlider,
-  RubyStat,
   RubySwitch,
   RubyToggle,
 } from '@reazndev/ruby-ui';
+import { ScStat } from '../../pages/blocks/stat';
 import { EX_RANGES, ExRange, KEYS } from '../../pages/ex-dashboard/dashboard-data';
 import { CONVERSATIONS } from '../../pages/ex-inbox/inbox-data';
 import { previewLoop } from '../preview';
@@ -22,7 +22,7 @@ import { MUTED } from './muted';
 /** The usage screen in small: the range changes and the totals and the daily bars follow. */
 @Component({
   selector: 'sc-dashboard-preview',
-  imports: [RubySegmented, RubyToggle, RubyCard, RubyStat, RubyBarChart],
+  imports: [RubySegmented, RubyToggle, RubyCard, ScStat, RubyBarChart],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-segmented [value]="range()" (valueChange)="range.set($event ?? range())" aria-label="Range">
@@ -32,8 +32,8 @@ import { MUTED } from './muted';
     </ruby-segmented>
     <div class="row">
       <div class="stats">
-        <ruby-card><ruby-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" /></ruby-card>
-        <ruby-card><ruby-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" /></ruby-card>
+        <ruby-card><app-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" /></ruby-card>
+        <ruby-card><app-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" /></ruby-card>
       </div>
       <ruby-card class="chart">
         <ruby-bar-chart [labels]="dayLabels()" [series]="[{ name: 'Requests', values: days() }]" aria-label="Requests per day" />

@@ -3,7 +3,7 @@ name: Dither
 group: Pixel effects
 classes: [RubyDither]
 selectors: [[rubyDither]]
-showcase: /pixel-dither
+showcase: /dither
 summary: A directive that dithers the image, video or canvas inside its host down to a 2 to 4 token palette; use it for pixel-art treatment of a picture or a backdrop, not for a picture that must stay clear
 layer: none
 related: [ascii, shaders, gradient, video-source, image]

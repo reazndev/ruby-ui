@@ -3,7 +3,7 @@ name: Hotkey
 group: Foundations
 classes: [RubyHotkey, RubyHotkeyScope]
 selectors: [[rubyHotkey], [rubyHotkeyScope]]
-showcase: /pat-command-menu
+showcase: /command-menu
 summary: App-wide keyboard shortcuts with scopes, so an open command menu or dialog takes its keys before the page does
 layer: none
 related: [kbd, command-menu, button, menu]

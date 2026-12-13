@@ -3,7 +3,7 @@ name: Button group
 group: Actions
 classes: [RubyButtonGroup]
 selectors: [ruby-button-group]
-showcase: /act-button-group
+showcase: /button-group
 summary: Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together
 layer: one surface, a quiet fill (secondary) or the +1 ruby cap (primary); the buttons inside paint nothing
 related: [button, icon-button, split-button, toolbar, segmented-control]

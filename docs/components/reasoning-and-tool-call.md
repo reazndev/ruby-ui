@@ -3,7 +3,7 @@ name: Reasoning and tool call
 group: AI
 classes: [RubyReasoning, RubyToolCall]
 selectors: [ruby-reasoning, ruby-tool-call]
-showcase: /ai-reasoning
+showcase: /reasoning
 summary: A collapsible "Thinking" block and one status row per tool call, shown above an answer while the model works; reach for them to show what the answer is doing
 layer: none
 related: [streaming-text, message, thread, stepper]

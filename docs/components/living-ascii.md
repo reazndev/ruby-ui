@@ -3,7 +3,7 @@ name: Living ASCII
 group: Pixel effects
 classes: [RubyLivingAscii]
 selectors: [[rubyLivingAscii]]
-showcase: /pixel-living-ascii
+showcase: /living-ascii
 summary: A directive that rebuilds the still picture inside its host as swaying strands and draws them as stroke glyphs that turn with the strands; use it for grass, fur, hair or reeds, not for hard-edged subjects
 layer: none
 related: [ascii, shaders, dither]

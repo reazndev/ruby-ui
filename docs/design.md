@@ -55,7 +55,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 
 **Where ruby goes.** Ruby marks the primary action, controls that are on (checkbox, radio, switch,
 slider), position indicators (tab bar, stepper, table of contents, calendar day, progress, charts),
-keyboard focus, and brand pieces (pricing, call to action, gradient and pixel art). Marks that
+and brand pieces (pricing, call to action, gradient and pixel art). Marks that
 repeat down a list stay neutral: checkmarks in menus and options, the active nav item, the tree
 icon, a focused date segment and selected rows use `--fg` and `--selected-fill`. A screen then
 shows a handful of ruby spots instead of one per row. Decided 2026-12-10.
@@ -136,8 +136,9 @@ heavier.
   Figtree's sources at a radius of 0.45 of the stem width (corner method).
 - **Metrics.** Both Figtree fonts use ascent 90%, descent 30%, line gap 0. The line box stays 1.2em, but
   the text sits 0.05em higher, so a line's centre falls between lowercase and capitals and text
-  centres beside icons. Buttons, badges and the password toggle centre their labels on the
-  capitals with `text-box: trim-both cap alphabetic`.
+  centres beside icons. Single-line control labels use `text-box: trim-both cap alphabetic`
+  to centre capitals. Native inputs use a 0.1em top inset to offset the 0.05em shift. Masked
+  password dots and multiline text keep their original positions.
 - **No italics.** Figtree Round has none; the browser slants the upright where italic is set.
 
 ## Layers
@@ -301,9 +302,10 @@ const stop = animator.drive((now) => {
   (`hoverZone` in `sketch/src/shared.js`).
 - **States:** `rubyInteractive` uses ng-primitives interactions, which set `data-hover`, `data-press`
   and `data-focus-visible` (touch-safe). Hover zones set `data-hot`; styles treat it like hover.
-- **Focus:** 2px `--focus` (ruby), offset 2px (`--focus-width`, `--focus-offset`). Shaped elements
-  draw the ring as a second SVG path that follows the outline, notches included, instead of
-  `outline`. Components can show it with `--s-focus: 1` (fields on `:focus-within`).
+- **Focus.** The caret shows focus in editable fields. Buttons and other controls show a 2px
+  neutral outline with a 1px gap (`--focus`, `--focus-width`, `--focus-offset`). On shaped controls
+  a second SVG path follows the outline, including notches. Use `--s-focus: 1` to show it.
+  With increased contrast, fields also show this outline. Invalid fields keep their error color.
 - **Touch targets:** on coarse pointers every control's hit area grows to 40px each way without
   changing its look. SCSS components include `interactions.touch-target` once (the element must
   be positioned and leave `::after` free); plain-CSS components add the `ruby-touch` class.

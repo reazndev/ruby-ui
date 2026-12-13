@@ -1,9 +1,9 @@
 ---
 name: Hover roster
 group: Data display
-classes: [RubyRoster, RubyLetterRoll]
-selectors: [ruby-roster, ruby-letter-roll]
-showcase: /sig-roster
+classes: [RubyRoster, RubyLetterRoll, RubyAutoFit]
+selectors: [ruby-roster, ruby-letter-roll, [rubyAutoFit]]
+showcase: /hover-roster
 summary: An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter
 layer: none (the tray variant sits in a −1 well; the stack tooltip is +1)
 related: [avatar-group, hover-zone, auto-skeleton]
@@ -41,6 +41,7 @@ team: RubyRosterPerson[] = [{ name: 'Tess Ruby' }, { name: 'Deniz Wiker', image:
 |---|---|
 | `ruby-roster` (RubyRoster) | `people: readonly RubyRosterPerson[] = required`<br>`variant: 'display' \| 'tray' \| 'stack' = 'display'`<br>`label: string = ''`<br>`max: number = Infinity`<br>`(picked): RubyRosterPerson` |
 | `ruby-letter-roll` (RubyLetterRoll) | `text: string = required`<br>`direction: number = 1` |
+| `[rubyAutoFit]` (RubyAutoFit) | `rubyAutoFit: string = required`<br>`rubyAutoFitMax: number = 44`<br>`rubyAutoFitMin: number = 18` |
 <!-- api:end -->
 
 ## Options

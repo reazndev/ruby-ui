@@ -1,12 +1,11 @@
 export * from './tabs/tabs';
 export * from './nav-menu/nav-menu';
 export * from './sidebar/sidebar';
-export * from './top-bar/top-bar';
+export { sidebarSearch } from './sidebar/sidebar-search';
 export * from './breadcrumbs/breadcrumbs';
 export * from './pagination/pagination';
 export * from './stepper/step-track';
 export * from './stepper/stepper';
-export * from './tab-bar/tab-bar';
 export * from './toc/toc';
 export * from './instant-nav/instant-nav';
 export * from './instant-nav/nav-cache';

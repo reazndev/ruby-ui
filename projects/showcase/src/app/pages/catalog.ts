@@ -1,3 +1,4 @@
+import { sidebarSearch } from '@reazndev/ruby-ui';
 import { PAGES, PAGE_GROUPS, ShowcasePage } from './registry';
 
 export const COLLECTIONS = ['Core', 'Showpieces', 'Experimental'] as const;
@@ -35,11 +36,12 @@ export const FAMILY_BY_PATH = new Map(FAMILIES.flatMap((family) => family.demos.
 
 /** Search every collection and link straight to the matching demo, once per family. */
 export function catalogPages(query: string) {
-  const q = query.trim().toLowerCase();
-  const matches = (name: string) => name.toLowerCase().includes(q);
-  return FAMILIES.flatMap(({ page, demos, collection }) => {
-    const match = matches(page.title) ? page : demos.find((demo) => matches(demo.title) || demo.aliases?.some(matches));
-    if (match) return [{ page: match, collection }];
-    return matches(collection) || demos.some((demo) => matches(demo.group)) ? [{ page, collection }] : [];
-  });
+  if (!query.trim()) return FAMILIES;
+  const score = sidebarSearch(query);
+  return FAMILIES.map(({ page, demos, collection }) => {
+    const candidates = page === demos[0] ? demos : [page, ...demos];
+    return candidates
+      .map((demo) => ({ page: demo, collection, score: score(demo.title, demo.aliases, [collection, demo.group]) }))
+      .reduce((best, next) => next.score > best.score ? next : best);
+  }).filter((match) => match.score > 0).sort((a, b) => b.score - a.score);
 }

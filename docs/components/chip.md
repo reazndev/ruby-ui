@@ -3,7 +3,7 @@ name: Chip
 group: Data display
 classes: [RubyChip]
 selectors: [ruby-chip]
-showcase: /disp-chip
+showcase: /chip
 summary: A compact pill label for a tag, filter or person, optionally removable; reach for it when the user adds, filters or removes labels
 layer: −1 field (sunken, default), none (tint)
 related: [badge, tag-input, multi-select, avatar, toggle-button]
@@ -77,7 +77,7 @@ import { RubyChip } from '@reazndev/ruby-ui';
 
 - Put chips in a wrapping flex row with a gap (the showcase uses 8px).
 - Use `tint` for categories and statuses, and `sunken` for tags and filters.
-- Keep labels short. A long label fades out at its end when its container is narrow.
+- The label lines up with the leading icon and remove button. A long label fades at the edge.
 - Make `removable` true only when the data really can drop the item.
 
 ## Accessibility and motion

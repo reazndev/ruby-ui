@@ -1,4 +1,5 @@
 @use 'field-surface';
+@use '../../../styles/text';
 // Number field: a −1 well with raised step buttons. `split` puts one round button at each end;
 // `start` and `end` fuse both into one raised pill (shape engine group kind) with a hairline seam.
 @use '../../../styles/interactions';
@@ -30,6 +31,8 @@
 
 .ruby-nf-input,
 .ruby-nf-roll {
+  box-sizing: border-box;
+  padding-block-start: text.$cap-inset;
   font: 500 14px/1.4 var(--font);
   font-variant-numeric: tabular-nums;
 }
@@ -39,7 +42,8 @@
   min-width: 0;
   height: 100%;
   margin: 0;
-  padding: 0;
+  padding-inline: 0;
+  padding-block-end: 0;
   border: 0;
   background: none;
   color: var(--fg);

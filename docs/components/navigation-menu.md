@@ -3,10 +3,10 @@ name: Navigation menu
 group: Navigation
 classes: [RubyNavMenu, RubyNavItem, RubyNavContent, RubyNavLink, RubyNavScope]
 selectors: [ruby-nav-menu, ruby-nav-item, ng-template[rubyNavContent], [rubyNavLink], [rubyNavScope]]
-showcase: /nav-menu
+showcase: /navigation-menu
 summary: Top bar whose triggers open one shared dropdown panel; reach for it on a site header with grouped links
 layer: +1 (the shared panel)
-related: [sidebar, top-bar, breadcrumbs, tabs, menu]
+related: [sidebar, breadcrumbs, tabs, menu]
 ---
 
 # Navigation menu

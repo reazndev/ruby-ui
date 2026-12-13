@@ -5,6 +5,5 @@ export * from './toggle-button';
 export * from './copy-button';
 export * from './link';
 export * from './toolbar';
-export * from './action-bar';
 export * from './hold-button';
 export * from './fab';

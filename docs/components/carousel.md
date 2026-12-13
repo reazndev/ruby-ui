@@ -3,7 +3,7 @@ name: Carousel
 group: Media
 classes: [RubyCarousel, RubySlide]
 selectors: [ruby-carousel, [rubySlide]]
-showcase: /media-carousel
+showcase: /carousel
 summary: A row of slides you swipe or step through with buttons and dots, or a card deck that fans out; use it for a few photos or cards in one place
 layer: −1 (dot tray), +1 (buttons and thumb)
 related: [image, lightbox, marquee, expand-gallery, icon-button]

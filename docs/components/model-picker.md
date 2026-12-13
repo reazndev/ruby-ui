@@ -3,7 +3,7 @@ name: Model picker
 group: AI
 classes: [RubyModelPicker]
 selectors: [ruby-model-picker]
-showcase: /ai-composer
+showcase: /prompt-composer
 summary: One quiet trigger that picks a chat's model and its effort level; reach for it in the prompt composer's tools
 layer: ghost trigger; +1 popover holding the model list and an effort segmented control
 related: [prompt-composer, listbox, segmented-control, popover]
@@ -12,6 +12,8 @@ related: [prompt-composer, listbox, segmented-control, popover]
 # Model picker
 
 A quiet text trigger, "Deep" plus a small gauge that fills one bar per effort level, opening a popover with the model list and an effort row.
+
+On short screens the list and effort controls scroll inside the popover.
 
 ## Use it when / not when
 

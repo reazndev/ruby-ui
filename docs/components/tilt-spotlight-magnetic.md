@@ -3,7 +3,7 @@ name: Tilt, spotlight, magnetic
 group: Effects
 classes: [RubyTilt, RubySpotlight]
 selectors: [[rubyTilt], [rubySpotlight]]
-showcase: /fx-pointer
+showcase: /spotlight
 summary: Tilts a surface toward the pointer in 3D and draws a soft light that follows the pointer, for large decorative cards on mouse and pen
 layer: none
 related: [project-grid, shape, in-view-and-stagger]

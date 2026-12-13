@@ -3,10 +3,10 @@ name: Icon button
 group: Actions
 classes: [RubyIconButton]
 selectors: [button[rubyIconButton], a[rubyIconButton]]
-showcase: /act-icon-button
+showcase: /icon-button
 summary: A button with only an icon and a required accessible name, for familiar tools in headers, cards and toolbars
 layer: +1 for primary, danger and float; secondary is a flat fill, ghost has no layer
-related: [button, toolbar, action-bar, copy-button, toggle-button, tooltip]
+related: [button, toolbar, copy-button, toggle-button, tooltip]
 ---
 
 # Icon button
@@ -21,8 +21,7 @@ ghost G2 square by default, or a circle with `round`.
   is not clear alone.
 - On/off state (Bold, Mute): [toggle-button](toggle-button.md) with `iconOnly`.
 - Copying a value, with the check feedback built in: [copy-button](copy-button.md).
-- Several tools that need one tab stop and arrow keys: [toolbar](toolbar.md), or
-  [action-bar](action-bar.md) when each item also needs a tooltip.
+- Several tools that need one tab stop and arrow keys: [toolbar](toolbar.md). Add `tooltips` to show each label on hover and focus.
 
 ## Quick start
 
@@ -91,7 +90,7 @@ import { RubyButtonImports, rubyPlus } from '@reazndev/ruby-ui';
   ng-primitives.
 - `loading` sets `aria-busy`, keeps focus and ignores clicks. The spinner is the icon size, so the
   button keeps its width.
-- The face and icon scale together on hover and press. The hit area and focus ring stay fixed.
+- The face, icon and focus ring scale together on hover and press. The hit area stays fixed.
   On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
   and shifts the light to the lower rim.
   The icon and spinner both enter from below and exit through the top. At Instant they swap in place.

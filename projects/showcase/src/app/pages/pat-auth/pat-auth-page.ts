@@ -1,28 +1,29 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RubyAuthFormImports, RubyAuthStep, RubyAuthSurface, RubySegmented, RubyToaster, RubyToggle } from '@reazndev/ruby-ui';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RubySegmented, RubyToaster, RubyToggle } from '@reazndev/ruby-ui';
+import { ScAuthForm, ScAuthStep, ScAuthSurface } from '../blocks/auth-form';
 import { SC_KIT } from '../../kit/kit';
 
 interface Demo {
-  readonly surface: RubyAuthSurface;
+  readonly surface: ScAuthSurface;
   readonly label: string;
-  readonly step: ReturnType<typeof signal<RubyAuthStep>>;
+  readonly step: ReturnType<typeof signal<ScAuthStep>>;
   readonly busy: ReturnType<typeof signal<boolean>>;
   readonly error: ReturnType<typeof signal<string | null>>;
 }
 
-function demo(surface: RubyAuthSurface, label: string): Demo {
-  return { surface, label, step: signal<RubyAuthStep>('details'), busy: signal(false), error: signal<string | null>(null) };
+function demo(surface: ScAuthSurface, label: string): Demo {
+  return { surface, label, step: signal<ScAuthStep>('details'), busy: signal(false), error: signal<string | null>(null) };
 }
 
 @Component({
   selector: 'sc-pat-auth-page',
-  imports: [SC_KIT, RubyAuthFormImports, RubySegmented, RubyToggle],
+  imports: [SC_KIT, ScAuthForm, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sign in or sign up" lede="Try an email code. Use all zeros to see an error.">
       <sc-section>
         <div class="controls">
-          <ruby-segmented [(value)]="codeLength" aria-label="Code length">
+          <ruby-segmented [disabled]="pending()" [(value)]="codeLength" aria-label="Code length">
             <button [rubyToggle]="4">4 digits</button>
             <button [rubyToggle]="6">6 digits</button>
           </ruby-segmented>
@@ -30,7 +31,7 @@ function demo(surface: RubyAuthSurface, label: string): Demo {
         <sc-versions>
           @for (d of demos; track d.surface) {
             <sc-version [name]="d.surface" [label]="d.label">
-              <ruby-auth-form
+              <app-auth-form
                 [surface]="d.surface"
                 [codeLength]="codeLength()"
                 [(step)]="d.step"
@@ -38,7 +39,7 @@ function demo(surface: RubyAuthSurface, label: string): Demo {
                 [error]="d.error()"
                 (requestCode)="send(d)"
                 (verify)="check(d, $event.code)"
-              ></ruby-auth-form>
+              ></app-auth-form>
             </sc-version>
           }
         </sc-versions>
@@ -50,6 +51,8 @@ export class PatAuthPage {
   private readonly toaster = inject(RubyToaster);
   protected readonly codeLength = signal(6);
   protected readonly demos = [demo('bare', 'Bare, default'), demo('lowered', 'Lowered well')];
+
+  protected readonly pending = computed(() => this.demos.some((demo) => demo.busy()));
 
   protected send(d: Demo): void {
     const resent = d.step() === 'code';
@@ -63,11 +66,11 @@ export class PatAuthPage {
   }
 
   protected check(d: Demo, code: string): void {
+    d.error.set(null);
     d.busy.set(true);
     setTimeout(() => {
       d.busy.set(false);
       if (/^0+$/.test(code)) return d.error.set('That code didn’t work.');
-      d.error.set(null);
       d.step.set('details');
       this.toaster.show({ title: 'Signed in', status: 'success' });
     }, 900);

@@ -3,7 +3,7 @@ name: Rating
 group: Form controls
 classes: [RubyRating]
 selectors: [ruby-rating]
-showcase: /choice-rating
+showcase: /rating
 summary: Score something on a short scale drawn as a row of pills that fuse into one fill as the value grows
 layer: +1 (fused fill); the empty pills are inset
 related: [slider, segmented-control, toggle-group, number-field]

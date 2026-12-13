@@ -96,6 +96,7 @@ export type RubySelectLook = 'field' | 'quiet';
     class: 'ruby-select ruby-interactive',
     'data-layer': '-1',
     '[attr.data-look]': 'look()',
+    '[attr.aria-disabled]': 'state().disabled() || null',
     '[attr.data-ruby-open]': 'state().open() ? "" : null',
     '(keydown)': 'type($event)',
   },

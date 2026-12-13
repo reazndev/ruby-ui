@@ -3,7 +3,7 @@ name: Avatar
 group: Data display
 classes: [RubyAvatar]
 selectors: [ruby-avatar]
-showcase: /disp-avatar
+showcase: /avatar
 summary: A user picture or initials in a circle or square, with an optional status dot; reach for it to show who someone is
 layer: none
 related: [avatar-group, chip, badge, status-dot]

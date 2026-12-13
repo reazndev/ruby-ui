@@ -3,10 +3,10 @@ name: Preloaders
 group: Showpieces
 classes: [RubyWordsPreloader, RubyCounterPreloader]
 selectors: [ruby-words-preloader, ruby-counter-preloader]
-showcase: /show2-preloaders
+showcase: /preloaders
 summary: Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners
 layer: 0 (covers the page in the page colour)
-related: [motion-grid, cursor]
+related: [cursor]
 ---
 
 # Preloaders
@@ -18,7 +18,6 @@ until progress reaches 1, exit, then `(done)`.
 
 - A first-load splash for a whole page or app shell, shown until the data is ready.
 - Not for a spinner inside a card or button: use [button](button.md) `loading`.
-- Not for a decorative loop on a hero: [motion-grid](motion-grid.md).
 
 ## Quick start
 

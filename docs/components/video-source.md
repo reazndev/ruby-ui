@@ -3,7 +3,7 @@ name: Video source
 group: Pixel effects
 classes: [RubyPixelPlayback]
 selectors: [ruby-pixel-playback]
-showcase: /pixel-dither
+showcase: /dither
 summary: How a video feeds a pixel effect and gets its pause button; use it by putting a plain video inside a dither, ASCII or shader host, not by using the internal playback component
 layer: +1 (the pause button, a `float` icon button)
 related: [dither, ascii, shaders, video-player, image]

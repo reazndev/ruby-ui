@@ -3,10 +3,10 @@ name: Tooltip
 group: Overlays
 classes: [RubyTooltipTrigger]
 selectors: [[rubyTooltip]]
-showcase: /ovl-tooltip
+showcase: /tooltip
 summary: A short dark label on hover or keyboard focus that names an icon-only control or shows its shortcut; not for content you need to read or click
 layer: none (inverted gray 1000 paint)
-related: [icon-button, popover, hover-card, action-bar, kbd]
+related: [icon-button, popover, hover-card, kbd]
 ---
 
 # Tooltip
@@ -19,7 +19,7 @@ optional second line.
 - Name an icon-only control: [icon-button](icon-button.md) with a tooltip and an `aria-label`.
 - Show the shortcut of an action: `rubyTooltipKbd`.
 - Explain why a control is unavailable: a `disabled="soft"` control with a tooltip.
-- A row of icon buttons that share one moving label: [action-bar](action-bar.md).
+- A row of icon buttons that share one moving label: [toolbar](toolbar.md) with `tooltips`.
 - Text the reader must read at length, or anything with a button in it: [popover](popover.md).
 - A preview of a person or page: [hover-card](hover-card.md).
 
