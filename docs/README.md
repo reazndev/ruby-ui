@@ -9,14 +9,12 @@
 | [api.md](api.md) | Selectors, inputs, models and outputs of every component, with the values and default of each option. |
 | [changelog.md](changelog.md) | Commit trailers that feed the showcase changelog, and how to rebuild it. |
 | [icons.md](icons.md) | The icon set: format, morphing and how to add an icon. |
-| [sketch.md](sketch.md) | How the HTML prototype is organised and how to build and screenshot it. |
 | [references.md](references.md) | Everything collected as inspiration, with licenses. |
 | [decisions.md](decisions.md) | Decisions made so far and the open questions. |
 | [picks.md](picks.md) | The record of which versions the user kept on 2026-11-20 (applied). |
 
 Reviews from the night run, kept as records: [a11y-audit.md](a11y-audit.md),
-[consistency-review.md](consistency-review.md), [mobile-review.md](mobile-review.md),
-[sketch-parity.md](sketch-parity.md).
+[consistency-review.md](consistency-review.md), [mobile-review.md](mobile-review.md).
 
 ## Browsing components
 
@@ -82,7 +80,7 @@ After editing a showcase example or a component API, run `npm run docs:check`. I
 `projects/showcase/public/component-docs.json` and compiles each template and TypeScript pair
 with Angular. Commit the updated JSON with the change. The Pages build also regenerates it.
 
-Keep short templates in `sketch/tools/api-docs/usage.mjs`. The generator reads grouped
+Keep short templates in `tools/api-docs/usage.mjs`. The generator reads grouped
 imports from exported `Ruby…Imports` arrays. It derives the TypeScript from each template
 and checks both the short and complete versions with Angular.
 
@@ -91,11 +89,10 @@ unique title for each section after the first. The guide's `showcase` and `class
 select which components appear in the API reference.
 
 `api.md` is generated from the `input()`, `model()` and `output()` declarations. After changing
-inputs, run `node sketch/tools/api-docs/extract.cjs && node sketch/tools/api-docs/gen.cjs`. The same
+inputs, run `node tools/api-docs/extract.cjs && node tools/api-docs/gen.cjs`. The same
 run refreshes the API block of every guide in `components/`, creates a skeleton for a new spec row
 and rebuilds `components/README.md` from the guides' frontmatter.
 
 History: the direction was chosen in a long design session on 2026-11-19 that tried about 15
 directions and narrowed them to the Linear base with pill controls. The earlier plan doc lives at
-https://claude.ai/artifact/PDoz7TD9XFhgpc9cigMCNK and the published sketch at
-https://claude.ai/artifact/72jZu45dDZ82NNRyyhAU11. The repo docs here are now the source of truth.
+https://claude.ai/artifact/PDoz7TD9XFhgpc9cigMCNK. The repo docs here are now the source of truth.

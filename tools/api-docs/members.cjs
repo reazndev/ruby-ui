@@ -1,6 +1,6 @@
-const ts = require(require('path').join(__dirname, '../../../node_modules/typescript'));
+const ts = require(require('path').join(__dirname, '../../node_modules/typescript'));
 const fs = require('fs'), path = require('path');
-const root = require('path').join(__dirname, '../../../projects/ui/src/lib');
+const root = require('path').join(__dirname, '../../projects/ui/src/lib');
 const { aliases } = require('./api.json');
 Object.assign(aliases, { DotLoaderVariant: "'sweep' | 'pulse' | 'snake'", AsciiPatternName: "'torus' | 'noise' | 'wave'" });
 Object.assign(aliases, {

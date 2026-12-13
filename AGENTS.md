@@ -2,7 +2,8 @@
 
 ruby-ui is an Angular 22 + SCSS component library (`@reazndev/ruby-ui`, selector prefix `ruby`). Behavior
 and accessibility come from ng-primitives and the Angular CDK; we write the visuals and the motion.
-The look is decided and lives in the sketch (`sketch/`), which is the reference for every component.
+The look is decided and lives in the library itself: the existing components are the reference for
+every new one.
 
 Read `docs/README.md` first. To use or compose components, start at `docs/components/README.md`
 (index plus one usage guide per component). When you add or change a component, update its guide. The rules below are non-negotiable unless the user changes them.
@@ -13,7 +14,7 @@ Read `docs/README.md` first. To use or compose components, start at `docs/compon
 | --- | --- |
 | `projects/ui` | The library (`@reazndev/ruby-ui`). Export every public piece from `src/public-api.ts`. |
 | `projects/showcase` | App that shows the components. `npm start` serves it. |
-| `sketch/` | The HTML/CSS/JS prototype the library is ported from. See `docs/sketch.md`. |
+| `tools/` | Generators: color and layer tokens (`tokens/`), API docs (`api-docs/`), changelog, icons, favicon, screenshots. |
 | `docs/` | Design rules, motion rules, references, decisions and the v1 component list. |
 
 Commands:
@@ -21,8 +22,7 @@ Commands:
 ```bash
 npm start                      # ng serve showcase at http://localhost:4200
 npx ng build ui                # build the library
-node sketch/build.js           # rebuild the sketch into projects/showcase/public/sketch
-node sketch/tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector] [setup js]
+node tools/shoot.js <page.html> <light|dark> <width> <out.png> [selector] [setup js]
                                # Playwright screenshot; DPR=2 env for zoom
 ```
 
@@ -64,7 +64,7 @@ Details and values: `docs/motion.md`.
 
 ## Quality bar
 
-The existing sketch components (button, split button with menu, action bar with sliding tooltip,
+The existing components (button, split button with menu, action bar with sliding tooltip,
 segmented control, switch, tabs, fields, notched card with sliding number, toast stack) show the
 expected quality. Match it for every new component: check it in both themes, at Instant and at a
 slow speed, with keyboard focus, and with the pointer moving between items. Take Playwright

@@ -43,9 +43,6 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Sketch build output
-/sketch/dist/
-/projects/showcase/public/sketch/
 
 # Local Claude Code settings
 /.claude/settings.local.json

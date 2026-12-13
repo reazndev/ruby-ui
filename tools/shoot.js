@@ -3,7 +3,7 @@
 // SPEED=0..3 sets the motion speed (showcase reads localStorage ru-speed).
 // Prints console errors and horizontal overflow. "setup js" runs in the page before the capture.
 const path = require('path');
-const { chromium } = require(path.join(__dirname, '../../node_modules/playwright-core'));
+const { chromium } = require(path.join(__dirname, '../node_modules/playwright-core'));
 (async () => {
   const [page, mode = 'light', width = '1280', out = 'shot.png', sel, setup] = process.argv.slice(2);
   // Playwright finds the browser build that matches its version (`npx playwright-core install chromium`).

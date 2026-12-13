@@ -1,5 +1,5 @@
 const fs = require('fs'), path = require('path');
-const root = require('path').join(__dirname, '../../../projects/ui/src/lib');
+const root = require('path').join(__dirname, '../../projects/ui/src/lib');
 const { out, groups } = require('./api.json');
 const byCls = Object.fromEntries(out.map(c => [c.cls, c]));
 // examples from class JSDoc: first line that looks like markup
@@ -60,7 +60,7 @@ for (const [name, members] of Object.entries(groups).sort(([a], [b]) => a.locale
   md += '| `' + name + '` | ' + members.map((member) => '`' + member + '`').join(', ') + ' |\n';
 }
 md += fs.readFileSync(path.join(__dirname, 'api-tail.md'), 'utf8');
-fs.writeFileSync(require('path').join(__dirname, '../../../docs/api.md'), md);
+fs.writeFileSync(require('path').join(__dirname, '../../docs/api.md'), md);
 const missing = out.filter(c => c.kind && !seen.has(c.cls) && (c.meta.selector||c.meta.name)).map(c => c.cls + ' ' + c.file);
 console.log('unlisted:', missing.join('\n'));
 console.log('examples found', Object.keys(examples).length);
