@@ -73,7 +73,6 @@ const COMMANDS: RubyPickOption<string>[] = [
             [(value)]="command"
             [loading]="loading()"
             [disabled]="disabled()"
-            mark="check"
             emptyText="No matching commands. You can enter your own."
             placeholder="Enter a command"
             aria-label="Script command"

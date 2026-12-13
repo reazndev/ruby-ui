@@ -90,7 +90,8 @@ try {
   await command.fill('ship');
   await suggestions.filter({ hasText: 'deploy:production' }).click();
   await command.click();
-  await suggestions.locator('ruby-check-mark[data-checked]').waitFor();
+  await suggestions.filter({ hasText: 'deploy:production' }).locator('ruby-option-content[data-checked]').waitFor();
+  assert.equal(await suggestions.locator('ruby-check-mark').count(), 0, 'Command hints need no checkmark column');
   assert.equal(await command.inputValue(), 'deploy:production');
   await command.fill('zzzz');
   await page.getByText('No matching commands. You can enter your own.', { exact: true }).first().waitFor();
