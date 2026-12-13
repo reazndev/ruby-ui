@@ -24,7 +24,7 @@ of its positioned parent.
 ## Quick start
 
 ```ts
-import { RubyProgressiveBlur } from '@reazndev/ruby-ui';
+import { RubyProgressiveBlur } from '@reazndev/ruby-ui/effects';
 // imports: [RubyProgressiveBlur]
 ```
 
@@ -52,7 +52,6 @@ positioned inside it.
 |---|---|
 | `side` | The edge the blur grows toward: `bottom` (default), `top`, `left`, `right`. |
 | `blur` | Strongest blur, at the edge, in px. Default 12. The showcase offers 6, 12 and 20; the scroll area uses 6. |
-| `--ruby-blur-size` | CSS custom property on the element: the band's size. Default 30% of the parent. |
 
 ## Patterns
 
@@ -81,6 +80,14 @@ positioned inside it.
   screen reader.
 - The blur is static. It does not animate, so it adds no motion of its own.
 - Content under the band stays focusable and readable; only its legibility drops.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-blur-size` | Size of the blurred band, from its edge | 30% of the parent |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

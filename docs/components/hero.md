@@ -24,7 +24,9 @@ copy, and the copy enters in order: eyebrow, title, lede, actions.
 ## Quick start
 
 ```ts
-import { RubyHero, RubyAsciiArt, RubyTextLoop } from '@reazndev/ruby-ui';
+import { RubyHero } from '@reazndev/ruby-ui/blocks';
+import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
+import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
 // imports: [RubyHero, RubyAsciiArt, RubyTextLoop]
 ```
 
@@ -88,6 +90,19 @@ import { RubyHero, RubyAsciiArt, RubyTextLoop } from '@reazndev/ruby-ui';
 - Copy enters in sequence (stagger, about 80 ms steps at ×1), and the stage fades under the text.
   At Instant all copy shows at once.
 - Animated art (text loop, shader) pauses off screen and at Instant, per its own guide.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-hero-radius` | Corner radius of the stage; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-hero-padding-x` | Left and right padding | 20px, `clamp(24px, 6cqi, 64px)` with `align="start"` |
+| `--ruby-hero-padding-y` | Top and bottom padding | 56px |
+| `--ruby-hero-min-height` | Minimum height of the stage | `clamp(420px, 56cqi, 600px)` |
+| `--ruby-hero-gap` | Space between eyebrow, title, lede and actions | 18px |
+| `--ruby-hero-font-size` | Title size; replaces the fluid size | 40px to 76px with the hero's width |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

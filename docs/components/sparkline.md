@@ -24,7 +24,7 @@ itself in and takes its size and color from CSS.
 ## Quick start
 
 ```ts
-import { RubySparkline } from '@reazndev/ruby-ui';
+import { RubySparkline } from '@reazndev/ruby-ui/data';
 // imports: [RubySparkline]
 ```
 
@@ -90,6 +90,16 @@ ruby-sparkline.down { color: var(--fg-3); }
   eases into its new shape and the end dot moves with it. Safari, and a change in the number of
   values, show the new shape at once. The draw takes twice the morph duration and scales with the
   global speed. At Instant the chart shows finished at once.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-sparkline-width` | Width | 96px |
+| `--ruby-sparkline-height` | Height | 28px |
+| `--ruby-sparkline-color` | Line, area and end dot color | `--accent-fg` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

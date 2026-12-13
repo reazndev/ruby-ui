@@ -24,7 +24,7 @@ danger at `danger`.
 ## Quick start
 
 ```ts
-import { RubyMeter } from '@reazndev/ruby-ui';
+import { RubyMeter } from '@reazndev/ruby-ui/display';
 // imports: [RubyMeter]
 ```
 
@@ -85,6 +85,15 @@ import { RubyMeter } from '@reazndev/ruby-ui';
 - The gauge's percent text is hidden from screen readers; the meter still exposes its value.
 - Motion: the fill slides to the new value and the colour eases between the levels. The global speed
   applies.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-meter-height` | Bar thickness | 8px |
+| `--ruby-meter-radius` | Bar corner radius | `--r` (pill) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

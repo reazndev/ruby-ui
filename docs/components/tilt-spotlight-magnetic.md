@@ -25,7 +25,7 @@ draws a soft light that follows it. Magnetic hover was cut, so this guide covers
 ## Quick start
 
 ```ts
-import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui';
+import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui/effects';
 // imports: [RubyTilt, RubySpotlight]
 ```
 
@@ -47,7 +47,7 @@ import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui';
 | Input | Use it for |
 |---|---|
 | `[rubyTilt]` | Largest tilt in degrees. Default 8. `0` turns tilt off. The project grid uses 3 for its cover look. |
-| `rubySpotlight` | No input. Glow size is the `--ruby-spot-size` custom property on the host, default 220px. |
+| `rubySpotlight` | No input. Set the glow size under [Restyling](#restyling). |
 
 ## Patterns
 
@@ -79,6 +79,14 @@ import { RubySpotlight, RubyTilt } from '@reazndev/ruby-ui';
 - Tilt follows the pointer on a quick ease-out and eases back when it leaves.
 - The spotlight fades in over the hover duration.
 - At Instant tilt does not move. The spotlight still follows the pointer and appears at once.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-spot-size` | Size of the spotlight glow | 220px |
+
+Set it on the element itself; the directive sets its own default there. See [Restyling](../restyling.md).
 
 ## Gotchas
 

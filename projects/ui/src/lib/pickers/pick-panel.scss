@@ -2,6 +2,8 @@
 // that slides out from under it (RubyPickFloat). Its near edge sits on the trigger's centre line and
 // the trigger's half that overlaps it is cut out of the well (cupShape), so the trigger reads as
 // lying on top. It floats on the shared rules (hidden until placed, above sibling content).
+//
+// Public knobs (docs/restyling.md, option list guide): --ruby-option-list-panel-radius, -panel-padding.
 @use '../overlays/float';
 
 @include float.surface-rules;
@@ -35,22 +37,23 @@
 .ruby-pick-surface {
   --cup-top: 0px;
   --cup-bottom: 0px;
+  --panel-pad: var(--ruby-option-list-panel-padding, var(--float-pad));
   display: flex;
   flex-direction: column;
   flex: none;
   // The pad above and below the rows is margin on the content, so a sliding well can close all the
   // way to the cut.
-  padding: var(--cup-top) var(--float-pad) var(--cup-bottom);
-  border-radius: var(--r-float);
+  padding: var(--cup-top) var(--panel-pad) var(--cup-bottom);
+  border-radius: var(--ruby-option-list-panel-radius, var(--r-float));
   // The available height is measured from the well's edge, which already lies inside the trigger.
   max-height: min(calc(var(--cup, 0px) + 340px), var(--ngp-select-available-height, 999px), var(--ngp-combobox-available-height, 999px));
 
   // The shape engine's SVGs come first.
   > svg + :not(svg) {
-    margin-top: var(--float-pad);
+    margin-top: var(--panel-pad);
   }
   > :last-child {
-    margin-bottom: var(--float-pad);
+    margin-bottom: var(--panel-pad);
   }
   > .ruby-option-list {
     flex: 1;

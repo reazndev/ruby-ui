@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAfter, RubyBefore, RubyCompare } from '@reazndev/ruby-ui';
+import { RubyAfter, RubyBefore, RubyCompare } from '@reazndev/ruby-ui/media';
 import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({

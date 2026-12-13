@@ -27,6 +27,7 @@ import { RubyFuse } from '../foundations/fuse';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { RubyIcon, rubyMinus, rubyPlus } from '../icons';
 import { RubySlidingNumber } from '../effects/sliding-number';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * Where the step buttons sit.
@@ -107,6 +108,7 @@ const REPEAT_DELAY = 400;
   styleUrl: './number-field.scss',
 })
 export class RubyNumberField implements ControlValueAccessor {
+  private readonly t = injectRubyLabels();
   readonly value = model<number | null>(null);
   readonly min = input(-Infinity, { transform: numberAttribute });
   readonly max = input(Infinity, { transform: numberAttribute });
@@ -119,8 +121,8 @@ export class RubyNumberField implements ControlValueAccessor {
   readonly buttons = input<RubyNumberFieldButtons>('split');
   readonly placeholder = input('');
   readonly ariaLabel = input<string | null>(null, { alias: 'aria-label' });
-  readonly decreaseLabel = input('Decrease');
-  readonly increaseLabel = input('Increase');
+  readonly decreaseLabel = input(this.t.decrease);
+  readonly increaseLabel = input(this.t.increase);
 
   protected readonly minus = rubyMinus;
   protected readonly plus = rubyPlus;

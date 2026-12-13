@@ -1,15 +1,19 @@
 @use '../../../../styles/shape';
 
+// Public knobs (docs/restyling.md): --ruby-tabs-height, -padding, -radius (the well frame),
+// -font-size. Each is only read, with today's value as the fallback, so an unset knob changes
+// nothing and a set one wins in every variant and at every screen width.
+
 .ruby-tabs {
-  --r-tabs: min(var(--r-card), 18px);
+  --r-tabs: var(--ruby-tabs-radius, min(var(--r-card), 18px));
   --inv: min(calc(var(--r-card) * 0.6), 12px);
   --tab-join: var(--inv);
-  --tab-h: var(--h-md);
+  --tab-h: var(--ruby-tabs-height, var(--h-md));
   display: block;
   min-width: 0;
 
   @media (max-width: 639.98px) {
-    --tab-h: var(--h-lg);
+    --tab-h: var(--ruby-tabs-height, var(--h-lg));
   }
 }
 
@@ -53,13 +57,13 @@
   align-items: center;
   gap: 7px;
   height: var(--tab-h);
-  padding: 0 14px;
+  padding: 0 var(--ruby-tabs-padding, 14px);
   border: 0;
   // The tab paints nothing itself; its radius only rounds the focus ring, which stays inside the tab.
   border-radius: var(--inv);
   background: none;
   color: var(--fg-3);
-  font: var(--weight) 13px var(--font);
+  font: var(--weight) var(--ruby-tabs-font-size, 13px) var(--font);
   white-space: nowrap;
   cursor: pointer;
   outline-offset: -2px;
@@ -121,8 +125,8 @@
 .ruby-tabs[data-variant='pill'] {
   // The tray is one control height, like the segmented control, and concentric with the tabs.
   --tray-pad: 3px;
-  --tab-h: calc(var(--h-md) - 2 * var(--tray-pad));
-  @media (max-width: 639.98px) { --tab-h: calc(var(--h-lg) - 2 * var(--tray-pad)); }
+  --tab-h: var(--ruby-tabs-height, calc(var(--h-md) - 2 * var(--tray-pad)));
+  @media (max-width: 639.98px) { --tab-h: var(--ruby-tabs-height, calc(var(--h-lg) - 2 * var(--tray-pad))); }
   .ruby-tab-list { @include shape.paint('n1'); display: inline-flex; box-sizing: border-box; max-width: 100%; padding: var(--tray-pad); border-radius: calc(var(--r) + var(--tray-pad)); }
   .ruby-tab-scroll { border-radius: var(--r); }
   .ruby-tab-track { min-width: 0; }

@@ -1,4 +1,4 @@
-import { RubyChartSeries } from '@reazndev/ruby-ui';
+import { RubyChartSeries } from '@reazndev/ruby-ui/charts';
 
 /** Demo data for the chart pages: seeded, so screenshots stay the same between runs. */
 function seeded(seed: number): () => number {

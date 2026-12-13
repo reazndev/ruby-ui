@@ -1,13 +1,15 @@
 @use 'status';
 
 // A dot inside a tinted ring.
+//
+// Public knobs (docs/restyling.md): --ruby-status-dot-size (the ring; the dot stays 6px).
 :host {
   position: relative;
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: var(--ruby-status-dot-size, 14px);
+  height: var(--ruby-status-dot-size, 14px);
   vertical-align: middle;
   border-radius: 50%;
   @include status.vars;

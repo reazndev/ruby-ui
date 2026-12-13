@@ -1,8 +1,11 @@
 @use '../../../styles/interactions';
+
+// Public knobs (docs/restyling.md): --ruby-video-player-radius, -font-size. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing.
 .ruby-video {
   position: relative;
   display: block;
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-video-player-radius, var(--r-card));
 
   > .ruby-aspect-frame { border-radius: inherit; }
   video { cursor: pointer; }
@@ -36,7 +39,7 @@
 
 .ruby-video-time {
   padding: 0 6px;
-  font-size: 12px;
+  font-size: var(--ruby-video-player-font-size, 12px);
   font-weight: var(--weight);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

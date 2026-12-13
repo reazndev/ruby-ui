@@ -24,7 +24,7 @@ Splits a sentence into words and reveals them in sequence, once, when the elemen
 ## Quick start
 
 ```ts
-import { RubyTextReveal } from '@reazndev/ruby-ui';
+import { RubyTextReveal } from '@reazndev/ruby-ui/effects';
 // imports: [RubyTextReveal]
 ```
 

@@ -126,7 +126,11 @@ function variants(pts: Float64Array): Float64Array[] {
   return both.flatMap((p) => Array.from({ length: segments(p) }, (_, k) => shifted(p, k)));
 }
 
-type Pair = { from: Float64Array; to: Float64Array; cost: number };
+interface Pair {
+  from: Float64Array;
+  to: Float64Array;
+  cost: number;
+}
 
 /** Two strokes at the same segment count, splitting the coarser one (exact). */
 function pair(from: Float64Array, to: Float64Array): Pair {

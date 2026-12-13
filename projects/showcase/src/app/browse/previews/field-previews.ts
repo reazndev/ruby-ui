@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyCalendar, RubyField, RubyFormField, RubyIcon, RubyInput, RubyLabel, RubyOtp, RubySelect, rubyFolder } from '@reazndev/ruby-ui';
+import { RubyField, RubyFormField, RubyInput, RubyLabel, RubyOtp } from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyFolder } from '@reazndev/ruby-ui/icons';
+import { RubyCalendar, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { previewLoop, typing } from '../preview';
 
 const NAME = 'portfolio-v3';

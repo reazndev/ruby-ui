@@ -5,15 +5,15 @@ import {
   RubyButtonGroupVariant,
   RubyButtonSize,
   RubyIconButton,
-  RubySegmented,
-  RubySwitch,
-  RubyToggle,
+} from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import {
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
   rubyChevronLeft,
   rubyChevronRight,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

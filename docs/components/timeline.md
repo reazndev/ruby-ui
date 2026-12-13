@@ -24,7 +24,8 @@ time on each item.
 ## Quick start
 
 ```ts
-import { RubyTimelineImports, rubyCheck } from '@reazndev/ruby-ui';
+import { RubyTimelineImports } from '@reazndev/ruby-ui/data';
+import { rubyCheck } from '@reazndev/ruby-ui/icons';
 // imports: [RubyTimelineImports]
 ```
 
@@ -92,6 +93,15 @@ import { RubyTimelineImports, rubyCheck } from '@reazndev/ruby-ui';
 - The relative text does not announce as it changes. Nothing is a live region.
 - Motion: items enter one after another the first time the list scrolls into view. `step` sets the
   delay between items. The connector is static.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-timeline-gap` | Space between items | 20px (badges), 18px (rail) |
+| `--ruby-timeline-font-size` | Text size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

@@ -27,6 +27,7 @@ import { ringBiteShape } from '../../layout/kinds';
 import { RubyShapeClip } from '../shape-clip/shape-clip';
 import { RubyAutoFit } from '../shared/auto-fit';
 import { RubyLetterRoll } from './letter-roll';
+import { injectRubyLabels } from '../../services/labels';
 
 export interface RubyRosterPerson {
   readonly name: string;
@@ -119,6 +120,7 @@ const HUES = ['ruby', 'teal', 'amber', 'indigo', 'green', 'violet', 'orange', 'c
   host: { class: 'ruby-roster', '[attr.data-variant]': 'variant()' },
 })
 export class RubyRoster {
+  private readonly t = injectRubyLabels();
   readonly people = input.required<readonly RubyRosterPerson[]>();
   readonly variant = input<RubyRosterVariant>('display');
   /** The group's name, shown while no avatar is hot. */
@@ -132,7 +134,7 @@ export class RubyRoster {
   protected readonly active = computed(() => this.hovered() ?? this.focused());
   protected readonly shown = computed(() => this.people().slice(0, this.max()));
   protected readonly more = computed(() => this.people().length - this.shown().length);
-  protected readonly moreName = computed(() => `${this.more()} more`);
+  protected readonly moreName = computed(() => this.t.moreCount(this.more()));
   protected readonly name = computed(() => {
     const i = this.active();
     return i === null ? this.label() : this.nameAt(i);

@@ -41,6 +41,7 @@ import { RubyIcon } from '../icons/icon';
 import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
 import { RUBY_CALENDAR_HOVER, RubyRangeBand } from './range-band';
 import { CALENDAR_CONFIG, addDays, sameDay, startOfWeek } from './dates';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `month`: the whole month; the picked day is a raised ruby disc.
@@ -93,11 +94,11 @@ export class RubyCalendarRow {
         <ruby-content-swap [key]="title()" [direction]="dir()" distance="14px">{{ title() }}</ruby-content-swap>
       </h2>
       @if (view() === 'week') {
-        <button type="button" class="ruby-cal-nav" rubyInteractive aria-label="Previous week" (click)="shiftWeek(-1)"><ruby-icon [icon]="prev" /></button>
-        <button type="button" class="ruby-cal-nav" rubyInteractive aria-label="Next week" (click)="shiftWeek(1)"><ruby-icon [icon]="next" /></button>
+        <button type="button" class="ruby-cal-nav" rubyInteractive [attr.aria-label]="labels.previousWeek" (click)="shiftWeek(-1)"><ruby-icon [icon]="prev" /></button>
+        <button type="button" class="ruby-cal-nav" rubyInteractive [attr.aria-label]="labels.nextWeek" (click)="shiftWeek(1)"><ruby-icon [icon]="next" /></button>
       } @else {
-        <button type="button" class="ruby-cal-nav" ngpDatePickerPreviousMonth aria-label="Previous month"><ruby-icon [icon]="prev" /></button>
-        <button type="button" class="ruby-cal-nav" ngpDatePickerNextMonth aria-label="Next month"><ruby-icon [icon]="next" /></button>
+        <button type="button" class="ruby-cal-nav" ngpDatePickerPreviousMonth [attr.aria-label]="labels.previousMonth"><ruby-icon [icon]="prev" /></button>
+        <button type="button" class="ruby-cal-nav" ngpDatePickerNextMonth [attr.aria-label]="labels.nextMonth"><ruby-icon [icon]="next" /></button>
       }
     </header>
     <div class="ruby-cal-weekdays" aria-hidden="true">
@@ -106,12 +107,14 @@ export class RubyCalendarRow {
       }
     </div>
     <div class="ruby-cal-viewport" #viewport>
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- delegated clicks from the day buttons; ng-primitives handles their keys -->
       <div class="ruby-cal-grid" ngpDatePickerGrid #grid (pointerover)="hoverDay($event)" (pointerleave)="hover.set(null)" (click)="pick($event)" (animationend)="picked($event)">
         <div *ngpDatePickerRowRender rubyCalendarRow>
           @if (isRange) {
             <ruby-range-band />
           }
           <div class="ruby-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
+            <!-- eslint-disable-next-line @angular-eslint/template/no-autofocus -- opt-in focus on the picked day when a popup calendar opens -->
             <button type="button" class="ruby-cal-day" ngpDatePickerDateButton [attr.data-date]="date.getTime()" [attr.autofocus]="autofocus() && isFocused(date) ? '' : null">{{ date.getDate() }}</button>
           </div>
         </div>
@@ -121,6 +124,7 @@ export class RubyCalendarRow {
   styleUrl: './calendar.scss',
 })
 export class RubyCalendarMonth {
+  protected readonly labels = injectRubyLabels();
   readonly view = input<RubyCalendarView>('month');
   /** Marks the focused day `autofocus`, so a popover or sheet that opens the calendar focuses it. */
   readonly autofocus = input(false, { transform: booleanAttribute });

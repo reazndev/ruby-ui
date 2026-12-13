@@ -1,8 +1,10 @@
 // Link: a faint underline is always there and darkens to the full ink on hover.
+//
+// Public knobs (docs/restyling.md): --ruby-link-color.
 @use '../../../styles/interactions';
 
 .ruby-link {
-  --link-ink: var(--fg);
+  --link-ink: var(--ruby-link-color, var(--fg));
   --link-line: color-mix(in oklab, currentColor 25%, transparent);
   display: inline;
   color: var(--link-ink);

@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAlert, RubyAlertVariant, RubyButton, RubySegmented, RubyStatus, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyAlert, RubyAlertVariant, RubyStatus } from '@reazndev/ruby-ui/feedback';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

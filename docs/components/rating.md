@@ -24,7 +24,7 @@ previews a value, a click sets it.
 ## Quick start
 
 ```ts
-import { RubyRating } from '@reazndev/ruby-ui';
+import { RubyRating } from '@reazndev/ruby-ui/choice';
 // imports: [RubyRating]
 protected readonly score = signal(3);
 ```
@@ -39,7 +39,7 @@ protected readonly score = signal(3);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-rating` | `disabled: boolean = false`<br>`[(value)]: number = 0`<br>`count: number = 5`<br>`readonly: boolean = false` |
+| `ruby-rating` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: number = 0`<br>`count: number = 5`<br>`readonly: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -80,6 +80,16 @@ There are no variants. The scale is set with inputs:
 - Hover is a preview only. The value changes on click or on a key.
 - Motion: the fused fill grows from the left and eases as the value changes. On hover it pushes in a little and
   turns lighter until a value is picked. Timings follow the global speed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-rating-pill-width` | Width of each pill | 22px |
+| `--ruby-rating-pill-height` | Height of each pill | 8px |
+| `--ruby-rating-radius` | Corner radius of the pills and the fill | `--r` (pill) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

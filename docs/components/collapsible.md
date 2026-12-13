@@ -25,7 +25,8 @@ and the height animates through `rubyAnimateHeight`.
 ## Quick start
 
 ```ts
-import { RubyCollapsibleImports, RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui';
+import { RubyCollapsibleImports } from '@reazndev/ruby-ui/display';
+import { RubyIcon, rubyChevronDown } from '@reazndev/ruby-ui/icons';
 // imports: [RubyCollapsibleImports, RubyIcon]
 ```
 
@@ -89,6 +90,17 @@ import { RubyCollapsibleImports, RubyIcon, rubyChevronDown } from '@reazndev/rub
 - Motion: height animates with `rubyAnimateHeight`, the content fades and unblurs on open and
   blurs out on close, the chevron turns with ease-out. All of it follows the global speed and
   is instant at speed 0.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-collapsible-padding` | Left and right padding of the trigger; the label stays lined up with the content | 8px |
+| `--ruby-collapsible-gap` | Space between label and chevron | 6px |
+| `--ruby-collapsible-radius` | Trigger corner radius | `--r` (pill) |
+| `--ruby-collapsible-font-size` | Trigger label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

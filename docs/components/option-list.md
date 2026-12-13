@@ -28,7 +28,7 @@ A custom select body. The primitive owns the keyboard and the active option; the
 asks the primitive to activate what the pointer is over.
 
 ```ts
-import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui';
+import { RubyOptionListImports, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyOptionListImports]
 // plus NgpSelectOption from 'ng-primitives/select'; state = injectSelectState<T>() as in RubySelect
 
@@ -111,6 +111,18 @@ Pass `text` to `ruby-option-empty` to replace the default “No results” messa
   gaps between rows are never dead.
 - Near the edge the list scrolls the active option clear of the fade, but not while the pointer
   is moving.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-option-list-row-height` | Minimum height of an option row | `--h-row` (32px) |
+| `--ruby-option-list-row-radius` | Corner radius of the rows and the highlight | `--row-r` (10px) |
+| `--ruby-option-list-panel-padding` | Padding of the select, combobox and multi-select panel | 4px |
+| `--ruby-option-list-panel-radius` | Corner radius of that panel; the G2 shape follows it | `--r-float` (14px) |
+
+Set them on one element, a container or `:root`. The select, combobox and multi-select panels open
+in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md).
 
 ## Gotchas
 

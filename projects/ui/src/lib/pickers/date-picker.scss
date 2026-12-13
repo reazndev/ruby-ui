@@ -3,6 +3,9 @@
 @use '../../../styles/interactions';
 @use '../../../styles/tokens';
 // Date and date range pickers: the triggers and the panel inside the popover or sheet.
+//
+// Public knobs (docs/restyling.md): --ruby-date-picker-height, -padding, -gap, -radius, -font-size
+// (read in trigger.field) and -width, shared by the date range picker. The days take the calendar's.
 .ruby-date-picker {
   display: inline-block;
   max-width: 100%;
@@ -16,9 +19,9 @@
 
 // The field trigger: a −1 field with a chevron, like the select.
 .ruby-date-field {
-  @include trigger.field(0 14px 0 12px);
+  @include trigger.field(date-picker, 12px, 14px);
   padding-block-start: text.$cap-inset;
-  width: 220px;
+  width: var(--ruby-date-picker-width, 220px);
   text-align: left;
 }
 .ruby-date-text {
@@ -109,7 +112,7 @@
 }
 
 .ruby-date-sheet .ruby-date-panel {
-  --sheet-day: #{tokens.dense(40px)};
+  --sheet-day: var(--ruby-calendar-day-size, #{tokens.dense(40px)});
   flex-direction: column;
   align-items: center;
   padding-bottom: 8px;

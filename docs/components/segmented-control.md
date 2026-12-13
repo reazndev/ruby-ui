@@ -29,7 +29,7 @@ Long labels fade at the trailing edge. The label keeps room above and below for 
 ## Quick start
 
 ```ts
-import { RubySegmentedImports } from '@reazndev/ruby-ui';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
 // imports: [RubySegmentedImports]
 ```
 
@@ -46,7 +46,7 @@ import { RubySegmentedImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-segmented` | `disabled: boolean = false`<br>`[(value)]: T \| null = null` |
+| `ruby-segmented` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T \| null = null` |
 <!-- api:end -->
 
 ## Options
@@ -107,6 +107,17 @@ There are no variants or sizes. The tray is one control height (`--h-md`) and it
 - The nearest option is always hovered, so there are no dead zones between options.
 - Labels stay still as the thumb slides to the selected option. On first layout and resize,
   the thumb moves into place immediately.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-segmented-control-height` | Height of the tray; the options fill it less 3px each side | `--h-md` (34px) |
+| `--ruby-segmented-control-padding` | Left and right padding of each option | 12px |
+| `--ruby-segmented-control-radius` | Corner radius of the options and thumb; the tray adds 3px | `--r` (pill) |
+| `--ruby-segmented-control-font-size` | Option label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

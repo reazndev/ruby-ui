@@ -4,11 +4,13 @@
 @include float.keyframes;
 @include float.surface-rules;
 
+// Public knobs (docs/restyling.md): --ruby-menu-radius, -padding, -row-height, -row-radius (the
+// highlight follows it). The context menu reads them too.
 .ruby-menu-surface {
   min-width: 224px;
   max-width: calc(100vw - 16px);
-  padding: var(--float-pad);
-  border-radius: var(--r-float);
+  padding: var(--ruby-menu-padding, var(--float-pad));
+  border-radius: var(--ruby-menu-radius, var(--r-float));
   font-size: 13px;
   // Where a fused submenu steps away from the menu's edge.
   --join-radius: var(--row-r);
@@ -65,13 +67,13 @@
   z-index: 1;
   box-sizing: border-box;
   width: 100%;
-  height: var(--h-row);
+  height: var(--ruby-menu-row-height, var(--h-row));
   padding: 0 8px;
   display: flex;
   align-items: center;
   gap: 10px;
   border: 0;
-  border-radius: var(--row-r);
+  border-radius: var(--ruby-menu-row-radius, var(--row-r));
   background: none;
   color: var(--fg);
   font: var(--row-font);
@@ -190,7 +192,7 @@
   --s-top: var(--hover-fill);
   --s-bot: var(--hover-fill);
   z-index: 0;
-  border-radius: var(--row-r);
+  border-radius: var(--ruby-menu-row-radius, var(--row-r));
   animation: ruby-menu-highlight-in var(--t-hover) var(--ease-out);
 }
 // Rows keep still (their label sits over this separate highlight), so a press deepens the

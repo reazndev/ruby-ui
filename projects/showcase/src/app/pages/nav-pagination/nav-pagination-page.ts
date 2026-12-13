@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyPagination, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyPagination } from '@reazndev/ruby-ui/navigation';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

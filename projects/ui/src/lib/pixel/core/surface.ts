@@ -88,7 +88,8 @@ export class PixelSurface {
       // No margin to start early: the canvas keeps its last frame, so it scrolls in already drawn.
       watchVisible(host, (visible) => {
         this.visible = visible;
-        visible ? this.invalidate() : this.pause();
+        if (visible) this.invalidate();
+        else this.pause();
       }),
       onThemeChange(() => {
         this.themeVersion++;

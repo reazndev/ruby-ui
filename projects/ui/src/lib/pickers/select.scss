@@ -1,7 +1,10 @@
 @use 'trigger';
 // The select trigger: a −1 field with a chevron, like a text field.
+//
+// Public knobs (docs/restyling.md): --ruby-select-height, -padding, -gap, -radius, -font-size (read
+// in trigger.field). The list panel and rows take the option list knobs (pick-panel.scss).
 .ruby-select {
-  @include trigger.field(0 10px 0 14px);
+  @include trigger.field(select, 14px, 10px);
   min-width: 160px;
   // Open, the highlighted row shows focus, and the well would cover the ring's lower half.
   &[data-ruby-open] {

@@ -1,19 +1,15 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import {
-  RubyDialogImports,
-  RubyButton,
-  RubyDrawer,
-  RubyDrawerSide,
   RubyIcon,
-  RubySegmented,
-  RubySwitch,
-  RubyToggle,
   rubyCalendar,
   rubyClock,
   rubyFilter,
   rubyMapPin,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyDialogImports, RubyDrawer, RubyDrawerSide } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 

@@ -1,4 +1,5 @@
-import { RubyButton, RubyIcon, RubyIconButton } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyIcon } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 
 /** Imports shared by the Media pages. */

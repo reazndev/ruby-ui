@@ -1,17 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
 import {
   RubyAreaChart,
   RubyBarChart,
-  RubyButton,
-  RubyCard,
   RubyChartSeries,
   RubyChartState,
   RubyDonutChart,
   RubyLineChart,
-  RubySegmented,
-  RubyToggle,
-  rubyRefreshCw,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/charts';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { rubyRefreshCw } from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { SC_KIT } from '../../kit/kit';
 import { WEEKDAYS, dayLabels, requests, tokensByModel } from '../chart-data/chart-data';
 

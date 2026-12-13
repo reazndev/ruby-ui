@@ -27,7 +27,7 @@ that slides between rows and follows the pointer.
 ## Quick start
 
 ```ts
-import { RubyListbox, RubyPickOption } from '@reazndev/ruby-ui';
+import { RubyListbox, RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyListbox]
 
 statuses: RubyPickOption<string>[] = [
@@ -89,6 +89,16 @@ status = signal<string[]>(['progress']); // always an array, even for one value
 - The highlight follows the pointer to the nearest row, so gaps between rows are never dead.
 - Motion: the highlight slides from row to row; the sunken thumb moves with the picked value.
   Durations follow the global speed; nothing to configure.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-listbox-padding` | Padding around the rows | 4px (3px with `look="thumb"`) |
+| `--ruby-listbox-radius` | Corner radius of the surface; the G2 shape follows it | `--r-float` (14px), 13px with `look="thumb"` |
+
+Set them on one element, a container or `:root`. The rows take the [option
+list](option-list.md#restyling) variables. See [Restyling](../restyling.md).
 
 ## Gotchas
 

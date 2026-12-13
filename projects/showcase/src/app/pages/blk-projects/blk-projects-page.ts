@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyBlockAlign, RubyBlockLayout, RubyProjectGrid } from '@reazndev/ruby-ui';
+import { RubyBlockAlign, RubyBlockLayout, RubyProjectGrid } from '@reazndev/ruby-ui/blocks';
 import { SC_KIT } from '../../kit/kit';
 import { PROJECTS } from '../blk-shared/blk-data';
 import { ScBlockSettings } from '../blk-shared/blk-settings';

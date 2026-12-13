@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { rubySearch } from '@reazndev/ruby-ui/icons';
 import {
   RubyColorPicker,
   RubyAutocomplete,
@@ -9,8 +10,7 @@ import {
   RubyMultiSelect,
   RubyPickOption,
   RubyTimeField,
-  rubySearch,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/pickers';
 import { PEOPLE } from '../../pages/pick-shared/data';
 import { previewLoop } from '../preview';
 

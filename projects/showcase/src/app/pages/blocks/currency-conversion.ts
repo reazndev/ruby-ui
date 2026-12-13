@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {
-  RubyIconButton,
-  RubyNumberField,
-  RubySlidingNumber,
-  rubyArrowUpDown,
-} from '@reazndev/ruby-ui';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubyNumberField } from '@reazndev/ruby-ui/fields';
+import { rubyArrowUpDown } from '@reazndev/ruby-ui/icons';
 
 @Component({
   selector: 'sc-currency-conversion',

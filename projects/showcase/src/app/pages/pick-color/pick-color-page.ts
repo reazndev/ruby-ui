@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyColorPicker, RubyColorPickerLook, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyColorPicker, RubyColorPickerLook } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 
 /** A short brand set, to show the `swatches` input. */

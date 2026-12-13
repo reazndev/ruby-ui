@@ -24,7 +24,7 @@ and it can run an arc around the ring while work is in progress.
 ## Quick start
 
 ```ts
-import { RubyStatusDot } from '@reazndev/ruby-ui';
+import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
 // imports: [RubyStatusDot]
 ```
 
@@ -81,6 +81,14 @@ import { RubyStatusDot } from '@reazndev/ruby-ui';
 - The pulse arc runs at the global speed. When `pulse` turns off, the arc stops and fades out. At Instant, and when reduced motion starts the speed at
   Instant, `pulse` has no effect and the dot is still.
 - Color changes ease over the morph duration.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-status-dot-size` | Width and height of the ring; the dot inside stays 6px | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

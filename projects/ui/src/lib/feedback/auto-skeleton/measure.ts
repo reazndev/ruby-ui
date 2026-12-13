@@ -51,7 +51,12 @@ const CANVAS_RADIUS = 12;
 const SAME_LABEL_GAP = 0.5;
 const TAU = Math.PI * 2;
 
-export type Rect = { left: number; top: number; right: number; bottom: number };
+export interface Rect {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
 
 interface Metrics {
   ascent: number;

@@ -25,7 +25,9 @@ submenu rules of [menu](menu.md).
 ## Quick start
 
 ```ts
-import { RubyMenuImports, RubyIcon, RubyKbd, rubyCopy } from '@reazndev/ruby-ui';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyCopy } from '@reazndev/ruby-ui/icons';
+import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyMenuImports, RubyIcon, RubyKbd]
 ```
 

@@ -1,33 +1,37 @@
 // Table. Unencapsulated (CDK renders the cells), every rule under .ruby-table.
 // Cells and rows use plain CSS corners; the panel and the header well go through the shape engine.
+//
+// Public knobs (docs/restyling.md): --ruby-table-row-height, -row-radius, -padding, -font-size. Each
+// is only read, with today's value as the fallback, so an unset knob changes nothing and a set one
+// wins at every density. On touch screens rows stay at least 40px tall.
 
 @use '../../../styles/interactions';
 @use '../../../styles/tokens';
 
 .ruby-table {
-  --row-h: #{tokens.dense(44px)};
+  --row-h: var(--ruby-table-row-height, #{tokens.dense(44px)});
   --head-h: #{tokens.dense(36px)};
-  --cell-x: 12px;
-  --row-r: 10px;
+  --cell-x: var(--ruby-table-padding, 12px);
+  --row-r: var(--ruby-table-row-radius, 10px);
   --table-bg: var(--page);
   display: block;
   min-width: 0;
   container: ruby-table / inline-size;
   color: var(--fg-2);
-  font: var(--weight-content) 13px/1.35 var(--font);
+  font: var(--weight-content) var(--ruby-table-font-size, 13px)/1.35 var(--font);
   font-variant-numeric: tabular-nums;
 
   &[data-density='compact'] {
-    --row-h: #{tokens.dense(32px)};
+    --row-h: var(--ruby-table-row-height, #{tokens.dense(32px)});
     --head-h: #{tokens.dense(30px)};
-    --cell-x: 10px;
-    font-size: 12px;
+    --cell-x: var(--ruby-table-padding, 10px);
+    font-size: var(--ruby-table-font-size, 12px);
   }
 
   // Touch: rows and the header are at least 40px, the sort buttons' target fills the header.
   &, &[data-density] {
     @media (pointer: coarse) {
-      --row-h: max(40px, #{tokens.dense(44px)});
+      --row-h: max(40px, var(--ruby-table-row-height, #{tokens.dense(44px)}));
       --head-h: 40px;
     }
   }

@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyIconData, RubyList, RubyListItem, RubyListLook, rubyInbox, rubyStar, rubyUser, rubyUsers } from '@reazndev/ruby-ui';
+import { RubyList, RubyListItem, RubyListLook } from '@reazndev/ruby-ui/display';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyIconData, rubyInbox, rubyStar, rubyUser, rubyUsers } from '@reazndev/ruby-ui/icons';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 
 interface Row {

@@ -25,7 +25,8 @@ block heading.
 ## Quick start
 
 ```ts
-import { RubyLogoStrip, RubyQuotes, RubyLogo, RubyQuote, rubyHouse } from '@reazndev/ruby-ui';
+import { RubyLogoStrip, RubyQuotes, RubyLogo, RubyQuote } from '@reazndev/ruby-ui/blocks';
+import { rubyHouse } from '@reazndev/ruby-ui/icons';
 // imports: [RubyLogoStrip, RubyQuotes]
 
 clients: RubyLogo[] = [{ label: 'Ruby Labs' }, { label: 'Riso 13', icon: rubyHouse }];
@@ -85,6 +86,17 @@ quotes: RubyQuote[] = [{ text: 'It just works.', name: 'Tess Ruby', role: 'CTO, 
 - Quotes are `figure`/`blockquote` with a `figcaption`; the avatar is decorative beside the name.
 - Motion: the rows loop at their speed and ease to a stop under the pointer; at Instant they hold
   still. All scale with the global speed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-logos-and-quotes-width` | Width of each quote card | 300px |
+| `--ruby-logos-and-quotes-padding` | Padding inside each quote card | `18px 18px 16px` |
+| `--ruby-logos-and-quotes-gap` | Space between quote cards and between the two rows | 14px |
+| `--ruby-logos-and-quotes-font-size` | Size of the quote text | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

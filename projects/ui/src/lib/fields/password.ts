@@ -21,6 +21,7 @@ import { rubyEye, rubyEyeOff } from '../icons';
 import { RubyDescription } from './form-field';
 import { RubyButtonBody, RubyButtonFace } from '../actions/button-surface';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * Turns a `ruby-field` into a password field (ng-primitives password). Visibility resets to hidden
@@ -104,7 +105,8 @@ export class RubyPasswordToggle extends RubyButtonFace {
   private readonly field = inject(RubyPassword, { optional: true });
   protected readonly visible = computed(() => this.password().visible());
   protected readonly filled = computed(() => this.field?.filled() ?? true);
-  protected readonly words = { show: 'Show', hide: 'Hide' } as const;
+  private readonly labels = injectRubyLabels();
+  protected readonly words = { show: this.labels.passwordShow, hide: this.labels.passwordHide };
   protected readonly eye = rubyEye;
   protected readonly eyeOff = rubyEyeOff;
 }
@@ -129,8 +131,6 @@ export function passwordBars(password: string, minLength: number): [number, numb
   return [required, clamp(extra), clamp(extra - 1)];
 }
 
-/** How the hint rates a password that meets the minimum, by how many optional bars are full. */
-const RATINGS = ['fairly', 'pretty', 'very'] as const;
 
 /**
  * A three-bar strength meter for a new password: the first bar counts up to the minimum length,
@@ -155,19 +155,20 @@ const RATINGS = ['fairly', 'pretty', 'very'] as const;
     <!-- Spaces sit inside the expressions: Angular drops whitespace next to an element. -->
     <p rubyDescription class="ruby-strength-hint">
       @if (missing()) {
-        {{ 'At least ' }}<ruby-sliding-number [value]="missing()" [announce]="false" />{{
-          missing() === 1 ? ' more character.' : ' more characters.'
+        {{ labels.passwordAtLeast }}<ruby-sliding-number [value]="missing()" [announce]="false" />{{
+          missing() === 1 ? labels.passwordMoreCharacter : labels.passwordMoreCharacters
         }}
       } @else {
-        {{ 'Seems ' }}<ruby-content-swap axis="y" [key]="rating()" [direction]="ratingStep()">{{
+        {{ labels.passwordSeems }}<ruby-content-swap axis="y" [key]="rating()" [direction]="ratingStep()">{{
           rating()
-        }}</ruby-content-swap>{{ ' secure.' }}
+        }}</ruby-content-swap>{{ labels.passwordSecure }}
       }
     </p>
   `,
   styleUrl: './password.scss',
 })
 export class RubyPasswordStrength {
+  protected readonly labels = injectRubyLabels();
   readonly value = input<string | null | undefined>('');
   /** The shortest password the form accepts. Pass the same value its validator uses. */
   readonly minLength = input(12);
@@ -177,7 +178,9 @@ export class RubyPasswordStrength {
   /** How many characters the password still lacks to reach the minimum. */
   protected readonly missing = computed(() => Math.max(0, this.minLength() - (this.value() ?? '').length));
   private readonly ratingIndex = computed(() => this.fills().filter((fill, i) => i > 0 && fill === 1).length);
-  protected readonly rating = computed(() => RATINGS[this.ratingIndex()]);
+  /** How the hint rates a password that meets the minimum, by how many optional bars are full. */
+  private readonly ratings = [this.labels.passwordFairly, this.labels.passwordPretty, this.labels.passwordVery];
+  protected readonly rating = computed(() => this.ratings[this.ratingIndex()]);
 
   /** The rating rolls up as it improves and down as it drops. */
   protected readonly ratingStep = linkedSignal<number, number>({

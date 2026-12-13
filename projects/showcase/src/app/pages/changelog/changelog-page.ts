@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { RubyAutoSkeleton, RubyButton, RubyLink, RubyPickOption, RubySelect, RubyEmptyState, skeletonSamples } from '@reazndev/ruby-ui';
+import { RubyButton, RubyLink } from '@reazndev/ruby-ui/actions';
+import { RubyAutoSkeleton, RubyEmptyState, skeletonSamples } from '@reazndev/ruby-ui/feedback';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { map } from 'rxjs';
 import { SC_KIT } from '../../kit/kit';
 import { formatDate, loadChangelog } from './changelog-data';

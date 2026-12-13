@@ -27,7 +27,9 @@ value: pick one (alignment) or any number (marks).
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports, rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui';
+import { RubyButtonImports, RubyToggleButton, RubyToolbarImports } from '@reazndev/ruby-ui/actions';
+import { rubyBold, rubyItalic, rubyLink } from '@reazndev/ruby-ui/icons';
+import { RubySeparator } from '@reazndev/ruby-ui/layout';
 // imports: [RubyToolbarImports, RubySeparator, RubyButtonImports, RubyToggleButton]
 // in the class: protected readonly bold = rubyBold; italic = rubyItalic; link = rubyLink; isBold = signal(false);
 ```
@@ -127,6 +129,19 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 - Motion: fused runs change shape as items turn on, off, reorder or leave. Each item follows the Button
   and Toggle rules, except that toggles do not push on hover or press, on or off: they tint. The
   fused surface stays still, and a toggle that pushed while off would jump as it joins a run.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-toolbar-padding` | Space between the tray edge and its items | 4px |
+| `--ruby-toolbar-radius` | Corner radius of the tray; the G2 shape follows it | `--r` + 4px (pill) |
+| `--ruby-toolbar-tip-height` | Height of the sliding tooltip (`tooltips`) | 26px |
+| `--ruby-toolbar-tip-radius` | Corner radius of the tooltip | 9px |
+| `--ruby-toolbar-tip-font-size` | Tooltip text size | 12px |
+
+Set them on one element, a container or `:root`. The items are buttons, so the [Button](button.md)
+variables size them. See [Restyling](../restyling.md).
 
 ## Gotchas
 

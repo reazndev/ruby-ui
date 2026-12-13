@@ -21,6 +21,7 @@ import { RubyShape } from '../../foundations/shape/shape';
 import { RubyIconButton } from '../../actions/button';
 import { rubyX } from '../../icons/icons';
 import { RubyBox, injectMorphLayer, mixBox, placeBox } from './morph';
+import { injectRubyLabels } from '../../services/labels';
 
 /**
  * - `stack`: a tall card (cover on top, title below) opens into a dialog with the same stack.
@@ -115,7 +116,7 @@ interface Flight {
               </div>
             </div>
           </div>
-          <button rubyIconButton round variant="float" class="ruby-md-close" [icon]="rubyX" aria-label="Close" (click)="open.set(false)"></button>
+          <button rubyIconButton round variant="float" class="ruby-md-close" [icon]="rubyX" [aria-label]="labels.close" (click)="open.set(false)"></button>
         </div>
       </div>
     </ng-template>
@@ -123,6 +124,7 @@ interface Flight {
   styleUrl: './morph-dialog.scss',
 })
 export class RubyMorphDialog {
+  protected readonly labels = injectRubyLabels();
   readonly variant = input<RubyMorphDialogVariant>('stack');
   readonly src = input.required<string>();
   readonly title = input.required<string>();

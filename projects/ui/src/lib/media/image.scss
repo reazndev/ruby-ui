@@ -1,8 +1,11 @@
 // Image: the photo sits in the aspect frame's clipped −1 field. Until it loads, a skeleton fills
 // the frame; then the photo fades in over it and settles from 104%.
+//
+// Public knob (docs/restyling.md): --ruby-image-radius, only read, with today's value as the
+// fallback.
 .ruby-image {
   display: block;
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-image-radius, var(--r-card));
 
   > .ruby-aspect-frame {
     border-radius: inherit;

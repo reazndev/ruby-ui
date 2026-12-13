@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, inject, signal, viewChild } from '@angular/core';
 import { NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
-import { RubyDialogImports, RubyButton, RubyField, RubyInput, RubyIconButton, RubySegmented, RubySwitch, RubyToggle, rubyPencil, rubySettings, rubyTrash2 } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
+import { rubyPencil, rubySettings, rubyTrash2 } from '@reazndev/ruby-ui/icons';
+import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 

@@ -24,7 +24,7 @@ one joined to its panel, two light.
 ## Quick start
 
 ```ts
-import { RubyTabsImports } from '@reazndev/ruby-ui';
+import { RubyTabsImports } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyTabsImports]
 
 tab = 'usage';
@@ -109,6 +109,17 @@ tab = 'usage';
   motion blur, and the panel height animates to the new content unless `fill` is set.
 - In a scrolling row the active tab is brought into view with a 24px margin. The row scrolls
   smoothly, or instantly at Instant speed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-tabs-height` | Tab height, in every variant | `--h-md` (34px); `--h-md` minus 6px (pill); `--h-lg` on phones |
+| `--ruby-tabs-padding` | Left and right padding of each tab | 14px |
+| `--ruby-tabs-radius` | Frame corner radius in the `well` variant | `--r-card` capped at 18px |
+| `--ruby-tabs-font-size` | Label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

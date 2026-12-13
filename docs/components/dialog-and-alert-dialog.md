@@ -27,7 +27,9 @@ An alert dialog is the same panel with `role="alertdialog"`, used to confirm a r
 ## Quick start
 
 ```ts
-import { RubyDialogImports, RubyButtonImports, rubyPencil } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyPencil } from '@reazndev/ruby-ui/icons';
+import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyDialogImports, RubyButtonImports]
 ```
 
@@ -113,6 +115,18 @@ this.dialogs.open(tpl, { role: 'alertdialog', closeOnOutsideClick: false });
 - Motion: the panel grows out of the trigger's box with ease-out and shrinks back on close. Content
   fades in once there is room. Closed while it is still growing, it shrinks back from where it got
   to. At Instant it appears in place.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-dialog-and-alert-dialog-width` | Width of the dialog | 440px |
+| `--ruby-dialog-and-alert-dialog-padding` | Padding inside the surface | 22px |
+| `--ruby-dialog-and-alert-dialog-gap` | Space between the title, text and actions | 8px |
+| `--ruby-dialog-and-alert-dialog-radius` | Corner radius; the G2 shape follows it | `--r-card` (20px) |
+
+Set them on the `ruby-dialog` element or on `:root`. It opens in an overlay, so a container around
+the trigger does not reach it. See [Restyling](../restyling.md).
 
 ## Gotchas
 

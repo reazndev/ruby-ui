@@ -1,4 +1,6 @@
 // Button group: one shaped surface; the buttons inside are paintless segments.
+//
+// Public knobs (docs/restyling.md): --ruby-button-group-radius. The segments read the button knobs.
 @use '../../../styles/interactions';
 
 .ruby-btn-group {
@@ -19,7 +21,7 @@
 
 .ruby-btn-group-surface {
   display: inline-flex;
-  border-radius: var(--r);
+  border-radius: var(--ruby-button-group-radius, var(--r));
 
   > .ruby-btn {
     --s-top: transparent;
@@ -35,7 +37,7 @@
     // `of .ruby-btn`: the shape engine prepends its <svg>, so plain :first-child never matches.
     // The end radius stops at half the height: a 999px pill radius next to the seam radius would
     // scale every corner down (CSS radius scaling), squaring off the seam side.
-    --end-r: min(var(--r), var(--h) / 2);
+    --end-r: min(var(--ruby-button-group-radius, var(--r)), var(--h) / 2);
     &:nth-child(1 of .ruby-btn) { border-top-left-radius: var(--end-r); border-bottom-left-radius: var(--end-r); }
     &:nth-last-child(1 of .ruby-btn) { border-top-right-radius: var(--end-r); border-bottom-right-radius: var(--end-r); }
     &#{interactions.$hover} { --s-top: var(--seg-hover); --s-bot: var(--seg-hover); }

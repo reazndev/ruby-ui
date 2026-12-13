@@ -24,7 +24,7 @@ travel to their places in the dialog while the page blurs behind it.
 ## Quick start
 
 ```ts
-import { RubyMorphDialog } from '@reazndev/ruby-ui';
+import { RubyMorphDialog } from '@reazndev/ruby-ui/showpiece';
 // imports: [RubyMorphDialog]
 ```
 

@@ -9,7 +9,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RubyAscii, RubyBreakpoints, RubyMotion } from '@reazndev/ruby-ui';
+import { RubyMotion } from '@reazndev/ruby-ui';
+import { RubyAscii } from '@reazndev/ruby-ui/pixel';
+import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
 import { watchInView } from './in-view';
 import { gearRenderer } from './gears';
 

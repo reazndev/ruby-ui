@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, numberAttribute } from '@angular/core';
 import { RubyMotion } from '../foundations/motion/motion';
+import { injectRubyLabels } from '../services/labels';
 
 /** Eight dots on a circle with falling opacity: the still form it takes at Instant. */
 const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
@@ -36,8 +37,9 @@ const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
       display: inline-grid;
       place-items: center;
       flex: none;
-      width: var(--size);
-      height: var(--size);
+      /* Public knob (docs/restyling.md): --ruby-spinner-size, which wins over the size input. */
+      width: var(--ruby-spinner-size, var(--size));
+      height: var(--ruby-spinner-size, var(--size));
       vertical-align: middle;
     }
     svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
@@ -61,9 +63,10 @@ const STILL_DOTS = Array.from({ length: 8 }, (_, i) => {
   },
 })
 export class RubySpinner {
+  private readonly t = injectRubyLabels();
   /** Width and height in px. */
   readonly size = input(16, { transform: numberAttribute });
-  readonly label = input('Loading');
+  readonly label = input(this.t.loading);
 
   protected readonly motion = inject(RubyMotion);
   protected readonly still = STILL_DOTS;

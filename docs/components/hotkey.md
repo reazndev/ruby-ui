@@ -27,7 +27,8 @@ the page's while it is open.
 ## Quick start
 
 ```ts
-import { RubyHotkeyImports, RubyButtonImports, injectHotkey } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyHotkeyImports, injectHotkey } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyHotkeyImports, RubyButtonImports]
 // in the component's constructor:
 constructor() {

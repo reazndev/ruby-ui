@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySwitch, RubyTagInput } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyTagInput } from '@reazndev/ruby-ui/extras';
 import { TEAM } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 

@@ -25,7 +25,7 @@ whatever data is still on its way. It is optional and on by default once provide
 ## Quick start
 
 ```ts
-import { provideRubyInstantNav } from '@reazndev/ruby-ui';
+import { provideRubyInstantNav } from '@reazndev/ruby-ui/navigation';
 
 providers: [provideRouter(routes), provideRubyInstantNav()];
 ```

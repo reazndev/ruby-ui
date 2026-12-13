@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyStepTrack, rubyMinus, rubyPlus } from '@reazndev/ruby-ui';
+import { rubyMinus, rubyPlus } from '@reazndev/ruby-ui/icons';
+import { RubyStepTrack } from '@reazndev/ruby-ui/navigation';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 import { SETUP_STEPS, trackSteps } from './step-track-data';
 

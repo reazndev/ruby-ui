@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyField, RubyInput, RubyKbd, RubySegmented, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyField, RubyInput, RubyKbd } from '@reazndev/ruby-ui/fields';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

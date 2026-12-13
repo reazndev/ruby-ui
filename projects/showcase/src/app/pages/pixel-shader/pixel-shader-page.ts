@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PIXEL_FX_MODES, PixelFxMode, PixelFxOptions } from '@reazndev/ruby-ui';
+import { PIXEL_FX_MODES, PixelFxMode, PixelFxOptions } from '@reazndev/ruby-ui/pixel';
 import { DEMO, DemoSource, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
 
 const ACRONYMS: Partial<Record<PixelFxMode, string>> = { crt: 'CRT', vhs: 'VHS', led: 'LED', xray: 'X-ray' };
@@ -60,7 +60,7 @@ const CELL: Partial<Record<PixelFxMode, number>> = { pixelate: 14, hex: 14, crt:
 
       <sc-section title="Tweak">
         <div class="tweak-controls">
-          <ruby-select [options]="modeOptions" [value]="mode()" (valueChange)="pick($event)" aria-label="Look" />
+          <ruby-select [options]="modeOptions" [value]="mode()" (valueChange)="pick($event ?? null)" aria-label="Look" />
           <ruby-segmented [value]="color()" (valueChange)="color.set($event ?? '--fg')" aria-label="Ink">
             <button rubyToggle="--fg">Ink</button>
             <button rubyToggle="--ruby-700">Ruby</button>

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyExpandGallery, RubyGalleryItem, RubyGalleryOrientation } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyExpandGallery, RubyGalleryItem, RubyGalleryOrientation } from '@reazndev/ruby-ui/signature';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 const ALTS = ['Ruby orb', 'Teal stripes', 'Amber sun', 'Indigo dots', 'Pink and orange', 'Cyan rings', 'Green blobs', 'Ruby line'];

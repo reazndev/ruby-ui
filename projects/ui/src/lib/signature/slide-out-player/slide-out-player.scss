@@ -5,9 +5,12 @@
 // Every size comes from `--size` (button and bar height), `--bar` (bar length beside the button)
 // and the container width; the component only writes `--open` (0 closed, 1 open). Change any of
 // them at any time, open or closed, and the layout follows.
+//
+// Public knobs (docs/restyling.md): --ruby-slide-out-player-size, -width. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing.
 :host {
-  --size: 48px;
-  --bar: 220px;
+  --size: var(--ruby-slide-out-player-size, 48px);
+  --bar: var(--ruby-slide-out-player-width, 220px);
   --open: 0;
   position: relative;
   display: block;

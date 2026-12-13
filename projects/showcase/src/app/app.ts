@@ -13,29 +13,28 @@ import {
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import {
-  RubySidebarImports,
   RUBY_SPEEDS,
-  RubyBreakpoints,
-  RubyCopyButton,
-  RubySearchImports,
-  RubyIcon,
-  RubyIconButton,
   RubyInteractive,
   RubyShape,
-  RubyKbd,
   RubyMotion,
-  RubyPopoverImports,
-  RubyScrollFade,
-  RubySegmentedImports,
-  RubySidebar,
   RubyTheme,
   RubyThemeMode,
+} from '@reazndev/ruby-ui';
+import { RubyCopyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
+import { RubySearchImports, RubyKbd } from '@reazndev/ruby-ui/fields';
+import {
+  RubyIcon,
   rubyMenu,
   rubyMoon,
   rubyPalette,
   rubySearch,
   rubySun,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
+import { RubySidebarImports, RubySidebar } from '@reazndev/ruby-ui/navigation';
+import { RubyPopoverImports } from '@reazndev/ruby-ui/overlays';
+import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
 import { filter } from 'rxjs';
 import { BrowseState } from './browse/browse-state';
 import { DocContent } from './kit/doc-content';
@@ -63,6 +62,7 @@ function isEditable(target: EventTarget | null): boolean {
 
 /** Showcase shell: the library sidebar with a filterable list of pages (a drawer on phones), and theme and motion controls. */
 @Component({
+  // eslint-disable-next-line @angular-eslint/component-selector -- index.html mounts <ruby-root>
   selector: 'ruby-root',
   imports: [
     RouterOutlet,

@@ -1,19 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import {
-  RubyIcon,
-  RubyScrollArea,
-  RubySegmented,
-  RubyShape,
-  RubySlider,
-  RubySplitPane,
-  RubySplitPaneOrientation,
-  RubySplitPaneTicks,
-  RubySwitch,
-  RubyToggle,
-  rubyFileText,
-  rubyFolder,
-} from '@reazndev/ruby-ui';
+import { RubyShape } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySlider, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySplitPane, RubySplitPaneOrientation, RubySplitPaneTicks } from '@reazndev/ruby-ui/extras';
+import { RubyIcon, rubyFileText, rubyFolder } from '@reazndev/ruby-ui/icons';
+import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
 import { SC_KIT } from '../../kit/kit';
 
 const FILES = ['button.ts', 'chip.ts', 'field.scss', 'shape.ts', 'motion.ts', 'layer.ts', 'split-pane.ts'];

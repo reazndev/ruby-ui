@@ -30,6 +30,7 @@ import { RubyLayer, RubyShape } from '../foundations/shape';
 import { RubyIcon } from '../icons/icon';
 import { rubyPlus } from '../icons/icons';
 import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
+import { injectRubyLabels } from '../services/labels';
 
 /** Swatch values (data, not theme tokens): ruby and a spread of the palette's 700 steps. */
 const SWATCHES = ['#a50f18', '#e03c1b', '#d97706', '#65a30d', '#0d9488', '#0284c7', '#4f46e5', '#9333ea', '#db2777', '#111827'];
@@ -87,20 +88,20 @@ const parse = (hex: string) => {
       <div class="ruby-color-panel" [style.--ruby-color]="value()" ngpColorPicker [ngpColorPickerValue]="color()" (ngpColorPickerValueChange)="set($event)">
         <div class="ruby-color-mixer" [attr.data-open]="look() !== 'swatches' || custom() ? '' : null" [inert]="look() === 'swatches' && !custom()">
           <div class="ruby-color-mixer-clip">
-            <div class="ruby-color-area" ngpColorArea aria-label="Saturation and brightness">
+            <div class="ruby-color-area" ngpColorArea [attr.aria-label]="labels.colorArea">
               <span class="ruby-color-thumb" ngpColorAreaThumb></span>
             </div>
-            <div class="ruby-color-slider" ngpColorSlider ngpColorSliderChannel="hue" aria-label="Hue">
+            <div class="ruby-color-slider" ngpColorSlider ngpColorSliderChannel="hue" [attr.aria-label]="labels.hue">
               <div class="ruby-color-track" ngpColorSliderTrack></div>
               <span class="ruby-color-thumb" ngpColorSliderThumb></span>
             </div>
             <ruby-field class="ruby-color-hex">
               <span class="ruby-color-dot" aria-hidden="true"></span>
-              <input ngpColorField class="ruby-input" aria-label="Hex color" spellcheck="false" (keydown.enter)="redrawField($event)" />
+              <input ngpColorField class="ruby-input" [attr.aria-label]="labels.hexColor" spellcheck="false" (keydown.enter)="redrawField($event)" />
             </ruby-field>
           </div>
         </div>
-        <div class="ruby-color-swatches" ngpColorSwatchPicker aria-label="Swatches">
+        <div class="ruby-color-swatches" ngpColorSwatchPicker [attr.aria-label]="labels.swatches">
           @for (c of swatchColors(); track c.hex) {
             <button type="button" class="ruby-color-swatch" rubyInteractive [ngpColorSwatchPickerItem]="c.color" [style.--swatch]="c.hex"></button>
           }
@@ -110,7 +111,7 @@ const parse = (hex: string) => {
               class="ruby-color-swatch ruby-color-custom"
               rubyInteractive
               [attr.aria-expanded]="custom()"
-              aria-label="Custom color"
+              [attr.aria-label]="labels.customColor"
               (click)="custom.set(!custom())"
             >
               <ruby-icon [icon]="plus" />
@@ -121,7 +122,7 @@ const parse = (hex: string) => {
     </ng-template>
 
     @if (look() === 'popover') {
-      <button type="button" class="ruby-color-trigger" rubyShape rubyInteractive rubyLayer="-1" [attr.aria-label]="'Color ' + code().join('')" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-start">
+      <button type="button" class="ruby-color-trigger" rubyShape rubyInteractive rubyLayer="-1" [attr.aria-label]="labels.colorValue(code().join(''))" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-start">
         <span class="ruby-color-dot" aria-hidden="true"></span>
         <span class="ruby-color-code" aria-hidden="true">@for (ch of code(); track $index) {<span>{{ ch }}</span>}</span>
       </button>
@@ -135,6 +136,7 @@ const parse = (hex: string) => {
   styleUrl: './color-picker.scss',
 })
 export class RubyColorPicker {
+  protected readonly labels = injectRubyLabels();
   readonly value = model('#a50f18');
   readonly look = input<RubyColorPickerLook>('popover');
   readonly swatches = input<readonly string[]>(SWATCHES);

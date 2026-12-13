@@ -1,5 +1,6 @@
 import { DestroyRef, Directive, afterNextRender, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { RubyMotion } from '../../foundations/motion/motion';
+import { injectRubyLabels } from '../../services/labels';
 
 /** `intro` plays whatever the progress; `wait` holds until progress reaches 1; `exit` reveals the page. */
 export type RubyPreloaderPhase = 'intro' | 'wait' | 'exit' | 'done';
@@ -25,7 +26,7 @@ const SIMULATED = [
 @Directive({
   host: {
     role: 'progressbar',
-    'aria-label': 'Loading',
+    '[attr.aria-label]': 'labels.loading',
     'aria-valuemin': '0',
     'aria-valuemax': '100',
     '[attr.aria-valuenow]': 'percent()',
@@ -33,6 +34,7 @@ const SIMULATED = [
   },
 })
 export abstract class RubyPreloader {
+  protected readonly labels = injectRubyLabels();
   /** Load progress 0..1. Leave unset to simulate a load over the intro. */
   readonly progress = input<number | null>(null);
   readonly done = output<void>();
@@ -86,11 +88,17 @@ export abstract class RubyPreloader {
   }
 
   /** Starts the intro motion; `duration` is already scaled by the speed. */
-  protected onIntro(_duration: number): void {}
+  protected onIntro(_duration: number): void {
+    // A hook for subclasses.
+  }
   /** Shows the resting state with no motion (Instant). */
-  protected onStill(): void {}
+  protected onStill(): void {
+    // A hook for subclasses.
+  }
   /** Starts the exit motion; `duration` is already scaled by the speed (0 at Instant). */
-  protected onExit(_duration: number): void {}
+  protected onExit(_duration: number): void {
+    // A hook for subclasses.
+  }
 
   /** Runs `fn` after `ms`, cancelled when the preloader replays or is destroyed. */
   protected after(ms: number, fn: () => void): void {

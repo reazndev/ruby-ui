@@ -3,6 +3,8 @@
 
 @include scroll-lock.rules;
 
+// Public knobs (docs/restyling.md): --ruby-drawer-width, -padding (sides and bottom), -radius, -gap.
+
 .ruby-drawer-backdrop {
   @include modal.backdrop($exit: var(--t-move));
   display: flex;
@@ -26,10 +28,10 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: min(640px, 100%);
+  width: min(var(--ruby-drawer-width, 640px), 100%);
   max-height: 88dvh;
-  padding: 10px 20px max(20px, env(safe-area-inset-bottom));
-  border-radius: var(--r-card) var(--r-card) 0 0;
+  padding: 10px var(--ruby-drawer-padding, 20px) max(var(--ruby-drawer-padding, 20px), env(safe-area-inset-bottom));
+  border-radius: var(--ruby-drawer-radius, var(--r-card)) var(--ruby-drawer-radius, var(--r-card)) 0 0;
   color: var(--fg);
   font: 400 14px/1.5 var(--font);
   outline: none;
@@ -61,7 +63,7 @@
   cursor: grab;
 }
 .ruby-drawer-content {
-  @include modal.body(8px);
+  @include modal.body(8px, var(--ruby-drawer-gap, 8px));
   user-select: text;
 }
 
@@ -79,10 +81,10 @@
 
 // Side sheet: floats inside the margin with every corner rounded.
 .ruby-drawer-backdrop[data-side='right'] .ruby-drawer {
-  width: min(400px, 100%);
+  width: min(var(--ruby-drawer-width, 400px), 100%);
   max-height: none;
-  padding: 20px;
-  border-radius: var(--r-card);
+  padding: var(--ruby-drawer-padding, 20px);
+  border-radius: var(--ruby-drawer-radius, var(--r-card));
   transform: translateX(calc(100% + 8px));
 
   &[data-enter] {

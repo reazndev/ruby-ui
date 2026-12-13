@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyVideo } from '@reazndev/ruby-ui';
+import { RubyVideo } from '@reazndev/ruby-ui/media';
 import { MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';
 
 @Component({

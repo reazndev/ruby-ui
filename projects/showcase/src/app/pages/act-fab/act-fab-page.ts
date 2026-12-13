@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyFab, RubySwitch, rubyPencil, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyFab } from '@reazndev/ruby-ui/actions';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { rubyPencil, rubyPlus } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

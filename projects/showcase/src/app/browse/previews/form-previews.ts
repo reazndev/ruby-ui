@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyRadio, RubyRadioGroup, RubyRating } from '@reazndev/ruby-ui/choice';
+import { RubyTagInput } from '@reazndev/ruby-ui/extras';
 import {
   RubyDescription,
   RubyDropzone,
@@ -9,28 +12,20 @@ import {
   RubyFileItem,
   RubyFileList,
   RubyFormField,
-  RubyIcon,
   RubyInput,
   RubyKbd,
   RubyLabel,
-  RubyLayer,
   RubyNumberField,
   RubyPassword,
   RubyPasswordInput,
   RubyPasswordStrength,
   RubyPasswordToggle,
-  RubyRadio,
-  RubyRadioGroup,
-  RubyRating,
   RubySearch,
   RubySearchClear,
-  RubyShape,
-  RubySmoothCaret,
-  RubyTagInput,
   RubyTextarea,
-  rubyAtSign,
-  rubySearch,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyAtSign, rubySearch } from '@reazndev/ruby-ui/icons';
+import { RubySmoothCaret } from '@reazndev/ruby-ui/signature';
 import { ScCurrencyConversion } from '../../pages/blocks/currency-conversion';
 import { GUEST } from '../../pages/demo-people';
 import { previewLoop, typing } from '../preview';

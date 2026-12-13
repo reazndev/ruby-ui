@@ -1,18 +1,15 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import {
-  RubyButton,
-  RubyPickOption,
-  RubySegmented,
-  RubySelect,
-  RubySwitch,
   RubyToastCard,
   RubyToastData,
   RubyToastPlacement,
   RubyToastStatus,
   RubyToaster,
-  RubyToggle,
-  rubyRotateCw,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/feedback';
+import { rubyRotateCw } from '@reazndev/ruby-ui/icons';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 
 const SAMPLES: Record<RubyToastStatus, RubyToastData> = {

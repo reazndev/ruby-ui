@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { LivingAsciiMode, RubyLivingAscii } from '@reazndev/ruby-ui';
+import { LivingAsciiMode, RubyLivingAscii } from '@reazndev/ruby-ui/pixel';
 import { DEMO, PIXEL_IMPORTS, pickOptions } from '../pixel-shared/pixel-shared';
 
 const WINDS = ['auto', '0', '45', '90', '135', '180'] as const;

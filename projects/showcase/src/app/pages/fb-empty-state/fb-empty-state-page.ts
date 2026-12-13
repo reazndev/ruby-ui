@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton, RubyCard, RubyEmptyState, RubyEmptyStateVariant, RubySegmented, RubySwitch, RubyToggle, rubyInbox, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyEmptyState, RubyEmptyStateVariant } from '@reazndev/ruby-ui/feedback';
+import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

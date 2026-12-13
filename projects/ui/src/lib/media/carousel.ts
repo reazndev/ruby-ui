@@ -24,6 +24,7 @@ import { RubyShape } from '../foundations/shape/shape';
 import { rubyChevronLeft, rubyChevronRight } from '../icons/icons';
 import { DeckStack } from './carousel-deck';
 import { PeekTrack } from './carousel-peek';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `peek`: a swipeable row; cards narrower than the row, centred, with the neighbours peeking in,
@@ -102,7 +103,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
         size="sm"
         variant="float"
         [icon]="prevIcon"
-        aria-label="Previous slide"
+        [aria-label]="labels.previousSlide"
         [disabled]="!loops() && index() <= 0"
         (click)="go(index() - 1)"
       ></button>
@@ -114,7 +115,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
               #dot
               type="button"
               class="ruby-carousel-dot"
-              [attr.aria-label]="'Slide ' + (i + 1)"
+              [attr.aria-label]="labels.slide(i + 1)"
               [attr.aria-current]="i === index() || null"
               [attr.data-active]="i === index() || null"
               (click)="go(i)"
@@ -130,7 +131,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
         size="sm"
         variant="float"
         [icon]="nextIcon"
-        aria-label="Next slide"
+        [aria-label]="labels.nextSlide"
         [disabled]="!loops() && index() >= slides().length - 1"
         (click)="go(index() + 1)"
       ></button>
@@ -139,6 +140,7 @@ const ENGINES: Record<RubyCarouselLook, new (host: CarouselHost) => CarouselEngi
   styleUrl: './carousel.scss',
 })
 export class RubyCarousel {
+  protected readonly labels = injectRubyLabels();
   readonly look = input<RubyCarouselLook>('peek');
   /** Accessible name of the carousel. */
   readonly label = input.required<string>();
@@ -175,7 +177,7 @@ export class RubyCarousel {
       const i = this.index();
       const slides = this.slides();
       slides.forEach((s, n) => {
-        s.el.setAttribute('aria-label', `${n + 1} of ${slides.length}`);
+        s.el.setAttribute('aria-label', this.labels.slidePosition(n + 1, slides.length));
         s.el.toggleAttribute('data-active', n === i);
       });
       untracked(() => this.engine?.sync(i));

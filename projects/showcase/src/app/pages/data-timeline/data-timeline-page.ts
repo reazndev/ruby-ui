@@ -1,18 +1,15 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyTimeline, RubyTimelineItem, RubyTimelineLook } from '@reazndev/ruby-ui/data';
 import {
-  RubyButton,
-  RubySegmented,
-  RubyTimeline,
-  RubyTimelineItem,
-  RubyTimelineLook,
-  RubyToggle,
   rubyCheck,
   rubyGitBranch,
   rubyMessageSquare,
   rubyRotateCw,
   rubyTag,
   rubyZap,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 import { demoLoad } from '../data-shared/demo-load';
 

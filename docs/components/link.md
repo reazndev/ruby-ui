@@ -27,7 +27,7 @@ hover. `external` adds an arrow and opens a new tab safely.
 ## Quick start
 
 ```ts
-import { RubyLink } from '@reazndev/ruby-ui';
+import { RubyLink } from '@reazndev/ruby-ui/actions';
 // imports: [RubyLink]
 ```
 
@@ -78,6 +78,14 @@ import { RubyLink } from '@reazndev/ruby-ui';
 - `external` sets `rel="noopener noreferrer"`. Say in the link text where it goes if that matters.
 - Motion: the underline and text colour ease on hover, on the hover timing. The arrow darkens with
   them.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-link-color` | Text color; the underline is a faint copy of it | `--fg` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

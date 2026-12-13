@@ -25,7 +25,7 @@ value when the period changes, and one tier can carry a badge cut into its top e
 ## Quick start
 
 ```ts
-import { RubyPricingImports, RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui';
+import { RubyPricingImports, RubyPriceTier, RubyPricingPeriod } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyPricingImports]
 
 tiers: RubyPriceTier[] = [
@@ -99,6 +99,17 @@ inputs (`heading`, `eyebrow`, `lede`, `layout`, `align`).
 - The badge is visible text on the tier. Do not rely on its colour to mark the recommendation.
 - Motion: prices roll to the new value (number flow), tiers stagger in (70 ms at ×1), the badged
   tier sits on its own card. All scale with the global speed; at Instant the change is immediate.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-pricing-radius` | Corner radius of each tier card; the G2 shape and badge notch follow it | `--r-card` (20px) |
+| `--ruby-pricing-padding` | Padding inside each tier card | `24px 22px 22px` |
+| `--ruby-pricing-gap` | Space between tiers side by side | 16px |
+| `--ruby-pricing-font-size` | Size of the price | 40px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

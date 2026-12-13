@@ -1,15 +1,18 @@
 @use '../../../styles/interactions';
 // Compare: two tiles over the same frame with a gap between them; --pos (0–100) is where the
 // before tile ends. Each tile is notched around the handle that sits in the gap.
+//
+// Public knobs (docs/restyling.md): --ruby-compare-slider-radius, -gap. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing.
 .ruby-compare {
-  --gap: 8px;
+  --gap: var(--ruby-compare-slider-gap, 8px);
   --handle-w: 24px;
   --notch-gap: 5px;
   --notch-shoulder: 8px;
   position: relative;
   display: block;
   width: 100%;
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-compare-slider-radius, var(--r-card));
   container-type: inline-size;
 }
 

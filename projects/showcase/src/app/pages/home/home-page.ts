@@ -1,14 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import {
-  RubyBreakpoints,
-  RubyButton,
-  RubyCopyButton,
-  RubyLayer,
-  RubySegmented,
-  RubyShape,
-  RubyToggle,
-  provideRubyOverlays,
-} from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButton, RubyCopyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { provideRubyOverlays } from '@reazndev/ruby-ui/overlays';
+import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
 import { BrowseCard } from '../../browse/browse-card';
 import { BrowseHero } from '../../browse/browse-hero';
 import { BrowseState } from '../../browse/browse-state';

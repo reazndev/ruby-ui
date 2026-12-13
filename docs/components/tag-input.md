@@ -24,7 +24,7 @@ types, and can offer known tags as suggestions.
 ## Quick start
 
 ```ts
-import { RubyTagInput } from '@reazndev/ruby-ui';
+import { RubyTagInput } from '@reazndev/ruby-ui/extras';
 // imports: [RubyTagInput]
 protected readonly tags = signal(['design', 'motion']);
 protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];
@@ -39,7 +39,7 @@ protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-tag-input` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'` |
+| `ruby-tag-input` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'` |
 <!-- api:end -->
 
 ## Options
@@ -94,10 +94,22 @@ There are no variants. Inputs and what the user can do:
   A tag that already exists briefly dims its chip instead of being added twice. Timings
   follow the global speed.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-tag-input-width` | Width | 320px |
+| `--ruby-tag-input-height` | Height of one row; chips and text follow it | `--h-md` (34px) |
+| `--ruby-tag-input-radius` | Corner radius of the field | half the height (pill) |
+| `--ruby-tag-input-gap` | Space between chips | 4px |
+
+Set them on one element, a container or `:root`. The text inside reads the [Field](field.md)
+variables. See [Restyling](../restyling.md).
+
 ## Gotchas
 
-- It is not a form control. Bind `[(value)]`; `formControl` and `formControlName` are not
-  supported.
+- It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
+  value of `null` clears it to an empty list.
 - With no `suggestions`, there is no dropdown, so the "New" row for typed text never shows. Enter
   still adds the text.
 - Duplicates are detected ignoring case, so "Design" and "design" are one tag.

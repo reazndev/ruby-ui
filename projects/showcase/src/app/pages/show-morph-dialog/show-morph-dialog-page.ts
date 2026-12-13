@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyButton, RubyMorphDialog, rubyArrowUpRight } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
+import { RubyMorphDialog } from '@reazndev/ruby-ui/showpiece';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({

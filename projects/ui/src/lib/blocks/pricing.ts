@@ -21,6 +21,7 @@ import { RubyIcon } from '../icons/icon';
 import { rubyCheck } from '../icons/icons';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
+import { injectRubyLabels } from '../services/labels';
 
 export interface RubyPriceTier {
   readonly name: string;
@@ -58,7 +59,7 @@ export type RubyPricingPeriod = 'month' | 'year';
       </div>
       <p class="ruby-price-amount">
         <ruby-sliding-number [value]="price()" [format]="format()" [announce]="false" />
-        <span class="ruby-price-per">/ mo</span>
+        <span class="ruby-price-per">{{ labels.perMonth }}</span>
       </p>
       <button rubyButton class="ruby-price-cta" [variant]="tier().badge ? 'primary' : 'secondary'" (click)="choose.emit()">
         {{ tier().cta }}
@@ -75,6 +76,7 @@ export type RubyPricingPeriod = 'month' | 'year';
   `,
 })
 export class RubyPriceTierCard {
+  protected readonly labels = injectRubyLabels();
   readonly tier = input.required<RubyPriceTier>();
   readonly period = input<RubyPricingPeriod>('month');
   readonly currency = input('EUR');
@@ -109,10 +111,10 @@ export class RubyPriceTierCard {
     <ruby-block [options]="options">
       <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
       <div class="ruby-pricing-body">
-        <ruby-segmented class="ruby-pricing-period" [(value)]="period" aria-label="Billing period">
-          <button rubyToggle="month">Monthly</button>
+        <ruby-segmented class="ruby-pricing-period" [(value)]="period" [attr.aria-label]="labels.billingPeriod">
+          <button rubyToggle="month">{{ labels.monthly }}</button>
           <button rubyToggle="year">
-            Yearly
+            {{ labels.yearly }}
             @if (yearlyNote()) {
               <span class="ruby-pricing-note">{{ yearlyNote() }}</span>
             }
@@ -129,6 +131,7 @@ export class RubyPriceTierCard {
   styleUrl: './pricing.scss',
 })
 export class RubyPricing {
+  protected readonly labels = injectRubyLabels();
   readonly tiers = input.required<readonly RubyPriceTier[]>();
   readonly currency = input('EUR');
   /** A short note on the yearly option, such as "−20%". */

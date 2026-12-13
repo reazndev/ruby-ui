@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubyTextLoop, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyTextLoop } from '@reazndev/ruby-ui/effects';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({

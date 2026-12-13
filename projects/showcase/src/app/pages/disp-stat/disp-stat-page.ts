@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyCard, rubyShuffle } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { rubyShuffle } from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { ScStat } from '../blocks/stat';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 

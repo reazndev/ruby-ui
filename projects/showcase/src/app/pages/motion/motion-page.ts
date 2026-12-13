@@ -2,20 +2,14 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import {
   RUBY_DURATION,
   RUBY_SPEEDS,
-  RubyButton,
-  RubyCard,
-  RubyContentSwap,
-  RubyIconButton,
   RubyLayer,
   RubyMotion,
-  RubyPopover,
-  RubyPopoverTrigger,
-  RubySegmented,
   RubyShape,
-  RubySlidingNumber,
-  RubyToggle,
-  RubyToolbar,
-  RubyToolbarItem,
+} from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton, RubyToolbar, RubyToolbarItem } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyContentSwap, RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import {
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
@@ -25,7 +19,9 @@ import {
   rubyItalic,
   rubyRotateCcw,
   rubyUnderline,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
+import { RubyPopover, RubyPopoverTrigger } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 const STEPS = ['Origin', 'Direction', 'Blur', 'Easing', 'Speed'] as const;
 const CURVES = [

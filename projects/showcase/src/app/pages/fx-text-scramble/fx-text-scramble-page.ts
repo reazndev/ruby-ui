@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubyTextReveal, RubyTextScramble, RubyToggle, rubyRotateCcw } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyTextReveal, RubyTextScramble } from '@reazndev/ruby-ui/effects';
+import { rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 const LINES = ['Deploying to production', 'Build passed in 42s', 'main is live'];

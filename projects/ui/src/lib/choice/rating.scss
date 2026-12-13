@@ -3,13 +3,14 @@
 @include choice.host;
 
 // --pill-w and --pill-h size each pill; the fused fill takes their corners.
+// Public knobs (docs/restyling.md): --ruby-rating-pill-width, -pill-height, -radius.
 :host {
-  --pill-w: 22px;
-  --pill-h: 8px;
-  --fuse-radius: var(--r);
+  --pill-w: var(--ruby-rating-pill-width, 22px);
+  --pill-h: var(--ruby-rating-pill-height, 8px);
+  --fuse-radius: var(--ruby-rating-radius, var(--r));
   display: inline-flex;
   align-items: center;
-  border-radius: var(--r);
+  border-radius: var(--ruby-rating-radius, var(--r));
   vertical-align: middle;
 }
 // The meter is larger than the minimum target, and the shared hit area would sit over the items
@@ -34,7 +35,7 @@
 .pill {
   width: var(--pill-w);
   height: var(--pill-h);
-  border-radius: var(--r);
+  border-radius: var(--ruby-rating-radius, var(--r));
   background: var(--gray-300);
   box-shadow: inset 0 1px 1px var(--n1-inset);
   transition: opacity var(--t-hover) var(--ease-out);

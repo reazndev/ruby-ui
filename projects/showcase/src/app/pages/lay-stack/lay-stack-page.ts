@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButtonGroup, RubyCard, RubyChip, RubyCluster, RubyGrid, RubySlider, RubySpace, RubyStack } from '@reazndev/ruby-ui';
+import { RubyButtonGroup } from '@reazndev/ruby-ui/actions';
+import { RubySlider } from '@reazndev/ruby-ui/choice';
+import { RubyChip } from '@reazndev/ruby-ui/display';
+import { RubyCard, RubyCluster, RubyGrid, RubySpace, RubyStack } from '@reazndev/ruby-ui/layout';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

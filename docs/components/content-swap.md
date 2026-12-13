@@ -26,7 +26,9 @@ latest old content on screen, and it leaves from wherever it was in its own entr
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyContentSwap, RubyIcon, rubyCheck, rubyCopy } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyContentSwap } from '@reazndev/ruby-ui/effects';
+import { RubyIcon, rubyCheck, rubyCopy } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports, RubyContentSwap, RubyIcon]
 protected readonly rubyCheck = rubyCheck;
 protected readonly rubyCopy = rubyCopy;

@@ -25,7 +25,7 @@ becomes still dots.
 ## Quick start
 
 ```ts
-import { RubySpinner } from '@reazndev/ruby-ui';
+import { RubySpinner } from '@reazndev/ruby-ui/feedback';
 // imports: [RubySpinner]
 ```
 
@@ -83,6 +83,14 @@ There are no variants. Set the look with `size` and `color`.
 - The arc turns once every 0.75 s and its length pulses every 1.5 s, both scaled by the global speed.
 - At Instant (and under reduced motion by default) it shows eight still dots, with falling opacity,
   instead of spinning.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-spinner-size` | Width and height; wins over `size` | the `size` input (16px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

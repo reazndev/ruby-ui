@@ -6,9 +6,10 @@
 // --bar-h is the well's height, --inset the gap between well and fill. Each end of the fill has a
 // white grip, --grip-w wide and --grip-inset in from its edge. The value starts --readout-inset in.
 // The component reads the px values of these three for its layout math.
+// Public knobs (docs/restyling.md): --ruby-slider-height, -padding, -radius, -font-size.
 :host {
-  --bar-h: 30px;
-  --inset: 3px;
+  --bar-h: var(--ruby-slider-height, 30px);
+  --inset: var(--ruby-slider-padding, 3px);
   --rail-h: calc(var(--bar-h) - 2 * var(--inset));
   --grip-inset: 8px;
   --grip-w: 3px;
@@ -22,7 +23,7 @@
   height: var(--bar-h);
   box-sizing: border-box;
   padding: var(--inset);
-  border-radius: calc(var(--r) + var(--inset));
+  border-radius: var(--ruby-slider-radius, calc(var(--r) + var(--inset)));
 }
 .well:has(.thumb[data-focus-visible]) {
   --s-focus: 1;
@@ -47,7 +48,7 @@
   left: 0;
   min-width: var(--rail-h);
   overflow: hidden;
-  border-radius: var(--r);
+  border-radius: var(--ruby-slider-radius, var(--r));
   --s-drop: drop-shadow(0 0 0 transparent);
   transition:
     width var(--t-move) var(--ease-spring),
@@ -127,7 +128,7 @@
   align-items: center;
   height: var(--rail-h);
   color: var(--fg-2);
-  font: 600 13px/1 var(--font);
+  font: 600 var(--ruby-slider-font-size, 13px)/1 var(--font);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }

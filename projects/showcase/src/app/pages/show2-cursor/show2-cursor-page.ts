@@ -1,11 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
 import {
-  RubyCursor,
-  RubyCursorTrail,
-  RubyCursorTrailVariant,
-  RubyField,
-  RubyInput,
-  RubyShapeClip,
   rubyArrowUpRight,
   rubyHeart,
   rubyMove,
@@ -15,7 +10,9 @@ import {
   rubySparkles,
   rubyStar,
   rubyZap,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyCursor, RubyCursorTrail, RubyCursorTrailVariant } from '@reazndev/ruby-ui/showpiece';
+import { RubyShapeClip } from '@reazndev/ruby-ui/signature';
 import { SHOW2_IMPORTS } from '../show2-shared/show2';
 
 const COVERS = Array.from({ length: 8 }, (_, i) => `sig/cover-${i + 1}.jpg`);

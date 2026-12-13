@@ -24,7 +24,7 @@ The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--fon
 ## Quick start
 
 ```ts
-import { RubyDiffView } from '@reazndev/ruby-ui';
+import { RubyDiffView } from '@reazndev/ruby-ui/data';
 // imports: [RubyDiffView]
 ```
 
@@ -84,6 +84,15 @@ readonly patch = `
 - In `unified` the diff is a plain `<pre>`. Line numbers are hidden from screen readers.
 - The `+` and `−` marks are real text, not only color.
 - Motion: none of its own. Switching `view` swaps the layout at once; the rows do not animate.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-diff-view-radius` | Well corner radius | `--r-card` minus 4px (16px) |
+| `--ruby-diff-view-font-size` | Code size, in both layouts | 13px |
+
+A diff does not read the code block variables. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

@@ -24,7 +24,7 @@ the value is "HH:mm" in 24-hour time, or `null` while incomplete.
 ## Quick start
 
 ```ts
-import { RubyTimeField } from '@reazndev/ruby-ui';
+import { RubyTimeField } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyTimeField]
 
 start = signal<string | null>(null);
@@ -40,7 +40,7 @@ start = signal<string | null>(null);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-time-field` | `disabled: boolean = false`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false` |
+| `ruby-time-field` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: string \| null = null`<br>`hour12: boolean = false` |
 <!-- api:end -->
 
 ## Options

@@ -1,8 +1,20 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild } from '@angular/core';
 import {
+  RubyIcon,
+  rubyBookmark,
+  rubyBox,
+  rubyFileText,
+  rubyFolder,
+  rubyHouse,
+  rubyInbox,
+  rubyLayers,
+  rubyTerminal,
+  rubyUsers,
+  rubyZap,
+} from '@reazndev/ruby-ui/icons';
+import {
   RubyBreadcrumbs,
   RubyCrumb,
-  RubyIcon,
   RubyNavContent,
   RubyNavItem,
   RubyNavLink,
@@ -16,17 +28,7 @@ import {
   RubyStepper,
   RubyToc,
   RubyTocItem,
-  rubyBookmark,
-  rubyBox,
-  rubyFileText,
-  rubyFolder,
-  rubyHouse,
-  rubyInbox,
-  rubyLayers,
-  rubyTerminal,
-  rubyUsers,
-  rubyZap,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/navigation';
 import { previewLoop } from '../preview';
 import { trackSteps } from '../../pages/nav-step-track/step-track-data';
 

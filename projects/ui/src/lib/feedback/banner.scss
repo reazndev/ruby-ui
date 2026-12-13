@@ -1,8 +1,10 @@
 @use 'status';
 
+// Public knobs (docs/restyling.md): --ruby-banner-font-size here; -height, -padding, -gap and -radius in notice.scss.
+
 :host {
   display: block;
-  font-size: 13px;
+  font-size: var(--ruby-banner-font-size, 13px);
   line-height: 1.4;
   @include status.vars;
 }

@@ -24,7 +24,7 @@ an X. `play()` runs a one-off reaction on demand.
 ## Quick start
 
 ```ts
-import { RubyIconState, rubyBell, rubyCopy } from '@reazndev/ruby-ui';
+import { RubyIconState, rubyBell, rubyCopy } from '@reazndev/ruby-ui/icons';
 // imports: [RubyIconState]
 ```
 

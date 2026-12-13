@@ -29,7 +29,10 @@ Menu rows are at least 40 px tall on touch screens.
 ## Quick start
 
 ```ts
-import { RubyMenuImports, RubyButtonImports, RubyIcon, RubyKbd, rubyChevronDown, rubyCopy, rubyPencil, rubyTrash2 } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyKbd } from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyChevronDown, rubyCopy, rubyPencil, rubyTrash2 } from '@reazndev/ruby-ui/icons';
+import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyMenuImports, RubyButtonImports, RubyIcon, RubyKbd]
 ```
 
@@ -114,6 +117,19 @@ import { RubyMenuImports, RubyButtonImports, RubyIcon, RubyKbd, rubyChevronDown,
   opens inline under its row instead.
 - Motion: the menu grows from its trigger. An open submenu grows out of its row and joins the
   menu's outline; its rows arrive one after another.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-menu-padding` | Padding around the rows | 4px |
+| `--ruby-menu-radius` | Corner radius of the surface; the G2 shape follows it | `--r-float` (14px) |
+| `--ruby-menu-row-height` | Height of a row | `--h-row` (32px) |
+| `--ruby-menu-row-radius` | Corner radius of the rows and the highlight | `--row-r` (10px) |
+
+Set them on the `ruby-menu` element or on `:root`. It opens in an overlay, so a container around the
+trigger does not reach it. The context menu reads the same variables. See
+[Restyling](../restyling.md).
 
 ## Gotchas
 

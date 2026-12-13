@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { RubyButton, RubyLayer, RubyShape, RubyTransitionName, rubyArrowLeft } from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyTransitionName } from '@reazndev/ruby-ui/effects';
+import { rubyArrowLeft } from '@reazndev/ruby-ui/icons';
 
 export const BASE = '/view-transitions';
 

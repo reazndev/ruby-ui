@@ -23,7 +23,9 @@ A ⌘K palette for the whole app: one search field, grouped commands, nested pag
 ## Quick start
 
 ```ts
-import { RubyButtonImports, RubyCommand, RubyCommandMenuImports, rubySearch } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubySearch } from '@reazndev/ruby-ui/icons';
+import { RubyCommand, RubyCommandMenuImports } from '@reazndev/ruby-ui/patterns';
 // imports: [RubyCommandMenuImports, RubyButtonImports]
 
 readonly commands: RubyCommand[] = [
@@ -91,6 +93,17 @@ A command's `hint` is short text on the right ("Page", a count). Its `shortcut` 
 - Escape clears the query, goes back a page, or closes the palette.
 - The dialog traps focus and returns it to the trigger on close. While open, its keys take priority over the page's hotkeys.
 - Motion: the palette grows from its trigger. Opened by its shortcut, or by `show()` without a trigger, it appears in place with a quick fade. The highlight slides between rows with the pointer and snaps with the arrow keys. Changing page animates the height, and the page name in the head slides in the direction of travel. Below 640px it is a full-height sheet that rises from the bottom. Drag its head down to close it: past 30% of its height or with a quick flick it closes, otherwise it eases back. At Instant, it all snaps.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-command-menu-width` | Width of the palette; the phone sheet stays full width | 560px |
+| `--ruby-command-menu-row-height` | Height of each command row | 40px × `--density` |
+| `--ruby-command-menu-radius` | Corner radius of the palette and the top of the phone sheet | `--r-card` (20px) |
+| `--ruby-command-menu-font-size` | Size of the search text | 15px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

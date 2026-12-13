@@ -26,7 +26,7 @@ another slides and resizes that panel instead of closing and reopening it.
 ## Quick start
 
 ```ts
-import { RubyNavMenuImports } from '@reazndev/ruby-ui';
+import { RubyNavMenuImports } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyNavMenuImports]
 ```
 
@@ -106,6 +106,16 @@ import { RubyNavMenuImports } from '@reazndev/ruby-ui';
 - The panel grows out of the trigger that opened it. Content swapped between triggers slides in the
   direction of travel. Coming back to a trigger while its panel is still fading out turns the fade
   around instead of growing the panel again.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-navigation-menu-height` | Trigger height | `--h-md` (34px); `--h-lg` (40px) on phones |
+| `--ruby-navigation-menu-radius` | Panel corner radius; links inside stay concentric | `--r-card` (20px) |
+| `--ruby-navigation-menu-font-size` | Trigger and link label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

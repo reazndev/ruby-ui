@@ -13,6 +13,7 @@ import { RubyMotion } from '../foundations/motion/motion';
 import { RubyShape } from '../foundations/shape';
 import { RubyIconData } from '../icons';
 import { LEADING_ICON_HOST, RubyButtonBody, RubyButtonSurface } from './button-surface';
+import { injectRubyLabels } from '../services/labels';
 
 /** How long the confirm step waits for the second press at Instant speed. */
 const CONFIRM_WINDOW_MS = 3000;
@@ -62,11 +63,12 @@ const CONFIRM_WINDOW_MS = 3000;
   styleUrl: './hold-button.scss',
 })
 export class RubyHoldButton extends RubyButtonSurface {
+  private readonly t = injectRubyLabels();
   /** Hold time at speed ×1, in ms; scales with the motion speed. */
   readonly duration = input(1200);
   readonly icon = input<RubyIconData | null>(null);
   /** Label of the confirm step at Instant speed. */
-  readonly confirmLabel = input('Confirm');
+  readonly confirmLabel = input(this.t.holdConfirm);
   readonly confirm = output<void>();
 
   protected readonly motion = inject(RubyMotion);

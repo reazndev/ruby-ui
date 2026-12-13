@@ -1,14 +1,18 @@
 @use '../../../../styles/shape';
 
+// Public knobs (docs/restyling.md): --ruby-navigation-menu-height (triggers), -radius (the panel),
+// -font-size (triggers and links). Each is only read, with today's value as the fallback, so an
+// unset knob changes nothing and a set one wins at every screen width.
+
 .ruby-nav-menu {
   --nav-join: 12px;
   --tab-join: var(--nav-join);
-  --trig-h: var(--h-md);
+  --trig-h: var(--ruby-navigation-menu-height, var(--h-md));
   position: relative;
   display: inline-block;
   max-width: 100%;
 
-  @media (max-width: 639.98px) { --trig-h: var(--h-lg); }
+  @media (max-width: 639.98px) { --trig-h: var(--ruby-navigation-menu-height, var(--h-lg)); }
 
   // Popups stay on top of sibling surfaces.
   &:has(.ruby-nav-viewport[data-open]) { z-index: var(--z-popover); }
@@ -36,7 +40,7 @@
   border-radius: var(--r);
   background: none;
   color: var(--fg-2);
-  font: var(--weight) 13px var(--font);
+  font: var(--weight) var(--ruby-navigation-menu-font-size, 13px) var(--font);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -98,7 +102,7 @@
   @include shape.paint('f1');
   position: absolute;
   inset: 0;
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-navigation-menu-radius, var(--r-card));
   transition: transform var(--t-hover) var(--ease-out);
   :not([data-open]) > & { transform: scale(0.97); }
 }
@@ -107,7 +111,7 @@
   position: absolute;
   inset: var(--band, 0) 0 0 0;
   overflow: clip;
-  border-radius: 0 0 var(--r-card) var(--r-card);
+  border-radius: 0 0 var(--ruby-navigation-menu-radius, var(--r-card)) var(--ruby-navigation-menu-radius, var(--r-card));
   [data-open] & { pointer-events: auto; }
 }
 
@@ -129,9 +133,9 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border-radius: calc(var(--r-card) - var(--nav-pad));
+  border-radius: calc(var(--ruby-navigation-menu-radius, var(--r-card)) - var(--nav-pad));
   color: var(--fg);
-  font: var(--weight) 13px var(--font);
+  font: var(--weight) var(--ruby-navigation-menu-font-size, 13px) var(--font);
   text-decoration: none;
   outline-offset: calc(-1 * var(--focus-width));
   transition: background-color var(--t-hover) var(--ease-out);

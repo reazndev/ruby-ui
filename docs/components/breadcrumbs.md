@@ -25,7 +25,8 @@ pill. Long trails fold their middle into a menu.
 ## Quick start
 
 ```ts
-import { RubyBreadcrumbs, RubyCrumb, rubyHouse } from '@reazndev/ruby-ui';
+import { rubyHouse } from '@reazndev/ruby-ui/icons';
+import { RubyBreadcrumbs, RubyCrumb } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyBreadcrumbs]
 
 readonly crumbs: RubyCrumb[] = [
@@ -85,6 +86,16 @@ readonly crumbs: RubyCrumb[] = [
   fold away and the tray closes over them. The current pill slides to the new page and the hover
   pill follows the nearest crumb. Folding crumbs into the menu when space runs out does not animate.
   Long labels fade out at the edge instead of ending in "…".
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-breadcrumbs-height` | Height of each crumb; the tray adds 3px around it | `--h-sm` (28px); `--h-lg` minus 6px on phones |
+| `--ruby-breadcrumbs-radius` | Corner radius of the tray, crumbs and highlights | `--r` (pill) |
+| `--ruby-breadcrumbs-font-size` | Label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

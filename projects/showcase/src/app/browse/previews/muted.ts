@@ -1,5 +1,6 @@
 import { Provider } from '@angular/core';
-import { RubyAnnouncer, RubyHotkeys } from '@reazndev/ruby-ui';
+import { RubyHotkeys } from '@reazndev/ruby-ui/patterns';
+import { RubyAnnouncer } from '@reazndev/ruby-ui/services';
 
 /**
  * Providers for a preview that shows a component with app-wide side effects (the save bar binds

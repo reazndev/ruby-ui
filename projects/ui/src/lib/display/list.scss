@@ -2,12 +2,15 @@
 @use '../../../styles/text';
 @use '../../../styles/tokens';
 
+// Public knobs (docs/restyling.md): --ruby-list-row-height, -row-radius, -padding, -gap, -font-size.
+// Each is only read, with today's value as the fallback, so an unset knob changes nothing.
+
 .ruby-list {
   --row-r: 12px;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ruby-list-gap, 2px);
 }
 
 // Tray: a −1 well; rows stay concentric with its corners.
@@ -20,7 +23,7 @@
 
 .ruby-list-thumb {
   z-index: 0;
-  border-radius: var(--row-r);
+  border-radius: var(--ruby-list-row-radius, var(--row-r));
 }
 
 .ruby-list-item {
@@ -31,13 +34,13 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   column-gap: 12px;
-  min-height: #{tokens.dense(44px)};
-  padding: 6px 12px;
+  min-height: var(--ruby-list-row-height, #{tokens.dense(44px)});
+  padding: 6px var(--ruby-list-padding, 12px);
   border: 0;
-  border-radius: var(--row-r);
+  border-radius: var(--ruby-list-row-radius, var(--row-r));
   background: transparent;
   color: var(--fg-2);
-  font: var(--weight-content) 14px/1.3 var(--font);
+  font: var(--weight-content) var(--ruby-list-font-size, 14px)/1.3 var(--font);
   text-align: left;
   text-decoration: none;
   transition:

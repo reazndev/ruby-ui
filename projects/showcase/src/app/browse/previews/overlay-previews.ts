@@ -1,18 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton, RubySplitButton } from '@reazndev/ruby-ui/actions';
+import { RubyInView } from '@reazndev/ruby-ui/effects';
+import { RubyToastCard, RubyToastStatus } from '@reazndev/ruby-ui/feedback';
 import {
-  RubyButton,
   RubyIcon,
-  RubyIconButton,
-  RubyInView,
-  RubyLayer,
-  RubyMenu,
-  RubyMenuItem,
-  RubyMenuTrigger,
-  RubyShape,
-  RubySplitButton,
-  RubyToastCard,
-  RubyToastStatus,
-  RubyTooltipTrigger,
   rubyBold,
   rubyChevronDown,
   rubyCopy,
@@ -21,7 +13,8 @@ import {
   rubyLink,
   rubyPencil,
   rubyTrash2,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyMenu, RubyMenuItem, RubyMenuTrigger, RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 import { GUEST } from '../../pages/demo-people';
 import { previewLoop } from '../preview';
 

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyRoster } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyRoster } from '@reazndev/ruby-ui/signature';
 import { TEAM } from '../demo-people';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 

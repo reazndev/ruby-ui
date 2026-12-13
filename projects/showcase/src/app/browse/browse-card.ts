@@ -13,11 +13,10 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { RubySkeleton } from '@reazndev/ruby-ui/feedback';
 import {
-  RubyCard,
   RubyIcon,
   RubyIconData,
-  RubySkeleton,
   rubyArrowUpRight,
   rubyBell,
   rubyChartColumn,
@@ -39,7 +38,8 @@ import {
   rubyX,
   rubyZap,
   rubyHeart,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { ShowcasePage } from '../pages/registry';
 import { watchInView } from './in-view';
 import { PreviewEntry, PreviewState } from './preview';

@@ -1,14 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import {
-  RubyAnimateHeight,
-  RubyField,
-  RubyIcon,
-  RubyIconButton,
-  RubyInput,
-  RubySpinner,
-  rubyLink,
-  rubyRotateCcw,
-} from '@reazndev/ruby-ui';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
+import { RubySpinner } from '@reazndev/ruby-ui/feedback';
+import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyLink, rubyRotateCcw } from '@reazndev/ruby-ui/icons';
 import { SitePalette } from './site-palette';
 
 /**

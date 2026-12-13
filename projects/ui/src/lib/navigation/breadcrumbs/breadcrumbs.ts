@@ -33,6 +33,7 @@ import { rubyChevronRight, rubyEllipsis } from '../../icons/icons';
 import { RubyMenu, RubyMenuItem, RubyMenuTrigger } from '../../overlays/menu';
 import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
 import { foldChip } from '../../display/chip';
+import { injectRubyLabels } from '../../services/labels';
 
 export interface RubyCrumb {
   readonly label: string;
@@ -112,7 +113,7 @@ const crumbKey = (crumb: RubyCrumb, i: number) => `${i}:${crumb.href ?? crumb.la
                 </button>
               }
             } @else {
-              <button type="button" class="ruby-crumb-link ruby-crumb-more" [rubyMenuTrigger]="menu" [attr.aria-label]="'Show ' + hidden().length + ' more'">
+              <button type="button" class="ruby-crumb-link ruby-crumb-more" [rubyMenuTrigger]="menu" [attr.aria-label]="labels.breadcrumbsMore(hidden().length)">
                 <ruby-icon [icon]="ellipsis" />
               </button>
             }
@@ -135,10 +136,11 @@ const crumbKey = (crumb: RubyCrumb, i: number) => `${i}:${crumb.href ?? crumb.la
   host: { class: 'ruby-breadcrumbs' },
 })
 export class RubyBreadcrumbs {
+  protected readonly labels = injectRubyLabels();
   readonly items = input.required<readonly RubyCrumb[]>();
   /** Most crumbs shown, the current page included; the middle folds into a menu. */
   readonly max = input(4);
-  readonly label = input('Breadcrumb');
+  readonly label = input(this.labels.breadcrumbs);
   /** Emits the crumb that was clicked, for router navigation. */
   readonly navigate = output<RubyCrumb>();
 

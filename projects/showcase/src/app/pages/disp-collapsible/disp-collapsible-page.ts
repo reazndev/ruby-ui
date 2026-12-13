@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger, rubyChevronDown } from '@reazndev/ruby-ui';
+import { RubyCollapsible, RubyCollapsibleContent, RubyCollapsibleTrigger } from '@reazndev/ruby-ui/display';
+import { rubyChevronDown } from '@reazndev/ruby-ui/icons';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 @Component({

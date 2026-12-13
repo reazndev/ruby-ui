@@ -4,13 +4,14 @@
 @use 'sass:math';
 
 // Fluid display size: `$min` at a 360px container up to `$max` at 1200px. Blocks set
-// `container-type: inline-size`, so `cqi` follows the block's own width.
-@mixin display($min, $max) {
+// `container-type: inline-size`, so `cqi` follows the block's own width. `$knob` names the public
+// variable that replaces the fluid size when set.
+@mixin display($min, $max, $knob) {
   $slope: math.div($max - $min, 840px);
   $base: $min - 360px * $slope;
   margin: 0;
   font-family: var(--font);
-  font-size: clamp(#{$min}, calc(#{$base} + #{$slope * 100}cqi), #{$max});
+  font-size: var(#{$knob}, clamp(#{$min}, calc(#{$base} + #{$slope * 100}cqi), #{$max}));
   font-weight: 650;
   line-height: 1.05;
   letter-spacing: -0.035em;

@@ -54,14 +54,19 @@ $press: ':host([data-press]:not([data-disabled]))';
 
 // Host rules shared by every choice control. Emit at the top level of a component stylesheet.
 // A box or dot without a label still gets a 24px pointer target (WCAG 2.5.8), and 40px on touch.
-@mixin host {
+// A control with a label passes its guide name, so the label size reads --ruby-<name>-font-size.
+@mixin host($name: null) {
+  $font-size: 14px;
+  @if $name {
+    $font-size: var(--ruby-#{$name}-font-size, 14px);
+  }
   :host {
     @include interactions.hit-area;
     position: relative;
     -webkit-tap-highlight-color: transparent;
     outline: none;
     color: var(--fg);
-    font: var(--weight) 14px/1.3 var(--font);
+    font: var(--weight) #{$font-size}/1.3 var(--font);
     user-select: none;
     cursor: pointer;
     @include interactions.touch-target(before);
@@ -80,12 +85,13 @@ $press: ':host([data-press]:not([data-disabled]))';
 }
 
 // A box or dot followed by its label. The mark sits centred on the label's first line, so a
-// wrapping label hangs from it; a single line still fills the 24px row.
-@mixin mark-row($mark, $size) {
+// wrapping label hangs from it; a single line still fills the 24px row. $gap-knob names the public
+// variable for the space between mark and label.
+@mixin mark-row($mark, $size, $gap-knob) {
   :host {
     display: inline-flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: var(#{$gap-knob}, 10px);
     box-sizing: border-box;
     min-height: 24px;
     padding-block: calc((24px - 1lh) / 2);

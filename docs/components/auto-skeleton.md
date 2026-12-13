@@ -27,7 +27,8 @@ turns false, the bones dissolve and the content sharpens in.
 ## Quick start
 
 ```ts
-import { RubyAutoSkeleton, RubyCardImports, skeletonSamples } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton, skeletonSamples } from '@reazndev/ruby-ui/feedback';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyAutoSkeleton, RubyCardImports]
 
 data = signal<{ name: string; role: string }[] | null>(null);

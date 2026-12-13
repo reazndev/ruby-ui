@@ -24,7 +24,8 @@ On short screens the list and effort controls scroll inside the popover.
 ## Quick start
 
 ```ts
-import { RubyModelPicker, RubyPickOption } from '@reazndev/ruby-ui';
+import { RubyModelPicker } from '@reazndev/ruby-ui/ai';
+import { RubyPickOption } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyModelPicker]
 
 models: RubyPickOption[] = [
@@ -76,6 +77,16 @@ effort = signal('high');
 - The popover opens with focus on the model list (arrow keys, Enter). Tab moves to the effort row, a radio group where arrow keys pick.
 - Without efforts, picking a model closes the panel. With efforts it stays open so both can be set; Escape or a click outside closes it.
 - The popover grows from the trigger, as every float does. A new model's name cross-fades into the trigger, and the trigger's width follows.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-model-picker-width` | Minimum width of the panel | 240px |
+| `--ruby-model-picker-padding` | Padding inside the panel | 6px |
+| `--ruby-model-picker-gap` | Space between the model list and the effort row | 8px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

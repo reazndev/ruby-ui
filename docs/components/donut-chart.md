@@ -24,7 +24,8 @@ slice while the others fade back. The legend beside it lists each share and togg
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubyDonutChart } from '@reazndev/ruby-ui';
+import { RubyDonutChart } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports, RubyDonutChart]
 
 slices = [
@@ -87,6 +88,16 @@ The legend sits beside the ring, not above it.
 - Pointer or arrow focus moves the active slice; the centre and the other slices update.
 - On first view the arcs grow in with ease-out; the centre number slides when it changes. At
   Instant everything appears at once.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-donut-chart-height` | Plot height, also in `mini`; wins over `--chart-h` | `--chart-h`, else 200px (32px in `mini`) |
+| `--ruby-donut-chart-gap` | Space between the legend and the plot | 8px, `12px 16px` with the legend at the side |
+| `--ruby-donut-chart-font-size` | Size of the value in the middle | 26px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

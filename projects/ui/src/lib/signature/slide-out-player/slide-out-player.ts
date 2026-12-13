@@ -15,6 +15,7 @@ import { RubyShapeAnimator } from '../../foundations/shape/animator';
 import { RubyIconButton } from '../../actions/button';
 import { RubyShape } from '../../foundations/shape/shape';
 import { rubyPause, rubyPlay } from '../../icons/icons';
+import { injectRubyLabels } from '../../services/labels';
 
 /**
  * How the play button is painted: `primary` is the primary button (the call to action), `control`
@@ -50,7 +51,7 @@ export type RubySlideOutPlayerPaint = 'primary' | 'control';
       class="button"
       [variant]="buttonPaint() === 'primary' ? 'primary' : 'secondary'"
       [icon]="playing() ? rubyPause : rubyPlay"
-      [aria-label]="playing() ? 'Pause' : 'Play'"
+      [aria-label]="playing() ? labels.pause : labels.play"
       [attr.aria-pressed]="playing()"
       (click)="playing.set(!playing())"
     ></button>
@@ -59,6 +60,7 @@ export type RubySlideOutPlayerPaint = 'primary' | 'control';
   host: { class: 'ruby-slide-out-player', '[attr.data-button-paint]': 'buttonPaint()' },
 })
 export class RubySlideOutPlayer {
+  protected readonly labels = injectRubyLabels();
   readonly playing = model(false);
   readonly buttonPaint = input<RubySlideOutPlayerPaint>('primary');
   /** Playback position, 0 to 1. */

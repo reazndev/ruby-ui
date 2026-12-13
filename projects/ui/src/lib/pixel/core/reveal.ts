@@ -43,7 +43,8 @@ export function cubicBezier(css: string): Ease {
       let hi = 1;
       for (let i = 0; i < 24; i++) {
         t = (lo + hi) / 2;
-        curve(x1, x2, t) < x ? (lo = t) : (hi = t);
+        if (curve(x1, x2, t) < x) lo = t;
+        else hi = t;
       }
     }
     return curve(y1, y2, t);

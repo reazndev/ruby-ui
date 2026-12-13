@@ -24,7 +24,7 @@ travels the track.
 ## Quick start
 
 ```ts
-import { RubyProgress } from '@reazndev/ruby-ui';
+import { RubyProgress } from '@reazndev/ruby-ui/display';
 // imports: [RubyProgress]
 ```
 
@@ -84,6 +84,15 @@ import { RubyProgress } from '@reazndev/ruby-ui';
 - Motion: the fill slides to each new value (and fades in from empty), the ring arc sweeps, and
   indeterminate shimmer loops.
   At Instant the value jumps and the indeterminate state rests in the middle.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-progress-height` | Bar thickness | 8px |
+| `--ruby-progress-radius` | Bar corner radius | `--r` (pill) |
+
+The ring takes its size from the `size` input. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

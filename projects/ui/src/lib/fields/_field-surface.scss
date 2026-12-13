@@ -1,13 +1,14 @@
 @use '../../../styles/interactions';
 
-@mixin frame {
+// $name is the control's guide name: the frame reads --ruby-<name>-height and -radius.
+@mixin frame($name) {
   position: relative;
   display: flex;
   align-items: center;
   box-sizing: border-box;
   min-width: 0;
-  height: var(--h-md);
-  border-radius: var(--r);
+  height: var(--ruby-#{$name}-height, var(--h-md));
+  border-radius: var(--ruby-#{$name}-radius, var(--r));
   color: var(--fg);
   cursor: text;
 

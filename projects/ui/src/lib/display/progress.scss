@@ -1,7 +1,10 @@
 @use 'track';
 
+// Public knobs (docs/restyling.md): --ruby-progress-height and -radius, for the bar. Each is only
+// read, with today's value as the fallback, so an unset knob changes nothing.
+
 .ruby-progress {
-  @include track.frame;
+  @include track.frame('progress');
 }
 
 // Bar

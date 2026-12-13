@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyCalendar, RubyCalendarView, RubyRangeCalendar, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyCalendar, RubyCalendarView, RubyRangeCalendar } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 
 const today = new Date();

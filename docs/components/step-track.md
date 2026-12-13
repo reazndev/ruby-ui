@@ -24,7 +24,7 @@ the step is done or current. It shows progress; it does not navigate.
 ## Quick start
 
 ```ts
-import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui';
+import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyStepTrack]
 
 readonly steps: RubyStepTrackStep[] = [
@@ -89,6 +89,15 @@ readonly track = computed<RubyStepTrackStep[]>(() =>
 - The track is not focusable and has no keyboard behaviour; the names are what assistive tech reads.
 - Motion: a groove fills from the left with ease-out when its step becomes done or current, and
   empties at the same speed when the state goes back.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-step-track-height` | Groove thickness | 4px |
+| `--ruby-step-track-gap` | Space between segments | 6px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

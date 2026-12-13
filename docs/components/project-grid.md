@@ -24,7 +24,7 @@ its card.
 ## Quick start
 
 ```ts
-import { RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui';
+import { RubyProjectGrid, RubyProject } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyProjectGrid]
 
 projects: RubyProject[] = [

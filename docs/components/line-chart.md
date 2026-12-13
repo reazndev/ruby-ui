@@ -26,7 +26,8 @@ crosshair that snaps to the nearest point, and the legend toggles series.
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubyLineChart } from '@reazndev/ruby-ui';
+import { RubyLineChart } from '@reazndev/ruby-ui/charts';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports, RubyLineChart]
 
 labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
@@ -91,6 +92,15 @@ Only the first visible series gets the faint fill. Lines stay bare so they don't
 - Screen readers get a summary sentence and a data table with every value.
 - Lines reveal from left to right on first view, a little faster than a full morph. Data changes and legend toggles morph the points with
   ease-out. At Instant the chart appears at once.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-line-chart-height` | Plot height, also in `mini`; wins over `--chart-h` | `--chart-h`, else 240px (32px in `mini`) |
+| `--ruby-line-chart-gap` | Space between the legend and the plot | 8px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

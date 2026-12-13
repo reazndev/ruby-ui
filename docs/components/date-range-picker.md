@@ -26,7 +26,7 @@ In landscape the popover keeps the month controls and quick ranges in reach.
 ## Quick start
 
 ```ts
-import { RubyDateRangePicker } from '@reazndev/ruby-ui';
+import { RubyDateRangePicker } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyDateRangePicker]
 
 from = signal<Date | undefined>(undefined);

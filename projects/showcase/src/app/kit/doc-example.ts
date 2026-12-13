@@ -1,14 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, computed, input, signal } from '@angular/core';
-import {
-  RubyAnimateHeight,
-  RubyButton,
-  RubyCodeBlock,
-  RubyCopyButton,
-  RubyLayer,
-  RubySegmentedImports,
-  RubyShape,
-  rubyChevronDown,
-} from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButton, RubyCopyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
+import { rubyChevronDown } from '@reazndev/ruby-ui/icons';
 
 const REPEAT_RADIUS = 6;
 

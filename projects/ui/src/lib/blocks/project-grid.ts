@@ -29,6 +29,7 @@ import { RubyCluster, RubyGrid, RubyStack } from '../layout/stack';
 import { RubyExpandGallery, RubyGalleryItem } from '../signature/expand-gallery/expand-gallery';
 import { RubyMorphDialog } from '../showpiece/morph/morph-dialog';
 import { RUBY_BLOCK_OPTIONS, RubyBlock, RubyBlockOptions } from './block';
+import { injectRubyLabels } from '../services/labels';
 
 export interface RubyProject {
   readonly title: string;
@@ -89,7 +90,7 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
       <ng-container ngProjectAs="[rubyBlockHead]"><ng-content select="[rubyBlockHead]" /></ng-container>
       <ruby-stack class="ruby-pg" gap="5">
         @if (filters() && tags().length > 1) {
-          <ruby-toggle-group class="ruby-pg-filter" [(value)]="picked" aria-label="Filter projects">
+          <ruby-toggle-group class="ruby-pg-filter" [(value)]="picked" [attr.aria-label]="labels.filterProjects">
             @for (tag of tags(); track tag) {
               <button [rubyToggle]="tag">{{ tag }}</button>
             }
@@ -157,13 +158,14 @@ const CARD_WIDTH: Record<Exclude<RubyProjectGridLook, 'gallery'>, string> = { co
   `,
 })
 export class RubyProjectGrid {
+  protected readonly labels = injectRubyLabels();
   readonly projects = input.required<readonly RubyProject[]>();
   readonly look = input<RubyProjectGridLook>('gallery');
   /** Smallest card width in the `covers` and `index` grids; columns fill the row. */
   readonly cardWidth = input<string>();
   /** Shows the tag filter chips. */
   readonly filters = input(true, { transform: booleanAttribute });
-  readonly linkLabel = input('Open project');
+  readonly linkLabel = input(this.labels.openProject);
   /** Picked filter tags; empty shows every project. */
   readonly picked = model<string[]>([]);
 
