@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "menu": {
+    "id": "9455838",
+    "date": "2026-12-13",
+    "title": "Drop the dot from menu radio rows"
+  },
   "table-of-contents": {
     "id": "ae70724",
     "date": "2026-12-13",
@@ -69,11 +74,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Make the lit item in toolbars, menus and lists the one that reacts"
   },
   "toolbar": {
-    "id": "79589a3",
-    "date": "2026-12-13",
-    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
-  },
-  "menu": {
     "id": "79589a3",
     "date": "2026-12-13",
     "title": "Make the lit item in toolbars, menus and lists the one that reacts"
