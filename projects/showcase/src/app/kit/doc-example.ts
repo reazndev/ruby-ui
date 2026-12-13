@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, input, signal } from '@angular/core';
 import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
 import { RubyButton, RubyCopyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
 import { rubyChevronDown } from '@reazndev/ruby-ui/icons';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { STAGE_SURFACES, ScStageSurface } from './stage-surface';
 
 const REPEAT_RADIUS = 6;
 
@@ -22,11 +24,25 @@ export interface DocSource extends ExampleFiles {
 
 @Component({
   selector: 'sc-doc-example',
-  imports: [RubyAnimateHeight, RubyButton, RubyCodeBlock, RubyCopyButton, RubyLayer, RubySegmentedImports, RubyShape],
+  imports: [RubyAnimateHeight, RubyButton, RubyCodeBlock, RubyCopyButton, RubyLayer, RubySegmentedImports, RubyShape, RubyTooltipTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="frame" rubyShape rubyLayer="0">
-      <div class="preview"><ng-content /></div>
+      <div class="preview" rubyShape [attr.data-layer]="layer()" [attr.data-dots]="layer() === null ? '' : null">
+        <ng-content />
+        <ruby-segmented class="surfaces" [class.pinned]="layer() !== null" [value]="surface.value()"
+          (valueChange)="surface.set($event)" aria-label="Stage background">
+          @for (s of surfaces; track s.value) {
+            <button [rubyToggle]="s.value" [attr.aria-label]="s.label" [rubyTooltip]="s.label">
+              @if (s.value === 'dots') {
+                <span class="swatch" data-dots></span>
+              } @else {
+                <span class="swatch" rubyShape [rubyLayer]="s.value"></span>
+              }
+            </button>
+          }
+        </ruby-segmented>
+      </div>
       @if (source()) {
         <div class="source" rubyShape rubyLayer="-1">
           <div class="tools">
@@ -58,6 +74,13 @@ export class ScDocExample implements OnDestroy {
     return (example?.full ?? example)?.[this.lang()] ?? '';
   });
   protected readonly chevron = rubyChevronDown;
+  protected readonly surface = inject(ScStageSurface);
+  protected readonly surfaces = STAGE_SURFACES;
+  /** The stage's layer; null paints the dotted ground. */
+  protected readonly layer = computed(() => {
+    const surface = this.surface.value();
+    return surface === 'dots' ? null : surface;
+  });
 
   private repeat?: AbortController;
 

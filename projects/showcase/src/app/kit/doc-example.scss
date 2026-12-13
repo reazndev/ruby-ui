@@ -1,3 +1,5 @@
+$dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent) 0.8px, transparent 1px);
+
 :host { display: block; min-width: 0; width: 100%; }
 
 .frame {
@@ -13,14 +15,50 @@
   grid-template-columns: minmax(0, 1fr);
   padding: clamp(24px, 4vw, 46px) clamp(16px, 3vw, 36px);
   box-sizing: border-box;
+  // The stage sits 6px inside the frame, so a layered surface reads as its own piece.
+  margin: 6px;
+  border-radius: calc(var(--r-card) - 6px);
 
-  &::before {
+  &[data-dots]::before {
     content: '';
     position: absolute;
-    inset: 6px;
-    background: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent) 0.8px, transparent 1px) center / 16px 16px;
+    inset: 0;
+    background: $dots center / 16px 16px;
     pointer-events: none;
     z-index: -1;
+  }
+}
+
+// Picks the stage background. Out of the way until the stage is hovered or focused, and kept in
+// view while a layer is picked so the choice stays visible.
+.surfaces {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  opacity: 0;
+  transition: opacity var(--t-hover) var(--ease-out);
+
+  button { height: 26px; padding-inline: 7px; }
+}
+
+:host:hover .surfaces,
+.surfaces:focus-within,
+.surfaces.pinned {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .surfaces { opacity: 1; }
+}
+
+.swatch {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  &[data-dots] {
+    background: radial-gradient(circle, var(--fg-3) 0.6px, transparent 0.9px) center / 3px 3px;
   }
 }
 
