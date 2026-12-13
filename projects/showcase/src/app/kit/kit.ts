@@ -78,7 +78,7 @@ function sectionId(title: string): string {
      * The margin beside the column, shared with playground controls (ScSection .aside): one at a
      * time. Both stick at --margin-top, where the first TOC label lines up with the title's cap height.
      */
-    :host { --margin-top: 78px; }
+    :host { --margin-top: 22px; }
     .margin { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
     ruby-toc {
       position: sticky;

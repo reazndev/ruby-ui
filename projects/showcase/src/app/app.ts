@@ -145,28 +145,28 @@ function isEditable(target: EventTarget | null): boolean {
         </div>
       </div>
 
+      @if (showBar()) {
+        <header rubySidebarBar class="bar">
+          <div class="bar-inner">
+            @if (narrow()) {
+              <button rubyIconButton round rubySidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
+              <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
+              @if (home()) {
+                <ng-container [ngTemplateOutlet]="search" />
+              }
+            } @else {
+              <ng-container [ngTemplateOutlet]="variants" />
+            }
+            @if (docs.canCopy()) {
+              <!-- Reset the copied state when switching components. -->
+              @for (page of [docs.page()]; track page?.path) {
+                <button rubyCopyButton class="copy-ai" [value]="docs.forAI()" [disabled]="!docs.forAI()" announce="Copied documentation for AI">Copy for AI</button>
+              }
+            }
+          </div>
+        </header>
+      }
       <div rubySidebarMain class="main">
-        @if (showBar()) {
-          <header class="bar">
-            <div class="bar-inner">
-              @if (narrow()) {
-                <button rubyIconButton round rubySidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
-                <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
-                @if (home()) {
-                  <ng-container [ngTemplateOutlet]="search" />
-                }
-              } @else {
-                <ng-container [ngTemplateOutlet]="variants" />
-              }
-              @if (docs.canCopy()) {
-                <!-- Reset the copied state when switching components. -->
-                @for (page of [docs.page()]; track page?.path) {
-                  <button rubyCopyButton class="copy-ai" [value]="docs.forAI()" [disabled]="!docs.forAI()" announce="Copied documentation for AI">Copy for AI</button>
-                }
-              }
-            </div>
-          </header>
-        }
         <main id="sc-main" class="content" tabindex="-1">
           @if (narrow()) {
             <ng-container [ngTemplateOutlet]="variants" />
@@ -272,15 +272,17 @@ export class App {
   }
 
   private readonly sidebar = viewChild(RubySidebar);
+  private readonly scroller = inject(ViewportScroller);
   private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filter');
 
   constructor() {
     // Created at start so a palette picked on an earlier visit applies before the popover opens.
     inject(SitePalette);
     // Router fragment jumps bypass the document's scroll padding.
-    inject(ViewportScroller).setOffset(() => {
+    this.scroller.setOffset(() => {
       const root = this.host.ownerDocument.documentElement;
-      return [0, this.showBar() ? parseFloat(getComputedStyle(root).scrollPaddingTop) || 0 : 0];
+      // Only phones scroll the window under the bar; on wide screens the panel scrolls below it.
+      return [0, this.showBar() && this.narrow() ? parseFloat(getComputedStyle(root).scrollPaddingTop) || 0 : 0];
     });
     effect(() => !this.narrow() && this.drawerOpen.set(false));
 
@@ -341,7 +343,7 @@ export class App {
 
   protected filterPages(query: string): void {
     this.query.set(query);
-    if (this.home()) window.scrollTo({ top: 0 });
+    if (this.home()) this.scroller.scrollToPosition([0, 0]);
   }
 
   protected setSpeed(value: unknown): void {

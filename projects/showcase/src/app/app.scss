@@ -2,8 +2,10 @@ $bar-height: 56px;
 
 :host { display: block; min-height: 100dvh; }
 
-// The page scrolls the window, so the sidebar column sticks to the viewport; its nav scrolls on its own.
+// Wide screens scroll the panel inside a still frame; phones scroll the window under the drawer.
 .shell {
+  --doc-width: 860px;
+  --page-padding: 40px;
   --side-w: 240px;
   --ruby-panel-pad-y: 0;
   --ruby-panel-pad-x: 0;
@@ -22,12 +24,6 @@ $bar-height: 56px;
     vertical-align: middle;
     border-radius: 50%;
     background: var(--accent);
-  }
-  &:not([data-mobile]) > .ruby-side-frame > .ruby-side {
-    position: sticky;
-    top: 0;
-    align-self: flex-start;
-    height: 100dvh;
   }
 }
 
@@ -80,20 +76,9 @@ $bar-height: 56px;
   &[aria-expanded='true'] { color: var(--fg); }
 }
 
-.main {
-  --doc-width: 860px;
-  --page-padding: 40px;
-  min-height: 100%;
-}
+.main { min-height: 100%; }
 
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
-  padding: 0 var(--page-padding);
-  border-radius: var(--r-card) var(--r-card) 0 0;
-  background: var(--page);
-}
+.bar { padding: 0 var(--page-padding); }
 
 .bar-inner {
   display: flex;
@@ -119,8 +104,9 @@ $bar-height: 56px;
 
 :host(.narrow) {
   .shell { --ruby-panel-pad-x: 0; --ruby-panel-pad-y: 0; }
-  .main { --page-padding: 16px; }
-  .bar { border-radius: 0; }
+  .shell { --page-padding: 16px; }
+  // The window scrolls under the bar on phones.
+  .bar { background: var(--page); }
   .bar-inner { gap: 6px; }
   .bar .brand { margin-right: auto; padding-right: 6px; }
   .content { padding-block: 8px 64px; }
