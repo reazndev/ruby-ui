@@ -308,7 +308,7 @@ ${menu}`,
   <button rubyButton>Copy link</button>
 </ruby-morph-popover>`,
   'show2-cursor': '<div rubyCursor>Move the pointer here</div>',
-  'show2-preloaders': '<ruby-words-preloader />',
+  'show2-preloaders': '<ruby-counter-preloader />',
   'sig-caret': '<input rubySmoothCaret aria-label="Name" />',
   'sig-gallery': `<ruby-expand-gallery [items]="[
   { src: 'sig/cover-1.jpg', alt: 'Coast' },
@@ -447,7 +447,7 @@ const variants = {
 </div>`,
   },
   'show2-cursor': { Trail: '<ruby-cursor-trail [images]="[\'sig/cover-1.jpg\', \'sig/cover-2.jpg\']" />' },
-  'show2-preloaders': { Counter: '<ruby-counter-preloader />', '@versions': '<ruby-words-preloader />' },
+  'show2-preloaders': { Counter: '<ruby-counter-preloader />', '@versions': '<ruby-counter-preloader variant="ring" />' },
   'sig-player': { 'Both paints': '<ruby-pinch-player buttonPaint="control" />' },
 
   'lay-card': {

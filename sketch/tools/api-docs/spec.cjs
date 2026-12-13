@@ -169,7 +169,7 @@ module.exports = [
  ['Theme and motion settings', ['RubyAppearanceSettings'], []],
 ]],
 ['Showpieces', [
- ['Preloaders', ['RubyWordsPreloader', 'RubyCounterPreloader'], []],
+ ['Preloaders', ['RubyCounterPreloader'], []],
  ['Cursor', ['RubyCursor', 'RubyCursorLayer', 'RubyCursorTrail'], []],
  ['Morphing popover', ['RubyMorphPopover'], []],
  ['Morphing dialog', ['RubyMorphDialog'], []],

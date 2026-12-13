@@ -288,7 +288,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Preloaders | Built `/preloaders`; words (lifting curtain), counter `variant` corner (default), ring, rise | Intro screens: words and counter. | `ruby-words-preloader`, `ruby-counter-preloader`, `ruby-pixel-preloader` | |
+| Preloaders | Built `/preloaders`; counter `variant` corner (default), ring, rise. The words preloader was removed. | Intro screen: counter. | `ruby-counter-preloader`, `ruby-pixel-preloader` | |
 | Cursor trail | Built `/cursor`; options: `variant` photo (default), icon | Photos, icon chips or stamps that trail the pointer. | `ruby-cursor-trail` | |
 
 ### Smaller pieces
