@@ -17,9 +17,10 @@ import { RubyFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions';
 import { RubyShape } from '../foundations/shape';
 import { RubyToolbarTip } from './toolbar-tip';
+import { RubyToolbarGroup, RubyToolbarToggle } from './toolbar-group';
 
-/** Items of a toolbar. */
-export const RUBY_TOOLBAR_ITEM = '[rubyToolbarItem]';
+/** Items of a toolbar. A group's toggles are items too. */
+export const RUBY_TOOLBAR_ITEM = '[rubyToolbarItem], .ruby-toolbar-toggle';
 const RUBY_FUSED_ITEM = "[data-layer='1'][data-paint='control']:not([data-disabled])";
 
 /**
@@ -77,7 +78,8 @@ export type RubyBarSurface = 'well' | 'none';
 /**
  * A row of controls with arrow-key focus (ng-primitives toolbar) and nearest-item hover. Raised
  * items that sit side by side (selected toggles) fuse into one surface; a
- * separator or a gap between them ends the run.
+ * separator or a gap between them ends the run. Toggles that share one value go in a
+ * `ruby-toolbar-group`.
  *
  *   <ruby-toolbar aria-label="Format">
  *     <button rubyIconButton rubyToolbarItem [icon]="rubyBold" aria-label="Bold"></button>
@@ -122,4 +124,4 @@ export class RubyToolbar {
   protected readonly raisedSelector = RUBY_FUSED_ITEM;
 }
 
-export const RubyToolbarImports = [RubyToolbar, RubyToolbarItem] as const;
+export const RubyToolbarImports = [RubyToolbar, RubyToolbarItem, RubyToolbarGroup, RubyToolbarToggle] as const;

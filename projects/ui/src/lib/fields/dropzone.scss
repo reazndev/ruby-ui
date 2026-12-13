@@ -3,6 +3,7 @@
 //
 // Public knobs (docs/restyling.md): --ruby-file-upload-height, -padding, -gap, -radius, -font-size.
 @use '../../../styles/interactions';
+@use '../../../styles/tokens';
 
 // One lap of the marching dashes at speed ×1. A loop, not a state change, so it has no motion token.
 $march-lap: 700ms;
@@ -56,7 +57,7 @@ $march-lap: 700ms;
   grid-auto-flow: column;
   justify-content: start;
   gap: var(--ruby-file-upload-gap, 10px);
-  min-height: var(--ruby-file-upload-height, calc(44px * var(--density)));
+  min-height: var(--ruby-file-upload-height, #{tokens.dense(44px)});
   padding: 0 var(--ruby-file-upload-padding, 18px);
   border-radius: var(--ruby-file-upload-radius, var(--r));
   text-align: left;

@@ -96,7 +96,7 @@ launch(item: RubyDockItem) {
 | `--ruby-dock-gap` | Space between icons | 6px |
 | `--ruby-dock-padding` | Left and right padding of the tray | 8px |
 | `--ruby-dock-radius` | Corner radius of the tray; the G2 shape follows it | `--r-card` (20px) |
-| `--ruby-dock-icon-radius` | Corner radius of each icon tile | 12px |
+| `--ruby-dock-icon-radius` | Corner radius of each icon tile | `--r-card` minus the tray padding (12px), so the icons stay concentric with the tray |
 
 Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 

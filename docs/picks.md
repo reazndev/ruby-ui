@@ -215,7 +215,7 @@ Each request has an id.
 | Hover roster | C Display name **default**, A, B | |
 | Expand gallery | A Notched action | |
 | Amount field | B Single well **default**, A | `R-amount-a`: in A the "Max" button moves down and back up during the animation. It must never move. `R-amount-b`: in B the value morphs to the wrong place and size, then jumps. It must land where it ends. |
-| Pinch-off player | A Pinch-off | `R-pinch-cta`: option to paint the primary button in the call-to-action colour instead of gray. |
+| Slide-out player | A Pinch-off | `R-pinch-cta`: option to paint the primary button in the call-to-action colour instead of gray. |
 
 ### AI and media
 
@@ -247,7 +247,6 @@ Each request has an id.
 | Empty page | C Quiet line | |
 | Error state | C Quiet line | |
 | Not found page | C Type only | |
-| Onboarding checklist | B Ring and next step **default**, A | |
 | Auth form | C Bare | `R-auth-surface`: an input chooses a raised or a lowered surface. |
 | Theme and motion | C Preview tiles **default**, B | `R-appearance-bar`: in C, remove the small bar with the ruby pill inside the preview tile (see `docs/picks/appearance-bar.png`). |
 

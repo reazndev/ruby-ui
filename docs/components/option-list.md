@@ -54,8 +54,8 @@ activate(id: string) {
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' \| 'tint' = 'pill'`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
-| `ruby-option-content` (RubyOptionContent) | `option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`mark: 'check' \| 'box' \| 'none' = 'check'`<br>`query: string = ''` |
+| `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' = 'pill'`<br>`multiple: boolean = false`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
+| `ruby-option-content` (RubyOptionContent) | `option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
 | `ruby-option-empty` (RubyOptionEmpty) | `text: string \| null = null` |
 | `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
 | `ruby-range-band` (RubyRangeBand) | – |
@@ -67,37 +67,43 @@ activate(id: string) {
 ## Options
 
 - `ruby-option-list` `look`: `pill` (default) is a soft fill, for menus and popovers; `thumb` is a sunken
-  pill; `tint` is a faint neutral tint for lists with checkboxes.
+  pill.
+- `ruby-option-list` `multiple`: for lists with several picks. Picked rows share one tint behind
+  them, and neighbouring picked rows fuse into one shape.
 - `ruby-option-list` `quiet`: hides the highlight until the pointer is inside. Pass `!focused` for a
   list in the page; a popup is always engaged.
 - `ruby-option-list` `rest`: the option the highlight rests on while the list is quiet.
-- `ruby-option-content` `mark`: `check` (trailing check, single choice), `box` (leading box, several),
-  `none`. `query` bolds the matching letters of the label.
+- `ruby-option-content` shows no check or box. A selected option's label turns bold; in a `multiple`
+  list its row is tinted too, so nothing appears or shifts when the selection changes. `query` bolds
+  the matching letters of the label.
 - `ruby-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a quiet thumb slides
   to the focused segment). It is two-way bound through `values`.
 
 ## Patterns
 
-[Autocomplete](autocomplete.md) uses `mark="none"` for free text. Pass `text` to `ruby-option-empty` to replace the default “No results” message.
+Pass `text` to `ruby-option-empty` to replace the default “No results” message.
 
 ```html
 <!-- A list in the page: quiet until the pointer or focus is in it -->
 <ruby-option-list [quiet]="!focused()" [active]="active()" (activate)="activate($event)">…</ruby-option-list>
 
-<!-- Checkboxes in a list -->
-<ruby-option-content [option]="o" [selected]="picked.includes(o.value)" mark="box" />
+<!-- Several picks: picked rows are tinted -->
+<ruby-option-list multiple [active]="active()" (activate)="activate($event)">
+  <div ngpComboboxOption …><ruby-option-content [option]="o" [selected]="picked.includes(o.value)" /></div>
+</ruby-option-list>
 ```
 
 ## Design advice
 
 - The row centres the label and hint alongside the icon. Keep both to one line.
-- Keep one highlight per list. Do not add per-row fills on top of it.
-- Use `tint` where rows show checkboxes (the multi-select `count` look); `pill` for single-choice lists and chip-style multi-select.
+- Keep one highlight per list. Do not add per-row fills on top of it; for several picks, use
+  `multiple`.
+- Do not add a check or box to show the pick. The bold label, and the tint in a `multiple` list,
+  show it without moving anything.
 - Do not style the highlight yourself. It follows the pointer; a custom fill fights that.
 
 ## Accessibility and motion
 
-- The check and box use the same drawing as the [checkbox](checkbox.md). The mark adds no tab stop.
 - The primitive owns the keyboard, the active option and `role="option"`. Do not add key handlers to
   the list.
 - A press in a gap between rows does not move focus out of the list.
@@ -124,6 +130,10 @@ in an overlay, so set them on `:root` for those. See [Restyling](../restyling.md
   `ngpComboboxOption`). A row without `role="option"` gets no pointer following.
 - The `rubySkeleton` demo on the showcase adds `role="option"` by hand. Real pickers get it from
   ng-primitives; a `loading` input on the picker is the supported skeleton.
+- `rubyPickFloat` turns a picker's dropdown into the well that slides out from under its trigger.
+  It needs `cupShape` and `rubyLayer="-2"` on the `.ruby-pick-surface` inside, and the picker's
+  primitive must use `PICK_OFFSET` (select config) or `RUBY_COMBO_PROVIDERS` (combobox config), so
+  the well's edge sits on the trigger's centre line.
 - Not exported from the package index: `rubyPickFloat` (`RubyPickFloat`) and `ruby-range-band`. Use them
   only inside the library.
 

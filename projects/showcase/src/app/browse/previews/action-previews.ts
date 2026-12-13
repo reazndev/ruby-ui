@@ -193,9 +193,11 @@ export class LinkPreview {
         <button rubyToggleButton rubyToolbarItem iconOnly [icon]="m.icon" [aria-label]="m.label" [selected]="marked()[i]"></button>
       }
       <ruby-separator orientation="vertical" />
-      @for (a of aligns; track a.label; let i = $index) {
-        <button rubyToggleButton rubyToolbarItem iconOnly [icon]="a.icon" [aria-label]="a.label" [selected]="align() === i" (selectedChange)="align.set(i)"></button>
-      }
+      <ruby-toolbar-group type="single" [(value)]="align" aria-label="Align">
+        @for (a of aligns; track a.label) {
+          <button [rubyToolbarToggle]="a.label" iconOnly [icon]="a.icon" [aria-label]="a.label"></button>
+        }
+      </ruby-toolbar-group>
     </ruby-toolbar>
   `,
 })
@@ -211,19 +213,19 @@ export class ToolbarPreview {
     { icon: rubyAlignRight, label: 'Right' },
   ];
   protected readonly marked = signal([true, false, false]);
-  protected readonly align = signal(0);
+  protected readonly align = signal(['Left']);
 
   constructor() {
     previewLoop([
       () => {
         this.marked.set([true, false, false]);
-        this.align.set(0);
+        this.align.set(['Left']);
       },
       () => this.marked.set([true, true, false]),
       () => this.marked.set([true, true, true]),
-      () => this.align.set(1),
+      () => this.align.set(['Center']),
       () => this.marked.set([true, false, true]),
-      () => this.align.set(2),
+      () => this.align.set(['Right']),
     ]);
   }
 }

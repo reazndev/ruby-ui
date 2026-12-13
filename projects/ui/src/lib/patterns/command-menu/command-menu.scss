@@ -1,6 +1,7 @@
 @use '../../overlays/modal';
 
 @use '../../../../styles/text';
+@use '../../../../styles/tokens';
 
 // Command menu. The panel is portaled into the body, so the styles are global and prefixed.
 //
@@ -23,7 +24,7 @@
 .ruby-cmd {
   --cmd-w: var(--ruby-command-menu-width, 560px);
   --cmd-list-h: 340px;
-  --cmd-row: var(--ruby-command-menu-row-height, calc(40px * var(--density)));
+  --cmd-row: var(--ruby-command-menu-row-height, #{tokens.dense(40px)});
   position: relative;
   box-sizing: border-box;
   display: flex;
@@ -191,8 +192,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 42px;
-  padding: 0 7px 0 14px;
+  --cmd-foot-h: 42px;
+  height: var(--cmd-foot-h);
+  // The Actions button sits as far in from the card's edge as from its bottom.
+  padding: 0 calc((var(--cmd-foot-h) - var(--h-sm)) / 2) 0 14px;
   border-top: 1px solid var(--row-line);
   color: var(--fg-3);
   font: 500 12px var(--font);

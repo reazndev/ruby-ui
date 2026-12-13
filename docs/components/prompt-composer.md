@@ -53,7 +53,7 @@ import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 |---|---|---|
 | `auto` (default) | Tray at 440px and wider, pill below | Most places: the composer follows its own width |
 | `tray` | A card one step deeper in a −1 tray, send button notched into its corner, tools along the bottom | Desktop, and when a model picker should sit beside the text |
-| `pill` | One −1 pill with tools, text and send in a row; grows into a 20px card as text wraps | Phones and narrow side panels |
+| `pill` | One −1 pill with tools, text and send in a row; grows into a card as text wraps, its corners concentric with the send button | Phones and narrow side panels |
 
 - `streaming`: send becomes stop and Enter does nothing until the answer ends.
 - `placeholder` and `label`: the empty-text hint, and the accessible name of the text box.

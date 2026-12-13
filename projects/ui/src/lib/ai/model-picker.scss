@@ -34,10 +34,13 @@
 }
 
 .ruby-model-panel .ruby-popover-content {
+  --model-pad: 6px;
+  // The option rows sit in the panel's corners, so they stay concentric with it.
+  --row-r: max(0px, calc(var(--r-float) - var(--model-pad)));
   display: grid;
   gap: var(--ruby-model-picker-gap, 8px);
   min-width: var(--ruby-model-picker-width, 240px);
-  padding: var(--ruby-model-picker-padding, 6px);
+  padding: var(--ruby-model-picker-padding, var(--model-pad));
 }
 
 .ruby-model-effort {

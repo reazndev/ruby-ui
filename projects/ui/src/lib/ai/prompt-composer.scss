@@ -158,9 +158,10 @@
 
 // Tray: a −1 card that sinks one step deeper in the −1 tray; the send button sits in the card's bottom-right notch.
 .ruby-composer[data-look='tray'] {
-  padding: 6px;
+  --tray-pad: 6px;
+  padding: var(--tray-pad);
   // Concentric with the card inside it.
-  border-radius: calc(var(--ruby-prompt-composer-radius, var(--r-card)) + 6px);
+  border-radius: calc(var(--ruby-prompt-composer-radius, var(--r-card)) + var(--tray-pad));
 
   .ruby-composer-frame {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -199,16 +200,18 @@
   }
 }
 
-// Pill: one row, bottom-aligned, so tools and send stay put as the text grows. The
-// radius is half the one-line height, so one line reads as a pill and more lines as a card.
+// Pill: one row, bottom-aligned, so tools and send stay put as the text grows. The corners
+// follow the round buttons that sit in them (their radius plus the padding), so they stay
+// concentric with the send button however tall the text grows.
 .ruby-composer[data-look='pill'] {
   .ruby-composer-frame {
+    --pill-pad: 6px;
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     grid-template-areas: 'files files files files' 'tools text mic send';
     align-items: end;
     column-gap: 6px;
-    padding: 6px;
-    border-radius: var(--ruby-prompt-composer-radius, calc(var(--r-card) + 4px));
+    padding: var(--pill-pad);
+    border-radius: var(--ruby-prompt-composer-radius, calc(var(--h-md) / 2 + var(--pill-pad)));
   }
   .ruby-composer-files {
     grid-area: files;
@@ -220,7 +223,8 @@
   }
   .ruby-composer-text {
     grid-area: text;
-    padding: 7px 4px;
+    // One line is as tall as the buttons, so the frame stays a full pill that is concentric with them.
+    padding: calc((var(--h-md) - 22px) / 2) 4px;
   }
   .ruby-composer-frame:has(.ruby-composer-tools:empty) .ruby-composer-text {
     padding-left: 12px;

@@ -6,11 +6,20 @@
 // Public knobs (docs/restyling.md): --ruby-dock-size, -gap, -padding, -radius, -icon-radius.
 // Each is only read, with today's value as the fallback, so an unset knob changes nothing.
 
+// Registered so dock.ts reads the derived radius as px.
+@property --dock-icon-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 12px;
+}
+
 .ruby-dock {
   --dock-max: var(--ruby-dock-size, 44px);
   --dock-gap: var(--ruby-dock-gap, 6px);
   --dock-pad-x: var(--ruby-dock-padding, 8px);
-  --dock-icon-r: var(--ruby-dock-icon-radius, 12px);
+  --dock-pad-y: 8px;
+  // Concentric with the tray at rest; the swell scales it with the icon.
+  --dock-icon-r: var(--ruby-dock-icon-radius, max(0px, calc(var(--r-card) - var(--dock-pad-y))));
   display: flex;
   container-type: inline-size;
   justify-content: center;
@@ -26,7 +35,7 @@
   display: flex;
   align-items: flex-end;
   gap: var(--dock-gap);
-  padding: 8px var(--dock-pad-x);
+  padding: var(--dock-pad-y) var(--dock-pad-x);
   border-radius: var(--ruby-dock-radius, var(--r-card));
 }
 

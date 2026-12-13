@@ -15,7 +15,7 @@ A set of slides in one place, moved by swipe, drag, arrow keys or buttons, in a 
 
 ## Use it when / not when
 
-- Use it for a few slides the user steps through: photos, cards, onboarding steps.
+- Use it for a few slides the user steps through: photos, cards, product tours.
 - Everything visible at once: a grid, not a carousel.
 - A loop that moves by itself with nothing to act on: [marquee](marquee.md).
 - Photos that open full screen: put a [lightbox](lightbox.md) trigger on each image.

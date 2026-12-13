@@ -553,11 +553,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
-  "onboarding-checklist": {
-    "id": "17823ec7",
-    "date": "2026-12-13",
-    "title": "Import components from one entry point per folder"
-  },
   "save-bar": {
     "id": "17823ec7",
     "date": "2026-12-13",
@@ -704,6 +699,11 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Restyle any component with --ruby-* variables"
   },
   "suggestions": {
+    "id": "6c933f42",
+    "date": "2026-12-13",
+    "title": "Restyle any component with --ruby-* variables"
+  },
+  "step-track": {
     "id": "6c933f42",
     "date": "2026-12-13",
     "title": "Restyle any component with --ruby-* variables"

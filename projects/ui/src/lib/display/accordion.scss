@@ -2,6 +2,7 @@
 
 // Accordion. At rest these rules hold the layout (gaps, heights, chevrons); while a
 // spring runs the component writes inline styles per frame and clears them when it settles.
+@use '../../../styles/tokens';
 //
 // Public knobs (docs/restyling.md): --ruby-accordion-row-height, -radius, -gap, -font-size. Each is
 // only read, with today's value as the fallback, so an unset knob changes nothing and a set one
@@ -12,7 +13,7 @@
   --split-gap: var(--ruby-accordion-gap, 10px);
   --r-item: var(--ruby-accordion-radius, var(--r-card));
   --inset: 4px;
-  --row-h: var(--ruby-accordion-row-height, calc(44px * var(--density)));
+  --row-h: var(--ruby-accordion-row-height, #{tokens.dense(44px)});
   --lead-w: 16px;
   --title: var(--ruby-accordion-font-size, 14px);
   display: block;
@@ -30,7 +31,7 @@
     --split-gap: var(--ruby-accordion-gap, 6px);
     --r-item: var(--ruby-accordion-radius, 14px);
     --inset: 3px;
-    --row-h: var(--ruby-accordion-row-height, calc(38px * var(--density)));
+    --row-h: var(--ruby-accordion-row-height, #{tokens.dense(38px)});
     --title: var(--ruby-accordion-font-size, 14px);
   }
 }

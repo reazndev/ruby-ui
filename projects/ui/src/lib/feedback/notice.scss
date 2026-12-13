@@ -39,9 +39,11 @@
 :host([data-variant='compact']) {
   gap: var(--ruby-inline-alert-gap, 8px);
   min-height: 36px;
-  padding: 4px 16px 4px 12px;
-  border-radius: var(--ruby-inline-alert-radius, var(--r));
-  &:has(.action:not(:empty)) { padding-right: 4px; }
+  --tray-pad: 4px;
+  padding: var(--tray-pad) 16px var(--tray-pad) 12px;
+  // Concentric with the action button inside: its pill corner plus the padding.
+  border-radius: var(--ruby-inline-alert-radius, calc(var(--r) + var(--tray-pad)));
+  &:has(.action:not(:empty)) { padding-right: var(--tray-pad); }
   .body { @include text.truncate; }
 }
 

@@ -23,7 +23,7 @@
   height: var(--bar-h);
   box-sizing: border-box;
   padding: var(--inset);
-  border-radius: var(--ruby-slider-radius, var(--r));
+  border-radius: var(--ruby-slider-radius, calc(var(--r) + var(--inset)));
 }
 .well:has(.thumb[data-focus-visible]) {
   --s-focus: 1;

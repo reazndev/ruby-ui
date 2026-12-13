@@ -65,7 +65,7 @@ import { injectRubyLabels } from '../services/labels';
       </button>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
-        <div rubyComboPanel [combo]="cb" [rows]="rows()" [loading]="loading()"
+        <div rubyComboPanel [rubyShape]="cup" rubyLayer="-2" [combo]="cb" [rows]="rows()" [loading]="loading()"
           [selection]="[value()]" [query]="query()">
         </div>
       </div>

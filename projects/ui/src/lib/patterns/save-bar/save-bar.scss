@@ -33,8 +33,9 @@
   align-items: center;
   gap: var(--ruby-save-bar-gap, 6px);
   max-width: 100%;
-  padding: var(--ruby-save-bar-padding, 6px 6px 6px 18px);
-  border-radius: var(--ruby-save-bar-radius, var(--r));
+  --tray-pad: 6px;
+  padding: var(--ruby-save-bar-padding, var(--tray-pad) var(--tray-pad) var(--tray-pad) 18px);
+  border-radius: var(--ruby-save-bar-radius, calc(var(--r) + var(--tray-pad)));
   color: var(--fg);
   font: 400 var(--ruby-save-bar-font-size, 13px)/1.3 var(--font);
   // Sinks back out to the bottom edge, then leaves the layout.

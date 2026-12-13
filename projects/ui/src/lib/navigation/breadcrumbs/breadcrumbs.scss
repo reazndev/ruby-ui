@@ -6,12 +6,13 @@
 // one wins at every screen width.
 
 .ruby-breadcrumbs {
+  --tray-pad: 3px;
   --crumb-h: var(--ruby-breadcrumbs-height, var(--h-sm));
   display: block;
   min-width: 0;
 
   @media (max-width: 639.98px) {
-    --crumb-h: var(--ruby-breadcrumbs-height, calc(var(--h-lg) - 6px));
+    --crumb-h: var(--ruby-breadcrumbs-height, calc(var(--h-lg) - 2 * var(--tray-pad)));
   }
 }
 
@@ -26,8 +27,8 @@
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  padding: 3px;
-  border-radius: var(--ruby-breadcrumbs-radius, var(--r));
+  padding: var(--tray-pad);
+  border-radius: var(--ruby-breadcrumbs-radius, calc(var(--r) + var(--tray-pad)));
   list-style: none;
 }
 

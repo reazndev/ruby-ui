@@ -5,7 +5,7 @@ classes: [RubyCombobox]
 selectors: [ruby-combobox]
 showcase: /combobox
 summary: A text field with a suggestion list that narrows as you type, for picking one value from a long list; reach for it when names must be searched
-layer: −1 field, +1 suggestion panel
+layer: −1 field, −2 suggestion well that slides out from under it
 related: [autocomplete, select, multi-select, listbox, chip]
 ---
 
@@ -88,8 +88,11 @@ There is one look. Behaviour is set by inputs:
 - While typing, the best match is active, so Enter picks it. With no match, Enter does nothing.
 - Focusing the field selects its text, so typing replaces the picked label.
 - No match shows "No results" as a status message.
-- Motion: the list opens from the field; the highlight slides between suggestions; matching
-  letters are bold. Durations follow the global speed.
+- The field's focus ring hides while the list is open; the highlighted suggestion shows where
+  focus is.
+- Motion: the suggestions are a sunken well as wide as the field that grows out from under it
+  (upward when there is no room below) and slides back on close. The highlight slides between
+  suggestions; matching letters are bold. Durations follow the global speed.
 
 ## Restyling
 

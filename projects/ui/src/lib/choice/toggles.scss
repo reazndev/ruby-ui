@@ -17,15 +17,17 @@
 }
 
 .ruby-toggles {
+  --tray-pad: 3px;
   // Items fill the tray minus its padding, so the tray is one control height.
-  --item-h: calc(var(--toggles-h) - 6px);
+  --item-h: calc(var(--h-md) - 2 * var(--tray-pad));
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
   max-width: 100%;
-  padding: 3px;
-  border-radius: calc(var(--toggles-r) + 3px);
+  padding: var(--tray-pad);
+  // Items keep --r; the tray grows by its padding so the corners stay concentric.
+  border-radius: calc(var(--r) + var(--tray-pad));
   vertical-align: middle;
   -webkit-tap-highlight-color: transparent;
 

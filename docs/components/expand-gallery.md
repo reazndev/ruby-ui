@@ -6,7 +6,7 @@ selectors: [ruby-expand-gallery]
 showcase: /gallery
 summary: A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus
 layer: −1 (the strips)
-related: [image, carousel, lightbox, pinch-off-player]
+related: [image, carousel, lightbox, slide-out-player]
 ---
 
 # Expand gallery

@@ -5,16 +5,21 @@
 // Public knobs (docs/restyling.md): --ruby-field-height, -padding, -gap, -radius, -font-size.
 @use '../../../styles/interactions';
 @use '../../../styles/text';
+@use '../../../styles/tokens';
 
 .ruby-field {
   --pad: var(--ruby-field-padding, 12px);
   --icon-gap: var(--ruby-field-gap, 8px);
+  --trail-inset: 5px;
   @include field-surface.frame(field);
   gap: var(--icon-gap);
   padding: 0 var(--pad);
 
-  // Keep the last control concentric with the end of the field.
-  &:has(> :is(button, .ruby-kbd):last-child) { padding-right: 5px; }
+  // Keep the last control concentric with the end of the field: a trailing button sits closer to
+  // the end so it looks centred in the pill's round cap, and a text button there keeps its corners
+  // concentric with the field's.
+  &:has(> :is(button, .ruby-kbd):last-child) { padding-right: var(--trail-inset); }
+  > button.ruby-btn:last-child:not(.ruby-btn-only-icon) { border-radius: max(0px, calc(var(--r) - var(--trail-inset))); }
   &:has(> .ruby-kbd:last-child) { padding-right: 8px; }
 
   // Multi-line: 20px corners, top-aligned items, height follows the textarea. A
@@ -27,7 +32,13 @@
     border-radius: var(--ruby-field-radius, var(--r-card));
     > ruby-icon { margin-top: 2px; }
   }
-  &:has(> .ruby-field-footer) { padding: 12px 8px 8px 16px; }
+  &:has(> .ruby-field-footer) {
+    --footer-pad: 8px;
+    padding: 12px var(--footer-pad) var(--footer-pad) 16px;
+  }
+  // Square icon buttons in the footer sit in the field's corner, so their corners stay concentric
+  // with it; round ones stay circles.
+  > .ruby-field-footer { --r-icon: max(0px, calc(var(--r-card) - var(--footer-pad, 0px))); }
 }
 
 .ruby-input,
@@ -96,7 +107,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-template-columns: minmax(0, 1fr);
-  height: var(--ruby-field-height, calc(48px * var(--density)));
+  height: var(--ruby-field-height, #{tokens.dense(48px)});
 
   // A leading icon takes the first column; trailing items fill implicit columns after the text.
   &:has(> ruby-icon ~ .ruby-input) { grid-template-columns: auto minmax(0, 1fr); }

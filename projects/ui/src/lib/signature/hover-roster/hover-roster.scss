@@ -88,12 +88,13 @@
   --size: var(--ruby-hover-roster-size, 32px);
   --grow: 56px;
   --face-r: var(--ruby-hover-roster-radius, 11px);
+  --tray-pad: 6px;
 
   .row {
     gap: var(--ruby-hover-roster-gap, 6px);
-    padding: 6px;
-    // Concentric with the faces: face radius plus the padding.
-    border-radius: calc(var(--face-r) + 6px);
+    padding: var(--tray-pad);
+    // Concentric with the faces.
+    border-radius: calc(var(--face-r) + var(--tray-pad));
   }
   .item[data-active] .face {
     width: var(--grow);

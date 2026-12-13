@@ -25,7 +25,7 @@ import {
   provideSelectState,
 } from 'ng-primitives/select';
 import { uniqueId } from 'ng-primitives/utils';
-import { RubyLayer, RubyShape } from '../foundations/shape';
+import { RubyLayer, RubyShape, cupShape } from '../foundations/shape';
 import { RubyField, RubyInput } from '../fields/field';
 import { RubySearch, RubySearchClear } from '../fields/search';
 import { RubyIcon } from '../icons/icon';
@@ -34,8 +34,7 @@ import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyFormControl, provideValueAccessor } from '../choice/form-control';
 import { RubyPickOption, isTypingKey, optionRows, typeahead } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
-import { RubyPickFloat } from './pick-float';
-import { restingOffset } from '../overlays/float';
+import { PICK_OFFSET, RubyPickFloat } from './pick-float';
 import { injectRubyLabels } from '../services/labels';
 
 /**
@@ -45,10 +44,10 @@ import { injectRubyLabels } from '../services/labels';
 export type RubySelectLook = 'field' | 'quiet';
 
 /**
- * A −1 field that opens a +1 list to pick one value, on ng-primitives select (arrows, Home/End,
- * Enter, Escape, focus return). The panel springs out of the trigger; one highlight slides
- * between rows; the check draws itself on the picked row. Type letters on the closed or open
- * select to jump to an option.
+ * A −1 field that opens a list to pick one value, on ng-primitives select (arrows, Home/End,
+ * Enter, Escape, focus return). The list is a sunken well that slides out from under the trigger;
+ * one highlight slides between rows; the picked row shows its label in bold. Type letters on the
+ * closed or open select to jump to an option.
  *
  *   <ruby-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
  *   <ruby-select search [options]="people" [(value)]="owner" placeholder="Owner" />
@@ -105,8 +104,8 @@ export type RubySelectLook = 'field' | 'quiet';
     }
     <ruby-icon class="ruby-select-chevron" [icon]="chevrons" />
 
-    <div *ngpSelectPortal ngpSelectDropdown [rubyPickFloat]="host" [class.ruby-pick-float-search]="search()" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
-      <div class="ruby-float-surface ruby-pick-surface" rubyShape rubyLayer="1">
+    <div *ngpSelectPortal ngpSelectDropdown [rubyPickFloat]="host" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
+      <div class="ruby-float-surface ruby-pick-surface" [rubyShape]="cup" rubyLayer="-2">
         <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
              the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
         @if (search()) {
@@ -160,12 +159,13 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
     disabled: this.isDisabled,
     compareWith: this.compareWith,
     placement: this.placement,
-    offset: signal(restingOffset(6)),
+    offset: signal(PICK_OFFSET),
     onValueChange: (value) => this.commit(value),
     onOpenChange: (open) => this.openChange.emit(open),
   });
   protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly chevrons = rubyChevronsUpDown;
+  protected readonly cup = cupShape;
   protected readonly searchIcon = rubySearch;
   protected readonly query = signal('');
   /** One id for both directives on the search input (ng-primitives input and select input). */

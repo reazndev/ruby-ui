@@ -1,5 +1,6 @@
 @use '../../../styles/interactions';
 @use '../../../styles/text';
+@use '../../../styles/tokens';
 
 // Public knobs (docs/restyling.md): --ruby-list-row-height, -row-radius, -padding, -gap, -font-size.
 // Each is only read, with today's value as the fallback, so an unset knob changes nothing.
@@ -33,7 +34,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   column-gap: 12px;
-  min-height: var(--ruby-list-row-height, calc(44px * var(--density)));
+  min-height: var(--ruby-list-row-height, #{tokens.dense(44px)});
   padding: 6px var(--ruby-list-padding, 12px);
   border: 0;
   border-radius: var(--ruby-list-row-radius, var(--row-r));

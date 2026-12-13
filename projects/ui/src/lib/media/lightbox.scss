@@ -46,8 +46,9 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px;
-  border-radius: var(--ruby-lightbox-radius, var(--r));
+  --tray-pad: 4px;
+  padding: var(--tray-pad);
+  border-radius: var(--ruby-lightbox-radius, calc(var(--r) + var(--tray-pad)));
 }
 .ruby-lightbox-count {
   display: inline-flex;

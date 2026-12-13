@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { RubyPinchPlayer, RubyPinchPlayerPaint } from '@reazndev/ruby-ui/signature';
+import { RubySlideOutPlayer, RubySlideOutPlayerPaint } from '@reazndev/ruby-ui/signature';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 const LENGTH = 214; // seconds
 
 @Component({
   selector: 'sc-sig-player-page',
-  imports: [SIG_IMPORTS, RubyPinchPlayer],
+  imports: [SIG_IMPORTS, RubySlideOutPlayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Pinch-off player" lede="The bar grows out of the button you pressed.">
+    <sc-page title="Slide-out player" lede="The bar slides out from under the button you pressed.">
       <sc-section title="Player">
         <div class="sig-controls">
           <ruby-segmented [value]="paint()" (valueChange)="paint.set($event ?? 'primary')" aria-label="Button paint">
@@ -24,20 +24,20 @@ const LENGTH = 214; // seconds
         </div>
         <div class="sig-tweak">
           <div class="sig-stage">
-            <ruby-pinch-player id="player-a" [buttonPaint]="paint()" [(playing)]="playing" [progress]="progress()" [time]="time()" [style.--bar.px]="bar()" />
+            <ruby-slide-out-player id="player-a" [buttonPaint]="paint()" [(playing)]="playing" [progress]="progress()" [time]="time()" [style.--bar.px]="bar()" />
           </div>
         </div>
       </sc-section>
       <sc-section title="Both paints">
-        <ruby-pinch-player id="player-cta" [(playing)]="b" [progress]="progress()" [time]="time()" />
-        <ruby-pinch-player id="player-b" buttonPaint="control" [(playing)]="c" [progress]="progress()" [time]="time()" />
+        <ruby-slide-out-player id="player-cta" [(playing)]="b" [progress]="progress()" [time]="time()" />
+        <ruby-slide-out-player id="player-b" buttonPaint="control" [(playing)]="c" [progress]="progress()" [time]="time()" />
       </sc-section>
     </sc-page>
   `,
   styles: [SIG_STYLES],
 })
 export class SigPlayerPage {
-  protected readonly paint = signal<RubyPinchPlayerPaint>('primary');
+  protected readonly paint = signal<RubySlideOutPlayerPaint>('primary');
   protected readonly bar = signal(220);
   protected readonly playing = signal(false);
   protected readonly b = signal(false);

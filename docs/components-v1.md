@@ -138,7 +138,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Breadcrumbs | Built `/breadcrumbs` | The path to the current page with overflow menu. | ng-primitives breadcrumbs | — | P1 | Collapsed middle goes into a menu. |
 | Pagination | Built `/pagination`; previous and next sit inside the tray | Page numbers with previous and next. | ng-primitives pagination | — | P1 | Active page uses sliding indicator. |
 | Stepper | Built `/stepper`; segment bars (`ruby-step-track`) | Steps of a multi-step flow with progress. | CDK stepper | — | P1 | Connector line fills with spring. |
-| Step track | Built `/stepper` | The row of segment bars that shows done, current and next steps. | Custom | — | P1 | `ruby-step-track`, used by the stepper and the onboarding checklist. |
+| Step track | Built `/step-track` | The row of segment bars that shows done, current and next steps. | Custom | — | P1 | `ruby-step-track`, the stepper's grooves on their own. |
 | Table of contents | Built `/table-of-contents` | In-page section links that track scroll. | Custom (IntersectionObserver) | — | P2 | Indicator slides along the list. |
 | Dock | Built `/dock` | A row of app icons that magnify near the cursor. | Custom | Cult UI dock | P2 | Magnifies by pointer distance on its own. Layer +2 tray. |
 | Instant navigation | Built; `provideRubyInstantNav()`, on in the showcase | Prefetches route code for visible links, and code plus data on hover, focus and press, so clicks render at once. | Angular router preloader (`PreloadingStrategy`) | Next.js instant navigation and prefetching | P1 | No visuals. Pairs with `[rubySkeleton]` for the instant shell. |
@@ -252,7 +252,6 @@ Directives that add motion to any element. All read the motion service and do no
 | Command menu | Built `/command-menu` | A ⌘K palette that searches actions and pages, with groups and nested pages. | ng-primitives combobox + dialog + CDK a11y (ActiveDescendantKeyManager) | cmdk (port command-score), Raycast | P1 | Layer +2. Sliding highlight; page change animates height. Needs hotkey service and virtual list. |
 | Settings section | Built `/settings-section`; options: `layout` stacked (default), aside | A titled group of settings rows. | Custom | Linear settings | P1 | Section on 0, rows on +1 card. |
 | Settings row | Built `/settings-section` | Label, description and one control on the right. | Custom | Linear settings | P1 | Takes switch, select, segmented control or button in a slot. |
-| Onboarding checklist | Example `/onboarding-checklist` | A list of first-use steps with progress. | Custom | Linear onboarding | P2 | Composes Step track, Progress and Collapsible. |
 | Auth form | Example `/auth` | Sign-in and sign-up layouts with OTP step. | Custom | — | P2 | Composes form field, OTP input, button. |
 | Theme and motion settings | Built `/appearance`; options: `look` tiles (default), compact | Controls for theme, font and motion speed. | Custom | sketch control bar | P1 | Dogfoods segmented control and the motion service. |
 | Save bar | Built `/save-bar` | A floating pill that appears when a form is dirty, with save and discard. | Custom | — | P1 | `ruby-save-bar`. |
@@ -269,7 +268,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | Hover roster | Built `/hover-roster`; options: `variant` display (default), tray, stack | An avatar row that shows the hot person's name with a letter roll. | `ruby-roster`, `ruby-letter-roll` | Uses the hover zone, so there is no dead zone between avatars. |
 | Expand gallery | Built `/gallery` | A row of image strips; the one under the pointer widens. | `ruby-expand-gallery` | The open strip carries a notched action button. |
 | Currency conversion | Example `/currency-conversion` | A currency converter with a swap button. | `ruby-number-field`, `ruby-sliding-number` | The example uses a fixed exchange rate. |
-| Pinch-off player | Built `/player`; optional call-to-action paint | A play button that pinches off into a progress bar. | `ruby-pinch-player` | The neck is a concave join from the shape engine. |
+| Slide-out player | Built `/player`; optional call-to-action paint | A play button that slides a sunken progress bar out from under itself. | `ruby-slide-out-player` | The pinch neck was replaced by the slide-out well on 2026-12-13. |
 | Shape clip | Built, no own page | Clips an element to its G2 shape path. | `[rubyShapeClip]` | Used by the pixel and showpiece pages. |
 
 ### Pixel effects
@@ -288,7 +287,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 
 | Component | Status | What it is | Selector | Notes |
 |---|---|---|---|---|
-| Preloaders | Built `/preloaders`; words (lifting curtain), counter `variant` corner (default), ring, rise | Intro screens: words and counter. | `ruby-words-preloader`, `ruby-counter-preloader`, `ruby-pixel-preloader` | |
+| Preloaders | Built `/preloaders`; counter `variant` corner (default), ring, rise. The words preloader was removed. | Intro screen: counter. | `ruby-counter-preloader`, `ruby-pixel-preloader` | |
 | Cursor trail | Built `/cursor`; options: `variant` photo (default), icon | Photos, icon chips or stamps that trail the pointer. | `ruby-cursor-trail` | |
 
 ### Smaller pieces

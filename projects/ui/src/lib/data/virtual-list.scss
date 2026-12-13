@@ -53,8 +53,9 @@ div.ruby-vlist-viewport { overflow: hidden; }
 }
 
 .ruby-vlist[data-look='well'] {
+  --tray-pad: 6px;
   box-sizing: border-box;
-  padding: 6px;
+  padding: var(--tray-pad);
 
   .ruby-vlist-well {
     position: absolute;
@@ -64,7 +65,7 @@ div.ruby-vlist-viewport { overflow: hidden; }
   }
   .ruby-vlist-viewport {
     --fade: 28px;
-    border-radius: calc(var(--r-card) - 6px);
+    border-radius: calc(var(--r-card) - var(--tray-pad));
   }
   .ruby-vlist-row { border-radius: var(--row-r); }
 }

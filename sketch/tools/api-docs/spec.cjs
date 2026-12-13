@@ -18,7 +18,7 @@ module.exports = [
  ['Button group', ['RubyButtonGroup'], []],
  ['Toggle button', ['RubyToggleButton'], []],
  ['Copy button', ['RubyCopyButton'], []],
- ['Toolbar', ['RubyToolbar', 'RubyToolbarItem'], []],
+ ['Toolbar', ['RubyToolbar', 'RubyToolbarItem', 'RubyToolbarGroup', 'RubyToolbarToggle'], []],
  ['Link', ['RubyLink'], []],
  ['Hold-to-confirm button', ['RubyHoldButton'], []],
  ['Floating action button', ['RubyFab'], []],
@@ -129,7 +129,7 @@ module.exports = [
  ['Compare slider', ['RubyCompare', 'RubyBefore', 'RubyAfter'], []],
  ['Marquee', ['RubyMarquee'], []],
  ['Expand gallery', ['RubyExpandGallery'], []],
- ['Pinch-off player', ['RubyPinchPlayer'], []],
+ ['Slide-out player', ['RubySlideOutPlayer'], []],
 ]],
 ['AI', [
  ['Prompt composer', ['RubyPromptComposer', 'RubyAttachment'], []],
@@ -169,7 +169,7 @@ module.exports = [
  ['Theme and motion settings', ['RubyAppearanceSettings'], []],
 ]],
 ['Showpieces', [
- ['Preloaders', ['RubyWordsPreloader', 'RubyCounterPreloader'], []],
+ ['Preloaders', ['RubyCounterPreloader'], []],
  ['Cursor', ['RubyCursor', 'RubyCursorLayer', 'RubyCursorTrail'], []],
  ['Morphing popover', ['RubyMorphPopover'], []],
  ['Morphing dialog', ['RubyMorphDialog'], []],

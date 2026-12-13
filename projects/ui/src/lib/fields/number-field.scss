@@ -16,6 +16,9 @@
   // Room between the well's edge and a raised button.
   --inset: 3px;
   --btn-h: calc(var(--ruby-number-field-height, var(--h-md)) - 2 * var(--inset));
+  // Concentric with the well: a circle while --r makes the well a pill. Capped at half the button
+  // height so the seam corners below keep their size.
+  --btn-r: max(0px, min(calc(var(--ruby-number-field-radius, var(--r)) - var(--inset)), calc(var(--btn-h) / 2)));
   @include field-surface.frame(number-field);
   gap: var(--ruby-number-field-gap, 8px);
   padding: 0 var(--inset);
@@ -73,7 +76,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: calc(var(--btn-h) / 2);
+  border-radius: var(--btn-r);
   background: none;
   color: var(--fg-2);
   cursor: pointer;
@@ -105,12 +108,12 @@
 }
 
 // The pill paints as one surface (`ruby-fuse` with `seam`); its buttons are paintless segments with
-// a hover fill, as in the button group. Each segment keeps a round radius for the pill ends.
+// a hover fill, as in the button group. Each segment keeps the pill's radius at its outer end.
 .ruby-nf-pair {
   position: relative;
   display: flex;
   flex: none;
-  border-radius: calc(var(--btn-h) / 2);
+  border-radius: var(--btn-r);
 
   @media (hover: hover) {
     &:has(.ruby-nf-seg[data-hover]:not([data-disabled])) .ruby-fuse-surface {
@@ -137,12 +140,12 @@
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: calc(var(--btn-h) / 2) 6px 6px calc(var(--btn-h) / 2);
+    border-radius: var(--btn-r) 6px 6px var(--btn-r);
     background: var(--hover-fill);
     opacity: 0;
     transition: opacity var(--t-hover) var(--ease-out);
   }
-  & + &::before { border-radius: 6px calc(var(--btn-h) / 2) calc(var(--btn-h) / 2) 6px; }
+  & + &::before { border-radius: 6px var(--btn-r) var(--btn-r) 6px; }
   &:is([data-hover], [data-press]):not([data-disabled])::before { opacity: 1; }
   > ruby-icon { position: relative; }
 }

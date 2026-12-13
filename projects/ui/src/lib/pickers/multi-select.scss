@@ -1,4 +1,5 @@
 // Multi-select: the field grows around its chips (`chips`), or shows a rolling count (`count`).
+@use '../../../styles/tokens';
 //
 // Public knobs (docs/restyling.md): --ruby-multi-select-width, -gap (between chips).
 .ruby-multi-select {
@@ -6,15 +7,22 @@
 }
 
 .ruby-multi-select[data-look='chips'] > .ruby-field {
+  // Chips keep --r and the field grows by its padding around them, capped at one row's pill so a
+  // field that wraps keeps its corners.
+  --tray-pad: 3px;
+  --tray-r: min(calc(var(--r) + var(--tray-pad)), calc(var(--h-md) / 2));
   flex-wrap: wrap;
   gap: var(--ruby-multi-select-gap, 4px);
   height: auto;
   min-height: var(--h-md);
-  padding: 3px 5px 3px 3px;
-  border-radius: calc(var(--h-md) / 2);
+  padding: var(--tray-pad) 5px var(--tray-pad) var(--tray-pad);
+  border-radius: var(--tray-r);
 
   > :is(.ruby-input, .ruby-chip) {
-    height: calc(var(--h-md) - 6px);
+    height: calc(var(--h-md) - 2 * var(--tray-pad));
+  }
+  > .ruby-chip {
+    border-radius: calc(var(--tray-r) - var(--tray-pad));
   }
   > .ruby-input {
     flex: 1 1 56px;
@@ -30,8 +38,8 @@
 .ruby-multi-count {
   display: inline-grid;
   place-items: center;
-  min-width: calc(22px * var(--density));
-  height: calc(22px * var(--density));
+  min-width: #{tokens.dense(22px)};
+  height: #{tokens.dense(22px)};
   padding: 0 7px;
   box-sizing: border-box;
   border-radius: var(--r);
