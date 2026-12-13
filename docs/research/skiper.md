@@ -22,7 +22,7 @@ Shared facts:
 - The site follows the system theme (`<html class="light|dark">`). 18, 52, 53 and 11 are fixed
   light demos; 8 is fixed dark.
 - Skiper's springs are bouncier than ours: 10–12% overshoot in 103 and 99, about 1% in 3 and 106.
-  Our `--ease-spring` (`springEasing(0.12)` in `sketch/src/shared.js`) overshoots only 0.3%.
+  Our `--ease-spring` (`springEasing` in `foundations/motion/spring.ts`) overshoots only 0.3%.
   With our formula, bounce 0.42 gives 10.7% overshoot peaking at 34% of the duration, which
   matches skiper103. Bounce 0.3 gives 4.6%.
 

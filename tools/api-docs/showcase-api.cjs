@@ -4,7 +4,7 @@ const ts = require('typescript');
 const { typeOf, defOf } = require('./members.cjs');
 const { parseFront } = require('./guides.cjs');
 const { out } = require('./api.json');
-const repo = path.resolve(__dirname, '../../..');
+const repo = path.resolve(__dirname, '../..');
 const guidesDir = path.join(repo, 'docs/components');
 const records = new Map(out.map((item) => [item.cls, item]));
 

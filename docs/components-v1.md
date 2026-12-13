@@ -1,9 +1,8 @@
 # Component inventory, v1
 The v1 list for the Angular + SCSS library. ng-primitives and the Angular CDK give behavior and
-accessibility; we write the visuals and motion. The look comes from the sketch in
-`sketch/` (see `docs/sketch.md`): warm off-white neutrals, ruby `#a50f18`, five elevation layers, pill
-controls, 20px cards, G2 corners from our SVG shape engine, inverted corners, and one global
-motion speed.
+accessibility; we write the visuals and motion. The look: warm off-white neutrals, ruby `#a50f18`,
+five elevation layers, pill controls, 20px cards, G2 corners from our SVG shape engine, inverted
+corners, and one global motion speed.
 
 **Layers** used in the Notes column: −1 field (wells and trays included), 0 ground, +1 raised, +2 float.
 **Priority:** P0 = others build on it, P1 = v1, P2 = nice for v1.
@@ -40,20 +39,20 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Design tokens | Built `/colors`; one status set (tomato danger) | SCSS maps that emit color, type, radius, spacing and layer CSS variables. | Custom | sketch `base.css`, `palette.*.css`, `layers.js` | P0 | Gray, ruby and status scales; radius `--r` (pill) and `--r-card` (20px). Needs status colors (see open questions). |
-| Theme service | Built `/appearance` | Sets light, dark or system on `<html data-theme>` and stores the choice. | Custom | sketch `initGlobalControls` | P0 | Signal for current theme. No layout shift between themes. |
-| Elevation layer directive | Built `/layers` | `[rubyLayer]` sets the `--s-*` paint bundle for a layer from −1 to +2. | Custom | sketch `shape.css` layer rules | P0 | Also exposes hover and pressed paint. Sketch has an extra card paint `s1`; decide if it is layer +1 or its own. |
-| Shape directive | Built `/shape` | `[rubyShape]` draws the element's surface as an SVG path with G2 corners. | Custom | sketch `shape.js` (figma-squircle algorithm, MIT) | P0 | Reads `border-radius` and `--smooth`; one shared ResizeObserver, redraws batched per frame. All paint stays in CSS. |
-| Shape kind registry | Built `/shape` | Lets a component register a geometry kind (points + radii) for the shape engine. | Custom | sketch `Shape.kinds` | P0 | Kinds ship as tree-shakable functions, not globals. |
-| Inverted corner kinds | Built `/shape` | Built-in kinds: `notch` (card cut around a corner button), `tabs` (panel joined to tab), `badge-notch` (cut around an icon badge). | Custom | sketch `shape.js`, `variants/toast.shape.js` | P0 | The signature shape. Later kinds: edge tab, inner cutout, speech tail. |
-| Motion service | Built `/motion` | Holds the global speed (Instant + 5 speeds), maps reduced motion to Instant, and exposes `ms()` and the spring easing. | Custom | sketch `--speed`, `springEasing()` | P0 | CSS `linear()` spring with a fallback ease. One signal, read by every effect. |
-| Interaction states | Built `/interactions` | Hover, press and focus-visible attributes on any element. | ng-primitives interactions | sketch button lift/press | P0 | Drives `:hover` lift and press sink on shaped elements; touch-safe press. |
-| Focus ring | Built `/interactions` | A shared focus outline that follows the shaped outline. | ng-primitives interactions (focus) | sketch `:focus-visible` | P0 | Pills and notches need the ring drawn by the shape engine, not `outline`. |
-| Icon | Built `/icons`; options: `morph` ease (default), spring, stagger | 16px stroke icon from a sprite, sized by font. | Custom | sketch `.ic`, `sprite.html` | P0 | Stroke 1.5, `currentColor`. Lucide and Hugeicons redrawn so any icon morphs into any other, one drawing per set (`icons.md`). |
+| Design tokens | Built `/colors`; one status set (tomato danger) | SCSS maps that emit color, type, radius, spacing and layer CSS variables. | Custom | `tools/tokens/` | P0 | Gray, ruby and status scales; radius `--r` (pill) and `--r-card` (20px). Needs status colors (see open questions). |
+| Theme service | Built `/appearance` | Sets light, dark or system on `<html data-theme>` and stores the choice. | Custom | — | P0 | Signal for current theme. No layout shift between themes. |
+| Elevation layer directive | Built `/layers` | `[rubyLayer]` sets the `--s-*` paint bundle for a layer from −1 to +2. | Custom | — | P0 | Also exposes hover and pressed paint. |
+| Shape directive | Built `/shape` | `[rubyShape]` draws the element's surface as an SVG path with G2 corners. | Custom | MIT) | P0 | Reads `border-radius` and `--smooth`; one shared ResizeObserver, redraws batched per frame. All paint stays in CSS. |
+| Shape kind registry | Built `/shape` | Lets a component register a geometry kind (points + radii) for the shape engine. | Custom | — | P0 | Kinds ship as tree-shakable functions, not globals. |
+| Inverted corner kinds | Built `/shape` | Built-in kinds: `notch` (card cut around a corner button), `tabs` (panel joined to tab), `badge-notch` (cut around an icon badge). | Custom | `variants/toast.shape.js` | P0 | The signature shape. Later kinds: edge tab, inner cutout, speech tail. |
+| Motion service | Built `/motion` | Holds the global speed (Instant + 5 speeds), maps reduced motion to Instant, and exposes `ms()` and the spring easing. | Custom | `springEasing()` | P0 | CSS `linear()` spring with a fallback ease. One signal, read by every effect. |
+| Interaction states | Built `/interactions` | Hover, press and focus-visible attributes on any element. | ng-primitives interactions | — | P0 | Drives `:hover` lift and press sink on shaped elements; touch-safe press. |
+| Focus ring | Built `/interactions` | A shared focus outline that follows the shaped outline. | ng-primitives interactions (focus) | — | P0 | Pills and notches need the ring drawn by the shape engine, not `outline`. |
+| Icon | Built `/icons`; options: `morph` ease (default), spring, stagger | 16px stroke icon from a sprite, sized by font. | Custom | `sprite.html` | P0 | Stroke 1.5, `currentColor`. Lucide and Hugeicons redrawn so any icon morphs into any other, one drawing per set (`icons.md`). |
 | Overlay host | Built `/popover` | One portal and positioning layer for all floating UI, with a z-index scale. | ng-primitives portal + CDK overlay | — | P0 | ng-primitives' floating-ui for every float (`decisions.md`). `provideRubyOverlays({ scrollBehavior })` sets scroll behaviour app-wide. |
-| Sliding indicator | Built `/sliding-indicator` | A thumb that springs to the active item's box; shared by segmented control, tabs, nav, toggle group, toolbar tooltip. | Custom | sketch `placeThumb`, `placeTabIndicator` | P0 | Snaps without animation on first layout and resize. |
+| Sliding indicator | Built `/sliding-indicator` | A thumb that springs to the active item's box; shared by segmented control, tabs, nav, toggle group, toolbar tooltip. | Custom | `placeTabIndicator` | P0 | Snaps without animation on first layout and resize. |
 | Fuse | Built `/fuse` | One shape for neighbouring items that are "on", with concave joins; runs spring as items turn on, off, reorder or leave. | Custom (`foundations/fuse`) | Toggle group B "Fused runs" | P0 | `ruby-fuse`. Used by toggle group, rating, toolbar, selectable list, number field and table pills. Paint `control`, `surface`, `primary`, `tint` or `none`. |
-| Kbd | Built `/kbd` | A key hint chip, for shortcuts in menus, tooltips and fields. | Custom | sketch `kbd` | P1 | Layer +1 (raised keycaps). Shows ⌘ or Ctrl by platform. |
+| Kbd | Built `/kbd` | A key hint chip, for shortcuts in menus, tooltips and fields. | Custom | — | P1 | Layer +1 (raised keycaps). Shows ⌘ or Ctrl by platform. |
 | Hotkey service | Built `/command-menu` | Registers keyboard shortcuts with scopes so overlays can take priority. | Custom | Linear, Raycast | P1 | Feeds Kbd labels, command menu and toolbar. |
 | Live announcer | Built `/services` | Polite and assertive screen reader announcements. | CDK a11y (LiveAnnouncer) | — | P1 | Used by toasts, sliding number, async buttons. |
 | Breakpoints | Built `/services` | Signals for viewport size and pointer type. | CDK layout | — | P1 | Drives drawer vs popover and dialog vs sheet on mobile. |
@@ -63,11 +62,11 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Button | Built `/button`; options: `variant` secondary (default, quiet fill), primary, danger, raised, ghost | Primary, secondary, ghost and danger buttons in sm, md and lg. | ng-primitives button | sketch `.btn` | P0 | Primary uses the ruby paint; secondary +1; ghost has hover fill only. Pill shape. Loading state swaps label for spinner without width change. |
-| Icon button | Built `/icon-button`; ghost G2 square by default, `variant="raised" round` for the raised circle | A square or round button with only an icon and an accessible label. | ng-primitives button | sketch `.ibtn` | P0 | Requires `aria-label`; pairs with tooltip. |
-| Split button | Built `/split-button` | A primary action joined to a menu toggle. | ng-primitives button + menu | sketch `.split` | P1 | Inner seam could use a small concave join. |
+| Button | Built `/button`; options: `variant` secondary (default, quiet fill), primary, danger, raised, ghost | Primary, secondary, ghost and danger buttons in sm, md and lg. | ng-primitives button | — | P0 | Primary uses the ruby paint; secondary +1; ghost has hover fill only. Pill shape. Loading state swaps label for spinner without width change. |
+| Icon button | Built `/icon-button`; ghost G2 square by default, `variant="raised" round` for the raised circle | A square or round button with only an icon and an accessible label. | ng-primitives button | — | P0 | Requires `aria-label`; pairs with tooltip. |
+| Split button | Built `/split-button` | A primary action joined to a menu toggle. | ng-primitives button + menu | — | P1 | Inner seam could use a small concave join. |
 | Button group | Built `/button-group` | Buttons joined into one pill with shared outer corners. | Custom | Linear toolbar groups | P1 | Shape engine draws one outline for the group. |
-| Toggle button | Built `/toggle-button` | A button that stays pressed. | ng-primitives toggle | sketch `.chip[aria-pressed]` | P1 | Off = ghost, on = +1. |
+| Toggle button | Built `/toggle-button` | A button that stays pressed. | ng-primitives toggle | — | P1 | Off = ghost, on = +1. |
 | Copy button | Built `/copy-button`; icon morph when icon-only, label swap when it has text (picked from its content) | Copies text and morphs its icon to a check. | CDK clipboard | Animate UI copy button (reimplement) | P1 | Uses icon cross-fade effect. |
 | Toolbar | Built `/toolbar`; neighbouring buttons fuse (`ruby-fuse`) | A row of grouped controls with arrow-key focus. | ng-primitives toolbar | Figma toolbar | P1 | Enable `tooltips` for message actions. |
 | Link | Built `/link` | An inline or standalone text link with an underline on hover. | Custom | Linear | P1 | External-link icon option. |
@@ -78,17 +77,17 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Form field | Built `/form-field` | Label, control, help text and error message wired together. | ng-primitives form-field | sketch `.fieldset` | P0 | Error text animates height. Works with signal forms and reactive forms. |
-| Text input | Built `/input`; options: `variant` well (default), floating | A single-line text field with optional leading icon and trailing slot. | ng-primitives input | sketch `.field` | P0 | Layer −1. Focus ring follows the pill. |
+| Form field | Built `/form-field` | Label, control, help text and error message wired together. | ng-primitives form-field | — | P0 | Error text animates height. Works with signal forms and reactive forms. |
+| Text input | Built `/input`; options: `variant` well (default), floating | A single-line text field with optional leading icon and trailing slot. | ng-primitives input | — | P0 | Layer −1. Focus ring follows the pill. |
 | Textarea | Built `/textarea`; growing well (default) or a footer row with actions | A multi-line field that grows with content. | ng-primitives textarea | — | P1 | Layer −1; 20px corners, not pill. Auto-height uses the animate-height effect. |
-| Search field | Built `/search-field` | A search input with clear button and shortcut hint. | ng-primitives search | sketch search field with `⌘K` | P1 | Clear button fades in when there is text. |
+| Search field | Built `/search-field` | A search input with clear button and shortcut hint. | ng-primitives search | — | P1 | Clear button fades in when there is text. |
 | Password field | Built `/password-field` | A password input with a show/hide toggle. | ng-primitives password | — | P1 | Eye icon morph. |
 | Number field | Built `/number-field`; options: `buttons` split (default), start, end | A numeric input with step buttons and keyboard stepping. | ng-primitives number-field | NumberFlow (digits roll) | P1 | Step buttons can sit in an inverted-corner pocket at the field's end. |
 | OTP input | Built `/otp-input` | Separate boxes for a one-time code with paste support. | ng-primitives input-otp | — | P1 | Each cell layer −1; filled cell pops with spring. |
 | Checkbox | Built `/checkbox` | A checkbox with an animated check stroke and indeterminate state. | ng-primitives checkbox | — | P0 | Checked = ruby paint. Path draw scales with speed. |
 | Radio group | Built `/radio-group` | A set of radios with roving focus. | ng-primitives radio | — | P1 | Dot springs in. Card variant uses +1 cards. |
-| Switch | Built `/switch` | An on/off toggle with a sliding knob. | ng-primitives switch | sketch `.switch` | P0 | Track −1, knob +1, on = ruby. Knob stretches on press. |
-| Segmented control | Built `/segmented-control` | Pick one of a few options with a sliding thumb. | ng-primitives toggle-group (single) | sketch `.seg` | P0 | Track −1, thumb +1. Uses the sliding indicator. |
+| Switch | Built `/switch` | An on/off toggle with a sliding knob. | ng-primitives switch | — | P0 | Track −1, knob +1, on = ruby. Knob stretches on press. |
+| Segmented control | Built `/segmented-control` | Pick one of a few options with a sliding thumb. | ng-primitives toggle-group (single) | — | P0 | Track −1, thumb +1. Uses the sliding indicator. |
 | Toggle group | Built `/toggle-group`; fused runs (`ruby-fuse`) | Pick several options from a row of toggles. | ng-primitives toggle-group | — | P1 | Shares segmented control styles. |
 | Slider | Built `/slider`; value bar with a rolling number; range slider shows tips while dragging | A single or range slider with a value tooltip. | ng-primitives slider | — | P1 | Track −1, fill ruby, thumb +1. Thumb grows on press. |
 | Rating | Built `/rating`; filled pills fuse (`ruby-fuse`) | A star or custom-icon rating input. | ng-primitives rating | — | P2 | Hover preview, pop on select. |
@@ -100,7 +99,7 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Listbox | Built `/listbox`; options: `look` raised (default), pill | A selectable list with keyboard navigation; base for select and combobox. | ng-primitives listbox | sketch `.menu` items | P0 | Highlight is a sliding indicator, not per-item fill. |
+| Listbox | Built `/listbox`; options: `look` raised (default), pill | A selectable list with keyboard navigation; base for select and combobox. | ng-primitives listbox | — | P0 | Highlight is a sliding indicator, not per-item fill. |
 | Select | Built `/select`; optional `search` in the popover | A button that opens a list to pick one value. | ng-primitives select | Linear select | P1 | Trigger +1 pill, panel +2. Panel scales from the trigger. |
 | Autocomplete | Built `/autocomplete` | Free text with optional suggestions. | ng-primitives combobox | | P1 | Keeps unlisted values. |
 | Combobox | Built `/combobox` | A text field with a filtered list of suggestions. | ng-primitives combobox | cmdk filtering | P1 | Uses command-score for ranking. |
@@ -116,8 +115,8 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
 | Popover | Built `/popover` | A floating panel anchored to a trigger. | ng-primitives popover | — | P0 | Layer +2. Scales from the anchor side with spring. Optional arrow drawn as a convex bump by the shape engine. |
-| Tooltip | Built `/tooltip`; rich option with `rubyTooltipDescription` | A short dark label on hover or focus, with shortcut hint. | ng-primitives tooltip | sketch `.tip` | P0 | Inverted paint (gray-1000). Delay group so moving between triggers is instant. |
-| Menu | Built `/menu`; submenus fuse into the parent surface | A dropdown list of actions with submenus, icons and shortcuts. | ng-primitives menu | sketch `.menu` | P0 | Layer +2. Sliding highlight. Submenu opens on hover intent. |
+| Tooltip | Built `/tooltip`; rich option with `rubyTooltipDescription` | A short dark label on hover or focus, with shortcut hint. | ng-primitives tooltip | — | P0 | Inverted paint (gray-1000). Delay group so moving between triggers is instant. |
+| Menu | Built `/menu`; submenus fuse into the parent surface | A dropdown list of actions with submenus, icons and shortcuts. | ng-primitives menu | — | P0 | Layer +2. Sliding highlight. Submenu opens on hover intent. |
 | Context menu | Built `/context-menu` | A menu opened by right-click or long press. | ng-primitives context-menu | — | P1 | Shares menu styles. |
 | Dialog | Built `/dialog`; morphs from its trigger | A modal panel with focus trap and backdrop. | ng-primitives dialog | — | P1 | Layer +2, 20px corners. Enters with scale + fade; backdrop blur. |
 | Alert dialog | Built `/dialog` | A dialog that asks to confirm a risky action. | ng-primitives dialog (role alertdialog) | — | P1 | Primary action on the right; danger variant. |
@@ -125,13 +124,13 @@ After step 7, P1 rows in different areas can be built in parallel.
 | Hover card | Built `/hover-card`; options: `arrow` true (default), false | A preview card shown on hover over a link or avatar. | ng-primitives preview-card | — | P2 | Layer +2. |
 | Morphing popover | Built `/morphing-popover`; options: `variant` pill (default), corner | A trigger that grows into its popover. | ng-primitives popover + layout transition | Motion Primitives morphing popover | P2 | Depends on FLIP effect and shape engine animating radius. |
 | Morphing dialog | Built `/morphing-dialog`; options: `variant` stack (default), split | A card that expands into a full dialog. | ng-primitives dialog + layout transition | Motion Primitives morphing dialog | P2 | Used by project showcase. |
-| Toaster | Built `/toast` | A stack of toasts that expands on hover and dismisses by swipe. | ng-primitives toast | Sonner (MIT), sketch `toaster` | P0 | One-line pills with a status glyph. Layer +2. |
+| Toaster | Built `/toast` | A stack of toasts that expands on hover and dismisses by swipe. | ng-primitives toast | Sonner (MIT) | P0 | One-line pills with a status glyph. Layer +2. |
 
 ## Navigation
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Tabs (joined) | Built `/tabs`; options: `variant` well (default) | Tabs where the active tab melts into its panel. | ng-primitives tabs | sketch `.tabs-wrap` | P1 | Signature inverted corner (`tabs` kind). Panel content cross-fades. |
+| Tabs (joined) | Built `/tabs`; options: `variant` well (default) | Tabs where the active tab melts into its panel. | ng-primitives tabs | — | P1 | Signature inverted corner (`tabs` kind). Panel content cross-fades. |
 | Tabs (pill and ghost) | Built `/tabs`; options: `variant` pill, ghost | Lighter tab styles with a sliding indicator. | ng-primitives tabs | Linear, Vercel | P1 | Uses sliding indicator. |
 | Navigation menu | Built `/navigation-menu`; options: `variant` slide (default), morph | A top nav with dropdown panels that slide between items. | ng-primitives navigation-menu | Stripe/Radix nav menu | P1 | One panel that resizes and slides between triggers. |
 | Sidebar | Built `/sidebar` | A collapsible app sidebar with sections and active item. | Custom (ng-primitives roving-focus + collapsible) | Linear sidebar | P1 | Active item +1 with a concave join to the content edge (optional). |
@@ -160,16 +159,16 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Table | Built `/table`; options: `look` lines (default), panel, pills | A data table with sticky header, sorting and row selection. | CDK table | sketch `.tbl` | P1 | Tabular numbers; row lines from `--row-line`. Sits on 0 or inside a panel. |
+| Table | Built `/table`; options: `look` lines (default), panel, pills | A data table with sticky header, sorting and row selection. | CDK table | — | P1 | Tabular numbers; row lines from `--row-line`. Sits on 0 or inside a panel. |
 | Badge | Built `/badge` | A small count or status label. | Custom | — | P1 | Numbers use sliding number. Status colors needed. |
-| Chip | Built `/chip`; options: `variant` sunken (default), raised, tint | A compact label, filter or removable tag. | ng-primitives toggle (filter) / Custom | sketch `.chip` | P1 | Pill; removable variant animates out. |
+| Chip | Built `/chip`; options: `variant` sunken (default), raised, tint | A compact label, filter or removable tag. | ng-primitives toggle (filter) / Custom | — | P1 | Pill; removable variant animates out. |
 | Avatar | Built `/avatar`; inverted ring cuts the content | A user image with initials fallback and status dot. | ng-primitives avatar | — | P1 | Status dot sits in a `badge-notch` style cutout. |
 | Avatar group | Built `/avatar`; fans out on hover, names in tooltips | Overlapping avatars with a "+n" count. | ng-primitives avatar | — | P2 | Each avatar cut around its neighbor (inverted ring). |
-| Stat card | Example `/stat-card` | A metric with label, value and trend. | Custom | sketch notch card | P1 | Value uses sliding number; optional notch around a corner action. |
+| Stat card | Example `/stat-card` | A metric with label, value and trend. | Custom | — | P1 | Value uses sliding number; optional notch around a corner action. |
 | Progress | Built `/progress`; options: `variant` bar (default), ring | A linear or circular progress indicator. | ng-primitives progress | — | P1 | Track −1, fill ruby; indeterminate shimmer. |
 | Meter | Built `/meter`; options: `variant` bar (default), gauge | A gauge for a known range, such as quota used. | ng-primitives meter | — | P1 | Thresholds change fill color. |
-| Code block | Built `/code-block` | Highlighted code with copy button and file name tab. | Custom (Shiki or existing highlighter) | sketch diff panel | P1 | File name tab joins the block with an inverted corner. Layer −1. |
-| Diff view | Built `/diff-view` | Added and removed lines with gutters. | Custom | sketch `.diff` | P2 | Shares code block styles. |
+| Code block | Built `/code-block` | Highlighted code with copy button and file name tab. | Custom (Shiki or existing highlighter) | — | P1 | File name tab joins the block with an inverted corner. Layer −1. |
+| Diff view | Built `/diff-view` | Added and removed lines with gutters. | Custom | — | P2 | Shares code block styles. |
 | Timeline | Built `/timeline`; options: `look` badges (default), rail | A vertical list of dated events. | Custom | Linear activity | P2 | Connector line, entrance stagger. |
 | Sparkline | Built `/sparkline` | A tiny inline trend chart. | Custom (SVG) | — | P2 | Draw-in path scales with speed. |
 
@@ -177,22 +176,22 @@ After step 7, P1 rows in different areas can be built in parallel.
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Surface | Built `/surface` | A shaped box on any layer (−2 to +1). Use −1 for a well. | Custom | sketch `.lt` | P0 | The generic wrapper; most components compose it. |
-| Card | Built `/card`; options: `layer` −1 (default), 0 | A 20px-corner panel with header, body and footer slots. | Custom | sketch `.stage` | P0 | Clickable cards push in on press. |
-| Notch card | Built `/card` | A card with its corner cut around a corner button. | Custom | sketch `.notch-card` | P1 | `notch` kind; button sits in the notch with an even gap. |
+| Surface | Built `/surface` | A shaped box on any layer (−2 to +1). Use −1 for a well. | Custom | — | P0 | The generic wrapper; most components compose it. |
+| Card | Built `/card`; options: `layer` −1 (default), 0 | A 20px-corner panel with header, body and footer slots. | Custom | — | P0 | Clickable cards push in on press. |
+| Notch card | Built `/card` | A card with its corner cut around a corner button. | Custom | — | P1 | `notch` kind; button sits in the notch with an even gap. |
 | Stack, cluster, grid | Built `/stack` | Layout primitives for vertical, wrapping and grid spacing. | Custom | — | P0 | Spacing from tokens; density knob scales gaps. |
 | Separator | Built `/separator` | A horizontal or vertical divider. | ng-primitives separator | — | P1 | Use rarely; spacing first. |
 | Scroll fade | Built `/scroll-area` | Fades a scroller's edges where more content hides; each fade grows with the distance left, up to 28px. | Custom (`layout/scroll-fade.ts`) | — | P1 | `[rubyScrollFade]` (`"x"` or `"y"`). The scroll area, option lists, tab rows and dialogs use it. |
 | Scroll area | Built `/scroll-area`; options: `edge` fade (default), blur, none | A scroll container with subtle scrollbars that show while scrolling. | Custom | repo commit `ab34397` | P1 | Reuse the portfolio's current scrollbar behavior. Edge fade with progressive blur option. |
 | Aspect frame | Built `/aspect-frame`; plain G2 frame (default) or a shape with a corner action | Holds media at a fixed ratio with corner shape. | Custom | `cover:` 7:5 covers | P1 | Clips media to the G2 path. |
 | Split pane | Built `/split-pane`; size readout while dragging, optional `snaps` with `ticks` | Two panes with a draggable divider. | Custom (ng-primitives resize) | — | P2 | Divider handle is a −1 pill. |
-| Section | Built `/section`; options: `layout` stacked (default), aside | A page section with heading, description and content. | Custom | sketch `.sec-head` | P1 | Type and spacing only. |
+| Section | Built `/section`; options: `layout` stacked (default), aside | A page section with heading, description and content. | Custom | — | P1 | Type and spacing only. |
 
 ## Feedback and status
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Toast | Built `/toast` | One notification: status glyph, one line and an action. | ng-primitives toast | Sonner, sketch `.toast` | P0 | Shown by the toaster. Pill shape. |
+| Toast | Built `/toast` | One notification: status glyph, one line and an action. | ng-primitives toast | Sonner | P0 | Shown by the toaster. Pill shape. |
 | Banner | Built `/banner` | A full-width message at the top of a page or panel. | Custom | — | P1 | Info, success, warning, danger. Dismiss collapses height. |
 | Inline alert | Built `/inline-alert`; options: `variant` block (default), compact | A message box inside content. | Custom | — | P1 | Layer −1 with a colored icon; no colored border. |
 | Spinner | Built `/spinner` | A small loading indicator. | Custom | — | P0 | Used inside buttons and fields. Respects Instant (static dots). |
@@ -229,9 +228,9 @@ Directives that add motion to any element. All read the motion service and do no
 
 | Component | Status | What it is | Base | Visual/motion reference | Priority | Notes |
 |---|---|---|---|---|---|---|
-| Sliding number | Built `/sliding-number` | Digits roll to a new value, column by column. | Custom | sketch `slidingNumber`, Motion Primitives sliding number | P0 | Already in the sketch; used by stat card, badge, number field. |
+| Sliding number | Built `/sliding-number` | Digits roll to a new value, column by column. | Custom | Motion Primitives sliding number | P0 | Used by stat card, badge, number field. |
 | Number flow | Merged into sliding number | Animated number formatting with locale, units and sign changes. | Custom | NumberFlow | P2 | Sliding number now keys digits by place and cross-fades symbols, so one component covers both. |
-| Text loop | Built `/text-loop` | Cycles through a list of words in place. | Custom | Motion Primitives text loop | P1 | Sketch hero `.loop`. Width animates between words. |
+| Text loop | Built `/text-loop` | Cycles through a list of words in place. | Custom | Motion Primitives text loop | P1 | Width animates between words. |
 | Text shimmer | Built `/text-shimmer` | A light sweep across text for loading labels. | Custom | Motion Primitives text shimmer | P1 | Used by reasoning block and AI "thinking". |
 | Text reveal | Built `/text-scramble` | Splits text into words or lines and reveals them in sequence. | Custom | Motion Primitives text effect | P2 | Screen readers read the whole string. |
 | Text scramble | Built `/text-scramble` | Characters scramble before settling on the final text. | Custom | Motion Primitives text scramble | P2 | — |
@@ -253,7 +252,7 @@ Directives that add motion to any element. All read the motion service and do no
 | Settings section | Built `/settings-section`; options: `layout` stacked (default), aside | A titled group of settings rows. | Custom | Linear settings | P1 | Section on 0, rows on +1 card. |
 | Settings row | Built `/settings-section` | Label, description and one control on the right. | Custom | Linear settings | P1 | Takes switch, select, segmented control or button in a slot. |
 | Auth form | Example `/auth` | Sign-in and sign-up layouts with OTP step. | Custom | — | P2 | Composes form field, OTP input, button. |
-| Theme and motion settings | Built `/appearance`; options: `look` tiles (default), compact | Controls for theme, font and motion speed. | Custom | sketch control bar | P1 | Dogfoods segmented control and the motion service. |
+| Theme and motion settings | Built `/appearance`; options: `look` tiles (default), compact | Controls for theme, font and motion speed. | Custom | — | P1 | Dogfoods segmented control and the motion service. |
 | Save bar | Built `/save-bar` | A floating pill that appears when a form is dirty, with save and discard. | Custom | — | P1 | `ruby-save-bar`. |
 
 ## Added during the night run and the picks

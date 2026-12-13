@@ -1,6 +1,6 @@
-const ts = require(require('path').join(__dirname, '../../../node_modules/typescript'));
+const ts = require(require('path').join(__dirname, '../../node_modules/typescript'));
 const fs = require('fs'), path = require('path');
-const root = require('path').join(__dirname, '../../../projects/ui/src/lib');
+const root = require('path').join(__dirname, '../../projects/ui/src/lib');
 const files = [];
 (function walk(d){ for (const f of fs.readdirSync(d)) { const p = path.join(d,f); if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.ts') && !p.endsWith('.spec.ts')) files.push(p); } })(root);
 const aliases = {};

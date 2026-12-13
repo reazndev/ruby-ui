@@ -14,7 +14,7 @@
 //
 // Without a Component trailer, changed files map to components through the guides. Commits made
 // before the convention get their title, text and components from notes.json.
-import { showcaseRoutes } from '../../sketch/tools/api-docs/guides.cjs';
+import { showcaseRoutes } from '../api-docs/guides.cjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

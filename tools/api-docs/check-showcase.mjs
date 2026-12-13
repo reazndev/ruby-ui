@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../../../', import.meta.url));
+const root = fileURLToPath(new URL('../../', import.meta.url));
 const docs = JSON.parse(fs.readFileSync(path.join(root, 'projects/showcase/public/component-docs.json')));
 const dir = fs.mkdtempSync(path.join(root, '.docs-check-'));
 try {
