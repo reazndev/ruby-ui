@@ -106,12 +106,14 @@ export class RubyCalendarRow {
       }
     </div>
     <div class="ruby-cal-viewport" #viewport>
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- delegated clicks from the day buttons; ng-primitives handles their keys -->
       <div class="ruby-cal-grid" ngpDatePickerGrid #grid (pointerover)="hoverDay($event)" (pointerleave)="hover.set(null)" (click)="pick($event)" (animationend)="picked($event)">
         <div *ngpDatePickerRowRender rubyCalendarRow>
           @if (isRange) {
             <ruby-range-band />
           }
           <div class="ruby-cal-cell" *ngpDatePickerCellRender="let date" ngpDatePickerCell>
+            <!-- eslint-disable-next-line @angular-eslint/template/no-autofocus -- opt-in focus on the picked day when a popup calendar opens -->
             <button type="button" class="ruby-cal-day" ngpDatePickerDateButton [attr.data-date]="date.getTime()" [attr.autofocus]="autofocus() && isFocused(date) ? '' : null">{{ date.getDate() }}</button>
           </div>
         </div>

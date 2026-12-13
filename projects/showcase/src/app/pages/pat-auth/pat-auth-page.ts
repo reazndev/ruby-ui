@@ -39,7 +39,7 @@ function demo(surface: ScAuthSurface, label: string): Demo {
                 [error]="d.error()"
                 (requestCode)="send(d)"
                 (verify)="check(d, $event.code)"
-              ></app-auth-form>
+              />
             </sc-version>
           }
         </sc-versions>

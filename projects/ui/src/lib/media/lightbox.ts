@@ -118,6 +118,7 @@ export class RubyLightboxGroup {
 host: { class: 'ruby-lightbox', 'data-theme': 'dark' },
   template: `
     <div #backdrop class="ruby-lightbox-backdrop"></div>
+    <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- the dialog holds focus; a stage click is the pointer version of Escape -->
     <div
       class="ruby-lightbox-stage"
       ngpDialog

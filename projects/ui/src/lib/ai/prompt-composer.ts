@@ -83,6 +83,7 @@ const NOTCH = cornerNotchShape('bottom-right');
     '(drop)': 'onDrop($event)',
   },
   template: `
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- pointer shortcut to the textarea, which is in the tab order -->
     <div
       class="ruby-composer-frame"
       [rubyShape]="layout() === 'tray' ? notch : ''"

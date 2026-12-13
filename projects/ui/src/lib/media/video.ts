@@ -78,6 +78,7 @@ const clock = (s: number) => {
         >
           <div class="ruby-video-track" ngpSliderTrack>
             <div class="ruby-video-fill" ngpSliderRange></div>
+            <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- ngpSliderThumb makes it focusable -->
             <span
               class="ruby-video-thumb"
               ngpSliderThumb

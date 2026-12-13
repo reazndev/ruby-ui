@@ -220,6 +220,7 @@ export type RubySidebarMobile = 'drawer' | 'rail';
       @if (drawer()) {
         <div class="ruby-side-scrim" aria-hidden="true" [style.opacity]="scrimShown()" (click)="setOpen(false)"></div>
       }
+      <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- swipe-to-close gesture; Escape and the links cover the keyboard -->
       <aside
         #aside
         class="ruby-side"
@@ -240,6 +241,7 @@ export type RubySidebarMobile = 'drawer' | 'rail';
           }
         </div>
         <ng-content select="[rubySidebarTop]" />
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- delegated clicks from the links inside, which are focusable -->
         <nav
           class="ruby-side-nav"
           rubyScrollFade="y"

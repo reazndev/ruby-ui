@@ -63,6 +63,7 @@ function isEditable(target: EventTarget | null): boolean {
 
 /** Showcase shell: the library sidebar with a filterable list of pages (a drawer on phones), and theme and motion controls. */
 @Component({
+  // eslint-disable-next-line @angular-eslint/component-selector -- index.html mounts <ruby-root>
   selector: 'ruby-root',
   imports: [
     RouterOutlet,

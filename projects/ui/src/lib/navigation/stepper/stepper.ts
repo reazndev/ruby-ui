@@ -54,6 +54,7 @@ export class RubyStep extends CdkStep {}
   styleUrl: './stepper.scss',
   providers: [{ provide: CdkStepper, useExisting: RubyStepper }],
   template: `
+    <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- roving focus on the tabs inside -->
     <div class="ruby-steps-head" role="tablist" aria-orientation="horizontal" [attr.aria-label]="label()" (keydown)="_onKeydown($event)">
       @for (step of steps; track step; let i = $index) {
         <button
@@ -112,7 +113,10 @@ export class RubyStepper extends CdkStepper implements AfterContentInit {
   /** Emits when the user presses Finish on the last step. */
   readonly finish = output<void>();
 
+  // CdkStepper reads these as QueryLists, so they stay decorator queries.
+  // eslint-disable-next-line @angular-eslint/prefer-signals
   @ContentChildren(RubyStep, { descendants: true }) override _steps: QueryList<RubyStep> = undefined!;
+  // eslint-disable-next-line @angular-eslint/prefer-signals
   @ViewChildren(CdkStepHeader) override _stepHeader: QueryList<CdkStepHeader> = undefined!;
   override readonly steps: QueryList<RubyStep> = new QueryList<RubyStep>();
 

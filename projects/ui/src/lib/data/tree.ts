@@ -50,6 +50,7 @@ const hasChildren = (node: RubyTreeNode) => !!node.children?.length;
         (activation)="pick(node)"
         (click)="$event.stopPropagation()"
       >
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- the treeitem host handles the keyboard -->
         <div class="ruby-tree-row" rubyInteractive (click)="pick(node)">
           <span class="ruby-tree-chevron" aria-hidden="true">
             @if (expandable(node)) {

@@ -59,6 +59,7 @@
                     <div class="ruby-cmd-heading" [id]="listId + '-g' + s">{{ section.name }}</div>
                   }
                   @for (hit of section.hits; track hit.key) {
+                    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- listbox option; the search input handles arrows and Enter -->
                     <div [rubyCommandOption]="hit" (click)="choose(hit)">
                       @if (hit.command.icon; as icon) {
                         <ruby-icon class="ruby-option-icon" [icon]="icon" />

@@ -86,11 +86,17 @@ export abstract class RubyPreloader {
   }
 
   /** Starts the intro motion; `duration` is already scaled by the speed. */
-  protected onIntro(_duration: number): void {}
+  protected onIntro(_duration: number): void {
+    // A hook for subclasses.
+  }
   /** Shows the resting state with no motion (Instant). */
-  protected onStill(): void {}
+  protected onStill(): void {
+    // A hook for subclasses.
+  }
   /** Starts the exit motion; `duration` is already scaled by the speed (0 at Instant). */
-  protected onExit(_duration: number): void {}
+  protected onExit(_duration: number): void {
+    // A hook for subclasses.
+  }
 
   /** Runs `fn` after `ms`, cancelled when the preloader replays or is destroyed. */
   protected after(ms: number, fn: () => void): void {

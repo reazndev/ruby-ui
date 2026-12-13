@@ -37,7 +37,7 @@ const TABS = [
       </sc-section>
 
       <sc-section title="Speed. Instant and reduced motion skip the transition">
-        <ruby-segmented [value]="motion.speed()" (valueChange)="$event != null && motion.setSpeed($event)" aria-label="Motion speed">
+        <ruby-segmented [value]="motion.speed()" (valueChange)="$event !== null && $event !== undefined && motion.setSpeed($event)" aria-label="Motion speed">
           @for (s of speeds; track s.name; let i = $index) {
             <button [rubyToggle]="i">{{ s.name }}</button>
           }
