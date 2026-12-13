@@ -3,6 +3,96 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sortable-list": {
+    "id": "37a22c4",
+    "date": "2026-12-13",
+    "title": "Let whole rows react where whole rows light up"
+  },
+  "checkbox": {
+    "id": "37a22c4",
+    "date": "2026-12-13",
+    "title": "Let whole rows react where whole rows light up"
+  },
+  "switch": {
+    "id": "37a22c4",
+    "date": "2026-12-13",
+    "title": "Let whole rows react where whole rows light up"
+  },
+  "radio-group": {
+    "id": "37a22c4",
+    "date": "2026-12-13",
+    "title": "Let whole rows react where whole rows light up"
+  },
+  "table": {
+    "id": "37a22c4",
+    "date": "2026-12-13",
+    "title": "Let whole rows react where whole rows light up"
+  },
+  "list": {
+    "id": "37a22c4",
+    "date": "2026-12-13",
+    "title": "Let whole rows react where whole rows light up"
+  },
+  "accordion": {
+    "id": "37a22c4",
+    "date": "2026-12-13",
+    "title": "Let whole rows react where whole rows light up"
+  },
+  "sliding-indicator": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "toolbar": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "menu": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "tabs": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "sidebar": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "breadcrumbs": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "pagination": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "navigation-menu": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "skeleton": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "selectable-list": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
+  "dock": {
+    "id": "79589a3",
+    "date": "2026-12-13",
+    "title": "Make the lit item in toolbars, menus and lists the one that reacts"
+  },
   "table-of-contents": {
     "id": "17d35aa",
     "date": "2026-12-13",
@@ -39,16 +129,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep tall popovers in reach and give touch menus more room"
   },
   "prompt-composer": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "menu": {
-    "id": "b85b8aa",
-    "date": "2026-12-13",
-    "title": "Keep tall popovers in reach and give touch menus more room"
-  },
-  "sidebar": {
     "id": "b85b8aa",
     "date": "2026-12-13",
     "title": "Keep tall popovers in reach and give touch menus more room"
@@ -93,11 +173,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Center field text and keep labels and code readable at larger zoom levels"
   },
-  "skeleton": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
   "segmented-control": {
     "id": "e4accc1",
     "date": "2026-12-13",
@@ -117,11 +192,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "e4accc1",
     "date": "2026-12-13",
     "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "toolbar": {
-    "id": "1c06b94",
-    "date": "2026-12-13",
-    "title": "Replace Action bar with Toolbar and move four components into examples"
   },
   "combobox": {
     "id": "5812dc5",
@@ -152,11 +222,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "9897adb",
     "date": "2026-12-12",
     "title": "Remove nine components that existing controls can replace"
-  },
-  "checkbox": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
   },
   "copy-button": {
     "id": "bdd0c2e",
@@ -208,20 +273,10 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
   },
-  "selectable-list": {
-    "id": "bdd0c2e",
-    "date": "2026-12-12",
-    "title": "Align button icons and keep selections visible in disabled fields"
-  },
   "toggle-button": {
     "id": "bdd0c2e",
     "date": "2026-12-12",
     "title": "Align button icons and keep selections visible in disabled fields"
-  },
-  "accordion": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
   },
   "area-chart": {
     "id": "012022b",
@@ -264,11 +319,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "landing": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "breadcrumbs": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -338,11 +388,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "dock": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "donut-chart": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -403,11 +448,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "sliding-indicator": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "icons": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -463,11 +503,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "list": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "living-ascii": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -493,16 +528,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "navigation-menu": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "pagination": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "player": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -524,11 +549,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "project-grid": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "radio-group": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -593,11 +613,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "sortable-list": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "sparkline": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -639,21 +654,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "streaming-text": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "switch": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "table": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "tabs": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
