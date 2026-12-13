@@ -65,6 +65,15 @@
   top: calc(var(--tab-h) + var(--copy-inset));
 }
 
+// One line: centred on it. Tucked into the corner it would sit above the text; with more lines the
+// even corner inset reads as intended.
+.ruby-code-well:where(:has(.ruby-code-line:only-child)) > .ruby-code-copy {
+  top: calc(50% - var(--h-sm) / 2);
+}
+.ruby-code-well:has(> .ruby-code-name):where(:has(.ruby-code-line:only-child)) > .ruby-code-copy {
+  top: calc(var(--tab-h) + (100% - var(--tab-h) - var(--h-sm)) / 2);
+}
+
 // Keep the scrollport clear of the fixed copy button at every scroll position.
 .ruby-code-well:has(> .ruby-code-copy) > .ruby-code-body {
   margin-inline-end: calc(var(--h-sm) + 8px);
