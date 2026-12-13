@@ -1,6 +1,7 @@
 export * from './tabs/tabs';
 export * from './nav-menu/nav-menu';
 export * from './sidebar/sidebar';
+export { sidebarSearch } from './sidebar/sidebar-search';
 export * from './breadcrumbs/breadcrumbs';
 export * from './pagination/pagination';
 export * from './stepper/step-track';

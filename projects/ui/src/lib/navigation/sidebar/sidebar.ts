@@ -14,6 +14,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   model,
   signal,
   untracked,
@@ -30,7 +31,7 @@ import {
 } from 'ng-primitives/roving-focus';
 import { RubyShape } from '../../foundations/shape/shape';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
-import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { RubyHoverZone } from '../../foundations/interactions/hover-zone';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { RubyCollapsibleContent } from '../../display/collapsible';
 import { RubyIcon } from '../../icons/icon';
@@ -43,6 +44,7 @@ import { NO_DRAG, dragVelocity, rubberBand } from '../../foundations/motion/drag
 import { RubyBreakpoints } from '../../services/breakpoints';
 import { RubyScrollLock } from '../../services/scroll-lock';
 import { RubyScrollFade } from '../../layout/scroll-fade';
+import { sidebarSearch } from './sidebar-search';
 
 /** A titled group of items that folds away (ng-primitives collapsible). */
 @Component({
@@ -58,16 +60,29 @@ import { RubyScrollFade } from '../../layout/scroll-fade';
     }
     <div class="ruby-side-body" rubyCollapsibleContent><ng-content /></div>
   `,
-  host: { class: 'ruby-side-section' },
+  host: {
+    class: 'ruby-side-section',
+    '[attr.data-filtered]': 'filtered() ? "" : null',
+  },
 })
 export class RubySidebarSection {
   readonly label = input<string>();
   /** Open by default; two-way bindable. */
   readonly open = model(true);
   protected readonly chevron = rubyChevronDown;
+  private readonly sidebar = inject(RubySidebar);
+  private readonly items = contentChildren(RubySidebarItem, { descendants: true });
+  protected readonly filtered = computed(() => !!this.sidebar.search() && !this.items().some((item) => !item.filtered()));
+  // Folding results lasts for this query only. Clearing the search restores the original sections.
+  private readonly searchOpen = linkedSignal({ source: this.sidebar.search, computation: () => true });
+  /** @internal */
+  readonly expanded = computed(() => this.sidebar.search() ? this.searchOpen() : this.open());
 
   constructor() {
-    ngpCollapsible({ open: this.open, onOpenChange: (open) => this.open.set(open) });
+    ngpCollapsible({
+      open: this.expanded,
+      onOpenChange: (open) => (this.sidebar.search() ? this.searchOpen : this.open).set(open),
+    });
   }
 }
 
@@ -94,19 +109,29 @@ export class RubySidebarSection {
     class: 'ruby-side-item',
     '[attr.aria-current]': 'active() ? "page" : null',
     '[attr.data-active]': 'active() ? "" : null',
+    '[attr.data-filtered]': 'filtered() ? "" : null',
     '[attr.title]': 'label()',
   },
 })
 export class RubySidebarItem {
   readonly label = input.required<string>();
+  /** Additional names or phrases that find this destination. */
+  readonly keywords = input<readonly string[]>([]);
   readonly icon = input<RubyIconData>();
   readonly badge = input<string | number>();
   readonly active = input(false, { transform: booleanAttribute });
   readonly el: HTMLElement = inject(ElementRef).nativeElement;
   readonly section = inject(RubySidebarSection, { optional: true });
+  private readonly sidebar = inject(RubySidebar);
+  /** @internal */
+  readonly filtered = computed(() => {
+    const search = this.sidebar.search();
+    const section = this.section?.label();
+    return !!search && !search(this.label(), this.keywords(), section ? [section] : []);
+  });
   /** @internal */
   readonly focusItem: ReturnType<typeof ngpRovingFocusItem> = ngpRovingFocusItem({
-    disabled: computed(() => this.section?.open() === false),
+    disabled: computed(() => this.filtered() || this.section?.expanded() === false),
   });
 }
 
@@ -183,7 +208,7 @@ export type RubySidebarMobile = 'drawer' | 'rail';
  */
 @Component({
   selector: 'ruby-sidebar',
-  imports: [RubyIndicator, RubyShape, RubyIconButton, RubyScrollFade],
+  imports: [RubyHoverZone, RubyIndicator, RubyShape, RubyIconButton, RubyScrollFade],
   // Only sidebar items join this group. Projected controls in the main panel keep their own.
   viewProviders: [provideRovingFocusGroupState({ inherit: false })],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -215,8 +240,19 @@ export type RubySidebarMobile = 'drawer' | 'rail';
           }
         </div>
         <ng-content select="[rubySidebarTop]" />
-        <nav #nav class="ruby-side-nav" rubyScrollFade="y" [attr.aria-label]="label()" (click)="picked($event)">
+        <nav
+          class="ruby-side-nav"
+          rubyScrollFade="y"
+          [attr.aria-label]="label()"
+          #zone="rubyHoverZone"
+          rubyHoverZone=".ruby-side-heading, .ruby-side-item:not(.ruby-side-body[data-closed] *)"
+          (rubyHoverZoneChange)="hot.set($event)"
+          (scroll)="zone.set(null)"
+          (keydown)="zone.set(null)"
+          (click)="picked($event)"
+        >
           <div class="ruby-side-track">
+            <span class="ruby-side-hover" rubyShape [rubyIndicator]="hoveredEl()"></span>
             @if (activeEl(); as active) {
               <span class="ruby-side-thumb" rubyShape [rubyIndicator]="active"></span>
             }
@@ -244,6 +280,10 @@ export class RubySidebar {
   /** Shows the collapse toggle on wide screens. Turn it off when the items have no icons, so the rail would be empty. */
   readonly collapsible = input(true, { transform: booleanAttribute });
   readonly label = input('Sidebar');
+  /** Filter by destination, related terms, keywords or section name. */
+  readonly query = input('');
+  /** @internal */
+  readonly search = computed(() => this.query().trim() ? sidebarSearch(this.query()) : null);
   readonly mobile = input<RubySidebarMobile>('drawer');
   /** Whether the phone drawer is open. */
   readonly open = model(false);
@@ -257,13 +297,17 @@ export class RubySidebar {
   protected readonly narrow = inject(RubyBreakpoints).isNarrowShell;
   private readonly items = contentChildren(RubySidebarItem, { descendants: true });
   private readonly aside = viewChild.required<ElementRef<HTMLElement>>('aside');
-  private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
   protected readonly drawer = computed(() => this.narrow() && this.mobile() === 'drawer');
   protected readonly drawerOpen = computed(() => this.drawer() && this.open());
   protected readonly forcedRail = computed(() => this.narrow() && this.mobile() === 'rail');
   /** Shown as the icon rail: collapsed by the user on wide screens, or the phone rail. */
   protected readonly rail = computed(() => this.forcedRail() || (!this.drawer() && this.collapsible() && this.collapsed()));
   private readonly visibleItems = computed(() => this.items().filter((item) => !item.focusItem.disabled()));
+  protected readonly hot = signal<HTMLElement | null>(null);
+  protected readonly hoveredEl = computed(() => {
+    const hot = this.hot();
+    return hot && this.visibleItems().some((item) => item.el === hot) ? hot : null;
+  });
   protected readonly activeEl = computed(() => this.visibleItems().find((item) => item.active())?.el ?? null);
   /** Where focus goes back to when the drawer closes. */
   private opener: HTMLElement | null = null;
@@ -288,12 +332,7 @@ export class RubySidebar {
         group.setTabStop(items[0].focusItem.id());
       }
     });
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const zone = hoverZone(this.nav().nativeElement, '.ruby-side-heading, .ruby-side-item:not(.ruby-side-body[data-closed] *)');
-      destroyRef.onDestroy(() => zone.destroy());
-    });
-    destroyRef.onDestroy(() => this.endPress?.());
+    inject(DestroyRef).onDestroy(() => this.endPress?.());
     // Leaving the phone layout closes the drawer, so it doesn't pop open when the window narrows again.
     effect(() => {
       if (!this.drawer()) untracked(() => this.open.set(false));
