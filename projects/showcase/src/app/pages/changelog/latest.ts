@@ -4,9 +4,9 @@ import { LatestChange } from './changelog-types';
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
   "table-of-contents": {
-    "id": "e9e9ec7",
+    "id": "17d35aa",
     "date": "2026-12-13",
-    "title": "Add a progress look to the table of contents"
+    "title": "Let the progress table of contents take clicks beside the rail"
   },
   "collapsible": {
     "id": "b4f9a85",
