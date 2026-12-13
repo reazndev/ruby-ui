@@ -47,11 +47,16 @@ import { ChangeEntry, Changelog } from '../pages/changelog/changelog-types';
     .date { color: var(--fg-3); }
     /* Cell text lines up with the trigger and the page column; the row lines run 10px past it. */
     ruby-collapsible-content ruby-table { margin: 12px -10px 0; }
-    .title { color: inherit; text-decoration: none; }
-    .out { color: var(--fg-3); }
-    .title:hover { color: var(--fg); }
-    .title:hover .out { color: inherit; }
-    .title:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); border-radius: 4px; }
+    /*
+     * The whole row is the link: the row shows hover (the table's nearest-row zone), so the arrow,
+     * the cursor and the click follow the row, not the title's own box.
+     */
+    :host ::ng-deep tr.ruby-table-row { position: relative; cursor: pointer; }
+    .title { color: inherit; text-decoration: none; outline: none; }
+    .title::after { content: ''; position: absolute; inset: 0; border-radius: var(--row-r); }
+    .title:focus-visible::after { outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-width)); }
+    .out { color: var(--fg-3); transition: color var(--t-hover) var(--ease-out); }
+    :host ::ng-deep tr.ruby-table-row[data-hot] :is(.title, .out) { color: var(--fg); }
   `,
 })
 export class ScPageChanges {
