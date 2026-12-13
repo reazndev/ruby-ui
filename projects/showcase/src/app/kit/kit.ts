@@ -1,6 +1,23 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  contentChildren,
+  forwardRef,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { RubyToc, RubyTocItem } from '@reazndev/ruby-ui';
+import { map } from 'rxjs';
 import { formatDate } from '../pages/changelog/changelog-data';
 import { LATEST_CHANGES } from '../pages/changelog/latest';
 import { ScDocApi } from './doc-api';
@@ -8,11 +25,34 @@ import { ScDocExample } from './doc-example';
 import { DocContent } from './doc-content';
 import { PlaygroundValues, playgroundCode } from './playground';
 
+/** Wide windows have room beside the column for the TOC or a playground's controls. */
+const WIDE = '(min-width: 1600px)';
+
+/** The anchor id of a section, from its title. */
+function sectionId(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 @Component({
   selector: 'sc-page',
-  imports: [RouterLink, ScDocApi],
+  imports: [RouterLink, ScDocApi, RubyToc],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    @if (wide() && tocItems().length >= 2) {
+      <div class="margin">
+        <ruby-toc
+          #toc
+          look="progress"
+          [items]="tocItems()"
+          [class.aside]="playgroundInMargin()"
+          [attr.data-travel]="travel()"
+          [attr.inert]="playgroundInMargin() ? '' : null"
+        />
+      </div>
+    }
     <header>
       <h1>{{ title() }}</h1>
       @if (lede()) { <p>{{ lede() }}</p> }
@@ -20,8 +60,8 @@ import { PlaygroundValues, playgroundCode } from './playground';
     <ng-content />
     @let api = doc()?.api;
     @if (api && api.length) {
-      <section class="api">
-        <h2>API reference</h2>
+      <section class="api" [id]="apiId">
+        <h2>{{ apiTitle }}</h2>
         <sc-doc-api [groups]="api" />
       </section>
     }
@@ -33,7 +73,22 @@ import { PlaygroundValues, playgroundCode } from './playground';
     }
   `,
   styles: `
-    :host { display: flex; flex-direction: column; gap: 44px; min-width: 0; max-width: var(--doc-width); margin-inline: auto; }
+    :host { position: relative; display: flex; flex-direction: column; gap: 44px; min-width: 0; max-width: var(--doc-width); margin-inline: auto; }
+    /* The margin beside the column, shared with playground controls (ScSection .aside): one at a time. */
+    .margin { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
+    ruby-toc {
+      position: sticky;
+      top: 96px;
+      transition: opacity var(--t-enter) var(--ease-out), translate var(--t-enter) var(--ease-out), visibility 0s;
+    }
+    /* Steps aside the way the page travels: up while scrolling down, down while scrolling up. */
+    ruby-toc.aside {
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 -12px;
+      transition: opacity var(--t-enter) var(--ease-out), translate var(--t-enter) var(--ease-out), visibility 0s var(--t-enter);
+    }
+    ruby-toc.aside[data-travel='down'] { translate: 0 12px; }
     header { margin-bottom: -16px; }
     h1, h2, p { margin: 0; }
     h1 { font-size: clamp(30px, 3vw, 38px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
@@ -58,6 +113,67 @@ export class ScPage {
   readonly reference = this.content.reference;
   readonly doc = this.content.doc;
 
+  protected readonly apiTitle = 'API reference';
+  protected readonly apiId = sectionId(this.apiTitle);
+  protected readonly wide = toSignal(inject(BreakpointObserver).observe(WIDE).pipe(map((state) => state.matches)), {
+    initialValue: false,
+  });
+  private readonly sections = contentChildren(forwardRef(() => ScSection), { descendants: true });
+  protected readonly tocItems = computed<RubyTocItem[]>(() => [
+    ...this.sections().flatMap((section) => {
+      const label = section.title();
+      return label ? [{ id: sectionId(label), label }] : [];
+    }),
+    ...(this.doc()?.api?.length ? [{ id: this.apiId, label: this.apiTitle }] : []),
+  ]);
+  private readonly toc = viewChild('toc', { read: ElementRef<HTMLElement> });
+  private readonly playgrounds = new Set<HTMLElement>();
+  /** A playground's controls have the margin, so the TOC steps aside. */
+  protected readonly playgroundInMargin = signal(false);
+  /** Which way the page content last moved: up while scrolling down. */
+  protected readonly travel = signal<'up' | 'down'>('up');
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      let lastY = scrollY;
+      let frame = 0;
+      const check = () => {
+        frame = 0;
+        if (scrollY !== lastY) this.travel.set(scrollY > lastY ? 'up' : 'down');
+        lastY = scrollY;
+        this.playgroundInMargin.set(this.marginTaken());
+      };
+      const schedule = () => (frame ||= requestAnimationFrame(check));
+      addEventListener('scroll', schedule, { passive: true });
+      addEventListener('resize', schedule, { passive: true });
+      destroyRef.onDestroy(() => {
+        cancelAnimationFrame(frame);
+        removeEventListener('scroll', schedule);
+        removeEventListener('resize', schedule);
+      });
+    });
+  }
+
+  /** Lets a playground's controls claim the margin while its example is beside the TOC. */
+  trackPlayground(layout: HTMLElement): () => void {
+    this.playgrounds.add(layout);
+    return () => this.playgrounds.delete(layout);
+  }
+
+  private marginTaken(): boolean {
+    const toc = this.toc()?.nativeElement;
+    if (!toc) return false;
+    const { top, height } = toc.getBoundingClientRect();
+    // The TOC's spot while stuck, with a gap below so it leaves before the controls reach it.
+    const spotTop = parseFloat(getComputedStyle(toc).top) || top;
+    const spotBottom = spotTop + height + 48;
+    return [...this.playgrounds].some((layout) => {
+      const box = layout.getBoundingClientRect();
+      return box.top < spotBottom && box.bottom > spotTop;
+    });
+  }
+
   protected readonly change = (() => {
     const latest = LATEST_CHANGES[this.path];
     return latest && { ...latest, label: formatDate(latest.date, true) };
@@ -72,6 +188,7 @@ export class ScPage {
   selector: 'sc-section',
   imports: [ScDocExample, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.id]': 'id()' },
   template: `
     @if (title()) {
       <header>
@@ -81,7 +198,7 @@ export class ScPage {
     }
     <ng-template #controls><ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls" /></ng-template>
     @if (!values()) { <ng-container [ngTemplateOutlet]="controls" /> }
-    <div class="layout" [class.playground]="values()">
+    <div #layout class="layout" [class.playground]="values()">
       <sc-doc-example [source]="source()">
         <div class="body"><ng-content /></div>
       </sc-doc-example>
@@ -106,7 +223,7 @@ export class ScPage {
     .aside { order: -1; }
     .aside ::ng-deep > .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
     /* Wide windows have room for the controls in the margin beside the column. */
-    @media (min-width: 1600px) {
+    @media ${WIDE} {
       .layout { position: relative; }
       .aside { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
       .aside ::ng-deep > .controls { position: sticky; top: 96px; flex-direction: column; align-items: stretch; gap: 14px; }
@@ -118,8 +235,21 @@ export class ScSection {
   readonly title = input<string>();
   readonly description = input<string>();
   readonly values = input<PlaygroundValues>();
+  protected readonly id = computed(() => {
+    const title = this.title();
+    return title ? sectionId(title) : null;
+  });
   private readonly page = inject(ScPage, { optional: true });
+  private readonly layout = viewChild.required<ElementRef<HTMLElement>>('layout');
   private defaults?: PlaygroundValues;
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (!this.values() || !this.page) return;
+      destroyRef.onDestroy(this.page.trackPlayground(this.layout().nativeElement));
+    });
+  }
   protected readonly source = computed(() => {
     const examples = this.page?.doc()?.examples;
     const example = examples?.[this.title() ?? ''] ?? examples?.['*'];
