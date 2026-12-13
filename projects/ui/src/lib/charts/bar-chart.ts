@@ -52,7 +52,7 @@ export class RubyBarChart extends RubyCartesianChart {
   readonly orientation = input<RubyBarOrientation>('vertical');
   readonly layout = input<RubyBarLayout>('grouped');
 
-  readonly kind = 'Bar chart';
+  readonly kind = this.t.barChart;
   readonly key = 'box';
   readonly hover = 'band';
   protected readonly grow = true;

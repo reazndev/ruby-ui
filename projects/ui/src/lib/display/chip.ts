@@ -13,6 +13,7 @@ import { RubyShape } from '../foundations/shape/shape';
 import { RubyIcon } from '../icons/icon';
 import { rubyX } from '../icons/icons';
 import { RUBY_TONE_STYLES, RubyTone } from './badge';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * Folds a chip away to zero width with its gap pulled in, so the chips after it slide along in
@@ -128,10 +129,11 @@ export type RubyChipVariant = 'sunken' | 'tint';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RubyChip {
+  private readonly t = injectRubyLabels();
   readonly variant = input<RubyChipVariant>('sunken');
   readonly tone = input<RubyTone>('neutral');
   readonly removable = input(false, { transform: booleanAttribute });
-  readonly removeLabel = input('Remove');
+  readonly removeLabel = input(this.t.remove);
   readonly removed = output<void>();
 
   protected readonly x = rubyX;

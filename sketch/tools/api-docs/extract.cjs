@@ -4,6 +4,14 @@ const root = require('path').join(__dirname, '../../../projects/ui/src/lib');
 const files = [];
 (function walk(d){ for (const f of fs.readdirSync(d)) { const p = path.join(d,f); if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.ts') && !p.endsWith('.spec.ts')) files.push(p); } })(root);
 const aliases = {};
+// Text defaults read the labels (`input(this.t.close)`); the docs show the English value.
+const english = (() => {
+  const file = path.join(root, 'services/labels.ts');
+  const src = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+  const decl = src.statements.filter(ts.isVariableStatement).flatMap((s) => [...s.declarationList.declarations]).find((d) => d.name.getText(src) === 'RUBY_LABELS_EN');
+  return Object.fromEntries(decl.initializer.properties.map((p) => [p.name.getText(src), p.initializer.getText(src)]));
+})();
+const label = (arg) => arg.replace(/^this\.(t|labels)\.(\w+)$/, (raw, _, key) => english[key] ?? raw);
 const out = [];
 const groups = {};
 for (const file of files.sort()) {
@@ -46,7 +54,7 @@ for (const file of files.sort()) {
         const fn = callee.replace(/^(input|model|output|outputFromObservable)\.required$/, '$1!');
         if (!/^(input|model|output|outputFromObservable)!?$/.test(fn) && !/^(input|model)\.required$/.test(callee)) continue;
         const typeArgs = (init.typeArguments||[]).map(t).join(', ');
-        const args = init.arguments.map(t);
+        const args = init.arguments.map(t).map(label);
         members.push({ name: t(m.name), fn, type: typeArgs, args, doc: (ts.getJSDocCommentsAndTags(m)||[]).map(j=>t(j)).join(' ').replace(/\/\*\*|\*\//g,'').replace(/\s*\*\s*/g,' ').trim() });
       }
       // Injectable services: list public methods briefly

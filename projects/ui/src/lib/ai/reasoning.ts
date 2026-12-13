@@ -20,6 +20,7 @@ import { RubyTextShimmer } from '../effects/text-shimmer';
 import { RubyInteractive } from '../foundations/interactions';
 import { RubyIcon, rubyCheck, rubyChevronDown, rubyLoader, rubyLoaderCircle, rubyX } from '../icons';
 import { RubyAnnouncer } from '../services/announcer';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * A collapsible "Thinking" section above an answer. While `running` the label breathes; when it
@@ -41,9 +42,9 @@ import { RubyAnnouncer } from '../services/announcer';
       <button type="button" class="ruby-reasoning-trigger ruby-touch" rubyCollapsibleTrigger rubyInteractive>
         <ruby-content-swap [key]="running()" [direction]="running() ? -1 : 1" axis="y" distance="8px">
           @if (running()) {
-            <span rubyTextShimmer>Thinking</span>
+            <span rubyTextShimmer>{{ labels.thinking }}</span>
           } @else {
-            <span>Thought for {{ shownSeconds() }}s</span>
+            <span>{{ labels.thoughtFor(shownSeconds()) }}</span>
           }
         </ruby-content-swap>
         <ruby-icon class="ruby-chevron" [icon]="chevron" />
@@ -90,6 +91,7 @@ import { RubyAnnouncer } from '../services/announcer';
   `,
 })
 export class RubyReasoning {
+  protected readonly labels = injectRubyLabels();
   readonly running = input(false, { transform: booleanAttribute });
   /** How long it thought; measured from `running` when not given. */
   readonly seconds = input<number>();
@@ -175,6 +177,7 @@ const SETTLE_EASE = 'cubic-bezier(.333, .667, .667, 1)';
   `,
 })
 export class RubyToolCall {
+  private readonly labels = injectRubyLabels();
   readonly status = input<RubyToolStatus>('running');
 
   private readonly motion = inject(RubyMotion);
@@ -198,7 +201,7 @@ export class RubyToolCall {
           this.settle();
           // Only the icon changes, which the status role does not read out.
           const label = this.host.querySelector('.ruby-tool-label')?.textContent?.trim() ?? '';
-          void this.announcer.polite(`${status === 'error' ? 'Failed' : 'Done'}: ${label}`);
+          void this.announcer.polite(status === 'error' ? this.labels.toolFailed(label) : this.labels.toolDone(label));
         }
         was = status;
       });

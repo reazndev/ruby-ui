@@ -37,6 +37,7 @@ import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from '../../picker
 import { RubyHotkeyScope, RubyHotkeys, injectHotkey } from '../hotkeys';
 import { RubyCommand, RubyCommandHit, RubyCommandSection, findCommand, rankCommands } from './commands';
 import { RubySheetDrag, SHEET } from './sheet-drag';
+import { injectRubyLabels } from '../../services/labels';
 
 let nextId = 0;
 
@@ -115,8 +116,9 @@ export class RubyCommandOption implements Highlightable {
   styleUrl: './command-menu.scss',
 })
 export class RubyCommandMenu {
+  protected readonly labels = injectRubyLabels();
   readonly commands = input.required<readonly RubyCommand[]>();
-  readonly placeholder = input('Search');
+  readonly placeholder = input(this.labels.search);
   /** A shortcut that opens and closes the menu from anywhere, e.g. `mod+k`. Empty for none. */
   readonly shortcut = input('');
   /** How many recent picks to list above the commands; 0 turns recents off. */
@@ -151,7 +153,7 @@ export class RubyCommandMenu {
       .filter((hit): hit is RubyCommandHit => !!hit)
       .slice(0, this.recents())
       .map((hit) => ({ ...hit, key: `recent:${hit.key}` }));
-    return recent.length ? [{ name: 'Recent', hits: recent }, ...ranked] : ranked;
+    return recent.length ? [{ name: this.labels.commandRecent, hits: recent }, ...ranked] : ranked;
   });
 
   private readonly options = viewChildren(RubyCommandOption);
@@ -198,13 +200,13 @@ export class RubyCommandMenu {
     });
 
     // The menu's own keys, live only while its scope is on top.
-    injectHotkey('esc', () => this.escape(), { scope: this.scope, label: 'Clear, back or close' });
-    injectHotkey('mod+k', () => this.toggleActions(), { scope: this.scope, label: 'Actions' });
-    injectHotkey('mod+k', () => this.toggleActions(), { scope: `${this.scope}-actions`, label: 'Close actions' });
+    injectHotkey('esc', () => this.escape(), { scope: this.scope, label: this.labels.commandEscape });
+    injectHotkey('mod+k', () => this.toggleActions(), { scope: this.scope, label: this.labels.commandActions });
+    injectHotkey('mod+k', () => this.toggleActions(), { scope: `${this.scope}-actions`, label: this.labels.commandCloseActions });
 
     effect((onCleanup) => {
       const shortcut = this.shortcut();
-      if (shortcut) onCleanup(this.hotkeys.bind(shortcut, () => (this.isOpen() ? this.close() : this.show()), { label: 'Open command menu' }));
+      if (shortcut) onCleanup(this.hotkeys.bind(shortcut, () => (this.isOpen() ? this.close() : this.show()), { label: this.labels.commandOpenMenu }));
     });
 
     // The highlighted item's secondary actions answer to their shortcuts, panel open or not.
@@ -314,7 +316,7 @@ export class RubyCommandMenu {
 
   /** The actions panel's first row is the primary action. */
   protected primaryLabel(command: RubyCommand): string {
-    return command.children ? 'Open' : 'Run';
+    return command.children ? this.labels.commandOpen : this.labels.commandRun;
   }
 
   protected toggleActions(): void {

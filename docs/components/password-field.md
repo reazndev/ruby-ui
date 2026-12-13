@@ -107,6 +107,6 @@ half. The hint then reads "Seems fairly, pretty or very secure." It is a hint, n
 
 - Keep `type="password"` in the markup. The input renders masked from the first paint, before the
   directive runs.
-- The hint and the Show/Hide words are English and are not inputs; change them in the library to
-  translate.
+- The hint and the Show/Hide words are not inputs. Translate them with `provideRubyLabels`
+  (the `password…` keys, see [labels.md](../labels.md)).
 - The meter reads `value` only. It does not read the input; pass the text in yourself.

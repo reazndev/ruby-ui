@@ -21,6 +21,7 @@ import { rubyPlus } from '../icons/icons';
 import { RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
 import { RubyPickOption, rankOptions } from '../pickers/option';
 import { RubyAnnouncer } from '../services/announcer';
+import { injectRubyLabels } from '../services/labels';
 
 /** Characters that end a tag when typed or pasted. */
 const SEPARATORS = /[,;\n\t]+/;
@@ -59,7 +60,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
     >
       <div class="ruby-tag-track">
         @for (tag of value(); track tag) {
-          <ruby-chip rubyLayout variant="sunken" [removable]="!isDisabled()" [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
+          <ruby-chip rubyLayout variant="sunken" [removable]="!isDisabled()" [removeLabel]="labels.removeItem(tag)" (removed)="drop(tag)" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
         }
         <input
           #input
@@ -88,11 +89,12 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
   styleUrls: ['./tag-input.scss', '../pickers/combobox.scss', '../pickers/pick-panel.scss', '../pickers/multi-select.scss'],
 })
 export class RubyTagInput extends RubyChipField<string> {
+  protected readonly labels = injectRubyLabels();
   readonly value = model<string[]>([]);
   protected readonly control = this.value;
   /** Known tags offered while typing. Tags already added are left out. */
   readonly suggestions = input<readonly string[]>([]);
-  readonly placeholder = input('Add tag');
+  readonly placeholder = input(this.labels.tagPlaceholder);
 
   /** The matching suggestions, best first, then the typed text as a new tag. */
   protected readonly shown = computed<RubyPickOption<string>[]>(() => {
@@ -105,7 +107,7 @@ export class RubyTagInput extends RubyChipField<string> {
       q,
     );
     const isNew = q && !tags.some((t) => same(t, q)) && !known.some((o) => same(o.value, q));
-    return isNew && this.suggestions().length ? [...known, { value: q, label: q, icon: rubyPlus, hint: 'New' }] : known;
+    return isNew && this.suggestions().length ? [...known, { value: q, label: q, icon: rubyPlus, hint: this.labels.tagNew }] : known;
   });
 
   private readonly combobox = viewChild.required(NgpCombobox);
@@ -138,14 +140,14 @@ export class RubyTagInput extends RubyChipField<string> {
         continue;
       }
       this.commit([...this.value(), tag]);
-      this.announcer.polite(`Added ${tag}`);
+      this.announcer.polite(this.labels.tagAdded(tag));
     }
   }
 
   protected override drop(tag: string): void {
     if (this.isDisabled()) return;
     super.drop(tag);
-    this.announcer.polite(`Removed ${tag}`);
+    this.announcer.polite(this.labels.tagRemoved(tag));
   }
 
   /** A comma (typed, or from a phone keyboard that sends no key name) ends the tag before it. */

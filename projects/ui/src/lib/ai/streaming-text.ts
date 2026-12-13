@@ -5,6 +5,7 @@ import { RubyAnnouncer } from '../services/announcer';
 import { RubyCodeBlock } from '../data/code-block';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { parseAnswer } from './markdown';
+import { injectRubyLabels } from '../services/labels';
 
 /** Gap between two words of one burst, so a burst flows in instead of popping (ms at speed ×1). */
 const WORD_STEP = 24;
@@ -114,6 +115,7 @@ const AT_ONCE: Reveal = { look: '', delay: 0 };
   `,
 })
 export class RubyStreamingText {
+  private readonly labels = injectRubyLabels();
   /** Everything received so far. It may grow on every token. */
   readonly text = input.required<string>();
   /** While on, new words reveal; turn it off when the stream ends. */
@@ -139,7 +141,7 @@ export class RubyStreamingText {
     effect(() => {
       const streaming = this.streaming();
       untracked(() => {
-        if (was && !streaming) void announcer.polite('Reply ready');
+        if (was && !streaming) void announcer.polite(this.labels.replyReady);
         was = streaming;
       });
     });

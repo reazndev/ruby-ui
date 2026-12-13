@@ -16,6 +16,7 @@ import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { rubyMaximize2, rubyPause, rubyPlay, rubyVolume2, rubyVolumeX } from '../icons/icons';
 import { RubyAspectFrame } from '../layout/aspect-frame';
+import { injectRubyLabels } from '../services/labels';
 
 /** Idle time (ms) before the controls of a playing video fade. */
 const IDLE = 1800;
@@ -66,7 +67,7 @@ const clock = (s: number) => {
         (volumechange)="muted.set(video.muted)"
       ></video>
       <div class="ruby-video-pill" rubyShape rubyLayer="1">
-        <button rubyIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"></button>
+        <button rubyIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? labels.pause : labels.play" (click)="toggle()"></button>
         <div
           class="ruby-video-scrub"
           ngpSlider
@@ -82,7 +83,7 @@ const clock = (s: number) => {
             <span
               class="ruby-video-thumb"
               ngpSliderThumb
-              aria-label="Seek"
+              [attr.aria-label]="labels.seek"
               [attr.aria-valuetext]="clock(time())"
               [attr.data-keyed]="keyed() ? '' : null"
               (keydown)="keyed.set(true)"
@@ -91,14 +92,15 @@ const clock = (s: number) => {
           </div>
         </div>
         <span class="ruby-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
-        <button rubyIconButton round size="sm" [icon]="muted() ? mutedIcon : soundIcon" [aria-label]="muted() ? 'Unmute' : 'Mute'" (click)="video.muted = !video.muted"></button>
-        <button rubyIconButton round size="sm" [icon]="fullIcon" aria-label="Full screen" (click)="fullscreen()"></button>
+        <button rubyIconButton round size="sm" [icon]="muted() ? mutedIcon : soundIcon" [aria-label]="muted() ? labels.unmute : labels.mute" (click)="video.muted = !video.muted"></button>
+        <button rubyIconButton round size="sm" [icon]="fullIcon" [aria-label]="labels.fullScreen" (click)="fullscreen()"></button>
       </div>
     </ruby-aspect-frame>
   `,
   styleUrl: './video.scss',
 })
 export class RubyVideo {
+  protected readonly labels = injectRubyLabels();
   readonly src = input.required<string>();
   readonly poster = input<string>('');
   /** Accessible name of the video. */

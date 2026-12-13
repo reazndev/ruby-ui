@@ -21,6 +21,7 @@ import { RubyToolbar, RubyToolbarItem } from '../actions/toolbar';
 import { rubyPencil, rubyRefreshCw, rubyThumbsDown, rubyThumbsUp } from '../icons';
 import { RubyBreakpoints } from '../services/breakpoints';
 import { RubyThread } from './thread';
+import { injectRubyLabels } from '../services/labels';
 
 export type RubyMessageFrom = 'user' | 'assistant';
 
@@ -147,13 +148,13 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
   template: `
     @let a = owner.actions();
     @if (a.includes('copy')) {
-      <button rubyCopyButton rubyToolbarItem [size]="size()" [value]="owner.text()" aria-label="Copy"></button>
+      <button rubyCopyButton rubyToolbarItem [size]="size()" [value]="owner.text()" [attr.aria-label]="labels.copy"></button>
     }
     @if (a.includes('edit')) {
-      <button rubyIconButton rubyToolbarItem [size]="size()" [icon]="icons.edit" aria-label="Edit" (click)="owner.edit.emit()"></button>
+      <button rubyIconButton rubyToolbarItem [size]="size()" [icon]="icons.edit" [aria-label]="labels.edit" (click)="owner.edit.emit()"></button>
     }
     @if (a.includes('retry')) {
-      <button rubyIconButton rubyToolbarItem [size]="size()" [icon]="icons.retry" aria-label="Retry" (click)="owner.retry.emit()"></button>
+      <button rubyIconButton rubyToolbarItem [size]="size()" [icon]="icons.retry" [aria-label]="labels.retry" (click)="owner.retry.emit()"></button>
     }
     @if (a.includes('rate')) {
       <button
@@ -162,7 +163,7 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
         iconOnly
         [size]="size()"
         [icon]="icons.up"
-        aria-label="Good answer"
+        [attr.aria-label]="labels.goodAnswer"
         [selected]="owner.rating() === 'up'"
         (selectedChange)="owner.rate('up', $event)"
       ></button>
@@ -172,7 +173,7 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
         iconOnly
         [size]="size()"
         [icon]="icons.down"
-        aria-label="Bad answer"
+        [attr.aria-label]="labels.badAnswer"
         [selected]="owner.rating() === 'down'"
         (selectedChange)="owner.rate('down', $event)"
       ></button>
@@ -180,6 +181,7 @@ export type RubyMessageActionsLook = 'tray' | 'quiet';
   `,
 })
 export class RubyMessageButtons {
+  protected readonly labels = injectRubyLabels();
   protected readonly owner = inject(RubyMessageActions);
   /** Small under a mouse; a finger gets the next size, with a taller hit area (see styles). */
   protected readonly size = computed(() => (this.breakpoints.pointer() === 'coarse' ? 'md' : 'sm'));
@@ -201,7 +203,7 @@ export class RubyMessageButtons {
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-message-actions', '[attr.data-look]': 'look()' },
   template: `
-    <ruby-toolbar aria-label="Message actions" [surface]="look() === 'tray' ? 'well' : 'none'" [tooltips]="look() === 'tray'">
+    <ruby-toolbar [attr.aria-label]="labels.messageActions" [surface]="look() === 'tray' ? 'well' : 'none'" [tooltips]="look() === 'tray'">
       <ruby-message-buttons />
     </ruby-toolbar>
   `,
@@ -216,6 +218,7 @@ export class RubyMessageButtons {
   `,
 })
 export class RubyMessageActions {
+  protected readonly labels = injectRubyLabels();
   readonly look = input<RubyMessageActionsLook>('tray');
   readonly actions = input<readonly RubyMessageAction[]>(['copy', 'retry', 'rate']);
   /** What Copy puts on the clipboard. */

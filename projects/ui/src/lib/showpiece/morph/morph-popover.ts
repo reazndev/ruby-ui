@@ -21,6 +21,7 @@ import { RubyIcon } from '../../icons/icon';
 import { RubyIconData } from '../../icons/format';
 import { rubyX } from '../../icons/icons';
 import { RubyBox, injectMorphLayer } from './morph';
+import { injectRubyLabels } from '../../services/labels';
 
 /**
  * - `pill`: a labelled pill grows into a card; its face stays on as the card's heading.
@@ -91,7 +92,7 @@ const cornerKind: ShapeKind = (ctx) => {
           </div>
         </div>
         @if (variant() === 'corner') {
-          <button rubyIconButton round variant="primary" class="ruby-mp-close" [icon]="closeIcon()" aria-label="Close" (click)="open.set(false)"></button>
+          <button rubyIconButton round variant="primary" class="ruby-mp-close" [icon]="closeIcon()" [aria-label]="labels.close" (click)="open.set(false)"></button>
         }
       </div>
     </ng-template>
@@ -99,6 +100,7 @@ const cornerKind: ShapeKind = (ctx) => {
   styleUrl: './morph-popover.scss',
 })
 export class RubyMorphPopover {
+  protected readonly labels = injectRubyLabels();
   readonly variant = input<RubyMorphPopoverVariant>('pill');
   /** The trigger's text (pill) or accessible name (corner), and the card's heading. */
   readonly label = input.required<string>();

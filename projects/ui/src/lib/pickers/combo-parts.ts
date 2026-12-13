@@ -1,6 +1,6 @@
 import {
   ChangeDetectionStrategy, Component, Directive, ElementRef, ModelSignal,
-  booleanAttribute, input, signal, viewChild, viewChildren,
+  input, signal, viewChild, viewChildren,
 } from '@angular/core';
 import {
   NgpCombobox,

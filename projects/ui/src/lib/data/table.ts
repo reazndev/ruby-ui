@@ -29,6 +29,7 @@ import { RubyShape } from '../foundations/shape/shape';
 import { RubyIcon, rubyArrowDown, rubyArrowUp, rubyChevronsUpDown, rubyInbox } from '../icons';
 import { sampleRows, sampleText } from './placeholder';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { injectRubyLabels } from '../services/labels';
 
 export interface RubyColumn<T> {
   readonly key: string;
@@ -125,14 +126,14 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
             <ng-container cdkColumnDef="ruby-select">
               <th cdk-header-cell *cdkHeaderCellDef class="ruby-table-select">
                 <ruby-checkbox
-                  aria-label="Select all rows"
+                  [attr.aria-label]="labels.selectAllRows"
                   [checked]="allSelected()"
                   [indeterminate]="someSelected()"
                   (checkedChange)="selectAll($event)"
                 />
               </th>
               <td cdk-cell *cdkCellDef="let row" class="ruby-table-select">
-                <ruby-checkbox aria-label="Select row" [checked]="isSelected(row)" (checkedChange)="toggle(row, $event)" />
+                <ruby-checkbox [attr.aria-label]="labels.selectRow" [checked]="isSelected(row)" (checkedChange)="toggle(row, $event)" />
               </td>
             </ng-container>
 
@@ -164,7 +165,7 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
             <tr cdk-row *cdkRowDef="let row; columns: shown()" class="ruby-table-row" [attr.data-selected]="isSelected(row) ? '' : null"></tr>
             <tr *cdkNoDataRow class="ruby-table-empty">
               <td [attr.colspan]="shown().length">
-                <ng-content select="ruby-empty-state"><ruby-empty-state variant="row" [icon]="emptyIcon" text="No rows yet" /></ng-content>
+                <ng-content select="ruby-empty-state"><ruby-empty-state variant="row" [icon]="emptyIcon" [text]="labels.noRows" /></ng-content>
               </td>
             </tr>
           </table>
@@ -175,6 +176,7 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
   styleUrl: './table.scss',
 })
 export class RubyTable<T> {
+  protected readonly labels = injectRubyLabels();
   readonly data = input.required<readonly T[]>();
   readonly columns = input.required<readonly RubyColumn<T>[]>();
   readonly look = input<RubyTableLook>('lines');

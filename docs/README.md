@@ -5,6 +5,7 @@
 | [components/](components/README.md) | **Start here to use a component.** One usage guide per component (when to use, quick start, API, options, patterns, design advice, a11y, gotchas) and an index with "Which one?" tables. |
 | [design.md](design.md) | Colors, type, the lowered-first layers, the shape engine, inverted corners and the current knob values. |
 | [motion.md](motion.md) | Speed setting, easing and the motion rules every component follows. |
+| [labels.md](labels.md) | Translating the text components show and announce with `provideRubyLabels`. |
 | [components-v1.md](components-v1.md) | The v1 component inventory with status, showcase routes, bases, references, priorities and build order. |
 | [api.md](api.md) | Selectors, inputs, models and outputs of every component, with the values and default of each option. |
 | [changelog.md](changelog.md) | Commit trailers that feed the showcase changelog, and how to rebuild it. |

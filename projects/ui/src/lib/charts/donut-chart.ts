@@ -64,9 +64,9 @@ const TAU = Math.PI * 2;
 export class RubyDonutChart extends RubyChartBase {
   readonly slices = input.required<readonly RubyChartSlice[]>();
   /** What the total counts, under the centre value. */
-  readonly label = input('Total');
+  readonly label = input(this.t.chartTotal);
 
-  readonly kind = 'Donut chart';
+  readonly kind = this.t.donutChart;
   readonly key = 'box';
   readonly hover = 'none';
   override readonly legendPlace = 'side';
@@ -179,13 +179,13 @@ export class RubyDonutChart extends RubyChartBase {
   });
 
   readonly table = computed<ChartTable>(() => ({
-    head: ['', 'Value', 'Share'],
+    head: ['', this.t.chartValue, this.t.chartShare],
     rows: this.slices().map((s) => [s.name, this.fmt()(s.value), this.share(s.value)]),
   }));
 
   readonly summary = computed(() =>
     this.empty()
-      ? `${this.kind}, no data.`
+      ? this.t.chartEmptySummary(this.kind)
       : `${this.kind}, ${this.label()} ${this.fmt()(this.total())}. ${this.slices()
           .map((s) => `${s.name} ${this.share(s.value)}`)
           .join(', ')}.`,

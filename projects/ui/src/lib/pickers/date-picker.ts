@@ -29,6 +29,7 @@ import { RubyPopover, RubyPopoverTrigger } from '../overlays/popover';
 import { RubyCalendar, RubyRangeCalendar } from './calendar';
 import { addDays, appFirstDayOfWeek, dayKey, sameDay, startOfDay } from './dates';
 import { RubySegmentSpec, RubySegments } from './segments';
+import { RubyLabels, injectRubyLabels } from '../services/labels';
 
 /** True below `px` wide, where pickers open a bottom sheet instead of a popover. */
 function narrowScreen(px = 560) {
@@ -46,11 +47,11 @@ interface Preset {
   readonly date: () => Date | undefined;
 }
 
-const PRESETS: readonly Preset[] = [
-  { label: 'Today', date: () => startOfDay(new Date()) },
-  { label: 'Tomorrow', date: () => addDays(new Date(), 1) },
-  { label: 'Next week', date: () => addDays(new Date(), 7) },
-  { label: 'No date', date: () => undefined },
+const presets = (labels: RubyLabels): readonly Preset[] => [
+  { label: labels.presetToday, date: () => startOfDay(new Date()) },
+  { label: labels.presetTomorrow, date: () => addDays(new Date(), 1) },
+  { label: labels.presetNextWeek, date: () => addDays(new Date(), 7) },
+  { label: labels.presetNoDate, date: () => undefined },
 ];
 
 const OVERLAY_IMPORTS = [NgTemplateOutlet, RubyPopover, RubyPopoverTrigger, RubyDialogTrigger, RubyDrawer, RubyIcon, RubyList, RubyListItem] as const;
@@ -92,9 +93,9 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
       <ruby-field class="ruby-date-segments">
         <ruby-segments [specs]="specs()" [values]="parts()" (valuesChange)="typed($event)" [disabled]="isDisabled()" />
         @if (narrow()) {
-          <button type="button" class="ruby-date-open" rubyInteractive [rubyInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ruby-date-open" rubyInteractive [rubyInteractiveDisabled]="isDisabled()" [attr.aria-label]="labels.openCalendar" [disabled]="isDisabled()" [rubyDialogTrigger]="sheet"><ng-container [ngTemplateOutlet]="face" /></button>
         } @else {
-          <button type="button" class="ruby-date-open" rubyInteractive [rubyInteractiveDisabled]="isDisabled()" aria-label="Open calendar" [disabled]="isDisabled()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
+          <button type="button" class="ruby-date-open" rubyInteractive [rubyInteractiveDisabled]="isDisabled()" [attr.aria-label]="labels.openCalendar" [disabled]="isDisabled()" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-end"><ng-container [ngTemplateOutlet]="face" /></button>
         }
       </ruby-field>
     } @else if (look() === 'presets') {
@@ -114,7 +115,7 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
     <ng-template #body let-done="done">
       <div class="ruby-date-panel">
         @if (look() === 'presets') {
-          <ruby-list class="ruby-date-presets" role="group" aria-label="Quick picks">
+          <ruby-list class="ruby-date-presets" role="group" [attr.aria-label]="labels.quickPicks">
             @for (p of presets; track p.label) {
               <button type="button" rubyListItem [selected]="isPicked(p)" (click)="pick(p.date()); done()">{{ p.label }}</button>
             }
@@ -127,22 +128,23 @@ export type RubyDatePickerLook = 'presets' | 'field' | 'segments';
       <ruby-popover class="ruby-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ruby-popover>
     </ng-template>
     <ng-template #sheet let-close="close">
-      <ruby-drawer class="ruby-date-sheet" [label]="label() || 'Pick a date'"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ruby-drawer>
+      <ruby-drawer class="ruby-date-sheet" [label]="label() || labels.pickDate"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ruby-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',
 })
 export class RubyDatePicker extends RubyFormControl<Date | undefined> {
+  protected readonly labels = injectRubyLabels();
   readonly date = model<Date | undefined>(undefined);
   readonly look = input<RubyDatePickerLook>('presets');
-  readonly placeholder = input('Pick a date');
+  readonly placeholder = input(this.labels.pickDate);
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
   readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
 
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = rubyCalendar;
-  protected readonly presets = PRESETS;
+  protected readonly presets = presets(this.labels);
   protected readonly today = startOfDay(new Date());
   private readonly locale = inject(LOCALE_ID);
   private readonly trigger = viewChild(NgpPopoverTrigger);
@@ -153,7 +155,7 @@ export class RubyDatePicker extends RubyFormControl<Date | undefined> {
   });
 
   /** Day, month and year segments in the locale's order. */
-  protected readonly specs = computed(() => dateSpecs(this.locale));
+  protected readonly specs = computed(() => dateSpecs(this.locale, this.labels));
   protected readonly parts = linkedSignal<Date | undefined, (number | null)[]>({
     source: this.date,
     computation: (d, prev) => (prev && d === this.emitted ? prev.value : this.specs().map((s) => (d ? partOf(d, s.key) : null))),
@@ -190,14 +192,14 @@ function partOf(d: Date, key: string): number {
   return key === 'd' ? d.getDate() : key === 'm' ? d.getMonth() + 1 : d.getFullYear();
 }
 
-function dateSpecs(locale: string): RubySegmentSpec[] {
+function dateSpecs(locale: string, labels: RubyLabels): RubySegmentSpec[] {
   const parts = new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(new Date(2026, 10, 19));
   const order = parts.filter((p) => p.type === 'day' || p.type === 'month' || p.type === 'year').map((p) => p.type);
   const sep = parts.find((p) => p.type === 'literal')?.value.trim() || '/';
   const spec: Record<string, RubySegmentSpec> = {
-    day: { key: 'd', label: 'Day', min: 1, max: 31, digits: 2, placeholder: 'dd' },
-    month: { key: 'm', label: 'Month', min: 1, max: 12, digits: 2, placeholder: 'mm' },
-    year: { key: 'y', label: 'Year', min: 1, max: 9999, digits: 4, placeholder: 'yyyy' },
+    day: { key: 'd', label: labels.day, min: 1, max: 31, digits: 2, placeholder: labels.dayPlaceholder },
+    month: { key: 'm', label: labels.month, min: 1, max: 12, digits: 2, placeholder: labels.monthPlaceholder },
+    year: { key: 'y', label: labels.year, min: 1, max: 9999, digits: 4, placeholder: labels.yearPlaceholder },
   };
   return order.map((type, i) => ({ ...spec[type], separator: i < order.length - 1 ? sep : undefined }));
 }
@@ -208,17 +210,17 @@ interface RangePreset {
   readonly range: () => [Date, Date];
 }
 
-const RANGE_PRESETS: readonly RangePreset[] = [
-  { label: 'Last 7 days', range: () => [addDays(new Date(), -6), startOfDay(new Date())] },
-  { label: 'Last 30 days', range: () => [addDays(new Date(), -29), startOfDay(new Date())] },
+const rangePresets = (labels: RubyLabels): readonly RangePreset[] => [
+  { label: labels.presetLast7Days, range: () => [addDays(new Date(), -6), startOfDay(new Date())] },
+  { label: labels.presetLast30Days, range: () => [addDays(new Date(), -29), startOfDay(new Date())] },
   {
-    label: 'This month',
+    label: labels.presetThisMonth,
     range: () => {
       const now = new Date();
       return [new Date(now.getFullYear(), now.getMonth(), 1), new Date(now.getFullYear(), now.getMonth() + 1, 0)];
     },
   },
-  { label: 'Next 2 weeks', range: () => [startOfDay(new Date()), addDays(new Date(), 13)] },
+  { label: labels.presetNext2Weeks, range: () => [startOfDay(new Date()), addDays(new Date(), 13)] },
 ];
 
 /**
@@ -262,7 +264,7 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
     <ng-template #body let-done="done">
       <div class="ruby-date-panel">
         @if (look() === 'presets') {
-          <ruby-list class="ruby-date-presets" role="group" aria-label="Quick ranges">
+          <ruby-list class="ruby-date-presets" role="group" [attr.aria-label]="labels.quickRanges">
             @for (p of rangePresets; track p.label) {
               <button type="button" rubyListItem [selected]="isPicked(p)" (click)="preset(p); done()">{{ p.label }}</button>
             }
@@ -284,23 +286,24 @@ export type RubyDateRangePickerLook = 'presets' | 'field';
       <ruby-popover class="ruby-date-pop"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: hide }" /></ruby-popover>
     </ng-template>
     <ng-template #sheet let-close="close">
-      <ruby-drawer class="ruby-date-sheet" [label]="label() || 'Pick a date'"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ruby-drawer>
+      <ruby-drawer class="ruby-date-sheet" [label]="label() || labels.pickDate"><ng-container [ngTemplateOutlet]="body" [ngTemplateOutletContext]="{ done: close }" /></ruby-drawer>
     </ng-template>
   `,
   styleUrl: './date-picker.scss',
 })
 export class RubyDateRangePicker {
+  protected readonly labels = injectRubyLabels();
   readonly start = model<Date | undefined>(undefined);
   readonly end = model<Date | undefined>(undefined);
   readonly look = input<RubyDateRangePickerLook>('presets');
-  readonly placeholder = input('Pick dates');
+  readonly placeholder = input(this.labels.pickDates);
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`. */
   readonly firstDayOfWeek = input(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber });
 
   protected readonly narrow = narrowScreen();
   protected readonly calendarIcon = rubyCalendar;
-  protected readonly rangePresets = RANGE_PRESETS;
+  protected readonly rangePresets = rangePresets(this.labels);
   protected readonly today = startOfDay(new Date());
   private readonly locale = inject(LOCALE_ID);
   private readonly trigger = viewChild(NgpPopoverTrigger);

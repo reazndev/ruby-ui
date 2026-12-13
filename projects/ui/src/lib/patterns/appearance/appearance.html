@@ -1,8 +1,8 @@
 @if (look() === 'compact') {
   <div class="ruby-app-panel" rubySurface="-1">
     <div class="ruby-app-line">
-      <span class="ruby-app-label">Theme</span>
-      <ruby-segmented [(value)]="theme.mode" aria-label="Theme">
+      <span class="ruby-app-label">{{ labels.theme }}</span>
+      <ruby-segmented [(value)]="theme.mode" [attr.aria-label]="labels.theme">
         @for (t of themes; track t.mode) {
           <button [rubyToggle]="t.mode" [attr.aria-label]="t.label"><ruby-icon [icon]="t.icon" /></button>
         }
@@ -12,7 +12,7 @@
   </div>
 } @else {
   <div class="ruby-app-tiles-wrap">
-    <div class="ruby-app-tiles" role="radiogroup" aria-label="Theme">
+    <div class="ruby-app-tiles" role="radiogroup" [attr.aria-label]="labels.theme">
       <span class="ruby-app-ring" [rubyIndicator]="pickedTile()" rubyShape></span>
       @for (t of themes; track t.mode) {
         <label #tile class="ruby-app-tile" rubyInteractive [attr.data-mode]="t.mode">
@@ -29,9 +29,9 @@
       }
     </div>
     <div class="ruby-app-motion">
-      <ruby-segmented class="ruby-app-wide" [value]="motion.speed()" (valueChange)="setSpeed($event)" aria-label="Motion speed">
-        @for (s of speeds; track s.name; let i = $index) {
-          <button [rubyToggle]="i">{{ s.name }}</button>
+      <ruby-segmented class="ruby-app-wide" [value]="motion.speed()" (valueChange)="setSpeed($event)" [attr.aria-label]="labels.motionSpeed">
+        @for (name of speedNames; track name; let i = $index) {
+          <button [rubyToggle]="i">{{ name }}</button>
         }
       </ruby-segmented>
       <ng-container [ngTemplateOutlet]="speedSlider" [ngTemplateOutletContext]="{ label: false }" />
@@ -44,10 +44,10 @@
   <div class="ruby-app-speed-slider" [class.ruby-app-narrow]="!label">
     <div class="ruby-app-line">
       @if (label) {
-        <span class="ruby-app-label">Motion</span>
+        <span class="ruby-app-label">{{ labels.motion }}</span>
       }
       <ruby-content-swap class="ruby-app-speed" [key]="motion.speed()" [direction]="0">{{ speedName() }}</ruby-content-swap>
     </div>
-    <ruby-slider [min]="0" [max]="speeds.length - 1" [value]="motion.speed()" (valueChange)="setSpeed($event)" [valueText]="speedText" label="Motion speed" />
+    <ruby-slider [min]="0" [max]="speedNames.length - 1" [value]="motion.speed()" (valueChange)="setSpeed($event)" [valueText]="speedText" [label]="labels.motionSpeed" />
   </div>
 </ng-template>

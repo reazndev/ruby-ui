@@ -22,6 +22,7 @@ import { RubyButton } from '../../actions/button';
 import { RubyInteractive } from '../../foundations/interactions/interactive';
 import { loadEffectStyles } from '../../effects/styles';
 import { playSwap, snapshotSwap } from '../../effects/swap';
+import { injectRubyLabels } from '../../services/labels';
 
 /** One step: `<ruby-step label="Details">…content…</ruby-step>`. */
 @Component({
@@ -74,7 +75,7 @@ export class RubyStep extends CdkStep {}
         ></button>
       }
     </div>
-    <p class="ruby-steps-caption">{{ selectedIndex + 1 }} of {{ steps.length }} · {{ selected?.label }}</p>
+    <p class="ruby-steps-caption">{{ labels.stepPosition(selectedIndex + 1, steps.length) }} · {{ selected?.label }}</p>
     <div #body class="ruby-steps-body">
       @for (step of steps; track step; let i = $index) {
         @if (i === selectedIndex) {
@@ -103,13 +104,14 @@ export class RubyStep extends CdkStep {}
   host: { class: 'ruby-stepper' },
 })
 export class RubyStepper extends CdkStepper implements AfterContentInit {
+  protected readonly labels = injectRubyLabels();
   /** Names the row of steps for screen readers. */
-  readonly label = input('Steps');
+  readonly label = input(this.labels.steps);
   /** Shows the Back and Continue buttons under the content. */
   readonly controls = input(true, { transform: booleanAttribute });
-  readonly backLabel = input('Back');
-  readonly nextLabel = input('Continue');
-  readonly finishLabel = input('Finish');
+  readonly backLabel = input(this.labels.stepperBack);
+  readonly nextLabel = input(this.labels.stepperNext);
+  readonly finishLabel = input(this.labels.stepperFinish);
   /** Emits when the user presses Finish on the last step. */
   readonly finish = output<void>();
 

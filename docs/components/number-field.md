@@ -55,7 +55,8 @@ import { RubyNumberField } from '@reazndev/ruby-ui';
 - `format`: `Intl.NumberFormatOptions` for the display, e.g. `{ style: 'currency', currency: 'EUR' }`.
   Defaults to the plain number with no grouping.
 - Project a `ruby-icon` to lead the value and any other content (a unit) to follow it.
-- `placeholder`, `aria-label`, `decreaseLabel` and `increaseLabel` (English defaults) for the text.
+- `placeholder`, `aria-label`, `decreaseLabel` and `increaseLabel` for the text. The step labels
+  default to the app's labels (see [labels.md](../labels.md)).
 
 ## Patterns
 
@@ -95,7 +96,7 @@ The Currency conversion example pairs a number field with a swap button and a [s
 - Focus anywhere inside the field highlights the whole control. An invalid value keeps its error border on hover.
 - Arrow keys step; Shift and Page keys take large steps; Home and End go to the bounds
   (ng-primitives).
-- Pass `aria-label` when there is no `rubyLabel`. Translate `decreaseLabel` and `increaseLabel`.
+- Pass `aria-label` when there is no `rubyLabel`.
 - When the user is not typing, the digits roll to each new value (sliding number). At Instant they change at once.
 - The field centres both the typed number and the rolling digits between the controls. Formatting returns when the value commits.
 - A held step button or arrow key repeats fast. The digits then change at once instead of rolling,
@@ -108,4 +109,4 @@ The Currency conversion example pairs a number field with a swap button and a [s
 - The value commits on blur, Enter or a step. Until then the typed text is what shows.
 - The default `format` has no grouping, so 1234 shows as "1234". Set `format` for thousands.
 - `format` applies to the rolling display, not to the text inside the input while typing.
-- The default step button labels are English ("Decrease", "Increase").
+- The step button labels come from `provideRubyLabels` (`decrease`, `increase`); English by default.

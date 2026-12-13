@@ -17,6 +17,7 @@ import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
 import { provideValueAccessor } from '../choice/form-control';
 import { RUBY_COMBO_IMPORTS, RubyComboField } from './combo-parts';
 import { RubyPickOption, optionRows } from './option';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * A text field with a list of suggestions that narrows as you type, on ng-primitives combobox
@@ -59,7 +60,7 @@ import { RubyPickOption, optionRows } from './option';
         (click)="cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
-      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" aria-label="Show suggestions">
+      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" [attr.aria-label]="labels.showSuggestions">
         <ruby-icon [icon]="chevrons" />
       </button>
 
@@ -73,11 +74,12 @@ import { RubyPickOption, optionRows } from './option';
   styleUrls: ['./combobox.scss', './pick-panel.scss'],
 })
 export class RubyCombobox<T> extends RubyComboField<T | undefined> {
+  protected readonly labels = injectRubyLabels();
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T | undefined>(undefined);
   protected readonly control = this.value;
   protected readonly empty = undefined;
-  readonly placeholder = input('Search');
+  readonly placeholder = input(this.labels.search);
   /** The options are on their way: the open list shows skeleton rows. */
   readonly loading = input(false, { transform: booleanAttribute });
 

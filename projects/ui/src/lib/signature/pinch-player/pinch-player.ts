@@ -18,6 +18,7 @@ import { RubyShape } from '../../foundations/shape/shape';
 import { RubyIcon } from '../../icons/icon';
 import { rubyPause, rubyPlay } from '../../icons/icons';
 import { pinchShape } from './player-kinds';
+import { injectRubyLabels } from '../../services/labels';
 
 /**
  * How the play button is painted: `primary` is the call-to-action ruby on its own raised cap,
@@ -58,7 +59,7 @@ const SNAP_AT = 0.8;
         rubyInteractive
         [attr.data-layer]="buttonPaint() === 'primary' ? 1 : null"
         data-paint="primary"
-        [attr.aria-label]="playing() ? 'Pause' : 'Play'"
+        [attr.aria-label]="playing() ? labels.pause : labels.play"
         [attr.aria-pressed]="playing()"
         (click)="playing.set(!playing())"
       >
@@ -70,6 +71,7 @@ const SNAP_AT = 0.8;
   host: { class: 'ruby-pinch-player', '[attr.data-button-paint]': 'buttonPaint()' },
 })
 export class RubyPinchPlayer {
+  protected readonly labels = injectRubyLabels();
   readonly playing = model(false);
   readonly buttonPaint = input<RubyPinchPlayerPaint>('primary');
   /** Playback position, 0 to 1. */

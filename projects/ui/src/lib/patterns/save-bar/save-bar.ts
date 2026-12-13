@@ -23,6 +23,7 @@ import { RubyLayer } from '../../foundations/shape/layer';
 import { RubyShape } from '../../foundations/shape/shape';
 import { RubyAnnouncer } from '../../services/announcer';
 import { RubyHotkeys } from '../hotkeys';
+import { injectRubyLabels } from '../../services/labels';
 
 /** How long a first Escape waits for the second one. */
 const ARM_MS = 4000;
@@ -51,22 +52,23 @@ const ARM_MS = 4000;
       rubyShape
       rubyLayer="1"
       role="region"
-      aria-label="Unsaved changes"
+      [attr.aria-label]="labels.unsavedChanges"
       [attr.data-shown]="dirty() ? '' : null"
       [inert]="!dirty()"
     >
       <span class="ruby-save-bar-note" [attr.data-armed]="armed() ? '' : null">
-        <ruby-content-swap [key]="armed()" [direction]="0">{{ armed() ? 'Discard changes?' : note() }}</ruby-content-swap>
+        <ruby-content-swap [key]="armed()" [direction]="0">{{ armed() ? labels.discardAsk : note() }}</ruby-content-swap>
       </span>
-      <button rubyButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">Discard</button>
-      <button rubyButton variant="primary" [loading]="saving()" (click)="save.emit()">Save</button>
+      <button rubyButton [variant]="armed() ? 'danger' : 'ghost'" [disabled]="saving()" (click)="discardNow()">{{ labels.discard }}</button>
+      <button rubyButton variant="primary" [loading]="saving()" (click)="save.emit()">{{ labels.save }}</button>
     </div>
   `,
 })
 export class RubySaveBar {
+  protected readonly labels = injectRubyLabels();
   readonly dirty = input(false, { transform: booleanAttribute });
   readonly saving = input(false, { transform: booleanAttribute });
-  readonly note = input('Unsaved changes');
+  readonly note = input(this.labels.unsavedChanges);
   /** The first Escape asks before discarding. */
   readonly confirmDiscard = input(true, { transform: booleanAttribute });
   readonly save = output<void>();
@@ -91,8 +93,8 @@ export class RubySaveBar {
         },
         { injector: this.injector },
       );
-      const offSave = hotkeys.bind('mod+s', () => this.saving() || this.save.emit(), { label: 'Save changes' });
-      const offDiscard = hotkeys.bind('esc', () => this.escape(), { label: 'Discard changes' });
+      const offSave = hotkeys.bind('mod+s', () => this.saving() || this.save.emit(), { label: this.labels.saveChanges });
+      const offDiscard = hotkeys.bind('esc', () => this.escape(), { label: this.labels.discardChanges });
       onCleanup(() => {
         offSave();
         offDiscard();
@@ -114,7 +116,7 @@ export class RubySaveBar {
       return;
     }
     this.setArmed(true);
-    this.announcer.polite('Discard changes? Press Escape again.');
+    this.announcer.polite(this.labels.discardAskAgain);
   }
 
   private setArmed(armed: boolean): void {

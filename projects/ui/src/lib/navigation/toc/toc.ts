@@ -16,6 +16,7 @@ import {
 import { RubyMotion } from '../../foundations/motion/motion';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { injectRubyLabels } from '../../services/labels';
 
 export interface RubyTocItem {
   /** The id of the heading in the page. */
@@ -57,10 +58,11 @@ export interface RubyTocItem {
   host: { class: 'ruby-toc' },
 })
 export class RubyToc {
+  private readonly t = injectRubyLabels();
   readonly items = input.required<readonly RubyTocItem[]>();
   /** The element that scrolls; the window when empty. */
   readonly scrollRoot = input<HTMLElement | null>(null);
-  readonly label = input('On this page');
+  readonly label = input(this.t.toc);
 
   protected readonly current = signal<string | null>(null);
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');

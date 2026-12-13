@@ -49,7 +49,7 @@ let uid = 0;
   `,
 })
 export class RubyLineChart extends RubyCartesianChart {
-  readonly kind = 'Line chart';
+  readonly kind = this.t.lineChart;
   readonly key = 'line';
   readonly hover = 'x';
   protected readonly grow = false;

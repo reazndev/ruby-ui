@@ -4,6 +4,7 @@ import { RubyLayer, RubyShape } from '../../foundations/shape';
 import { RubyIcon, rubyCircleAlert, rubyX } from '../../icons';
 import { spinWhile } from '../spin';
 import { RUBY_STATUS_ICON, RubyStatus } from '../status';
+import { injectRubyLabels } from '../../services/labels';
 
 /** A status, or `loading` while a task runs. */
 export type RubyToastStatus = RubyStatus | 'loading';
@@ -28,7 +29,7 @@ export type RubyToastStatus = RubyStatus | 'loading';
         <button rubyButton size="sm" class="action" (click)="action.emit()">{{ label }}</button>
       }
       @if (closable()) {
-        <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss.emit()"></button>
+        <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" [aria-label]="labels.dismiss" (click)="dismiss.emit()"></button>
       }
     </div>
   `,
@@ -38,6 +39,7 @@ export type RubyToastStatus = RubyStatus | 'loading';
   },
 })
 export class RubyToastCard {
+  protected readonly labels = injectRubyLabels();
   readonly status = input<RubyToastStatus>('neutral');
   readonly heading = input.required<string>();
   readonly actionLabel = input<string>();

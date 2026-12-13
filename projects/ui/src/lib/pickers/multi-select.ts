@@ -17,6 +17,7 @@ import { provideValueAccessor } from '../choice/form-control';
 import { RUBY_COMBO_IMPORTS, RubyChipField } from './combo-parts';
 import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
 import { RubyPickOption, optionRows } from './option';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `chips`: chips sit in the field before the text, and the field grows to fit them.
@@ -54,7 +55,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
     >
       @if (look() === 'chips') {
         @for (o of chosen(); track o.value) {
-          <ruby-chip rubyLayout variant="sunken" [removable]="!isDisabled()" [removeLabel]="'Remove ' + o.label" (removed)="drop(o.value)" animate.enter="ruby-chip-in" (animate.leave)="fold($event)">{{ o.label }}</ruby-chip>
+          <ruby-chip rubyLayout variant="sunken" [removable]="!isDisabled()" [removeLabel]="labels.removeItem(o.label)" (removed)="drop(o.value)" animate.enter="ruby-chip-in" (animate.leave)="fold($event)">{{ o.label }}</ruby-chip>
         }
       } @else {
         <ruby-icon [icon]="searchIcon" />
@@ -73,7 +74,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
       @if (look() === 'count' && value().length) {
         <span class="ruby-multi-count" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out"><ruby-sliding-number [value]="value().length" /></span>
       }
-      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" aria-label="Show options">
+      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" [attr.aria-label]="labels.showOptions">
         <ruby-icon [icon]="chevrons" />
       </button>
 
@@ -87,11 +88,12 @@ export type RubyMultiSelectLook = 'chips' | 'count';
   styleUrls: ['./multi-select.scss', './combobox.scss', './pick-panel.scss'],
 })
 export class RubyMultiSelect<T> extends RubyChipField<T> {
+  protected readonly labels = injectRubyLabels();
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T[]>([]);
   protected readonly control = this.value;
   readonly look = input<RubyMultiSelectLook>('chips');
-  readonly placeholder = input('Add');
+  readonly placeholder = input(this.labels.multiSelectPlaceholder);
   /** The options are on their way: the open list shows skeleton rows. */
   readonly loading = input(false, { transform: booleanAttribute });
 

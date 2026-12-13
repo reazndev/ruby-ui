@@ -4,7 +4,7 @@
       #panel
       class="ruby-cmd"
       ngpDialog
-      aria-label="Command menu"
+      [attr.aria-label]="labels.commandMenu"
       rubyShape
       rubyLayer="1"
       [rubyHotkeyScope]="scope"
@@ -20,7 +20,7 @@
             animate.leave="ruby-cmd-crumb-out"
             [icon]="icons.back"
             (click)="back()"
-            [attr.aria-label]="'Back from ' + p.label"
+            [attr.aria-label]="labels.commandBackFrom(p.label)"
           >
             <ruby-content-swap [key]="stack().length" [direction]="direction()">{{ p.label }}</ruby-content-swap>
           </button>
@@ -44,11 +44,11 @@
           (keydown)="keydown($event)"
         />
         <ruby-kbd class="ruby-cmd-esc" keys="esc" />
-        <button rubyIconButton class="ruby-cmd-close" size="lg" [icon]="icons.close" aria-label="Close" (click)="close()"></button>
+        <button rubyIconButton class="ruby-cmd-close" size="lg" [icon]="icons.close" [aria-label]="labels.close" (click)="close()"></button>
       </div>
 
       <!-- The field drives the list (active descendant), so the scrolling list is not a tab stop. -->
-      <div class="ruby-cmd-list" rubyAnimateHeight role="listbox" tabindex="-1" [id]="listId" aria-label="Commands">
+      <div class="ruby-cmd-list" rubyAnimateHeight role="listbox" tabindex="-1" [id]="listId" [attr.aria-label]="labels.commandList">
         <ruby-content-swap class="ruby-cmd-pages" [key]="stack().length" [direction]="direction()" distance="32px">
           <!-- One list per page, so its highlight snaps onto the new page instead of sliding over. -->
           @for (page of [{ depth: stack().length }]; track page.depth) {
@@ -92,7 +92,7 @@
       <div class="ruby-cmd-foot">
         <span class="ruby-cmd-keys" aria-hidden="true">
           <span><ruby-kbd keys="up" /><ruby-kbd keys="down" /></span>
-          <span><ruby-kbd keys="enter" />{{ activeHit() ? primaryLabel(activeHit()!.command) : 'Open' }}</span>
+          <span><ruby-kbd keys="enter" />{{ activeHit() ? primaryLabel(activeHit()!.command) : labels.commandOpen }}</span>
         </span>
         <button
           rubyButton
@@ -104,7 +104,7 @@
           [rubyMenuTriggerDisabled]="!activeHit()"
           (focus)="actionsFocused()"
         >
-          Actions<ruby-kbd keys="mod+k" />
+          {{ labels.commandActions }}<ruby-kbd keys="mod+k" />
         </button>
       </div>
     </div>

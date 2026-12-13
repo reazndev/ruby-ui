@@ -36,6 +36,7 @@ import { RubyPickOption, isTypingKey, optionRows, typeahead } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList } from './option-list';
 import { RubyPickFloat } from './pick-float';
 import { restingOffset } from '../overlays/float';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `field`: a −1 well with a chevron, like a text field.
@@ -137,6 +138,7 @@ export type RubySelectLook = 'field' | 'quiet';
   styleUrls: ['./select.scss', './pick-panel.scss'],
 })
 export class RubySelect<T> extends RubyFormControl<T | undefined> {
+  private readonly t = injectRubyLabels();
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T | undefined>(undefined);
   /** How two values are matched, for object values that are not the same instance. */
@@ -144,10 +146,10 @@ export class RubySelect<T> extends RubyFormControl<T | undefined> {
   readonly placement = input<NgpPlacement>('bottom-start');
   readonly openChange = output<boolean>();
   readonly look = input<RubySelectLook>('field');
-  readonly placeholder = input('Select');
+  readonly placeholder = input(this.t.selectPlaceholder);
   /** A filter field on top of the list. */
   readonly search = input(false, { transform: booleanAttribute });
-  readonly searchPlaceholder = input('Search');
+  readonly searchPlaceholder = input(this.t.search);
   /** The options are on their way: the open list shows skeleton rows. */
   readonly loading = input(false, { transform: booleanAttribute });
 

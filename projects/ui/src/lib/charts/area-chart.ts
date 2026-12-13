@@ -46,7 +46,7 @@ let uid = 0;
   `,
 })
 export class RubyAreaChart extends RubyCartesianChart {
-  readonly kind = 'Area chart';
+  readonly kind = this.t.areaChart;
   readonly key = 'box';
   readonly hover = 'x';
   protected readonly grow = false;

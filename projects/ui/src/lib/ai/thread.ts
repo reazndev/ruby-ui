@@ -5,6 +5,7 @@ import { RubyInteractive } from '../foundations/interactions';
 import { RubyLayer, RubyShape } from '../foundations/shape';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { RubyIcon, rubyArrowDown } from '../icons';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * A chat: a scrolling list of messages that sticks to the bottom while an answer streams, and a
@@ -49,7 +50,7 @@ import { RubyIcon, rubyArrowDown } from '../icons';
         [class.on]="!viewport.isAtBottom()"
         [attr.aria-hidden]="viewport.isAtBottom() || null"
         [attr.tabindex]="viewport.isAtBottom() ? -1 : null"
-        aria-label="Jump to latest"
+        [attr.aria-label]="labels.jumpToLatest"
         (click)="toLatest()"
       >
         <ruby-icon [icon]="arrowDown" />
@@ -123,6 +124,7 @@ import { RubyIcon, rubyArrowDown } from '../icons';
   `,
 })
 export class RubyThread {
+  protected readonly labels = injectRubyLabels();
   protected readonly arrowDown = rubyArrowDown;
   private readonly thread = inject(NgpThread);
   private readonly motion = inject(RubyMotion);
