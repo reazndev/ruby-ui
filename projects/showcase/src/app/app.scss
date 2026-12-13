@@ -14,17 +14,6 @@ $bar-height: 56px;
 }
 :host ::ng-deep .shell {
   > .ruby-side-frame { min-height: 100dvh; }
-  // Recently changed: a small ruby dot after the title, like an unread mark.
-  .ruby-side-item[data-updated] .ruby-side-label::after {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-left: 6px;
-    vertical-align: middle;
-    border-radius: 50%;
-    background: var(--accent);
-  }
 }
 
 .brand {

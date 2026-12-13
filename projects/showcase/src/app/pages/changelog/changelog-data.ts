@@ -1,9 +1,5 @@
 import { Changelog } from './changelog-types';
 
-const DAY = 86_400_000;
-/** How long a page counts as recently changed in the sidebar. */
-const RECENT_DAYS = 14;
-
 let changelog: Promise<Changelog> | null = null;
 
 /**
@@ -28,5 +24,3 @@ const parse = (date: string) => new Date(`${date}T00:00:00`);
 /** `Dec 10, 2026`, or `Dec 10` with `short`. */
 export const formatDate = (date: string, short = false) =>
   parse(date).toLocaleDateString('en', { month: 'short', day: 'numeric', year: short ? undefined : 'numeric' });
-
-export const isRecent = (date: string) => Date.now() - parse(date).getTime() < RECENT_DAYS * DAY;

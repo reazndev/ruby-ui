@@ -2,8 +2,7 @@
 
 The showcase's Changelog page (`/changelog`) is built from the git history by
 `tools/changelog/build.mjs`. Each entry shows a type, a title, a short text and links to the
-components it touched. Pages changed in the last 14 days get a dot in the sidebar, and every
-component page shows its latest change under its title.
+components it touched. Every component page shows its latest change under its title.
 
 ## Writing a commit
 

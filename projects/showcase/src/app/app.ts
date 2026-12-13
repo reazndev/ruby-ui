@@ -38,8 +38,6 @@ import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
 import { filter } from 'rxjs';
 import { BrowseState } from './browse/browse-state';
 import { DocContent } from './kit/doc-content';
-import { isRecent } from './pages/changelog/changelog-data';
-import { LATEST_CHANGES } from './pages/changelog/latest';
 import { COLLECTIONS, FAMILY_BY_PATH, catalogPages } from './pages/catalog';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
@@ -106,8 +104,6 @@ function isEditable(target: EventTarget | null): boolean {
               [routerLink]="'/' + page.path"
               [label]="page.title"
               [active]="page.path === (filteringSidebar() ? current() : family()?.page?.path)"
-              [attr.data-updated]="recentChanges.has(page.path) ? '' : null"
-              [attr.aria-label]="recentChanges.has(page.path) ? page.title + ', updated recently' : null"
             ></a>
           }
         </ruby-sidebar-section>
@@ -233,13 +229,6 @@ export class App {
   protected readonly searchIcon = rubySearch;
   protected readonly menuIcon = rubyMenu;
   protected readonly paletteIcon = rubyPalette;
-
-  /** Pages with a changelog entry from the last two weeks get a dot in the sidebar. */
-  protected readonly recentChanges = new Set(
-    Object.entries(LATEST_CHANGES)
-      .filter(([, change]) => isRecent(change.date))
-      .map(([path]) => path),
-  );
 
   private readonly browse = inject(BrowseState);
   protected readonly query = this.browse.query;
