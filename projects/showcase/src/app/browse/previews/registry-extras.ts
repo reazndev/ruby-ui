@@ -21,7 +21,6 @@ export const EXTRAS_PREVIEWS: Record<string, PreviewEntry> = {
 
   'settings-section': { load: () => pattern().then((m) => m.SettingsPreview) },
   'save-bar': { load: () => pattern().then((m) => m.SaveBarPreview) },
-  'onboarding-checklist': { load: () => pattern().then((m) => m.OnboardingPreview) },
   'auth': { load: () => pattern().then((m) => m.AuthPreview) },
   'appearance': { load: () => pattern().then((m) => m.AppearancePreview) },
 

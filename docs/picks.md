@@ -247,7 +247,6 @@ Each request has an id.
 | Empty page | C Quiet line | |
 | Error state | C Quiet line | |
 | Not found page | C Type only | |
-| Onboarding checklist | B Ring and next step **default**, A | |
 | Auth form | C Bare | `R-auth-surface`: an input chooses a raised or a lowered surface. |
 | Theme and motion | C Preview tiles **default**, B | `R-appearance-bar`: in C, remove the small bar with the ruby pill inside the preview tile (see `docs/picks/appearance-bar.png`). |
 
