@@ -85,3 +85,5 @@
   gap: 6px;
   color: var(--fg-3);
 }
+// A chevron or shortcut at the end belongs to the row, so it lights with the row.
+.ruby-list-item:is([data-hot], [data-selected]) > [rubyTrail] { color: var(--fg-2); }

@@ -12,7 +12,8 @@ related: [selectable-list, sidebar, accordion, description-list, menu]
 # List
 
 A column of rows with a hover fill that follows the pointer and a selected row on a sunken thumb
-that slides from row to row.
+that slides from row to row. Only rows that act (`<a rubyListItem>` or `<button rubyListItem>`)
+light up on hover; display rows stay still.
 
 ## Use it when / not when
 

@@ -5,14 +5,15 @@ classes: [RubyToc]
 selectors: [ruby-toc]
 showcase: /table-of-contents
 summary: In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages
-layer: "−1 (rail), ruby thumb on the rail"
+layer: "−1 (rail), ruby thumb or ruby fill on the rail"
 related: [sidebar, breadcrumbs, tabs]
 ---
 
 # Table of contents
 
 Section links for one page that track the scroll: the section being read is marked, and a ruby thumb
-slides along a rail to it. Clicking a link scrolls to its heading.
+slides along a rail to it. The progress look fills the rail from the top down to it instead. Clicking a
+link scrolls to its heading.
 
 ## Use it when / not when
 
@@ -51,7 +52,7 @@ readonly sections: RubyTocItem[] = [
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-toc` | `items: readonly RubyTocItem[] = required`<br>`scrollRoot: HTMLElement \| null = null`<br>`label: string = 'On this page'` |
+| `ruby-toc` | `items: readonly RubyTocItem[] = required`<br>`scrollRoot: HTMLElement \| null = null`<br>`label: string = 'On this page'`<br>`look: 'thumb' \| 'progress' = 'thumb'` |
 <!-- api:end -->
 
 ## Options
@@ -61,6 +62,10 @@ readonly sections: RubyTocItem[] = [
 - `scrollRoot`: the element that scrolls, when the article scrolls inside its own container. Leave it
   empty to follow the window.
 - `label` (default `On this page`): names the navigation landmark.
+- `look` (default `thumb`): `thumb` slides a ruby thumb to the current link. `progress` fills the rail
+  in ruby from the top to the end of the current link, with a dot at the end of the fill. The rail
+  bends in around subsections and the fill follows the bend. Links already read and the current one
+  turn `--fg`; links below stay muted.
 
 ## Patterns
 
@@ -70,6 +75,9 @@ readonly sections: RubyTocItem[] = [
   <ruby-toc [items]="sections" [scrollRoot]="article" />
   <article #article>…</article>
 </div>
+
+<!-- Reading progress in a docs margin: the fill shows how far the reader got -->
+<ruby-toc look="progress" [items]="sections" />
 
 <!-- Subsections shown or hidden with a switch: derive the list once -->
 <ruby-toc [items]="shown()" [scrollRoot]="article" />
@@ -84,13 +92,18 @@ readonly sections: RubyTocItem[] = [
 - Place it beside the article, top-aligned. On phones the rail is narrow: check that long labels still
   read at 390px width (the mobile review flagged truncation).
 - Give the TOC a label that says what it lists ("On this page").
+- Pick `thumb` where the reader jumps between sections, such as a settings page. Pick `progress` for
+  pages read top to bottom, such as docs and articles, where seeing how far you got helps.
 
 ## Accessibility and motion
 
 - The list is a `nav` named by `label`. The current entry gets `aria-current="location"`.
-- Links are real anchors to `#id`. Clicking one moves the thumb straight to it and scrolls the
-  heading to the top of the scroll area (smoothly, or instantly at Instant speed). The thumb stays
+- Links are real anchors to `#id`. Clicking one moves the thumb or fill straight to it and scrolls the
+  heading to the top of the scroll area (smoothly, or instantly at Instant speed). The mark stays
   on the clicked entry until that scroll ends.
+- The progress fill eases between links at move speed and is instant at Instant speed. A scroll by
+  keyboard lands the fill at once, so it never trails a held key. The rail is decoration and hidden
+  from screen readers; `aria-current` carries the position.
 - Long entries fade out at the edge instead of ending in "…".
 - The current section is the last heading that has passed the top third of the scroll area. At the
   bottom of the page the last entry is current, so the final section can be reached.

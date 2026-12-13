@@ -130,6 +130,8 @@
   &[data-hot] > td { background: var(--hover-fill); }
   &[data-selected] > td { background: var(--selected-fill); }
   &[data-selected][data-hot] > td { background: var(--selected-fill-hot); }
+  // A selectable row selects on a click anywhere in it.
+  .ruby-table[data-selectable] & { cursor: pointer; }
   // While rows glide after a sort, each carries the surface under it so crossing rows never mix.
   &[data-gliding] { background: var(--table-row-bg, var(--table-bg)); }
 }

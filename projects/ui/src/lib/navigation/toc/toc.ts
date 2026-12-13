@@ -17,6 +17,7 @@ import { RubyMotion } from '../../foundations/motion/motion';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
 import { injectRubyLabels } from '../../services/labels';
+import { RubyTocRail } from './toc-rail';
 
 export interface RubyTocItem {
   /** The id of the heading in the page. */
@@ -26,28 +27,43 @@ export interface RubyTocItem {
   readonly level?: 1 | 2;
 }
 
+/** `thumb`: a ruby thumb slides to the current link. `progress`: the rail fills down to it. */
+export type RubyTocLook = 'thumb' | 'progress';
+
 /**
  * In-page section links that follow the scroll: the section whose heading last passed the top
- * third of the scroller is current, and a ruby thumb slides to it along a −1 rail. Clicking a link
- * moves the thumb straight to it and scrolls to its heading.
+ * third of the scroller is current, and a ruby thumb slides to it along a −1 rail. With
+ * `look="progress"` the rail fills from the top down to the current link instead, jogging in around
+ * subsections, and the links already read light up. Clicking a link moves the mark straight to it
+ * and scrolls to its heading.
  *
  *   <ruby-toc [items]="sections" [scrollRoot]="article" />
  */
 @Component({
   selector: 'ruby-toc',
-  imports: [RubyIndicator],
+  imports: [RubyIndicator, RubyTocRail],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './toc.scss',
   template: `
     <nav #list class="ruby-toc-list" [attr.aria-label]="label()">
-      <span class="ruby-toc-thumb" [rubyIndicator]="currentEl()"></span>
-      @for (item of items(); track item.id) {
+      @if (look() === 'progress') {
+        <svg [rubyTocRail]="railLinks()" [current]="currentIndex()" width="18">
+          <path class="ruby-toc-groove" />
+          <path class="ruby-toc-track" />
+          <path class="ruby-toc-fill" />
+          <circle class="ruby-toc-dot" r="3" />
+        </svg>
+      } @else {
+        <span class="ruby-toc-thumb" [rubyIndicator]="currentEl()"></span>
+      }
+      @for (item of items(); track item.id; let i = $index) {
         <a
           #link
           class="ruby-toc-link"
           [href]="'#' + item.id"
           [attr.data-level]="item.level ?? 1"
+          [attr.data-read]="i <= currentIndex() ? '' : null"
           [attr.aria-current]="current() === item.id ? 'location' : null"
           (click)="go($event, item.id)"
           ><span class="ruby-toc-label">{{ item.label }}</span></a
@@ -55,7 +71,7 @@ export interface RubyTocItem {
       }
     </nav>
   `,
-  host: { class: 'ruby-toc' },
+  host: { class: 'ruby-toc', '[attr.data-look]': 'look()' },
 })
 export class RubyToc {
   private readonly t = injectRubyLabels();
@@ -63,14 +79,16 @@ export class RubyToc {
   /** The element that scrolls; the window when empty. */
   readonly scrollRoot = input<HTMLElement | null>(null);
   readonly label = input(this.t.toc);
+  readonly look = input<RubyTocLook>('thumb');
 
   protected readonly current = signal<string | null>(null);
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly links = viewChildren<ElementRef<HTMLElement>>('link');
-  protected readonly currentEl = computed(() => {
-    const i = this.items().findIndex((item) => item.id === this.current());
-    return this.links()[i]?.nativeElement ?? null;
-  });
+  protected readonly currentIndex = computed(() => this.items().findIndex((item) => item.id === this.current()));
+  protected readonly currentEl = computed(() => this.links()[this.currentIndex()]?.nativeElement ?? null);
+  protected readonly railLinks = computed(() =>
+    this.links().map((link, i) => ({ el: link.nativeElement, level: this.items()[i]?.level ?? 1 })),
+  );
   private readonly motion = inject(RubyMotion);
   private readonly doc = inject(ElementRef).nativeElement.ownerDocument as Document;
   /** Set while a clicked link holds the thumb; ends the hold. */

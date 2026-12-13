@@ -1,0 +1,140 @@
+import { DestroyRef, Directive, ElementRef, afterNextRender, afterRenderEffect, inject, input } from '@angular/core';
+import { RUBY_DURATION, RubyMotion } from '../../foundations/motion/motion';
+import { easeIo } from '../../foundations/motion/easing';
+import { tween } from '../../foundations/motion/drag';
+import { lastModality, trackModality } from '../../foundations/interactions/modality';
+
+/** One link as the rail sees it: its box in the list and its depth. */
+export interface TocRailStop {
+  readonly top: number;
+  readonly bottom: number;
+  readonly level: 1 | 2;
+}
+
+/** The rail's x for each level: subsections sit one indent in. Whole values keep a 2px stroke on whole pixels, and the first leaves room for the dot. */
+const RAIL_X = { 1: 4, 2: 14 } as const;
+/** How far into a link's padding the straight run stops, so a jog fits between two links. */
+const JOG = 5;
+
+/**
+ * The rail's path through the links, and the length along it at which each link's straight run
+ * ends. A change of level bends the path into an S between the two links.
+ */
+export function tocRailPath(stops: readonly TocRailStop[]): { d: string; ends: number[] } {
+  let d = '';
+  let length = 0;
+  let at: [number, number] | null = null;
+  const ends: number[] = [];
+  for (const stop of stops) {
+    const x = RAIL_X[stop.level];
+    const top = stop.top + JOG;
+    const bottom = Math.max(top, stop.bottom - JOG);
+    if (!at) d = `M${x} ${top}`;
+    else if (at[0] === x) {
+      d += ` L${x} ${top}`;
+      length += top - at[1];
+    } else {
+      const mid = (at[1] + top) / 2;
+      d += ` C${at[0]} ${mid} ${x} ${mid} ${x} ${top}`;
+      length += sCurveLength(at, [x, top]);
+    }
+    d += ` L${x} ${bottom}`;
+    length += bottom - top;
+    ends.push(length);
+    at = [x, bottom];
+  }
+  return { d, ends };
+}
+
+/** The length of the S the path draws between two runs, summed over short chords. */
+function sCurveLength([x0, y0]: [number, number], [x1, y1]: [number, number]): number {
+  const mid = (y0 + y1) / 2;
+  const point = (t: number): [number, number] => {
+    const u = 1 - t;
+    return [
+      u * u * u * x0 + 3 * u * u * t * x0 + 3 * u * t * t * x1 + t * t * t * x1,
+      u * u * u * y0 + 3 * u * u * t * mid + 3 * u * t * t * mid + t * t * t * y1,
+    ];
+  };
+  let length = 0;
+  let prev = point(0);
+  for (let i = 1; i <= 24; i++) {
+    const next = point(i / 24);
+    length += Math.hypot(next[0] - prev[0], next[1] - prev[1]);
+    prev = next;
+  }
+  return length;
+}
+
+/**
+ * The progress rail of `ruby-toc`: a muted track through every link, a ruby fill from the top to
+ * the end of the current link, and a dot at the end of the fill. The fill eases between links;
+ * it snaps on first layout, on resize and when the keyboard moved it.
+ */
+@Directive({
+  selector: 'svg[rubyTocRail]',
+  host: { class: 'ruby-toc-rail', 'aria-hidden': 'true' },
+})
+export class RubyTocRail {
+  /** The links, in order, with their levels. */
+  readonly links = input.required<readonly { el: HTMLElement; level: 1 | 2 }[]>({ alias: 'rubyTocRail' });
+  /** Index of the current link; the fill ends there. */
+  readonly current = input(-1);
+
+  private readonly svg: SVGSVGElement = inject(ElementRef).nativeElement;
+  private readonly motion = inject(RubyMotion);
+  private ends: number[] = [];
+  /** The fill length on screen, or null before the first layout. */
+  private shown: number | null = null;
+  private stop?: () => void;
+
+  constructor() {
+    trackModality();
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const list = this.svg.parentElement;
+      if (!list) return;
+      const observer = new ResizeObserver(() => this.draw(false));
+      observer.observe(list);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+    afterRenderEffect(() => {
+      this.links();
+      this.current();
+      this.draw(this.shown !== null && lastModality() !== 'keyboard');
+    });
+    destroyRef.onDestroy(() => this.stop?.());
+  }
+
+  private draw(animate: boolean): void {
+    const links = this.links();
+    const { d, ends } = tocRailPath(
+      links.map(({ el, level }) => ({ top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, level })),
+    );
+    this.ends = ends;
+    const height = links.length ? Math.max(...links.map(({ el }) => el.offsetTop + el.offsetHeight)) : 0;
+    this.svg.setAttribute('height', String(height));
+    this.svg.querySelectorAll('path').forEach((path) => path.setAttribute('d', d));
+    const target = this.ends[this.current()] ?? 0;
+    this.stop?.();
+    const from = this.shown ?? target;
+    if (!animate || from === target) {
+      this.paint(target);
+      return;
+    }
+    this.stop = tween(this.motion.ms(RUBY_DURATION.move), easeIo, (p) => this.paint(from + (target - from) * p));
+  }
+
+  private paint(length: number): void {
+    this.shown = length;
+    const fill = this.svg.querySelector<SVGPathElement>('.ruby-toc-fill');
+    const dot = this.svg.querySelector<SVGCircleElement>('.ruby-toc-dot');
+    if (!fill || !dot) return;
+    // A dash as long as the fill, then a gap past the end of the path.
+    fill.style.strokeDasharray = `${length} ${(this.ends.at(-1) ?? 0) + 1}`;
+    const end = fill.getTotalLength() ? fill.getPointAtLength(length) : { x: 0, y: 0 };
+    dot.setAttribute('cx', String(end.x));
+    dot.setAttribute('cy', String(end.y));
+    dot.toggleAttribute('data-empty', !this.ends.length);
+  }
+}

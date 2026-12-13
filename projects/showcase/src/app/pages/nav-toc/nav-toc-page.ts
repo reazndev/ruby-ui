@@ -45,6 +45,21 @@ const sections = (prefix: string): RubyTocItem[] => [
           </article>
         </div>
       </sc-section>
+
+      <sc-section title="Progress">
+        <div class="doc">
+          <ruby-toc look="progress" [items]="progress" [scrollRoot]="progressArticle" />
+          <article #progressArticle>
+            @for (s of progress; track s.id) {
+              <section>
+                <h3 [id]="s.id" [class.sub]="s.level === 2">{{ s.label }}</h3>
+                <p>Layers, paint and motion come from tokens, so a theme or speed change applies everywhere at once.</p>
+                <p>Every surface is drawn by one shape engine with G2 corners.</p>
+              </section>
+            }
+          </article>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -62,4 +77,5 @@ const sections = (prefix: string): RubyTocItem[] => [
 export class NavTocPage {
   protected readonly nested = sections('nested');
   protected readonly flat = sections('flat').filter((s) => s.level !== 2);
+  protected readonly progress = sections('progress');
 }
