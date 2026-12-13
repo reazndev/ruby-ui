@@ -18,7 +18,11 @@
     content: '';
     position: absolute;
     inset: 6px;
-    background: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent) 0.8px, transparent 1px) center / 16px 16px;
+    // The dot grid, with one dot in a 61 by 53 tile swapped for a tiny ruby-ui asterisk. Each stage
+    // shifts the tile by a whole number of cells (--egg-x, --egg-y), so about one stage in five
+    // shows it. A mask, so the asterisk takes the dots' color in both themes.
+    background: color-mix(in oklab, var(--fg-3) 29%, transparent);
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='976' height='848'><defs><pattern id='d' width='16' height='16' patternUnits='userSpaceOnUse'><circle cx='8' cy='8' r='0.9'/></pattern><mask id='m'><rect width='976' height='848' fill='white'/><rect width='16' height='16'/></mask></defs><rect width='976' height='848' fill='url(%23d)' mask='url(%23m)'/><path transform='translate(8 8)' d='M0-3.2V3.2M-2.77-1.6L2.77 1.6M-2.77 1.6L2.77-1.6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/></svg>") calc(50% + var(--egg-x, 0px)) calc(50% + var(--egg-y, 0px)) / 976px 848px;
     pointer-events: none;
     z-index: -1;
   }

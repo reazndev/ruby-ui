@@ -48,6 +48,7 @@ export interface DocSource extends ExampleFiles {
     </div>
   `,
   styleUrl: './doc-example.scss',
+  host: { '[style.--egg-x]': 'egg[0]', '[style.--egg-y]': 'egg[1]' },
 })
 export class ScDocExample implements OnDestroy {
   readonly source = input<DocSource>();
@@ -58,6 +59,8 @@ export class ScDocExample implements OnDestroy {
     return (example?.full ?? example)?.[this.lang()] ?? '';
   });
   protected readonly chevron = rubyChevronDown;
+  /** Where the asterisk easter egg sits in this stage's dot grid, in whole 16px cells. */
+  protected readonly egg = [61, 53].map((cells) => `${Math.floor(Math.random() * cells) * 16}px`);
 
   private repeat?: AbortController;
 
