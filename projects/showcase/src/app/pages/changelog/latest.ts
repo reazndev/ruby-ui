@@ -3,648 +3,653 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "act-toolbar": {
+    "id": "0692c10e",
+    "date": "2026-12-13",
+    "title": "Group toolbar toggles that share one value"
+  },
+  "act-toggle-button": {
+    "id": "0692c10e",
+    "date": "2026-12-13",
+    "title": "Group toolbar toggles that share one value"
+  },
+  "act-action-bar": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "act-button": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "ai-composer": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "choice-slider": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "choice-switch": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "data-selectable-list": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "data-sortable-list": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "data-table": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "data-tree": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "data-virtual-list": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "disp-accordion": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "disp-list": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "ext-tag-input": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "fb-toast": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "field-input": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "field-number": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "media-carousel": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "media-lightbox": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "nav-breadcrumbs": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "nav-pagination": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "nav-sidebar": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "nav-tabs": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "nav-top-bar": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "ovl-menu": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "pat-command-menu": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "pat-save-bar": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "pick-calendar": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "pick-color": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "pick-combobox": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "pick-date-picker": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "pick-listbox": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "pick-multi-select": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "show-dock": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
+  "sig-roster": {
+    "id": "04ac5612",
+    "date": "2026-12-13",
+    "title": "Keep nested corners concentric and heights on even pixels"
+  },
   "pat-appearance": {
-    "id": "bff9b3d",
+    "id": "bff9b3d6",
     "date": "2026-12-12",
     "title": "Drop the System theme choice"
   },
-  "pat-command-menu": {
-    "id": "eadff68",
-    "date": "2026-12-12",
-    "title": "Show a cut command menu page name with \"…\" in Firefox"
-  },
   "choice-segmented": {
-    "id": "bfeaf57",
+    "id": "bfeaf570",
     "date": "2026-12-12",
     "title": "Keep the focus ring on cut segmented options"
   },
   "choice-toggle-group": {
-    "id": "bfeaf57",
+    "id": "bfeaf570",
     "date": "2026-12-12",
     "title": "Keep the focus ring on cut segmented options"
   },
-  "nav-sidebar": {
-    "id": "7dc18a0",
-    "date": "2026-12-12",
-    "title": "Fix drags, overlays and fades that stuck after an interruption"
-  },
   "show-morph-dialog": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "ovl-drawer": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "ovl-popover": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "ovl-tooltip": {
-    "id": "7dc18a0",
-    "date": "2026-12-12",
-    "title": "Fix drags, overlays and fades that stuck after an interruption"
-  },
-  "ovl-menu": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "ovl-hover-card": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "ovl-dialog": {
-    "id": "7dc18a0",
-    "date": "2026-12-12",
-    "title": "Fix drags, overlays and fades that stuck after an interruption"
-  },
-  "media-lightbox": {
-    "id": "7dc18a0",
-    "date": "2026-12-12",
-    "title": "Fix drags, overlays and fades that stuck after an interruption"
-  },
-  "field-input": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "field-password": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "lay-scroll-area": {
-    "id": "7dc18a0",
-    "date": "2026-12-12",
-    "title": "Fix drags, overlays and fades that stuck after an interruption"
-  },
-  "pat-save-bar": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "nav-toc": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "pat-auth": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "fx-animate-height": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "blk-projects": {
-    "id": "7dc18a0",
-    "date": "2026-12-12",
-    "title": "Fix drags, overlays and fades that stuck after an interruption"
-  },
-  "pick-calendar": {
-    "id": "7dc18a0",
-    "date": "2026-12-12",
-    "title": "Fix drags, overlays and fades that stuck after an interruption"
-  },
-  "nav-breadcrumbs": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "media-video": {
-    "id": "7dc18a0",
+    "id": "7dc18a04",
     "date": "2026-12-12",
     "title": "Fix drags, overlays and fades that stuck after an interruption"
   },
   "chart-states": {
-    "id": "262b110",
+    "id": "262b1101",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
   },
   "chart-line": {
-    "id": "262b110",
+    "id": "262b1101",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
   },
   "ai-message": {
-    "id": "262b110",
-    "date": "2026-12-12",
-    "title": "Animate filtering, form switches and chat messages"
-  },
-  "ai-composer": {
-    "id": "262b110",
+    "id": "262b1101",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
   },
   "pat-onboarding": {
-    "id": "262b110",
+    "id": "262b1101",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
   },
   "ai-reasoning": {
-    "id": "262b110",
+    "id": "262b1101",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
   },
   "ai-streaming": {
-    "id": "262b110",
+    "id": "262b1101",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
   },
   "ai-suggestions": {
-    "id": "262b110",
+    "id": "262b1101",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
   },
   "show2-cursor": {
-    "id": "5c35edc",
+    "id": "5c35edcf",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
   "ext-split-pane": {
-    "id": "5c35edc",
-    "date": "2026-12-12",
-    "title": "Make media and showpieces follow the pointer closely"
-  },
-  "media-carousel": {
-    "id": "5c35edc",
+    "id": "5c35edcf",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
   "media-image": {
-    "id": "5c35edc",
+    "id": "5c35edcf",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
   "fx-pointer": {
-    "id": "5c35edc",
+    "id": "5c35edcf",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
   "show2-preloaders": {
-    "id": "5c35edc",
+    "id": "5c35edcf",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
   "sig-gallery": {
-    "id": "5c35edc",
-    "date": "2026-12-12",
-    "title": "Make media and showpieces follow the pointer closely"
-  },
-  "sig-roster": {
-    "id": "5c35edc",
+    "id": "5c35edcf",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
   "sig-player": {
-    "id": "5c35edc",
+    "id": "5c35edcf",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
-  "nav-pagination": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
   "nav-menu": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
-  "data-sortable-list": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
-  "data-selectable-list": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
-  "data-tree": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
-  "disp-list": {
-    "id": "234d2c1",
+    "id": "234d2c1f",
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "disp-chip": {
-    "id": "234d2c1",
+    "id": "234d2c1f",
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "nav-tab-bar": {
-    "id": "234d2c1",
+    "id": "234d2c1f",
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "disp-progress": {
-    "id": "234d2c1",
+    "id": "234d2c1f",
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "disp-meter": {
-    "id": "234d2c1",
+    "id": "234d2c1f",
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "data-sparkline": {
-    "id": "234d2c1",
+    "id": "234d2c1f",
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "nav-stepper": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
-  "data-table": {
-    "id": "234d2c1",
-    "date": "2026-12-12",
-    "title": "Collapse the sidebar smoothly and glide page numbers"
-  },
-  "data-virtual-list": {
-    "id": "234d2c1",
+    "id": "234d2c1f",
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "disp-collapsible": {
-    "id": "234d2c1",
+    "id": "234d2c1f",
     "date": "2026-12-12",
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
-  "fb-toast": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
   "fb-status-dot": {
-    "id": "1014dcd",
+    "id": "1014dcd2",
     "date": "2026-12-12",
     "title": "Reverse overlays mid-animation instead of popping"
   },
   "fb-skeleton": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "pick-color": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "pick-date-picker": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "pick-combobox": {
-    "id": "1014dcd",
+    "id": "1014dcd2",
     "date": "2026-12-12",
     "title": "Reverse overlays mid-animation instead of popping"
   },
   "pick-select": {
-    "id": "1014dcd",
+    "id": "1014dcd2",
     "date": "2026-12-12",
     "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "pick-multi-select": {
-    "id": "1014dcd",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "act-action-bar": {
-    "id": "2d42593",
-    "date": "2026-12-12",
-    "title": "Smooth out buttons, toggles and fields"
   },
   "act-button-group": {
-    "id": "2d42593",
-    "date": "2026-12-12",
-    "title": "Smooth out buttons, toggles and fields"
-  },
-  "act-toolbar": {
-    "id": "2d42593",
+    "id": "2d42593e",
     "date": "2026-12-12",
     "title": "Smooth out buttons, toggles and fields"
   },
   "field-form-field": {
-    "id": "2d42593",
+    "id": "2d42593e",
     "date": "2026-12-12",
     "title": "Smooth out buttons, toggles and fields"
   },
   "field-upload": {
-    "id": "2d42593",
+    "id": "2d42593e",
     "date": "2026-12-12",
     "title": "Smooth out buttons, toggles and fields"
   },
   "act-hold-button": {
-    "id": "2d42593",
-    "date": "2026-12-12",
-    "title": "Smooth out buttons, toggles and fields"
-  },
-  "field-number": {
-    "id": "2d42593",
+    "id": "2d42593e",
     "date": "2026-12-12",
     "title": "Smooth out buttons, toggles and fields"
   },
   "field-otp": {
-    "id": "2d42593",
-    "date": "2026-12-12",
-    "title": "Smooth out buttons, toggles and fields"
-  },
-  "choice-slider": {
-    "id": "2d42593",
+    "id": "2d42593e",
     "date": "2026-12-12",
     "title": "Smooth out buttons, toggles and fields"
   },
   "choice-radio": {
-    "id": "2d42593",
-    "date": "2026-12-12",
-    "title": "Smooth out buttons, toggles and fields"
-  },
-  "choice-switch": {
-    "id": "2d42593",
+    "id": "2d42593e",
     "date": "2026-12-12",
     "title": "Smooth out buttons, toggles and fields"
   },
   "sliding-indicator": {
-    "id": "568f125",
+    "id": "568f1252",
     "date": "2026-12-12",
     "title": "Fade cut text and land sliding highlights on arrow keys"
   },
   "fx-content-swap": {
-    "id": "568f125",
+    "id": "568f1252",
     "date": "2026-12-12",
     "title": "Fade cut text and land sliding highlights on arrow keys"
   },
   "fx-in-view": {
-    "id": "568f125",
+    "id": "568f1252",
     "date": "2026-12-12",
     "title": "Fade cut text and land sliding highlights on arrow keys"
-  },
-  "show-dock": {
-    "id": "568f125",
-    "date": "2026-12-12",
-    "title": "Fade cut text and land sliding highlights on arrow keys"
-  },
-  "disp-accordion": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
   },
   "fx-sliding-number": {
-    "id": "100a1db",
+    "id": "100a1dbe",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
   },
   "shape": {
-    "id": "100a1db",
+    "id": "100a1dbe",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
   },
   "icons": {
-    "id": "100a1db",
-    "date": "2026-12-12",
-    "title": "Ease animations to their targets without bouncing"
-  },
-  "ext-tag-input": {
-    "id": "100a1db",
+    "id": "100a1dbe",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
   },
   "fx-layout": {
-    "id": "100a1db",
+    "id": "100a1dbe",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
   },
   "chart-donut": {
-    "id": "100a1db",
+    "id": "100a1dbe",
     "date": "2026-12-12",
     "title": "Ease animations to their targets without bouncing"
   },
-  "nav-tabs": {
-    "id": "a0c0023",
-    "date": "2026-12-12",
-    "title": "Group related demos and retire Dynamic Island and Feature Card"
-  },
   "lay-card": {
-    "id": "a0c0023",
+    "id": "a0c0023d",
     "date": "2026-12-12",
     "title": "Group related demos and retire Dynamic Island and Feature Card"
   },
   "lay-bento": {
-    "id": "a0c0023",
+    "id": "a0c0023d",
     "date": "2026-12-12",
     "title": "Group related demos and retire Dynamic Island and Feature Card"
   },
   "media-marquee": {
-    "id": "a0c0023",
+    "id": "a0c0023d",
     "date": "2026-12-12",
     "title": "Group related demos and retire Dynamic Island and Feature Card"
   },
   "field-kbd": {
-    "id": "4b78bf3",
-    "date": "2026-12-12",
-    "title": "Flat keycaps and selection thumbs, softer field outline"
-  },
-  "act-button": {
-    "id": "4b78bf3",
+    "id": "4b78bf32",
     "date": "2026-12-12",
     "title": "Flat keycaps and selection thumbs, softer field outline"
   },
   "pixel-shader": {
-    "id": "0a66839",
+    "id": "0a668399",
     "date": "2026-12-12",
     "title": "Pixel shaders: eighteen looks, one GLSL function each"
   },
   "data-code": {
-    "id": "515204a",
+    "id": "515204ac",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
   "fuse": {
-    "id": "515204a",
+    "id": "515204ac",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
   "interactions": {
-    "id": "515204a",
+    "id": "515204ac",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
   "choice-checkbox": {
-    "id": "515204a",
+    "id": "515204ac",
     "date": "2026-12-12",
     "title": "Push buttons in instead of moving them; brighter pillow fill"
   },
   "blk-pricing": {
-    "id": "a0ba56b",
+    "id": "a0ba56bb",
     "date": "2026-12-10",
     "title": "Merge number flow into sliding number"
   },
   "pixel-living-ascii": {
-    "id": "7209d6b",
+    "id": "7209d6b0",
     "date": "2026-12-11",
     "title": "Add Living ASCII pixel effect"
   },
   "ovl-context-menu": {
-    "id": "1d32315",
+    "id": "1d32315b",
     "date": "2026-12-11",
     "title": "Show menu shortcuts as quiet text"
   },
   "sig-amount": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "pixel-ascii": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "lay-aspect-frame": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "fb-banner": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "blk-cta": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "act-copy-button": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "pick-date-range": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "data-diff": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "pixel-dither": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "fb-empty-state": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "act-fab": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "blk-hero": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "act-icon-button": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "layers": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "pick-listbox": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "show-morph-popover": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "pat-settings": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "media-showcase-frame": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "act-split-button": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "disp-stat": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "lay-surface": {
-    "id": "e18c47b",
-    "date": "2026-12-11",
-    "title": "Sink cards and panels, raise only what floats"
-  },
-  "nav-top-bar": {
-    "id": "e18c47b",
+    "id": "e18c47b4",
     "date": "2026-12-11",
     "title": "Sink cards and panels, raise only what floats"
   },
   "fx-view-transitions": {
-    "id": "a8334e8",
+    "id": "a8334e88",
     "date": "2026-12-10",
     "title": "View transitions between pages"
   },
   "disp-badge": {
-    "id": "c287cd5",
+    "id": "c287cd58",
     "date": "2026-12-10",
     "title": "Figtree Round ships with the library"
   },
   "choice-rating": {
-    "id": "68588a4",
+    "id": "68588a41",
     "date": "2026-12-10",
     "title": "The rating fills from the left"
   },
   "disp-description-list": {
-    "id": "04fae39",
+    "id": "04fae396",
     "date": "2026-12-02",
     "title": "Fixes from the responsive audit"
   },
   "field-search": {
-    "id": "04fae39",
+    "id": "04fae396",
     "date": "2026-12-02",
     "title": "Fixes from the responsive audit"
   },
   "media-compare": {
-    "id": "c1ce012",
+    "id": "c1ce0121",
     "date": "2026-12-01",
     "title": "Controls inside tracks and rows no longer sink on hover"
   },
   "disp-avatar": {
-    "id": "c1ce012",
+    "id": "c1ce0121",
     "date": "2026-12-01",
     "title": "Controls inside tracks and rows no longer sink on hover"
   }
