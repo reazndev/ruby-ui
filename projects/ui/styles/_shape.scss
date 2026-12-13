@@ -4,7 +4,7 @@
 
 $paint-parts: ('top', 'bot', 'ring', 'hl', 'shade', 'inset', 'drop');
 
-// The well tokens that change with what the well is cut into (WELL_TOKENS in sketch/src/layers.js).
+// The well tokens that change with what the well is cut into (WELL_TOKENS in tools/tokens/layers.js).
 $well-tokens: ('n1-top', 'n1-bot', 'n1-inset', 'n1-drop', 'l-n1-bg', 'l-n1');
 
 // Points the well tokens at one context's copies, and sets what a −1 inside hands its children.

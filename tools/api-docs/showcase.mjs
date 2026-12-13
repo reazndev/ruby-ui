@@ -12,7 +12,7 @@ import { usageFor } from './usage.mjs';
 import { showcaseRoutes } from './guides.cjs';
 import { buildReferences } from './showcase-api.cjs';
 
-const root = fileURLToPath(new URL('../../../projects/showcase/', import.meta.url));
+const root = fileURLToPath(new URL('../../projects/showcase/', import.meta.url));
 const pages = path.join(root, 'src/app/pages');
 const references = buildReferences();
 const { out, groups } = JSON.parse(fs.readFileSync(new URL('api.json', import.meta.url)));

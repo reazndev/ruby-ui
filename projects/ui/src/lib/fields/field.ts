@@ -19,7 +19,7 @@ import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/moti
 import { RubyShape } from '../foundations/shape';
 
 /**
- * - `well`: a recessed −1 pill (the sketch).
+ * - `well`: a recessed −1 pill.
  * - `floating`: a taller −1 pill whose label sits inside and floats up on focus or when filled.
  */
 export type RubyFieldVariant = 'well' | 'floating';

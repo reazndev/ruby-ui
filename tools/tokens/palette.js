@@ -39,8 +39,6 @@ Object.assign(out.light,{'--bg-100':'#f9f7f3','--bg-200':'#eceae6','--ruby-brigh
 Object.assign(out.dark,{'--bg-100':'#1b1a17','--bg-200':'#161513','--ruby-bright':'#dc1826','--ruby-deep':'#760810'});
 for(const n in meta){out.light[`--${n}-on`]=meta[n].onSolid;out.dark[`--${n}-on`]=meta[n].onSolid}
 const block=o=>Object.entries(o).map(([k,v])=>`  ${k}: ${v};`).join('\n');
-require('fs').writeFileSync(__dirname+'/palette.light.css',block(out.light));
-require('fs').writeFileSync(__dirname+'/palette.dark.css',block(out.dark));
 require('fs').writeFileSync(__dirname+'/palette.json',JSON.stringify({hues:Object.keys(HUES),light:out.light,dark:out.dark},null,1));
 // Report contrast for text steps.
 for(const n of Object.keys(HUES)){const L=out.light,D=out.dark;
