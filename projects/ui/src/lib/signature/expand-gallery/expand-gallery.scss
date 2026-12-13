@@ -1,5 +1,9 @@
 @use '../../../../styles/interactions';
 
+// Expand gallery.
+// Public knobs (docs/restyling.md): --ruby-expand-gallery-height, -gap, -radius. Each is only
+// read, with today's value as the fallback, so an unset knob changes nothing.
+
 // The notch around the open button grows with it. These two are registered so they can
 // transition; the shape engine reads them through --notch-gap and --notch-shoulder.
 @property --ruby-gallery-gap {
@@ -14,8 +18,8 @@
 }
 
 :host {
-  --gallery-h: 380px;
-  --gallery-vh: 520px;
+  --gallery-h: var(--ruby-expand-gallery-height, 380px);
+  --gallery-vh: var(--ruby-expand-gallery-height, 520px);
   // Over photos the scrim is dark in both themes.
   --gallery-scrim: rgb(0 0 0 / 0.42);
   display: block;
@@ -24,7 +28,7 @@
 
 .strips {
   display: flex;
-  gap: 6px;
+  gap: var(--ruby-expand-gallery-gap, 6px);
   height: var(--gallery-h);
 }
 :host([data-orientation='vertical']) .strips {
@@ -35,7 +39,7 @@
 .strip {
   --grow: 1;
   --ruby-gallery-gap: 0px;
-  --ruby-gallery-shoulder: var(--r-card);
+  --ruby-gallery-shoulder: var(--ruby-expand-gallery-radius, var(--r-card));
   --notch-gap: var(--ruby-gallery-gap);
   --notch-shoulder: var(--ruby-gallery-shoulder);
   position: relative;
@@ -44,7 +48,7 @@
   min-height: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--r-card);
+  border-radius: var(--ruby-expand-gallery-radius, var(--r-card));
   background: none;
   cursor: pointer;
   // An item-to-item move: ease in and out (motion rule 4).

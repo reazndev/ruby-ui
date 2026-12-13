@@ -1,20 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild } from '@angular/core';
 import {
-  RubyBreadcrumbs,
-  RubyCrumb,
   RubyIcon,
-  RubyNavContent,
-  RubyNavItem,
-  RubyNavLink,
-  RubyNavMenu,
-  RubyPagination,
-  RubySidebar,
-  RubySidebarItem,
-  RubySidebarSection,
-  RubyStep,
-  RubyStepper,
-  RubyToc,
-  RubyTocItem,
   rubyBookmark,
   rubyBox,
   rubyFileText,
@@ -25,8 +11,26 @@ import {
   rubyTerminal,
   rubyUsers,
   rubyZap,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import {
+  RubyBreadcrumbs,
+  RubyCrumb,
+  RubyNavContent,
+  RubyNavItem,
+  RubyNavLink,
+  RubyNavMenu,
+  RubyPagination,
+  RubySidebar,
+  RubySidebarItem,
+  RubySidebarSection,
+  RubyStep,
+  RubyStepTrack,
+  RubyStepper,
+  RubyToc,
+  RubyTocItem,
+} from '@reazndev/ruby-ui/navigation';
 import { previewLoop } from '../preview';
+import { trackSteps } from '../../pages/nav-step-track/step-track-data';
 
 @Component({
   selector: 'sc-nav-menu-preview',
@@ -239,5 +243,22 @@ export class TocPreview {
       article.scrollTo({ top: i === 0 ? 0 : (heading?.offsetTop ?? 0) - article.offsetTop - 6, behavior: 'smooth' });
     };
     previewLoop([to(0), to(1), to(2), to(3)]);
+  }
+}
+
+/** Grooves fill one by one as setup steps get done. */
+@Component({
+  selector: 'sc-step-track-preview',
+  imports: [RubyStepTrack],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<ruby-step-track [steps]="steps()" aria-label="Setup steps" />`,
+  styles: ':host { width: min(100%, 220px); }',
+})
+export class StepTrackPreview {
+  private readonly done = signal(1);
+  protected readonly steps = computed(() => trackSteps(this.done()));
+
+  constructor() {
+    previewLoop([1, 2, 3, 4, 0].map((n) => () => this.done.set(n)));
   }
 }

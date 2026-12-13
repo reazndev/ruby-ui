@@ -3,11 +3,11 @@ import {
   RubyBarSurface,
   RubyButton,
   RubyIconButton,
-  RubySegmented,
-  RubyToggle,
   RubyToggleButton,
-  RubySeparator,
   RubyToolbarImports,
+} from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import {
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
@@ -17,7 +17,8 @@ import {
   rubyLink,
   rubyList,
   rubyUnderline,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubySeparator } from '@reazndev/ruby-ui/layout';
 import { SC_KIT } from '../../kit/kit';
 
 @Component({
@@ -25,7 +26,7 @@ import { SC_KIT } from '../../kit/kit';
   imports: [SC_KIT, RubyToolbarImports, RubySeparator, RubyIconButton, RubyToggleButton, RubyButton, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Selected toggles side by side fuse into one shape.">
+    <sc-page title="Toolbar" lede="Arrow keys move between items; the nearest item is always hot. Selected toggles side by side fuse into one shape. A group holds one value: marks pick any number, alignment picks one.">
       <sc-section title="Format: toggle neighbours to fuse and split them">
         <div class="controls">
           <ruby-segmented [value]="surface()" (valueChange)="surface.set($event ?? 'well')" aria-label="Surface">
@@ -38,13 +39,17 @@ import { SC_KIT } from '../../kit/kit';
           </ruby-segmented>
         </div>
         <ruby-toolbar aria-label="Format" [surface]="surface()" [orientation]="orientation()">
-          @for (t of marks; track t.label) {
-            <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
-          }
+          <ruby-toolbar-group type="multiple" [(value)]="marked" aria-label="Marks">
+            @for (t of marks; track t.value) {
+              <button [rubyToolbarToggle]="t.value" iconOnly [icon]="t.icon" [aria-label]="t.label"></button>
+            }
+          </ruby-toolbar-group>
           <ruby-separator [orientation]="divider()" />
-          @for (t of aligns; track t.label) {
-            <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
-          }
+          <ruby-toolbar-group type="single" [(value)]="align" aria-label="Align">
+            @for (t of aligns; track t.value) {
+              <button [rubyToolbarToggle]="t.value" iconOnly [icon]="t.icon" [aria-label]="t.label"></button>
+            }
+          </ruby-toolbar-group>
           <ruby-separator [orientation]="divider()" />
           <button rubyIconButton rubyToolbarItem [icon]="link" aria-label="Link"></button>
           <button rubyIconButton rubyToolbarItem [icon]="code" aria-label="Code"></button>
@@ -78,15 +83,17 @@ import { SC_KIT } from '../../kit/kit';
 })
 export class ActToolbarPage {
   protected readonly marks = [
-    { icon: rubyBold, label: 'Bold', on: signal(true) },
-    { icon: rubyItalic, label: 'Italic', on: signal(true) },
-    { icon: rubyUnderline, label: 'Underline', on: signal(false) },
+    { icon: rubyBold, label: 'Bold', value: 'bold' },
+    { icon: rubyItalic, label: 'Italic', value: 'italic' },
+    { icon: rubyUnderline, label: 'Underline', value: 'underline' },
   ];
+  protected readonly marked = signal(['bold', 'italic']);
   protected readonly aligns = [
-    { icon: rubyAlignLeft, label: 'Align left', on: signal(true) },
-    { icon: rubyAlignCenter, label: 'Align center', on: signal(false) },
-    { icon: rubyAlignRight, label: 'Align right', on: signal(false) },
+    { icon: rubyAlignLeft, label: 'Align left', value: 'left' },
+    { icon: rubyAlignCenter, label: 'Align center', value: 'center' },
+    { icon: rubyAlignRight, label: 'Align right', value: 'right' },
   ];
+  protected readonly align = signal(['left']);
   protected readonly tools = [
     { icon: rubyList, label: 'List', on: signal(true) },
     { icon: rubyLink, label: 'Link', on: signal(true) },

@@ -15,6 +15,7 @@ import { RubyIconButton } from '../actions';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
 import { rubyX } from '../icons';
 import { RubyNotice, RubyNoticeBody } from './notice';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * When a banner sits in a flex column or grid with a row gap, hiding it also drops one gap.
@@ -57,7 +58,7 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
       <ng-container ngProjectAs="[rubyNoticeAction]"><ng-content select="[rubyBannerAction]" /></ng-container>
       <ng-container ngProjectAs="[rubyNoticeClose]">
         @if (dismissible()) {
-          <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" aria-label="Dismiss" (click)="dismiss()"></button>
+          <button rubyIconButton round size="sm" class="close" [icon]="closeIcon" [aria-label]="labels.dismiss" (click)="dismiss()"></button>
         }
       </ng-container>
     </ruby-notice-body>
@@ -68,6 +69,7 @@ function collapseGap(host: HTMLElement): { top: number; bottom: number } {
   },
 })
 export class RubyBanner extends RubyNotice {
+  protected readonly labels = injectRubyLabels();
   readonly dismissible = input(false, { transform: booleanAttribute });
   readonly open = model(true);
 

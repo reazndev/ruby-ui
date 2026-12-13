@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
 import {
-  RubyBadge,
-  RubyContentSwap,
   RubyFuse,
-  RubyIcon,
-  RubyIconData,
   RubyIndicator,
   RubyInteractive,
   RubyLayer,
   RubyLayerLevel,
   RubyShape,
-  RubySlidingNumber,
-  RubyTone,
   notchShape,
+} from '@reazndev/ruby-ui';
+import { RubyBadge, RubyTone } from '@reazndev/ruby-ui/display';
+import { RubyContentSwap, RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import {
+  RubyIcon,
+  RubyIconData,
   rubyBell,
   rubyBellOff,
   rubyCheck,
@@ -30,7 +30,7 @@ import {
   rubyTriangleAlert,
   rubyVolume2,
   rubyVolumeX,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { previewLoop } from '../preview';
 import { hot, press } from './sim';
 

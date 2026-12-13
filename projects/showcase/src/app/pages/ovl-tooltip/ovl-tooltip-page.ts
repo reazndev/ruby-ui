@@ -1,13 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import {
-  RubyIconButton,
   RubyIconData,
-  RubyLayer,
-  RubySegmented,
-  RubyShape,
-  RubySwitch,
-  RubyToggle,
-  RubyTooltipTrigger,
   rubyArchive,
   rubyBold,
   rubyClock,
@@ -16,7 +12,8 @@ import {
   rubyLink,
   rubySend,
   rubyTrash2,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
 import { SC_KIT } from '../../kit/kit';
 import { OVL_STYLES } from '../ovl-shared/ovl-shared';
 

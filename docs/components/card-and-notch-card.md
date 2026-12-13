@@ -24,7 +24,7 @@ A 20px panel with header, body and footer slots. Put a `rubyCardAction` button i
 ## Quick start
 
 ```ts
-import { RubyCardImports } from '@reazndev/ruby-ui';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports]
 ```
 
@@ -39,7 +39,9 @@ import { RubyCardImports } from '@reazndev/ruby-ui';
 For a corner action, add `RubyButtonImports` to the component imports and expose the icon on the component.
 
 ```ts
-import { RubyButtonImports, RubyCardImports, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyPlus } from '@reazndev/ruby-ui/icons';
+import { RubyCardImports } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports, RubyButtonImports]
 
 // Inside the component
@@ -113,6 +115,16 @@ For a stat card, put a [sliding number](sliding-number.md) inside the card. Add 
 - Keyboard focus draws the card's G2 ring on the surface.
 - Hover brightens an `interactive` card. Pressing scales the card and its contents together.
   The text keeps its alignment on release.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-card-padding` | Padding around the slots | `--card-pad` (16px 18px 18px) |
+| `--ruby-card-gap` | Space between header, body and footer | `--card-gap` (12px) |
+| `--ruby-card-radius` | Corner radius; the G2 shape and the notch follow it | `--r-card` (20px) |
+
+The notch card is the same component, so these variables cover it too. `--notch-gap` and `--notch-shoulder` still tune the cut. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

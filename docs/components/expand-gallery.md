@@ -6,7 +6,7 @@ selectors: [ruby-expand-gallery]
 showcase: /gallery
 summary: A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus
 layer: −1 (the strips)
-related: [image, carousel, lightbox, pinch-off-player]
+related: [image, carousel, lightbox, slide-out-player]
 ---
 
 # Expand gallery
@@ -24,7 +24,7 @@ A row of image strips: the one under the pointer or focus widens, and the wide o
 ## Quick start
 
 ```ts
-import { RubyExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui';
+import { RubyExpandGallery, RubyGalleryItem } from '@reazndev/ruby-ui/signature';
 // imports: [RubyExpandGallery]
 protected readonly covers: RubyGalleryItem[] = [
   { src: 'cover-1.jpg', alt: 'Ruby orb', label: 'Orb' },
@@ -83,6 +83,16 @@ protected readonly covers: RubyGalleryItem[] = [
 - Touch: the first tap widens a strip, the second opens it.
 - Strips change width while their shared edges stay aligned, even during a press. The last strip
   stays wide when the pointer leaves. At Instant the widths change immediately.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-expand-gallery-height` | Height of the row, or of the stack when vertical | 380px (row), 520px (stack) |
+| `--ruby-expand-gallery-gap` | Space between strips | 6px |
+| `--ruby-expand-gallery-radius` | Corner radius of each strip; the G2 shape and the notch follow it | `--r-card` (20px) |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

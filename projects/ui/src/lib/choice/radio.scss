@@ -1,11 +1,14 @@
 @use 'choice';
 
-@include choice.host;
+// Public knobs (docs/restyling.md): --ruby-radio-group-size, -radius, -label-gap, -font-size; -gap
+// is read by the group (radio.ts).
+
+@include choice.host(radio-group);
 @include choice.label;
-@include choice.mark-row('.mark', var(--mark));
+@include choice.mark-row('.mark', var(--mark), '--ruby-radio-group-label-gap');
 
 :host {
-  --mark: 18px;
+  --mark: var(--ruby-radio-group-size, 18px);
 }
 
 .mark {
@@ -15,7 +18,7 @@
   place-items: center;
   width: var(--mark);
   height: var(--mark);
-  border-radius: var(--r);
+  border-radius: var(--ruby-radio-group-radius, var(--r));
   color: var(--pri-fg);
   @include choice.push;
   @include choice.edge;

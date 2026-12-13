@@ -3,6 +3,7 @@ import { NgpToastConfig, NgpToastManager, NgpToastRef, provideToastConfig } from
 import { RubyAnnouncer } from '../../services/announcer';
 import { RubyToast, RubyToastContext } from './toast';
 import { RubyToastStatus } from './toast-card';
+import { injectRubyLabels } from '../../services/labels';
 
 /** What a toast says. */
 export interface RubyToastData {
@@ -84,6 +85,7 @@ export class RubyToaster {
   private readonly defaults = inject(RUBY_TOASTER_DEFAULTS);
   private readonly announcer = inject(RubyAnnouncer);
   private readonly doc = inject(DOCUMENT);
+  private readonly labels = injectRubyLabels();
 
   show(input: string | RubyToastOptions): RubyToastRef {
     const { placement = this.defaults.placement, duration: asked, ...data } = asData(input) as RubyToastOptions;
@@ -118,7 +120,7 @@ export class RubyToaster {
 
   /** F6 lands on a toast region, so each one gets a name. */
   private nameRegions(): void {
-    this.doc.querySelectorAll('[data-ngp-toast-container]:not([aria-label])').forEach((region) => region.setAttribute('aria-label', 'Notifications (F6)'));
+    this.doc.querySelectorAll('[data-ngp-toast-container]:not([aria-label])').forEach((region) => region.setAttribute('aria-label', this.labels.notifications));
   }
 
   /** A loading toast that turns into success or error when the task settles. Returns the task. */

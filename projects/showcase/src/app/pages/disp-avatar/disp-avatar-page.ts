@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyAvatar, RubyAvatarGroup, RubyAvatarPerson, RubyAvatarStatus } from '@reazndev/ruby-ui';
+import { RubyAvatar, RubyAvatarGroup, RubyAvatarPerson, RubyAvatarStatus } from '@reazndev/ruby-ui/display';
 import { TEAM } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 

@@ -1,35 +1,27 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { RubyMotion, RubyTheme } from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyDonutChart, RubyBarChart } from '@reazndev/ruby-ui/charts';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyCell, RubyColumn, RubySort, RubyTable } from '@reazndev/ruby-ui/data';
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
 import {
-  RubyCommandMenuImports,
-  RubyMenuImports,
   RubyAlert,
-  RubyAvatar,
-  RubyButton,
-  RubyCard,
-  RubyCell,
-  RubyColumn,
-  RubyDonutChart,
-  RubyBarChart,
   RubyEmptyState,
+  RubyAutoSkeleton,
+  RubyStatusDot,
+  RubyToaster,
+} from '@reazndev/ruby-ui/feedback';
+import {
   RubyField,
-  RubyIcon,
-  RubyIconButton,
   RubyInput,
   RubyKbd,
-  RubyMotion,
   RubySearch,
   RubySearchClear,
-  RubySegmented,
-  RubyAutoSkeleton,
-  RubySidebarTrigger,
-  RubySort,
-  RubyStatusDot,
-  RubyTable,
-  RubyTheme,
-  RubyToaster,
-  RubyToggle,
-  RubySurface,
+} from '@reazndev/ruby-ui/fields';
+import {
+  RubyIcon,
   rubyArchive,
   rubyBell,
   rubyDownload,
@@ -40,7 +32,11 @@ import {
   rubyPlus,
   rubyRefreshCw,
   rubySearch,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyCard, RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubySidebarTrigger } from '@reazndev/ruby-ui/navigation';
+import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
+import { RubyCommandMenuImports } from '@reazndev/ruby-ui/patterns';
 import { ScStat } from '../blocks/stat';
 import { OWNER } from '../demo-people';
 import { Router } from '@angular/router';

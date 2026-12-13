@@ -23,9 +23,10 @@ const SHAPE_INPUTS = ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'];
   ],
   host: { class: 'ruby-surface' },
   styles: `
+    /* Public knob (docs/restyling.md): --ruby-surface-radius, read with today's value as the fallback. */
     :where(.ruby-surface) {
       display: block;
-      border-radius: var(--r-card);
+      border-radius: var(--ruby-surface-radius, var(--r-card));
     }
   `,
   encapsulation: ViewEncapsulation.None,

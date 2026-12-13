@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyBlockAlign, RubyBlockLayout, RubyImage, RubyLogoStrip, RubyMarquee, RubyQuotes, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubyBlockAlign, RubyBlockLayout, RubyLogoStrip, RubyQuotes } from '@reazndev/ruby-ui/blocks';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyImage, RubyMarquee } from '@reazndev/ruby-ui/media';
 import { LOGOS, QUOTES } from '../blk-shared/blk-data';
 import { ScBlockSettings } from '../blk-shared/blk-settings';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES } from '../media-shared/media';

@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyBlockAlign, RubyBlockLayout, RubyButton, RubyCtaBand, rubyArrowRight } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyBlockAlign, RubyBlockLayout, RubyCtaBand } from '@reazndev/ruby-ui/blocks';
+import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 import { ScBlockSettings } from '../blk-shared/blk-settings';
 

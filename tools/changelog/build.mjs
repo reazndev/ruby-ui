@@ -14,7 +14,7 @@
 //
 // Without a Component trailer, changed files map to components through the guides. Commits made
 // before the convention get their title, text and components from notes.json.
-import { showcaseRoutes } from '../../sketch/tools/api-docs/guides.cjs';
+import { showcaseRoutes } from '../api-docs/guides.cjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -142,7 +142,8 @@ const entries = [
     components: [],
   },
   ...later.flatMap((c) => {
-    const note = notes.commits[c.short];
+    // Keys are short hashes; git lengthens %h as the repo grows, so match them as prefixes.
+    const note = Object.entries(notes.commits).find(([key]) => c.sha.startsWith(key))?.[1];
     const skip = note?.skip || c.changelog.toLowerCase() === 'skip' || (!note && !c.changelog && !c.files.some((f) => f.startsWith('projects/ui/')));
     const mapped = [...new Set(c.files.flatMap(guidesOf).map((g) => g.key))];
     if (report) console.log(`${skip ? '  skip' : typeOf(c).padStart(7)} ${c.short} ${c.date} #${c.pr ?? '-'} ${c.subject}\n${''.padStart(16)}${mapped.join(', ')}`);

@@ -17,6 +17,7 @@ import { RUBY_DURATION, RubyMotion } from '../foundations/motion/motion';
 import { RubyShapeAnimator } from '../foundations/shape/animator';
 import { RubyTooltipTrigger } from '../overlays/tooltip';
 import { RubyAvatar, RubyAvatarStatus } from './avatar';
+import { injectRubyLabels } from '../services/labels';
 
 export interface RubyAvatarPerson {
   readonly name: string;
@@ -82,6 +83,7 @@ export const FAN_STAGGER = 12;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RubyAvatarGroup {
+  private readonly t = injectRubyLabels();
   readonly people = input<readonly RubyAvatarPerson[]>([]);
   /** Everyone in the group; the difference to the people shown becomes the "+n" count. */
   readonly total = input(0, { transform: numberAttribute });
@@ -91,7 +93,7 @@ export class RubyAvatarGroup {
   protected readonly focused = signal(false);
   protected readonly open = computed(() => this.hovered() || this.focused());
   protected readonly rest = computed(() => this.total() - this.people().length);
-  protected readonly restName = computed(() => `${this.rest()} more`);
+  protected readonly restName = computed(() => this.t.moreCount(this.rest()));
   /** Gap between fanned avatars: 12% of the size, less when the container has no room for it. */
   protected readonly fanGap = signal(0);
 

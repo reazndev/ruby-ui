@@ -27,7 +27,7 @@ and a loading state.
 ## Quick start
 
 ```ts
-import { RubyTableImports, RubyColumn, RubySort } from '@reazndev/ruby-ui';
+import { RubyTableImports, RubyColumn, RubySort } from '@reazndev/ruby-ui/data';
 // imports: [RubyTableImports]
 
 protected readonly columns: RubyColumn<Usage>[] = [
@@ -117,6 +117,17 @@ protected readonly sort = signal<RubySort | null>(null);
 - Keyboard and focus come from the native buttons and checkboxes; nothing to add.
 - Motion: after a sort, rows glide to their new places, blurred along the way. Hover follows the
   nearest row. Loading shows bones. All of it follows the global speed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-table-row-height` | Row height, at every density | 44px, 32px (compact) |
+| `--ruby-table-row-radius` | Row corner radius in the panel and pills looks | 10px |
+| `--ruby-table-padding` | Left and right padding of each cell | 12px, 10px (compact) |
+| `--ruby-table-font-size` | Cell text size | 13px, 12px (compact) |
+
+On touch screens rows stay at least 40px tall. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

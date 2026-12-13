@@ -1,12 +1,15 @@
 // Sparkline. Durations scale with --speed, so Instant shows the finished chart at once.
+//
+// Public knobs (docs/restyling.md): --ruby-sparkline-width, -height, -color. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing.
 
 .ruby-sparkline {
   --draw: calc(var(--t-morph) * 2);
   position: relative;
   display: inline-block;
-  width: 96px;
-  height: 28px;
-  color: var(--accent-fg);
+  width: var(--ruby-sparkline-width, 96px);
+  height: var(--ruby-sparkline-height, 28px);
+  color: var(--ruby-sparkline-color, var(--accent-fg));
   vertical-align: middle;
 
   svg {

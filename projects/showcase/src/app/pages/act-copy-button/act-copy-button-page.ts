@@ -1,13 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import {
-  RubyButtonSize,
-  RubyCopyButton,
-  RubyLayer,
-  RubySegmented,
-  RubyShape,
-  RubySwitch,
-  RubyToggle,
-} from '@reazndev/ruby-ui';
+import { RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyButtonSize, RubyCopyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { SC_KIT } from '../../kit/kit';
 
 type CopyVariant = 'auto' | 'ghost' | 'secondary';

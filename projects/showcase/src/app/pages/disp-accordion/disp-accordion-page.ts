@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyAccordionImports, RubyAccordionLook } from '@reazndev/ruby-ui/display';
 import {
-  RubyAccordionImports,
-  RubyAccordionLook,
   RubyIconData,
   rubyBell,
   rubyCalendar,
@@ -9,7 +8,7 @@ import {
   rubyDatabase,
   rubyLock,
   rubyUsers,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
 
 interface Row {

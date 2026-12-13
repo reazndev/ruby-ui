@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAvatar, RubyOption, RubySelectableList, RubySelectableLook, RubySwitch } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyOption, RubySelectableList, RubySelectableLook } from '@reazndev/ruby-ui/data';
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
 import { GUEST, OWNER, REVIEWER } from '../demo-people';
 import { SC_KIT } from '../../kit/kit';
 import { FILES } from '../data-shared/demo-data';
 
 const VERSIONS: { name: string; label: string; look: RubySelectableLook; picked: string[] }[] = [
-  { name: 'Check rows', label: 'look="check", default', look: 'check', picked: ['b', 'c', 'e'] },
+  { name: 'Tint rows', label: 'look="tint", default', look: 'tint', picked: ['b', 'c', 'e'] },
 ];
 
 @Component({

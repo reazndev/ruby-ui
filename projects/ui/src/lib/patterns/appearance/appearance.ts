@@ -11,6 +11,7 @@ import { RubyShape } from '../../foundations/shape';
 import { RubyTheme, RubyThemeMode } from '../../foundations/theme/theme';
 import { RubyIcon, RubyIconData, rubyMoon, rubySun } from '../../icons';
 import { RubySurface } from '../../layout/surface';
+import { RubyLabels, injectRubyLabels } from '../../services/labels';
 
 /**
  * - `tiles`: theme previews drawn in their own theme, and a speed switch.
@@ -26,9 +27,9 @@ interface ThemeOption {
 
 let nextId = 0;
 
-const THEMES: readonly ThemeOption[] = [
-  { mode: 'light', label: 'Light', icon: rubySun },
-  { mode: 'dark', label: 'Dark', icon: rubyMoon },
+const themeOptions = (labels: RubyLabels): readonly ThemeOption[] => [
+  { mode: 'light', label: labels.themeLight, icon: rubySun },
+  { mode: 'dark', label: labels.themeDark, icon: rubyMoon },
 ];
 
 /**
@@ -51,13 +52,14 @@ export class RubyAppearanceSettings {
 
   protected readonly theme = inject(RubyTheme);
   protected readonly motion = inject(RubyMotion);
-  protected readonly themes = THEMES;
-  protected readonly speeds = RUBY_SPEEDS;
-  protected readonly speedText = (i: number) => RUBY_SPEEDS[i]?.name ?? String(i);
+  protected readonly labels = injectRubyLabels();
+  protected readonly themes = themeOptions(this.labels);
+  protected readonly speedNames = RUBY_SPEEDS.map((s) => this.labels[`speed${s.name}`]);
+  protected readonly speedText = (i: number) => this.speedNames[i] ?? String(i);
   protected readonly speedName = computed(() => this.speedText(this.motion.speed()));
   private readonly tiles = viewChildren<ElementRef<HTMLElement>>('tile');
   /** The picked theme tile, for the sliding ring. */
-  protected readonly pickedTile = computed(() => this.tiles()[THEMES.findIndex((t) => t.mode === this.theme.mode())]?.nativeElement ?? null);
+  protected readonly pickedTile = computed(() => this.tiles()[this.themes.findIndex((t) => t.mode === this.theme.mode())]?.nativeElement ?? null);
   protected readonly name = `ruby-appearance-${nextId++}`;
 
   protected setSpeed(value: unknown): void {

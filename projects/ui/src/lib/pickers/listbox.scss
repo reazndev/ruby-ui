@@ -1,10 +1,11 @@
+// Public knobs (docs/restyling.md): --ruby-listbox-radius, -padding. The rows take the option list's.
 .ruby-listbox {
   display: block;
   box-sizing: border-box;
   min-width: 200px;
   max-width: 100%;
-  padding: 4px;
-  border-radius: var(--r-float);
+  padding: var(--ruby-listbox-padding, var(--float-pad));
+  border-radius: var(--ruby-listbox-radius, var(--r-float));
   outline: none;
 
   &[data-focus-visible] {
@@ -19,8 +20,10 @@
 }
 
 .ruby-listbox[data-look='thumb'] {
-  padding: 3px;
-  border-radius: calc(var(--r-float) - 1px);
+  // A tighter inset for the sunken thumb; the corners grow back around the rows to stay concentric.
+  --listbox-pad: 3px;
+  padding: var(--ruby-listbox-padding, var(--listbox-pad));
+  border-radius: var(--ruby-listbox-radius, calc(var(--row-r) + var(--listbox-pad)));
 }
 
 .ruby-listbox[data-bare] {

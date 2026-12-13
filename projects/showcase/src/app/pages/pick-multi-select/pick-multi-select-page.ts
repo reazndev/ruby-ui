@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyMultiSelect, RubyMultiSelectLook, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyMultiSelect, RubyMultiSelectLook } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
 import { LABELS, PEOPLE } from '../pick-shared/data';
 

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
-import { RubyDropzone, RubyDropzoneVariant, RubyFileItem, RubyFileList, RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyDropzone, RubyDropzoneVariant, RubyFileItem, RubyFileList } from '@reazndev/ruby-ui/fields';
 import { SC_KIT } from '../../kit/kit';
 
 interface DemoFile {

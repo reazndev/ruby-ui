@@ -23,7 +23,7 @@ A formatted number whose digits roll to each new value, with tabular figures and
 ## Quick start
 
 ```ts
-import { RubySlidingNumber } from '@reazndev/ruby-ui';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
 // imports: [RubySlidingNumber]
 ```
 

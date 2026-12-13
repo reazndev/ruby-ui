@@ -1,0 +1,98 @@
+// The player is the button plus a sunken bar that slides out from under it to the left. The
+// button never moves, so the motion starts where the user pressed (motion rule 1). Bar and button
+// share one height and round end, so the button sits exactly over the bar's end.
+//
+// Every size comes from `--size` (button and bar height), `--bar` (bar length beside the button)
+// and the container width; the component only writes `--open` (0 closed, 1 open). Change any of
+// them at any time, open or closed, and the layout follows.
+//
+// Public knobs (docs/restyling.md): --ruby-slide-out-player-size, -width. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing.
+:host {
+  --size: var(--ruby-slide-out-player-size, 48px);
+  --bar: var(--ruby-slide-out-player-width, 220px);
+  --open: 0;
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  width: min(100%, calc(var(--bar) + var(--size)));
+  height: var(--size);
+}
+
+// A −1 well, as tall as the button, clipping the content while it grows.
+.track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--size) + (100% - var(--size)) * var(--open));
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+// Sits beside the button, never under it, and spans the open bar at every width.
+.content {
+  position: absolute;
+  top: 0;
+  right: var(--size);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--size) / 4);
+  width: calc(100cqw - var(--size));
+  height: 100%;
+  // The bar's round end is a half circle; its inner content keeps clear of the curve.
+  padding: 0 calc(var(--size) / 4) 0 calc(var(--size) * 3 / 8);
+  box-sizing: border-box;
+  opacity: 0;
+  filter: blur(1.2px);
+  transform: scale(0.96);
+  transform-origin: 100% 50%;
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    filter var(--t-hover) var(--ease-out),
+    transform var(--t-hover) var(--ease-out);
+
+  &[data-on] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition-duration: var(--t-enter);
+  }
+}
+
+.bar {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--n1-bot);
+  box-shadow: inset 0 1px 1px var(--n1-inset);
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  // Slides in from the left instead of growing: transform only, and the rounded end keeps its shape.
+  transform: translateX(calc((var(--p, 0) - 1) * 100%));
+  transition: transform var(--t-move) var(--ease-out);
+}
+.time {
+  flex: none;
+  font: 500 13px / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+}
+
+// The library's own icon button, sized by `--size` instead of the control scale.
+:host .button.ruby-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  --h: var(--size);
+}
+:host ::ng-deep .button ruby-icon {
+  font-size: calc(var(--size) * 0.42);
+}

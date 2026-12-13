@@ -28,7 +28,7 @@ A disabled slider exposes its disabled state on each thumb, including both ends 
 ## Quick start
 
 ```ts
-import { RubySliderImports } from '@reazndev/ruby-ui';
+import { RubySliderImports } from '@reazndev/ruby-ui/choice';
 // imports: [RubySliderImports]
 protected readonly volume = signal(40);
 protected readonly price = signal<[number, number]>([20, 70]);
@@ -44,8 +44,8 @@ protected readonly price = signal<[number, number]>([20, 70]);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-slider` (RubySlider) | `disabled: boolean = false`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: number = 0` |
-| `ruby-range-slider` (RubyRangeSlider) | `disabled: boolean = false`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: [number, number] = [0, 100]` |
+| `ruby-slider` (RubySlider) | `disabled: boolean = false`<br>`(touch): void`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: number = 0` |
+| `ruby-range-slider` (RubyRangeSlider) | `disabled: boolean = false`<br>`(touch): void`<br>`min: number = 0`<br>`max: number = 100`<br>`step: number = 1`<br>`label: string = –`<br>`valueText: (value: number) => string = –`<br>`[(value)]: [number, number] = [0, 100]` |
 <!-- api:end -->
 
 ## Options
@@ -98,6 +98,18 @@ protected readonly percentText = (v: number) => `${v} percent`;
 - Motion: a pressed grip grows taller. The value rolls digit by digit after a single press or key.
   While dragging, or holding a key, the number jumps, so it never trails the pointer.
 - All timings follow the global speed. At Instant, the number jumps.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-slider-height` | Height of the bar | 30px |
+| `--ruby-slider-padding` | Space between the bar edge and the fill | 3px |
+| `--ruby-slider-radius` | Corner radius of the bar and the fill | `--r` (pill) |
+| `--ruby-slider-font-size` | Size of the value inside the bar | 13px |
+
+Set them on one element, a container or `:root`. They apply to the range slider too. See
+[Restyling](../restyling.md).
 
 ## Gotchas
 

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyTree, RubyTreeNode, rubyFileText, rubyImage, rubyCode } from '@reazndev/ruby-ui';
+import { RubyTree, RubyTreeNode } from '@reazndev/ruby-ui/data';
+import { rubyFileText, rubyImage, rubyCode } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 
 const FILES: RubyTreeNode[] = [

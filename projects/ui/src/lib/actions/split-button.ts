@@ -4,6 +4,7 @@ import { RubyIcon, rubyChevronDown } from '../icons';
 import { RubyMenuTrigger } from '../overlays/menu';
 import { RubyButton, RubyButtonSize } from './button';
 import { RubyButtonGroup, RubyButtonGroupVariant } from './button-group';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * A primary action joined to a menu toggle. The menu is a `<ruby-menu>` template opened from the
@@ -43,6 +44,7 @@ import { RubyButtonGroup, RubyButtonGroupVariant } from './button-group';
   `,
 })
 export class RubySplitButton {
+  private readonly t = injectRubyLabels();
   /** primary (default) or secondary quiet fill, as on a button group. */
   readonly variant = input<RubyButtonGroupVariant>('primary');
   readonly size = input<RubyButtonSize>('md');
@@ -50,7 +52,7 @@ export class RubySplitButton {
   /** The menu template, a `<ruby-menu>`. */
   readonly menu = input.required<NgpOverlayContent<unknown>>();
   /** Accessible name of the toggle. */
-  readonly menuLabel = input('More options');
+  readonly menuLabel = input(this.t.moreOptions);
   /** The main action was clicked. */
   readonly action = output<void>();
 

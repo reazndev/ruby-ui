@@ -23,7 +23,9 @@ A growing prompt box on the ng-primitives prompt composer: a text area, a row of
 ## Quick start
 
 ```ts
-import { RubyPromptComposerImports, RubyButtonImports, rubyPaperclip } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyPromptComposerImports } from '@reazndev/ruby-ui/ai';
+import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 // imports: [RubyPromptComposerImports, RubyButtonImports]
 ```
 
@@ -51,7 +53,7 @@ import { RubyPromptComposerImports, RubyButtonImports, rubyPaperclip } from '@re
 |---|---|---|
 | `auto` (default) | Tray at 440px and wider, pill below | Most places: the composer follows its own width |
 | `tray` | A card one step deeper in a −1 tray, send button notched into its corner, tools along the bottom | Desktop, and when a model picker should sit beside the text |
-| `pill` | One −1 pill with tools, text and send in a row; grows into a 20px card as text wraps | Phones and narrow side panels |
+| `pill` | One −1 pill with tools, text and send in a row; grows into a card as text wraps, its corners concentric with the send button | Phones and narrow side panels |
 
 - `streaming`: send becomes stop and Enter does nothing until the answer ends.
 - `placeholder` and `label`: the empty-text hint, and the accessible name of the text box.
@@ -97,6 +99,15 @@ import { RubyPromptComposerImports, RubyButtonImports, rubyPaperclip } from '@re
 - The mic is a toggle button ("Dictate", then "Stop dictation", with `aria-pressed`). A second press or Escape stops. Words appear in the text as they are spoken; typing during dictation wins over the transcript.
 - The level meter asks for the microphone a second time through `getUserMedia` (the browser keeps one permission per site). If that is refused, dictation still works and the bars rest at their low height.
 - Motion: an attachment grows in from nothing when added and shrinks away when removed; `(removed)` fires after the shrink. An attachment you drop from your list (after sending, for example) shrinks away too. The send button morphs into stop. Dictating, the mic grows into a pill with five bars in one move; their heights follow the voice every frame through CSS variables, without change detection. The layout switches tray and pill by width.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-prompt-composer-radius` | Corner radius of the card; the tray stays concentric around it | `--r-card` (20px), `--r-card` + 4px for `pill` |
+| `--ruby-prompt-composer-font-size` | Size of the typed text | 15px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

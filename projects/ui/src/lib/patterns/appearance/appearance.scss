@@ -1,6 +1,10 @@
 @use '../../../../styles/interactions';
 
 // Theme and motion settings.
+//
+// Public knobs (docs/restyling.md): --ruby-theme-and-motion-settings-radius, -padding, -gap for the
+// compact panel. Each is only read, with today's value as the fallback, so an unset knob changes
+// nothing.
 .ruby-appearance {
   display: block;
   container-type: inline-size;
@@ -14,11 +18,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ruby-theme-and-motion-settings-gap, 14px);
   box-sizing: border-box;
   width: min(300px, 100%);
-  padding: 16px 16px 20px;
-  border-radius: var(--r-card);
+  padding: var(--ruby-theme-and-motion-settings-padding, 16px 16px 20px);
+  border-radius: var(--ruby-theme-and-motion-settings-radius, var(--r-card));
 }
 .ruby-app-line {
   display: flex;
@@ -48,9 +52,11 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  --app-tile-r: 18px;
+  --app-tile-pad: 6px;
 }
 .ruby-app-ring {
-  border-radius: 18px;
+  border-radius: var(--app-tile-r);
   --s-top: transparent;
   --s-bot: transparent;
   --s-focus: 1;
@@ -61,8 +67,8 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 6px 6px 8px;
-  border-radius: 18px;
+  padding: var(--app-tile-pad) var(--app-tile-pad) 8px;
+  border-radius: var(--app-tile-r);
   cursor: pointer;
   transition: background-color var(--t-hover) var(--ease-out), interactions.$push-transition;
   @include interactions.still-on-hover;
@@ -84,7 +90,7 @@
   display: flex;
   overflow: hidden;
   height: 74px;
-  border-radius: 12px;
+  border-radius: calc(var(--app-tile-r) - var(--app-tile-pad));
   box-shadow: 0 0 0 1px var(--row-line);
 }
 // A tiny window, themed by its own data-theme.

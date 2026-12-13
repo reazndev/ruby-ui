@@ -25,7 +25,7 @@ when on. The text is the label, placed before the track.
 ## Quick start
 
 ```ts
-import { RubySwitch } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 // imports: [RubySwitch]
 ```
 
@@ -38,7 +38,7 @@ import { RubySwitch } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-switch` | `disabled: boolean = false`<br>`[(checked)]: boolean = false`<br>`required: boolean = false` |
+| `ruby-switch` | `disabled: boolean = false`<br>`(touch): void`<br>`[(checked)]: boolean = false`<br>`required: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -76,6 +76,19 @@ import { RubySwitch } from '@reazndev/ruby-ui';
 - The text is the accessible name. Without text, set `aria-label`.
 - The knob's icon morphs from cross to check with ease-out. The knob stretches while pressed.
 - The track turns ruby when on. The icon stays gray and only brightens, so the track alone carries the color.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-switch-width` | Width of the track | 46px |
+| `--ruby-switch-height` | Height of the track; the knob follows it | 26px |
+| `--ruby-switch-padding` | Space between track and knob | 3px |
+| `--ruby-switch-radius` | Corner radius of track and knob, up to half their height | `--r` (pill) |
+| `--ruby-switch-gap` | Space between label and track | 12px |
+| `--ruby-switch-font-size` | Label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

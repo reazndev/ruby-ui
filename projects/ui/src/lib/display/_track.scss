@@ -10,14 +10,15 @@
   @include shape.solid-cap-css(var(--fill));
 }
 
-@mixin frame {
-  --track-h: 8px;
+// `$name` is the component's guide name, for its public --ruby-<name>-height and -radius knobs.
+@mixin frame($name) {
+  --track-h: var(--ruby-#{$name}-height, 8px);
   --fill: var(--ruby-700);
   position: relative;
   display: block;
   min-width: 48px;
   height: var(--track-h);
-  border-radius: var(--r);
+  border-radius: var(--ruby-#{$name}-radius, var(--r));
 }
 
 // A full-width fill slid in from the left to `--p`, so it moves on the compositor instead of

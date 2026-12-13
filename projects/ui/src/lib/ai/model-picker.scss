@@ -1,4 +1,7 @@
 // Model picker: a quiet text trigger with an effort gauge, opening the model list and effort row.
+//
+// Public knobs (docs/restyling.md): --ruby-model-picker-width, -padding, -gap for the panel. Each
+// is only read, with today's value as the fallback, so an unset knob changes nothing.
 .ruby-model-picker {
   display: inline-flex;
   min-width: 0;
@@ -31,10 +34,13 @@
 }
 
 .ruby-model-panel .ruby-popover-content {
+  --model-pad: 6px;
+  // The option rows sit in the panel's corners, so they stay concentric with it.
+  --row-r: max(0px, calc(var(--r-float) - var(--model-pad)));
   display: grid;
-  gap: 8px;
-  min-width: 240px;
-  padding: 6px;
+  gap: var(--ruby-model-picker-gap, 8px);
+  min-width: var(--ruby-model-picker-width, 240px);
+  padding: var(--ruby-model-picker-padding, var(--model-pad));
 }
 
 .ruby-model-effort {

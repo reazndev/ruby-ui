@@ -24,7 +24,8 @@ into a round icon; scroll up and it unfolds.
 ## Quick start
 
 ```ts
-import { RubyFab, rubyPencil } from '@reazndev/ruby-ui';
+import { RubyFab } from '@reazndev/ruby-ui/actions';
+import { rubyPencil } from '@reazndev/ruby-ui/icons';
 // imports: [RubyFab]
 // in the class: protected readonly pencil = rubyPencil;
 ```
@@ -85,6 +86,17 @@ import { RubyFab, rubyPencil } from '@reazndev/ruby-ui';
 - Folding only hides the label visually. The text stays in the accessible name.
 - The label sits level with the center of the icon. It folds away on scroll down and returns on scroll up.
 - The face, icon and label scale together on hover and press. The highlight expands on hover.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-floating-action-button-height` | Height, and the width when tucked or icon only | 52px |
+| `--ruby-floating-action-button-padding` | Left and right padding | 18px |
+| `--ruby-floating-action-button-font-size` | Label size | 15px |
+| `--ruby-floating-action-button-icon-size` | Icon size | 22px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

@@ -23,7 +23,8 @@ A settings group: a heading and description above one card of rows, each row a l
 ## Quick start
 
 ```ts
-import { RubySettingsImports, RubySegmentedImports, RubySwitch } from '@reazndev/ruby-ui';
+import { RubySegmentedImports, RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySettingsImports } from '@reazndev/ruby-ui/patterns';
 // imports: [RubySettingsImports, RubySwitch, RubySegmentedImports]
 ```
 
@@ -95,6 +96,16 @@ import { RubySettingsImports, RubySegmentedImports, RubySwitch } from '@reazndev
 - Controls keep their own keys: Space on a switch, arrows in a segmented control. Nothing is added.
 - Loading uses the auto skeleton: bones over the controls, then a cross-fade to the real controls.
 - The section has no motion of its own.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-settings-min-height` | Minimum height of each row | 60px |
+| `--ruby-settings-padding` | Padding inside each row | `12px 18px` |
+| `--ruby-settings-gap` | Space between the label and the control | `10px 20px` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

@@ -1,20 +1,23 @@
 @use '../../../styles/interactions';
 @use '../../../styles/text';
 
-@mixin field($padding) {
+// The trigger field of select, date picker and color picker. `$knob` names the component whose public
+// knobs it reads (--ruby-<knob>-height, -padding, -gap, -radius, -font-size), each with today's value
+// as the fallback. One padding knob sets both sides; unset, the sides keep their own values.
+@mixin field($knob, $padding-start, $padding-end) {
   @include interactions.touch-target;
   position: relative;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ruby-#{$knob}-gap, 8px);
   max-width: 100%;
-  height: var(--h-md);
-  padding: $padding;
+  height: var(--ruby-#{$knob}-height, var(--h-md));
+  padding: 0 var(--ruby-#{$knob}-padding, $padding-end) 0 var(--ruby-#{$knob}-padding, $padding-start);
   border: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-#{$knob}-radius, var(--r));
   color: var(--fg);
-  font: var(--weight) 14px var(--font);
+  font: var(--weight) var(--ruby-#{$knob}-font-size, 14px) var(--font);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;

@@ -1,9 +1,5 @@
+import { RUBY_SPEEDS, RubyMotion, RubyThemeMode, RubyTheme } from '@reazndev/ruby-ui';
 import {
-  RUBY_SPEEDS,
-  RubyCommand,
-  RubyMotion,
-  RubyThemeMode,
-  RubyTheme,
   rubyArchive,
   rubyBell,
   rubyCopy,
@@ -23,7 +19,8 @@ import {
   rubyTimer,
   rubyUser,
   rubyUserPlus,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import { RubyCommand } from '@reazndev/ruby-ui/patterns';
 
 /** Demo data for the command menu: a small issue tracker. `say` reports what ran. */
 export function demoCommands(theme: RubyTheme, motion: RubyMotion, say: (text: string) => void): RubyCommand[] {

@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyTabsImports, RubyIcon, RubySegmented, RubyToggle, RubySwitch, RubyTabsVariant, rubyFileText, rubyGitBranch, rubyTable } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToggle, RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyIcon, rubyFileText, rubyGitBranch, rubyTable } from '@reazndev/ruby-ui/icons';
+import { RubyTabsImports, RubyTabsVariant } from '@reazndev/ruby-ui/navigation';
 import { SC_KIT } from '../../kit/kit';
 import { NAV_DEMO } from '../nav-shared/nav-demo';
 

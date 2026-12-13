@@ -3,7 +3,7 @@ name: Step track
 group: Navigation
 classes: [RubyStepTrack]
 selectors: [ruby-step-track]
-showcase: /onboarding-checklist
+showcase: /step-track
 summary: A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is
 layer: "−1 (grooves), ruby fill"
 related: [stepper, progress]
@@ -24,7 +24,7 @@ the step is done or current. It shows progress; it does not navigate.
 ## Quick start
 
 ```ts
-import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui';
+import { RubyStepTrack, RubyStepTrackStep } from '@reazndev/ruby-ui/navigation';
 // imports: [RubyStepTrack]
 
 readonly steps: RubyStepTrackStep[] = [
@@ -55,7 +55,7 @@ readonly steps: RubyStepTrackStep[] = [
 | `next` | Empty | Steps still ahead |
 
 - `label` on a step: read by screen readers as "Team, done". Set it on every step.
-- `aria-label` on the track: names the whole row (the onboarding pattern passes "Steps").
+- `aria-label` on the track: names the whole row, such as "Setup steps".
 
 ## Patterns
 
@@ -90,9 +90,17 @@ readonly track = computed<RubyStepTrackStep[]>(() =>
 - Motion: a groove fills from the left with ease-out when its step becomes done or current, and
   empties at the same speed when the state goes back.
 
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-step-track-height` | Groove thickness | 4px |
+| `--ruby-step-track-gap` | Space between segments | 6px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+
 ## Gotchas
 
 - `done` and `current` look identical. A track alone does not show which step is in progress.
 - A step without a `label` is an unnamed list item, silent for screen readers.
-- The showcase has no page of its own for the track; it appears in the onboarding checklist page
-  (`/onboarding-checklist`). The stepper's grooves look the same but are drawn by the stepper.
+- The stepper's grooves look the same but are drawn by the stepper, not by this component.

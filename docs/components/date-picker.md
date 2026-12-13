@@ -26,7 +26,7 @@ On short screens the calendar scrolls inside the popover.
 ## Quick start
 
 ```ts
-import { RubyDatePicker } from '@reazndev/ruby-ui';
+import { RubyDatePicker } from '@reazndev/ruby-ui/pickers';
 // imports: [RubyDatePicker]
 
 due = signal<Date | undefined>(undefined);
@@ -42,7 +42,7 @@ due = signal<Date | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-date-picker` | `disabled: boolean = false`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideDatePickerConfig)` |
+| `ruby-date-picker` | `disabled: boolean = false`<br>`(touch): void`<br>`[(date)]: Date \| undefined = undefined`<br>`look: 'presets' \| 'field' \| 'segments' = 'presets'`<br>`placeholder: string = 'Pick a date'`<br>`aria-label: string \| undefined = undefined`<br>`firstDayOfWeek: number (1 Monday … 7 Sunday) = 1 (Monday, or the app's provideDatePickerConfig)` |
 <!-- api:end -->
 
 ## Options
@@ -87,6 +87,20 @@ due = signal<Date | undefined>(undefined);
 - Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
 - In the `field` look, the date and icon share a vertical centre and scale together on hover and press. The popover opens
   from the trigger. The month slides in the direction of travel.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-date-picker-height` | Height of the trigger | `--h-md` (34px) |
+| `--ruby-date-picker-padding` | Left and right padding of the trigger | 12px left, 14px right |
+| `--ruby-date-picker-gap` | Space between the trigger's icon, value and chevron | 8px |
+| `--ruby-date-picker-radius` | Corner radius of the trigger; the G2 shape follows it | `--r` (pill) |
+| `--ruby-date-picker-font-size` | Size of the trigger's text | 14px |
+| `--ruby-date-picker-width` | Width of the trigger | 220px |
+
+Set them on one element, a container or `:root`. The date range picker reads the same variables, and
+the days take the [calendar](calendar.md#restyling) variables. See [Restyling](../restyling.md).
 
 ## Gotchas
 

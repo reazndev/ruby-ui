@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
 import {
   RubyBlockLayout,
-  RubyButton,
   RubyCtaBand,
   RubyCtaLook,
   RubyLogoStrip,
@@ -10,8 +10,8 @@ import {
   RubyProjectGrid,
   RubyProjectGridLook,
   RubySiteFooter,
-  rubyArrowRight,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/blocks';
+import { rubyArrowRight } from '@reazndev/ruby-ui/icons';
 import { FOOTER, LOGOS, PROJECTS, TIERS } from '../../pages/blk-shared/blk-data';
 import { ScHeroDemo } from '../../pages/blk-shared/blk-demos';
 import { previewLoop } from '../preview';

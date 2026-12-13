@@ -1,8 +1,11 @@
 @use 'step-seg';
 
+// Public knobs (docs/restyling.md): --ruby-step-track-height, -gap. Each is only read, with today's
+// value as the fallback, so an unset knob changes nothing.
+
 .ruby-step-track {
   display: flex;
-  gap: 6px;
+  gap: var(--ruby-step-track-gap, 6px);
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -10,6 +13,6 @@
 }
 
 .ruby-step-seg {
-  @include step-seg.seg;
-  height: 4px;
+  @include step-seg.seg($height: var(--ruby-step-track-height, 4px));
+  height: var(--ruby-step-track-height, 4px);
 }

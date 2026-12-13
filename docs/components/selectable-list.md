@@ -5,7 +5,7 @@ classes: [RubySelectableList, RubyOption]
 selectors: [ruby-selectable-list, [rubyOption]]
 showcase: /selectable-list
 summary: A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline
-layer: none (check look, a selected tint), −1 selected rows (thumb look)
+layer: none (tint look, a selected tint), −1 selected rows (thumb look)
 related: [list, listbox, multi-select, table, tree]
 ---
 
@@ -27,7 +27,7 @@ ng-primitives listbox, with neighbouring selected rows fused into one shape.
 ## Quick start
 
 ```ts
-import { RubySelectableListImports } from '@reazndev/ruby-ui';
+import { RubySelectableListImports } from '@reazndev/ruby-ui/data';
 // imports: [RubySelectableListImports]
 ```
 
@@ -44,7 +44,7 @@ import { RubySelectableListImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-selectable-list` (RubySelectableList) | `[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'check' \| 'thumb' = 'check'` |
+| `ruby-selectable-list` (RubySelectableList) | `[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'tint' \| 'thumb' = 'tint'` |
 | `[rubyOption]` (RubyOption) | `value: T = required`<br>`disabled: boolean = false` |
 <!-- api:end -->
 
@@ -52,11 +52,12 @@ import { RubySelectableListImports } from '@reazndev/ruby-ui';
 
 | Look | Looks like | Use it for |
 |---|---|---|
-| `check` (default) | A check box leads each row; selected rows share one accent tint | Multi-select lists, bulk actions, filters |
+| `tint` (default) | Selected rows share one tint | Multi-select lists, bulk actions, filters |
 | `thumb` | Selected rows share one sunken pill | Single or few picks where the choice should stand out |
 
-- `multiple` (default true). `[multiple]="false"` gives single select: one row at a time, and a
-  bare check mark instead of a box, since a box would promise more than one pick.
+- `multiple` (default true). `[multiple]="false"` gives single select: one row at a time.
+- Rows show no check or box. The tint or sunken pill marks the pick, so nothing shifts when it
+  changes.
 - `disabled` on `rubyOption` keeps the row visible but skips it for clicks, Shift-click ranges and
   select-all.
 
@@ -87,7 +88,7 @@ the selection is whatever it holds, so seed it to preselect.
 
 ## Design advice
 
-- Use `check` for bulk work and `thumb` when the picked row should be read at a glance.
+- Use `tint` for bulk work and `thumb` when the picked row should be read at a glance.
 - Put the selection's consequence next to the list (a count, a button "Delete 3"), not only
   inside it.
 - Keep row labels to one line; use `rubyOptionHint` for the second line instead of wrapping.
@@ -96,7 +97,7 @@ the selection is whatever it holds, so seed it to preselect.
 
 ## Accessibility and motion
 
-- A single choice shows a bare check. Multiple choices show boxes. Each row remains one keyboard target.
+- Each row remains one keyboard target.
 - Keyboard comes from the ng-primitives listbox: arrows move, Space toggles, typeahead jumps.
   In multi mode, Shift+arrows extend, Ctrl/⌘+A selects all and Escape clears.
 - Click toggles a row; Shift-click selects from the last clicked row (in multi mode).
@@ -106,6 +107,18 @@ the selection is whatever it holds, so seed it to preselect.
   fuse or split as selections change. A pressed row deepens its fill instead of pushing, so it stays
   with the fused selection. Long labels and hints fade out at the edge instead of ending in "…".
   Instant turns the transitions off.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-selectable-list-row-height` | Minimum row height | 38px |
+| `--ruby-selectable-list-row-radius` | Row corner radius; the fused selection follows it | 10px |
+| `--ruby-selectable-list-padding` | Left and right padding of each row | 12px |
+| `--ruby-selectable-list-gap` | Space between rows | 2px |
+| `--ruby-selectable-list-font-size` | Label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

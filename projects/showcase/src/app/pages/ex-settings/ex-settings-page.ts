@@ -1,28 +1,15 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import {
-  RubyDialogImports,
-  RubySettingsImports,
-  RubyAppearanceSettings,
-  RubyAvatar,
-  RubyButton,
-  RubyDropzone,
-  RubyField,
-  RubyIconButton,
-  RubyInput,
-  RubyPickOption,
-  RubySaveBar,
-  RubySection,
-  RubySegmented,
-  RubySelect,
-  RubySidebarTrigger,
-  RubySlider,
-  RubySwitch,
-  RubyToaster,
-  RubyToggle,
-  rubyMenu,
-  rubyRefreshCw,
-  rubyTrash2,
-} from '@reazndev/ruby-ui';
+import { RubyButton, RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySlider, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyDropzone, RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
+import { rubyMenu, rubyRefreshCw, rubyTrash2 } from '@reazndev/ruby-ui/icons';
+import { RubySection } from '@reazndev/ruby-ui/layout';
+import { RubySidebarTrigger } from '@reazndev/ruby-ui/navigation';
+import { RubyDialogImports } from '@reazndev/ruby-ui/overlays';
+import { RubySettingsImports, RubyAppearanceSettings, RubySaveBar } from '@reazndev/ruby-ui/patterns';
+import { RubyPickOption, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { OWNER } from '../demo-people';
 import { ScExShell } from '../ex-shared/ex-shell';
 
@@ -106,7 +93,7 @@ const MODELS: RubyPickOption[] = [
 
         <ruby-settings-section heading="Workspace" [loading]="loading()">
           <ruby-settings-row label="Default model">
-            <ruby-select [options]="models" [value]="draft().model" (valueChange)="set('model', $event)" aria-label="Default model" />
+            <ruby-select [options]="models" [value]="draft().model" (valueChange)="$event && set('model', $event)" aria-label="Default model" />
           </ruby-settings-row>
           <ruby-settings-row label="Week starts on">
             <ruby-segmented [value]="draft().weekStart" (valueChange)="set('weekStart', $event ?? 'mon')" aria-label="Week starts on">

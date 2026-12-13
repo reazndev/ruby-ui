@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, WritableSignal, afterNextRender, computed, inject, signal } from '@angular/core';
-import { RubyAnnouncer, RubyBreakpoints, RubyButton, RubyScrollLock, RubySwitch, rubyBell, rubyTriangleAlert } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { rubyBell, rubyTriangleAlert } from '@reazndev/ruby-ui/icons';
+import { RubyAnnouncer, RubyBreakpoints, RubyScrollLock } from '@reazndev/ruby-ui/services';
 import { SC_KIT } from '../../kit/kit';
 
 /** What the screen reader reads, and how often: the CDK live region the announcer writes to. */

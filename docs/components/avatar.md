@@ -24,7 +24,7 @@ status dot cut into its edge.
 ## Quick start
 
 ```ts
-import { RubyAvatar } from '@reazndev/ruby-ui';
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
 // imports: [RubyAvatar]
 ```
 
@@ -87,6 +87,14 @@ import { RubyAvatar } from '@reazndev/ruby-ui';
 - The photo has an empty `alt`; the name carries the meaning.
 - Without a `name` or `label` there is no accessible name.
 - The avatar has no motion of its own. Inside a group, it fans out; see [avatar-group](avatar-group.md).
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-avatar-radius` | Corner radius of the square shape; circles stay round | 30% of the size |
+
+Size is the `size` input. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

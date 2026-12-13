@@ -25,7 +25,7 @@ bright that part of the picture is.
 ## Quick start
 
 ```ts
-import { RubyAscii } from '@reazndev/ruby-ui';
+import { RubyAscii } from '@reazndev/ruby-ui/pixel';
 // imports: [RubyAscii]
 ```
 

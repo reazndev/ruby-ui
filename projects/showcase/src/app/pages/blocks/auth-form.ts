@@ -15,24 +15,18 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { RubyShape, RubyLayerLevel } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyAnimateHeight, RubyContentSwap } from '@reazndev/ruby-ui/effects';
 import {
-  RubyButton,
-  RubySegmented,
-  RubyToggle,
-  RubyAnimateHeight,
-  RubyContentSwap,
   RubyField,
   RubyInput,
   RubyFormField,
   RubyLabel,
   RubyOtp,
-  RubyShape,
-  RubyLayerLevel,
-  RubyIcon,
-  rubyArrowLeft,
-  rubyMail,
-  rubyUser,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/fields';
+import { RubyIcon, rubyArrowLeft, rubyMail, rubyUser } from '@reazndev/ruby-ui/icons';
 
 export type ScAuthMode = 'sign-in' | 'sign-up';
 export type ScAuthStep = 'details' | 'code';

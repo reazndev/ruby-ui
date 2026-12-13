@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton, RubySegmented, RubySortableItem, RubySortableList, RubySortableLook, RubyToggle } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySortableItem, RubySortableList, RubySortableLook } from '@reazndev/ruby-ui/data';
 import { SC_KIT } from '../../kit/kit';
 
 interface Task {

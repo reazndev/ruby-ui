@@ -23,7 +23,7 @@ Text that grows while a model answers: each new word blurs in once, words alread
 ## Quick start
 
 ```ts
-import { RubyStreamingText } from '@reazndev/ruby-ui';
+import { RubyStreamingText } from '@reazndev/ruby-ui/ai';
 // imports: [RubyStreamingText]
 ```
 
@@ -76,6 +76,15 @@ There is no look option. Code blocks inside an answer use [code-block](code-bloc
 - The component announces "Reply ready" politely when `streaming` goes from on to off.
 - While streaming with no text, skeleton lines hold the answer's place.
 - Motion: each new word fades and blurs in (5px at its peak), spaced so a burst flows rather than pops. When a burst is too big to flow in, the words that wait for the queue only fade in, so dozens of blurs never run at once. Code lines fade in. At Instant, words appear at once; reduced motion starts at Instant.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-streaming-text-font-size` | Text and heading size | 15px |
+| `--ruby-streaming-text-gap` | Space between paragraphs, lists and code blocks | 10px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

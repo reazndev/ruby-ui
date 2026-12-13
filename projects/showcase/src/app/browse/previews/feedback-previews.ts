@@ -1,22 +1,20 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyAvatar } from '@reazndev/ruby-ui/display';
+import { RubyContentSwap, RubyInView } from '@reazndev/ruby-ui/effects';
 import {
   RubyAlert,
   RubyAlertVariant,
   RubyAutoSkeleton,
-  RubyAvatar,
   RubyBanner,
-  RubyButton,
-  RubyCard,
-  RubyContentSwap,
   RubyEmptyState,
   RubyEmptyStateVariant,
-  RubyInView,
   RubySpinner,
   RubyStatus,
   RubyStatusDot,
-  rubyInbox,
-  rubyPlus,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/feedback';
+import { rubyInbox, rubyPlus } from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { REVIEWER } from '../../pages/demo-people';
 import { previewLoop } from '../preview';
 import { DeployButton } from './button-preview';

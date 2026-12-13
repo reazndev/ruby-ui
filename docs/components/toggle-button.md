@@ -28,7 +28,8 @@ ghost; on rises into a raised control cap.
 ## Quick start
 
 ```ts
-import { RubyToggleButton, rubyBell, rubyBellOff } from '@reazndev/ruby-ui';
+import { RubyToggleButton } from '@reazndev/ruby-ui/actions';
+import { rubyBell, rubyBellOff } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToggleButton]
 // in the class: muted = signal(false); protected readonly bell = rubyBell; protected readonly bellOff = rubyBellOff;
 ```

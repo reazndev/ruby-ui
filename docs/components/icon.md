@@ -24,7 +24,7 @@ the strokes morph point by point into the new one.
 ## Quick start
 
 ```ts
-import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-ui';
+import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-ui/icons';
 // imports: [RubyIcon]
 ```
 
@@ -48,7 +48,7 @@ import { RubyIcon, rubyBell, rubyCheck, rubyMenu, rubyX } from '@reazndev/ruby-u
 |---|---|---|
 | `ease` (default) | Ease-in-out between points | Plain swaps; the default for any change |
 | `spring` | Eases out | Chevrons, switch glyphs, copy, file upload |
-| `stagger` | Strokes start one after another and new strokes draw on | Onboarding checks, a menu turning into a close icon |
+| `stagger` | Strokes start one after another and new strokes draw on | A menu turning into a close icon |
 
 | Input | Default | What it does |
 |---|---|---|

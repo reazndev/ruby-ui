@@ -2,7 +2,7 @@
  * Turns a site's ground and accent into token overrides for both themes.
  *
  * - The accent becomes a 100–1000 scale that replaces ruby, built with the steps of
- *   `sketch/palette.js`; step 700 is the site's exact color.
+ *   `tools/tokens/palette.js`; step 700 is the site's exact color.
  * - Every neutral hex in the theme takes the ground's hue and chroma, so the grays and the layers
  *   lean the way the site does. In the theme that matches the site's lightness, the layer surfaces
  *   also shift in lightness, so the ground is the site's own background.

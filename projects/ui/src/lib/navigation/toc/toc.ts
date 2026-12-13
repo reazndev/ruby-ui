@@ -16,6 +16,7 @@ import {
 import { RubyMotion } from '../../foundations/motion/motion';
 import { RubyIndicator } from '../../foundations/indicator/indicator';
 import { hoverZone } from '../../foundations/interactions/hover-zone';
+import { injectRubyLabels } from '../../services/labels';
 import { RubyTocRail } from './toc-rail';
 
 export interface RubyTocItem {
@@ -73,10 +74,11 @@ export type RubyTocLook = 'thumb' | 'progress';
   host: { class: 'ruby-toc', '[attr.data-look]': 'look()' },
 })
 export class RubyToc {
+  private readonly t = injectRubyLabels();
   readonly items = input.required<readonly RubyTocItem[]>();
   /** The element that scrolls; the window when empty. */
   readonly scrollRoot = input<HTMLElement | null>(null);
-  readonly label = input('On this page');
+  readonly label = input(this.t.toc);
   readonly look = input<RubyTocLook>('thumb');
 
   protected readonly current = signal<string | null>(null);

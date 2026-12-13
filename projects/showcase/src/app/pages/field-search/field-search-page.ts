@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyKbd, RubySearch, RubySearchClear, RubySwitch, rubySearch } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyKbd, RubySearch, RubySearchClear } from '@reazndev/ruby-ui/fields';
+import { rubySearch } from '@reazndev/ruby-ui/icons';
 import { FIELD_IMPORTS, FIELD_STYLES } from '../field-shared/field';
 
 @Component({

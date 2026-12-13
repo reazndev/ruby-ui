@@ -26,7 +26,7 @@ until you remove it.
 ## Quick start
 
 ```ts
-import { RubyAsciiArt } from '@reazndev/ruby-ui';
+import { RubyAsciiArt } from '@reazndev/ruby-ui/pixel';
 // imports: [RubyAsciiArt]
 ```
 

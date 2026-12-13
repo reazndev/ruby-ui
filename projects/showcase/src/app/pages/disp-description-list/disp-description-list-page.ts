@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyCard, RubyDescriptionLayout, RubyDescriptionList, RubyDescriptionSurface } from '@reazndev/ruby-ui';
+import { RubyDescriptionLayout, RubyDescriptionList, RubyDescriptionSurface } from '@reazndev/ruby-ui/display';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { REVIEWER } from '../demo-people';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 

@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
-  RubyIcon,
   RubyInteractive,
   RubyLayer,
   RubyShape,
   bridgeShape,
   edgeNotchShape,
   groupShape,
+} from '@reazndev/ruby-ui';
+import {
+  RubyIcon,
   rubyArrowUpDown,
   rubyBell,
   rubyHouse,
@@ -15,7 +17,7 @@ import {
   rubySearch,
   rubyUnlink,
   rubyUser,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 
 /** Joined group: boxes that touch fuse (with a concave step), a box apart rounds off by its gap. */
 @Component({

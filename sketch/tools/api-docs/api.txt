@@ -1,0 +1,1181 @@
+
+## actions/button-group.ts :: RubyButtonGroup Component 'ruby-button-group'  
+  input variant<RubyButtonGroupVariant>('secondary')
+
+## actions/button-surface.ts :: RubyButtonFace Directive   
+
+## actions/button-surface.ts :: RubyButtonSurface Directive   extends RubyButtonFace
+  input size<RubyButtonSize>('md')
+
+## actions/button-surface.ts :: RubyButtonBody Component 'span[rubyButtonBody]'  
+  input icon<RubyIconData | null>(null)
+  input iconEnd<RubyIconData | null>(null)
+  input morph<'ease' | 'spring'>('ease')
+
+## actions/button.ts :: RubyButtonBase Directive   extends RubyButtonSurface
+  input variant<RubyButtonVariant>('secondary')  // primary = ruby pillow cap, secondary = quiet fill, float = popup paint over media, ghost = hover fill only, danger = red pillow cap.
+  input type<'button' | 'submit' | 'reset'>('button')  // `type` on a <button>; ignored on links.
+
+## actions/button.ts :: RubyButton Component 'button[rubyButton], a[rubyButton]' as 'rubyButton' extends RubyButtonBase HD:[{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RubyShape]
+  input icon<RubyIconData | null>(null)  // Leading icon.
+  input iconEnd<RubyIconData | null>(null)  // Trailing icon.
+
+## actions/button.ts :: RubyIconButton Component 'button[rubyIconButton], a[rubyIconButton]' as 'rubyIconButton' extends RubyButtonBase HD:[{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RubyShape]
+  input variant<RubyButtonVariant>('ghost')
+  input! icon<RubyIconData>()
+  input! label<string>({ alias: 'aria-label' })
+  input round<>(false, { transform: booleanAttribute })  // A circle instead of a G2 square.
+
+## actions/copy-button.ts :: RubyCopyButton Component 'button[rubyCopyButton]' as 'rubyCopyButton' extends RubyButtonSurface HD:[{ directive: NgpButton, inputs: ['disabled'] }, RubyShape]
+  input! value<string>()
+  input variant<Extract<RubyButtonVariant, 'ghost' | 'secondary'> | null>(null)  // Overrides the paint the content picks: ghost when icon-only, secondary (quiet) with text.
+  input announce<>('Copied')  // Announced to screen readers after copying.
+  input copiedLabel<>('Copied')  // The label shown while copied, when the button has text.
+  output copiedChange<boolean>()
+
+## actions/fab.ts :: RubyFab Component 'button[rubyFab]'  extends RubyButtonFace HD:[{ directive: NgpButton, inputs: ['disabled'] }, RubyShape]
+  input! icon<RubyIconData>()
+  input scrollTarget<HTMLElement | null>(null)  // The element that scrolls; the window when null.
+  model tucked<>(false)  // Folded into a circle; updated automatically as `scrollTarget` scrolls.
+
+## actions/hold-button.ts :: RubyHoldButton Component 'button[rubyHoldButton]' as 'rubyHoldButton' extends RubyButtonSurface HD:[{ directive: NgpButton, inputs: ['disabled'] }, RubyShape]
+  input duration<>(1200)  // Hold time at speed ×1, in ms; scales with the motion speed.
+  input icon<RubyIconData | null>(null)
+  input confirmLabel<>('Confirm')  // Label of the confirm step at Instant speed.
+  output confirm<void>()
+
+## actions/link.ts :: RubyLink Component 'a[rubyLink]'  
+  input external<>(false, { transform: booleanAttribute })
+
+## actions/split-button.ts :: RubySplitButton Component 'ruby-split-button'  
+  input variant<RubyButtonGroupVariant>('primary')  // primary (default) or secondary quiet fill, as on a button group.
+  input size<RubyButtonSize>('md')
+  input disabled<>(false, { transform: booleanAttribute })
+  input! menu<NgpOverlayContent<unknown>>()  // The menu template, a `<ruby-menu>`.
+  input menuLabel<>('More options')  // Accessible name of the toggle.
+  output action<void>()  // The main action was clicked.
+
+## actions/toggle-button.ts :: RubyToggleButton Component 'button[rubyToggleButton]' as 'rubyToggleButton' extends RubyButtonSurface HD:[ { directive: NgpToggle, inputs: ['ngpToggleSelected: selected', 'ngpToggleDisabled: disabled'], outputs: ['ngpToggleSelectedChange: selectedChange'], }, RubyShape, ]
+  input icon<RubyIconData | null>(null)
+  input iconOn<RubyIconData | null>(null)  // Icon while selected; morphs from `icon`.
+  input iconOnly<>(false, { transform: booleanAttribute })  // Square icon-only button; give it an `aria-label`.
+
+## actions/toolbar-tip.ts :: RubyToolbarTip Component 'ruby-toolbar-tip'   HD:[RubyShape]
+
+## actions/toolbar.ts :: RubyToolbarItem Directive '[rubyToolbarItem]'   HD:[{ directive: NgpRovingFocusItem, inputs: ['ngpRovingFocusItemDisabled: rubyToolbarItemDisabled'] }]
+
+## actions/toolbar.ts :: RubyToolbar Component 'ruby-toolbar'   HD:[{ directive: NgpToolbar, inputs: ['ngpToolbarOrientation: orientation'] }, RubyShape]
+  input surface<RubyBarSurface>('well')
+  input tooltips<>(false, { transform: booleanAttribute })  // Slide one tooltip between items with an accessible label.
+
+## ai/attachment.ts :: RubyAttachment Component 'ruby-attachment'  
+  input! name<string>()
+  output removed<void>()
+
+## ai/message.ts :: RubyMessage Component 'ruby-message'   HD:[NgpThreadMessage]
+  input from<RubyMessageFrom>('assistant')
+  input streaming<>(false, { transform: booleanAttribute })
+
+## ai/message.ts :: RubyMessageButtons Component 'ruby-message-buttons'  
+
+## ai/message.ts :: RubyMessageActions Component 'ruby-message-actions'  
+  input look<RubyMessageActionsLook>('tray')
+  input actions<readonly RubyMessageAction[]>(['copy', 'retry', 'rate'])
+  input text<>('')  // What Copy puts on the clipboard.
+  model rating<'up' | 'down' | null>(null)
+  output retry<void>()
+  output edit<void>()
+
+## ai/model-picker.ts :: RubyModelPicker Component 'ruby-model-picker'  
+  input! models<readonly RubyPickOption<M>[]>()
+  model model<M | null>(null)
+  input efforts<readonly RubyPickOption<E>[]>([])  // Effort levels, lowest first. Leave empty for models without an effort setting.
+  model effort<E | null>(null)
+  input label<>('Model')  // Accessible name of the trigger and the model list.
+  input placeholder<>('Model')
+
+## ai/prompt-composer.ts :: RubyPromptComposer Component 'ruby-prompt-composer' as 'rubyPromptComposer'  HD:[{ directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] }, RubyShape]
+  input look<RubyComposerLayout | 'auto'>('auto')  // `auto` follows the composer's width; `tray` or `pill` holds that layout at any width.
+  input streaming<>(false, { transform: booleanAttribute })  // An answer is streaming: send becomes stop and Enter does nothing.
+  input placeholder<>('Ask anything')
+  input label<>('Prompt')  // Accessible name of the text box.
+  output stop<void>()
+  input dictation<>(true, { transform: booleanAttribute })  // Show the mic button where the browser can transcribe speech.
+  input dictationLanguage<string>()  // BCP 47 language dictation listens for; the page's `lang`, then the browser's, when unset.
+  output attach<File[]>()  // Files pasted into or dropped on the composer (a screenshot, say), for the app to attach.
+
+## ai/reasoning.ts :: RubyReasoning Component 'ruby-reasoning'  
+  input running<>(false, { transform: booleanAttribute })
+  input seconds<number>()  // How long it thought; measured from `running` when not given.
+  model open<>(false)
+
+## ai/reasoning.ts :: RubyToolCall Component 'ruby-tool-call'  
+  input status<RubyToolStatus>('running')
+
+## ai/streaming-text.ts :: RubyStreamingText Component 'ruby-streaming-text'  
+  input! text<string>()  // Everything received so far. It may grow on every token.
+  input streaming<>(false, { transform: booleanAttribute })  // While on, new words reveal; turn it off when the stream ends.
+
+## ai/suggestions.ts :: RubySuggestions Component 'ruby-suggestions'   HD:[{ directive: RubyStagger, inputs: ['rubyStaggerStep: step'] }]
+
+## ai/suggestions.ts :: RubySuggestion Component 'button[rubySuggestion]'   HD:[{ directive: NgpThreadSuggestion, inputs: ['ngpThreadSuggestion: rubySuggestion'] }, RubyShape, RubyInteractive]
+
+## ai/thread.ts :: RubyThread Component 'ruby-thread' as 'rubyThread'  HD:[NgpThread]
+
+## blocks/block.ts :: RubyBlockOptions Directive   
+  input heading<>('')
+  input eyebrow<>('')
+  input lede<>('')
+  input layout<RubyBlockLayout>('stacked')
+  input align<RubyBlockAlign>('center')
+
+## blocks/block.ts :: RubyBlock Component 'ruby-block'   HD:[RUBY_BLOCK_OPTIONS]
+  input options<RubyBlockOptions>()  // The settings of the block this section belongs to; without it, the section's own inputs.
+
+## blocks/cta-band.ts :: RubyCtaBand Component 'ruby-cta-band'   HD:[RUBY_BLOCK_OPTIONS]
+  input look<RubyCtaLook>('well')
+
+## blocks/hero.ts :: RubyHero Component 'ruby-hero'  
+  input align<RubyBlockAlign>('center')
+
+## blocks/pricing.ts :: RubyPriceTierCard Component 'ruby-price-tier'  
+  input! tier<RubyPriceTier>()
+  input period<RubyPricingPeriod>('month')
+  input currency<>('EUR')
+  output choose<void>()
+
+## blocks/pricing.ts :: RubyPricing Component 'ruby-pricing'   HD:[RUBY_BLOCK_OPTIONS]
+  input! tiers<readonly RubyPriceTier[]>()
+  input currency<>('EUR')
+  input yearlyNote<>('')  // A short note on the yearly option, such as "−20%".
+  model period<RubyPricingPeriod>('month')
+  output choose<RubyPriceTier>()
+
+## blocks/project-grid.ts :: RubyProjectGrid Component 'ruby-project-grid'   HD:[RUBY_BLOCK_OPTIONS]
+  input! projects<readonly RubyProject[]>()
+  input look<RubyProjectGridLook>('gallery')
+  input cardWidth<string>()  // Smallest card width in the `covers` and `index` grids; columns fill the row.
+  input filters<>(true, { transform: booleanAttribute })  // Shows the tag filter chips.
+  input linkLabel<>('Open project')
+  model picked<string[]>([])  // Picked filter tags; empty shows every project.
+
+## blocks/quotes.ts :: RubyLogoStrip Component 'ruby-logo-strip'   HD:[RUBY_BLOCK_OPTIONS]
+  input! logos<readonly RubyLogo[]>()
+  input speed<>(32, { transform: numberAttribute })
+
+## blocks/quotes.ts :: RubyQuotes Component 'ruby-quotes'   HD:[RUBY_BLOCK_OPTIONS]
+  input! quotes<readonly RubyQuote[]>()
+  input speed<>(24, { transform: numberAttribute })
+
+## blocks/site-footer.ts :: RubySiteFooter Component 'ruby-site-footer'  
+  input columns<readonly RubyFooterColumn[]>([])
+  input note<>('')
+  input layout<RubyBlockLayout>('aside')
+
+## charts/area-chart.ts :: RubyAreaChart Component 'ruby-area-chart'  extends RubyCartesianChart
+
+## charts/bar-chart.ts :: RubyBarChart Component 'ruby-bar-chart'  extends RubyCartesianChart
+  input orientation<RubyBarOrientation>('vertical')
+  input layout<RubyBarLayout>('grouped')
+  input focus<number>()  // The category that carries color and its value while nothing is hovered. By default the last column (the latest on a time axis) or, on horizontal ranked bars, the largest.
+
+## charts/chart.ts :: RubyChartBase Directive   
+  input ariaLabel<string | undefined>(undefined, { alias: 'aria-label' })
+  input state<RubyChartState>('ready')
+  input mini<>(false, { transform: booleanAttribute })  // Sparkline size: no axes, legend or padding, 120 × 32 by default.
+  input format<Intl.NumberFormatOptions>()  // How values read in tooltips, labels and the data table.
+  model active<number | null>(null)  // The point or mark under the pointer or keyboard focus.
+
+## charts/chart.ts :: RubyCartesianChart Directive   extends RubyChartBase
+  input! labels<readonly RubyChartLabel[]>()
+  input! series<readonly RubyChartSeries[]>()
+
+## charts/donut-chart.ts :: RubyDonutChart Component 'ruby-donut-chart'  extends RubyChartBase
+  input! slices<readonly RubyChartSlice[]>()
+  input label<>('Total')  // What the total counts, under the centre value.
+
+## charts/frame.ts :: RubyChartFrame Component 'ruby-chart-frame'  
+
+## charts/line-chart.ts :: RubyLineChart Component 'ruby-line-chart'  extends RubyCartesianChart
+
+## choice/check-mark.ts :: RubyCheckMark Component 'ruby-check-mark'   HD:[RubyShape]
+  input! checked<boolean>()
+  input indeterminate<>(false)
+  input bare<>(false)
+
+## choice/checkbox.ts :: RubyCheckbox Component 'ruby-checkbox'  extends RubyFormControl<boolean>
+  model checked<>(false)
+  model indeterminate<>(false)
+  input required<>(false, { transform: booleanAttribute })
+
+## choice/form-control.ts :: RubyFormControl Directive   implements ControlValueAccessor
+  input disabled<>(false, { transform: booleanAttribute })
+
+## choice/radio.ts :: RubyRadioGroup Component 'ruby-radio-group'  extends RubyFormControl<T | null>
+  model value<T | null>(null)
+  input orientation<NgpOrientation>('vertical')
+
+## choice/radio.ts :: RubyRadio Component 'ruby-radio'   HD:[{ directive: NgpRadioItem, inputs: ['ngpRadioItemValue: value', 'ngpRadioItemDisabled: disabled'] }]
+
+## choice/rating.ts :: RubyRating Component 'ruby-rating'  extends RubyFormControl<number>
+  model value<>(0)
+  input count<>(5, { transform: numberAttribute })
+  input readonly<>(false, { transform: booleanAttribute })
+
+## choice/segmented.ts :: RubySegmented Component 'ruby-segmented'  extends RubyFormControl<T | null> HD:[RubyShape]
+  model value<T | null>(null)
+
+## choice/slider.ts :: RubySliderBase Directive   extends RubyFormControl<T>
+  input min<>(0, { transform: numberAttribute })
+  input max<>(100, { transform: numberAttribute })
+  input step<>(1, { transform: numberAttribute })
+  input label<string>()  // Accessible name of the thumb (each range thumb adds "minimum" or "maximum").
+  input valueText<(value: number) => string>()  // What screen readers announce for a value, such as "Slow" for 5; the number when unset.
+
+## choice/slider.ts :: RubySlider Component 'ruby-slider'  extends RubySliderBase<number>
+  model value<>(0)
+
+## choice/slider.ts :: RubyRangeSlider Component 'ruby-range-slider'  extends RubySliderBase<[number, number]>
+  model value<[number, number]>([0, 100])
+
+## choice/switch.ts :: RubySwitch Component 'ruby-switch'  extends RubyFormControl<boolean>
+  model checked<>(false)
+  input required<>(false, { transform: booleanAttribute })
+
+## choice/toggle-group.ts :: RubyToggleGroup Component 'ruby-toggle-group'  extends RubyFormControl<T[]> HD:[RubyShape]
+  model value<T[]>([])
+
+## choice/toggle.ts :: RubyToggle Component '[rubyToggle]' as 'rubyToggle'  HD:[ RubyShape, { directive: NgpToggleGroupItem, inputs: ['ngpToggleGroupItemValue: rubyToggle', 'ngpToggleGroupItemDisabled: disabled'] }, ]
+
+## data/code-block.ts :: RubyCodeTokens Component '[rubyCodeTokens]'  
+  input! tokens<readonly RubyToken[]>({ alias: 'rubyCodeTokens' })
+
+## data/code-block.ts :: RubyCodeBlock Component 'ruby-code-block'  
+  input! code<string>()
+  input lang<RubyCodeLang>('ts')
+  input filename<string>()
+  input lineNumbers<>(true, { transform: booleanAttribute })
+  input copyable<>(true, { transform: booleanAttribute })
+
+## data/code-frame.ts :: RubyCodeFrame Component 'ruby-code-frame'  
+  input filename<string>()
+  input copy<string>()  // Text the copy button copies; leave unset for no copy button.
+
+## data/diff-view.ts :: RubyDiffView Component 'ruby-diff'  
+  input! diff<string>()
+  input lang<RubyCodeLang>('ts')
+  input filename<string>()
+  input view<RubyDiffLayout>('unified')
+
+## data/relative-time.ts :: RubyRelativeClock Injectable   
+
+## data/relative-time.ts :: RubyRelativeTimePipe Pipe 'rubyRelativeTime'  implements PipeTransform
+
+## data/selectable-list.ts :: RubySelectableList Component 'ruby-selectable-list'  
+  model value<T[]>([])
+  input multiple<>(true, { transform: booleanAttribute })
+  input look<RubySelectableLook>('check')
+
+## data/selectable-list.ts :: RubyOption Component '[rubyOption]'  
+  input! value<T>()
+  input disabled<>(false, { transform: booleanAttribute })
+
+## data/sortable-list.ts :: RubySortableItem Directive 'ng-template[rubySortableItem]'  
+
+## data/sortable-list.ts :: RubySortableList Component 'ruby-sortable-list'  
+  model! items<T[]>()
+  input look<RubySortableLook>('cards')
+  input label<(item: T) => string>((item) => String(item))  // The item's name, for the grip's label and the move announcement.
+
+## data/sparkline.ts :: RubySparkline Component 'ruby-sparkline'  
+  input! values<readonly number[]>()
+
+## data/table.ts :: RubyCell Directive 'ng-template[rubyCell]'  
+  input! key<string>({ alias: 'rubyCell' })
+
+## data/table.ts :: RubyTable Component 'ruby-table'   HD:[{ directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] }]
+  input! data<readonly T[]>()
+  input! columns<readonly RubyColumn<T>[]>()
+  input look<RubyTableLook>('lines')
+  input density<'regular' | 'compact'>('regular')
+  input narrow<RubyTableNarrow>('scroll')
+  input selectable<>(false, { transform: booleanAttribute })
+  input trackBy<(index: number, row: T) => unknown>((_, row) => row)  // Identifies a row across data changes; defaults to the row itself.
+  model selection<readonly T[]>([])
+  model sort<RubySort | null>(null)
+
+## data/timeline.ts :: RubyTimelineItem Component 'ruby-timeline-item'  
+  input! time<RubyTimeInput>()
+  input icon<RubyIconData>()
+
+## data/timeline.ts :: RubyTimeline Component 'ruby-timeline'   HD:[ { directive: RubyStagger, inputs: ['rubyStaggerStep: step'] }, { directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] }, ]
+  input look<RubyTimelineLook>('badges')
+
+## data/tree.ts :: RubyTree Component 'ruby-tree'  
+  input! nodes<readonly RubyTreeNode[]>()
+  input label<string>('', { alias: 'aria-label' })
+  model selected<RubyTreeNode | null>(null)
+
+## data/virtual-list.ts :: RubyVirtualItem Directive 'ng-template[rubyVirtualItem]'  
+
+## data/virtual-list.ts :: RubyVirtualList Component 'ruby-virtual-list'   HD:[{ directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] }]
+  input! items<readonly T[]>()
+  input itemSize<>(36)  // Row height in px.
+  input look<RubyVirtualListLook>('well')
+  input trackBy<(index: number, item: T) => unknown>((i) => i)
+
+## display/accordion.ts :: RubyAccordion Component 'ruby-accordion'   HD:[ { directive: NgpAccordion, inputs: ['ngpAccordionType: type', 'ngpAccordionValue: value', 'ngpAccordionCollapsible: collapsible', 'ngpAccordionDisabled: disabled'], outputs: ['ngpAccordionValueChange: valueChange'], }, ]
+  input look<RubyAccordionLook>('stack')
+
+## display/accordion.ts :: RubyAccordionItem Component 'ruby-accordion-item'   HD:[{ directive: NgpAccordionItem, inputs: ['ngpAccordionItemValue: value', 'ngpAccordionItemDisabled: disabled'] }]
+  input! title<string>()
+  input icon<RubyIconData>()
+  input level<>(3)  // Heading level of the title row (WAI-ARIA accordion pattern).
+
+## display/avatar-group.ts :: RubyAvatarGroup Component 'ruby-avatar-group'  
+  input people<readonly RubyAvatarPerson[]>([])
+  input total<>(0, { transform: numberAttribute })  // Everyone in the group; the difference to the people shown becomes the "+n" count.
+  input size<>(36, { transform: numberAttribute })
+
+## display/avatar.ts :: RubyAvatar Component 'ruby-avatar'   HD:[NgpAvatar]
+  input name<>('')
+  input src<string>()
+  input label<string>()  // Text shown instead of initials, e.g. `+4` in a group.
+  input size<>(36, { transform: numberAttribute })
+  input shape<'circle' | 'square'>('circle')
+  input status<RubyAvatarStatus | null>(null)
+
+## display/badge.ts :: RubyBadge Component 'ruby-badge'  
+  input count<number | undefined, unknown>(undefined, { transform: (v) => (v === undefined || v === null || v === '' ? undefined : numberAttribute(v, 0)), })
+  input max<>(99, { transform: numberAttribute })
+  input tone<RubyTone>('neutral')
+
+## display/chip.ts :: RubyChip Component 'ruby-chip'   HD:[RubyShape]
+  input variant<RubyChipVariant>('sunken')
+  input tone<RubyTone>('neutral')
+  input removable<>(false, { transform: booleanAttribute })
+  input removeLabel<>('Remove')
+  output removed<void>()
+
+## display/collapsible.ts :: RubyCollapsible Directive '[rubyCollapsible], ruby-collapsible'   HD:[ { directive: NgpCollapsible, inputs: ['ngpCollapsibleOpen: open', 'ngpCollapsibleDefaultOpen: defaultOpen', 'ngpCollapsibleDisabled: disabled'], outputs: ['ngpCollapsibleOpenChange: openChange'], }, ]
+
+## display/collapsible.ts :: RubyCollapsibleTrigger Directive '[rubyCollapsibleTrigger]'   HD:[NgpCollapsibleTrigger]
+
+## display/collapsible.ts :: RubyCollapsibleContent Component 'ruby-collapsible-content, [rubyCollapsibleContent]'   HD:[NgpCollapsibleContent, RubyAnimateHeight]
+
+## display/description-list.ts :: RubyDescriptionList Component 'ruby-description-list'   HD:[RubyShape]
+  input layout<RubyDescriptionLayout>('rows')
+  input surface<RubyDescriptionSurface>('well')
+
+## display/list.ts :: RubyListItem Component '[rubyListItem], ruby-list-item'  
+  input selected<>(false, { transform: booleanAttribute })
+
+## display/list.ts :: RubyList Component 'ruby-list'   HD:[RubyShape]
+  input look<RubyListLook>('plain')
+
+## display/meter.ts :: RubyMeter Component 'ruby-meter'  
+  input value<>(0, { transform: numberAttribute })
+  input min<>(0, { transform: numberAttribute })
+  input max<>(100, { transform: numberAttribute })
+  input warn<number | undefined, unknown>(undefined, { transform: (v) => (v == null ? undefined : numberAttribute(v)) })
+  input danger<number | undefined, unknown>(undefined, { transform: (v) => (v == null ? undefined : numberAttribute(v)) })
+  input variant<RubyMeterVariant>('bar')
+  input showValue<>(true, { transform: booleanAttribute })
+
+## display/progress.ts :: RubyProgress Component 'ruby-progress'  
+  input value<number | null, unknown>(null, { transform: nullableNumber })
+  input min<>(0, { transform: numberAttribute })
+  input max<>(100, { transform: numberAttribute })
+  input variant<RubyProgressVariant>('bar')
+  input size<>(48, { transform: numberAttribute })  // Diameter of the `ring` variant in px.
+  input showValue<>(false, { transform: booleanAttribute })
+
+## effects/animate-height.ts :: RubyAnimateHeight Directive '[rubyAnimateHeight]'  
+
+## effects/content-swap.ts :: RubyContentSwap Component 'ruby-content-swap'  implements OnChanges
+  input! key<unknown>()
+  input direction<>(1)
+  input axis<'x' | 'y'>('x')
+  input distance<>('12px')  // Travel distance as a CSS length.
+
+## effects/in-view.ts :: RubyInView Directive '[rubyInView]'  
+
+## effects/in-view.ts :: RubyStagger Directive '[rubyStagger]'  
+  input step<>(50, { alias: 'rubyStaggerStep' })  // Delay between items in ms at the default speed.
+  input target<>('', { alias: 'rubyStaggerTarget' })  // A selector for the items, when they are not the host's direct children.
+
+## effects/layout.ts :: RubyLayout Directive '[rubyLayout]'  
+
+## effects/pointer.ts :: RubyTilt Directive '[rubyTilt]'  
+  input max<>(8, { alias: 'rubyTilt', transform: (v: unknown) => numberAttribute(v, 8) })
+
+## effects/pointer.ts :: RubySpotlight Directive '[rubySpotlight]'  
+
+## effects/progressive-blur.ts :: RubyProgressiveBlur Component 'ruby-progressive-blur'  
+  input side<RubyProgressiveBlurSide>('bottom')
+  input blur<>(12)  // Blur at the edge, in px.
+
+## effects/sliding-number.ts :: RubySlidingNumber Component 'ruby-sliding-number'  
+  input! value<number>()
+  input format<Intl.NumberFormatOptions>()
+  input locale<string>(inject(LOCALE_ID))
+  input direction<number>()  // The direction of the next change when the value alone cannot tell, as in a clock that wraps from 59 to 00: 1 rolls up, -1 down, 0 jumps without rolling. Unset follows the value.
+  input max<number>()  // The largest value, for numbers that wrap: its leading digit caps that column, so minutes (max 59) roll their tens 5 → 0 in one step instead of through 6–9.
+  input announce<>(true, { transform: booleanAttribute })  // Whether changes are announced politely to screen readers. Set to false when another element already exposes the value (a slider thumb, a spinbutton, a split pane divider).
+
+## effects/styles.ts :: RubyEffectsStyles Component 'ruby-effects-styles'  
+
+## effects/styles.ts :: RubyEffectsStyleLoader Injectable   
+
+## effects/text-loop.ts :: RubyTextLoop Component 'ruby-text-loop'  
+  input! words<readonly string[]>()
+  input interval<>(2600)  // Time each word stays, in ms. Not scaled by the motion speed: it is reading time.
+
+## effects/text-reveal.ts :: RubyTextReveal Component 'ruby-text-reveal'  
+  input! text<string>()
+  input step<>(60)  // Delay between words in ms at the default speed.
+
+## effects/text-scramble.ts :: RubyTextScramble Component 'ruby-text-scramble'  
+  input! text<string>()
+
+## effects/text-shimmer.ts :: RubyTextShimmer Directive '[rubyTextShimmer]'  
+
+## effects/view-transitions.ts :: RubyViewTransitions Injectable   
+
+## effects/view-transitions.ts :: RubyRouteTransition Directive '[rubyRouteTransition]'  
+  input axis<'x' | 'y', 'x' | 'y' | ''>('x', { alias: 'rubyRouteTransition', transform: (v) => v || 'x' })  // Axis of travel: `x` for tab-like siblings, `y` for a vertical list of pages.
+
+## effects/view-transitions.ts :: RubyTransitionName Directive '[rubyTransitionName]'  implements OnInit
+  input! key<string>({ alias: 'rubyTransitionName' })  // Key shared by the matching elements on both pages.
+
+## extras/split-pane.ts :: RubySplitPane Component 'ruby-split-pane'  
+  model size<>(50)  // The start pane's share of the space, in percent.
+  input orientation<RubySplitPaneOrientation>('horizontal')
+  input min<>(120, { transform: numberAttribute })  // The smallest either pane may get, in pixels.
+  input snaps<readonly number[]>([])  // Stops in percent that the divider snaps to, e.g. [25, 50, 75].
+  input ticks<RubySplitPaneTicks>('end')  // The edge that shows a tick for each snap stop, or `none`.
+  input label<>('Resize panes', { alias: 'aria-label' })
+
+## extras/tag-input.ts :: RubyTagInput Component 'ruby-tag-input'  extends RubyChipField<string>
+  model value<string[]>([])
+  input suggestions<readonly string[]>([])  // Known tags offered while typing. Tags already added are left out.
+  input placeholder<>('Add tag')
+
+## feedback/alert.ts :: RubyAlert Component 'ruby-alert'  extends RubyNotice
+  input variant<RubyAlertVariant>('block')
+  input heading<string>()
+
+## feedback/auto-skeleton/auto-skeleton.ts :: RubyAutoSkeleton Directive '[rubySkeleton]' as 'rubySkeleton' 
+  input loading<>(false, { alias: 'rubySkeleton', transform: booleanAttribute })
+  input delay<>(150, { alias: 'rubySkeletonDelay', transform: numberAttribute })  // Wait this long (ms) before showing bones, so fast loads never flash.
+  input minDuration<>(400, { alias: 'rubySkeletonMinDuration', transform: numberAttribute })  // Once bones appear, keep them at least this long (ms) so they never blink.
+  input from<RubySkeletonFrom>('top', { alias: 'rubySkeletonFrom' })  // Where the content comes in from when loading ends: a side, or `center` to spread out from the middle.
+
+## feedback/auto-skeleton/bones.ts :: RubyBones Component 'ruby-bones'   HD:[{ directive: RubyShape, inputs: ['rubyShape'] }]
+
+## feedback/banner.ts :: RubyBanner Component 'ruby-banner'  extends RubyNotice
+  input dismissible<>(false, { transform: booleanAttribute })
+  model open<>(true)
+
+## feedback/empty-state.ts :: RubyEmptyState Component 'ruby-empty-state'  
+  input icon<RubyIconData>()
+  input! text<string>()
+  input variant<RubyEmptyStateVariant>('well')
+
+## feedback/notice.ts :: RubyNotice Directive   
+  input status<RubyStatus>('info')
+  input icon<RubyIconData>()
+
+## feedback/notice.ts :: RubyNoticeBody Component 'ruby-notice-body'   HD:[RubyShape]
+  input! variant<RubyAlertVariant | 'banner'>()
+  input! icon<RubyIconData>()
+  input heading<string>()
+
+## feedback/skeleton-styles.ts :: RubySkeletonStyles Component 'ruby-skeleton-styles'  
+
+## feedback/skeleton-styles.ts :: RubySkeletonStyleLoader Injectable   
+
+## feedback/skeleton.ts :: RubySkeleton Component 'ruby-skeleton'   HD:[RubyShape]
+  input shape<RubySkeletonShape>('text')
+
+## feedback/spinner.ts :: RubySpinner Component 'ruby-spinner'  
+  input size<>(16, { transform: numberAttribute })  // Width and height in px.
+  input label<>('Loading')
+
+## feedback/status-dot.ts :: RubyStatusDot Component 'ruby-status-dot'  
+  input status<RubyStatus>('neutral')
+  input pulse<>(false, { transform: booleanAttribute })  // Work in progress: the dot moves.
+  input label<string>()
+
+## feedback/toast/toast-card.ts :: RubyToastCard Component 'ruby-toast-card'  
+  input status<RubyToastStatus>('neutral')
+  input! heading<string>()
+  input actionLabel<string>()
+  input closable<>(false, { transform: booleanAttribute })  // Shows a dismiss button at the end of the pill on hover and keyboard focus.
+  output action<void>()
+  output dismiss<void>()
+
+## feedback/toast/toast.ts :: RubyToast Component 'ruby-toast'   HD:[NgpToast]
+
+## feedback/toast/toaster.ts :: RubyToaster Injectable   
+
+## fields/field.ts :: RubyField Component 'ruby-field'   HD:[RubyShape]
+  input variant<RubyFieldVariant>('well')
+
+## fields/field.ts :: RubyInput Directive 'input[rubyInput]'   HD:[{ directive: NgpInput, inputs: ['id', 'disabled'] }, RubyScrollFade]
+
+## fields/field.ts :: RubyTextarea Directive 'textarea[rubyTextarea]'   HD:[{ directive: NgpTextarea, inputs: ['id', 'disabled'] }]
+
+## fields/fieldset.ts :: RubyFieldset Component 'ruby-fieldset'  
+  input! legend<string>()
+  input hint<string>()
+  input disabled<>(false, { transform: booleanAttribute })
+
+## fields/file-upload.ts :: RubyDropzone Component 'ruby-dropzone'   HD:[RubyShape]
+  input accept<string[] | undefined, string | string[] | undefined>(undefined, { transform: (v) => (typeof v === 'string' ? v.split(',').map((t) => t.trim()) : v), })  // Accepted types for the dialog and drops: `image/ `, `.pdf`, or a list.
+  input multiple<>(false, { transform: booleanAttribute })
+  input maxFileSize<number | undefined, unknown>(undefined, { transform: (v) => (v == null ? undefined : numberAttribute(v)) })  // Largest accepted file in bytes.
+  input disabled<>(false, { transform: booleanAttribute })
+  input variant<RubyDropzoneVariant>('well')
+  input label<>('Drop files or browse')
+  output selected<FileList | null>()
+  output rejected<NgpFileRejection[]>()
+
+## fields/file-upload.ts :: RubyFileItem Component 'ruby-file-item'  
+  input! name<string>()
+  input size<number>()  // Size in bytes.
+  input progress<number | null>(null)  // Upload progress from 0 to 1; left out = done.
+  input error<string | null>(null)  // An error message; shows instead of the size and turns the item red.
+  output remove<void>()
+
+## fields/file-upload.ts :: RubyFileList Component 'ruby-file-list'   HD:[RubyAnimateHeight]
+
+## fields/form-field.ts :: RubyFormField Component 'ruby-form-field'   HD:[NgpFormField]
+
+## fields/form-field.ts :: RubyLabel Directive '[rubyLabel]'   HD:[{ directive: NgpLabel, inputs: ['id'] }]
+
+## fields/form-field.ts :: RubyDescription Directive '[rubyDescription]'   HD:[{ directive: NgpDescription, inputs: ['id'] }]
+
+## fields/form-field.ts :: RubyError Directive '[rubyError]'   HD:[{ directive: NgpError, inputs: ['id', 'ngpErrorValidator: rubyError'] }]
+
+## fields/kbd.ts :: RubyKbd Component 'ruby-kbd'  
+  input! shortcut<string>({ alias: 'keys' })  // The shortcut, e.g. `mod+k`, `shift+enter`, `esc`.
+  input platform<'auto' | 'apple' | 'other'>('auto')  // Which symbols to show; `auto` detects the platform.
+
+## fields/number-field.ts :: RubyNumberField Component 'ruby-number-field'  implements ControlValueAccessor
+  model value<number | null>(null)
+  input min<>(-Infinity, { transform: numberAttribute })
+  input max<>(Infinity, { transform: numberAttribute })
+  input step<>(1, { transform: numberAttribute })
+  input largeStep<>(10, { transform: numberAttribute })
+  input disabled<>(false, { transform: booleanAttribute })
+  input readonly<>(false, { transform: booleanAttribute })
+  input format<Intl.NumberFormatOptions>()  // How the value shows while not being edited. Defaults to the plain number.
+  input buttons<RubyNumberFieldButtons>('split')
+  input placeholder<>('')
+  input ariaLabel<string | null>(null, { alias: 'aria-label' })
+  input decreaseLabel<>('Decrease')
+  input increaseLabel<>('Increase')
+
+## fields/otp.ts :: RubyOtp Component 'ruby-otp'  implements ControlValueAccessor
+  model value<>('')
+  input length<>(6, { transform: numberAttribute })  // Number of characters.
+  input group<>(3, { transform: numberAttribute })  // Characters per group; a gap separates groups. 0 for no groups.
+  input pattern<>('[0-9]')  // A one-character regex each character must match.
+  input placeholder<>('')  // Shown in empty cells.
+  input disabled<>(false, { transform: booleanAttribute })
+  input invalid<>(false, { transform: booleanAttribute })  // Shows the cells in the danger colour, for a rejected code.
+  input busy<>(false, { transform: booleanAttribute })  // The code is being checked: the cells close into one bar with a sweeping light and take no input.
+  input ariaLabel<>('One-time code', { alias: 'aria-label' })
+  output complete<string>()  // Emits the code once every cell is filled.
+
+## fields/password.ts :: RubyPassword Directive 'ruby-field[rubyPassword]'   HD:[ { directive: NgpPassword, inputs: ['ngpPasswordVisible: visible', 'ngpPasswordDefaultVisible: defaultVisible'], outputs: ['ngpPasswordVisibleChange: visibleChange'], }, ]
+
+## fields/password.ts :: RubyPasswordInput Directive 'input[rubyPasswordInput]'  implements DoCheck HD:[{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }, RubyScrollFade]
+
+## fields/password.ts :: RubyPasswordToggle Component 'button[rubyPasswordToggle]'  extends RubyButtonFace HD:[NgpButton, NgpPasswordToggle, RubyShape]
+
+## fields/password.ts :: RubyPasswordStrength Component 'ruby-password-strength'  
+  input value<string | null | undefined>('')
+  input minLength<>(12)  // The shortest password the form accepts. Pass the same value its validator uses.
+
+## fields/search.ts :: RubySearch Directive 'ruby-field[rubySearch]'   HD:[NgpSearch]
+  input shortcut<>('', { alias: 'rubySearch' })  // A shortcut such as `mod+k` that focuses the field from anywhere; empty for none.
+
+## fields/search.ts :: RubySearchClear Component 'button[rubySearchClear]'  extends RubyButtonFace HD:[NgpButton, NgpSearchClear, RubyShape]
+  input label<>('Clear search', { alias: 'aria-label' })
+
+## foundations/fuse/fuse.ts :: RubyFuse Component 'ruby-fuse'  
+  input items<readonly ElementInput[] | string>([])  // Items in order: element array or CSS selector queried inside the parent container.
+  input on<readonly boolean[] | string | null>(null)  // Which items are on: boolean array, CSS selector matched per item, or null for all on.
+  input paint<RubyFusePaint>('control')  // Surface paint: `+1` layer paint (`control`, `quiet`, `float`, `primary`), `well`, `tint`, or `none`.
+  input orientation<RubyFuseOrientation>('auto')  // Stacking axis; `auto` detects horizontal vs vertical from the items' layout.
+  input maxGap<number>(Infinity)  // Maximum gap (px) between consecutive items that may fuse. `Infinity` bridges layout gaps.
+  input seam<>(false, { transform: booleanAttribute })  // Draws a 1px `--row-line` divider between fused neighbours.
+  input origin<RubyFuseOrigin>('centre')  // Where a run with no neighbours on grows from and folds back to.
+  input duration<number>(RUBY_DURATION.move)  // Base spring duration in ms at speed ×1 (scaled by `RubyMotion`).
+
+## foundations/indicator/indicator.ts :: RubyIndicator Directive '[rubyIndicator]' as 'rubyIndicator' 
+  input item<HTMLElement | ElementRef<HTMLElement> | null | undefined>(null, { alias: 'rubyIndicator' })  // The active item, or null to hide the thumb.
+
+## foundations/interactions/hover-zone.ts :: RubyHoverZone Directive '[rubyHoverZone]' as 'rubyHoverZone' 
+  input! items<string>({ alias: 'rubyHoverZone' })  // CSS selector for the items inside the group.
+  output hotChange<HTMLElement | null>({ alias: 'rubyHoverZoneChange' })  // The hot item, or null when the pointer leaves the group.
+
+## foundations/interactions/interactive.ts :: RubyInteractive Directive '[rubyInteractive]'  
+  input disabled<>(false, { alias: 'rubyInteractiveDisabled', transform: booleanAttribute })
+
+## foundations/motion/motion.ts :: RubyMotion Injectable   
+
+## foundations/shape/animator.ts :: RubyShapeAnimator Injectable   
+
+## foundations/shape/layer.ts :: RubyLayer Directive '[rubyLayer]'  
+  input! layer<RubyLayerLevel, unknown>({ alias: 'rubyLayer', transform: (v) => Math.max(-2, Math.min(1, Math.round(numberAttribute(v, 0)))) as RubyLayerLevel, })
+  input paint<RubyPaint>('float', { alias: 'rubyPaint' })
+
+## foundations/shape/shape.ts :: RubyShape Directive '[rubyShape]' as 'rubyShape' implements RubyDrawable
+  input kind<ShapeKind | string | null | undefined>('', { alias: 'rubyShape' })  // A kind function (tree-shakable) or a name registered with `provideShapeKinds()`. Empty = rect.
+  input target<ElementInput>(null, { alias: 'rubyShapeTarget' })  // The element the kind measures: the corner button, the active tab, the badge.
+  input targets<readonly ElementInput[]>([], { alias: 'rubyShapeTargets' })  // The elements a group or bridge kind joins, in order.
+
+## foundations/theme/theme.ts :: RubyTheme Injectable   
+
+## gradient/gradient.ts :: RubyGradient Component 'canvas[rubyGradient]'  
+  input colors<readonly string[]>(GRADIENT_DEFAULTS.colors)  // Token names or CSS colors from the ground to the brightest light, 2 to 8 of them.
+  input grain<>(GRADIENT_DEFAULTS.grain, { transform: numberAttribute })  // Fine film grain at device-pixel size, 0 to 1.
+  input resolution<number | undefined, number | string | null | undefined>(undefined, { transform: optionalNumber })  // Optional cap on backing pixels per CSS pixel; omit for full device resolution.
+
+## icons/icon-set.ts :: RubyIconSet Injectable   
+
+## icons/icon-state.ts :: RubyIconState Component 'ruby-icon-state'  
+  input! icon<RubyIconData>()
+  input state<RubyIconStatus>('idle')
+  input morph<MorphStyle>('stagger')  // How the icon morphs between states (see `ruby-icon`).
+  input reaction<RubyIconReaction>()  // The reaction `play()` runs. By default it follows the icon.
+
+## icons/icon.ts :: RubyIcon Component 'ruby-icon'  
+  input! icon<RubyIconData>()
+  input morph<MorphStyle>('ease')  // `ease` uses ease-in-out. The legacy `spring` style uses ease-out. `stagger` eases out each stroke with a short delay between strokes.
+  input badge<>(false, { transform: booleanAttribute })  // Draws the icon inside a raised circle, 2em across.
+  input set<RubyIconSource>()  // The icon set to draw from. Unset, the app-wide `RubyIconSet` decides.
+
+## layout/aspect-frame.ts :: RubyAspectFrame Component 'ruby-aspect-frame'   HD:[{ directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] }]
+  input ratio<string | number>('7/5')  // CSS aspect ratio, e.g. `7/5`, `16/9`, `1`.
+
+## layout/card.ts :: RubyCardAction Directive '[rubyCardAction]'  
+
+## layout/card.ts :: RubyCard Component 'ruby-card, [rubyCard]'  
+  input layer<-1 | 0, unknown>(-1, { transform: toCardLayer })
+  input interactive<>(false, { transform: booleanAttribute })
+  input notch<RubyCorner>('top-right')
+  input notchTarget<HTMLElement | null>(null)
+
+## layout/scroll-area.ts :: RubyScrollArea Component 'ruby-scroll-area'  
+  input orientation<'vertical' | 'horizontal'>('vertical')
+  input edge<RubyScrollEdge>('fade')
+  input focusable<>(true, { transform: booleanAttribute })  // Off when something else owns the keyboard (a listbox moving its active option), so the viewport is no tab stop. -1, not none: Chrome makes a scroller without focusable children a tab stop of its own.
+
+## layout/scroll-fade.ts :: RubyScrollFade Directive '[rubyScrollFade]' as 'rubyScrollFade' 
+  input axis<'x' | 'y', 'x' | 'y' | ''>('x', { alias: 'rubyScrollFade', transform: (v) => v || 'x' })
+  input masked<>(true, { alias: 'rubyScrollFadeMask', transform: booleanAttribute })  // Off: measure only, no mask (a scroll area with `edge="none"`).
+
+## layout/section.ts :: RubySection Component 'ruby-section'  
+  input! heading<string>()
+  input description<string>()
+  input layout<'stacked' | 'aside'>('stacked')
+  input size<'md' | 'sm'>('md')
+
+## layout/separator.ts :: RubySeparator Component 'ruby-separator'   HD:[{ directive: NgpSeparator, inputs: ['ngpSeparatorOrientation: orientation'] }]
+
+## layout/stack.ts :: RubyStack Component 'ruby-stack'  
+  input gap<RubySpace, unknown>(4, { transform: toSpace })
+  input align<'stretch' | 'start' | 'center' | 'end'>('stretch')
+
+## layout/stack.ts :: RubyCluster Component 'ruby-cluster'  
+  input gap<RubySpace, unknown>(3, { transform: toSpace })
+  input align<'start' | 'center' | 'end' | 'baseline'>('center')
+  input justify<'start' | 'center' | 'end' | 'space-between'>('start')
+
+## layout/stack.ts :: RubyGrid Component 'ruby-grid'  
+  input gap<RubySpace, unknown>(4, { transform: toSpace })
+  input min<>('240px')
+
+## layout/surface.ts :: RubySurface Component '[rubySurface]'   HD:[ { directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] }, { directive: RubyLayer, inputs: ['rubyLayer: rubySurface', 'rubyPaint: paint'] }, ]
+
+## media/carousel.ts :: RubySlide Directive '[rubySlide]'  
+
+## media/carousel.ts :: RubyCarousel Component 'ruby-carousel'  
+  input look<RubyCarouselLook>('peek')
+  input! label<string>()  // Accessible name of the carousel.
+  model index<>(0)  // The active slide.
+
+## media/compare.ts :: RubyBefore Directive '[rubyBefore]'  
+
+## media/compare.ts :: RubyAfter Directive '[rubyAfter]'  
+
+## media/compare.ts :: RubyCompare Component 'ruby-compare'  
+  input label<string>('Compare')  // Accessible name of the handle.
+  input ratio<string | number>('3/2')  // CSS aspect ratio of the frame.
+  model value<>(50)  // How much of the before image shows, 0–100.
+
+## media/image.ts :: RubyImage Component 'ruby-image'  
+  input src<string>('')
+  input! alt<string>()
+  input ratio<string | number>('7/5')  // CSS aspect ratio, e.g. `7/5`, `16/9`, `1`.
+  input lazy<>(true)
+
+## media/lightbox.ts :: RubyLightbox Directive '[rubyLightbox]' as 'rubyLightbox' 
+  input src<string>('', { alias: 'rubyLightbox' })  // The full-size source; empty uses the thumbnail's.
+
+## media/lightbox.ts :: RubyLightboxGroup Directive '[rubyLightboxGroup]'  
+
+## media/lightbox.ts :: RubyLightboxView Component 'ruby-lightbox-view'   HD:[NgpDialogOverlay]
+
+## media/marquee.ts :: RubyMarquee Component 'ruby-marquee'  
+  input look<RubyMarqueeLook>('strip')
+  input speed<>(40, { transform: numberAttribute })  // Pixels per second at the default speed; the global speed scales it.
+  input reverse<>(false, { transform: booleanAttribute })  // Travel right instead of left.
+
+## media/video.ts :: RubyVideo Component 'ruby-video'  
+  input! src<string>()
+  input poster<string>('')
+  input! label<string>()  // Accessible name of the video.
+  input ratio<string | number>('16/9')
+  input loop<>(true, { transform: booleanAttribute })
+
+## navigation/breadcrumbs/breadcrumbs.ts :: RubyBreadcrumbs Component 'ruby-breadcrumbs'  
+  input! items<readonly RubyCrumb[]>()
+  input max<>(4)  // Most crumbs shown, the current page included; the middle folds into a menu.
+  input label<>('Breadcrumb')
+  output navigate<RubyCrumb>()  // Emits the crumb that was clicked, for router navigation.
+
+## navigation/instant-nav/instant-nav.ts :: RubyInstantNavPreloading Injectable   implements PreloadingStrategy
+
+## navigation/instant-nav/instant-nav.ts :: RubyInstantNav Injectable   
+
+## navigation/instant-nav/instant-nav.ts :: RubyInstantNavLinks Injectable   
+
+## navigation/instant-nav/nav-cache.ts :: RubyNavCache Injectable   
+
+## navigation/nav-menu/nav-menu.ts :: RubyNavContent Directive 'ng-template[rubyNavContent]'  
+
+## navigation/nav-menu/nav-menu.ts :: RubyNavItem Directive 'ruby-nav-item'  
+  input! label<string>()
+  input value<string>()
+  input href<string>()
+  input current<>(false, { transform: booleanAttribute })  // Marks the link of the current page.
+  input disabled<>(false, { transform: booleanAttribute })
+
+## navigation/nav-menu/nav-menu.ts :: RubyNavLink Directive '[rubyNavLink]'   HD:[{ directive: NgpNavigationMenuLink, inputs: ['ngpNavigationMenuLinkActive: current'] }]
+
+## navigation/nav-menu/nav-menu.ts :: RubyNavScope Directive '[rubyNavScope]' as 'rubyNavScope' 
+  input! item<RubyNavItem | null>({ alias: 'rubyNavScope' })
+
+## navigation/nav-menu/nav-menu.ts :: RubyNavMenu Component 'ruby-nav-menu'   HD:[{ directive: NgpNavigationMenu, inputs: ['ngpNavigationMenuValue: value'], outputs: ['ngpNavigationMenuValueChange: valueChange'] }]
+  input variant<RubyNavMenuVariant>('slide')
+
+## navigation/pagination/pagination.ts :: RubyPagination Component 'ruby-pagination'   HD:[ { directive: NgpPagination, inputs: ['ngpPaginationPage: page', 'ngpPaginationPageCount: pageCount', 'ngpPaginationDisabled: disabled'], outputs: ['ngpPaginationPageChange: pageChange'], }, ]
+  input size<>(7)  // Most page slots shown, gaps included.
+  input label<>('Pagination')
+
+## navigation/sidebar/sidebar.ts :: RubySidebarSection Component 'ruby-sidebar-section'  
+  input label<string>()
+  model open<>(true)  // Open by default; two-way bindable.
+
+## navigation/sidebar/sidebar.ts :: RubySidebarItem Component 'a[rubySidebarItem], button[rubySidebarItem]'   HD:[RubyInteractive]
+  input! label<string>()
+  input keywords<readonly string[]>([])  // Additional names or phrases that find this destination.
+  input icon<RubyIconData>()
+  input badge<string | number>()
+  input active<>(false, { transform: booleanAttribute })
+
+## navigation/sidebar/sidebar.ts :: RubySidebarTrigger Directive '[rubySidebarTrigger]'  
+
+## navigation/sidebar/sidebar.ts :: RubySidebar Component 'ruby-sidebar'   HD:[RubyShape]
+  model collapsed<>(false)
+  input collapsible<>(true, { transform: booleanAttribute })  // Shows the collapse toggle on wide screens. Turn it off when the items have no icons, so the rail would be empty.
+  input label<>('Sidebar')
+  input query<>('')  // Filter by destination, related terms, keywords or section name.
+  input mobile<RubySidebarMobile>('drawer')
+  model open<>(false)  // Whether the phone drawer is open.
+
+## navigation/stepper/step-track.ts :: RubyStepTrack Component 'ruby-step-track'  
+  input! steps<readonly RubyStepTrackStep[]>()
+
+## navigation/stepper/stepper.ts :: RubyStep Component 'ruby-step'  extends CdkStep
+
+## navigation/stepper/stepper.ts :: RubyStepper Component 'ruby-stepper'  extends CdkStepper
+  input label<>('Steps')  // Names the row of steps for screen readers.
+  input controls<>(true, { transform: booleanAttribute })  // Shows the Back and Continue buttons under the content.
+  input backLabel<>('Back')
+  input nextLabel<>('Continue')
+  input finishLabel<>('Finish')
+  output finish<void>()  // Emits when the user presses Finish on the last step.
+
+## navigation/tabs/tabs.ts :: RubyTab Directive '[rubyTab]'   HD:[{ directive: NgpTabButton, inputs: ['ngpTabButtonValue: value', 'ngpTabButtonDisabled: disabled'] }]
+
+## navigation/tabs/tabs.ts :: RubyTabPanel Directive '[rubyTabPanel]'   HD:[{ directive: NgpTabPanel, inputs: ['ngpTabPanelValue: value'] }]
+
+## navigation/tabs/tabs.ts :: RubyTabList Component 'ruby-tab-list'   HD:[NgpTabList, RubyShape]
+
+## navigation/tabs/tabs.ts :: RubyTabs Component 'ruby-tabs'   HD:[ { directive: NgpTabset, inputs: ['ngpTabsetValue: value', 'ngpTabsetActivateOnFocus: activateOnFocus'], outputs: ['ngpTabsetValueChange: valueChange'], }, ]
+  input variant<RubyTabsVariant>('well')
+  input fill<>(false, { transform: booleanAttribute })  // Stretch the frame and the active panel to the height the parent gives the tabs (a flex column).
+
+## navigation/toc/toc-rail.ts :: RubyTocRail Directive 'svg[rubyTocRail]'  
+  input! links<readonly { el: HTMLElement; level: 1 | 2 }[]>({ alias: 'rubyTocRail' })  // The links, in order, with their levels.
+  input current<>(-1)  // Index of the current link; the fill ends there.
+
+## navigation/toc/toc.ts :: RubyToc Component 'ruby-toc'  
+  input! items<readonly RubyTocItem[]>()
+  input scrollRoot<HTMLElement | null>(null)  // The element that scrolls; the window when empty.
+  input label<>('On this page')
+  input look<RubyTocLook>('thumb')
+
+## overlays/dialog.ts :: RubyDialogTrigger Directive '[rubyDialogTrigger]' as 'rubyDialogTrigger' 
+  input! template<TemplateRef<NgpDialogContext>>({ alias: 'rubyDialogTrigger' })
+  input closeOnOutsideClick<>(true, { alias: 'rubyDialogTriggerCloseOnOutsideClick', transform: booleanAttribute })  // Close on a click outside the panel. Turn it off for alert dialogs.
+  output closed<R | undefined>({ alias: 'rubyDialogTriggerClosed' })  // Emits the result the dialog closed with.
+
+## overlays/dialog.ts :: RubyDialog Component 'ruby-dialog'   HD:[{ directive: NgpDialog, inputs: ['ngpDialogRole: role'] }]
+  input tone<'neutral' | 'danger'>('neutral')
+
+## overlays/dialog.ts :: RubyDialogTitle Directive '[rubyDialogTitle]'   HD:[NgpDialogTitle]
+
+## overlays/dialog.ts :: RubyDialogDescription Directive '[rubyDialogDescription]'   HD:[NgpDialogDescription]
+
+## overlays/dialog.ts :: RubyDialogActions Directive '[rubyDialogActions]'  
+
+## overlays/dialog.ts :: RubyDialogClose Directive '[rubyDialogClose]'  
+  input result<unknown>(undefined, { alias: 'rubyDialogClose' })
+
+## overlays/drawer.ts :: RubyDrawer Component 'ruby-drawer'   HD:[NgpDialogOverlay]
+  input side<RubyDrawerSide>('bottom')
+  input snapPoints<readonly number[]>([1])
+  input label<string>()  // The dialog's name when the content has no `rubyDialogTitle`. One of the two is required.
+
+## overlays/hover-card.ts :: RubyHoverCardTrigger Directive '[rubyHoverCardTrigger]'   HD:[ { directive: NgpPreviewCardTrigger, inputs: ['ngpPreviewCardTrigger: rubyHoverCardTrigger', 'ngpPreviewCardTriggerPlacement: rubyHoverCardTriggerPlacement'], }, ]
+
+## overlays/hover-card.ts :: RubyHoverCard Component 'ruby-hover-card'   HD:[NgpPreviewCard]
+  input arrow<>(true, { transform: booleanAttribute })
+
+## overlays/menu.ts :: RubyMenuTrigger Directive '[rubyMenuTrigger]' as 'rubyMenuTrigger'  HD:[ { directive: NgpMenuTrigger, inputs: [ 'ngpMenuTrigger: rubyMenuTrigger', 'ngpMenuTriggerPlacement: rubyMenuTriggerPlacement', 'ngpMenuTriggerOffset: rubyMenuTriggerOffset', 'ngpMenuTriggerDisabled: rubyMenuTriggerDisabled', 'ngpMenuTriggerContext: rubyMenuTriggerContext', ], }, ]
+
+## overlays/menu.ts :: RubySubmenuTrigger Directive '[rubySubmenuTrigger]'   HD:[{ directive: NgpSubmenuTrigger, inputs: ['ngpSubmenuTrigger: rubySubmenuTrigger'] }]
+  input placement<NgpPlacement>('right-start', { alias: 'rubySubmenuTriggerPlacement' })  // The side the submenu opens on, from a desktop width up.
+
+## overlays/menu.ts :: RubyContextMenuTrigger Directive '[rubyContextMenuTrigger]'   HD:[ { directive: NgpContextMenuTrigger, inputs: [ 'ngpContextMenuTrigger: rubyContextMenuTrigger', 'ngpContextMenuTriggerDisabled: rubyContextMenuTriggerDisabled', 'ngpContextMenuTriggerContext: rubyContextMenuTriggerContext', ], }, ]
+
+## overlays/menu.ts :: RubyMenuPanel Directive   
+
+## overlays/menu.ts :: RubyMenu Component 'ruby-menu'  extends RubyMenuPanel HD:[NgpMenu]
+
+## overlays/menu.ts :: RubyContextMenu Component 'ruby-context-menu'  extends RubyMenuPanel HD:[NgpContextMenu]
+
+## overlays/menu.ts :: RubyMenuItem Directive '[rubyMenuItem]'   HD:[ { directive: NgpMenuItem, inputs: ['ngpMenuItemDisabled: disabled', 'ngpMenuItemCloseOnSelect: closeOnSelect'] }, ]
+
+## overlays/menu.ts :: RubyMenuItemCheckbox Component '[rubyMenuItemCheckbox]'   HD:[ { directive: NgpMenuItemCheckbox, inputs: ['ngpMenuItemCheckboxChecked: checked', 'ngpMenuItemCheckboxDisabled: disabled'], outputs: ['ngpMenuItemCheckboxCheckedChange: checkedChange'], }, ]
+
+## overlays/menu.ts :: RubyMenuItemRadioGroup Directive '[rubyMenuItemRadioGroup]'   HD:[ { directive: NgpMenuItemRadioGroup, inputs: ['ngpMenuItemRadioGroupValue: value'], outputs: ['ngpMenuItemRadioGroupValueChange: valueChange'], }, ]
+
+## overlays/menu.ts :: RubyMenuItemRadio Component '[rubyMenuItemRadio]'   HD:[{ directive: NgpMenuItemRadio, inputs: ['ngpMenuItemRadioValue: value', 'ngpMenuItemRadioDisabled: disabled'] }]
+
+## overlays/popover.ts :: RubyPopoverTrigger Directive '[rubyPopoverTrigger]' as 'rubyPopoverTrigger'  HD:[ { directive: NgpPopoverTrigger, inputs: [ 'ngpPopoverTrigger: rubyPopoverTrigger', 'ngpPopoverTriggerPlacement: rubyPopoverTriggerPlacement', 'ngpPopoverTriggerOffset: rubyPopoverTriggerOffset', 'ngpPopoverTriggerDisabled: rubyPopoverTriggerDisabled', 'ngpPopoverTriggerShowDelay: rubyPopoverTriggerShowDelay', 'ngpPopoverTriggerHideDelay: rubyPopoverTriggerHideDelay', 'ngpPopoverTriggerContext: rubyPopoverTriggerContext', ], outputs: ['ngpPopoverTriggerOpenChange: rubyPopoverTriggerOpenChange'], }, ]
+
+## overlays/popover.ts :: RubyPopover Component 'ruby-popover'   HD:[NgpPopover]
+
+## overlays/tooltip.ts :: RubyTooltipTrigger Directive '[rubyTooltip]'   HD:[ { directive: NgpTooltipTrigger, inputs: [ 'ngpTooltipTriggerPlacement: rubyTooltipPlacement', 'ngpTooltipTriggerDisabled: rubyTooltipDisabled', 'ngpTooltipTriggerShowDelay: rubyTooltipShowDelay', ], }, ]
+  input! label<string>({ alias: 'rubyTooltip' })
+  input kbd<>('', { alias: 'rubyTooltipKbd' })  // Shortcut shown after the label, in `ruby-kbd` syntax (`mod+k`, `e`).
+  input description<>('', { alias: 'rubyTooltipDescription' })  // A second, quieter line under the label; switches to the rich form.
+
+## overlays/tooltip.ts :: RubyTooltip Component 'ruby-tooltip'   HD:[NgpTooltip]
+
+## patterns/appearance/appearance.ts :: RubyAppearanceSettings Component 'ruby-appearance-settings'  
+  input look<RubyAppearanceLook>('tiles')
+
+## patterns/command-menu/command-menu.ts :: RubyCommandOption Directive '[rubyCommandOption]'  implements Highlightable
+  input! hit<RubyCommandHit>({ alias: 'rubyCommandOption' })
+
+## patterns/command-menu/command-menu.ts :: RubyCommandMenu Component 'ruby-command-menu' as 'rubyCommandMenu' 
+  input! commands<readonly RubyCommand[]>()
+  input placeholder<>('Search')
+  input shortcut<>('')  // A shortcut that opens and closes the menu from anywhere, e.g. `mod+k`. Empty for none.
+  input recents<>(4)  // How many recent picks to list above the commands; 0 turns recents off.
+  input storageKey<>('ru-command-recent')  // localStorage key for the recent picks.
+  output ran<RubyCommand>()  // Emits each command that ran, primary or secondary.
+
+## patterns/command-menu/command-menu.ts :: RubyCommandTrigger Directive '[rubyCommandTrigger]'  
+  input! menu<RubyCommandMenu>({ alias: 'rubyCommandTrigger' })
+
+## patterns/command-menu/sheet-drag.ts :: RubySheetDrag Directive '[rubySheetDrag]'  
+  input! sheet<HTMLElement>({ alias: 'rubySheetDrag' })
+  output dismissed<void>()  // The sheet was dragged away; it is already on its way out.
+
+## patterns/hotkeys.ts :: RubyHotkeys Injectable   
+
+## patterns/hotkeys.ts :: RubyHotkey Directive '[rubyHotkey]' as 'rubyHotkey' 
+  input! shortcut<string>({ alias: 'rubyHotkey' })
+  input scope<string>(RUBY_GLOBAL_SCOPE, { alias: 'rubyHotkeyIn' })
+
+## patterns/hotkeys.ts :: RubyHotkeyScope Directive '[rubyHotkeyScope]'  
+  input! name<string>({ alias: 'rubyHotkeyScope' })
+  input modal<>(true, { alias: 'rubyHotkeyScopeModal', transform: booleanAttribute })
+
+## patterns/save-bar/save-bar.ts :: RubySaveBar Component 'ruby-save-bar'  
+  input dirty<>(false, { transform: booleanAttribute })
+  input saving<>(false, { transform: booleanAttribute })
+  input note<>('Unsaved changes')
+  input confirmDiscard<>(true, { transform: booleanAttribute })  // The first Escape asks before discarding.
+  output save<void>()
+  output discard<void>()
+
+## patterns/settings/settings.ts :: RubySettingsSection Component 'ruby-settings-section'  
+  input! heading<string>()
+  input description<string>()
+  input layout<RubySettingsLayout>('stacked')
+  input loading<>(false, { transform: booleanAttribute })  // Draws the controls as skeleton bones (the auto skeleton); labels stay readable.
+
+## patterns/settings/settings.ts :: RubySettingsRow Component 'ruby-settings-row'   HD:[NgpFormField]
+  input! label<string>()
+  input description<string>()
+
+## pickers/autocomplete.ts :: RubyAutocomplete Component 'ruby-autocomplete'  extends RubyFormControl<string> HD:[RubyShape]
+  input options<readonly RubyAutocompleteOption[]>([])  // Suggestions shown while typing: plain strings or `RubyPickOption<string>` objects.
+  model value<>('')  // The current free-text value. Always reflects what the user typed or picked.
+  input placeholder<>('Type to search')
+  input label<string | undefined>(undefined, { alias: 'aria-label' })
+  input icon<RubyIconData | null>(null)  // Optional leading icon inside the field.
+  input loading<>(false, { transform: booleanAttribute })  // Shows skeleton rows while suggestions are loading.
+  input filter<>(true, { transform: booleanAttribute })  // Rank and filter options client-side with `commandScore`. Turn off for server-side filtering.
+  input openOnFocus<>(true, { transform: booleanAttribute })  // Open the suggestion panel when the field is focused or clicked.
+  input clearable<>(true, { transform: booleanAttribute })  // Show a clear button while the field has text.
+  input emptyText<string | null>(null)  // Message shown when nothing matches. Leave unset (default) to hide the panel instead, since free-text input is always valid.
+  input mark<'none' | 'check'>('none')  // Whether an exact match in the list shows a trailing check mark.
+  output picked<RubyPickOption<string>>()  // Emits when the user selects a suggestion from the list.
+  output submitted<string>()  // Emits when the user presses Enter without picking a highlighted suggestion.
+
+## pickers/calendar.ts :: RubyCalendarRow Directive '[rubyCalendarRow]'  
+
+## pickers/calendar.ts :: RubyCalendarMonth Component 'ruby-calendar-month'  
+  input view<RubyCalendarView>('month')
+  input autofocus<>(false, { transform: booleanAttribute })  // Marks the focused day `autofocus`, so a popover or sheet that opens the calendar focuses it.
+
+## pickers/calendar.ts :: RubyCalendar Component 'ruby-calendar'   HD:[ { directive: NgpDatePicker, inputs: [ 'ngpDatePickerDate: date', 'ngpDatePickerMin: min', 'ngpDatePickerMax: max', 'ngpDatePickerDisabled: disabled', 'ngpDatePickerDateDisabled: dateDisabled', 'ngpDatePickerFocusedDate: focusedDate', 'ngpDatePickerFirstDayOfWeek: firstDayOfWeek', ], outputs: ['ngpDatePickerDateChange: dateChange', 'ngpDatePickerFocusedDateChange: focusedDateChange'], }, RubyShape, ]
+  input view<RubyCalendarView>('month')
+  input bare<>(false, { transform: booleanAttribute })
+  input autofocus<>(false, { transform: booleanAttribute })  // Focuses the picked (or focused) day when the calendar opens in a popover or sheet.
+
+## pickers/calendar.ts :: RubyRangeCalendar Component 'ruby-range-calendar'   HD:[ { directive: NgpDateRangePicker, inputs: [ 'ngpDateRangePickerStartDate: startDate', 'ngpDateRangePickerEndDate: endDate', 'ngpDateRangePickerMin: min', 'ngpDateRangePickerMax: max', 'ngpDateRangePickerDisabled: disabled', 'ngpDateRangePickerDateDisabled: dateDisabled', 'ngpDateRangePickerFocusedDate: focusedDate', 'ngpDateRangePickerFirstDayOfWeek: firstDayOfWeek', ], outputs: [ 'ngpDateRangePickerStartDateChange: startDateChange', 'ngpDateRangePickerEndDateChange: endDateChange', 'ngpDateRangePickerFocusedDateChange: focusedDateChange', ], }, RubyShape, ]
+  input bare<>(false, { transform: booleanAttribute })
+  input autofocus<>(false, { transform: booleanAttribute })  // Focuses the start (or focused) day when the calendar opens in a popover or sheet.
+
+## pickers/color-picker.ts :: RubyColorPicker Component 'ruby-color-picker'  
+  model value<>('#a50f18')
+  input look<RubyColorPickerLook>('popover')
+  input swatches<readonly string[]>(SWATCHES)
+
+## pickers/combo-parts.ts :: RubyComboField Directive   
+  input label<string | undefined>(undefined, { alias: 'aria-label' })
+  input disabled<>(false, { transform: booleanAttribute })
+
+## pickers/combo-parts.ts :: RubyChipField Directive   extends RubyComboField
+
+## pickers/combo-parts.ts :: RubyComboPanel Component 'div[rubyComboPanel]'   HD:[RubyShape]
+  input! combo<NgpCombobox>()
+  input! rows<readonly RubyPickOption<T>[]>()
+  input selection<readonly (T | undefined)[]>([])
+  input query<>('')
+  input loading<>(false)
+  input mark<RubyOptionMark>('check')
+  input emptyText<string | null>(null)
+  input look<RubyOptionLook>('pill')
+
+## pickers/combobox.ts :: RubyCombobox Component 'ruby-combobox'  extends RubyComboField
+  input! options<readonly RubyPickOption<T>[]>()
+  model value<T | undefined>(undefined)
+  input placeholder<>('Search')
+  input loading<>(false, { transform: booleanAttribute })  // The options are on their way: the open list shows skeleton rows.
+
+## pickers/date-picker.ts :: RubyDatePicker Component 'ruby-date-picker'  extends RubyFormControl<Date | undefined>
+  model date<Date | undefined>(undefined)
+  input look<RubyDatePickerLook>('presets')
+  input placeholder<>('Pick a date')
+  input label<string | undefined>(undefined, { alias: 'aria-label' })
+  input firstDayOfWeek<>(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber })  // 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`.
+
+## pickers/date-picker.ts :: RubyDateRangePicker Component 'ruby-date-range-picker'  
+  model start<Date | undefined>(undefined)
+  model end<Date | undefined>(undefined)
+  input look<RubyDateRangePickerLook>('presets')
+  input placeholder<>('Pick dates')
+  input label<string | undefined>(undefined, { alias: 'aria-label' })
+  input firstDayOfWeek<>(appFirstDayOfWeek(), { transform: transformToFirstDayOfWeekNumber })  // 1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`.
+
+## pickers/listbox.ts :: RubyListbox Component 'ruby-listbox'   HD:[ { directive: NgpListbox, inputs: [ 'id', 'ngpListboxValue: value', 'ngpListboxMode: mode', 'ngpListboxDisabled: disabled', 'ngpListboxCompareWith: compareWith', ], outputs: ['ngpListboxValueChange: valueChange'], }, RubyShape, ]
+  input! options<readonly RubyPickOption<T>[]>()
+  input look<RubyListboxLook>('thumb')
+  input bare<>(false, { transform: booleanAttribute })  // No surface of its own, for a listbox inside another surface.
+
+## pickers/multi-select.ts :: RubyMultiSelect Component 'ruby-multi-select'  extends RubyChipField<T>
+  input! options<readonly RubyPickOption<T>[]>()
+  model value<T[]>([])
+  input look<RubyMultiSelectLook>('chips')
+  input placeholder<>('Add')
+  input loading<>(false, { transform: booleanAttribute })  // The options are on their way: the open list shows skeleton rows.
+
+## pickers/option-list.ts :: RubyOptionList Component 'ruby-option-list'  
+  input active<string | null | undefined>(null)  // Id of the primitive's active option.
+  input look<RubyOptionLook>('pill')
+  input quiet<>(false, { transform: booleanAttribute })  // Hide the highlight unless the pointer is inside. Lists in the page pass `!focused`; lists in a popup are always engaged while open.
+  input rest<string | null>(null)  // Id of the option the highlight rests on while the list is quiet and the pointer is away.
+  output activate<string>()  // Asks the primitive to activate the option with this id (the pointer is nearest to it).
+
+## pickers/option-list.ts :: RubyOptionEmpty Component 'ruby-option-empty'  
+  input text<string | null>(null)
+
+## pickers/option-list.ts :: RubyOptionContent Component 'ruby-option-content'  
+  input! option<RubyPickOption<unknown>>()
+  input selected<>(false)
+  input mark<RubyOptionMark>('check')
+  input query<>('')  // Bolds the letters of the label that match this query.
+
+## pickers/pick-float.ts :: RubyPickFloat Directive '[rubyPickFloat]'  
+  input trigger<HTMLElement | null | undefined>(null, { alias: 'rubyPickFloat' })
+
+## pickers/range-band.ts :: RubyRangeBand Component 'ruby-range-band'  
+
+## pickers/segments.ts :: RubySegments Component 'ruby-segments'  
+  input! specs<readonly RubySegmentSpec[]>()
+  model! values<(number | null)[]>()
+  input look<RubySegmentsLook>('tint')
+  input disabled<>(false, { transform: booleanAttribute })
+
+## pickers/select.ts :: RubySelect Component 'ruby-select'   HD:[ { directive: NgpSelect, inputs: [ 'ngpSelectValue: value', 'ngpSelectDisabled: disabled', 'ngpSelectCompareWith: compareWith', 'ngpSelectDropdownPlacement: placement', ], outputs: ['ngpSelectValueChange: valueChange', 'ngpSelectOpenChange: openChange'], }, RubyShape, ]
+  input! options<readonly RubyPickOption<T>[]>()
+  input look<RubySelectLook>('field')
+  input placeholder<>('Select')
+  input search<>(false, { transform: booleanAttribute })  // A filter field on top of the list.
+  input searchPlaceholder<>('Search')
+  input loading<>(false, { transform: booleanAttribute })  // The options are on their way: the open list shows skeleton rows.
+
+## pickers/time-field.ts :: RubyTimeField Component 'ruby-time-field'  extends RubyFormControl<string | null>
+  model value<string | null>(null)
+  input hour12<>(false, { transform: booleanAttribute })
+
+## pixel/ascii.ts :: RubyAscii Directive '[rubyAscii]' as 'rubyAscii' 
+  input ramp<>(ASCII_DEFAULTS.ramp, { alias: 'rubyAscii', transform: (v: string) => v || ASCII_DEFAULTS.ramp })  // Characters from empty to dense.
+  input cell<>(ASCII_DEFAULTS.cell, { transform: numberAttribute })  // Cell height in CSS pixels.
+  input color<>(ASCII_DEFAULTS.color)  // A token (`--fg`), a CSS color, or `sampled`.
+  input trigger<AsciiOptions['trigger']>(ASCII_DEFAULTS.trigger)
+  input pointer<>(ASCII_DEFAULTS.pointer, { transform: booleanAttribute })  // A ripple that follows the pointer.
+
+## pixel/ascii.ts :: RubyAsciiArt Component 'ruby-ascii-art'  
+  input pattern<AsciiPatternName>(ASCII_ART_DEFAULTS.pattern)
+  input ramp<>(ASCII_ART_DEFAULTS.ramp)
+  input cell<>(ASCII_ART_DEFAULTS.cell, { transform: numberAttribute })
+  input color<string | readonly string[]>(ASCII_ART_DEFAULTS.color)  // One color for every glyph, or a list mapped from sparse to dense cells.
+  input! label<string>()
+
+## pixel/dither.ts :: RubyDither Directive '[rubyDither]' as 'rubyDither' 
+  input algorithm<>(DITHER_DEFAULTS.algorithm, { alias: 'rubyDither', transform: (v: DitherAlgorithm | '') => v || DITHER_DEFAULTS.algorithm, })
+  input palette<readonly string[]>(DITHER_DEFAULTS.palette)  // Token names or CSS colors, sorted dark to light when drawn.
+  input pixel<>(DITHER_DEFAULTS.pixel, { transform: numberAttribute })  // Dither pixel size in CSS pixels.
+  input trigger<PixelTrigger>(DITHER_DEFAULTS.trigger)
+
+## pixel/living-ascii.ts :: RubyLivingAscii Directive '[rubyLivingAscii]'  
+  input mode<>(LIVING_ASCII_DEFAULTS.mode, { alias: 'rubyLivingAscii', transform: (v: LivingAsciiMode | '') => v || LIVING_ASCII_DEFAULTS.mode, })
+  input wind<>(LIVING_ASCII_DEFAULTS.wind, { transform: windAttribute })  // Degrees (0 blows right, 90 up), or `auto` to follow the picture's own texture.
+  input sway<>(LIVING_ASCII_DEFAULTS.sway, { transform: numberAttribute })  // How far the strands bend; 1 is the tuned amount.
+  input pointer<>(LIVING_ASCII_DEFAULTS.pointer, { transform: booleanAttribute })  // The pointer brushes through the strands.
+
+## pixel/pixel-fx.ts :: RubyPixelFx Directive '[rubyPixelFx]'  
+  input mode<>(PIXEL_FX_DEFAULTS.mode, { alias: 'rubyPixelFx', transform: (v: PixelFxMode | '') => v || PIXEL_FX_DEFAULTS.mode, })
+  input cell<>(PIXEL_FX_DEFAULTS.cell, { transform: numberAttribute })  // The look's scale in CSS pixels: a pixel, dot, scanline, grain or brush. Kaleidoscope: the slice count.
+  input color<>(PIXEL_FX_DEFAULTS.color)  // Ink for halftone, duotone and sketch: a token, a CSS color or `sampled`.
+  input pointer<>(PIXEL_FX_DEFAULTS.pointer, { transform: booleanAttribute })
+  input trigger<PixelFxOptions['trigger']>(PIXEL_FX_DEFAULTS.trigger)
+
+## pixel/playback.ts :: RubyPixelPlayback Component 'ruby-pixel-playback'  
+  input! video<HTMLVideoElement>()
+
+## services/announcer.ts :: RubyAnnouncer Injectable   
+
+## services/breakpoints.ts :: RubyBreakpoints Injectable   
+
+## services/scroll-lock.ts :: RubyScrollLock Injectable   
+
+## services/theme-watch.ts :: RubyThemeWatch Injectable   
+
+## showpiece/cursor/cursor-trail.ts :: RubyCursorTrail Component 'ruby-cursor-trail'  
+  input variant<RubyCursorTrailVariant>('photo')
+  input images<readonly string[]>([])  // Photo URLs for `photo`.
+  input icons<readonly RubyIconData[]>([])  // Icons for `icon`.
+  input max<>(8, { transform: numberAttribute })  // Items on screen at once.
+
+## showpiece/cursor/cursor.ts :: RubyCursorLayer Component 'ruby-cursor-layer'  
+
+## showpiece/cursor/cursor.ts :: RubyCursor Directive '[rubyCursor]'  
+
+## showpiece/dock/dock.ts :: RubyDock Component 'ruby-dock'   HD:[NgpToolbar]
+  input! items<readonly RubyDockItem[]>()
+  output activate<RubyDockItem>()  // Emits the item that was clicked or tapped.
+
+## showpiece/morph/morph-dialog.ts :: RubyMorphDialog Component 'ruby-morph-dialog'  
+  input variant<RubyMorphDialogVariant>('stack')
+  input! src<string>()
+  input! title<string>()
+  input meta<>('')
+  model open<>(false)
+
+## showpiece/morph/morph-popover.ts :: RubyMorphPopover Component 'ruby-morph-popover'  
+  input variant<RubyMorphPopoverVariant>('pill')
+  input! label<string>()  // The trigger's text (pill) or accessible name (corner), and the card's heading.
+  input! icon<RubyIconData>()
+  model open<>(false)
+
+## showpiece/preloader/counter-preloader.ts :: RubyCounterPreloader Component 'ruby-counter-preloader'  extends RubyPreloader
+  input variant<RubyCounterPreloaderVariant>('corner')
+
+## showpiece/preloader/preloader.ts :: RubyPreloader Directive   
+  input progress<number | null>(null)  // Load progress 0..1. Leave unset to simulate a load over the intro.
+  output done<void>()
+
+## showpiece/preloader/words-preloader.ts :: RubyWordsPreloader Component 'ruby-words-preloader'  extends RubyPreloader
+  input words<readonly string[]>(HELLO)
+
+## signature/expand-gallery/expand-gallery.ts :: RubyExpandGallery Component 'ruby-expand-gallery'  
+  input! items<readonly RubyGalleryItem[]>()
+  input orientation<RubyGalleryOrientation>('auto')
+  model active<>(0)  // Index of the wide strip.
+  output opened<RubyGalleryItem>()
+
+## signature/hover-roster/hover-roster.ts :: RubyRoster Component 'ruby-roster'  
+  input! people<readonly RubyRosterPerson[]>()
+  input variant<RubyRosterVariant>('display')
+  input label<>('')  // The group's name, shown while no avatar is hot.
+  input max<>(Infinity)  // How many avatars to show; the rest gather in a `+N` chip. All by default.
+  output picked<RubyRosterPerson>()
+
+## signature/hover-roster/letter-roll.ts :: RubyLetterRoll Component 'ruby-letter-roll'  
+  input! text<string>()
+  input direction<>(1)
+
+## signature/pinch-player/pinch-player.ts :: RubyPinchPlayer Component 'ruby-pinch-player'  
+  model playing<>(false)
+  input buttonPaint<RubyPinchPlayerPaint>('primary')
+  input progress<>(0)  // Playback position, 0 to 1.
+  input time<>('')  // Elapsed time label, e.g. `1:24`.
+
+## signature/shape-clip/shape-clip.ts :: RubyShapeClip Directive '[rubyShapeClip]'  
+
+## signature/shared/auto-fit.ts :: RubyAutoFit Directive '[rubyAutoFit]'  
+  input! text<string>({ alias: 'rubyAutoFit' })
+  input max<>(44, { alias: 'rubyAutoFitMax', transform: numberAttribute })
+  input min<>(18, { alias: 'rubyAutoFitMin', transform: numberAttribute })
+
+## signature/smooth-caret/smooth-caret.ts :: RubySmoothCaretStyles Component 'ruby-smooth-caret-styles'  
+
+## signature/smooth-caret/smooth-caret.ts :: RubySmoothCaretStyleLoader Injectable   
+
+## signature/smooth-caret/smooth-caret.ts :: RubySmoothCaret Directive 'input[rubySmoothCaret]'  

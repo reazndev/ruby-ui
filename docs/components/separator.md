@@ -23,7 +23,7 @@ A 1px divider in the row-line color, horizontal by default, announced to assisti
 ## Quick start
 
 ```ts
-import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui';
+import { RubyCardImports, RubySeparator } from '@reazndev/ruby-ui/layout';
 // imports: [RubyCardImports, RubySeparator]
 ```
 
@@ -74,6 +74,14 @@ Set the row in CSS: `.tools { display: flex; align-items: center; height: 34px; 
 
 - The primitive sets `role="separator"` and the orientation. Nothing to add.
 - No motion.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-separator-color` | Line color | `--row-line` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

@@ -1,12 +1,14 @@
 @use 'choice';
 
+// Public knobs (docs/restyling.md): --ruby-checkbox-radius, so every check box shares one corner.
+
 :host {
   position: relative;
   display: inline-block;
   flex: none;
   width: var(--box, 18px);
   height: var(--box, 18px);
-  border-radius: min(var(--r), calc(var(--box, 18px) / 3));
+  border-radius: var(--ruby-checkbox-radius, min(var(--r), calc(var(--box, 18px) / 3)));
   color: var(--pri-fg);
   --s-ring: var(--choice-ring);
 }

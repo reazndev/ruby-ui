@@ -1,10 +1,15 @@
 @use '../../../styles/interactions';
+@use '../../../styles/tokens';
 
 // Sortable list. The dragged item lifts to +1 on the spring; the others make room on ease-in-out.
+//
+// Public knobs (docs/restyling.md): --ruby-sortable-list-row-height, -row-radius, -gap, -font-size.
+// Each is only read, with today's value as the fallback, so an unset knob changes nothing and a set
+// one wins in every look.
 
 .ruby-sortable {
-  --item-h: calc(48px * var(--density));
-  --item-r: 14px;
+  --item-h: var(--ruby-sortable-list-row-height, #{tokens.dense(48px)});
+  --item-r: var(--ruby-sortable-list-row-radius, 14px);
   display: block;
   min-width: 0;
 }
@@ -14,7 +19,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ruby-sortable-list-gap, 8px);
 }
 
 .ruby-sortable-item {
@@ -26,7 +31,7 @@
   padding: 0 14px 0 6px;
   border-radius: var(--item-r);
   color: var(--fg);
-  font: var(--weight-content) 14px/1.3 var(--font);
+  font: var(--weight-content) var(--ruby-sortable-list-font-size, 14px)/1.3 var(--font);
 }
 
 .ruby-sortable-card {
@@ -80,15 +85,16 @@
 
 // Rows: flat rows inside a recessed tray; hover fills the row.
 .ruby-sortable[data-look='rows'] {
-  --item-h: calc(42px * var(--density));
-  --item-r: 10px;
+  --item-h: var(--ruby-sortable-list-row-height, #{tokens.dense(42px)});
+  --item-r: var(--ruby-sortable-list-row-radius, 10px);
+  --tray-pad: 6px;
 
-  .ruby-sortable-list { gap: 2px; padding: 6px; }
+  .ruby-sortable-list { gap: var(--ruby-sortable-list-gap, 2px); padding: var(--tray-pad); }
   .ruby-sortable-tray {
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: calc(var(--item-r) + 6px);
+    border-radius: calc(var(--item-r) + var(--tray-pad));
   }
   // With a mouse the whole row is the handle, so the grip lights with the row, not on its own.
   .ruby-sortable-list > .ruby-sortable-item {
@@ -130,7 +136,7 @@
   box-sizing: border-box;
   height: 100%;
   color: var(--fg);
-  font: var(--weight-content) 14px/1.3 var(--font);
+  font: var(--weight-content) var(--ruby-sortable-list-font-size, 14px)/1.3 var(--font);
   // A transition, not keyframes: a quick drop settles from wherever the lift had got to.
   scale: 1.025;
   transition: scale var(--t-morph) var(--ease-spring);

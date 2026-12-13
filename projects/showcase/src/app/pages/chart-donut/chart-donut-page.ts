@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyButton, RubyCard, RubyChartSlice, RubyDonutChart, RubySegmented, RubyToggle, rubyShuffle } from '@reazndev/ruby-ui';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubyChartSlice, RubyDonutChart } from '@reazndev/ruby-ui/charts';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { rubyShuffle } from '@reazndev/ruby-ui/icons';
+import { RubyCard } from '@reazndev/ruby-ui/layout';
 import { SC_KIT } from '../../kit/kit';
 import { jitter } from '../chart-data/chart-data';
 

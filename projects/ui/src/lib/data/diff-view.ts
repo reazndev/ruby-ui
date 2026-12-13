@@ -14,6 +14,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RubyCodeFrame } from './code-frame';
 import { RubyCodeTokens, dedent } from './code-block';
 import { RubyCodeLang, RubyToken, highlightLines } from './highlight';
+import { injectRubyLabels } from '../services/labels';
 
 export type RubyDiffKind = 'add' | 'del' | 'ctx' | 'hunk';
 
@@ -106,7 +107,7 @@ const MARKS: Record<RubyDiffKind, string> = { add: '+', del: '−', ctx: '', hun
   template: `
     <ruby-code-frame [filename]="filename()">
       @if (split()) {
-        <div class="ruby-diff-split" role="table" aria-label="Changes, side by side">
+        <div class="ruby-diff-split" role="table" [attr.aria-label]="labels.diffSideBySide">
           @for (pair of pairs(); track $index) {
             @if (pair.hunk; as h) {
               <div class="ruby-diff-hunk" role="row"><span class="ruby-code-text" role="cell" [rubyCodeTokens]="h.tokens"></span></div>
@@ -132,6 +133,7 @@ const MARKS: Record<RubyDiffKind, string> = { add: '+', del: '−', ctx: '', hun
   `,
 })
 export class RubyDiffView {
+  protected readonly labels = injectRubyLabels();
   readonly diff = input.required<string>();
   readonly lang = input<RubyCodeLang>('ts');
   readonly filename = input<string>();

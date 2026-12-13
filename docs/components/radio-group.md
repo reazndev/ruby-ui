@@ -25,7 +25,7 @@ the picked well turns ruby with a dot that grows into place.
 ## Quick start
 
 ```ts
-import { RubyRadioGroupImports } from '@reazndev/ruby-ui';
+import { RubyRadioGroupImports } from '@reazndev/ruby-ui/choice';
 // imports: [RubyRadioGroupImports]
 ```
 
@@ -41,7 +41,7 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-radio-group` (RubyRadioGroup) | `disabled: boolean = false`<br>`[(value)]: T \| null = null`<br>`orientation: NgpOrientation = 'vertical'` |
+| `ruby-radio-group` (RubyRadioGroup) | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T \| null = null`<br>`orientation: NgpOrientation = 'vertical'` |
 | `ruby-radio` (RubyRadio) | from primitive: value, disabled |
 <!-- api:end -->
 
@@ -88,6 +88,18 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui';
 - Give the group an `aria-label`, or wrap it in a fieldset with a legend.
 - The nearest option is hovered as the pointer moves between options (no dead zones).
 - The well turns ruby and the dot grows into place on pick.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-radio-group-size` | Width and height of each radio | 18px |
+| `--ruby-radio-group-radius` | Corner radius of each radio; the G2 shape follows it | `--r` (circle) |
+| `--ruby-radio-group-gap` | Space between options | 12px, horizontal 12px 20px (rows, columns) |
+| `--ruby-radio-group-label-gap` | Space between radio and label | 10px |
+| `--ruby-radio-group-font-size` | Label size | 14px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

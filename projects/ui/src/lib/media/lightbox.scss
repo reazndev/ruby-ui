@@ -1,4 +1,7 @@
 // The viewer is themed dark in both themes: photos read best on a near-black page.
+//
+// Public knobs (docs/restyling.md): --ruby-lightbox-radius, -font-size. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing.
 .ruby-lightbox {
   position: fixed;
   inset: 0;
@@ -43,8 +46,9 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px;
-  border-radius: var(--r);
+  --tray-pad: 4px;
+  padding: var(--tray-pad);
+  border-radius: var(--ruby-lightbox-radius, calc(var(--r) + var(--tray-pad)));
 }
 .ruby-lightbox-count {
   display: inline-flex;
@@ -52,7 +56,7 @@
   justify-content: center;
   gap: 4px;
   min-width: 48px;
-  font-size: 13px;
+  font-size: var(--ruby-lightbox-font-size, 13px);
   font-weight: var(--weight);
   font-variant-numeric: tabular-nums;
   > span { color: var(--fg-3); }

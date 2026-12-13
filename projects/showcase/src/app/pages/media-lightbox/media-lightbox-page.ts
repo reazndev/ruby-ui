@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyImage, RubyLightbox, RubyLightboxGroup } from '@reazndev/ruby-ui';
+import { RubyImage, RubyLightbox, RubyLightboxGroup } from '@reazndev/ruby-ui/media';
 import { COVERS, MEDIA_IMPORTS, MEDIA_STYLES, SCENES } from '../media-shared/media';
 
 @Component({

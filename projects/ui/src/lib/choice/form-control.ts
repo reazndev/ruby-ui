@@ -1,4 +1,4 @@
-import { Directive, Provider, Type, WritableSignal, booleanAttribute, computed, forwardRef, input, signal } from '@angular/core';
+import { Directive, Provider, Type, WritableSignal, booleanAttribute, computed, forwardRef, input, output, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 /** Registers a choice control as the value accessor of its host, for reactive and template forms. */
@@ -7,9 +7,10 @@ export function provideValueAccessor(type: () => Type<unknown>): Provider {
 }
 
 /**
- * The form side of every choice control. The subclass owns a `model()` (`checked` or `value`),
+ * The form side of every value control. The subclass owns a `model()` (`checked` or `value`),
  * which signal forms bind directly; this base adds the ControlValueAccessor for reactive and
- * template forms and merges `disabled` from the input and the form.
+ * template forms, merges `disabled` from the input and the form, and reports a blur as `touch`
+ * so both kinds of form mark the field touched.
  *
  * User changes go through `commit()`, so the form hears them; writes from the form or a binding
  * set the model only.
@@ -17,6 +18,8 @@ export function provideValueAccessor(type: () => Type<unknown>): Provider {
 @Directive({ host: { '(focusout)': 'markTouched()' } })
 export abstract class RubyFormControl<T> implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Focus left the control. Signal forms listen to this to mark the field touched. */
+  readonly touch = output<void>();
 
   private readonly formDisabled = signal(false);
   /** Disabled by the input or by the form. */
@@ -48,6 +51,7 @@ export abstract class RubyFormControl<T> implements ControlValueAccessor {
     this.changed(value);
   }
   protected markTouched(): void {
+    this.touch.emit();
     this.touched();
   }
 }

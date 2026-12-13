@@ -2,24 +2,33 @@
 @use '../../../styles/interactions';
 // Color picker: area, hue slider, hex field and swatches. The area and track are CSS gradients
 // from ng-primitives (--ngp-color-*), set in a −1 well with an inner shadow.
+//
+// Public knobs (docs/restyling.md): --ruby-color-picker-height, -padding, -gap, -radius, -font-size
+// for the popover trigger (read in trigger.field), and -width for the panel.
 .ruby-color-picker {
   display: inline-block;
   vertical-align: top;
 }
 
+// The area sits in the container's top corners, so its radius follows the container's.
+.ruby-color-card,
+.ruby-color-pop .ruby-popover-content {
+  --color-pad: 12px;
+  padding: var(--color-pad);
+  border-radius: var(--color-r);
+}
 .ruby-color-card {
-  padding: 12px;
-  border-radius: var(--r-card);
+  --color-r: var(--r-card);
 }
 .ruby-color-pop .ruby-popover-content {
-  padding: 12px;
+  --color-r: var(--r-float);
 }
 
 .ruby-color-panel {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 232px;
+  width: var(--ruby-color-picker-width, 232px);
   max-width: calc(100vw - 56px);
 }
 
@@ -32,7 +41,7 @@
 .ruby-color-area {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
+  border-radius: max(0px, calc(var(--color-r) - var(--color-pad)));
   background: var(--ngp-color-area-background);
   touch-action: none;
   cursor: crosshair;
@@ -208,7 +217,7 @@
 
 // The popover trigger: a −1 field with the color and its code.
 .ruby-color-trigger {
-  @include trigger.field(0 14px 0 8px);
+  @include trigger.field(color-picker, 8px, 14px);
 }
 
 // Tabular figures cover only the digits; Figtree's A–F differ in width (F is 7.7px, C is 10.1px

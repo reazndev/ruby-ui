@@ -1,7 +1,11 @@
 @use 'trigger';
 @use '../../../styles/text';
 @use '../../../styles/interactions';
+@use '../../../styles/tokens';
 // Date and date range pickers: the triggers and the panel inside the popover or sheet.
+//
+// Public knobs (docs/restyling.md): --ruby-date-picker-height, -padding, -gap, -radius, -font-size
+// (read in trigger.field) and -width, shared by the date range picker. The days take the calendar's.
 .ruby-date-picker {
   display: inline-block;
   max-width: 100%;
@@ -15,9 +19,9 @@
 
 // The field trigger: a −1 field with a chevron, like the select.
 .ruby-date-field {
-  @include trigger.field(0 14px 0 12px);
+  @include trigger.field(date-picker, 12px, 14px);
   padding-block-start: text.$cap-inset;
-  width: 220px;
+  width: var(--ruby-date-picker-width, 220px);
   text-align: left;
 }
 .ruby-date-text {
@@ -41,8 +45,8 @@
   @include interactions.touch-target;
   display: inline-grid;
   place-items: center;
-  width: calc(28px * var(--density));
-  height: calc(28px * var(--density));
+  width: #{tokens.dense(28px)};
+  height: #{tokens.dense(28px)};
   margin-left: auto;
   padding: 0;
   border: 0;
@@ -71,11 +75,12 @@
 // The panel: optional presets beside the calendar (above it in the sheet). The popover's own
 // width cap is narrower than presets plus a month, so this one sizes to its content.
 .ruby-popover.ruby-date-pop .ruby-float-surface {
+  --date-pad: 10px;
   width: max-content;
   max-width: calc(100vw - 16px);
 }
 .ruby-date-pop .ruby-popover-content {
-  padding: 10px;
+  padding: var(--date-pad);
 }
 .ruby-date-panel {
   display: flex;
@@ -95,14 +100,19 @@
   padding-right: 10px;
   border-right: 1px solid var(--row-line);
 
+  // The first and last rows sit in the popover's corners, so they stay concentric with it.
+  .ruby-date-pop & {
+    --row-r: max(0px, calc(var(--r-float) - var(--date-pad)));
+  }
+
   > .ruby-list-item {
-    min-height: calc(36px * var(--density));
+    min-height: #{tokens.dense(36px)};
     font-size: 13px;
   }
 }
 
 .ruby-date-sheet .ruby-date-panel {
-  --sheet-day: calc(40px * var(--density));
+  --sheet-day: var(--ruby-calendar-day-size, #{tokens.dense(40px)});
   flex-direction: column;
   align-items: center;
   padding-bottom: 8px;

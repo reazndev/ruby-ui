@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RubyGradient } from '@reazndev/ruby-ui';
+import { RubyGradient } from '@reazndev/ruby-ui/gradient';
 import { PIXEL_IMPORTS } from '../pixel-shared/pixel-shared';
 
 /** Ground first, then shadow to light. */

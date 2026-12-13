@@ -25,6 +25,7 @@ import { RubyIcon } from '../icons/icon';
 import { RubyIconData } from '../icons/format';
 import { rubyX } from '../icons/icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
+import { injectRubyLabels } from '../services/labels';
 import { RUBY_COMBO_INPUT_IMPORTS } from './combo-parts';
 import { RubyPickOption, optionRows } from './option';
 
@@ -85,7 +86,7 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
           [attr.data-empty]="value() ? null : ''"
           [attr.tabindex]="value() ? 0 : -1"
           [attr.aria-hidden]="!value() || null"
-          aria-label="Clear"
+          [aria-label]="labels.clear"
           (keydown.enter)="$event.stopPropagation()"
           (mousedown)="$event.preventDefault()"
           (click)="clear(cb)"
@@ -94,8 +95,8 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
 
       <div *ngpComboboxPortal ngpComboboxDropdown class="ruby-auto-suggestions" [inert]="!cb.open()">
         @if (visiblePanel(); as panel) {
-          <div rubyComboPanel [combo]="cb" [rows]="panel.rows" [loading]="panel.loading"
-            [selection]="[panel.selected]" [query]="panel.query" [mark]="mark()" [emptyText]="panel.emptyText">
+          <div rubyComboPanel rubyLayer="1" [combo]="cb" [rows]="panel.rows" [loading]="panel.loading"
+            [selection]="[panel.selected]" [query]="panel.query" [emptyText]="panel.emptyText">
           </div>
         }
       </div>
@@ -105,11 +106,12 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
   styleUrls: ['./autocomplete.scss', './combobox.scss', './pick-panel.scss'],
 })
 export class RubyAutocomplete extends RubyFormControl<string> {
+  protected readonly labels = injectRubyLabels();
   /** Suggestions shown while typing: plain strings or `RubyPickOption<string>` objects. */
   readonly options = input<readonly RubyAutocompleteOption[]>([]);
   /** The current free-text value. Always reflects what the user typed or picked. */
   readonly value = model('');
-  readonly placeholder = input('Type to search');
+  readonly placeholder = input(this.labels.autocompletePlaceholder);
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   /** Optional leading icon inside the field. */
   readonly icon = input<RubyIconData | null>(null);
@@ -126,8 +128,6 @@ export class RubyAutocomplete extends RubyFormControl<string> {
    * free-text input is always valid.
    */
   readonly emptyText = input<string | null>(null);
-  /** Whether an exact match in the list shows a trailing check mark. */
-  readonly mark = input<'none' | 'check'>('none');
 
   /** Emits when the user selects a suggestion from the list. */
   readonly picked = output<RubyPickOption<string>>();

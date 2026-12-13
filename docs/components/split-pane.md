@@ -24,7 +24,7 @@ Two panes with a divider the user drags or steps with the arrow keys. The start 
 ## Quick start
 
 ```ts
-import { RubySplitPane } from '@reazndev/ruby-ui';
+import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 // imports: [RubySplitPane]
 ```
 
@@ -92,6 +92,15 @@ import { RubySplitPane } from '@reazndev/ruby-ui';
 - Motion: while dragging there is no transition. On release the start pane slides to a snap stop at
   the morph speed, and Enter or a double-click slides it back the same way. Arrow, Home and End
   steps ease out at the move speed, so a held key keeps up.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-split-pane-gap` | Width of the handle, the space between the panes | 11px |
+| `--ruby-split-pane-color` | Color of the divider line at rest | `--row-line` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

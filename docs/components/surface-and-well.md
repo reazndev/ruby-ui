@@ -24,7 +24,7 @@ A layered box drawn by the shape engine with G2 corners. Set `rubySurface="-1"` 
 ## Quick start
 
 ```ts
-import { RubySurface } from '@reazndev/ruby-ui';
+import { RubySurface } from '@reazndev/ruby-ui/layout';
 // imports: [RubySurface]
 ```
 
@@ -89,6 +89,14 @@ Set your own layout in CSS: `.tray { display: flex; padding: 6px; gap: 4px; bord
   [card](card-and-notch-card.md) with `interactive`, or a real button.
 - Nothing animates on its own. Hover and press paint only applies to an interactive element that
   also has a layer, as the card does.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-surface-radius` | Corner radius of the surface or well | `--r-card` (20px) |
+
+A well is a surface on layer −1, so the same variable shapes both. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

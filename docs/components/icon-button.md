@@ -26,7 +26,8 @@ ghost G2 square by default, or a circle with `round`.
 ## Quick start
 
 ```ts
-import { RubyButtonImports, rubyPlus } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { rubyPlus } from '@reazndev/ruby-ui/icons';
 // imports: [RubyButtonImports]
 // in the class: protected readonly plus = rubyPlus;
 ```
@@ -94,6 +95,16 @@ import { RubyButtonImports, rubyPlus } from '@reazndev/ruby-ui';
   On primary and danger buttons, the highlight spreads on hover. Pressing compresses it
   and shifts the light to the lower rim.
   The icon and spinner both enter from below and exit through the top. At Instant they swap in place.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-icon-button-size` | Width and height | `--h-sm` / `--h-md` / `--h-lg` (28 / 34 / 40px) |
+| `--ruby-icon-button-radius` | Corner radius of the square; `round` stays a circle | `min(--r, 10px)` |
+| `--ruby-icon-button-icon-size` | Icon size | 16 / 18 / 20px |
+
+Set them on one button, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

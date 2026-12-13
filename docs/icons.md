@@ -216,7 +216,7 @@ combine. All of it scales with the motion speed and does nothing at Instant.
 ## API
 
 ```ts
-import { RubyIcon, provideRubyIconSet, rubyCheck, rubyCopy } from '@reazndev/ruby-ui';
+import { RubyIcon, provideRubyIconSet, rubyCheck, rubyCopy } from '@reazndev/ruby-ui/icons';
 
 // app.config.ts: start on Hugeicons (Lucide by default)
 providers: [provideRubyIconSet('hugeicons')];

@@ -4,16 +4,30 @@
 @use '../../../styles/interactions';
 @use '../../../styles/text';
 
+// Public knobs (docs/restyling.md), read under each host's guide name: --ruby-segmented-control- and
+// --ruby-toggle-group-height, -padding, -radius, -font-size. The tray's corner follows the options'
+// radius plus its own padding, so the two stay concentric.
+@each $host, $name in (ruby-segmented: segmented-control, ruby-toggle-group: toggle-group) {
+  .#{$host} {
+    --toggles-h: var(--ruby-#{$name}-height, var(--h-md));
+    --toggles-pad-x: var(--ruby-#{$name}-padding, 12px);
+    --toggles-r: var(--ruby-#{$name}-radius, var(--r));
+    --toggles-font-size: var(--ruby-#{$name}-font-size, 13px);
+  }
+}
+
 .ruby-toggles {
+  --tray-pad: 3px;
   // Items fill the tray minus its padding, so the tray is one control height.
-  --item-h: calc(var(--h-md) - 6px);
+  --item-h: calc(var(--h-md) - 2 * var(--tray-pad));
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
   max-width: 100%;
-  padding: 3px;
-  border-radius: calc(var(--r) + 3px);
+  padding: var(--tray-pad);
+  // Items keep --r; the tray grows by its padding so the corners stay concentric.
+  border-radius: calc(var(--r) + var(--tray-pad));
   vertical-align: middle;
   -webkit-tap-highlight-color: transparent;
 
@@ -32,12 +46,12 @@
   gap: 6px;
   height: var(--item-h);
   min-width: var(--item-h);
-  padding: 0 12px;
+  padding: 0 var(--toggles-pad-x);
   border: 0;
-  border-radius: var(--r);
+  border-radius: var(--toggles-r);
   background: none;
   color: var(--fg-2);
-  font: var(--weight) 13px/1 var(--font);
+  font: var(--weight) var(--toggles-font-size)/1 var(--font);
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--t-hover) var(--ease-out);
@@ -64,7 +78,7 @@
 }
 
 .ruby-toggles-thumb {
-  border-radius: var(--r);
+  border-radius: var(--toggles-r);
 }
 
 // Options get a 40px target on touch screens; the tray stays one control height.

@@ -1,13 +1,16 @@
 @use 'status';
 @use '../../../styles/text';
 
+// Shared body of inline alert and banner. Public knobs (docs/restyling.md): --ruby-inline-alert-gap,
+// -radius for the block and compact looks; --ruby-banner-height, -padding, -gap, -radius for the banner.
+
 :host {
   display: flex;
   box-sizing: border-box;
   align-items: center;
-  gap: 14px;
+  gap: var(--ruby-inline-alert-gap, 14px);
   padding: 12px 18px 12px 12px;
-  border-radius: min(var(--r-card), 14px);
+  border-radius: var(--ruby-inline-alert-radius, min(var(--r-card), 14px));
 }
 .icon {
   flex: none;
@@ -34,19 +37,21 @@
 }
 
 :host([data-variant='compact']) {
-  gap: 8px;
+  gap: var(--ruby-inline-alert-gap, 8px);
   min-height: 36px;
-  padding: 4px 16px 4px 12px;
-  border-radius: var(--r);
-  &:has(.action:not(:empty)) { padding-right: 4px; }
+  --tray-pad: 4px;
+  padding: var(--tray-pad) 16px var(--tray-pad) 12px;
+  // Concentric with the action button inside: its pill corner plus the padding.
+  border-radius: var(--ruby-inline-alert-radius, calc(var(--r) + var(--tray-pad)));
+  &:has(.action:not(:empty)) { padding-right: var(--tray-pad); }
   .body { @include text.truncate; }
 }
 
 :host([data-variant='banner']) {
-  gap: 10px;
-  min-height: 52px;
-  padding: 8px 10px;
-  border-radius: min(var(--r-card), 16px);
+  gap: var(--ruby-banner-gap, 10px);
+  min-height: var(--ruby-banner-height, 52px);
+  padding: 8px var(--ruby-banner-padding, 10px);
+  border-radius: var(--ruby-banner-radius, min(var(--r-card), 16px));
   .text { padding-block: 4px; overflow-wrap: anywhere; }
 }
 

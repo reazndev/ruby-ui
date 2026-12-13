@@ -32,6 +32,7 @@ import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { RubyEmptyState } from '../feedback/empty-state';
 import { RubyIcon, rubyGripVertical, rubyInbox } from '../icons';
+import { injectRubyLabels } from '../services/labels';
 
 let uid = 0;
 
@@ -66,7 +67,7 @@ export class RubySortableItem<T = unknown> {
   host: { class: 'ruby-sortable', '[attr.data-look]': 'look()', '(document:keydown.escape)': 'cancelDrag()' },
   template: `
     @if (!items().length) {
-      <ng-content select="ruby-empty-state"><ruby-empty-state [icon]="emptyIcon" text="Nothing to sort yet" /></ng-content>
+      <ng-content select="ruby-empty-state"><ruby-empty-state [icon]="emptyIcon" [text]="labels.nothingToSort" /></ng-content>
     } @else {
       <div class="ruby-sortable-list" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
         @if (look() === 'rows') {
@@ -89,7 +90,7 @@ export class RubySortableItem<T = unknown> {
               type="button"
               class="ruby-sortable-grip"
               cdkDragHandle
-              [attr.aria-label]="'Move ' + label()(item)"
+              [attr.aria-label]="labels.sortMove(label()(item))"
               [attr.aria-describedby]="hintId"
               (keydown)="onKey($event, i)"
             >
@@ -114,11 +115,12 @@ export class RubySortableItem<T = unknown> {
         }
       </div>
     }
-    <span [id]="hintId" hidden>Drag, or press the arrow keys, Home or End to move.</span>
+    <span [id]="hintId" hidden>{{ labels.sortHint }}</span>
   `,
   styleUrl: './sortable-list.scss',
 })
 export class RubySortableList<T> {
+  protected readonly labels = injectRubyLabels();
   readonly items = model.required<T[]>();
   readonly look = input<RubySortableLook>('cards');
   /** The item's name, for the grip's label and the move announcement. */
@@ -170,7 +172,7 @@ export class RubySortableList<T> {
     const doc = this.host.ownerDocument;
     doc.dispatchEvent(new MouseEvent('mousemove', { ...at, bubbles: true, cancelable: true }));
     doc.dispatchEvent(new MouseEvent('mouseup', { ...at, bubbles: true, cancelable: true }));
-    this.announcer.announce('Move cancelled');
+    this.announcer.announce(this.labels.sortCancelled);
   }
 
   protected drop(event: CdkDragDrop<unknown>): void {
@@ -187,7 +189,7 @@ export class RubySortableList<T> {
     event.preventDefault();
     this.move(index, to);
     afterNextRender(() => this.elements()[to]?.querySelector<HTMLElement>('.ruby-sortable-grip')?.focus(), { injector: this.injector });
-    this.announcer.announce(`${this.label()(this.items()[to])}, position ${to + 1} of ${this.items().length}`);
+    this.announcer.announce(this.labels.sortPosition(this.label()(this.items()[to]), to + 1, this.items().length));
   }
 
   private move(from: number, to: number): void {

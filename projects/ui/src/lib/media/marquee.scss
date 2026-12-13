@@ -3,17 +3,20 @@
   mask-image: linear-gradient(90deg, transparent, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent);
 }
 
+// Public knobs (docs/restyling.md): --ruby-marquee-gap, -radius, -padding. Each is only read, with
+// today's value as the fallback, so an unset knob changes nothing.
+
 // Look defaults at zero specificity, so a class on the instance can set its own gap and fade.
 :where(.ruby-marquee) {
-  --marquee-gap: 32px;
+  --marquee-gap: var(--ruby-marquee-gap, 32px);
   --marquee-fade: 48px;
 }
 :where(.ruby-marquee[data-look='rail']) {
-  --marquee-gap: 10px;
+  --marquee-gap: var(--ruby-marquee-gap, 10px);
   --marquee-fade: 32px;
 }
 :where(.ruby-marquee[data-look='tray']) {
-  --marquee-gap: 22px;
+  --marquee-gap: var(--ruby-marquee-gap, 22px);
   --marquee-fade: 28px;
 }
 
@@ -27,8 +30,8 @@
 
 // Tray: the well stays whole; the items fade out inside it.
 .ruby-marquee[data-look='tray'] {
-  padding: 8px 0;
-  border-radius: var(--r);
+  padding: var(--ruby-marquee-padding, 8px 0);
+  border-radius: var(--ruby-marquee-radius, var(--r));
   -webkit-mask-image: none;
   mask-image: none;
 

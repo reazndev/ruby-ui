@@ -2,9 +2,9 @@
 // and fall back to a system font with different metrics). Files live in ../fonts and ship with the
 // library. See ../fonts/OFL.txt for Figtree and ../fonts/paper-mono/OFL.txt for Paper Mono.
 //
-// Figtree Round is the default --font: Figtree with rounded corners and stroke ends, built by
-// sketch/tools/round-figtree.py at a radius of 0.45. It only exists as static weights, so every
-// weight the components set has its own file, in-between ones included.
+// Figtree Round is the default --font: Figtree with its corners and stroke ends rounded at
+// a radius of 0.45 of the stem width. It only exists as static weights, so every weight the
+// components set has its own file, in-between ones included.
 //
 // The ascent and descent overrides keep Figtree's 1.2em line box but raise the text in it by
 // 0.05em, so the box's centre sits between the centres of lowercase letters and capitals. With the

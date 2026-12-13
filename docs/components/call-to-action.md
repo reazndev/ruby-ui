@@ -24,7 +24,7 @@ either a recessed band or a raised ruby surface.
 ## Quick start
 
 ```ts
-import { RubyCtaBand } from '@reazndev/ruby-ui';
+import { RubyCtaBand } from '@reazndev/ruby-ui/blocks';
 // imports: [RubyCtaBand, RubyButton]
 ```
 
@@ -82,6 +82,17 @@ Also takes the block heading inputs (`heading`, `eyebrow`, `lede`, `layout`, `al
 
 - The ruby band's text colour is set by the component; keep action labels plain text.
 - The heading enters on scroll.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-call-to-action-radius` | Corner radius of the band; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-call-to-action-padding-x` | Left and right padding | 28px, 40px from 720px wide |
+| `--ruby-call-to-action-padding-y` | Top and bottom padding | 56px |
+| `--ruby-call-to-action-gap` | Space between the copy and the actions | 22px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

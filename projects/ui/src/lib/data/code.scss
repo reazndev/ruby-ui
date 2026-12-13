@@ -1,10 +1,15 @@
 // Code block, diff view and their shared −1 well (ruby-code-frame). Unencapsulated, ruby-code-* names.
 // Rows are numerous, so they use plain CSS corners; only the well goes through the shape engine.
+@use '../../../styles/tokens';
+//
+// Public knobs (docs/restyling.md): --ruby-code-block-padding, -radius, -font-size, and for diffs
+// --ruby-diff-view-radius, -font-size. Each is only read, with today's value as the fallback, so an
+// unset knob changes nothing. A diff reads only its own knobs.
 
 .ruby-code-frame {
   --code-font: var(--font-mono, ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace);
   --code-pad: 16px;
-  --tab-h: calc(30px * var(--density));
+  --tab-h: #{tokens.dense(30px)};
   --tab-join: 10px;
   display: block;
   min-width: 0;
@@ -12,10 +17,12 @@
 }
 
 .ruby-code-well {
+  --well-r: calc(var(--r-card) - 4px);
+  --copy-inset: 8px;
   position: relative;
   display: grid;
   min-width: 0;
-  border-radius: calc(var(--r-card) - 4px);
+  border-radius: var(--ruby-code-block-radius, var(--well-r));
 }
 
 .ruby-code-body {
@@ -45,15 +52,17 @@
   }
 }
 
+// Tucked into the well's corner, so its corners stay concentric with the well's.
 .ruby-code-well > .ruby-code-copy {
+  --r-btn: max(0px, calc(var(--well-r) - var(--copy-inset)));
   position: absolute;
-  top: 8px;
-  inset-inline-end: 8px;
+  top: var(--copy-inset);
+  inset-inline-end: var(--copy-inset);
   z-index: 1;
 }
 
 .ruby-code-well:has(> .ruby-code-name) > .ruby-code-copy {
-  top: calc(var(--tab-h) + 8px);
+  top: calc(var(--tab-h) + var(--copy-inset));
 }
 
 // Keep the scrollport clear of the fixed copy button at every scroll position.
@@ -65,7 +74,7 @@
 .ruby-code {
   margin: 0;
   color: var(--fg);
-  font: 450 13px/1.7 var(--code-font);
+  font: 450 var(--ruby-code-block-font-size, 13px)/1.7 var(--code-font);
   font-variant-ligatures: none;
   tab-size: 2;
 
@@ -79,7 +88,7 @@
 .ruby-code-line {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  padding-inline: var(--code-pad) calc(var(--code-pad) + 8px);
+  padding-inline: var(--ruby-code-block-padding, var(--code-pad)) calc(var(--ruby-code-block-padding, var(--code-pad)) + 8px);
 }
 
 .ruby-code-no {
@@ -119,6 +128,9 @@
   --del: var(--danger);
   display: block;
   min-width: 0;
+
+  .ruby-code-well { border-radius: var(--ruby-diff-view-radius, calc(var(--r-card) - 4px)); }
+  .ruby-code { font-size: var(--ruby-diff-view-font-size, 13px); }
 }
 
 .ruby-diff-unified .ruby-code-line {
@@ -158,7 +170,7 @@
 .ruby-diff-split {
   display: grid;
   color: var(--fg);
-  font: 450 13px/1.7 var(--code-font);
+  font: 450 var(--ruby-diff-view-font-size, 13px)/1.7 var(--code-font);
   font-variant-ligatures: none;
 
   .ruby-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }

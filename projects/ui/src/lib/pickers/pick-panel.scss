@@ -1,31 +1,83 @@
-// The floating panel of select, combobox and multi-select: a +1 shaped surface on the shared float
-// rules (hidden until placed, springs in from the trigger, CSS exit).
+// The panel of select, combobox and multi-select: a sunken well, exactly as wide as its trigger,
+// that slides out from under it (RubyPickFloat). Its near edge sits on the trigger's centre line and
+// the trigger's half that overlaps it is cut out of the well (cupShape), so the trigger reads as
+// lying on top. It floats on the shared rules (hidden until placed, above sibling content).
+//
+// Public knobs (docs/restyling.md, option list guide): --ruby-option-list-panel-radius, -panel-padding.
 @use '../overlays/float';
 
-@include float.keyframes;
 @include float.surface-rules;
 
 .ruby-pick-float {
-  min-width: var(--ngp-select-width, var(--ngp-combobox-width, 0px));
-  max-width: calc(100vw - 16px);
-}
-
-.ruby-pick-surface {
   display: flex;
   flex-direction: column;
-  padding: 4px;
-  border-radius: var(--r-float);
-  max-height: min(340px, var(--ngp-select-available-height, 340px), var(--ngp-combobox-available-height, 340px));
+  width: var(--ngp-select-width, var(--ngp-combobox-width, auto));
+  max-width: calc(100vw - 16px);
 
-  > .ruby-option-list {
-    flex: 1;
+  // Opening upward, the well grows from its bottom edge, which stays under the trigger.
+  &[data-placement^='top'] {
+    justify-content: flex-end;
+  }
+  // The well slides back under the trigger (RubyPickFloat); the last of it fades as it lands.
+  &[data-exit] {
+    animation: ruby-pick-out var(--t-move) linear forwards;
+    pointer-events: none;
+  }
+}
+@keyframes ruby-pick-out {
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 
-// `search`: the library search field sits on top of the list.
-.ruby-pick-float-search {
-  min-width: max(260px, var(--ngp-select-width, 0px));
+// The cut is as deep as the trigger's lower (or upper) half; RubyPickFloat sets --cup and --cup-r.
+.ruby-pick-surface {
+  --cup-top: 0px;
+  --cup-bottom: 0px;
+  --panel-pad: var(--ruby-option-list-panel-padding, var(--float-pad));
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  // The pad above and below the rows is margin on the content, so a sliding well can close all the
+  // way to the cut.
+  padding: var(--cup-top) var(--panel-pad) var(--cup-bottom);
+  border-radius: var(--ruby-option-list-panel-radius, var(--r-float));
+  // The available height is measured from the well's edge, which already lies inside the trigger.
+  max-height: min(calc(var(--cup, 0px) + 340px), var(--ngp-select-available-height, 999px), var(--ngp-combobox-available-height, 999px));
+
+  // The shape engine's SVGs come first.
+  > svg + :not(svg) {
+    margin-top: var(--panel-pad);
+  }
+  > :last-child {
+    margin-bottom: var(--panel-pad);
+  }
+  > .ruby-option-list {
+    flex: 1;
+  }
+
+  [data-placement^='bottom'] > & {
+    --cup-top: var(--cup, 0px);
+  }
+  [data-placement^='top'] > & {
+    --cup-bottom: var(--cup, 0px);
+  }
+  // While the height slides, what does not fit yet stays inside the well. `clip`, not `hidden`: a
+  // hidden overflow is still a scroll container, and the primitive's scrollIntoView on open would
+  // scroll the well itself.
+  [data-ruby-sliding] > & {
+    overflow: clip;
+  }
 }
+// The rows ride the edge by scrolling, which would wake the scrollbar; it stays out of the reveal.
+.ruby-pick-float[data-ruby-sliding] .ruby-scroll-area .ruby-scroll-thumb {
+  opacity: 0;
+  transition: none;
+}
+
 // Focus never leaves this field while the list is open, so its ring would only crowd the panel edge.
 .ruby-pick-search {
   flex: none;

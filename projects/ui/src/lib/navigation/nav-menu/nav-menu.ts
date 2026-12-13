@@ -59,6 +59,8 @@ export class RubyNavContent {
 }
 
 /** One entry of the bar: a trigger with a panel (`rubyNavContent` inside), or a plain link (`href`). */
+// A data holder read by RubyNavMenu, written as an element so it reads like markup.
+// eslint-disable-next-line @angular-eslint/directive-selector
 @Directive({ selector: 'ruby-nav-item' })
 export class RubyNavItem {
   readonly label = input.required<string>();

@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyCardImports, RubyCorner, RubySegmentedImports, RubySlider, RubySlidingNumber, RubySwitch, RubySurface, rubyArrowUpRight, rubyGitBranch, rubyPlus } from '@reazndev/ruby-ui';
+import { RubySegmentedImports, RubySlider, RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubyAutoSkeleton } from '@reazndev/ruby-ui/feedback';
+import { rubyArrowUpRight, rubyGitBranch, rubyPlus } from '@reazndev/ruby-ui/icons';
+import { RubyCardImports, RubyCorner, RubySurface } from '@reazndev/ruby-ui/layout';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 @Component({

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubySpotlight, rubyArrowUpRight } from '@reazndev/ruby-ui';
+import { RubySpotlight } from '@reazndev/ruby-ui/effects';
+import { rubyArrowUpRight } from '@reazndev/ruby-ui/icons';
 import { FX_IMPORTS } from '../fx-shared/fx';
 
 @Component({

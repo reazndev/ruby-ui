@@ -29,7 +29,7 @@
 | Icon buttons | A ghost G2 square is the default; `round` gives a circle. Superseded on 2026-12-11: the `raised` variant is gone; over photos and video use `variant="float"` |
 | Buttons | 2026-12-11: only primary and danger are raised; secondary is a quiet flat fill; the `raised` variants of button, button group, copy button, chip, tabs and auth form are removed, and `raised` looks of select, listbox, option list and selectable list are renamed (`field`, `thumb`) |
 | Selection | 2026-12-11: the marker on the current item in lists and nav (sidebar, breadcrumbs, pagination, listbox, option list, selectable list, list, accordion tray) is a sunken −1 pill, never raised. Knobs and thumbs of switches, sliders, segmented controls, pill tabs and toolbar toggles stay raised |
-| Control labels | 500 14px for every control label (switch, checkbox, radio, settings row), not the sketch's 400 13px |
+| Control labels | 500 14px for every control label (switch, checkbox, radio, settings row), not the prototype's 400 13px |
 | Colors from a site (showcase) | A Cloudflare Worker (`tools/site-palette`) renders the page with Browser Rendering and picks the ground by painted area and the accent by where it is used; the showcase rebuilds the ruby scale from the accent and tints the neutrals toward the ground in a runtime stylesheet. The library's tokens stay as they are |
 | Font | Figtree Round by default, our own rounded cut of Figtree (2026-12-10). It and plain Figtree ship with the library as woff2 files, so no page loads Google Fonts; privacy browsers such as Helium block it and the fallback font threw centring off |
 | Monospace | Figtree Round everywhere except code blocks, diffs, kbd-free ASCII art and ASCII renderers, which need a monospace font to align |
@@ -62,6 +62,16 @@
 | Blocks | Every block with a heading takes `layout` stacked or aside. Blocks stay thin and are built only from library pieces. |
 
 An earlier start of this project (Sep 2026, CornerKit-based) was archived to `~/Projects/ruby-ui-old`.
+
+## Made (2026-12-13, library quality)
+
+| Decision | Choice |
+| --- | --- |
+| Entry points | One per folder of `projects/ui/src/lib` (`@reazndev/ruby-ui/actions`, `/pickers`, …), listed in the `exports` map of `projects/ui/package.json`. The root keeps only the foundations. The builder bundles all entries in one pass with shared chunks, so services stay singletons. |
+| Forms | Value controls (select, combobox, multi-select, tag input and the existing fields) work with reactive, template and signal forms through the shared `RubyFormControl` base. |
+| Labels | Every built-in string comes from one `RubyLabels` object; `provideRubyLabels()` overrides any part of it. |
+| Restyling | Each component reads `--ruby-<component>-<knob>` variables for size and color, with today's value as the fallback. The variables are public API; other custom properties stay internal. |
+| Lint | angular-eslint with typed rules, one root `eslint.config.js`; CI runs lint, tests, both builds and the docs check on every pull request. |
 
 ## Open questions
 

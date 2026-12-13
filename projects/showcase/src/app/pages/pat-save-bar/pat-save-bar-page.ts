@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RubySettingsImports, RubyField, RubyInput, RubySaveBar, RubySwitch, RubyToaster } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyToaster } from '@reazndev/ruby-ui/feedback';
+import { RubyField, RubyInput } from '@reazndev/ruby-ui/fields';
+import { RubySettingsImports, RubySaveBar } from '@reazndev/ruby-ui/patterns';
 import { SC_KIT } from '../../kit/kit';
 
 interface Prefs {

@@ -18,6 +18,7 @@ import {
 } from './scale';
 import { Matrix, MatrixTween } from './tween';
 import { easeOut } from '../foundations/motion/easing';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * - `ready`: the data.
@@ -74,6 +75,7 @@ export const chartColor = (slot: number) => `var(--chart-${((((slot - 1) % 8) + 
  */
 @Directive()
 export abstract class RubyChartBase {
+  protected readonly t = injectRubyLabels();
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly state = input<RubyChartState>('ready');
   /** Sparkline size: no axes, legend or padding, 120 × 32 by default. */
@@ -446,13 +448,13 @@ export abstract class RubyCartesianChart extends RubyChartBase {
   readonly summary = computed(() => {
     const labels = this.labels();
     const fmt = this.fmt();
-    if (this.empty()) return `${this.kind}, no data.`;
-    const range = labels.length > 1 ? `, ${labelText(labels[0])} to ${labelText(labels.at(-1)!)}` : '';
+    if (this.empty()) return this.t.chartEmptySummary(this.kind);
+    const range = labels.length > 1 ? this.t.chartRange(labelText(labels[0]), labelText(labels.at(-1)!)) : '';
     const parts = this.series().filter((s) => s.values.length).map((s) => {
       const v = s.values;
-      return `${s.name}: ${fmt(Math.min(...v))} to ${fmt(Math.max(...v))}, last ${fmt(v.at(-1) ?? 0)}.`;
+      return this.t.chartSeriesRange(s.name, fmt(Math.min(...v)), fmt(Math.max(...v)), fmt(v.at(-1) ?? 0));
     });
-    return `${this.kind}, ${labels.length} points${range}. ${parts.join(' ')}`;
+    return `${this.t.chartPoints(this.kind, labels.length)}${range}. ${parts.join(' ')}`;
   });
 
   tip(i: number): ChartTip {

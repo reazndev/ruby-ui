@@ -26,7 +26,7 @@ pointing at the trigger unless turned off.
 ## Quick start
 
 ```ts
-import { RubyHoverCardImports } from '@reazndev/ruby-ui';
+import { RubyHoverCardImports } from '@reazndev/ruby-ui/overlays';
 // imports: [RubyHoverCardImports]
 ```
 
@@ -90,6 +90,17 @@ import { RubyHoverCardImports } from '@reazndev/ruby-ui';
 - Opens on pointer rest and on keyboard focus.
 - A link keeps its own name. An avatar with no text needs `aria-label`, as the showcase does.
 - Motion: it grows from the trigger. The arrow is redrawn as the card is placed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-hover-card-width` | Width of the card | 300px |
+| `--ruby-hover-card-padding` | Padding inside the card | 16px |
+| `--ruby-hover-card-radius` | Corner radius; the G2 shape follows it | `--r-float` (14px) |
+
+Set them on the `ruby-hover-card` element or on `:root`. It opens in an overlay, so a container
+around the trigger does not reach it. See [Restyling](../restyling.md).
 
 ## Gotchas
 

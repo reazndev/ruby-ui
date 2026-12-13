@@ -25,7 +25,7 @@ A row of items that loops sideways forever, copied to fill the width, and stops 
 ## Quick start
 
 ```ts
-import { RubyMarquee } from '@reazndev/ruby-ui';
+import { RubyMarquee } from '@reazndev/ruby-ui/media';
 // imports: [RubyMarquee]
 ```
 
@@ -97,6 +97,16 @@ Size the items in your own CSS: the host is a block that fills its parent, so gi
 - The loop pauses when it is off screen or in a hidden tab, so it never runs unseen.
 - Motion: stopping and restarting ease over about 1.5 times the enter duration. At Instant the row holds still; reduced motion starts at Instant.
 - Any essential information in a marquee needs another way to read it, since the loop keeps moving.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-marquee-gap` | Space between items, at every look; a `--marquee-gap` on the element still wins | 32 / 10 / 22px (plain / rail / tray) |
+| `--ruby-marquee-radius` | Corner radius of the tray | `--r` (pill) |
+| `--ruby-marquee-padding` | Padding inside the tray | `8px 0` |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

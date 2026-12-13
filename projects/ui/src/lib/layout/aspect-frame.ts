@@ -22,10 +22,11 @@ import { RubyShapeClip } from '../signature/shape-clip/shape-clip';
   hostDirectives: [{ directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] }],
   host: { class: 'ruby-aspect-frame', 'data-layer': '-1', '[style.aspect-ratio]': 'ratio()' },
   styles: `
+    /* Public knob (docs/restyling.md): --ruby-aspect-frame-radius, read with today's value as the fallback. */
     .ruby-aspect-frame {
       position: relative;
       display: block;
-      border-radius: var(--r-card);
+      border-radius: var(--ruby-aspect-frame-radius, var(--r-card));
     }
     .ruby-frame-media {
       position: absolute;

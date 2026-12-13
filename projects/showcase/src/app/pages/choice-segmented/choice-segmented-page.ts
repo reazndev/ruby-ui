@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RubyIcon, RubySegmented, RubySwitch, RubyToggle, rubyColumns2, rubyLayoutGrid, rubyLayoutList, rubyTable } from '@reazndev/ruby-ui';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyIcon, rubyColumns2, rubyLayoutGrid, rubyLayoutList, rubyTable } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 import { ScReadout } from '../choice-shared/readout';
 

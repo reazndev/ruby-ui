@@ -1,12 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import {
-  RubyCollapsible,
-  RubyCollapsibleContent,
-  RubyCollapsibleTrigger,
-  RubyDescriptionList,
-  RubyIcon,
-  RubyList,
-  RubyListItem,
   RubyOption,
   RubySelectableList,
   RubySortableItem,
@@ -15,12 +8,23 @@ import {
   RubyTreeNode,
   RubyVirtualItem,
   RubyVirtualList,
+} from '@reazndev/ruby-ui/data';
+import {
+  RubyCollapsible,
+  RubyCollapsibleContent,
+  RubyCollapsibleTrigger,
+  RubyDescriptionList,
+  RubyList,
+  RubyListItem,
+} from '@reazndev/ruby-ui/display';
+import {
+  RubyIcon,
   rubyChevronDown,
   rubyFileText,
   rubyInbox,
   rubySend,
   rubyStar,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { previewLoop } from '../preview';
 
 /** Two rows open and close in turn; the height animates and the chevron turns. */

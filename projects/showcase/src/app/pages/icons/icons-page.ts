@@ -10,11 +10,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { RubyHoverZone, RubyInteractive, RubyLayer, RubyShape } from '@reazndev/ruby-ui';
+import { RubyCopyButton, RubyToggleButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySlider, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
+import { RubyField, RubyInput, RubySearch, RubySearchClear } from '@reazndev/ruby-ui/fields';
 import {
-  RubyCodeBlock,
-  RubyCopyButton,
-  RubyField,
-  RubyHoverZone,
   RubyIcon,
   RubyIconData,
   RubyIconMorph,
@@ -22,16 +23,6 @@ import {
   RubyIconSource,
   RubyIconState,
   RubyIconStatus,
-  RubyInput,
-  RubyInteractive,
-  RubyLayer,
-  RubySearch,
-  RubySearchClear,
-  RubySegmented,
-  RubyShape,
-  RubySlider,
-  RubyToggle,
-  RubyToggleButton,
   rubyBell,
   rubyBellOff,
   rubyCheck,
@@ -53,7 +44,7 @@ import {
   rubyVolume2,
   rubyVolumeX,
   rubyX,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 import { drawingPaths, exportName, loadIcons } from './icon-data';
 

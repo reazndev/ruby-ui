@@ -1,19 +1,17 @@
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RubyButton } from '@reazndev/ruby-ui/actions';
+import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
 import {
-  RubyButton,
   RubyCell,
   RubyColumn,
-  RubySegmented,
   RubySort,
-  RubyStatusDot,
-  RubySwitch,
   RubyTable,
   RubyTableLook,
   RubyTableNarrow,
-  RubyToggle,
-  rubyRotateCw,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/data';
+import { RubyStatusDot } from '@reazndev/ruby-ui/feedback';
+import { rubyRotateCw } from '@reazndev/ruby-ui/icons';
 import { SC_KIT } from '../../kit/kit';
 import { USAGE, Usage } from '../data-shared/demo-data';
 import { demoLoad } from '../data-shared/demo-load';

@@ -15,7 +15,7 @@ A set of slides in one place, moved by swipe, drag, arrow keys or buttons, in a 
 
 ## Use it when / not when
 
-- Use it for a few slides the user steps through: photos, cards, onboarding steps.
+- Use it for a few slides the user steps through: photos, cards, product tours.
 - Everything visible at once: a grid, not a carousel.
 - A loop that moves by itself with nothing to act on: [marquee](marquee.md).
 - Photos that open full screen: put a [lightbox](lightbox.md) trigger on each image.
@@ -25,7 +25,7 @@ A set of slides in one place, moved by swipe, drag, arrow keys or buttons, in a 
 ## Quick start
 
 ```ts
-import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui';
+import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui/media';
 // imports: [RubyCarouselImports, RubyImage]
 ```
 
@@ -89,6 +89,17 @@ import { RubyCarouselImports, RubyImage } from '@reazndev/ruby-ui';
 - The buttons are labelled Previous and Next slide; dots are labelled Slide 1, Slide 2 and so on. Each slide reads as "n of m".
 - The track is a polite live region, so slide changes are announced.
 - Motion: peek travels as a scrolling row with blur while it moves fast; a mouse drag coasts after release and stretches like a rubber band past either end, then eases back; touch scrolls natively with snapping. Held arrow keys take short moves that keep up with key repeat. Buttons and dots move the thumb in the direction of travel. The deck throws the top card to the back, or drags it away. At Instant every move jumps.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-carousel-gap` | Space between slides in the peek look | 12px |
+| `--ruby-carousel-slide-width` | Width of each slide (peek) or card (deck) | `min(72cqw, 280px)` / `min(220px, 70%)` |
+| `--ruby-carousel-radius` | Corner radius of the dot tray and its thumb | `--r` (pill) |
+| `--ruby-carousel-font-size` | Size of the slide counter | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

@@ -2,6 +2,9 @@
 @use '../../../../styles/interactions';
 @use '../../../../styles/text';
 
+// Public knobs (docs/restyling.md): --ruby-table-of-contents-padding, -radius, -font-size (top-level
+// links). Each is only read, with today's value as the fallback, so an unset knob changes nothing.
+
 .ruby-toc {
   display: block;
   min-width: 0;
@@ -32,10 +35,10 @@
   position: relative;
   z-index: 1;
   display: block;
-  padding: 5px 12px;
-  border-radius: 10px;
+  padding: 5px var(--ruby-table-of-contents-padding, 12px);
+  border-radius: var(--ruby-table-of-contents-radius, 10px);
   color: var(--fg-3);
-  font: var(--weight) 13px var(--font);
+  font: var(--weight) var(--ruby-table-of-contents-font-size, 13px) var(--font);
   text-decoration: none;
   outline-offset: calc(-1 * var(--focus-width));
   transition: color var(--t-hover) var(--ease-out);
@@ -59,7 +62,7 @@
 .ruby-toc-thumb {
   z-index: 0;
   overflow: visible;
-  border-radius: 10px;
+  border-radius: var(--ruby-table-of-contents-radius, 10px);
 
   &::before {
     content: '';
@@ -87,7 +90,7 @@
   .ruby-toc-link {
     --gutter: 8px;
     margin-left: var(--gutter);
-    padding-left: 12px;
+    padding-left: var(--ruby-table-of-contents-padding, 12px);
     &[data-level='2'] { --gutter: 20px; }
     &[data-read] { color: var(--fg); }
 

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RubyButtonImports, RubyCodeBlock } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
+import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 import { INSTALL, REQUIREMENTS, STYLES } from '../../kit/doc-content';
 import { ScPage } from '../../kit/kit';
 
@@ -40,7 +41,7 @@ export class InstallationPage {
   protected readonly styles = STYLES;
   protected readonly requirements = REQUIREMENTS;
   protected readonly example = `import { Component } from '@angular/core';
-import { RubyButtonImports } from '@reazndev/ruby-ui';
+import { RubyButtonImports } from '@reazndev/ruby-ui/actions';
 
 @Component({
   selector: 'app-save',

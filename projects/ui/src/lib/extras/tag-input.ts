@@ -13,6 +13,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
+import { provideValueAccessor } from '../choice/form-control';
 import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
@@ -20,6 +21,7 @@ import { rubyPlus } from '../icons/icons';
 import { RUBY_COMBO_IMPORTS, RubyChipField } from '../pickers/combo-parts';
 import { RubyPickOption, rankOptions } from '../pickers/option';
 import { RubyAnnouncer } from '../services/announcer';
+import { injectRubyLabels } from '../services/labels';
 
 /** Characters that end a tag when typed or pasted. */
 const SEPARATORS = /[,;\n\t]+/;
@@ -35,12 +37,14 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
  * there nudges the existing chip instead. Chips scale in, glide (rubyLayout) and play out.
  *
  *   <ruby-tag-input [(value)]="tags" [suggestions]="known" placeholder="Add tag" aria-label="Tags" />
+ *   <ruby-tag-input formControlName="tags" aria-label="Tags" />
  */
 @Component({
   selector: 'ruby-tag-input',
   imports: [RUBY_COMBO_IMPORTS, RubyChip, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [provideValueAccessor(() => RubyTagInput)],
   host: { class: 'ruby-tag-input' },
   template: `
     <ruby-field
@@ -50,13 +54,13 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       ngpComboboxMultiple
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="picked($event)"
-      [ngpComboboxDisabled]="disabled()"
+      [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement"
       [ngpComboboxDropdownOffset]="offset"
     >
       <div class="ruby-tag-track">
         @for (tag of value(); track tag) {
-          <ruby-chip rubyLayout variant="sunken" [removable]="!disabled()" [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
+          <ruby-chip rubyLayout variant="sunken" [removable]="!isDisabled()" [removeLabel]="labels.removeItem(tag)" (removed)="drop(tag)" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
         }
         <input
           #input
@@ -77,7 +81,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
         @if (shown().length) {
-          <div rubyComboPanel [combo]="cb" [rows]="shown()" [query]="query()"></div>
+          <div rubyComboPanel [rubyShape]="cup" rubyLayer="-2" [combo]="cb" [rows]="shown()" [query]="query()"></div>
         }
       </div>
     </ruby-field>
@@ -85,10 +89,12 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
   styleUrls: ['./tag-input.scss', '../pickers/combobox.scss', '../pickers/pick-panel.scss', '../pickers/multi-select.scss'],
 })
 export class RubyTagInput extends RubyChipField<string> {
+  protected readonly labels = injectRubyLabels();
   readonly value = model<string[]>([]);
+  protected readonly control = this.value;
   /** Known tags offered while typing. Tags already added are left out. */
   readonly suggestions = input<readonly string[]>([]);
-  readonly placeholder = input('Add tag');
+  readonly placeholder = input(this.labels.tagPlaceholder);
 
   /** The matching suggestions, best first, then the typed text as a new tag. */
   protected readonly shown = computed<RubyPickOption<string>[]>(() => {
@@ -101,7 +107,7 @@ export class RubyTagInput extends RubyChipField<string> {
       q,
     );
     const isNew = q && !tags.some((t) => same(t, q)) && !known.some((o) => same(o.value, q));
-    return isNew && this.suggestions().length ? [...known, { value: q, label: q, icon: rubyPlus, hint: 'New' }] : known;
+    return isNew && this.suggestions().length ? [...known, { value: q, label: q, icon: rubyPlus, hint: this.labels.tagNew }] : known;
   });
 
   private readonly combobox = viewChild.required(NgpCombobox);
@@ -133,15 +139,15 @@ export class RubyTagInput extends RubyChipField<string> {
         this.nudge(at);
         continue;
       }
-      this.value.update((list) => [...list, tag]);
-      this.announcer.polite(`Added ${tag}`);
+      this.commit([...this.value(), tag]);
+      this.announcer.polite(this.labels.tagAdded(tag));
     }
   }
 
   protected override drop(tag: string): void {
-    if (this.disabled()) return;
+    if (this.isDisabled()) return;
     super.drop(tag);
-    this.announcer.polite(`Removed ${tag}`);
+    this.announcer.polite(this.labels.tagRemoved(tag));
   }
 
   /** A comma (typed, or from a phone keyboard that sends no key name) ends the tag before it. */

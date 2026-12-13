@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySettingsImports, RubyAppearanceSettings, RubySaveBar, RubySwitch } from '@reazndev/ruby-ui';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySettingsImports, RubyAppearanceSettings, RubySaveBar } from '@reazndev/ruby-ui/patterns';
 import { ScAuthForm, ScAuthStep } from '../../pages/blocks/auth-form';
-import { ScOnboardingChecklist, ScOnboardingStep } from '../../pages/blocks/onboarding-checklist';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
 import { MUTED } from './muted';
@@ -59,34 +59,6 @@ export class SettingsPreview {
 export class SaveBarPreview {
   protected readonly digest = signal(false);
   protected readonly saved = signal(false);
-}
-
-const STEPS: ScOnboardingStep[] = [
-  { id: 'project', title: 'Create a project', description: 'A home for the team’s issues.', action: 'Create project', done: true },
-  { id: 'invite', title: 'Invite your team', description: 'Work moves faster together.', action: 'Invite people', done: false },
-  { id: 'github', title: 'Connect GitHub', description: 'Link pull requests to issues.', action: 'Connect', done: false },
-  { id: 'issue', title: 'Write your first issue', description: 'Press C anywhere to start one.', action: 'New issue', done: false },
-];
-
-/** Steps finish one by one: the mark pops, the ring fills and the next step comes up. */
-@Component({
-  selector: 'sc-onboarding-preview',
-  imports: [ScOnboardingChecklist],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<app-onboarding-checklist [steps]="steps()" (start)="complete($event)" />`,
-  styles: ':host { align-self: center; }',
-})
-export class OnboardingPreview {
-  protected readonly steps = signal(STEPS);
-
-  constructor() {
-    fitWidth(360, 0.66);
-    previewLoop([1, 2, 3, 4].map((n) => () => this.steps.set(STEPS.map((step, i) => ({ ...step, done: i < n })))));
-  }
-
-  protected complete(selected: ScOnboardingStep): void {
-    this.steps.update((steps) => steps.map((step) => step === selected ? { ...step, done: true } : step));
-  }
 }
 
 @Component({

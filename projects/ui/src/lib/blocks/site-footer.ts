@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@a
 import { RubyLink } from '../actions/link';
 import { RubyAppearanceSettings } from '../patterns/appearance/appearance';
 import { RubyBlock, RubyBlockLayout } from './block';
+import { injectRubyLabels } from '../services/labels';
 
 export interface RubyFooterLink {
   readonly label: string;
@@ -32,7 +33,7 @@ export interface RubyFooterColumn {
     <footer class="ruby-footer-inner">
       <ruby-block class="ruby-footer-top" [layout]="layout()" align="start">
         <div rubyBlockHead class="ruby-footer-brand"><ng-content select="[rubyFooterBrand]" /></div>
-        <nav class="ruby-footer-cols" aria-label="Footer">
+        <nav class="ruby-footer-cols" [attr.aria-label]="labels.footer">
           @for (col of columns(); track col.heading) {
             <div class="ruby-footer-col">
               <h3>{{ col.heading }}</h3>
@@ -54,6 +55,7 @@ export interface RubyFooterColumn {
   styleUrl: './site-footer.scss',
 })
 export class RubySiteFooter {
+  protected readonly labels = injectRubyLabels();
   readonly columns = input<readonly RubyFooterColumn[]>([]);
   readonly note = input('');
   readonly layout = input<RubyBlockLayout>('aside');

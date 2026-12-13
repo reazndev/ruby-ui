@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { RubySlidingNumber } from '../effects/sliding-number';
 import { RubyShape } from '../foundations/shape';
+import { injectRubyLabels } from '../services/labels';
 
 /** `horizontal` puts the panes side by side; `vertical` stacks them. */
 export type RubySplitPaneOrientation = 'horizontal' | 'vertical';
@@ -95,6 +96,7 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'unit', unit: 'percent', maxi
   styleUrl: './split-pane.scss',
 })
 export class RubySplitPane {
+  private readonly t = injectRubyLabels();
   /** The start pane's share of the space, in percent. */
   readonly size = model(50);
   readonly orientation = input<RubySplitPaneOrientation>('horizontal');
@@ -104,7 +106,7 @@ export class RubySplitPane {
   readonly snaps = input<readonly number[]>([]);
   /** The edge that shows a tick for each snap stop, or `none`. */
   readonly ticks = input<RubySplitPaneTicks>('end');
-  readonly label = input('Resize panes', { alias: 'aria-label' });
+  readonly label = input(this.t.resizePanes, { alias: 'aria-label' });
 
   protected readonly percent = PERCENT;
   protected readonly dragging = signal(false);

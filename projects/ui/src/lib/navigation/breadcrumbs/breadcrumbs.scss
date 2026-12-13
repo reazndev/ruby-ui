@@ -1,13 +1,18 @@
 @use '../../../../styles/shape';
 @use '../../../../styles/text';
 
+// Public knobs (docs/restyling.md): --ruby-breadcrumbs-height (each crumb), -radius, -font-size.
+// Each is only read, with today's value as the fallback, so an unset knob changes nothing and a set
+// one wins at every screen width.
+
 .ruby-breadcrumbs {
-  --crumb-h: var(--h-sm);
+  --tray-pad: 3px;
+  --crumb-h: var(--ruby-breadcrumbs-height, var(--h-sm));
   display: block;
   min-width: 0;
 
   @media (max-width: 639.98px) {
-    --crumb-h: calc(var(--h-lg) - 6px);
+    --crumb-h: var(--ruby-breadcrumbs-height, calc(var(--h-lg) - 2 * var(--tray-pad)));
   }
 }
 
@@ -22,8 +27,8 @@
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  padding: 3px;
-  border-radius: var(--r);
+  padding: var(--tray-pad);
+  border-radius: var(--ruby-breadcrumbs-radius, calc(var(--r) + var(--tray-pad)));
   list-style: none;
 }
 
@@ -42,10 +47,10 @@
   height: var(--crumb-h);
   padding: 0 8px;
   border: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-breadcrumbs-radius, var(--r));
   background: none;
   color: var(--fg-3);
-  font: var(--weight) 13px var(--font);
+  font: var(--weight) var(--ruby-breadcrumbs-font-size, 13px) var(--font);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -81,7 +86,7 @@
 
 .ruby-crumbs-hover {
   z-index: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-breadcrumbs-radius, var(--r));
   background: var(--hover-fill);
   transition-property: transform, width, height, opacity;
   &[data-empty] { visibility: visible; opacity: 0; }
@@ -90,7 +95,7 @@
 // A pill: round ends need no shape engine, and items resize while the trail folds.
 .ruby-crumbs-thumb {
   z-index: 0;
-  border-radius: var(--r);
+  border-radius: var(--ruby-breadcrumbs-radius, var(--r));
   background: var(--l-n1-bg);
   box-shadow: var(--l-n1);
 }

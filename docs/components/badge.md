@@ -25,7 +25,7 @@ roll to their new value.
 ## Quick start
 
 ```ts
-import { RubyBadge } from '@reazndev/ruby-ui';
+import { RubyBadge } from '@reazndev/ruby-ui/display';
 // imports: [RubyBadge]
 ```
 
@@ -87,6 +87,17 @@ import { RubyBadge } from '@reazndev/ruby-ui';
   (for example a button's `aria-label`).
 - Colour is not the only cue: status badges also carry a word.
 - Motion: counts roll to the new value and the global speed applies.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-badge-height` | Height and minimum width | 20px |
+| `--ruby-badge-padding` | Left and right padding | 7px |
+| `--ruby-badge-radius` | Corner radius | `--r` (pill) |
+| `--ruby-badge-font-size` | Label size | 11px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

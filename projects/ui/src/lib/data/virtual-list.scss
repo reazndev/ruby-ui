@@ -1,16 +1,19 @@
 // Virtual list. Rows recycle as they scroll, so they never use the shape engine.
+//
+// Public knobs (docs/restyling.md): --ruby-virtual-list-row-radius, -padding, -font-size. Each is
+// only read, with today's value as the fallback. Row height is the `itemSize` input.
 
 @use '../../../styles/interactions';
 
 .ruby-vlist {
-  --row-r: 8px;
+  --row-r: var(--ruby-virtual-list-row-radius, 8px);
   position: relative;
   isolation: isolate;
   display: block;
   min-width: 0;
   height: var(--vlist-h, 320px);
   color: var(--fg-2);
-  font: var(--weight-content) 13px/1.3 var(--font);
+  font: var(--weight-content) var(--ruby-virtual-list-font-size, 13px)/1.3 var(--font);
   font-variant-numeric: tabular-nums;
 }
 
@@ -26,7 +29,7 @@
   gap: 10px;
   box-sizing: border-box;
   height: var(--row-h);
-  padding: 0 12px;
+  padding: 0 var(--ruby-virtual-list-padding, 12px);
   white-space: nowrap;
   transition:
     background-color var(--t-hover) var(--ease-out),
@@ -50,8 +53,9 @@ div.ruby-vlist-viewport { overflow: hidden; }
 }
 
 .ruby-vlist[data-look='well'] {
+  --tray-pad: 6px;
   box-sizing: border-box;
-  padding: 6px;
+  padding: var(--tray-pad);
 
   .ruby-vlist-well {
     position: absolute;
@@ -61,7 +65,7 @@ div.ruby-vlist-viewport { overflow: hidden; }
   }
   .ruby-vlist-viewport {
     --fade: 28px;
-    border-radius: calc(var(--r-card) - 6px);
+    border-radius: calc(var(--r-card) - var(--tray-pad));
   }
   .ruby-vlist-row { border-radius: var(--row-r); }
 }

@@ -153,7 +153,7 @@ export class RubyCursor {
     const control = el?.closest(INTERACTIVE);
     const inside = (n: Element | null | undefined) => (n && this.region.contains(n) ? n : null);
     let state: CursorState = 'idle';
-    let target: Element | null = null;
+    let target: Element | null;
     if ((target = inside(text))) state = 'caret';
     else if ((target = inside(labelled))) state = 'label';
     else if ((target = inside(control))) state = 'hover';

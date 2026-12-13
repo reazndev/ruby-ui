@@ -41,18 +41,20 @@ export class RubyCollapsibleTrigger {}
  * look sits at zero specificity so a component with its own trigger (reasoning) restyles it freely.
  */
 export const RUBY_DISCLOSURE_STYLES = `
+  /* Public knobs (docs/restyling.md): --ruby-collapsible-padding, -gap, -radius, -font-size, on the
+     trigger. Each is only read, with today's value as the fallback, so an unset knob changes nothing. */
   :where(.ruby-collapsible-trigger) {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--ruby-collapsible-gap, 6px);
     /* The pill's padding hangs into the margin so the label lines up with the content. */
-    margin-left: -8px;
-    padding: 6px 8px;
+    margin-left: calc(-1 * var(--ruby-collapsible-padding, 8px));
+    padding: 6px var(--ruby-collapsible-padding, 8px);
     border: 0;
-    border-radius: var(--r);
+    border-radius: var(--ruby-collapsible-radius, var(--r));
     background: transparent;
     color: var(--fg);
-    font: var(--weight) 14px/1.3 var(--font);
+    font: var(--weight) var(--ruby-collapsible-font-size, 14px)/1.3 var(--font);
     text-align: left;
     cursor: pointer;
     outline: none;

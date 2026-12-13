@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAttachment, RubyModelPicker, RubyPromptComposer, RubySegmented, RubyToggle, rubyPaperclip } from '@reazndev/ruby-ui';
+import { RubyAttachment, RubyModelPicker, RubyPromptComposer } from '@reazndev/ruby-ui/ai';
+import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { rubyPaperclip } from '@reazndev/ruby-ui/icons';
 import { AI_IMPORTS } from '../ai-shared/ai';
 import { EFFORTS, MODELS, ScDemoChat } from '../ai-shared/demo-chat';
 

@@ -27,7 +27,8 @@ quiet pill that stretches and splits as they change.
 ## Quick start
 
 ```ts
-import { RubyIcon, RubyToggleGroupImports, rubyBold, rubyItalic } from '@reazndev/ruby-ui';
+import { RubyToggleGroupImports } from '@reazndev/ruby-ui/choice';
+import { RubyIcon, rubyBold, rubyItalic } from '@reazndev/ruby-ui/icons';
 // imports: [RubyToggleGroupImports, RubyIcon]
 protected readonly marks = signal<string[]>(['bold']);
 protected readonly rubyBold = rubyBold;
@@ -46,7 +47,7 @@ protected readonly rubyItalic = rubyItalic;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-toggle-group` (RubyToggleGroup) | `disabled: boolean = false`<br>`[(value)]: T[] = []` |
+| `ruby-toggle-group` (RubyToggleGroup) | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T[] = []` |
 | `[rubyToggle]` as rubyToggle (RubyToggle) | from primitive: rubyToggle, disabled |
 <!-- api:end -->
 
@@ -107,6 +108,17 @@ There are no variants. The behaviour is fixed:
 - The nearest option is always hovered, so there are no dead zones between options.
 - Labels stay still as adjacent selected options join into one pill. Turning an option off
   splits the pill. Timings follow the global speed.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-toggle-group-height` | Height of the tray; the options fill it less 3px each side | `--h-md` (34px) |
+| `--ruby-toggle-group-padding` | Left and right padding of each option | 12px |
+| `--ruby-toggle-group-radius` | Corner radius of the options and fused pill; the tray adds 3px | `--r` (pill) |
+| `--ruby-toggle-group-font-size` | Option label size | 13px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

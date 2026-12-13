@@ -13,8 +13,9 @@ import { NgpSeparator } from 'ng-primitives/separator';
   hostDirectives: [{ directive: NgpSeparator, inputs: ['ngpSeparatorOrientation: orientation'] }],
   host: { class: 'ruby-separator' },
   styles: `
+    /* Public knob (docs/restyling.md): --ruby-separator-color, read with today's value as the fallback. */
     .ruby-separator {
-      --sep-line: var(--row-line);
+      --sep-line: var(--ruby-separator-color, var(--row-line));
       flex: none;
       align-self: stretch;
       display: block;

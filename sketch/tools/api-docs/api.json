@@ -1,0 +1,9140 @@
+{
+ "out": [
+  {
+   "file": "actions/button-group.ts",
+   "cls": "RubyButtonGroup",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-button-group'"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyButtonGroupVariant",
+     "args": [
+      "'secondary'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "actions/button-surface.ts",
+   "cls": "RubyButtonFace",
+   "kind": "Directive",
+   "meta": {},
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "actions/button-surface.ts",
+   "cls": "RubyButtonSurface",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "RubyButtonSize",
+     "args": [
+      "'md'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonFace"
+  },
+  {
+   "file": "actions/button-surface.ts",
+   "cls": "RubyButtonBody",
+   "kind": "Component",
+   "meta": {
+    "selector": "'span[rubyButtonBody]'"
+   },
+   "members": [
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "iconEnd",
+     "fn": "input",
+     "type": "RubyIconData | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "morph",
+     "fn": "input",
+     "type": "'ease' | 'spring'",
+     "args": [
+      "'ease'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "actions/button.ts",
+   "cls": "RubyButtonBase",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyButtonVariant",
+     "args": [
+      "'secondary'"
+     ],
+     "doc": "primary = ruby pillow cap, secondary = quiet fill, float = popup paint over media, ghost = hover fill only, danger = red pillow cap."
+    },
+    {
+     "name": "type",
+     "fn": "input",
+     "type": "'button' | 'submit' | 'reset'",
+     "args": [
+      "'button'"
+     ],
+     "doc": "`type` on a <button>; ignored on links."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonSurface"
+  },
+  {
+   "file": "actions/button.ts",
+   "cls": "RubyButton",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubyButton], a[rubyButton]'",
+    "exportAs": "'rubyButton'",
+    "hostDirectives": "[{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RubyShape]"
+   },
+   "members": [
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Leading icon."
+    },
+    {
+     "name": "iconEnd",
+     "fn": "input",
+     "type": "RubyIconData | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Trailing icon."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonBase"
+  },
+  {
+   "file": "actions/button.ts",
+   "cls": "RubyIconButton",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubyIconButton], a[rubyIconButton]'",
+    "exportAs": "'rubyIconButton'",
+    "hostDirectives": "[{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }, RubyShape]"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyButtonVariant",
+     "args": [
+      "'ghost'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "icon",
+     "fn": "input!",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "round",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "A circle instead of a G2 square."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonBase"
+  },
+  {
+   "file": "actions/copy-button.ts",
+   "cls": "RubyCopyButton",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubyCopyButton]'",
+    "exportAs": "'rubyCopyButton'",
+    "hostDirectives": "[{ directive: NgpButton, inputs: ['disabled'] }, RubyShape]"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "Extract<RubyButtonVariant, 'ghost' | 'secondary'> | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Overrides the paint the content picks: ghost when icon-only, secondary (quiet) with text."
+    },
+    {
+     "name": "announce",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Copied'"
+     ],
+     "doc": "Announced to screen readers after copying."
+    },
+    {
+     "name": "copiedLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Copied'"
+     ],
+     "doc": "The label shown while copied, when the button has text."
+    },
+    {
+     "name": "copiedChange",
+     "fn": "output",
+     "type": "boolean",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonSurface"
+  },
+  {
+   "file": "actions/fab.ts",
+   "cls": "RubyFab",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubyFab]'",
+    "hostDirectives": "[{ directive: NgpButton, inputs: ['disabled'] }, RubyShape]"
+   },
+   "members": [
+    {
+     "name": "icon",
+     "fn": "input!",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "scrollTarget",
+     "fn": "input",
+     "type": "HTMLElement | null",
+     "args": [
+      "null"
+     ],
+     "doc": "The element that scrolls; the window when null."
+    },
+    {
+     "name": "tucked",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": "Folded into a circle; updated automatically as `scrollTarget` scrolls."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonFace"
+  },
+  {
+   "file": "actions/hold-button.ts",
+   "cls": "RubyHoldButton",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubyHoldButton]'",
+    "exportAs": "'rubyHoldButton'",
+    "hostDirectives": "[{ directive: NgpButton, inputs: ['disabled'] }, RubyShape]"
+   },
+   "members": [
+    {
+     "name": "duration",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "1200"
+     ],
+     "doc": "Hold time at speed ×1, in ms; scales with the motion speed."
+    },
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "confirmLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Confirm'"
+     ],
+     "doc": "Label of the confirm step at Instant speed."
+    },
+    {
+     "name": "confirm",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonSurface"
+  },
+  {
+   "file": "actions/link.ts",
+   "cls": "RubyLink",
+   "kind": "Component",
+   "meta": {
+    "selector": "'a[rubyLink]'"
+   },
+   "members": [
+    {
+     "name": "external",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "actions/split-button.ts",
+   "cls": "RubySplitButton",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-split-button'"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyButtonGroupVariant",
+     "args": [
+      "'primary'"
+     ],
+     "doc": "primary (default) or secondary quiet fill, as on a button group."
+    },
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "RubyButtonSize",
+     "args": [
+      "'md'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "menu",
+     "fn": "input!",
+     "type": "NgpOverlayContent<unknown>",
+     "args": [],
+     "doc": "The menu template, a `<ruby-menu>`."
+    },
+    {
+     "name": "menuLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'More options'"
+     ],
+     "doc": "Accessible name of the toggle."
+    },
+    {
+     "name": "action",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": "The main action was clicked."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "actions/toggle-button.ts",
+   "cls": "RubyToggleButton",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubyToggleButton]'",
+    "exportAs": "'rubyToggleButton'",
+    "hostDirectives": "[ { directive: NgpToggle, inputs: ['ngpToggleSelected: selected', 'ngpToggleDisabled: disabled'], outputs: ['ngpToggleSelectedChange: selectedChange'], }, RubyShape, ]"
+   },
+   "members": [
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "iconOn",
+     "fn": "input",
+     "type": "RubyIconData | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Icon while selected; morphs from `icon`."
+    },
+    {
+     "name": "iconOnly",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Square icon-only button; give it an `aria-label`."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonSurface"
+  },
+  {
+   "file": "actions/toolbar-tip.ts",
+   "cls": "RubyToolbarTip",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-toolbar-tip'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "actions/toolbar.ts",
+   "cls": "RubyToolbarItem",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyToolbarItem]'",
+    "hostDirectives": "[{ directive: NgpRovingFocusItem, inputs: ['ngpRovingFocusItemDisabled: rubyToolbarItemDisabled'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "actions/toolbar.ts",
+   "cls": "RubyToolbar",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-toolbar'",
+    "hostDirectives": "[{ directive: NgpToolbar, inputs: ['ngpToolbarOrientation: orientation'] }, RubyShape]"
+   },
+   "members": [
+    {
+     "name": "surface",
+     "fn": "input",
+     "type": "RubyBarSurface",
+     "args": [
+      "'well'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "tooltips",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Slide one tooltip between items with an accessible label."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/attachment.ts",
+   "cls": "RubyAttachment",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-attachment'"
+   },
+   "members": [
+    {
+     "name": "name",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "removed",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/message.ts",
+   "cls": "RubyMessage",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-message'",
+    "hostDirectives": "[NgpThreadMessage]"
+   },
+   "members": [
+    {
+     "name": "from",
+     "fn": "input",
+     "type": "RubyMessageFrom",
+     "args": [
+      "'assistant'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "streaming",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/message.ts",
+   "cls": "RubyMessageButtons",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-message-buttons'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/message.ts",
+   "cls": "RubyMessageActions",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-message-actions'"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyMessageActionsLook",
+     "args": [
+      "'tray'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "actions",
+     "fn": "input",
+     "type": "readonly RubyMessageAction[]",
+     "args": [
+      "['copy', 'retry', 'rate']"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "text",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "What Copy puts on the clipboard."
+    },
+    {
+     "name": "rating",
+     "fn": "model",
+     "type": "'up' | 'down' | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "retry",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "edit",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/model-picker.ts",
+   "cls": "RubyModelPicker",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-model-picker'"
+   },
+   "members": [
+    {
+     "name": "models",
+     "fn": "input!",
+     "type": "readonly RubyPickOption<M>[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "model",
+     "fn": "model",
+     "type": "M | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "efforts",
+     "fn": "input",
+     "type": "readonly RubyPickOption<E>[]",
+     "args": [
+      "[]"
+     ],
+     "doc": "Effort levels, lowest first. Leave empty for models without an effort setting."
+    },
+    {
+     "name": "effort",
+     "fn": "model",
+     "type": "E | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Model'"
+     ],
+     "doc": "Accessible name of the trigger and the model list."
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Model'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/prompt-composer.ts",
+   "cls": "RubyPromptComposer",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-prompt-composer'",
+    "exportAs": "'rubyPromptComposer'",
+    "hostDirectives": "[{ directive: NgpPromptComposer, outputs: ['ngpPromptComposerSubmit: send'] }, RubyShape]"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyComposerLayout | 'auto'",
+     "args": [
+      "'auto'"
+     ],
+     "doc": "`auto` follows the composer's width; `tray` or `pill` holds that layout at any width."
+    },
+    {
+     "name": "streaming",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "An answer is streaming: send becomes stop and Enter does nothing."
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Ask anything'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Prompt'"
+     ],
+     "doc": "Accessible name of the text box."
+    },
+    {
+     "name": "stop",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "dictation",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Show the mic button where the browser can transcribe speech."
+    },
+    {
+     "name": "dictationLanguage",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": "BCP 47 language dictation listens for; the page's `lang`, then the browser's, when unset."
+    },
+    {
+     "name": "attach",
+     "fn": "output",
+     "type": "File[]",
+     "args": [],
+     "doc": "Files pasted into or dropped on the composer (a screenshot, say), for the app to attach."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/reasoning.ts",
+   "cls": "RubyReasoning",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-reasoning'"
+   },
+   "members": [
+    {
+     "name": "running",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "seconds",
+     "fn": "input",
+     "type": "number",
+     "args": [],
+     "doc": "How long it thought; measured from `running` when not given."
+    },
+    {
+     "name": "open",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/reasoning.ts",
+   "cls": "RubyToolCall",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-tool-call'"
+   },
+   "members": [
+    {
+     "name": "status",
+     "fn": "input",
+     "type": "RubyToolStatus",
+     "args": [
+      "'running'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/streaming-text.ts",
+   "cls": "RubyStreamingText",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-streaming-text'"
+   },
+   "members": [
+    {
+     "name": "text",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": "Everything received so far. It may grow on every token."
+    },
+    {
+     "name": "streaming",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "While on, new words reveal; turn it off when the stream ends."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/suggestions.ts",
+   "cls": "RubySuggestions",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-suggestions'",
+    "hostDirectives": "[{ directive: RubyStagger, inputs: ['rubyStaggerStep: step'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/suggestions.ts",
+   "cls": "RubySuggestion",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubySuggestion]'",
+    "hostDirectives": "[{ directive: NgpThreadSuggestion, inputs: ['ngpThreadSuggestion: rubySuggestion'] }, RubyShape, RubyInteractive]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "ai/thread.ts",
+   "cls": "RubyThread",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-thread'",
+    "exportAs": "'rubyThread'",
+    "hostDirectives": "[NgpThread]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/block.ts",
+   "cls": "RubyBlockOptions",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "heading",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "eyebrow",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "lede",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "layout",
+     "fn": "input",
+     "type": "RubyBlockLayout",
+     "args": [
+      "'stacked'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "align",
+     "fn": "input",
+     "type": "RubyBlockAlign",
+     "args": [
+      "'center'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/block.ts",
+   "cls": "RubyBlock",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-block'",
+    "hostDirectives": "[RUBY_BLOCK_OPTIONS]"
+   },
+   "members": [
+    {
+     "name": "options",
+     "fn": "input",
+     "type": "RubyBlockOptions",
+     "args": [],
+     "doc": "The settings of the block this section belongs to; without it, the section's own inputs."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/cta-band.ts",
+   "cls": "RubyCtaBand",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-cta-band'",
+    "hostDirectives": "[RUBY_BLOCK_OPTIONS]"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyCtaLook",
+     "args": [
+      "'well'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/hero.ts",
+   "cls": "RubyHero",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-hero'"
+   },
+   "members": [
+    {
+     "name": "align",
+     "fn": "input",
+     "type": "RubyBlockAlign",
+     "args": [
+      "'center'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/pricing.ts",
+   "cls": "RubyPriceTierCard",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-price-tier'"
+   },
+   "members": [
+    {
+     "name": "tier",
+     "fn": "input!",
+     "type": "RubyPriceTier",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "period",
+     "fn": "input",
+     "type": "RubyPricingPeriod",
+     "args": [
+      "'month'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "currency",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'EUR'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "choose",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/pricing.ts",
+   "cls": "RubyPricing",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-pricing'",
+    "hostDirectives": "[RUBY_BLOCK_OPTIONS]"
+   },
+   "members": [
+    {
+     "name": "tiers",
+     "fn": "input!",
+     "type": "readonly RubyPriceTier[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "currency",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'EUR'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "yearlyNote",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "A short note on the yearly option, such as \"−20%\"."
+    },
+    {
+     "name": "period",
+     "fn": "model",
+     "type": "RubyPricingPeriod",
+     "args": [
+      "'month'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "choose",
+     "fn": "output",
+     "type": "RubyPriceTier",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/project-grid.ts",
+   "cls": "RubyProjectGrid",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-project-grid'",
+    "hostDirectives": "[RUBY_BLOCK_OPTIONS]"
+   },
+   "members": [
+    {
+     "name": "projects",
+     "fn": "input!",
+     "type": "readonly RubyProject[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyProjectGridLook",
+     "args": [
+      "'gallery'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "cardWidth",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": "Smallest card width in the `covers` and `index` grids; columns fill the row."
+    },
+    {
+     "name": "filters",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Shows the tag filter chips."
+    },
+    {
+     "name": "linkLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Open project'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "picked",
+     "fn": "model",
+     "type": "string[]",
+     "args": [
+      "[]"
+     ],
+     "doc": "Picked filter tags; empty shows every project."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/quotes.ts",
+   "cls": "RubyLogoStrip",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-logo-strip'",
+    "hostDirectives": "[RUBY_BLOCK_OPTIONS]"
+   },
+   "members": [
+    {
+     "name": "logos",
+     "fn": "input!",
+     "type": "readonly RubyLogo[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "speed",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "32",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/quotes.ts",
+   "cls": "RubyQuotes",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-quotes'",
+    "hostDirectives": "[RUBY_BLOCK_OPTIONS]"
+   },
+   "members": [
+    {
+     "name": "quotes",
+     "fn": "input!",
+     "type": "readonly RubyQuote[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "speed",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "24",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "blocks/site-footer.ts",
+   "cls": "RubySiteFooter",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-site-footer'"
+   },
+   "members": [
+    {
+     "name": "columns",
+     "fn": "input",
+     "type": "readonly RubyFooterColumn[]",
+     "args": [
+      "[]"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "note",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "layout",
+     "fn": "input",
+     "type": "RubyBlockLayout",
+     "args": [
+      "'aside'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "charts/area-chart.ts",
+   "cls": "RubyAreaChart",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-area-chart'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "extends RubyCartesianChart"
+  },
+  {
+   "file": "charts/bar-chart.ts",
+   "cls": "RubyBarChart",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-bar-chart'"
+   },
+   "members": [
+    {
+     "name": "orientation",
+     "fn": "input",
+     "type": "RubyBarOrientation",
+     "args": [
+      "'vertical'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "layout",
+     "fn": "input",
+     "type": "RubyBarLayout",
+     "args": [
+      "'grouped'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "focus",
+     "fn": "input",
+     "type": "number",
+     "args": [],
+     "doc": "The category that carries color and its value while nothing is hovered. By default the last column (the latest on a time axis) or, on horizontal ranked bars, the largest."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyCartesianChart"
+  },
+  {
+   "file": "charts/chart.ts",
+   "cls": "RubyChartBase",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "ariaLabel",
+     "fn": "input",
+     "type": "string | undefined",
+     "args": [
+      "undefined",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "state",
+     "fn": "input",
+     "type": "RubyChartState",
+     "args": [
+      "'ready'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "mini",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Sparkline size: no axes, legend or padding, 120 × 32 by default."
+    },
+    {
+     "name": "format",
+     "fn": "input",
+     "type": "Intl.NumberFormatOptions",
+     "args": [],
+     "doc": "How values read in tooltips, labels and the data table."
+    },
+    {
+     "name": "active",
+     "fn": "model",
+     "type": "number | null",
+     "args": [
+      "null"
+     ],
+     "doc": "The point or mark under the pointer or keyboard focus."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "charts/chart.ts",
+   "cls": "RubyCartesianChart",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "labels",
+     "fn": "input!",
+     "type": "readonly RubyChartLabel[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "series",
+     "fn": "input!",
+     "type": "readonly RubyChartSeries[]",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyChartBase"
+  },
+  {
+   "file": "charts/donut-chart.ts",
+   "cls": "RubyDonutChart",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-donut-chart'"
+   },
+   "members": [
+    {
+     "name": "slices",
+     "fn": "input!",
+     "type": "readonly RubyChartSlice[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Total'"
+     ],
+     "doc": "What the total counts, under the centre value."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyChartBase"
+  },
+  {
+   "file": "charts/frame.ts",
+   "cls": "RubyChartFrame",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-chart-frame'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "charts/line-chart.ts",
+   "cls": "RubyLineChart",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-line-chart'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "extends RubyCartesianChart"
+  },
+  {
+   "file": "choice/check-mark.ts",
+   "cls": "RubyCheckMark",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-check-mark'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "checked",
+     "fn": "input!",
+     "type": "boolean",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "indeterminate",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "bare",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "choice/checkbox.ts",
+   "cls": "RubyCheckbox",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-checkbox'"
+   },
+   "members": [
+    {
+     "name": "checked",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "indeterminate",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "required",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<boolean>"
+  },
+  {
+   "file": "choice/form-control.ts",
+   "cls": "RubyFormControl",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "implements ControlValueAccessor"
+  },
+  {
+   "file": "choice/radio.ts",
+   "cls": "RubyRadioGroup",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-radio-group'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "T | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "orientation",
+     "fn": "input",
+     "type": "NgpOrientation",
+     "args": [
+      "'vertical'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<T | null>"
+  },
+  {
+   "file": "choice/radio.ts",
+   "cls": "RubyRadio",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-radio'",
+    "hostDirectives": "[{ directive: NgpRadioItem, inputs: ['ngpRadioItemValue: value', 'ngpRadioItemDisabled: disabled'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "choice/rating.ts",
+   "cls": "RubyRating",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-rating'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "0"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "count",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "5",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "readonly",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<number>"
+  },
+  {
+   "file": "choice/segmented.ts",
+   "cls": "RubySegmented",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-segmented'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "T | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<T | null>"
+  },
+  {
+   "file": "choice/slider.ts",
+   "cls": "RubySliderBase",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "min",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "0",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "100",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "step",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "1",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": "Accessible name of the thumb (each range thumb adds \"minimum\" or \"maximum\")."
+    },
+    {
+     "name": "valueText",
+     "fn": "input",
+     "type": "(value: number) => string",
+     "args": [],
+     "doc": "What screen readers announce for a value, such as \"Slow\" for 5; the number when unset."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<T>"
+  },
+  {
+   "file": "choice/slider.ts",
+   "cls": "RubySlider",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-slider'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "0"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubySliderBase<number>"
+  },
+  {
+   "file": "choice/slider.ts",
+   "cls": "RubyRangeSlider",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-range-slider'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "[number, number]",
+     "args": [
+      "[0, 100]"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubySliderBase<[number, number]>"
+  },
+  {
+   "file": "choice/switch.ts",
+   "cls": "RubySwitch",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-switch'"
+   },
+   "members": [
+    {
+     "name": "checked",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "required",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<boolean>"
+  },
+  {
+   "file": "choice/toggle-group.ts",
+   "cls": "RubyToggleGroup",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-toggle-group'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "T[]",
+     "args": [
+      "[]"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<T[]>"
+  },
+  {
+   "file": "choice/toggle.ts",
+   "cls": "RubyToggle",
+   "kind": "Component",
+   "meta": {
+    "selector": "'[rubyToggle]'",
+    "exportAs": "'rubyToggle'",
+    "hostDirectives": "[ RubyShape, { directive: NgpToggleGroupItem, inputs: ['ngpToggleGroupItemValue: rubyToggle', 'ngpToggleGroupItemDisabled: disabled'] }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/code-block.ts",
+   "cls": "RubyCodeTokens",
+   "kind": "Component",
+   "meta": {
+    "selector": "'[rubyCodeTokens]'"
+   },
+   "members": [
+    {
+     "name": "tokens",
+     "fn": "input!",
+     "type": "readonly RubyToken[]",
+     "args": [
+      "{ alias: 'rubyCodeTokens' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/code-block.ts",
+   "cls": "RubyCodeBlock",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-code-block'"
+   },
+   "members": [
+    {
+     "name": "code",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "lang",
+     "fn": "input",
+     "type": "RubyCodeLang",
+     "args": [
+      "'ts'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "filename",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "lineNumbers",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "copyable",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/code-frame.ts",
+   "cls": "RubyCodeFrame",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-code-frame'"
+   },
+   "members": [
+    {
+     "name": "filename",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "copy",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": "Text the copy button copies; leave unset for no copy button."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/diff-view.ts",
+   "cls": "RubyDiffView",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-diff'"
+   },
+   "members": [
+    {
+     "name": "diff",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "lang",
+     "fn": "input",
+     "type": "RubyCodeLang",
+     "args": [
+      "'ts'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "filename",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "view",
+     "fn": "input",
+     "type": "RubyDiffLayout",
+     "args": [
+      "'unified'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/relative-time.ts",
+   "cls": "RubyRelativeClock",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/relative-time.ts",
+   "cls": "RubyRelativeTimePipe",
+   "kind": "Pipe",
+   "meta": {
+    "name": "'rubyRelativeTime'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "implements PipeTransform"
+  },
+  {
+   "file": "data/selectable-list.ts",
+   "cls": "RubySelectableList",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-selectable-list'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "T[]",
+     "args": [
+      "[]"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "multiple",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubySelectableLook",
+     "args": [
+      "'check'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/selectable-list.ts",
+   "cls": "RubyOption",
+   "kind": "Component",
+   "meta": {
+    "selector": "'[rubyOption]'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "input!",
+     "type": "T",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/sortable-list.ts",
+   "cls": "RubySortableItem",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'ng-template[rubySortableItem]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/sortable-list.ts",
+   "cls": "RubySortableList",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-sortable-list'"
+   },
+   "members": [
+    {
+     "name": "items",
+     "fn": "model!",
+     "type": "T[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubySortableLook",
+     "args": [
+      "'cards'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "(item: T) => string",
+     "args": [
+      "(item) => String(item)"
+     ],
+     "doc": "The item's name, for the grip's label and the move announcement."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/sparkline.ts",
+   "cls": "RubySparkline",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-sparkline'"
+   },
+   "members": [
+    {
+     "name": "values",
+     "fn": "input!",
+     "type": "readonly number[]",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/table.ts",
+   "cls": "RubyCell",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'ng-template[rubyCell]'"
+   },
+   "members": [
+    {
+     "name": "key",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'rubyCell' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/table.ts",
+   "cls": "RubyTable",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-table'",
+    "hostDirectives": "[{ directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] }]"
+   },
+   "members": [
+    {
+     "name": "data",
+     "fn": "input!",
+     "type": "readonly T[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "columns",
+     "fn": "input!",
+     "type": "readonly RubyColumn<T>[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyTableLook",
+     "args": [
+      "'lines'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "density",
+     "fn": "input",
+     "type": "'regular' | 'compact'",
+     "args": [
+      "'regular'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "narrow",
+     "fn": "input",
+     "type": "RubyTableNarrow",
+     "args": [
+      "'scroll'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "selectable",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "trackBy",
+     "fn": "input",
+     "type": "(index: number, row: T) => unknown",
+     "args": [
+      "(_, row) => row"
+     ],
+     "doc": "Identifies a row across data changes; defaults to the row itself."
+    },
+    {
+     "name": "selection",
+     "fn": "model",
+     "type": "readonly T[]",
+     "args": [
+      "[]"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "sort",
+     "fn": "model",
+     "type": "RubySort | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/timeline.ts",
+   "cls": "RubyTimelineItem",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-timeline-item'"
+   },
+   "members": [
+    {
+     "name": "time",
+     "fn": "input!",
+     "type": "RubyTimeInput",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/timeline.ts",
+   "cls": "RubyTimeline",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-timeline'",
+    "hostDirectives": "[ { directive: RubyStagger, inputs: ['rubyStaggerStep: step'] }, { directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] }, ]"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyTimelineLook",
+     "args": [
+      "'badges'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/tree.ts",
+   "cls": "RubyTree",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-tree'"
+   },
+   "members": [
+    {
+     "name": "nodes",
+     "fn": "input!",
+     "type": "readonly RubyTreeNode[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string",
+     "args": [
+      "''",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "selected",
+     "fn": "model",
+     "type": "RubyTreeNode | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/virtual-list.ts",
+   "cls": "RubyVirtualItem",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'ng-template[rubyVirtualItem]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "data/virtual-list.ts",
+   "cls": "RubyVirtualList",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-virtual-list'",
+    "hostDirectives": "[{ directive: RubyAutoSkeleton, inputs: ['rubySkeleton: loading', 'rubySkeletonDelay', 'rubySkeletonMinDuration', 'rubySkeletonFrom'] }]"
+   },
+   "members": [
+    {
+     "name": "items",
+     "fn": "input!",
+     "type": "readonly T[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "itemSize",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "36"
+     ],
+     "doc": "Row height in px."
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyVirtualListLook",
+     "args": [
+      "'well'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "trackBy",
+     "fn": "input",
+     "type": "(index: number, item: T) => unknown",
+     "args": [
+      "(i) => i"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/accordion.ts",
+   "cls": "RubyAccordion",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-accordion'",
+    "hostDirectives": "[ { directive: NgpAccordion, inputs: ['ngpAccordionType: type', 'ngpAccordionValue: value', 'ngpAccordionCollapsible: collapsible', 'ngpAccordionDisabled: disabled'], outputs: ['ngpAccordionValueChange: valueChange'], }, ]"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyAccordionLook",
+     "args": [
+      "'stack'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/accordion.ts",
+   "cls": "RubyAccordionItem",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-accordion-item'",
+    "hostDirectives": "[{ directive: NgpAccordionItem, inputs: ['ngpAccordionItemValue: value', 'ngpAccordionItemDisabled: disabled'] }]"
+   },
+   "members": [
+    {
+     "name": "title",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "level",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "3"
+     ],
+     "doc": "Heading level of the title row (WAI-ARIA accordion pattern)."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/avatar-group.ts",
+   "cls": "RubyAvatarGroup",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-avatar-group'"
+   },
+   "members": [
+    {
+     "name": "people",
+     "fn": "input",
+     "type": "readonly RubyAvatarPerson[]",
+     "args": [
+      "[]"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "total",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "0",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Everyone in the group; the difference to the people shown becomes the \"+n\" count."
+    },
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "36",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/avatar.ts",
+   "cls": "RubyAvatar",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-avatar'",
+    "hostDirectives": "[NgpAvatar]"
+   },
+   "members": [
+    {
+     "name": "name",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "src",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": "Text shown instead of initials, e.g. `+4` in a group."
+    },
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "36",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "shape",
+     "fn": "input",
+     "type": "'circle' | 'square'",
+     "args": [
+      "'circle'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "status",
+     "fn": "input",
+     "type": "RubyAvatarStatus | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/badge.ts",
+   "cls": "RubyBadge",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-badge'"
+   },
+   "members": [
+    {
+     "name": "count",
+     "fn": "input",
+     "type": "number | undefined, unknown",
+     "args": [
+      "undefined",
+      "{ transform: (v) => (v === undefined || v === null || v === '' ? undefined : numberAttribute(v, 0)), }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "99",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "tone",
+     "fn": "input",
+     "type": "RubyTone",
+     "args": [
+      "'neutral'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/chip.ts",
+   "cls": "RubyChip",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-chip'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyChipVariant",
+     "args": [
+      "'sunken'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "tone",
+     "fn": "input",
+     "type": "RubyTone",
+     "args": [
+      "'neutral'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "removable",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "removeLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Remove'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "removed",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/collapsible.ts",
+   "cls": "RubyCollapsible",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyCollapsible], ruby-collapsible'",
+    "hostDirectives": "[ { directive: NgpCollapsible, inputs: ['ngpCollapsibleOpen: open', 'ngpCollapsibleDefaultOpen: defaultOpen', 'ngpCollapsibleDisabled: disabled'], outputs: ['ngpCollapsibleOpenChange: openChange'], }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/collapsible.ts",
+   "cls": "RubyCollapsibleTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyCollapsibleTrigger]'",
+    "hostDirectives": "[NgpCollapsibleTrigger]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/collapsible.ts",
+   "cls": "RubyCollapsibleContent",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-collapsible-content, [rubyCollapsibleContent]'",
+    "hostDirectives": "[NgpCollapsibleContent, RubyAnimateHeight]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/description-list.ts",
+   "cls": "RubyDescriptionList",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-description-list'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "layout",
+     "fn": "input",
+     "type": "RubyDescriptionLayout",
+     "args": [
+      "'rows'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "surface",
+     "fn": "input",
+     "type": "RubyDescriptionSurface",
+     "args": [
+      "'well'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/list.ts",
+   "cls": "RubyListItem",
+   "kind": "Component",
+   "meta": {
+    "selector": "'[rubyListItem], ruby-list-item'"
+   },
+   "members": [
+    {
+     "name": "selected",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/list.ts",
+   "cls": "RubyList",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-list'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyListLook",
+     "args": [
+      "'plain'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/meter.ts",
+   "cls": "RubyMeter",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-meter'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "0",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "min",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "0",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "100",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "warn",
+     "fn": "input",
+     "type": "number | undefined, unknown",
+     "args": [
+      "undefined",
+      "{ transform: (v) => (v == null ? undefined : numberAttribute(v)) }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "danger",
+     "fn": "input",
+     "type": "number | undefined, unknown",
+     "args": [
+      "undefined",
+      "{ transform: (v) => (v == null ? undefined : numberAttribute(v)) }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyMeterVariant",
+     "args": [
+      "'bar'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "showValue",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "display/progress.ts",
+   "cls": "RubyProgress",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-progress'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "input",
+     "type": "number | null, unknown",
+     "args": [
+      "null",
+      "{ transform: nullableNumber }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "min",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "0",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "100",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyProgressVariant",
+     "args": [
+      "'bar'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "48",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Diameter of the `ring` variant in px."
+    },
+    {
+     "name": "showValue",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/animate-height.ts",
+   "cls": "RubyAnimateHeight",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyAnimateHeight]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/content-swap.ts",
+   "cls": "RubyContentSwap",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-content-swap'"
+   },
+   "members": [
+    {
+     "name": "key",
+     "fn": "input!",
+     "type": "unknown",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "direction",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "1"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "axis",
+     "fn": "input",
+     "type": "'x' | 'y'",
+     "args": [
+      "'x'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "distance",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'12px'"
+     ],
+     "doc": "Travel distance as a CSS length."
+    }
+   ],
+   "exported": true,
+   "ext": "implements OnChanges"
+  },
+  {
+   "file": "effects/in-view.ts",
+   "cls": "RubyInView",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyInView]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/in-view.ts",
+   "cls": "RubyStagger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyStagger]'"
+   },
+   "members": [
+    {
+     "name": "step",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "50",
+      "{ alias: 'rubyStaggerStep' }"
+     ],
+     "doc": "Delay between items in ms at the default speed."
+    },
+    {
+     "name": "target",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''",
+      "{ alias: 'rubyStaggerTarget' }"
+     ],
+     "doc": "A selector for the items, when they are not the host's direct children."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/layout.ts",
+   "cls": "RubyLayout",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyLayout]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/pointer.ts",
+   "cls": "RubyTilt",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyTilt]'"
+   },
+   "members": [
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "8",
+      "{ alias: 'rubyTilt', transform: (v: unknown) => numberAttribute(v, 8) }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/pointer.ts",
+   "cls": "RubySpotlight",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubySpotlight]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/progressive-blur.ts",
+   "cls": "RubyProgressiveBlur",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-progressive-blur'"
+   },
+   "members": [
+    {
+     "name": "side",
+     "fn": "input",
+     "type": "RubyProgressiveBlurSide",
+     "args": [
+      "'bottom'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "blur",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "12"
+     ],
+     "doc": "Blur at the edge, in px."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/sliding-number.ts",
+   "cls": "RubySlidingNumber",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-sliding-number'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "input!",
+     "type": "number",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "format",
+     "fn": "input",
+     "type": "Intl.NumberFormatOptions",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "locale",
+     "fn": "input",
+     "type": "string",
+     "args": [
+      "inject(LOCALE_ID)"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "direction",
+     "fn": "input",
+     "type": "number",
+     "args": [],
+     "doc": "The direction of the next change when the value alone cannot tell, as in a clock that wraps from 59 to 00: 1 rolls up, -1 down, 0 jumps without rolling. Unset follows the value."
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "number",
+     "args": [],
+     "doc": "The largest value, for numbers that wrap: its leading digit caps that column, so minutes (max 59) roll their tens 5 → 0 in one step instead of through 6–9."
+    },
+    {
+     "name": "announce",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Whether changes are announced politely to screen readers. Set to false when another element already exposes the value (a slider thumb, a spinbutton, a split pane divider)."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/styles.ts",
+   "cls": "RubyEffectsStyles",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-effects-styles'"
+   },
+   "members": [],
+   "exported": false,
+   "ext": ""
+  },
+  {
+   "file": "effects/styles.ts",
+   "cls": "RubyEffectsStyleLoader",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": false,
+   "ext": ""
+  },
+  {
+   "file": "effects/text-loop.ts",
+   "cls": "RubyTextLoop",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-text-loop'"
+   },
+   "members": [
+    {
+     "name": "words",
+     "fn": "input!",
+     "type": "readonly string[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "interval",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "2600"
+     ],
+     "doc": "Time each word stays, in ms. Not scaled by the motion speed: it is reading time."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/text-reveal.ts",
+   "cls": "RubyTextReveal",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-text-reveal'"
+   },
+   "members": [
+    {
+     "name": "text",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "step",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "60"
+     ],
+     "doc": "Delay between words in ms at the default speed."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/text-scramble.ts",
+   "cls": "RubyTextScramble",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-text-scramble'"
+   },
+   "members": [
+    {
+     "name": "text",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/text-shimmer.ts",
+   "cls": "RubyTextShimmer",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyTextShimmer]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/view-transitions.ts",
+   "cls": "RubyViewTransitions",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/view-transitions.ts",
+   "cls": "RubyRouteTransition",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyRouteTransition]'"
+   },
+   "members": [
+    {
+     "name": "axis",
+     "fn": "input",
+     "type": "'x' | 'y', 'x' | 'y' | ''",
+     "args": [
+      "'x'",
+      "{ alias: 'rubyRouteTransition', transform: (v) => v || 'x' }"
+     ],
+     "doc": "Axis of travel: `x` for tab-like siblings, `y` for a vertical list of pages."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "effects/view-transitions.ts",
+   "cls": "RubyTransitionName",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyTransitionName]'"
+   },
+   "members": [
+    {
+     "name": "key",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'rubyTransitionName' }"
+     ],
+     "doc": "Key shared by the matching elements on both pages."
+    }
+   ],
+   "exported": true,
+   "ext": "implements OnInit"
+  },
+  {
+   "file": "extras/split-pane.ts",
+   "cls": "RubySplitPane",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-split-pane'"
+   },
+   "members": [
+    {
+     "name": "size",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "50"
+     ],
+     "doc": "The start pane's share of the space, in percent."
+    },
+    {
+     "name": "orientation",
+     "fn": "input",
+     "type": "RubySplitPaneOrientation",
+     "args": [
+      "'horizontal'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "min",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "120",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "The smallest either pane may get, in pixels."
+    },
+    {
+     "name": "snaps",
+     "fn": "input",
+     "type": "readonly number[]",
+     "args": [
+      "[]"
+     ],
+     "doc": "Stops in percent that the divider snaps to, e.g. [25, 50, 75]."
+    },
+    {
+     "name": "ticks",
+     "fn": "input",
+     "type": "RubySplitPaneTicks",
+     "args": [
+      "'end'"
+     ],
+     "doc": "The edge that shows a tick for each snap stop, or `none`."
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Resize panes'",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "extras/tag-input.ts",
+   "cls": "RubyTagInput",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-tag-input'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "string[]",
+     "args": [
+      "[]"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "suggestions",
+     "fn": "input",
+     "type": "readonly string[]",
+     "args": [
+      "[]"
+     ],
+     "doc": "Known tags offered while typing. Tags already added are left out."
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Add tag'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyChipField<string>"
+  },
+  {
+   "file": "feedback/alert.ts",
+   "cls": "RubyAlert",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-alert'"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyAlertVariant",
+     "args": [
+      "'block'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "heading",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyNotice"
+  },
+  {
+   "file": "feedback/auto-skeleton/auto-skeleton.ts",
+   "cls": "RubyAutoSkeleton",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubySkeleton]'",
+    "exportAs": "'rubySkeleton'"
+   },
+   "members": [
+    {
+     "name": "loading",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ alias: 'rubySkeleton', transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "delay",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "150",
+      "{ alias: 'rubySkeletonDelay', transform: numberAttribute }"
+     ],
+     "doc": "Wait this long (ms) before showing bones, so fast loads never flash."
+    },
+    {
+     "name": "minDuration",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "400",
+      "{ alias: 'rubySkeletonMinDuration', transform: numberAttribute }"
+     ],
+     "doc": "Once bones appear, keep them at least this long (ms) so they never blink."
+    },
+    {
+     "name": "from",
+     "fn": "input",
+     "type": "RubySkeletonFrom",
+     "args": [
+      "'top'",
+      "{ alias: 'rubySkeletonFrom' }"
+     ],
+     "doc": "Where the content comes in from when loading ends: a side, or `center` to spread out from the middle."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/auto-skeleton/bones.ts",
+   "cls": "RubyBones",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-bones'",
+    "hostDirectives": "[{ directive: RubyShape, inputs: ['rubyShape'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/banner.ts",
+   "cls": "RubyBanner",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-banner'"
+   },
+   "members": [
+    {
+     "name": "dismissible",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "open",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "true"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyNotice"
+  },
+  {
+   "file": "feedback/empty-state.ts",
+   "cls": "RubyEmptyState",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-empty-state'"
+   },
+   "members": [
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "text",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyEmptyStateVariant",
+     "args": [
+      "'well'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/notice.ts",
+   "cls": "RubyNotice",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "status",
+     "fn": "input",
+     "type": "RubyStatus",
+     "args": [
+      "'info'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/notice.ts",
+   "cls": "RubyNoticeBody",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-notice-body'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input!",
+     "type": "RubyAlertVariant | 'banner'",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "icon",
+     "fn": "input!",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "heading",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/skeleton-styles.ts",
+   "cls": "RubySkeletonStyles",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-skeleton-styles'"
+   },
+   "members": [],
+   "exported": false,
+   "ext": ""
+  },
+  {
+   "file": "feedback/skeleton-styles.ts",
+   "cls": "RubySkeletonStyleLoader",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/skeleton.ts",
+   "cls": "RubySkeleton",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-skeleton'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "shape",
+     "fn": "input",
+     "type": "RubySkeletonShape",
+     "args": [
+      "'text'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/spinner.ts",
+   "cls": "RubySpinner",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-spinner'"
+   },
+   "members": [
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "16",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Width and height in px."
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Loading'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/status-dot.ts",
+   "cls": "RubyStatusDot",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-status-dot'"
+   },
+   "members": [
+    {
+     "name": "status",
+     "fn": "input",
+     "type": "RubyStatus",
+     "args": [
+      "'neutral'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "pulse",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Work in progress: the dot moves."
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/toast/toast-card.ts",
+   "cls": "RubyToastCard",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-toast-card'"
+   },
+   "members": [
+    {
+     "name": "status",
+     "fn": "input",
+     "type": "RubyToastStatus",
+     "args": [
+      "'neutral'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "heading",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "actionLabel",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "closable",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Shows a dismiss button at the end of the pill on hover and keyboard focus."
+    },
+    {
+     "name": "action",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "dismiss",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/toast/toast.ts",
+   "cls": "RubyToast",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-toast'",
+    "hostDirectives": "[NgpToast]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "feedback/toast/toaster.ts",
+   "cls": "RubyToaster",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/field.ts",
+   "cls": "RubyField",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-field'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyFieldVariant",
+     "args": [
+      "'well'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/field.ts",
+   "cls": "RubyInput",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'input[rubyInput]'",
+    "hostDirectives": "[{ directive: NgpInput, inputs: ['id', 'disabled'] }, RubyScrollFade]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/field.ts",
+   "cls": "RubyTextarea",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'textarea[rubyTextarea]'",
+    "hostDirectives": "[{ directive: NgpTextarea, inputs: ['id', 'disabled'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/fieldset.ts",
+   "cls": "RubyFieldset",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-fieldset'"
+   },
+   "members": [
+    {
+     "name": "legend",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "hint",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/file-upload.ts",
+   "cls": "RubyDropzone",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-dropzone'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "accept",
+     "fn": "input",
+     "type": "string[] | undefined, string | string[] | undefined",
+     "args": [
+      "undefined",
+      "{ transform: (v) => (typeof v === 'string' ? v.split(',').map((t) => t.trim()) : v), }"
+     ],
+     "doc": "Accepted types for the dialog and drops: `image/ `, `.pdf`, or a list."
+    },
+    {
+     "name": "multiple",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "maxFileSize",
+     "fn": "input",
+     "type": "number | undefined, unknown",
+     "args": [
+      "undefined",
+      "{ transform: (v) => (v == null ? undefined : numberAttribute(v)) }"
+     ],
+     "doc": "Largest accepted file in bytes."
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyDropzoneVariant",
+     "args": [
+      "'well'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Drop files or browse'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "selected",
+     "fn": "output",
+     "type": "FileList | null",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "rejected",
+     "fn": "output",
+     "type": "NgpFileRejection[]",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/file-upload.ts",
+   "cls": "RubyFileItem",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-file-item'"
+   },
+   "members": [
+    {
+     "name": "name",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "number",
+     "args": [],
+     "doc": "Size in bytes."
+    },
+    {
+     "name": "progress",
+     "fn": "input",
+     "type": "number | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Upload progress from 0 to 1; left out = done."
+    },
+    {
+     "name": "error",
+     "fn": "input",
+     "type": "string | null",
+     "args": [
+      "null"
+     ],
+     "doc": "An error message; shows instead of the size and turns the item red."
+    },
+    {
+     "name": "remove",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/file-upload.ts",
+   "cls": "RubyFileList",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-file-list'",
+    "hostDirectives": "[RubyAnimateHeight]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/form-field.ts",
+   "cls": "RubyFormField",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-form-field'",
+    "hostDirectives": "[NgpFormField]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/form-field.ts",
+   "cls": "RubyLabel",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyLabel]'",
+    "hostDirectives": "[{ directive: NgpLabel, inputs: ['id'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/form-field.ts",
+   "cls": "RubyDescription",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyDescription]'",
+    "hostDirectives": "[{ directive: NgpDescription, inputs: ['id'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/form-field.ts",
+   "cls": "RubyError",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyError]'",
+    "hostDirectives": "[{ directive: NgpError, inputs: ['id', 'ngpErrorValidator: rubyError'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/kbd.ts",
+   "cls": "RubyKbd",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-kbd'"
+   },
+   "members": [
+    {
+     "name": "shortcut",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'keys' }"
+     ],
+     "doc": "The shortcut, e.g. `mod+k`, `shift+enter`, `esc`."
+    },
+    {
+     "name": "platform",
+     "fn": "input",
+     "type": "'auto' | 'apple' | 'other'",
+     "args": [
+      "'auto'"
+     ],
+     "doc": "Which symbols to show; `auto` detects the platform."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/number-field.ts",
+   "cls": "RubyNumberField",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-number-field'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "number | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "min",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "-Infinity",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "Infinity",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "step",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "1",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "largeStep",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "10",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "readonly",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "format",
+     "fn": "input",
+     "type": "Intl.NumberFormatOptions",
+     "args": [],
+     "doc": "How the value shows while not being edited. Defaults to the plain number."
+    },
+    {
+     "name": "buttons",
+     "fn": "input",
+     "type": "RubyNumberFieldButtons",
+     "args": [
+      "'split'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "ariaLabel",
+     "fn": "input",
+     "type": "string | null",
+     "args": [
+      "null",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "decreaseLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Decrease'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "increaseLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Increase'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "implements ControlValueAccessor"
+  },
+  {
+   "file": "fields/otp.ts",
+   "cls": "RubyOtp",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-otp'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "length",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "6",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Number of characters."
+    },
+    {
+     "name": "group",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "3",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Characters per group; a gap separates groups. 0 for no groups."
+    },
+    {
+     "name": "pattern",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'[0-9]'"
+     ],
+     "doc": "A one-character regex each character must match."
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "Shown in empty cells."
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "invalid",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Shows the cells in the danger colour, for a rejected code."
+    },
+    {
+     "name": "busy",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "The code is being checked: the cells close into one bar with a sweeping light and take no input."
+    },
+    {
+     "name": "ariaLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'One-time code'",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "complete",
+     "fn": "output",
+     "type": "string",
+     "args": [],
+     "doc": "Emits the code once every cell is filled."
+    }
+   ],
+   "exported": true,
+   "ext": "implements ControlValueAccessor"
+  },
+  {
+   "file": "fields/password.ts",
+   "cls": "RubyPassword",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'ruby-field[rubyPassword]'",
+    "hostDirectives": "[ { directive: NgpPassword, inputs: ['ngpPasswordVisible: visible', 'ngpPasswordDefaultVisible: defaultVisible'], outputs: ['ngpPasswordVisibleChange: visibleChange'], }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/password.ts",
+   "cls": "RubyPasswordInput",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'input[rubyPasswordInput]'",
+    "hostDirectives": "[{ directive: NgpPasswordInput, inputs: ['id', 'disabled'] }, RubyScrollFade]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "implements DoCheck"
+  },
+  {
+   "file": "fields/password.ts",
+   "cls": "RubyPasswordToggle",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubyPasswordToggle]'",
+    "hostDirectives": "[NgpButton, NgpPasswordToggle, RubyShape]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "extends RubyButtonFace"
+  },
+  {
+   "file": "fields/password.ts",
+   "cls": "RubyPasswordStrength",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-password-strength'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "input",
+     "type": "string | null | undefined",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "minLength",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "12"
+     ],
+     "doc": "The shortest password the form accepts. Pass the same value its validator uses."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/search.ts",
+   "cls": "RubySearch",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'ruby-field[rubySearch]'",
+    "hostDirectives": "[NgpSearch]"
+   },
+   "members": [
+    {
+     "name": "shortcut",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''",
+      "{ alias: 'rubySearch' }"
+     ],
+     "doc": "A shortcut such as `mod+k` that focuses the field from anywhere; empty for none."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "fields/search.ts",
+   "cls": "RubySearchClear",
+   "kind": "Component",
+   "meta": {
+    "selector": "'button[rubySearchClear]'",
+    "hostDirectives": "[NgpButton, NgpSearchClear, RubyShape]"
+   },
+   "members": [
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Clear search'",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyButtonFace"
+  },
+  {
+   "file": "foundations/fuse/fuse.ts",
+   "cls": "RubyFuse",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-fuse'"
+   },
+   "members": [
+    {
+     "name": "items",
+     "fn": "input",
+     "type": "readonly ElementInput[] | string",
+     "args": [
+      "[]"
+     ],
+     "doc": "Items in order: element array or CSS selector queried inside the parent container."
+    },
+    {
+     "name": "on",
+     "fn": "input",
+     "type": "readonly boolean[] | string | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Which items are on: boolean array, CSS selector matched per item, or null for all on."
+    },
+    {
+     "name": "paint",
+     "fn": "input",
+     "type": "RubyFusePaint",
+     "args": [
+      "'control'"
+     ],
+     "doc": "Surface paint: `+1` layer paint (`control`, `quiet`, `float`, `primary`), `well`, `tint`, or `none`."
+    },
+    {
+     "name": "orientation",
+     "fn": "input",
+     "type": "RubyFuseOrientation",
+     "args": [
+      "'auto'"
+     ],
+     "doc": "Stacking axis; `auto` detects horizontal vs vertical from the items' layout."
+    },
+    {
+     "name": "maxGap",
+     "fn": "input",
+     "type": "number",
+     "args": [
+      "Infinity"
+     ],
+     "doc": "Maximum gap (px) between consecutive items that may fuse. `Infinity` bridges layout gaps."
+    },
+    {
+     "name": "seam",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Draws a 1px `--row-line` divider between fused neighbours."
+    },
+    {
+     "name": "origin",
+     "fn": "input",
+     "type": "RubyFuseOrigin",
+     "args": [
+      "'centre'"
+     ],
+     "doc": "Where a run with no neighbours on grows from and folds back to."
+    },
+    {
+     "name": "duration",
+     "fn": "input",
+     "type": "number",
+     "args": [
+      "RUBY_DURATION.move"
+     ],
+     "doc": "Base spring duration in ms at speed ×1 (scaled by `RubyMotion`)."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "foundations/indicator/indicator.ts",
+   "cls": "RubyIndicator",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyIndicator]'",
+    "exportAs": "'rubyIndicator'"
+   },
+   "members": [
+    {
+     "name": "item",
+     "fn": "input",
+     "type": "HTMLElement | ElementRef<HTMLElement> | null | undefined",
+     "args": [
+      "null",
+      "{ alias: 'rubyIndicator' }"
+     ],
+     "doc": "The active item, or null to hide the thumb."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "foundations/interactions/hover-zone.ts",
+   "cls": "RubyHoverZone",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyHoverZone]'",
+    "exportAs": "'rubyHoverZone'"
+   },
+   "members": [
+    {
+     "name": "items",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'rubyHoverZone' }"
+     ],
+     "doc": "CSS selector for the items inside the group."
+    },
+    {
+     "name": "hotChange",
+     "fn": "output",
+     "type": "HTMLElement | null",
+     "args": [
+      "{ alias: 'rubyHoverZoneChange' }"
+     ],
+     "doc": "The hot item, or null when the pointer leaves the group."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "foundations/interactions/interactive.ts",
+   "cls": "RubyInteractive",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyInteractive]'"
+   },
+   "members": [
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ alias: 'rubyInteractiveDisabled', transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "foundations/motion/motion.ts",
+   "cls": "RubyMotion",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "foundations/shape/animator.ts",
+   "cls": "RubyShapeAnimator",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "foundations/shape/layer.ts",
+   "cls": "RubyLayer",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyLayer]'"
+   },
+   "members": [
+    {
+     "name": "layer",
+     "fn": "input!",
+     "type": "RubyLayerLevel, unknown",
+     "args": [
+      "{ alias: 'rubyLayer', transform: (v) => Math.max(-2, Math.min(1, Math.round(numberAttribute(v, 0)))) as RubyLayerLevel, }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "paint",
+     "fn": "input",
+     "type": "RubyPaint",
+     "args": [
+      "'float'",
+      "{ alias: 'rubyPaint' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "foundations/shape/shape.ts",
+   "cls": "RubyShape",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyShape]'",
+    "exportAs": "'rubyShape'"
+   },
+   "members": [
+    {
+     "name": "kind",
+     "fn": "input",
+     "type": "ShapeKind | string | null | undefined",
+     "args": [
+      "''",
+      "{ alias: 'rubyShape' }"
+     ],
+     "doc": "A kind function (tree-shakable) or a name registered with `provideShapeKinds()`. Empty = rect."
+    },
+    {
+     "name": "target",
+     "fn": "input",
+     "type": "ElementInput",
+     "args": [
+      "null",
+      "{ alias: 'rubyShapeTarget' }"
+     ],
+     "doc": "The element the kind measures: the corner button, the active tab, the badge."
+    },
+    {
+     "name": "targets",
+     "fn": "input",
+     "type": "readonly ElementInput[]",
+     "args": [
+      "[]",
+      "{ alias: 'rubyShapeTargets' }"
+     ],
+     "doc": "The elements a group or bridge kind joins, in order."
+    }
+   ],
+   "exported": true,
+   "ext": "implements RubyDrawable"
+  },
+  {
+   "file": "foundations/theme/theme.ts",
+   "cls": "RubyTheme",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "gradient/gradient.ts",
+   "cls": "RubyGradient",
+   "kind": "Component",
+   "meta": {
+    "selector": "'canvas[rubyGradient]'"
+   },
+   "members": [
+    {
+     "name": "colors",
+     "fn": "input",
+     "type": "readonly string[]",
+     "args": [
+      "GRADIENT_DEFAULTS.colors"
+     ],
+     "doc": "Token names or CSS colors from the ground to the brightest light, 2 to 8 of them."
+    },
+    {
+     "name": "grain",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "GRADIENT_DEFAULTS.grain",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Fine film grain at device-pixel size, 0 to 1."
+    },
+    {
+     "name": "resolution",
+     "fn": "input",
+     "type": "number | undefined, number | string | null | undefined",
+     "args": [
+      "undefined",
+      "{ transform: optionalNumber }"
+     ],
+     "doc": "Optional cap on backing pixels per CSS pixel; omit for full device resolution."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "icons/icon-set.ts",
+   "cls": "RubyIconSet",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "icons/icon-state.ts",
+   "cls": "RubyIconState",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-icon-state'"
+   },
+   "members": [
+    {
+     "name": "icon",
+     "fn": "input!",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "state",
+     "fn": "input",
+     "type": "RubyIconStatus",
+     "args": [
+      "'idle'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "morph",
+     "fn": "input",
+     "type": "MorphStyle",
+     "args": [
+      "'stagger'"
+     ],
+     "doc": "How the icon morphs between states (see `ruby-icon`)."
+    },
+    {
+     "name": "reaction",
+     "fn": "input",
+     "type": "RubyIconReaction",
+     "args": [],
+     "doc": "The reaction `play()` runs. By default it follows the icon."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "icons/icon.ts",
+   "cls": "RubyIcon",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-icon'"
+   },
+   "members": [
+    {
+     "name": "icon",
+     "fn": "input!",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "morph",
+     "fn": "input",
+     "type": "MorphStyle",
+     "args": [
+      "'ease'"
+     ],
+     "doc": "`ease` uses ease-in-out. The legacy `spring` style uses ease-out. `stagger` eases out each stroke with a short delay between strokes."
+    },
+    {
+     "name": "badge",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Draws the icon inside a raised circle, 2em across."
+    },
+    {
+     "name": "set",
+     "fn": "input",
+     "type": "RubyIconSource",
+     "args": [],
+     "doc": "The icon set to draw from. Unset, the app-wide `RubyIconSet` decides."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/aspect-frame.ts",
+   "cls": "RubyAspectFrame",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-aspect-frame'",
+    "hostDirectives": "[{ directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] }]"
+   },
+   "members": [
+    {
+     "name": "ratio",
+     "fn": "input",
+     "type": "string | number",
+     "args": [
+      "'7/5'"
+     ],
+     "doc": "CSS aspect ratio, e.g. `7/5`, `16/9`, `1`."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/card.ts",
+   "cls": "RubyCardAction",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyCardAction]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/card.ts",
+   "cls": "RubyCard",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-card, [rubyCard]'"
+   },
+   "members": [
+    {
+     "name": "layer",
+     "fn": "input",
+     "type": "-1 | 0, unknown",
+     "args": [
+      "-1",
+      "{ transform: toCardLayer }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "interactive",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "notch",
+     "fn": "input",
+     "type": "RubyCorner",
+     "args": [
+      "'top-right'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "notchTarget",
+     "fn": "input",
+     "type": "HTMLElement | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/scroll-area.ts",
+   "cls": "RubyScrollArea",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-scroll-area'"
+   },
+   "members": [
+    {
+     "name": "orientation",
+     "fn": "input",
+     "type": "'vertical' | 'horizontal'",
+     "args": [
+      "'vertical'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "edge",
+     "fn": "input",
+     "type": "RubyScrollEdge",
+     "args": [
+      "'fade'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "focusable",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Off when something else owns the keyboard (a listbox moving its active option), so the viewport is no tab stop. -1, not none: Chrome makes a scroller without focusable children a tab stop of its own."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/scroll-fade.ts",
+   "cls": "RubyScrollFade",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyScrollFade]'",
+    "exportAs": "'rubyScrollFade'"
+   },
+   "members": [
+    {
+     "name": "axis",
+     "fn": "input",
+     "type": "'x' | 'y', 'x' | 'y' | ''",
+     "args": [
+      "'x'",
+      "{ alias: 'rubyScrollFade', transform: (v) => v || 'x' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "masked",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ alias: 'rubyScrollFadeMask', transform: booleanAttribute }"
+     ],
+     "doc": "Off: measure only, no mask (a scroll area with `edge=\"none\"`)."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/section.ts",
+   "cls": "RubySection",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-section'"
+   },
+   "members": [
+    {
+     "name": "heading",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "description",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "layout",
+     "fn": "input",
+     "type": "'stacked' | 'aside'",
+     "args": [
+      "'stacked'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "'md' | 'sm'",
+     "args": [
+      "'md'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/separator.ts",
+   "cls": "RubySeparator",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-separator'",
+    "hostDirectives": "[{ directive: NgpSeparator, inputs: ['ngpSeparatorOrientation: orientation'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/stack.ts",
+   "cls": "RubyStack",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-stack'"
+   },
+   "members": [
+    {
+     "name": "gap",
+     "fn": "input",
+     "type": "RubySpace, unknown",
+     "args": [
+      "4",
+      "{ transform: toSpace }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "align",
+     "fn": "input",
+     "type": "'stretch' | 'start' | 'center' | 'end'",
+     "args": [
+      "'stretch'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/stack.ts",
+   "cls": "RubyCluster",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-cluster'"
+   },
+   "members": [
+    {
+     "name": "gap",
+     "fn": "input",
+     "type": "RubySpace, unknown",
+     "args": [
+      "3",
+      "{ transform: toSpace }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "align",
+     "fn": "input",
+     "type": "'start' | 'center' | 'end' | 'baseline'",
+     "args": [
+      "'center'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "justify",
+     "fn": "input",
+     "type": "'start' | 'center' | 'end' | 'space-between'",
+     "args": [
+      "'start'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/stack.ts",
+   "cls": "RubyGrid",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-grid'"
+   },
+   "members": [
+    {
+     "name": "gap",
+     "fn": "input",
+     "type": "RubySpace, unknown",
+     "args": [
+      "4",
+      "{ transform: toSpace }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "min",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'240px'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "layout/surface.ts",
+   "cls": "RubySurface",
+   "kind": "Component",
+   "meta": {
+    "selector": "'[rubySurface]'",
+    "hostDirectives": "[ { directive: RubyShape, inputs: ['rubyShape: shape', 'rubyShapeTarget: shapeTarget'] }, { directive: RubyLayer, inputs: ['rubyLayer: rubySurface', 'rubyPaint: paint'] }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/carousel.ts",
+   "cls": "RubySlide",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubySlide]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/carousel.ts",
+   "cls": "RubyCarousel",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-carousel'"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyCarouselLook",
+     "args": [
+      "'peek'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": "Accessible name of the carousel."
+    },
+    {
+     "name": "index",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "0"
+     ],
+     "doc": "The active slide."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/compare.ts",
+   "cls": "RubyBefore",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyBefore]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/compare.ts",
+   "cls": "RubyAfter",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyAfter]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/compare.ts",
+   "cls": "RubyCompare",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-compare'"
+   },
+   "members": [
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string",
+     "args": [
+      "'Compare'"
+     ],
+     "doc": "Accessible name of the handle."
+    },
+    {
+     "name": "ratio",
+     "fn": "input",
+     "type": "string | number",
+     "args": [
+      "'3/2'"
+     ],
+     "doc": "CSS aspect ratio of the frame."
+    },
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "50"
+     ],
+     "doc": "How much of the before image shows, 0–100."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/image.ts",
+   "cls": "RubyImage",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-image'"
+   },
+   "members": [
+    {
+     "name": "src",
+     "fn": "input",
+     "type": "string",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "alt",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "ratio",
+     "fn": "input",
+     "type": "string | number",
+     "args": [
+      "'7/5'"
+     ],
+     "doc": "CSS aspect ratio, e.g. `7/5`, `16/9`, `1`."
+    },
+    {
+     "name": "lazy",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/lightbox.ts",
+   "cls": "RubyLightbox",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyLightbox]'",
+    "exportAs": "'rubyLightbox'"
+   },
+   "members": [
+    {
+     "name": "src",
+     "fn": "input",
+     "type": "string",
+     "args": [
+      "''",
+      "{ alias: 'rubyLightbox' }"
+     ],
+     "doc": "The full-size source; empty uses the thumbnail's."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/lightbox.ts",
+   "cls": "RubyLightboxGroup",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyLightboxGroup]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/lightbox.ts",
+   "cls": "RubyLightboxView",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-lightbox-view'",
+    "hostDirectives": "[NgpDialogOverlay]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/marquee.ts",
+   "cls": "RubyMarquee",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-marquee'"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyMarqueeLook",
+     "args": [
+      "'strip'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "speed",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "40",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Pixels per second at the default speed; the global speed scales it."
+    },
+    {
+     "name": "reverse",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Travel right instead of left."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "media/video.ts",
+   "cls": "RubyVideo",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-video'"
+   },
+   "members": [
+    {
+     "name": "src",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "poster",
+     "fn": "input",
+     "type": "string",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": "Accessible name of the video."
+    },
+    {
+     "name": "ratio",
+     "fn": "input",
+     "type": "string | number",
+     "args": [
+      "'16/9'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "loop",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/breadcrumbs/breadcrumbs.ts",
+   "cls": "RubyBreadcrumbs",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-breadcrumbs'"
+   },
+   "members": [
+    {
+     "name": "items",
+     "fn": "input!",
+     "type": "readonly RubyCrumb[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "4"
+     ],
+     "doc": "Most crumbs shown, the current page included; the middle folds into a menu."
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Breadcrumb'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "navigate",
+     "fn": "output",
+     "type": "RubyCrumb",
+     "args": [],
+     "doc": "Emits the crumb that was clicked, for router navigation."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/instant-nav/instant-nav.ts",
+   "cls": "RubyInstantNavPreloading",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "implements PreloadingStrategy"
+  },
+  {
+   "file": "navigation/instant-nav/instant-nav.ts",
+   "cls": "RubyInstantNav",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/instant-nav/instant-nav.ts",
+   "cls": "RubyInstantNavLinks",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/instant-nav/nav-cache.ts",
+   "cls": "RubyNavCache",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/nav-menu/nav-menu.ts",
+   "cls": "RubyNavContent",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'ng-template[rubyNavContent]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/nav-menu/nav-menu.ts",
+   "cls": "RubyNavItem",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'ruby-nav-item'"
+   },
+   "members": [
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "value",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "href",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "current",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Marks the link of the current page."
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/nav-menu/nav-menu.ts",
+   "cls": "RubyNavLink",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyNavLink]'",
+    "hostDirectives": "[{ directive: NgpNavigationMenuLink, inputs: ['ngpNavigationMenuLinkActive: current'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/nav-menu/nav-menu.ts",
+   "cls": "RubyNavScope",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyNavScope]'",
+    "exportAs": "'rubyNavScope'"
+   },
+   "members": [
+    {
+     "name": "item",
+     "fn": "input!",
+     "type": "RubyNavItem | null",
+     "args": [
+      "{ alias: 'rubyNavScope' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/nav-menu/nav-menu.ts",
+   "cls": "RubyNavMenu",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-nav-menu'",
+    "hostDirectives": "[{ directive: NgpNavigationMenu, inputs: ['ngpNavigationMenuValue: value'], outputs: ['ngpNavigationMenuValueChange: valueChange'] }]"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyNavMenuVariant",
+     "args": [
+      "'slide'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/pagination/pagination.ts",
+   "cls": "RubyPagination",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-pagination'",
+    "hostDirectives": "[ { directive: NgpPagination, inputs: ['ngpPaginationPage: page', 'ngpPaginationPageCount: pageCount', 'ngpPaginationDisabled: disabled'], outputs: ['ngpPaginationPageChange: pageChange'], }, ]"
+   },
+   "members": [
+    {
+     "name": "size",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "7"
+     ],
+     "doc": "Most page slots shown, gaps included."
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Pagination'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/sidebar/sidebar.ts",
+   "cls": "RubySidebarSection",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-sidebar-section'"
+   },
+   "members": [
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "open",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "true"
+     ],
+     "doc": "Open by default; two-way bindable."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/sidebar/sidebar.ts",
+   "cls": "RubySidebarItem",
+   "kind": "Component",
+   "meta": {
+    "selector": "'a[rubySidebarItem], button[rubySidebarItem]'",
+    "hostDirectives": "[RubyInteractive]"
+   },
+   "members": [
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "keywords",
+     "fn": "input",
+     "type": "readonly string[]",
+     "args": [
+      "[]"
+     ],
+     "doc": "Additional names or phrases that find this destination."
+    },
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "badge",
+     "fn": "input",
+     "type": "string | number",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "active",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/sidebar/sidebar.ts",
+   "cls": "RubySidebarTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubySidebarTrigger]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/sidebar/sidebar.ts",
+   "cls": "RubySidebar",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-sidebar'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "collapsed",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "collapsible",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Shows the collapse toggle on wide screens. Turn it off when the items have no icons, so the rail would be empty."
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Sidebar'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "query",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "Filter by destination, related terms, keywords or section name."
+    },
+    {
+     "name": "mobile",
+     "fn": "input",
+     "type": "RubySidebarMobile",
+     "args": [
+      "'drawer'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "open",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": "Whether the phone drawer is open."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/stepper/step-track.ts",
+   "cls": "RubyStepTrack",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-step-track'"
+   },
+   "members": [
+    {
+     "name": "steps",
+     "fn": "input!",
+     "type": "readonly RubyStepTrackStep[]",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/stepper/stepper.ts",
+   "cls": "RubyStep",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-step'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "extends CdkStep"
+  },
+  {
+   "file": "navigation/stepper/stepper.ts",
+   "cls": "RubyStepper",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-stepper'"
+   },
+   "members": [
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Steps'"
+     ],
+     "doc": "Names the row of steps for screen readers."
+    },
+    {
+     "name": "controls",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Shows the Back and Continue buttons under the content."
+    },
+    {
+     "name": "backLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Back'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "nextLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Continue'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "finishLabel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Finish'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "finish",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": "Emits when the user presses Finish on the last step."
+    }
+   ],
+   "exported": true,
+   "ext": "extends CdkStepper"
+  },
+  {
+   "file": "navigation/tabs/tabs.ts",
+   "cls": "RubyTab",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyTab]'",
+    "hostDirectives": "[{ directive: NgpTabButton, inputs: ['ngpTabButtonValue: value', 'ngpTabButtonDisabled: disabled'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/tabs/tabs.ts",
+   "cls": "RubyTabPanel",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyTabPanel]'",
+    "hostDirectives": "[{ directive: NgpTabPanel, inputs: ['ngpTabPanelValue: value'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/tabs/tabs.ts",
+   "cls": "RubyTabList",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-tab-list'",
+    "hostDirectives": "[NgpTabList, RubyShape]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/tabs/tabs.ts",
+   "cls": "RubyTabs",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-tabs'",
+    "hostDirectives": "[ { directive: NgpTabset, inputs: ['ngpTabsetValue: value', 'ngpTabsetActivateOnFocus: activateOnFocus'], outputs: ['ngpTabsetValueChange: valueChange'], }, ]"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyTabsVariant",
+     "args": [
+      "'well'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "fill",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Stretch the frame and the active panel to the height the parent gives the tabs (a flex column)."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/toc/toc-rail.ts",
+   "cls": "RubyTocRail",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'svg[rubyTocRail]'"
+   },
+   "members": [
+    {
+     "name": "links",
+     "fn": "input!",
+     "type": "readonly { el: HTMLElement; level: 1 | 2 }[]",
+     "args": [
+      "{ alias: 'rubyTocRail' }"
+     ],
+     "doc": "The links, in order, with their levels."
+    },
+    {
+     "name": "current",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "-1"
+     ],
+     "doc": "Index of the current link; the fill ends there."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "navigation/toc/toc.ts",
+   "cls": "RubyToc",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-toc'"
+   },
+   "members": [
+    {
+     "name": "items",
+     "fn": "input!",
+     "type": "readonly RubyTocItem[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "scrollRoot",
+     "fn": "input",
+     "type": "HTMLElement | null",
+     "args": [
+      "null"
+     ],
+     "doc": "The element that scrolls; the window when empty."
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'On this page'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyTocLook",
+     "args": [
+      "'thumb'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/dialog.ts",
+   "cls": "RubyDialogTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyDialogTrigger]'",
+    "exportAs": "'rubyDialogTrigger'"
+   },
+   "members": [
+    {
+     "name": "template",
+     "fn": "input!",
+     "type": "TemplateRef<NgpDialogContext>",
+     "args": [
+      "{ alias: 'rubyDialogTrigger' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "closeOnOutsideClick",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ alias: 'rubyDialogTriggerCloseOnOutsideClick', transform: booleanAttribute }"
+     ],
+     "doc": "Close on a click outside the panel. Turn it off for alert dialogs."
+    },
+    {
+     "name": "closed",
+     "fn": "output",
+     "type": "R | undefined",
+     "args": [
+      "{ alias: 'rubyDialogTriggerClosed' }"
+     ],
+     "doc": "Emits the result the dialog closed with."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/dialog.ts",
+   "cls": "RubyDialog",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-dialog'",
+    "hostDirectives": "[{ directive: NgpDialog, inputs: ['ngpDialogRole: role'] }]"
+   },
+   "members": [
+    {
+     "name": "tone",
+     "fn": "input",
+     "type": "'neutral' | 'danger'",
+     "args": [
+      "'neutral'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/dialog.ts",
+   "cls": "RubyDialogTitle",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyDialogTitle]'",
+    "hostDirectives": "[NgpDialogTitle]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/dialog.ts",
+   "cls": "RubyDialogDescription",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyDialogDescription]'",
+    "hostDirectives": "[NgpDialogDescription]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/dialog.ts",
+   "cls": "RubyDialogActions",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyDialogActions]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/dialog.ts",
+   "cls": "RubyDialogClose",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyDialogClose]'"
+   },
+   "members": [
+    {
+     "name": "result",
+     "fn": "input",
+     "type": "unknown",
+     "args": [
+      "undefined",
+      "{ alias: 'rubyDialogClose' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/drawer.ts",
+   "cls": "RubyDrawer",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-drawer'",
+    "hostDirectives": "[NgpDialogOverlay]"
+   },
+   "members": [
+    {
+     "name": "side",
+     "fn": "input",
+     "type": "RubyDrawerSide",
+     "args": [
+      "'bottom'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "snapPoints",
+     "fn": "input",
+     "type": "readonly number[]",
+     "args": [
+      "[1]"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": "The dialog's name when the content has no `rubyDialogTitle`. One of the two is required."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/hover-card.ts",
+   "cls": "RubyHoverCardTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyHoverCardTrigger]'",
+    "hostDirectives": "[ { directive: NgpPreviewCardTrigger, inputs: ['ngpPreviewCardTrigger: rubyHoverCardTrigger', 'ngpPreviewCardTriggerPlacement: rubyHoverCardTriggerPlacement'], }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/hover-card.ts",
+   "cls": "RubyHoverCard",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-hover-card'",
+    "hostDirectives": "[NgpPreviewCard]"
+   },
+   "members": [
+    {
+     "name": "arrow",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyMenuTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyMenuTrigger]'",
+    "exportAs": "'rubyMenuTrigger'",
+    "hostDirectives": "[ { directive: NgpMenuTrigger, inputs: [ 'ngpMenuTrigger: rubyMenuTrigger', 'ngpMenuTriggerPlacement: rubyMenuTriggerPlacement', 'ngpMenuTriggerOffset: rubyMenuTriggerOffset', 'ngpMenuTriggerDisabled: rubyMenuTriggerDisabled', 'ngpMenuTriggerContext: rubyMenuTriggerContext', ], }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubySubmenuTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubySubmenuTrigger]'",
+    "hostDirectives": "[{ directive: NgpSubmenuTrigger, inputs: ['ngpSubmenuTrigger: rubySubmenuTrigger'] }]"
+   },
+   "members": [
+    {
+     "name": "placement",
+     "fn": "input",
+     "type": "NgpPlacement",
+     "args": [
+      "'right-start'",
+      "{ alias: 'rubySubmenuTriggerPlacement' }"
+     ],
+     "doc": "The side the submenu opens on, from a desktop width up."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyContextMenuTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyContextMenuTrigger]'",
+    "hostDirectives": "[ { directive: NgpContextMenuTrigger, inputs: [ 'ngpContextMenuTrigger: rubyContextMenuTrigger', 'ngpContextMenuTriggerDisabled: rubyContextMenuTriggerDisabled', 'ngpContextMenuTriggerContext: rubyContextMenuTriggerContext', ], }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyMenuPanel",
+   "kind": "Directive",
+   "meta": {},
+   "members": [],
+   "exported": false,
+   "ext": ""
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyMenu",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-menu'",
+    "hostDirectives": "[NgpMenu]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "extends RubyMenuPanel"
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyContextMenu",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-context-menu'",
+    "hostDirectives": "[NgpContextMenu]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": "extends RubyMenuPanel"
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyMenuItem",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyMenuItem]'",
+    "hostDirectives": "[ { directive: NgpMenuItem, inputs: ['ngpMenuItemDisabled: disabled', 'ngpMenuItemCloseOnSelect: closeOnSelect'] }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyMenuItemCheckbox",
+   "kind": "Component",
+   "meta": {
+    "selector": "'[rubyMenuItemCheckbox]'",
+    "hostDirectives": "[ { directive: NgpMenuItemCheckbox, inputs: ['ngpMenuItemCheckboxChecked: checked', 'ngpMenuItemCheckboxDisabled: disabled'], outputs: ['ngpMenuItemCheckboxCheckedChange: checkedChange'], }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyMenuItemRadioGroup",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyMenuItemRadioGroup]'",
+    "hostDirectives": "[ { directive: NgpMenuItemRadioGroup, inputs: ['ngpMenuItemRadioGroupValue: value'], outputs: ['ngpMenuItemRadioGroupValueChange: valueChange'], }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/menu.ts",
+   "cls": "RubyMenuItemRadio",
+   "kind": "Component",
+   "meta": {
+    "selector": "'[rubyMenuItemRadio]'",
+    "hostDirectives": "[{ directive: NgpMenuItemRadio, inputs: ['ngpMenuItemRadioValue: value', 'ngpMenuItemRadioDisabled: disabled'] }]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/popover.ts",
+   "cls": "RubyPopoverTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyPopoverTrigger]'",
+    "exportAs": "'rubyPopoverTrigger'",
+    "hostDirectives": "[ { directive: NgpPopoverTrigger, inputs: [ 'ngpPopoverTrigger: rubyPopoverTrigger', 'ngpPopoverTriggerPlacement: rubyPopoverTriggerPlacement', 'ngpPopoverTriggerOffset: rubyPopoverTriggerOffset', 'ngpPopoverTriggerDisabled: rubyPopoverTriggerDisabled', 'ngpPopoverTriggerShowDelay: rubyPopoverTriggerShowDelay', 'ngpPopoverTriggerHideDelay: rubyPopoverTriggerHideDelay', 'ngpPopoverTriggerContext: rubyPopoverTriggerContext', ], outputs: ['ngpPopoverTriggerOpenChange: rubyPopoverTriggerOpenChange'], }, ]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/popover.ts",
+   "cls": "RubyPopover",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-popover'",
+    "hostDirectives": "[NgpPopover]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/tooltip.ts",
+   "cls": "RubyTooltipTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyTooltip]'",
+    "hostDirectives": "[ { directive: NgpTooltipTrigger, inputs: [ 'ngpTooltipTriggerPlacement: rubyTooltipPlacement', 'ngpTooltipTriggerDisabled: rubyTooltipDisabled', 'ngpTooltipTriggerShowDelay: rubyTooltipShowDelay', ], }, ]"
+   },
+   "members": [
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'rubyTooltip' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "kbd",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''",
+      "{ alias: 'rubyTooltipKbd' }"
+     ],
+     "doc": "Shortcut shown after the label, in `ruby-kbd` syntax (`mod+k`, `e`)."
+    },
+    {
+     "name": "description",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''",
+      "{ alias: 'rubyTooltipDescription' }"
+     ],
+     "doc": "A second, quieter line under the label; switches to the rich form."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "overlays/tooltip.ts",
+   "cls": "RubyTooltip",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-tooltip'",
+    "hostDirectives": "[NgpTooltip]"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/appearance/appearance.ts",
+   "cls": "RubyAppearanceSettings",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-appearance-settings'"
+   },
+   "members": [
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyAppearanceLook",
+     "args": [
+      "'tiles'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/command-menu/command-menu.ts",
+   "cls": "RubyCommandOption",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyCommandOption]'"
+   },
+   "members": [
+    {
+     "name": "hit",
+     "fn": "input!",
+     "type": "RubyCommandHit",
+     "args": [
+      "{ alias: 'rubyCommandOption' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "implements Highlightable"
+  },
+  {
+   "file": "patterns/command-menu/command-menu.ts",
+   "cls": "RubyCommandMenu",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-command-menu'",
+    "exportAs": "'rubyCommandMenu'"
+   },
+   "members": [
+    {
+     "name": "commands",
+     "fn": "input!",
+     "type": "readonly RubyCommand[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Search'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "shortcut",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "A shortcut that opens and closes the menu from anywhere, e.g. `mod+k`. Empty for none."
+    },
+    {
+     "name": "recents",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "4"
+     ],
+     "doc": "How many recent picks to list above the commands; 0 turns recents off."
+    },
+    {
+     "name": "storageKey",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'ru-command-recent'"
+     ],
+     "doc": "localStorage key for the recent picks."
+    },
+    {
+     "name": "ran",
+     "fn": "output",
+     "type": "RubyCommand",
+     "args": [],
+     "doc": "Emits each command that ran, primary or secondary."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/command-menu/command-menu.ts",
+   "cls": "RubyCommandTrigger",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyCommandTrigger]'"
+   },
+   "members": [
+    {
+     "name": "menu",
+     "fn": "input!",
+     "type": "RubyCommandMenu",
+     "args": [
+      "{ alias: 'rubyCommandTrigger' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/command-menu/sheet-drag.ts",
+   "cls": "RubySheetDrag",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubySheetDrag]'"
+   },
+   "members": [
+    {
+     "name": "sheet",
+     "fn": "input!",
+     "type": "HTMLElement",
+     "args": [
+      "{ alias: 'rubySheetDrag' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "dismissed",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": "The sheet was dragged away; it is already on its way out."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/hotkeys.ts",
+   "cls": "RubyHotkeys",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/hotkeys.ts",
+   "cls": "RubyHotkey",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyHotkey]'",
+    "exportAs": "'rubyHotkey'"
+   },
+   "members": [
+    {
+     "name": "shortcut",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'rubyHotkey' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "scope",
+     "fn": "input",
+     "type": "string",
+     "args": [
+      "RUBY_GLOBAL_SCOPE",
+      "{ alias: 'rubyHotkeyIn' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/hotkeys.ts",
+   "cls": "RubyHotkeyScope",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyHotkeyScope]'"
+   },
+   "members": [
+    {
+     "name": "name",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'rubyHotkeyScope' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "modal",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ alias: 'rubyHotkeyScopeModal', transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/save-bar/save-bar.ts",
+   "cls": "RubySaveBar",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-save-bar'"
+   },
+   "members": [
+    {
+     "name": "dirty",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "saving",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "note",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Unsaved changes'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "confirmDiscard",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "The first Escape asks before discarding."
+    },
+    {
+     "name": "save",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "discard",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/settings/settings.ts",
+   "cls": "RubySettingsSection",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-settings-section'"
+   },
+   "members": [
+    {
+     "name": "heading",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "description",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "layout",
+     "fn": "input",
+     "type": "RubySettingsLayout",
+     "args": [
+      "'stacked'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "loading",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Draws the controls as skeleton bones (the auto skeleton); labels stay readable."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "patterns/settings/settings.ts",
+   "cls": "RubySettingsRow",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-settings-row'",
+    "hostDirectives": "[NgpFormField]"
+   },
+   "members": [
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "description",
+     "fn": "input",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/autocomplete.ts",
+   "cls": "RubyAutocomplete",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-autocomplete'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "options",
+     "fn": "input",
+     "type": "readonly RubyAutocompleteOption[]",
+     "args": [
+      "[]"
+     ],
+     "doc": "Suggestions shown while typing: plain strings or `RubyPickOption<string>` objects."
+    },
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "The current free-text value. Always reflects what the user typed or picked."
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Type to search'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string | undefined",
+     "args": [
+      "undefined",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "icon",
+     "fn": "input",
+     "type": "RubyIconData | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Optional leading icon inside the field."
+    },
+    {
+     "name": "loading",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Shows skeleton rows while suggestions are loading."
+    },
+    {
+     "name": "filter",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Rank and filter options client-side with `commandScore`. Turn off for server-side filtering."
+    },
+    {
+     "name": "openOnFocus",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Open the suggestion panel when the field is focused or clicked."
+    },
+    {
+     "name": "clearable",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "true",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Show a clear button while the field has text."
+    },
+    {
+     "name": "emptyText",
+     "fn": "input",
+     "type": "string | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Message shown when nothing matches. Leave unset (default) to hide the panel instead, since free-text input is always valid."
+    },
+    {
+     "name": "mark",
+     "fn": "input",
+     "type": "'none' | 'check'",
+     "args": [
+      "'none'"
+     ],
+     "doc": "Whether an exact match in the list shows a trailing check mark."
+    },
+    {
+     "name": "picked",
+     "fn": "output",
+     "type": "RubyPickOption<string>",
+     "args": [],
+     "doc": "Emits when the user selects a suggestion from the list."
+    },
+    {
+     "name": "submitted",
+     "fn": "output",
+     "type": "string",
+     "args": [],
+     "doc": "Emits when the user presses Enter without picking a highlighted suggestion."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<string>"
+  },
+  {
+   "file": "pickers/calendar.ts",
+   "cls": "RubyCalendarRow",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyCalendarRow]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/calendar.ts",
+   "cls": "RubyCalendarMonth",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-calendar-month'"
+   },
+   "members": [
+    {
+     "name": "view",
+     "fn": "input",
+     "type": "RubyCalendarView",
+     "args": [
+      "'month'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "autofocus",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Marks the focused day `autofocus`, so a popover or sheet that opens the calendar focuses it."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/calendar.ts",
+   "cls": "RubyCalendar",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-calendar'",
+    "hostDirectives": "[ { directive: NgpDatePicker, inputs: [ 'ngpDatePickerDate: date', 'ngpDatePickerMin: min', 'ngpDatePickerMax: max', 'ngpDatePickerDisabled: disabled', 'ngpDatePickerDateDisabled: dateDisabled', 'ngpDatePickerFocusedDate: focusedDate', 'ngpDatePickerFirstDayOfWeek: firstDayOfWeek', ], outputs: ['ngpDatePickerDateChange: dateChange', 'ngpDatePickerFocusedDateChange: focusedDateChange'], }, RubyShape, ]"
+   },
+   "members": [
+    {
+     "name": "view",
+     "fn": "input",
+     "type": "RubyCalendarView",
+     "args": [
+      "'month'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "bare",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "autofocus",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Focuses the picked (or focused) day when the calendar opens in a popover or sheet."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/calendar.ts",
+   "cls": "RubyRangeCalendar",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-range-calendar'",
+    "hostDirectives": "[ { directive: NgpDateRangePicker, inputs: [ 'ngpDateRangePickerStartDate: startDate', 'ngpDateRangePickerEndDate: endDate', 'ngpDateRangePickerMin: min', 'ngpDateRangePickerMax: max', 'ngpDateRangePickerDisabled: disabled', 'ngpDateRangePickerDateDisabled: dateDisabled', 'ngpDateRangePickerFocusedDate: focusedDate', 'ngpDateRangePickerFirstDayOfWeek: firstDayOfWeek', ], outputs: [ 'ngpDateRangePickerStartDateChange: startDateChange', 'ngpDateRangePickerEndDateChange: endDateChange', 'ngpDateRangePickerFocusedDateChange: focusedDateChange', ], }, RubyShape, ]"
+   },
+   "members": [
+    {
+     "name": "bare",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "autofocus",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Focuses the start (or focused) day when the calendar opens in a popover or sheet."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/color-picker.ts",
+   "cls": "RubyColorPicker",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-color-picker'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "'#a50f18'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyColorPickerLook",
+     "args": [
+      "'popover'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "swatches",
+     "fn": "input",
+     "type": "readonly string[]",
+     "args": [
+      "SWATCHES"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/combo-parts.ts",
+   "cls": "RubyComboField",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string | undefined",
+     "args": [
+      "undefined",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/combo-parts.ts",
+   "cls": "RubyChipField",
+   "kind": "Directive",
+   "meta": {},
+   "members": [],
+   "exported": true,
+   "ext": "extends RubyComboField"
+  },
+  {
+   "file": "pickers/combo-parts.ts",
+   "cls": "RubyComboPanel",
+   "kind": "Component",
+   "meta": {
+    "selector": "'div[rubyComboPanel]'",
+    "hostDirectives": "[RubyShape]"
+   },
+   "members": [
+    {
+     "name": "combo",
+     "fn": "input!",
+     "type": "NgpCombobox",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "rows",
+     "fn": "input!",
+     "type": "readonly RubyPickOption<T>[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "selection",
+     "fn": "input",
+     "type": "readonly (T | undefined)[]",
+     "args": [
+      "[]"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "query",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "loading",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "mark",
+     "fn": "input",
+     "type": "RubyOptionMark",
+     "args": [
+      "'check'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "emptyText",
+     "fn": "input",
+     "type": "string | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyOptionLook",
+     "args": [
+      "'pill'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/combobox.ts",
+   "cls": "RubyCombobox",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-combobox'"
+   },
+   "members": [
+    {
+     "name": "options",
+     "fn": "input!",
+     "type": "readonly RubyPickOption<T>[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "T | undefined",
+     "args": [
+      "undefined"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Search'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "loading",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "The options are on their way: the open list shows skeleton rows."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyComboField"
+  },
+  {
+   "file": "pickers/date-picker.ts",
+   "cls": "RubyDatePicker",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-date-picker'"
+   },
+   "members": [
+    {
+     "name": "date",
+     "fn": "model",
+     "type": "Date | undefined",
+     "args": [
+      "undefined"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyDatePickerLook",
+     "args": [
+      "'presets'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Pick a date'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string | undefined",
+     "args": [
+      "undefined",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "firstDayOfWeek",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "appFirstDayOfWeek()",
+      "{ transform: transformToFirstDayOfWeekNumber }"
+     ],
+     "doc": "1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<Date | undefined>"
+  },
+  {
+   "file": "pickers/date-picker.ts",
+   "cls": "RubyDateRangePicker",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-date-range-picker'"
+   },
+   "members": [
+    {
+     "name": "start",
+     "fn": "model",
+     "type": "Date | undefined",
+     "args": [
+      "undefined"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "end",
+     "fn": "model",
+     "type": "Date | undefined",
+     "args": [
+      "undefined"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyDateRangePickerLook",
+     "args": [
+      "'presets'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Pick dates'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "string | undefined",
+     "args": [
+      "undefined",
+      "{ alias: 'aria-label' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "firstDayOfWeek",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "appFirstDayOfWeek()",
+      "{ transform: transformToFirstDayOfWeekNumber }"
+     ],
+     "doc": "1 (Monday) … 7 (Sunday). Default Monday, or the app's `provideDatePickerConfig`."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/listbox.ts",
+   "cls": "RubyListbox",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-listbox'",
+    "hostDirectives": "[ { directive: NgpListbox, inputs: [ 'id', 'ngpListboxValue: value', 'ngpListboxMode: mode', 'ngpListboxDisabled: disabled', 'ngpListboxCompareWith: compareWith', ], outputs: ['ngpListboxValueChange: valueChange'], }, RubyShape, ]"
+   },
+   "members": [
+    {
+     "name": "options",
+     "fn": "input!",
+     "type": "readonly RubyPickOption<T>[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyListboxLook",
+     "args": [
+      "'thumb'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "bare",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "No surface of its own, for a listbox inside another surface."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/multi-select.ts",
+   "cls": "RubyMultiSelect",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-multi-select'"
+   },
+   "members": [
+    {
+     "name": "options",
+     "fn": "input!",
+     "type": "readonly RubyPickOption<T>[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "T[]",
+     "args": [
+      "[]"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyMultiSelectLook",
+     "args": [
+      "'chips'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Add'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "loading",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "The options are on their way: the open list shows skeleton rows."
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyChipField<T>"
+  },
+  {
+   "file": "pickers/option-list.ts",
+   "cls": "RubyOptionList",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-option-list'"
+   },
+   "members": [
+    {
+     "name": "active",
+     "fn": "input",
+     "type": "string | null | undefined",
+     "args": [
+      "null"
+     ],
+     "doc": "Id of the primitive's active option."
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubyOptionLook",
+     "args": [
+      "'pill'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "quiet",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "Hide the highlight unless the pointer is inside. Lists in the page pass `!focused`; lists in a popup are always engaged while open."
+    },
+    {
+     "name": "rest",
+     "fn": "input",
+     "type": "string | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Id of the option the highlight rests on while the list is quiet and the pointer is away."
+    },
+    {
+     "name": "activate",
+     "fn": "output",
+     "type": "string",
+     "args": [],
+     "doc": "Asks the primitive to activate the option with this id (the pointer is nearest to it)."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/option-list.ts",
+   "cls": "RubyOptionEmpty",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-option-empty'"
+   },
+   "members": [
+    {
+     "name": "text",
+     "fn": "input",
+     "type": "string | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/option-list.ts",
+   "cls": "RubyOptionContent",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-option-content'"
+   },
+   "members": [
+    {
+     "name": "option",
+     "fn": "input!",
+     "type": "RubyPickOption<unknown>",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "selected",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "mark",
+     "fn": "input",
+     "type": "RubyOptionMark",
+     "args": [
+      "'check'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "query",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "Bolds the letters of the label that match this query."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/pick-float.ts",
+   "cls": "RubyPickFloat",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyPickFloat]'"
+   },
+   "members": [
+    {
+     "name": "trigger",
+     "fn": "input",
+     "type": "HTMLElement | null | undefined",
+     "args": [
+      "null",
+      "{ alias: 'rubyPickFloat' }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/range-band.ts",
+   "cls": "RubyRangeBand",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-range-band'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/segments.ts",
+   "cls": "RubySegments",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-segments'"
+   },
+   "members": [
+    {
+     "name": "specs",
+     "fn": "input!",
+     "type": "readonly RubySegmentSpec[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "values",
+     "fn": "model!",
+     "type": "(number | null)[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubySegmentsLook",
+     "args": [
+      "'tint'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "disabled",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/select.ts",
+   "cls": "RubySelect",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-select'",
+    "hostDirectives": "[ { directive: NgpSelect, inputs: [ 'ngpSelectValue: value', 'ngpSelectDisabled: disabled', 'ngpSelectCompareWith: compareWith', 'ngpSelectDropdownPlacement: placement', ], outputs: ['ngpSelectValueChange: valueChange', 'ngpSelectOpenChange: openChange'], }, RubyShape, ]"
+   },
+   "members": [
+    {
+     "name": "options",
+     "fn": "input!",
+     "type": "readonly RubyPickOption<T>[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "look",
+     "fn": "input",
+     "type": "RubySelectLook",
+     "args": [
+      "'field'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "placeholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Select'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "search",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "A filter field on top of the list."
+    },
+    {
+     "name": "searchPlaceholder",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "'Search'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "loading",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "The options are on their way: the open list shows skeleton rows."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pickers/time-field.ts",
+   "cls": "RubyTimeField",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-time-field'"
+   },
+   "members": [
+    {
+     "name": "value",
+     "fn": "model",
+     "type": "string | null",
+     "args": [
+      "null"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "hour12",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "false",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyFormControl<string | null>"
+  },
+  {
+   "file": "pixel/ascii.ts",
+   "cls": "RubyAscii",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyAscii]'",
+    "exportAs": "'rubyAscii'"
+   },
+   "members": [
+    {
+     "name": "ramp",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "ASCII_DEFAULTS.ramp",
+      "{ alias: 'rubyAscii', transform: (v: string) => v || ASCII_DEFAULTS.ramp }"
+     ],
+     "doc": "Characters from empty to dense."
+    },
+    {
+     "name": "cell",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "ASCII_DEFAULTS.cell",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Cell height in CSS pixels."
+    },
+    {
+     "name": "color",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "ASCII_DEFAULTS.color"
+     ],
+     "doc": "A token (`--fg`), a CSS color, or `sampled`."
+    },
+    {
+     "name": "trigger",
+     "fn": "input",
+     "type": "AsciiOptions['trigger']",
+     "args": [
+      "ASCII_DEFAULTS.trigger"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "pointer",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "ASCII_DEFAULTS.pointer",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "A ripple that follows the pointer."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pixel/ascii.ts",
+   "cls": "RubyAsciiArt",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-ascii-art'"
+   },
+   "members": [
+    {
+     "name": "pattern",
+     "fn": "input",
+     "type": "AsciiPatternName",
+     "args": [
+      "ASCII_ART_DEFAULTS.pattern"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "ramp",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "ASCII_ART_DEFAULTS.ramp"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "cell",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "ASCII_ART_DEFAULTS.cell",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "color",
+     "fn": "input",
+     "type": "string | readonly string[]",
+     "args": [
+      "ASCII_ART_DEFAULTS.color"
+     ],
+     "doc": "One color for every glyph, or a list mapped from sparse to dense cells."
+    },
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pixel/dither.ts",
+   "cls": "RubyDither",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyDither]'",
+    "exportAs": "'rubyDither'"
+   },
+   "members": [
+    {
+     "name": "algorithm",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "DITHER_DEFAULTS.algorithm",
+      "{ alias: 'rubyDither', transform: (v: DitherAlgorithm | '') => v || DITHER_DEFAULTS.algorithm, }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "palette",
+     "fn": "input",
+     "type": "readonly string[]",
+     "args": [
+      "DITHER_DEFAULTS.palette"
+     ],
+     "doc": "Token names or CSS colors, sorted dark to light when drawn."
+    },
+    {
+     "name": "pixel",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "DITHER_DEFAULTS.pixel",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Dither pixel size in CSS pixels."
+    },
+    {
+     "name": "trigger",
+     "fn": "input",
+     "type": "PixelTrigger",
+     "args": [
+      "DITHER_DEFAULTS.trigger"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pixel/living-ascii.ts",
+   "cls": "RubyLivingAscii",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyLivingAscii]'"
+   },
+   "members": [
+    {
+     "name": "mode",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "LIVING_ASCII_DEFAULTS.mode",
+      "{ alias: 'rubyLivingAscii', transform: (v: LivingAsciiMode | '') => v || LIVING_ASCII_DEFAULTS.mode, }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "wind",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "LIVING_ASCII_DEFAULTS.wind",
+      "{ transform: windAttribute }"
+     ],
+     "doc": "Degrees (0 blows right, 90 up), or `auto` to follow the picture's own texture."
+    },
+    {
+     "name": "sway",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "LIVING_ASCII_DEFAULTS.sway",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "How far the strands bend; 1 is the tuned amount."
+    },
+    {
+     "name": "pointer",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "LIVING_ASCII_DEFAULTS.pointer",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": "The pointer brushes through the strands."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pixel/pixel-fx.ts",
+   "cls": "RubyPixelFx",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyPixelFx]'"
+   },
+   "members": [
+    {
+     "name": "mode",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "PIXEL_FX_DEFAULTS.mode",
+      "{ alias: 'rubyPixelFx', transform: (v: PixelFxMode | '') => v || PIXEL_FX_DEFAULTS.mode, }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "cell",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "PIXEL_FX_DEFAULTS.cell",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "The look's scale in CSS pixels: a pixel, dot, scanline, grain or brush. Kaleidoscope: the slice count."
+    },
+    {
+     "name": "color",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "PIXEL_FX_DEFAULTS.color"
+     ],
+     "doc": "Ink for halftone, duotone and sketch: a token, a CSS color or `sampled`."
+    },
+    {
+     "name": "pointer",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "PIXEL_FX_DEFAULTS.pointer",
+      "{ transform: booleanAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "trigger",
+     "fn": "input",
+     "type": "PixelFxOptions['trigger']",
+     "args": [
+      "PIXEL_FX_DEFAULTS.trigger"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "pixel/playback.ts",
+   "cls": "RubyPixelPlayback",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-pixel-playback'"
+   },
+   "members": [
+    {
+     "name": "video",
+     "fn": "input!",
+     "type": "HTMLVideoElement",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "services/announcer.ts",
+   "cls": "RubyAnnouncer",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "services/breakpoints.ts",
+   "cls": "RubyBreakpoints",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "services/scroll-lock.ts",
+   "cls": "RubyScrollLock",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "services/theme-watch.ts",
+   "cls": "RubyThemeWatch",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "showpiece/cursor/cursor-trail.ts",
+   "cls": "RubyCursorTrail",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-cursor-trail'"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyCursorTrailVariant",
+     "args": [
+      "'photo'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "images",
+     "fn": "input",
+     "type": "readonly string[]",
+     "args": [
+      "[]"
+     ],
+     "doc": "Photo URLs for `photo`."
+    },
+    {
+     "name": "icons",
+     "fn": "input",
+     "type": "readonly RubyIconData[]",
+     "args": [
+      "[]"
+     ],
+     "doc": "Icons for `icon`."
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "8",
+      "{ transform: numberAttribute }"
+     ],
+     "doc": "Items on screen at once."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "showpiece/cursor/cursor.ts",
+   "cls": "RubyCursorLayer",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-cursor-layer'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "showpiece/cursor/cursor.ts",
+   "cls": "RubyCursor",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyCursor]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "showpiece/dock/dock.ts",
+   "cls": "RubyDock",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-dock'",
+    "hostDirectives": "[NgpToolbar]"
+   },
+   "members": [
+    {
+     "name": "items",
+     "fn": "input!",
+     "type": "readonly RubyDockItem[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "activate",
+     "fn": "output",
+     "type": "RubyDockItem",
+     "args": [],
+     "doc": "Emits the item that was clicked or tapped."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "showpiece/morph/morph-dialog.ts",
+   "cls": "RubyMorphDialog",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-morph-dialog'"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyMorphDialogVariant",
+     "args": [
+      "'stack'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "src",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "title",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "meta",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "open",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "showpiece/morph/morph-popover.ts",
+   "cls": "RubyMorphPopover",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-morph-popover'"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyMorphPopoverVariant",
+     "args": [
+      "'pill'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": "The trigger's text (pill) or accessible name (corner), and the card's heading."
+    },
+    {
+     "name": "icon",
+     "fn": "input!",
+     "type": "RubyIconData",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "open",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "showpiece/preloader/counter-preloader.ts",
+   "cls": "RubyCounterPreloader",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-counter-preloader'"
+   },
+   "members": [
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyCounterPreloaderVariant",
+     "args": [
+      "'corner'"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyPreloader"
+  },
+  {
+   "file": "showpiece/preloader/preloader.ts",
+   "cls": "RubyPreloader",
+   "kind": "Directive",
+   "meta": {},
+   "members": [
+    {
+     "name": "progress",
+     "fn": "input",
+     "type": "number | null",
+     "args": [
+      "null"
+     ],
+     "doc": "Load progress 0..1. Leave unset to simulate a load over the intro."
+    },
+    {
+     "name": "done",
+     "fn": "output",
+     "type": "void",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "showpiece/preloader/words-preloader.ts",
+   "cls": "RubyWordsPreloader",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-words-preloader'"
+   },
+   "members": [
+    {
+     "name": "words",
+     "fn": "input",
+     "type": "readonly string[]",
+     "args": [
+      "HELLO"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": "extends RubyPreloader"
+  },
+  {
+   "file": "signature/expand-gallery/expand-gallery.ts",
+   "cls": "RubyExpandGallery",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-expand-gallery'"
+   },
+   "members": [
+    {
+     "name": "items",
+     "fn": "input!",
+     "type": "readonly RubyGalleryItem[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "orientation",
+     "fn": "input",
+     "type": "RubyGalleryOrientation",
+     "args": [
+      "'auto'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "active",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "0"
+     ],
+     "doc": "Index of the wide strip."
+    },
+    {
+     "name": "opened",
+     "fn": "output",
+     "type": "RubyGalleryItem",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "signature/hover-roster/hover-roster.ts",
+   "cls": "RubyRoster",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-roster'"
+   },
+   "members": [
+    {
+     "name": "people",
+     "fn": "input!",
+     "type": "readonly RubyRosterPerson[]",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "variant",
+     "fn": "input",
+     "type": "RubyRosterVariant",
+     "args": [
+      "'display'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "label",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "The group's name, shown while no avatar is hot."
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "Infinity"
+     ],
+     "doc": "How many avatars to show; the rest gather in a `+N` chip. All by default."
+    },
+    {
+     "name": "picked",
+     "fn": "output",
+     "type": "RubyRosterPerson",
+     "args": [],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "signature/hover-roster/letter-roll.ts",
+   "cls": "RubyLetterRoll",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-letter-roll'"
+   },
+   "members": [
+    {
+     "name": "text",
+     "fn": "input!",
+     "type": "string",
+     "args": [],
+     "doc": ""
+    },
+    {
+     "name": "direction",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "1"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "signature/pinch-player/pinch-player.ts",
+   "cls": "RubyPinchPlayer",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-pinch-player'"
+   },
+   "members": [
+    {
+     "name": "playing",
+     "fn": "model",
+     "type": "",
+     "args": [
+      "false"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "buttonPaint",
+     "fn": "input",
+     "type": "RubyPinchPlayerPaint",
+     "args": [
+      "'primary'"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "progress",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "0"
+     ],
+     "doc": "Playback position, 0 to 1."
+    },
+    {
+     "name": "time",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "''"
+     ],
+     "doc": "Elapsed time label, e.g. `1:24`."
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "signature/shape-clip/shape-clip.ts",
+   "cls": "RubyShapeClip",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyShapeClip]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "signature/shared/auto-fit.ts",
+   "cls": "RubyAutoFit",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'[rubyAutoFit]'"
+   },
+   "members": [
+    {
+     "name": "text",
+     "fn": "input!",
+     "type": "string",
+     "args": [
+      "{ alias: 'rubyAutoFit' }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "max",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "44",
+      "{ alias: 'rubyAutoFitMax', transform: numberAttribute }"
+     ],
+     "doc": ""
+    },
+    {
+     "name": "min",
+     "fn": "input",
+     "type": "",
+     "args": [
+      "18",
+      "{ alias: 'rubyAutoFitMin', transform: numberAttribute }"
+     ],
+     "doc": ""
+    }
+   ],
+   "exported": true,
+   "ext": ""
+  },
+  {
+   "file": "signature/smooth-caret/smooth-caret.ts",
+   "cls": "RubySmoothCaretStyles",
+   "kind": "Component",
+   "meta": {
+    "selector": "'ruby-smooth-caret-styles'"
+   },
+   "members": [],
+   "exported": false,
+   "ext": ""
+  },
+  {
+   "file": "signature/smooth-caret/smooth-caret.ts",
+   "cls": "RubySmoothCaretStyleLoader",
+   "kind": "Injectable",
+   "meta": {
+    "providedIn": "'root'"
+   },
+   "members": [],
+   "exported": false,
+   "ext": ""
+  },
+  {
+   "file": "signature/smooth-caret/smooth-caret.ts",
+   "cls": "RubySmoothCaret",
+   "kind": "Directive",
+   "meta": {
+    "selector": "'input[rubySmoothCaret]'"
+   },
+   "members": [],
+   "exported": true,
+   "ext": ""
+  }
+ ],
+ "aliases": {
+  "RubyButtonGroupVariant": "Extract<RubyButtonVariant, 'primary' | 'secondary'>",
+  "RubyButtonVariant": "'primary' | 'secondary' | 'float' | 'ghost' | 'danger'",
+  "RubyButtonSize": "'sm' | 'md' | 'lg'",
+  "RubyBarSurface": "'well' | 'none'",
+  "RubyBlock": "| { readonly kind: 'p' | 'h'; readonly line: readonly RubySegment[] } | { readonly kind: 'ul' | 'ol'; readonly items: readonly (readonly RubySegment[])[] } | { readonly kind: 'code'; readonly lang: RubyCodeLang; readonly code: string; readonly open: boolean }",
+  "RawBlock": "| { kind: 'p' | 'h'; text: string } | { kind: 'ul' | 'ol'; items: string[] } | { kind: 'code'; lang: RubyCodeLang; lines: string[]; open: boolean }",
+  "RubyMessageFrom": "'user' | 'assistant'",
+  "RubyMessageAction": "'copy' | 'retry' | 'rate' | 'edit'",
+  "RubyMessageActionsLook": "'tray' | 'quiet'",
+  "RubyComposerLayout": "'tray' | 'pill'",
+  "RubyToolStatus": "'running' | 'done' | 'error'",
+  "RubyBlockLayout": "'stacked' | 'aside'",
+  "RubyBlockAlign": "'center' | 'start'",
+  "RubyCtaLook": "'well' | 'ruby'",
+  "RubyPricingPeriod": "'month' | 'year'",
+  "RubyProjectGridLook": "'gallery' | 'covers' | 'index'",
+  "RubyBarOrientation": "'vertical' | 'horizontal'",
+  "RubyBarLayout": "'grouped' | 'stacked'",
+  "RubyChartState": "'ready' | 'loading' | 'empty' | 'error'",
+  "ChartPoint": "readonly [x: number, y: number]",
+  "BarEnd": "'top' | 'bottom' | 'right' | 'left' | 'both' | 'none'",
+  "RubyChartLabel": "string | number | Date",
+  "Matrix": "readonly (readonly number[])[]",
+  "RubyDiffKind": "'add' | 'del' | 'ctx' | 'hunk'",
+  "RubyDiffLayout": "'unified' | 'split'",
+  "RubyCodeLang": "'ts' | 'html' | 'scss' | 'json' | 'bash' | 'text'",
+  "RubyTokenKind": "'comment' | 'string' | 'keyword' | 'number' | 'fn' | 'type' | 'tag' | 'attr' | 'prop' | 'var' | 'punct'",
+  "Rule": "readonly [RegExp, RubyTokenKind]",
+  "RubyTimeInput": "Date | string | number",
+  "RubyRelativeStyle": "'long' | 'short' | 'narrow'",
+  "RubySelectableLook": "'check' | 'thumb'",
+  "RubySortableLook": "'cards' | 'rows'",
+  "RubyTableLook": "'lines' | 'panel' | 'pills'",
+  "RubyTableNarrow": "'scroll' | 'stack'",
+  "Value": "string | number | Date | null | undefined",
+  "RubyTimelineLook": "'badges' | 'rail'",
+  "RubyVirtualListLook": "'well' | 'lines'",
+  "RubyAccordionLook": "'stack' | 'tray' | 'compact'",
+  "RubyAvatarStatus": "'online' | 'away' | 'busy' | 'offline'",
+  "RubyTone": "'neutral' | 'accent' | 'success' | 'warning' | 'info' | 'danger'",
+  "RubyChipVariant": "'sunken' | 'tint'",
+  "RubyDescriptionLayout": "'rows' | 'tiles'",
+  "RubyDescriptionSurface": "'well' | 'none'",
+  "RubyListLook": "'plain' | 'tray'",
+  "RubyMeterVariant": "'bar' | 'gauge'",
+  "RubyProgressVariant": "'bar' | 'ring'",
+  "RubyProgressiveBlurSide": "'top' | 'bottom' | 'left' | 'right'",
+  "RubyRouteDirection": "'forward' | 'back' | 'none'",
+  "RubySplitPaneOrientation": "'horizontal' | 'vertical'",
+  "RubySplitPaneTicks": "'start' | 'end' | 'none'",
+  "RubyAlertVariant": "'block' | 'compact'",
+  "RubySkeletonFrom": "'top' | 'bottom' | 'left' | 'right' | 'center'",
+  "Placement": "{ rect: DOMRect; clipPath: string } | null",
+  "Rect": "{ left: number; top: number; right: number; bottom: number }",
+  "RubyEmptyStateVariant": "'badge' | 'well' | 'row'",
+  "RubySkeletonShape": "'text' | 'pill' | 'card' | 'circle'",
+  "RubyStatus": "'neutral' | 'success' | 'warning' | 'info' | 'danger'",
+  "RubyToastStatus": "RubyStatus | 'loading'",
+  "RubyToastPlacement": "NgpToastConfig['placement']",
+  "SwipeDirection": "NgpToastConfig['swipeDirections'][number]",
+  "RubyFieldVariant": "'well' | 'floating'",
+  "RubyDropzoneVariant": "'well' | 'row'",
+  "RubyNumberFieldButtons": "'split' | 'start' | 'end'",
+  "RubyFusePaint": "RubyPaint | 'well' | 'tint' | 'none'",
+  "RubyFuseOrigin": "'centre' | 'start'",
+  "RubyFuseOrientation": "'auto' | 'horizontal' | 'vertical'",
+  "ElementInput": "HTMLElement | ElementRef<HTMLElement> | null | undefined",
+  "RubyModality": "'keyboard' | 'pointer'",
+  "Easing": "(t: number) => number",
+  "Point": "readonly [x: number, y: number]",
+  "Edge": "'top' | 'right' | 'bottom' | 'left'",
+  "ShapeKind": "(ctx: ShapeContext) => ShapeGeometry | readonly ShapeGeometry[] | null",
+  "SingleShapeKind": "(ctx: ShapeContext) => ShapeGeometry",
+  "RubyLayerLevel": "-2 | -1 | 0 | 1",
+  "RubyPaint": "'float' | 'control' | 'quiet' | 'primary'",
+  "RubyThemeMode": "'light' | 'dark'",
+  "Lab": "readonly [l: number, a: number, b: number]",
+  "RubyIconSource": "'lucide' | 'hugeicons'",
+  "RubyIconStatus": "'idle' | 'busy' | 'done' | 'error'",
+  "RubyIconReaction": "'spin' | 'ring' | 'pop' | 'fly' | 'shake'",
+  "Keyframes": "Keyframe[]",
+  "Trim": "readonly [number, number]",
+  "Shape": "readonly Stroke[]",
+  "Pair": "{ from: Float64Array; to: Float64Array; cost: number }",
+  "StrokeMove": "'move' | 'turn' | 'trim' | 'draw' | 'grow'",
+  "MorphStyle": "'ease' | 'spring' | 'stagger'",
+  "Draft": "Omit<Track, 'start' | 'end'>",
+  "Morph": "readonly Track[]",
+  "RubyCorner": "'top-left' | 'top-right' | 'bottom-right' | 'bottom-left'",
+  "RubyScrollEdge": "'none' | 'fade' | 'blur'",
+  "RubySpace": "0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8",
+  "RubyCarouselLook": "'peek' | 'deck'",
+  "RubyMarqueeLook": "'strip' | 'rail' | 'tray'",
+  "RubyPrefetchFn": "(ctx: RubyPrefetchContext) => unknown",
+  "IdleFn": "(cb: () => void) => void",
+  "RubyNavMenuVariant": "'slide' | 'morph'",
+  "Slot": "number | null",
+  "RubySidebarMobile": "'drawer' | 'rail'",
+  "RubyStepState": "'done' | 'current' | 'next'",
+  "RubyTabsVariant": "'well' | 'pill' | 'ghost'",
+  "RubyTocLook": "'thumb' | 'progress'",
+  "Side": "'top' | 'right' | 'bottom' | 'left'",
+  "RubyDrawerSide": "'bottom' | 'right'",
+  "RubyAppearanceLook": "'tiles' | 'compact'",
+  "RubySettingsLayout": "'stacked' | 'aside'",
+  "RubyAutocompleteOption": "string | RubyPickOption<string>",
+  "RubyCalendarView": "'month' | 'week'",
+  "RubyColorPickerLook": "'popover' | 'inline' | 'swatches'",
+  "RubyDatePickerLook": "'presets' | 'field' | 'segments'",
+  "RubyDateRangePickerLook": "'presets' | 'field'",
+  "DatePickerConfig": "ReturnType<typeof injectDatePickerConfig>",
+  "RubyListboxLook": "'thumb' | 'pill'",
+  "RubyMultiSelectLook": "'chips' | 'count'",
+  "RubyOptionLook": "'pill' | 'thumb' | 'tint'",
+  "RubyOptionMark": "'check' | 'box' | 'none'",
+  "RubySegmentsLook": "'tint' | 'thumb'",
+  "RubySelectLook": "'field' | 'quiet'",
+  "AsciiColor": "string",
+  "AsciiPattern": "(out: Float32Array, cols: number, rows: number, t: number, cellAspect: number) => void",
+  "AsciiPatternName": "keyof typeof ASCII_PATTERNS",
+  "DitherAlgorithm": "'bayer2' | 'bayer4' | 'bayer8' | 'blue-noise' | 'floyd-steinberg' | 'atkinson'",
+  "PixelFxMode": "| 'pixelate' | 'halftone' | 'crt' | 'glitch' | 'vhs' | 'film' | 'chromatic' | 'bloom' | 'duotone' | 'thermal' | 'xray' | 'sketch' | 'paint' | 'led' | 'hex' | 'zoom' | 'liquid' | 'kaleidoscope'",
+  "Bitmap": "readonly string[]",
+  "LivingAsciiMode": "'ascii' | 'strands'",
+  "Rgb": "readonly [r: number, g: number, b: number]",
+  "PixelTrigger": "'none' | 'view' | 'hover' | 'scroll'",
+  "Ease": "(t: number) => number",
+  "CellPoint": "readonly [x: number, y: number]",
+  "PixelSource": "HTMLImageElement | HTMLVideoElement | HTMLCanvasElement",
+  "RubyPoliteness": "'polite' | 'assertive'",
+  "RubyCursorTrailVariant": "'photo' | 'icon'",
+  "CursorState": "'idle' | 'hover' | 'label' | 'caret'",
+  "RubyMorphDialogVariant": "'stack' | 'split'",
+  "RubyMorphPopoverVariant": "'pill' | 'corner'",
+  "RubyMorph": "ReturnType<typeof injectMorph>",
+  "RubyMorphLayer": "ReturnType<typeof injectMorphLayer>",
+  "RubyCounterPreloaderVariant": "'corner' | 'ring' | 'rise'",
+  "RubyPreloaderPhase": "'intro' | 'wait' | 'exit' | 'done'",
+  "RubyGalleryOrientation": "'auto' | 'horizontal' | 'vertical'",
+  "RubyRosterVariant": "'display' | 'tray' | 'stack'",
+  "RubyPinchPlayerPaint": "'primary' | 'control'"
+ },
+ "groups": {
+  "RubyButtonImports": [
+   "RubyButton",
+   "RubyIconButton"
+  ],
+  "RubyToolbarImports": [
+   "RubyToolbar",
+   "RubyToolbarItem"
+  ],
+  "RubyMessageImports": [
+   "RubyMessage",
+   "RubyMessageActions",
+   "RubyMessageButtons"
+  ],
+  "RubyPromptComposerImports": [
+   "RubyPromptComposer",
+   "RubyAttachment"
+  ],
+  "RubySuggestionsImports": [
+   "RubySuggestions",
+   "RubySuggestion"
+  ],
+  "RubyPricingImports": [
+   "RubyPricing",
+   "RubyPriceTierCard"
+  ],
+  "RubyRadioGroupImports": [
+   "RubyRadioGroup",
+   "RubyRadio"
+  ],
+  "RubySegmentedImports": [
+   "RubySegmented",
+   "RubyToggle"
+  ],
+  "RubySliderImports": [
+   "RubySlider",
+   "RubyRangeSlider"
+  ],
+  "RubyToggleGroupImports": [
+   "RubyToggleGroup",
+   "RubyToggle"
+  ],
+  "RubySelectableListImports": [
+   "RubySelectableList",
+   "RubyOption"
+  ],
+  "RubySortableListImports": [
+   "RubySortableList",
+   "RubySortableItem"
+  ],
+  "RubyTableImports": [
+   "RubyTable",
+   "RubyCell"
+  ],
+  "RubyTimelineImports": [
+   "RubyTimeline",
+   "RubyTimelineItem"
+  ],
+  "RubyVirtualListImports": [
+   "RubyVirtualList",
+   "RubyVirtualItem"
+  ],
+  "RubyAccordionImports": [
+   "RubyAccordion",
+   "RubyAccordionItem"
+  ],
+  "RubyCollapsibleImports": [
+   "RubyCollapsible",
+   "RubyCollapsibleTrigger",
+   "RubyCollapsibleContent"
+  ],
+  "RubyListImports": [
+   "RubyList",
+   "RubyListItem"
+  ],
+  "RubyInViewImports": [
+   "RubyInView",
+   "RubyStagger"
+  ],
+  "RubyViewTransitionImports": [
+   "RubyRouteTransition",
+   "RubyTransitionName"
+  ],
+  "RubyFieldImports": [
+   "RubyField",
+   "RubyInput",
+   "RubyTextarea"
+  ],
+  "RubyFileUploadImports": [
+   "RubyDropzone",
+   "RubyFileList",
+   "RubyFileItem"
+  ],
+  "RubyFormFieldImports": [
+   "RubyFormField",
+   "RubyLabel",
+   "RubyDescription",
+   "RubyError"
+  ],
+  "RubyPasswordImports": [
+   "RubyPassword",
+   "RubyField",
+   "RubyPasswordInput",
+   "RubyPasswordToggle",
+   "RubyPasswordStrength"
+  ],
+  "RubySearchImports": [
+   "RubySearch",
+   "RubyField",
+   "RubyInput",
+   "RubySearchClear"
+  ],
+  "RubyCardImports": [
+   "RubyCard",
+   "RubyCardAction"
+  ],
+  "RubyStackImports": [
+   "RubyStack",
+   "RubyCluster",
+   "RubyGrid"
+  ],
+  "RubyCarouselImports": [
+   "RubyCarousel",
+   "RubySlide"
+  ],
+  "RubyCompareImports": [
+   "RubyCompare",
+   "RubyBefore",
+   "RubyAfter"
+  ],
+  "RubyLightboxImports": [
+   "RubyLightbox",
+   "RubyLightboxGroup"
+  ],
+  "RubyNavMenuImports": [
+   "RubyNavMenu",
+   "RubyNavItem",
+   "RubyNavContent",
+   "RubyNavLink",
+   "RubyNavScope"
+  ],
+  "RubySidebarImports": [
+   "RubySidebar",
+   "RubySidebarSection",
+   "RubySidebarItem",
+   "RubySidebarTrigger"
+  ],
+  "RubyStepperImports": [
+   "RubyStepper",
+   "RubyStep"
+  ],
+  "RubyTabsImports": [
+   "RubyTabs",
+   "RubyTabList",
+   "RubyTab",
+   "RubyTabPanel"
+  ],
+  "RubyDialogImports": [
+   "RubyDialogTrigger",
+   "RubyDialog",
+   "RubyDialogTitle",
+   "RubyDialogDescription",
+   "RubyDialogActions",
+   "RubyDialogClose"
+  ],
+  "RubyDrawerImports": [
+   "RubyDrawer",
+   "RubyDialogTrigger",
+   "RubyDialogTitle",
+   "RubyDialogDescription",
+   "RubyDialogActions",
+   "RubyDialogClose"
+  ],
+  "RubyHoverCardImports": [
+   "RubyHoverCard",
+   "RubyHoverCardTrigger"
+  ],
+  "RubyMenuImports": [
+   "RubyMenuTrigger",
+   "RubySubmenuTrigger",
+   "RubyContextMenuTrigger",
+   "RubyMenu",
+   "RubyContextMenu",
+   "RubyMenuItem",
+   "RubyMenuItemCheckbox",
+   "RubyMenuItemRadioGroup",
+   "RubyMenuItemRadio"
+  ],
+  "RubyPopoverImports": [
+   "RubyPopover",
+   "RubyPopoverTrigger"
+  ],
+  "RubyCommandMenuImports": [
+   "RubyCommandMenu",
+   "RubyCommandTrigger",
+   "RubyCommandOption"
+  ],
+  "RubyHotkeyImports": [
+   "RubyHotkey",
+   "RubyHotkeyScope"
+  ],
+  "RubySettingsImports": [
+   "RubySettingsSection",
+   "RubySettingsRow"
+  ],
+  "RubyCalendarImports": [
+   "RubyCalendar",
+   "RubyRangeCalendar"
+  ],
+  "RubyOptionListImports": [
+   "RubyOptionList",
+   "RubyOptionContent",
+   "RubyOptionEmpty"
+  ]
+ }
+}

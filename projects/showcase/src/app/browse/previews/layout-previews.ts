@@ -1,24 +1,11 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { RubyShape, notchShape } from '@reazndev/ruby-ui';
+import { RubyIconButton } from '@reazndev/ruby-ui/actions';
+import { RubyChip, RubyDescriptionList } from '@reazndev/ruby-ui/display';
+import { RubyContentSwap, RubyLayout, RubySlidingNumber } from '@reazndev/ruby-ui/effects';
+import { RubySplitPane } from '@reazndev/ruby-ui/extras';
 import {
-  RubyAspectFrame,
-  RubyCard,
-  RubyChip,
-  RubyCluster,
-  RubyContentSwap,
-  RubyDescriptionList,
   RubyIcon,
-  RubyIconButton,
-  RubyLayout,
-  RubyScrollArea,
-  RubyScrollEdge,
-  RubySection,
-  RubySeparator,
-  RubySlidingNumber,
-  RubySplitPane,
-  RubyStack,
-  RubySurface,
-  RubyShape,
-  notchShape,
   rubyBold,
   rubyExpand,
   rubyFileText,
@@ -26,7 +13,18 @@ import {
   rubyItalic,
   rubyLink,
   rubyUnderline,
-} from '@reazndev/ruby-ui';
+} from '@reazndev/ruby-ui/icons';
+import {
+  RubyAspectFrame,
+  RubyCard,
+  RubyCluster,
+  RubyScrollArea,
+  RubyScrollEdge,
+  RubySection,
+  RubySeparator,
+  RubyStack,
+  RubySurface,
+} from '@reazndev/ruby-ui/layout';
 import { previewLoop } from '../preview';
 import { FIT } from './fit';
 

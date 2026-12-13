@@ -21,6 +21,7 @@ import { RubyIcon, rubyCircleAlert, rubyInbox } from '../icons';
 import { RubyEmptyState } from '../feedback/empty-state';
 import { ChartRect, RubyChartBase, chartColor } from './chart';
 import { textWidth } from './scale';
+import { injectRubyLabels } from '../services/labels';
 
 let uid = 0;
 
@@ -46,7 +47,7 @@ const TIP_GAP = 14;
   },
   template: `
     @if (chart.legend().length && !message()) {
-      <div class="ruby-chart-legend" role="group" aria-label="Series">
+      <div class="ruby-chart-legend" role="group" [attr.aria-label]="labels.chartSeries">
         @for (item of chart.legend(); track item.name) {
           <button
             rubyButton
@@ -149,9 +150,9 @@ const TIP_GAP = 14;
               <ruby-icon class="ruby-chart-mini-alert" [icon]="icons.alert" />
             }
           } @else if (status() === 'empty') {
-            <ruby-empty-state class="ruby-chart-message" variant="row" [icon]="icons.empty" text="No data" />
+            <ruby-empty-state class="ruby-chart-message" variant="row" [icon]="icons.empty" [text]="labels.chartNoData" />
           } @else {
-            <ruby-empty-state class="ruby-chart-message" data-error variant="row" [icon]="icons.alert" text="Couldn't load data"><ng-content /></ruby-empty-state>
+            <ruby-empty-state class="ruby-chart-message" data-error variant="row" [icon]="icons.alert" [text]="labels.chartLoadError"><ng-content /></ruby-empty-state>
           }
         </div>
       }
@@ -188,6 +189,7 @@ const TIP_GAP = 14;
   styleUrl: './charts.scss',
 })
 export class RubyChartFrame {
+  protected readonly labels = injectRubyLabels();
   protected readonly chart = inject(RubyChartBase);
   protected readonly color = chartColor;
   protected readonly icons = { alert: rubyCircleAlert, empty: rubyInbox };

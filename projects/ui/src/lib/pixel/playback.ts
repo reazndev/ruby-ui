@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, signal } fro
 import { RubyIconButton } from '../actions';
 import { RubyMotion } from '../foundations/motion/motion';
 import { rubyPause, rubyPlay } from '../icons/icons';
+import { injectRubyLabels } from '../services/labels';
 
 /**
  * The pause button a pixel effect puts over a video source (WCAG 2.2.2: moving content that runs
@@ -28,12 +29,13 @@ import { rubyPause, rubyPlay } from '../icons/icons';
       size="sm"
       variant="float"
       [icon]="playing() ? pauseIcon : playIcon"
-      [aria-label]="playing() ? 'Pause video' : 'Play video'"
+      [aria-label]="playing() ? labels.pauseVideo : labels.playVideo"
       (click)="toggle()"
     ></button>
   `,
 })
 export class RubyPixelPlayback {
+  protected readonly labels = injectRubyLabels();
   readonly video = input.required<HTMLVideoElement>();
 
   protected readonly playing = signal(false);

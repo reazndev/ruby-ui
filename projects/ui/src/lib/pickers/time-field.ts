@@ -13,11 +13,15 @@ import { RubyField } from '../fields/field';
 import { RubyIcon } from '../icons/icon';
 import { rubyClock } from '../icons/icons';
 import { RubySegmentSpec, RubySegments } from './segments';
+import { RubyLabels, injectRubyLabels } from '../services/labels';
 
-const HOURS_24: RubySegmentSpec = { key: 'h', label: 'Hours', min: 0, max: 23, digits: 2, placeholder: '––', separator: ':' };
-const HOURS_12: RubySegmentSpec = { ...HOURS_24, min: 1, max: 12 };
-const MINUTES: RubySegmentSpec = { key: 'm', label: 'Minutes', min: 0, max: 59, digits: 2, placeholder: '––' };
-const PERIOD: RubySegmentSpec = { key: 'p', label: 'AM or PM', min: 0, max: 1, digits: 2, names: ['AM', 'PM'], placeholder: '––' };
+/** Hour and minute segments, and AM/PM with `hour12`. */
+function timeSpecs(labels: RubyLabels, hour12: boolean): RubySegmentSpec[] {
+  const hours: RubySegmentSpec = { key: 'h', label: labels.hours, min: hour12 ? 1 : 0, max: hour12 ? 12 : 23, digits: 2, placeholder: '––', separator: ':' };
+  const minutes: RubySegmentSpec = { key: 'm', label: labels.minutes, min: 0, max: 59, digits: 2, placeholder: '––' };
+  const period: RubySegmentSpec = { key: 'p', label: labels.dayPeriod, min: 0, max: 1, digits: 2, names: ['AM', 'PM'], placeholder: '––' };
+  return hour12 ? [hours, minutes, period] : [hours, minutes];
+}
 
 /** "HH:mm" (24 h) from the segment values, or null while any part is empty. */
 function toValue([h, m, p]: (number | null)[], hour12: boolean): string | null {
@@ -65,7 +69,8 @@ export class RubyTimeField extends RubyFormControl<string | null> {
   readonly hour12 = input(false, { transform: booleanAttribute });
 
   protected readonly clock = rubyClock;
-  protected readonly specs = computed(() => (this.hour12() ? [HOURS_12, MINUTES, PERIOD] : [HOURS_24, MINUTES]));
+  private readonly labels = injectRubyLabels();
+  protected readonly specs = computed(() => timeSpecs(this.labels, this.hour12()));
   /** The segments keep partial input (an hour without minutes) that `value` cannot hold. */
   protected readonly parts = linkedSignal<{ value: string | null; hour12: boolean }, (number | null)[]>({
     source: () => ({ value: this.value(), hour12: this.hour12() }),

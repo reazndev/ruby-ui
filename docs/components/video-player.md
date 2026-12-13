@@ -24,7 +24,7 @@ A `<video>` with a poster, a +1 control pill (play, scrubber, time, sound, full 
 ## Quick start
 
 ```ts
-import { RubyVideo } from '@reazndev/ruby-ui';
+import { RubyVideo } from '@reazndev/ruby-ui/media';
 // imports: [RubyVideo]
 ```
 
@@ -78,6 +78,15 @@ The clip starts paused and muted. The sound button turns the sound on.
 - A click on the picture plays or pauses it (mouse and touch only; keyboard uses the play button). On touch, when the controls have faded, the first tap brings them back instead of pausing.
 - Motion: the play button morphs into pause. While playing, controls fade after about 1.8 seconds of rest and come back when the pointer moves or focus enters. Fade and morph follow the global speed; at Instant they switch at once.
 - There is no captions input. The `<video>` element is internal, so captions cannot be added through the component.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-video-player-radius` | Corner radius of the video; the G2 shape follows it | `--r-card` (20px) |
+| `--ruby-video-player-font-size` | Size of the time readout | 12px |
+
+Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 
