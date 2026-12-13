@@ -270,12 +270,22 @@ async function exampleSource(page, demo, usage = false) {
   };
 }
 
+const controlsOf = (section) => section.children.filter((node) => {
+  const classes = node.attributes?.find((attr) => attr.name === 'class')?.value.split(/\s+/);
+  return classes?.some((name) => /^(?:[\w-]+-)?controls$/.test(name));
+});
+
+// A playground binds the preview to the values its controls write. The default example leaves
+// those bindings out; the showcase writes them back in as the controls change.
+const BINDING = /\s+\[\(?[\w.-]+\)?\]="(\w+)(?:\(\))?"/g;
+function playgroundDefault(section, html) {
+  const names = new Set(controlsOf(section).flatMap((node) => [...node.sourceSpan.toString().matchAll(BINDING)].map((m) => m[1])));
+  return html.replace(BINDING, (binding, name) => names.has(name) ? '' : binding);
+}
+
 // Exclude the settings projected above the preview before tracing bindings and imports.
 function previewMarkup(section, template) {
-  const controls = section.children.filter((node) => {
-    const classes = node.attributes?.find((attr) => attr.name === 'class')?.value.split(/\s+/);
-    return classes?.some((name) => /^(?:[\w-]+-)?controls$/.test(name));
-  });
+  const controls = controlsOf(section);
   const start = section.startSourceSpan.end.offset;
   let html = template.slice(start, section.endSourceSpan.start.offset);
   for (const node of controls.reverse()) {
@@ -330,6 +340,11 @@ async function examplesFor(route, { src, component, html: template }) {
     // If a section only mounts a demo, show the markup inside it first.
     const tags = new Set(html.match(/\bsc-[\w-]+(?=[\s/>])/g));
     const demo = tags.size === 1 && !/\bruby[-A-Z]/.test(html) ? demos.get([...tags][0]) : undefined;
+    if (node.inputs.some((input) => input.name === 'values')) {
+      const plain = playgroundDefault(node, html);
+      examples[key] = { ...await exampleSource({ html: plain, src, component }), playground: html };
+      continue;
+    }
     const full = await exampleSource({ html, src, component }, demo);
     const usage = usageFor(route, key, html, !Object.keys(examples).length);
     if (usage && usage !== html) {
