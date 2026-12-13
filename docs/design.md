@@ -1,12 +1,12 @@
 # Design
 
-The Linear base. Source files in the sketch: `sketch/palette.js` (colors), `sketch/src/layers.js`
-(layers and paint bundles), `sketch/src/base.css` (components and knobs), `sketch/src/shape.js` and
-`sketch/src/shape.css` (shape engine), `sketch/src/shared.js` (preset values).
+The Linear base. Source files: `tools/tokens/palette.js` (colors), `tools/tokens/layers.js` (layers
+and paint bundles), `projects/ui/styles/_tokens.scss` (knobs), `projects/ui/src/lib/foundations/shape/`
+and `projects/ui/styles/_shape.scss` (shape engine).
 
 ## Knob values
 
-The base preset in `sketch/src/shared.js`. Everything scales from these.
+The base preset in `projects/ui/styles/_tokens.scss`. Everything scales from these.
 
 | Knob | Value | What it controls |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
 
 ## Colors
 
-15 scales of 10 steps, generated in OKLCH (`sketch/palette.js`) and stored as hex. Geist's roles:
+15 scales of 10 steps, generated in OKLCH (`tools/tokens/palette.js`) and stored as hex. Geist's roles:
 
 | Steps | Role |
 | --- | --- |
@@ -46,10 +46,10 @@ The base preset in `sketch/src/shared.js`. Everything scales from these.
   Linear's `#0f1011` so text can be softer. Gray 1000, the primary text, is `#2b2621` in light and
   `#dad8d5` in dark, not black and white, so text never glares.
 - A well sits a step below whatever it is cut into: darker than the ground on the ground, deeper
-  again inside a card, light inside popovers (`CONTEXTS` in `sketch/src/layers.js`, see Layers).
+  again inside a card, light inside popovers (`CONTEXTS` in `tools/tokens/layers.js`, see Layers).
 - Every 900 text step passes 4.5:1 on the page in both themes.
 - In the library the scales are SCSS maps (`projects/ui/styles/_palette.scss`, `_layers.scss`),
-  generated from the sketch with `node sketch/tools/export-scss.js`. Edit the sketch, then export.
+  generated with `node tools/tokens/export-scss.js`. Edit `tools/tokens/`, then export.
 
 ### Roles
 
@@ -131,7 +131,7 @@ is the one place danger has to stop the hand. Decided 2026-12-10.
 ## Type
 
 Figtree Round, our own cut of Figtree with rounded corners and stroke ends, is the default UI font
-(`--font`). Plain Figtree is the alternative; the sketch's font switch flips between them. Two
+(`--font`). Plain Figtree is the alternative. Two
 weights carry most text: 500 (`--weight`) for control labels, so controls read as controls, and 400
 (`--weight-content`) for what you read in rows, cells and body copy. Headings and emphasis go
 heavier.
@@ -139,10 +139,9 @@ heavier.
 - **Code.** Code blocks and diffs use [Paper Mono](https://github.com/paper-design/paper-mono/releases/tag/v1.000)
   through `--font-mono`. The variable WOFF2 covers weights 100 to 800.
 - **Self-hosted.** `styles/_fonts.scss` declares the fonts from `projects/ui/fonts/`, which ships with
-  the library, and `ruby.scss` includes it. Apps load nothing from Google Fonts. The sketch build
-  inlines the same files.
+  the library, and `ruby.scss` includes it. Apps load nothing from Google Fonts.
 - **Weights.** Figtree Round is static, so it has one file per weight the components set: 300–900
-  in steps of 100, plus 450, 550, 650 and 750. `sketch/tools/round-figtree.py` builds them from
+  in steps of 100, plus 450, 550, 650 and 750. They are built from
   Figtree's sources at a radius of 0.45 of the stem width (corner method).
 - **Metrics.** Both Figtree fonts use ascent 90%, descent 30%, line gap 0. The line box stays 1.2em, but
   the text sits 0.05em higher, so a line's centre falls between lowercase and capitals and text
@@ -169,7 +168,7 @@ shadows, highlights and rings on one screen.
   `--p1-*` also has hover values (`hover-top`, `hover-bot`, `hover-ring`, `hover-hl`,
   `hover-shade`, `drop-hover`).
 - **Wells follow what they are cut into.** The well tokens (`--n1-top`, `--n1-bot`, `--n1-inset`,
-  `--n1-drop`, `--l-n1-bg`, `--l-n1`) have four copies in `sketch/src/layers.js`: on the ground,
+  `--n1-drop`, `--l-n1-bg`, `--l-n1`) have four copies in `tools/tokens/layers.js`: on the ground,
   inside a −1 (`--deep-*`, the −2 step), inside a +1 (`--raised-*`) and inside a −1 in a +1
   (`--raised-deep-*`). `shape.paint()` repoints them: a −1 surface hands `--deeper-*` to its
   children, the ground resets them, a +1 surface hands down the raised copies. So nobody writes
@@ -202,7 +201,7 @@ the same numbers.
 
 ## Shape engine
 
-Every surface is drawn by one SVG path function (`sketch/src/shape.js`), so G2 corners and inverted
+Every surface is drawn by one SVG path function (`shapePath` in `foundations/shape/geometry.ts`), so G2 corners and inverted
 corners match everywhere and work in every browser.
 
 - **Geometry:** a shape is an outline of straight edges with a radius per corner. Corners turning
@@ -311,7 +310,7 @@ const stop = animator.drive((now) => {
 - **Buttons:** hover brightens (lighter top, stronger highlight) and pushes back a little with a
   tighter shadow; press pushes further and drops the shadow. Nothing moves up or down.
 - **Toolbars, menus, tab bars:** nearest-item hover, so gaps never leave nothing hovered
-  (`hoverZone` in `sketch/src/shared.js`).
+  (`hoverZone` in `foundations/interactions/hover-zone.ts`).
 - **States:** `rubyInteractive` uses ng-primitives interactions, which set `data-hover`, `data-press`
   and `data-focus-visible` (touch-safe). Hover zones set `data-hot`; styles treat it like hover.
 - **Focus.** The caret shows focus in editable fields. Buttons and other controls show a 2px

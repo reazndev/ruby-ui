@@ -1,10 +1,10 @@
-// Run node sketch/tools/favicon.cjs after replacing the transparent Blender render.
+// Run node tools/favicon.cjs after replacing the transparent Blender render.
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright-core');
-const { light } = require('../palette.json');
+const { light } = require('./tokens/palette.json');
 
-const out = path.resolve(__dirname, '../../projects/showcase/public');
+const out = path.resolve(__dirname, '../projects/showcase/public');
 const mark = fs.readFileSync(path.join(__dirname, 'ruby-ui.png')).toString('base64');
 
 function ico(sizes, pngs) {

@@ -7,9 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "docs:showcase": "node sketch/tools/api-docs/showcase.mjs",
-    "docs:check": "npm run docs:showcase && node sketch/tools/api-docs/check-showcase.mjs",
-    "build:pages": "npm run docs:showcase && node sketch/build.js && ng build showcase --base-href / && cp dist/showcase/browser/index.html dist/showcase/browser/404.html",
+    "docs:showcase": "node tools/api-docs/showcase.mjs",
+    "docs:check": "npm run docs:showcase && node tools/api-docs/check-showcase.mjs",
+    "build:pages": "npm run docs:showcase && ng build showcase --base-href / && cp dist/showcase/browser/index.html dist/showcase/browser/404.html",
     "lint": "ng lint"
   },
   "private": true,

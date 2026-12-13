@@ -2,9 +2,9 @@
 // projects/ui/package.json: '@reazndev/ruby-ui' for the foundations, '@reazndev/ruby-ui/<folder>'
 // for everything else. Generated examples import from the entry this returns.
 const fs = require('fs'), path = require('path');
-const ts = require(path.join(__dirname, '../../../node_modules/typescript'));
+const ts = require(path.join(__dirname, '../../node_modules/typescript'));
 
-const ui = path.join(__dirname, '../../../projects/ui');
+const ui = path.join(__dirname, '../../projects/ui');
 const pkg = JSON.parse(fs.readFileSync(path.join(ui, 'package.json'), 'utf8'));
 const entries = Object.entries(pkg.exports).map(([key, file]) => ({
   spec: key === '.' ? pkg.name : `${pkg.name}/${key.slice(2)}`,

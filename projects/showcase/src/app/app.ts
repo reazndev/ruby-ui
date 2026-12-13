@@ -141,7 +141,6 @@ function isEditable(target: EventTarget | null): boolean {
           </button>
         </div>
         <div class="side-links">
-          <a href="sketch/index.html">Sketch</a>
           <a href="https://www.npmjs.com/package/@reazndev/ruby-ui" target="_blank" rel="noopener">npm</a>
         </div>
       </div>

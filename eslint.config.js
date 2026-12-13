@@ -10,7 +10,7 @@ const selectors = (prefix) => ({
 });
 
 module.exports = defineConfig([
-  { ignores: ['dist/**', 'sketch/**', 'projects/ui/src/lib/icons/set/**', '**/*.cjs', '**/*.mjs', '**/*.js'] },
+  { ignores: ['dist/**', 'projects/ui/src/lib/icons/set/**', '**/*.cjs', '**/*.mjs', '**/*.js'] },
   {
     files: ['**/*.ts'],
     extends: [

@@ -35,4 +35,4 @@ jobs:
       - name: Generated files are committed
         run: git diff --exit-code -- projects/showcase/public
       - name: Build the showcase
-        run: node sketch/build.js && npx ng build showcase
+        run: npx ng build showcase

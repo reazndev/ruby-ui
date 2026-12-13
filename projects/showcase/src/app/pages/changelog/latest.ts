@@ -693,17 +693,17 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Import components from one entry point per folder"
   },
+  "step-track": {
+    "id": "bbdbaf2c",
+    "date": "2026-12-13",
+    "title": "Remove the onboarding checklist example and give the step track its own page"
+  },
   "message": {
     "id": "6c933f42",
     "date": "2026-12-13",
     "title": "Restyle any component with --ruby-* variables"
   },
   "suggestions": {
-    "id": "6c933f42",
-    "date": "2026-12-13",
-    "title": "Restyle any component with --ruby-* variables"
-  },
-  "step-track": {
     "id": "6c933f42",
     "date": "2026-12-13",
     "title": "Restyle any component with --ruby-* variables"
