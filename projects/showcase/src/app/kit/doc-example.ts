@@ -5,7 +5,8 @@ import { RubySegmentedImports } from '@reazndev/ruby-ui/choice';
 import { RubyCodeBlock } from '@reazndev/ruby-ui/data';
 import { RubyAnimateHeight } from '@reazndev/ruby-ui/effects';
 import { rubyChevronDown } from '@reazndev/ruby-ui/icons';
-import { RubyTooltipTrigger } from '@reazndev/ruby-ui/overlays';
+import { RubyMenuImports } from '@reazndev/ruby-ui/overlays';
+import { NgTemplateOutlet } from '@angular/common';
 import { STAGE_SURFACES, ScStageSurface } from './stage-surface';
 
 const REPEAT_RADIUS = 6;
@@ -24,24 +25,36 @@ export interface DocSource extends ExampleFiles {
 
 @Component({
   selector: 'sc-doc-example',
-  imports: [RubyAnimateHeight, RubyButton, RubyCodeBlock, RubyCopyButton, RubyLayer, RubySegmentedImports, RubyShape, RubyTooltipTrigger],
+  imports: [RubyAnimateHeight, RubyButton, RubyCodeBlock, RubyCopyButton, RubyLayer, RubySegmentedImports, RubyShape, RubyMenuImports, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="frame" rubyShape rubyLayer="0">
       <div class="preview" rubyShape [attr.data-layer]="layer()" [attr.data-dots]="layer() === null ? '' : null">
         <ng-content />
-        <ruby-segmented class="surfaces" [class.pinned]="layer() !== null" [value]="surface.value()"
-          (valueChange)="surface.set($event)" aria-label="Stage background">
-          @for (s of surfaces; track s.value) {
-            <button [rubyToggle]="s.value" [attr.aria-label]="s.label" [rubyTooltip]="s.label">
-              @if (s.value === 'dots') {
-                <span class="swatch" data-dots></span>
-              } @else {
-                <span class="swatch" rubyShape [rubyLayer]="s.value"></span>
+        <button class="surfaces" [class.pinned]="layer() !== null" rubyButton variant="ghost" size="sm" [iconEnd]="chevron"
+          [rubyMenuTrigger]="surfaceMenu" rubyMenuTriggerPlacement="top-end" aria-label="Stage background">
+          <ng-container [ngTemplateOutlet]="swatch" [ngTemplateOutletContext]="{ $implicit: surface.current().value }" />
+          {{ surface.current().label }}
+        </button>
+        <ng-template #surfaceMenu>
+          <ruby-menu style="--ruby-menu-min-width: 0">
+            <div rubyMenuItemRadioGroup [value]="surface.current().key" (valueChange)="surface.set($event)">
+              @for (s of surfaces; track s.value) {
+                <button rubyMenuItemRadio [value]="s.key">
+                  <ng-container [ngTemplateOutlet]="swatch" [ngTemplateOutletContext]="{ $implicit: s.value }" />
+                  {{ s.label }}
+                </button>
               }
-            </button>
+            </div>
+          </ruby-menu>
+        </ng-template>
+        <ng-template #swatch let-value>
+          @if (value === 'dots') {
+            <span class="swatch" data-dots></span>
+          } @else {
+            <span class="swatch" rubyShape [rubyLayer]="value"></span>
           }
-        </ruby-segmented>
+        </ng-template>
       </div>
       @if (source()) {
         <div class="source" rubyShape rubyLayer="-1">

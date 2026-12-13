@@ -37,12 +37,11 @@ $dots: radial-gradient(circle, color-mix(in oklab, var(--fg-3) 29%, transparent)
   bottom: 10px;
   opacity: 0;
   transition: opacity var(--t-hover) var(--ease-out);
-
-  button { height: 26px; padding-inline: 7px; }
 }
 
 :host:hover .surfaces,
-.surfaces:focus-within,
+.surfaces:focus-visible,
+.surfaces[aria-expanded='true'],
 .surfaces.pinned {
   opacity: 1;
 }
