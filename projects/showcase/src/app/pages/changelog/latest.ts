@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "otp-input": {
+    "id": "9d54529",
+    "date": "2026-12-13",
+    "title": "Return the code highlight to the first box after a reset"
+  },
   "popover": {
     "id": "b85b8aa",
     "date": "2026-12-13",
@@ -79,11 +84,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Center field text and keep labels and code readable at larger zoom levels"
   },
   "skeleton": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "otp-input": {
     "id": "e4accc1",
     "date": "2026-12-13",
     "title": "Center field text and keep labels and code readable at larger zoom levels"
