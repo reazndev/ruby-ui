@@ -3,7 +3,7 @@ name: Settings
 group: Page-level patterns
 classes: [RubySettingsSection, RubySettingsRow]
 selectors: [ruby-settings-section, ruby-settings-row]
-showcase: /pat-settings
+showcase: /settings-section
 summary: A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page
 layer: −1 card
 related: [switch, segmented-control, select, save-bar, theme-and-motion-settings]

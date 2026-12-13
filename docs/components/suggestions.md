@@ -3,7 +3,7 @@ name: Suggestions
 group: AI
 classes: [RubySuggestions, RubySuggestion]
 selectors: [ruby-suggestions, button[rubySuggestion]]
-showcase: /ai-suggestions
+showcase: /suggestions
 summary: Starter prompt pills for an empty or early chat, placed above the composer; reach for them when a new chat needs a first step
 layer: −1 pills
 related: [prompt-composer, thread, button, chip]

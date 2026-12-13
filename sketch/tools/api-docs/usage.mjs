@@ -24,10 +24,6 @@ const accordion = `<ruby-accordion value="shipping">
   </ruby-accordion-item>
 </ruby-accordion>`;
 const first = {
-  'act-action-bar': `<ruby-action-bar aria-label="Message actions">
-  <button rubyButton rubyToolbarItem>Reply</button>
-  <button rubyButton rubyToolbarItem>Forward</button>
-</ruby-action-bar>`,
   'act-button-group': `<ruby-button-group aria-label="Align">
   <button rubyButton>Left</button>
   <button rubyButton>Right</button>
@@ -138,7 +134,6 @@ ${menu}`,
 </ruby-list>`,
   'disp-meter': '<ruby-meter [value]="64" aria-label="Storage used" />',
   'disp-progress': '<ruby-progress [value]="60" aria-label="Upload" />',
-  'disp-stat': '<ruby-stat label="Revenue" [value]="12480" />',
   'ext-services': `<button rubyButton (click)="announcer.announce('Saved')">Save</button>`,
   'ext-split-pane': `<ruby-split-pane>
   <div rubyStart>Files</div>
@@ -245,10 +240,6 @@ ${menu}`,
   <ruby-step label="Details">Your details</ruby-step>
   <ruby-step label="Review">Check your answers</ruby-step>
 </ruby-stepper>`,
-  'nav-tab-bar': `<ruby-tab-bar [items]="[
-  { value: 'home', label: 'Home', icon: rubyHouse },
-  { value: 'search', label: 'Search', icon: rubySearch }
-]" />`,
   'nav-tabs': `<ruby-tabs value="overview">
   <ruby-tab-list aria-label="Project">
     <button rubyTab value="overview">Overview</button>
@@ -288,18 +279,15 @@ ${menu}`,
 </ng-template>`,
   'ovl-tooltip': '<button rubyButton rubyTooltip="Save changes" rubyTooltipKbd="mod+s">Save</button>',
   'pat-appearance': '<ruby-appearance-settings />',
-  'pat-auth': '<ruby-auth-form />',
   'pat-command-menu': `<button rubyButton [rubyCommandTrigger]="menu">Search</button>
 <ruby-command-menu #menu [commands]="[{ id: 'new', label: 'New file' }]" />`,
-  'pat-onboarding': `<ruby-onboarding-checklist [steps]="[
-  { id: 'profile', title: 'Add a profile photo', done: false }
-]" />`,
   'pat-save-bar': '<ruby-save-bar [dirty]="true" note="Unsaved preferences" />',
   'pat-settings': `<ruby-settings-section heading="Notifications">
   <ruby-settings-row label="Email"><ruby-switch /></ruby-settings-row>
 </ruby-settings-section>`,
   'pick-calendar': '<ruby-calendar />',
   'pick-color': '<ruby-color-picker />',
+  'pick-autocomplete': '<ruby-autocomplete [options]="cities" [(value)]="city" [icon]="searchIcon" aria-label="Destination city" />',
   'pick-combobox': picker('combobox'),
   'pick-date-picker': '<ruby-date-picker aria-label="Due date" />',
   'pick-date-range': '<ruby-date-range-picker aria-label="Travel dates" />',
@@ -320,12 +308,7 @@ ${menu}`,
   <button rubyButton>Copy link</button>
 </ruby-morph-popover>`,
   'show2-cursor': '<div rubyCursor>Move the pointer here</div>',
-  'show2-motion-grid': '<ruby-motion-grid />',
   'show2-preloaders': '<ruby-words-preloader />',
-  'sig-amount': `<ruby-amount-field [pair]="[
-  { code: 'USD', symbol: '$', rate: 1 },
-  { code: 'EUR', symbol: '€', rate: 0.9 }
-]" />`,
   'sig-caret': '<input rubySmoothCaret aria-label="Name" />',
   'sig-gallery': `<ruby-expand-gallery [items]="[
   { src: 'sig/cover-1.jpg', alt: 'Coast' },
@@ -395,7 +378,6 @@ const variants = {
     Settings: first['disp-list'].replace('<ruby-list>', '<ruby-list look="tray">'),
     'Long text and one row': '<ruby-list><button rubyListItem>Account and billing preferences</button></ruby-list>',
   },
-  'disp-stat': { Settings: '<ruby-stat label="Revenue" [value]="12480" [trend]="12" />' },
   'ext-split-pane': { Nested: `<ruby-split-pane>
   <div rubyStart>Files</div>
   <ruby-split-pane rubyEnd orientation="vertical">

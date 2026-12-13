@@ -3,7 +3,7 @@ name: Prompt composer
 group: AI
 classes: [RubyPromptComposer, RubyAttachment]
 selectors: [ruby-prompt-composer, ruby-attachment]
-showcase: /ai-composer
+showcase: /prompt-composer
 summary: The chat prompt box with attachments, a tools slot, voice dictation and a send button that turns into stop while streaming; reach for it as the input of any AI chat
 layer: −1 tray holding a −2 card (tray look); −1 pill (pill look)
 related: [thread, message, suggestions, streaming-text, model-picker]
@@ -92,7 +92,7 @@ import { RubyPromptComposerImports, RubyButtonImports, rubyPaperclip } from '@re
 - The text box is labelled by `label` (default "Prompt"). Set it when a page has more than one composer.
 - Send is a labelled button, disabled while the text is empty. While streaming it becomes "Stop".
 - Enter sends, Shift+Enter adds a line. Enter does nothing while streaming and during IME composition.
-- A click on empty space in the frame focuses the text box.
+- A click on empty space in the frame focuses the text box. The caret shows where typing will start.
 - Pasted and dropped files go to `(attach)`; pasted text still pastes. While files are dragged over it the card shows its focus ring.
 - The mic is a toggle button ("Dictate", then "Stop dictation", with `aria-pressed`). A second press or Escape stops. Words appear in the text as they are spoken; typing during dictation wins over the transcript.
 - The level meter asks for the microphone a second time through `getUserMedia` (the browser keeps one permission per site). If that is refused, dictation still works and the bars rest at their low height.

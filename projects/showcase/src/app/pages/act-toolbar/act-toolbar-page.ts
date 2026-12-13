@@ -57,8 +57,8 @@ import { SC_KIT } from '../../kit/kit';
             <button rubyToggleButton rubyToolbarItem iconOnly [icon]="t.icon" [aria-label]="t.label" [(selected)]="t.on"></button>
           }
         </ruby-toolbar>
-        <ruby-toolbar surface="none" aria-label="Selection">
-          <button rubyButton rubyToolbarItem variant="ghost" size="sm">Comment</button>
+        <ruby-toolbar tooltips surface="none" aria-label="Selection">
+          <button rubyButton rubyToolbarItem variant="ghost" size="sm" aria-label="Comment">Comment</button>
           <ruby-separator orientation="vertical" />
           <button rubyToggleButton rubyToolbarItem iconOnly size="sm" [icon]="bold" aria-label="Bold"></button>
           <button rubyToggleButton rubyToolbarItem iconOnly size="sm" [icon]="italic" aria-label="Italic"></button>

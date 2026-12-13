@@ -3,7 +3,7 @@ name: Streaming text
 group: AI
 classes: [RubyStreamingText]
 selectors: [ruby-streaming-text]
-showcase: /ai-streaming
+showcase: /streaming-text
 summary: Markdown-lite text that reveals each new word with a soft blur as a stream grows; reach for it for any answer that arrives token by token
 layer: none
 related: [message, thread, reasoning-and-tool-call, prompt-composer]

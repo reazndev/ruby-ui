@@ -2,7 +2,7 @@ import { Injectable, computed, signal } from '@angular/core';
 import { Collection, catalogPages } from '../pages/catalog';
 
 // Start with a mix of controls, then follow the catalog.
-const FEATURED = ['act-button', 'nav-tabs', 'choice-switch', 'disp-avatar', 'choice-slider', 'lay-card'];
+const FEATURED = ['button', 'tabs', 'switch', 'avatar', 'slider', 'card'];
 
 function rank(path: string): number {
   const index = FEATURED.indexOf(path);

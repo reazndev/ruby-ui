@@ -3,7 +3,7 @@ name: Split pane
 group: Layout and surfaces
 classes: [RubySplitPane]
 selectors: [ruby-split-pane]
-showcase: /ext-split-pane
+showcase: /split-pane
 summary: Two panes with a draggable divider that can snap to stops and shows its size while dragging; reach for it for resizable side panels, file trees and editors
 layer: −1 for the divider grip; the panes paint their own
 related: [scroll-area, separator, stack-cluster-grid, sidebar]

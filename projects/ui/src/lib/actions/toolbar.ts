@@ -6,16 +6,19 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  booleanAttribute,
   inject,
   input,
+  viewChild,
 } from '@angular/core';
 import { NgpRovingFocusItem, provideRovingFocusGroupState } from 'ng-primitives/roving-focus';
 import { NgpToolbar } from 'ng-primitives/toolbar';
 import { RubyFuse } from '../foundations/fuse';
 import { hoverZone } from '../foundations/interactions';
-import { RubyShape, type RubyLayerLevel } from '../foundations/shape';
+import { RubyShape } from '../foundations/shape';
+import { RubyToolbarTip } from './toolbar-tip';
 
-/** Items of a toolbar or action bar. */
+/** Items of a toolbar. */
 export const RUBY_TOOLBAR_ITEM = '[rubyToolbarItem]';
 const RUBY_FUSED_ITEM = "[data-layer='1'][data-paint='control']:not([data-disabled])";
 
@@ -71,8 +74,6 @@ export class RubyToolbarItem {}
 /** The surface under a bar: a −1 well, or nothing for a bare row. */
 export type RubyBarSurface = 'well' | 'none';
 
-const LAYER: Record<RubyBarSurface, RubyLayerLevel | null> = { well: -1, none: null };
-
 /**
  * A row of controls with arrow-key focus (ng-primitives toolbar) and nearest-item hover. Raised
  * items that sit side by side (selected toggles) fuse into one surface; a
@@ -86,8 +87,14 @@ const LAYER: Record<RubyBarSurface, RubyLayerLevel | null> = { well: -1, none: n
  */
 @Component({
   selector: 'ruby-toolbar',
-  imports: [RubyFuse],
-  template: '<ruby-fuse [items]="itemSelector" [on]="raisedSelector" [maxGap]="1" paint="quiet" /><ng-content />',
+  imports: [RubyFuse, RubyToolbarTip],
+  template: `
+    <ruby-fuse [items]="itemSelector" [on]="raisedSelector" [maxGap]="1" paint="quiet" />
+    <ng-content />
+    @if (tooltips()) {
+      <ruby-toolbar-tip />
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [{ directive: NgpToolbar, inputs: ['ngpToolbarOrientation: orientation'] }, RubyShape],
@@ -95,23 +102,24 @@ const LAYER: Record<RubyBarSurface, RubyLayerLevel | null> = { well: -1, none: n
   host: {
     class: 'ruby-toolbar',
     '[attr.data-surface]': 'surface()',
-    '[attr.data-layer]': 'layer()',
+    '[attr.data-layer]': 'surface() === "well" ? -1 : null',
   },
   styleUrl: './toolbar.scss',
 })
 export class RubyToolbar {
   readonly surface = input<RubyBarSurface>('well');
 
-  protected readonly itemSelector = RUBY_TOOLBAR_ITEM;
-  protected readonly raisedSelector = RUBY_FUSED_ITEM;
+  /** Slide one tooltip between items with an accessible label. */
+  readonly tooltips = input(false, { transform: booleanAttribute });
+
+  private readonly tip = viewChild(RubyToolbarTip);
 
   constructor() {
-    injectBarHotItem();
+    injectBarHotItem((item) => this.tip()?.onHot(item));
   }
 
-  protected layer(): number | null {
-    return LAYER[this.surface()];
-  }
+  protected readonly itemSelector = RUBY_TOOLBAR_ITEM;
+  protected readonly raisedSelector = RUBY_FUSED_ITEM;
 }
 
 export const RubyToolbarImports = [RubyToolbar, RubyToolbarItem] as const;

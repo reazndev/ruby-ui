@@ -3,10 +3,10 @@ name: Smooth caret
 group: Form controls
 classes: [RubySmoothCaret]
 selectors: [input[rubySmoothCaret]]
-showcase: /sig-caret
+showcase: /smooth-caret
 summary: Add a gliding caret to a text input, so the cursor smears to its new place and keeps up with typing
 layer: none
-related: [field, search-field, password-field, amount-field]
+related: [field, search-field, password-field]
 ---
 
 # Smooth caret
@@ -21,7 +21,6 @@ long moves and keeps up with fast typing. The input stays the real, accessible f
 - An input inside [field](field.md), [search-field](search-field.md) or [password-field](password-field.md):
   add the directive to the `input` there.
 - A textarea: the selector only matches `input`, so a textarea keeps the native caret.
-- The amount field already uses it. Don't add it again inside [amount-field](amount-field.md).
 
 ## Quick start
 

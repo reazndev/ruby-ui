@@ -3,7 +3,7 @@ name: Chip
 group: Data display
 classes: [RubyChip]
 selectors: [ruby-chip]
-showcase: /disp-chip
+showcase: /chip
 summary: A compact pill label for a tag, filter or person, optionally removable; reach for it when the user adds, filters or removes labels
 layer: −1 field (sunken, default), none (tint)
 related: [badge, tag-input, multi-select, avatar, toggle-button]

@@ -3,7 +3,7 @@ name: Menu
 group: Overlays
 classes: [RubyMenuTrigger, RubySubmenuTrigger, RubyMenu, RubyMenuItem, RubyMenuItemCheckbox, RubyMenuItemRadioGroup, RubyMenuItemRadio]
 selectors: [[rubyMenuTrigger], [rubySubmenuTrigger], ruby-menu, [rubyMenuItem], [rubyMenuItemCheckbox], [rubyMenuItemRadioGroup], [rubyMenuItemRadio]]
-showcase: /ovl-menu
+showcase: /menu
 summary: A dropdown list of commands with icons, shortcuts, checkable rows and submenus; reach for it when a button opens a list of actions
 layer: +1
 related: [context-menu, popover, split-button, select, command-menu, button, icon-button]

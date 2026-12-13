@@ -3,7 +3,7 @@ name: Hero
 group: Page blocks
 classes: [RubyHero]
 selectors: [ruby-hero]
-showcase: /blk-hero
+showcase: /hero
 summary: The opening block of a site: eyebrow, title, lede and actions over a sunken art field; reach for it for the first screen of a landing page
 layer: −1 (art stage); the copy sits on the page ground
 related: [block-frame, ascii-art, text-loop, call-to-action]

@@ -257,10 +257,12 @@ export class App {
 
   protected readonly shownGroups = computed(() => {
     const items = this.browse.matches();
-    return ['Start', ...COLLECTIONS, 'Foundations'].map((name) => ({
+    const searching = !!this.query().trim();
+    const groups = searching ? [...new Set(items.map((item) => item.collection))] : ['Start', ...COLLECTIONS, 'Foundations'];
+    return groups.map((name) => ({
       name,
       pages: items.filter((item) => item.collection === name).map((item) => item.page)
-        .sort((a, b) => name === 'Start' ? 0 : a.title.localeCompare(b.title)),
+        .sort((a, b) => searching || name === 'Start' ? 0 : a.title.localeCompare(b.title)),
     })).filter((group) => group.pages.length);
   });
 

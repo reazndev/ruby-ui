@@ -18,13 +18,13 @@ module.exports = [
  ['Button group', ['RubyButtonGroup'], []],
  ['Toggle button', ['RubyToggleButton'], []],
  ['Copy button', ['RubyCopyButton'], []],
- ['Action bar', ['RubyActionBar'], []],
  ['Toolbar', ['RubyToolbar', 'RubyToolbarItem'], []],
  ['Link', ['RubyLink'], []],
  ['Hold-to-confirm button', ['RubyHoldButton'], []],
  ['Floating action button', ['RubyFab'], []],
 ]],
 ['Form controls', [
+ ['Autocomplete', ['RubyAutocomplete'], []],
  ['Form field', ['RubyFormField', 'RubyLabel', 'RubyDescription', 'RubyError'], [], '<ruby-form-field><label rubyLabel>Name</label><ruby-field><input rubyInput /></ruby-field><p rubyError="required">Required</p></ruby-form-field>'],
  ['Field (text input, textarea)', ['RubyField', 'RubyInput', 'RubyTextarea'], [], '<ruby-field variant="floating"><input rubyInput placeholder="Email" /></ruby-field>'],
  ['Search field', ['RubySearch', 'RubySearchClear'], [], '<ruby-field rubySearch="mod+k"><input rubyInput type="search" /><button rubySearchClear></button></ruby-field>'],
@@ -42,7 +42,6 @@ module.exports = [
  ['Fieldset', ['RubyFieldset'], []],
  ['Tag input', ['RubyTagInput'], []],
  ['Smooth caret', ['RubySmoothCaret'], []],
- ['Amount field', ['RubyAmountField', 'RubyAutoFit'], []],
 ]],
 ['Pickers', [
  ['Listbox', ['RubyListbox'], []],
@@ -75,7 +74,6 @@ module.exports = [
  ['Stepper', ['RubyStepper', 'RubyStep'], []],
  ['Step track', ['RubyStepTrack'], []],
  ['Table of contents', ['RubyToc'], []],
- ['Mobile tab bar', ['RubyTabBar'], []],
 ]],
 ['Disclosure and lists', [
  ['Collapsible', ['RubyCollapsible', 'RubyCollapsibleTrigger', 'RubyCollapsibleContent'], []],
@@ -93,7 +91,6 @@ module.exports = [
  ['Chip', ['RubyChip'], []],
  ['Avatar', ['RubyAvatar'], []],
  ['Avatar group', ['RubyAvatarGroup'], []],
- ['Stat', ['RubyStat'], []],
  ['Progress', ['RubyProgress'], []],
  ['Meter', ['RubyMeter'], []],
  ['Code block', ['RubyCodeBlock', 'RubyCodeFrame', 'RubyCodeTokens'], []],
@@ -101,7 +98,7 @@ module.exports = [
  ['Timeline', ['RubyTimeline', 'RubyTimelineItem'], []],
  ['Relative time', ['RubyRelativeTimePipe'], [], '{{ updatedAt | rubyRelativeTime }}'],
  ['Sparkline', ['RubySparkline'], []],
- ['Hover roster', ['RubyRoster', 'RubyLetterRoll'], []],
+ ['Hover roster', ['RubyRoster', 'RubyLetterRoll', 'RubyAutoFit'], []],
 ]],
 ['Layout and surfaces', [
  ['Surface and well', ['RubySurface'], []],
@@ -168,15 +165,12 @@ module.exports = [
 ['Page-level patterns', [
  ['Command menu', ['RubyCommandMenu', 'RubyCommandTrigger', 'RubyCommandOption'], []],
  ['Settings', ['RubySettingsSection', 'RubySettingsRow'], []],
- ['Onboarding checklist', ['RubyOnboardingChecklist'], []],
- ['Auth form', ['RubyAuthForm', 'RubyAuthBrand'], [], '<ruby-auth-form [(step)]="step" [pending]="busy()" (requestCode)="send($event)" (verify)="check($event)" />'],
  ['Save bar', ['RubySaveBar'], []],
  ['Theme and motion settings', ['RubyAppearanceSettings'], []],
 ]],
 ['Showpieces', [
  ['Preloaders', ['RubyWordsPreloader', 'RubyCounterPreloader'], []],
  ['Cursor', ['RubyCursor', 'RubyCursorLayer', 'RubyCursorTrail'], []],
- ['Motion grid', ['RubyMotionGrid'], []],
  ['Morphing popover', ['RubyMorphPopover'], []],
  ['Morphing dialog', ['RubyMorphDialog'], []],
  ['Dock', ['RubyDock'], []],

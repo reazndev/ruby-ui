@@ -24,7 +24,6 @@ import {
   RubyAutoSkeleton,
   RubySidebarTrigger,
   RubySort,
-  RubyStat,
   RubyStatusDot,
   RubyTable,
   RubyTheme,
@@ -42,6 +41,7 @@ import {
   rubyRefreshCw,
   rubySearch,
 } from '@reazndev/ruby-ui';
+import { ScStat } from '../blocks/stat';
 import { OWNER } from '../demo-people';
 import { Router } from '@angular/router';
 import { ScExShell } from '../ex-shared/ex-shell';
@@ -73,7 +73,7 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
     RubySegmented,
     RubySidebarTrigger,
     RubyAutoSkeleton,
-    RubyStat,
+    ScStat,
     RubyStatusDot,
     RubyTable,
     RubyToggle,
@@ -114,9 +114,9 @@ const STATUS = { active: 'success', idle: 'neutral', paused: 'warning' } as cons
         </div>
 
         <div class="stats">
-          <ruby-card><ruby-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" [rubySkeleton]="loading()" /></ruby-card>
-          <ruby-card><ruby-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" [rubySkeleton]="loading()" /></ruby-card>
-          <ruby-card><ruby-stat label="Sessions" [value]="totals().sessions" [trend]="-totals().trend / 3" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat label="Tokens" [value]="totals().tokens" [format]="compact" [trend]="totals().trend" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat label="Spend" [value]="totals().cost" [format]="eur" [trend]="totals().trend / 2" goodWhen="down" [rubySkeleton]="loading()" /></ruby-card>
+          <ruby-card><app-stat label="Sessions" [value]="totals().sessions" [trend]="-totals().trend / 3" [rubySkeleton]="loading()" /></ruby-card>
         </div>
 
         <div class="charts">

@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  RubyActionBar,
   RubyButton,
   RubyButtonGroup,
   RubyCopyButton,
@@ -14,18 +13,15 @@ import {
   RubyToggleButton,
   RubySeparator,
   RubyToolbarImports,
-  RubyToolbarItem,
   rubyAlignCenter,
   rubyAlignLeft,
   rubyAlignRight,
-  rubyArchive,
   rubyBell,
   rubyBellOff,
   rubyBold,
   rubyCheck,
   rubyChevronLeft,
   rubyChevronRight,
-  rubyClock,
   rubyCopy,
   rubyHeart,
   rubyItalic,
@@ -35,7 +31,6 @@ import {
   rubyShare,
   rubyTrash2,
   rubyUnderline,
-  rubyUndo2,
 } from '@reazndev/ruby-ui';
 import { previewLoop } from '../preview';
 
@@ -230,28 +225,6 @@ export class ToolbarPreview {
       () => this.align.set(2),
     ]);
   }
-}
-
-/** One tooltip slides from action to action and swaps its label in the direction of travel. */
-@Component({
-  selector: 'sc-action-bar-preview',
-  imports: [RubyActionBar, RubyButton, RubyIconButton, RubyToolbarItem],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ruby-action-bar aria-label="Message">
-      <button rubyButton rubyToolbarItem variant="ghost" [icon]="reply">Reply</button>
-      <button rubyIconButton rubyToolbarItem [icon]="archive" aria-label="Archive" aria-keyshortcuts="E"></button>
-      <button rubyIconButton rubyToolbarItem [icon]="snooze" aria-label="Snooze" aria-keyshortcuts="H"></button>
-      <button rubyIconButton rubyToolbarItem [icon]="trash" aria-label="Delete" aria-keyshortcuts="#"></button>
-    </ruby-action-bar>
-  `,
-  styles: ':host { margin-top: 36px; }',
-})
-export class ActionBarPreview {
-  protected readonly reply = rubyUndo2;
-  protected readonly archive = rubyArchive;
-  protected readonly snooze = rubyClock;
-  protected readonly trash = rubyTrash2;
 }
 
 /** Held, the fill sweeps across; let go early and it drains; held to the end, it deletes. */

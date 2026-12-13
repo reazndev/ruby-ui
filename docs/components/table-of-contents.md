@@ -3,7 +3,7 @@ name: Table of contents
 group: Navigation
 classes: [RubyToc]
 selectors: [ruby-toc]
-showcase: /nav-toc
+showcase: /table-of-contents
 summary: In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages
 layer: "−1 (rail), ruby thumb on the rail"
 related: [sidebar, breadcrumbs, tabs]

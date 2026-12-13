@@ -3,7 +3,7 @@ name: Popover
 group: Overlays
 classes: [RubyPopoverTrigger, RubyPopover]
 selectors: [[rubyPopoverTrigger], ruby-popover]
-showcase: /ovl-popover
+showcase: /popover
 summary: A floating panel anchored to a trigger for content that is more than a list of actions; reach for it for a share link, a small form or a picker
 layer: +1
 related: [menu, tooltip, hover-card, select, date-picker, dialog-and-alert-dialog]

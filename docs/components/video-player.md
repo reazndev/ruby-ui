@@ -3,7 +3,7 @@ name: Video player
 group: Media
 classes: [RubyVideo]
 selectors: [ruby-video]
-showcase: /media-video
+showcase: /video-player
 summary: A video with a poster and minimal controls on a floating pill; use it for product tours, demos and short loops on a page
 layer: +1 (the controls pill)
 related: [image, lightbox, dither, aspect-frame, slider]

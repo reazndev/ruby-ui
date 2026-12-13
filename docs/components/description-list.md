@@ -3,7 +3,7 @@ name: Description list
 group: Disclosure and lists
 classes: [RubyDescriptionList]
 selectors: [ruby-description-list]
-showcase: /disp-description-list
+showcase: /description-list
 summary: Label and value pairs for details, settings and summaries, drawn as a well of rows or a grid of tiles
 layer: −1 (well surface), none (surface none)
 related: [accordion, table, card-and-notch-card, settings]

@@ -1,14 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import {
-  RubyAuthFormImports,
-  RubySettingsImports,
-  RubyAppearanceSettings,
-  RubyAuthStep,
-  RubyOnboardingChecklist,
-  RubyOnboardingStep,
-  RubySaveBar,
-  RubySwitch,
-} from '@reazndev/ruby-ui';
+import { RubySettingsImports, RubyAppearanceSettings, RubySaveBar, RubySwitch } from '@reazndev/ruby-ui';
+import { ScAuthForm, ScAuthStep } from '../../pages/blocks/auth-form';
+import { ScOnboardingChecklist, ScOnboardingStep } from '../../pages/blocks/onboarding-checklist';
 import { previewLoop } from '../preview';
 import { fitWidth } from './fit';
 import { MUTED } from './muted';
@@ -68,7 +61,7 @@ export class SaveBarPreview {
   protected readonly saved = signal(false);
 }
 
-const STEPS: RubyOnboardingStep[] = [
+const STEPS: ScOnboardingStep[] = [
   { id: 'project', title: 'Create a project', description: 'A home for the team’s issues.', action: 'Create project', done: true },
   { id: 'invite', title: 'Invite your team', description: 'Work moves faster together.', action: 'Invite people', done: false },
   { id: 'github', title: 'Connect GitHub', description: 'Link pull requests to issues.', action: 'Connect', done: false },
@@ -78,9 +71,9 @@ const STEPS: RubyOnboardingStep[] = [
 /** Steps finish one by one: the mark pops, the ring fills and the next step comes up. */
 @Component({
   selector: 'sc-onboarding-preview',
-  imports: [RubyOnboardingChecklist],
+  imports: [ScOnboardingChecklist],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-onboarding-checklist [steps]="steps()" (start)="complete($event)" />`,
+  template: `<app-onboarding-checklist [steps]="steps()" (start)="complete($event)" />`,
   styles: ':host { align-self: center; }',
 })
 export class OnboardingPreview {
@@ -91,21 +84,21 @@ export class OnboardingPreview {
     previewLoop([1, 2, 3, 4].map((n) => () => this.steps.set(STEPS.map((step, i) => ({ ...step, done: i < n })))));
   }
 
-  protected complete(selected: RubyOnboardingStep): void {
+  protected complete(selected: ScOnboardingStep): void {
     this.steps.update((steps) => steps.map((step) => step === selected ? { ...step, done: true } : step));
   }
 }
 
 @Component({
   selector: 'sc-auth-preview',
-  imports: [RubyAuthFormImports],
+  imports: [ScAuthForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-auth-form surface="bare" [(step)]="step" (requestCode)="step.set('code')" (verify)="step.set('details')" />
+    <app-auth-form surface="bare" [(step)]="step" (requestCode)="step.set('code')" (verify)="step.set('details')" />
   `,
 })
 export class AuthPreview {
-  protected readonly step = signal<RubyAuthStep>('details');
+  protected readonly step = signal<ScAuthStep>('details');
 
   constructor() {
     fitWidth(340, 0.64);

@@ -3,7 +3,7 @@ name: Separator
 group: Layout and surfaces
 classes: [RubySeparator]
 selectors: [ruby-separator]
-showcase: /lay-separator
+showcase: /separator
 summary: A 1px hairline between items in a list, card or row; reach for it rarely, after spacing has failed to separate
 layer: none
 related: [stack-cluster-grid, split-pane, card-and-notch-card, toolbar]

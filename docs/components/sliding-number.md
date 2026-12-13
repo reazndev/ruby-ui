@@ -3,10 +3,10 @@ name: Sliding number
 group: Effects
 classes: [RubySlidingNumber]
 selectors: [ruby-sliding-number]
-showcase: /fx-sliding-number
+showcase: /sliding-number
 summary: A formatted number whose digits roll to each new value while signs and symbols cross-fade in place, for stats, counters, prices and readouts that change while the user watches
 layer: none
-related: [stat, badge, number-field, meter]
+related: [badge, number-field, meter]
 ---
 # Sliding number
 

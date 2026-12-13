@@ -13,11 +13,8 @@ import {
   RubySidebarSection,
   RubyStep,
   RubyStepper,
-  RubyTabBar,
-  RubyTabBarItem,
   RubyToc,
   RubyTocItem,
-  rubyBell,
   rubyBookmark,
   rubyBox,
   rubyFileText,
@@ -26,7 +23,6 @@ import {
   rubyInbox,
   rubyLayers,
   rubyTerminal,
-  rubyUser,
   rubyUsers,
   rubyZap,
 } from '@reazndev/ruby-ui';
@@ -200,27 +196,6 @@ export class StepperPreview {
 
   constructor() {
     previewLoop([0, 1, 2, 1].map((i) => () => this.step.set(i)));
-  }
-}
-
-/** The −1 pill slides behind the active icon along the bar. */
-@Component({
-  selector: 'sc-tab-bar-preview',
-  imports: [RubyTabBar],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-tab-bar [items]="items" [(value)]="tab" />`,
-  styles: ':host { width: min(100%, 260px); }',
-})
-export class TabBarPreview {
-  protected readonly items: RubyTabBarItem[] = [
-    { value: 'home', label: 'Home', icon: rubyHouse },
-    { value: 'alerts', label: 'Alerts', icon: rubyBell, badge: 3 },
-    { value: 'me', label: 'Profile', icon: rubyUser },
-  ];
-  protected readonly tab = signal('home');
-
-  constructor() {
-    previewLoop(['home', 'alerts', 'me', 'alerts'].map((v) => () => this.tab.set(v)));
   }
 }
 

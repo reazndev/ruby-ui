@@ -3,7 +3,7 @@ name: Card and notch card
 group: Layout and surfaces
 classes: [RubyCard, RubyCardAction]
 selectors: [ruby-card, [rubyCard], [rubyCardAction]]
-showcase: /lay-card
+showcase: /card
 summary: A 20px panel with header, body and footer slots whose corner can be cut around a corner action; reach for it for any grouped content
 layer: −1 (default; `layer="0"` for ground)
 related: [surface-and-well, stack-cluster-grid, section]
@@ -76,6 +76,8 @@ CSS: `--card-pad`, `--card-gap` space the slots; `--card-action` is the header r
 corner action; `--notch-gap` and `--notch-shoulder` tune the cut.
 
 ## Patterns
+
+For a stat card, put a [sliding number](sliding-number.md) inside the card. Add [progress](progress.md) when the value has a goal.
 
 ```html
 <!-- Clickable card: the whole card is the link -->

@@ -3,7 +3,7 @@ name: Section
 group: Layout and surfaces
 classes: [RubySection]
 selectors: [ruby-section]
-showcase: /lay-section
+showcase: /section
 summary: A titled page section with one line of description and its content, optionally with the heading in an aside column; reach for it to group a page or a settings panel
 layer: none
 related: [stack-cluster-grid, card-and-notch-card, description-list]

@@ -3,7 +3,7 @@ name: Tag input
 group: Form controls
 classes: [RubyTagInput]
 selectors: [ruby-tag-input]
-showcase: /ext-tag-input
+showcase: /tag-input
 summary: Enter a list of free-text tags as removable chips, with optional suggestions while typing
 layer: −1 (field and chips)
 related: [multi-select, combobox, chip, field]

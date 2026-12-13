@@ -3,10 +3,10 @@ name: Option list (internal parts)
 group: Pickers
 classes: [RubyOptionList, RubyOptionContent, RubyOptionEmpty, RubySegments, RubyRangeBand, RubyPickFloat, RubyCalendarMonth, RubyCalendarRow]
 selectors: [ruby-option-list, ruby-option-content, ruby-option-empty, ruby-segments, ruby-range-band, [rubyPickFloat], ruby-calendar-month, [rubyCalendarRow]]
-showcase: /fb-skeleton
+showcase: /skeleton
 summary: The shared list body, option row and segment parts behind the pickers; reach for them only when building a new picker on an ng-primitives primitive
 layer: none (the highlight is a sunken pill with `look="thumb"`, the host sets the rest)
-related: [listbox, select, combobox, time-field, calendar]
+related: [listbox, select, autocomplete, combobox, time-field, calendar]
 ---
 
 # Option list (internal parts)
@@ -56,7 +56,7 @@ activate(id: string) {
 |---|---|
 | `ruby-option-list` (RubyOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' \| 'tint' = 'pill'`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
 | `ruby-option-content` (RubyOptionContent) | `option: RubyPickOption<unknown> = required`<br>`selected: boolean = false`<br>`mark: 'check' \| 'box' \| 'none' = 'check'`<br>`query: string = ''` |
-| `ruby-option-empty` (RubyOptionEmpty) | – |
+| `ruby-option-empty` (RubyOptionEmpty) | `text: string \| null = null` |
 | `ruby-segments` (RubySegments) | `specs: readonly RubySegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
 | `ruby-range-band` (RubyRangeBand) | – |
 | `[rubyPickFloat]` (RubyPickFloat) | `rubyPickFloat: HTMLElement \| null \| undefined = null` |
@@ -77,6 +77,8 @@ activate(id: string) {
   to the focused segment). It is two-way bound through `values`.
 
 ## Patterns
+
+[Autocomplete](autocomplete.md) uses `mark="none"` for free text. Pass `text` to `ruby-option-empty` to replace the default “No results” message.
 
 ```html
 <!-- A list in the page: quiet until the pointer or focus is in it -->

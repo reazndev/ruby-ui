@@ -3,7 +3,7 @@ name: Empty state block
 group: Feedback and status
 classes: [RubyEmptyState]
 selectors: [ruby-empty-state]
-showcase: /fb-empty-state
+showcase: /empty-state
 summary: A short message with an optional icon and action for an empty list, panel or page
 layer: −1 (well) or none (badge and row)
 related: [line-chart, list, table, card-and-notch-card, surface-and-well, button]

@@ -3,10 +3,10 @@ name: Sparkline
 group: Data display
 classes: [RubySparkline]
 selectors: [ruby-sparkline]
-showcase: /data-sparkline
+showcase: /sparkline
 summary: A tiny smooth trend line with a soft fill and an end dot; reach for it next to a number to show its direction over time
 layer: none
-related: [stat, line-chart, bar-chart, area-chart]
+related: [line-chart, bar-chart, area-chart]
 ---
 
 # Sparkline
@@ -17,9 +17,9 @@ itself in and takes its size and color from CSS.
 ## Use it when / not when
 
 - Use it beside a number that has a trend: tokens per day, latency, sessions.
-- A chart a reader must read values from: [line-chart](line-chart.md) with axes.
+- Use [Line chart](line-chart.md) for axes, or its `mini` mode for named series. Sparkline takes one array and uses the text color for the line and end dot.
 - Parts of a whole: [donut-chart](donut-chart.md) or [bar-chart](bar-chart.md).
-- A single number with no history: [stat](stat.md).
+- A single number with no history: [sliding number](sliding-number.md) inside a [card](card-and-notch-card.md).
 
 ## Quick start
 

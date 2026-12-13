@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
 import {
   RubyButton,
   RubyContentSwap,
@@ -11,9 +11,6 @@ import {
   RubyLayer,
   RubyMorphDialog,
   RubyMorphDialogVariant,
-  RubyMotionGrid,
-  RubyMotionGridCell,
-  RubyMotionGridPattern,
   RubyShape,
   RubyShapeClip,
   RubyWordsPreloader,
@@ -117,31 +114,6 @@ export class PreloadersPreview {
       (['counter', 'words'] as const).map((k) => () => this.kind.set(k)),
       4200,
     );
-  }
-}
-
-const GRIDS: { pattern: RubyMotionGridPattern; cell: RubyMotionGridCell; size: number }[] = [
-  { pattern: 'ripple', cell: 'dot', size: 12 },
-  { pattern: 'wave', cell: 'tile', size: 14 },
-  { pattern: 'twinkle', cell: 'plus', size: 16 },
-];
-
-/** The grid's options in turn: rippling dots, swelling tiles, twinkling marks. */
-@Component({
-  selector: 'sc-motion-grid-preview',
-  imports: [RubyMotionGrid],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ruby-motion-grid [pattern]="grid().pattern" [cell]="grid().cell" [size]="grid().size" [gap]="6" />
-  `,
-  styles: ':host { position: absolute; inset: 14px; } ruby-motion-grid { height: 100%; }',
-})
-export class MotionGridPreview {
-  protected readonly index = signal(0);
-  protected readonly grid = computed(() => GRIDS[this.index()]);
-
-  constructor() {
-    previewLoop(GRIDS.map((_, i) => () => this.index.set(i)), 3200);
   }
 }
 

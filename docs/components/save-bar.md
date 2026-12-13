@@ -3,7 +3,7 @@ name: Save bar
 group: Page-level patterns
 classes: [RubySaveBar]
 selectors: [ruby-save-bar]
-showcase: /pat-save-bar
+showcase: /save-bar
 summary: A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step
 layer: +1 pill
 related: [settings, button, hotkey]

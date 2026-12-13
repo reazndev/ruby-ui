@@ -1,8 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  RubyAmountCurrency,
-  RubyAmountField,
   RubyDescription,
   RubyDropzone,
   RubyError,
@@ -33,6 +31,7 @@ import {
   rubyAtSign,
   rubySearch,
 } from '@reazndev/ruby-ui';
+import { ScCurrencyConversion } from '../../pages/blocks/currency-conversion';
 import { GUEST } from '../../pages/demo-people';
 import { previewLoop, typing } from '../preview';
 import { press, typeInto } from './sim';
@@ -338,34 +337,13 @@ export class KbdPreview {
   }
 }
 
-const EUR: RubyAmountCurrency = { code: 'EUR', symbol: '€', rate: 1.08, balance: 2480, hue: 'indigo' };
-const USD: RubyAmountCurrency = { code: 'USD', symbol: '$', rate: 1, balance: 920, hue: 'green' };
-
-/** The amount shrinks to fit as it grows, and the pair swaps sides. */
 @Component({
   selector: 'sc-amount-preview',
-  imports: [RubyAmountField],
+  imports: [ScCurrencyConversion],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-amount-field [(pair)]="pair" [(amount)]="amount" />`,
-  styles: ':host { width: 340px; zoom: 0.66; }',
+  template: `<sc-currency-conversion />`,
 })
-export class AmountPreview {
-  protected readonly pair = signal<readonly [RubyAmountCurrency, RubyAmountCurrency]>([EUR, USD]);
-  protected readonly amount = signal<number | null>(250);
-
-  constructor() {
-    previewLoop([
-      () => {
-        this.pair.set([EUR, USD]);
-        this.amount.set(250);
-      },
-      () => this.amount.set(1250),
-      () => this.amount.set(84500),
-      () => this.pair.set([USD, EUR]),
-      () => this.amount.set(48),
-    ]);
-  }
-}
+export class AmountPreview {}
 
 /** Tags arrive as chips one by one and leave again. */
 @Component({

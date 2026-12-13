@@ -3,7 +3,7 @@ name: Tree
 group: Disclosure and lists
 classes: [RubyTree]
 selectors: [ruby-tree]
-showcase: /data-tree
+showcase: /tree
 summary: Nested, expandable items such as files, folders and category hierarchies, navigated with the keyboard; reach for it when depth matters
 layer: none
 related: [list, accordion, selectable-list, table]

@@ -3,7 +3,7 @@ name: Hold-to-confirm button
 group: Actions
 classes: [RubyHoldButton]
 selectors: [button[rubyHoldButton]]
-showcase: /act-hold-button
+showcase: /hold-button
 summary: A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog
 layer: +1 (danger cap with the sweep under its highlight and rim)
 related: [button, dialog-and-alert-dialog, icon-button, toast-card]

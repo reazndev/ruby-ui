@@ -3,7 +3,7 @@ name: Stack, cluster, grid
 group: Layout and surfaces
 classes: [RubyStack, RubyCluster, RubyGrid]
 selectors: [ruby-stack, ruby-cluster, ruby-grid]
-showcase: /lay-stack
+showcase: /stack
 summary: Spacing-only layout for a column, a wrapping row and an auto-fitting grid on one spacing scale; reach for it instead of hand-written flex and grid CSS
 layer: none
 related: [section, card-and-notch-card, separator]

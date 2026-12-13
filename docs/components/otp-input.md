@@ -3,10 +3,10 @@ name: OTP input
 group: Form controls
 classes: [RubyOtp]
 selectors: [ruby-otp]
-showcase: /field-otp
+showcase: /otp-input
 summary: Separate cells for a short one-time or verification code, with paste and SMS autofill
 layer: −1 (the cells); the sliding thumb is +1
-related: [field, form-field, password-field, auth-form]
+related: [field, form-field, password-field]
 ---
 
 # OTP input

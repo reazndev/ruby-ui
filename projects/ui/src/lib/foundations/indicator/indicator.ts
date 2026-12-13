@@ -6,7 +6,7 @@ import { lastModality, trackModality } from '../interactions/modality';
 
 /**
  * A thumb that springs to the active item's box: the shared indicator of segmented controls, tabs,
- * nav, toggle groups and the action bar tooltip.
+ * nav, toggle groups and the toolbar tooltip.
  *
  *   <div class="track">                       position: relative
  *     <span [rubyIndicator]="activeButton"></span>

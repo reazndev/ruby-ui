@@ -20,7 +20,9 @@ export const SIG_STYLES = `
     color: var(--fg-3);
     cursor: text;
   }
-  .sig-field:focus-within { --s-focus: 1; }
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .sig-field:has(input:focus) { --s-focus: 1; }
+  }
   .sig-field ruby-icon { font-size: 16px; }
   .sig-field input {
     flex: 1;

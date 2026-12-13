@@ -3,7 +3,7 @@ name: Pagination
 group: Navigation
 classes: [RubyPagination]
 selectors: [ruby-pagination]
-showcase: /nav-pagination
+showcase: /pagination
 summary: Page numbers with previous and next for a list split into pages; reach for it when the user jumps between numbered pages of data
 layer: "−1 (tray), +1 (current page thumb)"
 related: [table, list, stepper, tabs]

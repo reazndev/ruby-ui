@@ -3,7 +3,7 @@ name: Table
 group: Data display
 classes: [RubyTable, RubyCell]
 selectors: [ruby-table, ng-template[rubyCell]]
-showcase: /data-table
+showcase: /table
 summary: A data table with sticky header, sorting, row selection and a loading state, for records people scan or compare
 layer: 0 ground (lines, pills); −1 panel with a −2 header well (panel)
 related: [description-list, sortable-list, selectable-list, list, status-dot, empty-state-block]

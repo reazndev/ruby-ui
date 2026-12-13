@@ -3,7 +3,7 @@ name: Toast card
 group: Overlays
 classes: [RubyToastCard, RubyToast]
 selectors: [ruby-toast-card, ruby-toast]
-showcase: /fb-toast
+showcase: /toast
 summary: A one-line notification pill with a status glyph, shown as a stack by the toaster service; reach for it to confirm a result that needs no answer
 layer: +1
 related: [inline-alert, banner, dialog-and-alert-dialog, button]

@@ -3,10 +3,10 @@ name: Tabs (joined, pill)
 group: Navigation
 classes: [RubyTabs, RubyTabList, RubyTab, RubyTabPanel]
 selectors: [ruby-tabs, ruby-tab-list, [rubyTab], [rubyTabPanel]]
-showcase: /nav-tabs
+showcase: /tabs
 summary: Panels of content on one page, switched by a row of tabs; reach for it when the views share a page and the user flips between them
 layer: "−1 (pill tray and joined well panel), +1 (pill thumb), −1 (ghost thumb)"
-related: [navigation-menu, segmented-control, mobile-tab-bar, sidebar, toggle-group]
+related: [navigation-menu, segmented-control, sidebar, toggle-group]
 ---
 
 # Tabs (joined, pill)
@@ -19,7 +19,6 @@ one joined to its panel, two light.
 - Switching between views of one thing on the same page: Usage, Readme, Changes.
 - Going to another route or page: [navigation-menu](navigation-menu.md) or [sidebar](sidebar.md).
 - Picking a mode that changes a setting, with no panels behind it: [segmented-control](segmented-control.md).
-- Top-level places on a phone: [mobile-tab-bar](mobile-tab-bar.md).
 - The joined `well` look is for the main view of an object. Use `pill` or `ghost` for secondary switching.
 
 ## Quick start

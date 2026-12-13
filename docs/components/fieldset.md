@@ -3,7 +3,7 @@ name: Fieldset
 group: Form controls
 classes: [RubyFieldset]
 selectors: [ruby-fieldset]
-showcase: /field-fieldset
+showcase: /fieldset
 summary: Group related form fields under a legend and an optional hint, with spacing and type only and no border
 layer: none
 related: [form-field, field, section, radio-group]

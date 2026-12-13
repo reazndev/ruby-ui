@@ -3,7 +3,7 @@ name: Aspect frame
 group: Layout and surfaces
 classes: [RubyAspectFrame]
 selectors: [ruby-aspect-frame]
-showcase: /lay-aspect-frame
+showcase: /aspect-frame
 summary: A box with a fixed aspect ratio that clips its media to the G2 outline, with an optional notched corner action; reach for it for photos, covers and video
 layer: −1 (field) behind the media
 related: [shape-clip, card-and-notch-card, stack-cluster-grid]

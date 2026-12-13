@@ -3,7 +3,7 @@ name: Dock
 group: Showpieces
 classes: [RubyDock]
 selectors: [ruby-dock]
-showcase: /show-dock
+showcase: /dock
 summary: A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation
 layer: +1 (tray)
 related: [floating-action-button, toolbar, tooltip]
@@ -19,7 +19,7 @@ between them.
 - A launcher strip for a demo, portfolio or showpiece page, where the swell is the point.
 - Not for primary navigation: use [sidebar](sidebar.md) or [tabs](tabs.md); the dock hides labels
   until hover.
-- Not for a row of actions in a page: [toolbar](toolbar.md) or [action-bar](action-bar.md).
+- Not for a row of actions in a page: [toolbar](toolbar.md).
 - Not for a single floating action: [floating-action-button](floating-action-button.md).
 
 ## Quick start

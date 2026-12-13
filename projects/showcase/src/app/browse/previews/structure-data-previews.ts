@@ -13,7 +13,6 @@ import {
   RubyRoster,
   RubySort,
   RubySparkline,
-  RubyStat,
   RubyStatusDot,
   RubyTable,
   RubyTimeline,
@@ -25,6 +24,7 @@ import {
   rubyZap,
   rubyUser,
 } from '@reazndev/ruby-ui';
+import { ScStat } from '../../pages/blocks/stat';
 import { GUEST, REVIEWER, TEAM } from '../../pages/demo-people';
 import { previewLoop, typing } from '../preview';
 
@@ -131,12 +131,12 @@ export class ChipPreview {
 
 /** Revenue rolls to each new total and the trend flips between up and down. */
 @Component({
-  selector: 'sc-stat-preview',
-  imports: [RubyCard, RubyStat],
+  selector: 'app-stat-preview',
+  imports: [RubyCard, ScStat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-card>
-      <ruby-stat label="Revenue" [value]="now().value" [format]="eur" [trend]="now().trend" />
+      <app-stat label="Revenue" [value]="now().value" [format]="eur" [trend]="now().trend" />
     </ruby-card>
   `,
   styles: ':host { width: min(100%, 230px); }',

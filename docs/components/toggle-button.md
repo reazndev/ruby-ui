@@ -3,7 +3,7 @@ name: Toggle button
 group: Actions
 classes: [RubyToggleButton]
 selectors: [button[rubyToggleButton]]
-showcase: /act-toggle-button
+showcase: /toggle-button
 summary: A button that stays pressed, for persistent on/off state such as Bold or Mute
 layer: none when off (ghost); +1 when selected (raised control cap)
 related: [button, icon-button, toolbar, toggle-group, segmented-control, switch]

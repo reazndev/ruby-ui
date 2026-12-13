@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyAutoSkeleton, RubyCard, RubyStat, rubyShuffle } from '@reazndev/ruby-ui';
+import { RubyAutoSkeleton, RubyCard, rubyShuffle } from '@reazndev/ruby-ui';
+import { ScStat } from '../blocks/stat';
 import { DISP_IMPORTS, DISP_STYLES, demoLoad } from '../disp-shared/disp';
 
 interface Metric {
@@ -16,19 +17,19 @@ const METRICS: Metric[] = [
 
 @Component({
   selector: 'sc-disp-stat-page',
-  imports: [DISP_IMPORTS, RubyStat, RubyCard, RubyAutoSkeleton],
+  imports: [DISP_IMPORTS, ScStat, RubyCard, RubyAutoSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Stat card" lede="A metric with its trend. Values roll.">
       <sc-versions>
         <sc-version name="card" label="Card · default">
           <ruby-card class="demo">
-            <ruby-stat label="Revenue" [value]="revenue()" [format]="eur" [trend]="trend()" [goodWhen]="goodWhen()" />
+            <app-stat label="Revenue" [value]="revenue()" [format]="eur" [trend]="trend()" [goodWhen]="goodWhen()" />
           </ruby-card>
         </sc-version>
         <sc-version name="goal" label="Ground with goal">
           <ruby-card class="demo" layer="0">
-            <ruby-stat label="Signups" [value]="signups()" [trend]="trend()" [goodWhen]="goodWhen()" [goal]="500" />
+            <app-stat label="Signups" [value]="signups()" [trend]="trend()" [goodWhen]="goodWhen()" [goal]="500" />
           </ruby-card>
         </sc-version>
       </sc-versions>
@@ -49,7 +50,7 @@ const METRICS: Metric[] = [
           <div class="cards">
             @for (m of load.items(); track $index) {
               <ruby-card [rubySkeleton]="load.loading()">
-                <ruby-stat [label]="m.label" [value]="m.value" [trend]="m.trend" [goodWhen]="goodWhen()" />
+                <app-stat [label]="m.label" [value]="m.value" [trend]="m.trend" [goodWhen]="goodWhen()" />
               </ruby-card>
             }
           </div>

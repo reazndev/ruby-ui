@@ -3,7 +3,7 @@ name: Footer
 group: Page blocks
 classes: [RubySiteFooter]
 selectors: [ruby-site-footer]
-showcase: /blk-footer
+showcase: /footer
 summary: The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site
 layer: 0 (on the ground)
 related: [block-frame, call-to-action, logos-and-quotes]

@@ -3,7 +3,7 @@ name: Scroll area
 group: Layout and surfaces
 classes: [RubyScrollArea]
 selectors: [ruby-scroll-area]
-showcase: /lay-scroll-area
+showcase: /scroll-area
 summary: A scroll container with a thin overlay thumb that shows while scrolling and an edge fade where more content hides; reach for it for any bounded panel or list that scrolls
 layer: none
 related: [scroll-fade, split-pane, surface-and-well, card-and-notch-card]

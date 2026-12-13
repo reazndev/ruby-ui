@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import {
   RubyAccordionImports,
   RubyBlock,
@@ -12,6 +12,7 @@ import {
   RubySiteFooter,
   RubySurface,
   rubyArrowRight,
+  trackScrollDirection,
 } from '@reazndev/ruby-ui';
 import { FAQ, FOOTER, LOGOS, PROJECTS, QUOTES, TIERS } from '../blk-shared/blk-data';
 import { ScHeroDemo } from '../blk-shared/blk-demos';
@@ -34,7 +35,7 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="app-bar" #bar [class.hidden]="hidden()" (window:scroll)="scroll(bar)" (focusin)="hidden.set(false)">
+    <header class="app-bar" #bar [class.hidden]="hidden()" (focusin)="hidden.set(false)">
       <div class="bar-row" rubySurface="1">
         <a class="brand" href="#top"><i></i>Ruby</a>
         <span class="grow"></span>
@@ -102,17 +103,15 @@ export class BlkLandingPage {
   protected readonly period = signal<RubyPricingPeriod>('month');
   protected readonly arrow = rubyArrowRight;
   protected readonly hidden = signal(false);
-  private anchor = 0;
+  private readonly bar = viewChild.required<ElementRef<HTMLElement>>('bar');
 
-  protected scroll(bar: HTMLElement): void {
-    const y = window.scrollY;
-    if (y <= bar.offsetHeight || bar.matches(':focus-within')) {
-      this.hidden.set(false);
-    } else if (Math.abs(y - this.anchor) > 6) {
-      this.hidden.set(y > this.anchor);
-    } else {
-      return;
-    }
-    this.anchor = y;
+  constructor() {
+    const destroy = inject(DestroyRef);
+    afterNextRender(() => {
+      const bar = this.bar().nativeElement;
+      destroy.onDestroy(trackScrollDirection(window, (down, y) => {
+        this.hidden.set(down && y > bar.offsetHeight && !bar.matches(':focus-within'));
+      }));
+    });
   }
 }

@@ -3,7 +3,7 @@ name: Avatar group
 group: Data display
 classes: [RubyAvatarGroup]
 selectors: [ruby-avatar-group]
-showcase: /disp-avatar
+showcase: /avatar
 summary: Overlapping avatars that fan out on hover or focus, with a "+n" count; reach for it for a team, assignees or viewers in a compact row
 layer: none
 related: [avatar, badge, chip, hover-roster]

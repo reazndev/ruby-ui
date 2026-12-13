@@ -25,6 +25,7 @@ confused with.
 | Independent yes/no in a form | [checkbox](checkbox.md) | [switch](switch.md) (switch applies at once) |
 | A setting that takes effect immediately | [switch](switch.md) | [checkbox](checkbox.md) |
 | One value from a short list, closed until opened | [select](select.md) | [menu](menu.md) (menu runs actions, holds no value) |
+| Free text with optional suggestions | [autocomplete](autocomplete.md) | [combobox](combobox.md) (listed values only) |
 | One value from a long list that must be searched | [combobox](combobox.md) | [select](select.md) |
 | Several values from a list (labels, assignees) | [multi-select](multi-select.md) | [tag-input](tag-input.md) (free text, no fixed list) |
 | Options that stay on the page | [listbox](listbox.md) | [selectable-list](selectable-list.md) (rows with richer content) |
@@ -40,7 +41,7 @@ confused with.
 | A main action plus related variants | [split-button](split-button.md) | two primary buttons |
 | A button that opens a list of commands | [menu](menu.md) | [popover](popover.md) (free content, forms) |
 | Extra actions on right-click or long press | [context-menu](context-menu.md) | a hidden-only menu (keep main actions visible) |
-| Hover actions on a message or row | [action-bar](action-bar.md) | [toolbar](toolbar.md) (editor and format bars) |
+| Hover actions on a message or row | [toolbar](toolbar.md) with `tooltips` | separate tooltip triggers |
 | Destroy something | [hold-to-confirm-button](hold-to-confirm-button.md), or [dialog-and-alert-dialog](dialog-and-alert-dialog.md) with a `danger` button | a single click on a danger button |
 | Jump anywhere, app-wide | [command-menu](command-menu.md) | a long [menu](menu.md) |
 
@@ -81,7 +82,7 @@ confused with.
 | Need | Use | Not |
 |---|---|---|
 | Views that share a page | [tabs](tabs.md) | [segmented-control](segmented-control.md) |
-| Main navigation of an app | [sidebar](sidebar.md), [mobile-tab-bar](mobile-tab-bar.md) on phones | [tabs](tabs.md) |
+| Main navigation of an app | [sidebar](sidebar.md) | [tabs](tabs.md) |
 | A site header with grouped links | [navigation-menu](navigation-menu.md) | [menu](menu.md) |
 | A multi-step flow | [stepper](stepper.md) | [step-track](step-track.md) (progress only, no panels) |
 | One optional hidden section | [collapsible](collapsible.md) | [accordion](accordion.md) (a stack of sections) |
@@ -128,7 +129,6 @@ confused with.
 | [Button group](button-group.md) | `ruby-button-group` | Buttons joined into one shaped pill with hairline seams, for a set of actions that belong together |
 | [Toggle button](toggle-button.md) | `button[rubyToggleButton]` | A button that stays pressed, for persistent on/off state such as Bold or Mute |
 | [Copy button](copy-button.md) | `button[rubyCopyButton]` | A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens |
-| [Action bar](action-bar.md) | `ruby-action-bar` | A tray of item actions with one tooltip that slides to the hovered or focused action, for message and item actions |
 | [Toolbar](toolbar.md) | `ruby-toolbar`, `[rubyToolbarItem]` | A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars |
 | [Link](link.md) | `a[rubyLink]` | An inline text link with a faint underline that darkens on hover, for navigation inside running text |
 | [Hold-to-confirm button](hold-to-confirm-button.md) | `button[rubyHoldButton]` | A destructive button whose fill sweeps while held and fires on release, for deletes that need friction without a dialog |
@@ -138,6 +138,7 @@ confused with.
 
 | Component | Selector | Use it for |
 |---|---|---|
+| [Autocomplete](autocomplete.md) | `ruby-autocomplete` | Enter free text and optionally pick a suggestion. The field keeps values outside the list. |
 | [Form field](form-field.md) | `ruby-form-field`, `[rubyLabel]`, `[rubyDescription]`, `[rubyError]` | The wrapper that ties a label, a control, help text and error messages together for any form control |
 | [Field (text input, textarea)](field.md) | `ruby-field`, `input[rubyInput]`, `textarea[rubyTextarea]` | The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors |
 | [Search field](search-field.md) | `ruby-field[rubySearch]`, `button[rubySearchClear]` | A text field for finding things on the page, with a clear button and an optional keyboard shortcut |
@@ -155,7 +156,6 @@ confused with.
 | [Fieldset](fieldset.md) | `ruby-fieldset` | Group related form fields under a legend and an optional hint, with spacing and type only and no border |
 | [Tag input](tag-input.md) | `ruby-tag-input` | Enter a list of free-text tags as removable chips, with optional suggestions while typing |
 | [Smooth caret](smooth-caret.md) | `input[rubySmoothCaret]` | Add a gliding caret to a text input, so the cursor smears to its new place and keeps up with typing |
-| [Amount field](amount-field.md) | `ruby-amount-field`, `[rubyAutoFit]` | Enter an amount in one currency and see it converted to another, with a swap button that exchanges the two |
 
 ### Pickers
 
@@ -197,7 +197,6 @@ confused with.
 | [Stepper](stepper.md) | `ruby-stepper`, `ruby-step` | Steps of a short linear flow with Back and Continue and a groove per step; reach for it for a wizard or a form split into steps |
 | [Step track](step-track.md) | `ruby-step-track` | A row of grooves that shows done, current and next steps for progress that is not a stepper, such as a setup checklist; reach for it to show how far along a list the user is |
 | [Table of contents](table-of-contents.md) | `ruby-toc` | In-page section links that follow the scroll and mark the section the reader is in; reach for it on long articles and docs pages |
-| [Mobile tab bar](mobile-tab-bar.md) | `ruby-tab-bar` | Bottom bar of three to five top-level places for a phone app; reach for it when the app has a few main screens and no sidebar |
 
 ### Disclosure and lists
 
@@ -221,7 +220,6 @@ confused with.
 | [Chip](chip.md) | `ruby-chip` | A compact pill label for a tag, filter or person, optionally removable; reach for it when the user adds, filters or removes labels |
 | [Avatar](avatar.md) | `ruby-avatar` | A user picture or initials in a circle or square, with an optional status dot; reach for it to show who someone is |
 | [Avatar group](avatar-group.md) | `ruby-avatar-group` | Overlapping avatars that fan out on hover or focus, with a "+n" count; reach for it for a team, assignees or viewers in a compact row |
-| [Stat](stat.md) | `ruby-stat` | A metric with a label, a rolling value, a trend arrow and an optional goal bar; reach for it for one number people check at a glance |
 | [Progress](progress.md) | `ruby-progress` | A linear or ring progress indicator for a task with a known percent, or indeterminate when the length is unknown; reach for it while someone waits on work |
 | [Meter](meter.md) | `ruby-meter` | A gauge for a known range, such as quota used, that turns warning and danger at set thresholds; reach for it when the value is a level, not work in progress |
 | [Code block](code-block.md) | `ruby-code-block`, `ruby-code-frame`, `[rubyCodeTokens]` | Highlighted code in a well with optional line numbers, a file name tab and a copy button; reach for it to show code a reader will read or copy |
@@ -229,7 +227,7 @@ confused with.
 | [Timeline](timeline.md) | `ruby-timeline`, `ruby-timeline-item` | A vertical list of dated events joined by a connector line; reach for it for an activity log or a history of changes |
 | [Relative time](relative-time.md) | `rubyRelativeTime` | A pipe that formats a date as "2h ago" or "in 3 days" and keeps values from the last day ticking; reach for it for any time that reads better relative |
 | [Sparkline](sparkline.md) | `ruby-sparkline` | A tiny smooth trend line with a soft fill and an end dot; reach for it next to a number to show its direction over time |
-| [Hover roster](hover-roster.md) | `ruby-roster`, `ruby-letter-roll` | An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter |
+| [Hover roster](hover-roster.md) | `ruby-roster`, `ruby-letter-roll`, `[rubyAutoFit]` | An avatar group that names the person under the pointer with a rolling name; reach for it for team or people lists where names matter |
 
 ### Layout and surfaces
 
@@ -317,8 +315,6 @@ confused with.
 |---|---|---|
 | [Command menu](command-menu.md) | `ruby-command-menu`, `[rubyCommandTrigger]`, `[rubyCommandOption]` | A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything |
 | [Settings](settings.md) | `ruby-settings-section`, `ruby-settings-row` | A titled group of settings rows, each a label, an optional description and one control, on one card; reach for it for any preferences page |
-| [Onboarding checklist](onboarding-checklist.md) | `ruby-onboarding-checklist` | A first-use checklist with progress on a card, showing the next step and its action; reach for it on a home screen for a new account with setup steps |
-| [Auth form](auth-form.md) | `ruby-auth-form`, `[rubyAuthBrand]` | Sign in and sign up with an emailed one-time code, on a bare or sunken surface; reach for it on a login page that uses email codes instead of passwords |
 | [Save bar](save-bar.md) | `ruby-save-bar` | A floating pill that rises while a form has unsaved changes, with Discard and Save and the keys ⌘S and Escape; reach for it on settings or edit pages that save in one step |
 | [Theme and motion settings](theme-and-motion-settings.md) | `ruby-appearance-settings` | Theme (light, dark) and motion speed controls bound to the app's theme and motion services; reach for it on a preferences page or in a user menu |
 
@@ -328,7 +324,6 @@ confused with.
 |---|---|---|
 | [Preloaders](preloaders.md) | `ruby-words-preloader`, `ruby-counter-preloader` | Full-cover intro screens that play while a page loads, then reveal it; pick one for a first-load splash, not for inline spinners |
 | [Cursor](cursor.md) | `[rubyCursor]`, `ruby-cursor-layer`, `ruby-cursor-trail` | A custom pointer that snaps around controls and turns into a label or caret, plus a photo or icon trail that follows the pointer; for portfolios and showpiece pages, not product UI |
-| [Motion grid](motion-grid.md) | `ruby-motion-grid` | A canvas grid of dots, tiles or crosses that animates in a pattern (ripple, wave, twinkle); for loading states and hero decoration, not for data |
 | [Morphing popover](morphing-popover.md) | `ruby-morph-popover` | A trigger that grows its own shape into a popover card and folds back on close; for share menus and quick forms, not for choosing from a long list |
 | [Morphing dialog](morphing-dialog.md) | `ruby-morph-dialog` | A cover card that expands into a modal dialog with its image and title travelling along; for project or media detail views, not for forms or confirmations |
 | [Dock](dock.md) | `ruby-dock` | A row of app icons on a floating tray that magnify under the pointer; for an app launcher or a showcase, not for primary navigation |
@@ -342,7 +337,7 @@ confused with.
 | [Project grid](project-grid.md) | `ruby-project-grid` | A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page |
 | [Pricing](pricing.md) | `ruby-pricing`, `ruby-price-tier` | A pricing section with a monthly/yearly switch and tier cards, where one tier can carry a raised edge badge; reach for it on a landing page that sells plans |
 | [Logos and quotes](logos-and-quotes.md) | `ruby-logo-strip`, `ruby-quotes` | A looping logo strip and two rows of testimonial cards for social proof on a landing page; reach for them under the hero or near the pricing |
-| [Call to action](call-to-action.md) | `ruby-cta-band` | A closing band with a heading and one action, on a sunken ripple field or a raised ruby surface; reach for it at the end of a landing page |
+| [Call to action](call-to-action.md) | `ruby-cta-band` | A closing band with a heading and one action, on a recessed band or a raised ruby surface; reach for it at the end of a landing page |
 | [Footer](footer.md) | `ruby-site-footer` | The closing site footer with a brand, link columns, a note and the theme and motion controls; reach for it at the bottom of a marketing site |
 
 ### Charts

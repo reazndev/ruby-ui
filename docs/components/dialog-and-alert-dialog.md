@@ -3,7 +3,7 @@ name: Dialog and alert dialog
 group: Overlays
 classes: [RubyDialogTrigger, RubyDialog, RubyDialogTitle, RubyDialogDescription, RubyDialogActions, RubyDialogClose]
 selectors: [[rubyDialogTrigger], ruby-dialog, [rubyDialogTitle], [rubyDialogDescription], [rubyDialogActions], [rubyDialogClose]]
-showcase: /ovl-dialog
+showcase: /dialog
 summary: A modal +1 panel with a title, a description and actions that holds focus until answered; reach for it for a short task or a confirmation, and use the alert form for a risky one
 layer: +1
 related: [drawer, popover, inline-alert, toast-card, morphing-dialog, button]

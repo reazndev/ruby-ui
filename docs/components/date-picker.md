@@ -3,7 +3,7 @@ name: Date picker
 group: Pickers
 classes: [RubyDatePicker]
 selectors: [ruby-date-picker]
-showcase: /pick-date-picker
+showcase: /date-picker
 summary: A field that opens a calendar in a popover to pick one date, with quick presets; reach for it for a due date or birthday in a form
 layer: −1 trigger (`field`, `segments`), a secondary button (`presets`), +1 popover
 related: [calendar, date-range-picker, time-field, select]

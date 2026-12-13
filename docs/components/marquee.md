@@ -3,7 +3,7 @@ name: Marquee
 group: Media
 classes: [RubyMarquee]
 selectors: [ruby-marquee]
-showcase: /media-marquee
+showcase: /marquee
 summary: A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers
 layer: none (strip and rail sit on the ground); −1 for the tray look
 related: [carousel, image, logos-and-quotes, scroll-fade]

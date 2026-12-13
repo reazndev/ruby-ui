@@ -3,10 +3,10 @@ name: Floating action button
 group: Actions
 classes: [RubyFab]
 selectors: [button[rubyFab]]
-showcase: /act-fab
+showcase: /floating-action-button
 summary: A floating primary button fixed to the bottom corner that folds to a round icon on scroll down, for the main action of a feed
 layer: +1 ruby cap with the float shadow
-related: [button, icon-button, mobile-tab-bar, dock]
+related: [button, icon-button, dock]
 ---
 
 # Floating action button
@@ -19,7 +19,7 @@ into a round icon; scroll up and it unfolds.
 - The one main action of a scrolling feed or list on a small screen: Compose, New message, Add item.
 - A main action that should always be visible at the top of a page: [button](button.md) in the header.
 - Several primary actions: a [split-button](split-button.md) or a menu in the header. Not several FABs.
-- Switching between sections: [mobile-tab-bar](mobile-tab-bar.md).
+- Switching between sections: [tabs](tabs.md).
 
 ## Quick start
 
@@ -51,7 +51,8 @@ import { RubyFab, rubyPencil } from '@reazndev/ruby-ui';
 | Text content | The label. With no text, the button is a circle and needs an `aria-label` |
 | `disabled` | From ng-primitives |
 
-- The fold starts after 6px of scroll, so small jitters do nothing.
+- The button folds after 6px of downward scrolling and expands on return to the top.
+  Use `trackScrollDirection(target, (down, y) => …)` for a header that follows the same threshold. Pass a window or scrollable element and call the returned function to stop listening.
 - At scroll position 0 it never folds.
 
 ## Patterns

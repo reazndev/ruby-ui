@@ -114,7 +114,7 @@ export class PricingPreview {
   }
 }
 
-/** The closing band in both looks: the dot ripple and the ruby band. */
+/** The closing band in both looks: the recessed band and the ruby band. */
 @Component({
   selector: 'sc-cta-preview',
   imports: [RubyCtaBand, RubyButton],
@@ -128,11 +128,11 @@ export class PricingPreview {
 })
 export class CtaPreview {
   protected readonly arrow = rubyArrowRight;
-  protected readonly look = signal<RubyCtaLook>('ripple');
+  protected readonly look = signal<RubyCtaLook>('well');
 
   constructor() {
     fitWidth(1040, 0.5);
-    previewLoop((['ripple', 'ruby'] as const).map((l) => () => this.look.set(l)), 3000);
+    previewLoop((['well', 'ruby'] as const).map((l) => () => this.look.set(l)), 3000);
   }
 }
 

@@ -3,7 +3,7 @@ name: Text reveal
 group: Effects
 classes: [RubyTextReveal]
 selectors: [ruby-text-reveal]
-showcase: /fx-text-scramble
+showcase: /text-scramble
 summary: Reveals a sentence word by word, each word fading in from a soft blur, once, when it scrolls into view
 layer: none
 related: [text-scramble, in-view-and-stagger, text-loop]

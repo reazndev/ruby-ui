@@ -3,7 +3,7 @@ name: Accordion
 group: Disclosure and lists
 classes: [RubyAccordion, RubyAccordionItem]
 selectors: [ruby-accordion, ruby-accordion-item]
-showcase: /disp-accordion
+showcase: /accordion
 summary: A stack of titled sections that open and close in place, for FAQs and grouped settings where the reader picks what to see
 layer: −1 (stack and compact items), −1 well with a sunken open card (tray)
 related: [collapsible, list, tree, tabs, description-list]

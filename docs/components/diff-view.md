@@ -3,7 +3,7 @@ name: Diff view
 group: Data display
 classes: [RubyDiffView]
 selectors: [ruby-diff]
-showcase: /data-diff
+showcase: /diff-view
 summary: Added and removed lines with line-number gutters, unified or side by side; reach for it to show a change to code
 layer: −1 (the code well it shares with the code block)
 related: [code-block, copy-button]

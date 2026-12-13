@@ -76,8 +76,8 @@ export function exCommands(
       placeholder: 'Pick a range',
       children: EX_RANGES.map((r) => ({ id: `range-${r.id}`, label: r.label, run: () => run.range(r.id) })),
     },
-    { id: 'go-inbox', label: 'Inbox', icon: rubyInbox, group: 'Go to', hint: '3', run: () => run.go('/ex-inbox') },
-    { id: 'go-settings', label: 'Settings', icon: rubySettings, group: 'Go to', run: () => run.go('/ex-settings') },
+    { id: 'go-inbox', label: 'Inbox', icon: rubyInbox, group: 'Go to', hint: '3', run: () => run.go('/inbox') },
+    { id: 'go-settings', label: 'Settings', icon: rubySettings, group: 'Go to', run: () => run.go('/settings') },
     {
       id: 'theme',
       label: 'Change theme',

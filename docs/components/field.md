@@ -3,7 +3,7 @@ name: Field (text input, textarea)
 group: Form controls
 classes: [RubyField, RubyInput, RubyTextarea]
 selectors: [ruby-field, input[rubyInput], textarea[rubyTextarea]]
-showcase: /field-input
+showcase: /input
 summary: The recessed text input or textarea for any free text entry, wrapped in a form field for its label and errors
 layer: −1
 related: [form-field, search-field, password-field, number-field, otp-input, fieldset]
@@ -11,8 +11,7 @@ related: [form-field, search-field, password-field, number-field, otp-input, fie
 
 # Field (text input, textarea)
 
-A `ruby-field` pill that holds a native input or textarea, drawn as a recessed −1 well with a focus
-ring that follows the shape.
+A `ruby-field` holds a native input or textarea in a recessed well.
 
 ## Use it when / not when
 
@@ -20,6 +19,7 @@ ring that follows the shape.
 - Put it inside [form-field](form-field.md) for the label, help text and errors.
 - Search: [search-field](search-field.md). Passwords: [password-field](password-field.md). Numbers:
   [number-field](number-field.md). One-time codes: [otp-input](otp-input.md).
+- Free text with optional suggestions: [autocomplete](autocomplete.md).
 - One value from a list: [select](select.md) or [combobox](combobox.md), not a text field.
 
 ## Quick start
@@ -88,12 +88,12 @@ import { RubyFieldImports } from '@reazndev/ruby-ui';
 
 ## Accessibility and motion
 
-- The number field shares this focus ring. An invalid control keeps its error border on hover.
+- The caret shows focus in text and number fields. With increased contrast, the field also gets an outline.
+  Tabbing to a button inside the field gives that button its own outline.
 - The native input or textarea provides typing, keyboard and form behaviour; nothing to add.
 - A click anywhere on the pill focuses the control.
-- An invalid, touched control turns its ring red. Pair it with a message so the reason is in text.
-- The focus ring follows the pill's shape. The textarea's height animates at the move speed as it
-  grows. The floating label moves inside the field on focus or when filled. A label too long for
+- An invalid, touched control keeps a red edge on focus and hover. Add a message that explains the error.
+- The textarea grows at the move speed. The floating label moves inside the field on focus or when filled. A label too long for
   the field fades out at the end.
 
 ## Gotchas

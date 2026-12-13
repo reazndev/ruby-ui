@@ -3,7 +3,7 @@ name: Virtual list
 group: Disclosure and lists
 classes: [RubyVirtualList, RubyVirtualItem]
 selectors: [ruby-virtual-list, ng-template[rubyVirtualItem]]
-showcase: /data-virtual-list
+showcase: /virtual-list
 summary: A scrolling list that renders only the rows in view, for thousands of uniform rows such as logs or search results
 layer: −1 (well look), none (lines look)
 related: [list, selectable-list, table, sortable-list]

@@ -3,7 +3,7 @@ name: Slider
 group: Form controls
 classes: [RubySlider, RubyRangeSlider]
 selectors: [ruby-slider, ruby-range-slider]
-showcase: /choice-slider
+showcase: /slider
 summary: Pick a number or a range by dragging along a bar, with the value shown on the bar itself
 layer: −1 (well), +1 (ruby fill)
 related: [number-field, rating, compare-slider]

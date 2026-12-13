@@ -3,7 +3,7 @@ name: Form field
 group: Form controls
 classes: [RubyFormField, RubyLabel, RubyDescription, RubyError]
 selectors: [ruby-form-field, [rubyLabel], [rubyDescription], [rubyError]]
-showcase: /field-form-field
+showcase: /form-field
 summary: The wrapper that ties a label, a control, help text and error messages together for any form control
 layer: none
 related: [field, search-field, password-field, number-field, otp-input, checkbox, radio-group, switch, fieldset]

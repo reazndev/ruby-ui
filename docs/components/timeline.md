@@ -3,7 +3,7 @@ name: Timeline
 group: Data display
 classes: [RubyTimeline, RubyTimelineItem]
 selectors: [ruby-timeline, ruby-timeline-item]
-showcase: /data-timeline
+showcase: /timeline
 summary: A vertical list of dated events joined by a connector line; reach for it for an activity log or a history of changes
 layer: +1 (the badges look only; the rail has none)
 related: [relative-time, auto-skeleton, in-view-and-stagger]

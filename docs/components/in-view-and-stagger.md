@@ -3,7 +3,7 @@ name: In view and stagger
 group: Effects
 classes: [RubyInView, RubyStagger]
 selectors: [[rubyInView], [rubyStagger]]
-showcase: /fx-in-view
+showcase: /in-view
 summary: Fades an element in while rising when it first scrolls into view, and staggers a list's items one after another, for sections, cards and feature lists
 layer: none
 related: [text-reveal, animate-height, layout-transition, pricing]

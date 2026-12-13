@@ -3,7 +3,7 @@ name: Block frame
 group: Page blocks
 classes: [RubyBlock]
 selectors: [ruby-block]
-showcase: /blk-landing
+showcase: /landing
 summary: The section frame for landing pages: an optional eyebrow, heading and lede above any content, in a stacked or aside layout; reach for it first when building a page section
 layer: none
 related: [hero, pricing, accordion, call-to-action, footer]

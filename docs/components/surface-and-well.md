@@ -3,7 +3,7 @@ name: Surface and well
 group: Layout and surfaces
 classes: [RubySurface]
 selectors: [[rubySurface]]
-showcase: /lay-surface
+showcase: /surface
 summary: A box drawn on any of the four layers, plus the sunken well for trays and drop zones; reach for it when no component fits
 layer: −2 to +1
 related: [card-and-notch-card, aspect-frame, stack-cluster-grid, scroll-area]

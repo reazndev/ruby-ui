@@ -3,7 +3,7 @@ name: Copy button
 group: Actions
 classes: [RubyCopyButton]
 selectors: [button[rubyCopyButton]]
-showcase: /act-copy-button
+showcase: /copy-button
 summary: A button that copies a fixed value to the clipboard and morphs to a check, for links, commands and tokens
 layer: quiet fill with text (secondary); none as an icon-only ghost; `variant` overrides
 related: [icon-button, button, code-block, toast-card]

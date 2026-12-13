@@ -3,7 +3,7 @@ name: Kbd
 group: Foundations
 classes: [RubyKbd]
 selectors: [ruby-kbd]
-showcase: /field-kbd
+showcase: /kbd
 summary: A keyboard shortcut hint of quiet keycaps that shows Cmd on Apple and Ctrl elsewhere, and lights a key while it is held
 layer: +1 (flat keycaps, quiet paint)
 related: [hotkey, menu, command-menu, button]

@@ -14,6 +14,7 @@
 //
 // Without a Component trailer, changed files map to components through the guides. Commits made
 // before the convention get their title, text and components from notes.json.
+import { showcaseRoutes } from '../../sketch/tools/api-docs/guides.cjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,6 +43,7 @@ const guides = fs
 const retired = Object.entries(notes.retired).map(([key, name]) => ({ key, name, path: null }));
 const guideByKey = new Map([...retired, ...guides].map((g) => [g.key, g]));
 const guideByClass = new Map(guides.flatMap((g) => g.classes.map((c) => [c, g])));
+const routeByFolder = showcaseRoutes();
 const guidesByPage = Map.groupBy(guides.filter((g) => g.path), (g) => g.path.slice(1));
 
 /** Guides a changed file belongs to: a library file by name or exported class, a showcase page by route. */
@@ -54,7 +56,7 @@ function guidesOf(file) {
     return [...source.matchAll(/export class (Ru\w+)/g)].map((m) => guideByClass.get(m[1])).filter(Boolean);
   }
   const page = file.match(/^projects\/showcase\/src\/app\/pages\/([^/]+)\//);
-  return page ? (guidesByPage.get(page[1]) ?? []) : [];
+  return page ? (guidesByPage.get(routeByFolder.get(page[1])) ?? []) : [];
 }
 
 // ---------------------------------------------------------------------------------------------

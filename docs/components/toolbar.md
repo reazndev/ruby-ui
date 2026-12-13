@@ -3,10 +3,10 @@ name: Toolbar
 group: Actions
 classes: [RubyToolbar, RubyToolbarItem]
 selectors: [ruby-toolbar, [rubyToolbarItem]]
-showcase: /act-toolbar
+showcase: /toolbar
 summary: A row or column of controls with arrow-key focus, where selected toggles side by side fuse into one shape, for editor and format bars
 layer: −1 (well, default) or none
-related: [action-bar, icon-button, toggle-button, button, button-group, toggle-group]
+related: [icon-button, toggle-button, button, button-group, toggle-group]
 ---
 
 # Toolbar
@@ -17,7 +17,7 @@ one shape. A separator or a gap ends the run.
 ## Use it when / not when
 
 - A group of tools for one editor or view: Bold, Italic, Link; Align left, center, right.
-- Item actions that need a sliding tooltip: [action-bar](action-bar.md).
+- For message actions, add `tooltips`. The tooltip follows the hovered or focused button.
 - Joined buttons that are not a keyboard tool row: [button-group](button-group.md).
 - A list of commands: [menu](menu.md).
 - One choice from several: [segmented-control](segmented-control.md).
@@ -44,7 +44,7 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-toolbar` (RubyToolbar) | `surface: 'well' \| 'none' = 'well'`<br>from primitive: orientation |
+| `ruby-toolbar` (RubyToolbar) | `surface: 'well' \| 'none' = 'well'`<br>`tooltips: boolean = false`<br>from primitive: orientation |
 | `[rubyToolbarItem]` (RubyToolbarItem) | from primitive: rubyToolbarItemDisabled |
 <!-- api:end -->
 
@@ -54,6 +54,7 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 |---|---|---|
 | `surface` | `well` (default), `none` | `well`: a −1 tray behind the row. `none`: a bare row on a surface that already has its own tray |
 | `orientation` | `horizontal` (default), `vertical` | A vertical rail of tools |
+| `tooltips` | `false` (default), `true` | Slide one tooltip between labeled controls on hover or keyboard focus. |
 
 - Every control in the bar gets `rubyToolbarItem`.
 - Import [RubySeparator](separator.md) for a divider. Use a vertical divider in a row and a horizontal divider in a column. It ends a fused run.
@@ -64,7 +65,7 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 
 ```html
 <!-- Vertical rail of toggles -->
-<ruby-toolbar orientation="vertical" aria-label="Tools">
+<ruby-toolbar tooltips orientation="vertical" aria-label="Tools">
   <button rubyToggleButton rubyToolbarItem iconOnly [(selected)]="showList" [icon]="list" aria-label="List"></button>
   <button rubyToggleButton rubyToolbarItem iconOnly [(selected)]="showCode" [icon]="code" aria-label="Code"></button>
 </ruby-toolbar>
@@ -103,4 +104,4 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 
 - The bar sets `gap: 0` so items touch. A CSS gap between items ends every fused run.
 - Two selected toggles with a separator between them do not fuse.
-- The toolbar has no tooltips. Use [action-bar](action-bar.md) when items need them.
+- With `tooltips`, label each icon button with `aria-label`. Add `aria-keyshortcuts` to show a shortcut. Leave space above a row or to the right of a column.

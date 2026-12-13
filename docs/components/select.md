@@ -3,7 +3,7 @@ name: Select
 group: Pickers
 classes: [RubySelect]
 selectors: [ruby-select]
-showcase: /pick-select
+showcase: /select
 summary: A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar
 layer: −1 trigger (`field`), +1 list panel
 related: [listbox, combobox, multi-select, date-picker, segmented-control]
@@ -20,7 +20,8 @@ search field and skeleton rows while options load.
 - Few options, all visible at once, in a page or panel: [listbox](listbox.md) or
   [segmented-control](segmented-control.md).
 - The user must type to find an option in a long list: [combobox](combobox.md).
-- Several values at once: [multi-select](multi-select.md).
+- Choose several existing values with [Multi-select](multi-select.md).
+- Let people enter new values with [Tag input](tag-input.md).
 - A date: [date-picker](date-picker.md).
 
 ## Quick start

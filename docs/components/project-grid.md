@@ -3,7 +3,7 @@ name: Project grid
 group: Page blocks
 classes: [RubyProjectGrid]
 selectors: [ruby-project-grid]
-showcase: /blk-projects
+showcase: /project-grid
 summary: A portfolio work section with tag filters and project cards that open into a morphing dialog; reach for it for a case-study or work index on a landing page
 layer: −1 cards; the open dialog is +1
 related: [block-frame, stack-cluster-grid, morphing-dialog, expand-gallery]
@@ -88,7 +88,7 @@ projects: RubyProject[] = [
 
 - The grid is a `list` with `listitem` cards; each card is a dialog trigger with its title as the
   name.
-- Filters are a toggle group; the tags are announced as toggle buttons.
+- Filters form a toggle group. Each tag is a toggle button. After a resize, filtered cards fade out at their new grid positions.
 - Inside the dialog, focus is trapped and returns to the card on close (see
   [morphing-dialog](morphing-dialog.md)).
 - Motion: cards stagger in on first view (60 ms apart at ×1). When the filter changes, the

@@ -3,7 +3,7 @@ name: File upload
 group: Form controls
 classes: [RubyDropzone, RubyFileList, RubyFileItem]
 selectors: [ruby-dropzone, ruby-file-list, ruby-file-item]
-showcase: /field-upload
+showcase: /file-upload
 summary: Take files by drop, paste or picker, and list each one with progress, size, errors and remove
 layer: −1 (dropzone well and file rows)
 related: [progress, inline-alert, button, field]

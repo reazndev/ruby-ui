@@ -3,7 +3,7 @@ name: Command menu
 group: Page-level patterns
 classes: [RubyCommandMenu, RubyCommandTrigger, RubyCommandOption]
 selectors: [ruby-command-menu, [rubyCommandTrigger], [rubyCommandOption]]
-showcase: /pat-command-menu
+showcase: /command-menu
 summary: A ⌘K palette that searches actions and nested pages, with recent picks and a per-item action panel; reach for it as the app-wide jump-to-anything
 layer: +1 palette
 related: [hotkey, kbd, menu, combobox, button]

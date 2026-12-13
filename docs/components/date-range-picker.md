@@ -3,7 +3,7 @@ name: Date range picker
 group: Pickers
 classes: [RubyDateRangePicker]
 selectors: [ruby-date-range-picker]
-showcase: /pick-date-range
+showcase: /date-range-picker
 summary: A field that opens a range calendar to pick a start and end date, with quick ranges; reach for it for reports, bookings or filters over time
 layer: −1 trigger (`field`), a secondary button (`presets`), +1 popover
 related: [date-picker, calendar, select]

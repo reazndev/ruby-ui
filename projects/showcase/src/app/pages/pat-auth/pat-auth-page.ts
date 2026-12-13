@@ -1,22 +1,23 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RubyAuthFormImports, RubyAuthStep, RubyAuthSurface, RubySegmented, RubyToaster, RubyToggle } from '@reazndev/ruby-ui';
+import { RubySegmented, RubyToaster, RubyToggle } from '@reazndev/ruby-ui';
+import { ScAuthForm, ScAuthStep, ScAuthSurface } from '../blocks/auth-form';
 import { SC_KIT } from '../../kit/kit';
 
 interface Demo {
-  readonly surface: RubyAuthSurface;
+  readonly surface: ScAuthSurface;
   readonly label: string;
-  readonly step: ReturnType<typeof signal<RubyAuthStep>>;
+  readonly step: ReturnType<typeof signal<ScAuthStep>>;
   readonly busy: ReturnType<typeof signal<boolean>>;
   readonly error: ReturnType<typeof signal<string | null>>;
 }
 
-function demo(surface: RubyAuthSurface, label: string): Demo {
-  return { surface, label, step: signal<RubyAuthStep>('details'), busy: signal(false), error: signal<string | null>(null) };
+function demo(surface: ScAuthSurface, label: string): Demo {
+  return { surface, label, step: signal<ScAuthStep>('details'), busy: signal(false), error: signal<string | null>(null) };
 }
 
 @Component({
   selector: 'sc-pat-auth-page',
-  imports: [SC_KIT, RubyAuthFormImports, RubySegmented, RubyToggle],
+  imports: [SC_KIT, ScAuthForm, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sign in or sign up" lede="Try an email code. Use all zeros to see an error.">
@@ -30,7 +31,7 @@ function demo(surface: RubyAuthSurface, label: string): Demo {
         <sc-versions>
           @for (d of demos; track d.surface) {
             <sc-version [name]="d.surface" [label]="d.label">
-              <ruby-auth-form
+              <app-auth-form
                 [surface]="d.surface"
                 [codeLength]="codeLength()"
                 [(step)]="d.step"
@@ -38,7 +39,7 @@ function demo(surface: RubyAuthSurface, label: string): Demo {
                 [error]="d.error()"
                 (requestCode)="send(d)"
                 (verify)="check(d, $event.code)"
-              ></ruby-auth-form>
+              ></app-auth-form>
             </sc-version>
           }
         </sc-versions>

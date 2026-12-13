@@ -3,7 +3,7 @@ name: Bar chart
 group: Charts
 classes: [RubyBarChart]
 selectors: [ruby-bar-chart]
-showcase: /chart-bar
+showcase: /bar-chart
 summary: A column or horizontal bar chart for comparing categories or a few periods, with the focused bar in color and the rest in gray; use line-chart for many points over time
 layer: none
 related: [line-chart, area-chart, donut-chart, chart-frame, table]

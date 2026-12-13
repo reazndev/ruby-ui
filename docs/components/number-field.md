@@ -3,7 +3,7 @@ name: Number field
 group: Form controls
 classes: [RubyNumberField]
 selectors: [ruby-number-field]
-showcase: /field-number
+showcase: /number-field
 summary: A numeric input with step buttons and keyboard stepping, for bounded quantities, counts and prices
 layer: −1
 related: [field, form-field, slider, sliding-number]
@@ -58,6 +58,8 @@ import { RubyNumberField } from '@reazndev/ruby-ui';
 - `placeholder`, `aria-label`, `decreaseLabel` and `increaseLabel` (English defaults) for the text.
 
 ## Patterns
+
+The Currency conversion example pairs a number field with a swap button and a [sliding number](sliding-number.md). Format the field with `style: 'currency'` and keep the exchange rate in the app.
 
 ```html
 <!-- Currency with half steps -->

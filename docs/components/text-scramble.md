@@ -3,7 +3,7 @@ name: Text scramble
 group: Effects
 classes: [RubyTextScramble]
 selectors: [ruby-text-scramble]
-showcase: /fx-text-scramble
+showcase: /text-scramble
 summary: Scrambles each character before it settles on the final text, for a heading or status label that arrives or changes
 layer: none
 related: [text-reveal, text-loop, sliding-number]

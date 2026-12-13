@@ -3,7 +3,7 @@ name: Toggle group
 group: Form controls
 classes: [RubyToggleGroup, RubyToggle]
 selectors: [ruby-toggle-group, [rubyToggle]]
-showcase: /choice-toggle-group
+showcase: /toggle-group
 summary: Turn several options on and off in one row of toggles, where picked neighbours fuse into one pill
 layer: −1 (tray), +1 (fused pill)
 related: [segmented-control, toggle-button, checkbox, multi-select, chip]

@@ -3,7 +3,7 @@ name: Message
 group: AI
 classes: [RubyMessage, RubyMessageActions, RubyMessageButtons]
 selectors: [ruby-message, ruby-message-actions, ruby-message-buttons]
-showcase: /ai-message
+showcase: /message
 summary: One chat turn, a user bubble or a full-width answer, with copy, retry, edit and rate actions that show on hover or focus; reach for it for each turn inside a thread
 layer: −1 user bubble, 0 assistant answer
 related: [thread, streaming-text, reasoning-and-tool-call, prompt-composer]
@@ -51,7 +51,7 @@ import { RubyMessageImports, RubyStreamingText } from '@reazndev/ruby-ui';
 | Input | Values | Use it for |
 |---|---|---|
 | `from` | `assistant` (default), `user` | User: a −1 bubble on the right, actions beside it on hover screens. Assistant: full width on the ground |
-| `look` (actions) | `tray` (default), `quiet` | Tray: icon buttons in the −1 action bar with one tooltip that slides between them. Quiet: plain ghost row for dense views |
+| `look` (actions) | `tray` (default), `quiet` | Both use [Toolbar](toolbar.md). The tray adds a recessed background and a sliding tooltip. The quiet row keeps only the buttons. |
 | `actions` (actions) | any of `copy`, `retry`, `rate`, `edit` | Defaults to `copy`, `retry`, `rate`. A user message usually gets `copy`, `edit` |
 
 ## Patterns
