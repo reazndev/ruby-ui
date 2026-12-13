@@ -110,7 +110,8 @@
   color: var(--fg-3);
   transition: color var(--t-hover) var(--ease-out);
 
-  .ruby-accordion-item[data-open] & {
+  .ruby-accordion-item[data-open] &,
+  .ruby-accordion-trigger[data-hot]:not([data-disabled]) & {
     color: var(--fg-2);
   }
   .ruby-accordion:not([data-look='compact']) .ruby-accordion-item[data-open] & {

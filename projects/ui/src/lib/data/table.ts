@@ -30,6 +30,9 @@ import { RubyIcon, rubyArrowDown, rubyArrowUp, rubyChevronsUpDown, rubyInbox } f
 import { sampleRows, sampleText } from './placeholder';
 import { RubyScrollFade } from '../layout/scroll-fade';
 
+/** Elements inside a row that handle their own clicks. */
+const ROW_CONTROLS = 'a, button, input, select, textarea, label, [role="checkbox"], ruby-checkbox, [contenteditable]';
+
 export interface RubyColumn<T> {
   readonly key: string;
   readonly label: string;
@@ -105,6 +108,7 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
     '[attr.data-look]': 'look()',
     '[attr.data-density]': 'density()',
     '[attr.data-narrow]': 'narrow()',
+    '[attr.data-selectable]': 'selectable() ? "" : null',
   },
   template: `
     @if (look() === 'panel') {
@@ -161,7 +165,7 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
             }
 
             <tr cdk-header-row *cdkHeaderRowDef="shown(); sticky: true"></tr>
-            <tr cdk-row *cdkRowDef="let row; columns: shown()" class="ruby-table-row" [attr.data-selected]="isSelected(row) ? '' : null"></tr>
+            <tr cdk-row *cdkRowDef="let row; columns: shown()" class="ruby-table-row" [attr.data-selected]="isSelected(row) ? '' : null" (click)="rowClick($event, row)"></tr>
             <tr *cdkNoDataRow class="ruby-table-empty">
               <td [attr.colspan]="shown().length">
                 <ng-content select="ruby-empty-state"><ruby-empty-state variant="row" [icon]="emptyIcon" text="No rows yet" /></ng-content>
@@ -232,6 +236,17 @@ export class RubyTable<T> {
 
   protected toggle(row: T, on: boolean): void {
     this.selection.update((sel) => (on ? [...sel, row] : sel.filter((r) => r !== row)));
+  }
+
+  /**
+   * A selectable row lights up as a whole, so a click anywhere on it selects it. Clicks on a control
+   * inside the row, and the end of a text selection, are left alone.
+   */
+  protected rowClick(event: MouseEvent, row: T): void {
+    const target = event.target as Element;
+    const selecting = !!target.ownerDocument.getSelection()?.toString();
+    if (!this.selectable() || selecting || target.closest(ROW_CONTROLS)) return;
+    this.toggle(row, !this.isSelected(row));
   }
 
   protected selectAll(on: boolean): void {

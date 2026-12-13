@@ -12,7 +12,8 @@ related: [list, selectable-list, virtual-list, accordion]
 # Sortable list
 
 A vertical list where each item has a grip; drag the grip or focus it and press the arrow, Home
-and End keys to move the item, with the others sliding out of its way.
+and End keys to move the item, with the others sliding out of its way. In the rows look, where the
+whole row lights up on hover, a mouse can drag the row from anywhere.
 
 ## Use it when / not when
 
@@ -85,8 +86,8 @@ Either way, the dragged item lifts to the top layer and slides into its slot.
   (due date, count).
 - Use `cards` when each item is a real object; use `rows` when the list is a plain sequence.
 - Say what the order means near the list ("Top is done first"). The order is the feature.
-- Don't put inputs or buttons inside an item. Drag starts on the grip, and controls in the body
-  compete with it.
+- Don't put inputs or buttons inside an item. Drag starts on the grip (and, in the rows look with a
+  mouse, anywhere on the row), and controls in the body compete with it.
 - Keep the list to a size a person can reorder by eye; a long list needs filtering, not dragging.
 
 ## Accessibility and motion
