@@ -3,6 +3,11 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "nav-step-track": {
+    "id": "5d49f9c4",
+    "date": "2026-12-13",
+    "title": "Remove the onboarding checklist and give the step track its own page"
+  },
   "fb-skeleton": {
     "id": "08cfd070",
     "date": "2026-12-13",
@@ -294,11 +299,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Animate filtering, form switches and chat messages"
   },
   "ai-message": {
-    "id": "262b1101",
-    "date": "2026-12-12",
-    "title": "Animate filtering, form switches and chat messages"
-  },
-  "pat-onboarding": {
     "id": "262b1101",
     "date": "2026-12-12",
     "title": "Animate filtering, form switches and chat messages"
