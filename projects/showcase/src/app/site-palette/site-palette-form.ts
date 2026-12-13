@@ -65,7 +65,8 @@ import { SitePalette } from './site-palette';
   styles: `
     :host {
       display: block;
-      width: min(320px, calc(100vw - 32px));
+      width: 320px;
+      max-width: 100%;
     }
     .swatches {
       display: inline-flex;

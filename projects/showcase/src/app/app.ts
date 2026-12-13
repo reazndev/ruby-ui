@@ -41,7 +41,7 @@ import { BrowseState } from './browse/browse-state';
 import { DocContent } from './kit/doc-content';
 import { isRecent } from './pages/changelog/changelog-data';
 import { LATEST_CHANGES } from './pages/changelog/latest';
-import { COLLECTIONS, FAMILY_BY_PATH } from './pages/catalog';
+import { COLLECTIONS, FAMILY_BY_PATH, catalogPages } from './pages/catalog';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
 
@@ -105,7 +105,7 @@ function isEditable(target: EventTarget | null): boolean {
               rubySidebarItem
               [routerLink]="'/' + page.path"
               [label]="page.title"
-              [active]="page.path === (query().trim() ? current() : family()?.page?.path)"
+              [active]="page.path === (filteringSidebar() ? current() : family()?.page?.path)"
               [attr.data-updated]="recentChanges.has(page.path) ? '' : null"
               [attr.aria-label]="recentChanges.has(page.path) ? page.title + ', updated recently' : null"
             ></a>
@@ -255,9 +255,11 @@ export class App {
   );
   protected readonly narrow = inject(RubyBreakpoints).isNarrowShell;
 
+  // On narrow Home the filter is outside the drawer, so it only filters the gallery.
+  protected readonly filteringSidebar = computed(() => !!this.query().trim() && !(this.home() && this.narrow()));
   protected readonly shownGroups = computed(() => {
-    const items = this.browse.matches();
-    const searching = !!this.query().trim();
+    const searching = this.filteringSidebar();
+    const items = searching ? this.browse.matches() : catalogPages('');
     const groups = searching ? [...new Set(items.map((item) => item.collection))] : ['Start', ...COLLECTIONS, 'Foundations'];
     return groups.map((name) => ({
       name,
@@ -291,7 +293,7 @@ export class App {
 
   /** While filtering every matching group shows open. */
   protected isOpen(name: string): boolean {
-    return !!this.query().trim() || !this.collapsed().includes(name);
+    return this.filteringSidebar() || !this.collapsed().includes(name);
   }
 
   protected setGroupOpen(name: string, open: boolean): void {
@@ -313,13 +315,19 @@ export class App {
     if (!page) return;
     if (!this.home()) this.query.set('');
     this.drawerOpen.set(false);
-    void this.router.navigateByUrl('/' + page.path);
+    void this.router.navigateByUrl('/' + page.path).then(() => {
+      this.host.querySelector<HTMLElement>('#sc-main')?.focus({ preventScroll: true });
+    });
   }
 
   protected onKey(event: KeyboardEvent): void {
     if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)) return;
     event.preventDefault();
-    const focus = () => this.filterInput()?.nativeElement.focus();
+    const focus = () => {
+      const input = this.filterInput()?.nativeElement;
+      input?.focus();
+      input?.select();
+    };
     if (!this.narrow()) return focus();
     // Home keeps search in the bar. Wait for the drawer to restore focus before moving it.
     this.sidebar()?.setOpen(!this.home());

@@ -273,6 +273,30 @@ try {
   await highlight.waitFor({ state: 'hidden' });
   assert.ok(await nav.evaluate((el) => el.scrollHeight === el.clientHeight));
 
+  await page.goto(base);
+  const search = page.getByRole('searchbox', { name: 'Search pages' });
+  await search.waitFor();
+  await page.keyboard.press('/');
+  await page.keyboard.type('dialog');
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/dialog');
+  await page.locator('#sc-main:focus').waitFor();
+  await page.keyboard.press('/');
+  await page.keyboard.type('menu');
+  assert.equal(await search.inputValue(), 'menu');
+
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(base);
+  await search.fill('foobar');
+  await page.getByRole('button', { name: 'Open navigation' }).tap();
+  await nav.locator('.ruby-side-item').first().waitFor();
+  await page.locator('.palette-field').tap();
+  const palette = page.locator('sc-site-palette-form ruby-field');
+  await palette.waitFor();
+  const panel = await page.locator('ruby-popover').boundingBox();
+  const siteField = await palette.boundingBox();
+  assert.ok(Math.abs(siteField.x * 2 + siteField.width - panel.x * 2 - panel.width) < 1);
+
   assert.deepEqual(errors, []);
   console.log('Shared control checks passed.');
 } finally {
