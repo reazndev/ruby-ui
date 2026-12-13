@@ -3,6 +3,51 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "date-picker": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
+  "date-range-picker": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
+  "color-picker": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
+  "split-button": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
+  "prompt-composer": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
+  "select": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
+  "combobox": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
+  "multi-select": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
+  "tag-input": {
+    "id": "5f40017",
+    "date": "2026-12-13",
+    "title": "Choose where pickers and menus open"
+  },
   "button-group": {
     "id": "42bea1a",
     "date": "2026-12-13",
@@ -38,22 +83,12 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "split-button": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "toggle-button": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
   "toolbar": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "prompt-composer": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -234,11 +269,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Give every component page a playground"
   },
   "split-pane": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "tag-input": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
@@ -523,37 +553,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Give every component page a playground"
   },
-  "color-picker": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "combobox": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "date-picker": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "date-range-picker": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
   "listbox": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "multi-select": {
-    "id": "42bea1a",
-    "date": "2026-12-13",
-    "title": "Give every component page a playground"
-  },
-  "select": {
     "id": "42bea1a",
     "date": "2026-12-13",
     "title": "Give every component page a playground"
