@@ -73,7 +73,8 @@ export class RubyList {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const zone = hoverZone(host, ':scope > .ruby-list-item');
+      // Only rows that act light up; a display row with a button inside is not one target.
+      const zone = hoverZone(host, ':scope > :is(a, button).ruby-list-item');
       destroyRef.onDestroy(() => zone.destroy());
     });
   }

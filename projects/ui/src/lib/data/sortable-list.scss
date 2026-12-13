@@ -68,6 +68,7 @@
 
   @include interactions.hover { &:hover { background: var(--hover-fill); color: var(--fg-2); } }
   &:active { cursor: grabbing; }
+  .ruby-sortable[data-look='rows'] & { @include interactions.hover { &:hover { background: none; } } }
 
   // A 40px hit area for touch around the 28 × 32 grip.
   &::after {
@@ -95,11 +96,18 @@
     z-index: -1;
     border-radius: calc(var(--item-r) + var(--tray-pad));
   }
+  // With a mouse the whole row is the handle, so the grip lights with the row, not on its own.
   .ruby-sortable-list > .ruby-sortable-item {
     color: var(--fg-2);
     transition: background-color var(--t-hover) var(--ease-out);
-    @include interactions.hover { &:hover { background: var(--hover-fill); color: var(--fg); } }
+    @include interactions.hover {
+      cursor: grab;
+      &:active { cursor: grabbing; }
+      &:hover { background: var(--hover-fill); color: var(--fg); }
+      &:hover .ruby-sortable-grip { color: var(--fg-2); }
+    }
   }
+
 }
 
 // The slot left behind: a soft field-level recess.

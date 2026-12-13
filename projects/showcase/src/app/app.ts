@@ -38,8 +38,6 @@ import { RubyBreakpoints } from '@reazndev/ruby-ui/services';
 import { filter } from 'rxjs';
 import { BrowseState } from './browse/browse-state';
 import { DocContent } from './kit/doc-content';
-import { isRecent } from './pages/changelog/changelog-data';
-import { LATEST_CHANGES } from './pages/changelog/latest';
 import { COLLECTIONS, FAMILY_BY_PATH, catalogPages } from './pages/catalog';
 import { SitePalette } from './site-palette/site-palette';
 import { SitePaletteForm } from './site-palette/site-palette-form';
@@ -106,8 +104,6 @@ function isEditable(target: EventTarget | null): boolean {
               [routerLink]="'/' + page.path"
               [label]="page.title"
               [active]="page.path === (filteringSidebar() ? current() : family()?.page?.path)"
-              [attr.data-updated]="recentChanges.has(page.path) ? '' : null"
-              [attr.aria-label]="recentChanges.has(page.path) ? page.title + ', updated recently' : null"
             ></a>
           }
         </ruby-sidebar-section>
@@ -145,28 +141,28 @@ function isEditable(target: EventTarget | null): boolean {
         </div>
       </div>
 
+      @if (showBar()) {
+        <header rubySidebarBar class="bar">
+          <div class="bar-inner">
+            @if (narrow()) {
+              <button rubyIconButton round rubySidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
+              <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
+              @if (home()) {
+                <ng-container [ngTemplateOutlet]="search" />
+              }
+            } @else {
+              <ng-container [ngTemplateOutlet]="variants" />
+            }
+            @if (docs.canCopy()) {
+              <!-- Reset the copied state when switching components. -->
+              @for (page of [docs.page()]; track page?.path) {
+                <button rubyCopyButton class="copy-ai" [value]="docs.forAI()" [disabled]="!docs.forAI()" announce="Copied documentation for AI">Copy for AI</button>
+              }
+            }
+          </div>
+        </header>
+      }
       <div rubySidebarMain class="main">
-        @if (showBar()) {
-          <header class="bar">
-            <div class="bar-inner">
-              @if (narrow()) {
-                <button rubyIconButton round rubySidebarTrigger [icon]="menuIcon" aria-label="Open navigation" [attr.aria-expanded]="drawerOpen()"></button>
-                <a class="brand" routerLink="/"><ng-container [ngTemplateOutlet]="wordmark" /></a>
-                @if (home()) {
-                  <ng-container [ngTemplateOutlet]="search" />
-                }
-              } @else {
-                <ng-container [ngTemplateOutlet]="variants" />
-              }
-              @if (docs.canCopy()) {
-                <!-- Reset the copied state when switching components. -->
-                @for (page of [docs.page()]; track page?.path) {
-                  <button rubyCopyButton class="copy-ai" [value]="docs.forAI()" [disabled]="!docs.forAI()" announce="Copied documentation for AI">Copy for AI</button>
-                }
-              }
-            </div>
-          </header>
-        }
         <main id="sc-main" class="content" tabindex="-1">
           @if (narrow()) {
             <ng-container [ngTemplateOutlet]="variants" />
@@ -234,13 +230,6 @@ export class App {
   protected readonly menuIcon = rubyMenu;
   protected readonly paletteIcon = rubyPalette;
 
-  /** Pages with a changelog entry from the last two weeks get a dot in the sidebar. */
-  protected readonly recentChanges = new Set(
-    Object.entries(LATEST_CHANGES)
-      .filter(([, change]) => isRecent(change.date))
-      .map(([path]) => path),
-  );
-
   private readonly browse = inject(BrowseState);
   protected readonly query = this.browse.query;
   private readonly collapsed = signal<string[]>(loadCollapsed());
@@ -272,15 +261,17 @@ export class App {
   }
 
   private readonly sidebar = viewChild(RubySidebar);
+  private readonly scroller = inject(ViewportScroller);
   private readonly filterInput = viewChild<ElementRef<HTMLInputElement>>('filter');
 
   constructor() {
     // Created at start so a palette picked on an earlier visit applies before the popover opens.
     inject(SitePalette);
     // Router fragment jumps bypass the document's scroll padding.
-    inject(ViewportScroller).setOffset(() => {
+    this.scroller.setOffset(() => {
       const root = this.host.ownerDocument.documentElement;
-      return [0, this.showBar() ? parseFloat(getComputedStyle(root).scrollPaddingTop) || 0 : 0];
+      // Only phones scroll the window under the bar; on wide screens the panel scrolls below it.
+      return [0, this.showBar() && this.narrow() ? parseFloat(getComputedStyle(root).scrollPaddingTop) || 0 : 0];
     });
     effect(() => !this.narrow() && this.drawerOpen.set(false));
 
@@ -341,7 +332,7 @@ export class App {
 
   protected filterPages(query: string): void {
     this.query.set(query);
-    if (this.home()) window.scrollTo({ top: 0 });
+    if (this.home()) this.scroller.scrollToPosition([0, 0]);
   }
 
   protected setSpeed(value: unknown): void {

@@ -2,8 +2,10 @@ $bar-height: 56px;
 
 :host { display: block; min-height: 100dvh; }
 
-// The page scrolls the window, so the sidebar column sticks to the viewport; its nav scrolls on its own.
+// Wide screens scroll the panel inside a still frame; phones scroll the window under the drawer.
 .shell {
+  --doc-width: 860px;
+  --page-padding: 40px;
   --side-w: 240px;
   --ruby-panel-pad-y: 0;
   --ruby-panel-pad-x: 0;
@@ -12,23 +14,6 @@ $bar-height: 56px;
 }
 :host ::ng-deep .shell {
   > .ruby-side-frame { min-height: 100dvh; }
-  // Recently changed: a small ruby dot after the title, like an unread mark.
-  .ruby-side-item[data-updated] .ruby-side-label::after {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-left: 6px;
-    vertical-align: middle;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-  &:not([data-mobile]) > .ruby-side-frame > .ruby-side {
-    position: sticky;
-    top: 0;
-    align-self: flex-start;
-    height: 100dvh;
-  }
 }
 
 .brand {
@@ -80,20 +65,9 @@ $bar-height: 56px;
   &[aria-expanded='true'] { color: var(--fg); }
 }
 
-.main {
-  --doc-width: 860px;
-  --page-padding: 40px;
-  min-height: 100%;
-}
+.main { min-height: 100%; }
 
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
-  padding: 0 var(--page-padding);
-  border-radius: var(--r-card) var(--r-card) 0 0;
-  background: var(--page);
-}
+.bar { padding: 0 var(--page-padding); }
 
 .bar-inner {
   display: flex;
@@ -115,12 +89,21 @@ $bar-height: 56px;
 }
 
 // Raised controls inside examples must scroll under the sticky toolbar.
-.content { isolation: isolate; padding: 16px var(--page-padding) 80px; }
+// The table of contents beside the column takes the room up to the page padding, so its labels
+// fade only when they truly run out of space.
+.content {
+  container-type: inline-size;
+  --margin-gap: 32px;
+  --margin-width: clamp(160px, (100cqi - var(--doc-width)) / 2 - var(--margin-gap), 280px);
+  isolation: isolate;
+  padding: 16px var(--page-padding) 80px;
+}
 
 :host(.narrow) {
   .shell { --ruby-panel-pad-x: 0; --ruby-panel-pad-y: 0; }
-  .main { --page-padding: 16px; }
-  .bar { border-radius: 0; }
+  .shell { --page-padding: 16px; }
+  // The window scrolls under the bar on phones.
+  .bar { background: var(--page); }
   .bar-inner { gap: 6px; }
   .bar .brand { margin-right: auto; padding-right: 6px; }
   .content { padding-block: 8px 64px; }

@@ -60,6 +60,9 @@ import { RubyScrollFade } from '@reazndev/ruby-ui/layout';
 While the element can scroll that way, the host gets `--fade-start` and `--fade-end` (px, up to 28)
 and `data-fade-start` / `data-fade-end`.
 
+The fade leaves a classic scrollbar's gutter out of the mask, so the scrollbar never fades with the
+content. Overlay scrollbars take no room and fade with it.
+
 ## Patterns
 
 ```html

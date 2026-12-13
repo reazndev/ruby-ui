@@ -51,6 +51,20 @@
     color: var(--fg-3);
   }
 }
+// Brand logos fill their whole grid, so they run smaller than the line icon to look the same size.
+.ruby-code-lang {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: var(--fg-3);
+}
+// File names are mostly lowercase, so the label centres on its x-height: centred on the capitals,
+// the lowercase letters sat lower than the logo beside them.
+.ruby-code-name-text {
+  @supports (text-box: trim-both ex alphabetic) {
+    text-box: trim-both ex alphabetic;
+  }
+}
 
 // Tucked into the well's corner, so its corners stay concentric with the well's.
 .ruby-code-well > .ruby-code-copy {
@@ -63,6 +77,15 @@
 
 .ruby-code-well:has(> .ruby-code-name) > .ruby-code-copy {
   top: calc(var(--tab-h) + var(--copy-inset));
+}
+
+// One line: centred on it. Tucked into the corner it would sit above the text; with more lines the
+// even corner inset reads as intended.
+.ruby-code-well:where(:has(.ruby-code-line:only-child)) > .ruby-code-copy {
+  top: calc(50% - var(--h-sm) / 2);
+}
+.ruby-code-well:has(> .ruby-code-name):where(:has(.ruby-code-line:only-child)) > .ruby-code-copy {
+  top: calc(var(--tab-h) + (100% - var(--tab-h) - var(--h-sm)) / 2);
 }
 
 // Keep the scrollport clear of the fixed copy button at every scroll position.

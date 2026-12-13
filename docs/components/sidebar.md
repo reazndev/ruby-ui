@@ -21,7 +21,7 @@ On touch screens, page links and section toggles each have at least 40 px of hei
 - The main navigation of an app with several destinations that stay visible (Inbox, Calendar, Projects).
 - A marketing site or a short header menu: [navigation-menu](navigation-menu.md).
 - Switching views inside one page: [tabs](tabs.md).
-- Place a sticky `<header>` inside the main panel for page actions.
+- Put page actions in a `rubySidebarBar` header above the main panel's content.
 
 ## Quick start
 
@@ -54,7 +54,7 @@ readonly collapsed = signal(false);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`[(open)]: boolean = false` |
+| `ruby-sidebar` (RubySidebar) | `[(collapsed)]: boolean = false`<br>`collapsible: boolean = true`<br>`label: string = 'Sidebar'`<br>`query: string = ''`<br>`mobile: 'drawer' \| 'rail' = 'drawer'`<br>`scroll: 'panel' \| 'page' = 'panel'`<br>`[(open)]: boolean = false` |
 | `ruby-sidebar-section` (RubySidebarSection) | `label: string = –`<br>`[(open)]: boolean = true` |
 | `a[rubySidebarItem], button[rubySidebarItem]` (RubySidebarItem) | `label: string = required`<br>`keywords: readonly string[] = []`<br>`icon: RubyIconData = –`<br>`badge: string \| number = –`<br>`active: boolean = false` |
 | `[rubySidebarTrigger]` (RubySidebarTrigger) | – |
@@ -69,6 +69,13 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 | `drawer` (default) | The sidebar leaves the screen and opens from the left as a drawer, opened by `rubySidebarTrigger` | Most apps |
 | `rail` | The sidebar stays as its icon rail | Tools where icons alone are enough to find the place |
 
+| `scroll` | What scrolls | Use it for |
+|---|---|---|
+| `panel` (default) | The main panel scrolls inside a frame that stays still, so its gap and corners stay in view. The sidebar fills its container, up to the screen's height | App shells |
+| `page` | The window scrolls and the panel grows with its content | A frame inside a longer page, such as an embedded example |
+
+The phone drawer always scrolls the page, so the address bar can still collapse.
+
 - `collapsed` (two-way): on wide screens, folds the sidebar to its icon rail. A toggle button is
   built in.
 - `collapsible` (default true): set it to false to drop the toggle when the items have no icons, so
@@ -78,10 +85,44 @@ Phone behaviour, set with `mobile`, applies below 760px (the shell breakpoint).
 - `[rubySidebarTop]` slot: sits under the header and stays put while the nav scrolls. Use it for a
   filter or search field, or a compose button.
 - `[rubySidebarFooter]` slot: pinned to the bottom of the sidebar, for secondary links and settings.
+- `[rubySidebarBar]` slot: page actions above the main panel's content. See [Page actions bar](#page-actions-bar).
 - `ruby-sidebar-section` `label` sets a folding heading. Without a label the section has no heading and
   stays open. `open` (two-way, default true) folds it.
 
 ## Patterns
+
+### Routing with a scrolling panel
+
+With `scroll="panel"`, add `provideRubyPanelScrolling()` next to `provideRouter`. The router then
+scrolls the panel: a new page starts at the top, Back restores the position and `#fragment` links
+land on their heading. Without it the router scrolls the window, which does not move.
+
+```ts
+import { provideRubyPanelScrolling } from '@reazndev/ruby-ui/services';
+
+providers: [
+  provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })),
+  provideRubyPanelScrolling(),
+]
+```
+
+A [table of contents](table-of-contents.md) inside the panel follows the panel's scroll without a
+`scrollRoot`.
+
+### Page actions bar
+
+Put page actions in a `rubySidebarBar` element. It sits above the panel's content, so the content
+scrolls under it and the scrollbar and top fade start below it, like Linear. While the page scrolls
+instead (the phone drawer, or `scroll="page"`), it sticks to the top of the screen: give it a
+background there so content doesn't show through.
+
+```html
+<ruby-sidebar label="Workspace">
+  …
+  <header rubySidebarBar class="bar">…</header>
+  <div rubySidebarMain>…</div>
+</ruby-sidebar>
+```
 
 ### Search
 
@@ -178,13 +219,18 @@ Set them on one element, a container or `:root`. See [Restyling](../restyling.md
 
 ## Gotchas
 
-- Content that is not in `rubySidebarHeader`, `rubySidebarTop`, `rubySidebarFooter`, `rubySidebarMain` or
+- Content that is not in `rubySidebarHeader`, `rubySidebarTop`, `rubySidebarFooter`, `rubySidebarBar`, `rubySidebarMain` or
   the items is projected into the nav column. Keep fields and links out of the nav: its hover zone
   lights the nearest item. Wrap the main content in `rubySidebarMain` or it lands in the sidebar.
 - `rubySidebarTrigger` hides itself unless the sidebar is a drawer, so it is safe to leave in place on
   wide screens. It must sit somewhere inside `ruby-sidebar`.
-- The nav only scrolls when the sidebar has a height to fill. In a page that scrolls the window,
-  make the sidebar column sticky with a viewport height (the showcase shell does this).
+- The nav only scrolls when the sidebar has a height to fill. With `scroll="page"` in a page that
+  scrolls the window, make the sidebar column sticky with a viewport height.
+- With `scroll="panel"`, window scroll locks (menus that block scroll) do not stop the panel, so an
+  open menu follows its trigger as the panel scrolls. Modal dialogs and drawers are unaffected: their
+  scrim catches the wheel.
+- Only the outermost sidebar tells the router and the table of contents what scrolls. A sidebar
+  nested in another one's panel scrolls only its own content.
 - A sidebar nested in another one's main panel opens only its own drawer.
 - The drawer only exists below 760px. With `mobile="rail"` the sidebar stays as the rail on phones.
 - `label` is required on every `rubySidebarItem`, even when the sidebar is collapsed to its rail.

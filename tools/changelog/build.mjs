@@ -74,8 +74,9 @@ for (const line of git('log', '--merges', '--format=%H %s').trim().split('\n')) 
   }
 }
 
+// Pin the abbreviation: notes.json keys and changelog links use 7 characters, and git lengthens %h as the repo grows.
 const FIELDS = ['%H', '%h', '%ad', '%s', '%(trailers:key=Changelog,valueonly,separator=%x2C)', '%(trailers:key=Component,valueonly,separator=%x2C)', '%b'];
-const commits = git('log', '--no-merges', '--reverse', '--date=short', '--name-only', `--format=%x1e${FIELDS.join('%x1f')}%x1f`)
+const commits = git('log', '--abbrev=7', '--no-merges', '--reverse', '--date=short', '--name-only', `--format=%x1e${FIELDS.join('%x1f')}%x1f`)
   .split('\x1e')
   .slice(1)
   .map((record) => {

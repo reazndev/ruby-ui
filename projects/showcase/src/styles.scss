@@ -3,7 +3,9 @@
 html, body { margin: 0; }
 html {
   --font-ascii: ui-monospace, monospace;
-  /* Anchor jumps land below the sticky top bar instead of under it. */
+}
+html {
+  /* Phones: anchor jumps land below the sticky top bar instead of under it. */
   scroll-padding-top: 72px;
 }
 body {

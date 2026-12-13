@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, computed, input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, booleanAttribute, computed, input, viewChild } from '@angular/core';
 import { RubyCopyButton } from '../actions/copy-button';
 import { RubyLayer } from '../foundations/shape/layer';
 import { RubyShape } from '../foundations/shape/shape';
 import { ShapeKind, rectShape } from '../foundations/shape/kinds';
 import { RubyIcon, rubyFile } from '../icons';
 import { fileTabShape } from './kinds';
+import { languageIconFor } from './language-icons';
 import { RubyScrollFade } from '../layout/scroll-fade';
 import { injectRubyLabels } from '../services/labels';
 
@@ -23,7 +24,13 @@ import { injectRubyLabels } from '../services/labels';
   template: `
     <div class="ruby-code-well" [rubyShape]="kind()" [rubyShapeTarget]="name()" rubyLayer="-1">
       @if (filename()) {
-        <span class="ruby-code-name" #name><ruby-icon [icon]="fileIcon" />{{ filename() }}</span>
+        <span class="ruby-code-name" #name>
+          @if (language(); as lang) {
+            <svg class="ruby-code-lang" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path [attr.d]="lang.path" [style.fill]="lang.color" /></svg>
+          } @else {
+            <ruby-icon [icon]="fileIcon" />
+          }
+          <span class="ruby-code-name-text">{{ filename() }}</span></span>
       }
       @if (copy() !== undefined) {
         <button rubyCopyButton class="ruby-code-copy" size="sm" [value]="copy()!" [attr.aria-label]="labels.copyCode"></button>
@@ -39,8 +46,14 @@ export class RubyCodeFrame {
   readonly filename = input<string>();
   /** Text the copy button copies; leave unset for no copy button. */
   readonly copy = input<string>();
+  /** Shows the language's logo in the file tab, picked from the file extension. Off, or for an unknown type: a plain file icon. */
+  readonly languageIcon = input(true, { transform: booleanAttribute });
 
   protected readonly fileIcon = rubyFile;
+  protected readonly language = computed(() => {
+    const filename = this.filename();
+    return filename && this.languageIcon() ? languageIconFor(filename) : null;
+  });
   protected readonly name = viewChild<ElementRef<HTMLElement>>('name');
   protected readonly kind = computed<ShapeKind>(() => (this.filename() ? fileTabShape : rectShape));
 }

@@ -5,6 +5,7 @@ import {
   ElementRef,
   ViewEncapsulation,
   afterNextRender,
+  booleanAttribute,
   computed,
   inject,
   input,
@@ -105,7 +106,7 @@ const MARKS: Record<RubyDiffKind, string> = { add: '+', del: '−', ctx: '', hun
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-diff' },
   template: `
-    <ruby-code-frame [filename]="filename()">
+    <ruby-code-frame [filename]="filename()" [languageIcon]="languageIcon()">
       @if (split()) {
         <div class="ruby-diff-split" role="table" [attr.aria-label]="labels.diffSideBySide">
           @for (pair of pairs(); track $index) {
@@ -137,6 +138,8 @@ export class RubyDiffView {
   readonly diff = input.required<string>();
   readonly lang = input<RubyCodeLang>('ts');
   readonly filename = input<string>();
+  /** Shows the language's logo in the file tab, picked from `filename`. */
+  readonly languageIcon = input(true, { transform: booleanAttribute });
   readonly view = input<RubyDiffLayout>('unified');
 
   protected readonly lines = computed(() => parseDiff(this.diff(), this.lang()));
