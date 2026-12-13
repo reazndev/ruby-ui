@@ -3,6 +3,16 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "sig-player": {
+    "id": "2f53d648",
+    "date": "2026-12-13",
+    "title": "Rename the pinch-off player to the slide-out player"
+  },
+  "show2-preloaders": {
+    "id": "038c6529",
+    "date": "2026-12-13",
+    "title": "Remove the words preloader"
+  },
   "act-toolbar": {
     "id": "0692c10e",
     "date": "2026-12-13",
@@ -318,17 +328,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
   },
-  "show2-preloaders": {
-    "id": "5c35edcf",
-    "date": "2026-12-12",
-    "title": "Make media and showpieces follow the pointer closely"
-  },
   "sig-gallery": {
-    "id": "5c35edcf",
-    "date": "2026-12-12",
-    "title": "Make media and showpieces follow the pointer closely"
-  },
-  "sig-player": {
     "id": "5c35edcf",
     "date": "2026-12-12",
     "title": "Make media and showpieces follow the pointer closely"
