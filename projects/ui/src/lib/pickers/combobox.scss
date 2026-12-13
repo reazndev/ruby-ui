@@ -14,6 +14,12 @@
   }
 }
 
+// While the list is open its highlighted row shows where focus is, and the well would cover the
+// ring's lower half (it tucks under the field), so the field drops its ring.
+:is(.ruby-combobox, .ruby-multi-select, .ruby-tag-input) > .ruby-field[data-open] {
+  --s-focus: 0;
+}
+
 .ruby-combo-button {
   @include interactions.touch-target;
   position: relative;

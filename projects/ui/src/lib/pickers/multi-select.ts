@@ -75,7 +75,7 @@ export type RubyMultiSelectLook = 'chips' | 'count';
       </button>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
-        <div rubyComboPanel [combo]="cb" [rows]="rows()" [loading]="loading()"
+        <div rubyComboPanel [rubyShape]="cup" rubyLayer="-2" [combo]="cb" [rows]="rows()" [loading]="loading()"
           [selection]="value()" mark="box" [look]="look() === 'count' ? 'tint' : 'pill'">
         </div>
       </div>

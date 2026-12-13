@@ -3,6 +3,10 @@
 .ruby-select {
   @include trigger.field(0 10px 0 14px);
   min-width: 160px;
+  // Open, the highlighted row shows focus, and the well would cover the ring's lower half.
+  &[data-ruby-open] {
+    --s-focus: 0;
+  }
 }
 .ruby-select-value {
   @include trigger.value;

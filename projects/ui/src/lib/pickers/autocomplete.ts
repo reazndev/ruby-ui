@@ -94,7 +94,7 @@ export type RubyAutocompleteOption = string | RubyPickOption<string>;
 
       <div *ngpComboboxPortal ngpComboboxDropdown class="ruby-auto-suggestions" [inert]="!cb.open()">
         @if (visiblePanel(); as panel) {
-          <div rubyComboPanel [combo]="cb" [rows]="panel.rows" [loading]="panel.loading"
+          <div rubyComboPanel rubyLayer="1" [combo]="cb" [rows]="panel.rows" [loading]="panel.loading"
             [selection]="[panel.selected]" [query]="panel.query" [mark]="mark()" [emptyText]="panel.emptyText">
           </div>
         }

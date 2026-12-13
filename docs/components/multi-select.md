@@ -5,7 +5,7 @@ classes: [RubyMultiSelect]
 selectors: [ruby-multi-select]
 showcase: /multi-select
 summary: A combobox that picks several values shown as removable chips or a count; reach for it for labels, tags or assignees
-layer: −1 field with sunken chips, +1 suggestion panel
+layer: −1 field with sunken chips, −2 suggestion well that slides out from under it
 related: [combobox, listbox, chip, select]
 ---
 
@@ -80,8 +80,9 @@ picked = signal<string[]>(['bug']);
 - Combobox keys come from ng-primitives. Backspace in an empty field removes the last chip.
 - Each chip's remove button is named "Remove <label>".
 - Name the field with `aria-label`.
-- Motion: a new chip scales in and its neighbours glide over; a removed chip folds away. Under
-  `count` the number rolls. Reduced motion starts at Instant.
+- Motion: the list is a sunken well that grows out from under the field and follows it as chips
+  make it taller. A new chip scales in and its neighbours glide over; a removed chip folds away.
+  Under `count` the number rolls. Reduced motion starts at Instant.
 
 ## Gotchas
 

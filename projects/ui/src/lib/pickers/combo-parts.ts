@@ -13,12 +13,12 @@ import {
 import { RubyChip } from '../display/chip';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyField } from '../fields/field';
-import { RubyShape } from '../foundations/shape';
+import { RubyLayer, RubyShape, cupShape } from '../foundations/shape';
 import { RubyInteractive } from '../foundations/interactions/interactive';
 import { RubyIcon } from '../icons/icon';
 import { RubyPickOption } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook, RubyOptionMark } from './option-list';
-import { RubyPickFloat } from './pick-float';
+import { PICK_OFFSET, RubyPickFloat } from './pick-float';
 
 @Directive()
 export abstract class RubyComboField {
@@ -27,7 +27,9 @@ export abstract class RubyComboField {
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
   protected readonly placement = 'bottom-start';
-  protected readonly offset = 6;
+  protected readonly offset = PICK_OFFSET;
+  /** The panel's well, cut out under the field (see RubyPickFloat). */
+  protected readonly cup = cupShape;
 }
 
 @Directive()
@@ -53,8 +55,11 @@ export abstract class RubyChipField<T> extends RubyComboField {
 @Component({
   selector: 'div[rubyComboPanel]',
   imports: [RubyOptionList, RubyOptionContent, RubyOptionEmpty, NgpComboboxOption, RubyAutoSkeleton],
-  hostDirectives: [RubyShape],
-  host: { class: 'ruby-float-surface ruby-pick-surface', 'data-layer': '1' },
+  hostDirectives: [
+    { directive: RubyShape, inputs: ['rubyShape'] },
+    { directive: RubyLayer, inputs: ['rubyLayer'] },
+  ],
+  host: { class: 'ruby-float-surface ruby-pick-surface' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ruby-option-list
