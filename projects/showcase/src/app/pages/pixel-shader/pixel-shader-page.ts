@@ -60,7 +60,7 @@ const CELL: Partial<Record<PixelFxMode, number>> = { pixelate: 14, hex: 14, crt:
 
       <sc-section title="Tweak">
         <div class="tweak-controls">
-          <ruby-select [options]="modeOptions" [value]="mode()" (valueChange)="pick($event)" aria-label="Look" />
+          <ruby-select [options]="modeOptions" [value]="mode()" (valueChange)="pick($event ?? null)" aria-label="Look" />
           <ruby-segmented [value]="color()" (valueChange)="color.set($event ?? '--fg')" aria-label="Ink">
             <button rubyToggle="--fg">Ink</button>
             <button rubyToggle="--ruby-700">Ruby</button>

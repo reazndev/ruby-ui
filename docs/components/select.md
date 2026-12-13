@@ -48,7 +48,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-select` | `options: readonly RubyPickOption<T>[] = required`<br>`look: 'field' \| 'quiet' = 'field'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false`<br>from primitive: value, disabled, compareWith, placement<br>outputs from primitive: (valueChange), (openChange) |
+| `ruby-select` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`compareWith: (a: T \| undefined, b: T \| undefined) => boolean = Object.is`<br>`placement: NgpPlacement = 'bottom-start'`<br>`(openChange): boolean`<br>`look: 'field' \| 'quiet' = 'field'`<br>`placeholder: string = 'Select'`<br>`search: boolean = false`<br>`searchPlaceholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -74,6 +74,10 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 
 <!-- Options arriving from a request -->
 <ruby-select [loading]="loadingPeople()" [options]="people" placeholder="Owner" aria-label="Owner" />
+
+<!-- Reactive form, or a signal form -->
+<ruby-select [options]="statuses" formControlName="status" aria-label="Status" />
+<ruby-select [options]="statuses" [formField]="issue.status" aria-label="Status" />
 ```
 
 ## Design advice
@@ -97,7 +101,9 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 ## Gotchas
 
 - `value` is a single value, `undefined` for none. Use `signal<T | undefined>`.
-- Not a form control: `formControl` is not supported. Bind `[(value)]`.
+- It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
+  that disables the control disables the trigger, and leaving it marks the field touched.
+- For object values, pass `compareWith` so a value from the form matches its option.
 - The search text clears each time the list closes.
 - `loading` shows fixed sample rows, so the panel width does not jump when real options arrive.
 

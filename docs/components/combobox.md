@@ -45,7 +45,7 @@ owner = signal<string | undefined>(undefined);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-combobox` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
+| `ruby-combobox` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T \| undefined = undefined`<br>`placeholder: string = 'Search'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -65,6 +65,10 @@ There is one look. Behaviour is set by inputs:
 
 <!-- Remote results: show skeleton rows while the request runs -->
 <ruby-combobox [options]="results()" [loading]="searching()" placeholder="Search people" aria-label="Owner" />
+
+<!-- Reactive form, or a signal form -->
+<ruby-combobox [options]="people" formControlName="owner" aria-label="Owner" />
+<ruby-combobox [options]="people" [formField]="issue.owner" aria-label="Owner" />
 ```
 
 ## Design advice
@@ -89,6 +93,8 @@ There is one look. Behaviour is set by inputs:
 
 ## Gotchas
 
+- It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
+  value of `null` clears the field.
 - The value changes only on a pick. Typing alone does not set `value`.
 - When the list closes without a pick, the field goes back to the picked label and the query clears.
 - Without `aria-label` the field has no accessible name.

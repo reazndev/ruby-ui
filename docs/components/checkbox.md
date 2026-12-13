@@ -37,7 +37,7 @@ import { RubyCheckbox } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-checkbox` | `disabled: boolean = false`<br>`[(checked)]: boolean = false`<br>`[(indeterminate)]: boolean = false`<br>`required: boolean = false` |
+| `ruby-checkbox` | `disabled: boolean = false`<br>`(touch): void`<br>`[(checked)]: boolean = false`<br>`[(indeterminate)]: boolean = false`<br>`required: boolean = false` |
 <!-- api:end -->
 
 ## Options

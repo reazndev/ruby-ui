@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
 import { rubyChevronsUpDown, rubySearch } from '../icons/icons';
+import { provideValueAccessor } from '../choice/form-control';
 import { RUBY_COMBO_IMPORTS, RubyComboField } from './combo-parts';
 import { RubyPickOption, optionRows } from './option';
 
@@ -23,12 +24,15 @@ import { RubyPickOption, optionRows } from './option';
  * "dw" finds "Deniz Wiker", and the letters that matched are bold.
  *
  *   <ruby-combobox [options]="people" [(value)]="owner" placeholder="Assign to" aria-label="Owner" />
+ *   <ruby-combobox [options]="people" formControlName="owner" aria-label="Owner" />
+ *   <ruby-combobox [options]="people" [formField]="form.owner" aria-label="Owner" />
  */
 @Component({
   selector: 'ruby-combobox',
   imports: [RUBY_COMBO_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [provideValueAccessor(() => RubyCombobox)],
   host: { class: 'ruby-combobox' },
   template: `
     <ruby-field
@@ -38,7 +42,7 @@ import { RubyPickOption, optionRows } from './option';
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="pick($event)"
       (ngpComboboxOpenChange)="opened($event)"
-      [ngpComboboxDisabled]="disabled()"
+      [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement"
       [ngpComboboxDropdownOffset]="offset"
     >
@@ -68,9 +72,11 @@ import { RubyPickOption, optionRows } from './option';
   `,
   styleUrls: ['./combobox.scss', './pick-panel.scss'],
 })
-export class RubyCombobox<T> extends RubyComboField {
+export class RubyCombobox<T> extends RubyComboField<T | undefined> {
   readonly options = input.required<readonly RubyPickOption<T>[]>();
   readonly value = model<T | undefined>(undefined);
+  protected readonly control = this.value;
+  protected readonly empty = undefined;
   readonly placeholder = input('Search');
   /** The options are on their way: the open list shows skeleton rows. */
   readonly loading = input(false, { transform: booleanAttribute });
@@ -118,7 +124,7 @@ export class RubyCombobox<T> extends RubyComboField {
   }
 
   protected pick(value: T): void {
-    this.value.set(value);
+    this.commit(value);
     this.typing.set(false);
     this.query.set('');
     this.selectLabel();

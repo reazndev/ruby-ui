@@ -46,7 +46,7 @@ import { RubySegmentedImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-segmented` | `disabled: boolean = false`<br>`[(value)]: T \| null = null` |
+| `ruby-segmented` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T \| null = null` |
 <!-- api:end -->
 
 ## Options

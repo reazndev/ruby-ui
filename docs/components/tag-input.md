@@ -39,7 +39,7 @@ protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-tag-input` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'` |
+| `ruby-tag-input` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'` |
 <!-- api:end -->
 
 ## Options
@@ -95,8 +95,8 @@ There are no variants. Inputs and what the user can do:
 
 ## Gotchas
 
-- It is not a form control. Bind `[(value)]`; `formControl` and `formControlName` are not
-  supported.
+- It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
+  value of `null` clears it to an empty list.
 - With no `suggestions`, there is no dropdown, so the "New" row for typed text never shows. Enter
   still adds the text.
 - Duplicates are detected ignoring case, so "Design" and "design" are one tag.

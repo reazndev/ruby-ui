@@ -41,7 +41,7 @@ import { RubyRadioGroupImports } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-radio-group` (RubyRadioGroup) | `disabled: boolean = false`<br>`[(value)]: T \| null = null`<br>`orientation: NgpOrientation = 'vertical'` |
+| `ruby-radio-group` (RubyRadioGroup) | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T \| null = null`<br>`orientation: NgpOrientation = 'vertical'` |
 | `ruby-radio` (RubyRadio) | from primitive: value, disabled |
 <!-- api:end -->
 

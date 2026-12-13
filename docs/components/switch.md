@@ -38,7 +38,7 @@ import { RubySwitch } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-switch` | `disabled: boolean = false`<br>`[(checked)]: boolean = false`<br>`required: boolean = false` |
+| `ruby-switch` | `disabled: boolean = false`<br>`(touch): void`<br>`[(checked)]: boolean = false`<br>`required: boolean = false` |
 <!-- api:end -->
 
 ## Options

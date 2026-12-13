@@ -106,7 +106,7 @@ const MODELS: RubyPickOption[] = [
 
         <ruby-settings-section heading="Workspace" [loading]="loading()">
           <ruby-settings-row label="Default model">
-            <ruby-select [options]="models" [value]="draft().model" (valueChange)="set('model', $event)" aria-label="Default model" />
+            <ruby-select [options]="models" [value]="draft().model" (valueChange)="$event && set('model', $event)" aria-label="Default model" />
           </ruby-settings-row>
           <ruby-settings-row label="Week starts on">
             <ruby-segmented [value]="draft().weekStart" (valueChange)="set('weekStart', $event ?? 'mon')" aria-label="Week starts on">

@@ -46,7 +46,7 @@ protected readonly rubyItalic = rubyItalic;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-toggle-group` (RubyToggleGroup) | `disabled: boolean = false`<br>`[(value)]: T[] = []` |
+| `ruby-toggle-group` (RubyToggleGroup) | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: T[] = []` |
 | `[rubyToggle]` as rubyToggle (RubyToggle) | from primitive: rubyToggle, disabled |
 <!-- api:end -->
 

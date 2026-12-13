@@ -10,6 +10,7 @@ import {
   NgpComboboxOption,
   NgpComboboxPortal,
 } from 'ng-primitives/combobox';
+import { RubyFormControl } from '../choice/form-control';
 import { RubyChip } from '../display/chip';
 import { RubyAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RubyField } from '../fields/field';
@@ -20,10 +21,10 @@ import { RubyPickOption } from './option';
 import { RubyOptionContent, RubyOptionEmpty, RubyOptionList, RubyOptionLook, RubyOptionMark } from './option-list';
 import { RubyPickFloat } from './pick-float';
 
+/** The combobox-based fields. `V` is the value: one option, or a list for the chip fields. */
 @Directive()
-export abstract class RubyComboField {
+export abstract class RubyComboField<V> extends RubyFormControl<V> {
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
-  readonly disabled = input(false, { transform: booleanAttribute });
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
   protected readonly placement = 'bottom-start';
@@ -31,21 +32,22 @@ export abstract class RubyComboField {
 }
 
 @Directive()
-export abstract class RubyChipField<T> extends RubyComboField {
+export abstract class RubyChipField<T> extends RubyComboField<T[]> {
   abstract readonly value: ModelSignal<T[]>;
+  protected readonly empty: T[] = [];
   private readonly chips = viewChildren(RubyChip);
 
   protected drop(value: T): void {
-    if (this.disabled()) return;
-    this.value.update((list) => list.filter((v) => v !== value));
+    if (this.isDisabled()) return;
+    this.commit(this.value().filter((v) => v !== value));
   }
 
   protected back(): void {
-    if (this.disabled() || this.query()) return;
+    if (this.isDisabled() || this.query()) return;
     const chips = this.chips();
     // A second Backspace can arrive before Angular renders the previous change.
     if (chips.length && chips.length === this.value().length) chips[chips.length - 1].remove();
-    else this.value.update((list) => list.slice(0, -1));
+    else this.commit(this.value().slice(0, -1));
   }
 }
 

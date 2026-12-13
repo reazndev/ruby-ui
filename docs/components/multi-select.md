@@ -44,7 +44,7 @@ picked = signal<string[]>(['bug']);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-multi-select` | `aria-label: string \| undefined = undefined`<br>`disabled: boolean = false`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
+| `ruby-multi-select` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`options: readonly RubyPickOption<T>[] = required`<br>`[(value)]: T[] = []`<br>`look: 'chips' \| 'count' = 'chips'`<br>`placeholder: string = 'Add'`<br>`loading: boolean = false` |
 <!-- api:end -->
 
 ## Options
@@ -65,6 +65,10 @@ picked = signal<string[]>(['bug']);
 
 <!-- Count in a narrow filter bar -->
 <ruby-multi-select look="count" [options]="labels" [(value)]="picked" placeholder="Labels" aria-label="Labels" />
+
+<!-- Reactive form, or a signal form -->
+<ruby-multi-select [options]="labels" formControlName="labels" aria-label="Labels" />
+<ruby-multi-select [options]="labels" [formField]="issue.labels" aria-label="Labels" />
 ```
 
 ## Design advice
@@ -85,6 +89,8 @@ picked = signal<string[]>(['bug']);
 
 ## Gotchas
 
+- It works with `[(value)]`, reactive and template forms, and signal forms (`[formField]`). A form
+  value of `null` clears it to an empty list.
 - `value` is an array in pick order. It is never a single value.
 - The query clears after each pick, so the user can type the next label at once.
 - Not a form control. Bind `[(value)]`.

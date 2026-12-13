@@ -13,6 +13,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
+import { provideValueAccessor } from '../choice/form-control';
 import { RubyChip } from '../display/chip';
 import { RubyLayout } from '../effects/layout';
 import { RUBY_DURATION, RUBY_EASE, RubyMotion } from '../foundations/motion/motion';
@@ -35,12 +36,14 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
  * there nudges the existing chip instead. Chips scale in, glide (rubyLayout) and play out.
  *
  *   <ruby-tag-input [(value)]="tags" [suggestions]="known" placeholder="Add tag" aria-label="Tags" />
+ *   <ruby-tag-input formControlName="tags" aria-label="Tags" />
  */
 @Component({
   selector: 'ruby-tag-input',
   imports: [RUBY_COMBO_IMPORTS, RubyChip, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [provideValueAccessor(() => RubyTagInput)],
   host: { class: 'ruby-tag-input' },
   template: `
     <ruby-field
@@ -50,13 +53,13 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       ngpComboboxMultiple
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="picked($event)"
-      [ngpComboboxDisabled]="disabled()"
+      [ngpComboboxDisabled]="isDisabled()"
       [ngpComboboxDropdownPlacement]="placement"
       [ngpComboboxDropdownOffset]="offset"
     >
       <div class="ruby-tag-track">
         @for (tag of value(); track tag) {
-          <ruby-chip rubyLayout variant="sunken" [removable]="!disabled()" [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
+          <ruby-chip rubyLayout variant="sunken" [removable]="!isDisabled()" [removeLabel]="'Remove ' + tag" (removed)="drop(tag)" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
         }
         <input
           #input
@@ -86,6 +89,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 })
 export class RubyTagInput extends RubyChipField<string> {
   readonly value = model<string[]>([]);
+  protected readonly control = this.value;
   /** Known tags offered while typing. Tags already added are left out. */
   readonly suggestions = input<readonly string[]>([]);
   readonly placeholder = input('Add tag');
@@ -133,13 +137,13 @@ export class RubyTagInput extends RubyChipField<string> {
         this.nudge(at);
         continue;
       }
-      this.value.update((list) => [...list, tag]);
+      this.commit([...this.value(), tag]);
       this.announcer.polite(`Added ${tag}`);
     }
   }
 
   protected override drop(tag: string): void {
-    if (this.disabled()) return;
+    if (this.isDisabled()) return;
     super.drop(tag);
     this.announcer.polite(`Removed ${tag}`);
   }

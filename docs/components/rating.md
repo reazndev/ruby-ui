@@ -39,7 +39,7 @@ protected readonly score = signal(3);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-rating` | `disabled: boolean = false`<br>`[(value)]: number = 0`<br>`count: number = 5`<br>`readonly: boolean = false` |
+| `ruby-rating` | `disabled: boolean = false`<br>`(touch): void`<br>`[(value)]: number = 0`<br>`count: number = 5`<br>`readonly: boolean = false` |
 <!-- api:end -->
 
 ## Options
