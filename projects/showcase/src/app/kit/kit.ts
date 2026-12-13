@@ -6,6 +6,7 @@ import { LATEST_CHANGES } from '../pages/changelog/latest';
 import { ScDocApi } from './doc-api';
 import { ScDocExample } from './doc-example';
 import { DocContent } from './doc-content';
+import { PlaygroundValues, playgroundCode } from './playground';
 
 @Component({
   selector: 'sc-page',
@@ -63,10 +64,13 @@ export class ScPage {
   })();
 }
 
-/** The build extracts the contents of each section from the page template. */
+/**
+ * The build extracts the contents of each section from the page template. Give a section `values`
+ * to make it a playground: its controls move into a side panel and the code follows the values.
+ */
 @Component({
   selector: 'sc-section',
-  imports: [ScDocExample],
+  imports: [ScDocExample, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (title()) {
@@ -75,10 +79,14 @@ export class ScPage {
         @if (description()) { <p>{{ description() }}</p> }
       </header>
     }
-    <ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls" />
-    <sc-doc-example [source]="source()">
-      <div class="body"><ng-content /></div>
-    </sc-doc-example>
+    <ng-template #controls><ng-content select=".controls, .sig-controls, .tweak-controls, .ai-controls" /></ng-template>
+    @if (!values()) { <ng-container [ngTemplateOutlet]="controls" /> }
+    <div class="layout" [class.playground]="values()">
+      <sc-doc-example [source]="source()">
+        <div class="body"><ng-content /></div>
+      </sc-doc-example>
+      @if (values()) { <div class="aside"><ng-container [ngTemplateOutlet]="controls" /></div> }
+    </div>
   `,
   styles: `
     :host { display: flex; flex-direction: column; min-width: 0; gap: 16px; }
@@ -94,15 +102,31 @@ export class ScPage {
     }
     .body { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
     .body ::ng-deep > ruby-accordion { width: min(100%, 480px); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .aside { order: -1; }
+    .aside ::ng-deep > .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    /* Wide windows have room for the controls in the margin beside the column. */
+    @media (min-width: 1600px) {
+      .layout { position: relative; }
+      .aside { position: absolute; inset-block: 0; left: calc(100% + 32px); width: 160px; }
+      .aside ::ng-deep > .controls { position: sticky; top: 96px; flex-direction: column; align-items: stretch; gap: 14px; }
+      .aside ::ng-deep > .controls > ruby-switch { display: flex; }
+    }
   `,
 })
 export class ScSection {
   readonly title = input<string>();
   readonly description = input<string>();
+  readonly values = input<PlaygroundValues>();
   private readonly page = inject(ScPage, { optional: true });
+  private defaults?: PlaygroundValues;
   protected readonly source = computed(() => {
     const examples = this.page?.doc()?.examples;
-    return examples?.[this.title() ?? ''] ?? examples?.['*'];
+    const example = examples?.[this.title() ?? ''] ?? examples?.['*'];
+    const values = this.values();
+    if (!values || !example?.playground) return example;
+    this.defaults ??= values;
+    return { html: playgroundCode(example.playground, values, this.defaults), ts: example.ts };
   });
 }
 

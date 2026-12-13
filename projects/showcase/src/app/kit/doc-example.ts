@@ -16,6 +16,8 @@ interface ExampleFiles {
 export interface DocSource extends ExampleFiles {
   snippet?: string;
   full?: ExampleFiles;
+  /** The playground template, with its bindings to the playground values left in. */
+  playground?: string;
 }
 
 @Component({
