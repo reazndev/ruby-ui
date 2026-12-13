@@ -39,10 +39,8 @@ export interface RubyLabels {
   fullScreen: string;
   playVideo: string;
   pauseVideo: string;
-  // Media: compare, showcase frame
+  // Media: compare slider
   compare: string;
-  showcaseView: string;
-  showcasePreview: string;
 
   // Feedback: toast
   notifications: string;
@@ -68,29 +66,6 @@ export interface RubyLabels {
   saveChanges: string;
   discardChanges: string;
 
-  // Auth form
-  authAccount: string;
-  authSignIn: string;
-  authSignUp: string;
-  authName: string;
-  authEmail: string;
-  authEmailPlaceholder: string;
-  authContinue: string;
-  authCodeSentTo: string;
-  authCode: string;
-  authVerify: string;
-  authOtherEmail: string;
-  authResend: string;
-  authCheckEmail: string;
-  authCreateAccount: string;
-
-  // Onboarding checklist
-  onboardingHeading: string;
-  onboardingProgress: string;
-  onboardingDoneCount: (done: number, total: number) => string;
-  onboardingStepDone: (step: string) => string;
-  onboardingAllSet: string;
-
   // Appearance settings
   theme: string;
   themeLight: string;
@@ -101,9 +76,6 @@ export interface RubyLabels {
   speedSwift: string;
   speedDefault: string;
   speedCalm: string;
-
-  // Page header
-  moreActions: string;
 
   // Fields: number field, search, OTP, file upload
   decrease: string;
@@ -130,8 +102,7 @@ export interface RubyLabels {
   stepperNext: string;
   stepperFinish: string;
   stepPosition: (index: number, total: number) => string;
-  // Navigation: tab bar, breadcrumbs, table of contents, sidebar
-  tabBar: string;
+  // Navigation: breadcrumbs, table of contents, sidebar
   breadcrumbs: string;
   breadcrumbsMore: (count: number) => string;
   toc: string;
@@ -145,11 +116,13 @@ export interface RubyLabels {
   nextPage: string;
   page: (page: number) => string;
 
-  // Pickers: select, combobox, multi-select
+  // Pickers: select, combobox, multi-select, autocomplete
   selectPlaceholder: string;
   showSuggestions: string;
   showOptions: string;
   multiSelectPlaceholder: string;
+  autocompletePlaceholder: string;
+  clear: string;
   // Pickers: calendar
   previousMonth: string;
   nextMonth: string;
@@ -252,13 +225,6 @@ export interface RubyLabels {
   toolDone: (tool: string) => string;
   toolFailed: (tool: string) => string;
 
-  // Amount field
-  amountMax: string;
-  overBalance: string;
-  swapCurrencies: string;
-  amountIn: (currency: string) => string;
-  balance: (amount: string) => string;
-
   // Blocks: pricing, footer, project grid
   billingPeriod: string;
   monthly: string;
@@ -300,8 +266,6 @@ export const RUBY_LABELS_EN: RubyLabels = {
   playVideo: 'Play video',
   pauseVideo: 'Pause video',
   compare: 'Compare',
-  showcaseView: 'View',
-  showcasePreview: 'Preview',
 
   notifications: 'Notifications (F6)',
 
@@ -324,26 +288,7 @@ export const RUBY_LABELS_EN: RubyLabels = {
   saveChanges: 'Save changes',
   discardChanges: 'Discard changes',
 
-  authAccount: 'Account',
-  authSignIn: 'Sign in',
-  authSignUp: 'Sign up',
-  authName: 'Name',
-  authEmail: 'Email',
-  authEmailPlaceholder: 'you@company.com',
-  authContinue: 'Continue',
-  authCodeSentTo: 'Enter the code we sent to',
-  authCode: 'Code',
-  authVerify: 'Verify',
-  authOtherEmail: 'Use another email',
-  authResend: 'Resend code',
-  authCheckEmail: 'Check your email',
-  authCreateAccount: 'Create your account',
 
-  onboardingHeading: 'Get started',
-  onboardingProgress: 'Setup progress',
-  onboardingDoneCount: (done, total) => `${done} of ${total} done`,
-  onboardingStepDone: (step) => `${step}, done`,
-  onboardingAllSet: "You're all set",
 
   theme: 'Theme',
   themeLight: 'Light',
@@ -355,7 +300,6 @@ export const RUBY_LABELS_EN: RubyLabels = {
   speedDefault: 'Default',
   speedCalm: 'Calm',
 
-  moreActions: 'More actions',
 
   decrease: 'Decrease',
   increase: 'Increase',
@@ -378,7 +322,6 @@ export const RUBY_LABELS_EN: RubyLabels = {
   stepperNext: 'Continue',
   stepperFinish: 'Finish',
   stepPosition: (index, total) => `${index} of ${total}`,
-  tabBar: 'Main',
   breadcrumbs: 'Breadcrumb',
   breadcrumbsMore: (count) => `Show ${count} more`,
   toc: 'On this page',
@@ -395,6 +338,8 @@ export const RUBY_LABELS_EN: RubyLabels = {
   showSuggestions: 'Show suggestions',
   showOptions: 'Show options',
   multiSelectPlaceholder: 'Add',
+  autocompletePlaceholder: 'Type to search',
+  clear: 'Clear',
   previousMonth: 'Previous month',
   nextMonth: 'Next month',
   previousWeek: 'Previous week',
@@ -485,11 +430,6 @@ export const RUBY_LABELS_EN: RubyLabels = {
   toolDone: (tool) => `Done: ${tool}`,
   toolFailed: (tool) => `Failed: ${tool}`,
 
-  amountMax: 'Max',
-  overBalance: 'Over balance',
-  swapCurrencies: 'Swap currencies',
-  amountIn: (currency) => `Amount in ${currency}`,
-  balance: (amount) => `Balance ${amount}`,
 
   billingPeriod: 'Billing period',
   monthly: 'Monthly',

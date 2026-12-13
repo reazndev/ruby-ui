@@ -1,7 +1,8 @@
 @use '../../../styles/interactions';
+// Public knob (docs/restyling.md): --ruby-autocomplete-width.
 
 .ruby-autocomplete {
-  --pick-width: 280px;
+  --pick-width: var(--ruby-autocomplete-width, 280px);
   border-radius: calc(var(--h-md) / 2);
 
   > .ruby-field {

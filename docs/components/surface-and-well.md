@@ -94,11 +94,9 @@ Set your own layout in CSS: `.tray { display: flex; padding: 6px; gap: 4px; bord
 
 | Variable | Changes | Default |
 |---|---|---|
-| `--ruby-surface-radius` | Surface corner radius | `--r-card` (20px) |
-| `--ruby-well-radius` | Well corner radius | `--r-card` (20px) |
-| `--ruby-well-padding` | Padding inside a well | 6px |
+| `--ruby-surface-radius` | Corner radius of the surface or well | `--r-card` (20px) |
 
-The guide covers two components, so each has its own prefix. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
+A well is a surface on layer −1, so the same variable shapes both. Set them on one element, a container or `:root`. See [Restyling](../restyling.md).
 
 ## Gotchas
 

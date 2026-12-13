@@ -106,6 +106,9 @@ import { RubyButtonImports, RubySeparator, RubyToggleButton, RubyToolbarImports,
 |---|---|---|
 | `--ruby-toolbar-padding` | Space between the tray edge and its items | 4px |
 | `--ruby-toolbar-radius` | Corner radius of the tray; the G2 shape follows it | `--r` + 4px (pill) |
+| `--ruby-toolbar-tip-height` | Height of the sliding tooltip (`tooltips`) | 26px |
+| `--ruby-toolbar-tip-radius` | Corner radius of the tooltip | 9px |
+| `--ruby-toolbar-tip-font-size` | Tooltip text size | 12px |
 
 Set them on one element, a container or `:root`. The items are buttons, so the [Button](button.md)
 variables size them. See [Restyling](../restyling.md).

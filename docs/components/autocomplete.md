@@ -42,7 +42,7 @@ searchIcon = rubySearch;
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-autocomplete` | `disabled: boolean = false`<br>`options: readonly RubyAutocompleteOption[] = []`<br>`[(value)]: string = ''`<br>`placeholder: string = 'Type to search'`<br>`aria-label: string \| undefined = undefined`<br>`icon: RubyIconData \| null = null`<br>`loading: boolean = false`<br>`filter: boolean = true`<br>`openOnFocus: boolean = true`<br>`clearable: boolean = true`<br>`emptyText: string \| null = null`<br>`mark: 'none' \| 'check' = 'none'`<br>`(picked): RubyPickOption<string>`<br>`(submitted): string` |
+| `ruby-autocomplete` | `disabled: boolean = false`<br>`(touch): void`<br>`options: readonly RubyAutocompleteOption[] = []`<br>`[(value)]: string = ''`<br>`placeholder: string = 'Type to search'`<br>`aria-label: string \| undefined = undefined`<br>`icon: RubyIconData \| null = null`<br>`loading: boolean = false`<br>`filter: boolean = true`<br>`openOnFocus: boolean = true`<br>`clearable: boolean = true`<br>`emptyText: string \| null = null`<br>`mark: 'none' \| 'check' = 'none'`<br>`(picked): RubyPickOption<string>`<br>`(submitted): string` |
 <!-- api:end -->
 
 ## Suggestions
@@ -80,3 +80,13 @@ Give the input a label. The list opens on focus unless you set `[openOnFocus]="f
 The value and placeholder line up with the optional search icon and clear button. Suggestions expand in a tray directly below the field. Only the tray changes height, so the input and its shadow stay in place. Leave room for up to five rows. Longer lists scroll inside the tray. When you pick a suggestion, the field updates immediately and the rows fade out at their current scroll position.
 
 The list closes when nothing matches. Set `emptyText` to show a message instead. Use `mark="check"` to identify an exact match.
+
+## Restyling
+
+| Variable | Changes | Default |
+|---|---|---|
+| `--ruby-autocomplete-width` | Width of the field and its suggestion tray | 280px |
+
+Set it on one element, a container or `:root`. The field takes the [field](field.md) variables,
+and the suggestion rows the [option list](option-list.md#restyling) variables. See
+[Restyling](../restyling.md).

@@ -1,6 +1,6 @@
 @use '../../../styles/interactions';
-// Public knobs (docs/restyling.md): --ruby-autocomplete-width and --ruby-combobox-width, each read
-// only by its own component. Multi-select sets --pick-width from its own knob.
+// Public knob (docs/restyling.md): --ruby-combobox-width. Autocomplete and multi-select set
+// --pick-width from their own knobs in their own files.
 // Shared by free text, single selection and multiple selection.
 .ruby-autocomplete,
 .ruby-combobox,
@@ -14,8 +14,7 @@
     width: 100%;
   }
 }
-.ruby-autocomplete { width: var(--pick-width, var(--ruby-autocomplete-width, 260px)); }
-.ruby-combobox { width: var(--pick-width, var(--ruby-combobox-width, 260px)); }
+.ruby-combobox { --pick-width: var(--ruby-combobox-width, 260px); }
 
 .ruby-combo-button {
   @include interactions.touch-target;
