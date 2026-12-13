@@ -82,13 +82,13 @@ export type RuMultiSelectLook = 'chips' | 'count';
         <div class="ru-float-surface ru-pick-surface" [ruShape]="cup" ruLayer="-2">
           <ru-option-list
             [ruSkeleton]="loading()"
-            [look]="look() === 'count' ? 'tint' : 'pill'"
+            multiple
             [active]="cb.activeDescendantManager.id()"
             (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
           >
             @for (o of rows(); track o.value) {
               <div class="ru-option" ngpComboboxOption [ngpComboboxOptionValue]="o.value" [ngpComboboxOptionDisabled]="!!o.disabled">
-                <ru-option-content [option]="o" [selected]="value().includes(o.value)" mark="box" />
+                <ru-option-content [option]="o" [selected]="value().includes(o.value)" />
               </div>
             } @empty {
               <ru-option-empty />

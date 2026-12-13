@@ -20,10 +20,10 @@ import { hoverZone } from '../foundations/interactions/hover-zone';
 /**
  * Either way, neighbouring selected rows fuse into one shape and split again when a row between
  * them is deselected.
- * - `check`: a small check box leads each row; selected rows share one accent tint.
+ * - `tint`: selected rows share one tint.
  * - `thumb`: selected rows share one sunken pill.
  */
-export type RuSelectableLook = 'check' | 'thumb';
+export type RuSelectableLook = 'tint' | 'thumb';
 
 /**
  * A list with keyboard selection and multi-select, on ng-primitives' listbox.
@@ -56,7 +56,7 @@ export type RuSelectableLook = 'check' | 'thumb';
 export class RuSelectableList<T = unknown> {
   readonly value = model<T[]>([]);
   readonly multiple = input(true, { transform: booleanAttribute });
-  readonly look = input<RuSelectableLook>('check');
+  readonly look = input<RuSelectableLook>('tint');
 
   private readonly listbox = ngpListbox<T>({
     mode: computed(() => (this.multiple() ? 'multiple' : 'single')),
@@ -174,12 +174,6 @@ export class RuSelectableList<T = unknown> {
   // ng-primitives sets no aria-selected; some readers only say "not selected" when it is explicit.
   host: { class: 'ru-option', '[attr.aria-selected]': 'state.selected() ? "true" : "false"' },
   template: `
-    @if (list.look() === 'check') {
-      <!-- Single select gets a bare check mark: a box would promise more than one pick. -->
-      <span class="ru-option-check" [attr.data-mark]="list.multiple() ? null : ''" aria-hidden="true">
-        <svg viewBox="0 0 16 16" focusable="false"><path pathLength="1" d="M4.6 8.4 7 10.8 11.4 5.6" /></svg>
-      </span>
-    }
     <ng-content select="[ruOptionLead]" />
     <span #label class="ru-option-label"><ng-content /></span>
     <ng-content select="[ruMeta]" />
@@ -188,7 +182,6 @@ export class RuSelectableList<T = unknown> {
 export class RuOption<T = unknown> {
   readonly value = input.required<T>();
   readonly disabled = input(false, { transform: booleanAttribute });
-  protected readonly list: RuSelectableList<T> = inject(RuSelectableList);
   private readonly label = viewChild.required<ElementRef<HTMLElement>>('label');
   /** @internal */
   readonly host: HTMLElement = inject(ElementRef).nativeElement;

@@ -42,8 +42,8 @@ Inside a select, the primitive owns the keyboard and the active option; see Patt
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-option-list` (RuOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' \| 'tint' = 'pill'`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
-| `ru-option-content` (RuOptionContent) | `option: RuPickOption<unknown> = required`<br>`selected: boolean = false`<br>`mark: 'check' \| 'box' \| 'none' = 'check'`<br>`query: string = ''` |
+| `ru-option-list` (RuOptionList) | `active: string \| null \| undefined = null`<br>`look: 'pill' \| 'thumb' = 'pill'`<br>`multiple: boolean = false`<br>`quiet: boolean = false`<br>`rest: string \| null = null`<br>`(activate): string` |
+| `ru-option-content` (RuOptionContent) | `option: RuPickOption<unknown> = required`<br>`selected: boolean = false`<br>`query: string = ''` |
 | `ru-option-empty` (RuOptionEmpty) | – |
 | `ru-segments` (RuSegments) | `specs: readonly RuSegmentSpec[] = required`<br>`[(values)]: (number \| null)[] = required`<br>`look: 'tint' \| 'thumb' = 'tint'`<br>`disabled: boolean = false` |
 | `ru-range-band` (RuRangeBand) | – |
@@ -55,12 +55,15 @@ Inside a select, the primitive owns the keyboard and the active option; see Patt
 ## Options
 
 - `ru-option-list` `look`: `pill` (default) is a soft fill, for menus and popovers; `thumb` is a sunken
-  pill; `tint` is a faint neutral tint for lists with checkboxes.
+  pill.
+- `ru-option-list` `multiple`: for lists with several picks. Picked rows share one tint behind
+  them, and neighbouring picked rows fuse into one shape.
 - `ru-option-list` `quiet`: hides the highlight until the pointer is inside. Pass `!focused` for a
   list in the page; a popup is always engaged.
 - `ru-option-list` `rest`: the option the highlight rests on while the list is quiet.
-- `ru-option-content` `mark`: `check` (trailing check, single choice), `box` (leading box, several),
-  `none`. `query` bolds the matching letters of the label.
+- `ru-option-content` shows no check or box. A selected option's label turns bold; in a `multiple`
+  list its row is tinted too, so nothing appears or shifts when the selection changes. `query` bolds
+  the matching letters of the label.
 - `ru-segments` `look`: `tint` (focused segment gets the selected tint) or `thumb` (a quiet thumb slides
   to the focused segment). It is two-way bound through `values`.
 
@@ -78,14 +81,18 @@ activate(id: string) {
 <!-- A list in the page: quiet until the pointer or focus is in it -->
 <ru-option-list [quiet]="!focused()" [active]="active()" (activate)="activate($event)">…</ru-option-list>
 
-<!-- Checkboxes in a list -->
-<ru-option-content [option]="o" [selected]="picked.includes(o.value)" mark="box" />
+<!-- Several picks: picked rows are tinted -->
+<ru-option-list multiple [active]="active()" (activate)="activate($event)">
+  <div ngpComboboxOption …><ru-option-content [option]="o" [selected]="picked.includes(o.value)" /></div>
+</ru-option-list>
 ```
 
 ## Design advice
 
-- Keep one highlight per list. Do not add per-row fills on top of it.
-- Use `tint` where rows show checkboxes (the multi-select `count` look); `pill` for single-choice lists and chip-style multi-select.
+- Keep one highlight per list. Do not add per-row fills on top of it; for several picks, use
+  `multiple`.
+- Do not add a check or box to show the pick. The bold label, and the tint in a `multiple` list,
+  show it without moving anything.
 - Do not style the highlight yourself. It follows the pointer; a custom fill fights that.
 
 ## Accessibility and motion

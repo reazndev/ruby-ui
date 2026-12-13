@@ -46,10 +46,10 @@ export type RuListboxLook = 'thumb' | 'pill';
     '[attr.data-bare]': 'bare() ? "" : null',
   },
   template: `
-    <ru-option-list [look]="look()" [quiet]="!state().isFocused()" [active]="state().activeDescendantManager.id()" [rest]="rest()" (activate)="activate($event)">
+    <ru-option-list [look]="look()" [multiple]="multiple()" [quiet]="!state().isFocused()" [active]="state().activeDescendantManager.id()" [rest]="rest()" (activate)="activate($event)">
       @for (o of options(); track o.value) {
         <div class="ru-option" ngpListboxOption [ngpListboxOptionValue]="o.value" [ngpListboxOptionDisabled]="!!o.disabled" #opt="ngpListboxOption" [attr.aria-selected]="opt.selected() ? 'true' : 'false'">
-          <ru-option-content [option]="o" [selected]="opt.selected()" [mark]="multiple() ? 'box' : 'check'" />
+          <ru-option-content [option]="o" [selected]="opt.selected()" />
         </div>
       }
     </ru-option-list>

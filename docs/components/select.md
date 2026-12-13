@@ -90,8 +90,8 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
   list with those letters as the query.
 - The trigger's focus ring hides while the list is open; the highlighted row shows where focus is.
 - Motion: the well grows out from under the trigger and slides back under it on close; rows past
-  its growing edge fade instead of being cut. One highlight slides between rows; the check draws
-  on the picked row. Durations follow the global speed; at Instant the list appears at once.
+  its growing edge fade instead of being cut. One highlight slides between rows; the picked row
+  shows its label in bold, with no check mark. Durations follow the global speed; at Instant the list appears at once.
 
 ## Gotchas
 

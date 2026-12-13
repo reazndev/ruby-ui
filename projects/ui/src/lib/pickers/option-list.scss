@@ -75,50 +75,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-// The check draws itself out of a dash (ru-icon morph) while it fades in.
-.ru-option-check {
-  font-size: 16px;
-  color: var(--fg);
-  --icon-stroke: var(--icon-stroke-mark);
-  opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity var(--t-hover) var(--ease-out),
-    transform var(--t-move) var(--ease-spring);
-}
-.ru-option-content[data-checked] .ru-option-check {
-  opacity: 1;
-  transform: none;
-}
-
-// A −1 box that fills ruby when checked; the dash inside morphs into the check.
-.ru-option-box {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  color: var(--pri-fg);
-  font-size: 14px;
-  --icon-stroke: var(--icon-stroke-mark);
-
-  > ru-icon {
-    position: relative;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity var(--t-hover) var(--ease-out);
-  }
-}
-.ru-option-content[data-checked] .ru-option-box {
-  @include shape.paint('pri');
-
-  > ru-icon {
-    opacity: 1;
-  }
-}
-
 // The one highlight (ruIndicator). Paint per look; `thumb` sinks into a −1 pill.
 .ru-option-highlight {
   z-index: 0;
@@ -133,12 +89,6 @@
   from {
     opacity: 0;
   }
-}
-
-
-.ru-option-list[data-look='tint'] .ru-option-highlight {
-  --s-top: var(--selected-fill);
-  --s-bot: var(--selected-fill);
 }
 
 // Letters that matched the query (combobox `marks`).

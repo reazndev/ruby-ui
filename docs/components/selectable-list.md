@@ -5,7 +5,7 @@ classes: [RuSelectableList, RuOption]
 selectors: [ru-selectable-list, [ruOption]]
 showcase: /data-selectable-list
 summary: A list of rows the user picks with the mouse or keyboard, one or many, with Shift-click ranges and select-all; the base for pickers that show their options inline
-layer: none (check look, a selected tint), −1 selected rows (thumb look)
+layer: none (tint look, a selected tint), −1 selected rows (thumb look)
 related: [list, listbox, multi-select, table, tree]
 ---
 
@@ -44,7 +44,7 @@ import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-selectable-list` (RuSelectableList) | `[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'check' \| 'thumb' = 'check'` |
+| `ru-selectable-list` (RuSelectableList) | `[(value)]: T[] = []`<br>`multiple: boolean = true`<br>`look: 'tint' \| 'thumb' = 'tint'` |
 | `[ruOption]` (RuOption) | `value: T = required`<br>`disabled: boolean = false` |
 <!-- api:end -->
 
@@ -52,11 +52,12 @@ import { RuOption, RuSelectableList } from '@reazndev/ruby-ui';
 
 | Look | Looks like | Use it for |
 |---|---|---|
-| `check` (default) | A check box leads each row; selected rows share one accent tint | Multi-select lists, bulk actions, filters |
+| `tint` (default) | Selected rows share one tint | Multi-select lists, bulk actions, filters |
 | `thumb` | Selected rows share one sunken pill | Single or few picks where the choice should stand out |
 
-- `multiple` (default true). `[multiple]="false"` gives single select: one row at a time, and a
-  bare check mark instead of a box, since a box would promise more than one pick.
+- `multiple` (default true). `[multiple]="false"` gives single select: one row at a time.
+- Rows show no check or box. The tint or sunken pill marks the pick, so nothing shifts when it
+  changes.
 - `disabled` on `ruOption` keeps the row visible but skips it for clicks, Shift-click ranges and
   select-all.
 
@@ -87,7 +88,7 @@ the selection is whatever it holds, so seed it to preselect.
 
 ## Design advice
 
-- Use `check` for bulk work and `thumb` when the picked row should be read at a glance.
+- Use `tint` for bulk work and `thumb` when the picked row should be read at a glance.
 - Put the selection's consequence next to the list (a count, a button "Delete 3"), not only
   inside it.
 - Keep row labels to one line; use `ruOptionHint` for the second line instead of wrapping.

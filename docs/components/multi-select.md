@@ -52,7 +52,7 @@ picked = signal<string[]>(['bug']);
 | Option | Looks like | Use it for |
 |---|---|---|
 | `look="chips"` (default) | Chips in the field before the text; the field grows to fit them | Up to a handful of picks that the user should read |
-| `look="count"` | A rolling count in the field; ticks in the list show which are on | Many picks, or a narrow field |
+| `look="count"` | A rolling count in the field; picked rows in the list share a tint | Many picks, or a narrow field |
 
 - `placeholder` defaults to "Add", and hides once chips are shown.
 - `loading` shows skeleton rows in the open list.

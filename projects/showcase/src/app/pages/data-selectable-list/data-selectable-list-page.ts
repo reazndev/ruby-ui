@@ -4,7 +4,7 @@ import { SC_KIT } from '../../kit/kit';
 import { FILES } from '../data-shared/demo-data';
 
 const VERSIONS: { name: string; label: string; look: RuSelectableLook; picked: string[] }[] = [
-  { name: 'Check rows', label: 'look="check", default', look: 'check', picked: ['b', 'c', 'e'] },
+  { name: 'Tint rows', label: 'look="tint", default', look: 'tint', picked: ['b', 'c', 'e'] },
 ];
 
 @Component({

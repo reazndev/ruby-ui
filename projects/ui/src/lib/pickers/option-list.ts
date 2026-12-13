@@ -13,23 +13,23 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { RuFuse } from '../foundations/fuse';
 import { RuIndicator } from '../foundations/indicator';
 import { HoverZone, hoverZone } from '../foundations/interactions';
-import { RuLayer, RuShape } from '../foundations/shape';
+import { RuShape } from '../foundations/shape';
 import { RuIcon } from '../icons/icon';
 import { RuScrollArea } from '../layout/scroll-area';
 import { RU_SCROLL_FADE } from '../layout/scroll-fade';
-import { ruCheck, ruMinus } from '../icons/icons';
 import { RuPickOption } from './option';
 
 /**
  * - `pill`: a soft fill that springs between rows (menus, popovers).
  * - `thumb`: a sunken pill that springs between rows.
- * - `tint`: a faint neutral tint, for lists that show checkboxes.
  */
-export type RuOptionLook = 'pill' | 'thumb' | 'tint';
+export type RuOptionLook = 'pill' | 'thumb';
 
 const OPTION = '[role="option"]';
+const PICKED = ':has(> .ru-option-content[data-checked])';
 
 /**
  * The body of every option list: one highlight that springs to the active option and follows the
@@ -43,7 +43,7 @@ const OPTION = '[role="option"]';
  */
 @Component({
   selector: 'ru-option-list',
-  imports: [RuIndicator, RuShape, RuScrollArea],
+  imports: [RuFuse, RuIndicator, RuShape, RuScrollArea],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -56,6 +56,9 @@ const OPTION = '[role="option"]';
   template: `
     <ru-scroll-area edge="fade" [focusable]="false">
       <div class="ru-option-track">
+        @if (multiple()) {
+          <ru-fuse [items]="option" [on]="picked" paint="tint" />
+        }
         <span
           class="ru-option-highlight"
           [ruIndicator]="highlight()"
@@ -72,6 +75,8 @@ export class RuOptionList {
   /** Id of the primitive's active option. */
   readonly active = input<string | null | undefined>(null);
   readonly look = input<RuOptionLook>('pill');
+  /** Several picks: picked rows share one tint, and neighbouring picked rows fuse into one shape. */
+  readonly multiple = input(false, { transform: booleanAttribute });
   /**
    * Hide the highlight unless the pointer is inside. Lists in the page pass `!focused`; lists in a
    * popup are always engaged while open.
@@ -82,6 +87,8 @@ export class RuOptionList {
   /** Asks the primitive to activate the option with this id (the pointer is nearest to it). */
   readonly activate = output<string>();
 
+  protected readonly option = OPTION;
+  protected readonly picked = PICKED;
   protected readonly pointer = signal(false);
   protected readonly highlight = signal<HTMLElement | null>(null);
 
@@ -155,18 +162,13 @@ export class RuOptionList {
 export class RuOptionEmpty {}
 
 /**
- * - `check`: a trailing check on the selected option (single choice).
- * - `box`: a leading box that fills ruby when selected (several choices).
- */
-export type RuOptionMark = 'check' | 'box' | 'none';
-
-/**
- * The inside of one option row: icon, label, hint and the selection mark. The mark morphs from a
- * dash into a check (ru-icon), so selecting draws the check instead of popping it in.
+ * The inside of one option row: icon, label and hint. A selected option shows no mark: its label
+ * turns bold, and a list with several picks tints the row (`ru-option-list multiple`), so nothing
+ * appears or moves when the selection changes.
  */
 @Component({
   selector: 'ru-option-content',
-  imports: [RuIcon, RuShape, RuLayer],
+  imports: [RuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -175,9 +177,6 @@ export type RuOptionMark = 'check' | 'box' | 'none';
     '[attr.data-marked]': 'query() ? "" : null',
   },
   template: `
-    @if (mark() === 'box') {
-      <span class="ru-option-box" ruShape ruLayer="-1"><ru-icon [icon]="selected() ? check : dash" /></span>
-    }
     @if (option().icon; as icon) {
       <ru-icon class="ru-option-icon" [icon]="icon" />
     }
@@ -187,23 +186,16 @@ export type RuOptionMark = 'check' | 'box' | 'none';
     @if (option().hint; as hint) {
       <span class="ru-option-hint">{{ hint }}</span>
     }
-    @if (mark() === 'check') {
-      <ru-icon class="ru-option-check" [icon]="selected() ? check : dash" />
-    }
   `,
   styleUrl: './option-list.scss',
 })
 export class RuOptionContent {
   readonly option = input.required<RuPickOption<unknown>>();
   readonly selected = input(false);
-  readonly mark = input<RuOptionMark>('check');
   /** Bolds the letters of the label that match this query. */
   readonly query = input('');
 
   protected readonly parts = computed(() => matchParts(this.option().label, this.query()));
-
-  protected readonly check = ruCheck;
-  protected readonly dash = ruMinus;
 }
 
 /** Splits a label into runs that match the query's letters in order (greedy) and runs that don't. */
