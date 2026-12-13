@@ -3,6 +3,51 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "popover": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
+  "color-picker": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
+  "date-picker": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
+  "date-range-picker": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
+  "prompt-composer": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
+  "menu": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
+  "sidebar": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
+  "select": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
+  "slider": {
+    "id": "b85b8aa",
+    "date": "2026-12-13",
+    "title": "Keep tall popovers in reach and give touch menus more room"
+  },
   "autocomplete": {
     "id": "e4accc1",
     "date": "2026-12-13",
@@ -18,22 +63,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Center field text and keep labels and code readable at larger zoom levels"
   },
-  "color-picker": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
   "command-menu": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "date-picker": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
-  "date-range-picker": {
     "id": "e4accc1",
     "date": "2026-12-13",
     "title": "Center field text and keep labels and code readable at larger zoom levels"
@@ -63,11 +93,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Center field text and keep labels and code readable at larger zoom levels"
   },
-  "select": {
-    "id": "e4accc1",
-    "date": "2026-12-13",
-    "title": "Center field text and keep labels and code readable at larger zoom levels"
-  },
   "suggestions": {
     "id": "e4accc1",
     "date": "2026-12-13",
@@ -87,11 +112,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "id": "1c06b94",
     "date": "2026-12-13",
     "title": "Replace Action bar with Toolbar and move four components into examples"
-  },
-  "sidebar": {
-    "id": "dec61de",
-    "date": "2026-12-13",
-    "title": "Find sidebar destinations by related words and section names"
   },
   "combobox": {
     "id": "5812dc5",
@@ -114,11 +134,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep keyboard focus outlines aligned as buttons press in"
   },
   "icon-button": {
-    "id": "b4e17b2",
-    "date": "2026-12-13",
-    "title": "Keep keyboard focus outlines aligned as buttons press in"
-  },
-  "prompt-composer": {
     "id": "b4e17b2",
     "date": "2026-12-13",
     "title": "Keep keyboard focus outlines aligned as buttons press in"
@@ -458,11 +473,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
   },
-  "menu": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
   "message": {
     "id": "012022b",
     "date": "2026-12-12",
@@ -489,11 +499,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "player": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "popover": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
@@ -569,11 +574,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Switch to the ruby prefix and import component families together"
   },
   "shape": {
-    "id": "012022b",
-    "date": "2026-12-12",
-    "title": "Switch to the ruby prefix and import component families together"
-  },
-  "slider": {
     "id": "012022b",
     "date": "2026-12-12",
     "title": "Switch to the ruby prefix and import component families together"
