@@ -9,10 +9,18 @@ export interface HoverZone {
 const usable = (el: HTMLElement) =>
   el.getClientRects().length > 0 && !el.matches(':disabled, [data-disabled], [aria-disabled="true"]');
 
+/** Items that do something when clicked, so a click in the gap beside them can stand in. */
+const ACTIONABLE = 'a[href], button, summary, [role="option"], [role^="menuitem"], [role="tab"], [role="treeitem"]';
+/** Parts of a group that are not content: separators and decorative layers count as gap. */
+const NOT_CONTENT = 'hr, [role="separator"], [aria-hidden="true"], svg';
+
 /**
  * Motion rule 5, no dead zones: inside a group, the item nearest the pointer is always the hot one
  * (`data-hot`), so moving across gaps never leaves nothing hovered. Gaps stay visible; only hit
- * detection changes. Framework-free.
+ * detection changes. A lit item must also be the one that reacts, so while the pointer is in a gap
+ * beside an item that acts, the group shows the pointer cursor and a click there clicks the item.
+ * Content inside the group that is not an item (an open accordion panel, a menu label, the current
+ * breadcrumb) is not a gap: nothing is hot over it. Framework-free.
  */
 export function hoverZone(group: HTMLElement, itemSelector: string | (() => string), onHot?: (item: HTMLElement | null, prev: HTMLElement | null) => void): HoverZone {
   let hot: HTMLElement | null = null;
@@ -24,11 +32,29 @@ export function hoverZone(group: HTMLElement, itemSelector: string | (() => stri
     el?.setAttribute('data-hot', '');
     onHot?.(el, prev);
   };
+  const items = () =>
+    [...group.querySelectorAll<HTMLElement>(typeof itemSelector === 'string' ? itemSelector : itemSelector())].filter(usable);
+  /** The item under the pointer, 'gap' when it is between items, or null over other content. */
+  const under = (target: EventTarget | null, all: HTMLElement[]): HTMLElement | 'gap' | null => {
+    if (!(target instanceof Element) || !group.contains(target)) return null;
+    const item = all.find((i) => i.contains(target));
+    if (item) return item;
+    const gap = target === group || target.closest(NOT_CONTENT) || all.some((i) => target.contains(i));
+    return gap ? 'gap' : null;
+  };
+  const inGap = (on: boolean) => {
+    group.style.cursor = on && hot?.matches(ACTIONABLE) ? 'pointer' : '';
+  };
   const move = (e: PointerEvent) => {
     if (e.pointerType === 'touch') return;
-    const selector = typeof itemSelector === 'string' ? itemSelector : itemSelector();
-    const items = [...group.querySelectorAll<HTMLElement>(selector)].filter(usable);
-    const nearest = items
+    const all = items();
+    const spot = under(e.target, all);
+    if (spot !== 'gap') {
+      set(spot);
+      inGap(false);
+      return;
+    }
+    const nearest = all
       .map((item) => {
         const r = item.getBoundingClientRect();
         const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
@@ -37,16 +63,32 @@ export function hoverZone(group: HTMLElement, itemSelector: string | (() => stri
       })
       .reduce<{ item: HTMLElement | null; d: number }>((best, c) => (c.d < best.d ? c : best), { item: null, d: Infinity });
     set(nearest.item);
+    inGap(true);
   };
-  const leave = () => set(null);
+  // Only a press that starts and ends in a gap stands in for the item: a text selection dragged
+  // out of a row also ends with a click on the group.
+  let pressedInGap = false;
+  const down = (e: PointerEvent) => (pressedInGap = under(e.target, items()) === 'gap');
+  const click = (e: MouseEvent) => {
+    if (e.defaultPrevented || !pressedInGap || !hot?.matches(ACTIONABLE) || under(e.target, items()) !== 'gap') return;
+    hot.click();
+  };
+  const leave = () => {
+    set(null);
+    inGap(false);
+  };
   group.addEventListener('pointermove', move);
   group.addEventListener('pointerleave', leave);
+  group.addEventListener('pointerdown', down);
+  group.addEventListener('click', click);
   return {
     set,
     destroy: () => {
       group.removeEventListener('pointermove', move);
       group.removeEventListener('pointerleave', leave);
-      set(null);
+      group.removeEventListener('pointerdown', down);
+      group.removeEventListener('click', click);
+      leave();
     },
   };
 }
