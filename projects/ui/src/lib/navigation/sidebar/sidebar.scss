@@ -1,12 +1,15 @@
 @use '../../../../styles/shape';
 @use '../../../../styles/interactions';
 @use '../../../../styles/text';
+@use '../../../../styles/tokens';
 
 .ru-sidebar {
   --side-w: 224px;
   --side-rail: 58px;
-  --item-h: calc(34px * var(--density));
-  --item-r: 11px;
+  --item-h: #{tokens.dense(34px)};
+  // The column's side padding and the main panel's margin; nested corners step in by it.
+  --side-pad: 8px;
+  --item-r: max(0px, calc(var(--r-card) - var(--side-pad)));
   // The main panel's padding.
   --ru-panel-pad-y: 18px;
   --ru-panel-pad-x: 20px;
@@ -40,7 +43,7 @@
   gap: 8px;
   box-sizing: border-box;
   width: var(--side-w);
-  padding: 10px 8px 10px 8px;
+  padding: 10px var(--side-pad);
   transition: width var(--t-morph) var(--ease-io);
 }
 
@@ -208,18 +211,17 @@
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
-  margin: 8px 8px 8px 4px;
+  margin: var(--side-pad) var(--side-pad) var(--side-pad) 4px;
   padding: var(--ru-panel-pad-y) var(--ru-panel-pad-x);
-  border-radius: var(--r-card);
+  border-radius: max(0px, calc(var(--r-card) - var(--side-pad)));
 }
 
 // Collapsed to an icon rail: labels, counts and headings fade out; toggle and icons align on center.
 .ru-sidebar[data-collapsed] {
-  // The toggle keeps to the right; the padding slides it to the rail's centre (16px is the
-  // column's side padding).
+  // The toggle keeps to the right; the padding slides it to the rail's centre.
   .ru-side-top {
     padding-left: 0;
-    padding-right: calc((var(--side-rail) - 16px - var(--h-sm)) / 2);
+    padding-right: calc((var(--side-rail) - 2 * var(--side-pad) - var(--h-sm)) / 2);
     gap: 0;
   }
   .ru-side-top > [ruSidebarHeader] { opacity: 0; }

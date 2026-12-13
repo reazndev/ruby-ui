@@ -11,9 +11,13 @@
   z-index: var(--z-tooltip);
   display: flex;
   align-items: center;
-  height: 26px;
+  --tip-h: 26px;
+  --tip-r: 9px;
+  // The key's inset from the tip's top and bottom edges; its corners stay concentric with the tip's.
+  --tip-inset: 4px;
+  height: var(--tip-h);
   padding: 0 6px 0 10px;
-  border-radius: 9px;
+  border-radius: var(--tip-r);
   color: var(--gray-100);
   font-size: 12px;
   font-weight: 500;
@@ -36,13 +40,14 @@
 
   .ru-action-tip-body { display: inline-flex; align-items: center; gap: 8px; }
   kbd {
+    --kbd-h: calc(var(--tip-h) - 2 * var(--tip-inset));
     display: inline-grid;
     place-items: center;
-    min-width: 18px;
-    height: 18px;
+    min-width: var(--kbd-h);
+    height: var(--kbd-h);
     padding: 0 4px;
     box-sizing: border-box;
-    border-radius: 5px;
+    border-radius: calc(var(--tip-r) - var(--tip-inset));
     background: color-mix(in oklab, currentColor 16%, transparent);
     color: inherit;
     font: 500 11px/1 var(--font);

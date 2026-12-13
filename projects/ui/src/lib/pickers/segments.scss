@@ -1,5 +1,9 @@
 // Segmented time and date fields. The surface is the field's own (a −1 pill); segments are text.
 .ru-segments {
+  // How far segments sit inside the field. Their corners follow the field's pill (concentric), so
+  // the segment by the field's end keeps an even gap.
+  --seg-inset: 4px;
+  --seg-r: max(0px, calc(min(var(--r), var(--h-md) / 2) - var(--seg-inset)));
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -14,9 +18,9 @@
   align-items: center;
   justify-content: center;
   min-width: 1.6em;
-  height: calc(var(--h-md) - 8px);
+  height: calc(var(--h-md) - 2 * var(--seg-inset));
   padding: 0 3px;
-  border-radius: 7px;
+  border-radius: var(--seg-r);
   color: var(--fg);
   caret-color: transparent;
   cursor: default;
@@ -51,7 +55,7 @@
 // Thumb: a raised thumb springs between segments.
 .ru-segment-thumb {
   z-index: 0;
-  border-radius: 8px;
+  border-radius: var(--seg-r);
 }
 .ru-segments[data-look='thumb'] .ru-segment[data-focused] {
   color: var(--fg);

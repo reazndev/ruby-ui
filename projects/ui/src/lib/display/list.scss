@@ -1,5 +1,6 @@
 @use '../../../styles/interactions';
 @use '../../../styles/text';
+@use '../../../styles/tokens';
 
 .ru-list {
   --row-r: 12px;
@@ -30,7 +31,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   column-gap: 12px;
-  min-height: calc(44px * var(--density));
+  min-height: #{tokens.dense(44px)};
   padding: 6px 12px;
   border: 0;
   border-radius: var(--row-r);

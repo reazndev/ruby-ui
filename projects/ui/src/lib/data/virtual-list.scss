@@ -50,8 +50,9 @@ div.ru-vlist-viewport { overflow: hidden; }
 }
 
 .ru-vlist[data-look='well'] {
+  --tray-pad: 6px;
   box-sizing: border-box;
-  padding: 6px;
+  padding: var(--tray-pad);
 
   .ru-vlist-well {
     position: absolute;
@@ -61,7 +62,7 @@ div.ru-vlist-viewport { overflow: hidden; }
   }
   .ru-vlist-viewport {
     --fade: 28px;
-    border-radius: calc(var(--r-card) - 6px);
+    border-radius: calc(var(--r-card) - var(--tray-pad));
   }
   .ru-vlist-row { border-radius: var(--row-r); }
 }

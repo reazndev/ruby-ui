@@ -2,12 +2,13 @@
 @use '../../../../styles/text';
 
 .ru-breadcrumbs {
+  --tray-pad: 3px;
   --crumb-h: var(--h-sm);
   display: block;
   min-width: 0;
 
   @media (max-width: 639.98px) {
-    --crumb-h: calc(var(--h-lg) - 6px);
+    --crumb-h: calc(var(--h-lg) - 2 * var(--tray-pad));
   }
 }
 
@@ -22,8 +23,8 @@
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  padding: 3px;
-  border-radius: var(--r);
+  padding: var(--tray-pad);
+  border-radius: calc(var(--r) + var(--tray-pad));
   list-style: none;
 }
 

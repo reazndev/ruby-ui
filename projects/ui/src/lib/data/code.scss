@@ -1,10 +1,11 @@
 // Code block, diff view and their shared −1 well (ru-code-frame). Unencapsulated, ru-code-* names.
 // Rows are numerous, so they use plain CSS corners; only the well goes through the shape engine.
+@use '../../../styles/tokens';
 
 .ru-code-frame {
   --code-font: var(--font-mono, ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace);
   --code-pad: 16px;
-  --tab-h: calc(30px * var(--density));
+  --tab-h: #{tokens.dense(30px)};
   --tab-join: 10px;
   display: block;
   min-width: 0;
@@ -12,10 +13,12 @@
 }
 
 .ru-code-well {
+  --well-r: calc(var(--r-card) - 4px);
+  --copy-inset: 8px;
   position: relative;
   display: grid;
   min-width: 0;
-  border-radius: calc(var(--r-card) - 4px);
+  border-radius: var(--well-r);
 }
 
 .ru-code-body {
@@ -45,15 +48,17 @@
   }
 }
 
+// Tucked into the well's corner, so its corners stay concentric with the well's.
 .ru-code-well > .ru-code-copy {
+  --r-btn: max(0px, calc(var(--well-r) - var(--copy-inset)));
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--copy-inset);
+  right: var(--copy-inset);
   z-index: 1;
 }
 
 .ru-code-well:has(> .ru-code-name) > .ru-code-copy {
-  top: calc(var(--tab-h) + 8px);
+  top: calc(var(--tab-h) + var(--copy-inset));
 }
 
 // The copy button sits beside the first line: that line ends before it, scrolling if it must.

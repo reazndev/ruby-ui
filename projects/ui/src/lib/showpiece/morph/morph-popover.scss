@@ -97,7 +97,7 @@
 // Corner: the button that opened the card stays where it was, docked in the notch, and closes it.
 .ru-mp-shell[data-variant='corner'] {
   .ru-mp-head {
-    padding: 0 calc(34px * var(--density) + 16px) 0 16px;
+    padding: 0 calc(var(--h-md) + 16px) 0 16px;
     font-weight: 600;
   }
   .ru-mp-close {

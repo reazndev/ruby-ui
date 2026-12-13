@@ -1,7 +1,8 @@
 @use '../../../../styles/shape';
+@use '../../../../styles/tokens';
 
 .ru-top-bar {
-  --bar-h: calc(48px * var(--density));
+  --bar-h: #{tokens.dense(48px)};
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);

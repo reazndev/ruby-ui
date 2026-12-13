@@ -12,7 +12,8 @@
   position: relative;
   display: flex;
   justify-content: space-around;
-  padding: 4px 6px max(6px, env(safe-area-inset-bottom));
+  --tb-pad: 6px;
+  padding: 4px var(--tb-pad) max(var(--tb-pad), env(safe-area-inset-bottom));
   border-radius: var(--r-card) var(--r-card) 0 0;
 }
 
@@ -27,8 +28,8 @@
   min-width: 0;
   padding: 8px 4px 6px;
   border: 0;
-  // Only rounds the focus ring, which stays inside the bar's corners.
-  border-radius: var(--r-card);
+  // Only rounds the focus ring, concentric with the bar's corners.
+  border-radius: max(0px, calc(var(--r-card) - var(--tb-pad)));
   outline-offset: -2px;
   background: none;
   color: var(--fg-3);

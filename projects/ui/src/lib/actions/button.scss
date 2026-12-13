@@ -137,7 +137,7 @@ $danger-bright: var(--red-700);
 
 // Icon-only: square with G2 corners, or a circle.
 .ru-btn-only-icon {
-  --r-btn: min(var(--r), 10px);
+  --r-btn: var(--r-icon);
   padding: 0;
   width: var(--h);
   border-radius: var(--r-btn);

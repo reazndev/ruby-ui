@@ -1,9 +1,10 @@
 // One-time code cells. The real input is visually hidden by ng-primitives; the cells draw it.
 // Paint order inside the host: the −1 wells, then the raised thumb, then the characters.
+@use '../../../styles/tokens';
 
 .ru-otp {
-  --cell-w: calc(42px * var(--density));
-  --cell-h: calc(48px * var(--density));
+  --cell-w: #{tokens.dense(42px)};
+  --cell-h: #{tokens.dense(48px)};
   --cell-r: 12px;
   // The thumb sits this far inside the cell's well.
   --thumb-inset: 4px;

@@ -49,9 +49,10 @@
     gap: 8px;
     min-height: 36px;
     box-sizing: border-box;
-    padding: 4px 16px 4px 12px;
-    border-radius: var(--r);
-    &:has(.action:not(:empty)) { padding-right: 4px; }
+    --tray-pad: 4px;
+    padding: var(--tray-pad) 16px var(--tray-pad) 12px;
+    border-radius: calc(var(--r) + var(--tray-pad));
+    &:has(.action:not(:empty)) { padding-right: var(--tray-pad); }
   }
   .body {
     @include text.truncate;

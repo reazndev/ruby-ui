@@ -79,7 +79,9 @@ palette (gray 1000 at 18% light, black 45% dark); `--scrim-soft` is the lighter 
 
 ### Sizes and shared values
 
-In `_tokens.scss`. Heights multiply by `--density`.
+In `_tokens.scss`. Heights multiply by `--density` and round to an even pixel (`tokens.dense()`), so
+edges and separators beside them stay sharp and even icons centre on whole pixels. Use `tokens.dense(44px)` for a component's own
+density-scaled size.
 
 | Token | Value | Used by |
 | --- | --- | --- |
@@ -87,7 +89,15 @@ In `_tokens.scss`. Heights multiply by `--density`.
 | `--h-row` | 32px | Rows in floats: menu items, options |
 | `--r-float` | 14px | Non-modal floats: menu, pickers, popover, hover card, rich tooltip |
 | `--r-tip` | 10px | Plain tooltip |
-| `--row-r`, `--row-font` | 10px, 13px `--weight-content` | Menu, option and command rows |
+| `--r-icon` | `min(--r, 10px)` | Icon-only buttons and toggles; a toolbar tray adds its padding to it so the corners stay concentric |
+
+**Nested corners are concentric.** A rounded container that pads its children declares the pad
+once (`--tray-pad`, or a component name such as `--side-pad`) and derives the other radius from it:
+inner = outer − pad, or outer = inner + pad. Then a change to `--r`, `--r-card` or `--r-float` keeps
+the gap to the edge even all the way round. Pills stay pills: a pill inside a rounded square is left
+as it is.
+| `--float-pad` | 4px | Padding of menus, listboxes and pick panels |
+| `--row-r`, `--row-font` | `--r-float` − `--float-pad` (10px), 13px `--weight-content` | Menu, option and command rows |
 | `--disabled-opacity` | 0.5 | Every disabled control and row, with `cursor: not-allowed` |
 | `--icon-stroke-mark` | 2.25 | Checks, dashes and dots at 12–16px |
 | `--icon-stroke-status` | 2 | Status icons in banners, alerts and toasts |

@@ -6,12 +6,19 @@
   vertical-align: top;
 }
 
-.ru-color-card {
-  padding: 12px;
-  border-radius: var(--r-card);
+// The area sits in the container's top corners, so its radius follows the container's.
+.ru-color-card,
+.ru-popover.ru-color-pop .ru-float-surface {
+  --color-pad: 12px;
+  padding: var(--color-pad);
+  border-radius: var(--color-r);
 }
-.ru-color-pop .ru-float-surface {
-  padding: 12px;
+.ru-color-card {
+  --color-r: var(--r-card);
+}
+// Doubled class: outranks the popover's own padding, which loads after this file.
+.ru-popover.ru-color-pop .ru-float-surface {
+  --color-r: var(--r-float);
 }
 
 .ru-color-panel {
@@ -31,7 +38,7 @@
 .ru-color-area {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
+  border-radius: max(0px, calc(var(--color-r) - var(--color-pad)));
   background: var(--ngp-color-area-background);
   touch-action: none;
   cursor: crosshair;

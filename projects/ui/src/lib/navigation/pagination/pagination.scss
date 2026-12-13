@@ -2,15 +2,16 @@
 @use '../../../../styles/interactions';
 
 .ru-pagination {
-  // The tray (3px padding) is one control height, like the segmented control.
-  --page-h: calc(var(--h-md) - 6px);
+  // The tray is one control height, like the segmented control, and concentric with the pages.
+  --tray-pad: 3px;
+  --page-h: calc(var(--h-md) - 2 * var(--tray-pad));
   // Numbers and gaps share one slot width, so the tray never resizes when the window of pages moves.
   --page-w: max(var(--page-h), calc(var(--page-digits, 1) * 1ch + 12px));
   display: inline-flex;
   max-width: 100%;
 
   @media (max-width: 639.98px) {
-    --page-h: calc(var(--h-lg) - 6px);
+    --page-h: calc(var(--h-lg) - 2 * var(--tray-pad));
   }
 }
 
@@ -22,8 +23,8 @@
   align-items: center;
   gap: 2px;
   min-width: 0;
-  padding: 3px;
-  border-radius: var(--r);
+  padding: var(--tray-pad);
+  border-radius: calc(var(--r) + var(--tray-pad));
 }
 
 .ru-page {

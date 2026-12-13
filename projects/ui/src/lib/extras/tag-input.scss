@@ -10,8 +10,12 @@
     width: 100%;
     height: auto;
     min-height: var(--h-md);
-    padding: 3px;
-    border-radius: calc(var(--h-md) / 2);
+    // Chips keep --r and the field grows by its padding around them, capped at one row's pill so
+    // a field that wraps keeps its corners.
+    --tray-pad: 3px;
+    --tray-r: min(calc(var(--r) + var(--tray-pad)), calc(var(--h-md) / 2));
+    padding: var(--tray-pad);
+    border-radius: var(--tray-r);
   }
   // The field's own disabled rule only sees a direct child input; ours sits in the track.
   > .ru-field[data-disabled] {
@@ -32,7 +36,7 @@
   align-self: stretch;
 
   > :is(.ru-input, .ru-chip) {
-    height: calc(var(--h-md) - 6px);
+    height: calc(var(--h-md) - 2 * var(--tray-pad));
   }
   > .ru-input {
     flex: 1 1 64px;
@@ -42,5 +46,6 @@
   > .ru-chip {
     flex: none;
     max-width: 100%;
+    border-radius: calc(var(--tray-r) - var(--tray-pad));
   }
 }

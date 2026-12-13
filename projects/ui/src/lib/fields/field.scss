@@ -2,10 +2,12 @@
 // controls are the user's own projected elements.
 @use '../../../styles/interactions';
 @use '../../../styles/text';
+@use '../../../styles/tokens';
 
 .ru-field {
   --pad: 12px;
   --icon-gap: 8px;
+  --trail-inset: 5px;
   position: relative;
   display: flex;
   align-items: center;
@@ -25,8 +27,10 @@
   }
   &:focus-within > ru-icon:first-of-type { color: var(--fg-2); }
 
-  // A trailing button sits closer to the end so it looks centred in the pill's round cap.
-  &:has(> :is(button, .ru-kbd):last-child) { padding-right: 5px; }
+  // A trailing button sits closer to the end so it looks centred in the pill's round cap, and a
+  // text button there keeps its corners concentric with the field's.
+  &:has(> :is(button, .ru-kbd):last-child) { padding-right: var(--trail-inset); }
+  > button.ru-btn:last-child:not(.ru-btn-only-icon) { border-radius: max(0px, calc(var(--r) - var(--trail-inset))); }
   &:has(> .ru-kbd:last-child) { padding-right: 8px; }
 
   &[data-hover]:where(:not(:has(> :is(.ru-input, .ru-textarea):disabled))) { --s-ring: var(--n1-hover-ring); }
@@ -50,7 +54,13 @@
     border-radius: var(--r-card);
     > ru-icon { margin-top: 2px; }
   }
-  &:has(> .ru-field-footer) { padding: 12px 8px 8px 16px; }
+  &:has(> .ru-field-footer) {
+    --footer-pad: 8px;
+    padding: 12px var(--footer-pad) var(--footer-pad) 16px;
+  }
+  // Square icon buttons in the footer sit in the field's corner, so their corners stay concentric
+  // with it; round ones stay circles.
+  > .ru-field-footer { --r-icon: max(0px, calc(var(--r-card) - var(--footer-pad, 0px))); }
 }
 
 .ru-input,
@@ -114,7 +124,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-template-columns: minmax(0, 1fr);
-  height: calc(48px * var(--density));
+  height: #{tokens.dense(48px)};
 
   // A leading icon takes the first column; trailing items fill implicit columns after the text.
   &:has(> ru-icon ~ .ru-input) { grid-template-columns: auto minmax(0, 1fr); }

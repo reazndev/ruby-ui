@@ -119,11 +119,12 @@
   .ru-tabs-panels { margin-top: 12px; }
 }
 .ru-tabs[data-variant='pill'] {
-  // The tray (3px padding) is one control height, like the segmented control.
-  --tab-h: calc(var(--h-md) - 6px);
-  @media (max-width: 639.98px) { --tab-h: calc(var(--h-lg) - 6px); }
-  .ru-tab-list { @include shape.paint('n1'); display: inline-flex; box-sizing: border-box; max-width: 100%; padding: 3px; border-radius: var(--r); }
-  .ru-tab-scroll { border-radius: inherit; }
+  // The tray is one control height, like the segmented control, and concentric with the tabs.
+  --tray-pad: 3px;
+  --tab-h: calc(var(--h-md) - 2 * var(--tray-pad));
+  @media (max-width: 639.98px) { --tab-h: calc(var(--h-lg) - 2 * var(--tray-pad)); }
+  .ru-tab-list { @include shape.paint('n1'); display: inline-flex; box-sizing: border-box; max-width: 100%; padding: var(--tray-pad); border-radius: calc(var(--r) + var(--tray-pad)); }
+  .ru-tab-scroll { border-radius: var(--r); }
   .ru-tab-track { min-width: 0; }
   .ru-tabs-thumb { @include shape.quiet-paint; }
 }

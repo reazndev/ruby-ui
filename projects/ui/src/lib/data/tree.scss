@@ -2,9 +2,10 @@
 
 @use '../../../styles/interactions';
 @use '../../../styles/text';
+@use '../../../styles/tokens';
 
 .ru-tree {
-  --row-h: calc(32px * var(--density));
+  --row-h: #{tokens.dense(32px)};
   --row-r: 8px;
   --indent: 22px;
   // The chevron's centre, from the row's left edge: the indent guides line up on it.
