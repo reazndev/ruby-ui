@@ -39,6 +39,12 @@
   gap: 12px;
 }
 
+// A chevron's ink is centred, but it reads as a triangle whose weight sits on its open side, so it
+// looks pushed that way. Nudging it toward its point by a sixth of its ink width (a quarter of the
+// icon box) centres it to the eye; the percentage keeps the nudge in step with the icon size.
+.ruby-carousel-prev ruby-icon { translate: -4% 0; }
+.ruby-carousel-next ruby-icon { translate: 4% 0; }
+
 // Peek: a scrolling row; cards centred, neighbours shrink and dim with their distance (--peek, 0 at rest).
 .ruby-carousel[data-look='peek'] .ruby-carousel-track {
   // The side padding lets the first and last cards centre; the block padding leaves room for the focus ring.
@@ -74,7 +80,10 @@
   align-items: center;
   gap: 6px;
   --tray-pad: 4px;
-  padding: var(--tray-pad);
+  --thumb-reach: 6px;
+  // The inline padding adds the thumb's reach, so on the first and last dot the thumb keeps the
+  // same inset from the tray's edge as above and below.
+  padding: var(--tray-pad) calc(var(--tray-pad) + var(--thumb-reach));
   border-radius: var(--ruby-carousel-radius, calc(var(--r) + var(--tray-pad)));
 }
 // Every dot keeps its width, so the thumb springs to a box that holds still; it reaches past the
@@ -82,8 +91,8 @@
 .ruby-carousel-thumb {
   position: absolute;
   box-sizing: content-box;
-  margin-left: -6px;
-  padding-inline: 6px;
+  margin-left: calc(-1 * var(--thumb-reach));
+  padding-inline: var(--thumb-reach);
   border-radius: var(--ruby-carousel-radius, var(--r));
 }
 .ruby-carousel-dot {
