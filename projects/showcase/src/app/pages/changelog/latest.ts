@@ -3,6 +3,46 @@ import { LatestChange } from './changelog-types';
 
 /** The newest changelog entry for each showcase page, keyed by route path. */
 export const LATEST_CHANGES: Record<string, LatestChange> = {
+  "fb-skeleton": {
+    "id": "08cfd070",
+    "date": "2026-12-13",
+    "title": "Remove check marks and check boxes from option lists"
+  },
+  "pick-select": {
+    "id": "08cfd070",
+    "date": "2026-12-13",
+    "title": "Remove check marks and check boxes from option lists"
+  },
+  "pick-combobox": {
+    "id": "08cfd070",
+    "date": "2026-12-13",
+    "title": "Remove check marks and check boxes from option lists"
+  },
+  "pick-multi-select": {
+    "id": "08cfd070",
+    "date": "2026-12-13",
+    "title": "Remove check marks and check boxes from option lists"
+  },
+  "pick-listbox": {
+    "id": "08cfd070",
+    "date": "2026-12-13",
+    "title": "Remove check marks and check boxes from option lists"
+  },
+  "data-selectable-list": {
+    "id": "08cfd070",
+    "date": "2026-12-13",
+    "title": "Remove check marks and check boxes from option lists"
+  },
+  "pat-command-menu": {
+    "id": "08cfd070",
+    "date": "2026-12-13",
+    "title": "Remove check marks and check boxes from option lists"
+  },
+  "ext-tag-input": {
+    "id": "d11d6562",
+    "date": "2026-12-13",
+    "title": "Slide select and combobox lists out from under their trigger"
+  },
   "sig-player": {
     "id": "2f53d648",
     "date": "2026-12-13",
@@ -48,11 +88,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Keep nested corners concentric and heights on even pixels"
   },
-  "data-selectable-list": {
-    "id": "04ac5612",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
   "data-sortable-list": {
     "id": "04ac5612",
     "date": "2026-12-13",
@@ -79,11 +114,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Keep nested corners concentric and heights on even pixels"
   },
   "disp-list": {
-    "id": "04ac5612",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "ext-tag-input": {
     "id": "04ac5612",
     "date": "2026-12-13",
     "title": "Keep nested corners concentric and heights on even pixels"
@@ -143,11 +173,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Keep nested corners concentric and heights on even pixels"
   },
-  "pat-command-menu": {
-    "id": "04ac5612",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
   "pat-save-bar": {
     "id": "04ac5612",
     "date": "2026-12-13",
@@ -163,22 +188,7 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "date": "2026-12-13",
     "title": "Keep nested corners concentric and heights on even pixels"
   },
-  "pick-combobox": {
-    "id": "04ac5612",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
   "pick-date-picker": {
-    "id": "04ac5612",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "pick-listbox": {
-    "id": "04ac5612",
-    "date": "2026-12-13",
-    "title": "Keep nested corners concentric and heights on even pixels"
-  },
-  "pick-multi-select": {
     "id": "04ac5612",
     "date": "2026-12-13",
     "title": "Keep nested corners concentric and heights on even pixels"
@@ -374,16 +384,6 @@ export const LATEST_CHANGES: Record<string, LatestChange> = {
     "title": "Collapse the sidebar smoothly and glide page numbers"
   },
   "fb-status-dot": {
-    "id": "1014dcd2",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "fb-skeleton": {
-    "id": "1014dcd2",
-    "date": "2026-12-12",
-    "title": "Reverse overlays mid-animation instead of popping"
-  },
-  "pick-select": {
     "id": "1014dcd2",
     "date": "2026-12-12",
     "title": "Reverse overlays mid-animation instead of popping"
