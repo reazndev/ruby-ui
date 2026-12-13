@@ -6,7 +6,7 @@ import {
   RubyButtonSize,
   RubyIconButton,
 } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import {
   rubyAlignCenter,
   rubyAlignLeft,
@@ -14,11 +14,13 @@ import {
   rubyChevronLeft,
   rubyChevronRight,
 } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 @Component({
   selector: 'sc-act-button-group-page',
-  imports: [SC_KIT, RubyButton, RubyIconButton, RubyButtonGroup, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyButton, RubyIconButton, RubyButtonGroup, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Button group" lede="One outline for joined buttons with hairline seams.">
@@ -36,49 +38,95 @@ import { SC_KIT } from '../../kit/kit';
 
       <sc-section title="Icons only, small and disabled">
         <ruby-button-group aria-label="Align icons">
-          <button rubyIconButton variant="secondary" [icon]="left" aria-label="Left"></button>
-          <button rubyIconButton variant="secondary" [icon]="center" aria-label="Center"></button>
-          <button rubyIconButton variant="secondary" [icon]="right" aria-label="Right"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="left"
+            aria-label="Left"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="center"
+            aria-label="Center"></button>
+          <button
+            rubyIconButton
+            variant="secondary"
+            [icon]="right"
+            aria-label="Right"></button>
         </ruby-button-group>
         <ruby-button-group aria-label="Partial disabled">
           <button rubyButton size="sm" [icon]="prev">Back</button>
-          <button rubyButton size="sm" disabled [iconEnd]="next">Next</button>
+          <button
+            rubyButton
+            size="sm"
+            disabled
+            [iconEnd]="next">Next</button>
         </ruby-button-group>
         <ruby-button-group aria-label="All disabled">
-          <button rubyButton size="sm" disabled [icon]="prev">Back</button>
-          <button rubyButton size="sm" disabled [iconEnd]="next">Next</button>
+          <button
+            rubyButton
+            size="sm"
+            disabled
+            [icon]="prev">Back</button>
+          <button
+            rubyButton
+            size="sm"
+            disabled
+            [iconEnd]="next">Next</button>
         </ruby-button-group>
       </sc-section>
 
-      <sc-section title="Tweak">
+      <sc-section title="Sizes">
+        <ruby-button-group aria-label="Small">
+          <button rubyButton size="sm" [icon]="left">Left</button>
+          <button rubyButton size="sm" [icon]="center">Center</button>
+          <button rubyButton size="sm" [icon]="right">Right</button>
+        </ruby-button-group>
+        <ruby-button-group aria-label="Medium">
+          <button rubyButton [icon]="left">Left</button>
+          <button rubyButton [icon]="center">Center</button>
+          <button rubyButton [icon]="right">Right</button>
+        </ruby-button-group>
+        <ruby-button-group aria-label="Large">
+          <button rubyButton size="lg" [icon]="left">Left</button>
+          <button rubyButton size="lg" [icon]="center">Center</button>
+          <button rubyButton size="lg" [icon]="right">Right</button>
+        </ruby-button-group>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ variant: variant(), size: size(), disabled: disabled() }">
         <div class="controls">
-          <ruby-segmented [value]="variant()" (valueChange)="variant.set($event ?? 'secondary')" aria-label="Variant">
-            <button rubyToggle="secondary">Secondary</button>
-            <button rubyToggle="primary">Primary</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 'md')" aria-label="Size">
-            <button rubyToggle="sm">Sm</button>
-            <button rubyToggle="md">Md</button>
-            <button rubyToggle="lg">Lg</button>
-          </ruby-segmented>
+          <label class="ctrl">Variant <ruby-select
+            [options]="variantOptions"
+            [value]="variant()"
+            (valueChange)="variant.set($event ?? 'secondary')"
+            aria-label="Variant" /></label>
+          <label class="ctrl">Size <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 'md')"
+            aria-label="Size" /></label>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div class="tweak">
-          <div class="stage">
-            <ruby-button-group [variant]="variant()" aria-label="Tweak group">
-              <button rubyButton [size]="size()" [disabled]="disabled()" [icon]="left">Left</button>
-              <button rubyButton [size]="size()" [disabled]="disabled()" [icon]="center">Center</button>
-              <button rubyButton [size]="size()" [disabled]="disabled()" [icon]="right">Right</button>
-            </ruby-button-group>
-          </div>
-        </div>
+        <ruby-button-group [variant]="variant()" aria-label="Align">
+          <button
+            rubyButton
+            [size]="size()"
+            [disabled]="disabled()"
+            [icon]="left">Left</button>
+          <button
+            rubyButton
+            [size]="size()"
+            [disabled]="disabled()"
+            [icon]="center">Center</button>
+          <button
+            rubyButton
+            [size]="size()"
+            [disabled]="disabled()"
+            [icon]="right">Right</button>
+        </ruby-button-group>
       </sc-section>
     </sc-page>
-  `,
-  styles: `
-    .tweak { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-    .stage { display: flex; align-items: center; min-height: 44px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   `,
 })
 export class ActButtonGroupPage {
@@ -91,4 +139,6 @@ export class ActButtonGroupPage {
   protected readonly variant = signal<RubyButtonGroupVariant>('secondary');
   protected readonly size = signal<RubyButtonSize>('md');
   protected readonly disabled = signal(false);
+  protected readonly variantOptions = pickOptions<RubyButtonGroupVariant>(['secondary', 'primary']);
+  protected readonly sizeOptions = pickOptions<RubyButtonSize>(['sm', 'md', 'lg']);
 }

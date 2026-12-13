@@ -33,7 +33,11 @@ import { PreviewState, previewLoop } from '../preview';
   imports: [RubyShape, RubyLayer, RubyAnimateHeight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="fx-card" rubyShape rubyLayer="-1" rubyAnimateHeight>
+    <div
+      class="fx-card"
+      rubyShape
+      rubyLayer="-1"
+      rubyAnimateHeight>
       @for (row of rows.slice(0, count()); track row) {
         <div class="row">{{ row }}</div>
       }
@@ -74,9 +78,17 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
       </ruby-content-swap>
     </button>
     <div class="pager">
-      <button rubyIconButton round [icon]="prev" aria-label="Previous month"></button>
+      <button
+        rubyIconButton
+        round
+        [icon]="prev"
+        aria-label="Previous month"></button>
       <ruby-content-swap class="month" [key]="month()" [direction]="dir()">{{ months[month()] }}</ruby-content-swap>
-      <button rubyIconButton round [icon]="next" aria-label="Next month"></button>
+      <button
+        rubyIconButton
+        round
+        [icon]="next"
+        aria-label="Next month"></button>
     </div>
   `,
   styles: `
@@ -213,11 +225,19 @@ const ORDERS = [
   template: `
     <div class="chips">
       @for (chip of chips(); track chip) {
-        <span class="chip" rubyShape rubyLayer="-1" rubyLayout>{{ chip }}</span>
+        <span
+          class="chip"
+          rubyShape
+          rubyLayer="-1"
+          rubyLayout>{{ chip }}</span>
       }
     </div>
     <div class="dock" [class.open]="open()">
-      <div class="note" rubyShape rubyLayer="-1" rubyLayout>
+      <div
+        class="note"
+        rubyShape
+        rubyLayer="-1"
+        rubyLayout>
         <ruby-icon [icon]="bell" />
         @if (open()) {
           <span><b>3 new</b> · {{ guest.first }} mentioned you</span>

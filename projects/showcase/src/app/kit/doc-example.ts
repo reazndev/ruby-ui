@@ -29,10 +29,22 @@ export interface DocSource extends ExampleFiles {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="frame" rubyShape rubyLayer="0">
-      <div class="preview" rubyShape [attr.data-layer]="layer()" [attr.data-dots]="layer() === null ? '' : null">
+      <div
+        class="preview"
+        rubyShape
+        [attr.data-layer]="layer()"
+        [attr.data-dots]="layer() === null ? '' : null">
         <ng-content />
-        <button class="surfaces" [class.pinned]="layer() !== null" rubyButton variant="ghost" size="sm" [iconEnd]="chevron"
-          [rubyMenuTrigger]="surfaceMenu" rubyMenuTriggerPlacement="top-end" aria-label="Stage background">
+        <button
+          class="surfaces"
+          [class.pinned]="layer() !== null"
+          rubyButton
+          variant="ghost"
+          size="sm"
+          [iconEnd]="chevron"
+          [rubyMenuTrigger]="surfaceMenu"
+          rubyMenuTriggerPlacement="top-end"
+          aria-label="Stage background">
           <ng-container [ngTemplateOutlet]="swatch" [ngTemplateOutletContext]="{ $implicit: surface.current().value }" />
           {{ surface.current().label }}
         </button>
@@ -60,15 +72,37 @@ export interface DocSource extends ExampleFiles {
         <div class="source" rubyShape rubyLayer="-1">
           <div class="tools">
             <ruby-segmented [value]="lang()" (valueChange)="select($event)" aria-label="Example code">
-              <button rubyToggle="html"><img ngProjectAs="ruby-icon" src="logos/html5.svg" alt="" width="16" height="16" />Template</button>
-              <button rubyToggle="ts"><img ngProjectAs="ruby-icon" src="logos/typescript.svg" alt="" width="14" height="14" />TypeScript</button>
+              <button rubyToggle="html"><img
+                ngProjectAs="ruby-icon"
+                src="logos/html5.svg"
+                alt=""
+                width="16"
+                height="16" />Template</button>
+              <button rubyToggle="ts"><img
+                ngProjectAs="ruby-icon"
+                src="logos/typescript.svg"
+                alt=""
+                width="14"
+                height="14" />TypeScript</button>
             </ruby-segmented>
-            <button rubyCopyButton size="sm" [value]="code()" aria-label="Copy code"></button>
+            <button
+              rubyCopyButton
+              size="sm"
+              [value]="code()"
+              aria-label="Copy code"></button>
           </div>
           <div #codeArea rubyAnimateHeight>
-            <ruby-code-block [class.folded]="!expanded()" [code]="code()" [lang]="lang()" [copyable]="false" />
+            <ruby-code-block
+              [class.folded]="!expanded()"
+              [code]="code()"
+              [lang]="lang()"
+              [copyable]="false" />
             <div class="more">
-              <button rubyButton size="sm" [iconEnd]="chevron" [attr.aria-expanded]="expanded()"
+              <button
+                rubyButton
+                size="sm"
+                [iconEnd]="chevron"
+                [attr.aria-expanded]="expanded()"
                 (click)="toggle($event, codeArea)">{{ expanded() ? 'Show less' : 'Show more' }}</button>
             </div>
           </div>

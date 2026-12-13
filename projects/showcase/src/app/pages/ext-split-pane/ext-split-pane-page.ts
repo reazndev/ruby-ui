@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RubyShape } from '@reazndev/ruby-ui';
-import { RubySegmented, RubySlider, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { RubySplitPane, RubySplitPaneOrientation, RubySplitPaneTicks } from '@reazndev/ruby-ui/extras';
 import { RubyIcon, rubyFileText, rubyFolder } from '@reazndev/ruby-ui/icons';
 import { RubyScrollArea } from '@reazndev/ruby-ui/layout';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { SC_KIT } from '../../kit/kit';
 
 const FILES = ['button.ts', 'chip.ts', 'field.scss', 'shape.ts', 'motion.ts', 'layer.ts', 'split-pane.ts'];
@@ -12,7 +13,7 @@ const STOPS = [25, 50, 75];
 
 @Component({
   selector: 'sc-ext-split-pane-page',
-  imports: [SC_KIT, NgTemplateOutlet, RubySplitPane, RubyShape, RubyIcon, RubyScrollArea, RubySegmented, RubyToggle, RubySwitch, RubySlider],
+  imports: [SC_KIT, NgTemplateOutlet, RubySplitPane, RubyShape, RubyIcon, RubyScrollArea, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Split pane" lede="Drag, use the arrows, or double-click to reset. The grip shows the split while you drag.">
@@ -34,28 +35,47 @@ const STOPS = [25, 50, 75];
         </ruby-scroll-area>
       </ng-template>
 
-      <sc-section title="Hairline">
-        <div class="controls">
-          <ruby-segmented [value]="orientation()" (valueChange)="orientation.set($event ?? 'horizontal')" aria-label="orientation">
-            <button rubyToggle="horizontal">Side by side</button>
-            <button rubyToggle="vertical">Stacked</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="snaps">Snap points</ruby-switch>
-          <ruby-segmented [value]="ticks()" (valueChange)="ticks.set($event ?? 'end')" aria-label="ticks" [disabled]="!snaps()">
-            <button rubyToggle="end">{{ orientation() === 'vertical' ? 'Right' : 'Bottom' }}</button>
-            <button rubyToggle="start">{{ orientation() === 'vertical' ? 'Left' : 'Top' }}</button>
-            <button rubyToggle="none">Off</button>
-          </ruby-segmented>
-          <ruby-slider class="min" [(value)]="min" [min]="48" [max]="200" [step]="8" label="min" />
+<sc-section title="Side by side">
+        <div class="frame" rubyShape data-layer="-1">
+          <ruby-split-pane [(size)]="size" [min]="96" [snaps]="stops">
+            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+            <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+          </ruby-split-pane>
         </div>
-        <div class="tweak">
-          <div class="frame" [class.tall]="orientation() === 'vertical'" rubyShape data-layer="-1">
-            <ruby-split-pane [(size)]="size" [orientation]="orientation()" [min]="min()" [snaps]="snaps() ? stops : []" [ticks]="ticks()">
-              <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-              <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
-            </ruby-split-pane>
-          </div>
-          <code class="api">{{ api() }}</code>
+      </sc-section>
+
+      <sc-section title="Stacked">
+        <div class="frame tall" rubyShape data-layer="-1">
+          <ruby-split-pane
+            [(size)]="stacked"
+            orientation="vertical"
+            [min]="72"
+            [snaps]="stops">
+            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+            <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+          </ruby-split-pane>
+        </div>
+      </sc-section>
+
+      <sc-section title="No snap points">
+        <div class="frame" rubyShape data-layer="-1">
+          <ruby-split-pane [(size)]="free" [min]="96">
+            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+            <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+          </ruby-split-pane>
+        </div>
+      </sc-section>
+
+      <sc-section title="Ticks at the start">
+        <div class="frame" rubyShape data-layer="-1">
+          <ruby-split-pane
+            [(size)]="startTicks"
+            [min]="96"
+            [snaps]="stops"
+            ticks="start">
+            <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
+            <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
+          </ruby-split-pane>
         </div>
       </sc-section>
 
@@ -63,22 +83,70 @@ const STOPS = [25, 50, 75];
         <div class="frame tall" rubyShape data-layer="-1">
           <ruby-split-pane [(size)]="outer" [min]="96" [snaps]="stops">
             <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
-            <ruby-split-pane rubyEnd orientation="vertical" [(size)]="inner" [min]="72" [snaps]="[30, 50, 70]">
+            <ruby-split-pane
+              rubyEnd
+              orientation="vertical"
+              [(size)]="inner"
+              [min]="72"
+              [snaps]="[30, 50, 70]">
               <div rubyStart class="pane"><ng-container [ngTemplateOutlet]="doc" /></div>
               <div rubyEnd class="pane"><ng-container [ngTemplateOutlet]="fileList" /></div>
             </ruby-split-pane>
           </ruby-split-pane>
         </div>
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ orientation: orientation(), ticks: ticks(), min: min() }">
+        <div class="controls">
+          <label class="ctrl">Orientation <ruby-select
+            [options]="orientationOptions"
+            [value]="orientation()"
+            (valueChange)="orientation.set($event ?? 'horizontal')"
+            aria-label="Orientation" /></label>
+          <label class="ctrl">Ticks <ruby-select
+            [options]="tickOptions"
+            [value]="ticks()"
+            (valueChange)="ticks.set($event ?? 'end')"
+            aria-label="Ticks" /></label>
+          <label class="ctrl">Min <ruby-select
+            [options]="minOptions"
+            [value]="min()"
+            (valueChange)="min.set($event ?? 96)"
+            aria-label="Min" /></label>
+        </div>
+        <div class="frame playground" rubyShape data-layer="-1">
+          <ruby-split-pane
+            [(size)]="size"
+            [orientation]="orientation()"
+            [min]="min()"
+            [snaps]="stops"
+            [ticks]="ticks()">
+            <div rubyStart class="pane">
+              <ruby-scroll-area class="fill">
+                <ul class="files">
+                  @for (f of files; track f) {
+                    <li><ruby-icon [icon]="folder" /> {{ f }}</li>
+                  }
+                </ul>
+              </ruby-scroll-area>
+            </div>
+            <div rubyEnd class="pane">
+              <ruby-scroll-area class="fill">
+                <div class="doc">
+                  <ruby-icon [icon]="file" />
+                  <p>Split panes keep both sides at least their minimum size, also when the window shrinks.</p>
+                </div>
+              </ruby-scroll-area>
+            </div>
+          </ruby-split-pane>
+        </div>
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .tweak { display: flex; flex-direction: column; gap: 14px; width: 100%; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-    .min { width: 180px; }
-    .api { font-size: 12px; color: var(--fg-3); overflow-wrap: anywhere; }
     .frame { display: flex; width: 100%; height: 220px; border-radius: var(--r-card); overflow: clip; }
     .frame.tall { height: 340px; }
+    .frame.playground { height: 300px; }
     .pane { box-sizing: border-box; display: flex; flex-direction: column; padding: 6px; }
     .fill { flex: 1; border-radius: 14px; }
     .files { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 8px; list-style: none; }
@@ -96,18 +164,14 @@ export class ExtSplitPanePage {
   protected readonly stops = STOPS;
   protected readonly size = signal(34);
   protected readonly orientation = signal<RubySplitPaneOrientation>('horizontal');
-  protected readonly snaps = signal(true);
   protected readonly ticks = signal<RubySplitPaneTicks>('end');
   protected readonly min = signal(96);
   protected readonly outer = signal(34);
   protected readonly inner = signal(50);
-  protected readonly api = computed(() =>
-    [
-      `orientation="${this.orientation()}"`,
-      `min="${this.min()}"`,
-      this.snaps() ? `[snaps]="[${STOPS.join(', ')}]" ticks="${this.ticks()}"` : '',
-    ]
-      .filter(Boolean)
-      .join(' '),
-  );
+  protected readonly stacked = signal(50);
+  protected readonly free = signal(34);
+  protected readonly startTicks = signal(34);
+  protected readonly orientationOptions = pickOptions<RubySplitPaneOrientation>(['horizontal', 'vertical']);
+  protected readonly tickOptions = pickOptions<RubySplitPaneTicks>(['end', 'start', 'none']);
+  protected readonly minOptions = [48, 96, 160].map((value) => ({ value, label: `${value} px` }));
 }

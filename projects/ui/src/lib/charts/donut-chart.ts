@@ -49,10 +49,21 @@ const TAU = Math.PI * 2;
         }
       </svg:g>
       @if (bones()) {
-        <span rubyChartOverlay class="ruby-donut-bone" rubyBone="50%" [style.left.px]="ring().cx" [style.top.px]="ring().cy" [style.width.px]="ring().r * 2 + ring().thickness"></span>
+        <span
+          rubyChartOverlay
+          class="ruby-donut-bone"
+          rubyBone="50%"
+          [style.left.px]="ring().cx"
+          [style.top.px]="ring().cy"
+          [style.width.px]="ring().r * 2 + ring().thickness"></span>
       }
       @if (!mini() && !empty()) {
-        <div rubyChartOverlay class="ruby-donut-center" [style.left.px]="ring().cx" [style.top.px]="ring().cy" aria-hidden="true">
+        <div
+          rubyChartOverlay
+          class="ruby-donut-center"
+          [style.left.px]="ring().cx"
+          [style.top.px]="ring().cy"
+          aria-hidden="true">
           <ruby-sliding-number class="ruby-donut-value" [value]="center().value" [format]="format()" />
           <span class="ruby-donut-label">{{ center().label }}</span>
         </div>

@@ -122,7 +122,11 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
       <div class="ruby-table-scroll" rubyScrollFade>
         <div class="ruby-table-inner">
           @if (look() === 'panel') {
-            <div class="ruby-table-well" rubyShape rubyLayer="-1" aria-hidden="true"></div>
+            <div
+              class="ruby-table-well"
+              rubyShape
+              rubyLayer="-1"
+              aria-hidden="true"></div>
           } @else if (look() === 'pills') {
             <ruby-fuse items="tr.ruby-table-row" on="[data-selected]" paint="tint" />
           }
@@ -146,7 +150,11 @@ const NEXT_SORT: Record<'none' | RubySort['dir'], RubySort['dir'] | null> = { no
                 <!-- The column names are known while rows load, so they stay as they are. -->
                 <th cdk-header-cell *cdkHeaderCellDef [attr.data-numeric]="col.numeric ? '' : null" [attr.aria-sort]="ariaSort(col)" rubySkeletonSkip>
                   @if (col.sortable) {
-                    <button type="button" class="ruby-table-sort" [attr.data-active]="sort()?.key === col.key ? '' : null" (click)="sortBy(col)">
+                    <button
+                      type="button"
+                      class="ruby-table-sort"
+                      [attr.data-active]="sort()?.key === col.key ? '' : null"
+                      (click)="sortBy(col)">
                       {{ col.label }}<ruby-icon [icon]="sortIcon(col)" />
                     </button>
                   } @else {

@@ -15,7 +15,12 @@ const ARTS: { pattern: AsciiPatternName; cell: number; color: string | readonly 
   selector: 'sc-ascii-art-preview',
   imports: [RubyAsciiArt],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-ascii-art class="art" [pattern]="art().pattern" [cell]="art().cell" [color]="art().color" [label]="art().label" />`,
+  template: `<ruby-ascii-art
+  class="art"
+  [pattern]="art().pattern"
+  [cell]="art().cell"
+  [color]="art().color"
+  [label]="art().label" />`,
   styles: ':host { position: absolute; inset: 0; } .art { position: absolute; inset: 0; font-family: var(--font-ascii); }',
 })
 export class AsciiArtPreview {
@@ -40,7 +45,11 @@ const MODES: { mode: PixelFxMode; cell: number }[] = [
   selector: 'sc-shader-preview',
   imports: [RubyPixelFx],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<figure [rubyPixelFx]="fx().mode" [cell]="fx().cell" [pointer]="false"><img src="demo/pixel-ring.jpg" alt="" width="800" height="800" /></figure>`,
+  template: `<figure [rubyPixelFx]="fx().mode" [cell]="fx().cell" [pointer]="false"><img
+  src="demo/pixel-ring.jpg"
+  alt=""
+  width="800"
+  height="800" /></figure>`,
   styles: BLEED,
 })
 export class ShaderPreview {

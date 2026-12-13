@@ -52,7 +52,11 @@ export type RubyMarqueeLook = 'strip' | 'rail' | 'tray';
   },
   template: `
     @if (look() === 'tray') {
-      <span class="ruby-marquee-well" rubyShape rubyLayer="-1" aria-hidden="true"></span>
+      <span
+        class="ruby-marquee-well"
+        rubyShape
+        rubyLayer="-1"
+        aria-hidden="true"></span>
     }
     <div class="ruby-marquee-viewport">
       <div #track class="ruby-marquee-track">

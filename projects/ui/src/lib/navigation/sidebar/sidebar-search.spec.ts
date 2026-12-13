@@ -12,7 +12,11 @@ import { sidebarSearch } from './sidebar-search';
         <button rubySidebarItem label="Team"></button>
       </ruby-sidebar-section>
       <ruby-sidebar-section label="Account" [(open)]="account">
-        <a rubySidebarItem href="/billing" label="Billing" [keywords]="['renewal']"></a>
+        <a
+          rubySidebarItem
+          href="/billing"
+          label="Billing"
+          [keywords]="['renewal']"></a>
         <button rubySidebarItem label="Settings"></button>
       </ruby-sidebar-section>
     </ruby-sidebar>

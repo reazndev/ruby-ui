@@ -40,7 +40,12 @@ const SCREEN_STYLES = `
   template: `
     <div class="grid">
       @for (p of projects; track p.id) {
-        <a class="card" rubyShape rubyLayer="-1" [rubyTransitionName]="p.id" [routerLink]="base + '/projects/' + p.id">
+        <a
+          class="card"
+          rubyShape
+          rubyLayer="-1"
+          [rubyTransitionName]="p.id"
+          [routerLink]="base + '/projects/' + p.id">
           <span class="swatch" [style.background]="p.tone"></span>
           <span class="text">
             <b>{{ p.name }}</b>
@@ -74,9 +79,18 @@ export class VtProjects {
   imports: [RouterLink, RubyShape, RubyLayer, RubyButton, RubyTransitionName],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a rubyButton variant="ghost" size="sm" [icon]="back" [routerLink]="base">All projects</a>
+    <a
+      rubyButton
+      variant="ghost"
+      size="sm"
+      [icon]="back"
+      [routerLink]="base">All projects</a>
     @if (project(); as p) {
-      <div class="hero" rubyShape rubyLayer="-1" [rubyTransitionName]="p.id">
+      <div
+        class="hero"
+        rubyShape
+        rubyLayer="-1"
+        [rubyTransitionName]="p.id">
         <span class="swatch" [style.background]="p.tone"></span>
         <div>
           <h3>{{ p.name }}</h3>

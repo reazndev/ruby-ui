@@ -9,10 +9,24 @@ import { SC_KIT } from '../../kit/kit';
   template: `
     <sc-page title="Sliding indicator" lede="A thumb that slides to the active item and blurs while it travels.">
       <sc-section title="Row">
-        <div class="track" rubyShape rubyLayer="-1" role="radiogroup" rubyHoverZone="button">
-          <span class="thumb" [rubyIndicator]="active()" rubyShape rubyLayer="1" rubyPaint="control"></span>
+        <div
+          class="track"
+          rubyShape
+          rubyLayer="-1"
+          role="radiogroup"
+          rubyHoverZone="button">
+          <span
+            class="thumb"
+            [rubyIndicator]="active()"
+            rubyShape
+            rubyLayer="1"
+            rubyPaint="control"></span>
           @for (o of options; track o; let i = $index) {
-            <button #opt role="radio" [attr.aria-checked]="selected() === i" (click)="selected.set(i)">{{ o }}</button>
+            <button
+              #opt
+              role="radio"
+              [attr.aria-checked]="selected() === i"
+              (click)="selected.set(i)">{{ o }}</button>
           }
         </div>
       </sc-section>

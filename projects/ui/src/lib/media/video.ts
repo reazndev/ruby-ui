@@ -67,7 +67,13 @@ const clock = (s: number) => {
         (volumechange)="muted.set(video.muted)"
       ></video>
       <div class="ruby-video-pill" rubyShape rubyLayer="1">
-        <button rubyIconButton round size="sm" [icon]="playing() ? pauseIcon : playIcon" [aria-label]="playing() ? labels.pause : labels.play" (click)="toggle()"></button>
+        <button
+          rubyIconButton
+          round
+          size="sm"
+          [icon]="playing() ? pauseIcon : playIcon"
+          [aria-label]="playing() ? labels.pause : labels.play"
+          (click)="toggle()"></button>
         <div
           class="ruby-video-scrub"
           ngpSlider
@@ -92,8 +98,20 @@ const clock = (s: number) => {
           </div>
         </div>
         <span class="ruby-video-time">{{ clock(time()) }}<span> / {{ clock(duration()) }}</span></span>
-        <button rubyIconButton round size="sm" [icon]="muted() ? mutedIcon : soundIcon" [aria-label]="muted() ? labels.unmute : labels.mute" (click)="video.muted = !video.muted"></button>
-        <button rubyIconButton round size="sm" [icon]="fullIcon" [aria-label]="labels.fullScreen" (click)="fullscreen()"></button>
+        <button
+          rubyIconButton
+          round
+          size="sm"
+          [icon]="muted() ? mutedIcon : soundIcon"
+          [aria-label]="muted() ? labels.unmute : labels.mute"
+          (click)="video.muted = !video.muted"></button>
+        <button
+          rubyIconButton
+          round
+          size="sm"
+          [icon]="fullIcon"
+          [aria-label]="labels.fullScreen"
+          (click)="fullscreen()"></button>
       </div>
     </ruby-aspect-frame>
   `,

@@ -122,23 +122,46 @@ export class RubyNavScope {
   providers: [provideNavigationMenuConfig({ showDelay: 90, hideDelay: 220 })],
   hostDirectives: [{ directive: NgpNavigationMenu, inputs: ['ngpNavigationMenuValue: value'], outputs: ['ngpNavigationMenuValueChange: valueChange'] }],
   template: `
-    <div #list class="ruby-nav-list" ngpNavigationMenuList [attr.aria-label]="label">
+    <div
+      #list
+      class="ruby-nav-list"
+      ngpNavigationMenuList
+      [attr.aria-label]="label">
       <span class="ruby-nav-hover" [rubyIndicator]="hot()"></span>
       <span #join class="ruby-nav-join" [rubyIndicator]="joinTo()"></span>
       @for (item of items(); track item.key()) {
         <div class="ruby-nav-entry" ngpNavigationMenuItem [ngpNavigationMenuItemValue]="item.key()">
           @if (item.content()) {
-            <button class="ruby-nav-trigger" [ngpNavigationMenuTrigger]="undefined" [ngpNavigationMenuTriggerDisabled]="item.disabled()" [disabled]="item.disabled()" [rubyNavScope]="item">
+            <button
+              class="ruby-nav-trigger"
+              [ngpNavigationMenuTrigger]="undefined"
+              [ngpNavigationMenuTriggerDisabled]="item.disabled()"
+              [disabled]="item.disabled()"
+              [rubyNavScope]="item">
               {{ item.label() }}<ruby-icon class="ruby-nav-chevron" [icon]="chevron" />
             </button>
           } @else {
-            <a class="ruby-nav-trigger" ngpNavigationMenuLink [ngpNavigationMenuLinkActive]="item.current()" [attr.aria-disabled]="item.disabled() ? 'true' : null" [attr.data-disabled]="item.disabled() ? '' : null" [attr.href]="item.disabled() ? null : item.href()">{{ item.label() }}</a>
+            <a
+              class="ruby-nav-trigger"
+              ngpNavigationMenuLink
+              [ngpNavigationMenuLinkActive]="item.current()"
+              [attr.aria-disabled]="item.disabled() ? 'true' : null"
+              [attr.data-disabled]="item.disabled() ? '' : null"
+              [attr.href]="item.disabled() ? null : item.href()">{{ item.label() }}</a>
           }
         </div>
       }
     </div>
-    <div #viewport class="ruby-nav-viewport" [attr.data-open]="open() ? '' : null" [attr.data-variant]="variant()">
-      <div #surface class="ruby-nav-surface" [rubyShape]="kind()" [rubyShapeTarget]="morph() ? join : null">
+    <div
+      #viewport
+      class="ruby-nav-viewport"
+      [attr.data-open]="open() ? '' : null"
+      [attr.data-variant]="variant()">
+      <div
+        #surface
+        class="ruby-nav-surface"
+        [rubyShape]="kind()"
+        [rubyShapeTarget]="morph() ? join : null">
         <div #clip class="ruby-nav-clip">
           <div #body class="ruby-nav-body">
             @if (shownScope(); as scope) {
@@ -149,7 +172,11 @@ export class RubyNavScope {
       </div>
     </div>
     <ng-template #panel let-item>
-      <div class="ruby-nav-content" ngpNavigationMenuContent [rubyNavScope]="item" #content="rubyNavScope">
+      <div
+        class="ruby-nav-content"
+        ngpNavigationMenuContent
+        [rubyNavScope]="item"
+        #content="rubyNavScope">
         <ng-container *ngTemplateOutlet="item.content().template; injector: content.injector" />
       </div>
     </ng-template>

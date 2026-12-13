@@ -93,7 +93,13 @@ function numberTokens(parts: readonly Intl.NumberFormatPart[]): Token[] {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<span class="ruby-sr-only">{{ text() }}</span><span #cells class="ruby-num-cells" aria-hidden="true"></span
     ><svg class="ruby-num-fx" aria-hidden="true">
-      <filter [attr.id]="filter" x="0" y="-30%" width="100%" height="160%" color-interpolation-filters="sRGB">
+      <filter
+        [attr.id]="filter"
+        x="0"
+        y="-30%"
+        width="100%"
+        height="160%"
+        color-interpolation-filters="sRGB">
         <feGaussianBlur #blur stdDeviation="0 0" />
       </filter>
     </svg>`,

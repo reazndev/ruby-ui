@@ -1,17 +1,16 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyTimeline, RubyTimelineItem, RubyTimelineLook } from '@reazndev/ruby-ui/data';
 import {
   rubyCheck,
   rubyGitBranch,
   rubyMessageSquare,
-  rubyRotateCw,
   rubyTag,
   rubyZap,
 } from '@reazndev/ruby-ui/icons';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
-import { demoLoad } from '../data-shared/demo-load';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 const ago = (minutes: number) => Date.now() - minutes * 60_000;
 
@@ -25,7 +24,7 @@ const EVENTS = [
 
 @Component({
   selector: 'sc-data-timeline-page',
-  imports: [SC_KIT, RubyTimeline, RubyTimelineItem, RubyButton, RubySegmented, RubyToggle],
+  imports: [SC_KIT, RubyTimeline, RubyTimelineItem, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Timeline" lede="Dated events, newest first.">
@@ -41,29 +40,39 @@ const EVENTS = [
         }
       </sc-versions>
 
-      <sc-section title="Try it">
-        <div class="controls">
-          <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'badges')" aria-label="Look">
-            <button rubyToggle="badges">Badges</button>
-            <button rubyToggle="rail">Rail</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="count()" (valueChange)="count.set($event ?? 5)" aria-label="Events">
-            <button [rubyToggle]="1">One</button>
-            <button [rubyToggle]="5">Five</button>
-          </ruby-segmented>
-          <button rubyButton [icon]="reloadIcon" [disabled]="load.loading()" (click)="load.reload()">Reload</button>
-        </div>
-        <ruby-timeline class="demo" [look]="look()" [loading]="load.loading()">
-          @for (e of load.items().slice(0, count()); track e.text) {
+      <sc-section title="Single event">
+        <ruby-timeline class="demo">
+          <ruby-timeline-item [time]="events[0].at" [icon]="events[0].icon">{{ events[0].text }}</ruby-timeline-item>
+        </ruby-timeline>
+      </sc-section>
+
+      <sc-section title="Loading">
+        <ruby-timeline class="demo" loading>
+          @for (e of events; track e.text) {
             <ruby-timeline-item [time]="e.at" [icon]="e.icon">{{ e.text }}</ruby-timeline-item>
           }
+        </ruby-timeline>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ look: look(), loading: loading() }">
+        <div class="controls">
+          <label class="ctrl">Look <ruby-select
+            [options]="lookOptions"
+            [value]="look()"
+            (valueChange)="look.set($event ?? 'badges')"
+            aria-label="Look" /></label>
+          <ruby-switch [(checked)]="loading">Loading</ruby-switch>
+        </div>
+        <ruby-timeline class="demo" [look]="look()" [loading]="loading()">
+          <ruby-timeline-item [time]="events[0].at" [icon]="events[0].icon">Deployed to production</ruby-timeline-item>
+          <ruby-timeline-item [time]="events[1].at" [icon]="events[1].icon">Review comment on the table</ruby-timeline-item>
+          <ruby-timeline-item [time]="events[2].at" [icon]="events[2].icon">Tagged v0.4.0</ruby-timeline-item>
         </ruby-timeline>
       </sc-section>
     </sc-page>
   `,
   styles: `
     .demo { width: 100%; max-width: 340px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; width: 100%; }
   `,
 })
 export class DataTimelinePage {
@@ -72,8 +81,7 @@ export class DataTimelinePage {
     { name: 'Dot rail', label: 'look="rail"', look: 'rail' },
   ];
   protected readonly events = EVENTS;
-  protected readonly reloadIcon = rubyRotateCw;
   protected readonly look = signal<RubyTimelineLook>('badges');
-  protected readonly count = signal(5);
-  protected readonly load = demoLoad(EVENTS);
+  protected readonly loading = signal(false);
+  protected readonly lookOptions = pickOptions<RubyTimelineLook>(['badges', 'rail']);
 }

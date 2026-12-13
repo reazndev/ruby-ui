@@ -9,28 +9,61 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Smooth caret" lede="The caret smears to where it goes and keeps up with typing.">
-      <sc-section title="Smear">
-        <div class="sig-controls">
-          <ruby-segmented [value]="size()" (valueChange)="size.set($event ?? 15)" aria-label="Font size">
-            <button [rubyToggle]="15">15</button>
-            <button [rubyToggle]="24">24</button>
-            <button [rubyToggle]="48">48</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="color()" (valueChange)="color.set($event ?? 'var(--focus)')" aria-label="Caret color">
-            <button rubyToggle="var(--focus)">Focus</button>
-            <button rubyToggle="var(--accent)">Accent</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-          <ruby-switch [(checked)]="readOnly">Read only</ruby-switch>
-        </div>
-        <div class="sig-tweak">
-          <div class="sig-stage">
-            <label class="sig-field sized" rubyShape rubyLayer="-1" [style.--size.px]="size()" [style.--caret]="color()">
-              <ruby-icon [icon]="rubyAtSign" />
-              <input id="caret-b" rubySmoothCaret value="smooth caret" aria-label="Smear" [disabled]="disabled()" [readOnly]="readOnly()" />
-            </label>
-          </div>
-        </div>
+      <sc-section title="Sizes">
+        @for (size of sizes; track size) {
+          <label
+            class="sig-field sized"
+            rubyShape
+            rubyLayer="-1"
+            [style.--size.px]="size">
+            <ruby-icon [icon]="rubyAtSign" />
+            <input rubySmoothCaret value="smooth caret" [attr.aria-label]="'Size ' + size" />
+          </label>
+        }
+      </sc-section>
+
+      <sc-section title="Large size">
+        <label
+          class="sig-field sized"
+          rubyShape
+          rubyLayer="-1"
+          style="--size: 48px">
+          <ruby-icon [icon]="rubyAtSign" />
+          <input rubySmoothCaret value="smooth caret" aria-label="Size 48" />
+        </label>
+      </sc-section>
+
+      <sc-section title="Accent caret">
+        <label
+          class="sig-field sized"
+          rubyShape
+          rubyLayer="-1"
+          style="--size: 15px; --caret: var(--accent)">
+          <ruby-icon [icon]="rubyAtSign" />
+          <input rubySmoothCaret value="smooth caret" aria-label="Accent caret" />
+        </label>
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <label class="sig-field" rubyShape rubyLayer="-1">
+          <ruby-icon [icon]="rubyAtSign" />
+          <input
+            rubySmoothCaret
+            value="smooth caret"
+            aria-label="Disabled"
+            disabled />
+        </label>
+      </sc-section>
+
+      <sc-section title="Read only">
+        <label class="sig-field" rubyShape rubyLayer="-1">
+          <ruby-icon [icon]="rubyAtSign" />
+          <input
+            rubySmoothCaret
+            value="smooth caret"
+            aria-label="Read only"
+            readonly />
+        </label>
       </sc-section>
 
       <sc-section title="Long value and password">
@@ -40,7 +73,27 @@ import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
         </label>
         <label class="sig-field" rubyShape rubyLayer="-1">
           <ruby-icon [icon]="rubyLock" />
-          <input rubySmoothCaret type="password" value="hunter22" aria-label="Password" />
+          <input
+            rubySmoothCaret
+            type="password"
+            value="hunter22"
+            aria-label="Password" />
+        </label>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ disabled: disabled(), readOnly: readOnly() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+          <ruby-switch [(checked)]="readOnly">Read only</ruby-switch>
+        </div>
+        <label class="sig-field" rubyShape rubyLayer="-1">
+          <ruby-icon [icon]="rubyAtSign" />
+          <input
+            rubySmoothCaret
+            value="smooth caret"
+            aria-label="Smooth caret"
+            [disabled]="disabled()"
+            [readOnly]="readOnly()" />
         </label>
       </sc-section>
     </sc-page>
@@ -57,8 +110,7 @@ export class SigCaretPage {
   protected readonly rubySearch = rubySearch;
   protected readonly rubyAtSign = rubyAtSign;
   protected readonly rubyLock = rubyLock;
-  protected readonly size = signal(15);
-  protected readonly color = signal('var(--focus)');
+  protected readonly sizes = [15, 24];
   protected readonly disabled = signal(false);
   protected readonly readOnly = signal(false);
 }

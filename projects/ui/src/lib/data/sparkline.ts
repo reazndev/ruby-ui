@@ -23,14 +23,27 @@ let uid = 0;
   encapsulation: ViewEncapsulation.None,
   host: { class: 'ruby-sparkline', role: 'img' },
   template: `
-    <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <svg
+      [attr.viewBox]="'0 0 ' + w + ' ' + h"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false">
       <defs>
-        <linearGradient [attr.id]="fillId" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient
+          [attr.id]="fillId"
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="1">
           <stop offset="0" stop-color="currentColor" stop-opacity=".22" />
           <stop offset="1" stop-color="currentColor" stop-opacity="0" />
         </linearGradient>
       </defs>
-      <path class="ruby-spark-area" [attr.d]="marks().area" [style.d]="cssPath(marks().area)" [attr.fill]="'url(#' + fillId + ')'" />
+      <path
+        class="ruby-spark-area"
+        [attr.d]="marks().area"
+        [style.d]="cssPath(marks().area)"
+        [attr.fill]="'url(#' + fillId + ')'" />
       <path class="ruby-spark-line" [attr.d]="marks().line" [style.d]="cssPath(marks().line)" />
     </svg>
     @if (end(); as e) {

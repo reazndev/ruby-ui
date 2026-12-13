@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RubyToaster } from '@reazndev/ruby-ui/feedback';
 import { ScAuthForm, ScAuthStep, ScAuthSurface } from '../blocks/auth-form';
 import { SC_KIT } from '../../kit/kit';
@@ -18,23 +17,35 @@ function demo(surface: ScAuthSurface, label: string): Demo {
 
 @Component({
   selector: 'sc-pat-auth-page',
-  imports: [SC_KIT, ScAuthForm, RubySegmented, RubyToggle],
+  imports: [SC_KIT, ScAuthForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sign in or sign up" lede="Try an email code. Use all zeros to see an error.">
-      <sc-section>
-        <div class="controls">
-          <ruby-segmented [disabled]="pending()" [(value)]="codeLength" aria-label="Code length">
-            <button [rubyToggle]="4">4 digits</button>
-            <button [rubyToggle]="6">6 digits</button>
-          </ruby-segmented>
-        </div>
+      <sc-section title="Six-digit code">
         <sc-versions>
           @for (d of demos; track d.surface) {
             <sc-version [name]="d.surface" [label]="d.label">
               <app-auth-form
                 [surface]="d.surface"
-                [codeLength]="codeLength()"
+                [codeLength]="6"
+                [(step)]="d.step"
+                [pending]="d.busy()"
+                [error]="d.error()"
+                (requestCode)="send(d)"
+                (verify)="check(d, $event.code)"
+              />
+            </sc-version>
+          }
+        </sc-versions>
+      </sc-section>
+
+      <sc-section title="Four-digit code">
+        <sc-versions>
+          @for (d of shortDemos; track d.surface) {
+            <sc-version [name]="d.surface" [label]="d.label">
+              <app-auth-form
+                [surface]="d.surface"
+                [codeLength]="4"
                 [(step)]="d.step"
                 [pending]="d.busy()"
                 [error]="d.error()"
@@ -50,10 +61,8 @@ function demo(surface: ScAuthSurface, label: string): Demo {
 })
 export class PatAuthPage {
   private readonly toaster = inject(RubyToaster);
-  protected readonly codeLength = signal(6);
   protected readonly demos = [demo('bare', 'Bare, default'), demo('lowered', 'Lowered well')];
-
-  protected readonly pending = computed(() => this.demos.some((demo) => demo.busy()));
+  protected readonly shortDemos = [demo('bare', 'Bare, default'), demo('lowered', 'Lowered well')];
 
   protected send(d: Demo): void {
     const resent = d.step() === 'code';

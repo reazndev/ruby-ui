@@ -157,11 +157,20 @@ export abstract class RubySliderBase<T> extends RubyFormControl<T> {
   host: { class: 'ruby-slider', '[style.--readout-x]': 'readoutX()' },
   template: `
     <div class="well" rubyShape rubyLayer="-1">
-      <div #track class="track" ngpSliderTrack (pointerdown)="pressTrack($event)">
+      <div
+        #track
+        class="track"
+        ngpSliderTrack
+        (pointerdown)="pressTrack($event)">
         <span class="readout" data-measure aria-hidden="true">
           <ruby-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
         </span>
-        <div class="fill" ngpSliderRange rubyShape rubyLayer="1" rubyPaint="primary">
+        <div
+          class="fill"
+          ngpSliderRange
+          rubyShape
+          rubyLayer="1"
+          rubyPaint="primary">
           <span class="readout" aria-hidden="true">
             <ruby-sliding-number [value]="value()" [direction]="scrubbing() ? 0 : undefined" [announce]="false" />
           </span>
@@ -228,8 +237,16 @@ export class RubySlider extends RubySliderBase<number> {
   },
   template: `
     <div class="well" rubyShape rubyLayer="-1">
-      <div #track class="track" ngpRangeSliderTrack (pointerdown)="pressTrack($event)">
-        <div class="fill" rubyShape rubyLayer="1" rubyPaint="primary"></div>
+      <div
+        #track
+        class="track"
+        ngpRangeSliderTrack
+        (pointerdown)="pressTrack($event)">
+        <div
+          class="fill"
+          rubyShape
+          rubyLayer="1"
+          rubyPaint="primary"></div>
         @for (end of ends; track end.index) {
           <span
             class="thumb"

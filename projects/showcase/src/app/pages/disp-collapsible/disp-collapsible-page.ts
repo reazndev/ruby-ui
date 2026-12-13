@@ -44,7 +44,11 @@ import { DISP_IMPORTS, DISP_STYLES } from '../disp-shared/disp';
           <ruby-switch [(checked)]="open">Open</ruby-switch>
           <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
-        <div rubyCollapsible class="demo" [(open)]="open" [disabled]="disabled()">
+        <div
+          rubyCollapsible
+          class="demo"
+          [(open)]="open"
+          [disabled]="disabled()">
           <button rubyCollapsibleTrigger>Advanced <ruby-icon class="ruby-chevron" [icon]="rubyChevronDown" /></button>
           <ruby-collapsible-content>
             <p class="m body">Retries, timeouts and the region used for new deploys.</p>

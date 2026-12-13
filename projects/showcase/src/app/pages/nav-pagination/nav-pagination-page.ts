@@ -1,64 +1,68 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyPagination } from '@reazndev/ruby-ui/navigation';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+
+const options = (values: number[]) => values.map((value) => ({ value, label: String(value) }));
 
 @Component({
   selector: 'sc-nav-pagination-page',
-  imports: [SC_KIT, RubyPagination, RubySegmented, RubySwitch, RubyToggle],
+  imports: [SC_KIT, RubyPagination, RubySelect, RubySwitch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Pagination" lede="The current page slides between numbers, all in one tray.">
-      <sc-section title="Interactive">
-        <div class="controls">
-          <ruby-segmented [value]="String(pageCount())" (valueChange)="pickCount($event)" aria-label="Page count">
-            <button rubyToggle="4">4 pages</button>
-            <button rubyToggle="12">12 pages</button>
-            <button rubyToggle="100">100 pages</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="String(size())" (valueChange)="pickSize($event)" aria-label="Slots">
-            <button rubyToggle="5">5 slots</button>
-            <button rubyToggle="7">7 slots</button>
-            <button rubyToggle="9">9 slots</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <ruby-pagination [pageCount]="pageCount()" [size]="size()" [disabled]="disabled()" [(page)]="page" />
-      </sc-section>
       <sc-section title="First page">
         <ruby-pagination [pageCount]="12" [page]="1" />
       </sc-section>
       <sc-section title="Last page">
         <ruby-pagination [pageCount]="12" [page]="12" />
       </sc-section>
-      <sc-section title="Five slots">
+      <sc-section title="Few pages">
+        <ruby-pagination [pageCount]="4" [page]="2" />
+      </sc-section>
+      <sc-section title="Many pages">
+        <ruby-pagination [pageCount]="100" [page]="42" />
+      </sc-section>
+      <sc-section title="Slots">
         <ruby-pagination [pageCount]="20" [page]="10" [size]="5" />
+        <ruby-pagination [pageCount]="20" [page]="10" [size]="9" />
       </sc-section>
       <sc-section title="Disabled">
         <ruby-pagination [pageCount]="12" [page]="3" disabled />
       </sc-section>
+
+      <sc-section title="Playground" [values]="{ pageCount: pageCount(), size: size(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">Pages <ruby-select
+            [options]="countOptions"
+            [value]="pageCount()"
+            (valueChange)="pageCount.set($event ?? 12)"
+            aria-label="Pages" /></label>
+          <label class="ctrl">Slots <ruby-select
+            [options]="sizeOptions"
+            [value]="size()"
+            (valueChange)="size.set($event ?? 7)"
+            aria-label="Slots" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
+        </div>
+        <ruby-pagination
+          [pageCount]="pageCount()"
+          [size]="size()"
+          [disabled]="disabled()"
+          [(page)]="page" />
+      </sc-section>
     </sc-page>
   `,
   styles: `
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; width: 100%; }
+    .ctrl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
   `,
 })
 export class NavPaginationPage {
-  protected readonly String = String;
   protected readonly pageCount = signal(12);
   protected readonly size = signal(7);
   protected readonly disabled = signal(false);
   protected readonly page = signal(3);
-
-  protected pickCount(value: string | null): void {
-    const n = Number(value);
-    if (!n) return;
-    this.pageCount.set(n);
-    if (this.page() > n) this.page.set(n);
-  }
-
-  protected pickSize(value: string | null): void {
-    const n = Number(value);
-    if (n >= 5) this.size.set(n);
-  }
+  protected readonly countOptions = options([4, 12, 100]);
+  protected readonly sizeOptions = options([5, 7, 9]);
 }

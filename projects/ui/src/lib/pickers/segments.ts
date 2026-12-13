@@ -113,7 +113,12 @@ export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: 
   },
   template: `
     @if (look() === 'thumb') {
-      <span class="ruby-segment-thumb" [rubyIndicator]="focusedEl()" rubyShape data-layer="1" data-paint="quiet"></span>
+      <span
+        class="ruby-segment-thumb"
+        [rubyIndicator]="focusedEl()"
+        rubyShape
+        data-layer="1"
+        data-paint="quiet"></span>
     }
     @for (spec of specs(); track spec.key; let i = $index) {
       <span
@@ -132,10 +137,10 @@ export function segmentKey(spec: RubySegmentSpec, value: number | null, buffer: 
         (focus)="focus(i)"
         (keydown)="key($event, i)"
         >@if (values()[i] === null) {<span>{{ spec.placeholder }}</span>} @else if (spec.names) {<ruby-content-swap
-            [key]="values()[i]"
-            [direction]="roll() ?? 1"
-            axis="y"
-            distance="0.7em"
+          [key]="values()[i]"
+          [direction]="roll() ?? 1"
+          axis="y"
+          distance="0.7em"
             >{{ text(spec, values()[i]) }}</ruby-content-swap
           >} @else {<ruby-sliding-number
             [value]="values()[i]!"

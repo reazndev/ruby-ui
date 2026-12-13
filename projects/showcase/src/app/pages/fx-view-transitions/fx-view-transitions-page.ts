@@ -1,8 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
-import { RUBY_SPEEDS, RubyMotion } from '@reazndev/ruby-ui';
-import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubyRouteTransition } from '@reazndev/ruby-ui/effects';
 import { filter, map } from 'rxjs';
 import { FX_IMPORTS } from '../fx-shared/fx';
@@ -16,7 +14,7 @@ const TABS = [
 
 @Component({
   selector: 'sc-fx-view-transitions-page',
-  imports: [FX_IMPORTS, RouterLink, RouterOutlet, RubyRouteTransition, RubySegmented, RubyToggle],
+  imports: [FX_IMPORTS, RouterLink, RouterOutlet, RubyRouteTransition],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="View transitions" lede="Route changes slide the way you travel; shared elements morph between pages.">
@@ -37,14 +35,6 @@ const TABS = [
           <div class="view" rubyRouteTransition><router-outlet /></div>
         </div>
       </sc-section>
-
-      <sc-section title="Speed. Instant and reduced motion skip the transition">
-        <ruby-segmented [value]="motion.speed()" (valueChange)="$event !== null && $event !== undefined && motion.setSpeed($event)" aria-label="Motion speed">
-          @for (s of speeds; track s.name; let i = $index) {
-            <button [rubyToggle]="i">{{ s.name }}</button>
-          }
-        </ruby-segmented>
-      </sc-section>
     </sc-page>
   `,
   styles: `
@@ -54,8 +44,6 @@ const TABS = [
   `,
 })
 export class FxViewTransitionsPage {
-  protected readonly motion = inject(RubyMotion);
-  protected readonly speeds = RUBY_SPEEDS;
   protected readonly tabs = TABS;
   private readonly router = inject(Router);
   private readonly url = toSignal(

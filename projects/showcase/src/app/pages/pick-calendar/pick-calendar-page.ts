@@ -1,8 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
-import { RubyCalendar, RubyCalendarView, RubyRangeCalendar } from '@reazndev/ruby-ui/pickers';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubyCalendar, RubyCalendarView, RubyPickOption, RubyRangeCalendar, RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 const today = new Date();
 const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
@@ -10,7 +11,7 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 @Component({
   selector: 'sc-pick-calendar-page',
-  imports: [SC_KIT, RubyCalendar, RubyRangeCalendar, DatePipe, RubySegmented, RubyToggle, RubySwitch],
+  imports: [SC_KIT, RubyCalendar, RubyRangeCalendar, DatePipe, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Calendar" lede="Months slide the way you travel. Today has a dot.">
@@ -29,24 +30,8 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-segmented [value]="view()" (valueChange)="view.set($event ?? 'month')" aria-label="View">
-            <button rubyToggle="month">Month</button>
-            <button rubyToggle="week">Week</button>
-          </ruby-segmented>
-          <ruby-segmented [value]="firstDay()" (valueChange)="firstDay.set($event ?? 1)" aria-label="Week starts on">
-            <button [rubyToggle]="1">Monday</button>
-            <button [rubyToggle]="7">Sunday</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <ruby-calendar [view]="view()" [firstDayOfWeek]="firstDay()" [disabled]="disabled()" [(date)]="tweaked" />
-            <ruby-range-calendar [firstDayOfWeek]="firstDay()" [disabled]="disabled()" [(startDate)]="from" [(endDate)]="to" />
-          </div>
-        </div>
+      <sc-section title="Week starts on Sunday">
+        <ruby-calendar [firstDayOfWeek]="7" [(date)]="sunday" />
       </sc-section>
 
       <sc-section title="Range">
@@ -61,10 +46,32 @@ const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
           <ruby-calendar [dateDisabled]="weekend" [min]="min" [(date)]="workday" />
           <p class="note">Weekdays from yesterday on</p>
         </div>
-        <div class="col">
-          <ruby-calendar disabled [date]="month()" />
-          <p class="note">Disabled</p>
+      </sc-section>
+
+      <sc-section title="Disabled">
+        <ruby-calendar disabled [date]="month()" />
+        <ruby-range-calendar disabled [startDate]="from()" [endDate]="to()" />
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ view: view(), firstDay: firstDay(), disabled: disabled() }">
+        <div class="controls">
+          <label class="ctrl">View <ruby-select
+            [options]="viewOptions"
+            [value]="view()"
+            (valueChange)="view.set($event ?? 'month')"
+            aria-label="View" /></label>
+          <label class="ctrl">First day <ruby-select
+            [options]="dayOptions"
+            [value]="firstDay()"
+            (valueChange)="firstDay.set($event ?? 1)"
+            aria-label="Week starts on" /></label>
+          <ruby-switch [(checked)]="disabled">Disabled</ruby-switch>
         </div>
+        <ruby-calendar
+          [view]="view()"
+          [firstDayOfWeek]="firstDay()"
+          [disabled]="disabled()"
+          [(date)]="tweaked" />
       </sc-section>
     </sc-page>
   `,
@@ -79,6 +86,9 @@ export class PickCalendarPage {
   protected readonly weekend = weekend;
   protected readonly min = day(-1);
 
+  protected readonly sunday = signal<Date | undefined>(day(0));
+  protected readonly viewOptions = pickOptions<RubyCalendarView>(['month', 'week']);
+  protected readonly dayOptions: RubyPickOption<1 | 7>[] = [{ value: 1, label: 'Monday' }, { value: 7, label: 'Sunday' }];
   protected readonly tweaked = signal<Date | undefined>(day(0));
   protected readonly view = signal<RubyCalendarView>('month');
   protected readonly firstDay = signal<1 | 7>(1);

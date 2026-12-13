@@ -14,7 +14,13 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
       <span class="cover" rubyShape><img rubyShapeClip [src]="'sig/cover-' + (i + 2) + '.jpg'" alt="" /></span>
       <div class="foot">
         <b>Ruby Labs</b>
-        <button rubyIconButton round size="sm" [icon]="replayIcon" aria-label="Replay" (click)="replay(pre)"></button>
+        <button
+          rubyIconButton
+          round
+          size="sm"
+          [icon]="replayIcon"
+          aria-label="Replay"
+          (click)="replay(pre)"></button>
       </div>
     </ng-template>
 
@@ -29,6 +35,17 @@ import { SHOW2_IMPORTS } from '../show2-shared/show2';
               </div>
             </sc-version>
           }
+        </sc-versions>
+      </sc-section>
+
+      <sc-section title="Rising fill">
+        <sc-versions>
+          <sc-version name="rise" label="Rising fill">
+            <div class="page" rubyShape rubyLayer="-1">
+              <ng-container *ngTemplateOutlet="mock; context: { $implicit: pre, i: 2 }" />
+              <ruby-counter-preloader #pre rubyShapeClip variant="rise" />
+            </div>
+          </sc-version>
         </sc-versions>
       </sc-section>
     </sc-page>
@@ -70,7 +87,6 @@ export class Show2PreloadersPage {
   protected readonly counters: { label: string; variant: RubyCounterPreloaderVariant }[] = [
     { label: 'Corner count (default)', variant: 'corner' },
     { label: 'Ring iris', variant: 'ring' },
-    { label: 'Rising fill', variant: 'rise' },
   ];
 
   protected replay(pre: RubyPreloader): void {

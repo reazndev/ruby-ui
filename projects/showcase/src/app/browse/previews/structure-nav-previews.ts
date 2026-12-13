@@ -101,7 +101,13 @@ export class NavMenuPreview {
       <span rubySidebarHeader class="brand">Ruby Labs</span>
       <ruby-sidebar-section>
         @for (i of items; track i.label) {
-          <button rubySidebarItem [label]="i.label" [icon]="i.icon" [badge]="i.badge" [active]="active() === i.label" (click)="active.set(i.label)"></button>
+          <button
+            rubySidebarItem
+            [label]="i.label"
+            [icon]="i.icon"
+            [badge]="i.badge"
+            [active]="active() === i.label"
+            (click)="active.set(i.label)"></button>
         }
       </ruby-sidebar-section>
       <div rubySidebarMain class="main">

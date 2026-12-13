@@ -31,7 +31,11 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
     @if (label()) {
       <span class="app-stat-label">{{ label() }}</span>
     }
-    <ruby-sliding-number class="app-stat-value" [value]="value()" [format]="format()" [locale]="locale()" />
+    <ruby-sliding-number
+      class="app-stat-value"
+      [value]="value()"
+      [format]="format()"
+      [locale]="locale()" />
     @if (trend() !== undefined) {
       <span class="app-stat-trend" [attr.data-good]="good()" [attr.data-dir]="direction()">
         <ruby-icon [icon]="arrow" />
@@ -39,7 +43,11 @@ const PERCENT: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDig
       </span>
     }
     @if (goal() !== undefined) {
-      <ruby-progress class="app-stat-goal" [value]="value()" [max]="goal()!" aria-label="Goal" />
+      <ruby-progress
+        class="app-stat-goal"
+        [value]="value()"
+        [max]="goal()!"
+        aria-label="Goal" />
       <span class="app-stat-goal-label">Goal {{ goalText() }}</span>
     }
     <ng-content />

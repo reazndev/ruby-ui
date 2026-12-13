@@ -73,7 +73,15 @@ export class RubyAfter {}
       <div class="ruby-compare-layer ruby-compare-before" [rubyShape]="kind" [rubyShapeTarget]="grip">
         <div class="ruby-compare-media" rubyShapeClip><ng-content select="[rubyBefore]" /></div>
       </div>
-      <span #grip class="ruby-compare-handle" ngpSliderThumb rubyInteractive rubyShape rubyLayer="1" rubyPaint="control" [attr.aria-label]="label()">
+      <span
+        #grip
+        class="ruby-compare-handle"
+        ngpSliderThumb
+        rubyInteractive
+        rubyShape
+        rubyLayer="1"
+        rubyPaint="control"
+        [attr.aria-label]="label()">
         <ruby-icon [icon]="gripIcon" />
       </span>
     </div>

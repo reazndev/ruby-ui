@@ -44,7 +44,7 @@ import { injectRubyLabels } from '../services/labels';
       (ngpComboboxValueChange)="pick($event)"
       (ngpComboboxOpenChange)="opened($event)"
       [ngpComboboxDisabled]="isDisabled()"
-      [ngpComboboxDropdownPlacement]="placement"
+      [ngpComboboxDropdownPlacement]="placement()"
       [ngpComboboxDropdownOffset]="offset"
     >
       <ruby-icon [icon]="searchIcon" />
@@ -60,13 +60,26 @@ import { injectRubyLabels } from '../services/labels';
         (click)="cb.openDropdown()"
         (keydown.enter)="enter(cb)"
       />
-      <button ngpComboboxButton type="button" class="ruby-combo-button" rubyInteractive tabindex="-1" [attr.aria-label]="labels.showSuggestions">
+      <button
+        ngpComboboxButton
+        type="button"
+        class="ruby-combo-button"
+        rubyInteractive
+        tabindex="-1"
+        [attr.aria-label]="labels.showSuggestions">
         <ruby-icon [icon]="chevrons" />
       </button>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
-        <div rubyComboPanel [rubyShape]="cup" rubyLayer="-2" [combo]="cb" [rows]="rows()" [loading]="loading()"
-          [selection]="[value()]" [query]="query()">
+        <div
+          rubyComboPanel
+          [rubyShape]="cup"
+          rubyLayer="-2"
+          [combo]="cb"
+          [rows]="rows()"
+          [loading]="loading()"
+          [selection]="[value()]"
+          [query]="query()">
         </div>
       </div>
     </ruby-field>

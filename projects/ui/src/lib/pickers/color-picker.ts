@@ -12,6 +12,7 @@ import {
   model,
   signal,
 } from '@angular/core';
+import type { NgpPlacement } from 'ng-primitives/portal';
 import {
   Color,
   NgpColorArea,
@@ -85,25 +86,45 @@ const parse = (hex: string) => {
   template: `
     <ng-template #panel>
       <!-- The popover portals the panel out of the host, so it sets the color variable itself. -->
-      <div class="ruby-color-panel" [style.--ruby-color]="value()" ngpColorPicker [ngpColorPickerValue]="color()" (ngpColorPickerValueChange)="set($event)">
+      <div
+        class="ruby-color-panel"
+        [style.--ruby-color]="value()"
+        ngpColorPicker
+        [ngpColorPickerValue]="color()"
+        (ngpColorPickerValueChange)="set($event)">
         <div class="ruby-color-mixer" [attr.data-open]="look() !== 'swatches' || custom() ? '' : null" [inert]="look() === 'swatches' && !custom()">
           <div class="ruby-color-mixer-clip">
             <div class="ruby-color-area" ngpColorArea [attr.aria-label]="labels.colorArea">
               <span class="ruby-color-thumb" ngpColorAreaThumb></span>
             </div>
-            <div class="ruby-color-slider" ngpColorSlider ngpColorSliderChannel="hue" [attr.aria-label]="labels.hue">
+            <div
+              class="ruby-color-slider"
+              ngpColorSlider
+              ngpColorSliderChannel="hue"
+              [attr.aria-label]="labels.hue">
               <div class="ruby-color-track" ngpColorSliderTrack></div>
               <span class="ruby-color-thumb" ngpColorSliderThumb></span>
             </div>
             <ruby-field class="ruby-color-hex">
               <span class="ruby-color-dot" aria-hidden="true"></span>
-              <input ngpColorField class="ruby-input" [attr.aria-label]="labels.hexColor" spellcheck="false" (keydown.enter)="redrawField($event)" />
+              <input
+                ngpColorField
+                class="ruby-input"
+                [attr.aria-label]="labels.hexColor"
+                spellcheck="false"
+                (keydown.enter)="redrawField($event)" />
             </ruby-field>
           </div>
         </div>
         <div class="ruby-color-swatches" ngpColorSwatchPicker [attr.aria-label]="labels.swatches">
           @for (c of swatchColors(); track c.hex) {
-            <button type="button" class="ruby-color-swatch" rubyInteractive [ngpColorSwatchPickerItem]="c.color" [style.--swatch]="c.hex"></button>
+            <button
+              type="button"
+              class="ruby-color-swatch"
+              rubyInteractive
+              [ngpColorSwatchPickerItem]="c.color"
+              [attr.aria-label]="c.hex"
+              [style.--swatch]="c.hex"></button>
           }
           @if (look() === 'swatches') {
             <button
@@ -122,7 +143,15 @@ const parse = (hex: string) => {
     </ng-template>
 
     @if (look() === 'popover') {
-      <button type="button" class="ruby-color-trigger" rubyShape rubyInteractive rubyLayer="-1" [attr.aria-label]="labels.colorValue(code().join(''))" [rubyPopoverTrigger]="pop" rubyPopoverTriggerPlacement="bottom-start">
+      <button
+        type="button"
+        class="ruby-color-trigger"
+        rubyShape
+        rubyInteractive
+        rubyLayer="-1"
+        [attr.aria-label]="labels.colorValue(code().join(''))"
+        [rubyPopoverTrigger]="pop"
+        [rubyPopoverTriggerPlacement]="placement()">
         <span class="ruby-color-dot" aria-hidden="true"></span>
         <span class="ruby-color-code" aria-hidden="true">@for (ch of code(); track $index) {<span>{{ ch }}</span>}</span>
       </button>
@@ -139,6 +168,8 @@ export class RubyColorPicker {
   protected readonly labels = injectRubyLabels();
   readonly value = model('#a50f18');
   readonly look = input<RubyColorPickerLook>('popover');
+  /** Where the palette opens: a side, plus `-start` or `-end` to align it there (centred without). */
+  readonly placement = input<NgpPlacement>('bottom-start');
   readonly swatches = input<readonly string[]>(SWATCHES);
 
   protected readonly plus = rubyPlus;

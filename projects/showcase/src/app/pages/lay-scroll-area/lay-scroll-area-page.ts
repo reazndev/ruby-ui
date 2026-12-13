@@ -1,8 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
 import { RubyChip } from '@reazndev/ruby-ui/display';
 import { RubyCard, RubyScrollArea, RubyScrollEdge, RubySurface } from '@reazndev/ruby-ui/layout';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 import { LAY_IMPORTS, LAY_STYLES } from '../lay-shared/lay';
 
 const ROWS = [
@@ -12,7 +14,7 @@ const ROWS = [
 
 @Component({
   selector: 'sc-lay-scroll-area-page',
-  imports: [LAY_IMPORTS, NgTemplateOutlet, RubyScrollArea, RubyCard, RubyChip, RubySurface, RubySegmented, RubySwitch, RubyToggle],
+  imports: [LAY_IMPORTS, NgTemplateOutlet, RubyScrollArea, RubyCard, RubyChip, RubySurface, RubySwitch, RubySelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ng-template #list let-rows>
@@ -23,44 +25,48 @@ const ROWS = [
 
     <sc-page title="Scroll area" lede="The thumb shows while you scroll; edges fade where there is more.">
       <sc-versions>
-        @for (v of versions; track v.edge) {
-          <sc-version [name]="v.name" [label]="v.label">
-            <ruby-card class="demo box">
-              <ruby-scroll-area class="area" [edge]="v.edge">
-                <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
-              </ruby-scroll-area>
-            </ruby-card>
-          </sc-version>
-        }
+        <sc-version name="Edge fade" label="default">
+          <ruby-card class="demo box">
+            <ruby-scroll-area class="area">
+              <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+            </ruby-scroll-area>
+          </ruby-card>
+        </sc-version>
       </sc-versions>
 
+      <sc-section title="Blur edge">
+        <ruby-card class="demo box">
+          <ruby-scroll-area class="area" edge="blur">
+            <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+          </ruby-scroll-area>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Plain">
+        <ruby-card class="demo box">
+          <ruby-scroll-area class="area" edge="none">
+            <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+          </ruby-scroll-area>
+        </ruby-card>
+      </sc-section>
+
       <sc-section title="On every layer">
-        <div class="controls">
-          <ruby-segmented [value]="edge()" (valueChange)="edge.set($event ?? 'fade')" aria-label="edge">
-            @for (v of versions; track v.edge) {
-              <button [rubyToggle]="v.edge">{{ v.name }}</button>
-            }
-          </ruby-segmented>
-          <ruby-switch [(checked)]="focusable">Tab stop</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="layers">
-            @for (l of layers; track l.n) {
-              <figure>
-                <div class="layer" [rubySurface]="l.n">
-                  <ruby-scroll-area class="small" [edge]="edge()" [focusable]="focusable()">
-                    <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
-                  </ruby-scroll-area>
-                </div>
-                <figcaption class="s">{{ l.name }}</figcaption>
-              </figure>
-            }
-          </div>
+        <div class="layers">
+          @for (l of layers; track l.n) {
+            <figure>
+              <div class="layer" [rubySurface]="l.n">
+                <ruby-scroll-area class="small">
+                  <ng-container *ngTemplateOutlet="list; context: { $implicit: rows }" />
+                </ruby-scroll-area>
+              </div>
+              <figcaption class="s">{{ l.name }}</figcaption>
+            </figure>
+          }
         </div>
       </sc-section>
 
       <sc-section title="Horizontal">
-        <ruby-scroll-area orientation="horizontal" class="h" [edge]="edge()">
+        <ruby-scroll-area orientation="horizontal" class="h">
           <div class="chips">
             @for (r of rows; track r.n) {
               <ruby-chip variant="sunken">{{ r.title }}</ruby-chip>
@@ -71,8 +77,26 @@ const ROWS = [
 
       <sc-section title="Fits, no fade">
         <ruby-card class="demo box">
-          <ruby-scroll-area class="fit" [edge]="edge()">
+          <ruby-scroll-area class="fit">
             <ng-container *ngTemplateOutlet="list; context: { $implicit: rows.slice(0, 3) }" />
+          </ruby-scroll-area>
+        </ruby-card>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ edge: edge(), focusable: focusable() }">
+        <div class="controls">
+          <label class="ctrl">Edge <ruby-select
+            [options]="edgeOptions"
+            [value]="edge()"
+            (valueChange)="edge.set($event ?? 'fade')"
+            aria-label="Edge" /></label>
+          <ruby-switch [(checked)]="focusable">Focusable</ruby-switch>
+        </div>
+        <ruby-card class="demo box">
+          <ruby-scroll-area class="area" [edge]="edge()" [focusable]="focusable()">
+            @for (r of rows; track r.n) {
+              <div class="r"><span>{{ r.title }}</span><span class="s">{{ r.n }}</span></div>
+            }
           </ruby-scroll-area>
         </ruby-card>
       </sc-section>
@@ -86,7 +110,6 @@ const ROWS = [
       .fit { border-radius: 14px; }
       .r { display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0 12px; font-size: 14px; }
       .r + .r { border-top: 1px solid var(--row-line); }
-      .tweak { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; }
       .layers { align-self: stretch; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
       figure { display: grid; gap: 6px; justify-items: center; margin: 0; }
       .layer { box-sizing: border-box; width: 100%; padding: 6px; }
@@ -97,11 +120,6 @@ const ROWS = [
   ],
 })
 export class LayScrollAreaPage {
-  protected readonly versions: { name: string; label: string; edge: RubyScrollEdge }[] = [
-    { name: 'Edge fade', label: 'default', edge: 'fade' },
-    { name: 'Blur edge', label: 'edge="blur"', edge: 'blur' },
-    { name: 'Plain', label: 'edge="none"', edge: 'none' },
-  ];
   protected readonly layers = [
     { n: -2, name: 'Well' },
     { n: -1, name: 'Card' },
@@ -109,6 +127,7 @@ export class LayScrollAreaPage {
     { n: 1, name: 'Float' },
   ];
   protected readonly rows = ROWS;
+  protected readonly edgeOptions = pickOptions<RubyScrollEdge>(['fade', 'blur', 'none']);
   protected readonly edge = signal<RubyScrollEdge>('fade');
   protected readonly focusable = signal(true);
 }

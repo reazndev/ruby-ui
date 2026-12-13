@@ -199,10 +199,23 @@ const PHOTOS = ['demo/pixel-dunes.jpg', 'demo/pixel-orbs.jpg', 'demo/pixel-ring.
   imports: [RubyAspectFrame, RubyIconButton, RubyLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ruby-aspect-frame rubyLayout [ratio]="ratio()" [shape]="notched() ? notch : undefined" [shapeTarget]="notched() ? open : null">
+    <ruby-aspect-frame
+      rubyLayout
+      [ratio]="ratio()"
+      [shape]="notched() ? notch : undefined"
+      [shapeTarget]="notched() ? open : null">
       <img [src]="photo()" alt="" />
-      <span #open rubyFrameAction class="act" [class.on]="notched()">
-        <button rubyIconButton round variant="float" [icon]="expand" aria-label="Open"></button>
+      <span
+        #open
+        rubyFrameAction
+        class="act"
+        [class.on]="notched()">
+        <button
+          rubyIconButton
+          round
+          variant="float"
+          [icon]="expand"
+          aria-label="Open"></button>
       </span>
     </ruby-aspect-frame>
   `,

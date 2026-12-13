@@ -20,7 +20,11 @@ const MEDIA = ':host { position: absolute; inset: 0; } figure { position: absolu
   selector: 'sc-dither-preview',
   imports: [RubyDither],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<figure [rubyDither]="algorithm()"><img src="demo/pixel-orbs.jpg" alt="" width="960" height="640" /></figure>`,
+  template: `<figure [rubyDither]="algorithm()"><img
+  src="demo/pixel-orbs.jpg"
+  alt=""
+  width="960"
+  height="640" /></figure>`,
   styles: MEDIA,
 })
 export class DitherPreview {
@@ -36,7 +40,11 @@ export class DitherPreview {
   selector: 'sc-ascii-preview',
   imports: [RubyAscii],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<figure rubyAscii [cell]="look().cell" [color]="look().color"><img src="demo/pixel-dunes.jpg" alt="" width="960" height="640" /></figure>`,
+  template: `<figure rubyAscii [cell]="look().cell" [color]="look().color"><img
+  src="demo/pixel-dunes.jpg"
+  alt=""
+  width="960"
+  height="640" /></figure>`,
   styles: MEDIA + ' figure { font-family: var(--font-ascii); }',
 })
 export class AsciiPreview {
@@ -60,7 +68,14 @@ export class AsciiPreview {
   template: `
     <ruby-field rubySearch>
       <ruby-icon [icon]="searchIcon" />
-      <input #search rubyInput type="search" placeholder="Type a command" aria-label="Command" [value]="query()" (input)="query.set(search.value)" />
+      <input
+        #search
+        rubyInput
+        type="search"
+        placeholder="Type a command"
+        aria-label="Command"
+        [value]="query()"
+        (input)="query.set(search.value)" />
       <ruby-kbd keys="mod+k" />
     </ruby-field>
     <ruby-listbox [options]="matches()" [value]="[picked()]" aria-label="Commands" />

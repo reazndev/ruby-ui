@@ -14,7 +14,11 @@ import { RubyShape } from '../foundations/shape';
     '[attr.data-indeterminate]': 'indeterminate() ? "" : null',
   },
   template: `
-    <svg class="mark" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+    <svg
+      class="mark"
+      viewBox="0 0 18 18"
+      aria-hidden="true"
+      focusable="false">
       <path class="tick" pathLength="1" d="M5 9.3 7.6 11.9 13 6.2" />
       <path class="dash" pathLength="1" d="M5.5 9h7" />
     </svg>

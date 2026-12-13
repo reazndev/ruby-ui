@@ -44,12 +44,28 @@
           (keydown)="keydown($event)"
         />
         <ruby-kbd class="ruby-cmd-esc" keys="esc" />
-        <button rubyIconButton class="ruby-cmd-close" size="lg" [icon]="icons.close" [aria-label]="labels.close" (click)="close()"></button>
+        <button
+          rubyIconButton
+          class="ruby-cmd-close"
+          size="lg"
+          [icon]="icons.close"
+          [aria-label]="labels.close"
+          (click)="close()"></button>
       </div>
 
       <!-- The field drives the list (active descendant), so the scrolling list is not a tab stop. -->
-      <div class="ruby-cmd-list" rubyAnimateHeight role="listbox" tabindex="-1" [id]="listId" [attr.aria-label]="labels.commandList">
-        <ruby-content-swap class="ruby-cmd-pages" [key]="stack().length" [direction]="direction()" distance="32px">
+      <div
+        class="ruby-cmd-list"
+        rubyAnimateHeight
+        role="listbox"
+        tabindex="-1"
+        [id]="listId"
+        [attr.aria-label]="labels.commandList">
+        <ruby-content-swap
+          class="ruby-cmd-pages"
+          [key]="stack().length"
+          [direction]="direction()"
+          distance="32px">
           <!-- One list per page, so its highlight snaps onto the new page instead of sliding over. -->
           @for (page of [{ depth: stack().length }]; track page.depth) {
             <ruby-option-list class="ruby-cmd-options" [active]="activeOption()?.id" (activate)="activate($event)">

@@ -3,6 +3,7 @@ const eslint = require('@eslint/js');
 const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
+const local = require('./tools/eslint/attributes-per-line');
 
 const selectors = (prefix) => ({
   '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix, style: 'camelCase' }],
@@ -54,7 +55,10 @@ module.exports = defineConfig([
   {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
+    plugins: { local },
     rules: {
+      // Up to three attributes read fine on one line; past that, one per line.
+      'local/attributes-per-line': ['error', { max: 3 }],
       '@angular-eslint/template/prefer-control-flow': 'error',
       '@angular-eslint/template/prefer-self-closing-tags': 'error',
       // ruby-form-field links rubyLabel to its control at runtime (ng-primitives form field).

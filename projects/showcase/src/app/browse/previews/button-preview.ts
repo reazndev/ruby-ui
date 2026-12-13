@@ -7,7 +7,12 @@ import { rubyCheck, rubyPlus } from '@reazndev/ruby-ui/icons';
   imports: [RubyButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button rubyButton variant="primary" (click)="deploy()" [icon]="done() ? check : plus" [loading]="loading()">
+    <button
+      rubyButton
+      variant="primary"
+      (click)="deploy()"
+      [icon]="done() ? check : plus"
+      [loading]="loading()">
       {{ done() ? 'Deployed' : 'Deploy' }}
     </button>
   `,

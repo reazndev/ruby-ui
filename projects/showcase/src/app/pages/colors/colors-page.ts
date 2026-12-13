@@ -22,8 +22,17 @@ const STATUS = [
         <div class="status">
           @for (s of status; track s.role) {
             <div class="pair">
-              <span rubyShape class="pill solid" [style.--c]="'var(--' + s.role + ')'" [style.--on]="'var(--' + s.role + '-on)'">{{ s.label }}</span>
-              <span rubyShape class="pill tint" [style.--c]="'var(--' + s.role + '-bg)'" [style.--on]="'var(--' + s.role + '-fg)'" [style.--line]="'var(--' + s.role + '-line)'">{{ s.label }}</span>
+              <span
+                rubyShape
+                class="pill solid"
+                [style.--c]="'var(--' + s.role + ')'"
+                [style.--on]="'var(--' + s.role + '-on)'">{{ s.label }}</span>
+              <span
+                rubyShape
+                class="pill tint"
+                [style.--c]="'var(--' + s.role + '-bg)'"
+                [style.--on]="'var(--' + s.role + '-fg)'"
+                [style.--line]="'var(--' + s.role + '-line)'">{{ s.label }}</span>
             </div>
           }
           <div class="pair brand">

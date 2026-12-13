@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RubyButton } from '@reazndev/ruby-ui/actions';
 import { RubySegmented, RubyToggle } from '@reazndev/ruby-ui/choice';
 import { RubySortableItem, RubySortableList, RubySortableLook } from '@reazndev/ruby-ui/data';
 import { SC_KIT } from '../../kit/kit';
@@ -19,7 +18,7 @@ const TASKS: Task[] = [
 
 @Component({
   selector: 'sc-data-sortable-list-page',
-  imports: [SC_KIT, RubyButton, RubySortableList, RubySortableItem, RubySegmented, RubyToggle],
+  imports: [SC_KIT, RubySortableList, RubySortableItem, RubySegmented, RubyToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sc-page title="Sortable list" lede="Drag the grip, or focus it and use the arrows, Home and End.">
@@ -30,26 +29,40 @@ const TASKS: Task[] = [
           </ruby-sortable-list>
         </sc-version>
         <sc-version name="Tray rows" label='look="rows"'>
-          <ruby-sortable-list class="demo" look="rows" [(items)]="b" [label]="title">
+          <ruby-sortable-list
+            class="demo"
+            look="rows"
+            [(items)]="b"
+            [label]="title">
             <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
           </ruby-sortable-list>
         </sc-version>
       </sc-versions>
 
-      <sc-section title="Try it">
+      <sc-section title="Empty">
+        <ruby-sortable-list class="demo" [(items)]="none" [label]="title">
+          <ng-template rubySortableItem let-t>{{ t.title }}</ng-template>
+        </ruby-sortable-list>
+      </sc-section>
+
+      <sc-section title="One item">
+        <ruby-sortable-list class="demo" [(items)]="one" [label]="title">
+          <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
+        </ruby-sortable-list>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ look: look() }">
         <div class="controls">
           <ruby-segmented [value]="look()" (valueChange)="look.set($event ?? 'cards')" aria-label="Look">
             <button rubyToggle="cards">Cards</button>
             <button rubyToggle="rows">Rows</button>
           </ruby-segmented>
-          <ruby-segmented [value]="count()" (valueChange)="setCount($event ?? 4)" aria-label="Items">
-            <button [rubyToggle]="0">None</button>
-            <button [rubyToggle]="1">One</button>
-            <button [rubyToggle]="5">Five</button>
-          </ruby-segmented>
-          <button rubyButton size="sm" (click)="reverse()">Reverse</button>
         </div>
-        <ruby-sortable-list class="demo" [look]="look()" [(items)]="c" [label]="title">
+        <ruby-sortable-list
+          class="demo"
+          [look]="look()"
+          [(items)]="c"
+          [label]="title">
           <ng-template rubySortableItem let-t><span class="row">{{ t.title }}<span class="due">{{ t.due }}</span></span></ng-template>
         </ruby-sortable-list>
       </sc-section>
@@ -67,15 +80,7 @@ export class DataSortableListPage {
   protected readonly b = signal(TASKS.slice(0, 4));
   protected readonly c = signal([...TASKS]);
   protected readonly look = signal<RubySortableLook>('cards');
-  protected readonly count = signal(5);
+  protected readonly none = signal<Task[]>([]);
+  protected readonly one = signal(TASKS.slice(0, 1));
   protected readonly title = (t: Task) => t.title;
-
-  protected reverse(): void {
-    this.c.update((items) => [...items].reverse());
-  }
-
-  protected setCount(count: number): void {
-    this.count.set(count);
-    this.c.set(TASKS.slice(0, count));
-  }
 }

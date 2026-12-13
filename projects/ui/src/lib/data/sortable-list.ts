@@ -69,9 +69,17 @@ export class RubySortableItem<T = unknown> {
     @if (!items().length) {
       <ng-content select="ruby-empty-state"><ruby-empty-state [icon]="emptyIcon" [text]="labels.nothingToSort" /></ng-content>
     } @else {
-      <div class="ruby-sortable-list" cdkDropList cdkDropListLockAxis="y" (cdkDropListDropped)="drop($event)">
+      <div
+        class="ruby-sortable-list"
+        cdkDropList
+        cdkDropListLockAxis="y"
+        (cdkDropListDropped)="drop($event)">
         @if (look() === 'rows') {
-          <span class="ruby-sortable-tray" rubyShape rubyLayer="-1" aria-hidden="true"></span>
+          <span
+            class="ruby-sortable-tray"
+            rubyShape
+            rubyLayer="-1"
+            aria-hidden="true"></span>
         }
         @for (item of items(); track item; let i = $index) {
           <div
@@ -84,7 +92,12 @@ export class RubySortableItem<T = unknown> {
             (cdkDragEnded)="pickup = null"
           >
             @if (look() === 'cards') {
-              <span class="ruby-sortable-card" rubyShape rubyLayer="1" rubyPaint="control" aria-hidden="true"></span>
+              <span
+                class="ruby-sortable-card"
+                rubyShape
+                rubyLayer="1"
+                rubyPaint="control"
+                aria-hidden="true"></span>
             }
             <button
               type="button"

@@ -25,7 +25,11 @@ export type RubyButtonGroupVariant = Extract<RubyButtonVariant, 'primary' | 'sec
     '[attr.data-variant]': 'variant()',
   },
   template: `
-    <span class="ruby-btn-group-surface" rubyShape data-layer="1" [attr.data-paint]="paint()">
+    <span
+      class="ruby-btn-group-surface"
+      rubyShape
+      data-layer="1"
+      [attr.data-paint]="paint()">
       <ng-content />
     </span>
   `,

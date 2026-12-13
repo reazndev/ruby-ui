@@ -61,11 +61,30 @@ const cornerKind: ShapeKind = (ctx) => {
   host: { class: 'ruby-morph-popover', '[attr.data-variant]': 'variant()' },
   template: `
     @if (variant() === 'pill') {
-      <button #trigger rubyButton class="ruby-mp-trigger" [icon]="icon()" aria-haspopup="dialog" [attr.aria-expanded]="open()" [class.ruby-mp-away]="layer.shown()" (click)="open.set(true)">
+      <button
+        #trigger
+        rubyButton
+        class="ruby-mp-trigger"
+        [icon]="icon()"
+        aria-haspopup="dialog"
+        [attr.aria-expanded]="open()"
+        [class.ruby-mp-away]="layer.shown()"
+        (click)="open.set(true)">
         {{ label() }}
       </button>
     } @else {
-      <button #trigger rubyIconButton round variant="primary" class="ruby-mp-trigger" [icon]="icon()" [aria-label]="label()" aria-haspopup="dialog" [attr.aria-expanded]="open()" [class.ruby-mp-away]="layer.shown()" (click)="open.set(true)"></button>
+      <button
+        #trigger
+        rubyIconButton
+        round
+        variant="primary"
+        class="ruby-mp-trigger"
+        [icon]="icon()"
+        [aria-label]="label()"
+        aria-haspopup="dialog"
+        [attr.aria-expanded]="open()"
+        [class.ruby-mp-away]="layer.shown()"
+        (click)="open.set(true)"></button>
     }
 
     <ng-template #card>
@@ -92,7 +111,14 @@ const cornerKind: ShapeKind = (ctx) => {
           </div>
         </div>
         @if (variant() === 'corner') {
-          <button rubyIconButton round variant="primary" class="ruby-mp-close" [icon]="closeIcon()" [aria-label]="labels.close" (click)="open.set(false)"></button>
+          <button
+            rubyIconButton
+            round
+            variant="primary"
+            class="ruby-mp-close"
+            [icon]="closeIcon()"
+            [aria-label]="labels.close"
+            (click)="open.set(false)"></button>
         }
       </div>
     </ng-template>

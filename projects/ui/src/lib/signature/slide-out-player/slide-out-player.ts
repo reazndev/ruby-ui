@@ -36,7 +36,12 @@ export type RubySlideOutPlayerPaint = 'primary' | 'control';
   imports: [RubyShape, RubyIconButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div #track class="track" rubyShape data-layer="-1" aria-hidden="true">
+    <div
+      #track
+      class="track"
+      rubyShape
+      data-layer="-1"
+      aria-hidden="true">
       <div class="content">
         <span class="bar"><span class="fill" [style.--p]="progress()"></span></span>
         @if (time()) {

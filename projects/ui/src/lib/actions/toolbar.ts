@@ -91,7 +91,11 @@ export type RubyBarSurface = 'well' | 'none';
   selector: 'ruby-toolbar',
   imports: [RubyFuse, RubyToolbarTip],
   template: `
-    <ruby-fuse [items]="itemSelector" [on]="raisedSelector" [maxGap]="1" paint="quiet" />
+    <ruby-fuse
+      [items]="itemSelector"
+      [on]="raisedSelector"
+      [maxGap]="1"
+      paint="quiet" />
     <ng-content />
     @if (tooltips()) {
       <ruby-toolbar-tip />

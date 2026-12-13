@@ -30,11 +30,25 @@ export function rangeFraction(value: number | null, min: number, max: number): n
     @switch (variant()) {
       @case ('ring') {
         <svg class="ruby-progress-ring" viewBox="0 0 48 48" aria-hidden="true">
-          <circle class="ruby-ring-track" cx="24" cy="24" r="20" pathLength="100" />
-          <circle class="ruby-ring-fill" cx="24" cy="24" r="20" pathLength="100" />
+          <circle
+            class="ruby-ring-track"
+            cx="24"
+            cy="24"
+            r="20"
+            pathLength="100" />
+          <circle
+            class="ruby-ring-fill"
+            cx="24"
+            cy="24"
+            r="20"
+            pathLength="100" />
         </svg>
         @if (showValue() && fraction() !== null) {
-          <ruby-sliding-number class="ruby-progress-value" [value]="fraction()!" [format]="percent" aria-hidden="true" />
+          <ruby-sliding-number
+            class="ruby-progress-value"
+            [value]="fraction()!"
+            [format]="percent"
+            aria-hidden="true" />
         }
       }
       @default {

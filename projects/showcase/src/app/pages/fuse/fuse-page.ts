@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, ElementRef, computed, input, signal, viewChildren } from '@angular/core';
 import {
   RubyFuse,
   RubyFuseOrientation,
@@ -7,9 +7,10 @@ import {
   RubyLayer,
   RubyShape,
 } from '@reazndev/ruby-ui';
-import { RubyButton } from '@reazndev/ruby-ui/actions';
-import { RubySegmented, RubySwitch, RubyToggle } from '@reazndev/ruby-ui/choice';
+import { RubySwitch } from '@reazndev/ruby-ui/choice';
+import { RubySelect } from '@reazndev/ruby-ui/pickers';
 import { SC_KIT } from '../../kit/kit';
+import { pickOptions } from '../pixel-shared/pixel-shared';
 
 interface BoxItem {
   readonly id: number;
@@ -17,86 +18,7 @@ interface BoxItem {
   readonly on: boolean;
 }
 
-@Component({
-  selector: 'sc-fuse-page',
-  imports: [SC_KIT, RubyFuse, RubyShape, RubyLayer, RubyInteractive, RubySegmented, RubyToggle, RubySwitch, RubyButton],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <sc-page title="Fuse" lede="Adjacent selections join into one shape.">
-      <sc-section title="Playground">
-        <div class="controls">
-          <ruby-segmented [(value)]="paint" aria-label="Paint">
-            <button rubyToggle="control">Control</button>
-            <button rubyToggle="float">Float</button>
-            <button rubyToggle="primary">Primary</button>
-            <button rubyToggle="tint">Tint</button>
-          </ruby-segmented>
-          <ruby-segmented [(value)]="orientation" aria-label="Axis">
-            <button rubyToggle="horizontal">Row</button>
-            <button rubyToggle="vertical">Column</button>
-          </ruby-segmented>
-          <ruby-switch [(checked)]="seam">Seam</ruby-switch>
-          <ruby-switch [(checked)]="concave">Concave inset</ruby-switch>
-          <ruby-switch [(checked)]="touchOnly">Touch only</ruby-switch>
-          <div class="actions">
-            <button rubyButton size="sm" variant="secondary" (click)="addItem()">Add</button>
-            <button rubyButton size="sm" variant="secondary" [disabled]="boxes().length <= 2" (click)="removeItem()">Remove</button>
-          </div>
-        </div>
-
-        <div
-          class="tray"
-          [class.vertical]="orientation() === 'vertical'"
-          [class.concave]="concave()"
-          [class.gapped]="touchOnly()"
-          rubyShape
-          rubyLayer="-1"
-        >
-          <ruby-fuse
-            [items]="boxEls()"
-            [on]="boxOn()"
-            [paint]="paint()"
-            [orientation]="orientation()"
-            [seam]="seam()"
-            [maxGap]="touchOnly() ? 1 : maxInfinity"
-          />
-          @for (item of boxes(); track item.id) {
-            <button
-              #box
-              type="button"
-              class="box"
-              rubyInteractive
-              [class.primary]="paint() === 'primary' && item.on"
-              [attr.aria-pressed]="item.on"
-              (click)="toggle(item.id)"
-            >
-              {{ item.label }}
-            </button>
-          }
-        </div>
-      </sc-section>
-
-      <sc-section title="Static pair with seam">
-        <div class="pair">
-          <ruby-fuse [items]="[first, second]" seam />
-          <button #first type="button" class="seg" rubyInteractive>Prev</button>
-          <button #second type="button" class="seg" rubyInteractive>Next</button>
-        </div>
-      </sc-section>
-    </sc-page>
-  `,
-  styles: `
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 16px;
-      margin-bottom: 16px;
-    }
-    .actions {
-      display: inline-flex;
-      gap: 6px;
-    }
+const TRAY_STYLES = `
     .tray {
       position: relative;
       display: inline-flex;
@@ -136,6 +58,176 @@ interface BoxItem {
     .box.primary {
       color: var(--pri-fg);
     }
+    /* Labels sit over the fused pill, which does not move: no hover sink or press shift. */
+    .box.ruby-interactive:is([data-hover], [data-hot], [data-press]) {
+      transform: none;
+    }
+`;
+
+const BOXES: BoxItem[] = [
+  { id: 1, label: 'One', on: true },
+  { id: 2, label: 'Two', on: true },
+  { id: 3, label: 'Three', on: true },
+  { id: 4, label: 'Four', on: false },
+  { id: 5, label: 'Five', on: true },
+];
+
+/** A tray of toggle boxes; the on ones fuse into one shape. */
+@Component({
+  selector: 'sc-fuse-demo',
+  imports: [RubyFuse, RubyShape, RubyLayer, RubyInteractive],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div
+      class="tray"
+      [class.vertical]="orientation() === 'vertical'"
+      [class.concave]="concave()"
+      [class.gapped]="touchOnly()"
+      rubyShape
+      rubyLayer="-1"
+    >
+      <ruby-fuse
+        [items]="boxEls()"
+        [on]="boxOn()"
+        [paint]="paint()"
+        [orientation]="orientation()"
+        [seam]="seam()"
+        [maxGap]="touchOnly() ? 1 : maxInfinity"
+      />
+      @for (item of boxes(); track item.id) {
+        <button
+          #box
+          type="button"
+          class="box"
+          rubyInteractive
+          [class.primary]="paint() === 'primary' && item.on"
+          [attr.aria-pressed]="item.on"
+          (click)="toggle(item.id)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </div>
+  `,
+  styles: [':host { display: inline-block; max-width: 100%; }', TRAY_STYLES],
+})
+export class FuseDemo {
+  readonly paint = input<RubyFusePaint>('control');
+  readonly orientation = input<RubyFuseOrientation>('horizontal');
+  readonly seam = input(false, { transform: booleanAttribute });
+  readonly concave = input(false, { transform: booleanAttribute });
+  readonly touchOnly = input(false, { transform: booleanAttribute });
+
+  protected readonly maxInfinity = Infinity;
+  protected readonly boxes = signal(BOXES);
+
+  private readonly boxRefs = viewChildren<ElementRef<HTMLElement>>('box');
+  protected readonly boxEls = computed(() => this.boxRefs().map((r) => r.nativeElement));
+  protected readonly boxOn = computed(() => this.boxes().map((b) => b.on));
+
+  protected toggle(id: number): void {
+    this.boxes.update((list) => list.map((b) => (b.id === id ? { ...b, on: !b.on } : b)));
+  }
+}
+
+@Component({
+  selector: 'sc-fuse-page',
+  imports: [SC_KIT, FuseDemo, RubyFuse, RubyShape, RubyLayer, RubyInteractive, RubySwitch, RubySelect],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <sc-page title="Fuse" lede="Adjacent selections join into one shape.">
+      <sc-section title="Paints">
+        <sc-fuse-demo paint="control" />
+      </sc-section>
+
+      <sc-section title="Float paint">
+        <sc-fuse-demo paint="float" />
+      </sc-section>
+
+      <sc-section title="Primary paint">
+        <sc-fuse-demo paint="primary" />
+      </sc-section>
+
+      <sc-section title="Tint paint">
+        <sc-fuse-demo paint="tint" />
+      </sc-section>
+
+      <sc-section title="Column">
+        <sc-fuse-demo orientation="vertical" />
+      </sc-section>
+
+      <sc-section title="Seam">
+        <sc-fuse-demo seam />
+      </sc-section>
+
+      <sc-section title="Concave inset">
+        <sc-fuse-demo concave />
+      </sc-section>
+
+      <sc-section title="Touch only">
+        <sc-fuse-demo touchOnly />
+      </sc-section>
+
+      <sc-section title="Static pair with seam">
+        <div class="pair">
+          <ruby-fuse [items]="[first, second]" seam />
+          <button
+            #first
+            type="button"
+            class="seg"
+            rubyInteractive>Prev</button>
+          <button
+            #second
+            type="button"
+            class="seg"
+            rubyInteractive>Next</button>
+        </div>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ paint: paint(), orientation: orientation(), seam: seam() }">
+        <div class="controls">
+          <label class="ctrl">Paint <ruby-select
+            [options]="paintOptions"
+            [value]="paint()"
+            (valueChange)="paint.set($event ?? 'control')"
+            aria-label="Paint" /></label>
+          <label class="ctrl">Axis <ruby-select
+            [options]="axisOptions"
+            [value]="orientation()"
+            (valueChange)="orientation.set($event ?? 'horizontal')"
+            aria-label="Axis" /></label>
+          <ruby-switch [(checked)]="seam">Seam</ruby-switch>
+        </div>
+        <div
+          class="tray"
+          [class.vertical]="orientation() === 'vertical'"
+          rubyShape
+          rubyLayer="-1">
+          <ruby-fuse
+            [items]="boxEls()"
+            [on]="boxOn()"
+            [paint]="paint()"
+            [orientation]="orientation()"
+            [seam]="seam()" />
+          @for (item of boxes(); track item.id) {
+            <button
+              #box
+              type="button"
+              class="box"
+              rubyInteractive
+              [class.primary]="paint() === 'primary' && item.on"
+              [attr.aria-pressed]="item.on"
+              (click)="toggle(item.id)">
+              {{ item.label }}
+            </button>
+          }
+        </div>
+      </sc-section>
+    </sc-page>
+  `,
+  styles: [
+    TRAY_STYLES,
+    `
     .pair {
       position: relative;
       display: inline-flex;
@@ -157,43 +249,25 @@ interface BoxItem {
     .seg[data-hover] {
       color: var(--fg);
     }
-    /* Labels sit over the fused pill, which does not move: no hover sink or press shift. */
-    :is(.box, .seg).ruby-interactive:is([data-hover], [data-hot], [data-press]) {
+    .seg.ruby-interactive:is([data-hover], [data-hot], [data-press]) {
       transform: none;
     }
   `,
+  ],
 })
 export class FusePage {
-  protected readonly maxInfinity = Infinity;
+  protected readonly paintOptions = pickOptions<RubyFusePaint>(['control', 'float', 'primary', 'tint']);
+  protected readonly axisOptions = pickOptions<RubyFuseOrientation>(['horizontal', 'vertical']);
   protected readonly paint = signal<RubyFusePaint>('control');
   protected readonly orientation = signal<RubyFuseOrientation>('horizontal');
   protected readonly seam = signal(false);
-  protected readonly concave = signal(false);
-  protected readonly touchOnly = signal(false);
 
-  private nextId = 6;
-  protected readonly boxes = signal<BoxItem[]>([
-    { id: 1, label: 'One', on: true },
-    { id: 2, label: 'Two', on: true },
-    { id: 3, label: 'Three', on: true },
-    { id: 4, label: 'Four', on: false },
-    { id: 5, label: 'Five', on: true },
-  ]);
-
+  protected readonly boxes = signal<BoxItem[]>(BOXES);
   private readonly boxRefs = viewChildren<ElementRef<HTMLElement>>('box');
   protected readonly boxEls = computed(() => this.boxRefs().map((r) => r.nativeElement));
   protected readonly boxOn = computed(() => this.boxes().map((b) => b.on));
 
   protected toggle(id: number): void {
     this.boxes.update((list) => list.map((b) => (b.id === id ? { ...b, on: !b.on } : b)));
-  }
-
-  protected addItem(): void {
-    const id = this.nextId++;
-    this.boxes.update((list) => [...list, { id, label: `#${id}`, on: true }]);
-  }
-
-  protected removeItem(): void {
-    this.boxes.update((list) => (list.length > 2 ? list.slice(0, -1) : list));
   }
 }

@@ -39,10 +39,18 @@ const FILES: RubyTreeNode[] = [
   template: `
     <sc-page title="Tree" lede="Folders open with arrows or a click.">
       <sc-section title="Indent guides">
-        <ruby-tree class="demo" [nodes]="files" [(selected)]="a" aria-label="Files" />
+        <ruby-tree
+          class="demo"
+          [nodes]="files"
+          [(selected)]="a"
+          aria-label="Files" />
       </sc-section>
       <sc-section title="Nothing selected, folders closed">
-        <ruby-tree class="demo" [nodes]="closed" [(selected)]="b" aria-label="Closed files" />
+        <ruby-tree
+          class="demo"
+          [nodes]="closed"
+          [(selected)]="b"
+          aria-label="Closed files" />
       </sc-section>
     </sc-page>
   `,

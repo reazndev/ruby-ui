@@ -55,12 +55,19 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="isDisabled()"
-      [ngpComboboxDropdownPlacement]="placement"
+      [ngpComboboxDropdownPlacement]="placement()"
       [ngpComboboxDropdownOffset]="offset"
     >
       <div class="ruby-tag-track">
         @for (tag of value(); track tag) {
-          <ruby-chip rubyLayout variant="sunken" [removable]="!isDisabled()" [removeLabel]="labels.removeItem(tag)" (removed)="drop(tag)" animate.enter="ruby-chip-in" animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
+          <ruby-chip
+            rubyLayout
+            variant="sunken"
+            [removable]="!isDisabled()"
+            [removeLabel]="labels.removeItem(tag)"
+            (removed)="drop(tag)"
+            animate.enter="ruby-chip-in"
+            animate.leave="ruby-chip-out">{{ tag }}</ruby-chip>
         }
         <input
           #input
@@ -81,7 +88,13 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 
       <div *ngpComboboxPortal ngpComboboxDropdown [rubyPickFloat]="fieldEl().nativeElement">
         @if (shown().length) {
-          <div rubyComboPanel [rubyShape]="cup" rubyLayer="-2" [combo]="cb" [rows]="shown()" [query]="query()"></div>
+          <div
+            rubyComboPanel
+            [rubyShape]="cup"
+            rubyLayer="-2"
+            [combo]="cb"
+            [rows]="shown()"
+            [query]="query()"></div>
         }
       </div>
     </ruby-field>

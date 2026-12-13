@@ -41,7 +41,12 @@ const GAP = 2;
           />
         }
         @for (l of geometry().labels; track $index) {
-          <svg:text class="ruby-chart-value" [attr.x]="l.x" [attr.y]="l.y" [attr.text-anchor]="l.anchor" dy=".34em">{{ l.text }}</svg:text>
+          <svg:text
+            class="ruby-chart-value"
+            [attr.x]="l.x"
+            [attr.y]="l.y"
+            [attr.text-anchor]="l.anchor"
+            dy=".34em">{{ l.text }}</svg:text>
         }
       </svg:g>
       <ng-content />

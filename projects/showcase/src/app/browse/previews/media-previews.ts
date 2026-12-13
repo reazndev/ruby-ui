@@ -74,7 +74,11 @@ export class PlayerPreview {
   selector: 'sc-image-preview',
   imports: [RubyImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-image [src]="src()" alt="" ratio="3/2" [lazy]="false" />`,
+  template: `<ruby-image
+  [src]="src()"
+  alt=""
+  ratio="3/2"
+  [lazy]="false" />`,
   styles: ':host { width: min(100%, 220px); }',
 })
 export class ImagePreview {
@@ -102,7 +106,12 @@ export class ImagePreview {
   template: `
     <ruby-carousel class="fit" label="Covers" [(index)]="index">
       @for (c of covers; track c.src) {
-        <ruby-image rubySlide [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
+        <ruby-image
+          rubySlide
+          [src]="c.src"
+          [alt]="c.alt"
+          ratio="4/5"
+          [lazy]="false" />
       }
     </ruby-carousel>
   `,
@@ -132,7 +141,11 @@ export class CarouselPreview {
     <div class="thumbs" rubyLightboxGroup>
       @for (c of covers; track c.src) {
         <button rubyLightbox [attr.aria-label]="'Open ' + c.alt">
-          <ruby-image [src]="c.src" [alt]="c.alt" ratio="4/5" [lazy]="false" />
+          <ruby-image
+            [src]="c.src"
+            [alt]="c.alt"
+            ratio="4/5"
+            [lazy]="false" />
         </button>
       }
     </div>
@@ -192,7 +205,12 @@ const LOGOS = [
     </ruby-marquee>
     <ruby-marquee look="rail" speed="28" reverse>
       @for (c of covers; track c.src) {
-        <ruby-image class="card" [lazy]="false" [src]="c.src" [alt]="c.alt" ratio="4/3" />
+        <ruby-image
+          class="card"
+          [lazy]="false"
+          [src]="c.src"
+          [alt]="c.alt"
+          ratio="4/3" />
       }
     </ruby-marquee>
   `,
@@ -223,7 +241,11 @@ export class MarqueePreview {
   selector: 'sc-video-preview',
   imports: [RubyVideo],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ruby-video src="demo/pixel-loop.webm" poster="demo/pixel-ring.jpg" label="Glass ring loop" ratio="16/10" />`,
+  template: `<ruby-video
+  src="demo/pixel-loop.webm"
+  poster="demo/pixel-ring.jpg"
+  label="Glass ring loop"
+  ratio="16/10" />`,
   styles: `
     :host { width: min(100%, 260px); container-type: inline-size; }
     @container (max-width: 255px) {

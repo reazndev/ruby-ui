@@ -10,7 +10,11 @@ import { FX_IMPORTS } from '../fx-shared/fx';
   template: `
     <sc-page title="Spotlight" lede="A soft light follows the pointer over a surface. Off on touch.">
       <sc-section>
-        <article class="fx-card project" rubyShape rubyLayer="-1" rubySpotlight>
+        <article
+          class="fx-card project"
+          rubyShape
+          rubyLayer="-1"
+          rubySpotlight>
           <b>Ruby Labs</b>
           <span class="fx-muted">Design system and motion for a tactile product.</span>
           <span class="link">Open <ruby-icon [icon]="rubyArrowUpRight" /></span>

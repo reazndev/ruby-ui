@@ -39,7 +39,7 @@ protected readonly known = ['angular', 'design', 'motion', 'tokens', 'a11y'];
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ruby-tag-input` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'` |
+| `ruby-tag-input` | `disabled: boolean = false`<br>`(touch): void`<br>`aria-label: string \| undefined = undefined`<br>`placement: 'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' = 'bottom-start'`<br>`[(value)]: string[] = []`<br>`suggestions: readonly string[] = []`<br>`placeholder: string = 'Add tag'` |
 <!-- api:end -->
 
 ## Options
@@ -60,6 +60,7 @@ There are no variants. Inputs and what the user can do:
 | Paste a list | Splits on those separators and adds each tag. |
 | Backspace in an empty field | Removes the last chip. |
 | Remove button on a chip | Removes that chip. |
+- `placement` opens the suggestions below (`bottom-start`, the default) or above (`top-start`) the field. The list is as wide as the field, so `-start`, `-end` and centred look the same unless the field is narrower than the list.
 
 ## Patterns
 

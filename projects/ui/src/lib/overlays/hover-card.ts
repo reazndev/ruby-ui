@@ -43,7 +43,11 @@ export class RubyHoverCardTrigger {}
   hostDirectives: [NgpPreviewCard],
   host: { class: 'ruby-hover-card ruby-float', '[class.ruby-float-arrowed]': 'arrow()' },
   template: `
-    <div class="ruby-float-surface" [rubyShape]="arrow() ? arrowShape : ''" [rubyShapeTarget]="marker()?.nativeElement" rubyLayer="1">
+    <div
+      class="ruby-float-surface"
+      [rubyShape]="arrow() ? arrowShape : ''"
+      [rubyShapeTarget]="marker()?.nativeElement"
+      rubyLayer="1">
       @if (arrow()) {
         <span #marker class="ruby-float-arrow" ngpPreviewCardArrow></span>
       }

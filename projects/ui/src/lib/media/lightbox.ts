@@ -128,13 +128,37 @@ host: { class: 'ruby-lightbox', 'data-theme': 'dark' },
       (click)="onStageClick($event)"
       (keydown)="onKey($event)"
     >
-      <img #img class="ruby-lightbox-img" [src]="current().fullSrc()" [alt]="alt()" draggable="false" />
-      <button rubyIconButton round variant="float" class="ruby-lightbox-close" [icon]="closeIcon" [aria-label]="labels.close" (click)="close()"></button>
+      <img
+        #img
+        class="ruby-lightbox-img"
+        [src]="current().fullSrc()"
+        [alt]="alt()"
+        draggable="false" />
+      <button
+        rubyIconButton
+        round
+        variant="float"
+        class="ruby-lightbox-close"
+        [icon]="closeIcon"
+        [aria-label]="labels.close"
+        (click)="close()"></button>
       @if (data.items.length > 1) {
         <div class="ruby-lightbox-pager" rubyShape rubyLayer="1">
-          <button rubyIconButton round size="sm" [icon]="prevIcon" [aria-label]="labels.previousImage" (click)="page(-1)"></button>
+          <button
+            rubyIconButton
+            round
+            size="sm"
+            [icon]="prevIcon"
+            [aria-label]="labels.previousImage"
+            (click)="page(-1)"></button>
           <span class="ruby-lightbox-count"><ruby-sliding-number [value]="data.index() + 1" /><span>/ {{ data.items.length }}</span></span>
-          <button rubyIconButton round size="sm" [icon]="nextIcon" [aria-label]="labels.nextImage" (click)="page(1)"></button>
+          <button
+            rubyIconButton
+            round
+            size="sm"
+            [icon]="nextIcon"
+            [aria-label]="labels.nextImage"
+            (click)="page(1)"></button>
         </div>
       }
     </div>

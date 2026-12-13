@@ -35,15 +35,31 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="app-bar" #bar [class.hidden]="hidden()" (focusin)="hidden.set(false)">
+    <header
+      class="app-bar"
+      #bar
+      [class.hidden]="hidden()"
+      (focusin)="hidden.set(false)">
       <div class="bar-row" rubySurface="1">
         <a class="brand" href="#top"><i></i>Ruby</a>
         <span class="grow"></span>
         <nav class="links" aria-label="Sections">
-          <a rubyButton variant="ghost" size="sm" href="#work">Work</a>
-          <a rubyButton variant="ghost" size="sm" href="#pricing">Pricing</a>
+          <a
+            rubyButton
+            variant="ghost"
+            size="sm"
+            href="#work">Work</a>
+          <a
+            rubyButton
+            variant="ghost"
+            size="sm"
+            href="#pricing">Pricing</a>
         </nav>
-        <a rubyButton variant="primary" size="sm" href="#pricing">Get started</a>
+        <a
+          rubyButton
+          variant="primary"
+          size="sm"
+          href="#pricing">Get started</a>
       </div>
     </header>
 
@@ -51,13 +67,30 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
       <sc-hero-demo />
       <ruby-logo-strip eyebrow="Trusted by teams at" layout="aside" [logos]="logos" />
 
-      <ruby-project-grid id="work" align="start" eyebrow="Work" heading="Selected projects" [projects]="projects" look="covers" />
+      <ruby-project-grid
+        id="work"
+        align="start"
+        eyebrow="Work"
+        heading="Selected projects"
+        [projects]="projects"
+        look="covers" />
 
       <ruby-quotes eyebrow="Kind words" heading="Teams ship with it" [quotes]="quotes" />
 
-      <ruby-pricing id="pricing" eyebrow="Pricing" heading="Pick a plan" lede="Change or cancel any time." [tiers]="tiers" [(period)]="period" yearlyNote="−20%" />
+      <ruby-pricing
+        id="pricing"
+        eyebrow="Pricing"
+        heading="Pick a plan"
+        lede="Change or cancel any time."
+        [tiers]="tiers"
+        [(period)]="period"
+        yearlyNote="−20%" />
 
-      <ruby-block id="questions" layout="aside" heading="Questions" lede="Short answers to what people ask first.">
+      <ruby-block
+        id="questions"
+        layout="aside"
+        heading="Questions"
+        lede="Short answers to what people ask first.">
         <ruby-accordion>
           @for (item of faq; track item.question; let i = $index) {
             <ruby-accordion-item [value]="i" [title]="item.question">{{ item.answer }}</ruby-accordion-item>
@@ -66,7 +99,12 @@ import { ScHeroDemo } from '../blk-shared/blk-demos';
       </ruby-block>
 
       <ruby-cta-band heading="Start building today" lede="Free while you try it. No card needed.">
-        <a rubyButton variant="primary" size="lg" href="#" [iconEnd]="arrow">Get started</a>
+        <a
+          rubyButton
+          variant="primary"
+          size="lg"
+          href="#"
+          [iconEnd]="arrow">Get started</a>
       </ruby-cta-band>
 
       <ruby-site-footer [columns]="footer" note="© 2026 Ruby Labs">

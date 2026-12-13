@@ -82,21 +82,43 @@ const TIP_GAP = 14;
       (blur)="blur()"
       (keydown)="key($event)"
     >
-      <svg class="ruby-chart-svg" [attr.width]="size().w" [attr.height]="size().h" aria-hidden="true" focusable="false">
+      <svg
+        class="ruby-chart-svg"
+        [attr.width]="size().w"
+        [attr.height]="size().h"
+        aria-hidden="true"
+        focusable="false">
         @if (!chart.mini()) {
           <g class="ruby-chart-grid">
             @for (t of valueTicks(); track t.label) {
               @if (chart.horizontal()) {
-                <line [attr.x1]="t.pos" [attr.x2]="t.pos" [attr.y1]="plot().y" [attr.y2]="plot().y + plot().h" />
+                <line
+                  [attr.x1]="t.pos"
+                  [attr.x2]="t.pos"
+                  [attr.y1]="plot().y"
+                  [attr.y2]="plot().y + plot().h" />
                 <text [attr.x]="t.pos" [attr.y]="plot().y + plot().h + 17" text-anchor="middle">{{ t.label }}</text>
               } @else {
-                <line [attr.x1]="plot().x" [attr.x2]="plot().x + plot().w" [attr.y1]="t.pos" [attr.y2]="t.pos" />
-                <text [attr.x]="plot().x - 10" [attr.y]="t.pos" dy=".34em" text-anchor="end">{{ t.label }}</text>
+                <line
+                  [attr.x1]="plot().x"
+                  [attr.x2]="plot().x + plot().w"
+                  [attr.y1]="t.pos"
+                  [attr.y2]="t.pos" />
+                <text
+                  [attr.x]="plot().x - 10"
+                  [attr.y]="t.pos"
+                  dy=".34em"
+                  text-anchor="end">{{ t.label }}</text>
               }
             }
             @for (t of chart.categoryTicks(); track $index) {
               @if (chart.horizontal()) {
-                <text class="ruby-chart-cat" [attr.x]="plot().x - 12" [attr.y]="t.pos" dy=".34em" text-anchor="end">{{ t.label }}</text>
+                <text
+                  class="ruby-chart-cat"
+                  [attr.x]="plot().x - 12"
+                  [attr.y]="t.pos"
+                  dy=".34em"
+                  text-anchor="end">{{ t.label }}</text>
               } @else {
                 <text [attr.x]="t.pos" [attr.y]="plot().y + plot().h + 17" [attr.text-anchor]="t.anchor">{{ t.label }}</text>
               }
@@ -104,14 +126,30 @@ const TIP_GAP = 14;
           </g>
         }
         @if (chart.band(); as b) {
-          <rect class="ruby-chart-band" [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="8" />
+          <rect
+            class="ruby-chart-band"
+            [attr.x]="b.x"
+            [attr.y]="b.y"
+            [attr.width]="b.w"
+            [attr.height]="b.h"
+            rx="8" />
         }
         <ng-content select="[rubyChartMarks]" />
         @if (chart.hover === 'x' && anchor(); as a) {
-          <line class="ruby-chart-cross" x1="0" x2="0" [attr.y1]="plot().y" [attr.y2]="plot().y + plot().h" [style.translate]="a[0] + 'px 0'" />
+          <line
+            class="ruby-chart-cross"
+            x1="0"
+            x2="0"
+            [attr.y1]="plot().y"
+            [attr.y2]="plot().y + plot().h"
+            [style.translate]="a[0] + 'px 0'" />
         }
         @for (d of chart.cursor(); track $index) {
-          <circle class="ruby-chart-cursor" r="4" [style.translate]="d.x + 'px ' + d.y + 'px'" [style.--c]="color(d.slot)" />
+          <circle
+            class="ruby-chart-cursor"
+            r="4"
+            [style.translate]="d.x + 'px ' + d.y + 'px'"
+            [style.--c]="color(d.slot)" />
         }
       </svg>
       <ng-content select="[rubyChartOverlay]" />
@@ -140,9 +178,18 @@ const TIP_GAP = 14;
 
       @if (message()) {
         <div class="ruby-chart-state">
-          <svg class="ruby-chart-rows" [attr.width]="size().w" [attr.height]="size().h" aria-hidden="true" focusable="false">
+          <svg
+            class="ruby-chart-rows"
+            [attr.width]="size().w"
+            [attr.height]="size().h"
+            aria-hidden="true"
+            focusable="false">
             @for (y of rows(); track $index) {
-              <line [attr.x1]="empty().x" [attr.x2]="empty().x + empty().w" [attr.y1]="y" [attr.y2]="y" />
+              <line
+                [attr.x1]="empty().x"
+                [attr.x2]="empty().x + empty().w"
+                [attr.y1]="y"
+                [attr.y2]="y" />
             }
           </svg>
           @if (chart.mini()) {
@@ -150,9 +197,18 @@ const TIP_GAP = 14;
               <ruby-icon class="ruby-chart-mini-alert" [icon]="icons.alert" />
             }
           } @else if (status() === 'empty') {
-            <ruby-empty-state class="ruby-chart-message" variant="row" [icon]="icons.empty" [text]="labels.chartNoData" />
+            <ruby-empty-state
+              class="ruby-chart-message"
+              variant="row"
+              [icon]="icons.empty"
+              [text]="labels.chartNoData" />
           } @else {
-            <ruby-empty-state class="ruby-chart-message" data-error variant="row" [icon]="icons.alert" [text]="labels.chartLoadError"><ng-content /></ruby-empty-state>
+            <ruby-empty-state
+              class="ruby-chart-message"
+              data-error
+              variant="row"
+              [icon]="icons.alert"
+              [text]="labels.chartLoadError"><ng-content /></ruby-empty-state>
           }
         </div>
       }

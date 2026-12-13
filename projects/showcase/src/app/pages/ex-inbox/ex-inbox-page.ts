@@ -74,9 +74,18 @@ const NOW = Date.now();
         @if (view() !== 'thread') {
           <section class="list" aria-label="Conversations">
             <header class="head">
-              <button rubyIconButton rubySidebarTrigger [icon]="icons.menu" aria-label="Open navigation"></button>
+              <button
+                rubyIconButton
+                rubySidebarTrigger
+                [icon]="icons.menu"
+                aria-label="Open navigation"></button>
               <h1>Inbox</h1>
-              <button rubyIconButton [icon]="icons.reload" aria-label="Reload" [disabled]="!loaded()" (click)="load()"></button>
+              <button
+                rubyIconButton
+                [icon]="icons.reload"
+                aria-label="Reload"
+                [disabled]="!loaded()"
+                (click)="load()"></button>
             </header>
             <ruby-selectable-list
               look="thumb"
@@ -88,7 +97,11 @@ const NOW = Date.now();
             >
               @for (c of listed(); track c.id) {
                 <div rubyOption [value]="c.id">
-                  <ruby-avatar rubyOptionLead [name]="c.name" [size]="32" [status]="c.status" />
+                  <ruby-avatar
+                    rubyOptionLead
+                    [name]="c.name"
+                    [size]="32"
+                    [status]="c.status" />
                   <span rubyOptionLabel [class.unread]="c.unread">{{ c.name }}</span>
                   <span rubyOptionHint>{{ c.preview }}</span>
                   <span rubyMeta class="meta">
@@ -108,7 +121,12 @@ const NOW = Date.now();
             @if (current(); as c) {
               <header class="head">
                 @if (narrow()) {
-                  <button rubyIconButton round [icon]="icons.back" aria-label="Back to inbox" (click)="close()"></button>
+                  <button
+                    rubyIconButton
+                    round
+                    [icon]="icons.back"
+                    aria-label="Back to inbox"
+                    (click)="close()"></button>
                 }
                 <ruby-avatar [name]="c.name" [size]="28" [status]="c.status" />
                 <h2>{{ c.name }}</h2>
@@ -130,8 +148,18 @@ const NOW = Date.now();
                         <ruby-message-actions [text]="m.text" [actions]="m.from === 'user' ? ['copy'] : ['copy', 'retry', 'rate']" (retry)="chat.retry(m.id)" />
                       </ruby-message>
                     }
-                    <ruby-prompt-composer rubyThreadFooter [streaming]="chat.busy()" placeholder="Reply" (send)="send($event)" (stop)="chat.stop()">
-                      <button rubyIconButton round [icon]="icons.clip" aria-label="Attach a file" (click)="chat.attach()"></button>
+                    <ruby-prompt-composer
+                      rubyThreadFooter
+                      [streaming]="chat.busy()"
+                      placeholder="Reply"
+                      (send)="send($event)"
+                      (stop)="chat.stop()">
+                      <button
+                        rubyIconButton
+                        round
+                        [icon]="icons.clip"
+                        aria-label="Attach a file"
+                        (click)="chat.attach()"></button>
                     </ruby-prompt-composer>
                   </ruby-thread>
                 </div>

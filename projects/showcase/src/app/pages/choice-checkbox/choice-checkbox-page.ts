@@ -22,17 +22,8 @@ import { ScReadout } from '../choice-shared/readout';
         </div>
       </sc-section>
 
-      <sc-section title="Tweak">
-        <div class="controls">
-          <ruby-switch [(checked)]="mixed">Indeterminate</ruby-switch>
-          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
-          <ruby-switch [(checked)]="long">Long label</ruby-switch>
-        </div>
-        <div class="tweak">
-          <div class="stage">
-            <ruby-checkbox [(checked)]="on" [(indeterminate)]="mixed" [disabled]="off()">{{ long() ? longLabel : 'Email' }}</ruby-checkbox>
-          </div>
-        </div>
+      <sc-section title="Long label">
+        <ruby-checkbox>{{ longLabel }}</ruby-checkbox>
       </sc-section>
 
       <sc-section title="Select all">
@@ -45,14 +36,27 @@ import { ScReadout } from '../choice-shared/readout';
       </sc-section>
 
       <sc-section title="Reactive form">
-        <div class="controls">
-          <ruby-switch [checked]="false" (checkedChange)="lock($event)">Disable form</ruby-switch>
-        </div>
         <form class="col" [formGroup]="form">
           <ruby-checkbox formControlName="terms">Accept terms</ruby-checkbox>
           <ruby-checkbox formControlName="news">Newsletter</ruby-checkbox>
           <sc-readout [value]="value()" />
         </form>
+      </sc-section>
+
+      <sc-section title="Disabled form">
+        <form class="col" [formGroup]="locked">
+          <ruby-checkbox formControlName="terms">Accept terms</ruby-checkbox>
+          <ruby-checkbox formControlName="news">Newsletter</ruby-checkbox>
+        </form>
+      </sc-section>
+
+      <sc-section title="Playground" [values]="{ on: on(), mixed: mixed(), off: off() }">
+        <div class="controls">
+          <ruby-switch [(checked)]="on">Checked</ruby-switch>
+          <ruby-switch [(checked)]="mixed">Indeterminate</ruby-switch>
+          <ruby-switch [(checked)]="off">Disabled</ruby-switch>
+        </div>
+        <ruby-checkbox [(checked)]="on" [(indeterminate)]="mixed" [disabled]="off()">Email</ruby-checkbox>
       </sc-section>
     </sc-page>
   `,
@@ -63,7 +67,6 @@ export class ChoiceCheckboxPage {
   protected readonly on = signal(true);
   protected readonly mixed = signal(false);
   protected readonly off = signal(false);
-  protected readonly long = signal(false);
   protected readonly longLabel = 'Email me a weekly summary of new comments, mentions and review requests';
 
   protected readonly files = ['brief.pdf', 'logo.svg', 'notes.md'];
@@ -81,8 +84,8 @@ export class ChoiceCheckboxPage {
   protected readonly value = toSignal(this.form.valueChanges.pipe(map(() => this.form.getRawValue())), {
     initialValue: this.form.getRawValue(),
   });
-  protected lock(on: boolean): void {
-    if (on) this.form.disable();
-    else this.form.enable();
+  protected readonly locked = new FormGroup({ terms: new FormControl(false), news: new FormControl(true) });
+  constructor() {
+    this.locked.disable();
   }
 }
