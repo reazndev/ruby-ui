@@ -129,6 +129,7 @@ export class ScPage {
     ...(this.doc()?.api?.length ? [{ id: this.apiId, label: this.apiTitle }] : []),
   ]);
   private readonly toc = viewChild('toc', { read: ElementRef<HTMLElement> });
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly playgrounds = new Set<HTMLElement>();
   /** A playground's controls have the margin, so the TOC steps aside. */
   protected readonly playgroundInMargin = signal(false);
@@ -138,20 +139,22 @@ export class ScPage {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      let lastY = scrollY;
+      let lastY = this.scroller().scrollTop;
       let frame = 0;
       const check = () => {
         frame = 0;
-        if (scrollY !== lastY) this.travel.set(scrollY > lastY ? 'up' : 'down');
-        lastY = scrollY;
+        const y = this.scroller().scrollTop;
+        if (y !== lastY) this.travel.set(y > lastY ? 'up' : 'down');
+        lastY = y;
         this.playgroundInMargin.set(this.marginTaken());
       };
       const schedule = () => (frame ||= requestAnimationFrame(check));
-      addEventListener('scroll', schedule, { passive: true });
+      // Capture: the page scrolls in the sidebar's panel, whose scroll events never reach the window.
+      addEventListener('scroll', schedule, { passive: true, capture: true });
       addEventListener('resize', schedule, { passive: true });
       destroyRef.onDestroy(() => {
         cancelAnimationFrame(frame);
-        removeEventListener('scroll', schedule);
+        removeEventListener('scroll', schedule, { capture: true });
         removeEventListener('resize', schedule);
       });
     });
@@ -163,12 +166,22 @@ export class ScPage {
     return () => this.playgrounds.delete(layout);
   }
 
+  /** The element the page scrolls in: the sidebar's panel, or the document on phones. */
+  private scroller(): Element {
+    const doc = this.host.ownerDocument;
+    let el = this.host.parentElement;
+    while (el && !/(auto|scroll)/.test(getComputedStyle(el).overflowY)) el = el.parentElement;
+    return el ?? doc.scrollingElement ?? doc.documentElement;
+  }
+
   private marginTaken(): boolean {
     const toc = this.toc()?.nativeElement;
     if (!toc) return false;
     const { top, height } = toc.getBoundingClientRect();
     // The TOC's spot while stuck, with a gap below so it leaves before the controls reach it.
-    const spotTop = parseFloat(getComputedStyle(toc).top) || top;
+    const scroller = this.scroller();
+    const edge = scroller === this.host.ownerDocument.scrollingElement ? 0 : scroller.getBoundingClientRect().top;
+    const spotTop = edge + (parseFloat(getComputedStyle(toc).top) || top);
     const spotBottom = spotTop + height + 48;
     return [...this.playgrounds].some((layout) => {
       const box = layout.getBoundingClientRect();
