@@ -19,7 +19,8 @@ import { RuChip } from '../display/chip';
 import { RuLayout } from '../effects/layout';
 import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
 import { ruPlus } from '../icons/icons';
-import { RU_COMBO_IMPORTS } from '../pickers/combo-parts';
+import { cupShape } from '../foundations/shape';
+import { RU_COMBO_IMPORTS, RU_COMBO_PROVIDERS } from '../pickers/combo-parts';
 import { RuPickOption, rankOptions } from '../pickers/option';
 import { RuAnnouncer } from '../services/announcer';
 
@@ -43,6 +44,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
   imports: [RU_COMBO_IMPORTS, RuChip, RuLayout],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [RU_COMBO_PROVIDERS],
   host: { class: 'ru-tag-input' },
   template: `
     <ru-field
@@ -53,8 +55,6 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="picked($event)"
       [ngpComboboxDisabled]="disabled()"
-      ngpComboboxDropdownPlacement="bottom-start"
-      [ngpComboboxDropdownOffset]="6"
     >
       <div class="ru-tag-track">
         @for (tag of value(); track tag) {
@@ -79,7 +79,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 
       <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
         @if (shown().length) {
-          <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
+          <div class="ru-float-surface ru-pick-surface" [ruShape]="cup" ruLayer="-2">
             <ru-option-list
               [active]="cb.activeDescendantManager.id()"
               (activate)="cb.activeDescendantManager.activateById($event, { origin: 'pointer', scroll: false })"
@@ -105,6 +105,7 @@ export class RuTagInput {
   readonly label = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly disabled = input(false, { transform: booleanAttribute });
 
+  protected readonly cup = cupShape;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
 

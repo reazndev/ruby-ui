@@ -1,27 +1,186 @@
-import { Directive, input } from '@angular/core';
-import { originFrom } from '../foundations/motion/effects';
-import { floatMotion } from '../overlays/float';
+import { DestroyRef, Directive, ElementRef, afterRenderEffect, contentChild, inject, input } from '@angular/core';
+import { injectOverlay } from 'ng-primitives/portal';
+import { layoutSize } from '../foundations/shape/box';
+import { RuShape } from '../foundations/shape/shape';
+import { motionBlur } from '../foundations/motion/effects';
+import { RU_DURATION, RU_EASE, RuMotion } from '../foundations/motion/motion';
+import { restingOffset } from '../overlays/float';
 
 /**
- * Marks the floating panel of a select or combobox. It springs in from `ruPickFloat` (the trigger
- * or field that opened it) with the shared float entrance, and leaves with the shared CSS exit.
+ * The floating-ui offset of a pick panel: its near edge sits on the trigger's centre line, so the
+ * trigger covers the panel's cut-out top (`cupShape`) and there is no gap between them.
+ */
+export const PICK_OFFSET = restingOffset((trigger) => -trigger / 2);
+
+/** Motion rule 3: the rows riding the well's edge smear a little, as text does. */
+const ROW_BLUR = 1.2;
+
+/**
+ * Marks the panel of a select or combobox: a well that slides out from under `ruPickFloat`, the
+ * trigger or field that opened it. It sizes the cut-out (`--cup`, `--cup-r`) from the trigger at
+ * rest, grows the well from the cut to its full height when it opens, and shrinks it back under the
+ * trigger when it closes (the host's CSS exit, which ng-primitives waits for, fades the last of it).
+ * The rows ride the moving edge like the contents of a drawer: they come out from under the trigger
+ * through the list's scroll fade, and go back the same way.
  * The primitives open these panels from a template, so the trigger cannot be read from the
  * overlay's injector; pass it in.
  */
 @Directive({
   selector: '[ruPickFloat]',
-  host: { class: 'ru-float ru-pick-float' },
+  host: { class: 'ru-float ru-pick-float', '[attr.data-placement]': 'placement() ?? null' },
 })
 export class RuPickFloat {
   readonly trigger = input<HTMLElement | null | undefined>(null, { alias: 'ruPickFloat' });
 
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  /** The well's shape, redrawn when the cut changes: the engine does not watch `--cup`. */
+  private readonly shape = contentChild(RuShape);
+  private readonly motion = inject(RuMotion);
+  private readonly overlay = injectOverlay();
+  /** Where floating-ui put the well, so the cut goes on the side that faces the trigger. */
+  protected readonly placement = this.overlay.finalPlacement;
+  private running: Animation[] = [];
+  private frame = 0;
+  /** The well at full height: how tall it is and where its list was scrolled. */
+  private rest = { height: 0, scroll: 0 };
+
   constructor() {
-    floatMotion({
-      enter: (host) => {
-        const trigger = this.trigger();
-        if (trigger) originFrom(trigger, host);
-        return false;
-      },
+    const overlay = this.overlay;
+
+    // The cut follows the trigger's size at rest: a push scales it, a multi-select field grows.
+    afterRenderEffect((onCleanup) => {
+      const trigger = this.trigger();
+      if (!trigger) return;
+      const tuck = () => this.tuck(trigger);
+      tuck();
+      const observer = new ResizeObserver(tuck);
+      observer.observe(trigger);
+      onCleanup(() => observer.disconnect());
     });
+
+    let shown = false;
+    let closing = false;
+    afterRenderEffect(() => {
+      // Read first, so the effect runs again when the well starts to close.
+      const isClosing = overlay.isClosing();
+      if (!overlay.isPositioned()) return;
+      if (!shown) {
+        shown = true;
+        this.host.setAttribute('data-ru-in', '');
+        if (this.motion.instant()) return;
+        this.slide(this.cup(), this.measureRest(), this.motion.ms(RU_DURATION.enter));
+        return;
+      }
+      if (isClosing === closing) return;
+      closing = isClosing;
+      if (this.motion.instant()) return;
+      // Closing slides the well back under the trigger; reopening mid-way slides it out again.
+      const now = this.height();
+      if (isClosing) {
+        // Open and still, the well may have changed since it opened (a filtered list).
+        if (!this.host.hasAttribute('data-ru-sliding')) this.measureRest();
+        this.slide(now, this.cup(), this.motion.ms(RU_DURATION.move));
+      } else {
+        this.slide(now, this.measureRest(), this.motion.ms(RU_DURATION.enter));
+      }
+    });
+
+    inject(DestroyRef).onDestroy(() => this.stop());
+  }
+
+  private surface(): HTMLElement | null {
+    return this.host.querySelector<HTMLElement>(':scope > .ru-pick-surface');
+  }
+
+  private viewport(): HTMLElement | null {
+    return this.host.querySelector<HTMLElement>('.ru-option-list .ru-scroll-viewport');
+  }
+
+  private tuck(trigger: HTMLElement): void {
+    const cs = getComputedStyle(trigger);
+    const [, h] = layoutSize(trigger, cs);
+    const r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, h / 2);
+    this.host.style.setProperty('--cup', `${h / 2}px`);
+    this.host.style.setProperty('--cup-r', `${r}px`);
+    this.shape()?.redraw();
+  }
+
+  private cup(): number {
+    return parseFloat(this.host.style.getPropertyValue('--cup')) || 0;
+  }
+
+  private height(): number {
+    return this.surface()?.offsetHeight ?? 0;
+  }
+
+  /** Stops any slide and measures the well at full height. Returns the height. */
+  private measureRest(): number {
+    this.stop();
+    this.rest = { height: this.height(), scroll: this.viewport()?.scrollTop ?? 0 };
+    return this.rest.height;
+  }
+
+  private stop(): void {
+    this.running.splice(0).forEach((a) => a.cancel());
+    cancelAnimationFrame(this.frame);
+    this.host.style.height = '';
+    this.host.removeAttribute('data-ru-sliding');
+  }
+
+  /**
+   * Animates the well's height. The host holds the taller of the two heights meanwhile, so
+   * floating-ui never re-places a well that opens upward while it grows.
+   */
+  private slide(from: number, to: number, duration: number): void {
+    const surface = this.surface();
+    this.stop();
+    if (!surface || !duration || Math.abs(to - from) < 0.5) return;
+    this.host.style.height = `${Math.max(from, to)}px`;
+    this.host.setAttribute('data-ru-sliding', '');
+    const grow = surface.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration, easing: RU_EASE.out, fill: 'forwards' });
+    this.running.push(grow);
+    this.ride(surface, duration);
+    grow.finished.then(
+      () => {
+        if (to < from) return;
+        grow.cancel();
+        cancelAnimationFrame(this.frame);
+        this.settle();
+      },
+      () => {},
+    );
+  }
+
+  /**
+   * Ends a slide that opened the well: the list goes back to where the primitive scrolled it. The
+   * scroll area marks itself scrolling when that scroll lands (next frame, before animation frames
+   * run), so the mark is cleared then, and the slide ends a frame later with the scrollbar at rest
+   * instead of fading in.
+   */
+  private settle(): void {
+    const viewport = this.viewport();
+    if (viewport) viewport.scrollTop = this.rest.scroll;
+    this.frame = requestAnimationFrame(() => {
+      viewport?.closest('.ru-scroll-area')?.removeAttribute('data-scrolling');
+      this.frame = requestAnimationFrame(() => this.stop());
+    });
+  }
+
+  /**
+   * Keeps the rows on the moving edge each frame. Opening downward the list scrolls by however much
+   * of the well is still under the trigger; opening upward the rows already ride the top edge, and
+   * holding the scroll keeps the primitive's scroll-into-view on open from pulling them along.
+   */
+  private ride(surface: HTMLElement, duration: number): void {
+    const viewport = this.viewport();
+    if (!viewport) return;
+    const down = !this.host.matches('[data-placement^="top"]');
+    const follow = () => {
+      const hidden = down ? Math.max(0, this.rest.height - surface.offsetHeight) : 0;
+      viewport.scrollTop = this.rest.scroll + hidden;
+      this.frame = requestAnimationFrame(follow);
+    };
+    follow();
+    motionBlur(viewport, duration, ROW_BLUR, 'y');
   }
 }

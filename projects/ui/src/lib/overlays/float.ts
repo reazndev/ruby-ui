@@ -53,19 +53,24 @@ function pushOf(reference: unknown): number {
  * the trigger changes, so without this a float opened by a click lands against the pressed trigger
  * and then jumps once the push eases out. A start-aligned float under a wide button would jump
  * sideways by several pixels.
+ *
+ * `gap` may be a function of the trigger's size along the placement axis at rest, for floats that
+ * tuck under their trigger (a negative gap).
  */
-export function restingOffset(gap: number): number {
+export function restingOffset(gap: number | ((restSize: number) => number)): number {
   const offset = ({ placement, elements, rects }: OffsetState) => {
     const s = pushOf(elements.reference);
-    if (s === 1) return gap;
     const [side, align] = placement.split('-');
     const vertical = side === 'top' || side === 'bottom';
+    const main = (vertical ? rects.reference.height : rects.reference.width) / s;
+    const rest = typeof gap === 'number' ? gap : gap(main);
+    if (s === 1) return rest;
     // How far each edge moved in: half the size the push took away.
-    const inMain = ((vertical ? rects.reference.height : rects.reference.width) / s) * (1 - s) / 2;
+    const inMain = (main * (1 - s)) / 2;
     const inCross = ((vertical ? rects.reference.width : rects.reference.height) / s) * (1 - s) / 2;
     // RTL mirrors both start/end and the cross axis, so the signs hold in either direction.
     const cross = align === 'start' ? -inCross : align === 'end' ? inCross : 0;
-    return { mainAxis: gap + inMain, crossAxis: cross };
+    return { mainAxis: rest + inMain, crossAxis: cross };
   };
   // ng-primitives types `offset` as a number or options, but hands it to floating-ui untouched,
   // and floating-ui accepts a function of its state.

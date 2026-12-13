@@ -17,7 +17,8 @@ import { RuChip, foldChip } from '../display/chip';
 import { RuLayout } from '../effects/layout';
 import { RU_DURATION, RuMotion } from '../foundations/motion/motion';
 import { RuSlidingNumber } from '../effects/sliding-number';
-import { RU_COMBO_IMPORTS } from './combo-parts';
+import { cupShape } from '../foundations/shape';
+import { RU_COMBO_IMPORTS, RU_COMBO_PROVIDERS } from './combo-parts';
 import { ruChevronsUpDown, ruSearch } from '../icons/icons';
 import { RuPickOption, loadingOptions, rankOptions } from './option';
 
@@ -40,6 +41,7 @@ export type RuMultiSelectLook = 'chips' | 'count';
   imports: [RU_COMBO_IMPORTS, RuChip, RuLayout, RuSlidingNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [RU_COMBO_PROVIDERS],
   host: { class: 'ru-multi-select', '[attr.data-look]': 'look()' },
   template: `
     <ru-field
@@ -50,8 +52,6 @@ export type RuMultiSelectLook = 'chips' | 'count';
       [ngpComboboxValue]="value()"
       (ngpComboboxValueChange)="changed($event)"
       [ngpComboboxDisabled]="disabled()"
-      ngpComboboxDropdownPlacement="bottom-start"
-      [ngpComboboxDropdownOffset]="6"
     >
       @if (look() === 'chips') {
         @for (o of chosen(); track o.value) {
@@ -79,7 +79,7 @@ export type RuMultiSelectLook = 'chips' | 'count';
       </button>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
-        <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
+        <div class="ru-float-surface ru-pick-surface" [ruShape]="cup" ruLayer="-2">
           <ru-option-list
             [ruSkeleton]="loading()"
             [look]="look() === 'count' ? 'tint' : 'pill'"
@@ -112,6 +112,7 @@ export class RuMultiSelect<T> {
 
   protected readonly searchIcon = ruSearch;
   protected readonly chevrons = ruChevronsUpDown;
+  protected readonly cup = cupShape;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   protected readonly query = signal('');
 

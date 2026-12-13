@@ -13,6 +13,12 @@
   }
 }
 
+// While the list is open its highlighted row shows where focus is, and the well would cover the
+// ring's lower half (it tucks under the field), so the field drops its ring.
+:is(.ru-combobox, .ru-multi-select, .ru-tag-input) > .ru-field[data-open] {
+  --s-focus: 0;
+}
+
 .ru-combo-button {
   display: inline-grid;
   place-items: center;

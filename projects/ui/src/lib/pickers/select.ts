@@ -23,7 +23,7 @@ import {
   provideSelectConfig,
 } from 'ng-primitives/select';
 import { uniqueId } from 'ng-primitives/utils';
-import { RuLayer, RuShape } from '../foundations/shape';
+import { RuLayer, RuShape, cupShape } from '../foundations/shape';
 import { RuField, RuInput } from '../fields/field';
 import { RuSearch, RuSearchClear } from '../fields/search';
 import { RuIcon } from '../icons/icon';
@@ -31,8 +31,7 @@ import { ruChevronsUpDown, ruSearch } from '../icons/icons';
 import { RuAutoSkeleton } from '../feedback/auto-skeleton/auto-skeleton';
 import { RuPickOption, isTypingKey, loadingOptions, rankOptions, typeahead } from './option';
 import { RuOptionContent, RuOptionEmpty, RuOptionList } from './option-list';
-import { RuPickFloat } from './pick-float';
-import { restingOffset } from '../overlays/float';
+import { PICK_OFFSET, RuPickFloat } from './pick-float';
 
 /**
  * - `field`: a −1 well with a chevron, like a text field.
@@ -41,10 +40,10 @@ import { restingOffset } from '../overlays/float';
 export type RuSelectLook = 'field' | 'quiet';
 
 /**
- * A −1 field that opens a +1 list to pick one value, on ng-primitives select (arrows, Home/End,
- * Enter, Escape, focus return). The panel springs out of the trigger; one highlight slides
- * between rows; the check draws itself on the picked row. Type letters on the closed or open
- * select to jump to an option.
+ * A −1 field that opens a list to pick one value, on ng-primitives select (arrows, Home/End,
+ * Enter, Escape, focus return). The list is a sunken well that slides out from under the trigger;
+ * one highlight slides between rows; the check draws itself on the picked row. Type letters on the
+ * closed or open select to jump to an option.
  *
  *   <ru-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
  *   <ru-select search [options]="people" [(value)]="owner" placeholder="Owner" />
@@ -78,7 +77,7 @@ export type RuSelectLook = 'field' | 'quiet';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  providers: [provideSelectConfig({ offset: restingOffset(6), placement: 'bottom-start' })],
+  providers: [provideSelectConfig({ offset: PICK_OFFSET, placement: 'bottom-start' })],
   hostDirectives: [
     {
       directive: NgpSelect,
@@ -110,8 +109,8 @@ export type RuSelectLook = 'field' | 'quiet';
     }
     <ru-icon class="ru-select-chevron" [icon]="chevrons" />
 
-    <div *ngpSelectPortal ngpSelectDropdown [ruPickFloat]="host" [class.ru-pick-float-search]="search()" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
-      <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
+    <div *ngpSelectPortal ngpSelectDropdown [ruPickFloat]="host" [attr.aria-label]="search() ? null : host.getAttribute('aria-label')">
+      <div class="ru-float-surface ru-pick-surface" [ruShape]="cup" ruLayer="-2">
         <!-- With search, the dropdown is a dialog holding the input and a named listbox; without it,
              the dropdown itself is the listbox (ng-primitives picks the role from ngpSelectList). -->
         @if (search()) {
@@ -155,6 +154,7 @@ export class RuSelect<T> {
   protected readonly state: ReturnType<typeof injectSelectState<T>> = injectSelectState<T>();
   protected readonly host: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly chevrons = ruChevronsUpDown;
+  protected readonly cup = cupShape;
   protected readonly searchIcon = ruSearch;
   protected readonly query = signal('');
   /** One id for both directives on the search input (ng-primitives input and select input). */

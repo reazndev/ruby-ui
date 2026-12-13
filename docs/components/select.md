@@ -5,14 +5,15 @@ classes: [RuSelect]
 selectors: [ru-select]
 showcase: /pick-select
 summary: A button that opens a list to pick one value; reach for it for a short choice in a form or toolbar
-layer: −1 trigger (`field`), +1 list panel
+layer: −1 trigger (`field`), −2 list well that slides out from under it
 related: [listbox, combobox, multi-select, date-picker, segmented-control]
 ---
 
 # Select
 
-A −1 field with a chevron that opens a +1 list to pick one value, on the ng-primitives select, with an optional
-search field and skeleton rows while options load.
+A −1 field with a chevron that opens a list to pick one value, on the ng-primitives select, with an optional
+search field and skeleton rows while options load. The list is a sunken well as wide as the trigger. It
+slides out from under the trigger, which stays on top and covers the well's top edge.
 
 ## Use it when / not when
 
@@ -52,7 +53,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 
 | Option | Looks like | Use it for |
 |---|---|---|
-| `look="field"` (default) | A −1 field with a chevron, like a text field; the panel is +1 | Forms, dialogs, and controls on the ground |
+| `look="field"` (default) | A −1 field with a chevron, like a text field | Forms, dialogs, and controls on the ground |
 | `look="quiet"` | No paint until hovered or open | Toolbars and other dense rows |
 | `search` | A search field on top of the list; results ranked like the combobox | Lists longer than one screen |
 | `loading` | Skeleton rows in the open list; the trigger keeps its width | Options still being fetched |
@@ -87,13 +88,18 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 - Name the trigger with `aria-label`. With `search`, the list is named after it.
 - Type letters on the closed trigger to pick the matching option. With `search`, typing opens the
   list with those letters as the query.
-- Motion: the panel opens from the trigger; one highlight slides between rows; the check draws
-  on the picked row. Durations follow the global speed.
+- The trigger's focus ring hides while the list is open; the highlighted row shows where focus is.
+- Motion: the well grows out from under the trigger and slides back under it on close; rows past
+  its growing edge fade instead of being cut. One highlight slides between rows; the check draws
+  on the picked row. Durations follow the global speed; at Instant the list appears at once.
 
 ## Gotchas
 
 - `value` is a single value, `undefined` for none. Use `signal<T | undefined>`.
 - Not a form control: `formControl` is not supported. Bind `[(value)]`.
 - The search text clears each time the list closes.
-- `loading` shows fixed sample rows, so the panel width does not jump when real options arrive.
+- `loading` shows fixed sample rows, so the list keeps a steady height when real options arrive.
+- The list is exactly as wide as the trigger, `search` included. Give the trigger a width that fits
+  the longest option; longer labels fade out at the edge.
+- With no room below, the list opens upward, out from under the trigger's top half.
 

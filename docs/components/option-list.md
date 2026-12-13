@@ -104,6 +104,10 @@ activate(id: string) {
   `ngpComboboxOption`). A row without `role="option"` gets no pointer following.
 - The `ruSkeleton` demo on the showcase adds `role="option"` by hand. Real pickers get it from
   ng-primitives; a `loading` input on the picker is the supported skeleton.
+- `ruPickFloat` turns a picker's dropdown into the well that slides out from under its trigger.
+  It needs `cupShape` and `ruLayer="-2"` on the `.ru-pick-surface` inside, and the picker's
+  primitive must use `PICK_OFFSET` (select config) or `RU_COMBO_PROVIDERS` (combobox config), so
+  the well's edge sits on the trigger's centre line.
 - Not exported from the package index: `ruPickFloat` (`RuPickFloat`) and `ru-range-band`. Use them
   only inside the library.
 

@@ -14,7 +14,8 @@ import {
 } from '@angular/core';
 import { NgpCombobox } from 'ng-primitives/combobox';
 import { ruChevronsUpDown, ruSearch } from '../icons/icons';
-import { RU_COMBO_IMPORTS } from './combo-parts';
+import { cupShape } from '../foundations/shape';
+import { RU_COMBO_IMPORTS, RU_COMBO_PROVIDERS } from './combo-parts';
 import { RuPickOption, loadingOptions, rankOptions } from './option';
 
 /**
@@ -29,6 +30,7 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
   imports: [RU_COMBO_IMPORTS],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  providers: [RU_COMBO_PROVIDERS],
   host: { class: 'ru-combobox' },
   template: `
     <ru-field
@@ -39,8 +41,6 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
       (ngpComboboxValueChange)="pick($event)"
       (ngpComboboxOpenChange)="opened($event)"
       [ngpComboboxDisabled]="disabled()"
-      ngpComboboxDropdownPlacement="bottom-start"
-      [ngpComboboxDropdownOffset]="6"
     >
       <ru-icon [icon]="searchIcon" />
       <input
@@ -60,7 +60,7 @@ import { RuPickOption, loadingOptions, rankOptions } from './option';
       </button>
 
       <div *ngpComboboxPortal ngpComboboxDropdown [ruPickFloat]="fieldEl().nativeElement">
-        <div class="ru-float-surface ru-pick-surface" ruShape ruLayer="1">
+        <div class="ru-float-surface ru-pick-surface" [ruShape]="cup" ruLayer="-2">
           <ru-option-list
             [ruSkeleton]="loading()"
             [active]="cb.activeDescendantManager.id()"
@@ -91,6 +91,7 @@ export class RuCombobox<T> {
 
   protected readonly searchIcon = ruSearch;
   protected readonly chevrons = ruChevronsUpDown;
+  protected readonly cup = cupShape;
   protected readonly fieldEl = viewChild.required('field', { read: ElementRef<HTMLElement> });
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
 

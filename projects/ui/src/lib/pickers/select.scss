@@ -23,6 +23,10 @@
   &[data-focus-visible] {
     --s-focus: 1;
   }
+  // Open, the highlighted row shows focus, and the well would cover the ring's lower half.
+  &[data-ru-open] {
+    --s-focus: 0;
+  }
   &[data-disabled] {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
