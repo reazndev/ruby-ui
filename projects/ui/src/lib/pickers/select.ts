@@ -42,7 +42,7 @@ export type RubySelectLook = 'field' | 'quiet';
 /**
  * A −1 field that opens a list to pick one value, on ng-primitives select (arrows, Home/End,
  * Enter, Escape, focus return). The list is a sunken well that slides out from under the trigger;
- * one highlight slides between rows; the check draws itself on the picked row. Type letters on the
+ * one highlight slides between rows; the picked row shows its label in bold. Type letters on the
  * closed or open select to jump to an option.
  *
  *   <ruby-select [options]="statuses" [(value)]="status" placeholder="Status" aria-label="Status" />
