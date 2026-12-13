@@ -280,7 +280,7 @@ Built on 2026-11-20 but not in the list above. Same columns, with the selector i
 | Hover roster | Built `/sig-roster`; options: `variant` display (default), tray, stack | An avatar row that shows the hot person's name with a letter roll. | `ru-roster`, `ru-letter-roll` | Uses the hover zone, so there is no dead zone between avatars. |
 | Expand gallery | Built `/sig-gallery` | A row of image strips; the one under the pointer widens. | `ru-expand-gallery` | The open strip carries a notched action button. |
 | Amount field | Built `/sig-amount`; options: `variant` well (default), cards | A currency converter with a swap button. | `ru-amount-field`, `[ruAutoFit]` | `ruAutoFit` shrinks the amount's font to fit. |
-| Pinch-off player | Built `/sig-player`; optional call-to-action paint | A play button that pinches off into a progress bar. | `ru-pinch-player` | The neck is a concave join from the shape engine. |
+| Slide-out player | Built `/sig-player`; optional call-to-action paint | A play button that slides a sunken progress bar out from under itself. | `ru-slide-out-player` | The pinch neck was replaced by the slide-out well on 2026-12-13. |
 | Shape clip | Built, no own page | Clips an element to its G2 shape path. | `[ruShapeClip]` | Used by the pixel and showpiece pages. |
 
 ### Pixel effects

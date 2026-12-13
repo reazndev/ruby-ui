@@ -136,7 +136,7 @@ module.exports = [
  ['Marquee', ['RuMarquee'], []],
  ['Showcase frame', ['RuShowcaseFrame'], []],
  ['Expand gallery', ['RuExpandGallery'], []],
- ['Pinch-off player', ['RuPinchPlayer'], []],
+ ['Slide-out player', ['RuSlideOutPlayer'], []],
 ]],
 ['AI', [
  ['Prompt composer', ['RuPromptComposer', 'RuAttachment'], []],

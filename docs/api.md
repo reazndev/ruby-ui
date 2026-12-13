@@ -196,7 +196,7 @@ Components that can load take `loading` and forward it to the auto skeleton (`[r
 | Marquee | `ru-marquee` | `look: 'strip' \| 'rail' \| 'tray' = 'strip'`<br>`speed: number = 40`<br>`reverse: boolean = false` | `<ru-marquee speed="40"><span>Linear</span><span>Figma</span>…</ru-marquee>` |
 | Showcase frame | `ru-showcase-frame` | `look: 'tabs' \| 'drawer' \| 'split' = 'tabs'`<br>`code: string = required`<br>`lang: 'ts' \| 'html' \| 'scss' \| 'json' \| 'bash' \| 'text' = 'html'`<br>`filename: string = –` | `<ru-showcase-frame [code]="source" lang="html"><button ruButton>Save</button></ru-showcase-frame>` |
 | Expand gallery | `ru-expand-gallery` | `items: readonly RuGalleryItem[] = required`<br>`orientation: 'auto' \| 'horizontal' \| 'vertical' = 'auto'`<br>`[(active)]: number = 0`<br>`(opened): RuGalleryItem` | `<ru-expand-gallery [items]="covers" (opened)="open($event)" />` |
-| Pinch-off player | `ru-pinch-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` | `<ru-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />` |
+| Slide-out player | `ru-slide-out-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` | `<ru-slide-out-player [(playing)]="playing" [progress]="0.4" time="1:24" />` |
 
 ## AI
 

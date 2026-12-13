@@ -12,7 +12,7 @@ import {
   RuImage,
   RuLayer,
   RuMarquee,
-  RuPinchPlayer,
+  RuSlideOutPlayer,
   RuShape,
   RuShowcaseFrame,
   RuSlide,
@@ -57,13 +57,13 @@ export class GalleryPreview {
 const LENGTH = 214;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-/** Play pinches the bar off the button; the time runs, then pause folds it back in. */
+/** Play slides the bar out from under the button; the time runs, then pause draws it back in. */
 @Component({
   selector: 'sc-player-preview',
-  imports: [RuPinchPlayer],
+  imports: [RuSlideOutPlayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ru-pinch-player [playing]="playing()" [progress]="seconds() / length" [time]="time()" />`,
-  styles: ':host { display: flex; justify-content: center; width: 100%; } ru-pinch-player { --bar: 140px; }',
+  template: `<ru-slide-out-player [playing]="playing()" [progress]="seconds() / length" [time]="time()" />`,
+  styles: ':host { display: flex; justify-content: center; width: 100%; } ru-slide-out-player { --bar: 140px; }',
 })
 export class PlayerPreview {
   protected readonly length = LENGTH;

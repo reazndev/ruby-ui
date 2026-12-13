@@ -273,7 +273,7 @@ confused with.
 | [Marquee](marquee.md) | `ru-marquee` | A row of items that loops sideways and eases to a stop under the pointer; use it for logo strips, card rails and tickers |
 | [Showcase frame](showcase-frame.md) | `ru-showcase-frame` | A stage that shows a live component with its source a tab or a button away; use it for docs pages and examples |
 | [Expand gallery](expand-gallery.md) | `ru-expand-gallery` | A row of image strips where the one under the pointer or focus widens and opens on a second press; use it for a few covers or features where one at a time is the focus |
-| [Pinch-off player](pinch-off-player.md) | `ru-pinch-player` | A play button that grows into a mini player bar and pinches back into the button; use it for a compact clip or track player in a card, row or toolbar |
+| [Slide-out player](slide-out-player.md) | `ru-slide-out-player` | A play button that slides a mini player bar out from under itself and draws it back in; use it for a compact clip or track player in a card, row or toolbar |
 
 ### AI
 

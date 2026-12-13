@@ -1,19 +1,19 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { RuPinchPlayer, RuPinchPlayerPaint } from '@reazndev/ruby-ui';
+import { RuSlideOutPlayer, RuSlideOutPlayerPaint } from '@reazndev/ruby-ui';
 import { SIG_IMPORTS, SIG_STYLES } from '../sig-shared/sig';
 
 const LENGTH = 214; // seconds
 
 @Component({
   selector: 'sc-sig-player-page',
-  imports: [SIG_IMPORTS, RuPinchPlayer],
+  imports: [SIG_IMPORTS, RuSlideOutPlayer],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <sc-page title="Pinch-off player" lede="The bar grows out of the button you pressed.">
+    <sc-page title="Slide-out player" lede="The bar slides out from under the button you pressed.">
       <sc-section title="Player">
         <div class="sig-tweak">
           <div class="sig-stage">
-            <ru-pinch-player id="player-a" [buttonPaint]="paint()" [(playing)]="playing" [progress]="progress()" [time]="time()" [style.--bar.px]="bar()" />
+            <ru-slide-out-player id="player-a" [buttonPaint]="paint()" [(playing)]="playing" [progress]="progress()" [time]="time()" [style.--bar.px]="bar()" />
           </div>
           <div class="sig-controls">
             <ru-segmented [value]="paint()" (valueChange)="paint.set($event ?? 'primary')" aria-label="Button paint">
@@ -29,15 +29,15 @@ const LENGTH = 214; // seconds
         </div>
       </sc-section>
       <sc-section title="Both paints">
-        <ru-pinch-player id="player-cta" [(playing)]="b" [progress]="progress()" [time]="time()" />
-        <ru-pinch-player id="player-b" buttonPaint="control" [(playing)]="c" [progress]="progress()" [time]="time()" />
+        <ru-slide-out-player id="player-cta" [(playing)]="b" [progress]="progress()" [time]="time()" />
+        <ru-slide-out-player id="player-b" buttonPaint="control" [(playing)]="c" [progress]="progress()" [time]="time()" />
       </sc-section>
     </sc-page>
   `,
   styles: [SIG_STYLES],
 })
 export class SigPlayerPage {
-  protected readonly paint = signal<RuPinchPlayerPaint>('primary');
+  protected readonly paint = signal<RuSlideOutPlayerPaint>('primary');
   protected readonly bar = signal(220);
   protected readonly playing = signal(false);
   protected readonly b = signal(false);

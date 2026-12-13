@@ -1,17 +1,17 @@
 ---
-name: Pinch-off player
+name: Slide-out player
 group: Media
-classes: [RuPinchPlayer]
-selectors: [ru-pinch-player]
+classes: [RuSlideOutPlayer]
+selectors: [ru-slide-out-player]
 showcase: /sig-player
-summary: A play button that grows into a mini player bar and pinches back into the button; use it for a compact clip or track player in a card, row or toolbar
-layer: +1 (the bar; the primary button uses its own +1 cap)
+summary: A play button that slides a mini player bar out from under itself and draws it back in; use it for a compact clip or track player in a card, row or toolbar
+layer: −1 (the bar, a well); +1 (the button)
 related: [video-player, button, toggle-button, progress]
 ---
 
-# Pinch-off player
+# Slide-out player
 
-A play button that opens into a mini player: the bar grows out of the button, and on pause it pinches back through a thin neck.
+A play button that opens into a mini player: a sunken bar slides out from under the button, and on pause it slides back in. The button keeps its place and covers the bar's round end, so the two read as one piece.
 
 ## Use it when / not when
 
@@ -23,13 +23,13 @@ A play button that opens into a mini player: the bar grows out of the button, an
 ## Quick start
 
 ```ts
-import { RuPinchPlayer } from '@reazndev/ruby-ui';
-// imports: [RuPinchPlayer]
+import { RuSlideOutPlayer } from '@reazndev/ruby-ui';
+// imports: [RuSlideOutPlayer]
 protected readonly playing = signal(false);
 ```
 
 ```html
-<ru-pinch-player [(playing)]="playing" [progress]="0.4" time="1:24" />
+<ru-slide-out-player [(playing)]="playing" [progress]="0.4" time="1:24" />
 ```
 
 ## API
@@ -37,7 +37,7 @@ protected readonly playing = signal(false);
 <!-- api:start (generated, do not edit) -->
 | Selector | Inputs, models, outputs |
 |---|---|
-| `ru-pinch-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` |
+| `ru-slide-out-player` | `[(playing)]: boolean = false`<br>`buttonPaint: 'primary' \| 'control' = 'primary'`<br>`progress: number = 0`<br>`time: string = ''` |
 <!-- api:end -->
 
 ## Options
@@ -45,20 +45,20 @@ protected readonly playing = signal(false);
 | Input | Default | Use it for |
 |---|---|---|
 | `[(playing)]` | `false` | Two-way state. Play opens the bar; pause folds it back to the button. |
-| `buttonPaint` | `'primary'` | `primary`: the ruby call-to-action cap. `control`: the neutral material of the bar. |
+| `buttonPaint` | `'primary'` | `primary`: the primary icon button, the call to action. `control`: the secondary icon button. |
 | `progress` | `0` | Position from 0 to 1, drawn in the bar. |
 | `time` | `''` | Elapsed label in the bar, such as `1:24`. |
 
-Size is set with CSS variables on the element, not inputs: `--size` (button, 48px), `--bar` (bar length, 220px) and `--gap` (16px). The showcase sets the bar with `[style.--bar.px]="300"`.
+Size is set with CSS variables on the element, not inputs: `--size` (button and bar height, 48px) and `--bar` (bar length beside the button, 220px). Both can change at any time, open or closed, and the bar follows; in a narrower container the bar shrinks to fit. The showcase sets the bar with `[style.--bar.px]="300"`.
 
 ## Patterns
 
 ```html
 <!-- Card footer: neutral, so the card keeps its one call to action -->
-<ru-pinch-player buttonPaint="control" [(playing)]="playing" [progress]="progress()" [time]="time()" />
+<ru-slide-out-player buttonPaint="control" [(playing)]="playing" [progress]="progress()" [time]="time()" />
 
 <!-- Longer bar -->
-<ru-pinch-player [style.--bar.px]="300" [(playing)]="playing" [progress]="progress()" [time]="time()" />
+<ru-slide-out-player [style.--bar.px]="300" [(playing)]="playing" [progress]="progress()" [time]="time()" />
 ```
 
 `progress` and `time` come from your player; the component only draws them.
@@ -68,17 +68,17 @@ Size is set with CSS variables on the element, not inputs: `--size` (button, 48p
 - Use `primary` for the one call to action in a view. Use `control` next to other buttons or inside a card.
 - Keep the default 220px bar where it fits. The host shrinks to the container width, so a narrow column still works.
 - Drive `progress` and `time` from the real media. A player that shows a made-up position misleads.
-- It is a +1 control. Put it on the ground or on a card, not inside a well.
+- The bar is a −1 well and the button a +1 cap. Put it on the ground or on a card, not inside another well.
 
 ## Accessibility and motion
 
 - The button is a native `<button>`: Enter and Space toggle it.
 - It names itself: the label flips between Play and Pause and `aria-pressed` carries the state. Do not add a label of your own.
 - The bar and the time are `aria-hidden`. Progress is visual only; give the position in text elsewhere if it matters.
-- Motion: play grows the bar out of the button, the content appears once it is open, and the neck thins and snaps as the bar pinches off. Play morphs into pause. Pause hides the content first, then folds the bar in. At Instant it jumps.
+- Motion: play slides the bar out from under the button with a spring, and the content appears once it is open. Play morphs into pause. Pause hides the content first, then draws the bar back under the button. At Instant it jumps.
 
 ## Gotchas
 
 - Progress and time show only while the bar is open and playing. Once paused, the player is the button alone.
-- `--size`, `--bar` and `--gap` are CSS variables, not inputs. Set them with `[style]` or a class on the element.
+- `--size` and `--bar` are CSS variables, not inputs. Set them with `[style]` or a class on the element.
 - The component plays nothing. Connect `playing` to your audio or video element yourself.

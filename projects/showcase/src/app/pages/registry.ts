@@ -146,7 +146,7 @@ export const PAGES: ShowcasePage[] = [
   { path: 'data-table', title: 'Table', group: 'Data display', load: () => import('./data-table/data-table-page').then((m) => m.DataTablePage) },
   { path: 'data-code', variants: ['data-diff'], title: 'Code block', group: 'Data display', load: () => import('./data-code/data-code-page').then((m) => m.DataCodePage) },
   { path: 'data-diff', title: 'Diff view', group: 'Data display', load: () => import('./data-diff/data-diff-page').then((m) => m.DataDiffPage) },
-  { path: 'sig-player', title: 'Pinch-off player', group: 'Experimental', load: () => import('./sig-player/sig-player-page').then((m) => m.SigPlayerPage) },
+  { path: 'sig-player', title: 'Slide-out player', group: 'Experimental', load: () => import('./sig-player/sig-player-page').then((m) => m.SigPlayerPage) },
   { path: 'pick-combobox', variants: ['pick-multi-select'], title: 'Combobox', group: 'Pickers', load: () => import('./pick-combobox/pick-combobox-page').then((m) => m.PickComboboxPage) },
   { path: 'pick-multi-select', title: 'Multi-select', group: 'Pickers', load: () => import('./pick-multi-select/pick-multi-select-page').then((m) => m.PickMultiSelectPage) },
   { path: 'nav-breadcrumbs', title: 'Breadcrumbs', group: 'Navigation', load: () => import('./nav-breadcrumbs/nav-breadcrumbs-page').then((m) => m.NavBreadcrumbsPage) },
