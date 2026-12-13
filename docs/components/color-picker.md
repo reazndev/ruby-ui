@@ -67,8 +67,7 @@ brand = ['#a50f18', '#0d9488', '#4f46e5'];
 
 - Use `popover` in forms and toolbars; `inline` only where the picker is the whole panel.
 - Pass your brand palette in `swatches`, so most users never need the area.
-- The hex code on the trigger uses one width per character, so the trigger does not shift when the
-  color changes.
+- The hex code lines up with the swatch. Fixed-width characters keep the trigger steady as the color changes.
 - Do not offer both a fixed palette and a free picker in the same control. Choose one look.
 
 ## Accessibility and motion

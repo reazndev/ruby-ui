@@ -15,6 +15,8 @@ Highlighted code in a −1 well, with line numbers, an optional file name tab an
 
 The global ruby-ui stylesheet loads the bundled Paper Mono font. Override `--font-mono` to use your own typeface.
 
+Long lines scroll beside the copy button so you can read the last character without hiding it under the button.
+
 ## Use it when / not when
 
 - Use it for code a reader reads or copies: snippets, install commands, config files.

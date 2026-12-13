@@ -71,7 +71,7 @@ import { RubyOtp } from '@reazndev/ruby-ui';
 
 ## Design advice
 
-- Use the default 6 cells in groups of 3 for a 6-digit code, so it reads as one code.
+- Each cell centres one digit. For a six-digit code, keep the default two groups of three.
 - Pair `invalid` with a message: colour alone does not say what went wrong.
 - Set `busy` and `invalid` in the same change when a check fails, so the bar opens back into
   cells in the danger colour.

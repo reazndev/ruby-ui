@@ -14,6 +14,8 @@ related: [toggle-group, toggle-button, tabs, radio-group, select]
 A −1 tray of `rubyToggle` options with one flat quiet thumb that slides to the picked option; single
 choice, with form support.
 
+Long labels fade at the trailing edge. The label keeps room above and below for accents and descenders.
+
 ## Use it when / not when
 
 - Use it to pick exactly one of a few short options that all fit in one row: Day, Week, Month; or

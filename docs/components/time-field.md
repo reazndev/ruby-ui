@@ -62,7 +62,7 @@ start = signal<string | null>(null);
 
 ## Design advice
 
-- Use `hour12` for audiences that read AM and PM; leave it off otherwise.
+- Each segment centres its digits beside the clock icon. Use `hour12` for audiences that read AM and PM.
 - Pair start and end in a row. The field does not check that the end is after the start; do that in
   your code and show the message next to the pair.
 

@@ -1,3 +1,5 @@
+@use '../../../styles/text';
+
 // One-time code cells. The real input is visually hidden by ng-primitives; the cells draw it.
 // Paint order inside the host: the −1 wells, then the raised thumb, then the characters.
 
@@ -125,6 +127,7 @@
   font: 600 20px/1 var(--font);
   font-variant-numeric: tabular-nums;
 
+  &:not([data-caret]) { padding-block-start: text.$cap-inset; }
   &[data-filled] { animation: ruby-otp-pop var(--t-enter) var(--ease-out); }
   &[data-placeholder] { color: var(--fg-3); }
   &[data-caret]::after {

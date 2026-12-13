@@ -136,8 +136,9 @@ heavier.
   Figtree's sources at a radius of 0.45 of the stem width (corner method).
 - **Metrics.** Both Figtree fonts use ascent 90%, descent 30%, line gap 0. The line box stays 1.2em, but
   the text sits 0.05em higher, so a line's centre falls between lowercase and capitals and text
-  centres beside icons. Buttons, badges and the password toggle centre their labels on the
-  capitals with `text-box: trim-both cap alphabetic`.
+  centres beside icons. Single-line control labels use `text-box: trim-both cap alphabetic`
+  to centre capitals. Native inputs use a 0.1em top inset to offset the 0.05em shift. Masked
+  password dots and multiline text keep their original positions.
 - **No italics.** Figtree Round has none; the browser slants the upright where italic is set.
 
 ## Layers

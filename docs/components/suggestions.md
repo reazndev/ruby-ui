@@ -49,7 +49,7 @@ There are no look options; the pills are always −1.
 
 - The label is what the user sees (`<button>` content). Keep it to a word or two.
 - `rubySuggestion="…"` is the full prompt that goes into the composer.
-- A leading `<ruby-icon>` is optional; it takes the accent colour on hover and focus.
+- An optional leading `<ruby-icon>` lines up with the label and takes the accent colour on hover and focus.
 
 ## Patterns
 

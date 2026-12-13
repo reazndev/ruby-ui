@@ -77,6 +77,6 @@ Use `[filter]="false"` to preserve the server’s ranking. Set `loading` while y
 
 Give the input a label. The list opens on focus unless you set `[openOnFocus]="false"`. Use the arrow keys to highlight a suggestion and Enter to accept it. While you compose text with an input method editor, it handles these keys. Escape and Tab preserve the text. Clear empties the field and returns focus to it.
 
-Suggestions expand in a tray directly below the field. Only the tray changes height, so the input and its shadow stay in place. Leave room for up to five rows. Longer lists scroll inside the tray. When you pick a suggestion, the field updates immediately and the rows fade out at their current scroll position.
+The value and placeholder line up with the optional search icon and clear button. Suggestions expand in a tray directly below the field. Only the tray changes height, so the input and its shadow stay in place. Leave room for up to five rows. Longer lists scroll inside the tray. When you pick a suggestion, the field updates immediately and the rows fade out at their current scroll position.
 
 The list closes when nothing matches. Set `emptyText` to show a message instead. Use `mark="check"` to identify an exact match.

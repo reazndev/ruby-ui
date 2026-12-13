@@ -77,7 +77,7 @@ import { RubyChip } from '@reazndev/ruby-ui';
 
 - Put chips in a wrapping flex row with a gap (the showcase uses 8px).
 - Use `tint` for categories and statuses, and `sunken` for tags and filters.
-- Keep labels short. A long label fades out at its end when its container is narrow.
+- The label lines up with the leading icon and remove button. A long label fades at the edge.
 - Make `removable` true only when the data really can drop the item.
 
 ## Accessibility and motion

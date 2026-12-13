@@ -219,6 +219,7 @@
   font-variant-numeric: tabular-nums;
 
   > span {
+    text-box: trim-both cap alphabetic;
     width: 1ch;
     text-align: center;
   }

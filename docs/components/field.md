@@ -84,7 +84,7 @@ import { RubyFieldImports } from '@reazndev/ruby-ui';
 - Default to `well`. Use `floating` only where a single field needs its label inside.
 - Use a visible label, not a placeholder alone. The placeholder shows an example value.
 - Keep the field full width of its column; it is a −1 well, so it reads on ground and in cards.
-- Put one icon at the start and at most one trailing control at the end.
+- Put one icon at the start and at most one trailing control at the end. The field centres single-line text and placeholders beside them.
 
 ## Accessibility and motion
 

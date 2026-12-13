@@ -48,7 +48,7 @@
 .ruby-code-well > .ruby-code-copy {
   position: absolute;
   top: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
   z-index: 1;
 }
 
@@ -56,9 +56,9 @@
   top: calc(var(--tab-h) + 8px);
 }
 
-// The copy button sits beside the first line: that line ends before it, scrolling if it must.
-.ruby-code-well:has(> .ruby-code-copy) .ruby-code > code > .ruby-code-line:first-child {
-  padding-inline-end: calc(var(--h-sm) + 16px);
+// Keep the scrollport clear of the fixed copy button at every scroll position.
+.ruby-code-well:has(> .ruby-code-copy) > .ruby-code-body {
+  margin-inline-end: calc(var(--h-sm) + 8px);
 }
 
 // Code lines.

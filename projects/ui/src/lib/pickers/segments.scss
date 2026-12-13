@@ -1,9 +1,11 @@
+@use '../../../styles/text';
+
 // Segmented time and date fields. The surface is the field's own (a −1 pill); segments are text.
 .ruby-segments {
   position: relative;
   display: inline-flex;
   align-items: center;
-  font: 500 14px/1 var(--font);
+  font: 500 14px/1.15 var(--font);
   font-variant-numeric: tabular-nums;
 }
 
@@ -40,6 +42,10 @@
 .ruby-segment-sep {
   color: var(--fg-3);
   padding: 0 1px;
+}
+.ruby-segment > *,
+.ruby-segment-sep {
+  padding-block-start: text.$cap-inset;
 }
 
 // Tint: the focused segment takes the selected tint.

@@ -59,7 +59,7 @@ status = signal<string | undefined>(undefined); // undefined shows the placehold
 | `loading` | Skeleton rows in the open list; the trigger keeps its width | Options still being fetched |
 
 - `placeholder` defaults to "Select"; `searchPlaceholder` to "Search".
-- `icon` and `hint` on an option show in the row; the trigger shows the picked option's icon and label.
+- The trigger centres the selected label beside its icon. Each option can also show a trailing `hint` in the list.
 
 ## Patterns
 

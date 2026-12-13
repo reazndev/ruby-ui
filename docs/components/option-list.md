@@ -90,6 +90,7 @@ activate(id: string) {
 
 ## Design advice
 
+- The row centres the label and hint alongside the icon. Keep both to one line.
 - Keep one highlight per list. Do not add per-row fills on top of it.
 - Use `tint` where rows show checkboxes (the multi-select `count` look); `pill` for single-choice lists and chip-style multi-select.
 - Do not style the highlight yourself. It follows the pointer; a custom fill fights that.

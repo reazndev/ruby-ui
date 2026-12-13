@@ -83,7 +83,7 @@ due = signal<Date | undefined>(undefined);
 - Segments are spin buttons: arrows step and wrap, digits type and move on, Backspace clears,
   Left and Right move between them.
 - Under 560px the trigger opens a bottom sheet instead of a popover, labelled with `aria-label`.
-- In the `field` look, the date and icon scale together on hover and press. The popover opens
+- In the `field` look, the date and icon share a vertical centre and scale together on hover and press. The popover opens
   from the trigger. The month slides in the direction of travel.
 
 ## Gotchas
